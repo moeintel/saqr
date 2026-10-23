@@ -1,0 +1,91 @@
+{
+  "status": "Other active chat edits preserved and distinguished from Master adoption",
+  "threadId": "01a14dbd-18e5-7421-aaed-0be64dcb8a2d",
+  "threadTitle": "Discuss the five agents",
+  "observed": "2026-10-23",
+  "sourceApproval": "docs/governance/implementation/draft-records-2026-10-23/APPROVAL.json",
+  "approvalSha256": "5445e9f9a6ebfde795efe7633d0011c3fffdce92240447c11e8e64f75b88d9f8",
+  "sourceAddendum": "docs/governance/implementation/draft-records-2026-10-23/NATIVE_COMPLETENESS_ADDENDUM.json",
+  "sourceAddendumSha256": "389d8f6f5c96ba8cfa61e0542aa24a21c090f6e95d2f4bdc89128e81ace8b382",
+  "snapshotSha256": "4f5e32e92b07229ee1723f1f3a30cde16c452d0ed359d84478afc8c8136ffd60",
+  "parallelSuccessors": {
+    "backend/README.md": {
+      "before": "953d223b18adee6cb7171e9c54300c028375c4f660a80c90ee6a34fed1bc7d6b",
+      "after": "736ac9b7e511cb804679469941a490621fd49c70ea985a07bf409337b454b141",
+      "authority": "docs/governance/implementation/draft-records-2026-10-23/APPROVED_SUCCESSORS.json"
+    },
+    "backend/src/saqr/model_service/providers/draft_records.py": {
+      "before": "8b915555540c236751ed7bf1fb302e38b51a5115e6b17f0b60b9ee66e55dd4de",
+      "after": "754688c4575455252f6ced7cca9e6df048737998417543fd02c8b25bbcb983d6",
+      "authority": "docs/governance/implementation/draft-records-2026-10-23/APPROVED_SUCCESSORS.json"
+    },
+    "backend/src/saqr/model_service/providers/openai_compatible.py": {
+      "before": "eef6c731f4882479a373125d8eb0683ec970080f04ed94a04c2c224ab3537b29",
+      "after": "1bb202f39548144372a95d014ec69f0e0882075402f5dc1804f4a56313900244",
+      "authority": "docs/governance/implementation/draft-records-2026-10-23/APPROVED_SUCCESSORS.json"
+    },
+    "backend/src/saqr/workflows/market_research.py": {
+      "before": "f7389546f658a60ecbacc415a0d445ba488e78a797ae842d323c89f82e12544d",
+      "after": "213e12eceab46d58ce4c099b324b9e4943e64317f83689965ca24bfd3ddfa8fd",
+      "authority": "docs/governance/implementation/draft-records-2026-10-23/APPROVED_SUCCESSORS.json"
+    },
+    "backend/src/saqr/workflows/research_correction.py": {
+      "before": "a47546317c5795a91593a2a62e48c4269df05523503f95441f465e0f9b905e52",
+      "after": "dc58df6ef3dca77d1c589c968bfe46a611784e844e29c9e7a55e13a16363abf1",
+      "authority": "docs/governance/implementation/draft-records-2026-10-23/APPROVED_SUCCESSORS.json"
+    },
+    "backend/src/saqr/workflows/research_privacy.py": {
+      "before": "5dd03ba1017dac64d415af04e4eb391233ef288ddab1c01f3d46260da134dcfc",
+      "after": "9ce413f15e6a2075a88928a8d1294e371dd9af5e8d1130d3afd5bf479eb6f5f3",
+      "authority": "docs/governance/implementation/draft-records-2026-10-23/APPROVED_SUCCESSORS.json"
+    },
+    "five-agents-concepts.html": {
+      "before": "3ed067fee51da5410ccdb90f753a6ea790eca4d6eeab0f1b1b036e61a1ae419f",
+      "after": "8babdd65e3c823eb27fef48d80e6a4355d719382de042447c818acc15aff9d53",
+      "authority": "docs/governance/implementation/draft-records-2026-10-23/APPROVED_SUCCESSORS.json"
+    },
+    "tests/integration/test_draft_records_flow.py": {
+      "before": "7b4468ed075377c04715ce22178e7dc2473ca8152aebd23fd2ffc6035eb44c12",
+      "after": "cd89ef4db85b042221828a8d673326bea460c4ce52df456f5f4d9e85fd5dc1c7",
+      "authority": "docs/governance/implementation/draft-records-2026-10-23/APPROVED_SUCCESSORS.json"
+    },
+    "tests/unit/test_ifm_draft_records.py": {
+      "before": "8d8f4cae1ce618cdb53dc4c76d86372ec756460ef80e6044d3318d44a5ccac5d",
+      "after": "40a2fdbc6056ef42641d9de16ec8eb75e86f448104949b5215a0f37bf971e148",
+      "authority": "docs/governance/implementation/draft-records-2026-10-23/APPROVED_SUCCESSORS.json"
+    }
+  },
+  "sharedDocuments": {
+    "AGENTS.md": {
+      "originalBefore": "fecee54cec53781290ebef6ce2f18aafd6c02a96eadeb36b7172a1bb8e78c261",
+      "adoptedSha256": "7974a13f8a3a2736f356aa5f18ffa5d01b475fa6623a54b3cc1f3149c44cc5a8",
+      "currentSha256": "410d5e11e647a3fdc764aa34613d13205b36b7ee4473b0d0e6f12975c8eb6c1c",
+      "currentAuthority": "docs/governance/implementation/draft-records-2026-10-23/APPROVED_SUCCESSORS.json",
+      "adoptedCopy": "docs/governance/implementation/master-v2.6-course-adoption-2026-10-23/adopted-before-concurrent/AGENTS.md"
+    },
+    "README.md": {
+      "originalBefore": "c2377fbc7984336c695fb761bb8f0ccbb803b9979a2ce9c54e1186de94f124fe",
+      "adoptedSha256": "95510aa13e19691678d8878af92151693cfec8a553b9861682b9f1884847686d",
+      "currentSha256": "3a9899857ad9e28279f14c10a5f6c01c6cb7d9d2abf62323f4e78ffc6f828804",
+      "currentAuthority": "docs/governance/implementation/draft-records-2026-10-23/APPROVED_SUCCESSORS.json",
+      "adoptedCopy": "docs/governance/implementation/master-v2.6-course-adoption-2026-10-23/adopted-before-concurrent/README.md"
+    },
+    "docs/architecture.md": {
+      "originalBefore": "276a493f1f306494a25e314452fb12c0e1f4bf54c0e74b83779a1e831973bd32",
+      "adoptedSha256": "12cedd113863f234533c61bafc3240121d8cf78a56b8a19cee961c98d285c1c1",
+      "currentSha256": "c416052b4c90df02c5b214fec092ad869b8d2aa52738c7e7ce60b978291820b3",
+      "currentAuthority": "docs/governance/implementation/draft-records-2026-10-23/APPROVED_SUCCESSORS.json",
+      "adoptedCopy": "docs/governance/implementation/master-v2.6-course-adoption-2026-10-23/adopted-before-concurrent/docs/architecture.md"
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "originalBefore": "b6ba2bff35d87a48abee11c29ee363378191f87eab017535e00999aa77aef2b1",
+      "adoptedSha256": "2cbafc6ad3a9e0acae51990062b5c4d70eed11612fc8f8635062963e164785a1",
+      "currentSha256": "16b9ac89fc4e6ef62b9def8332152b10eac5f50c1e2dcf760206614ee2cebb28",
+      "currentAuthority": "docs/governance/implementation/draft-records-2026-10-23/APPROVED_SUCCESSORS.json",
+      "adoptedCopy": "docs/governance/implementation/master-v2.6-course-adoption-2026-10-23/adopted-before-concurrent/docs/REPOSITORY_AUTHORITY.md"
+    }
+  },
+  "unchangedParallelFiles": 318,
+  "masterAdoptionRuntimeWrites": 0,
+  "note": "The 327-file baseline remains immutable. Eight concurrent successors match their separate exact manifest. Four shared reference files retain the completed Master adoption and the other chat addendum; adopted copies and a separate diff preserve attribution. No runtime result is inferred."
+}

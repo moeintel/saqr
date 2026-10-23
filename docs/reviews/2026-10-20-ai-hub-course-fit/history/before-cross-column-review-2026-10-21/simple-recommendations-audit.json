@@ -1,0 +1,585 @@
+{
+  "date": "2026-10-21",
+  "authorization": "Simplify column-four recommendations to match the four clear decision choices.",
+  "categories": {
+    "Use in Saqr": 41,
+    "Test first": 30,
+    "Later": 8,
+    "Skip": 1
+  },
+  "mapping": {
+    "Add next": {
+      "label": "Use in Saqr",
+      "category": "use"
+    },
+    "Keep & finish": {
+      "label": "Use in Saqr",
+      "category": "use"
+    },
+    "Keep": {
+      "label": "Use in Saqr",
+      "category": "use"
+    },
+    "Use provider": {
+      "label": "Use in Saqr",
+      "category": "use"
+    },
+    "Learn only": {
+      "label": "Use in Saqr",
+      "category": "use"
+    },
+    "Test first": {
+      "label": "Test first",
+      "category": "test"
+    },
+    "Candidate for class": {
+      "label": "Test first",
+      "category": "test"
+    },
+    "Class test": {
+      "label": "Test first",
+      "category": "test"
+    },
+    "Choose one": {
+      "label": "Test first",
+      "category": "test"
+    },
+    "Later": {
+      "label": "Later",
+      "category": "later"
+    },
+    "Skip for launch": {
+      "label": "Skip",
+      "category": "skip"
+    }
+  },
+  "semanticBoundaries": [
+    "Learn only now sits under Use in Saqr: apply tokenizer/context knowledge through existing models; no transformer implementation is recommended. The original action and tradeoff remain verbatim.",
+    "Use provider remains using supported host/model capabilities, not implementing an MoE engine.",
+    "Choose one now sits under Test first: Pulumi remains an optional alternative to Terraform, not a second infrastructure stack.",
+    "Class/candidate recommendations remain Test first with every original hardware/model condition.",
+    "All earlier personal learning-only choices remain explicit and are never converted to adoption or Skip."
+  ],
+  "records": {
+    "01.01": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Finish research → RFQs/replies → comparison → buyer-approved outcome. Keep the harness.",
+      "condition": ""
+    },
+    "01.02": {
+      "before": "Learn only",
+      "after": "Use in Saqr",
+      "action": "Apply tokenizer/context limits to briefs and quote extraction; use existing models.",
+      "condition": ""
+    },
+    "01.03": {
+      "before": "Add next",
+      "after": "Use in Saqr",
+      "action": "Measure retrieval, queues and model calls; compare long inputs versus outputs.",
+      "condition": ""
+    },
+    "01.04": {
+      "before": "Test first",
+      "after": "Test first",
+      "action": "Test isolated prefix reuse if exposed; keep changing evidence current.",
+      "condition": ""
+    },
+    "01.05": {
+      "before": "Class test",
+      "after": "Test first",
+      "action": "Test with Manzoor. Compare one GPU if the model fits; choose production hosting afterward.",
+      "condition": ""
+    },
+    "01.06": {
+      "before": "Add next",
+      "after": "Use in Saqr",
+      "action": "Track supported case completion, waiting, failures and full cost.",
+      "condition": ""
+    },
+    "01.07": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Keep versioned comparisons and rollback records; add MLflow only if useful.",
+      "condition": ""
+    },
+    "02.01": {
+      "before": "Class test",
+      "after": "Test first",
+      "action": "Measure class GPU memory at realistic context/concurrency; confirm hardware/model first.",
+      "condition": ""
+    },
+    "02.02": {
+      "before": "Candidate for class",
+      "after": "Test first",
+      "action": "Try supported engine batching in class; measure throughput and buyer waits.",
+      "condition": ""
+    },
+    "02.03": {
+      "before": "Candidate for class",
+      "after": "Test first",
+      "action": "Inspect the class engine’s paging support; measure capacity. Do not build an allocator.",
+      "condition": ""
+    },
+    "02.04": {
+      "before": "Test first",
+      "after": "Test first",
+      "action": "Separate stable instructions from current evidence; test supported cache reuse.",
+      "condition": ""
+    },
+    "02.05": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Assign owners for the app, data, queues, model host, updates and outages. Keep existing workers.",
+      "condition": ""
+    },
+    "02.06": {
+      "before": "Later",
+      "after": "Later",
+      "action": "Learn the chain; use components only if the chosen class/production setup needs them.",
+      "condition": "Multiple owned pools with a measured need."
+    },
+    "02.07": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Join existing records per case; alert on repeated failure and exhausted budgets.",
+      "condition": ""
+    },
+    "03.01": {
+      "before": "Class test",
+      "after": "Test first",
+      "action": "Benchmark the two-GPU class setup and API on matched sourcing tasks; compare feasible baselines.",
+      "condition": ""
+    },
+    "03.02": {
+      "before": "Candidate for class",
+      "after": "Test first",
+      "action": "Inspect class-engine memory/preemption; tune only demonstrated pressure.",
+      "condition": ""
+    },
+    "03.03": {
+      "before": "Candidate for class",
+      "after": "Test first",
+      "action": "Compare supported batching/prefill settings on mixed class workloads.",
+      "condition": ""
+    },
+    "03.04": {
+      "before": "Test first",
+      "after": "Test first",
+      "action": "Compare supported cache off/on using matched documents and output checks.",
+      "condition": ""
+    },
+    "03.05": {
+      "before": "Keep",
+      "after": "Use in Saqr",
+      "action": "Keep CPU/ONNX; consider LLM conversion only after profiling.",
+      "condition": ""
+    },
+    "03.06": {
+      "before": "Class test",
+      "after": "Test first",
+      "action": "Run short/long sourcing tasks at rising concurrency on the class setup. Save timings/errors.",
+      "condition": ""
+    },
+    "04.01": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Keep Saqr’s coordinator; define host ownership. Dynamo remains optional for owned serving.",
+      "condition": ""
+    },
+    "04.02": {
+      "before": "Candidate for class",
+      "after": "Test first",
+      "action": "Try KV routing only with separate class replicas; defer production adoption.",
+      "condition": "Separate replicas and repeated prefixes."
+    },
+    "04.03": {
+      "before": "Candidate for class",
+      "after": "Test first",
+      "action": "Consider a class P/D split only if model fit/transfer support allow; keep a simple baseline.",
+      "condition": "Supported setup with measurable prompt interference."
+    },
+    "04.04": {
+      "before": "Candidate for class",
+      "after": "Test first",
+      "action": "Use supported KV transfer only if the chosen class design needs it.",
+      "condition": "A selected design needs cross-worker KV."
+    },
+    "04.05": {
+      "before": "Later",
+      "after": "Later",
+      "action": "Keep the class setup simple; consider managed scaling before Planner/Grove.",
+      "condition": "Variable fleet demand exceeds manual management."
+    },
+    "04.06": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Rehearse failure/restart without duplicate external actions; keep saved state/accounting.",
+      "condition": ""
+    },
+    "05.01": {
+      "before": "Class test",
+      "after": "Test first",
+      "action": "Profile class GPU fit and bottlenecks before tuning or buying capacity.",
+      "condition": ""
+    },
+    "05.02": {
+      "before": "Candidate for class",
+      "after": "Test first",
+      "action": "If replicas fit, compare parallel case serving in class. No distributed training now.",
+      "condition": "Class model fits independent replicas."
+    },
+    "05.03": {
+      "before": "Candidate for class",
+      "after": "Test first",
+      "action": "Consider class pipeline parallelism if model fit requires it; keep business roles separate.",
+      "condition": "The justified model needs a device split."
+    },
+    "05.04": {
+      "before": "Candidate for class",
+      "after": "Test first",
+      "action": "Choose one relevant class comparison with Manzoor; do not adopt every policy.",
+      "condition": "A selectable engine/worker policy solves a measured issue."
+    },
+    "05.05": {
+      "before": "Test first",
+      "after": "Test first",
+      "action": "Measure waits; add simple priority/aging only if long jobs block short tasks.",
+      "condition": ""
+    },
+    "05.06": {
+      "before": "Later",
+      "after": "Later",
+      "action": "Measure fixed class-engine policies before considering adaptation.",
+      "condition": "Controlled engine with a repeatable fixed-policy limitation."
+    },
+    "06.01": {
+      "before": "Candidate for class",
+      "after": "Test first",
+      "action": "If class uses pipeline parallelism, measure stage waits; business roles are not model stages.",
+      "condition": "Pipeline serving is selected for class."
+    },
+    "06.02": {
+      "before": "Candidate for class",
+      "after": "Test first",
+      "action": "Try supported tensor parallelism in class; use one GPU as baseline if it fits.",
+      "condition": "Compatible model, engine and GPU link."
+    },
+    "06.03": {
+      "before": "Use provider",
+      "after": "Use in Saqr",
+      "action": "Check the class model’s architecture; expert parallelism requires model/engine support.",
+      "condition": ""
+    },
+    "06.04": {
+      "before": "Later",
+      "after": "Later",
+      "action": "Do not assume two GPUs need hybrid parallelism; use a supported topology only when justified.",
+      "condition": "Measured model/demand needs justify distributed ownership."
+    },
+    "06.05": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Profile class serving and retrieval; check quality before precision/model changes.",
+      "condition": ""
+    },
+    "07.01": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Define buyer queues/concurrency; map class-engine limits separately. Keep existing leases.",
+      "condition": ""
+    },
+    "07.02": {
+      "before": "Later",
+      "after": "Later",
+      "action": "Two GPUs do not require sharing; test MPS/MIG only for a compatible sharing question.",
+      "condition": "Owned GPU sharing is actually needed."
+    },
+    "07.03": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Extend existing caps into visible waiting and fair buyer concurrency.",
+      "condition": ""
+    },
+    "07.04": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Keep pause/cancel receipts; show in-flight work and reconcile uncertain calls before retry.",
+      "condition": ""
+    },
+    "07.05": {
+      "before": "Skip for launch",
+      "after": "Skip",
+      "action": "Allocate class devices simply; no gang scheduler for launch.",
+      "condition": "Real multi-GPU placement complexity appears."
+    },
+    "08.01": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Keep Model Service; test two-GPU serving in class. Choose production hosting from privacy/support/cost results.",
+      "condition": ""
+    },
+    "08.02": {
+      "before": "Add next",
+      "after": "Use in Saqr",
+      "action": "Add dependency readiness and graceful shutdown to the chosen deployment; Kubernetes optional.",
+      "condition": ""
+    },
+    "08.03": {
+      "before": "Test first",
+      "after": "Test first",
+      "action": "Measure class cold/warm serving; keep idle workers warm only if latency warrants it.",
+      "condition": ""
+    },
+    "08.04": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Stage releases; preserve case compatibility and rollback. Suppress external actions in shadow tests.",
+      "condition": ""
+    },
+    "08.05": {
+      "before": "Test first",
+      "after": "Test first",
+      "action": "Keep one-model baseline; try a cheaper model only for a proven adequate task.",
+      "condition": ""
+    },
+    "08.06": {
+      "before": "Keep",
+      "after": "Use in Saqr",
+      "action": "Keep guarded caches. Avoid semantic reuse for prices/availability/approvals; trial stable, low-risk text only.",
+      "condition": ""
+    },
+    "08.07": {
+      "before": "Test first",
+      "after": "Test first",
+      "action": "Keep active hybrid/TinyBERT; tune with labelled queries. Retain stages that earn their cost.",
+      "condition": ""
+    },
+    "08.08": {
+      "before": "Add next",
+      "after": "Use in Saqr",
+      "action": "Join scored outcomes to existing usage; compare approved context policies.",
+      "condition": ""
+    },
+    "08.09": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Keep traces and repairs; add queue times, dependency errors and burst/failure tests.",
+      "condition": ""
+    },
+    "08.10": {
+      "before": "Later",
+      "after": "Later",
+      "action": "Keep later scope; consider LoRA after labelled failures survive simpler fixes.",
+      "condition": "Enough data for a repeatable task-specific failure."
+    },
+    "08.11": {
+      "before": "Later",
+      "after": "Later",
+      "action": "Keep current separation; defer a multiplexing layer.",
+      "condition": "Several owned models show measured idle waste."
+    },
+    "08.12": {
+      "before": "Test first",
+      "after": "Test first",
+      "action": "Test only on a provisioned endpoint; class GPUs are not automatically pauseable hosting.",
+      "condition": ""
+    },
+    "08.13": {
+      "before": "Add next",
+      "after": "Use in Saqr",
+      "action": "Measure class concurrent cases and useful work; separate collection quotas from inference capacity.",
+      "condition": ""
+    },
+    "09.01": {
+      "before": "Test first",
+      "after": "Test first",
+      "action": "Keep Model Service; test one cheap/strong task split before adding Switchyard.",
+      "condition": ""
+    },
+    "09.02": {
+      "before": "Candidate for class",
+      "after": "Test first",
+      "action": "Try worker routing only with separate replicas; a model split across GPUs offers no replica choice.",
+      "condition": "Class setup uses multiple independent replicas."
+    },
+    "09.03": {
+      "before": "Later",
+      "after": "Later",
+      "action": "Keep class setup simple; consider pool scaling after demand/startup measurements.",
+      "condition": "Recurring bursts justify owned pool scaling."
+    },
+    "09.04": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Keep reviewed deploy/restore scripts; allow proposals before autonomous production changes.",
+      "condition": ""
+    },
+    "10.01": {
+      "before": "Add next",
+      "after": "Use in Saqr",
+      "action": "Set a few pilot-based targets/error budgets before contractual guarantees.",
+      "condition": ""
+    },
+    "10.02": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Keep bounded retries/reconciliation; add circuit breaking/overload protection only for remaining gaps.",
+      "condition": ""
+    },
+    "10.03": {
+      "before": "Add next",
+      "after": "Use in Saqr",
+      "action": "Choose one versioned provisioning approach when hosting; Terraform is optional.",
+      "condition": ""
+    },
+    "10.04": {
+      "before": "Choose one",
+      "after": "Test first",
+      "action": "Choose Pulumi if its language workflow suits; avoid two stacks for one environment.",
+      "condition": ""
+    },
+    "10.05": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Rehearse target restore preserving current permissions and accumulated usage.",
+      "condition": ""
+    },
+    "11.01": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Price input/output tokens, caching, CPU, storage and uncertain calls; free quota is not a pricing basis.",
+      "condition": ""
+    },
+    "11.02": {
+      "before": "Test first",
+      "after": "Test first",
+      "action": "Use class timings/utilization, then price real hosting including idle time and operations.",
+      "condition": ""
+    },
+    "11.03": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Show stage costs; cap loops, pass only relevant evidence and keep deterministic work outside LLMs.",
+      "condition": ""
+    },
+    "11.04": {
+      "before": "Test first",
+      "after": "Test first",
+      "action": "Change one optimization at a time: caching, batching, precision or routing. Compare condition accuracy, waits and full cost.",
+      "condition": ""
+    },
+    "11.05": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Keep deterministic caps; add buyer/team forecasts and alerts, not another LLM cost agent.",
+      "condition": ""
+    },
+    "12.01": {
+      "before": "Keep",
+      "after": "Use in Saqr",
+      "action": "Assign responsibilities to team/controls; keep five sourcing agents.",
+      "condition": ""
+    },
+    "12.02": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Reject stale proposals; show which brief/quote change invalidated them.",
+      "condition": ""
+    },
+    "12.03": {
+      "before": "Keep",
+      "after": "Use in Saqr",
+      "action": "Keep deterministic eligibility/authority gates; rank admissible offers and expose unknowns.",
+      "condition": ""
+    },
+    "12.04": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Automate routine exchanges within mandate; buyer decides boundary changes and commercial outcomes.",
+      "condition": ""
+    },
+    "13.01": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Keep one case and coordinator. Finish Outlook replies, quote handling and buyer-approved award or rejection.",
+      "condition": ""
+    },
+    "13.02": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Keep native role/case permissions; test malicious documents and wrong-case tools; expose only needed actions.",
+      "condition": ""
+    },
+    "13.03": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Keep dates, passages, versions and unreviewed interpretations. Fill gaps through reviewed sources/replies.",
+      "condition": ""
+    },
+    "13.04": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Keep private-local processing; finish exception/spend and approved award/rejection controls before live use.",
+      "condition": ""
+    },
+    "13.05": {
+      "before": "Add next",
+      "after": "Use in Saqr",
+      "action": "Score full cases: condition errors, interventions, time and cost. Reuse evaluation tools.",
+      "condition": ""
+    },
+    "14.01": {
+      "before": "Add next",
+      "after": "Use in Saqr",
+      "action": "Include the planned two-GPU test plus realistic cases, interruptions and delayed replies; confirm detailed expectations.",
+      "condition": ""
+    },
+    "14.02": {
+      "before": "Keep & finish",
+      "after": "Use in Saqr",
+      "action": "Record benefit, build, cost, risks and revisit triggers; distinguish class results from production choices.",
+      "condition": ""
+    }
+  },
+  "preservation": {
+    "unchangedCopyFields": 738,
+    "onlyRecommendationTitlesChanged": true,
+    "allConcreteActionsConditionsAndTradeoffsUnchanged": true,
+    "columnsTwoThreeFiveSixUnchanged": true,
+    "oldStructuredRecommendationRetained": true,
+    "stylesheetAndResizingUnchanged": true,
+    "personalDecisionsKey": "saqr.course-fit.decisions.v2",
+    "filterReadOrder": [
+      "saqr.course-fit.filters.v3",
+      "saqr.course-fit.filters.v2",
+      "saqr.course-fit.filters.v1"
+    ],
+    "newFilterKey": "saqr.course-fit.filters.v3",
+    "oldKeysReadOnly": true,
+    "masterMatchesLock": true
+  },
+  "browserCheck": {
+    "result": "Passed",
+    "recommendationLabels": [
+      "Use in Saqr",
+      "Test first",
+      "Later",
+      "Skip"
+    ],
+    "counts": {
+      "Use in Saqr": 41,
+      "Test first": 30,
+      "Later": 8,
+      "Skip": 1
+    },
+    "multiSelect": "Use in Saqr + Test first shows 71 of 80 concepts; restored after refresh.",
+    "preferences": "Restored initial All filters after test; all 80 personal choices remained Not decided; all six saved widths unchanged.",
+    "copyFields": 818,
+    "resizeHandles": 5,
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "screenshot": "preview.png"
+  },
+  "focusedTests": "5 Node tests passed: legacy personal intent, read-only prior storage, filter grouping/precedence and malformed-data fallback."
+}

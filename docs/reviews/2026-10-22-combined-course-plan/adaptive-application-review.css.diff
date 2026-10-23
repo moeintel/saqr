@@ -1,0 +1,36 @@
+--- before/review.css
++++ after/review.css
+@@ -184,9 +184,10 @@
+ .decision-brief{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:12px}
+ .decision-brief>.addition-decision,.decision-brief>.omission-decision{min-width:0}
+ .decision-brief>.omission-decision{padding-left:11px;border-left:1px solid #e3e1d9}
+-.topic-experience{grid-template-columns:minmax(0,var(--application-track,1fr)) minmax(0,var(--addition-track,1fr)) minmax(0,var(--omission-track,1fr));gap:12px}
++.application-layout{container:saqr-application / inline-size}
++.topic-experience{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr);gap:12px}
+ .topic-experience>.application-decision{min-width:0;--application-accent:var(--works)}
+-.topic-experience>.addition-decision{padding-left:11px;border-left:1px solid #e3e1d9}
++.topic-experience>.addition-decision{container:saqr-step / inline-size;padding-left:11px;border-left:1px solid #e3e1d9}
+ .topic-row[data-build-status="class"] .application-decision,.topic-row[data-build-status="planned"] .application-decision{--application-accent:var(--pending)}
+ .topic-row[data-build-status="later"] .application-decision{--application-accent:var(--muted)}
+ .topic-experience .application-decision>.current-proof{padding-left:7px;border-left:2px solid var(--application-accent)}
+@@ -203,6 +204,20 @@
+ .unified-plan-cell .addition-decision .pros-cons>li{padding:4px 5px}
+ .unified-plan-cell .addition-decision .tradeoff-pro,.unified-plan-cell .addition-decision .tradeoff-con{font-size:9px;line-height:1.25}
+ .unified-plan-cell .addition-decision>.plan-completion{margin-top:8px}
++/* Respond to the resized cell itself, without altering the user's saved widths. */
++@container saqr-step (max-width:300px){
++  .unified-plan-cell .addition-decision .pros-cons{grid-template-columns:1fr}
++  .unified-plan-cell .addition-decision .pros-cons>li+li{border-left:0;border-top:1px solid #e3e1d9}
++  .unified-plan-cell .addition-decision .tradeoff-pro,.unified-plan-cell .addition-decision .tradeoff-con{display:inline;margin:0 3px 0 0}
++}
++@container saqr-application (max-width:664px){
++  .topic-experience{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
++  .topic-experience>.omission-decision{grid-column:1 / -1;padding:9px 0 0;border-left:0;border-top:1px solid #e3e1d9}
++}
++@container saqr-application (max-width:440px){
++  .topic-experience{grid-template-columns:minmax(0,1fr)}
++  .topic-experience>.addition-decision{padding:9px 0 0;border-left:0;border-top:1px solid #e3e1d9}
++}
+ .merged-course-cell .course-focus{margin:8px 0 0 32px;padding:6px 0 0;border-top:1px solid #e3e1d9;font-size:var(--body-size);line-height:1.35}
+ .merged-course-cell .course-point+.course-point{margin-top:5px}
+ .merged-course-cell .cross-reference{font-size:var(--body-size);line-height:1.35}

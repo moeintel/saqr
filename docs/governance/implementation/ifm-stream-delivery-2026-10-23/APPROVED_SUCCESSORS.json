@@ -1,0 +1,111 @@
+{
+  "approval_sha256": "f80a1660a873a64e092c169b6e7c619a5f296e9541953cf586ac6a1de929462d",
+  "scope": "New user-directed IFM transport repair; routine necessary source/test/docs synchronization without reasking, one bounded native saved-only test, no extra case allowance",
+  "successors": {
+    "tests/unit/test_ifm_answer_phase.py": {
+      "before": "cdf0609ebff250901564c95e260662b345ccd7833d1bd936e45e577f02891612",
+      "after": "e68084eebadc903cc9002b8cc23d7a4ece4bcdf20c9785768c3fe46151cacf74",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "tests/unit/test_ifm_local_schema.py": {
+      "before": "457863bf07c3d2e7122c4bf1e77ff65faec1e1c66fc27fb8b4a94e36b377d951",
+      "after": "c836aac2e3a9727a42eefbaadb72b2e32d5a74b304a7d4f0f87a52f9f9e21b0e",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "tests/unit/test_ifm_gateway_protocol.py": {
+      "before": "3b1f40ed93380908c06cbf58af8eceab13994b4a567e617d8e749db943830a3d",
+      "after": "9d36098c6489d5084f841e22dc8a51c3a6e60fd2f62f09feebd8e22cbaf991c9",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "tests/unit/test_ifm_draft_latency.py": {
+      "before": "9d65af6b07c5eb42868b029809ff319953547aa18121093b083becdd199a02b2",
+      "after": "a84f74f3eb8d32bd88eaae34eb26774105bfa269e9ceeab22ae5b906fca9895e",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "tests/integration/test_ifm_answer_phase_flow.py": {
+      "before": "b76100facd78972d26aef8df6cedcd2dea2373010fcebd63d4467a57993e7ba9",
+      "after": "48a1dc3236c668d78273e297dc9338cc1260c81432ebf4615053749a83af2a6f",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "tests/integration/test_ifm_local_schema_flow.py": {
+      "before": "e553bfa7f8e497d2ffcf29eed6c453bf855bfe9ef6f59530e1265ce312f97c3f",
+      "after": "d5490375ceb8de3750e3496a0bf4fbdb7720489f5e5558e33c4a8895e13e3fcc",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "tests/integration/test_ifm_review_deadline.py": {
+      "before": "ab058464806e55e1e78e431b51d399a94e764e9814d70e82d059a2a0e1a85320",
+      "after": "0848d3906d2ac7ffeec263d2c7244d880f9573408f578557b1125aabf2ff61e4",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "tests/unit/test_ifm_unconstrained_parity.py": {
+      "before": "a25f26d2efe2725c8cd98a459ffdffc0865497a0892ffc4e629b209778dec9a5",
+      "after": "800a0fee5f4d9a20b6c5ecd7c88ceabb52bedcd7949948e072fa060091260937",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "AGENTS.md": {
+      "before": "c9348a3cfbd011384d9003a15d3836ec8dcd655b33877ee91c531cb765e9dfab",
+      "after": "537f8c1b1fb8047a58d615727bc155b7e8df64c11a6651f9b866704edb02f9c0",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "README.md": {
+      "before": "3746ee49fda8141ec7d6d5fa613c04a35b768cfd737c63bfaeeb63ec0f5fb57c",
+      "after": "862d91be3d9bf049937f7494760cf59505da57b0d67eb8d3328dd29971a2d379",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "backend/README.md": {
+      "before": "37c66fa01fc8ba934235a2fa10b6dd18f01c17c2462a390ba42c9aeba5287eee",
+      "after": "8d04ad28d3a3b19f9522f948171c2870b28cbb502cf04d52d0f227d3ed1832b7",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "docs/architecture.md": {
+      "before": "d1fb1ef4c2311d25548b84fe7a76d166484c61a7808c415b575033bfe5b401ac",
+      "after": "79ea233e2a309456d5c026fcfd95b56b201ef956d5346bb68a946ab9ddf4c949",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "5ae8ea9f0f5ef1735940e9b033722e334e5d11487645381a86229331aa45e7d3",
+      "after": "c33b61b0bdeedbc218f4c0550dfd89bb4786989eb13740ff231d7b79c4614106",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "web/src/settings-center.js": {
+      "before": "03bcbb982ad84e7a0063edd7354d95c7726f06cdf323bb7ea275fe006211b58a",
+      "after": "2519f3c2b0679676fcfaf4a687fda789390aa7e10bfa709ad6da2af171ed25f8",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "five-agents-concepts.html": {
+      "before": "e4b153f7d4c7b85fe760a64cb897b98fa35f4b42cb2b6c968d25a6e8a468139c",
+      "after": "8f3091c28b286b5e895ddbd33af887d411b254739121bcacecd5c854eb1b188a",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "web/tests/helpers/local-login-successor.js": {
+      "before": "199be887abe93ba187ed09af805c75e08c39c3ae824f3f26429e486b02fca4eb",
+      "after": "af988f952e79fb5ec28709875d31fa3f8d166ca85237502cecfe013dc0abf26b",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "web/tests/completion-audit.test.js": {
+      "before": "d6c63e5b63db6c9afbf5ac33e5b0c1138797814eb766f0731e390d5162426030",
+      "after": "6c5ffb0e23a132b1f3eb6675b60c9a1b818f6f18f9c7838b15b43bd3468893bd",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "web/tests/requirement-screening.test.js": {
+      "before": "d5ad2536ec80ca222bc602261226a35725a07e6856dbe134c11480cebaad399a",
+      "after": "9803cf6ec4066c78eb8c30be42b7d3ced10c7b25e5fbea25415dc9c6ad72585e",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "backend/src/saqr/model_service/providers/openai_compatible.py": {
+      "before": "e1665675a0f29c8ff9b547904ba2a6998f70fecfc2a0a6965b1a893cbf916fba",
+      "after": "bd349324e69da646d84a941d9eb40975ae4db89bb807ea485b1b6a6b5263b07c",
+      "reason": "Stream IFM research only; retain strict evidence/deadline/accounting and prior named bytes."
+    },
+    "backend/src/saqr/workflows/research_correction.py": {
+      "before": "8d7ac7d994806638d2a2347f69c96f49abbb2cc4e06d889ab471168d6290defe",
+      "after": "918f9317b71c878225c469b0d9904403dfe900dae625e19568d4b532903c5b8c",
+      "reason": "Necessary single known-response review-format correction; exact native guards, unknown-usage conservative charge and original deadline retained."
+    },
+    "backend/src/saqr/workflows/market_research.py": {
+      "before": "ce34e04ee04817800aa6ff01eeff23e0028b7b9931ff958ee80f202d0f057da5",
+      "after": "95f63315544a18985802081496655e97883dd8eb083b554d64fa7ae0a92c867a",
+      "reason": "Necessary single known-response review-format correction; exact native guards, unknown-usage conservative charge and original deadline retained."
+    }
+  }
+}

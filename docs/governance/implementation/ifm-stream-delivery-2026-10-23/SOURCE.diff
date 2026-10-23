@@ -1,0 +1,20 @@
+--- a/backend/src/saqr/model_service/providers/openai_compatible.py
++++ b/backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -77,7 +77,7 @@
+         self.timeout_seconds = timeout_seconds
+         self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,'review_timeout_seconds':180,'direct_review_prompt_bytes':64000,
+             'units_per_request':48000,'reasoning_effort':'high','draft_reasoning_effort':'low',
+-            'review_reasoning_effort':'low','streaming':False,'session_routing':True,
++            'review_reasoning_effort':'low','streaming':True,'session_routing':True,
+             'response_format':'none','schema_validation':'local','constrained':True}
+             if model_id.casefold().startswith('ifm/k2-horizon') else {})
+ 
+@@ -116,7 +116,7 @@
+                 try:_local_response_schema(request.response_schema)
+                 except (SchemaError,ValueError) as exc:
+                     raise ModelUnavailable('The local response contract is invalid; no model request was sent.',attribution={'not_sent':True}) from exc
+-                body['stream']=False
++                body['stream']=True
+                 # Keep the full schema local; do not constrain the hosted
+                 # reasoning/answer decoder with either JSON format mode.
+                 body.pop('response_format')

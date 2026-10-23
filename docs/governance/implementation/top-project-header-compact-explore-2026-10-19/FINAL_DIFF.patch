@@ -1,0 +1,56 @@
+--- a/web/src/ai-project/project-body.css
++++ b/web/src/ai-project/project-body.css
+@@ -1,18 +1,42 @@
+ /* Approved desktop body layout. Header, stationary artwork rail, tabs and shell retain their existing styles. */
+ @media screen and (min-width:961px) {
++  .global-view:has([data-semantic-body="true"]) .project-frame #workspace-content {
++    padding-top:0!important;
++  }
++  .global-view:has([data-semantic-body="true"]) .project-contextbar {
++    display:none!important;
++  }
+   .global-view:has([data-semantic-body="true"]) .sourcing-workspace {
+     --project-index-width:clamp(180px,16vw,240px);
+     --project-frame-gap:20px;
++    padding-top:0!important;
+   }
+   .global-view:has([data-semantic-body="true"]) .sourcing-workspace .sourcing-panels {
+     background:transparent!important;box-shadow:none!important;border:0!important;
+     margin:10px -24px 0!important;padding:0 0 72px!important;
++  }
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace > [data-core-version-note] {
++    width:calc(100% + 48px - var(--project-index-width) - var(--project-frame-gap));max-width:var(--project-paper-width);
++    margin:8px 0 12px -24px!important;font-size:10px!important;line-height:1.45!important;
+   }
+   .global-view:has([data-semantic-body="true"]) .sourcing-workspace[data-freeze-header="true"] :is(.implementation-navigation,.production-navigation,.sourcing-panels > .sourcing-navigation) {
+     position:fixed!important;top:var(--sourcing-index-top)!important;left:var(--sourcing-index-left)!important;
+     width:var(--sourcing-index-width)!important;margin:0!important;z-index:100!important;
+     max-height:calc(100dvh - var(--header-h,0px) - var(--sourcing-frozen-header-h,0px) - var(--dock-h,0px) - 20px)!important;
+     overflow:auto!important;
++  }
++  #main-content .sourcing-workspace[data-semantic-body="true"] :is(.implementation-navigation,.production-navigation,.sourcing-navigation) .proposal-contents {
++    padding:8px 0 0 8px!important;
++  }
++  #main-content .sourcing-workspace[data-semantic-body="true"] :is(.implementation-navigation,.production-navigation,.sourcing-navigation) .proposal-index-heading {
++    font-size:10.5px!important;line-height:1.35!important;letter-spacing:.07em!important;padding:0 0 4px 4px!important;
++  }
++  #main-content .sourcing-workspace[data-semantic-body="true"] :is(.implementation-navigation,.production-navigation,.sourcing-navigation) .proposal-contents a {
++    font-size:10.5px!important;line-height:1.3!important;min-height:21px!important;
++    grid-template-columns:16px minmax(0,1fr)!important;gap:4px!important;padding:3px 2px 3px 4px!important;
++  }
++  #main-content .sourcing-workspace[data-semantic-body="true"] :is(.implementation-navigation,.production-navigation,.sourcing-navigation) .proposal-contents a > span:first-child {
++    font-size:9px!important;line-height:1.4!important;
+   }
+   .global-view:has([data-semantic-body="true"]) .sourcing-workspace .sourcing-panel {
+     position:relative;z-index:1;container-type:inline-size;
+--- a/web/tests/project-body-layout.test.js
++++ b/web/tests/project-body-layout.test.js
+@@ -18,6 +18,8 @@
+   Object.assign(manifest.files,widthCorrection.files);
+   const compactSizing=JSON.parse(readFileSync(new URL('docs/governance/implementation/compact-project-sizing-2026-10-19/ACTIVE_COPY_MANIFEST.json',root)));
+   Object.assign(manifest.files,compactSizing.files);
++  const topHeader=JSON.parse(readFileSync(new URL('docs/governance/implementation/top-project-header-compact-explore-2026-10-19/ACTIVE_COPY_MANIFEST.json',root)));
++  Object.assign(manifest.files,topHeader.files);
+   const app=new URL('web/src/ai-project/',root);
+   for(const [path,file] of Object.entries(manifest.files))assert.equal(hash(readFileSync(new URL(path,app))),file.sha256,path);
+   const html=readFileSync(new URL('index.html',app),'utf8');

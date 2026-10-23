@@ -1,0 +1,11 @@
+--- approved/backend/src/saqr/workflows/market_research.py
++++ addendum/backend/src/saqr/workflows/market_research.py
+@@ -1338,7 +1338,7 @@
+         if state.get('phase')=='repair' and context.get('public_review_feedback'):
+             from saqr.workflows.research_privacy import correction_context, CORRECTION_PROMPT
+             context=correction_context(context,state)
+-            prompt=CORRECTION_PROMPT+coverage_instruction+json_text(context)
++            prompt=CORRECTION_PROMPT+json_text(context)
+         if len(prompt.encode()) > 25000: raise ResearchContextLimit('Research context exceeded its input limit')
+         schema=ResearchDecision.model_json_schema()
+         if derived_coverage:

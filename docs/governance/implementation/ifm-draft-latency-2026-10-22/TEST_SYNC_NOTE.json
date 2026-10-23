@@ -1,0 +1,6 @@
+{
+  "reason": "The existing live request protocol regression asserts the superseded 60-second draft and parent condition properties. Required synchronization moves those exact semantic assertions into every complete branch and changes only the approved draft limit to 180. Source, quote, ownership and native validation checks remain.",
+  "preserved_before": "tests/integration/test_live_research_protocol.py",
+  "new_lease_cases": 3,
+  "fixture_note": "Lease controls use an explicit zero-price authored fixture; no live model/network is called."
+}

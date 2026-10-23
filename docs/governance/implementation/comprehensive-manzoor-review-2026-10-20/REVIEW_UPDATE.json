@@ -1,0 +1,44 @@
+{
+  "recorded": "2026-10-20",
+  "status": "Applied to the original comprehensive multi-tab review only",
+  "authorization": "User clarified: the one you initially did for me where it compares everything",
+  "review": "docs/reviews/2026-10-19-ai-in-production-revision/index.html",
+  "conceptualBefore": "Original five-view review, with After excerpts and reconciliation still tied to the earlier course draft and Master versions.",
+  "conceptualAfter": "Same five-view review: exact original Before versus active Master v2.1 After for all eight comments; 14 approved adoption pairs, four unapplied clarifications and current five-tab reconciliation. Course article and original dated build evidence preserved.",
+  "master": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md",
+    "version": "2.1",
+    "sha256": "e69f653524dbeb85089e29178c2b1554d2856ffc716eb367af6b1d864564ca91"
+  },
+  "preservedCourseArticleSha256": "5bd47e46b2cf98f7cc3606ffc2c70200fa8274a5c20e37f69777fc8c06292f4e",
+  "preservedHistory": "docs/reviews/2026-10-19-ai-in-production-revision/history/before-master-v2.1-reconciliation-2026-10-20",
+  "changedReviewFiles": [
+    "docs/reviews/2026-10-19-ai-in-production-revision/index.html",
+    "docs/reviews/2026-10-19-ai-in-production-revision/exact-feedback-comparison.json",
+    "docs/reviews/2026-10-19-ai-in-production-revision/feedback-layout.json",
+    "docs/reviews/2026-10-19-ai-in-production-revision/five-tab-reconciliation.json",
+    "docs/reviews/2026-10-19-ai-in-production-revision/review-manifest.json",
+    "docs/reviews/2026-10-19-ai-in-production-revision/consistency-audit.json"
+  ],
+  "protectedHashes": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md": "e69f653524dbeb85089e29178c2b1554d2856ffc716eb367af6b1d864564ca91",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.json": "c0a9408246f4df206f81bdf7d6f0b7307e4efa6b4df956263699c09eebb67868",
+    "docs/governance/reference-v2.1/SOURCE_LOCK.json": "374f040d05deec64efe47dbb927cff0d7189cc80723a407cab9a9502e11babb9",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V2_0_2026-10-19.md": "994e1704d5fe3eac6ba640c7af1e2f9d805c9aa2ce31e1bbb764e80d07115e19",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md": "e69f653524dbeb85089e29178c2b1554d2856ffc716eb367af6b1d864564ca91",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json": "e38952ea2276f7741b731ff4d6c999a6e789cd6825368ae25234bede50f4bafc",
+    "docs/assessments/ai_in_production/proposal-draft.md": "12a07af2f6496427c5be091b9bab1ec5369731f7bea108ecbc2010b7bf2cbc18",
+    "web/src/ai-project/project-data.js": "a747b59f3429715256a466907188a69236253b939f29b5ce6582bcce79d05888",
+    "web/src/ai-project/project-workspace.js": "fd5aa1d7f47b5e6e909959789f33ec0bfb24fe5b66aca542ef2116f71c435c37",
+    "web/src/ai-project/sourcing-production-data.js": "c666f69241ffa4dc78739eb6fbd453f289c9e0e372a66924511e9dc6ca38e75b",
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json": "0218195e6dafac5491747db1f21f1abc8f71b84f4974bea443cbbd2e697ad659",
+    "docs/reviews/2026-10-19-master-v2-manzoor-gap-proposal/changes.json": "89e31e1c1f5b4bf68da560495c4bb4be3f7a1acfe898031e7987c8e7ded0a240",
+    "docs/reviews/2026-10-19-master-v2-manzoor-gap-proposal/index.html": "ce311c44baa61e7eb21b86ececa27b4f74f19adf7fbd01f7878142efd178b097",
+    "five-agents-concepts.html": "4619f152c0ba92601f8875fb3cf3ae65ef618ffe92aaeeafa9645ebed1c4872a"
+  },
+  "exclusions": [
+    "No Master, course, runtime, concept, configuration, other-chat, live-control or export changes.",
+    "No proposed clarification applied; reranking remains planned in Master.",
+    "No new measured results, buyer evidence or faculty approval."
+  ]
+}

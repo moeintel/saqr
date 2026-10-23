@@ -1,0 +1,23 @@
+{
+  "request": "Simplify all combined-table wording: course overlap, current build, proposed additions and value",
+  "required": [
+    "plain_copy.py",
+    "build.py",
+    "index.html",
+    "combined-map.json",
+    "verification.json",
+    "review.css: compact percentage summary and status captions only"
+  ],
+  "optional": [],
+  "preserved": [
+    "One continuous table, weekly layout, navigation, columns and resize behaviour; compact percentage summary added as requested.",
+    "All 98 course topic names, source wording, week/point references and evidence links",
+    "Recommendation categories; no new approved product commitment",
+    "Saved decisions, filters and all column widths",
+    "Master, original course tables and other chat work"
+  ],
+  "sourceBoundary": "Editorial rewrite of the dated build snapshot; no new runtime verification or results",
+  "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-plain-wording-2026-10-22",
+  "additionalRequest": "Add percentages to explain how course topics are covered, proposed, tested in class or left out.",
+  "percentageMethod": "Count the 98 review rows equally; manually classify existing recommended product rows from the recorded snapshot. These are not readiness, effort or feature-completion percentages."
+}

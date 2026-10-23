@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User requested decision selection/filtering, then clarified: personal choices in a separate column and a header filter in column four.",
+  "change": "Add column six for personal choices, an independent recommendation filter in column four and a personal-choice filter in column six. Preserve advice and the weekly subrows. Migrate width proportions to a separate six-column preference key.",
+  "affected": [
+    "index.html",
+    "review.css",
+    "decision-controls.js",
+    "column-resize.js",
+    "build_review.py",
+    "scope.json",
+    "verification.json",
+    "decision-controls-audit.json",
+    "decision-controls-baseline.json",
+    "preview.png"
+  ],
+  "preserved": [
+    "All eighty weekly concepts and every existing recommendation, build fact and tradeoff",
+    "Weekly subrow layout and native aligned columns",
+    "Column resizing and original five-column preference key/data; six-column widths use a new key",
+    "Master, lock, reader, all course text and AGENTS.md",
+    "Product code/configuration and other-chat work",
+    "Structured review.json and existing copy/source/resize audits"
+  ],
+  "previousView": "history/before-decision-controls-2026-10-21/index.html",
+  "exclusions": [
+    "Implementing a selected recommendation or changing the product roadmap",
+    "Changing proposal or course text",
+    "Changing class experiment setup or claiming results",
+    "Remote storage, server changes, exports or live operations"
+  ]
+}

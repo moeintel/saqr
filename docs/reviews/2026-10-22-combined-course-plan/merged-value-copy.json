@@ -1,0 +1,590 @@
+{
+  "N01.01": {
+    "gain": "Shared language tools could improve the whole sourcing case,",
+    "cost": "but each feature still needs its own examples and error checks.",
+    "leave": "Keep separate agents and case systems for individual text tasks out of the plan;",
+    "why": "the five existing agents can share tools and evidence."
+  },
+  "N01.02": {
+    "gain": "Careful tool and data choices could prevent unnecessary dependencies and misleading tests.",
+    "cost": "Keeping versions and data permissions current still takes work.",
+    "leave": "Choose libraries for a useful task rather than install everything taught in class,",
+    "why": "since a useful lab tool may add no product value."
+  },
+  "N02.01": {
+    "gain": "Careful text preparation could preserve prices, units and exclusions,",
+    "cost": "although retaining exact wording can make differently phrased texts harder to match.",
+    "leave": "Keep original evidence and avoid heavy rewriting or a custom splitter;",
+    "why": "buyers must still be able to check the exact source wording."
+  },
+  "N02.02": {
+    "gain": "A fair comparison could show when meaning search earns its extra cost.",
+    "cost": "It needs independent human judgments about which results are relevant.",
+    "leave": "Keep working word search until a comparison justifies replacing it;",
+    "why": "exact supplier names and must-have terms can favour word matching."
+  },
+  "N02.03": {
+    "gain": "Sorting replies automatically could save buyer time,",
+    "cost": "but labels need upkeep and a wrong label can hide an important reply.",
+    "leave": "Defer buying or deploying a reply-sorting model until it beats the simpler option,",
+    "why": "since rules may already do the job."
+  },
+  "N02.04": {
+    "gain": "Extracting offer fields could reduce manual entry.",
+    "cost": "Conditions take more work to label correctly than isolated numbers.",
+    "leave": "Do not add another extraction model by default;",
+    "why": "it must improve the existing document workflow."
+  },
+  "N02.05": {
+    "gain": "Meaning search could find relevant evidence written in different words.",
+    "cost": "Its saved search data needs storage and rebuilding, and similar-looking matches can be wrong.",
+    "leave": "Keep another search model or hosted vector database out for now;",
+    "why": "the local component already runs and needs an independent value check first."
+  },
+  "N02.06": {
+    "gain": "Automatic grouping could make a large supplier collection easier to browse,",
+    "cost": "but the groups may reflect irrelevant similarities and need explaining.",
+    "leave": "Leave automatic supplier grouping out of the initial product,",
+    "why": "because reliable search and qualification are more urgent."
+  },
+  "N02.07": {
+    "gain": "A suitable library could save coding effort,",
+    "cost": "but each dependency adds updates, installation size and compatibility work.",
+    "leave": "Do not add both lab frameworks automatically;",
+    "why": "keep the functions that help a Saqr task, rather than every tool name."
+  },
+  "N03.01": {
+    "gain": "Understanding model design could help explain limits and task failures,",
+    "cost": "but architecture knowledge does not establish answer quality.",
+    "leave": "Do not build a transformer from scratch;",
+    "why": "Saqr already uses trained models and needs reliable task results."
+  },
+  "N03.02": {
+    "gain": "A small trained task model could fix a repeated sorting or extraction error.",
+    "cost": "Training, version tracking and upkeep may still cost more than the improvement.",
+    "leave": "Keep lab-model deployment and K2 product training out of the current plan;",
+    "why": "product adoption needs evidence, and K2 training belongs to later capstone work."
+  },
+  "N04.01": {
+    "gain": "Comparing model types could help choose a suitable model for a task.",
+    "cost": "Every additional model brings more behaviour to test and operate.",
+    "leave": "Do not assign a separate text model to every agent;",
+    "why": "five roles can share one model, and another must earn its place."
+  },
+  "N04.02": {
+    "gain": "Better instructions could improve answers before training or adding models.",
+    "cost": "Examples use input space, and tuning on final test cases makes the results misleading.",
+    "leave": "Do not lengthen prompts without evidence that it helps;",
+    "why": "long instructions and correct formatting do not establish a true answer."
+  },
+  "N04.03": {
+    "gain": "The class exercise could show when training helps more than prompts or search.",
+    "cost": "Training still requires labels, computing and ongoing upkeep.",
+    "leave": "Keep K2 product training and a learned context controller outside the current product;",
+    "why": "those remain later capstone work."
+  },
+  "N05.01": {
+    "gain": "Translation could help buyers read offers in other languages,",
+    "cost": "but it adds review work and can change the meaning of obligations.",
+    "leave": "Keep automatic multilingual negotiation and unchecked translated terms outside the pilot;",
+    "why": "class exercises do not expand its English-document scope."
+  },
+  "N05.02": {
+    "gain": "Summaries could reduce reading while keeping the original evidence available,",
+    "cost": "but fluent wording can hide a condition or repeat an old offer.",
+    "leave": "Do not use a summary alone to justify a commercial action;",
+    "why": "current original terms and buyer approval must still govern it."
+  },
+  "N05.03": {
+    "gain": "Reusing the current model could help interpret replies without another model to maintain.",
+    "cost": "Calls can be slow or fail, and format checks do not verify meaning.",
+    "leave": "Avoid a duplicate extraction system and sending on a model label alone;",
+    "why": "a label can help interpret a message but grants no authority to act."
+  },
+  "N06.01": {
+    "gain": "Comparing generation settings could identify a more reliable option.",
+    "cost": "Some settings are unsupported, and generating extra answers uses time and memory.",
+    "leave": "Avoid random setting changes or assuming one method always wins;",
+    "why": "the result depends on the model and the task."
+  },
+  "N06.02": {
+    "gain": "An efficient model server could handle more requests while preserving useful answers.",
+    "cost": "Setup takes time, and the chosen model may not fit the two class GPUs.",
+    "leave": "Do not buy GPUs or test every serving engine now;",
+    "why": "class access is confirmed, while model fit and product hosting still need evidence."
+  },
+  "N06.03": {
+    "gain": "Draft-and-check generation could shorten answer-writing time on a suitable setup,",
+    "cost": "but extra model memory and support work may cancel the saving.",
+    "leave": "Defer the extra draft model and serving setup;",
+    "why": "reliable completion and basic serving tests come first."
+  },
+  "N06.04": {
+    "gain": "Studying new model designs could inform a future choice.",
+    "cost": "Each alternative may need different tools and deployment checks.",
+    "leave": "Do not change the product model merely to include a new technique;",
+    "why": "reliable sourcing matters more than novelty."
+  },
+  "N07.01": {
+    "gain": "Word search could preserve exact matches and give later comparisons a fair starting point.",
+    "cost": "It can still miss different wording and suppliers outside the index.",
+    "leave": "Do not rebuild search or read an empty result as proof that no supplier exists;",
+    "why": "the working search covers a limited collection."
+  },
+  "N07.02": {
+    "gain": "Testing the real matching model could show whether meaning search delivers better evidence.",
+    "cost": "Independent labels and rebuilding search data take time and storage.",
+    "leave": "Do not add another search-data platform or present substitute scores as real-model results;",
+    "why": "the real component exists and needs an honest test."
+  },
+  "N07.03": {
+    "gain": "Combined search could find different wording while retaining exact matches.",
+    "cost": "The extra ranking uses CPU and storage and can push good evidence lower.",
+    "leave": "Do not add another ranking stage or claim hybrid search is better yet;",
+    "why": "the components run, but their independent value is unproven."
+  },
+  "N07.04": {
+    "gain": "Linking answers to their evidence could reduce unsupported claims and make recommendations easier to check.",
+    "cost": "Long documents and repeated review consume time, input space and budget.",
+    "leave": "Do not treat a citation or model review as supplier verification;",
+    "why": "a source supporting a statement is different from confirming the supplier fact."
+  },
+  "N07.05": {
+    "gain": "Search evaluation could show whether better results improve buyer decisions.",
+    "cost": "Independent judging takes time, and unjudged evidence must remain unknown.",
+    "leave": "Do not use self-scores or wins on small hand-made examples as proof of buyer benefit;",
+    "why": "realistic tests must include difficult and unfinished cases."
+  },
+  "N07.06": {
+    "gain": "The lab could teach search design without adding a live service to Saqr.",
+    "cost": "A separate Elasticsearch service would add deployment, synchronization and recovery work.",
+    "leave": "Keep hosted search and Elasticsearch out of Saqr for now;",
+    "why": "the existing search works and needs independent quality testing first."
+  },
+  "N08.01": {
+    "gain": "Long-document checks could prevent important conditions disappearing from offers.",
+    "cost": "Longer inputs and repeat scans consume time and memory without guaranteeing accuracy.",
+    "leave": "Do not assume longer inputs or reused text ensure complete, current facts;",
+    "why": "the right evidence still has to be selected, retained and understood."
+  },
+  "N08.02": {
+    "gain": "The class experiment could show when another model handles long text better.",
+    "cost": "A replacement would bring different tools, behaviour and operating limits.",
+    "leave": "Do not replace K2 or the case database with Mamba now;",
+    "why": "reliable completion of the existing workflow comes first."
+  },
+  "N09.01": {
+    "gain": "Separate feature and case measurements could show which language improvements justify their cost.",
+    "cost": "Independent scoring and service measurements need time and access.",
+    "leave": "Keep separate course scores and obtain agreement before reusing assessment work;",
+    "why": "shared tools can answer different questions, and reuse needs faculty approval."
+  },
+  "N09.02": {
+    "gain": "Human review could find convincing mistakes that format checks miss.",
+    "cost": "It takes time, and reviewers can disagree or be wrong.",
+    "leave": "Do not let the answering model certify its own quality;",
+    "why": "it may repeat the same mistake during review."
+  },
+  "N09.03": {
+    "gain": "Robustness checks could reduce wrong supplier exclusions and protect buyer data.",
+    "cost": "Realistic variations and hostile documents need careful testing.",
+    "leave": "Do not follow instructions inside supplier text or claim universal fairness or security;",
+    "why": "decisions must follow buyer criteria and permitted evidence, rather than writing style."
+  },
+  "N10.01": {
+    "gain": "Multi-step execution could turn separate answers into a complete delegated task.",
+    "cost": "Each additional step adds waiting, failure risk and correction cost.",
+    "leave": "Do not add another planner or agent framework merely to mirror the course;",
+    "why": "the workflow already supplies these controls, so changes should address demonstrated gaps."
+  },
+  "N10.02": {
+    "gain": "Controlled tool use could automate routine communication within the buyer’s limits.",
+    "cost": "Live connections still need identity checks, delivery checks and exception handling.",
+    "leave": "Avoid approval for every routine exchange, while never treating a tool request as permission;",
+    "why": "agreed limits permit routine work and reserve material decisions for the buyer."
+  },
+  "N10.03": {
+    "gain": "Reusing earlier case knowledge could reduce repeated research while keeping a traceable history.",
+    "cost": "Old or wrongly matched information can still worsen a new decision.",
+    "leave": "Do not treat saved cases as current facts or permission to train a model;",
+    "why": "saving information does not refresh it, verify it or authorize training."
+  },
+  "N11.01": {
+    "gain": "Checking source support could reduce false qualification and invented commercial facts.",
+    "cost": "Confirming those facts may require new evidence or supplier follow-up.",
+    "leave": "Do not create a media-monitoring product or call website claims verified supplier facts;",
+    "why": "the useful lesson here is careful sourcing evidence."
+  },
+  "N11.02": {
+    "gain": "The research agent could reduce manual investigation and show unanswered questions.",
+    "cost": "Research costs money, and available sources may not answer the need.",
+    "leave": "Keep browsing limited and do not increase budgets automatically or claim complete market coverage;",
+    "why": "a finite source collection cannot establish that every supplier was found."
+  },
+  "N11.03": {
+    "gain": "Cross-case text analysis could reveal recurring clarification or negotiation problems.",
+    "cost": "Combining cases adds permission checks and can produce misleading patterns.",
+    "leave": "Defer another analytics dashboard or cross-case text model;",
+    "why": "reliable case completion and labelled evidence come first."
+  },
+  "N12.01": {
+    "gain": "A shared permitted dataset could make both studies repeatable without preparing data twice.",
+    "cost": "Permissions and labelling still take human time.",
+    "leave": "Do not call the 616 private suppliers a trusted test dataset;",
+    "why": "they remain Needs review and lack verified task labels."
+  },
+  "N12.02": {
+    "gain": "Clear labelling rules could prevent misleading scores.",
+    "cost": "Reviewers need time, and changing the rules may require relabelling earlier examples.",
+    "leave": "Record actual disagreements instead of inventing agreement or quietly replacing labels;",
+    "why": "the original judgments and uncertainty must stay visible."
+  },
+  "N12.03": {
+    "gain": "Several reviewers could support a larger, permitted labelling study.",
+    "cost": "External access and wrong labels add cost and supervision.",
+    "leave": "Do not buy crowd labels or upload private supplier data now;",
+    "why": "the study is small and external release is not approved."
+  },
+  "N12.04": {
+    "gain": "The mock labelling exercise could expose confusing instructions before a larger study.",
+    "cost": "The tool needs setup, and its labels still need checking.",
+    "leave": "Defer hosting or buying a labelling platform until simple files become inadequate;",
+    "why": "trustworthy labels matter more than the platform."
+  },
+  "N13.01": {
+    "gain": "Studying the candidate model could prevent a hardware choice that cannot run the task.",
+    "cost": "Architecture alone does not establish sourcing quality or two-GPU fit.",
+    "leave": "Do not test every named model or equate five agent roles with five neural experts;",
+    "why": "class examples are study candidates rather than a required product roster."
+  },
+  "N13.02": {
+    "gain": "Later training could address a persistent domain-language error once it is demonstrated.",
+    "cost": "It requires substantial data, computing and ongoing upkeep.",
+    "leave": "Keep pretraining, product fine-tuning and a learned context controller out of this semester;",
+    "why": "those expand scope before current evidence and workflow gaps are closed."
+  },
+  "N13.03": {
+    "gain": "Reading scanned offers could reduce manual entry,",
+    "cost": "but recognition errors can change prices or terms, and extra services add privacy and upkeep work.",
+    "leave": "Defer general audio/image services and automatic voice negotiation;",
+    "why": "a specific document-reading problem must justify expanding the scope."
+  },
+  "N14.01": {
+    "gain": "Reviewing new research could keep development focused on buyer needs.",
+    "cost": "Exploration also takes time away from completing the current service.",
+    "leave": "Do not add models or agents solely for novelty;",
+    "why": "each technique should solve a demonstrated problem."
+  },
+  "N14.02": {
+    "gain": "A clear demonstration could explain Saqr and each course’s contribution.",
+    "cost": "Shared material still needs separate framing, credit and faculty agreement.",
+    "leave": "Do not substitute the Master for Artem’s five-section proposal;",
+    "why": "the NLP assignment has its own format."
+  },
+  "01.03": {
+    "gain": "Breaking down waiting time could show which delay is worth fixing.",
+    "cost": "Timing records require work, and some provider details remain hidden.",
+    "leave": "Do not buy faster GPUs before locating the delay;",
+    "why": "hardware may not resolve queues, long reasoning or supplier waiting."
+  },
+  "02.01": {
+    "gain": "Memory tests could establish document and user limits before choosing hosting.",
+    "cost": "Longer inputs and more simultaneous users require more memory.",
+    "leave": "Do not buy hardware from model size alone;",
+    "why": "the model, working memory and concurrent requests must fit together."
+  },
+  "02.05": {
+    "gain": "Clear operating boundaries could give stuck work a recovery owner.",
+    "cost": "Hosting text generation ourselves would add operating work.",
+    "leave": "Do not take on a GPU fleet just to demonstrate the engine/runtime boundary;",
+    "why": "it can be explained without owning a fleet."
+  },
+  "02.06": {
+    "gain": "A simpler setup could avoid infrastructure with no demonstrated buyer benefit.",
+    "cost": "Distributed serving would add installation and repair work.",
+    "leave": "Defer extra routers, separate pools, memory-transfer tools and fleet planners;",
+    "why": "Saqr has no owned serving fleet or measured transfer or placement problem."
+  },
+  "02.07": {
+    "gain": "Better case records could explain delays and charges without restarting work.",
+    "cost": "They must remain useful without revealing private buyer text.",
+    "leave": "Extend the existing view rather than add a dashboard for the same calls;",
+    "why": "that avoids duplicate histories and totals."
+  },
+  "03.02": {
+    "gain": "The class memory test could explain failures and repeated processing.",
+    "cost": "It needs computing time and usable measurements.",
+    "leave": "Do not build a custom GPU-memory controller for Saqr before measuring the engine’s limits;",
+    "why": "replacing its memory management would otherwise add work without an established need."
+  },
+  "03.04": {
+    "gain": "Testing instruction reuse could show whether it saves meaningful time or money.",
+    "cost": "Reuse consumes memory and needs cross-case privacy checks.",
+    "leave": "Do not create another cache or duplicate reuse experiment;",
+    "why": "one controlled comparison can cover the repeated course topics."
+  },
+  "03.05": {
+    "gain": "Keeping the existing scorer could avoid conversion work while its quality is tested.",
+    "cost": "Extra conversion tools would add compatibility checks.",
+    "leave": "Defer conversion of the text model to TensorRT;",
+    "why": "it must solve a measured problem to justify the upkeep."
+  },
+  "03.06": {
+    "gain": "Load tests could establish realistic capacity and buyer waiting expectations.",
+    "cost": "They consume computing time and need answer-quality checks.",
+    "leave": "Use the existing test platform and avoid conclusions from one fast response;",
+    "why": "a single timing misses failures and busy-period delays."
+  },
+  "04.01": {
+    "gain": "A clear boundary could allow a model-host change without rebuilding sourcing workflows.",
+    "cost": "Each changed connection would still need testing.",
+    "leave": "Do not adopt Dynamo merely because Saqr coordinates agents;",
+    "why": "sourcing coordination and GPU-fleet management solve different problems."
+  },
+  "04.02": {
+    "gain": "Smarter worker selection could reduce waiting,",
+    "cost": "but more routing rules can still choose a busy worker.",
+    "leave": "Defer routing by saved model memory until several model copies and a measured problem exist;",
+    "why": "a single model split across GPUs offers no choice of full copy."
+  },
+  "04.03": {
+    "gain": "Keeping the simpler setup could avoid transfers and idle resources before a benefit is shown.",
+    "cost": "Separate reading/writing pools add transfers and failure points.",
+    "leave": "Leave separate pools out of the initial product until measurements show that a simpler server cannot meet demand;",
+    "why": "otherwise their added operating work is not justified."
+  },
+  "04.04": {
+    "gain": "Deferring the transfer service could avoid work unrelated to case storage.",
+    "cost": "Transfers add setup, protection and failure handling.",
+    "leave": "Keep NIXL and distributed model-memory storage out for now;",
+    "why": "no justified split server needs those transfers."
+  },
+  "04.05": {
+    "gain": "Measuring demand before automating capacity could avoid unnecessary controllers and capacity guesses.",
+    "cost": "Wrong capacity choices can still increase bills or buyer waits.",
+    "leave": "Do not install automatic fleet placement or scaling for two class GPUs;",
+    "why": "a fixed class allocation can be managed simply."
+  },
+  "04.06": {
+    "gain": "Recovery checks could preserve progress and prevent blind repeats after failures.",
+    "cost": "Unfinished calls and possible charges still need checking.",
+    "leave": "Do not present local recovery as proof of model-fleet failover;",
+    "why": "local tests do not establish remote worker, deployment or live-mail recovery."
+  },
+  "05.01": {
+    "gain": "Profiling the GPUs could rule out impossible tests and explain communication costs.",
+    "cost": "Preparation takes time and adds no buyer feature on its own.",
+    "leave": "Do not buy GPUs or choose a complex split before profiling;",
+    "why": "more devices do not automatically improve useful work."
+  },
+  "05.02": {
+    "gain": "A second full model copy could serve more buyers when requests overlap.",
+    "cost": "Both copies need enough memory and a way to share requests.",
+    "leave": "Do not turn this into distributed training or claim two copies speed up one answer;",
+    "why": "they handle separate requests."
+  },
+  "05.03": {
+    "gain": "A staged split could enable a needed model that cannot fit a simpler setup.",
+    "cost": "Transfers between stages can slow answers.",
+    "leave": "Do not split a model just to use both GPUs;",
+    "why": "transfers and idle stages may add waiting without buyer value."
+  },
+  "05.05": {
+    "gain": "Simple priority could stop quick buyer actions waiting behind long research.",
+    "cost": "Favouring short tasks can leave long cases waiting too long.",
+    "leave": "Defer complex scheduling and customer priority tiers;",
+    "why": "test simple limits and fairness first."
+  },
+  "05.06": {
+    "gain": "Keeping fixed settings could avoid an extra controller until a need is shown.",
+    "cost": "A new controller would need tuning and could worsen waiting.",
+    "leave": "Defer automatic batching control and keep the context controller’s role unchanged;",
+    "why": "fixed settings are simpler until measured demand shows a limit."
+  },
+  "06.01": {
+    "gain": "Measuring idle stages could reduce waiting if a staged model becomes necessary.",
+    "cost": "Measuring and balancing those stages adds work.",
+    "leave": "Do not build a pipeline solely to study its idle time;",
+    "why": "that creates a problem the product does not need."
+  },
+  "06.02": {
+    "gain": "Splitting a model could enable a needed model or useful capacity.",
+    "cost": "Communication between GPUs takes time.",
+    "leave": "Do not assume the split makes answers faster;",
+    "why": "communication may outweigh the gain, so memory fit and quality come first."
+  },
+  "06.04": {
+    "gain": "Starting simply could avoid unnecessary settings and device-communication problems.",
+    "cost": "More settings make failures harder to diagnose.",
+    "leave": "Keep combined GPU parallelism outside the initial product;",
+    "why": "simpler layouts should be tested before combining splits."
+  },
+  "06.05": {
+    "gain": "Lower precision could reduce memory use or cost while preserving commercial accuracy,",
+    "cost": "but it can also change answers and rankings.",
+    "leave": "Do not adopt lower precision based on speed alone;",
+    "why": "any saving must preserve acceptable answer quality."
+  },
+  "07.01": {
+    "gain": "Joined queue records could distinguish normal waiting from stuck cases.",
+    "cost": "Records from the different queues need connecting.",
+    "leave": "Defer a cluster scheduler;",
+    "why": "clearer case queues address the immediate need, and Saqr owns no GPU fleet."
+  },
+  "07.02": {
+    "gain": "Separate allocation could avoid workload interference and false isolation claims.",
+    "cost": "Taking turns on a GPU does not separate memory, so workloads may still interfere.",
+    "leave": "Keep MPS, MIG and GPU time-sharing outside the product for now;",
+    "why": "separate class allocation is simpler until sharing solves a real need."
+  },
+  "07.03": {
+    "gain": "Shared-service limits could protect buyer budgets and fair access,",
+    "cost": "although some useful requests would have to wait or be refused.",
+    "leave": "Defer complex paid-priority tiers;",
+    "why": "per-case budgets alone do not establish a fair shared service."
+  },
+  "07.04": {
+    "gain": "Stop controls could prevent new activity while preserving progress and charge history.",
+    "cost": "The provider may continue a request after Saqr stops.",
+    "leave": "Do not promise that Stop immediately cancels every remote charge;",
+    "why": "check the accepted request’s outcome before another attempt."
+  },
+  "07.05": {
+    "gain": "Direct assignment could avoid another service before device allocation becomes a real problem.",
+    "cost": "A scheduler would add operation and upkeep.",
+    "leave": "Defer gang scheduling and automatic GPU-fragmentation management;",
+    "why": "two reserved class GPUs can be assigned directly."
+  },
+  "08.02": {
+    "gain": "Better health checks could prevent impossible work being accepted or cases abandoned during updates.",
+    "cost": "Overly strict checks can also stop a partly usable service.",
+    "leave": "Extend the existing checks before buying a monitoring platform solely for them;",
+    "why": "a dashboard does not make shutdown safe."
+  },
+  "08.03": {
+    "gain": "Startup tests could show whether a faster first answer justifies idle capacity.",
+    "cost": "A ready but unused GPU can still cost money.",
+    "leave": "Do not commit to always-on GPUs until shorter startup waits justify the idle bill;",
+    "why": "the response-time need must support that cost."
+  },
+  "08.04": {
+    "gain": "A tested release path could contain a bad update without losing buyer work.",
+    "cost": "Some methods need spare capacity, and all must preserve newer saved work.",
+    "leave": "Choose one safe release path rather than implement every method, and keep test copies from sending real messages;",
+    "why": "one path is enough initially, while duplicate live actions create risk."
+  },
+  "08.09": {
+    "gain": "Failure tests could expose interruptions before a shared pilot.",
+    "cost": "The tests and protected records need upkeep.",
+    "leave": "Do not present passing code tests as proof of the whole service;",
+    "why": "real-model completion and operating behaviour need separate evidence."
+  },
+  "08.11": {
+    "gain": "Keeping one text model could avoid unnecessary loading delays and serving failures.",
+    "cost": "Reloading different models can make buyers wait.",
+    "leave": "Defer automatic text-model swapping;",
+    "why": "no current requirement for several text models justifies it."
+  },
+  "08.12": {
+    "gain": "Stopping idle capacity could reduce paid costs when demand is low,",
+    "cost": "but the next buyer may wait for a restart.",
+    "leave": "Defer automatic scale-to-zero controls until actual savings outweigh restart delays and operating work;",
+    "why": "the host’s billing and restart behaviour must support the saving."
+  },
+  "08.13": {
+    "gain": "Measured capacity could make busy-period promises realistic.",
+    "cost": "Spare capacity still costs money.",
+    "leave": "Do not buy spare capacity or assume maximum capacity from guesses;",
+    "why": "both the waiting target and the spare-capacity bill need evidence."
+  },
+  "09.01": {
+    "gain": "Staying with one model could avoid wrong selections and extra calls before routing has shown value.",
+    "cost": "More models need testing, and wrong routing can add attempts and cost.",
+    "leave": "Keep Switchyard or another automatic model selector out for now;",
+    "why": "a reliable single-model comparison comes first."
+  },
+  "09.02": {
+    "gain": "Smarter worker selection could improve waiting or cost,",
+    "cost": "but extra rules can still choose a worker with a long queue.",
+    "leave": "Defer Dynamo-based worker routing;",
+    "why": "it needs several model copies and a measured waiting or reuse problem."
+  },
+  "09.03": {
+    "gain": "Well-timed capacity changes could reduce idle bills and avoid bringing resources online too late.",
+    "cost": "Wrong demand predictions can waste money or react too slowly.",
+    "leave": "Defer predictive fleet scaling;",
+    "why": "measure fixed capacity before adding prediction and automatic scaling."
+  },
+  "09.04": {
+    "gain": "Reviewed scripts could make operation repeatable instead of dependent on memory.",
+    "cost": "They need upkeep, and mistakes can cause outages.",
+    "leave": "Do not give an autonomous agent authority to change infrastructure;",
+    "why": "reviewed scripts and a responsible person are easier to inspect and recover."
+  },
+  "10.02": {
+    "gain": "Failure controls could stop a broken dependency stalling buyers or multiplying charges.",
+    "cost": "Strict limits may refuse useful work, and retries add cost.",
+    "leave": "Avoid blind retries or extra control layers without a demonstrated gap;",
+    "why": "existing limits must stay intact and uncertain retries can duplicate charges."
+  },
+  "10.03": {
+    "gain": "Repeatable setup could make Saqr easier to recreate and recover.",
+    "cost": "Configuration, secrets and saved setup state still need careful handling.",
+    "leave": "Do not require Terraform or a paid infrastructure platform by default;",
+    "why": "use it only if it simplifies reviewing or recreating the chosen host."
+  },
+  "10.04": {
+    "gain": "Keeping one setup method could avoid migration and duplicate upkeep during the pilot.",
+    "cost": "Switching tools takes time and creates ongoing work.",
+    "leave": "Do not maintain Pulumi alongside another working deployment method;",
+    "why": "duplicate setup definitions can disagree without helping buyers."
+  },
+  "10.05": {
+    "gain": "Recovery rehearsals could prevent lost recent work or restored old permissions.",
+    "cost": "Older backups can miss later actions and charges.",
+    "leave": "Do not restore an old database over newer activity;",
+    "why": "current business records and usage history must survive recovery."
+  },
+  "11.01": {
+    "gain": "Full-cost accounting could support pricing Saqr from the cost of delivering a case.",
+    "cost": "Prices change, and some costs remain estimates.",
+    "leave": "Do not treat a free API allowance as zero commercial delivery cost;",
+    "why": "paid delivery also includes hosting, operating work and failed attempts."
+  },
+  "11.02": {
+    "gain": "The cost comparison could help choose hosting for likely usage and pricing.",
+    "cost": "Idle GPUs and operating work still cost money.",
+    "leave": "Do not buy GPUs on the assumption that they are cheaper;",
+    "why": "free class access and busy-GPU timings omit idle and support costs."
+  },
+  "11.03": {
+    "gain": "Explaining repeated work could locate expensive loops before useful evidence is cut.",
+    "cost": "Reducing context or work too far can cause errors and more follow-up.",
+    "leave": "Extend the existing usage view rather than build a second per-agent accounting system;",
+    "why": "explaining full cost and avoidable repetition is the missing value."
+  },
+  "11.05": {
+    "gain": "Forecasts and alerts could warn buyers and operators before overspending.",
+    "cost": "Forecasts need upkeep, and case limits do not cap every hosting bill.",
+    "leave": "Do not add an autonomous cost agent or promise an all-bills spending cap;",
+    "why": "accurate costs and a responsible spending owner matter more."
+  },
+  "12.01": {
+    "gain": "Named owners could make conflicting operating decisions accountable.",
+    "cost": "Those owners need time and clear responsibilities.",
+    "leave": "Do not add three sourcing agents for DevOps, Reliability and Cost;",
+    "why": "people and reviewed scripts can own those duties initially."
+  },
+  "12.03": {
+    "gain": "Eligibility checks could explain preferences while keeping missing proof unknown.",
+    "cost": "That missing proof may leave no acceptable offer.",
+    "leave": "Do not let low price override failed or unknown must-haves;",
+    "why": "price cannot replace proof that mandatory conditions are met."
+  },
+  "12.04": {
+    "gain": "Agreed limits could reduce routine communication while retaining buyer authority.",
+    "cost": "Unusual replies may still need buyer help.",
+    "leave": "Avoid approval for every routine exchange while preventing unapproved supplier commitments;",
+    "why": "the planned limits allow routine work and reserve binding decisions and exceptions for the buyer."
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "at": "2026-10-23T10:03:24.992316+00:00",
+  "backend_exit": 0,
+  "web_exit": 0,
+  "backend_tests": 1689,
+  "web_tests": 609,
+  "focused": 132,
+  "observer": 31,
+  "backend_junit_sha256": "91fd99621bcbb651734e7265b783e5323f8144932ee6c645f14422a7bd921646",
+  "web_log_sha256": "6bd4bcc195d5a31f6500c38cd3855aeddcfbd6fe97ddf326e720fdeb1721529f",
+  "candidate_source_test_hashes": {
+    "tests/unit/test_ifm_answer_phase.py": "e68084eebadc903cc9002b8cc23d7a4ece4bcdf20c9785768c3fe46151cacf74",
+    "tests/unit/test_ifm_local_schema.py": "c836aac2e3a9727a42eefbaadb72b2e32d5a74b304a7d4f0f87a52f9f9e21b0e",
+    "tests/unit/test_ifm_gateway_protocol.py": "9d36098c6489d5084f841e22dc8a51c3a6e60fd2f62f09feebd8e22cbaf991c9",
+    "tests/unit/test_ifm_draft_latency.py": "a84f74f3eb8d32bd88eaae34eb26774105bfa269e9ceeab22ae5b906fca9895e",
+    "tests/integration/test_ifm_answer_phase_flow.py": "48a1dc3236c668d78273e297dc9338cc1260c81432ebf4615053749a83af2a6f",
+    "tests/integration/test_ifm_local_schema_flow.py": "d5490375ceb8de3750e3496a0bf4fbdb7720489f5e5558e33c4a8895e13e3fcc",
+    "tests/integration/test_ifm_review_deadline.py": "0848d3906d2ac7ffeec263d2c7244d880f9573408f578557b1125aabf2ff61e4",
+    "tests/unit/test_ifm_unconstrained_parity.py": "800a0fee5f4d9a20b6c5ecd7c88ceabb52bedcd7949948e072fa060091260937",
+    "backend/src/saqr/model_service/providers/openai_compatible.py": "bd349324e69da646d84a941d9eb40975ae4db89bb807ea485b1b6a6b5263b07c",
+    "backend/src/saqr/workflows/research_correction.py": "918f9317b71c878225c469b0d9904403dfe900dae625e19568d4b532903c5b8c",
+    "backend/src/saqr/workflows/market_research.py": "95f63315544a18985802081496655e97883dd8eb083b554d64fa7ae0a92c867a",
+    "tests/unit/test_ifm_stream_delivery.py": "6558ad7ad26976e7e09b409b6dc0121368e2bf8e285b0dbbefd7126830506757",
+    "tests/integration/test_review_format_correction.py": "e6145a92da7898cdc61e3de6908a4bad3331c1f4824620abf3f0bd6f3146f4d1",
+    "tests/unit/test_ifm_review_lines.py": "ff0922754030a3cdec689a95f191ab2cf64fc5882de10e6144746db819a6a370",
+    "tests/integration/test_explicit_correction_updates.py": "93c763b2ea1c2f54f70ad92626604bb75457bf103761f4e9497e0e6b9f702726"
+  }
+}

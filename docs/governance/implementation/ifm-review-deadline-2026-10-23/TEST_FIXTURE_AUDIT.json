@@ -1,0 +1,34 @@
+{
+  "status": "private_candidate_pass",
+  "full_suite_initial": {
+    "passed": 1521,
+    "failed": 7,
+    "seconds": 441.69
+  },
+  "all_failures_accounted_for": [
+    "test_ifm_gateway_flow native draft and timeout fixtures",
+    "test_market_validation_repairs five keyed-v4 cases"
+  ],
+  "affected_private_checks": 20,
+  "assertions_removed": 0,
+  "source_behavior_changes": 0,
+  "native_model_calls": 0,
+  "native_test_started": false,
+  "native_allowance_changed": false,
+  "files": {
+    "tests/integration/test_ifm_draft_latency_flow.py": {
+      "before": "001394fc7e7c1a0e1aedf55144f9eeda31eda23a056831b4ee3141aabb5576c8",
+      "candidate": "faf9ed78f61b65ca4cdbe7b00ff8b81fa08e0a5cc553952fae43518124fef1c6"
+    },
+    "tests/integration/test_ifm_gateway_flow.py": {
+      "before": "b90cffbeec6cff1bd543263ffed44ca73982212ac35438825b0995d18588c5d4",
+      "candidate": "f7a66f2a412bb75c2373f78cca2b2f2338c84f83a0b77f1db68eb9ae14511df1"
+    },
+    "tests/integration/test_market_validation_repairs.py": {
+      "before": "0d7075cf22d3e6aa8a2fc45171ae10d67283d7ead2320076c31c36fa51f1967e",
+      "candidate": "e1d21e4e5e2421ef6743938c577eb5f10e1101df95eae2cd14250f5b920a955e"
+    }
+  },
+  "exact_diff_sha256": "c3937b7426c150a808991ec12d77913fb37ba16a8a5bc7fa3fdd7f2c4099027f",
+  "approval_pending": true
+}

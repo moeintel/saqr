@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-19",
+  "status": "Applied and verified",
+  "userApprovalExact": "more comprehisinve reconciliation bullet points clear in the table",
+  "before": "Five rows used dense summary paragraphs and combined differences with actions.",
+  "after": "Five rows use labelled bullets in four columns: tab/status, matches, differences/boundaries and next action. The source drawer is retained.",
+  "requiredSynchronizations": [
+    "Review HTML reconciliation section and scoped table CSS",
+    "Reconciliation JSON row bullets and summaries",
+    "Review manifests with current HTML hash and this bounded revision record"
+  ],
+  "optionalWork": "None applied; actions listed for original project tabs remain pending.",
+  "exclusions": [
+    "All eleven proposal sections and all professor comments/exact comparisons",
+    "Locked master, all original AI Project tabs, source captures, product/runtime code and configuration",
+    "Research questions, methods, counts, budgets, navigation and exports"
+  ],
+  "protectedFiles": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "docs/governance/reference-v1.10/SOURCE_LOCK.json": "14e856cb7a5ebe515b606fa08c016a8365ba7ed494a5dbb0cbc2fcd8dffb5d2c",
+    "brand/BRAND_LOCK.json": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "web/src/ai-project/project-data.js": "6e011286ceeca85302ed40ae11be487704e2df41c602b855224669262dab8f5b",
+    "web/src/ai-project/project-workspace.js": "a08837945777ea43a2d90586c7eb2bdabc3e2136b1db3c16b24f8680c2f865d5",
+    "web/src/ai-project/sourcing-production-data.js": "01d98bf686f28c938fc4920f19c1927bac5049fcb1d7650008174c72a344eaab",
+    "web/src/ai-project/sourcing-reference-appendix.js": "bc4dd4e92e69ed8213c4c1721ae97a3a54223f804177d0c45d65005dfb86e5e1",
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json": "e252670586c8149b43762d1d4bf601e731af6f376d0064f91934a29b007fce75"
+  },
+  "preservedHashes": {
+    "index.html": "88dff465503b1d781ca3659410200c646dfa5878bd517fb1031a20cbc294be13",
+    "five-tab-reconciliation.json": "041eaf41d134680bdfb623692ed5b21efc84fbc8cf2513437c5b2be35f24fc7b",
+    "review-manifest.json": "af79d1d72c89a978921160a7d06b35576c8bef9480c41514b53c0b7a4267638a",
+    "exact-feedback-comparison.json": "1ef9aa2a8432e1877f17fc8fa13abb4817e10f42e76d5fa2c0d90a586a684dd1",
+    "feedback-layout.json": "ef86ef2ce011cfe84ced4f13ccae0eb8c409e0e40ee1fe1e482fee02e220fadf",
+    "consistency-audit.json": "faa8fcc0b270c87b6498fc3be8d6cda5558df8875fcfa4aad7135f08a77ade0b",
+    "positioning-audit.json": "83179ebf620bed6cb6e1fb54feb954c7bbbbe867a28dfe81f5502a149568318f"
+  },
+  "verification": {
+    "status": "passed",
+    "content": "Five rows, four columns and 51 labelled bullet points; source captures unchanged.",
+    "scope": "All eleven proposal sections, eight exact comparisons, inline JavaScript, original five tabs and master remain unchanged.",
+    "browser": "Rendered all five rows verified in the accessibility tree; spacing, labels and four-column layout visually checked at desktop width.",
+    "checks": "Unique IDs, valid local links, preserved source hashes and git diff --check.",
+    "preview": "five-tab-bullets-preview.png",
+    "tests": "No application tests needed for this review-only HTML/text and scoped-CSS change; no JavaScript or product behavior changed."
+  },
+  "currentHashes": {
+    "index.html": "c3aceaf1e72806d2512a2b5cdfe482ee70edae4efe11f49917c22ab2c68f4f62",
+    "five-tab-reconciliation.json": "6f4343177f6e62600ceb7b96b96119aa813ba78c1d33634538ee89459466885e",
+    "review-manifest.json": "3e8a1d15eaa6bc5102d860b401b7e4f890d97b114f8b6c26bee7228d096c289b",
+    "exact-feedback-comparison.json": "255220872689b49bf0594fa7aba52cf4f859e9b59d2c3e26c9963386e7687bb6",
+    "feedback-layout.json": "c6362fbdb8de56e1281e634fe5644785fb76638eb556cb46e1c7150fa0bfad24",
+    "consistency-audit.json": "f07adb9d80c330d0ac8cd824861fde618c07e0f998dff4f9ff59388645c38c11",
+    "positioning-audit.json": "bb4022142e44c5a465b334fcfa7e1721bdd6ffe2fbc2413b05aa67cf07727c26"
+  },
+  "previewHash": "1ec5282ffd035aa12a195e7e72d7c6175f29cbbf8fc4f53c06499e4ecec78855"
+}

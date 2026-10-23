@@ -1,0 +1,21 @@
+--- before/build.py
++++ after/build.py
+@@ -190,7 +190,8 @@
+         expected[(cid,'choice')]=display_choice
+         meta='<p class="point-reference">'+link('#'+row['anchor'],cid)+'<span class="relation-label">'+escape(RELATIONS[row['relation']])+'</span></p>'
+         badge,coverage_notes=row_percentages(row)
+-        courses='<div class="concept-top">'+meta+'</div><div class="concept-body">'+artwork(row)+'<div class="concept-text"><div class="concept-heading">'+field('course-title',values['course-title'],'h3','cell-lead')+' '+badge+'</div>'
++        metadata_footer='<div class="concept-footer">'+meta+badge+'</div>'
++        courses='<div class="concept-body">'+artwork(row)+'<div class="concept-text"><div class="concept-heading">'+field('course-title',values['course-title'],'h3','cell-lead')+'</div>'
+         courses+='<section class="concept-explanation">'+field('course-meaning',values['course-meaning'],'p','course-meaning')+'</section></div></div>'
+         focus='<div class="course-focus">'+course_connection(values['connection'])+'</div>'
+         source=''
+@@ -228,7 +229,7 @@
+         week_cell=''
+         if index==0:
+             week_cell='<th class="week-cell" rowspan="'+str(len(items)*2)+'" scope="rowgroup"><div class="week-label"><p class="week-course">'+escape(course_name)+'</p>\n<a href="#'+group_id+'" aria-label="'+escape(course_name+' week '+str(row['week']),quote=True)+'"><span>Week </span><strong>'+str(row['week']).zfill(2)+'</strong></a>\n<p class="week-topic">'+escape(week_title)+'</p>\n<p class="week-count">'+str(len(items))+' topics</p></div></th>'
+-        body='<tr class="topic-row" id="'+row['anchor']+'" data-concept="'+cid+'" data-week-group="'+group_id+'" data-course="'+row['course']+'" data-relation="'+row['relation']+'" data-choice="'+row['choice']+'" data-build-status="'+row['buildStatus']+'">'+week_cell+'<td class="course-cell merged-course-cell" rowspan="2">'+courses+focus+course_links+'</td><td class="current-cell">'+current+'</td><td class="recommend-cell merged-plan-cell">'+plan+benefit+'</td><td class="value-cell merged-exclusion-cell">'+value+reason+'</td></tr>'
++        body='<tr class="topic-row" id="'+row['anchor']+'" data-concept="'+cid+'" data-week-group="'+group_id+'" data-course="'+row['course']+'" data-relation="'+row['relation']+'" data-choice="'+row['choice']+'" data-build-status="'+row['buildStatus']+'">'+week_cell+'<td class="course-cell merged-course-cell" rowspan="2">'+courses+focus+course_links+metadata_footer+'</td><td class="current-cell">'+current+'</td><td class="recommend-cell merged-plan-cell">'+plan+benefit+'</td><td class="value-cell merged-exclusion-cell">'+value+reason+'</td></tr>'
+         footer='<tr class="topic-subrow topic-band-end" data-topic="'+cid+'"><td class="current-cell">'+pending+'</td><td class="recommend-cell">'+check_step+'</td><td class="value-cell">'+revisit+'</td></tr>'
+         rendered.append(body+footer)
+     return ''.join(rendered)+'</tbody>'

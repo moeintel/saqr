@@ -1,0 +1,30 @@
+{
+  "authorization": "Rewrite only the separate table as Moe explaining his plan to Manzoor, in simple first-person wording; distinguish built work, planned work and missing proof; preserve original table, saved choices and Master.",
+  "change": "Rewrite existing build/gap statements, plans, expected values and exclusions in first person. Adjust audience references in tradeoffs, decision rules, work-package summaries and explanatory copy. Keep course wording, order, choices and scope.",
+  "affected": [
+    "presenter_copy.py",
+    "build.py",
+    "index.html",
+    "review.json",
+    "scope.json",
+    "verification.json",
+    "presenter-audit.json",
+    "presenter-baseline.json",
+    "presenter-dom-proof.json",
+    "presenter-preferences-check.json",
+    "preview.png"
+  ],
+  "unchanged": [
+    "Original course table and all files",
+    "Personal choices, filters and both tables’ saved widths",
+    "Separate source-map, resize script and stylesheet",
+    "All course concepts, priority assignments, recommendation values and completion criteria",
+    "Master, course text, product and other-chat implementation"
+  ],
+  "previousView": "docs/reviews/2026-10-22-course-priorities/history/before-presenter-voice-2026-10-22/index.html",
+  "exclusions": [
+    "New recommendations or scope",
+    "New results, evidence or claims of production readiness",
+    "Experiments, runtime changes and external communication"
+  ]
+}

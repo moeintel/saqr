@@ -24,6 +24,7 @@ class ModelRequest:
     operation_key: str | None = None
     requested_by: str | None = None
     retry_of: str | None = None
+    session_id: str | None = None
 
 
 @dataclass(frozen=True)
@@ -131,6 +132,11 @@ class AccountedModelService:
         except OSError:
             return True
 
+    @property
+    def research_protocol(self):
+        """Measured provider protocol; workflows never inspect model-family IDs."""
+        return dict(getattr(self._provider,'research_protocol',{})) if self.kind=='live' else {}
+
     def record_outcome(self, case_id, data, status, error=None):
         """Retain a local accounting fault even if its durable marker cannot be saved."""
         from saqr.model_service.receipts import AccountingUnavailable
@@ -204,7 +210,9 @@ class AccountedModelService:
             body = self._provider.request_body(request) if type(self._provider).complete is OpenAICompatibleProvider.complete else dict(
                 task=request.task, prompt=request.prompt, schema=request.response_schema,
                 max_output_tokens=request.max_output_tokens, reasoning_effort=request.reasoning_effort)
-            fingerprint = hashlib.sha256(json_text([self.binding_id, body]).encode()).hexdigest()
+            identity=[self.binding_id,body]
+            if request.session_id is not None:identity.append(request.session_id)
+            fingerprint = hashlib.sha256(json_text(identity).encode()).hexdigest()
             attempt_id = begin_attempt(self.repository, request, self, operation_key, origin=origin, reservation=reservation, fingerprint=fingerprint)
         except Exception as exc:
             # No provider transport has started; preserve duplicate-operation provenance.
@@ -253,7 +261,9 @@ class AccountedModelService:
             try:
                 self.repository.database.execute("UPDATE model_calls SET status='failed',error=COALESCE(error,?) WHERE id=?", (
                     'timeout' if 'timeout' in str(exc).casefold() or 'timed out' in str(exc).casefold() else
-                    'output_limit' if data.get('finish_reason')=='length' else 'model_request_failed',attempt_id))
+                    'output_limit' if data.get('finish_reason')=='length' else
+                    'invalid_json' if data.get('response_json_failed') else
+                    'response_schema' if data.get('response_schema_failed') else 'model_request_failed',attempt_id))
             except Exception:
                 self._fault = exc
             exc.attribution = data

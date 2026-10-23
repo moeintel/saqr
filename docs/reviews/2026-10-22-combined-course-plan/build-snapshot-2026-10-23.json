@@ -1,0 +1,157 @@
+{
+  "asOfRecordedOutcome": "2026-10-22T20:27:01.354916+00:00",
+  "readerDate": "23 October 2026",
+  "scope": "Sanitized completed verification; no model, collection or training run by this table audit",
+  "nativeDraft": {
+    "fresh_draft_accepted": true,
+    "explicit_quote_groups": 2,
+    "supplier_records": 2,
+    "native_quotes_and_source_roles_accepted": true,
+    "original_old_answer_imported": false,
+    "duration_seconds": 120.416
+  },
+  "earlierReviewFailure": {
+    "stage": "fourth_direct_material_review_response",
+    "http_status": 200,
+    "finish_reason": "stop",
+    "request_seconds": 4.071,
+    "complete_local_final_json_parse": "failed",
+    "not_a_timeout": true,
+    "not_an_output_limit": true,
+    "raw_reasoning_saved": false,
+    "malformed_final_text_saved": false,
+    "exact_parse_cause": "Not established: current safe observer records failure but does not retain malformed final text or distinguish syntax, duplicate-key or non-finite-value rejection. No speculative parser repair was applied.",
+    "accepted_review_batches": 3,
+    "settled_material_items": 18,
+    "total_material_items": 33,
+    "complete_plan_steps": 9,
+    "supported_so_far": 17,
+    "unsupported_so_far": 1,
+    "full_review_complete": false,
+    "correction_started": false,
+    "technical_stop_obeyed": true,
+    "retry_or_continuation": false
+  },
+  "latestOutcome": {
+    "at": "2026-10-22T20:27:01.354916+00:00",
+    "source_repair_applied": true,
+    "runtime_source_changes_this_approval": 0,
+    "history": {
+      "all77_actions_exact": true,
+      "all134_model_rows_exact": true,
+      "new_actions": 2,
+      "new_model_calls": 2,
+      "new_charged_units": 54688,
+      "new_call_usage": [
+        {
+          "task": "research_review",
+          "status": "succeeded",
+          "error": null,
+          "http_status": 200,
+          "finish_reason": "stop",
+          "usage_state": "reported",
+          "input_units": 3573,
+          "output_units": 3456
+        },
+        {
+          "task": "research_review",
+          "status": "failed",
+          "error": "timeout",
+          "http_status": null,
+          "finish_reason": null,
+          "usage_state": "unknown",
+          "input_units": null,
+          "output_units": null
+        }
+      ]
+    },
+    "actual_e2e_pass": false,
+    "reason": "Review request timed out before headers at60.016seconds; no complete answer or provider usage observed.",
+    "review": {
+      "complete": false,
+      "current": false,
+      "steps": 9,
+      "settled_scans": 0,
+      "material_items": 33,
+      "settled_items": 24,
+      "verdict_counts": {
+        "supported": 22,
+        "unsupported": 2
+      },
+      "repair_cycles": 0,
+      "blocking_reason": null
+    },
+    "native_total_usage": {
+      "requests": 79,
+      "model_units": 1288671,
+      "tool_credits": 0,
+      "cost_aed": "0.000000",
+      "estimated": true
+    },
+    "original_deadline": "2026-10-22T20:58:20.373669+00:00",
+    "native_ceiling": 128,
+    "all616suppliers_private_unchanged": true,
+    "all2414directory_records_unchanged": true,
+    "owner_reads": 616,
+    "other_active_principal_denials": 616,
+    "private_sources_or_names_transmitted": 0,
+    "hybrid_tinybert": "on",
+    "ordinary_services_restored": true,
+    "temporary_observer_awake_removed": true,
+    "collection_stopped": true,
+    "second_continue_or_hidden_retry": false,
+    "new_allowance_or_time": 0,
+    "checks": {
+      "existing_backend_passed": 1516,
+      "existing_focused_passed": 207,
+      "private_observer": 31,
+      "private_recovery": 10,
+      "post_result_web": "pending"
+    },
+    "no_crawling_messages_purchases_handover_git": true,
+    "independent_quality_or_production_claim": false,
+    "remaining": "9materialitems,2fullsourcescans,existingsemanticcorrectionandcompletere-review;noauthorityforfurthermodelwork."
+  },
+  "accountingRecovery": {
+    "native_recovery": "pass",
+    "receipts_verified": 100,
+    "model_rows_preserved": 134,
+    "usage_edits": 0,
+    "model_calls": 0,
+    "live_marker_cleared_after_audit": true,
+    "at": "2026-10-22T20:22:54.740161+00:00",
+    "case_actions_preserved": 77,
+    "deadline": "2026-10-22T20:58:20.373669+00:00",
+    "same_investigation": true
+  },
+  "recordedChecks": {
+    "backendPreviouslyPassed": 1516,
+    "frontendPreviouslyPassed": 609,
+    "focusedPreviouslyPassed": 207,
+    "latestPostResultWeb": "pending",
+    "notRunByThisTableAudit": true
+  },
+  "localRetrieval": "Hybrid and applied TinyBERT were exercised in the approved local trial; checked-in examples remain BM25/off. Independent quality gains are unproven.",
+  "liveMail": "Only the sandbox adapter is implemented; live Outlook monitoring, replies, negotiation and approved final notices remain planned.",
+  "classGPUs": "Two-GPU class work is confirmed by the user; exact hardware/model layout and comparative results are not recorded.",
+  "reviewer": "Moe is named to inspect the research trial; independent NLP labels/reviewer agreement remain missing.",
+  "sourceRecords": {
+    "docs/governance/implementation/keyed-quote-repair-2026-10-22/VERIFICATION.json": "793d45fe9c0b4410447fafc4d6ea34a9fac8a11b5277aed0ecf82e5d6bb42d5f",
+    "docs/governance/implementation/keyed-quote-repair-2026-10-22/OBSERVED_FAILURE.json": "06f9c0d129b148d001b67a31d504fc909fee57095d086d3054bbcc1cdaf86910",
+    "docs/governance/implementation/keyed-quote-repair-2026-10-22/CONTINUATION_VERIFICATION_2026-10-23.json": "0ef3ff90643a6b419c15d51f48f340ecee47f8a69fef4a9ca52605dc23fb0c62",
+    "docs/governance/implementation/keyed-quote-repair-2026-10-22/RECOVERY_VERIFICATION_2026-10-23.json": "8270a112a08921b0574d9a3d435394a2374c97199ce3011c0fc3a372bc65b3b5"
+  },
+  "matchingCandidateFiles": {
+    "backend/src/saqr/workflows/market_research.py": "2d7be9b9a0d19276df3340c356f2322c71e4120c9708c3e7e3cdad1c46967ca0",
+    "backend/src/saqr/workflows/research_methods.py": "94a51d258159f89fe869f47797bd215d26ed46f093f107d795e09e651121209b",
+    "backend/src/saqr/workflows/research_privacy.py": "d29f1da5e6556c408267f8b0b24e88ec21c34630f614e966fe56a808953414a4",
+    "backend/src/saqr/workflows/research_review.py": "804f1ccbfeb57687bd2d1fff5b9df86da662be62dfaa6183ec1ab5e1938fa96c",
+    "tests/unit/test_ifm_answer_phase.py": "97135483b485f0c691bb7aba711319be9cc5aede0cdd821783e2bcbe960c7571",
+    "tests/unit/test_ifm_draft_latency.py": "2a6ba794272b843e65b9d94ed90bd87d40f30f32c74d7b33eb935c104d84ccca",
+    "tests/integration/test_research_completion_repair.py": "a15052e1f94d01d2b60517e3898933cecffadd40fa86bdd2ac550c4f1f1f9562",
+    "tests/integration/test_scan_response_repair.py": "8557ec936ca9429245460ccc90125ec5a22e5af86828092d9c4befa4739d7f4c",
+    "tests/integration/test_keyed_quote_candidates.py": "3a4c7b06c4e7ee3331cac5dc7d8ba0e91322431328a496333b2a266be1b2470d",
+    "tests/integration/test_bounded_review_selection.py": "c845eba4eb408bf0cb96026644ce7e31af7eb09c256ea3f10ac1d644e84c3cab"
+  },
+  "noIndependentQualityOrProductionPromotion": true
+}

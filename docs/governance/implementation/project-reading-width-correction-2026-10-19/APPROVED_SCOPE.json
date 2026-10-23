@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-19",
+  "authority": [
+    "Prior approval: apply this layout to all five tabs while retaining header, rail, assets and text",
+    "Correction: this is not as proposed; clarified mismatch: The reading width and spacing"
+  ],
+  "problem": "The preview was reviewed at 1280px while the active tab was 1112px. The unchanged 264px index and nested body margins reduced the live reading column to 426px, compared with 594px in the preview.",
+  "before": {
+    "readingColumnPx": 426,
+    "indexPx": 264,
+    "bodyMargins": "10px 15px 0 24px",
+    "bodyPadding": "0 8px 72px",
+    "columnGapPx": 4
+  },
+  "after": {
+    "readingColumnExpectedAt1112Px": 597,
+    "indexWidth": "clamp(180px,16vw,240px)",
+    "bodyMargins": "10px -24px 0",
+    "bodyPadding": "0 0 72px",
+    "columnGapPx": 20
+  },
+  "scope": [
+    "Correct reading width and separation from the section index across the five shared desktop bodies",
+    "Keep reviewed chapter typography and internal padding",
+    "Synchronize the additive stylesheet integrity record and focused test",
+    "Override the conflicting desktop outline rule so the reviewed index and existing artwork fade remain aligned at the actual viewport"
+  ],
+  "exclusions": [
+    "Proposal content, assets and exports",
+    "Header and artwork rail styles or geometry",
+    "Backend and live behavior",
+    "Phone/tablet redesign"
+  ],
+  "status": "Corrected and verified",
+  "discoveredCause": "The legacy 961\u20131200px Production rule also made its outline static. The correction restores the reviewed fixed outline, which keeps the existing artwork fade aligned behind the index.",
+  "afterMeasured": {
+    "viewportPx": 1112,
+    "readingColumnPx": 597,
+    "previousReadingColumnPx": 426,
+    "approvedPreviewColumnPx": 594,
+    "indexPx": 180,
+    "gapPx": 20
+  },
+  "verification": {
+    "allFiveTabs": "597px column; fixed index; no body overflow; proposal text preserved",
+    "protectedFilesUnchanged": 197,
+    "headerAndRail": "Identical pinned geometry and mask before/after scrolling; original styles/assets unchanged",
+    "webCheck": "passed",
+    "webTests": {
+      "passed": 501,
+      "failed": 0
+    },
+    "webBuild": "passed",
+    "screenshot": "production-corrected.png",
+    "previousVersion": "before/"
+  }
+}

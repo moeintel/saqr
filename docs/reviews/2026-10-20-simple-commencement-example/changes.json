@@ -1,0 +1,49 @@
+{
+  "status": "Proposed only; awaiting approval",
+  "sourcePath": "docs/reference/SAQR_MASTER_PROPOSAL_V2_4_2026-10-20.md",
+  "sourceSha256": "95776f27a1c65ac9d70fe2498bcc42876b36680888484dc29267aa1b805c95db",
+  "proposedPath": "docs/reviews/2026-10-20-simple-commencement-example/proposed-master-v2.5.md",
+  "proposedSha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0",
+  "bodyReplacements": [
+    {
+      "id": "short-hypothetical-example",
+      "section": 2,
+      "title": "Use one simple purchasing need",
+      "before": "Arranging an events company for a commencement ceremony is the author’s motivating example. No records of its tools, workflow, quotations, timings, delays or outcome have been supplied. The photography example in §4 therefore illustrates the work; it is not evidence of an observed difficulty or saving.",
+      "after": "**Hypothetical example:** A university needs a photography company for its annual commencement. Suppliers submit quotations with different coverage hours, deliverables and extra charges. The buyer must clarify missing terms, track revised offers and compare them against the same requirements.",
+      "sourceLine": 42
+    },
+    {
+      "id": "worked-method-introduction",
+      "section": 4,
+      "title": "Connect the existing walkthrough to the same example",
+      "before": "For the commencement illustration, use a **constructed** request for two photographers for five hours each in Abu Dhabi. Those particulars and the mock offer below were not supplied as facts about the author’s case; they keep the example within the photography study scope.",
+      "after": "To demonstrate the method, extend the hypothetical example to a **constructed** request for two photographers for five hours each in Abu Dhabi. These details remain within the event-photography study scope.",
+      "sourceLine": 102
+    }
+  ],
+  "metadataEdits": [
+    {
+      "id": "successor-version",
+      "before": "**Reference version:** 2.4 · 20 October 2026.",
+      "after": "**Reference version:** 2.5 · 20 October 2026.",
+      "sourceLine": 7
+    },
+    {
+      "id": "archive-v2.4",
+      "before": "**Reference control:** Active Master approved by the user; v2.3, v2.2, v2.1 and v2.0 archived with their original bytes. Master v1.10 remains archived.",
+      "after": "**Reference control:** Active Master approved by the user; v2.4, v2.3, v2.2, v2.1 and v2.0 archived with their original bytes. Master v1.10 remains archived.",
+      "sourceLine": 9
+    }
+  ],
+  "professorResponse": {
+    "id": "professor-comment-1-response",
+    "section": "Professor comment 1 · response basis",
+    "before": "§2 acknowledges SAP/Keelvar overlap, states testable value and separates the illustrative commencement need from real buyer evidence.",
+    "after": "§2 uses a short, explicitly hypothetical university photography example. It retains the existing-product comparison and the planned buyer baseline."
+  },
+  "unchangedStatus": "Buyer evidence pending",
+  "unchangedRemaining": [
+    "Actual three-case/two-buyer observations are still missing. No unresolved SAP deficiency or measured Saqr benefit is claimed."
+  ]
+}

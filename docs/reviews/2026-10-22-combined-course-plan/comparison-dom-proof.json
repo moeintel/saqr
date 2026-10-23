@@ -1,0 +1,3411 @@
+{
+  "handles": 3,
+  "headers": [
+    "Course concept What it means and where it fits",
+    "Saqr today What exists · What is missing",
+    "Proposed change What to do · How to check it",
+    "Value and limits Benefit, effort and what to leave out"
+  ],
+  "overflow": false,
+  "rows": [
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Use the existing five-role workflow; check the language features together in one controlled sourcing case.",
+        "choice": "Use in Saqr",
+        "connection": "Artem: understand the text. Manzoor: run that feature reliably through a sourcing case.",
+        "cost": "but each feature still needs its own examples and error checks.",
+        "course-meaning": "Make text understanding a useful, tested product feature.",
+        "course-title": "NLP lifecycle and applications",
+        "done": "Each role has a clear input, evidence-backed output and error check. A controlled case covers all five roles; live readiness is assessed separately.",
+        "gain": "Shared language tools could improve the whole sourcing case,",
+        "gap": "The full live journey and independently checked language quality are unproven.",
+        "leave": "Keep separate agents and case systems for individual text tasks out of the plan;",
+        "now": "The five-role workflow, structured model requests and saved cases exist.",
+        "why": "the five existing agents can share tools and evidence."
+      },
+      "id": "N01.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "List allowed examples, licences, versions and tasks before adding another tool.",
+        "choice": "Use in Saqr",
+        "connection": "Artem: choose tools and data. Manzoor: track versions and release changes safely.",
+        "cost": "Keeping versions and data permissions current still takes work.",
+        "course-meaning": "Choose tools and example data that fit the text task.",
+        "course-title": "NLP tools, libraries and datasets",
+        "done": "Each new tool has a clear task, a fixed version and examples it must handle.",
+        "gain": "Careful tool and data choices could prevent unnecessary dependencies and misleading tests.",
+        "gap": "Those examples do not represent independently labelled real sourcing cases.",
+        "leave": "Choose libraries for a useful task rather than install everything taught in class,",
+        "now": "Model/version records, saved sources and small hand-made test examples exist.",
+        "why": "since a useful lab tool may add no product value."
+      },
+      "id": "N01.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Check prices, dates, units and phrases such as “not included” after text preparation.",
+        "choice": "Use in Saqr",
+        "connection": "Artem: prepare the text. Manzoor: understand how its pieces affect model processing.",
+        "cost": "although retaining exact wording can make differently phrased texts harder to match.",
+        "course-meaning": "Prepare text without changing prices, dates or important wording.",
+        "course-title": "Tokenization, normalization and subword segmentation",
+        "done": "Important facts and source wording survive; any missing fact is shown as unknown.",
+        "gain": "Careful text preparation could preserve prices, units and exclusions,",
+        "gap": "More tests are needed for units, punctuation, negatives and varied supplier wording.",
+        "leave": "Keep original evidence and avoid heavy rewriting or a custom splitter;",
+        "now": "Text splitting and input-size limits support search and model calls.",
+        "why": "buyers must still be able to check the exact source wording."
+      },
+      "id": "N02.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Use the existing real-search test scripts on the same independently labelled requests.",
+        "choice": "Use in Saqr",
+        "connection": "Artem’s simple comparison shows whether Manzoor’s extra search processing earns its cost.",
+        "cost": "It needs independent human judgments about which results are relevant.",
+        "course-meaning": "Compare simple word matching with more complex search.",
+        "course-title": "Bag-of-words, TF-IDF and traditional baselines",
+        "done": "Use the same allowed text, candidate limits and judged examples; make results repeatable.",
+        "gain": "A fair comparison could show when meaning search earns its extra cost.",
+        "gap": "Independent judgments on real requests are missing; the small examples cannot establish product search quality.",
+        "leave": "Keep working word search until a comparison justifies replacing it;",
+        "now": "Word search and real word/meaning/combined-search comparison scripts exist; the older NLP test script uses a small word-overlap example.",
+        "why": "exact supplier names and must-have terms can favour word matching."
+      },
+      "id": "N02.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "In class, compare rules, model instructions and a small reply-sorting model on allowed saved replies.",
+        "choice": "Try in class",
+        "connection": "Artem: classify the message. Manzoor’s model routing instead chooses which AI handles a request.",
+        "cost": "but labels need upkeep and a wrong label can hide an important reply.",
+        "course-meaning": "Sort replies into categories, such as quote, question or rejection.",
+        "course-title": "Text classification and logistic regression",
+        "done": "Measure wrong labels, missed important replies and review effort on unseen messages.",
+        "gain": "Sorting replies automatically could save buyer time,",
+        "gap": "Real labelled replies and evidence that a reply-sorting model beats simple rules are missing.",
+        "leave": "Defer buying or deploying a reply-sorting model until it beats the simpler option,",
+        "now": "Messages and reviewed terms can be saved; a trained reply-sorting model is not established.",
+        "why": "since rules may already do the job."
+      },
+      "id": "N02.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Label fields and their source text, then compare current extraction with a simple alternative.",
+        "choice": "Use in Saqr",
+        "connection": "This helps Brief and Commercial Intelligence read documents; it adds an NLP feature, not hosting machinery.",
+        "cost": "Conditions take more work to label correctly than isolated numbers.",
+        "course-meaning": "Find dates, amounts, quantities and conditions in the original text.",
+        "course-title": "Sequence labeling",
+        "done": "Score amounts, units, conditions and source locations; missing values stay unknown.",
+        "gain": "Extracting offer fields could reduce manual entry.",
+        "gap": "Reliable extraction from varied real documents is unproven.",
+        "leave": "Do not add another extraction model by default;",
+        "now": "Structured brief/offer inputs, source links and basic extraction methods exist.",
+        "why": "it must improve the existing document workflow."
+      },
+      "id": "N02.04",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Compare the existing model with word search; retain permission and freshness checks.",
+        "choice": "Use in Saqr",
+        "connection": "Artem: are the matches relevant? Manzoor: how much time and computing do they use?",
+        "cost": "Its saved search data needs storage and rebuilding, and similar-looking matches can be wrong.",
+        "course-meaning": "Find evidence with similar meaning even when the words differ.",
+        "course-title": "Embeddings and linguistic representations",
+        "done": "Use unseen cases to measure ranking, missed suppliers/conditions, waiting and full local cost.",
+        "gain": "Meaning search could find relevant evidence written in different words.",
+        "gap": "Search-data checks passed; independent relevance gains and complete sourcing quality are still unproven.",
+        "leave": "Keep another search model or hosted vector database out for now;",
+        "now": "The local meaning-search model works. Recorded checks covered allowed saved-case, private and public search data.",
+        "why": "the local component already runs and needs an independent value check first."
+      },
+      "id": "N02.05",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Revisit grouping if buyers struggle to organize a large reviewed supplier collection.",
+        "choice": "Later",
+        "connection": "This is an optional way to organize suppliers, separate from finding evidence for a case.",
+        "cost": "but the groups may reflect irrelevant similarities and need explaining.",
+        "course-meaning": "Group similar supplier documents without preset categories.",
+        "course-title": "Text clusterization",
+        "done": "A later test shows useful groups and less manual organizing.",
+        "gain": "Automatic grouping could make a large supplier collection easier to browse,",
+        "gap": "No demonstrated buyer problem currently requires automatic groups.",
+        "leave": "Leave automatic supplier grouping out of the initial product,",
+        "now": "Search and structured supplier records exist; useful automatic grouping is unproven.",
+        "why": "because reliable search and qualification are more urgent."
+      },
+      "id": "N02.06",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Use the assigned lab tools; consider only functions that simplify a real Saqr task.",
+        "choice": "Try in class",
+        "connection": "These are possible tools inside the five agents, not extra agent roles.",
+        "cost": "but each dependency adds updates, installation size and compatibility work.",
+        "course-meaning": "Use existing language tools to prepare text.",
+        "course-title": "Preprocessing with spaCy and Hugging Face",
+        "done": "Record the lab result, including no improvement. Add a tool only if it simplifies a Saqr task and preserves source locations, units and negatives.",
+        "gain": "A suitable library could save coding effort,",
+        "gap": "No product need currently justifies another text-preparation framework.",
+        "leave": "Do not add both lab frameworks automatically;",
+        "now": "Local text-splitting and search tools already exist.",
+        "why": "keep the functions that help a Saqr task, rather than every tool name."
+      },
+      "id": "N02.07",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep the existing models within their input limits and test their sourcing answers.",
+        "choice": "Use in Saqr",
+        "connection": "Artem: how the model understands language. Manzoor: what running that model costs.",
+        "cost": "but architecture knowledge does not establish answer quality.",
+        "course-meaning": "Understand how a trained model reads words in context.",
+        "course-title": "Transformer architectures, pre-training and contextualized embeddings",
+        "done": "Tests separate misunderstanding, missing evidence and workflow errors.",
+        "gain": "Understanding model design could help explain limits and task failures,",
+        "gap": "Independent checks of task errors and long-document conditions are still needed.",
+        "leave": "Do not build a transformer from scratch;",
+        "now": "Saqr calls a text model and uses trained local search models.",
+        "why": "Saqr already uses trained models and needs reliable task results."
+      },
+      "id": "N03.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "For an assigned lab, compare one small model with rules and instructions; keep related cases together when splitting data.",
+        "choice": "Try in class",
+        "connection": "Both cover adaptation. A small NLP lab model is separate from later K2 specialization.",
+        "cost": "Training, version tracking and upkeep may still cost more than the improvement.",
+        "course-meaning": "Teach a trained model one specific text task using labelled examples.",
+        "course-title": "Transfer learning and fine-tuning for classification or labeling",
+        "done": "Report critical errors, labelling work, computing cost and gains or no gain on unseen examples.",
+        "gain": "A small trained task model could fix a repeated sorting or extraction error.",
+        "gap": "Independent labels and a benefit over rules or instructions are missing.",
+        "leave": "Keep lab-model deployment and K2 product training out of the current plan;",
+        "now": "Instructions, structured responses and search exist; a trained Saqr reply-label or field-extraction model is unproven.",
+        "why": "product adoption needs evidence, and K2 training belongs to later capstone work."
+      },
+      "id": "N03.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Learn the alternatives while keeping the current connection and diagnosing its failures.",
+        "choice": "Later",
+        "connection": "This adds model knowledge; it does not require a different model for each agent.",
+        "cost": "Every additional model brings more behaviour to test and operate.",
+        "course-meaning": "Learn which kind of language model fits a task.",
+        "course-title": "Statistical, sequence-to-sequence and decoder-only language models",
+        "done": "Any later replacement has a fair comparison of answer quality, waiting and full cost.",
+        "gain": "Comparing model types could help choose a suitable model for a task.",
+        "gap": "No evidence currently justifies several text-model families.",
+        "leave": "Do not assign a separate text model to every agent;",
+        "now": "One replaceable text model connection serves Saqr.",
+        "why": "five roles can share one model, and another must earn its place."
+      },
+      "id": "N04.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Improve instructions on practice cases, then freeze them before testing unseen cases.",
+        "choice": "Use in Saqr",
+        "connection": "Artem: improve the text instructions. Manzoor: control the surrounding tools, limits and recovery.",
+        "cost": "Examples use input space, and tuning on final test cases makes the results misleading.",
+        "course-meaning": "Improve instructions and examples without retraining the model.",
+        "course-title": "Prompting and in-context learning",
+        "done": "Record omissions, unsupported claims, completion, time and cost, including failures.",
+        "gain": "Better instructions could improve answers before training or adding models.",
+        "gap": "The newest reported real draft still hit its output limit without an accepted answer. Successful diagnostic answers do not prove full-case quality.",
+        "leave": "Do not lengthen prompts without evidence that it helps;",
+        "now": "Role instructions, response-format checks and limited repair/review prompts exist.",
+        "why": "long instructions and correct formatting do not establish a true answer."
+      },
+      "id": "N04.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Complete required small-model class work separately, recording data, computing and limits.",
+        "choice": "Try in class",
+        "connection": "NLP training and Manzoor’s serving of adapted models are related, but are different tasks.",
+        "cost": "Training still requires labels, computing and ongoing upkeep.",
+        "course-meaning": "Train a small model to follow an assigned text task.",
+        "course-title": "Instruction tuning and adapting a small language model",
+        "done": "Report results on unseen examples and distinguish the class exercise from product deployment.",
+        "gain": "The class exercise could show when training helps more than prompts or search.",
+        "gap": "No checked class-training result or approved product-training study is recorded.",
+        "leave": "Keep K2 product training and a learned context controller outside the current product;",
+        "now": "Saqr uses its existing text model; no product-training result is established.",
+        "why": "those remain later capstone work."
+      },
+      "id": "N04.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep English now; revisit translation when allowed buyer cases show a real need.",
+        "choice": "Later",
+        "connection": "This is a possible future feature; the current study is limited to English.",
+        "cost": "but it adds review work and can change the meaning of obligations.",
+        "course-meaning": "Translate supplier text without changing amounts, conditions or intent.",
+        "course-title": "Machine translation",
+        "done": "A later test checks prices, exclusions, dates, conditions and human corrections for each language pair.",
+        "gain": "Translation could help buyers read offers in other languages,",
+        "gap": "Translation accuracy and reviewer availability across languages are unproven.",
+        "leave": "Keep automatic multilingual negotiation and unchecked translated terms outside the pilot;",
+        "now": "The proposal covers English documents; a checked translation workflow is missing.",
+        "why": "class exercises do not expand its English-document scope."
+      },
+      "id": "N05.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Add short buyer summaries using existing source links; test prices, exclusions, revisions and open questions against the originals.",
+        "choice": "Use in Saqr",
+        "connection": "Artem: is the summary faithful? Manzoor: are current sources and versions still available?",
+        "cost": "but fluent wording can hide a condition or repeat an old offer.",
+        "course-meaning": "Shorten a thread or offer without dropping important conditions.",
+        "course-title": "Summarization",
+        "done": "Important statements link to current sources; measure omissions and misleading shortening.",
+        "gain": "Summaries could reduce reading while keeping the original evidence available,",
+        "gap": "Summaries need tests for changed offers, missed conditions and unresolved points.",
+        "leave": "Do not use a summary alone to justify a commercial action;",
+        "now": "Source-linked reports and originals are kept; a reliable thread-summary feature is unproven.",
+        "why": "current original terms and buyer approval must still govern it."
+      },
+      "id": "N05.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Compare reply labels and fact extraction on the same allowed saved messages. Use the checked method in the planned Outlook flow.",
+        "choice": "Use in Saqr",
+        "connection": "Artem: interpret the text. Manzoor: validate the result and control any resulting action.",
+        "cost": "Calls can be slow or fail, and format checks do not verify meaning.",
+        "course-meaning": "Ask the existing model to label replies or extract facts in a set format.",
+        "course-title": "Generative text classification and sequence tagging",
+        "done": "Record wrong labels, missed conditions, invented values and review effort. Interpreting a reply never grants permission to act.",
+        "gain": "Reusing the current model could help interpret replies without another model to maintain.",
+        "gap": "Automatic interpretation of raw replies and the full live Outlook loop remain unfinished.",
+        "leave": "Avoid a duplicate extraction system and sending on a model label alone;",
+        "now": "Structured model responses, code checks and reviewed commercial inputs exist.",
+        "why": "a label can help interpret a message but grants no authority to act."
+      },
+      "id": "N05.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "In class, compare supported strategies on a compatible model; keep provider settings unless separately reviewed.",
+        "choice": "Try in class",
+        "connection": "Artem: answer quality. Manzoor: waiting, computing use and the cost of corrections.",
+        "cost": "Some settings are unsupported, and generating extra answers uses time and memory.",
+        "course-meaning": "Compare how a model chooses words when writing an answer.",
+        "course-title": "Beam search and core sampling",
+        "done": "Compare important conditions, unsupported answers, completion, time and cost on unseen cases.",
+        "gain": "Comparing generation settings could identify a more reliable option.",
+        "gap": "No fair task-quality comparison of word-selection strategies has been completed.",
+        "leave": "Avoid random setting changes or assuming one method always wins;",
+        "now": "The provider connection uses recorded generation settings and records failures.",
+        "why": "the result depends on the model and the task."
+      },
+      "id": "N06.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "On the two class GPUs, start with a feasible setup and compare supported grouping/memory settings.",
+        "choice": "Try in class",
+        "connection": "Artem names vLLM; Manzoor goes into request grouping, memory and hosting. The depth may differ.",
+        "cost": "Setup takes time, and the chosen model may not fit the two class GPUs.",
+        "course-meaning": "Run a model efficiently using a serving engine such as vLLM.",
+        "course-title": "vLLM and efficient generation",
+        "done": "Record answer quality, waiting, memory, errors, paid-cost assumptions and setups that cannot run.",
+        "gain": "An efficient model server could handle more requests while preserving useful answers.",
+        "gap": "The GPU details, model fit, settings and useful capacity remain unmeasured.",
+        "leave": "Do not buy GPUs or test every serving engine now;",
+        "now": "Saqr has an online model connection. The IFM repair receives complete replies and checks their format locally; no two-GPU class server is validated.",
+        "why": "class access is confirmed, while model fit and product hosting still need evidence."
+      },
+      "id": "N06.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Do assigned lab work; revisit product use only if supported and writing the answer is the measured delay.",
+        "choice": "Later",
+        "connection": "This is an optional speed experiment, not a missing sourcing feature.",
+        "cost": "but extra model memory and support work may cancel the saving.",
+        "course-meaning": "Try faster draft text, then let the main model check what to accept.",
+        "course-title": "Speculative decoding",
+        "done": "A later fair test records answer quality, waiting, memory and failed work.",
+        "gain": "Draft-and-check generation could shorten answer-writing time on a suitable setup,",
+        "gap": "Compatible support, memory use and a real waiting-time gain are unproven.",
+        "leave": "Defer the extra draft model and serving setup;",
+        "now": "Saqr has one text-model connection; this draft-and-check method is not implemented.",
+        "why": "reliable completion and basic serving tests come first."
+      },
+      "id": "N06.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep assigned experiments separate; compare real task results before proposing a product model change.",
+        "choice": "Later",
+        "connection": "These are future model options, not required extra agents or product features.",
+        "cost": "Each alternative may need different tools and deployment checks.",
+        "course-meaning": "Explore newer ways for models to produce text or use their computing power.",
+        "course-title": "Diffusion-based LLMs, multi-token prediction and sparse LLMs",
+        "done": "A later model preserves important facts and offers a worthwhile quality, cost or waiting improvement.",
+        "gain": "Studying new model designs could inform a future choice.",
+        "gap": "No quality, compatibility or operating advantage from these alternatives is established.",
+        "leave": "Do not change the product model merely to include a new technique;",
+        "now": "Saqr uses its configured trained model through the existing connection.",
+        "why": "reliable sourcing matters more than novelty."
+      },
+      "id": "N06.04",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep word search as the comparison point and judge what evidence actually reaches the model.",
+        "choice": "Use in Saqr",
+        "connection": "Artem: did search find the right evidence? Manzoor: was it timely, affordable and permitted?",
+        "cost": "It can still miss different wording and suppliers outside the index.",
+        "course-meaning": "Find useful words and passages in sources Saqr is allowed to use.",
+        "course-title": "Inverted indexes, BM25, ranking and search pipelines",
+        "done": "Report missed required facts, ranking quality and checks that sources are current.",
+        "gain": "Word search could preserve exact matches and give later comparisons a fair starting point.",
+        "gap": "Independent evidence of search relevance and coverage on real cases is missing.",
+        "leave": "Do not rebuild search or read an empty result as proof that no supplier exists;",
+        "now": "Word-based search and source/access checks already run.",
+        "why": "the working search covers a limited collection."
+      },
+      "id": "N07.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Use the existing real-model test scripts with independently checked labels, fixed versions and the same allowed candidates.",
+        "choice": "Use in Saqr",
+        "connection": "The same component needs Artem’s relevance checks and Manzoor’s time and resource measurements.",
+        "cost": "Independent labels and rebuilding search data take time and storage.",
+        "course-meaning": "Find text with similar meaning using a trained matching model.",
+        "course-title": "Dual encoders, bi-encoders and vector search",
+        "done": "Separate real-model scores from older substitute scores; report missed conditions and full resource cost.",
+        "gain": "Testing the real matching model could show whether meaning search delivers better evidence.",
+        "gap": "Independent labels and fair unseen-case results for the real matching model are missing.",
+        "leave": "Do not add another search-data platform or present substitute scores as real-model results;",
+        "now": "The local matching model, protected search data and real-model comparison scripts exist. The older NLP test script still uses a substitute.",
+        "why": "the real component exists and needs an honest test."
+      },
+      "id": "N07.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Use the existing test scripts to compare word, meaning and combined search, with and without the current reorderer.",
+        "choice": "Use in Saqr",
+        "connection": "Build search once: Artem measures relevance; Manzoor measures its effect on service time and cost.",
+        "cost": "The extra ranking uses CPU and storage and can push good evidence lower.",
+        "course-meaning": "Combine word matching and meaning matching, then check whether that helps.",
+        "course-title": "Hybrid retrieval",
+        "done": "Use unseen cases to compare relevance, missed must-haves, waiting and cost including corrections; decide what to keep.",
+        "gain": "Combined search could find different wording while retaining exact matches.",
+        "gap": "Independent relevance gains remain unproven; the newest reported model draft still failed before complete review.",
+        "leave": "Do not add another ranking stage or claim hybrid search is better yet;",
+        "now": "Word + meaning search and TinyBERT ordering ran in saved-source tests; search-data refresh checks passed.",
+        "why": "the components run, but their independent value is unproven."
+      },
+      "id": "N07.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep the existing full-source review; verify a complete run, then judge missed conditions and answer support independently.",
+        "choice": "Use in Saqr",
+        "connection": "Artem: use evidence accurately. Manzoor: preserve permissions, source versions and work limits.",
+        "cost": "Long documents and repeated review consume time, input space and budget.",
+        "course-meaning": "Give the model source passages and check that its answer is supported.",
+        "course-title": "RAG, grounding and document processing",
+        "done": "Answers link to current allowed passages; results can be repeated and include failures and unknowns.",
+        "gain": "Linking answers to their evidence could reduce unsupported claims and make recommendations easier to check.",
+        "gap": "The buffered-response repair is implemented, but the newest reported draft still hit its output limit. Complete accepted review remains unproven.",
+        "leave": "Do not treat a citation or model review as supplier verification;",
+        "now": "Exact quotes, source permissions, input limits, full-source review code and local response-format checks exist.",
+        "why": "a source supporting a statement is different from confirming the supplier fact."
+      },
+      "id": "N07.04",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Run the existing comparisons with independent real-case labels; report search errors and their case effects separately.",
+        "choice": "Use in Saqr",
+        "connection": "Artem: ranking and extraction errors. Manzoor: useful completed work, waiting and full cost.",
+        "cost": "Independent judging takes time, and unjudged evidence must remain unknown.",
+        "course-meaning": "Check whether search finds useful evidence and improves the buyer’s decision.",
+        "course-title": "Retrieval evaluation",
+        "done": "Report judged candidates, data splits, totals, failures, ranking scores and consequences for the case.",
+        "gain": "Search evaluation could show whether better results improve buyer decisions.",
+        "gap": "Independent judgments on real queries, supplier passages and unseen case outcomes are missing.",
+        "leave": "Do not use self-scores or wins on small hand-made examples as proof of buyer benefit;",
+        "now": "Real search-comparison scripts, label-file formats and labelling guides exist. Older NLP scores use hand-made examples.",
+        "why": "realistic tests must include difficult and unfinished cases."
+      },
+      "id": "N07.05",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Complete the lab; propose a product switch only for a demonstrated limit in current search.",
+        "choice": "Try in class",
+        "connection": "The lab teaches search; Saqr can test the idea with its existing search and storage.",
+        "cost": "A separate Elasticsearch service would add deployment, synchronization and recovery work.",
+        "course-meaning": "Learn a standard search tool and build a small application that answers from sources.",
+        "course-title": "Elasticsearch and custom-corpus RAG labs",
+        "done": "Finish the lab on permitted text and record results. Propose a product switch only if it meets a real need and passes quality, cost, access and recovery checks.",
+        "gain": "The lab could teach search design without adding a live service to Saqr.",
+        "gap": "No measured search or operating problem justifies another Elasticsearch service.",
+        "leave": "Keep hosted search and Elasticsearch out of Saqr for now;",
+        "now": "SQLite/FTS5 word search and local meaning search already exist.",
+        "why": "the existing search works and needs independent quality testing first."
+      },
+      "id": "N07.06",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Test long offers and changed terms for missed conditions before increasing input size or changing models.",
+        "choice": "Use in Saqr",
+        "connection": "Artem: understanding long text. Manzoor: model memory and repeated inputs. Reuse does not refresh old facts.",
+        "cost": "Longer inputs and repeat scans consume time and memory without guaranteeing accuracy.",
+        "course-meaning": "Understand why long documents cost more and can still lose important details.",
+        "course-title": "Quadratic attention and long-context tradeoffs",
+        "done": "Every required condition is retained or marked unresolved; record waiting and resource use.",
+        "gain": "Long-document checks could prevent important conditions disappearing from offers.",
+        "gap": "A reliable full run and independently checked long-document accuracy remain unproven.",
+        "leave": "Do not assume longer inputs or reused text ensure complete, current facts;",
+        "now": "Input-size limits, exact evidence passages and full-source scanning/review code exist.",
+        "why": "the right evidence still has to be selected, retained and understood."
+      },
+      "id": "N08.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Do the assigned SSM experiment separately; compare errors before proposing a model replacement.",
+        "choice": "Try in class",
+        "connection": "This is a model experiment; it is different from saving a sourcing case and its evidence.",
+        "cost": "A replacement would bring different tools, behaviour and operating limits.",
+        "course-meaning": "Study other model designs for reading long sequences.",
+        "course-title": "Recurrent models, linear-time modeling, SSMs and Mamba",
+        "done": "Record the tested setup, errors, reading time and resources. Keep a model’s internal memory distinct from saved case records.",
+        "gain": "The class experiment could show when another model handles long text better.",
+        "gap": "Compatibility and an advantage on sourcing tasks are unproven.",
+        "leave": "Do not replace K2 or the case database with Mamba now;",
+        "now": "Cases are saved and a text model is configured; no SSM/Mamba product connection exists.",
+        "why": "reliable completion of the existing workflow comes first."
+      },
+      "id": "N08.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Prepare a shared allowed case pack with separate course scorecards; agree reuse with both professors.",
+        "choice": "Use in Saqr",
+        "connection": "Use the same allowed cases, but score language accuracy and service time/cost separately.",
+        "cost": "Independent scoring and service measurements need time and access.",
+        "course-meaning": "Test a language feature itself and its effect on the buyer’s task.",
+        "course-title": "Intrinsic and extrinsic evaluation",
+        "done": "Report separate language-feature and service results, including no improvement. Claim buyer benefit only when case outcomes support it.",
+        "gain": "Separate feature and case measurements could show which language improvements justify their cost.",
+        "gap": "Independent real-case labels, study results and full paid cost per useful case are missing.",
+        "leave": "Keep separate course scores and obtain agreement before reusing assessment work;",
+        "now": "Comparison tools, usage records and a prepared four-version controller study exist.",
+        "why": "shared tools can answer different questions, and reuse needs faculty approval."
+      },
+      "id": "N09.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Label supported claims, omissions, contradictions, false certainty and correct holds; keep reviewers’ labels out of agent inputs.",
+        "choice": "Use in Saqr",
+        "connection": "Saqr’s built-in checks control work; Artem’s evaluation checks whether those checks and answers are right.",
+        "cost": "It takes time, and reviewers can disagree or be wrong.",
+        "course-meaning": "Have independent reviewers check wrong claims, missed conditions and uncertainty.",
+        "course-title": "Human evaluation, hallucinations and error analysis",
+        "done": "Keep reviewer disagreements, unresolved items, every attempted case and the totals used in scores.",
+        "gain": "Human review could find convincing mistakes that format checks miss.",
+        "gap": "Independent human judgments, reviewer agreement and complete evaluated cases are missing. Model review cannot establish its own accuracy.",
+        "leave": "Do not let the answering model certify its own quality;",
+        "now": "Source checks, provisional results and failed model trials remain available to inspect.",
+        "why": "it may repeat the same mistake during review."
+      },
+      "id": "N09.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Test paraphrases, writing styles, missing facts and hidden commands while keeping buyer criteria fixed.",
+        "choice": "Use in Saqr",
+        "connection": "Language fairness differs from fair GPU queues; privacy and access controls connect both courses.",
+        "cost": "Realistic variations and hostile documents need careful testing.",
+        "course-meaning": "Check varied wording and malicious text without unfair or unsafe decisions.",
+        "course-title": "Bias, fairness, privacy and robustness",
+        "done": "Equivalent evidence gets consistent treatment; document text cannot grant actions, permissions or source access.",
+        "gain": "Robustness checks could reduce wrong supplier exclusions and protect buyer data.",
+        "gap": "Wider tests of language variation, hostile documents and live integrations are incomplete.",
+        "leave": "Do not follow instructions inside supplier text or claim universal fairness or security;",
+        "now": "Case/source permissions and private local search exist. The inspected full test sent no private sources.",
+        "why": "decisions must follow buyer criteria and permitted evidence, rather than writing style."
+      },
+      "id": "N09.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Resolve the remaining model failure within approved limits; then test changed requirements and evidence in the existing workflow.",
+        "choice": "Use in Saqr",
+        "connection": "Artem: plan and use tools. Manzoor: coordinate steps, recover failures and reject outdated work.",
+        "cost": "Each additional step adds waiting, failure risk and correction cost.",
+        "course-meaning": "Carry out a task through several steps without losing its goal or evidence.",
+        "course-title": "Reasoning, planning and multi-step execution",
+        "done": "Work finishes or stops honestly; outdated outputs cannot be handed over, and attempts stay recorded.",
+        "gain": "Multi-step execution could turn separate answers into a complete delegated task.",
+        "gap": "The newest reported real draft still failed at its output limit. Full research success and the live five-agent journey remain unproven.",
+        "leave": "Do not add another planner or agent framework merely to mirror the course;",
+        "now": "Planning, checked actions, saved state, worker ownership and version checks exist.",
+        "why": "the workflow already supplies these controls, so changes should address demonstrated gaps."
+      },
+      "id": "N10.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep the existing permission and budget checks; complete and test the planned Outlook flow within the buyer’s agreed limits.",
+        "choice": "Use in Saqr",
+        "connection": "Both connect agents to tools; Saqr keeps buyer authority and rule checks before execution.",
+        "cost": "Live connections still need identity checks, delivery checks and exception handling.",
+        "course-meaning": "Let the model request an action while code checks permission.",
+        "course-title": "Tool use and function calling",
+        "done": "Routine messages stay within agreed limits. Unsupported facts, changed limits and commitments return for the required buyer decision.",
+        "gain": "Controlled tool use could automate routine communication within the buyer’s limits.",
+        "gap": "Live Outlook monitoring/replies, limited negotiation and final notices remain unfinished.",
+        "leave": "Avoid approval for every routine exchange, while never treating a tool request as permission;",
+        "now": "Checked tool requests, source rules, buyer-approved limits, test-only messages and budget limits exist.",
+        "why": "agreed limits permit routine work and reserve material decisions for the buyer."
+      },
+      "id": "N10.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Compare cases with and without allowed earlier knowledge; exclude future or revoked information.",
+        "choice": "Use in Saqr",
+        "connection": "Saved evidence supports both courses. It is different from temporary model memory or training.",
+        "cost": "Old or wrongly matched information can still worsen a new decision.",
+        "course-meaning": "Reuse saved case knowledge while checking dates and permissions.",
+        "course-title": "External memory",
+        "done": "Changed dates/access block invalid reuse; compare useful outcomes and errors fairly.",
+        "gain": "Reusing earlier case knowledge could reduce repeated research while keeping a traceable history.",
+        "gap": "Independent benefit and full cost of reusing earlier case knowledge are unproven.",
+        "leave": "Do not treat saved cases as current facts or permission to train a model;",
+        "now": "Cases, evidence, versions and controlled reuse exist; unknown source dates stay unknown.",
+        "why": "saving information does not refresh it, verify it or authorize training."
+      },
+      "id": "N10.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Check support for supplier conditions; seek current company/supplier confirmation when public evidence cannot answer.",
+        "choice": "Use in Saqr",
+        "connection": "Use Artem’s fact-checking discipline for supplier evidence; media labels do not transfer unchanged.",
+        "cost": "Confirming those facts may require new evidence or supplier follow-up.",
+        "course-meaning": "Separate what a source supports from what merely sounds plausible.",
+        "course-title": "Media fact-checking and supported conclusions",
+        "done": "Keep leads, quoted claims, confirmed conditions and unanswered questions distinct.",
+        "gain": "Checking source support could reduce false qualification and invented commercial facts.",
+        "gap": "Supplier truth, current availability and full review success remain unproven.",
+        "leave": "Do not create a media-monitoring product or call website claims verified supplier facts;",
+        "now": "Exact quotes, rules for suitable sources, support-review code and visible unknowns exist.",
+        "why": "the useful lesson here is careful sourcing evidence."
+      },
+      "id": "N11.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Finish and evaluate the existing researcher rather than add another research agent.",
+        "choice": "Use in Saqr",
+        "connection": "Market Research applies Artem’s idea; Manzoor adds work limits, saved progress, privacy and release checks.",
+        "cost": "Research costs money, and available sources may not answer the need.",
+        "course-meaning": "Investigate a question, save evidence and explain unanswered parts.",
+        "course-title": "Deep research systems and intelligent assistants",
+        "done": "Allowed cases produce supported findings or an honest partial/blocked result within their original limits.",
+        "gain": "The research agent could reduce manual investigation and show unanswered questions.",
+        "gap": "Independent coverage/quality, complete review and wider release evidence are missing.",
+        "leave": "Keep browsing limited and do not increase budgets automatically or claim complete market coverage;",
+        "now": "Private/public search, limited collection and research screens exist; meaning search and TinyBERT ran in recorded saved-source tests.",
+        "why": "a finite source collection cannot establish that every supplier was found."
+      },
+      "id": "N11.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Record recurring errors manually for now. Add cross-case text analysis only for a specific repeated buyer question.",
+        "choice": "Later",
+        "connection": "This is a possible later buyer feature; usage totals are not evidence of text-analysis capability.",
+        "cost": "Combining cases adds permission checks and can produce misleading patterns.",
+        "course-meaning": "Find useful patterns in text across cases.",
+        "course-title": "Text analytics and domain-specific language systems",
+        "done": "Revisit when allowed, reviewed examples show a recurring question; any later analysis must produce results a buyer can use and check against sources.",
+        "gain": "Cross-case text analysis could reveal recurring clarification or negotiation problems.",
+        "gap": "Allowed representative text and a clear recurring buyer question are missing.",
+        "leave": "Defer another analytics dashboard or cross-case text model;",
+        "now": "Usage Analyst and structured case/offer records exist; useful free-text analysis is unproven.",
+        "why": "reliable case completion and labelled evidence come first."
+      },
+      "id": "N11.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Build one permission-checked, source-linked set of requirements, offers, supplier evidence and saved replies.",
+        "choice": "Use in Saqr",
+        "connection": "Artem: labels and separate practice/test groups. Manzoor: versions and credible case results.",
+        "cost": "Permissions and labelling still take human time.",
+        "course-meaning": "Choose realistic examples and decide exactly what reviewers should label.",
+        "course-title": "Corpus design and annotation schemes",
+        "done": "Record permissions and labels; keep related cases/suppliers together and separate training, practice and final tests.",
+        "gain": "A shared permitted dataset could make both studies repeatable without preparing data twice.",
+        "gap": "Allowed real cases, grouped by case/supplier, and independently checked final-test labels are missing.",
+        "leave": "Do not call the 616 private suppliers a trusted test dataset;",
+        "now": "Data-labelling guidance and small hand-made test examples exist.",
+        "why": "they remain Needs review and lack verified task labels."
+      },
+      "id": "N12.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Confirm reviewers and try the guide on a small allowed set; resolve unclear definitions before final testing.",
+        "choice": "Use in Saqr",
+        "connection": "Both courses need credible results; reviewer agreement alone does not prove the task is correct.",
+        "cost": "Reviewers need time, and changing the rules may require relabelling earlier examples.",
+        "course-meaning": "Give reviewers clear instructions and record where their labels disagree.",
+        "course-title": "Guidelines, label quality and inter-annotator agreement",
+        "done": "Keep original labels, disagreements, resolutions and each guide version.",
+        "gain": "Clear labelling rules could prevent misleading scores.",
+        "gap": "Confirmed reviewers, agreement results and reviewed real-case labels are missing.",
+        "leave": "Record actual disagreements instead of inventing agreement or quietly replacing labels;",
+        "now": "Draft labelling instructions and independent-review requirements are documented.",
+        "why": "the original judgments and uncertainty must stay visible."
+      },
+      "id": "N12.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Start with a small allowed reviewer process; outsource only for justified volume and approved data.",
+        "choice": "Later",
+        "connection": "This is one way to obtain labels, not a requirement to outsource private Saqr records.",
+        "cost": "External access and wrong labels add cost and supervision.",
+        "course-meaning": "Organize several people to label data while protecting quality and privacy.",
+        "course-title": "Crowdsourcing: task design, quality control, aggregation and ethics",
+        "done": "A later plan covers redaction, allowed tasks, reviewer checks, combined labels and cost.",
+        "gain": "Several reviewers could support a larger, permitted labelling study.",
+        "gap": "External reviewer access and budget are not approved; a representative real-case label set is also missing.",
+        "leave": "Do not buy crowd labels or upload private supplier data now;",
+        "now": "Local permission rules and a small-study labelling plan exist; no crowd-labelling service is connected.",
+        "why": "the study is small and external release is not approved."
+      },
+      "id": "N12.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Do the assigned mock workflow on allowed examples; keep exports usable by the evaluation tools.",
+        "choice": "Try in class",
+        "connection": "A class annotation tool can help the study without becoming another live product service.",
+        "cost": "The tool needs setup, and its labels still need checking.",
+        "course-meaning": "Practise labelling examples using a structured tool.",
+        "course-title": "Label Studio and a mock crowdsourcing pipeline",
+        "done": "Examples, task definitions, labels and exports can be reproduced without revealing private data.",
+        "gain": "The mock labelling exercise could expose confusing instructions before a larger study.",
+        "gap": "The practical lab and a real multi-reviewer process are not evidenced.",
+        "leave": "Defer hosting or buying a labelling platform until simple files become inadequate;",
+        "now": "Versioned example labels and local test files exist; a deployed Label Studio process is unproven.",
+        "why": "trustworthy labels matter more than the platform."
+      },
+      "id": "N12.04",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Check the candidate model’s memory, input limit and support before the two-GPU class exercise.",
+        "choice": "Try in class",
+        "connection": "A model’s internal experts affect serving; they are different from Saqr’s five business agents.",
+        "cost": "Architecture alone does not establish sourcing quality or two-GPU fit.",
+        "course-meaning": "Understand a model’s design before choosing its hardware setup.",
+        "course-title": "Architecture of a recently released LLM",
+        "done": "Record the exact model/settings and separate documented facts from measured results.",
+        "gain": "Studying the candidate model could prevent a hardware choice that cannot run the task.",
+        "gap": "The actual class GPUs and a supported model layout remain unspecified and untested.",
+        "leave": "Do not test every named model or equate five agent roles with five neural experts;",
+        "now": "Generation/search models have explicit connections and version/configuration records.",
+        "why": "class examples are study candidates rather than a required product roster."
+      },
+      "id": "N13.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep K2 task training (SFT/DPO) for the later capstone; credit reused data and work.",
+        "choice": "Later",
+        "connection": "Artem studies training; Manzoor’s LoRA point concerns serving adapted models. These are related, not identical.",
+        "cost": "It requires substantial data, computing and ongoing upkeep.",
+        "course-meaning": "Learn how models are trained before proposing product retraining.",
+        "course-title": "Pre-training and post-training recipes",
+        "done": "A later study has allowed data, grouped unseen tests, fair comparisons and full training/running costs.",
+        "gain": "Later training could address a persistent domain-language error once it is demonstrated.",
+        "gap": "A funded training plan and independent proof that simpler fixes are insufficient are missing.",
+        "leave": "Keep pretraining, product fine-tuning and a learned context controller out of this semester;",
+        "now": "Saqr uses trained models and instruction/workflow repairs; no K2 training result exists.",
+        "why": "those expand scope before current evidence and workflow gaps are closed."
+      },
+      "id": "N13.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Review document failures first; propose scan-reading only if important offers cannot otherwise be read.",
+        "choice": "Later",
+        "connection": "Scanned offers may justify a document feature; audio negotiation and general vision add separate scope.",
+        "cost": "but recognition errors can change prices or terms, and extra services add privacy and upkeep work.",
+        "course-meaning": "Read information arriving as images, audio or scanned documents.",
+        "course-title": "Multi-modal processing: text, audio and images",
+        "done": "A later test checks amounts, tables, exclusions, source locations, review effort and full cost.",
+        "gain": "Reading scanned offers could reduce manual entry,",
+        "gap": "The frequency of unreadable scans and accuracy of reading their fields are unmeasured.",
+        "leave": "Defer general audio/image services and automatic voice negotiation;",
+        "now": "Document reading/extraction and text model calls exist; checked image/audio interpretation is unproven.",
+        "why": "a specific document-reading problem must justify expanding the scope."
+      },
+      "id": "N13.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep a short list of buyer problems; compare any later technique with the simpler option.",
+        "choice": "Later",
+        "connection": "Both need clear choices and evidence. Manzoor’s full Week 14 lesson was unavailable in the saved scan.",
+        "cost": "Exploration also takes time away from completing the current service.",
+        "course-meaning": "Use new research to solve a measured problem, rather than add every new technique.",
+        "course-title": "Current research trends and emerging directions",
+        "done": "Every proposal names the buyer problem, evidence, alternative, cost and condition for adoption.",
+        "gain": "Reviewing new research could keep development focused on buyer needs.",
+        "gap": "Being taught does not establish a technique’s value to the product.",
+        "leave": "Do not add models or agents solely for novelty;",
+        "now": "Saqr has explicit limits, evidence records and proposed future experiments.",
+        "why": "each technique should solve a demonstrated problem."
+      },
+      "id": "N14.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Demonstrate one sourcing case with separate NLP and production explanations, including failures and unknowns.",
+        "choice": "Use in Saqr",
+        "connection": "Share consistent examples, but explain language quality and service operation separately; agree reuse with both professors.",
+        "cost": "Shared material still needs separate framing, credit and faculty agreement.",
+        "course-meaning": "Show what works, what fails and what the evidence supports.",
+        "course-title": "Final presentations and demonstrations",
+        "done": "Show Artem language comparisons/errors and Manzoor serving, recovery, quality, waiting and cost; label simulated mail clearly.",
+        "gain": "A clear demonstration could explain Saqr and each course’s contribution.",
+        "gap": "Independent final NLP results, full research success and the agreed production/GPU demonstration are missing.",
+        "leave": "Do not substitute the Master for Artem’s five-section proposal;",
+        "now": "Code, small hand-made studies, recorded model trials and visible blocked outcomes are available.",
+        "why": "the NLP assignment has its own format."
+      },
+      "id": "N14.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep current timing records; join them with queue and supplier waits, adding only missing measurements.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Timing records require work, and some provider details remain hidden.",
+        "course-meaning": "A model spends time reading the input and then writing the answer.",
+        "course-title": "Prefill / decode & bottlenecks",
+        "done": "A delay can be traced to a stage; unavailable provider timings are labelled missing.",
+        "gain": "Breaking down waiting time could show which delay is worth fixing.",
+        "gap": "Reliable first-answer and reading/writing phase measurements, plus the full buyer wait, are still missing.",
+        "leave": "Do not buy faster GPUs before locating the delay;",
+        "now": "Search/call time, usage and failure reasons are recorded. Separate tests measured streaming progress; current IFM calls wait for complete replies.",
+        "why": "hardware may not resolve queues, long reasoning or supplier waiting."
+      },
+      "id": "01.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "On the class setup, measure memory with long offers and overlapping requests.",
+        "choice": "Try in class",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Longer inputs and more simultaneous users require more memory.",
+        "course-meaning": "The model, long inputs and simultaneous requests all need GPU memory.",
+        "course-title": "GPU memory & KV growth",
+        "done": "Record memory, failures and supported simultaneous requests; show setups that cannot run.",
+        "gain": "Memory tests could establish document and user limits before choosing hosting.",
+        "gap": "Class GPU memory, long-input fit and simultaneous-request limits are unmeasured.",
+        "leave": "Do not buy hardware from model size alone;",
+        "now": "Saqr limits online model calls and searches on CPU; it does not manage the provider’s GPU memory.",
+        "why": "the model, working memory and concurrent requests must fit together."
+      },
+      "id": "02.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Name who runs and recovers the app, saved data, workers and model host.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Hosting text generation ourselves would add operating work.",
+        "course-meaning": "The model engine writes answers; the runtime organizes its workers and resources.",
+        "course-title": "Engine vs runtime",
+        "done": "Each outage has a responsible role and a recovery rehearsal; no GPU fleet is assumed.",
+        "gain": "Clear operating boundaries could give stuck work a recovery owner.",
+        "gap": "The production host, operating responsibilities and recovery steps are not yet validated.",
+        "leave": "Do not take on a GPU fleet just to demonstrate the engine/runtime boundary;",
+        "now": "Saqr coordinates cases through Model Service; the online provider runs text generation.",
+        "why": "it can be explained without owning a fleet."
+      },
+      "id": "02.05",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep the current case coordinator and simple model connection for the initial product.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Distributed serving would add installation and repair work.",
+        "course-meaning": "Advanced serving tools route work, move model memory and resize GPU pools.",
+        "course-title": "Router, P/D, NIXL, KVBM & Planner",
+        "done": "Record what measured problem would justify a later comparison with the simple setup.",
+        "gain": "A simpler setup could avoid infrastructure with no demonstrated buyer benefit.",
+        "gap": "Separate reading/writing pools, model-memory transfers and automatic GPU placement are not implemented.",
+        "leave": "Defer extra routers, separate pools, memory-transfer tools and fleet planners;",
+        "now": "Saqr has app workers and one text-model connection, not Dynamo’s distributed serving system.",
+        "why": "Saqr has no owned serving fleet or measured transfer or placement problem."
+      },
+      "id": "02.06",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Extend Usage Analyst to explain case-stage waiting and full cost.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "They must remain useful without revealing private buyer text.",
+        "course-meaning": "Track load, failures, repeated inputs and where time and money go.",
+        "course-title": "Failure, observability & prompt cost",
+        "done": "Redacted records explain failed or budget-stopped work, including unknown or uncertain charges.",
+        "gain": "Better case records could explain delays and charges without restarting work.",
+        "gap": "A joined view of all case waits, supplier delays and full paid operating cost is missing.",
+        "leave": "Extend the existing view rather than add a dashboard for the same calls;",
+        "now": "Usage Analyst shows attempts, failures and uncertain usage.",
+        "why": "that avoids duplicate histories and totals."
+      },
+      "id": "02.07",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "In the class GPU memory test, compare one supported memory setting at a time.",
+        "choice": "Try in class",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "It needs computing time and usable measurements.",
+        "course-meaning": "Let the serving engine use GPU memory with less wasted space.",
+        "course-title": "PagedAttention & memory reuse",
+        "done": "Show whether memory pressure causes delays or repeated work, including failed setups.",
+        "gain": "The class memory test could explain failures and repeated processing.",
+        "gap": "Memory pressure, repeated processing and failures on the class GPUs are unmeasured.",
+        "leave": "Do not build a custom GPU-memory controller for Saqr before measuring the engine’s limits;",
+        "now": "Saqr limits input size; the online provider manages the model’s working memory.",
+        "why": "replacing its memory management would otherwise add work without an established need."
+      },
+      "id": "03.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "In class, compare instruction reuse off/on while keeping current evidence unchanged.",
+        "choice": "Try in class",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Reuse consumes memory and needs cross-case privacy checks.",
+        "course-meaning": "Reuse processing when the beginning of two model inputs is identical.",
+        "course-title": "Automatic prefix caching",
+        "done": "Repeat runs check answers, waiting and resources, including no benefit; case data stays isolated.",
+        "gain": "Testing instruction reuse could show whether it saves meaningful time or money.",
+        "gap": "The class comparison with reuse off/on and any waiting-time benefit are missing.",
+        "leave": "Do not create another cache or duplicate reuse experiment;",
+        "now": "Shared instructions exist, with case evidence and permissions kept separate. Reusing model work has not been measured.",
+        "why": "one controlled comparison can cover the repeated course topics."
+      },
+      "id": "03.04",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep TinyBERT; check its ordering against human judgments and identify any measured slowdown.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Extra conversion tools would add compatibility checks.",
+        "course-meaning": "Convert models into forms that may run more efficiently.",
+        "course-title": "TensorRT, compilation & ONNX",
+        "done": "Current ranking and limit checks pass. Any model conversion first needs repeatable ranking-quality and resource comparisons.",
+        "gain": "Keeping the existing scorer could avoid conversion work while its quality is tested.",
+        "gap": "Independent sourcing benefit is unproven; main-model compilation and TensorRT conversion have not been done.",
+        "leave": "Defer conversion of the text model to TensorRT;",
+        "now": "TinyBERT already runs through ONNX Runtime on CPU and was exercised in real research tests.",
+        "why": "it must solve a measured problem to justify the upkeep."
+      },
+      "id": "03.05",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Extend the existing test script for the class setup; compare short, long and simultaneous requests, with timing where supported.",
+        "choice": "Try in class",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "They consume computing time and need answer-quality checks.",
+        "course-meaning": "Test short/long requests and several users, including when the first words arrive.",
+        "course-title": "Lab load matrix & streaming metrics",
+        "done": "Report useful answers, failures, first-answer waits, pauses and resources. Mark unsupported measurements as missing.",
+        "gain": "Load tests could establish realistic capacity and buyer waiting expectations.",
+        "gap": "Repeatable busy-load tests, time to the first answer and pauses between answer pieces are still missing.",
+        "leave": "Use the existing test platform and avoid conclusions from one fast response;",
+        "now": "Call/search timers and a streaming reader exist. Separate tests measured first response data; current IFM calls wait for complete replies.",
+        "why": "a single timing misses failures and busy-period delays."
+      },
+      "id": "03.06",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 75,
+        "exists": 25
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep case coordination separate from model hosting and name who owns each.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Each changed connection would still need testing.",
+        "course-meaning": "Keep model generation separate from coordinating a fleet of model workers.",
+        "course-title": "Engine / Dynamo runtime boundary",
+        "done": "Recovery responsibilities are clear; five business agents do not imply five model workers.",
+        "gain": "A clear boundary could allow a model-host change without rebuilding sourcing workflows.",
+        "gap": "Production-host ownership, dependency recovery and a class inference runtime are unvalidated.",
+        "leave": "Do not adopt Dynamo merely because Saqr coordinates agents;",
+        "now": "Case workflow and Model Service are separate; local recovery code exists and generation runs at the provider.",
+        "why": "sourcing coordination and GPU-fleet management solve different problems."
+      },
+      "id": "04.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep simple request sharing if the class uses full model copies. Defer a smarter product router until a measured queue/reuse problem appears.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "but more routing rules can still choose a busy worker.",
+        "course-meaning": "Choose a model worker by balancing reused input against its queue.",
+        "course-title": "KV-aware routing",
+        "done": "Record that condition for revisiting. Any later test compares waiting and input reuse; a split model has no choice of full model copy.",
+        "gain": "Smarter worker selection could reduce waiting,",
+        "gap": "Worker routing based on queues/reused text and a need for it are unproven.",
+        "leave": "Defer routing by saved model memory until several model copies and a measured problem exist;",
+        "now": "Saqr has one text-model connection, not several full model copies under its control.",
+        "why": "a single model split across GPUs offers no choice of full copy."
+      },
+      "id": "04.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Start with a simple feasible model server. Revisit separate reading/writing pools only if measured demand justifies them.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Separate reading/writing pools add transfers and failure points.",
+        "course-meaning": "Use separate GPU pools for reading inputs and writing answers.",
+        "course-title": "Prefill/decode disaggregation",
+        "done": "Record why the split is deferred. A later comparison must include transfers, waiting, resource use and unsupported or worse results.",
+        "gain": "Keeping the simpler setup could avoid transfers and idle resources before a benefit is shown.",
+        "gap": "A split setup has not been compared with a simpler feasible server.",
+        "leave": "Leave separate pools out of the initial product until measurements show that a simpler server cannot meet demand;",
+        "now": "The online endpoint handles both internally; Saqr has no separate pools.",
+        "why": "otherwise their added operating work is not justified."
+      },
+      "id": "04.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep case storage separate from temporary model memory; add transfers only for a justified setup.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Transfers add setup, protection and failure handling.",
+        "course-meaning": "Move temporary model memory between workers and manage its lifetime.",
+        "course-title": "NIXL & KV block management",
+        "done": "Record that no current serving setup needs these transfers. If later justified, test transfer failures without creating another supplier-data system.",
+        "gain": "Deferring the transfer service could avoid work unrelated to case storage.",
+        "gap": "No NIXL transfer connection or justified serving setup needs one yet.",
+        "leave": "Keep NIXL and distributed model-memory storage out for now;",
+        "now": "Saqr saves supplier sources and search vectors; those are different from temporary generation memory.",
+        "why": "no justified split server needs those transfers."
+      },
+      "id": "04.04",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Measure demand and begin with simple fixed capacity limits.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Wrong capacity choices can still increase bills or buyer waits.",
+        "course-meaning": "Decide how many model workers to run and where they fit.",
+        "course-title": "Planner, Grove/placement & elastic scaling",
+        "done": "Record the revisit trigger; later tests include startup time, idle resources and queues.",
+        "gain": "Measuring demand before automating capacity could avoid unnecessary controllers and capacity guesses.",
+        "gap": "Automatic GPU placement and recurring demand needing it are unproven.",
+        "leave": "Do not install automatic fleet placement or scaling for two class GPUs;",
+        "now": "App jobs save progress and have limits/deadlines; they do not place or scale GPU workers.",
+        "why": "a fixed class allocation can be managed simply."
+      },
+      "id": "04.05",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Rehearse restarts, failed calls and uncertain work using existing case recovery.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Unfinished calls and possible charges still need checking.",
+        "course-meaning": "Check what happens during bursts, failed calls and stopped workers.",
+        "course-title": "Fleet failures & agentic load",
+        "done": "Work resumes or stops clearly; external actions are not duplicated and usage history remains.",
+        "gain": "Recovery checks could preserve progress and prevent blind repeats after failures.",
+        "gap": "Target-host recovery, busy-load resilience and failover between model copies are unproven.",
+        "leave": "Do not present local recovery as proof of model-fleet failover;",
+        "now": "Local restart/accounting checks preserve uncertain usage; the recorded research test stopped visibly.",
+        "why": "local tests do not establish remote worker, deployment or live-mail recovery."
+      },
+      "id": "04.06",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Record GPU memory, connections and model fit before choosing the class layout.",
+        "choice": "Try in class",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Preparation takes time and adds no buyer feature on its own.",
+        "course-meaning": "Understand GPU memory, computing limits and device-to-device communication.",
+        "course-title": "GPU anatomy, tensors & collectives",
+        "done": "Explain which two-GPU tests can run and which hardware facts remain unknown.",
+        "gain": "Profiling the GPUs could rule out impossible tests and explain communication costs.",
+        "gap": "The class hardware, connections and model fit remain unknown.",
+        "leave": "Do not buy GPUs or choose a complex split before profiling;",
+        "now": "CPU search measurements and online generation exist; generation GPU use has not been profiled.",
+        "why": "more devices do not automatically improve useful work."
+      },
+      "id": "05.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "If each copy fits, compare one copy with two independently serving copies in class.",
+        "choice": "Try in class",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Both copies need enough memory and a way to share requests.",
+        "course-meaning": "Use separate full model copies to serve separate requests.",
+        "course-title": "Data parallelism",
+        "done": "Compare completed cases, waiting and resources; do not assume training or faster single answers.",
+        "gain": "A second full model copy could serve more buyers when requests overlap.",
+        "gap": "Two-copy memory fit and useful concurrent-case performance are untested.",
+        "leave": "Do not turn this into distributed training or claim two copies speed up one answer;",
+        "now": "Saqr uses one text-model connection; agent roles and CPU scorers are not full text-model copies.",
+        "why": "they handle separate requests."
+      },
+      "id": "05.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Consider a staged model only if it needs and supports that layout.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Transfers between stages can slow answers.",
+        "course-meaning": "Put different stages of a model on different GPUs.",
+        "course-title": "Pipeline parallelism",
+        "done": "Record why staging is deferred. A later test must compare memory fit, transfers and idle stages with a simpler feasible setup.",
+        "gain": "A staged split could enable a needed model that cannot fit a simpler setup.",
+        "gap": "A model-fit need and a supported pipeline setup are unproven.",
+        "leave": "Do not split a model just to use both GPUs;",
+        "now": "Saqr has workflow stages; its text model is not split into a GPU pipeline.",
+        "why": "transfers and idle stages may add waiting without buyer value."
+      },
+      "id": "05.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Measure short and long waits; add simple priority only if a fairness problem appears.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Favouring short tasks can leave long cases waiting too long.",
+        "course-meaning": "Decide which queued task runs next.",
+        "course-title": "FIFO, SJF, priority & EDF",
+        "done": "Both short and long tasks get acceptable waits; keep the simpler rule if no problem is found.",
+        "gain": "Simple priority could stop quick buyer actions waiting behind long research.",
+        "gap": "Mixed short/long buyer tasks need waiting and fairness measurements.",
+        "leave": "Defer complex scheduling and customer priority tiers;",
+        "now": "Limited queued jobs and due-time checks exist; alternative inference queue rules have not been compared.",
+        "why": "test simple limits and fairness first."
+      },
+      "id": "05.05",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Choose simple fixed request-grouping settings from class results first.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "A new controller would need tuning and could worsen waiting.",
+        "course-meaning": "Automatically adjust request grouping to meet waiting-time targets.",
+        "course-title": "Adaptive batching / SLO controller",
+        "done": "Record a revisit trigger; later tests check stable behaviour and missed targets separately from ACC.",
+        "gain": "Keeping fixed settings could avoid an extra controller until a need is shown.",
+        "gap": "No automatic batching controller or demonstrated need for one exists.",
+        "leave": "Defer automatic batching control and keep the context controller’s role unchanged;",
+        "now": "The context controller responds to case-information problems; it does not change generation batches or GPU capacity.",
+        "why": "fixed settings are simpler until measured demand shows a limit."
+      },
+      "id": "05.06",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Measure idle stages only inside an already justified staged setup.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Measuring and balancing those stages adds work.",
+        "course-meaning": "Find time wasted when model-pipeline stages wait for each other.",
+        "course-title": "Pipeline stages & bubbles",
+        "done": "Report stage imbalance and transfer delays, or state that pipeline serving was not selected.",
+        "gain": "Measuring idle stages could reduce waiting if a staged model becomes necessary.",
+        "gap": "No justified model pipeline has been selected to measure idle stages.",
+        "leave": "Do not build a pipeline solely to study its idle time;",
+        "now": "Saqr has recoverable business stages, not a pipeline-split text model.",
+        "why": "that creates a problem the product does not need."
+      },
+      "id": "06.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Test a supported split for a real memory/fit need; compare one GPU when feasible.",
+        "choice": "Try in class",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Communication between GPUs takes time.",
+        "course-meaning": "Split calculations within a model layer across GPUs.",
+        "course-title": "Tensor parallelism",
+        "done": "Record fit, correctness, waiting and communication overhead; identify an impossible one-GPU comparison.",
+        "gain": "Splitting a model could enable a needed model or useful capacity.",
+        "gap": "Hardware/model support and a valid two-device comparison are missing.",
+        "leave": "Do not assume the split makes answers faster;",
+        "now": "Online generation and CPU search exist; no two-GPU tensor split has been deployed for class.",
+        "why": "communication may outweigh the gain, so memory fit and quality come first."
+      },
+      "id": "06.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Begin with the simplest feasible layout; combine methods only for a proven need.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "More settings make failures harder to diagnose.",
+        "course-meaning": "Combine model-splitting methods to suit the hardware connections.",
+        "course-title": "Hybrid parallelism & topology",
+        "done": "Record the model/demand trigger; access to two GPUs alone does not justify the work.",
+        "gain": "Starting simply could avoid unnecessary settings and device-communication problems.",
+        "gap": "A need for combined layouts and an implemented setup are missing.",
+        "leave": "Keep combined GPU parallelism outside the initial product;",
+        "now": "Saqr uses one online model connection and local CPU search, without combined GPU layouts.",
+        "why": "simpler layouts should be tested before combining splits."
+      },
+      "id": "06.04",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep the model-failure diagnosis separate from lower-precision class tests; try those only if hardware limits justify them.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "but it can also change answers and rankings.",
+        "course-meaning": "Find the limiting resource and check changes that use less numerical detail.",
+        "course-title": "Profiling, precision & debugging",
+        "done": "Keep required-condition accuracy; record resources/waiting and reject changes that worsen quality.",
+        "gain": "Lower precision could reduce memory use or cost while preserving commercial accuracy,",
+        "gap": "Diagnostic successes have not established a reliable full run. GPU profiling and lower-precision comparisons are also unmeasured.",
+        "leave": "Do not adopt lower precision based on speed alone;",
+        "now": "Provider-setting checks, CPU timings and usage records exist. The simpler-response repair passed code checks; its newest real trial still failed.",
+        "why": "any saving must preserve acceptable answer quality."
+      },
+      "id": "06.05",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Show where a case is waiting and which app or model limit is holding it.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Records from the different queues need connecting.",
+        "course-meaning": "Separate choosing hardware, choosing a model worker and grouping requests.",
+        "course-title": "Cluster / request / engine schedulers",
+        "done": "An operator can identify the queue and applicable limit without a cluster scheduler.",
+        "gain": "Joined queue records could distinguish normal waiting from stuck cases.",
+        "gap": "Clear joined queue explanations and measured shared-model capacity are missing.",
+        "leave": "Defer a cluster scheduler;",
+        "now": "Research/collection jobs, workers and saved waiting states exist; they do not schedule a GPU cluster.",
+        "why": "clearer case queues address the immediate need, and Saqr owns no GPU fleet."
+      },
+      "id": "07.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Use separate fixed capacity until unrelated workloads genuinely need to share.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Taking turns on a GPU does not separate memory, so workloads may still interfere.",
+        "course-meaning": "Different ways of sharing a GPU provide different levels of separation.",
+        "course-title": "Time slicing, MPS & MIG",
+        "done": "Record the revisit trigger; later tests check interference and isolation before buyer use.",
+        "gain": "Separate allocation could avoid workload interference and false isolation claims.",
+        "gap": "A need for GPU sharing and tests of interference/separation are missing.",
+        "leave": "Keep MPS, MIG and GPU time-sharing outside the product for now;",
+        "now": "Search/ranking models run on local CPU and generation is online; no GPU-sharing setup is implemented.",
+        "why": "separate class allocation is simpler until sharing solves a real need."
+      },
+      "id": "07.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Define and test the missing buyer/team limits, with clear messages when work must wait or be refused.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "although some useful requests would have to wait or be refused.",
+        "course-meaning": "Limit how much shared work is accepted so one buyer cannot consume everything.",
+        "course-title": "Quotas, priorities & admission",
+        "done": "Concurrent cases respect separate budgets and limits; accepted work remains limited.",
+        "gain": "Shared-service limits could protect buyer budgets and fair access,",
+        "gap": "Fair buyer/team limits and clear busy-period messages need shared-pilot validation.",
+        "leave": "Defer complex paid-priority tiers;",
+        "now": "Case budgets, time/action limits and checks before work starts exist; prior charges were retained in the recorded trial.",
+        "why": "per-case budgets alone do not establish a fair shared service."
+      },
+      "id": "07.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep stop controls, show running or uncertain calls, and check outcomes before retrying.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "The provider may continue a request after Saqr stops.",
+        "course-meaning": "Stopping Saqr may not cancel work already accepted by another service.",
+        "course-title": "Preemption & cancellation",
+        "done": "Stop prevents new calls; ongoing calls and possible charges stay visible and cannot be blindly duplicated.",
+        "gain": "Stop controls could prevent new activity while preserving progress and charge history.",
+        "gap": "All remote cancellation outcomes and the shared-pilot stop/retry experience remain unproven.",
+        "leave": "Do not promise that Stop immediately cancels every remote charge;",
+        "now": "Pause/cancel controls, worker ownership and known/uncertain usage records exist; recorded allowances were not reset.",
+        "why": "check the accepted request’s outcome before another attempt."
+      },
+      "id": "07.04",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Assign the class GPUs directly; revisit placement tools only when jobs compete for them.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "A scheduler would add operation and upkeep.",
+        "course-meaning": "Some jobs need several compatible GPUs available together.",
+        "course-title": "Gang placement, fragmentation & topology",
+        "done": "Record that trigger; later tests check placement and fairness on the actual hardware.",
+        "gain": "Direct assignment could avoid another service before device allocation becomes a real problem.",
+        "gap": "Competing multi-device jobs or wasted device allocation do not yet justify a new service.",
+        "leave": "Defer gang scheduling and automatic GPU-fragmentation management;",
+        "now": "App jobs and local worker controls exist; there is no multi-GPU placement system.",
+        "why": "two reserved class GPUs can be assigned directly."
+      },
+      "id": "07.05",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Extend existing checks for dependency readiness and safe shutdown on the chosen host.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Overly strict checks can also stop a partly usable service.",
+        "course-meaning": "Check that the app and its dependencies can accept work and shut down safely.",
+        "course-title": "Startup, liveness, readiness & draining",
+        "done": "Startup, outage and shutdown tests preserve cases/usage and prevent new work reaching unready dependencies.",
+        "gain": "Better health checks could prevent impossible work being accepted or cases abandoned during updates.",
+        "gap": "Full dependency checks, safe shutdown and startup/shutdown rehearsals on the pilot host are missing.",
+        "leave": "Extend the existing checks before buying a monitoring platform solely for them;",
+        "now": "Basic app-health and sign-in-readiness checks exist, with local worker and recovery protections.",
+        "why": "a dashboard does not make shutdown safe."
+      },
+      "id": "08.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Measure cold/warm startup waiting and paid idle capacity in the same class setup.",
+        "choice": "Try in class",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "A ready but unused GPU can still cost money.",
+        "course-meaning": "Compare first-request waiting with the cost of keeping a model ready.",
+        "course-title": "Cold starts, warm replicas & startup budget",
+        "done": "Record first-request waits and idle-cost assumptions; keep capacity ready only for stated response needs.",
+        "gain": "Startup tests could show whether a faster first answer justifies idle capacity.",
+        "gap": "Generation startup waits and the paid cost of idle class/production GPUs are unmeasured.",
+        "leave": "Do not commit to always-on GPUs until shorter startup waits justify the idle bill;",
+        "now": "Local search reuses checked model files and the ranking session; overall generation-call time is recorded.",
+        "why": "the response-time need must support that cost."
+      },
+      "id": "08.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Rehearse one limited release and rollback while preserving newer case activity and usage.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Some methods need spare capacity, and all must preserve newer saved work.",
+        "course-meaning": "Release an update carefully and recover if it goes wrong.",
+        "course-title": "Rolling, blue-green, canary, shadow & rollback",
+        "done": "A bad staged update can be reversed without losing current records or repeating simulated messages.",
+        "gain": "A tested release path could contain a bad update without losing buyer work.",
+        "gap": "A target-host release and complete production rollback rehearsal are missing.",
+        "leave": "Choose one safe release path rather than implement every method, and keep test copies from sending real messages;",
+        "now": "Versions are retained; local accounting recovery/rollback has been rehearsed while preserving newer usage.",
+        "why": "one path is enough initially, while duplicate live actions create risk."
+      },
+      "id": "08.04",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Resolve the remaining real-model failure within approved limits; then rehearse host outages, restarts and busy periods.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "The tests and protected records need upkeep.",
+        "course-meaning": "Test failures across the full route from Saqr to the model and back.",
+        "course-title": "Worker policies, gateway telemetry & failure tests",
+        "done": "A saved-source case completes its review. Failure, load and restart tests give clear outcomes without unsafe retries or private-text exposure.",
+        "gain": "Failure tests could expose interruptions before a shared pilot.",
+        "gap": "The newest reported real trial still hit its output limit. Full research completion and target-host/load checks remain unproven.",
+        "leave": "Do not present passing code tests as proof of the whole service;",
+        "now": "Buffered IFM replies, local format checks, distinct failure records and usage/history protections are implemented; code checks passed.",
+        "why": "real-model completion and operating behaviour need separate evidence."
+      },
+      "id": "08.09",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep one text model rather than automatically load and remove several.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Reloading different models can make buyers wait.",
+        "course-meaning": "Load different text models into shared serving capacity as needed.",
+        "course-title": "Model multiplexing",
+        "done": "A later trial needs a measured trigger and compares memory savings, loading waits and competing work.",
+        "gain": "Keeping one text model could avoid unnecessary loading delays and serving failures.",
+        "gap": "Automatic loading/swapping of text models is neither implemented nor justified.",
+        "leave": "Defer automatic text-model swapping;",
+        "now": "One text model is configured; local CPU search models serve their separate existing tasks.",
+        "why": "no current requirement for several text models justifies it."
+      },
+      "id": "08.11",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Choose the host first; test pause/restart only if its billing makes that useful.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "but the next buyer may wait for a restart.",
+        "course-meaning": "Stop idle model capacity to save money, accepting a restart delay later.",
+        "course-title": "Scale to zero / paused sessions",
+        "done": "Record timing and savings, no saving or unsupported controls; free class access is not commercial savings evidence.",
+        "gain": "Stopping idle capacity could reduce paid costs when demand is low,",
+        "gap": "The host and its pause/restart billing behaviour are unselected and unmeasured.",
+        "leave": "Defer automatic scale-to-zero controls until actual savings outweigh restart delays and operating work;",
+        "now": "Generation is online; Saqr has no owned generation fleet to shut down.",
+        "why": "the host’s billing and restart behaviour must support the saving."
+      },
+      "id": "08.12",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Agree quality and waiting targets, measure simultaneous useful case completions, then set limits with room for failures.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Spare capacity still costs money.",
+        "course-meaning": "Set capacity from measured demand while leaving room for bursts and failures.",
+        "course-title": "Capacity, target utilization & failure headroom",
+        "done": "Capacity meets stated quality/waiting targets; collection quotas remain separate from model capacity.",
+        "gain": "Measured capacity could make busy-period promises realistic.",
+        "gap": "Simultaneous-buyer limits, usable capacity at acceptable quality and needed spare capacity are unmeasured.",
+        "leave": "Do not buy spare capacity or assume maximum capacity from guesses;",
+        "now": "Usage, failures and incomplete work are recorded; case quotas do not measure model-server capacity.",
+        "why": "both the waiting target and the spare-capacity bill need evidence."
+      },
+      "id": "08.13",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Establish reliable single-model quality and full-case cost before automatic model selection.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "More models need testing, and wrong routing can add attempts and cost.",
+        "course-meaning": "Choose which model should handle a request.",
+        "course-title": "Switchyard / model routing",
+        "done": "Record why routing is deferred. Any later model-choice test must explain its choices and compare quality, waiting and full cost, including corrections.",
+        "gain": "Staying with one model could avoid wrong selections and extra calls before routing has shown value.",
+        "gap": "Automatic model choice and a full-case saving from it are unproven.",
+        "leave": "Keep Switchyard or another automatic model selector out for now;",
+        "now": "Model Service uses one text model; high/low effort settings do not select different models.",
+        "why": "a reliable single-model comparison comes first."
+      },
+      "id": "09.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Use simple request sharing if class tests use full copies; defer smart product routing until a measured waiting/reuse problem appears.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "but extra rules can still choose a worker with a long queue.",
+        "course-meaning": "Choose a full model copy using its queue and previously processed text.",
+        "course-title": "Dynamo / KV-aware worker routing",
+        "done": "Record that condition for revisiting. Later tests must show worker choice, queues and reuse; a model split across GPUs offers no choice of full model copy.",
+        "gain": "Smarter worker selection could improve waiting or cost,",
+        "gap": "Worker selection based on reusable text or queues has not been tested.",
+        "leave": "Defer Dynamo-based worker routing;",
+        "now": "One text-model connection and saved app jobs exist; Saqr does not control several full model copies.",
+        "why": "it needs several model copies and a measured waiting or reuse problem."
+      },
+      "id": "09.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Record demand and startup times before predicting rushes or scaling automatically.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Wrong demand predictions can waste money or react too slowly.",
+        "course-meaning": "Predict demand and adjust reading/writing GPU pools before queues grow.",
+        "course-title": "P/D pools, Planner & proactive scaling",
+        "done": "Record a later trigger; tests must include startup delay, idle cost and capacity arriving too late.",
+        "gain": "Well-timed capacity changes could reduce idle bills and avoid bringing resources online too late.",
+        "gap": "Recurring demand, startup delays and useful predictive scaling are unmeasured.",
+        "leave": "Defer predictive fleet scaling;",
+        "now": "App limits and call timing exist; automatic reading/writing pool scaling does not.",
+        "why": "measure fixed capacity before adding prediction and automatic scaling."
+      },
+      "id": "09.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Finish reviewed deployment, backup and recovery scripts with named human owners.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "They need upkeep, and mistakes can cause outages.",
+        "course-meaning": "Use controlled automation to propose and carry out operating changes.",
+        "course-title": "DevOps agent & guarded changes",
+        "done": "Rehearsed changes preserve cases and usage records; unsafe or unapproved changes stop before execution.",
+        "gain": "Reviewed scripts could make operation repeatable instead of dependent on memory.",
+        "gap": "The production host and its setup/recovery rehearsal are unfinished.",
+        "leave": "Do not give an autonomous agent authority to change infrastructure;",
+        "now": "Local deployment/rollback instructions and approval rules exist; no infrastructure-changing DevOps agent exists.",
+        "why": "reviewed scripts and a responsible person are easier to inspect and recover."
+      },
+      "id": "09.04",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Test the existing controls; add only protections that failure or overload tests show are missing.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Strict limits may refuse useful work, and retries add cost.",
+        "course-meaning": "Limit waiting, avoid harmful retries and stop sending work to failing services.",
+        "course-title": "Timeout, retry, breaker & load shedding",
+        "done": "Work stays limited; progress/possible charges survive and refusals explain why, without duplicate external actions.",
+        "gain": "Failure controls could stop a broken dependency stalling buyers or multiplying charges.",
+        "gap": "General controls for repeatedly failing services and excess load need target-host testing.",
+        "leave": "Avoid blind retries or extra control layers without a demonstrated gap;",
+        "now": "Timeouts, limited explicit continuation, fallback search and uncertain-charge protections exist; invalid/truncated answers are rejected.",
+        "why": "existing limits must stay intact and uncertain retries can duplicate charges."
+      },
+      "id": "10.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Prove one repeatable host setup and recovery process; use Terraform if it makes that easier.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Configuration, secrets and saved setup state still need careful handling.",
+        "course-meaning": "Preview and recreate hosting setup from saved configuration.",
+        "course-title": "Terraform plan / apply / state",
+        "done": "A reviewed setup recreates a test environment; recovery preserves permissions and usage. A simpler host method is acceptable.",
+        "gain": "Repeatable setup could make Saqr easier to recreate and recover.",
+        "gap": "The pilot host, repeatable setup and safe recovery rehearsal there are missing.",
+        "leave": "Do not require Terraform or a paid infrastructure platform by default;",
+        "now": "Docker/Compose instructions and local restore checks exist; Terraform is not deployed.",
+        "why": "use it only if it simplifies reviewing or recreating the chosen host."
+      },
+      "id": "10.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep one deployment method; consider Pulumi only for a concrete team advantage.",
+        "choice": "Later",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Switching tools takes time and creates ongoing work.",
+        "course-meaning": "Define hosting setup using a programming language.",
+        "course-title": "Pulumi",
+        "done": "Choose one approach or keep the host’s default; do not maintain duplicate definitions.",
+        "gain": "Keeping one setup method could avoid migration and duplicate upkeep during the pilot.",
+        "gap": "No demonstrated team benefit justifies another deployment approach.",
+        "leave": "Do not maintain Pulumi alongside another working deployment method;",
+        "now": "The local setup uses Docker/Compose, not Pulumi; no production infrastructure tool is selected.",
+        "why": "duplicate setup definitions can disagree without helping buyers."
+      },
+      "id": "10.04",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "exists": 0,
+        "later": 100
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Rehearse configuration changes, revoked access and work completed after a backup.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Older backups can miss later actions and charges.",
+        "course-meaning": "Notice unexpected configuration changes and recover without losing newer work.",
+        "course-title": "Drift, human gates & recovery",
+        "done": "Unexpected changes are visible; recovery does not restore revoked access or erase newer work/usage.",
+        "gain": "Recovery rehearsals could prevent lost recent work or restored old permissions.",
+        "gap": "Production-host change detection and complete future document/mail recovery are unproven.",
+        "leave": "Do not restore an old database over newer activity;",
+        "now": "Version/access checks and local database/accounting recovery procedures exist.",
+        "why": "current business records and usage history must survive recovery."
+      },
+      "id": "10.05",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Join model, search, storage, hosting and operating costs; mark estimates and unknowns.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Prices change, and some costs remain estimates.",
+        "course-meaning": "Count different kinds of model work and what each costs.",
+        "course-title": "Input, output, cached tokens & cost",
+        "done": "Known charges match records; separate free allowances and unpriced resources from realistic paid costs.",
+        "gain": "Full-cost accounting could support pricing Saqr from the cost of delivering a case.",
+        "gap": "Storage, hosting, operating effort and complete paid-case costs still need prices matched to records.",
+        "leave": "Do not treat a free API allowance as zero commercial delivery cost;",
+        "now": "Reported usage, unknown counts, reserved allowances and uncertain charges are retained; free quota does not fill missing prices.",
+        "why": "paid delivery also includes hosting, operating work and failed attempts."
+      },
+      "id": "11.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "In class, compare online and GPU costs including demand, startup, idle time and operating work.",
+        "choice": "Try in class",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Idle GPUs and operating work still cost money.",
+        "course-meaning": "Compare pay-per-call models with GPUs that may sit idle.",
+        "course-title": "Utilization, idle capacity & API/GPU break-even",
+        "done": "State all break-even assumptions or leave the answer unresolved; university access is not commercial margin.",
+        "gain": "The cost comparison could help choose hosting for likely usage and pricing.",
+        "gap": "Hardware details and realistic API/GPU prices, demand, idle time and operating costs are missing.",
+        "leave": "Do not buy GPUs on the assumption that they are cheaper;",
+        "now": "Online usage and local CPU search measurements exist; no commercial GPU break-even result exists.",
+        "why": "free class access and busy-GPU timings omit idle and support costs."
+      },
+      "id": "11.02",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "class": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Extend the current breakdown to explain repeated work and complete-case cost.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Reducing context or work too far can cause errors and more follow-up.",
+        "course-meaning": "Several agents, long histories and repeated attempts can multiply model spending.",
+        "course-title": "Agent token amplification",
+        "done": "Trace extra spending to stages; savings must not hide missed conditions or incomplete outcomes.",
+        "gain": "Explaining repeated work could locate expensive loops before useful evidence is cut.",
+        "gap": "A joined explanation of repeated inputs, repairs, supplier delays and full operating cost is missing.",
+        "leave": "Extend the existing usage view rather than build a second per-agent accounting system;",
+        "now": "Usage Analyst groups attempts by agent, task and case, including failures and links between retries.",
+        "why": "explaining full cost and avoidable repetition is the missing value."
+      },
+      "id": "11.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Keep rule-based case limits and add useful forecasts and spending alerts.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Forecasts need upkeep, and case limits do not cap every hosting bill.",
+        "course-meaning": "Monitor spending while keeping budget decisions under clear authority.",
+        "course-title": "Cost agent, allowance & budget decisions",
+        "done": "Test that forecasts explain expected spend and alerts warn at agreed limits. Existing budgets and uncertain charges survive interruption; hosting bills remain separate.",
+        "gain": "Forecasts and alerts could warn buyers and operators before overspending.",
+        "gap": "Buyer/team forecasts, alerts and complete hosting bills are not covered by case limits.",
+        "leave": "Do not add an autonomous cost agent or promise an all-bills spending cap;",
+        "now": "Fixed case budgets, reserved allowances and accounting that survives interruption exist.",
+        "why": "accurate costs and a responsible spending owner matter more."
+      },
+      "id": "11.05",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Assign those operating duties to named human owners using existing controls.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Those owners need time and clear responsibilities.",
+        "course-meaning": "Give deployment, reliability and cost clear owners with different priorities.",
+        "course-title": "One service, DevOps/Reliability/Cost roles",
+        "done": "Every duty has a responsible role and clear escalation/approval limits; no sourcing role is added.",
+        "gain": "Named owners could make conflicting operating decisions accountable.",
+        "gap": "People responsible for pilot deployment, incidents, reliability and cost remain unassigned.",
+        "leave": "Do not add three sourcing agents for DevOps, Reliability and Cost;",
+        "now": "Five sourcing roles and shared case/budget controls exist; the lecture’s three operating roles are not extra agents.",
+        "why": "people and reviewed scripts can own those duties initially."
+      },
+      "id": "12.01",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 100,
+        "exists": 0
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Check mandatory conditions and current evidence before ranking eligible offers with buyer weights.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "That missing proof may leave no acceptable offer.",
+        "course-meaning": "Reject offers that fail must-haves before ranking the acceptable ones.",
+        "course-title": "Arbitration, floors/ceilings & priorities",
+        "done": "Cheap offers cannot bypass failed/unknown must-haves; rankings repeat from current offers and declared weights.",
+        "gain": "Eligibility checks could explain preferences while keeping missing proof unknown.",
+        "gap": "A complete live offers-to-decision pilot and current proof of supplier facts are missing.",
+        "leave": "Do not let low price override failed or unknown must-haves;",
+        "now": "Qualification checks, commercial calculations, buyer-weighted rankings and early research screening are implemented.",
+        "why": "price cannot replace proof that mandatory conditions are met."
+      },
+      "id": "12.03",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 25,
+        "exists": 75
+      },
+      "visible": true
+    },
+    {
+      "cells": 4,
+      "fields": {
+        "action": "Complete the planned Outlook flow: routine exchanges within agreed limits; buyer decisions for exceptions, commitments and final award/rejection notices.",
+        "choice": "Use in Saqr",
+        "connection": "Manzoor-only in this map; no direct match in Artem’s stored syllabus.",
+        "cost": "Unusual replies may still need buyer help.",
+        "course-meaning": "Automate within agreed limits and return material decisions to the buyer.",
+        "course-title": "Human quality gate & reversible plan",
+        "done": "Test routine messages, exceptions and approved final notices. A changed action must never use an old approval.",
+        "gain": "Agreed limits could reduce routine communication while retaining buyer authority.",
+        "gap": "Live Outlook monitoring, limited autonomous negotiation and approved final notices are not a complete implemented flow.",
+        "leave": "Avoid approval for every routine exchange while preventing unapproved supplier commitments;",
+        "now": "Buyer-approved limits, test-message templates, saved outgoing messages and checks for uncertain delivery exist; raw replies need review.",
+        "why": "the planned limits allow routine work and reserve binding decisions and exceptions for the buyer."
+      },
+      "id": "12.04",
+      "pairs": [
+        [
+          "gain",
+          "cost"
+        ],
+        [
+          "leave",
+          "why"
+        ]
+      ],
+      "percentages": {
+        "add_check": 50,
+        "exists": 50
+      },
+      "visible": true
+    }
+  ],
+  "weekRail": 0,
+  "weeks": [
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "nlp-week-1",
+      "topics": 2
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "nlp-week-2",
+      "topics": 7
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "nlp-week-3",
+      "topics": 2
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "nlp-week-4",
+      "topics": 3
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "nlp-week-5",
+      "topics": 3
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "nlp-week-6",
+      "topics": 4
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "nlp-week-7",
+      "topics": 6
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "nlp-week-8",
+      "topics": 2
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "nlp-week-9",
+      "topics": 3
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "nlp-week-10",
+      "topics": 3
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "nlp-week-11",
+      "topics": 3
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "nlp-week-12",
+      "topics": 4
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "nlp-week-13",
+      "topics": 3
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "nlp-week-14",
+      "topics": 2
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "production-week-1",
+      "topics": 1
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "production-week-2",
+      "topics": 4
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "production-week-3",
+      "topics": 4
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "production-week-4",
+      "topics": 6
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "production-week-5",
+      "topics": 5
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "production-week-6",
+      "topics": 4
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "production-week-7",
+      "topics": 5
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "production-week-8",
+      "topics": 7
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "production-week-9",
+      "topics": 4
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "production-week-10",
+      "topics": 4
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "production-week-11",
+      "topics": 4
+    },
+    {
+      "bandColumns": "4",
+      "bands": 1,
+      "id": "production-week-12",
+      "topics": 3
+    }
+  ],
+  "widths": [
+    "width: 23.9995%;",
+    "width: 22.9998%;",
+    "width: 25.9997%;",
+    "width: 27.001%;"
+  ]
+}

@@ -1,0 +1,69 @@
+--- before/tests/unit/test_ifm_answer_phase.py
++++ candidate/tests/unit/test_ifm_answer_phase.py
+@@ -53,7 +53,7 @@
+ 
+ 
+ def test_old_policy_cannot_be_reused_as_current_review_authority():
+-    assert REPORT_REVIEW_POLICY == 'complete-report-review-v15-native-review-basis'
++    assert REPORT_REVIEW_POLICY == 'complete-report-review-v16-complete-source-first'
+     assert not report_review_enabled({'unified':{'authorization':{'report_review':'complete-report-review-v7-answer-phase'}}})
+     assert not report_review_enabled({'unified':{'authorization':{'report_review':'complete-report-review-v6-evidence-roles'}}})
+     assert report_review_enabled({'unified':{'authorization':{'report_review':REPORT_REVIEW_POLICY}}})
+--- before/tests/unit/test_ifm_draft_latency.py
++++ candidate/tests/unit/test_ifm_draft_latency.py
+@@ -35,6 +35,6 @@
+ 
+ 
+ def test_predecessor_authority_cannot_inherit_new_draft_protocol():
+-    assert REPORT_REVIEW_POLICY=='complete-report-review-v15-native-review-basis'
++    assert REPORT_REVIEW_POLICY=='complete-report-review-v16-complete-source-first'
+     assert not report_review_enabled({'unified':{'authorization':{'report_review':'complete-report-review-v7-answer-phase'}}})
+     assert report_review_enabled({'unified':{'authorization':{'report_review':REPORT_REVIEW_POLICY}}})
+--- before/tests/integration/test_draft_format_correction.py
++++ candidate/tests/integration/test_draft_format_correction.py
+@@ -34,7 +34,7 @@
+    body={'action':{'kind':'finish'},'rationale':'Saved evidence does not establish a complete supplier shortlist.','plan':context['plan'],'outcome':'diminishing_returns','finding_updates':[],'candidates':{},
+     'retrieval_assessment':{'retrieval_action_id':context['retrieval_receipt']['action_id'],'conditions':[{'request_key':x['key'],'area':area,'status':'missing','source_refs':[],'reason':'Current supplier facts remain unconfirmed.','gap_owner':'public_source'} for x in context['research_conditions']],'next_step':'partial','reason':'Keep unresolved supplier facts visible.'}}
+   else:
+-   native=request.prompt_version in {'market-research-review-structured-v6-native-basis','market-research-review-structured-v7-native-basis'}
++   native=request.prompt_version in {'market-research-review-structured-v6-native-basis','market-research-review-structured-v7-native-basis','market-research-review-structured-v8-complete-context'}
+    body={'items':{i['item_id']:{'text_support':'supported',**({} if native else {'evidence_refs':i['evidence_refs']}),'reason':'Authored fixture verdict for engineering controls only.'} for i in context['items']}}
+   if request.task=='research_plan' and behaviour=='tool':body['action']={'kind':'search','query':'unapproved further supplier search'}
+   else:_local_response_schema(request.response_schema).validate(body)
+@@ -112,7 +112,7 @@
+ @pytest.mark.parametrize('field,value',[('provider_outcome','timeout_waiting_body'),('finish_reason','length'),('http_status',503),('not_sent',True),('input_units',None)])
+ def test_unknown_or_incomplete_response_is_never_format_retry_authority(field,value):
+  a={'provider_outcome':'response','http_status':200,'finish_reason':'stop','attempt_id':'native','input_units':1,'output_units':2,'response_json_failed':True};a[field]=value
+- s={'phase':'research','unified':{'authorization':{'report_review':'complete-report-review-v15-native-review-basis'}}}
++ s={'phase':'research','unified':{'authorization':{'report_review':'complete-report-review-v16-complete-source-first'}}}
+  assert correction.queue_format(None,s,'action',a,'binding',constrained=True) is False
+ 
+ 
+@@ -127,7 +127,7 @@
+ def test_format_queue_excludes_later_repairs_unapproved_models_and_private_sources(phase,constrained,private,existing):
+  source={'id':'source','url':'https://fixture.example/services','source_profile_id':'reviewed'}
+  if private:source['directory_record_id']='private-native-record'
+- s={'phase':phase,'unified':{'authorization':{'report_review':'complete-report-review-v15-native-review-basis'}},'selected_source_ids':['source'],'sources':[source]}
++ s={'phase':phase,'unified':{'authorization':{'report_review':'complete-report-review-v16-complete-source-first'}},'selected_source_ids':['source'],'sources':[source]}
+  if existing:s['draft_format_correction']={'status':'blocked'}
+  a={'provider_outcome':'response','http_status':200,'finish_reason':'stop','attempt_id':'native','input_units':1,'output_units':2,'response_json_failed':True}
+  assert correction.queue_format(None,s,'action',a,'binding',constrained=constrained) is False
+--- before/tests/integration/test_native_review_basis_flow.py
++++ candidate/tests/integration/test_native_review_basis_flow.py
+@@ -14,7 +14,7 @@
+ from test_long_source_review import long_draft
+ 
+ 
+-VERSIONS={'market-research-review-structured-v6-native-basis','market-research-review-structured-v7-native-basis'}
++VERSIONS={'market-research-review-structured-v6-native-basis','market-research-review-structured-v7-native-basis','market-research-review-structured-v8-complete-context'}
+ 
+ 
+ def test_current_unified_flow_binds_each_review_basis_after_counted_format_correction(hybrid,repository,monkeypatch):
+@@ -109,6 +109,7 @@
+     state['model_binding']=flow._model_binding()
+     for source in state['sources']:source['source_profile_id']='authored-reviewed-source'
+     state['unified']={'authorization':{'report_review':REPORT_REVIEW_POLICY}}
++    state['sources'][-1]['text']*=3  # Authored oversized fallback beyond the new direct envelope.
+     flow._begin_review(case,state)
+     requests=[flow._review_request(case,state,n,capacity=True) for n in range(len(state['review']['batches']))]
+     joint=[q for q in requests if q.prompt_version=='market-research-review-structured-v7-native-basis']

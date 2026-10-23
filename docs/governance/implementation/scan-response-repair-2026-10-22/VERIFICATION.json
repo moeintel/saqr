@@ -1,0 +1,21 @@
+{
+  "backend": {
+    "command": "cd backend && uv run pytest",
+    "passed": 1333,
+    "warnings": 3,
+    "seconds": 326.4
+  },
+  "focused": {
+    "passed": 44,
+    "command": "python -m pytest tests/integration/test_scan_response_repair.py tests/integration/test_long_source_review.py -q"
+  },
+  "web": {
+    "command": "cd web && npm run check && npm test && npm run build",
+    "passed": 609,
+    "failed": 0,
+    "syntax": "pass",
+    "build": "pass"
+  },
+  "external_model_calls": 0,
+  "quality_promotion": false
+}

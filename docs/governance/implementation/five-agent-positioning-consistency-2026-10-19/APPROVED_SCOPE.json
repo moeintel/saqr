@@ -1,0 +1,85 @@
+{
+  "date": "2026-10-19",
+  "status": "Applied and verified; master and active course tabs unchanged; all eleven sections/eight comments aligned",
+  "userApprovalExact": "ok now check the rest of the new AI in Production draft and professor comments so they match this positioning. keep the master proposal unchanged",
+  "before": "Five-role mechanics and course operation were consistent, but the accepted §2 buyer-value positioning was not carried explicitly into objectives, release criteria, evaluation and cost conclusions.",
+  "after": "Buyer-value positioning is consistent across the opening, objectives, runtime/deployment, release, evaluation, security and costs. Three proposed values map to existing checks; benefit and competitor superiority remain unproven.",
+  "requiredSynchronizations": [
+    "Separate draft opening and §§3,5,6,8,9,10,11",
+    "Professor response summaries 2,4–8 and changed exact After excerpts",
+    "Before/after, Sources/status and current Build alignment summary",
+    "Current exact-excerpt provenance, manifests and positioning audit"
+  ],
+  "optionalWork": "None included",
+  "preservedPriorVersion": "docs/governance/implementation/five-agent-positioning-consistency-2026-10-19/before",
+  "preservedHashes": {
+    "index.html": "c86fc8e412294ec3f63afd10545e07e8dcb341c2c30105d5ad97192373b5334d",
+    "review-manifest.json": "7e324407d3d0c87efbf0fb13cf45a7dd86f4d966112b7060e2065ac2a7b75895",
+    "exact-feedback-comparison.json": "f5b5d517096edc73d4335be48241f6890f9d8fe5767526521471aaad9bcb2b92",
+    "feedback-layout.json": "c7b9743ec5363c7538dee81b18df6a6048383bdb9739dd447821ee897778e462",
+    "consistency-audit.json": "0db527ea24f0c7352c237d32673cda0d97e59fe72d8b3f5acda61a87e3445b59"
+  },
+  "protectedFiles": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "docs/governance/reference-v1.10/SOURCE_LOCK.json": "14e856cb7a5ebe515b606fa08c016a8365ba7ed494a5dbb0cbc2fcd8dffb5d2c",
+    "brand/BRAND_LOCK.json": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3",
+    "web/src/ai-project/project-data.js": "6e011286ceeca85302ed40ae11be487704e2df41c602b855224669262dab8f5b",
+    "web/src/ai-project/project-workspace.js": "a08837945777ea43a2d90586c7eb2bdabc3e2136b1db3c16b24f8680c2f865d5",
+    "web/src/ai-project/sourcing-production-data.js": "01d98bf686f28c938fc4920f19c1927bac5049fcb1d7650008174c72a344eaab",
+    "backend/src/saqr/worker.py": "17cbdf57ffac6f547bda57562d1309cae94078acca295a5553bafb87cb2bd167",
+    "backend/src/saqr/context/controller.py": "d24a341b435a005f66979c8bfdd3c8313b1e20f635fc58e6f1d283100a824c7f",
+    "deploy/docker-compose.yml": "6ee3233035837073aa3880ac9d7e7eb125017425d436b9cf9b56988273fedb61"
+  },
+  "exclusions": [
+    "Master/source/brand authority and active course tabs",
+    "Accepted §2 and response 1; accepted §4 table/method and complete exact After",
+    "Product idea, roles, architecture, code, integrations and concept file",
+    "Formal questions, four variants, 40-case split, 240 runs, numerical targets, budget and token assumptions",
+    "New evaluation episodes or SAP trial, live connections, messages, spending, training and exports"
+  ],
+  "verification": {
+    "sectionsChecked": 11,
+    "sectionsChanged": [
+      3,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sectionsPreserved": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "commentsChecked": 8,
+    "originalBeforeExcerptsPreserved": 8,
+    "acceptedSection2AndResponse1Unchanged": true,
+    "acceptedSection4TableMethodAndCompleteAfterUnchanged": true,
+    "allCurrentAfterFragmentsExact": true,
+    "formalQuestionsAcademicBoundaryStudyCountsTargetsBudgetAndTokenFormula": "preserved verbatim",
+    "sourcePermissionsBuyerAuthorityAndBuildLimits": "preserved",
+    "cssAndJavaScript": "unchanged; inline syntax passed",
+    "htmlUniqueIdsAndLocalLinks": "passed",
+    "protectedSourcesUnchanged": 9,
+    "focusedDocumentationTests": "7 passed",
+    "gitDiffCheck": "passed",
+    "browser": "All 8 comparisons show Before and After; revised draft markers, three buyer-value checks, current audit, Before/after and Sources/status visibly verified. Build alignment left open.",
+    "applicationSuites": "Not run: separate documentation/review wording only; no product code changed.",
+    "scopeLimit": "Wording consistency only. Local buyer baseline, real buyer value and live operation remain to establish; no SAP trial or superiority claim added.",
+    "screenshots": {
+      "full-positioning-audit-preview.png": "d798e38fa13742cb8d024d6654f7cefaa31a994bd48af8af5d780c497852257f",
+      "full-positioning-buyer-value-preview.png": "1576d4905fd8f57f1f09b796173c085704bfecf88f4e786e1004f868099c1767"
+    }
+  },
+  "currentHashes": {
+    "index.html": "6a801d576810773eb02aa6ceabbf6c0ec35613524e8c70203350263eb3a0f638",
+    "review-manifest.json": "0bd7a27d8383702ff61fdd276565466f5afe491e009c91a0cbe1261fcc0f4400",
+    "exact-feedback-comparison.json": "e30ab4c5dc760d83e71911a8de80a01a9416069fefb3d00106a03b77b73c121a",
+    "feedback-layout.json": "7b7bf654a416fcbc037e955961a2b082d7066ebd27b27a5d59fbc62995a70d46",
+    "consistency-audit.json": "0283a8c9dd1cfbfeb9830133fe83455327da564c0452076368661662c687312e",
+    "positioning-audit.json": "d5f961524785e69d56a3784ca5c79d62e8d7d56235204733cd6542b7214c9151"
+  }
+}

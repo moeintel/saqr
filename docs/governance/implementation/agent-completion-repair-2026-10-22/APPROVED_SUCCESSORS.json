@@ -1,0 +1,80 @@
+{
+  "approval_sha256": "7571ca3758a355b0e57e21cf9bdfdee365e2d1f1c5d599acc3328c24fb9ce1e3",
+  "successors": {
+    "backend/src/saqr/model_service/providers/openai_compatible.py": {
+      "before": "545874716ba2d7e375fce8455f9042f6e28b849d750e9b706132b05dd5ad8b47",
+      "after": "5144dccbc4aab101e3c1288209690121ceafe6f9ba08498ce309bf787a705aa3",
+      "reason": "Explicitly approved five-file evidence-role/IFM completion repair, focused tests/docs and four concepts; one saved-source validation using retained bounds only."
+    },
+    "backend/src/saqr/workflows/market_research.py": {
+      "before": "18eeb22c81c44572dcaab693fe4b60a33406fb9d032dca7ccdaa5385bede5ab6",
+      "after": "4947e0e6f4618ac1e4388ee74b26e6c4e101dc319e5c0d4228cad263aa976067",
+      "reason": "Explicitly approved five-file evidence-role/IFM completion repair, focused tests/docs and four concepts; one saved-source validation using retained bounds only."
+    },
+    "backend/src/saqr/workflows/research_methods.py": {
+      "before": "fe146a477894c73ee92b6e16b8e9f6635e4e5cf496b9b57da30849c150d42f1b",
+      "after": "922acaa0f930ce9068cb18408dbe7461033419f131608bb1d4280574ce0673fe",
+      "reason": "Explicitly approved five-file evidence-role/IFM completion repair, focused tests/docs and four concepts; one saved-source validation using retained bounds only."
+    },
+    "backend/src/saqr/workflows/research_privacy.py": {
+      "before": "08ab924291d82998b44ccaaa6de468fefb36c17d1352970d8f84d9611573e0d8",
+      "after": "616137f66b3686d477d03f523e5648bfe8bd5d63397c76dae140e7f323bcef18",
+      "reason": "Explicitly approved five-file evidence-role/IFM completion repair, focused tests/docs and four concepts; one saved-source validation using retained bounds only."
+    },
+    "backend/src/saqr/workflows/research_review.py": {
+      "before": "146f972e115a135d31e878d43bbf02d252f94405e7a29424f051e863df60f15f",
+      "after": "3b5a3f69c5ebb0c62d962178db1594df4e9e70e3291e090932f150a4e166f775",
+      "reason": "Explicitly approved five-file evidence-role/IFM completion repair, focused tests/docs and four concepts; one saved-source validation using retained bounds only."
+    },
+    "AGENTS.md": {
+      "before": "6e3d89fb6cb6211ea1a01f862d6307a412f1069a05c7fb79791af9a97a68ee19",
+      "after": "88e904b40258e3722be0ed1047caed1e804220fdb56726df4249f942f9a77701",
+      "reason": "Explicitly approved five-file evidence-role/IFM completion repair, focused tests/docs and four concepts; one saved-source validation using retained bounds only."
+    },
+    "README.md": {
+      "before": "21737ec8eb82c4fa2c47eb696d6fbbfcc0379de0b1e5ba29514c7d48464b13c4",
+      "after": "a2ee70136586983f0fd5225b7c4fd5b66881912b35ddaad42a46f43bdb8d2024",
+      "reason": "Explicitly approved five-file evidence-role/IFM completion repair, focused tests/docs and four concepts; one saved-source validation using retained bounds only."
+    },
+    "backend/README.md": {
+      "before": "59764bd2b689c34880399f4d24a3b2a4389ab4e2c4823f31b944d63a3b40ff64",
+      "after": "5856bc99dbb52edec942ab1b145cd93e3a4e04e406de8ab976f651946f9736ee",
+      "reason": "Explicitly approved five-file evidence-role/IFM completion repair, focused tests/docs and four concepts; one saved-source validation using retained bounds only."
+    },
+    "docs/architecture.md": {
+      "before": "277c4ac162d9fc3ce23ca86c04cab93ccffc6206bbff1a3f4bc0dd09591f5953",
+      "after": "b75267d9f19a27ba5db03e5b139c753c79eadafd11cb50413185a8da2c73f056",
+      "reason": "Explicitly approved five-file evidence-role/IFM completion repair, focused tests/docs and four concepts; one saved-source validation using retained bounds only."
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "b2de97aea7ab49d7648372b3aa1a8be9737862a56f3824482485f700e84ed315",
+      "after": "905f4d0011a55d83ce8ee1817ea73febfdf201d78c8662c5b86bb042875ed805",
+      "reason": "Explicitly approved five-file evidence-role/IFM completion repair, focused tests/docs and four concepts; one saved-source validation using retained bounds only."
+    },
+    "web/src/settings-center.js": {
+      "before": "0c298b61eeda7408d8e7df58a0339800505f604a547c83ea01a66cbe72aff221",
+      "after": "6bf5a63d01c5fd93d9d7ba990194e6c1b05bc37ceefbd14a2563f35533eb2e8e",
+      "reason": "Explicitly approved five-file evidence-role/IFM completion repair, focused tests/docs and four concepts; one saved-source validation using retained bounds only."
+    },
+    "five-agents-concepts.html": {
+      "before": "daefc7056cf1180e175afde4c5d678db49e6619691785e5008db47a82d03d648",
+      "after": "048e534ad408b940083be7ab9a35869b42c034c0c482107c4d84c3da5119a848",
+      "reason": "Explicitly approved five-file evidence-role/IFM completion repair, focused tests/docs and four concepts; one saved-source validation using retained bounds only."
+    },
+    "web/tests/helpers/local-login-successor.js": {
+      "before": "8019f3d1f2d359d842bf5a288ba5f7b0a3ed9c0e13db6aca07ab25dc653781d1",
+      "after": "e980bd3c2da246eec0182ca0ccf314c6b11c3628eed4c70b3f2e5224747c8231",
+      "reason": "Explicitly approved five-file evidence-role/IFM completion repair, focused tests/docs and four concepts; one saved-source validation using retained bounds only."
+    },
+    "web/tests/completion-audit.test.js": {
+      "before": "247e3b30f699d4642f1e8a6fbcc33a61dcc08e21ea3e23ab39e65c84997f6001",
+      "after": "c5a99014a9e85643b58c0c570653fb25a0baabe338f7bfbf729f0135a460d2c4",
+      "reason": "Explicitly approved five-file evidence-role/IFM completion repair, focused tests/docs and four concepts; one saved-source validation using retained bounds only."
+    },
+    "web/tests/requirement-screening.test.js": {
+      "before": "2022363517bb2b70e0bc05f2c49e1aa6c6fced58d08e04b48e0ea91de0519c14",
+      "after": "a6391e282ca2c4eb303c56ea9d613c493f10f1e3a5e58152de0eb2cc100b8d1e",
+      "reason": "Explicitly approved five-file evidence-role/IFM completion repair, focused tests/docs and four concepts; one saved-source validation using retained bounds only."
+    }
+  }
+}

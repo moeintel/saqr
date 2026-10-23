@@ -1,0 +1,326 @@
+{
+  "date": "2026-10-22",
+  "purpose": "Separate course-to-product priorities table for discussion with Manzoor",
+  "rows": [
+    {
+      "title": "Prove sourcing quality",
+      "stage": "Start now",
+      "action": "Check the latest research repair and independently score realistic sourcing cases before promoting changes.",
+      "value": "Find out whether search, NLP and agent changes improve the buying decision.",
+      "limit": "Keep existing search and reranking; do not add another ranking stage without useful evidence.",
+      "id": "P1",
+      "refs": "08.07 08.08 13.03 13.05",
+      "now": "Search, vectors, TinyBERT ranking and report checks have run. The latest real test reviewed 28 items, then stopped before correction.",
+      "missing": "A passing run through the newest offline repair, plus independent human judgements of sourcing quality.",
+      "cost": "Human checking and realistic case preparation take time.",
+      "done": "Matched cases show supported answers, mandatory-condition coverage and honest failures. Keep extra complexity only when it earns its cost; no gain is a valid result.",
+      "category": "product",
+      "allCoursePoints": [
+        "08.07",
+        "08.08",
+        "13.03",
+        "13.05",
+        "01.02",
+        "03.05",
+        "06.05",
+        "08.06",
+        "14.02"
+      ]
+    },
+    {
+      "title": "Explain time and cost",
+      "stage": "Start now",
+      "action": "Extend existing usage records into case-level waiting, failures, buyer effort and full operating cost.",
+      "value": "Diagnose stuck cases and work out a sustainable price for Saqr.",
+      "limit": "Reuse Usage Analyst; another monitoring platform or autonomous cost agent is not the starting point.",
+      "id": "P2",
+      "refs": "01.06 02.07 10.01 11.03 11.05",
+      "now": "Usage Analyst records model attempts, usage, durations and uncertainty. Case spending limits already exist.",
+      "missing": "A complete case view joining buyer effort, waiting reasons, results and realistic paid operating cost.",
+      "cost": "Join existing records; maintain prices and label missing or estimated costs.",
+      "done": "Explain where a case waited, what failed and what a useful outcome cost, including failed attempts. Set internal targets from buyer needs.",
+      "category": "product",
+      "allCoursePoints": [
+        "01.06",
+        "02.07",
+        "10.01",
+        "11.03",
+        "11.05",
+        "01.03",
+        "11.01"
+      ]
+    },
+    {
+      "title": "Protect shared capacity",
+      "stage": "Before a shared pilot",
+      "action": "Finish fair buyer/team limits, visible queues and stopping rules using the existing case controls.",
+      "value": "Keep one long investigation from exhausting capacity or budgets for other buyers.",
+      "limit": "Use simple limits first; do not promise an immediate stop of work already accepted by a provider.",
+      "id": "P3",
+      "refs": "05.05 07.03 07.04 10.02",
+      "now": "Finite case allowances, budgets, queues, leases and interruption records exist.",
+      "missing": "Buyer/team admission and fairness proved under shared demand; clear running, waiting and uncertain-stop states.",
+      "cost": "Some legitimate work must wait. Remote work may continue after Saqr stops new actions.",
+      "done": "Concurrent buyers retain separate budgets and understandable queues. Stop prevents new dispatch; uncertain work is reconciled before retry.",
+      "category": "product",
+      "allCoursePoints": [
+        "05.05",
+        "07.03",
+        "07.04",
+        "10.02",
+        "07.01",
+        "08.13"
+      ]
+    },
+    {
+      "title": "Deploy and recover safely",
+      "stage": "Before a shared pilot",
+      "action": "Rehearse startup, shutdown, one update/rollback method and recovery on the chosen pilot host.",
+      "value": "Keep buyer cases, current permissions and usage history safe during outages and updates.",
+      "limit": "Keep one deployment method; extra platforms and autonomous infrastructure changes can wait.",
+      "id": "P4",
+      "refs": "04.06 08.02 08.04 10.05 14.01",
+      "now": "Versioned artifacts, local deployment recipes and local database recovery checks exist.",
+      "missing": "Readiness, safe shutdown, updates and recovery rehearsed on the actual pilot host.",
+      "cost": "Operating ownership, rehearsals and possibly temporary spare capacity.",
+      "done": "Show normal, busy and failed operation. A bad update or restart preserves cases, current permissions and newer usage. Choose one reproducible setup method.",
+      "category": "product",
+      "allCoursePoints": [
+        "04.06",
+        "08.02",
+        "08.04",
+        "10.05",
+        "14.01",
+        "01.07",
+        "02.05",
+        "04.01",
+        "08.01",
+        "08.09",
+        "09.04",
+        "10.03",
+        "12.01"
+      ]
+    },
+    {
+      "title": "Finish controlled delegation",
+      "stage": "Finish the product journey",
+      "action": "Complete handoffs, Outlook exchanges, bounded negotiation and the buyer communication dashboard.",
+      "value": "Let a buyer delegate supplier chasing through an approved award or rejection message.",
+      "limit": "Scope changes and commitments still need current buyer authority; the live journey is unfinished.",
+      "id": "P5",
+      "refs": "01.01 12.02 12.04 13.01 13.04",
+      "now": "One saved case, five specialist roles, qualification/comparison tools, buyer mandates and sandbox correspondence exist.",
+      "missing": "The full live journey: Outlook, reply handling, bounded negotiation and buyer-approved final notices.",
+      "cost": "Substantial email, waiting, interpretation and exception-handling work; a mailbox connection alone is insufficient.",
+      "done": "A permitted case reaches an approved award/rejection message. The buyer can inspect, pause and take over; stale approvals and uncertain sends cannot cause blind repeats.",
+      "category": "product",
+      "allCoursePoints": [
+        "01.01",
+        "12.02",
+        "12.04",
+        "13.01",
+        "13.04",
+        "12.03",
+        "13.02"
+      ]
+    },
+    {
+      "title": "Establish the serving baseline",
+      "stage": "GPU test 1",
+      "action": "Connect a compatible class model through Model Service; measure quality, document fit, waits, failures and full cost.",
+      "value": "Decide whether a GPU-served model can support Saqr better than the current online baseline.",
+      "limit": "Hardware and model are not selected. Record cold/warm waits and realistic paid idle cost; class access is not a cost advantage.",
+      "id": "T1",
+      "refs": "02.01 03.01 03.06 08.03 11.02",
+      "now": "An online model works through Model Service. Evidence search and scoring use local CPU.",
+      "missing": "The class GPU hardware/model choice, measured document limits, concurrent load, startup times and paid cost comparison.",
+      "cost": "Setup, answer scoring and full-cost assumptions; a different class model limits direct hardware comparisons.",
+      "done": "One matched workload records quality, waits, memory, failures and cold/warm cost. Compare with the online baseline; do not treat free class access as a commercial saving.",
+      "category": "gpu",
+      "allCoursePoints": [
+        "02.01",
+        "03.01",
+        "03.06",
+        "08.03",
+        "11.02",
+        "11.04"
+      ]
+    },
+    {
+      "title": "Test instruction reuse",
+      "stage": "GPU test 2",
+      "action": "Compare built-in prefix caching off/on for identical specialist instructions and changing case evidence.",
+      "value": "Potentially avoid processing the same instructions repeatedly.",
+      "limit": "Reuse helps input processing, not every answer. It grants no permission to share private data or reuse stale facts.",
+      "id": "T2",
+      "refs": "01.04 02.04 03.04",
+      "now": "Versioned evidence caches exist. These are different from reusing the main model’s instruction processing.",
+      "missing": "A measured comparison of built-in prefix reuse off/on for Saqr’s repeated instructions.",
+      "cost": "Extra memory, limited benefit on different inputs and buyer-data isolation checks.",
+      "done": "Adopt only if total case waiting or paid cost improves with correct current facts. This saves input processing; it does not speed all answer generation.",
+      "category": "gpu",
+      "allCoursePoints": [
+        "01.04",
+        "02.04",
+        "03.04"
+      ]
+    },
+    {
+      "title": "Test short and long requests together",
+      "stage": "GPU test 3",
+      "action": "Compare supported request grouping and long-input handling on mixed Saqr tasks.",
+      "value": "Keep quick buyer interactions usable while lengthy quotation or research work runs.",
+      "limit": "Measure both useful completions and individual waits; do not write a custom scheduler or memory allocator.",
+      "id": "T3",
+      "refs": "02.02 02.03 03.03 05.04",
+      "now": "Local embedding and scoring batches work. Main-model serving settings have not been established by that.",
+      "missing": "A fair engine comparison with quick buyer requests alongside long research and quotation inputs.",
+      "cost": "Helping one request type can delay another; grouping and memory settings need measurement.",
+      "done": "Use supported batching and long-input handling. Keep a setting only if useful completions improve without unacceptable waits, starvation or weaker answers.",
+      "category": "gpu",
+      "allCoursePoints": [
+        "02.02",
+        "02.03",
+        "03.03",
+        "05.04",
+        "03.02"
+      ]
+    },
+    {
+      "title": "Compare feasible two-GPU layouts",
+      "stage": "GPU test 4",
+      "action": "Test separate full copies if each fits, or a supported model split if required; profile memory and communication.",
+      "value": "Find out what useful capacity or model quality the second GPU actually enables.",
+      "limit": "No K2 fit or speed gain is assumed. Test lighter number formats only if needed and recheck sourcing quality.",
+      "id": "T4",
+      "refs": "05.01 05.02 06.02 06.05",
+      "now": "Two-GPU class work is planned. GPU memory, interconnect, model and serving engine are not selected.",
+      "missing": "Evidence for feasible independent copies or a supported model split on those actual devices.",
+      "cost": "Copies need full model memory; splits add communication. Lighter formats can change answer quality.",
+      "done": "Compare one copy versus two if each fits, or a required supported split. Keep the simplest arrangement meeting quality/capacity needs; assume no K2 fit or speed gain.",
+      "category": "gpu",
+      "allCoursePoints": [
+        "05.01",
+        "05.02",
+        "06.02",
+        "06.05",
+        "01.05"
+      ]
+    },
+    {
+      "title": "Defer the large serving fleet",
+      "stage": "Later",
+      "action": "Keep the simple model connection until measured demand or model fit justifies additional serving machinery.",
+      "value": "Avoid operating services that do not yet solve a demonstrated buyer problem.",
+      "limit": "Reconsider split pools, memory transfers and smart routing when simpler serving cannot meet a measured need.",
+      "id": "L1",
+      "refs": "02.06 04.02 04.03 04.04 09.02 09.03",
+      "now": "A shared case coordinator and one replaceable generation-model connection exist.",
+      "missing": "No measured product requirement for a distributed serving fleet or separate prompt/answer pools.",
+      "cost": "More services, transfers, idle resources and recovery responsibilities.",
+      "done": "Reconsider when simpler serving cannot meet a measured model-fit or demand need. Selected fleet labs can still be useful class learning.",
+      "category": "later",
+      "allCoursePoints": [
+        "02.06",
+        "04.02",
+        "04.03",
+        "04.04",
+        "09.02",
+        "09.03",
+        "04.05",
+        "05.03",
+        "06.01",
+        "06.03",
+        "08.12"
+      ]
+    },
+    {
+      "title": "Defer automatic model selection",
+      "stage": "Later",
+      "action": "Establish one generation model first; compare alternatives offline before adding automatic switching.",
+      "value": "Avoid routing mistakes, repeated attempts and multiple model behaviours to maintain.",
+      "limit": "Reconsider only when task-level quality, total case cost and waiting beat the single-model baseline.",
+      "id": "L2",
+      "refs": "08.05 08.11 09.01",
+      "now": "One main generation route plus separate evidence-search models. No automatic generation-model selector.",
+      "missing": "A demonstrated task-level advantage after routing mistakes, extra attempts and operating costs.",
+      "cost": "Several model behaviours, wrong choices, loading delays and more evaluation work.",
+      "done": "Reconsider only when the complete routed service beats the single-model baseline on required quality, cost and waiting.",
+      "category": "later",
+      "allCoursePoints": [
+        "08.05",
+        "08.11",
+        "09.01"
+      ]
+    },
+    {
+      "title": "Defer specialised scheduling",
+      "stage": "Later",
+      "action": "Use simple supported device allocation and fixed limits before adding sharing or feedback controllers.",
+      "value": "Avoid extra interference, isolation checks and controls before competing workloads require them.",
+      "limit": "Reconsider when actual demand defeats simpler policies and the extra system demonstrably helps.",
+      "id": "L3",
+      "refs": "05.06 06.04 07.02 07.05",
+      "now": "Application queues and fixed limits exist. They are not GPU-sharing or automatic serving controllers.",
+      "missing": "Competing device workloads or repeated demand problems that defeat simple allocation.",
+      "cost": "Interference, isolation checks, additional scheduling rules and unstable control decisions.",
+      "done": "Use simple supported allocation first. Add special sharing, placement or adaptive control only for a demonstrated need and measured overall benefit.",
+      "category": "later",
+      "allCoursePoints": [
+        "05.06",
+        "06.04",
+        "07.02",
+        "07.05"
+      ]
+    },
+    {
+      "title": "Defer duplicate operating tools",
+      "stage": "Later",
+      "action": "Keep one reproducible deployment approach and named human operating responsibilities.",
+      "value": "Spend effort on a working pilot rather than another tool doing the same job.",
+      "limit": "An alternative tool or extra operational agent needs a specific gain that exceeds migration and upkeep.",
+      "id": "L4",
+      "refs": "09.04 10.03 10.04 11.05 12.01",
+      "now": "Local deployment recipes, version controls and deterministic spending limits already exist.",
+      "missing": "Target-host operating acceptance. Extra operational agents or a second deployment tool are not prerequisites.",
+      "cost": "More privileged automation, migration and duplicated tool maintenance.",
+      "done": "Keep named people and reviewed scripts. P2/P4 cover required cost/recovery work; add a platform or agent only when it solves a recurring problem better.",
+      "category": "later",
+      "allCoursePoints": [
+        "09.04",
+        "10.03",
+        "10.04",
+        "11.05",
+        "12.01"
+      ]
+    },
+    {
+      "title": "Keep training for the capstone",
+      "stage": "Later capstone",
+      "action": "First fix evidence, instructions and workflow; collect persistent errors and separate test examples.",
+      "value": "Give later training a specific problem to solve and an honest comparison.",
+      "limit": "No LoRA/SFT/DPO now. Training does not refresh supplier facts or replace source checks.",
+      "id": "L5",
+      "refs": "08.10",
+      "now": "Existing model artifacts; no Saqr fine-tuning or LoRA adaptation.",
+      "missing": "A persistent specific error after simpler fixes, suitable training examples and independent test cases.",
+      "cost": "Data preparation, training, release checks and ongoing adaptation maintenance.",
+      "done": "Revisit in the later capstone only if training beats better evidence, instructions and workflow on unseen examples. Supplier facts still require current sources.",
+      "category": "later",
+      "allCoursePoints": [
+        "08.10"
+      ]
+    }
+  ],
+  "master": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+    "version": "2.5",
+    "sha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+  },
+  "currentCheckpoint": {
+    "source": "docs/governance/implementation/research-completion-repair-2026-10-22/VERIFICATION.json",
+    "status": "Latest real run stopped before correction; newest repair verified offline only",
+    "independentQuality": "Not established"
+  },
+  "scope": "Recommendations only; no personal decisions, roadmap or Master change."
+}

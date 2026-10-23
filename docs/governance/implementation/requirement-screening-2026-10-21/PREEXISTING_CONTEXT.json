@@ -1,0 +1,12 @@
+{
+  "source": "Pre-existing applicable AGENTS.md user-confirmed course context; preserved without change by this task",
+  "scope": "Exact two-GPU class note only; no experiments or runtime result claimed",
+  "successors": {
+    "AGENTS.md": {
+      "before": "80ac6542f866928f50daa0118742a9f74b49dfb6770a42d06b95b4ef241a6096",
+      "after": "cfddbe299226bf9a4053e73d7b0c016c76ea771b90b6f3cef71cd12a362bbc5b",
+      "reason": "Preserve the pre-existing user-confirmed two-GPU class context exactly; no new architecture behavior."
+    }
+  },
+  "exact_insert": "## Course context confirmed by the user \u00b7 21 October 2026\n\nMoe and Professor Manzoor plan to test Saqr on **two GPUs as part of the AI in Production class**. Treat this as planned class work, not as an irrelevant future option merely because the current IFM API works. GPU models/memory, topology, model, engine, specific experiments and schedule are not yet specified; no execution or performance result is established. Distinguish this class experiment from any decision to operate a multi-GPU production service. Keep the Master unchanged unless the user separately approves a proposal revision.\n\n"
+}

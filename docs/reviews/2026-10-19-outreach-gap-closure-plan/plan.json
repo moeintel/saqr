@@ -1,0 +1,193 @@
+{
+  "date": "2026-10-19",
+  "status": "Separate implementation plan for review; product implementation and external activation not approved by this planning request",
+  "request": "Give a clear plan to close the Outreach & Negotiation email/monitoring/reply/negotiation/approved-notification gap, keeping the master proposal unchanged.",
+  "userSelectedProvider": "Microsoft 365 / Outlook",
+  "providerChoiceStatus": "Explicit user answer in this chat",
+  "targetRole": "Own each supplier conversation from RFQ through bounded negotiation and communication of the buyer-approved award or rejection, keeping the case and evidence current.",
+  "phases": [
+    {
+      "n": 1,
+      "name": "Connect and send",
+      "short": "Outlook connection",
+      "days": [
+        3,
+        5
+      ],
+      "result": "One dedicated Microsoft 365 pilot mailbox can send a case-linked RFQ to approved test recipients and reconcile the result.",
+      "build": [
+        "Add an Outlook/Graph adapter beside SandboxMailbox. Keep the sandbox as the default until an explicit mail release; do not repurpose sandbox_send as a live send.",
+        "Connect a dedicated Saqr mailbox using separately consented delegated OAuth. Confirm tenant policy and exact mailbox ownership; keep tokens in protected server-side storage, outside Git and model context.",
+        "Replace supplier-name-only routing with approved email contacts bound to the supplier and case. Check To/Cc/Bcc and Reply-To recipients immediately before dispatch.",
+        "Reuse the durable outbox: save the intent, create and save a provider draft ID, submit that draft, then reconcile the sent copy. Hold an uncertain result rather than resending blindly."
+      ],
+      "gate": [
+        "A permitted controlled recipient receives one RFQ and the case records its content, recipients, provider identifiers and timestamps.",
+        "Simulate a lost send response, restart and concurrent workers: retain one intent and reconcile before another submission.",
+        "Token expiry/revocation, throttling, an unapproved address and buyer stop all produce an inspectable pause or denial."
+      ],
+      "technical": "Prefer a dedicated user mailbox for the first pilot. Request the documented draft/read and send permissions separately; shared-mailbox or application-only access is a later explicit deployment decision. Saqr sign-in and mailbox authorization are distinct. Keep provider code in integrations/mailbox, using existing HTTP/auth dependencies where suitable. Use provider draft identity and a local intent key; neither HTTP acceptance nor a local key guarantees recipient delivery.",
+      "depends": "First bounded implementation scope approved; exact pilot mailbox, tenant access and controlled recipient addresses supplied. No supplier contact is needed for this stage."
+    },
+    {
+      "n": 2,
+      "name": "Monitor and understand replies",
+      "short": "Inbox and attachments",
+      "days": [
+        4,
+        6
+      ],
+      "result": "The worker discovers new replies, attaches them to the correct supplier case and retains messages, attachments and proposed interpretations.",
+      "build": [
+        "Add bounded incremental synchronization to the existing case worker, with a mailbox lease, per-folder cursor, last-success time and retry deadline. Start with polling; public webhooks are unnecessary for the first pilot.",
+        "Persist each incoming message and an idempotent event before advancing the cursor. Deduplicate replay/resynchronization; keep attachment fetch/parse status durable so one bad file cannot erase or silently skip a reply.",
+        "Match using the original outbound mapping, provider message identity, email reply headers and approved participants. Treat subject and conversation IDs as hints; ambiguous threads or new addresses go to review.",
+        "Classify replies, revised offers, questions, declines, bounces and out-of-office messages. Parse supported attachments through the existing document/commercial pipeline, keeping exact passages, source dates and quote versions."
+      ],
+      "gate": [
+        "Two cases with similar subjects and two suppliers remain isolated; a new sender or unexpected Reply-To never gains automatic authority.",
+        "Duplicate, delayed and out-of-order mail, moved messages and invalid cursors recover without duplicating facts or actions.",
+        "A quotation attachment remains traceable to its original message; unreadable or unsupported content is visible as unresolved."
+      ],
+      "technical": "Use Graph immutable message IDs together with mailbox identity, and retain internetMessageId and reply headers. Save separate Inbox/Sent Items cursors; cover any mail-rule destination folders explicitly. Restrict the pilot mailbox rules rather than claiming mailbox-wide coverage from one folder. A refreshed full sync may rediscover old items; local deduplication must survive it. Sanitize message HTML, do not load remote content, and bound attachment size/type/parser time. Email deletions do not erase canonical case evidence.",
+      "depends": "Stage 1 controlled transport works. This stage initially retains the existing needs_review boundary; automatic promotion is introduced and tested in stage 3."
+    },
+    {
+      "n": 3,
+      "name": "Reply without directing every message",
+      "short": "Routine autonomous replies",
+      "days": [
+        5,
+        8
+      ],
+      "result": "Within a confirmed mandate, Saqr answers routine supplier questions, requests missing information and follows up automatically.",
+      "build": [
+        "Build one supplier-scoped thread context: current brief, permitted correspondence, supported facts, open questions and remaining allowance. Route language work through the shared accounted Model Service.",
+        "Add a typed reply/action proposal and a deterministic execution gate. Check factual support, current versions, recipients, commitments, allowance and action type before staging any generated message.",
+        "Introduce explicit released rules for admitting supported reply facts and quotation revisions automatically. Reuse source validation, qualification and commercial checks; do not convert a proposed model analysis directly into accepted truth.",
+        "Run ordinary answer/clarification/follow-up actions without per-message approval. Preserve unknowns in supplier questions; ask the buyer only when facts, mandate, identity or contractual decisions cannot be resolved within authority."
+      ],
+      "gate": [
+        "A controlled multi-turn RFQ thread reaches a usable offer without the buyer composing each routine response.",
+        "The agent answers only from confirmed facts, asks targeted questions for unknowns and never reveals another supplier’s offer.",
+        "Ambiguous prices/conditions, malicious email instructions, changed requirements and budget exhaustion pause or seek clarification without inventing terms."
+      ],
+      "technical": "This is a real behavior change from today’s universal raw-reply review. Store proposed interpretations separately from admitted facts, with source spans and validator results. Permit automatic admission only under the reviewed reply policy; unresolved facts stay unknown. A missing fact may allow a clarification email while still blocking offer readiness. Serialize work for the supplier thread using the existing case ownership/lease pattern and recheck input fingerprints at dispatch. Ordinary advisory chat keeps its current no-action-tools boundary.",
+      "depends": "Stages 1–2 work, one runtime model is validated for these tasks, and the automatic reply/evidence admission policy is explicitly approved."
+    },
+    {
+      "n": 4,
+      "name": "Negotiate revised commercial offers",
+      "short": "Bounded negotiation",
+      "days": [
+        4,
+        6
+      ],
+      "result": "The agent conducts limited negotiation rounds, records revised offers and explains the final commercial position.",
+      "build": [
+        "Extend the buyer mandate with an inspectable negotiation objective and allowed concessions: price/currency, scope, delivery, payment constraints, round/follow-up limits, deadline and stop/escalation conditions.",
+        "Let Commercial Intelligence analyse each offer and Qualification recheck must-have conditions. Outreach proposes a focused counteroffer or revised-offer request using the current supported terms.",
+        "Validate every proposed concession in code before sending. Never silently weaken a mandatory condition, disclose competing offers or accept an offer on the buyer’s behalf.",
+        "On each reply, admit supported revisions through stage 3’s policy, recompute comparisons and choose continue, seek clarification, escalate or finish. Stop when useful progress ends, limits are reached or the supplier declines."
+      ],
+      "gate": [
+        "A scripted supplier counteroffer produces at least one justified request/revision and a versioned final offer with a complete negotiation history.",
+        "A lower price with worse scope/payment terms is detected; a forbidden concession, exhausted round limit or changed mandate blocks the next send.",
+        "No new reply, timeout or repeated unchanged offer causes an endless bargaining loop or an automatic acceptance."
+      ],
+      "technical": "Reuse request_revision and its existing round checks, but add the missing decision loop and term-level constraints. Count actual admitted rounds and attempts durably; retries do not reset limits. The model proposes language and structured terms; software checks bounds and the source-linked commercial result. Treat price improvements as conditional offer changes, not realized savings. Evaluate like-for-like cost and material terms against a fixed baseline rather than measuring email count alone.",
+      "depends": "Routine reply autonomy is proven in stage 3; buyer-approved negotiation limits and representative labelled negotiation scenarios are available."
+    },
+    {
+      "n": 5,
+      "name": "Communicate your decision and close",
+      "short": "Approved award / rejection",
+      "days": [
+        4,
+        6
+      ],
+      "result": "After your explicit decision, Saqr sends the exact approved award or rejection notice, records its outcome and handles late replies visibly.",
+      "build": [
+        "Add a buyer decision and notification approval record, separate from the model recommendation. Bind it to the supplier, quotation and authority versions, exact recipients, message body and attachments.",
+        "Add distinct communicate_award and communicate_rejection actions. Require the valid one-use decision approval at dispatch; do not add award, purchase, payment or signing authority to the routine mandate.",
+        "Revoke or invalidate stale approvals when the offer, requirements, recipients or approved content changes. Record submitted, sent-observed, bounced and uncertain outcomes accurately; uncertain notices remain held.",
+        "Close the supplier thread only under the recorded closure policy. Retain the evidence and notification receipt; route post-decision replies, bounces and new obligations to buyer review rather than automatically reopening negotiation."
+      ],
+      "gate": [
+        "An approved award notice and an approved rejection notice each reach their designated controlled recipient with the exact approved content.",
+        "Missing, revoked, expired, reused or stale approval blocks sending; concurrent workers cannot produce two authorized notification intents.",
+        "The full controlled scenario survives interruption: RFQ → reply/attachment → clarification → negotiated revision → buyer decision → notice → recorded closure."
+      ],
+      "technical": "The approval must include decision_id, case_id, supplier_id, quotation/requirement/authority versions, decision kind, recipient set, body/attachment digests, approving buyer identity/time, expiry/revocation and dispatch receipt. Check the buyer’s case authority; an operator or model cannot impersonate the buyer’s decision. Keep the existing NEVER_AUTONOMOUS actions intact. An award communication can carry a commitment: its exact wording and contractual attachments must therefore come from the buyer’s explicit approval. Contract signing, order creation and payment remain outside this change.",
+      "depends": "Stages 1–4 pass controlled acceptance. The buyer-decision/notification contract, exact notice approval and closure rules receive separate bounded approval before implementation."
+    }
+  ],
+  "roughEngineeringDays": [
+    20,
+    31
+  ],
+  "estimateLimit": "Provisional single-provider/single-mailbox planning estimate, not a quotation, committed schedule or amendment to Master resources. Tenant consent, authentic data and live validation delays are additional. Re-estimate after stage 1.",
+  "sources": [
+    {
+      "name": "Incremental mail synchronization",
+      "url": "https://learn.microsoft.com/en-us/graph/delta-query-messages",
+      "supports": "Per-folder cursors and incremental polling."
+    },
+    {
+      "name": "Outlook immutable identifiers",
+      "url": "https://learn.microsoft.com/en-us/graph/outlook-immutable-id",
+      "supports": "Stable identifiers within a mailbox; draft-to-sent reconciliation and its delay."
+    },
+    {
+      "name": "Create a reply draft",
+      "url": "https://learn.microsoft.com/en-us/graph/api/message-createreply?view=graph-rest-1.0",
+      "supports": "Reply drafts, Reply-To handling and Mail.ReadWrite permission."
+    },
+    {
+      "name": "Send a saved draft",
+      "url": "https://learn.microsoft.com/en-us/graph/api/message-send?view=graph-rest-1.0",
+      "supports": "Sending an existing draft requires Mail.Send and returns acceptance."
+    },
+    {
+      "name": "Mail acceptance versus delivery",
+      "url": "https://learn.microsoft.com/en-us/graph/api/user-sendmail?view=graph-rest-1.0",
+      "supports": "HTTP 202 does not establish completed processing or recipient delivery."
+    },
+    {
+      "name": "Graph mail permissions",
+      "url": "https://learn.microsoft.com/en-us/graph/permissions-reference#mailreadwrite",
+      "supports": "Read/write and send are separate permissions; account and shared access differ."
+    },
+    {
+      "name": "Microsoft OAuth authorization flow",
+      "url": "https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-auth-code-flow",
+      "supports": "OAuth code/PKCE, authorization and refresh; prefer supported authentication libraries."
+    }
+  ],
+  "baselineHashes": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "docs/governance/reference-v1.10/SOURCE_LOCK.json": "14e856cb7a5ebe515b606fa08c016a8365ba7ed494a5dbb0cbc2fcd8dffb5d2c",
+    "brand/BRAND_LOCK.json": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3",
+    "docs/reviews/2026-10-19-ai-in-production-revision/index.html": "2cb70ea68f8569403f63ea96934cb05c71954d2eeb69f9bfb87eee4f28cb89ce",
+    "backend/src/saqr/integrations/mailbox/sandbox.py": "e502ac3b296a9e1da28eb83e89d191d63af3d18e359a51889c06c35894da9070",
+    "backend/src/saqr/workflows/outbox.py": "19c1e6bec0dafa5547b513fb04730be96b97883a7458c8a584b64d574fc44c8e",
+    "backend/src/saqr/workflows/recovery.py": "50e9daa29efbf598923d55f537b696b09dc2b6000b43a93674194694d3dd74dd",
+    "backend/src/saqr/workflows/case_flow.py": "5e258c2ce15dceba31961b0088f8420cef7aa2b487e6f7b3494d6dd96a312943",
+    "backend/src/saqr/workflows/agent_documents.py": "439fc5b330953f04a2802f04545fd6d9b1d082ee45a051db96b28371ae0faae3",
+    "backend/src/saqr/controls/mandate.py": "147e7a7d54980dc8774b54a205e889724a46c6b0c6bade42c246dd9f207b5f8a",
+    "backend/src/saqr/contracts/schemas.py": "e30e78c38fa4c4032b75a6cf8ac50e365f3cc1ecc9dac0bd48d48fe5dd302f85",
+    "backend/src/saqr/api/app.py": "7944a487a17858c97ba7ae189e0a4fc4f0c40db6e6c67f9baaa7e493c844c8b7",
+    "backend/src/saqr/worker.py": "17cbdf57ffac6f547bda57562d1309cae94078acca295a5553bafb87cb2bd167",
+    "backend/src/saqr/storage/repository.py": "528833344e0591af754c20ee8e202697c1c8d614c19d791532bc45747f4ce5df",
+    "backend/src/saqr/controls/settings.py": "8549743239d0e260a64b81fb225bb2432e66813a58fe42acf82504505badd514",
+    "web/src/cases/workspace.js": "ebce9f7f39f877d7f2b7423f56b8b52d2a9d957a4523dff8aa3d1b74e95556e6",
+    "web/src/cases/authority.js": "3c9a3e006c58b46750c6817a282a6958233fd88e5fb8274eeb095b5b966446d9",
+    "config/current-scope.json": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998",
+    "docs/architecture.md": "5af12af924ff5ed53b84decc46130c6c63f87cda4f08855e20f9c9aea4953bd7",
+    "docs/runbook.md": "c96184ab0bf012e395207fc0c0fb4c3e77fb45f95e95bbb8ea26ca264b78ef01",
+    "deploy/docker-compose.yml": "6ee3233035837073aa3880ac9d7e7eb125017425d436b9cf9b56988273fedb61"
+  },
+  "repositoryHead": "d8df81f5aac2578856aab6967c8b4aea0a03538a",
+  "existingEvidence": "37 focused offline tests passed in 21.31 seconds on 19 October; running app reported sandbox mailbox and disabled external actions. This is foundation evidence, not acceptance of future features.",
+  "approvalBoundary": "Only this separate plan is created. Each implementation slice requires bounded review/approval under AGENTS.md; controlled mailbox connection and any real messages require explicit activation/recipients. No master, proposal, product code, live controls or email changed."
+}

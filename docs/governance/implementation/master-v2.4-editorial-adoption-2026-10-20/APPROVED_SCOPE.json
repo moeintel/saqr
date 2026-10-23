@@ -1,0 +1,56 @@
+{
+  "approved": "2026-10-20",
+  "userInstruction": "ok approved, apply the rewrite as active Master v2.4, archive v2.3 and update the professor comments and references. keep course text and the other chat’s reranking work unchanged",
+  "approvedReview": "docs/reviews/2026-10-20-master-editorial-rewrite/changes.json",
+  "approvedReviewSha256": "19d3ee55f8217da9ff27367e54726cfed081084837a0e6b66b01f3bed2ca3604",
+  "approvedScope": "docs/reviews/2026-10-20-master-editorial-rewrite/proposed-adoption-scope.json",
+  "approvedScopeSha256": "d4c463c47a62ad1cf31bf37d485c4a29de17632a6572ec86e670f5124d587b63",
+  "priorSource": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_3_2026-10-20.md",
+    "sha256": "1c07a641a87721aada444a5873592d431b70328d0d9fe8b3335d4e760a28a1d2"
+  },
+  "activeSource": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_4_2026-10-20.md",
+    "sha256": "95776f27a1c65ac9d70fe2498bcc42876b36680888484dc29267aa1b805c95db",
+    "version": "2.4"
+  },
+  "requiredSynchronization": [
+    [
+      "Master and archive",
+      [
+        "Publish the approved wording as a new Master (proposed v2.4); preserve exact v2.3 Markdown, JSON and source lock in its archive.",
+        "Create matching canonical/reader Markdown and reader JSON plus a successor source lock and approval/archive record."
+      ]
+    ],
+    [
+      "Current authority and app pointers",
+      [
+        "Synchronize version/path metadata in AGENTS.md, README.md, docs/REPOSITORY_AUTHORITY.md, docs/architecture.md and the requirements checklist.",
+        "Update current Master bindings in the AI project catalogue, context, reader/section navigation, harness idea and current authority links; preserve existing design/assets.",
+        "Course-source citations may point to the successor only where needed. Course questions, paragraphs, methods, targets and assessment bodies remain byte-for-byte unchanged."
+      ]
+    ],
+    [
+      "Professor comparison",
+      [
+        "Update the existing comprehensive review’s current Master reading and “After · exact updated wording” projections, section/technical-note destinations and version labels.",
+        "Preserve its original course-tab “Before” excerpts and professor comments. This new review separately compares v2.3 to the proposed editorial successor."
+      ]
+    ],
+    [
+      "Verification and records",
+      [
+        "Update version/copy/exact-projection assertions and manifests; record approved scope, exclusions, snapshots and hashes.",
+        "Run affected source/reader/professor checks after adoption. No old reviews, old source locks or original exports are rewritten as new content."
+      ]
+    ]
+  ],
+  "exclusions": [
+    "Separate Applied NLP, archived AI in Production course draft, Academic plan and Supporting appendix bodies.",
+    "The other chat’s reranking/hybrid/benchmark implementation, candidates, configuration, tests, timing limits and review/governance records.",
+    "Product behavior, architecture implementation, model/runtime/mail/source settings, permissions, budgets, study counts/targets and commitments.",
+    "PDF/PPT exports, new evidence/results, purchasing, model calls/downloads, live collection, mailbox connection or release."
+  ],
+  "additionalRequiredReference": "Settings current Master source path/checksum and their copy assertions only; no Settings question, control or runtime change.",
+  "notes": "Six unnumbered technical notes remain inside the approved Master; preserve thirteen numbered sections and expose notes through the existing reader/rail."
+}

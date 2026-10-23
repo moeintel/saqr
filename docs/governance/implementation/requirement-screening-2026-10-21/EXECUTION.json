@@ -1,0 +1,133 @@
+{
+  "date": "2026-10-21",
+  "status": "complete",
+  "approval_sha256": "600e37d861eb464a97624a42c81598e1c7219fc39edbfd7b19b09b215ef8b33f",
+  "waves": {
+    "1_contract_and_confirmation": "complete",
+    "2_evidence_bound_screen": "complete",
+    "3_shared_pre_top_k_eligibility_and_fresh_guards": "complete",
+    "4_reports_help_architecture_four_concept_views": "complete",
+    "5_audit_and_verification": "complete"
+  },
+  "verification": {
+    "focused_screening_tests": {
+      "passed": 47
+    },
+    "web_check": "pass",
+    "web_tests": {
+      "command": "cd web && npm test",
+      "passed": 598,
+      "failed": 0,
+      "status": "pass"
+    },
+    "web_build": "pass",
+    "backend_full": {
+      "command": "cd backend && uv run pytest",
+      "passed": 1227,
+      "warnings": 3,
+      "seconds": 276.34,
+      "status": "pass"
+    },
+    "paired_acceptance": "pass",
+    "native_copy": "pass",
+    "locked_source_bytes": "pass",
+    "eight_unrelated_views": "exact",
+    "scoped_diff_check": "pass",
+    "all_required_checks": "pass"
+  },
+  "native_engineering": {
+    "mode": "offline native copy, saved sources only",
+    "private_suppliers": 616,
+    "private_records_unchanged": true,
+    "owner_only_needs_review": true,
+    "other_principals_denied": 1,
+    "individual_supplier_access_checks": 616,
+    "external_model_calls": 0,
+    "network_attempts": 0,
+    "supplier_messages": 0,
+    "purchases": 0,
+    "parent_step_ms": 888.033,
+    "query_ms": 583.518,
+    "screen_ms_first": 0.15,
+    "screen_samples": 20,
+    "screen_warm_p50_ms": 1.5390000000000001,
+    "screen_warm_p95_ms": 3.034,
+    "screen_warm_max_ms": 3.694,
+    "screen_status": "complete",
+    "screen_excluded_records": 0,
+    "pools": {
+      "internal_directory": {
+        "status": "results",
+        "records": 4,
+        "method": "hybrid",
+        "reranking": "applied",
+        "fallback": ""
+      },
+      "public_index": {
+        "status": "results",
+        "records": 8,
+        "method": "hybrid",
+        "reranking": "applied",
+        "fallback": ""
+      },
+      "saved_case": {
+        "status": "zero",
+        "records": 0,
+        "method": "hybrid",
+        "reranking": "skipped",
+        "fallback": ""
+      }
+    },
+    "prompt_bytes": 19003,
+    "public_context_sources": 3,
+    "private_model_context_sources": 0,
+    "report_status": "Partial",
+    "handover": false,
+    "quality_proof": false,
+    "warning": "No new inference or acquisition. Timing/permission engineering evidence only, not independent ranking quality."
+  },
+  "fixed_findings": [
+    "Finite scalar/Boolean/unit handling with exact native identity and case/version context.",
+    "Current conflicts are Unknown; exclusion decisions use the same combined item/company context displayed in receipts.",
+    "Time-only expiry, revoked rights, stale source/corpus/scope and old authorizations fence dispatch/publication/handover.",
+    "Initial/fresh database lock waits bounded at 50 ms; unavailable inventories are failed rather than searched-zero; incomplete screens apply no exclusions.",
+    "Private screening diagnostics remain local; no formal must-haves yields an explicit no-automatic-fit message; exact snapshot successor chain preserved."
+  ],
+  "interpretation": {
+    "paired_cases": "Authored engineering controls, not independent relevance labels.",
+    "latency": "First local native checkpoint and 20 warm screen samples, not target deployment or worst-case proof.",
+    "rank_order": "Ranking protocols/settings preserved. Recomputed ranks and admitted survivors can change after pre-top-k filtering; no promise that old fused positions remain identical.",
+    "no_matches": "The permitted collection did not answer, never evidence that no suitable suppliers exist."
+  },
+  "boundaries": {
+    "private_supplier_records_changed": false,
+    "runtime_configuration_changed": false,
+    "external_model_calls": 0,
+    "new_crawling": 0,
+    "supplier_messages": 0,
+    "purchases": 0,
+    "schema_migration": false,
+    "new_template_columns": false,
+    "locked_proposal_or_brand_changed": false,
+    "push_merge": false,
+    "unrelated_worktree_reset": false
+  },
+  "remaining_limits": [
+    "Real ERP capability facts absent or unreviewed remain Unknown.",
+    "Public fact contract lacks typed unit/subject bindings; public prose has no automatic exclusion authority.",
+    "Independent sourcing labels, broader deployment latency and full operating costs remain unproven.",
+    "Existing running API was not restarted; reload it then use a fresh confirmed Start. No network work is granted by that reload."
+  ],
+  "rollback": {
+    "before": "before/ plus BEFORE.json exact task predecessors",
+    "procedure": "Inspect each approved per-file diff against current concurrent work before restoring only its task changes. Do not blanket-copy historical files over other work. Remove new helper/imports together only in a separately authorized rollback. No private DB restore or destructive migration is required.",
+    "old_history": "Old authorizations remain inspectable and cannot dispatch current screening authority."
+  },
+  "test_history": [
+    "First complete backend run passed 1220 tests before final extra edge-case tests/fixes.",
+    "Two superseded full-suite runs were deliberately interrupted after additional code fixes, never reported as final passes.",
+    "First unconfigured native-copy launch correctly recorded BM25 fallback; configured launches applied hybrid + TinyBERT.",
+    "One probe-only directory helper typo was corrected on a new disposable copy before final complete access assertions."
+  ],
+  "checks": "CHECKS.json"
+}

@@ -1,0 +1,24 @@
+{
+  "status": "read_only_diagnosis_pass",
+  "saved_final_sha256": "bdf79e4970eb55f09028aa3b562f12f585cf19fbcff516e80f71be351cbd73ca",
+  "observed_failure": {
+    "type": "JSONDecodeError",
+    "message": "Expecting ',' delimiter",
+    "line": 2,
+    "column": 11371,
+    "at_eof": true,
+    "final_answer_bytes": 11387
+  },
+  "authored_boundary_experiment": {
+    "inserted_characters": 1,
+    "position": "before retrieval_assessment, closing candidates",
+    "full_schema_error_count": 0,
+    "schema_error_paths": [],
+    "accepted_model_answer": false,
+    "written_to_native_state": false
+  },
+  "proposed_root_order_changes_only_order": true,
+  "required_keys_enums_and_evidence_contract_unchanged": true,
+  "remote_model_calls": 0,
+  "raw_reasoning_read_or_saved": false
+}

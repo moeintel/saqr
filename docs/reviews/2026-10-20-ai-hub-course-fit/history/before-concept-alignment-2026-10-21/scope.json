@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User requested a better visual format for the existing reconciliation.",
+  "change": "Presentation only: numbered column headers, clearer status blocks, stronger recommendation/evidence grouping, readable spacing and quieter references. All fourteen rows and cross-week links remain visible.",
+  "affected": [
+    "index.html",
+    "review.css",
+    "build_review.py",
+    "scope.json",
+    "verification.json",
+    "preview.png"
+  ],
+  "preservedContent": [
+    "All table wording",
+    "All weekly recommendations and status meanings",
+    "Structured review data",
+    "Master and course text",
+    "Product code, navigation and settings",
+    "Other-chat work including reranking"
+  ],
+  "previousDesign": "history/before-visual-format-2026-10-21/index.html",
+  "exclusions": [
+    "New recommendations or scope",
+    "Model calls, deployment, quizzes, live supplier actions and exports"
+  ]
+}

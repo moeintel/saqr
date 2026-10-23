@@ -1,0 +1,1179 @@
+{
+  "status": "Editorial recommendations, not personal choices or approved proposal changes",
+  "groups": [
+    {
+      "id": "decision-n01-01",
+      "members": [
+        "N01.01",
+        "N01.02"
+      ],
+      "title": "Use the five agents as one system",
+      "covers": "Language features, tools, datasets and version control.",
+      "mode": "Check",
+      "now": "Five roles, saved cases, structured model requests and version records exist.",
+      "gap": "A complete live case and independently checked language quality are unproven.",
+      "next": "Check the existing language features together on one permitted sourcing case; record the tools, versions and data used.",
+      "check": "Each role has a clear input, supported output and error check.",
+      "value": "The buyer should be able to continue one case without repeating information between separate tools.",
+      "limit": "Do not add agents or libraries just to match course terminology. Each addition needs a useful task.",
+      "course": "nlp",
+      "week": 1,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n02-01",
+      "members": [
+        "N02.01",
+        "N02.04"
+      ],
+      "title": "Read requirements and offer fields accurately",
+      "covers": "Text preparation, tokenization and sequence labelling.",
+      "mode": "Check",
+      "now": "Text splitting, structured inputs, source links and basic extraction exist.",
+      "gap": "Amounts, units, negatives and conditions need testing on varied real documents.",
+      "next": "Label important fields and their source passages; compare current extraction with a simple alternative.",
+      "check": "Prices, dates, units, exclusions and source locations survive; missing values stay unknown.",
+      "value": "Less manual entry is useful only if important conditions remain correct and traceable.",
+      "limit": "Labelling conditions takes work. Keep original text; avoid heavy rewriting or another extraction model without a demonstrated gain.",
+      "course": "nlp",
+      "week": 2,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n02-02",
+      "members": [
+        "N02.02",
+        "N02.05"
+      ],
+      "title": "Check whether meaning search helps",
+      "covers": "Word-search baselines, embeddings and linguistic representations.",
+      "mode": "Check",
+      "now": "Word search, local meaning search and real comparison scripts exist; search-data checks ran.",
+      "gap": "Independent relevance gains on real sourcing requests are unproven.",
+      "next": "Use the same permitted, independently judged requests to compare word and meaning search.",
+      "check": "Record relevant results, missed conditions, waiting and full local cost on unseen cases.",
+      "value": "This shows whether finding differently worded evidence earns the extra computing and storage.",
+      "limit": "Keep word search. Do not buy a vector service or another model before checking the component already running.",
+      "course": "nlp",
+      "week": 2,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n02-03",
+      "members": [
+        "N02.03"
+      ],
+      "title": "Learn to sort supplier replies",
+      "covers": "Text classification and logistic regression.",
+      "mode": "Class",
+      "now": "Messages and reviewed terms can be saved; a trained reply sorter is not established.",
+      "gap": "Allowed labelled replies and a benefit over simple rules are missing.",
+      "next": "In class, compare rules, model instructions and one small reply-sorting model.",
+      "check": "Count wrong labels, missed important replies and review effort on unseen messages.",
+      "value": "A useful sorter could help buyers notice quotes, questions and rejections sooner.",
+      "limit": "A wrong label can hide a reply. Keep product deployment conditional on beating the simpler method.",
+      "course": "nlp",
+      "week": 2,
+      "canonicalRecommendation": "class"
+    },
+    {
+      "id": "decision-n02-06",
+      "members": [
+        "N02.06"
+      ],
+      "title": "Leave automatic supplier grouping for later",
+      "covers": "Clustering similar documents without preset categories.",
+      "mode": "Later",
+      "now": "Search and supplier records exist; useful automatic grouping is unproven.",
+      "gap": "No demonstrated buyer problem currently requires groups.",
+      "next": "Revisit only if buyers struggle to organize a large reviewed supplier collection.",
+      "check": "A later test must show useful groups and less manual organizing.",
+      "value": "Grouping may help browsing, but its similarities can be irrelevant or hard to explain.",
+      "limit": "Prioritize reliable search and qualification before adding this feature.",
+      "course": "nlp",
+      "week": 2,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-n02-07",
+      "members": [
+        "N02.07"
+      ],
+      "title": "Use lab libraries only for useful functions",
+      "covers": "spaCy and Hugging Face text preparation.",
+      "mode": "Class",
+      "now": "Local text preparation and search tools already exist.",
+      "gap": "No current product need justifies another text-preparation framework.",
+      "next": "Complete the assigned lab; keep only functions that simplify a real Saqr task.",
+      "check": "Source locations, units and negatives survive; record improvement or no improvement.",
+      "value": "A suitable library may save implementation work.",
+      "limit": "Dependencies add updates and compatibility work. Do not install both frameworks merely because they appear in class.",
+      "course": "nlp",
+      "week": 2,
+      "canonicalRecommendation": "class"
+    },
+    {
+      "id": "decision-n03-01",
+      "members": [
+        "N03.01"
+      ],
+      "title": "Understand and check the models already used",
+      "covers": "Transformers, pre-training and contextualized embeddings.",
+      "mode": "Check",
+      "now": "Saqr calls a text model and uses trained local search models.",
+      "gap": "Independent checks of task errors and long-document conditions remain.",
+      "next": "Keep the models within their input limits and test sourcing answers against evidence.",
+      "check": "Distinguish misunderstanding, missing evidence and workflow failures.",
+      "value": "Understanding model limits helps diagnose errors and choose sensible tests.",
+      "limit": "Do not build a transformer from scratch. Architecture knowledge alone does not establish answer quality.",
+      "course": "nlp",
+      "week": 3,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n03-02",
+      "members": [
+        "N03.02"
+      ],
+      "title": "Try one small trained task model in class",
+      "covers": "Transfer learning for classification or field labelling.",
+      "mode": "Class",
+      "now": "Instructions, search and structured responses exist; a trained task-model benefit is unproven.",
+      "gap": "Independent labels and improvement over rules or instructions are missing.",
+      "next": "For the assigned lab, compare one small model with the simpler methods; keep related cases together in data splits.",
+      "check": "Report critical errors, labelling effort, computing cost and gains or no gain on unseen examples.",
+      "value": "Training is worth considering if it fixes a repeated sorting or extraction failure.",
+      "limit": "Class training does not approve deployment. K2 product training remains later capstone work.",
+      "course": "nlp",
+      "week": 3,
+      "canonicalRecommendation": "class"
+    },
+    {
+      "id": "decision-n04-01",
+      "members": [
+        "N04.01"
+      ],
+      "title": "Keep one text-model family for now",
+      "covers": "Statistical, sequence-to-sequence and decoder-only models.",
+      "mode": "Later",
+      "now": "One replaceable text-model connection serves Saqr.",
+      "gap": "No evidence currently justifies several text-model families.",
+      "next": "Learn the alternatives while diagnosing the existing connection.",
+      "check": "Any proposed replacement needs a fair quality, waiting-time and full-cost comparison.",
+      "value": "One model is simpler to test and operate while the main failures are resolved.",
+      "limit": "Do not assign a separate model to every agent. An extra model must earn its place.",
+      "course": "nlp",
+      "week": 4,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-n04-02",
+      "members": [
+        "N04.02"
+      ],
+      "title": "Improve instructions before adding models",
+      "covers": "Prompting and in-context learning.",
+      "mode": "Check",
+      "now": "Role instructions, response checks and bounded repair prompts exist.",
+      "gap": "The latest recorded real draft still failed at its output limit; full-case quality is unproven.",
+      "next": "Improve instructions on practice cases, then freeze them before unseen-case testing.",
+      "check": "Record omissions, unsupported claims, completion, time and cost, including failures.",
+      "value": "Better instructions may improve useful answers without training or another model.",
+      "limit": "Longer prompts consume input space. Do not tune on the final test set or treat correct formatting as factual accuracy.",
+      "course": "nlp",
+      "week": 4,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n04-03",
+      "members": [
+        "N04.03"
+      ],
+      "title": "Keep required training as a separate class exercise",
+      "covers": "Instruction tuning a small language model.",
+      "mode": "Class",
+      "now": "No checked product-training result is established.",
+      "gap": "A completed class-training result and approved product-training study are not recorded.",
+      "next": "Complete the assigned small-model work separately; record data, computing and limits.",
+      "check": "Use unseen examples and distinguish a class result from deployment evidence.",
+      "value": "The exercise helps judge when training adds more value than instructions or search.",
+      "limit": "Training needs labels and upkeep. K2 specialization and a learned context controller stay in the later capstone.",
+      "course": "nlp",
+      "week": 4,
+      "canonicalRecommendation": "class"
+    },
+    {
+      "id": "decision-n05-01",
+      "members": [
+        "N05.01"
+      ],
+      "title": "Keep the initial language scope in English",
+      "covers": "Machine translation.",
+      "mode": "Later",
+      "now": "The proposal covers English documents; a checked translation workflow is missing.",
+      "gap": "A real permitted buyer need for translation has not been established.",
+      "next": "Revisit translation when relevant buyer cases demonstrate the need.",
+      "check": "Test amounts, dates, exclusions, conditions and corrections for each language pair.",
+      "value": "Translation could widen access to supplier material.",
+      "limit": "It adds language-specific error checking. Do not broaden the current English study without evidence and scope approval.",
+      "course": "nlp",
+      "week": 5,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-n05-02",
+      "members": [
+        "N05.02"
+      ],
+      "title": "Add short, source-linked buyer summaries",
+      "covers": "Summarization.",
+      "mode": "Add",
+      "now": "Documents and source links exist; useful buyer-summary quality is unproven.",
+      "gap": "Summaries must preserve important terms and unresolved questions.",
+      "next": "Add short summaries using existing source links; compare them with original offers and revisions.",
+      "check": "Check prices, exclusions, changed terms, omissions and misleading shortening.",
+      "value": "Buyers could read the key terms sooner while retaining a route to the original evidence.",
+      "limit": "A shorter answer is not enough. It must retain the conditions that affect a purchasing decision.",
+      "course": "nlp",
+      "week": 5,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n05-03",
+      "members": [
+        "N05.03"
+      ],
+      "title": "Interpret replies before acting on them",
+      "covers": "Generative reply classification and field extraction.",
+      "mode": "Add",
+      "now": "Saved messages and reviewed commercial terms exist.",
+      "gap": "Reliable reply interpretation and the live Outlook flow remain unproven.",
+      "next": "Compare labels and fact extraction on allowed messages; use the checked method in the planned Outlook flow.",
+      "check": "Count wrong labels, missed conditions, invented values and review effort.",
+      "value": "This could turn incoming messages into useful case updates and clearer next actions.",
+      "limit": "Interpretation never grants authority to act. Mailbox operation and controlled communication need their own release evidence.",
+      "course": "nlp",
+      "week": 5,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n06-01",
+      "members": [
+        "N06.01",
+        "N06.02"
+      ],
+      "title": "Measure useful generation settings in class",
+      "covers": "Sampling, beam search, vLLM, request grouping and memory use.",
+      "mode": "Class",
+      "now": "An online model connection exists; class-GPU settings and results are not established.",
+      "gap": "The exact two-GPU hardware, model and supported engine settings remain unspecified.",
+      "next": "Start with a feasible class setup; compare supported decoding, grouping and memory settings one change at a time.",
+      "check": "Record answer quality, waiting, memory, errors, full-cost assumptions and setups that cannot run.",
+      "value": "The comparison can identify a simpler setting that serves useful answers within available resources.",
+      "limit": "Quality must not regress. Free university access does not establish commercial savings or approve product hosting.",
+      "course": "nlp",
+      "week": 6,
+      "canonicalRecommendation": "class"
+    },
+    {
+      "id": "decision-n06-03",
+      "members": [
+        "N06.03",
+        "N06.04"
+      ],
+      "title": "Defer alternative generation methods",
+      "covers": "Speculative decoding, diffusion, multi-token prediction and sparse models.",
+      "mode": "Later",
+      "now": "Saqr uses its existing model connection; no benefit from these alternatives is established.",
+      "gap": "A compatible setup and a measured need for changing generation are missing.",
+      "next": "Complete assigned experiments separately; revisit product use only after diagnosing an actual limit.",
+      "check": "Any later comparison must preserve important facts and show worthwhile waiting, quality or cost results.",
+      "value": "These methods might help a measured bottleneck.",
+      "limit": "They can require different models or serving support. Do not change the product model because a technique is new.",
+      "course": "nlp",
+      "week": 6,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-n07-01",
+      "members": [
+        "N07.01",
+        "N07.02",
+        "N07.03",
+        "N07.05"
+      ],
+      "title": "Find the right evidence and judge the search",
+      "covers": "BM25, encoders/vector search, hybrid retrieval and retrieval evaluation.",
+      "mode": "Check",
+      "now": "Word and meaning search, hybrid comparisons and TinyBERT ordering ran locally; test scripts and label formats exist.",
+      "gap": "Independent real-case relevance gains and complete sourcing benefit remain unproven.",
+      "next": "Run the existing search comparisons on the same independently judged cases, with and without current reranking.",
+      "check": "Measure missed must-haves, ranking, evidence reaching the model, waiting and full cost; keep unjudged results unknown.",
+      "value": "This identifies which existing search components actually help a buyer find usable supplier evidence.",
+      "limit": "Do not rebuild working search, add another scorer or buy a search platform before the value comparison.",
+      "course": "nlp",
+      "week": 7,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n07-04",
+      "members": [
+        "N07.04"
+      ],
+      "title": "Make answers traceable to current evidence",
+      "covers": "RAG, grounding and document processing.",
+      "mode": "Finish",
+      "now": "Source passages, permissions, input limits, full-source review code and local response checks exist.",
+      "gap": "The recorded real draft still hit its output limit; complete accepted review is unproven.",
+      "next": "Finish one complete reviewed run, then judge answer support and missed conditions independently.",
+      "check": "Answers cite current permitted passages; report failures, unknowns and repeatable results.",
+      "value": "The buyer needs to inspect why an answer or recommendation is supported.",
+      "limit": "Source support is not independent supplier verification. Repeated reading also uses time, input space and budget.",
+      "course": "nlp",
+      "week": 7,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n07-06",
+      "members": [
+        "N07.06"
+      ],
+      "title": "Use the search lab to learn, not replace working search",
+      "covers": "Elasticsearch and custom-corpus RAG labs.",
+      "mode": "Class",
+      "now": "Saqr already has a local search and evidence path.",
+      "gap": "No measured limit currently justifies replacing that path with the lab platform.",
+      "next": "Complete the lab on permitted text; propose a product switch only for a demonstrated need.",
+      "check": "Record lab results; any switch must pass quality, cost, access and recovery checks.",
+      "value": "The lab gives a comparison point and practical experience with another tool.",
+      "limit": "A second search platform adds operations work. Finish the assigned lab without assuming it belongs in Saqr.",
+      "course": "nlp",
+      "week": 7,
+      "canonicalRecommendation": "class"
+    },
+    {
+      "id": "decision-n08-01",
+      "members": [
+        "N08.01"
+      ],
+      "title": "Keep important terms in long documents",
+      "covers": "Quadratic attention and long-context trade-offs.",
+      "mode": "Check",
+      "now": "Saqr has input limits, source passages and current case records.",
+      "gap": "Important conditions in long offers and changed terms still need independent testing.",
+      "next": "Test long documents for missed conditions before enlarging inputs or replacing the model.",
+      "check": "Every required condition is retained or unresolved; record waiting and resource use.",
+      "value": "Longer input is valuable only when it improves the buyer's supported decision.",
+      "limit": "More context costs time and memory and can still hide an important condition.",
+      "course": "nlp",
+      "week": 8,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n08-02",
+      "members": [
+        "N08.02"
+      ],
+      "title": "Study another sequence model separately",
+      "covers": "Recurrent models, linear-time modelling, SSMs and Mamba.",
+      "mode": "Class",
+      "now": "The current model connection and saved case records exist.",
+      "gap": "A demonstrated product benefit from replacing the model is missing.",
+      "next": "Complete the assigned experiment separately and compare errors before proposing a replacement.",
+      "check": "Record model setup, errors, reading time and resources.",
+      "value": "The exercise can explain a possible alternative for long inputs.",
+      "limit": "A model's internal memory is not Saqr's saved case state. A class result does not justify rebuilding the product.",
+      "course": "nlp",
+      "week": 8,
+      "canonicalRecommendation": "class"
+    },
+    {
+      "id": "decision-n09-01",
+      "members": [
+        "N09.01",
+        "N09.02"
+      ],
+      "title": "Prepare trustworthy quality checks",
+      "covers": "Intrinsic/extrinsic measures, human review, hallucinations and error analysis.",
+      "mode": "Add",
+      "now": "Evaluation scripts, scoring material and small examples exist.",
+      "gap": "Independent real-case labels and complete measured product results remain missing.",
+      "next": "Prepare a permitted case pack and reviewer guide; keep course scorecards separate and agree assessment reuse.",
+      "check": "Retain disagreements, unsupported claims, omissions, correct holds, all attempted cases and scoring totals.",
+      "value": "Credible checks tell whether a change helps sourcing rather than merely producing fluent text.",
+      "limit": "Reviewing takes time. Keep hidden labels out of agent inputs; claim buyer benefit only when outcomes support it.",
+      "course": "nlp",
+      "week": 9,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n09-03",
+      "members": [
+        "N09.03"
+      ],
+      "title": "Check robustness and fair treatment",
+      "covers": "Bias, fairness, privacy and robustness.",
+      "mode": "Check",
+      "now": "Buyer criteria and access/authority controls exist.",
+      "gap": "Broader tests of wording differences, missing facts and hidden commands are needed.",
+      "next": "Vary paraphrases and writing style while holding buyer criteria and evidence fixed.",
+      "check": "Equivalent evidence receives consistent treatment; document text cannot grant permission or actions.",
+      "value": "These checks reduce the risk of an arbitrary or manipulated supplier assessment.",
+      "limit": "They need varied permitted examples. Do not silently change buyer criteria to make outcomes appear balanced.",
+      "course": "nlp",
+      "week": 9,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n10-01",
+      "members": [
+        "N10.01",
+        "N10.02"
+      ],
+      "title": "Finish reliable tool-driven case work",
+      "covers": "Reasoning, planning, multi-step execution and function calling.",
+      "mode": "Finish",
+      "now": "The workflow, scoped tools, version checks and budget/permission controls exist.",
+      "gap": "The model-completion failure and complete controlled Outlook communication remain unresolved.",
+      "next": "Resolve the model failure within approved limits; test changed requirements and finish the planned controlled communication path.",
+      "check": "Work completes or stops honestly; stale outputs and unsupported commitments return for the required review.",
+      "value": "A buyer needs dependable progress across tools and messages, not an impressive plan that fails to finish.",
+      "limit": "Keep actions within current authority. No automatic budget increases, blind retries or commitments inferred from model text.",
+      "course": "nlp",
+      "week": 10,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n10-03",
+      "members": [
+        "N10.03"
+      ],
+      "title": "Reuse earlier knowledge only when allowed",
+      "covers": "External memory.",
+      "mode": "Check",
+      "now": "Saved case evidence and permission/date checks exist.",
+      "gap": "Useful outcomes from reusing prior knowledge still need a fair comparison.",
+      "next": "Compare cases with and without permitted earlier knowledge; exclude future or revoked information.",
+      "check": "Changed dates or access block invalid reuse; compare useful outcomes and errors.",
+      "value": "Earlier evidence may save repeated research when it is still relevant and permitted.",
+      "limit": "Reuse needs freshness and access checks. Saved knowledge does not establish truth or train the model automatically.",
+      "course": "nlp",
+      "week": 10,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n11-01",
+      "members": [
+        "N11.01",
+        "N11.02"
+      ],
+      "title": "Finish the researcher and verify its claims",
+      "covers": "Fact-checking, supported conclusions and deep research systems.",
+      "mode": "Finish",
+      "now": "The researcher, source records and review controls exist.",
+      "gap": "A complete accepted research review and independent sourcing-quality result remain unproven.",
+      "next": "Finish the existing researcher; test support for conditions and seek current confirmation when public evidence cannot answer.",
+      "check": "Keep leads, quoted claims, confirmed facts and open questions distinct; finish or explain a partial result within original limits.",
+      "value": "This gives buyers findings they can inspect and act on with appropriate uncertainty.",
+      "limit": "Do not add another research agent or treat a website claim as supplier confirmation. Retain budgets and honest incomplete results.",
+      "course": "nlp",
+      "week": 11,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n11-03",
+      "members": [
+        "N11.03"
+      ],
+      "title": "Defer broad cross-case text analytics",
+      "covers": "Text analytics and domain-specific language systems.",
+      "mode": "Later",
+      "now": "Cases and their text can be retained under permissions.",
+      "gap": "No specific repeated buyer question currently justifies another analytics feature.",
+      "next": "Track recurring errors manually; revisit analysis only for a concrete repeated question.",
+      "check": "A later result must help a buyer and remain checkable against allowed sources.",
+      "value": "Analytics may reveal useful patterns across many cases.",
+      "limit": "It adds data preparation and interpretation work. Reliable sourcing outcomes come first.",
+      "course": "nlp",
+      "week": 11,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-n12-01",
+      "members": [
+        "N12.01",
+        "N12.02"
+      ],
+      "title": "Build a permitted, independently labelled case pack",
+      "covers": "Corpus design, annotation schemes, reviewer guidance and agreement.",
+      "mode": "Add",
+      "now": "Source-linked requirements, offers, evidence and saved replies exist; scoring documents are prepared.",
+      "gap": "An authentic permitted corpus and independently reviewed labels are not established.",
+      "next": "Assemble the allowed case pack; trial the reviewer guide and resolve unclear definitions before final testing.",
+      "check": "Keep permissions, original labels, disagreements and guide versions; separate grouped training, practice and final tests.",
+      "value": "This is the evidence needed to judge extraction, search and full-case errors credibly.",
+      "limit": "It needs reviewers and time. Related cases and suppliers must not leak across evaluation splits.",
+      "course": "nlp",
+      "week": 12,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-n12-03",
+      "members": [
+        "N12.03"
+      ],
+      "title": "Keep outsourced labelling for justified scale",
+      "covers": "Crowdsourcing design, quality control, aggregation and ethics.",
+      "mode": "Later",
+      "now": "A small reviewer process can be planned using existing materials.",
+      "gap": "No current volume or approved data arrangement justifies outsourcing.",
+      "next": "Start with a small permitted reviewer process; outsource only when scale and access justify it.",
+      "check": "A later plan covers redaction, allowed tasks, quality checks, combined labels and cost.",
+      "value": "Outsourcing may help once a sufficiently large corpus is needed.",
+      "limit": "Coordination and privacy work can outweigh the benefit at the current scale.",
+      "course": "nlp",
+      "week": 12,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-n12-04",
+      "members": [
+        "N12.04"
+      ],
+      "title": "Complete the annotation-tool lab",
+      "covers": "Label Studio and a mock crowdsourcing pipeline.",
+      "mode": "Class",
+      "now": "Allowed example preparation and evaluation tools provide a starting point.",
+      "gap": "A checked reproducible annotation-tool exercise is not established.",
+      "next": "Complete the assigned mock workflow on permitted examples and keep exports compatible with evaluation tools.",
+      "check": "Reproduce examples, tasks, labels and exports without exposing private data.",
+      "value": "The lab teaches a practical way to manage labels and reviewer tasks.",
+      "limit": "It does not require adopting a large labelling service for Saqr.",
+      "course": "nlp",
+      "week": 12,
+      "canonicalRecommendation": "class"
+    },
+    {
+      "id": "decision-n13-01",
+      "members": [
+        "N13.01"
+      ],
+      "title": "Check model fit before the GPU exercise",
+      "covers": "Architecture of a recently released LLM.",
+      "mode": "Class",
+      "now": "A candidate model connection exists; the class serving setup is unspecified.",
+      "gap": "Exact GPU memory, model fit, context limits and runtime support need confirmation.",
+      "next": "Record the candidate model and hardware facts before selecting the two-GPU layout.",
+      "check": "Separate documented model facts from measured fit and performance.",
+      "value": "This prevents choosing a class configuration that cannot run the required inputs.",
+      "limit": "Two available GPUs do not guarantee that a model or parallel layout is feasible.",
+      "course": "nlp",
+      "week": 13,
+      "canonicalRecommendation": "class"
+    },
+    {
+      "id": "decision-n13-02",
+      "members": [
+        "N13.02"
+      ],
+      "title": "Keep K2 specialization in the later capstone",
+      "covers": "Pre-training and post-training recipes, including SFT/DPO.",
+      "mode": "Later",
+      "now": "Saqr has no established product-training result.",
+      "gap": "Permitted training data, independent tests and separately resourced training work are missing.",
+      "next": "Keep K2 specialization as later work and credit reused data and inherited work.",
+      "check": "Use grouped unseen tests, fair comparisons and full training/running costs in any later study.",
+      "value": "Specialization may address repeated evidence-use errors if a study demonstrates the gain.",
+      "limit": "Do not mix it into the current fixed-model course result or train automatically from saved cases.",
+      "course": "nlp",
+      "week": 13,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-n13-03",
+      "members": [
+        "N13.03"
+      ],
+      "title": "Add scan reading only for a demonstrated document gap",
+      "covers": "Multi-modal text, audio and image processing.",
+      "mode": "Later",
+      "now": "The current document workflow exists; broader multi-modal quality is unproven.",
+      "gap": "A material set of offers that cannot otherwise be read has not been demonstrated.",
+      "next": "Review actual document failures before proposing image-based or scan-reading support.",
+      "check": "A later test checks amounts, tables, exclusions, source locations, review effort and cost.",
+      "value": "Scan reading may recover important offers that text parsing cannot handle.",
+      "limit": "Do not add audio/image models for their own sake. Confirm the buyer problem and extraction accuracy first.",
+      "course": "nlp",
+      "week": 13,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-n14-01",
+      "members": [
+        "N14.01"
+      ],
+      "title": "Keep new techniques tied to buyer problems",
+      "covers": "Current research trends and emerging directions.",
+      "mode": "Later",
+      "now": "Saqr already has a defined product and several unresolved quality questions.",
+      "gap": "Novelty alone supplies no evidence that another technique is needed.",
+      "next": "Maintain a short buyer-problem list and compare any proposed technique with the simpler option.",
+      "check": "Name the problem, evidence, alternative, cost and condition for adoption.",
+      "value": "This keeps development focused on useful sourcing work.",
+      "limit": "Avoid expanding the product merely to demonstrate every new research direction.",
+      "course": "nlp",
+      "week": 14,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-n14-02",
+      "members": [
+        "N14.02"
+      ],
+      "title": "Demonstrate one case with two clear course explanations",
+      "covers": "Final presentations and demonstrations.",
+      "mode": "Check",
+      "now": "The product, local components and evaluation plans provide material to demonstrate.",
+      "gap": "A full measured demonstration and independent language-quality result remain unproven.",
+      "next": "Show one sourcing case, explaining language features for Artem and operation for Manzoor.",
+      "check": "Report errors, serving/recovery behaviour, quality, waiting and cost; label simulated mail and unknowns.",
+      "value": "One coherent case makes the relationship between the courses and the product clear.",
+      "limit": "Agree assessment reuse and attribution. A polished demonstration is not a substitute for raw results.",
+      "course": "nlp",
+      "week": 14,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-01-03",
+      "members": [
+        "01.03"
+      ],
+      "title": "Explain where response time goes",
+      "covers": "Input reading, answer generation and bottlenecks.",
+      "mode": "Check",
+      "now": "Call timing and search records exist.",
+      "gap": "Provider-internal reading/generation timing and joined queue/supplier waits are incomplete.",
+      "next": "Join existing timing records with queue and supplier waiting; add only missing measurements.",
+      "check": "Trace delay to its stage and label unavailable provider timings as missing.",
+      "value": "This shows which delay is worth fixing for a buyer.",
+      "limit": "Do not infer token timing from a full-response timer or count supplier waiting as model processing.",
+      "course": "production",
+      "week": 1,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-02-01",
+      "members": [
+        "02.01"
+      ],
+      "title": "Measure GPU memory in the class setup",
+      "covers": "GPU memory, growing context and overlapping requests.",
+      "mode": "Class",
+      "now": "Saqr limits inputs through its online model path.",
+      "gap": "Memory fit and simultaneous-request limits on the two class GPUs are unmeasured.",
+      "next": "Test long offers and overlapping requests on the actual class model and hardware.",
+      "check": "Record memory, failures, supported concurrency and configurations that cannot run.",
+      "value": "The results establish what useful workload the class setup can support.",
+      "limit": "They do not establish a production capacity or justify a more complex model layout.",
+      "course": "production",
+      "week": 2,
+      "canonicalRecommendation": "class"
+    },
+    {
+      "id": "decision-02-05",
+      "members": [
+        "02.05",
+        "02.07"
+      ],
+      "title": "Make service ownership, delays and failures visible",
+      "covers": "Engine/runtime responsibilities, observability and prompt cost.",
+      "mode": "Add",
+      "now": "Model records, usage receipts, workflow recovery and Usage Analyst exist.",
+      "gap": "Host ownership and a joined explanation of stage waiting and full case cost are incomplete.",
+      "next": "Name who operates each service and extend the existing usage view with stage-level delay and failed-work explanations.",
+      "check": "An operator can explain and recover an outage; redacted records retain known and uncertain charges.",
+      "value": "Buyers and operators need an accountable service with understandable delays and costs.",
+      "limit": "Keep application workers distinct from model workers. Extend current records rather than building another accounting system.",
+      "course": "production",
+      "week": 2,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-02-06",
+      "members": [
+        "02.06"
+      ],
+      "title": "Defer a model-serving fleet",
+      "covers": "Routers, split reading/writing pools, memory transfer and capacity planning.",
+      "mode": "Later",
+      "now": "The case coordinator and one replaceable model connection exist.",
+      "gap": "No measured demand or memory problem currently justifies these fleet components.",
+      "next": "Keep the simple connection; record what measured problem would trigger a later serving comparison.",
+      "check": "Any proposed addition must beat the simple setup on the relevant quality, waiting or resource need.",
+      "value": "A small initial service is easier to operate and recover.",
+      "limit": "A sourcing coordinator is not a GPU-fleet manager. Do not add Dynamo components simply to match the lesson diagram.",
+      "course": "production",
+      "week": 2,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-03-02",
+      "members": [
+        "03.02",
+        "03.04",
+        "03.06"
+      ],
+      "title": "Run one controlled GPU-serving comparison",
+      "covers": "PagedAttention, prefix reuse, a load matrix and streaming measurements.",
+      "mode": "Class",
+      "now": "Input limits, timing/search records and a separate streaming reader exist.",
+      "gap": "Class memory/reuse gains, repeated busy-load results and supported token timings remain unmeasured.",
+      "next": "Extend the existing benchmark on the two GPUs; vary memory or reuse settings one at a time across short, long and concurrent requests.",
+      "check": "Record useful answers, memory, waiting, failures and supported first-answer timing; report no gain and unavailable measurements.",
+      "value": "This can identify a configuration that serves Saqr's workload with less waiting or waste.",
+      "limit": "Keep case data isolated. Do not build a custom memory controller, extra cache or second benchmark platform.",
+      "course": "production",
+      "week": 3,
+      "canonicalRecommendation": "class"
+    },
+    {
+      "id": "decision-03-05",
+      "members": [
+        "03.05"
+      ],
+      "title": "Check the optimized scorer already running",
+      "covers": "TensorRT, compilation and ONNX conversion.",
+      "mode": "Check",
+      "now": "TinyBERT already runs through ONNX Runtime on CPU and was exercised in recorded research tests.",
+      "gap": "Independent ranking benefit is unproven; the main text model has not been compiled or converted to TensorRT.",
+      "next": "Keep TinyBERT and compare its ordering with human judgments; investigate only measured slowdowns.",
+      "check": "Repeat ranking-quality and resource checks before any new conversion.",
+      "value": "The existing scorer may be sufficient without another conversion project.",
+      "limit": "Defer text-model TensorRT work until a measured bottleneck makes its compatibility and maintenance cost worthwhile.",
+      "course": "production",
+      "week": 3,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-04-01",
+      "members": [
+        "04.01",
+        "04.06"
+      ],
+      "title": "Recover the app and model path correctly",
+      "covers": "Engine/runtime boundaries, failures and agent-generated load.",
+      "mode": "Check",
+      "now": "Case coordination, Model Service and local recovery are separate existing components.",
+      "gap": "Model-host ownership and a complete recovery rehearsal are not established.",
+      "next": "Name responsibilities and rehearse restarts, failed calls and uncertain work through the existing recovery path.",
+      "check": "Work resumes or stops clearly without duplicate external effects or lost usage.",
+      "value": "A buyer needs the case and its history to survive an interruption.",
+      "limit": "Five business agents do not imply five model workers or prove fleet failover.",
+      "course": "production",
+      "week": 4,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-04-02",
+      "members": [
+        "04.02",
+        "04.03",
+        "04.04",
+        "04.05"
+      ],
+      "title": "Leave advanced fleet coordination out for now",
+      "covers": "KV-aware routing, split pools, memory transfer and elastic placement/scaling.",
+      "mode": "Later",
+      "now": "The initial design can use one simple feasible model server.",
+      "gap": "No measured demand or model-fit need justifies a distributed serving fleet.",
+      "next": "Keep simple fixed capacity; revisit only the component needed for a measured queue, memory or reuse problem.",
+      "check": "A later comparison includes transfers, startup, idle resources, waiting and failed or worse results.",
+      "value": "Deferring the fleet keeps the early service easier to deploy and diagnose.",
+      "limit": "Case storage is not temporary model memory. Avoid extra routers, transfer systems and autoscaling before they have a justified role.",
+      "course": "production",
+      "week": 4,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-05-01",
+      "members": [
+        "05.01",
+        "05.02"
+      ],
+      "title": "Choose a feasible one- or two-copy class layout",
+      "covers": "GPU anatomy, tensors, collectives and data parallelism.",
+      "mode": "Class",
+      "now": "The user and Manzoor plan two-GPU class work; the hardware and model layout are unspecified.",
+      "gap": "Model fit, GPU connections and comparative serving capacity are unknown.",
+      "next": "Record hardware/model fit first; if a full copy fits each GPU, compare one serving copy with two independent copies.",
+      "check": "Measure useful completions, waiting and resources; record unsupported setups.",
+      "value": "This shows whether extra simultaneous capacity is useful on the available hardware.",
+      "limit": "Two serving copies do not train the model and need not make a single answer faster.",
+      "course": "production",
+      "week": 5,
+      "canonicalRecommendation": "class"
+    },
+    {
+      "id": "decision-05-03",
+      "members": [
+        "05.03",
+        "05.06"
+      ],
+      "title": "Defer staged serving and adaptive batching control",
+      "covers": "Pipeline parallelism and a controller for request grouping/latency targets.",
+      "mode": "Later",
+      "now": "A simpler feasible serving setup can be selected from class results.",
+      "gap": "No measured need currently establishes either a staged model or an adaptive serving controller.",
+      "next": "Use simple supported layout/grouping settings first; revisit an advanced method only for a specific measured limit.",
+      "check": "Any later test includes fit, transfers or control stability, waiting and missed targets.",
+      "value": "Simpler settings reduce operating work while the service demand is still being established.",
+      "limit": "A serving controller is separate from ACC. Do not stage a model or add feedback control merely because two GPUs are available.",
+      "course": "production",
+      "week": 5,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-05-05",
+      "members": [
+        "05.05"
+      ],
+      "title": "Add priority only if waiting is unfair",
+      "covers": "FIFO, short-job, priority and deadline scheduling.",
+      "mode": "Check",
+      "now": "Existing workflow limits provide a starting point.",
+      "gap": "Fairness between short and long tasks still needs measured waiting results.",
+      "next": "Measure both kinds of request; add a simple priority rule only if a real fairness problem appears.",
+      "check": "Short and long tasks meet declared waiting expectations, or the failure is reported.",
+      "value": "This can prevent one kind of request from being repeatedly delayed.",
+      "limit": "Priority rules add complexity and can disadvantage other work. Keep the simpler rule if the problem is absent.",
+      "course": "production",
+      "week": 5,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-06-01",
+      "members": [
+        "06.01",
+        "06.04"
+      ],
+      "title": "Defer pipeline tuning and combined parallel layouts",
+      "covers": "Pipeline idle stages, hybrid parallelism and topology.",
+      "mode": "Later",
+      "now": "The product has no justified staged or combined serving layout.",
+      "gap": "A model-fit or measured-demand reason for that complexity is missing.",
+      "next": "Start with the simplest feasible layout; profile stages only if staging is actually selected.",
+      "check": "Record the trigger and, when applicable, idle-stage and transfer delays.",
+      "value": "These techniques help only when the chosen serving arrangement needs them.",
+      "limit": "Access to two GPUs is not itself a reason to add pipeline stages or combine parallel methods.",
+      "course": "production",
+      "week": 6,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-06-02",
+      "members": [
+        "06.02"
+      ],
+      "title": "Test model splitting only for a real fit need",
+      "covers": "Tensor parallelism.",
+      "mode": "Class",
+      "now": "A class model/hardware layout can be assessed before deployment.",
+      "gap": "Supported splitting, model fit and communication overhead are unmeasured.",
+      "next": "Test a supported two-GPU split if the model needs it; compare one GPU when that setup is feasible.",
+      "check": "Report correctness, memory fit, waiting and communication overhead, including an impossible one-GPU comparison.",
+      "value": "Splitting may make a needed model fit when one GPU cannot hold it.",
+      "limit": "It adds communication and setup work and does not guarantee faster answers.",
+      "course": "production",
+      "week": 6,
+      "canonicalRecommendation": "class"
+    },
+    {
+      "id": "decision-06-05",
+      "members": [
+        "06.05"
+      ],
+      "title": "Diagnose failures before changing precision",
+      "covers": "Profiling, lower precision and debugging.",
+      "mode": "Check",
+      "now": "The current model failure and existing diagnostic records can be investigated.",
+      "gap": "A demonstrated hardware limit justifying a lower-precision configuration is missing.",
+      "next": "Keep failure diagnosis separate; consider precision experiments only when hardware measurements justify them.",
+      "check": "Required conditions remain correct; record waiting/resources and reject quality regressions.",
+      "value": "Measurement can identify a genuine resource limit without disguising a model-output problem.",
+      "limit": "A smaller or faster model is not useful if it drops important sourcing facts.",
+      "course": "production",
+      "week": 6,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-07-01",
+      "members": [
+        "07.01",
+        "07.03",
+        "07.04"
+      ],
+      "title": "Make queues, limits and stopping understandable",
+      "covers": "Scheduler layers, quotas/admission and cancellation.",
+      "mode": "Finish",
+      "now": "Case limits, budgets and stop controls exist.",
+      "gap": "Buyer/team admission limits and a clear combined queue/uncertain-call view are incomplete.",
+      "next": "Define the missing limits and show where work waits, which limit applies and whether a running call is still uncertain.",
+      "check": "Concurrent cases respect separate budgets; stopping blocks new calls without erasing possible charges or duplicating uncertain work.",
+      "value": "Buyers need to understand delays and stop spending safely.",
+      "limit": "Do not infer cancellation of an already running provider call or replace these controls with a GPU-cluster scheduler.",
+      "course": "production",
+      "week": 7,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-07-02",
+      "members": [
+        "07.02",
+        "07.05"
+      ],
+      "title": "Defer shared-GPU placement machinery",
+      "covers": "Time slicing, MPS/MIG, gang placement and fragmentation.",
+      "mode": "Later",
+      "now": "The class GPUs can be assigned directly.",
+      "gap": "Competing workloads and a measured need for shared placement are not established.",
+      "next": "Use fixed assignments; revisit sharing or placement only when real jobs compete for the hardware.",
+      "check": "A later test must demonstrate acceptable interference, isolation and fairness on the actual GPUs.",
+      "value": "Fixed capacity avoids extra coordination while demand is small.",
+      "limit": "Do not build a cluster scheduler or share buyer work across competing GPU jobs without evidence and isolation checks.",
+      "course": "production",
+      "week": 7,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-08-02",
+      "members": [
+        "08.02",
+        "08.04",
+        "08.09",
+        "08.13"
+      ],
+      "title": "Prove one deployable service under load and failure",
+      "covers": "Readiness/draining, safe releases, failure tests and capacity limits.",
+      "mode": "Finish",
+      "now": "Health/deployment files, recovery controls and local tests exist; the latest real draft still failed.",
+      "gap": "A completed review and target-host readiness, load, restart and rollback evidence remain missing.",
+      "next": "Finish a reviewed saved-source case, then rehearse readiness, busy periods, outages and one reversible release on the chosen host.",
+      "check": "Preserve case/usage history, prevent unsafe retries and set capacity from useful completions against declared quality/waiting targets.",
+      "value": "This establishes whether the service can deliver usable results and recover when something goes wrong.",
+      "limit": "A healthy app is not proof of a ready model. Keep model capacity separate from collection quotas and do not claim production readiness from unit tests.",
+      "course": "production",
+      "week": 8,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-08-03",
+      "members": [
+        "08.03"
+      ],
+      "title": "Measure startup and idle capacity in class",
+      "covers": "Cold starts, warm replicas and startup budgets.",
+      "mode": "Class",
+      "now": "A class serving setup can supply a common comparison environment.",
+      "gap": "Cold/warm waiting and realistic idle-capacity cost assumptions are missing.",
+      "next": "Measure startup, first-request waits and paid idle capacity on the same setup.",
+      "check": "Report the stated response need and all idle-cost assumptions.",
+      "value": "The result helps decide whether keeping capacity warm is worth paying for.",
+      "limit": "Free class access does not demonstrate commercial savings; warm capacity is unnecessary if the response need does not justify it.",
+      "course": "production",
+      "week": 8,
+      "canonicalRecommendation": "class"
+    },
+    {
+      "id": "decision-08-11",
+      "members": [
+        "08.11",
+        "08.12"
+      ],
+      "title": "Defer loading many models and pause automation",
+      "covers": "Model multiplexing, scale-to-zero and paused sessions.",
+      "mode": "Later",
+      "now": "One text-model connection is the initial arrangement; a host choice is still needed.",
+      "gap": "A measured model-memory problem or billing case for automated pause/restart is missing.",
+      "next": "Keep one model; revisit loading or pause controls only when the chosen host and measured demand justify them.",
+      "check": "A later trial reports loading/first-request waits, resources and saving, no saving or unsupported controls.",
+      "value": "These options may reduce paid idle resources in a suitable operating pattern.",
+      "limit": "They can add slow starts and competing work. University GPU access is not evidence of a commercial saving.",
+      "course": "production",
+      "week": 8,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-09-01",
+      "members": [
+        "09.01",
+        "09.02",
+        "09.03"
+      ],
+      "title": "Defer smarter model/worker routing and predictive scaling",
+      "covers": "Model selection, KV-aware worker selection and proactive capacity planning.",
+      "mode": "Later",
+      "now": "Saqr has one replaceable text-model connection.",
+      "gap": "Reliable full-case quality, cost, demand and startup measurements are not established.",
+      "next": "Establish the simple serving baseline before adding routing or predicted scale changes.",
+      "check": "Any later comparison must explain its choices and include quality, corrections, waiting, startup and idle cost.",
+      "value": "Smarter routing is useful only when there are suitable alternatives and a measured demand problem.",
+      "limit": "A model split across GPUs is not several complete model copies. Avoid paying for a fleet before it has a justified role.",
+      "course": "production",
+      "week": 9,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-09-04",
+      "members": [
+        "09.04"
+      ],
+      "title": "Keep deployment changes reviewed and recoverable",
+      "covers": "DevOps agents and guarded infrastructure changes.",
+      "mode": "Finish",
+      "now": "Existing controls and deployment/recovery material provide a foundation.",
+      "gap": "A reviewed, rehearsed deployment/backup process with named human owners is incomplete.",
+      "next": "Finish the scripts and ownership assignments for the chosen host.",
+      "check": "Rehearsed changes preserve cases/usage and stop unsafe or unapproved changes before execution.",
+      "value": "This makes operating responsibility and recovery concrete.",
+      "limit": "An infrastructure assistant must not gain authority to apply unreviewed changes or add another sourcing-agent role.",
+      "course": "production",
+      "week": 9,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-10-02",
+      "members": [
+        "10.02",
+        "10.05"
+      ],
+      "title": "Test failure handling without losing current state",
+      "covers": "Timeouts, retries, overload, configuration drift and recovery.",
+      "mode": "Check",
+      "now": "Limits, usage records, access controls and recovery code exist.",
+      "gap": "Failure, overload and configuration/revocation rehearsals still need complete evidence.",
+      "next": "Exercise those controls and add only protections that the tests show are missing.",
+      "check": "Keep uncertain charges and newer work; do not restore revoked access, duplicate effects or retry blindly.",
+      "value": "This protects a buyer's case and spending when calls or configuration fail.",
+      "limit": "Recovery must preserve newer records. Do not add layers of retry and circuit logic without a demonstrated gap.",
+      "course": "production",
+      "week": 10,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-10-03",
+      "members": [
+        "10.03"
+      ],
+      "title": "Make one host setup reproducible",
+      "covers": "Terraform planning, applying and state.",
+      "mode": "Finish",
+      "now": "A local deployment recipe and recovery foundation exist.",
+      "gap": "A repeated reviewed setup on the target host is not established.",
+      "next": "Prove one setup/recovery process; use Terraform if it makes the chosen host easier to reproduce.",
+      "check": "Recreate a test environment while preserving permissions and usage in recovery.",
+      "value": "Reproducibility reduces dependence on undocumented manual setup steps.",
+      "limit": "A simpler host method is acceptable. The product does not need infrastructure tooling solely to display its name.",
+      "course": "production",
+      "week": 10,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-10-04",
+      "members": [
+        "10.04"
+      ],
+      "title": "Avoid a second infrastructure definition",
+      "covers": "Pulumi.",
+      "mode": "Later",
+      "now": "One deployment method can remain the authority.",
+      "gap": "No concrete team advantage justifies maintaining another equivalent definition.",
+      "next": "Keep the chosen method; consider Pulumi only for a specific operating benefit.",
+      "check": "Use one authoritative approach or the host default.",
+      "value": "Avoiding duplicate definitions reduces maintenance and configuration disagreement.",
+      "limit": "Learning the course tool does not require adopting it alongside another working deployment method.",
+      "course": "production",
+      "week": 10,
+      "canonicalRecommendation": "later"
+    },
+    {
+      "id": "decision-11-01",
+      "members": [
+        "11.01",
+        "11.03",
+        "11.05"
+      ],
+      "title": "Show the full cost of useful case work",
+      "covers": "Token prices/cache, repeated agent calls and rule-based spending decisions.",
+      "mode": "Add",
+      "now": "Usage Analyst, durable attempt receipts and case-budget controls exist.",
+      "gap": "Joined hosting/search/operating cost, repeated-work explanations and useful forecasts/alerts are incomplete.",
+      "next": "Extend the existing breakdown and forecasts; include failed work, uncertain charges and paid resources.",
+      "check": "Known charges reconcile; alerts use agreed limits and budgets survive interruption.",
+      "value": "Buyers need to understand what a useful completed case costs and where extra spending occurs.",
+      "limit": "Do not create a second accounting system, hide incomplete outcomes or automatically raise budgets. Keep free allowances and unknown costs explicit.",
+      "course": "production",
+      "week": 11,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-11-02",
+      "members": [
+        "11.02"
+      ],
+      "title": "Compare API and GPU economics in class",
+      "covers": "Utilization, idle capacity and break-even assumptions.",
+      "mode": "Class",
+      "now": "The current online model path provides a practical comparison point.",
+      "gap": "Measured class utilization and realistic paid-host cost evidence are missing.",
+      "next": "Compare API and GPU operation using demand, startup, idle time and operating work.",
+      "check": "State every break-even assumption or leave the answer unresolved.",
+      "value": "The exercise helps choose an affordable operating arrangement for the eventual product.",
+      "limit": "Free university access is not commercial margin. Faster inference alone does not establish a cheaper completed case.",
+      "course": "production",
+      "week": 11,
+      "canonicalRecommendation": "class"
+    },
+    {
+      "id": "decision-12-01",
+      "members": [
+        "12.01",
+        "12.03"
+      ],
+      "title": "Keep human authority and mandatory conditions explicit",
+      "covers": "Operational roles, arbitration, floors/ceilings and buyer priorities.",
+      "mode": "Check",
+      "now": "Buyer authority, mandatory-condition gates, budgets and deterministic commercial controls exist.",
+      "gap": "Operating duties need named owners and broader scenario evidence.",
+      "next": "Assign human operating responsibilities; test that eligibility gates run before buyer-weighted commercial ranking.",
+      "check": "Failed/unknown must-haves cannot be overridden by a low price; decisions reproduce from current offers and declared weights.",
+      "value": "The buyer needs a defensible decision with clear accountability and escalation.",
+      "limit": "The lesson's infrastructure-agent examples do not create extra sourcing roles or grant a model authority to waive requirements.",
+      "course": "production",
+      "week": 12,
+      "canonicalRecommendation": "use"
+    },
+    {
+      "id": "decision-12-04",
+      "members": [
+        "12.04"
+      ],
+      "title": "Finish controlled supplier communication",
+      "covers": "Human quality gates and reversible plans.",
+      "mode": "Finish",
+      "now": "Correspondence records, controlled actions and the existing review path exist.",
+      "gap": "Complete live Outlook sending/monitoring, the full conversation dashboard and final-notice delivery are planned, not established.",
+      "next": "Complete the staged Outlook flow: routine exchanges inside the mandate; buyer decisions for exceptions, commitments and exact award/rejection notices.",
+      "check": "Test routine replies, exceptions, changed approvals and approved final notices without duplicate or uncertain sends.",
+      "value": "The intended value is less manual follow-up while the buyer can see, pause and control the conversation.",
+      "limit": "This is later than quotation readiness. Saqr must not accept, award, sign, purchase or pay autonomously, or send changed content under an old approval.",
+      "course": "production",
+      "week": 12,
+      "canonicalRecommendation": "use"
+    }
+  ],
+  "decisionRows": 63,
+  "canonicalConcepts": 98,
+  "canonicalMap": "combined-map.json",
+  "coverageRule": "Original per-concept four-part counts retained in the plain reference page; no group percentage or average",
+  "preservation": "Every canonical concept field and source is retained in linked, fully visible original records"
+}

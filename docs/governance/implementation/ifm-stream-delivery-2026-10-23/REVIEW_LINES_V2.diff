@@ -1,0 +1,58 @@
+--- a/backend/src/saqr/model_service/providers/openai_compatible.py
++++ b/backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -68,7 +68,7 @@
+ 
+ 
+ REVIEW_LINES_KEY = 'x-saqr-review-wire'
+-REVIEW_LINES_VERSION = 'json-lines-v1'
++REVIEW_LINES_VERSION = 'json-lines-v2'
+ 
+ 
+ def _review_line_properties(schema):
+@@ -89,12 +89,16 @@
+     items={}
+     for line in lines:
+         row=json.loads(line,object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
+-        if not isinstance(row,dict) or set(row)!={'item_id','text_support','reason'}:
+-            raise SchemaValidationError('Review row fields differ from the declared wire')
+-        key=row['item_id']
++        if isinstance(row,dict) and set(row)=={'item_id','text_support','reason'}:
++            key=row['item_id'];verdict={'text_support':row['text_support'],'reason':row['reason']}
++        elif isinstance(row,dict) and len(row)==1:
++            key,verdict=next(iter(row.items()))
++            if not isinstance(verdict,dict) or set(verdict)!={'text_support','reason'}:
++                raise SchemaValidationError('Keyed review row fields differ from the declared wire')
++        else:raise SchemaValidationError('Review row fields differ from the declared wire')
+         if not isinstance(key,str) or key not in expected or key in items:
+             raise SchemaValidationError('Review row has an unknown or duplicate native item ID')
+-        items[key]={'text_support':row['text_support'],'reason':row['reason']}
++        items[key]=verdict
+     return {'items':items}
+ 
+ 
+@@ -139,7 +143,9 @@
+             except ValueError as exc:raise ModelUnavailable('Invalid native review wire; no request was sent.',attribution={'not_sent':True}) from exc
+             body['messages'][0]['content']=(
+                 'Return exactly ONE compact JSON object PER LINE for each supplied native item_id. '
+-                'Each line has exactly item_id, text_support and reason. Judge every requested item; do not assume support. '
++                'Each line is either a single exact requested item_id as the key mapping to text_support and reason, '
++                'or an object with exactly item_id, text_support and reason. Both are declared row forms; no other fields. '
++                'Judge every requested item; do not assume support. '
+                 'Use supported, unsupported, contradicted or unclear for text_support, with a concise reason. '
+                 'Do not emit an outer object or array, an items wrapper, Markdown or explanation. '
+                 'Close each line object completely. Never escape the whole line as a JSON string. '
+--- a/backend/src/saqr/workflows/market_research.py
++++ b/backend/src/saqr/workflows/market_research.py
+@@ -1102,10 +1102,10 @@
+ 
+     def _review_request(self, case_id, state, batch, *, capacity=False):
+         request=self._review_request_native(case_id,state,batch,capacity=capacity)
+-        if (self.model.research_protocol.get('review_wire_format')=='json-lines-v1'
++        if (self.model.research_protocol.get('review_wire_format')=='json-lines-v2'
+                 and request.prompt_version in {'market-research-review-structured-v6-native-basis',
+                     'market-research-review-structured-v7-native-basis','market-research-review-structured-v8-complete-context'}):
+-            schema=deepcopy(request.response_schema);schema['x-saqr-review-wire']='json-lines-v1'
++            schema=deepcopy(request.response_schema);schema['x-saqr-review-wire']='json-lines-v2'
+             request=replace(request,response_schema=schema)
+         if not correction.format_active(state) or state['draft_format_correction'].get('task')!='research_review':return request
+         packet=correction.review_format_feedback(self.database,case_id,state,self._model_binding(),batch,capacity=capacity)

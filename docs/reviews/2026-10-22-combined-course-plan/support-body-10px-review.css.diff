@@ -1,0 +1,10 @@
+--- before/review.css
++++ after/review.css
+@@ -156,6 +156,7 @@
+ .merged-course-cell .topic-links{margin:8px 0 0;padding-left:32px;line-height:1.35}
+ .merged-course-cell .cross-reference{font-size:var(--body-size);line-height:1.35}
+ /* One compact text rhythm in the three application columns. */
++:is(.topic-row,.topic-subrow)>:is(.current-cell,.recommend-cell,.value-cell){--body-size:10px}
+ :is(.topic-row,.topic-subrow)>:is(.current-cell,.recommend-cell,.value-cell) .sub-bullets{padding-left:12px}
+ :is(.topic-row,.topic-subrow)>:is(.current-cell,.recommend-cell,.value-cell) .sub-bullets>li{padding-left:0;line-height:1.35}
+ :is(.topic-row,.topic-subrow)>:is(.current-cell,.recommend-cell,.value-cell) :is(.status-prefix,.decision-title,.excluded-concept,.band-heading,.label-gap){margin-bottom:3px}

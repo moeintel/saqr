@@ -1,0 +1,257 @@
+{
+  "status": "Applied review HTML update only; no Master wording changes",
+  "recorded": "2026-10-20",
+  "authorization": "User: update the hrml to reflect all this",
+  "conceptualBefore": "Short comment map and pre-approval page labels alongside fourteen adopted excerpt pairs.",
+  "conceptualAfter": "Eight-comment evidence/status comparison, four explicitly unapplied clarifications, corrected adoption labels and section links; exact adopted excerpts preserved.",
+  "activeMaster": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md",
+    "sha256": "e69f653524dbeb85089e29178c2b1554d2856ffc716eb367af6b1d864564ca91"
+  },
+  "changedReviewFiles": [
+    "docs/reviews/2026-10-19-master-v2-manzoor-gap-proposal/index.html",
+    "docs/reviews/2026-10-19-master-v2-manzoor-gap-proposal/full-proposed.html",
+    "docs/reviews/2026-10-19-master-v2-manzoor-gap-proposal/review.css"
+  ],
+  "requiredSynchronization": [
+    "Comparison page and its shared stylesheet",
+    "Full approved record navigation/header labels and section anchors only"
+  ],
+  "optionalOrExcluded": [
+    "No change to Master source, reader, locks, course text or protocol",
+    "No implementation, concept, configuration, live operation or export changes",
+    "No changes to the other chat’s work; reranking stays planned in Master"
+  ],
+  "preservedExcerpts": 28,
+  "fullReadingBodyTextUnchanged": true,
+  "protectedHashes": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md": "e69f653524dbeb85089e29178c2b1554d2856ffc716eb367af6b1d864564ca91",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V2_0_2026-10-19.md": "994e1704d5fe3eac6ba640c7af1e2f9d805c9aa2ce31e1bbb764e80d07115e19",
+    "docs/governance/reference-v2.1/SOURCE_LOCK.json": "374f040d05deec64efe47dbb927cff0d7189cc80723a407cab9a9502e11babb9",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md": "e69f653524dbeb85089e29178c2b1554d2856ffc716eb367af6b1d864564ca91",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.json": "c0a9408246f4df206f81bdf7d6f0b7307e4efa6b4df956263699c09eebb67868",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json": "e38952ea2276f7741b731ff4d6c999a6e789cd6825368ae25234bede50f4bafc",
+    "docs/assessments/ai_in_production/proposal-draft.md": "12a07af2f6496427c5be091b9bab1ec5369731f7bea108ecbc2010b7bf2cbc18",
+    "web/src/ai-project/sourcing-production-data.js": "c666f69241ffa4dc78739eb6fbd453f289c9e0e372a66924511e9dc6ca38e75b",
+    "docs/reviews/2026-10-19-master-v2-manzoor-gap-proposal/changes.json": "89e31e1c1f5b4bf68da560495c4bb4be3f7a1acfe898031e7987c8e7ded0a240",
+    "docs/reviews/2026-10-19-master-v2-manzoor-gap-proposal/master-v2-proposed.diff": "70d946e15a01e1d887ac9db25aeed17186e03ba8b0f26589bd4cc7f21d60b814",
+    "docs/reviews/2026-10-19-master-v2-manzoor-gap-proposal/build_preview.py": "379ce77f13e2091fc622048a57bfd4d92e8eb7ced3549140816e143a99c0c3a0"
+  },
+  "comments": [
+    {
+      "number": "01",
+      "id": "comment-1",
+      "title": "Evidence, existing solutions and the remaining gap",
+      "quote": "I don't see the evidence of it still an exisitng problem? What is out there? What is still missing?",
+      "sections": [
+        2
+      ],
+      "status": "Evidence pending",
+      "tone": "open",
+      "provides": [
+        "Industry evidence and documented SAP / Keelvar capabilities, with substantial overlap acknowledged.",
+        "Three proposed properties to test: delegate the case, enter through any specialist and inspect the decision basis.",
+        "A baseline plan for three development cases and walkthroughs with two procurement buyers."
+      ],
+      "remaining": [
+        "The buyer observations and paired sessions have not been completed; the local problem and its size remain unestablished.",
+        "No demonstrated reason to replace SAP, missing SAP capability, buyer saving or competitive superiority is established."
+      ]
+    },
+    {
+      "number": "02",
+      "id": "comment-2",
+      "title": "Connect the question to AI in Production",
+      "quote": "Your text piece on \"AI IN PRODUCTION QUESTION\" does not seem to reflect the challenges of the course. You need a better connection between the problem and course relevant solution.",
+      "sections": [
+        3,
+        5,
+        9
+      ],
+      "status": "Scope confirmation needed",
+      "tone": "confirm",
+      "provides": [
+        "A service-reliability question covering workload, delayed replies, changing requirements and process failures.",
+        "A proposed semester deployment covering model serving through an API, persistent orchestration, monitoring, quality, latency, throughput and total cost.",
+        "ACC is one experiment within that production result; later training and live Outlook are separate stages."
+      ],
+      "remaining": [
+        "Confirm with Manzoor that external API-based serving, the engineering depth and the Master’s mapping to the eleven course areas meet his expectations.",
+        "Clarify which comparison supports an ACC-specific claim; see clarification 2 below."
+      ]
+    },
+    {
+      "number": "03",
+      "id": "comment-3",
+      "title": "Explain “Concurrent…” and the academic split",
+      "quote": "I coundn'f fully comprehend the \"Concurrent ....\" on page 3.",
+      "sections": [
+        3
+      ],
+      "status": "Explanation addressed",
+      "tone": "addressed",
+      "provides": [
+        "AI in Production and Applied NLP are explicitly concurrent Fall assessments with different assessed contributions.",
+        "Production studies runtime operation; NLP studies evidence-grounded retrieval, extraction and language errors.",
+        "Later individual capstone work includes separately resourced model specialization; the Fall assessments remain independently evaluable."
+      ],
+      "remaining": [
+        "Confirm actual assessment dates and the agreed delivery sequence.",
+        "This explanation resolves the scheduling ambiguity in the text; it does not claim faculty approval."
+      ]
+    },
+    {
+      "number": "04",
+      "id": "comment-4",
+      "title": "Explain the proposed method",
+      "quote": "Proposed method needs explanation.",
+      "sections": [
+        4,
+        9,
+        13
+      ],
+      "status": "Method clarifications remain",
+      "tone": "open",
+      "provides": [
+        "A worked sourcing sequence and acceptance criteria covering all five agents, buyer controls and supplier exchanges.",
+        "Forty episodes: 12 development, eight validation and 20 held out; four variants × three repeats produce 240 held-out runs.",
+        "Frozen case rubrics, failure reporting and independent second scoring of 80 existing outputs, with conditional milestones."
+      ],
+      "remaining": [
+        "Tighten ACC attribution, the three-case buyer metric and reviewer/system access to held-out material; see clarifications 2–4.",
+        "Secure case permissions and an independent reviewer. The planned study and targets are not completed results."
+      ]
+    },
+    {
+      "number": "05",
+      "id": "comment-5",
+      "title": "Specify the layers, harness and agent roles",
+      "quote": "Are we optimizing the northbound? the southbound? the AI infrastruction? suggesting harnesses? which harnesses? what agent personas and what relevant harnesses?",
+      "sections": [
+        5
+      ],
+      "status": "Design explained; terminology to confirm",
+      "tone": "confirm",
+      "provides": [
+        "Explicit application-facing, shared-harness and model-facing responsibilities, with measurements for each.",
+        "One shared runtime with five role-specific input/output contracts, permitted context, tools, budgets and recovery controls.",
+        "A clear division between language interpretation, deterministic calculations / authority gates, ACC intervention and buyer decisions."
+      ],
+      "remaining": [
+        "Confirm his intended northbound / southbound terminology and the adequacy of the serving scope.",
+        "The design description is not evidence that the proposed performance has been measured."
+      ]
+    },
+    {
+      "number": "06",
+      "id": "comment-6",
+      "title": "Make deployment and ownership specific",
+      "quote": "The deployment strategy is very generic and can be applied to any project. I wanted to see how to plan to deploy from AI in production topics perspective e.g.., will there be any orchestrator? where will it exist? who owns what?",
+      "sections": [
+        6,
+        11,
+        13
+      ],
+      "status": "Plan concrete; resources unconfirmed",
+      "tone": "confirm",
+      "provides": [
+        "A same-host API and durable case worker, shared storage, separate finite collection mode and external Model Service.",
+        "A proposed Linux VM, development / rehearsal / pilot gates, backup restoration and accounting-preserving rollback.",
+        "Explicit operator / release, buyer, data-owner and independent-review responsibilities; Outlook remains a gated extension."
+      ],
+      "remaining": [
+        "Choose the actual host and exact model endpoint; confirm account access, terms, prices, capacity and named participants.",
+        "Complete the target-host deployment and recovery rehearsal. Proposed resources and owner assignments are not confirmed arrangements."
+      ]
+    },
+    {
+      "number": "07",
+      "id": "comment-7",
+      "title": "Tailor the LLMOps / MLOps pipeline",
+      "quote": "I was expecting a more tailored version of the pipeline for your project. Let's discuss it.",
+      "sections": [
+        8,
+        9
+      ],
+      "status": "Pipeline tailored; validation pending",
+      "tone": "confirm",
+      "provides": [
+        "A Saqr-specific lifecycle linking evidence, prompts / contracts, model identifiers, run manifests and measured costs.",
+        "Concrete review triggers for role errors, changing evidence, provider changes, critical-control failures and missed operating gates.",
+        "A permitted feedback-to-change route, validation / promotion decisions and rollback; SFT / DPO remain later capstone work."
+      ],
+      "remaining": [
+        "Run the pipeline and retain its operating evidence, including real model-facing quality, latency and cost.",
+        "The new review and promotion policy is proposed operating work; adding it to Master did not implement or validate it."
+      ]
+    },
+    {
+      "number": "08",
+      "id": "comment-8",
+      "title": "Tailor security and privacy to Saqr",
+      "quote": "Your security section is generic as well.",
+      "sections": [
+        10
+      ],
+      "status": "Policy tailored; verification pending",
+      "tone": "confirm",
+      "provides": [
+        "Procurement-specific risks around confidential quotations, supplier content, cross-case access and unauthorized actions.",
+        "Minimum permitted model payloads, provider admission checks, restricted storage / credentials and backup protection.",
+        "Proposed retention periods and a deletion / restoration procedure requiring data-owner acceptance."
+      ],
+      "remaining": [
+        "Approve the actual provider terms, permitted data classes and retention arrangements.",
+        "Verify payload handling, access controls, storage / backups and deletion. Policy text is not proof that these controls are operating."
+      ]
+    }
+  ],
+  "clarifications": [
+    {
+      "number": "01",
+      "id": "clarification-reranking",
+      "title": "Reranking approval status",
+      "sections": [
+        7
+      ],
+      "current": "As of this draft, the plan is awaiting implementation approval.",
+      "needed": "Keep reranking planned in the approved Master, but distinguish that document status from the separately approved implementation work. “Awaiting implementation approval” is stale.",
+      "boundary": "Update neither the implementation nor its promotion status through this review."
+    },
+    {
+      "number": "02",
+      "id": "clarification-acc",
+      "title": "What the ACC comparison can establish",
+      "sections": [
+        9
+      ],
+      "current": "For the primary ACC contrast, select the strongest non-ACC variant on the eight validation cases by usable-package completion, then lower full variable operating cost to break a tie; freeze that reference before opening held-out tests.",
+      "needed": "Distinguish overall performance against the strongest baseline from the existing matched same-agent comparison with and without ACC. Use the matched comparison to isolate ACC’s contribution.",
+      "boundary": "No extra episodes or model runs are proposed by this clarification."
+    },
+    {
+      "number": "03",
+      "id": "clarification-buyer-metric",
+      "title": "Precision of the three-case buyer metric",
+      "sections": [
+        2,
+        9
+      ],
+      "current": "Explore a 20% reduction in median paired active buyer minutes, with no completion reduction over five percentage points, on the three development usability cases in §2. Include correction work and assisted steps.",
+      "needed": "Describe the completion check as exploratory and report observed case outcomes. With three cases, one completed case is about 33 percentage points, so a five-point margin implies more precision than this subset supports.",
+      "boundary": "No representative saving or formal non-inferiority conclusion is established."
+    },
+    {
+      "number": "04",
+      "id": "clarification-heldout",
+      "title": "Who may see held-out rubrics and when",
+      "sections": [
+        9,
+        13
+      ],
+      "current": "A feasible versioned acceptance protocol approved before held-out labels/results are opened.",
+      "needed": "Specify role-based access: the independent reviewer must inspect the held-out rubrics; the evaluated system must not receive hidden answers or future replies. Freeze the protocol before test results are inspected for tuning.",
+      "boundary": "Preserve the existing reviewer plan, split integrity and 240-run study."
+    }
+  ]
+}

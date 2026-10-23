@@ -1,0 +1,180 @@
+{
+  "date": "2026-10-21T10:14:25.392009+00:00",
+  "result": "Partial \u2014 not ready for Qualification",
+  "seconds": 244.718,
+  "window_seconds": 900,
+  "http": {
+    "allowed_new": 84,
+    "used_new": 84,
+    "window_before": 226,
+    "window_after": 310,
+    "window_cap": 310,
+    "remaining": 0,
+    "bytes_received": 6154576,
+    "uncertain_bytes_reserved": 5172000,
+    "request_status_counts": {
+      "received": 72,
+      "uncertain": 12
+    },
+    "stage_requests": {
+      "archive": 10,
+      "catalogue": 36,
+      "live": 38
+    },
+    "cache_hits": 69,
+    "cost_aed_recorded": "0",
+    "local_infrastructure_costs_unpriced": true
+  },
+  "collection": {
+    "published_pages": 19,
+    "supplier_site_pages": 8,
+    "directory_pages": 11,
+    "supplier_site_domains": 4,
+    "new_supplier_site_urls": 3,
+    "new_supplier_domains": 1,
+    "new_native_supplier_identities": 0,
+    "archive_blocks": 8,
+    "archive_outcomes": {
+      "no_service_terms": 10
+    },
+    "coverage": {
+      "archive_outcomes": {
+        "no_service_terms": 10
+      },
+      "archived_leads": 0,
+      "candidate_rows_considered": 17208,
+      "candidate_selection_limited": true,
+      "capture_rows_inspected": 24000,
+      "catalogue_blocks_inspected": 8,
+      "current_pages": 19,
+      "cutoffs": [
+        "Per-company page allowance reached",
+        "Supplier company allowance reached"
+      ],
+      "denied_sources": 10,
+      "duplicates": 4,
+      "failed_content_items": 17,
+      "irrelevant_pages": 2,
+      "limitations": [
+        "Bounded sampled archive/catalogue coverage; the wider web is not exhaustively searched.",
+        "Configured Dubai scope is a hint, not evidence of a supplier service area."
+      ],
+      "new_companies": 0
+    }
+  },
+  "output": {
+    "candidate_names": 4,
+    "distinct_candidate_source_pages": 1,
+    "comparison_rows": 1,
+    "qualified_or_verified_suppliers": 0,
+    "full_final_review_complete": false,
+    "handover_available": false,
+    "directory_claims_are_not_supplier_verification": true
+  },
+  "freshness": {
+    "current_native_documents_marked_expired": 3,
+    "truly_superseded_sources_expired": 1
+  },
+  "retrieval": [
+    {
+      "total_checkpoint_ms": 480.054,
+      "query_channel_ms": 340.324,
+      "method": "hybrid",
+      "scorer_stage": "applied",
+      "scorer_ms": 97.597,
+      "known_pairs": 22,
+      "uncertain_pairs": 0
+    },
+    {
+      "total_checkpoint_ms": 128.409,
+      "query_channel_ms": 1.397,
+      "method": "hybrid",
+      "scorer_stage": "applied",
+      "scorer_ms": 81.671,
+      "known_pairs": 28,
+      "uncertain_pairs": 0
+    }
+  ],
+  "model": {
+    "new_model_requests": 1,
+    "completed": true,
+    "new_timeout": false,
+    "case_usage_before_actions": 4,
+    "case_usage_after_actions": 7,
+    "all_cumulative_usage_retained": true,
+    "public_sources_sent": 3,
+    "private_sources_sent": 0
+  },
+  "preservation": {
+    "erp_suppliers": 616,
+    "owner_read_verified": 616,
+    "other_account_denied": 616,
+    "all_needs_review": true,
+    "runtime_config_unchanged": true,
+    "hybrid_active": true,
+    "tinybert_active": true,
+    "supplier_messages_disabled": true,
+    "purchases_disabled": true,
+    "integrity": "ok",
+    "foreign_key_errors": 0
+  },
+  "old_receipts_retained_unchanged": true,
+  "findings": [
+    {
+      "id": "V01",
+      "priority": "High",
+      "problem": "Fresh source pages remain marked expired in the case",
+      "observed": "Three stored case sources have expired=true even though their exact native document, current check and source admission are valid. One other expired source is genuinely superseded and must stay expired.",
+      "cause": "Re-query merges a fresh source into an existing object; the fresh source has no expired field, so a previous true flag survives. refresh_answers also ORs that flag with the native check.",
+      "files": [
+        "backend/src/saqr/workflows/market_research.py",
+        "backend/src/saqr/workflows/research_methods.py"
+      ],
+      "required_change": "Refresh case-source validity only after exact native identity/hash/profile/access/current-check validation. Preserve genuinely superseded, stale and denied history; do not blanket clear expired.",
+      "verification": "Frozen replay must recover the three valid sources while retaining the genuinely superseded source and refusing changed rights/hash/profile/date."
+    },
+    {
+      "id": "V02",
+      "priority": "High",
+      "problem": "Four candidate names collapse into one comparison row",
+      "observed": "All four candidate names share one directory source. The report maps source_id to a single candidate; later candidates overwrite earlier ones.",
+      "cause": "research_report.assemble builds a one-candidate-per-source dictionary and deduplicates the output by source identity.",
+      "files": [
+        "backend/src/saqr/workflows/research_report.py"
+      ],
+      "required_change": "Render supplier candidates by stable company/candidate identity, allowing several candidates to reference the same source. Keep evidence rows, supplier counts and native identity separate.",
+      "verification": "Four distinct names from one directory produce four labelled possible-lead rows; repeat evidence for one company does not create another supplier."
+    },
+    {
+      "id": "V03",
+      "priority": "High",
+      "problem": "Directory evidence is presented as supplier-stated and reused as the company website",
+      "observed": "All four candidate website values equal the same directory category URL. The displayed row says supplier-stated evidence even though its source family is directory.",
+      "cause": "Public report labels ignore source family, and candidate website constraints allow the directory source URL to stand in for an unknown company website.",
+      "files": [
+        "backend/src/saqr/workflows/research_report.py",
+        "backend/src/saqr/workflows/market_research.py",
+        "backend/src/saqr/contracts/research.py"
+      ],
+      "required_change": "Separate evidence URL from verified company website, preserve an unknown website, and label directory leads as third-party directory information. Retain supplier-only conditions, full review and buyer handover controls.",
+      "verification": "Shared directory evidence cannot become an individual company website or supplier statement. No unknown service area, date availability, capacity, price or qualification becomes supported by category membership alone."
+    },
+    {
+      "id": "V04",
+      "priority": "Medium",
+      "problem": "Collection spent much of its remaining quota without sufficient relevant supplier evidence",
+      "observed": "38 live attempts, 36 catalogue attempts and 10 archive attempts; all ten archive captures had no service terms. Four robots redirects failed, contributing to ten pages withheld for unavailable robots access. Five page reads exceeded their reservation. The acquisition target was not reached.",
+      "cause": "The finite queue correctly stops at quota, but robots redirect handling and broad link/archive choices reduce useful supplier coverage. Generic photography pages include gallery/education/product work.",
+      "files": [
+        "backend/src/saqr/workflows/supplier_collection.py",
+        "backend/src/saqr/workflows/focused_discovery.py",
+        "backend/src/saqr/integrations/search/reader.py"
+      ],
+      "required_change": "Evaluate finite separately charged robots redirect hops under the existing host/SSRF/robots rules and improve service-page priorities before another collection. Preserve all failed/uncertain charges, limits, TLS checks and no-provider rule. Do not merely increase limits.",
+      "verification": "Offline fixtures must cover safe/unsafe redirects and quota exhaustion; a later separately approved live run must show better relevant-domain yield per attempt."
+    }
+  ],
+  "runtime_fixes_applied": false,
+  "research_recovery_worker_restored": true,
+  "authority": "Engineering validation of one authored request against acquired public evidence. No independent retrieval-quality, supplier qualification or production-readiness claim."
+}

@@ -1,0 +1,82 @@
+{
+  "status": "Approved repair implemented; all repository/offline checks pass. No new real-model validation result.",
+  "backend": {
+    "passed": 1289,
+    "warnings": 3,
+    "seconds": 339.64
+  },
+  "focused_new_regressions": 23,
+  "web": {
+    "passed": 605,
+    "failures": 0,
+    "syntax": "pass",
+    "build": "pass"
+  },
+  "scope_audit": {
+    "status": "pass",
+    "preexisting_files": 6664,
+    "unrelated_files_unchanged": 6646,
+    "approved_existing_successors": 10,
+    "other_eight_concepts_exact": true,
+    "explicit_new_files": 1,
+    "concurrent_external_new_files": 1,
+    "concurrent_external_changed_files": 8
+  },
+  "git_diff_check": "pass",
+  "actual_saved_response_replay": "Invented IDs rejected; authored empty-ID correction accepted by native decision validation only. Complete real review remains unproven.",
+  "actual_received_feedback_branch": "Historical rolled-back private-copy probe passes HTTP-response/usage/native-binding guards; fixed packet only.",
+  "review_correction_prompt_bytes": 24971,
+  "max_prompt_bytes": 25000,
+  "native_actual_case_unchanged": {
+    "actions": 17,
+    "max_total_case_actions": 32,
+    "deadline": "2026-10-22T07:03:55.292978+00:00",
+    "status": "failed / Blocked; no resumed investigation",
+    "actual_model_calls_added_during_repair": 0,
+    "prior_uncertainty_retained": true
+  },
+  "privacy": {
+    "private_suppliers": 616,
+    "directory_records": 2414,
+    "unchanged": true,
+    "owner_only_and_other_principal_616_denials": "pass",
+    "supplier_needs_review_preserved": true,
+    "grants_unchanged": true,
+    "new_collection_requests": 0,
+    "supplier_messages": 0,
+    "purchases": 0
+  },
+  "runtime": {
+    "health": {
+      "status": "ok",
+      "product": "Saqr",
+      "authentication": {
+        "mode": "local",
+        "ready": true
+      }
+    },
+    "roles": {
+      "api": "ordinary module command; no observer",
+      "collection": "ordinary module command; no observer",
+      "retrieval": "ordinary module command; no observer",
+      "research": "ordinary module command; no observer"
+    },
+    "hybrid": "on, existing local trial",
+    "tinybert": "on, existing applied trial",
+    "active_research_actions": 0
+  },
+  "scope": "Two workflow files, one new focused integration test, current docs and exactly four research/team views, exact successor verification. Other eight concepts, locked references and separate course-guide work preserved.",
+  "remaining": "Fresh separately authorized finite real-model validation; independent ranking/supplier-quality grades and wider-web/archive coverage remain separate gates.",
+  "private_evidence_digests": {
+    "SAVED_REAL_RESPONSE_REPLAY.json": "e5505f4b00ba0d7fa8649cd6b6325eabf31b09fe012ed3716a05263cf6a36842",
+    "SAVED_RECEIVED_FEEDBACK_PROBE.json": "6d9f947097745697722df87ca4119fa4557d6014cc656004ff959c932919bafe",
+    "SAVED_RESPONSE_PROBE.json": "1e306c68081c34b561f4c8cf1ca0ecc40f97536148afe800a77fa723c75da322",
+    "RESULT_AUDIT.json": "f90fc981524754d2551c00be299d3365a4874f7b9d8c78a3d9e6ff2089fd2a62",
+    "PRIVATE_ARTIFACT_HANDLING.json": "9919a7e59c13e73d70e7abeb300291ae8f93b6a478688f9cf728d3725b951a29",
+    "backend-full.log": "9f4775e35161ff3bae645d29729554b2bc13f28f39598435168c8566f5eadaf5",
+    "focused-final.log": "76326a8d101df819f450885f283c955bbd0af399e7747fa80d85c1899f4ab923",
+    "web-tests.log": "ac51461decfb3fce97967434ba2cdd52697da6b65645a3e8c9589fb069cab4f4",
+    "web-check.log": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+    "web-build.log": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+  }
+}

@@ -1,0 +1,2343 @@
+{
+  "date": "2026-10-22",
+  "rows": {
+    "01.01": {
+      "before": {
+        "hasNow": "I have durable cases and five-role workflow code. An earlier research handover passed; the newest research review stopped incomplete.",
+        "stillMissing": "I have not completed the latest research review or the live five-agent journey.",
+        "proposal": {
+          "group": "P5",
+          "action": "I plan to finish the journey from the buyer’s request through supplier exchanges to a buyer-approved outcome.",
+          "value": "This should let the buyer delegate the task rather than coordinate separate agent answers.",
+          "leaveOut": "I am not adding another coordinator or separate case histories.",
+          "leaveWhy": "One case already carries the workflow. Duplicating it would create competing versions of the buyer’s request."
+        },
+        "cost": "Email and unusual replies take work to handle."
+      },
+      "after": {
+        "hasNow": "Durable cases and five-role workflow code. Earlier research handover passed; the newest review is incomplete.",
+        "stillMissing": "Not completed the latest research review or the live five-agent journey.",
+        "proposal": {
+          "group": "P5",
+          "action": "Finish the journey from the buyer’s request through supplier exchanges to a buyer-approved outcome.",
+          "value": "Could let the buyer delegate the task rather than coordinate separate agent answers.",
+          "leaveOut": "Not adding another coordinator or separate case histories.",
+          "leaveWhy": "One case already carries the workflow. Duplicating it would create competing versions of the buyer’s request."
+        },
+        "cost": "Email and unusual replies take work to handle."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "01.02": {
+      "before": {
+        "hasNow": "I have schema-constrained model calls, input limits and complete-source review code. The newest review still hit its output limit.",
+        "stillMissing": "I have not independently proved that long briefs, quotations and review answers preserve every important condition.",
+        "proposal": {
+          "group": "P1",
+          "action": "I plan to keep existing input/review guards and check long documents and outputs against human-labelled mandatory conditions.",
+          "value": "This should reduce the risk of silently missing a price or mandatory condition.",
+          "leaveOut": "I am not building a transformer or replacing the model yet.",
+          "leaveWhy": "The immediate problem is reliable task completion; a new model would need a fair quality and cost comparison."
+        },
+        "cost": "Someone must check realistic examples."
+      },
+      "after": {
+        "hasNow": "Structured model replies, input limits and full-source review code. The newest review hit its output limit.",
+        "stillMissing": "Not independently proved that long briefs, quotations and review answers preserve every important condition.",
+        "proposal": {
+          "group": "P1",
+          "action": "Keep existing input/review guards and check long documents and outputs against human-labelled mandatory conditions.",
+          "value": "Could reduce the risk of silently missing a price or mandatory condition.",
+          "leaveOut": "Not building a transformer or replacing the model yet.",
+          "leaveWhy": "The immediate problem is reliable task completion; a new model would need a fair quality and cost comparison."
+        },
+        "cost": "Someone must check realistic examples."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "01.03": {
+      "before": {
+        "hasNow": "I record overall model-call time, token usage and search time. Output-limit failures now have a distinct recorded cause.",
+        "stillMissing": "I lack model reading/writing phase timings, streaming-token timings and a complete buyer-wait breakdown.",
+        "proposal": {
+          "group": "P2",
+          "action": "I plan to separate search, queues, supplier waiting and model-call time in the existing case records.",
+          "value": "This should show me which delay is worth fixing.",
+          "leaveOut": "I am not buying faster GPUs to fix an unexplained delay.",
+          "leaveWhy": "Hardware may not fix long reasoning, queues or supplier waiting. I need to identify the cause first."
+        },
+        "cost": "Add timing records; some provider details stay hidden."
+      },
+      "after": {
+        "hasNow": "Call/search time and token usage are recorded. Output-limit failures now have a distinct cause.",
+        "stillMissing": "Model reading/writing phase timings, streaming-token timings and a complete buyer-wait breakdown.",
+        "proposal": {
+          "group": "P2",
+          "action": "Separate search, queues, supplier waiting and model-call time in the existing case records.",
+          "value": "Could show me which delay is worth fixing.",
+          "leaveOut": "Not buying faster GPUs to fix an unexplained delay.",
+          "leaveWhy": "Hardware may not fix long reasoning, queues or supplier waiting. I need to identify the cause first."
+        },
+        "cost": "Add timing records; some provider details stay hidden."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "01.04": {
+      "before": {
+        "hasNow": "I have repeated role instructions and current-evidence checks. Saved vectors are evidence-search data, not the model’s temporary memory.",
+        "stillMissing": "I have not tested model-prefix reuse or its isolation and memory costs on the class setup.",
+        "proposal": {
+          "group": "T2",
+          "action": "I plan to compare built-in instruction reuse off and on, keeping current evidence and buyer data boundaries.",
+          "value": "This may avoid processing the same instructions repeatedly.",
+          "leaveOut": "I am not building a custom cache.",
+          "leaveWhy": "I can first test a serving engine’s existing feature; maintaining another cache adds work before any benefit is known."
+        },
+        "cost": "Uses memory; buyer information must stay separate."
+      },
+      "after": {
+        "hasNow": "Repeated role instructions and current-evidence checks. Saved vectors are evidence-search data, not the model’s temporary memory.",
+        "stillMissing": "Not tested model-prefix reuse or its isolation and memory costs on the class setup.",
+        "proposal": {
+          "group": "T2",
+          "action": "Compare built-in instruction reuse off and on, keeping current evidence and buyer data boundaries.",
+          "value": "May avoid processing the same instructions repeatedly.",
+          "leaveOut": "Not building a custom cache.",
+          "leaveWhy": "I can first test a serving engine’s existing feature; maintaining another cache adds work before any benefit is known."
+        },
+        "cost": "Uses memory; buyer information must stay separate."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "01.05": {
+      "before": {
+        "hasNow": "I use one online generation model and local CPU search tools. No two-GPU serving layout is implemented.",
+        "stillMissing": "The class GPUs, compatible model, supported layout and results remain to be agreed and measured.",
+        "proposal": {
+          "group": "T4",
+          "action": "I plan to inspect the class GPUs and model, then test feasible full copies or a supported model split.",
+          "value": "This should help me choose a setup that fits the model and Saqr’s workload.",
+          "leaveOut": "I am not buying a production GPU fleet or testing every possible split.",
+          "leaveWhy": "Two class GPUs are a learning resource, not evidence of customer demand, model fit or a commercial saving."
+        },
+        "cost": "Setup takes time; two GPUs may not help."
+      },
+      "after": {
+        "hasNow": "I use one online generation model and local CPU search tools. No two-GPU serving layout is implemented.",
+        "stillMissing": "The class GPUs, compatible model, supported layout and results remain to be agreed and measured.",
+        "proposal": {
+          "group": "T4",
+          "action": "Inspect the class GPUs and model, then test feasible full copies or a supported model split.",
+          "value": "Could help me choose a setup that fits the model and Saqr’s workload.",
+          "leaveOut": "Not buying a production GPU fleet or testing every possible split.",
+          "leaveWhy": "Two class GPUs are a learning resource, not evidence of customer demand, model fit or a commercial saving."
+        },
+        "cost": "Setup takes time; two GPUs may not help."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "01.06": {
+      "before": {
+        "hasNow": "I retain time, attempts, failures and incomplete results. The newest trial is explicitly recorded as failed.",
+        "stillMissing": "I lack human-scored correct-and-on-time completion rates and agreed pilot targets.",
+        "proposal": {
+          "group": "P2",
+          "action": "I plan to measure supported outcomes, waiting, unfinished cases and buyer effort together.",
+          "value": "This should stop fast but unusable answers from looking like product success.",
+          "leaveOut": "I am not using token speed or answer count as product success.",
+          "leaveWhy": "A quick unsupported answer still leaves the buyer with work and risk."
+        },
+        "cost": "People must judge the finished cases."
+      },
+      "after": {
+        "hasNow": "I retain time, attempts, failures and incomplete results. The newest trial is explicitly recorded as failed.",
+        "stillMissing": "Human-scored correct-and-on-time completion rates and agreed pilot targets.",
+        "proposal": {
+          "group": "P2",
+          "action": "Measure supported outcomes, waiting, unfinished cases and buyer effort together.",
+          "value": "Could stop fast but unusable answers from looking like product success.",
+          "leaveOut": "Not using token speed or answer count as product success.",
+          "leaveWhy": "A quick unsupported answer still leaves the buyer with work and risk."
+        },
+        "cost": "People must judge the finished cases."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "01.07": {
+      "before": {
+        "hasNow": "I have versioned configuration, model manifests, source bindings and test records; code changes invalidate frozen comparisons.",
+        "stillMissing": "I still need fresh comparison results on the current build and a rehearsed target-host release.",
+        "proposal": {
+          "group": "P4",
+          "action": "I plan to keep code, model, instructions, source data and results linked to each release comparison.",
+          "value": "This should help me identify and reverse a change that damages sourcing results.",
+          "leaveOut": "I am not adding a separate MLflow server now.",
+          "leaveWhy": "The existing files already track versions; another service is useful only when finding or reproducing results becomes difficult."
+        },
+        "cost": "Records need updating."
+      },
+      "after": {
+        "hasNow": "Versioned settings, model manifests, source bindings and test records. Code changes invalidate frozen comparisons.",
+        "stillMissing": "Fresh comparison results on the current build and a rehearsed target-host release.",
+        "proposal": {
+          "group": "P4",
+          "action": "Keep code, model, instructions, source data and results linked to each release comparison.",
+          "value": "Could help me identify and reverse a change that damages sourcing results.",
+          "leaveOut": "Not adding a separate MLflow server now.",
+          "leaveWhy": "The existing files already track versions; another service is useful only when finding or reproducing results becomes difficult."
+        },
+        "cost": "Records need updating."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "02.01": {
+      "before": {
+        "hasNow": "I have bounded online model calls and CPU retrieval. I do not operate the generation model’s GPU memory.",
+        "stillMissing": "I have not measured class GPU memory, long-input fit or feasible simultaneous requests.",
+        "proposal": {
+          "group": "T1",
+          "action": "I plan to measure model memory with realistic long quotations and overlapping requests.",
+          "value": "This should establish safe document and user limits before I choose hosting.",
+          "leaveOut": "I am not purchasing hardware from a model-size estimate alone.",
+          "leaveWhy": "Weights, temporary memory and concurrent requests must fit together on the actual hardware."
+        },
+        "cost": "Long documents and more users need more memory."
+      },
+      "after": {
+        "hasNow": "Bounded online model calls and CPU retrieval. I do not operate the generation model’s GPU memory.",
+        "stillMissing": "Not measured class GPU memory, long-input fit or feasible simultaneous requests.",
+        "proposal": {
+          "group": "T1",
+          "action": "Measure model memory with realistic long quotations and overlapping requests.",
+          "value": "Could establish safe document and user limits before I choose hosting.",
+          "leaveOut": "Not purchasing hardware from a model-size estimate alone.",
+          "leaveWhy": "Weights, temporary memory and concurrent requests must fit together on the actual hardware."
+        },
+        "cost": "Long documents and more users need more memory."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "02.02": {
+      "before": {
+        "hasNow": "I batch CPU evidence scoring and have bounded app jobs. This is not continuous batching of generation requests.",
+        "stillMissing": "I have not tested batching inside a class model server or its effect on buyer waits.",
+        "proposal": {
+          "group": "T3",
+          "action": "I plan to compare the server’s built-in grouping settings on the same mix of Saqr tasks.",
+          "value": "This may let the same hardware serve more buyers without unacceptable waits.",
+          "leaveOut": "I am not writing a custom batching scheduler.",
+          "leaveWhy": "The server may already provide it; a custom scheduler adds maintenance before the shared-load test shows a need."
+        },
+        "cost": "An individual buyer may wait longer."
+      },
+      "after": {
+        "hasNow": "I batch CPU evidence scoring and have bounded app jobs. This is not continuous batching of generation requests.",
+        "stillMissing": "Not tested batching inside a class model server or its effect on buyer waits.",
+        "proposal": {
+          "group": "T3",
+          "action": "Compare the server’s built-in grouping settings on the same mix of Saqr tasks.",
+          "value": "May let the same hardware serve more buyers without unacceptable waits.",
+          "leaveOut": "Not writing a custom batching scheduler.",
+          "leaveWhy": "The server may already provide it; a custom scheduler adds maintenance before the shared-load test shows a need."
+        },
+        "cost": "An individual buyer may wait longer."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "02.03": {
+      "before": {
+        "hasNow": "I use an online generation endpoint. Saqr has no implemented PagedAttention configuration under its own control.",
+        "stillMissing": "I have not confirmed support or measured memory savings on the chosen class engine.",
+        "proposal": {
+          "group": "T3",
+          "action": "I plan to use the server’s supported memory management and measure fit and failures in the shared load test.",
+          "value": "This may fit more useful quotation work into the same hardware.",
+          "leaveOut": "I am not buying or writing a separate memory allocator.",
+          "leaveWhy": "This is normally an engine feature to configure and measure, not another buyer-facing product to build."
+        },
+        "cost": "It may not help my chosen model or documents."
+      },
+      "after": {
+        "hasNow": "I use an online generation endpoint. Saqr has no implemented PagedAttention configuration under its own control.",
+        "stillMissing": "Not confirmed support or measured memory savings on the chosen class engine.",
+        "proposal": {
+          "group": "T3",
+          "action": "Use the server’s supported memory management and measure fit and failures in the shared load test.",
+          "value": "May fit more useful quotation work into the same hardware.",
+          "leaveOut": "Not buying or writing a separate memory allocator.",
+          "leaveWhy": "This is normally an engine feature to configure and measure, not another buyer-facing product to build."
+        },
+        "cost": "It may not help my chosen model or documents."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "02.04": {
+      "before": {
+        "hasNow": "I enforce evidence, version and access checks. I have not enabled or measured generation-prefix caching.",
+        "stillMissing": "I still need a cache-off/on comparison with changed requirements and long quotations.",
+        "proposal": {
+          "group": "T2",
+          "action": "I plan to reuse the same cache test with long quotations and changed buyer requirements.",
+          "value": "This should show whether I can reduce repeated processing while keeping facts current.",
+          "leaveOut": "I am not reusing old prices, terms or approvals as cached answers.",
+          "leaveWhy": "Reusing model computation does not establish that a commercial fact or permission is still current."
+        },
+        "cost": "Long quotes still use memory; reused instructions do not check current facts."
+      },
+      "after": {
+        "hasNow": "I enforce evidence, version and access checks. I have not enabled or measured generation-prefix caching.",
+        "stillMissing": "A cache-off/on comparison with changed requirements and long quotations.",
+        "proposal": {
+          "group": "T2",
+          "action": "Reuse the same cache test with long quotations and changed buyer requirements.",
+          "value": "Could show whether I can reduce repeated processing while keeping facts current.",
+          "leaveOut": "Not reusing old prices, terms or approvals as cached answers.",
+          "leaveWhy": "Reusing model computation does not establish that a commercial fact or permission is still current."
+        },
+        "cost": "Long quotes still use memory; reused instructions do not check current facts."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "02.05": {
+      "before": {
+        "hasNow": "Saqr owns case orchestration and calls the replaceable Model Service; the online provider runs generation.",
+        "stillMissing": "The production host, dependency responsibilities and target recovery procedure are not yet validated.",
+        "proposal": {
+          "group": "P4",
+          "action": "I plan to name who operates and recovers the app, saved data, workers and model host.",
+          "value": "This should give a stuck case a clear recovery owner.",
+          "leaveOut": "I am not taking on a GPU fleet to demonstrate this distinction.",
+          "leaveWhy": "I can show the app/model boundary without accepting the cost and operating duties of a fleet."
+        },
+        "cost": "Running my own model would add operating and maintenance work."
+      },
+      "after": {
+        "hasNow": "Saqr owns case orchestration and calls the replaceable Model Service; the online provider runs generation.",
+        "stillMissing": "The production host, dependency responsibilities and target recovery procedure are not yet validated.",
+        "proposal": {
+          "group": "P4",
+          "action": "Name who operates and recovers the app, saved data, workers and model host.",
+          "value": "Could give a stuck case a clear recovery owner.",
+          "leaveOut": "Not taking on a GPU fleet to demonstrate this distinction.",
+          "leaveWhy": "I can show the app/model boundary without accepting the cost and operating duties of a fleet."
+        },
+        "cost": "Running my own model would add operating and maintenance work."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "02.06": {
+      "before": {
+        "hasNow": "I have app workers and one generation endpoint, not Dynamo’s distributed inference services.",
+        "stillMissing": "I have no implemented split serving pools, memory-transfer layer or automatic GPU planner.",
+        "proposal": {
+          "group": "L1",
+          "action": "I plan to keep the existing coordinator and simple model connection for the initial product.",
+          "value": "This should avoid operating extra services before they solve a real problem.",
+          "leaveOut": "I am deferring Router, P/D pools, NIXL, KVBM and fleet planning.",
+          "leaveWhy": "There is no owned serving fleet or measured transfer/placement problem to justify operating these components yet."
+        },
+        "cost": "Much more software to set up and repair."
+      },
+      "after": {
+        "hasNow": "App workers and one generation endpoint, not Dynamo’s distributed inference services.",
+        "stillMissing": "I have no implemented split serving pools, memory-transfer layer or automatic GPU planner.",
+        "proposal": {
+          "group": "L1",
+          "action": "Keep the existing coordinator and simple model connection for the initial product.",
+          "value": "Could avoid operating extra services before they solve a real problem.",
+          "leaveOut": "Defer Router, P/D pools, NIXL, KVBM and fleet planning.",
+          "leaveWhy": "There is no owned serving fleet or measured transfer/placement problem to justify operating these components yet."
+        },
+        "cost": "Much more software to set up and repair."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "02.07": {
+      "before": {
+        "hasNow": "I already have Usage Analyst, per-attempt history and recorded failure causes, including uncertain usage.",
+        "stillMissing": "I lack a single view joining all case-stage waits, supplier delays and complete paid operating cost.",
+        "proposal": {
+          "group": "P2",
+          "action": "I plan to extend Usage Analyst with joined case-stage waits and full cost, rather than rebuild its existing call history.",
+          "value": "This should help me explain stuck work and confirmed or uncertain charges without restarting the case.",
+          "leaveOut": "I am not buying another dashboard stack for the same usage records.",
+          "leaveWhy": "I should extend the existing view rather than maintain duplicate totals and histories."
+        },
+        "cost": "Save records without exposing private buyer text."
+      },
+      "after": {
+        "hasNow": "Usage Analyst already shows each attempt, failures and uncertain usage.",
+        "stillMissing": "A single view joining all case-stage waits, supplier delays and complete paid operating cost.",
+        "proposal": {
+          "group": "P2",
+          "action": "Extend Usage Analyst with joined case-stage waits and full cost, rather than rebuild its existing call history.",
+          "value": "Could help me explain stuck work and confirmed or uncertain charges without restarting the case.",
+          "leaveOut": "Not buying another dashboard stack for the same usage records.",
+          "leaveWhy": "I should extend the existing view rather than maintain duplicate totals and histories."
+        },
+        "cost": "Save records without exposing private buyer text."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "03.01": {
+      "before": {
+        "hasNow": "I have a replaceable online-model connection and existing comparison tools. Current real trials include failures.",
+        "stillMissing": "I have not run the matched online-versus-class serving comparison or independently scored its answers.",
+        "proposal": {
+          "group": "T1",
+          "action": "I plan to compare both setups on matched sourcing tasks and disclose any model or hardware differences.",
+          "value": "This should help me choose hosting using answer quality, waiting and realistic paid cost.",
+          "leaveOut": "I will not declare a hardware winner from unmatched tests or free class access.",
+          "leaveWhy": "Different tasks, models or subsidies would hide the actual quality, waiting and commercial cost differences."
+        },
+        "cost": "Different models or free class access can make the comparison misleading."
+      },
+      "after": {
+        "hasNow": "A replaceable online-model connection and existing comparison tools. Current real trials include failures.",
+        "stillMissing": "Not run the matched online-versus-class serving comparison or independently scored its answers.",
+        "proposal": {
+          "group": "T1",
+          "action": "Compare both setups on matched sourcing tasks and disclose any model or hardware differences.",
+          "value": "Could help me choose hosting using answer quality, waiting and realistic paid cost.",
+          "leaveOut": "I will not declare a hardware winner from unmatched tests or free class access.",
+          "leaveWhy": "Different tasks, models or subsidies would hide the actual quality, waiting and commercial cost differences."
+        },
+        "cost": "Different models or free class access can make the comparison misleading."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "03.02": {
+      "before": {
+        "hasNow": "I have app input limits; I have not implemented or controlled generation-memory paging.",
+        "stillMissing": "I lack measurements of generation-memory pressure, repeated processing and failures on the class GPUs.",
+        "proposal": {
+          "group": "T3",
+          "action": "I plan to reuse the memory/load test and change one supported setting at a time.",
+          "value": "This should show whether memory pressure causes failures or repeated work.",
+          "leaveOut": "I am not building a Saqr-specific GPU memory controller.",
+          "leaveWhy": "The chosen engine should manage its own memory; I need to measure its limits before replacing that machinery."
+        },
+        "cost": "Testing takes time and needs readable measurements."
+      },
+      "after": {
+        "hasNow": "App input limits; I have not implemented or controlled generation-memory paging.",
+        "stillMissing": "Measurements of generation-memory pressure, repeated processing and failures on the class GPUs.",
+        "proposal": {
+          "group": "T3",
+          "action": "Reuse the memory/load test and change one supported setting at a time.",
+          "value": "Could show whether memory pressure causes failures or repeated work.",
+          "leaveOut": "Not building a Saqr-specific GPU memory controller.",
+          "leaveWhy": "The chosen engine should manage its own memory; I need to measure its limits before replacing that machinery."
+        },
+        "cost": "Testing takes time and needs readable measurements."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "03.03": {
+      "before": {
+        "hasNow": "I batch local CPU scoring and bound model calls. Generation batching and chunked prefill remain untested.",
+        "stillMissing": "I need mixed short/long class runs to see who waits longer and whether answers remain acceptable.",
+        "proposal": {
+          "group": "T3",
+          "action": "I plan to test built-in grouping and long-input handling with quick buyer actions beside long documents.",
+          "value": "This should help keep buyer interactions usable while larger cases run.",
+          "leaveOut": "I am not building a second scheduler or optimising only short requests.",
+          "leaveWhy": "That could make capacity look better while long buyer cases stall; built-in settings should be tested first."
+        },
+        "cost": "Helping short requests may slow long ones."
+      },
+      "after": {
+        "hasNow": "I batch local CPU scoring and bound model calls. Generation batching and chunked prefill remain untested.",
+        "stillMissing": "Mixed short/long class runs to see who waits longer and whether answers remain acceptable.",
+        "proposal": {
+          "group": "T3",
+          "action": "Test built-in grouping and long-input handling with quick buyer actions beside long documents.",
+          "value": "Could help keep buyer interactions usable while larger cases run.",
+          "leaveOut": "Not building a second scheduler or optimising only short requests.",
+          "leaveWhy": "That could make capacity look better while long buyer cases stall; built-in settings should be tested first."
+        },
+        "cost": "Helping short requests may slow long ones."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "03.04": {
+      "before": {
+        "hasNow": "I have shared instructions with case-specific evidence and access checks, but no measured prefix-reuse configuration.",
+        "stillMissing": "I have not run the class cache-off/on comparison or proved a waiting-time benefit.",
+        "proposal": {
+          "group": "T2",
+          "action": "I plan to use the same cache-off/on comparison with identical instructions and current evidence.",
+          "value": "This should show whether reuse changes real case waiting or cost.",
+          "leaveOut": "I am not creating another cache or duplicate experiment.",
+          "leaveWhy": "The same controlled comparison can answer the repeated caching concepts across these weeks."
+        },
+        "cost": "Uses memory and adds information-separation checks."
+      },
+      "after": {
+        "hasNow": "Shared instructions with case-specific evidence and access checks, but no measured prefix-reuse configuration.",
+        "stillMissing": "Not run the class cache-off/on comparison or proved a waiting-time benefit.",
+        "proposal": {
+          "group": "T2",
+          "action": "Use the same cache-off/on comparison with identical instructions and current evidence.",
+          "value": "Could show whether reuse changes real case waiting or cost.",
+          "leaveOut": "Not creating another cache or duplicate experiment.",
+          "leaveWhy": "The same controlled comparison can answer the repeated caching concepts across these weeks."
+        },
+        "cost": "Uses memory and adds information-separation checks."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "03.05": {
+      "before": {
+        "hasNow": "The local TinyBERT reranker already runs through ONNX Runtime on CPU and has executed in real research tests.",
+        "stillMissing": "Independent sourcing-quality benefit remains unproven. Main-model compilation or TensorRT conversion has not been done.",
+        "proposal": {
+          "group": "P1",
+          "action": "I plan to keep the existing scorer, check its results and locate any real bottleneck.",
+          "value": "This should preserve useful local scoring without unnecessary conversion work.",
+          "leaveOut": "I am not converting the generation model to TensorRT yet.",
+          "leaveWhy": "The existing ONNX scorer works; conversion is only worth its compatibility work if a measured bottleneck justifies it."
+        },
+        "cost": "More tools mean more compatibility checks."
+      },
+      "after": {
+        "hasNow": "TinyBERT runs locally through ONNX Runtime on CPU; real research tests exercised it.",
+        "stillMissing": "Independent sourcing-quality benefit remains unproven. Main-model compilation or TensorRT conversion has not been done.",
+        "proposal": {
+          "group": "P1",
+          "action": "Keep the existing scorer, check its results and locate any real bottleneck.",
+          "value": "Could preserve useful local scoring without unnecessary conversion work.",
+          "leaveOut": "Not converting the generation model to TensorRT yet.",
+          "leaveWhy": "The existing ONNX scorer works; conversion is only worth its compatibility work if a measured bottleneck justifies it."
+        },
+        "cost": "More tools mean more compatibility checks."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "03.06": {
+      "before": {
+        "hasNow": "I record overall call/search durations and failures. The generation endpoint returns whole responses rather than streaming timings.",
+        "stillMissing": "I lack a normal/busy load matrix, first-token timings and token-gap measurements.",
+        "proposal": {
+          "group": "T1",
+          "action": "I plan to test short and long inputs with overlapping requests, including failed runs.",
+          "value": "This should give me credible capacity limits and buyer waiting expectations.",
+          "leaveOut": "I am not building a separate benchmark platform or relying on one fast answer.",
+          "leaveWhy": "Extending the existing runner keeps comparisons consistent; isolated timings miss failures and busy-user delays."
+        },
+        "cost": "Tests use computing time and need answer checks."
+      },
+      "after": {
+        "hasNow": "I record overall call/search durations and failures. The generation endpoint returns whole responses rather than streaming timings.",
+        "stillMissing": "A normal/busy load matrix, first-token timings and token-gap measurements.",
+        "proposal": {
+          "group": "T1",
+          "action": "Test short and long inputs with overlapping requests, including failed runs.",
+          "value": "Could give me credible capacity limits and buyer waiting expectations.",
+          "leaveOut": "Not building a separate benchmark platform or relying on one fast answer.",
+          "leaveWhy": "Extending the existing runner keeps comparisons consistent; isolated timings miss failures and busy-user delays."
+        },
+        "cost": "Tests use computing time and need answer checks."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "04.01": {
+      "before": {
+        "hasNow": "The case workflow and Model Service are separate. App recovery code exists; generation runs at the provider.",
+        "stillMissing": "I have not validated production-host ownership, dependency recovery or a class inference runtime.",
+        "proposal": {
+          "group": "P4",
+          "action": "I plan to keep case coordination separate from model hosting and name the owner of each.",
+          "value": "This should let me change the model host without rebuilding the sourcing workflow.",
+          "leaveOut": "I am not adopting Dynamo just because Saqr coordinates agents.",
+          "leaveWhy": "Business-agent orchestration and GPU-fleet orchestration solve different problems; the current workflow does not require a fleet."
+        },
+        "cost": "The connection still needs testing when it changes."
+      },
+      "after": {
+        "hasNow": "The case workflow and Model Service are separate. App recovery code exists; generation runs at the provider.",
+        "stillMissing": "Not validated production-host ownership, dependency recovery or a class inference runtime.",
+        "proposal": {
+          "group": "P4",
+          "action": "Keep case coordination separate from model hosting and name the owner of each.",
+          "value": "Could let me change the model host without rebuilding the sourcing workflow.",
+          "leaveOut": "Not adopting Dynamo just because Saqr coordinates agents.",
+          "leaveWhy": "Business-agent orchestration and GPU-fleet orchestration solve different problems; the current workflow does not require a fleet."
+        },
+        "cost": "The connection still needs testing when it changes."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "04.02": {
+      "before": {
+        "hasNow": "I have one configured generation route, not several Saqr-controlled model replicas.",
+        "stillMissing": "There is no implemented queue/cache-aware replica router or measured need for one.",
+        "proposal": {
+          "group": "L1",
+          "action": "If the class tests use full model copies, I plan to begin with simple request sharing.",
+          "value": "This should establish whether smarter worker selection would solve a real queue problem.",
+          "leaveOut": "I am deferring KV-aware routing.",
+          "leaveWhy": "It needs multiple replicas and a demonstrated reuse/waiting problem; one model split across two GPUs offers no replica choice."
+        },
+        "cost": "More routing rules can send requests to a busy computer."
+      },
+      "after": {
+        "hasNow": "One configured generation route, not several Saqr-controlled model replicas.",
+        "stillMissing": "No implemented queue/cache-aware replica router or measured need for one.",
+        "proposal": {
+          "group": "L1",
+          "action": "If the class tests use full model copies, I plan to begin with simple request sharing.",
+          "value": "Could establish whether smarter worker selection would solve a real queue problem.",
+          "leaveOut": "Defer KV-aware routing.",
+          "leaveWhy": "It needs multiple replicas and a demonstrated reuse/waiting problem; one model split across two GPUs offers no replica choice."
+        },
+        "cost": "More routing rules can send requests to a busy computer."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "04.03": {
+      "before": {
+        "hasNow": "The online endpoint handles reading and generation internally. Saqr has no separate prefill/decode pools.",
+        "stillMissing": "I have not compared a split setup against a simpler feasible baseline.",
+        "proposal": {
+          "group": "L1",
+          "action": "I plan to establish a simpler serving baseline before separating input reading from answer generation.",
+          "value": "This should avoid transfers and idle resources without a demonstrated buyer benefit.",
+          "leaveOut": "I am leaving separate reading/answer pools out of the initial product.",
+          "leaveWhy": "They add transfer overhead and failure modes before demand shows that the simpler server is insufficient."
+        },
+        "cost": "More computers, transfers and failures to manage."
+      },
+      "after": {
+        "hasNow": "The online endpoint handles reading and generation internally. Saqr has no separate prefill/decode pools.",
+        "stillMissing": "Not compared a split setup against a simpler feasible baseline.",
+        "proposal": {
+          "group": "L1",
+          "action": "Establish a simpler serving baseline before separating input reading from answer generation.",
+          "value": "Could avoid transfers and idle resources without a demonstrated buyer benefit.",
+          "leaveOut": "Leave separate reading/answer pools out of the initial product.",
+          "leaveWhy": "They add transfer overhead and failure modes before demand shows that the simpler server is insufficient."
+        },
+        "cost": "More computers, transfers and failures to manage."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "04.04": {
+      "before": {
+        "hasNow": "I retain supplier sources and vectors; these are distinct from the generation model’s temporary KV memory.",
+        "stillMissing": "I have no implemented NIXL transfer path or selected serving layout that needs one.",
+        "proposal": {
+          "group": "L1",
+          "action": "I plan to keep those two kinds of storage separate and add transfers only if a justified setup requires them.",
+          "value": "This should avoid a transfer service unrelated to normal case storage.",
+          "leaveOut": "I am not adding NIXL or distributed KV storage now.",
+          "leaveWhy": "Without a justified split serving setup there is no model-memory transfer problem to solve."
+        },
+        "cost": "Extra setup, data protection and failure handling."
+      },
+      "after": {
+        "hasNow": "I retain supplier sources and vectors; these are distinct from the generation model’s temporary KV memory.",
+        "stillMissing": "I have no implemented NIXL transfer path or selected serving layout that needs one.",
+        "proposal": {
+          "group": "L1",
+          "action": "Keep those two kinds of storage separate and add transfers only if a justified setup requires them.",
+          "value": "Could avoid a transfer service unrelated to normal case storage.",
+          "leaveOut": "Not adding NIXL or distributed KV storage now.",
+          "leaveWhy": "Without a justified split serving setup there is no model-memory transfer problem to solve."
+        },
+        "cost": "Extra setup, data protection and failure handling."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "04.05": {
+      "before": {
+        "hasNow": "App jobs have saved progress, quotas and deadlines. They do not automatically place or scale GPU workers.",
+        "stillMissing": "I have not implemented a GPU Planner/Grove setup or measured recurring capacity demand.",
+        "proposal": {
+          "group": "L1",
+          "action": "I plan to measure real demand and use simple fixed capacity limits first.",
+          "value": "This should avoid unnecessary controllers and costly scaling guesses.",
+          "leaveOut": "I am not installing automatic fleet placement or scaling for two class GPUs.",
+          "leaveWhy": "A fixed class allocation can be managed simply; extra services would consume time before improving buyer service."
+        },
+        "cost": "Wrong guesses can increase bills or leave buyers waiting."
+      },
+      "after": {
+        "hasNow": "App jobs have saved progress, quotas and deadlines. They do not automatically place or scale GPU workers.",
+        "stillMissing": "Not implemented a GPU Planner/Grove setup or measured recurring capacity demand.",
+        "proposal": {
+          "group": "L1",
+          "action": "Measure real demand and use simple fixed capacity limits first.",
+          "value": "Could avoid unnecessary controllers and costly scaling guesses.",
+          "leaveOut": "Not installing automatic fleet placement or scaling for two class GPUs.",
+          "leaveWhy": "A fixed class allocation can be managed simply; extra services would consume time before improving buyer service."
+        },
+        "cost": "Wrong guesses can increase bills or leave buyers waiting."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "04.06": {
+      "before": {
+        "hasNow": "I have local restart/accounting recovery checks and preserved uncertain usage. The newest real research run stopped visibly.",
+        "stillMissing": "I have not proved target-host recovery, busy-load resilience or model-replica failover.",
+        "proposal": {
+          "group": "P4",
+          "action": "I plan to rehearse restarts, failed model calls and uncertain work using existing case recovery.",
+          "value": "This should let a buyer continue without lost progress or blindly repeated actions.",
+          "leaveOut": "I will not label local app recovery as fleet failover.",
+          "leaveWhy": "A local database rehearsal does not test failed model replicas, remote deployment or live mail delivery."
+        },
+        "cost": "Unfinished calls and charges need careful checking."
+      },
+      "after": {
+        "hasNow": "Local restart/accounting recovery checks retain uncertain usage. The newest real research run stopped visibly.",
+        "stillMissing": "Not proved target-host recovery, busy-load resilience or model-replica failover.",
+        "proposal": {
+          "group": "P4",
+          "action": "Rehearse restarts, failed model calls and uncertain work using existing case recovery.",
+          "value": "Could let a buyer continue without lost progress or blindly repeated actions.",
+          "leaveOut": "I will not label local app recovery as fleet failover.",
+          "leaveWhy": "A local database rehearsal does not test failed model replicas, remote deployment or live mail delivery."
+        },
+        "cost": "Unfinished calls and charges need careful checking."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "05.01": {
+      "before": {
+        "hasNow": "I have CPU retrieval measurements and an online generation endpoint, not a measured generation GPU profile.",
+        "stillMissing": "The class hardware, connections and model-memory fit remain unknown.",
+        "proposal": {
+          "group": "T4",
+          "action": "I plan to record GPU memory, device connections and model fit before choosing the class layout.",
+          "value": "This should rule out infeasible experiments and explain communication costs.",
+          "leaveOut": "I am not buying GPUs or choosing a complex split before profiling.",
+          "leaveWhy": "Hardware compatibility and transfer costs determine what can run; extra devices alone do not establish value."
+        },
+        "cost": "Preparation time; no new buyer feature by itself."
+      },
+      "after": {
+        "hasNow": "CPU retrieval measurements and an online generation endpoint, not a measured generation GPU profile.",
+        "stillMissing": "The class hardware, connections and model-memory fit remain unknown.",
+        "proposal": {
+          "group": "T4",
+          "action": "Record GPU memory, device connections and model fit before choosing the class layout.",
+          "value": "Could rule out infeasible experiments and explain communication costs.",
+          "leaveOut": "Not buying GPUs or choosing a complex split before profiling.",
+          "leaveWhy": "Hardware compatibility and transfer costs determine what can run; extra devices alone do not establish value."
+        },
+        "cost": "Preparation time; no new buyer feature by itself."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "05.02": {
+      "before": {
+        "hasNow": "I use one generation endpoint. App roles and CPU scorers are not full generation-model replicas.",
+        "stillMissing": "I have not tested two replicas, their fit or their concurrent-case throughput.",
+        "proposal": {
+          "group": "T4",
+          "action": "If each copy fits, I plan to compare one copy with two independently serving copies.",
+          "value": "This should show whether the second copy serves more buyers usefully.",
+          "leaveOut": "I am not doing distributed training or assuming two replicas speed up one answer.",
+          "leaveWhy": "Replicas serve separate requests; they also need enough memory and only help when there is concurrent demand."
+        },
+        "cost": "Two copies use more memory and need request sharing."
+      },
+      "after": {
+        "hasNow": "I use one generation endpoint. App roles and CPU scorers are not full generation-model replicas.",
+        "stillMissing": "Not tested two replicas, their fit or their concurrent-case throughput.",
+        "proposal": {
+          "group": "T4",
+          "action": "If each copy fits, I plan to compare one copy with two independently serving copies.",
+          "value": "Could show whether the second copy serves more buyers usefully.",
+          "leaveOut": "Not doing distributed training or assuming two replicas speed up one answer.",
+          "leaveWhy": "Replicas serve separate requests; they also need enough memory and only help when there is concurrent demand."
+        },
+        "cost": "Two copies use more memory and need request sharing."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "05.03": {
+      "before": {
+        "hasNow": "Saqr has business workflow stages, but no model layers split into a GPU pipeline.",
+        "stillMissing": "I have not established a model-fit reason or tested a supported pipeline layout.",
+        "proposal": {
+          "group": "L1",
+          "action": "I would consider stages across GPUs only if the chosen model needs that supported layout.",
+          "value": "This could enable necessary model quality when a simpler setup cannot fit it.",
+          "leaveOut": "I am not splitting the model into stages just to use both GPUs.",
+          "leaveWhy": "Pipeline transfers and idle stages may add waiting without improving useful work."
+        },
+        "cost": "Moving work between stages can make answers slower."
+      },
+      "after": {
+        "hasNow": "Saqr has business workflow stages, but no model layers split into a GPU pipeline.",
+        "stillMissing": "Not established a model-fit reason or tested a supported pipeline layout.",
+        "proposal": {
+          "group": "L1",
+          "action": "Consider stages across GPUs only if the chosen model needs that supported layout.",
+          "value": "Could enable necessary model quality when a simpler setup cannot fit it.",
+          "leaveOut": "Not splitting the model into stages just to use both GPUs.",
+          "leaveWhy": "Pipeline transfers and idle stages may add waiting without improving useful work."
+        },
+        "cost": "Moving work between stages can make answers slower."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "05.04": {
+      "before": {
+        "hasNow": "I have the online baseline and comparison tools; no class engine or replica-routing comparison has run.",
+        "stillMissing": "I still need to agree the hardware, one variable and matched tasks with you.",
+        "proposal": {
+          "group": "T3",
+          "action": "I plan to agree one supported engine or worker setting with you and hold the other factors fixed.",
+          "value": "This should identify a specific improvement to serving Saqr requests.",
+          "leaveOut": "I am not installing every engine or changing several settings at once.",
+          "leaveWhy": "That would consume class time and make it impossible to attribute any improvement."
+        },
+        "cost": "Trying every tool takes time away from buyer features."
+      },
+      "after": {
+        "hasNow": "The online baseline and comparison tools; no class engine or replica-routing comparison has run.",
+        "stillMissing": "To agree the hardware, one variable and matched tasks with you.",
+        "proposal": {
+          "group": "T3",
+          "action": "Agree one supported engine or worker setting with you and hold the other factors fixed.",
+          "value": "Could identify a specific improvement to serving Saqr requests.",
+          "leaveOut": "Not installing every engine or changing several settings at once.",
+          "leaveWhy": "That would consume class time and make it impossible to attribute any improvement."
+        },
+        "cost": "Trying every tool takes time away from buyer features."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "05.05": {
+      "before": {
+        "hasNow": "I have bounded queued jobs and due-time checks, not a measured FIFO/SJF/EDF comparison for inference.",
+        "stillMissing": "I lack mixed buyer-workload evidence of waiting, fairness or starvation.",
+        "proposal": {
+          "group": "P3",
+          "action": "I plan to measure short and long queue waits, adding simple priority only if a fairness problem appears.",
+          "value": "This should stop quick buyer actions from waiting indefinitely behind long research.",
+          "leaveOut": "I am not adding complex scheduling rules or customer priority tiers now.",
+          "leaveWhy": "Simple limits should be checked first; elaborate priorities can leave long cases waiting indefinitely."
+        },
+        "cost": "Some long jobs could wait too long."
+      },
+      "after": {
+        "hasNow": "Bounded queued jobs and due-time checks, not a measured FIFO/SJF/EDF comparison for inference.",
+        "stillMissing": "Mixed buyer-workload evidence of waiting, fairness or starvation.",
+        "proposal": {
+          "group": "P3",
+          "action": "Measure short and long queue waits, adding simple priority only if a fairness problem appears.",
+          "value": "Could stop quick buyer actions from waiting indefinitely behind long research.",
+          "leaveOut": "Not adding complex scheduling rules or customer priority tiers now.",
+          "leaveWhy": "Simple limits should be checked first; elaborate priorities can leave long cases waiting indefinitely."
+        },
+        "cost": "Some long jobs could wait too long."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "05.06": {
+      "before": {
+        "hasNow": "The ACC controls case-information interventions. It does not tune generation batches or GPU capacity.",
+        "stillMissing": "No adaptive batching/SLO controller is implemented or shown necessary.",
+        "proposal": {
+          "group": "L3",
+          "action": "I plan to choose simple fixed grouping settings from the class results first.",
+          "value": "This should avoid another control loop before fixed settings are shown to be inadequate.",
+          "leaveOut": "I am deferring a batching controller and keeping ACC’s role unchanged.",
+          "leaveWhy": "An extra feedback loop needs stability evidence; fixed engine settings are simpler until measured load defeats them."
+        },
+        "cost": "Another control to tune; bad changes can worsen waiting."
+      },
+      "after": {
+        "hasNow": "The ACC controls case-information interventions. It does not tune generation batches or GPU capacity.",
+        "stillMissing": "No adaptive batching/SLO controller is implemented or shown necessary.",
+        "proposal": {
+          "group": "L3",
+          "action": "Choose simple fixed grouping settings from the class results first.",
+          "value": "Could avoid another control loop before fixed settings are shown to be inadequate.",
+          "leaveOut": "Defer a batching controller and keeping ACC’s role unchanged.",
+          "leaveWhy": "An extra feedback loop needs stability evidence; fixed engine settings are simpler until measured load defeats them."
+        },
+        "cost": "Another control to tune; bad changes can worsen waiting."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "06.01": {
+      "before": {
+        "hasNow": "I have recoverable business stages, not a pipeline-parallel generation model.",
+        "stillMissing": "There are no selected model pipeline stages whose idle time I can meaningfully measure yet.",
+        "proposal": {
+          "group": "L1",
+          "action": "I would measure idle stages only within an already justified staged layout.",
+          "value": "This could reduce avoidable waiting if a model split becomes necessary.",
+          "leaveOut": "I am not creating a staged model merely to study bubbles.",
+          "leaveWhy": "That creates the problem it measures; it is useful only inside an otherwise justified pipeline experiment."
+        },
+        "cost": "Extra measuring and balancing work."
+      },
+      "after": {
+        "hasNow": "Recoverable business stages, not a pipeline-parallel generation model.",
+        "stillMissing": "There are no selected model pipeline stages whose idle time I can meaningfully measure yet.",
+        "proposal": {
+          "group": "L1",
+          "action": "Measure idle stages only within an already justified staged layout.",
+          "value": "Could reduce avoidable waiting if a model split becomes necessary.",
+          "leaveOut": "Not creating a staged model merely to study bubbles.",
+          "leaveWhy": "That creates the problem it measures; it is useful only inside an otherwise justified pipeline experiment."
+        },
+        "cost": "Extra measuring and balancing work."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "06.02": {
+      "before": {
+        "hasNow": "I have one online generation route and CPU search; no tensor-parallel class deployment has run.",
+        "stillMissing": "I need the actual GPU/model compatibility and a supported two-device comparison.",
+        "proposal": {
+          "group": "T4",
+          "action": "I plan to test a supported split for a genuine fit or memory need and compare one GPU where feasible.",
+          "value": "This should show whether the split enables needed quality or useful capacity.",
+          "leaveOut": "I am not assuming a tensor split makes answers faster.",
+          "leaveWhy": "GPU communication may outweigh the gain; fitting the model and preserving answer quality come first."
+        },
+        "cost": "The GPUs spend time talking to each other."
+      },
+      "after": {
+        "hasNow": "One online generation route and CPU search; no tensor-parallel class deployment has run.",
+        "stillMissing": "The actual GPU/model compatibility and a supported two-device comparison.",
+        "proposal": {
+          "group": "T4",
+          "action": "Test a supported split for a genuine fit or memory need and compare one GPU where feasible.",
+          "value": "Could show whether the split enables needed quality or useful capacity.",
+          "leaveOut": "Not assuming a tensor split makes answers faster.",
+          "leaveWhy": "GPU communication may outweigh the gain; fitting the model and preserving answer quality come first."
+        },
+        "cost": "The GPUs spend time talking to each other."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "06.03": {
+      "before": {
+        "hasNow": "I have five sourcing roles. They are business roles, not neural experts inside a model.",
+        "stillMissing": "No expert-parallel model deployment or all-to-all comparison is implemented.",
+        "proposal": {
+          "group": "L1",
+          "action": "I plan to identify whether the class model has internal experts and use its supported serving arrangement.",
+          "value": "This should help me understand the model without inventing another product layer.",
+          "leaveOut": "I am not distributing model experts merely because Saqr has five agents.",
+          "leaveWhy": "The model’s internal design and device constraints determine this choice, not the number of sourcing roles."
+        },
+        "cost": "Specialized software and device communication."
+      },
+      "after": {
+        "hasNow": "Five sourcing roles. They are business roles, not neural experts inside a model.",
+        "stillMissing": "No expert-parallel model deployment or all-to-all comparison is implemented.",
+        "proposal": {
+          "group": "L1",
+          "action": "Identify whether the class model has internal experts and use its supported serving arrangement.",
+          "value": "Could help me understand the model without inventing another product layer.",
+          "leaveOut": "Not distributing model experts merely because Saqr has five agents.",
+          "leaveWhy": "The model’s internal design and device constraints determine this choice, not the number of sourcing roles."
+        },
+        "cost": "Specialized software and device communication."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "06.04": {
+      "before": {
+        "hasNow": "I use one online generation connection and local CPU retrieval, without combined model-parallel layouts.",
+        "stillMissing": "I have no measured need or implemented topology for combining those methods.",
+        "proposal": {
+          "group": "L3",
+          "action": "I plan to start with the simplest feasible layout and combine methods only for a proven need.",
+          "value": "This should avoid unnecessary settings and hard-to-diagnose device communication.",
+          "leaveOut": "I am leaving hybrid parallelism out of the initial product.",
+          "leaveWhy": "Combining splits adds configuration and debugging costs before simpler layouts have been tested."
+        },
+        "cost": "More settings and harder fault-finding."
+      },
+      "after": {
+        "hasNow": "I use one online generation connection and local CPU retrieval, without combined model-parallel layouts.",
+        "stillMissing": "I have no measured need or implemented topology for combining those methods.",
+        "proposal": {
+          "group": "L3",
+          "action": "Start with the simplest feasible layout and combine methods only for a proven need.",
+          "value": "Could avoid unnecessary settings and hard-to-diagnose device communication.",
+          "leaveOut": "Leave hybrid parallelism out of the initial product.",
+          "leaveWhy": "Combining splits adds configuration and debugging costs before simpler layouts have been tested."
+        },
+        "cost": "More settings and harder fault-finding."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "06.05": {
+      "before": {
+        "hasNow": "I have model-manifest checks, CPU retrieval timing and model usage records. Review effort was adjusted within the same online model.",
+        "stillMissing": "I have not profiled generation GPU kernels or compared lower numerical precision on held-out sourcing tasks.",
+        "proposal": {
+          "group": "P1",
+          "action": "I plan to measure the present failure first; lower precision is only a class comparison if hardware constraints justify it.",
+          "value": "This may reduce memory or cost while preserving prices, conditions and ranking quality.",
+          "leaveOut": "I am not adopting lower precision for a speed claim alone.",
+          "leaveWhy": "Numerical changes can alter facts and rankings; the class test must show acceptable quality as well as resource savings."
+        },
+        "cost": "Changing numbers can change facts and rankings."
+      },
+      "after": {
+        "hasNow": "Model-manifest checks, CPU retrieval timings and usage records. Review effort changed within the same online model.",
+        "stillMissing": "Not profiled generation GPU kernels or compared lower numerical precision on held-out sourcing tasks.",
+        "proposal": {
+          "group": "P1",
+          "action": "Measure the present failure first; lower precision is only a class comparison if hardware constraints justify it.",
+          "value": "May reduce memory or cost while preserving prices, conditions and ranking quality.",
+          "leaveOut": "Not adopting lower precision for a speed claim alone.",
+          "leaveWhy": "Numerical changes can alter facts and rankings; the class test must show acceptable quality as well as resource savings."
+        },
+        "cost": "Changing numbers can change facts and rankings."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "07.01": {
+      "before": {
+        "hasNow": "I have bounded research/collection jobs, workers and saved waiting states. These are app controls, not a GPU-cluster scheduler.",
+        "stillMissing": "I lack unified buyer queue explanations and a measured shared-model capacity limit.",
+        "proposal": {
+          "group": "P3",
+          "action": "I plan to show where work waits and which case or model limit is holding it.",
+          "value": "This should help buyers and operators distinguish waiting from stuck work.",
+          "leaveOut": "I am not adding a cluster scheduler now.",
+          "leaveWhy": "Saqr has no owned GPU fleet; clearer app queues solve the immediate buyer problem with less operating work."
+        },
+        "cost": "Connect records from several work queues."
+      },
+      "after": {
+        "hasNow": "Bounded research/collection jobs, workers and saved waiting states. These app controls do not schedule a GPU cluster.",
+        "stillMissing": "Unified buyer queue explanations and a measured shared-model capacity limit.",
+        "proposal": {
+          "group": "P3",
+          "action": "Show where work waits and which case or model limit is holding it.",
+          "value": "Could help buyers and operators distinguish waiting from stuck work.",
+          "leaveOut": "Not adding a cluster scheduler now.",
+          "leaveWhy": "Saqr has no owned GPU fleet; clearer app queues solve the immediate buyer problem with less operating work."
+        },
+        "cost": "Connect records from several work queues."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "07.02": {
+      "before": {
+        "hasNow": "The encoder/reranker are CPU-local; generation is online. No MPS, MIG or GPU time-sharing setup is implemented.",
+        "stillMissing": "There is no measured GPU-sharing need or tested interference/isolation result.",
+        "proposal": {
+          "group": "L3",
+          "action": "I plan to use simple separate capacity until unrelated workloads genuinely need sharing.",
+          "value": "This should avoid interference and unsupported claims about buyer isolation.",
+          "leaveOut": "I am leaving MPS, MIG and time slicing out of the product for now.",
+          "leaveWhy": "Sharing can create interference and hardware constraints; separate class allocation is simpler until sharing has a proven purpose."
+        },
+        "cost": "Taking turns does not separate memory; jobs can slow each other."
+      },
+      "after": {
+        "hasNow": "The encoder/reranker are CPU-local; generation is online. No MPS, MIG or GPU time-sharing setup is implemented.",
+        "stillMissing": "No measured GPU-sharing need or tested interference/isolation result.",
+        "proposal": {
+          "group": "L3",
+          "action": "Use simple separate capacity until unrelated workloads genuinely need sharing.",
+          "value": "Could avoid interference and unsupported claims about buyer isolation.",
+          "leaveOut": "Leave MPS, MIG and time slicing out of the product for now.",
+          "leaveWhy": "Sharing can create interference and hardware constraints; separate class allocation is simpler until sharing has a proven purpose."
+        },
+        "cost": "Taking turns does not separate memory; jobs can slow each other."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "07.03": {
+      "before": {
+        "hasNow": "Case budgets, action/time limits and pre-dispatch admission checks exist and retained the latest trial’s prior charges.",
+        "stillMissing": "Fair buyer/team-wide concurrency limits and busy-period messages still need shared-pilot validation.",
+        "proposal": {
+          "group": "P3",
+          "action": "I plan to complete buyer/team limits, fair concurrent work and clear waiting or refusal states.",
+          "value": "This should stop one buyer from consuming another buyer’s budget or all shared capacity.",
+          "leaveOut": "I am not adding complicated paid-priority tiers.",
+          "leaveWhy": "Per-case caps do not prove fair shared service; basic buyer/team admission must work before premium scheduling."
+        },
+        "cost": "Some useful requests must wait or be refused."
+      },
+      "after": {
+        "hasNow": "Case budgets, action/time caps and pre-dispatch checks. The latest trial retained prior charges.",
+        "stillMissing": "Fair buyer/team-wide concurrency limits and busy-period messages still need shared-pilot validation.",
+        "proposal": {
+          "group": "P3",
+          "action": "Complete buyer/team limits, fair concurrent work and clear waiting or refusal states.",
+          "value": "Could stop one buyer from consuming another buyer’s budget or all shared capacity.",
+          "leaveOut": "Not adding complicated paid-priority tiers.",
+          "leaveWhy": "Per-case caps do not prove fair shared service; basic buyer/team admission must work before premium scheduling."
+        },
+        "cost": "Some useful requests must wait or be refused."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "07.04": {
+      "before": {
+        "hasNow": "I have pause/cancel state, execution ownership and known/uncertain usage retention; the latest test did not reset its allowance.",
+        "stillMissing": "I have not proved every external cancellation outcome or a shared-pilot stop/retry experience.",
+        "proposal": {
+          "group": "P3",
+          "action": "I plan to keep stop controls, show running or uncertain work, and reconcile it before retrying.",
+          "value": "This should let buyers stop new activity without losing progress or charge history.",
+          "leaveOut": "I will not promise that stopping Saqr immediately cancels remote charges.",
+          "leaveWhy": "A provider may already be processing a request; I must reconcile its outcome before another dispatch."
+        },
+        "cost": "Stopping Saqr may not stop an accepted outside request."
+      },
+      "after": {
+        "hasNow": "Pause/cancel state, execution ownership and known/uncertain usage retention; the latest test did not reset its allowance.",
+        "stillMissing": "Not proved every external cancellation outcome or a shared-pilot stop/retry experience.",
+        "proposal": {
+          "group": "P3",
+          "action": "Keep stop controls, show running or uncertain work, and reconcile it before retrying.",
+          "value": "Could let buyers stop new activity without losing progress or charge history.",
+          "leaveOut": "I will not promise that stopping Saqr immediately cancels remote charges.",
+          "leaveWhy": "A provider may already be processing a request; I must reconcile its outcome before another dispatch."
+        },
+        "cost": "Stopping Saqr may not stop an accepted outside request."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "07.05": {
+      "before": {
+        "hasNow": "App work uses finite jobs and local worker controls, without a GPU gang-placement system.",
+        "stillMissing": "No competing multi-device jobs or measured fragmentation problem justify a placement service yet.",
+        "proposal": {
+          "group": "L3",
+          "action": "I plan to assign class GPUs simply and revisit placement tools only for competing multi-device jobs.",
+          "value": "This should avoid another service before device allocation becomes a real problem.",
+          "leaveOut": "I am not installing gang scheduling or fragmentation management now.",
+          "leaveWhy": "Two reserved class devices can be assigned directly; a placement service is useful only when jobs compete for suitable devices."
+        },
+        "cost": "Another scheduling tool to operate."
+      },
+      "after": {
+        "hasNow": "App work uses finite jobs and local worker controls, without a GPU gang-placement system.",
+        "stillMissing": "No competing multi-device jobs or measured fragmentation problem justify a placement service yet.",
+        "proposal": {
+          "group": "L3",
+          "action": "Assign class GPUs simply and revisit placement tools only for competing multi-device jobs.",
+          "value": "Could avoid another service before device allocation becomes a real problem.",
+          "leaveOut": "Not installing gang scheduling or fragmentation management now.",
+          "leaveWhy": "Two reserved class devices can be assigned directly; a placement service is useful only when jobs compete for suitable devices."
+        },
+        "cost": "Another scheduling tool to operate."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "08.01": {
+      "before": {
+        "hasNow": "I have a replaceable online Model Service, local CPU retrieval and a local container deployment recipe.",
+        "stillMissing": "No class GPU server or externally validated production hosting arrangement is established.",
+        "proposal": {
+          "group": "P4",
+          "action": "I plan to choose one hosting arrangement using the class and online comparison.",
+          "value": "This should make quality, privacy, operating ownership and realistic paid cost explicit.",
+          "leaveOut": "I am not buying several serving stacks or assuming K2 fits two GPUs.",
+          "leaveWhy": "Hardware and operating costs remain unknown; I need one feasible, quality-checked arrangement before committing money or maintenance."
+        },
+        "cost": "I would depend on a provider or take on the work of running the model myself."
+      },
+      "after": {
+        "hasNow": "Replaceable online Model Service, local CPU retrieval and a local container recipe.",
+        "stillMissing": "No class GPU server or externally validated production hosting arrangement is established.",
+        "proposal": {
+          "group": "P4",
+          "action": "Choose one hosting arrangement using the class and online comparison.",
+          "value": "Could make quality, privacy, operating ownership and realistic paid cost explicit.",
+          "leaveOut": "Not buying several serving stacks or assuming K2 fits two GPUs.",
+          "leaveWhy": "Hardware and operating costs remain unknown; I need one feasible, quality-checked arrangement before committing money or maintenance."
+        },
+        "cost": "I would depend on a provider or take on the work of running the model myself."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "08.02": {
+      "before": {
+        "hasNow": "The API has a basic health/auth-readiness response; worker ownership and local recovery protections exist.",
+        "stillMissing": "Full dependency readiness, graceful draining and target-host startup/shutdown rehearsals are missing.",
+        "proposal": {
+          "group": "P4",
+          "action": "I plan to extend the checks to dependency readiness and safe shutdown on the pilot host.",
+          "value": "This should avoid accepting work the service cannot finish or abandoning cases during updates.",
+          "leaveOut": "I am not buying a monitoring platform just for health checks.",
+          "leaveWhy": "I can extend the existing checks first; another dashboard would not itself make startup or shutdown safe."
+        },
+        "cost": "Wrong checks can stop a service that could still work."
+      },
+      "after": {
+        "hasNow": "The API has a basic health/auth-readiness response; worker ownership and local recovery protections exist.",
+        "stillMissing": "Full dependency readiness, graceful draining and target-host startup/shutdown rehearsals are missing.",
+        "proposal": {
+          "group": "P4",
+          "action": "Extend the checks to dependency readiness and safe shutdown on the pilot host.",
+          "value": "Could avoid accepting work the service cannot finish or abandoning cases during updates.",
+          "leaveOut": "Not buying a monitoring platform just for health checks.",
+          "leaveWhy": "I can extend the existing checks first; another dashboard would not itself make startup or shutdown safe."
+        },
+        "cost": "Wrong checks can stop a service that could still work."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "08.03": {
+      "before": {
+        "hasNow": "Local search models reuse verified files and the reranker session. Overall generation-call time is recorded.",
+        "stillMissing": "I have not measured generation cold/warm starts or the paid cost of keeping class/production GPUs idle.",
+        "proposal": {
+          "group": "T1",
+          "action": "I plan to measure cold and warm startup waits and paid idle capacity in the same class baseline.",
+          "value": "This should show whether a faster first response is worth keeping capacity ready.",
+          "leaveOut": "I am not committing to always-on GPUs.",
+          "leaveWhy": "A short first-request wait may not justify idle bills; the decision needs actual demand and response requirements."
+        },
+        "cost": "Keeping it ready can cost money while unused."
+      },
+      "after": {
+        "hasNow": "Local search models reuse verified files and the reranker session. Overall generation-call time is recorded.",
+        "stillMissing": "Not measured generation cold/warm starts or the paid cost of keeping class/production GPUs idle.",
+        "proposal": {
+          "group": "T1",
+          "action": "Measure cold and warm startup waits and paid idle capacity in the same class baseline.",
+          "value": "Could show whether a faster first response is worth keeping capacity ready.",
+          "leaveOut": "Not committing to always-on GPUs.",
+          "leaveWhy": "A short first-request wait may not justify idle bills; the decision needs actual demand and response requirements."
+        },
+        "cost": "Keeping it ready can cost money while unused."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "08.04": {
+      "before": {
+        "hasNow": "I retain versions and have rehearsed local accounting rollback/recovery while preserving newer usage.",
+        "stillMissing": "No target-host rolling/canary/shadow rollout or complete production rollback rehearsal is established.",
+        "proposal": {
+          "group": "P4",
+          "action": "I plan to rehearse one limited release and rollback while retaining newer case activity and usage.",
+          "value": "This should contain a bad update without losing work or repeating messages.",
+          "leaveOut": "I am not implementing every release method or letting shadow runs send messages.",
+          "leaveWhy": "One safe release path is enough initially; duplicated rollout machinery and side effects add risk without demonstrated benefit."
+        },
+        "cost": "Temporary extra resources and careful handling of saved work."
+      },
+      "after": {
+        "hasNow": "I retain versions and have rehearsed local accounting rollback/recovery while preserving newer usage.",
+        "stillMissing": "No target-host rolling/canary/shadow rollout or complete production rollback rehearsal is established.",
+        "proposal": {
+          "group": "P4",
+          "action": "Rehearse one limited release and rollback while retaining newer case activity and usage.",
+          "value": "Could contain a bad update without losing work or repeating messages.",
+          "leaveOut": "Not implementing every release method or letting shadow runs send messages.",
+          "leaveWhy": "One safe release path is enough initially; duplicated rollout machinery and side effects add risk without demonstrated benefit."
+        },
+        "cost": "Temporary extra resources and careful handling of saved work."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "08.05": {
+      "before": {
+        "hasNow": "I use one generation model; planning/review effort differs within it. CPU retrieval tools are separate, not a generation-model cascade.",
+        "stillMissing": "There is no task-model classifier, automatic generation-model selector or proven cheaper-model advantage.",
+        "proposal": {
+          "group": "L2",
+          "action": "I plan to keep one generation model and compare a cheaper candidate offline before considering a selector.",
+          "value": "This should avoid maintaining several model behaviours before a task-level benefit is established.",
+          "leaveOut": "I am deferring automatic model routing and fallback chains.",
+          "leaveWhy": "Extra models bring extra testing and potentially repeated failures; first prove a cheaper candidate’s complete-task advantage."
+        },
+        "cost": "Wrong model choices can cause extra attempts and worse answers."
+      },
+      "after": {
+        "hasNow": "I use one generation model; planning/review effort differs within it. CPU retrieval tools are separate, not a generation-model cascade.",
+        "stillMissing": "No task-model classifier, automatic generation-model selector or proven cheaper-model advantage.",
+        "proposal": {
+          "group": "L2",
+          "action": "Keep one generation model and compare a cheaper candidate offline before considering a selector.",
+          "value": "Could avoid maintaining several model behaviours before a task-level benefit is established.",
+          "leaveOut": "Defer automatic model routing and fallback chains.",
+          "leaveWhy": "Extra models bring extra testing and potentially repeated failures; first prove a cheaper candidate’s complete-task advantage."
+        },
+        "cost": "Wrong model choices can cause extra attempts and worse answers."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "08.06": {
+      "before": {
+        "hasNow": "Evidence access, source versions and freshness are checked. Saved vectors and verified model files are already reused locally.",
+        "stillMissing": "I have not implemented or validated a semantic whole-answer cache; generation-prefix reuse is also untested.",
+        "proposal": {
+          "group": "P1",
+          "action": "I plan to retain access/version checks and test changed facts and revoked permissions.",
+          "value": "This should let me reuse work without bringing back old or unauthorised information.",
+          "leaveOut": "I am not caching whole commercial answers now.",
+          "leaveWhy": "Similar questions can have different prices, permissions and approvals; invalid reuse could produce a wrong buying decision."
+        },
+        "cost": "Similar questions may involve different prices or access rights."
+      },
+      "after": {
+        "hasNow": "Evidence access, source versions and freshness are checked. Saved vectors and verified model files are already reused locally.",
+        "stillMissing": "Not implemented or validated a semantic whole-answer cache; generation-prefix reuse is also untested.",
+        "proposal": {
+          "group": "P1",
+          "action": "Retain access/version checks and test changed facts and revoked permissions.",
+          "value": "Could let me reuse work without bringing back old or unauthorised information.",
+          "leaveOut": "Not caching whole commercial answers now.",
+          "leaveWhy": "Similar questions can have different prices, permissions and approvals; invalid reuse could produce a wrong buying decision."
+        },
+        "cost": "Similar questions may involve different prices or access rights."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "08.07": {
+      "before": {
+        "hasNow": "Hybrid search, vectors, TinyBERT, requirement screening and exact-source review/packing code are implemented and exercised locally.",
+        "stillMissing": "The latest review stopped at 12 of 33 items. Independent relevance gains and complete-agent quality remain unproven.",
+        "proposal": {
+          "group": "P1",
+          "action": "I plan to test the existing retrieval stages against human-labelled queries; I will fix only demonstrated misses or regressions.",
+          "value": "This should show whether the extra retrieval work improves a defensible shortlist.",
+          "leaveOut": "I am not adding another ranking service or buying a vector platform now.",
+          "leaveWhy": "The local components already run; the valuable next work is measuring missed conditions and fixing demonstrated errors, not duplicating them."
+        },
+        "cost": "Extra processing, storage and waiting."
+      },
+      "after": {
+        "hasNow": "Hybrid search, vectors, TinyBERT, screening and exact-source review/packing code are implemented and exercised locally.",
+        "stillMissing": "The latest review stopped at 12 of 33 items. Independent relevance gains and complete-agent quality remain unproven.",
+        "proposal": {
+          "group": "P1",
+          "action": "Test the existing retrieval stages against human-labelled queries; I will fix only demonstrated misses or regressions.",
+          "value": "Could show whether the extra retrieval work improves a defensible shortlist.",
+          "leaveOut": "Not adding another ranking service or buying a vector platform now.",
+          "leaveWhy": "The local components already run; the valuable next work is measuring missed conditions and fixing demonstrated errors, not duplicating them."
+        },
+        "cost": "Extra processing, storage and waiting."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "08.08": {
+      "before": {
+        "hasNow": "I have per-attempt accounting, comparison tools and the prepared four-variant ACC protocol.",
+        "stillMissing": "The planned 240-run study and paid cost per correct, timely case have not been completed.",
+        "proposal": {
+          "group": "P1",
+          "action": "I plan to link scored outcomes to waiting and full cost, then run the approved comparison when ready.",
+          "value": "This should identify changes that deliver worthwhile sourcing at a sustainable cost.",
+          "leaveOut": "I am not changing the approved study or declaring the startup profitable from cheap API calls.",
+          "leaveWhy": "Per-call pricing excludes failed work, buyer effort and hosting; the complete outcome is the unit that matters."
+        },
+        "cost": "People must check cases and account for missing costs."
+      },
+      "after": {
+        "hasNow": "Per-attempt accounting, comparison tools and the prepared four-variant ACC protocol.",
+        "stillMissing": "The planned 240-run study and paid cost per correct, timely case have not been completed.",
+        "proposal": {
+          "group": "P1",
+          "action": "Link scored outcomes to waiting and full cost, then run the approved comparison when ready.",
+          "value": "Could identify changes that deliver worthwhile sourcing at a sustainable cost.",
+          "leaveOut": "Not changing the approved study or declaring the startup profitable from cheap API calls.",
+          "leaveWhy": "Per-call pricing excludes failed work, buyer effort and hosting; the complete outcome is the unit that matters."
+        },
+        "cost": "People must check cases and account for missing costs."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "08.09": {
+      "before": {
+        "hasNow": "Timeout, input, output-limit and validation failures are distinguished; accounting/history guards and newest offline regressions pass.",
+        "stillMissing": "The newest real run still failed. Full research completion, target-host outage/restart and busy-load evidence are missing.",
+        "proposal": {
+          "group": "P4",
+          "action": "I plan to diagnose the remaining output-limit failure, then validate an approved repair within finite allowances and rehearse operational failures.",
+          "value": "This should expose interruptions before I offer a shared pilot.",
+          "leaveOut": "I will not call passing code tests proof of a working full service.",
+          "leaveWhy": "The actual model test failed despite passing tests; operational completion needs its own evidence."
+        },
+        "cost": "Tests and records need upkeep and private-data protection."
+      },
+      "after": {
+        "hasNow": "Distinct timeout, input, output-limit and validation failures. Accounting/history guards and newest offline regressions pass.",
+        "stillMissing": "The newest real run still failed. Full research completion, target-host outage/restart and busy-load evidence are missing.",
+        "proposal": {
+          "group": "P4",
+          "action": "Diagnose the remaining output-limit failure, then validate an approved repair within finite allowances and rehearse operational failures.",
+          "value": "Could expose interruptions before I offer a shared pilot.",
+          "leaveOut": "I will not call passing code tests proof of a working full service.",
+          "leaveWhy": "The actual model test failed despite passing tests; operational completion needs its own evidence."
+        },
+        "cost": "Tests and records need upkeep and private-data protection."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "08.10": {
+      "before": {
+        "hasNow": "I use the existing generation model plus retrieval and prompt/workflow repairs; no Saqr adapter has been trained.",
+        "stillMissing": "There is no held-out adaptation comparison; training remains later capstone work.",
+        "proposal": {
+          "group": "L5",
+          "action": "I plan to keep training for the later capstone and first improve evidence, instructions and workflow.",
+          "value": "This should give later training a specific error to solve after simpler fixes.",
+          "leaveOut": "I am leaving LoRA, SFT and DPO out of the current product work.",
+          "leaveWhy": "Training needs examples and maintenance, and cannot keep supplier facts current. Simpler evidence/workflow repairs come first."
+        },
+        "cost": "Needs training examples and upkeep; training does not update supplier facts."
+      },
+      "after": {
+        "hasNow": "I use the existing generation model plus retrieval and prompt/workflow repairs; no Saqr adapter has been trained.",
+        "stillMissing": "No held-out adaptation comparison; training remains later capstone work.",
+        "proposal": {
+          "group": "L5",
+          "action": "Keep training for the later capstone and first improve evidence, instructions and workflow.",
+          "value": "Could give later training a specific error to solve after simpler fixes.",
+          "leaveOut": "Leave LoRA, SFT and DPO out of the current product work.",
+          "leaveWhy": "Training needs examples and maintenance, and cannot keep supplier facts current. Simpler evidence/workflow repairs come first."
+        },
+        "cost": "Needs training examples and upkeep; training does not update supplier facts."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "08.11": {
+      "before": {
+        "hasNow": "One generation model is configured; CPU search tools are loaded separately for their existing tasks.",
+        "stillMissing": "No dynamic generation-model loading/eviction policy is implemented or shown necessary.",
+        "proposal": {
+          "group": "L2",
+          "action": "I plan to keep one generation model rather than load and evict several models automatically.",
+          "value": "This should avoid extra loading waits and serving failures.",
+          "leaveOut": "I am not adding dynamic generation-model swapping.",
+          "leaveWhy": "There are not several required generation models to multiplex; swapping would add cold waits and another failure path."
+        },
+        "cost": "Loading models again can make buyers wait."
+      },
+      "after": {
+        "hasNow": "One generation model is configured; CPU search tools are loaded separately for their existing tasks.",
+        "stillMissing": "No dynamic generation-model loading/eviction policy is implemented or shown necessary.",
+        "proposal": {
+          "group": "L2",
+          "action": "Keep one generation model rather than load and evict several models automatically.",
+          "value": "Could avoid extra loading waits and serving failures.",
+          "leaveOut": "Not adding dynamic generation-model swapping.",
+          "leaveWhy": "There are not several required generation models to multiplex; swapping would add cold waits and another failure path."
+        },
+        "cost": "Loading models again can make buyers wait."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "08.12": {
+      "before": {
+        "hasNow": "I have online generation calls and bounded local jobs, without an owned generation fleet to scale down.",
+        "stillMissing": "The host and its pause/restart billing behaviour are not selected or measured.",
+        "proposal": {
+          "group": "L1",
+          "action": "I plan to choose the host first and test pause/restart only if its billing makes that useful.",
+          "value": "This could reduce paid idle time when demand is intermittent.",
+          "leaveOut": "I am not adding scale-to-zero automation yet.",
+          "leaveWhy": "It only saves money if billing actually stops enough to outweigh restart delays and operational work."
+        },
+        "cost": "Restarting can make the next buyer wait."
+      },
+      "after": {
+        "hasNow": "Online generation calls and bounded local jobs, without an owned generation fleet to scale down.",
+        "stillMissing": "The host and its pause/restart billing behaviour are not selected or measured.",
+        "proposal": {
+          "group": "L1",
+          "action": "Choose the host first and test pause/restart only if its billing makes that useful.",
+          "value": "Could reduce paid idle time when demand is intermittent.",
+          "leaveOut": "Not adding scale-to-zero automation yet.",
+          "leaveWhy": "It only saves money if billing actually stops enough to outweigh restart delays and operational work."
+        },
+        "cost": "Restarting can make the next buyer wait."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "08.13": {
+      "before": {
+        "hasNow": "Usage, failures and incomplete work are recorded. Case quotas do not measure generation-server capacity.",
+        "stillMissing": "Simultaneous-buyer limits, quality-constrained capacity and needed failure headroom are unmeasured.",
+        "proposal": {
+          "group": "P3",
+          "action": "I plan to set those limits from useful completed work and leave room for failures.",
+          "value": "This should make busy-period promises consistent with actual capacity.",
+          "leaveOut": "I am not running at an assumed maximum or buying headroom from guesses.",
+          "leaveWhy": "Overload can make all buyers wait; both spare capacity and its recurring bill need a measured target."
+        },
+        "cost": "Spare computing capacity costs money."
+      },
+      "after": {
+        "hasNow": "Usage, failures and incomplete work are recorded. Case quotas do not measure generation-server capacity.",
+        "stillMissing": "Simultaneous-buyer limits, quality-constrained capacity and needed failure headroom are unmeasured.",
+        "proposal": {
+          "group": "P3",
+          "action": "Set those limits from useful completed work and leave room for failures.",
+          "value": "Could make busy-period promises consistent with actual capacity.",
+          "leaveOut": "Not running at an assumed maximum or buying headroom from guesses.",
+          "leaveWhy": "Overload can make all buyers wait; both spare capacity and its recurring bill need a measured target."
+        },
+        "cost": "Spare computing capacity costs money."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "09.01": {
+      "before": {
+        "hasNow": "Model Service isolates one generation route. High/low effort settings use the same model, not a Switchyard selector.",
+        "stillMissing": "No automatic model-choice classifier or demonstrated full-case saving is implemented.",
+        "proposal": {
+          "group": "L2",
+          "action": "I plan to establish single-model quality and full-case cost before adding automatic selection.",
+          "value": "This should avoid extra calls and incorrect choices before a benefit is established.",
+          "leaveOut": "I am not adding Switchyard or another model selector now.",
+          "leaveWhy": "I need a reliable single-model baseline; a wrong selection can add corrections and cost rather than save either."
+        },
+        "cost": "More models and wrong choices can mean extra attempts, cost and testing."
+      },
+      "after": {
+        "hasNow": "Model Service isolates one generation route. High/low effort settings use the same model, not a Switchyard selector.",
+        "stillMissing": "No automatic model-choice classifier or demonstrated full-case saving is implemented.",
+        "proposal": {
+          "group": "L2",
+          "action": "Establish single-model quality and full-case cost before adding automatic selection.",
+          "value": "Could avoid extra calls and incorrect choices before a benefit is established.",
+          "leaveOut": "Not adding Switchyard or another model selector now.",
+          "leaveWhy": "I need a reliable single-model baseline; a wrong selection can add corrections and cost rather than save either."
+        },
+        "cost": "More models and wrong choices can mean extra attempts, cost and testing."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "09.02": {
+      "before": {
+        "hasNow": "I have one generation endpoint and saved app jobs, without Saqr-controlled full model replicas.",
+        "stillMissing": "No KV-aware worker selection or queue/reuse comparison exists.",
+        "proposal": {
+          "group": "L1",
+          "action": "If the class tests use full model copies, I plan to start with simple sharing.",
+          "value": "This should show whether smarter copy selection can improve real waiting or cost.",
+          "leaveOut": "I am not adding Dynamo replica routing yet.",
+          "leaveWhy": "Without multiple replicas and a measured queue/reuse problem, routing has no demonstrated product benefit."
+        },
+        "cost": "More rules can choose a computer with a long queue."
+      },
+      "after": {
+        "hasNow": "One generation endpoint and saved app jobs, without Saqr-controlled full model replicas.",
+        "stillMissing": "No KV-aware worker selection or queue/reuse comparison exists.",
+        "proposal": {
+          "group": "L1",
+          "action": "If the class tests use full model copies, I plan to start with simple sharing.",
+          "value": "Could show whether smarter copy selection can improve real waiting or cost.",
+          "leaveOut": "Not adding Dynamo replica routing yet.",
+          "leaveWhy": "Without multiple replicas and a measured queue/reuse problem, routing has no demonstrated product benefit."
+        },
+        "cost": "More rules can choose a computer with a long queue."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "09.03": {
+      "before": {
+        "hasNow": "App limits and call timing exist; automatic prefill/decode pool scaling does not.",
+        "stillMissing": "Recurring demand, GPU startup delays and predictive scaling benefit are unmeasured.",
+        "proposal": {
+          "group": "L1",
+          "action": "I plan to record demand and startup times before predicting rushes or scaling pools automatically.",
+          "value": "This should avoid idle bills or capacity arriving after buyers have waited.",
+          "leaveOut": "I am deferring proactive fleet scaling.",
+          "leaveWhy": "Wrong demand predictions can buy idle capacity or start it too late; simple fixed limits should be measured first."
+        },
+        "cost": "Bad guesses can waste money or add capacity too late."
+      },
+      "after": {
+        "hasNow": "App limits and call timing exist; automatic prefill/decode pool scaling does not.",
+        "stillMissing": "Recurring demand, GPU startup delays and predictive scaling benefit are unmeasured.",
+        "proposal": {
+          "group": "L1",
+          "action": "Record demand and startup times before predicting rushes or scaling pools automatically.",
+          "value": "Could avoid idle bills or capacity arriving after buyers have waited.",
+          "leaveOut": "Defer proactive fleet scaling.",
+          "leaveWhy": "Wrong demand predictions can buy idle capacity or start it too late; simple fixed limits should be measured first."
+        },
+        "cost": "Bad guesses can waste money or add capacity too late."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "09.04": {
+      "before": {
+        "hasNow": "I have local deployment/rollback instructions and approval rules, but no infrastructure-changing DevOps agent.",
+        "stillMissing": "The selected production host and its setup/recovery rehearsal remain unfinished.",
+        "proposal": {
+          "group": "P4",
+          "action": "I plan to finish reviewed deployment, backup and recovery scripts with named human owners.",
+          "value": "This should make operation repeatable rather than dependent on memory.",
+          "leaveOut": "I am not giving an autonomous agent infrastructure-change authority.",
+          "leaveWhy": "Reviewed scripts and a named human owner are simpler to inspect and recover during the pilot."
+        },
+        "cost": "Scripts need maintenance; mistakes can cause outages."
+      },
+      "after": {
+        "hasNow": "Local deployment/rollback instructions and approval rules, but no infrastructure-changing DevOps agent.",
+        "stillMissing": "The selected production host and its setup/recovery rehearsal remain unfinished.",
+        "proposal": {
+          "group": "P4",
+          "action": "Finish reviewed deployment, backup and recovery scripts with named human owners.",
+          "value": "Could make operation repeatable rather than dependent on memory.",
+          "leaveOut": "Not giving an autonomous agent infrastructure-change authority.",
+          "leaveWhy": "Reviewed scripts and a named human owner are simpler to inspect and recover during the pilot."
+        },
+        "cost": "Scripts need maintenance; mistakes can cause outages."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "10.01": {
+      "before": {
+        "hasNow": "I record attempts, elapsed time and failures, but have not established an operating SLA.",
+        "stillMissing": "I lack agreed pilot SLOs, human-scored SLI reports and measured error-budget burn.",
+        "proposal": {
+          "group": "P2",
+          "action": "I plan to set internal targets for useful completion and waiting, then record every miss.",
+          "value": "This should help me prioritise failures and delays that matter to buyers.",
+          "leaveOut": "I am not promising contractual availability now.",
+          "leaveWhy": "A contract needs sustained operating evidence and support capacity; internal learning targets can come first."
+        },
+        "cost": "Stronger promises need more support and spare capacity."
+      },
+      "after": {
+        "hasNow": "I record attempts, elapsed time and failures, but have not established an operating SLA.",
+        "stillMissing": "Agreed pilot SLOs, human-scored SLI reports and measured error-budget burn.",
+        "proposal": {
+          "group": "P2",
+          "action": "Set internal targets for useful completion and waiting, then record every miss.",
+          "value": "Could help me prioritise failures and delays that matter to buyers.",
+          "leaveOut": "Not promising contractual availability now.",
+          "leaveWhy": "A contract needs sustained operating evidence and support capacity; internal learning targets can come first."
+        },
+        "cost": "Stronger promises need more support and spare capacity."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "10.02": {
+      "before": {
+        "hasNow": "Timeouts, bounded explicit continuation, retrieval fallback and uncertain-usage guards exist. Invalid or truncated answers are rejected.",
+        "stillMissing": "A general circuit breaker/load-shedding policy and target-host overload tests are not established.",
+        "proposal": {
+          "group": "P3",
+          "action": "I plan to test these controls and close any demonstrated failure or overload gaps.",
+          "value": "This should keep a broken dependency from stalling every buyer or multiplying charges.",
+          "leaveOut": "I am not adding blind retries or another control layer for its own sake.",
+          "leaveWhy": "Existing controls already preserve limits; retries can duplicate charges. I should add only protections that a failure test shows are missing."
+        },
+        "cost": "Strict limits may refuse useful work; retries add cost."
+      },
+      "after": {
+        "hasNow": "Timeouts, bounded explicit continuation, retrieval fallback and uncertain-usage guards exist. Invalid or truncated answers are rejected.",
+        "stillMissing": "A general circuit breaker/load-shedding policy and target-host overload tests are not established.",
+        "proposal": {
+          "group": "P3",
+          "action": "Test these controls and close any demonstrated failure or overload gaps.",
+          "value": "Could keep a broken dependency from stalling every buyer or multiplying charges.",
+          "leaveOut": "Not adding blind retries or another control layer for its own sake.",
+          "leaveWhy": "Existing controls already preserve limits; retries can duplicate charges. I should add only protections that a failure test shows are missing."
+        },
+        "cost": "Strict limits may refuse useful work; retries add cost."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "10.03": {
+      "before": {
+        "hasNow": "I have Docker/Compose setup instructions and local restore checks. There is no Terraform deployment in the active setup.",
+        "stillMissing": "I still need to choose and recreate a pilot host, then rehearse safe recovery there.",
+        "proposal": {
+          "group": "P4",
+          "action": "I plan to prove one repeatable pilot-host setup and recovery process, using Terraform if it helps.",
+          "value": "This should let me recreate or recover Saqr without relying on memory.",
+          "leaveOut": "I am not requiring Terraform or buying an IaC platform by default.",
+          "leaveWhy": "One repeatable host setup may be enough; IaC is worthwhile if it makes review and recreation simpler."
+        },
+        "cost": "Setup files, secrets and saved settings need care."
+      },
+      "after": {
+        "hasNow": "Docker/Compose setup instructions and local restore checks. There is no Terraform deployment in the active setup.",
+        "stillMissing": "A chosen pilot host, repeatable setup and a safe recovery rehearsal there.",
+        "proposal": {
+          "group": "P4",
+          "action": "Prove one repeatable pilot-host setup and recovery process, using Terraform if it helps.",
+          "value": "Could let me recreate or recover Saqr without relying on memory.",
+          "leaveOut": "Not requiring Terraform or buying an IaC platform by default.",
+          "leaveWhy": "One repeatable host setup may be enough; IaC is worthwhile if it makes review and recreation simpler."
+        },
+        "cost": "Setup files, secrets and saved settings need care."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "10.04": {
+      "before": {
+        "hasNow": "The local setup uses Docker/Compose instructions, not Pulumi; no production IaC tool has been selected.",
+        "stillMissing": "There is no demonstrated team advantage from introducing a second deployment approach.",
+        "proposal": {
+          "group": "L4",
+          "action": "I plan to keep one deployment method and consider Pulumi only for a concrete team advantage.",
+          "value": "This should avoid migration and duplicate maintenance during the pilot.",
+          "leaveOut": "I am not adding Pulumi alongside another working method.",
+          "leaveWhy": "Maintaining two definitions creates drift and migration work without helping the buyer; I should choose one approach when needed."
+        },
+        "cost": "Switching tools takes time and creates maintenance work."
+      },
+      "after": {
+        "hasNow": "The local setup uses Docker/Compose instructions, not Pulumi; no production IaC tool has been selected.",
+        "stillMissing": "No demonstrated team advantage from introducing a second deployment approach.",
+        "proposal": {
+          "group": "L4",
+          "action": "Keep one deployment method and consider Pulumi only for a concrete team advantage.",
+          "value": "Could avoid migration and duplicate maintenance during the pilot.",
+          "leaveOut": "Not adding Pulumi alongside another working method.",
+          "leaveWhy": "Maintaining two definitions creates drift and migration work without helping the buyer; I should choose one approach when needed."
+        },
+        "cost": "Switching tools takes time and creates maintenance work."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "10.05": {
+      "before": {
+        "hasNow": "Current version/access checks and local database/accounting recovery procedures exist.",
+        "stillMissing": "Production-host drift detection and recovery of the complete future document/mail state are unproven.",
+        "proposal": {
+          "group": "P4",
+          "action": "I plan to rehearse changed configuration, revoked permissions and work completed after the backup.",
+          "value": "This should prevent recovery from losing newer work or restoring outdated access.",
+          "leaveOut": "I will not restore an old database over later actions and charges.",
+          "leaveWhy": "That would erase newer work or revive outdated permissions; recovery must preserve both business state and usage history."
+        },
+        "cost": "Old backups may miss later changes and charges."
+      },
+      "after": {
+        "hasNow": "Current version/access checks and local database/accounting recovery procedures exist.",
+        "stillMissing": "Production-host drift detection and recovery of the complete future document/mail state are unproven.",
+        "proposal": {
+          "group": "P4",
+          "action": "Rehearse changed configuration, revoked permissions and work completed after the backup.",
+          "value": "Could prevent recovery from losing newer work or restoring outdated access.",
+          "leaveOut": "I will not restore an old database over later actions and charges.",
+          "leaveWhy": "That would erase newer work or revive outdated permissions; recovery must preserve both business state and usage history."
+        },
+        "cost": "Old backups may miss later changes and charges."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "11.01": {
+      "before": {
+        "hasNow": "I retain reported tokens, nullable cached/reasoning counts, reservations and unknown usage; free quota does not fill missing costs.",
+        "stillMissing": "Storage, hosting, operating effort and full paid case cost still need pricing and reconciliation.",
+        "proposal": {
+          "group": "P2",
+          "action": "I plan to join model, search, storage, hosting and operating costs, marking estimates and unknowns.",
+          "value": "This should let me price Saqr using the cost of delivering a case.",
+          "leaveOut": "I will not treat a free API quota as zero commercial delivery cost.",
+          "leaveWhy": "The eventual paid service still incurs inference, hosting and operating work, including failed attempts."
+        },
+        "cost": "Prices change; some costs need estimates."
+      },
+      "after": {
+        "hasNow": "Reported tokens, nullable cache/reasoning counts, reservations and unknown usage are retained. Free quota does not fill missing costs.",
+        "stillMissing": "Storage, hosting, operating effort and full paid case cost still need pricing and reconciliation.",
+        "proposal": {
+          "group": "P2",
+          "action": "Join model, search, storage, hosting and operating costs, marking estimates and unknowns.",
+          "value": "Could let me price Saqr using the cost of delivering a case.",
+          "leaveOut": "I will not treat a free API quota as zero commercial delivery cost.",
+          "leaveWhy": "The eventual paid service still incurs inference, hosting and operating work, including failed attempts."
+        },
+        "cost": "Prices change; some costs need estimates."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "11.02": {
+      "before": {
+        "hasNow": "I have online-model usage and local CPU search measurements; no commercial GPU break-even result exists.",
+        "stillMissing": "I need actual class hardware plus realistic paid GPU/API, demand, idle-time and operating-cost assumptions.",
+        "proposal": {
+          "group": "T1",
+          "action": "I plan to compare online and GPU costs, including demand, startup, idle time and operating work.",
+          "value": "This should help me choose hosting that fits plausible customer usage and pricing.",
+          "leaveOut": "I am not buying GPUs on the assumption they must be cheaper.",
+          "leaveWhy": "Free class access and busy-device timings exclude idle capacity, support and lower-demand economics."
+        },
+        "cost": "Unused GPUs and operating work still cost money."
+      },
+      "after": {
+        "hasNow": "Online-model usage and local CPU search measurements; no commercial GPU break-even result exists.",
+        "stillMissing": "Actual class hardware plus realistic paid GPU/API, demand, idle-time and operating-cost assumptions.",
+        "proposal": {
+          "group": "T1",
+          "action": "Compare online and GPU costs, including demand, startup, idle time and operating work.",
+          "value": "Could help me choose hosting that fits plausible customer usage and pricing.",
+          "leaveOut": "Not buying GPUs on the assumption they must be cheaper.",
+          "leaveWhy": "Free class access and busy-device timings exclude idle capacity, support and lower-demand economics."
+        },
+        "cost": "Unused GPUs and operating work still cost money."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "11.03": {
+      "before": {
+        "hasNow": "Usage Analyst already groups attempts by agent/task/case and retains failed calls and retry lineage.",
+        "stillMissing": "I lack a complete case view joining repeated prompts, repairs, supplier delays and all operating costs.",
+        "proposal": {
+          "group": "P2",
+          "action": "I plan to extend the existing agent/task breakdown with repeated-work and complete-case cost explanations.",
+          "value": "This should locate costly loops before I reduce evidence or agent work.",
+          "leaveOut": "I am not adding another per-agent token ledger.",
+          "leaveWhy": "That breakdown already exists; the missing value is explaining total case cost and avoidable repeated work."
+        },
+        "cost": "Cutting too much can cause mistakes or more questions."
+      },
+      "after": {
+        "hasNow": "Usage Analyst already groups attempts by agent, task and case, including failures and retry lineage.",
+        "stillMissing": "A complete case view joining repeated prompts, repairs, supplier delays and all operating costs.",
+        "proposal": {
+          "group": "P2",
+          "action": "Extend the existing agent/task breakdown with repeated-work and complete-case cost explanations.",
+          "value": "Could locate costly loops before I reduce evidence or agent work.",
+          "leaveOut": "Not adding another per-agent token ledger.",
+          "leaveWhy": "That breakdown already exists; the missing value is explaining total case cost and avoidable repeated work."
+        },
+        "cost": "Cutting too much can cause mistakes or more questions."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "11.04": {
+      "before": {
+        "hasNow": "I have comparison tooling and local CPU search/reranking trials; generation caching/batching/precision/routing comparisons are not completed.",
+        "stillMissing": "No matched generation-setting comparison establishes preserved quality and lower correction-inclusive cost.",
+        "proposal": {
+          "group": "T1",
+          "action": "I plan to change one supported setting at a time and score quality and full case cost.",
+          "value": "This should reject savings that cause weaker buying decisions or more rework.",
+          "leaveOut": "I am not combining optimisations or reporting only successful runs.",
+          "leaveWhy": "Then I could not identify what helped or whether cheap answers merely created extra failures and rework."
+        },
+        "cost": "Fair comparisons and human checking take time."
+      },
+      "after": {
+        "hasNow": "Comparison tooling and local CPU search/reranking trials; generation caching/batching/precision/routing comparisons are not completed.",
+        "stillMissing": "No matched generation-setting comparison establishes preserved quality and lower correction-inclusive cost.",
+        "proposal": {
+          "group": "T1",
+          "action": "Change one supported setting at a time and score quality and full case cost.",
+          "value": "Could reject savings that cause weaker buying decisions or more rework.",
+          "leaveOut": "Not combining optimisations or reporting only successful runs.",
+          "leaveWhy": "Then I could not identify what helped or whether cheap answers merely created extra failures and rework."
+        },
+        "cost": "Fair comparisons and human checking take time."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "11.05": {
+      "before": {
+        "hasNow": "Deterministic case budgets, reservations and interruption-safe accounting already exist.",
+        "stillMissing": "Buyer/team spending forecasts, alerts and complete hosting bills are not covered by those case caps.",
+        "proposal": {
+          "group": "P2",
+          "action": "I plan to keep deterministic case caps and add useful forecasts and spending alerts.",
+          "value": "This should give buyers and operators a clear action before excessive spending.",
+          "leaveOut": "I am not adding an autonomous cost agent or claiming case caps stop every bill.",
+          "leaveWhy": "Simple caps already protect dispatch; a new agent cannot substitute for accurate hosting costs and explicit spending ownership."
+        },
+        "cost": "Estimates need upkeep; case limits do not cap every bill."
+      },
+      "after": {
+        "hasNow": "Deterministic case budgets, reservations and interruption-safe accounting already exist.",
+        "stillMissing": "Buyer/team spending forecasts, alerts and complete hosting bills are not covered by those case caps.",
+        "proposal": {
+          "group": "P2",
+          "action": "Keep deterministic case caps and add useful forecasts and spending alerts.",
+          "value": "Could give buyers and operators a clear action before excessive spending.",
+          "leaveOut": "Not adding an autonomous cost agent or claiming case caps stop every bill.",
+          "leaveWhy": "Simple caps already protect dispatch; a new agent cannot substitute for accurate hosting costs and explicit spending ownership."
+        },
+        "cost": "Estimates need upkeep; case limits do not cap every bill."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "12.01": {
+      "before": {
+        "hasNow": "I have five sourcing roles, shared case controls and spending rules; the lecture’s operations trio is not implemented as extra agents.",
+        "stillMissing": "Named deployment, incident, reliability and cost owners for a production pilot remain to be assigned.",
+        "proposal": {
+          "group": "P4",
+          "action": "I plan to name human owners for deployment, incidents, reliability and cost using existing controls.",
+          "value": "This should give conflicting operating priorities accountable owners and approval limits.",
+          "leaveOut": "I am not adding DevOps, Reliability and Cost personas as three more sourcing agents.",
+          "leaveWhy": "They are operating responsibilities, not missing purchasing roles; people and reviewed scripts can own them initially."
+        },
+        "cost": "Those people need time and clear responsibilities."
+      },
+      "after": {
+        "hasNow": "Five sourcing roles, shared case controls and spending rules; the lecture’s operations trio is not implemented as extra agents.",
+        "stillMissing": "Named deployment, incident, reliability and cost owners for a production pilot remain to be assigned.",
+        "proposal": {
+          "group": "P4",
+          "action": "Name human owners for deployment, incidents, reliability and cost using existing controls.",
+          "value": "Could give conflicting operating priorities accountable owners and approval limits.",
+          "leaveOut": "Not adding DevOps, Reliability and Cost personas as three more sourcing agents.",
+          "leaveWhy": "They are operating responsibilities, not missing purchasing roles; people and reviewed scripts can own them initially."
+        },
+        "cost": "Those people need time and clear responsibilities."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "12.02": {
+      "before": {
+        "hasNow": "Native version/access checks, leases and stale-publication/handover guards exist; regression tests cover concurrent buyer controls.",
+        "stillMissing": "Real overlapping buyer changes and agent work still need broader pilot validation.",
+        "proposal": {
+          "group": "P5",
+          "action": "I plan to test changing briefs, quotations and evidence while other agent work is running.",
+          "value": "This should stop an outdated proposal from authorising a current commercial action.",
+          "leaveOut": "I am not adding another arbitration framework now.",
+          "leaveWhy": "The native guards already address stale authority; I should first expose a failure they cannot handle."
+        },
+        "cost": "Rechecking can delay work and raise more questions."
+      },
+      "after": {
+        "hasNow": "Version/access checks, leases and stale-publication/handover guards. Regression tests cover concurrent buyer controls.",
+        "stillMissing": "Real overlapping buyer changes and agent work still need broader pilot validation.",
+        "proposal": {
+          "group": "P5",
+          "action": "Test changing briefs, quotations and evidence while other agent work is running.",
+          "value": "Could stop an outdated proposal from authorising a current commercial action.",
+          "leaveOut": "Not adding another arbitration framework now.",
+          "leaveWhy": "The native guards already address stale authority; I should first expose a failure they cannot handle."
+        },
+        "cost": "Rechecking can delay work and raise more questions."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "12.03": {
+      "before": {
+        "hasNow": "Qualification gates, checked commercial calculations, buyer-weighted rankings and early research screening are implemented.",
+        "stillMissing": "A complete live offers-to-decision pilot and current proof of supplier facts are still missing.",
+        "proposal": {
+          "group": "P5",
+          "action": "I plan to check mandatory rules and current evidence before ranking eligible offers with buyer weights.",
+          "value": "This should explain why an offer is eligible and preferred while keeping missing proof unknown.",
+          "leaveOut": "I will not let low price override failed or unknown mandatory conditions.",
+          "leaveWhy": "A cheap ineligible offer is not a valid choice; unknown evidence must stay unknown until resolved."
+        },
+        "cost": "Missing proof may leave no acceptable offer yet."
+      },
+      "after": {
+        "hasNow": "Qualification gates, checked commercial calculations, buyer-weighted rankings and early research screening are implemented.",
+        "stillMissing": "A complete live offers-to-decision pilot and current proof of supplier facts are still missing.",
+        "proposal": {
+          "group": "P5",
+          "action": "Check mandatory rules and current evidence before ranking eligible offers with buyer weights.",
+          "value": "Could explain why an offer is eligible and preferred while keeping missing proof unknown.",
+          "leaveOut": "I will not let low price override failed or unknown mandatory conditions.",
+          "leaveWhy": "A cheap ineligible offer is not a valid choice; unknown evidence must stay unknown until resolved."
+        },
+        "cost": "Missing proof may leave no acceptable offer yet."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "12.04": {
+      "before": {
+        "hasNow": "Mandates, sandbox templates, a durable outbox and uncertain-send reconciliation exist. Raw inbound replies still need review.",
+        "stillMissing": "Live Outlook monitoring, autonomous bounded negotiation and approved final notices are not implemented as a complete flow.",
+        "proposal": {
+          "group": "P5",
+          "action": "I plan to carry the existing mandates into Outlook and retain buyer approval for material changes.",
+          "value": "This should reduce repetitive correspondence without surrendering commercial authority.",
+          "leaveOut": "I will not add approval for every routine exchange or allow independent commitments.",
+          "leaveWhy": "The design should delegate within the buyer’s mandate; exceptions and binding decisions still need buyer authority."
+        },
+        "cost": "Unusual replies can still require buyer help."
+      },
+      "after": {
+        "hasNow": "Mandates, sandbox templates, durable outbox and uncertain-send reconciliation. Raw inbound replies still need review.",
+        "stillMissing": "Live Outlook monitoring, autonomous bounded negotiation and approved final notices are not implemented as a complete flow.",
+        "proposal": {
+          "group": "P5",
+          "action": "Carry the existing mandates into Outlook and retain buyer approval for material changes.",
+          "value": "Could reduce repetitive correspondence without surrendering commercial authority.",
+          "leaveOut": "I will not add approval for every routine exchange or allow independent commitments.",
+          "leaveWhy": "The design should delegate within the buyer’s mandate; exceptions and binding decisions still need buyer authority."
+        },
+        "cost": "Unusual replies can still require buyer help."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "13.01": {
+      "before": {
+        "hasNow": "Five-role workflow code, specialist workspaces and sandbox correspondence exist. The latest research run remains provisional.",
+        "stillMissing": "Live Outlook reading/replies, bounded negotiation, final notices and the full buyer communication dashboard remain planned.",
+        "proposal": {
+          "group": "P5",
+          "action": "I plan to finish handoffs, Outlook monitoring and replies, bounded negotiation and the buyer communication dashboard.",
+          "value": "This should let a buyer delegate the case through an approved award or rejection message.",
+          "leaveOut": "I will not buy another orchestration framework merely to connect email.",
+          "leaveWhy": "The case workflow exists; reliable mail handling and tested handoffs are the missing work, not another framework."
+        },
+        "cost": "Email, unusual replies and uncertain delivery take substantial work."
+      },
+      "after": {
+        "hasNow": "Five-role workflow code, specialist workspaces and sandbox correspondence exist. The latest research run remains provisional.",
+        "stillMissing": "Live Outlook reading/replies, bounded negotiation, final notices and the full buyer communication dashboard remain planned.",
+        "proposal": {
+          "group": "P5",
+          "action": "Finish handoffs, Outlook monitoring and replies, bounded negotiation and the buyer communication dashboard.",
+          "value": "Could let a buyer delegate the case through an approved award or rejection message.",
+          "leaveOut": "I will not buy another orchestration framework merely to connect email.",
+          "leaveWhy": "The case workflow exists; reliable mail handling and tested handoffs are the missing work, not another framework."
+        },
+        "cost": "Email, unusual replies and uncertain delivery take substantial work."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "13.02": {
+      "before": {
+        "hasNow": "Native case/source permissions and private-local retrieval exist. The newest test recorded zero private-source transmission and owner-only access.",
+        "stillMissing": "These checks do not establish every attack boundary; real mailbox and target-host security tests remain missing.",
+        "proposal": {
+          "group": "P5",
+          "action": "I plan to keep case permissions and test malicious supplier content at each new integration boundary.",
+          "value": "This should protect buyer information and prevent unauthorised actions or cross-case disclosure.",
+          "leaveOut": "I am not giving supplier documents tool or data-disclosure authority.",
+          "leaveWhy": "Untrusted text is evidence, not buyer permission; another integration must retain the same access boundaries."
+        },
+        "cost": "Stricter checks can sometimes block legitimate work."
+      },
+      "after": {
+        "hasNow": "Case/source permissions and private-local retrieval. Latest test: owner-only access and no private-source transmission.",
+        "stillMissing": "These checks do not establish every attack boundary; real mailbox and target-host security tests remain missing.",
+        "proposal": {
+          "group": "P5",
+          "action": "Keep case permissions and test malicious supplier content at each new integration boundary.",
+          "value": "Could protect buyer information and prevent unauthorised actions or cross-case disclosure.",
+          "leaveOut": "Not giving supplier documents tool or data-disclosure authority.",
+          "leaveWhy": "Untrusted text is evidence, not buyer permission; another integration must retain the same access boundaries."
+        },
+        "cost": "Stricter checks can sometimes block legitimate work."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "13.03": {
+      "before": {
+        "hasNow": "I preserve exact source quotations, dates and permissions; complete-review code is implemented. The newest run reviewed 12 of 33 items.",
+        "stillMissing": "Review completion and independent factual/relevance quality are unproven; model review can still be wrong.",
+        "proposal": {
+          "group": "P1",
+          "action": "I plan to close the remaining review failure and independently check conclusions against sources; existing source checks stay in place.",
+          "value": "This should make recommendations inspectable and expose uncertain or stale support.",
+          "leaveOut": "I will not treat model review or directory leads as supplier qualification.",
+          "leaveWhy": "Text support is not independent truth, service coverage or availability; unanswered conditions still need evidence or supplier confirmation."
+        },
+        "cost": "Fresh checks use time and storage; AI review can still miss errors."
+      },
+      "after": {
+        "hasNow": "I preserve exact source quotations, dates and permissions; complete-review code is implemented. The newest run reviewed 12 of 33 items.",
+        "stillMissing": "Review completion and independent factual/relevance quality are unproven; model review can still be wrong.",
+        "proposal": {
+          "group": "P1",
+          "action": "Close the remaining review failure and independently check conclusions against sources; existing source checks stay in place.",
+          "value": "Could make recommendations inspectable and expose uncertain or stale support.",
+          "leaveOut": "I will not treat model review or directory leads as supplier qualification.",
+          "leaveWhy": "Text support is not independent truth, service coverage or availability; unanswered conditions still need evidence or supplier confirmation."
+        },
+        "cost": "Fresh checks use time and storage; AI review can still miss errors."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "13.04": {
+      "before": {
+        "hasNow": "Buyer mandates, stop controls, case activity and outbox authority checks are implemented in the sandbox flow.",
+        "stillMissing": "Live takeover, the complete communication dashboard and current-approval-bound award/rejection notices are not proved.",
+        "proposal": {
+          "group": "P5",
+          "action": "I plan to finish pause/takeover, exception handling and final messages tied to current buyer approval.",
+          "value": "This should give buyers visibility and control while routine exchanges run within limits.",
+          "leaveOut": "I will not use stale approval or blindly retry an uncertain send.",
+          "leaveWhy": "Requirements and decisions can change; dispatch must use current authority and a reconciled delivery outcome."
+        },
+        "cost": "Too many approval requests bring the work back to the buyer."
+      },
+      "after": {
+        "hasNow": "Buyer mandates, stop controls, case activity and outbox authority checks are implemented in the sandbox flow.",
+        "stillMissing": "Live takeover, the complete communication dashboard and current-approval-bound award/rejection notices are not proved.",
+        "proposal": {
+          "group": "P5",
+          "action": "Finish pause/takeover, exception handling and final messages tied to current buyer approval.",
+          "value": "Could give buyers visibility and control while routine exchanges run within limits.",
+          "leaveOut": "I will not use stale approval or blindly retry an uncertain send.",
+          "leaveWhy": "Requirements and decisions can change; dispatch must use current authority and a reconciled delivery outcome."
+        },
+        "cost": "Too many approval requests bring the work back to the buyer."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "13.05": {
+      "before": {
+        "hasNow": "I have regression/evaluation tools and honest real-trial records. The latest implementation checks passed while its real model test failed.",
+        "stillMissing": "Independent sourcing quality, buyer-effort reduction, full paid case costs and live end-to-end value remain unproven.",
+        "proposal": {
+          "group": "P1",
+          "action": "I plan to compare supported outcomes, buyer effort, waiting and full cost against a credible simpler baseline.",
+          "value": "This should show which agents and NLP improvements earn their maintenance cost.",
+          "leaveOut": "I will not claim savings or omit failed and incomplete cases.",
+          "leaveWhy": "The buyer pays for useful outcomes, not passing tests; missing outcomes and rework must count in the comparison."
+        },
+        "cost": "Real examples and independent checking take time."
+      },
+      "after": {
+        "hasNow": "Evaluation tools and real-trial records. Latest implementation tests passed; real-model validation failed.",
+        "stillMissing": "Independent sourcing quality, buyer-effort reduction, full paid case costs and live end-to-end value remain unproven.",
+        "proposal": {
+          "group": "P1",
+          "action": "Compare supported outcomes, buyer effort, waiting and full cost against a credible simpler baseline.",
+          "value": "Could show which agents and NLP improvements earn their maintenance cost.",
+          "leaveOut": "I will not claim savings or omit failed and incomplete cases.",
+          "leaveWhy": "The buyer pays for useful outcomes, not passing tests; missing outcomes and rework must count in the comparison."
+        },
+        "cost": "Real examples and independent checking take time."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "14.01": {
+      "before": {
+        "hasNow": "I have recorded real trials, local recovery checks and explicit incomplete outcomes, but no full normal/busy/failure demo.",
+        "stillMissing": "The detailed Week 14 brief and the exact two-GPU exercise remain to be confirmed with you.",
+        "proposal": {
+          "group": "P4",
+          "action": "I plan to show normal, busy and failure/recovery cases, plus the two-GPU work we agree to run.",
+          "value": "This should expose operating limits before I promise a live service.",
+          "leaveOut": "I will not invent a Week 14 rubric or show sandbox mail as live email.",
+          "leaveWhy": "Only the public outline was available; the demonstration must distinguish real, simulated and unfinished work."
+        },
+        "cost": "Practice takes time; sample replies do not prove working email."
+      },
+      "after": {
+        "hasNow": "Recorded real trials, local recovery checks and explicit incomplete outcomes, but no full normal/busy/failure demo.",
+        "stillMissing": "The detailed Week 14 brief and the exact two-GPU exercise remain to be confirmed with you.",
+        "proposal": {
+          "group": "P4",
+          "action": "Show normal, busy and failure/recovery cases, plus the two-GPU work we agree to run.",
+          "value": "Could expose operating limits before I promise a live service.",
+          "leaveOut": "I will not invent a Week 14 rubric or show sandbox mail as live email.",
+          "leaveWhy": "Only the public outline was available; the demonstration must distinguish real, simulated and unfinished work."
+        },
+        "cost": "Practice takes time; sample replies do not prove working email."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    },
+    "14.02": {
+      "before": {
+        "hasNow": "I have code, versioned evidence, usage records and this proposed course-to-product plan.",
+        "stillMissing": "Independent quality, paid operating cost and target-host recovery evidence are still incomplete.",
+        "proposal": {
+          "group": "P1",
+          "action": "I plan to explain each addition, its value, the simpler alternative and the evidence still missing.",
+          "value": "This should let me explain why I am using or deferring each course concept.",
+          "leaveOut": "I am not adding every lecture tool to make the proposal look comprehensive.",
+          "leaveWhy": "Each addition needs a buyer or operating benefit worth its cost; I can explain a justified deferral as clearly as an adoption."
+        },
+        "cost": "I need to update this record as I learn more."
+      },
+      "after": {
+        "hasNow": "Code, versioned evidence, usage records and this proposed course-to-product plan.",
+        "stillMissing": "Independent quality, paid operating cost and target-host recovery evidence are still incomplete.",
+        "proposal": {
+          "group": "P1",
+          "action": "Explain each addition, its value, the simpler alternative and the evidence still missing.",
+          "value": "Could let me explain why I am using or deferring each course concept.",
+          "leaveOut": "Not adding every lecture tool to make the proposal look comprehensive.",
+          "leaveWhy": "Each addition needs a buyer or operating benefit worth its cost; I can explain a justified deferral as clearly as an adoption."
+        },
+        "cost": "I need to update this record as I learn more."
+      },
+      "recommendationUnchanged": true,
+      "courseTextExact": true,
+      "currentEvidenceUnchanged": true
+    }
+  },
+  "checkpointUnchanged": true,
+  "exactCourseTextUnchanged": true,
+  "scopeUnchanged": true,
+  "expectedBenefitsRemainUnmeasured": true,
+  "counts": {
+    "use": 42,
+    "class": 18,
+    "later": 20
+  },
+  "browserCheck": "Passed",
+  "renderedFieldsVerified": 1200,
+  "protectedFilesExact": 668,
+  "wordCounts": {
+    "before": 6692,
+    "after": 6066,
+    "reductionPercent": 9.4
+  },
+  "courseEvidenceChecksAndReasonsExact": true
+}

@@ -1,0 +1,70 @@
+{
+  "data_class": "authored_fixture",
+  "quality_proof": false,
+  "same_frozen_query": true,
+  "same_frozen_corpus": true,
+  "ranker_configuration_unchanged": true,
+  "fusion": "RRF60",
+  "reranking": "off in both paired fixture arms; active TinyBERT separately verified on private native copy",
+  "expected_excluded_labels": [
+    "failed_item",
+    "known_mismatch"
+  ],
+  "actual_excluded_labels": [
+    "failed_item",
+    "known_mismatch"
+  ],
+  "arms": {
+    "baseline": {
+      "selection": [
+        "conflicting",
+        "conflicting",
+        "failed_item",
+        "known_mismatch",
+        "unit_mismatch",
+        "unknown_metric",
+        "valid",
+        "valid_item"
+      ],
+      "lexical_candidates": 8,
+      "vector_candidates": 8,
+      "delivered": [
+        "conflicting",
+        "valid",
+        "unknown_metric",
+        "conflicting",
+        "failed_item",
+        "unit_mismatch",
+        "known_mismatch",
+        "valid_item"
+      ],
+      "method": "hybrid"
+    },
+    "screened": {
+      "selection": [
+        "conflicting",
+        "conflicting",
+        "unit_mismatch",
+        "unknown_metric",
+        "valid",
+        "valid_item"
+      ],
+      "lexical_candidates": 6,
+      "vector_candidates": 6,
+      "delivered": [
+        "conflicting",
+        "valid",
+        "unknown_metric",
+        "unit_mismatch",
+        "conflicting",
+        "valid_item"
+      ],
+      "method": "hybrid"
+    }
+  },
+  "notes": [
+    "Top-k can admit new survivors and fused positions can change after eligibility filtering; scoring settings are unchanged.",
+    "Unknowns, contradictions, other offers and missing unit bindings remain eligible."
+  ],
+  "acceptance": "pass: exact known failures excluded, every other authored evidence record retained in both lexical and vector selection"
+}

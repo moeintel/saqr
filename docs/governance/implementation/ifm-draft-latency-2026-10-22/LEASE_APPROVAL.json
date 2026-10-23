@@ -1,0 +1,24 @@
+{
+  "approved_at": "2026-10-22T14:49:13.279873+00:00",
+  "human_reply": "Approve lease addendum and continue",
+  "scope": {
+    "problem": "Claim lease is 90 seconds while newly approved draft timeout is 180; a 126-second response could be rejected after lease expiry.",
+    "file": "backend/src/saqr/workflows/market_research.py",
+    "before_sha256": "1aeaad913a1ef701b263fcb0e51f2f842af3c15c1ae3265a03d6752e2ffc6793",
+    "after_sha256": "46f0907bbd53bb05fe47ab37f433e967966be68193ee33e7cd5d421ef3e85dff",
+    "change": "After native admission, extend only a long model request own lease to the narrower of original investigation deadline and actual request timeout plus 30 seconds settlement slack.",
+    "unchanged": [
+      "Original investigation deadline",
+      "Budget and known/uncertain usage",
+      "Buyer pause/stop and lease token",
+      "Review/intake request limits",
+      "Private data, source/access guards",
+      "Existing 32-action/30-call test bound"
+    ],
+    "tests": "Add focused regression checking live admitted lease covers 180-second draft, is capped by original deadline, and unrelated review lease behavior remains unchanged. Rerun full checks.",
+    "additional_model_calls": 0,
+    "additional_allowance": 0
+  },
+  "diff_sha256": "6a6006101c9fb2c8ace54ef3ba9ccabd2634b7c6a9b9c94338e57dd004e1ca46",
+  "additional_native_allowance": 0
+}

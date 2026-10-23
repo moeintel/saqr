@@ -1,0 +1,51 @@
+{
+  "mode": "offline native copy, saved sources only",
+  "private_suppliers": 616,
+  "private_records_unchanged": true,
+  "owner_only_needs_review": true,
+  "other_principals_denied": 1,
+  "individual_supplier_access_checks": 616,
+  "external_model_calls": 0,
+  "network_attempts": 0,
+  "supplier_messages": 0,
+  "purchases": 0,
+  "parent_step_ms": 899.553,
+  "query_ms": 589.77,
+  "screen_ms_first": 0.174,
+  "screen_samples": 20,
+  "screen_warm_p50_ms": 1.0034999999999998,
+  "screen_warm_p95_ms": 1.249,
+  "screen_warm_max_ms": 1.26,
+  "screen_status": "complete",
+  "screen_excluded_records": 0,
+  "pools": {
+    "internal_directory": {
+      "status": "results",
+      "records": 4,
+      "method": "hybrid",
+      "reranking": "applied",
+      "fallback": ""
+    },
+    "public_index": {
+      "status": "results",
+      "records": 8,
+      "method": "hybrid",
+      "reranking": "applied",
+      "fallback": ""
+    },
+    "saved_case": {
+      "status": "zero",
+      "records": 0,
+      "method": "hybrid",
+      "reranking": "skipped",
+      "fallback": ""
+    }
+  },
+  "prompt_bytes": 19003,
+  "public_context_sources": 3,
+  "private_model_context_sources": 0,
+  "report_status": "Partial",
+  "handover": false,
+  "quality_proof": false,
+  "warning": "No new inference or acquisition. Timing/permission engineering evidence only, not independent ranking quality."
+}

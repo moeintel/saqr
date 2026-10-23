@@ -1,0 +1,189 @@
+{
+  "date": "2026-10-19",
+  "reference": "Approved five-agent design and buyer-control table in §4",
+  "status": "Applied and verified",
+  "sections": [
+    {
+      "section": 1,
+      "topic": "Identity and team",
+      "result": "Checked · unchanged",
+      "finding": "Identity, title and proposed team ownership do not conflict with the five-role design."
+    },
+    {
+      "section": 2,
+      "topic": "Problem and evidence",
+      "result": "Checked · unchanged",
+      "finding": "Existing evidence and bounded sourcing problem remain applicable; no new market claim was added."
+    },
+    {
+      "section": 3,
+      "topic": "Objectives and product",
+      "result": "Aligned",
+      "finding": "Five role outputs and the buyer’s requirements, limits, criteria and commercial decisions are explicit; questions unchanged."
+    },
+    {
+      "section": 4,
+      "topic": "Five-agent design table",
+      "result": "Checked · unchanged",
+      "finding": "Accepted table, buyer controls, full five-role worked example and exact complete After text remain byte-identical."
+    },
+    {
+      "section": 5,
+      "topic": "Layers and harnesses",
+      "result": "Aligned",
+      "finding": "Complete responsibility/output/control contract for every role, with one shared case, runtime and Model Service."
+    },
+    {
+      "section": 6,
+      "topic": "Deployment and owners",
+      "result": "Aligned",
+      "finding": "API/case-worker responsibilities and buyer controls cover all roles; current foundation and planned Outlook remain separate."
+    },
+    {
+      "section": 7,
+      "topic": "Architecture and handoffs",
+      "result": "Aligned",
+      "finding": "Shared five-role action cycle, saved outputs and return routes; email is one path within the full system."
+    },
+    {
+      "section": 8,
+      "topic": "LLMOps and release",
+      "result": "Aligned",
+      "finding": "Versioned role contracts and five-role regression/fault/recovery checks, preserving accounted calls and release gates."
+    },
+    {
+      "section": 9,
+      "topic": "Monitoring and evaluation",
+      "result": "Aligned",
+      "finding": "Role-level acceptance and buyer checks disaggregate existing outcomes; split, variants, 240 runs and budget unchanged."
+    },
+    {
+      "section": 10,
+      "topic": "Security and privacy",
+      "result": "Aligned",
+      "finding": "Brief/research fabrication, reuse, mandatory eligibility, cost/criteria corruption and communication/action controls all covered."
+    },
+    {
+      "section": 11,
+      "topic": "Resources and costs",
+      "result": "Aligned",
+      "finding": "Shared five-role model/tool/UI, planned mailbox and human-review costs are explicit; all numerical assumptions preserved."
+    }
+  ],
+  "comments": [
+    {
+      "comment": 1,
+      "result": "Checked; current After preserved",
+      "sourceSections": [
+        2
+      ],
+      "beforePreserved": true
+    },
+    {
+      "comment": 2,
+      "result": "After excerpts synchronized",
+      "sourceSections": [
+        3
+      ],
+      "beforePreserved": true
+    },
+    {
+      "comment": 3,
+      "result": "Checked; current After preserved",
+      "sourceSections": [
+        3
+      ],
+      "beforePreserved": true
+    },
+    {
+      "comment": 4,
+      "result": "Checked; current After preserved",
+      "sourceSections": [
+        4
+      ],
+      "beforePreserved": true
+    },
+    {
+      "comment": 5,
+      "result": "After excerpts synchronized",
+      "sourceSections": [
+        5
+      ],
+      "beforePreserved": true
+    },
+    {
+      "comment": 6,
+      "result": "After excerpts synchronized",
+      "sourceSections": [
+        6,
+        7
+      ],
+      "beforePreserved": true
+    },
+    {
+      "comment": 7,
+      "result": "After excerpts synchronized",
+      "sourceSections": [
+        8,
+        9
+      ],
+      "beforePreserved": true
+    },
+    {
+      "comment": 8,
+      "result": "After excerpts synchronized",
+      "sourceSections": [
+        10
+      ],
+      "beforePreserved": true
+    }
+  ],
+  "masterUnchanged": true,
+  "section4Unchanged": true,
+  "changedProposalSections": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "record": "docs/governance/implementation/five-agent-draft-consistency-2026-10-19/APPROVED_SCOPE.json",
+  "verification": {
+    "sectionsChecked": 11,
+    "commentsChecked": 8,
+    "sectionsChanged": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sectionsPreserved": [
+      1,
+      2,
+      4
+    ],
+    "currentAfterFragmentsExact": true,
+    "allBeforeExcerptsPreserved": 8,
+    "completeSection4AndItsAfterUnchanged": true,
+    "protectedSourcesUnchanged": 18,
+    "formalQuestionsAcademicBoundarySplitRunsBudgetPreserved": true,
+    "htmlUniqueIds": "passed",
+    "inlineJavaScriptSyntax": "passed",
+    "focusedDocumentationTests": "7 passed",
+    "gitDiffCheck": "passed",
+    "browser": "All eight professor-comment panels, full draft role markers, Before/after, Sources/status and eleven-section consistency report verified.",
+    "scopeLimit": "Documentation/design consistency; no new implementation, live evaluation or faculty approval is established.",
+    "applicationSuites": "Not rerun: no application code or behavior changed."
+  },
+  "previews": [
+    "full-five-agent-consistency-preview.png",
+    "full-five-agent-comments-preview.png"
+  ]
+}

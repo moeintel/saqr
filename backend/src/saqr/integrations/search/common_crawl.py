@@ -18,8 +18,10 @@ def archive_url(value):
     return value
 
 
-def records(raw, *, terms, max_expanded=20971520, max_records=100, expected=None, include_links=False):
+def records(raw, *, terms, max_expanded=20971520, max_records=100, expected=None, include_links=False, diagnostics=None):
     """Bound framing before library decoding; count rejected records as inspected."""
+    def note(reason, **values):
+        if diagnostics is not None:diagnostics.append({'reason':reason,**values})
     stream=gzip.GzipFile(fileobj=BytesIO(raw)) if raw.startswith(b'\x1f\x8b') else BytesIO(raw)
     consumed=count=decoded_total=0
     while True:
@@ -42,6 +44,7 @@ def records(raw, *, terms, max_expanded=20971520, max_records=100, expected=None
         length=int(headers.get('content-length','-1'))
         if length<0 or consumed+length>max_expanded:raise ValueError('Archive record exceeds allowance')
         if length>350000:
+            note('oversize',bytes=length)
             if expected:raise ValueError('Selected archived page exceeds its allowance')
             left=length
             while left:
@@ -66,9 +69,11 @@ def records(raw, *, terms, max_expanded=20971520, max_records=100, expected=None
         try:
             record=next(iter(ArchiveIterator(BytesIO(bytes(framing)+body+b'\r\n\r\n'),check_digests='raise')))
             if record.http_headers:
-                if record.http_headers.get_statuscode()!='200':continue
+                if record.http_headers.get_statuscode()!='200':
+                    note('skipped_status',status=record.http_headers.get_statuscode());continue
                 mime=(record.http_headers.get_header('Content-Type') or '').split(';')[0].strip().lower()
-                if mime not in {'text/html','text/plain','application/xhtml+xml'}:continue
+                if mime not in {'text/html','text/plain','application/xhtml+xml'}:
+                    note('skipped_content',mime=mime);continue
                 encoding=(record.http_headers.get_header('Content-Encoding') or '').lower()
                 if encoding not in {'','identity','gzip','deflate'}:raise ValueError('Unsupported archive HTTP encoding')
             decoded=record.content_stream().read(350001)
@@ -80,7 +85,11 @@ def records(raw, *, terms, max_expanded=20971520, max_records=100, expected=None
             text=text or ''
         except (ArchiveLoadFailed, StopIteration, EOFError) as exc:
             raise ValueError('Malformed or invalid archive payload: '+str(exc)[:200]) from exc
-        if len(text)<20 or not any(term.casefold() in text.casefold() for term in terms):continue
+        if len(text)<20:
+            note('empty_extraction',characters=len(text));continue
+        if not any(term.casefold() in text.casefold() for term in terms):
+            note('no_service_terms',characters=len(text));continue
+        note('retained',characters=len(text))
         from saqr.integrations.search.reader import PageLinks
         page=PageLinks();page.feed(original);links=[]
         for href in page.links[:100]:

@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-21",
+  "authorization": "Let the user select Add, Test, Skip or other decisions in column four and filter the review by decision.",
+  "change": "Add personal per-concept selectors and a decision filter; keep advice immutable. Store personal choices locally, separately from column widths.",
+  "affected": [
+    "index.html",
+    "review.css",
+    "decision-controls.js",
+    "build_review.py",
+    "scope.json",
+    "verification.json",
+    "decision-controls-audit.json",
+    "decision-controls-baseline.json",
+    "preview.png"
+  ],
+  "preserved": [
+    "All eighty weekly concepts and every existing recommendation, build fact and tradeoff",
+    "Weekly subrow layout and native aligned columns",
+    "Existing column-resize JavaScript, key and saved widths",
+    "Master, lock, reader, all course text and AGENTS.md",
+    "Product code/configuration and other-chat work",
+    "Structured review.json and existing copy/source/resize audits"
+  ],
+  "previousView": "history/before-decision-controls-2026-10-21/index.html",
+  "exclusions": [
+    "Implementing a selected recommendation or changing the product roadmap",
+    "Changing proposal or course text",
+    "Changing class experiment setup or claiming results",
+    "Remote storage, server changes, exports or live operations"
+  ]
+}

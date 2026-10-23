@@ -1,0 +1,1638 @@
+{
+  "firstRow": "WEEK 01\nLifecycle & harness\nCourse lesson ↗\n\t\n\nW01.01\n\nKeeping a case moving\n\nPrepare the information, run the AI, check its answer and save the work.\n\nExact course wording\n\t\n\nHAVE NOW\nSaved cases and earlier handover; the latest test reviewed the report but stopped before correction.\n\nSTILL MISSING\nNewest repairs need a fresh successful test; the full five-agent journey is unfinished.\n\n\t\nInclude / finish\n\nFinish the saved case from request through supplier exchanges to a buyer-approved outcome.\n\nP5 · Finish controlled delegation\n\nCompletion / adoption check\n\t\n\nEXPECTED VALUE\nThe buyer delegates a task instead of coordinating isolated agent answers.\n\nCOST / TRADEOFF\nEmail and unusual replies take work to handle.\n\n\t\n\nA second coordinator or separate case history for each agent.",
+  "headers": [
+    "Week",
+    "1 · Your course",
+    "2 · What I have now",
+    "3 · What I plan to include",
+    "4 · Value added",
+    "5 · What I leave out for now"
+  ],
+  "overflow": false,
+  "rows": [
+    {
+      "fields": {
+        "adoption": "A buyer finishes the task with fewer manual steps and keeps control of commitments.",
+        "completion": "A supported pilot completes the journey; interruption/gap cases resume or block honestly, with every action traceable.",
+        "cost": "Email and unusual replies take work to handle.",
+        "course-meaning": "Prepare the information, run the AI, check its answer and save the work.",
+        "course-title": "Keeping a case moving",
+        "has": "Saved cases and earlier handover; the latest test reviewed the report but stopped before correction.",
+        "leave-out": "A second coordinator or separate case history for each agent.",
+        "lecture-meaning": "Authorize, prepare context, call, validate and record an outcome.",
+        "lecture-name": "Production lifecycle & inference harness",
+        "missing": "Newest repairs need a fresh successful test; the full five-agent journey is unfinished.",
+        "plan-action": "Finish the saved case from request through supplier exchanges to a buyer-approved outcome.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P5 · Finish controlled delegation",
+        "value": "The buyer delegates a task instead of coordinating isolated agent answers."
+      },
+      "id": "01.01",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Important details survive, or Saqr clearly says what it could not read.",
+        "completion": "Long-document checks preserve mandatory conditions or show what cannot fit; oversized input never disappears silently.",
+        "cost": "Someone must check realistic examples.",
+        "course-meaning": "The AI uses small pieces of text and their relationships to write an answer.",
+        "course-title": "How AI reads and writes",
+        "has": "Online AI for answers; search tools run on this computer.",
+        "leave-out": "Building a transformer or replacing the model without a measured problem.",
+        "lecture-meaning": "Tokenization, embeddings, positions, attention, feed-forward layers and generation.",
+        "lecture-name": "Transformer, tokens & attention",
+        "missing": "Evidence from long briefs and quotes that important conditions are not missed.",
+        "plan-action": "Check that long briefs and quotations retain required facts within the chosen model’s limits.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P1 · Prove sourcing quality",
+        "value": "A price or mandatory condition is less likely to disappear unnoticed."
+      },
+      "id": "01.02",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "The measurements point to a delay you can actually fix.",
+        "completion": "A slow case can be traced to a stage; unavailable provider timings are labelled unavailable.",
+        "cost": "Add timing records; some provider details stay hidden.",
+        "course-meaning": "The AI first reads your request, then writes its answer. Either can be slow.",
+        "course-title": "Why an answer takes time",
+        "has": "Records total AI-call and search time.",
+        "leave-out": "Buying faster hardware before locating the delay.",
+        "lecture-meaning": "Prompt processing and token generation stress different resources.",
+        "lecture-name": "Prefill / decode & bottlenecks",
+        "missing": "A clear breakdown of where the buyer is waiting.",
+        "plan-action": "Separate search, queue, supplier waiting and AI-call time in the existing case records.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P2 · Explain time and cost",
+        "value": "Fix the delay the buyer actually experiences."
+      },
+      "id": "01.03",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "It saves time or money without old facts, worse answers or cross-buyer sharing.",
+        "completion": "A cache-off/on report records answer checks, waiting and resource use; private case boundaries remain intact.",
+        "cost": "Uses memory; buyer information must stay separate.",
+        "course-meaning": "Keep earlier AI reading work so identical instructions need less processing.",
+        "course-title": "Reusing unchanged instructions",
+        "has": "Uses repeated instructions and checks whether evidence is current.",
+        "leave-out": "A custom cache or assuming every answer becomes faster.",
+        "lecture-meaning": "Reuse attention computation; manage memory and transfer costs.",
+        "lecture-name": "KV cache, prefix reuse & placement",
+        "missing": "A check of class-software support and a comparison showing whether reuse helps.",
+        "plan-action": "Compare built-in reuse off/on for identical instructions; keep current case evidence and buyer boundaries.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T2 · Test instruction reuse",
+        "value": "May avoid repeated input processing across specialist calls."
+      },
+      "id": "01.04",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "The results show better answers, lower costs, or more buyers served.",
+        "completion": "Hardware/model feasibility and results are recorded; compare one GPU where feasible and make production hosting a separate decision.",
+        "cost": "Setup takes time; two GPUs may not help.",
+        "course-meaning": "GPUs are AI processors. Models can run copies, split work, or use internal specialist sections.",
+        "course-title": "Ways to share AI work",
+        "has": "Uses online AI and search on this computer.",
+        "leave-out": "A production fleet or every possible split just to use both GPUs.",
+        "lecture-meaning": "Split model work, experts or request phases across hardware.",
+        "lecture-name": "Parallelism, MoE & disaggregation overview",
+        "missing": "The planned two-GPU class setup and its results.",
+        "plan-action": "Inspect the class GPUs and model first; select feasible copies or a supported split.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T4 · Compare feasible two-GPU layouts",
+        "value": "Avoid a layout that cannot fit the required model or buying workload."
+      },
+      "id": "01.05",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "The numbers include failures and help you improve the buyer’s experience.",
+        "completion": "A scored report distinguishes correct/on-time, late, failed and incomplete cases against declared targets.",
+        "cost": "People must judge the finished cases.",
+        "course-meaning": "Count work finished correctly and on time, not just how many answers the AI produces.",
+        "course-title": "Counting useful results",
+        "has": "Records time, attempts, failures and unfinished work.",
+        "leave-out": "Using answer count or token speed alone as success.",
+        "lecture-meaning": "Distinguish raw completions from useful work meeting targets.",
+        "lecture-name": "SLO, throughput & goodput",
+        "missing": "Human-checked scores for useful, timely case completion.",
+        "plan-action": "Count supported, timely case outcomes, unfinished work and buyer effort together.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P2 · Explain time and cost",
+        "value": "Fast but unusable answers no longer look like product success."
+      },
+      "id": "01.06",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "You can repeat a result; add tracking software only if simple files become difficult.",
+        "completion": "A comparison is repeatable and a changed result is traceable to its inputs; rollback retains usage history.",
+        "cost": "Records need updating.",
+        "course-meaning": "Record the AI, instructions, source data and software behind each result.",
+        "course-title": "Knowing which version worked",
+        "has": "Saved versions, settings and test records.",
+        "leave-out": "A separate MLflow server until existing records become inadequate.",
+        "lecture-meaning": "Track runs, version candidates and govern promotion.",
+        "lecture-name": "MLflow, experiment tracking, registry & releases",
+        "missing": "Updated comparison records whenever the software changes.",
+        "plan-action": "Keep code, model, instructions, source data and results versioned for each release comparison.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P4 · Deploy and recover safely",
+        "value": "Identify and reverse a change that damages sourcing results."
+      },
+      "id": "01.07",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "The setup handles the documents buyers need at acceptable cost and waiting.",
+        "completion": "A table shows memory use, failures and feasible concurrency; unsupported configurations are recorded rather than promised.",
+        "cost": "Long documents and more users need more memory.",
+        "course-meaning": "Longer documents and more requests at once use more GPU memory.",
+        "course-title": "How much GPU memory is needed",
+        "has": "Online AI and search running on this computer.",
+        "leave-out": "Assuming a named GPU proves that the model and workload fit.",
+        "lecture-meaning": "Weights, active sequences and context consume limited memory.",
+        "lecture-name": "GPU memory & KV growth",
+        "missing": "Class GPU details and measurements of what fits.",
+        "plan-action": "Measure model memory with realistic long quotations and overlapping requests.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T1 · Establish the serving baseline",
+        "value": "Establish safe document and user limits before choosing hosting."
+      },
+      "id": "02.01",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "More useful work finishes without making individual waits unacceptable.",
+        "completion": "The report shows completed work, buyer waiting and memory/errors for each setting; no custom batching engine is required.",
+        "cost": "An individual buyer may wait longer.",
+        "course-meaning": "Let requests share the AI processor, adding new ones as others finish.",
+        "course-title": "Handling requests together",
+        "has": "Groups local search work and limits queued jobs.",
+        "leave-out": "A new scheduler or capacity gains that hide excessive buyer waiting.",
+        "lecture-meaning": "Re-form active request batches during generation.",
+        "lecture-name": "Continuous batching",
+        "missing": "Main-AI request grouping and its waiting/capacity benefit are not yet checked.",
+        "plan-action": "Compare the server’s built-in request-grouping settings on the same mix of Saqr tasks.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T3 · Test short and long requests together",
+        "value": "May serve more buyers from the same hardware."
+      },
+      "id": "02.02",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "More real work fits without worse answers or excessive waiting.",
+        "completion": "Support is confirmed and a capacity/memory comparison is recorded, or the technique is explicitly marked unavailable.",
+        "cost": "It may not help your chosen AI or documents.",
+        "course-meaning": "Store the AI’s temporary reading work in small blocks to waste less memory.",
+        "course-title": "Using GPU memory efficiently",
+        "has": "Working online AI calls and local search.",
+        "leave-out": "Writing an allocator or calling this a new buyer-facing feature.",
+        "lecture-meaning": "Manage attention memory in reusable blocks.",
+        "lecture-name": "PagedAttention",
+        "missing": "Check whether the class AI software supports this and how much it helps.",
+        "plan-action": "Use supported model-memory management and measure fit and failures under the shared load test.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T3 · Test short and long requests together",
+        "value": "May fit more useful quotation work into the same hardware."
+      },
+      "id": "02.03",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "It saves time or money and still uses the latest facts.",
+        "completion": "Changed prices/requirements reach the model correctly; the report measures long-context waits and memory without treating reuse as freshness proof.",
+        "cost": "Long quotes still use memory; reused instructions do not check current facts.",
+        "course-meaning": "Reuse unchanged instructions while still giving the AI the latest quotation and requirements.",
+        "course-title": "Reuse without old facts",
+        "has": "Checks changed evidence, dates and access rights.",
+        "leave-out": "Treating reusable instructions as permission to reuse old prices or approvals.",
+        "lecture-meaning": "Reuse identical prefixes; longer context also increases pressure.",
+        "lecture-name": "Prefix caching & long context",
+        "missing": "A reuse-on/off comparison, including changed facts and possible no benefit.",
+        "plan-action": "Reuse the same instruction-cache test with long quotes and changed buyer requirements.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T2 · Test instruction reuse",
+        "value": "Check whether repeat processing falls while changing facts still reach the AI."
+      },
+      "id": "02.04",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "Each important failure has an owner and a tested recovery step.",
+        "completion": "A worker/database/model outage has a named responsible role and a rehearsable recovery step; no GPU fleet is assumed.",
+        "cost": "Running your own AI means more work to maintain it.",
+        "course-meaning": "One part writes AI answers; other software manages the requests and computers.",
+        "course-title": "Who runs each part",
+        "has": "Runs case work and calls an online AI service.",
+        "leave-out": "Owning a model fleet solely to demonstrate the course distinction.",
+        "lecture-meaning": "An engine generates; a runtime coordinates workers and resources.",
+        "lecture-name": "Engine vs runtime",
+        "missing": "Named owners and recovery steps for Saqr and the AI service.",
+        "plan-action": "Name who operates and recovers the app, saved data, workers and model host.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P4 · Deploy and recover safely",
+        "value": "A stuck case has a clear recovery owner."
+      },
+      "id": "02.05",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Real demand creates a problem the simpler setup cannot handle.",
+        "completion": "The deferred decision has a measured trigger; any later component has a bounded comparison against the simple baseline.",
+        "cost": "Much more software to set up and repair.",
+        "course-meaning": "Send requests between AI computers, move temporary memory and adjust available capacity.",
+        "course-title": "Managing many AI computers",
+        "has": "One case coordinator and a simple online AI connection.",
+        "leave-out": "Separate model pools, transfer services and automatic fleet planning for now.",
+        "lecture-meaning": "Route requests, transfer/manage KV state and scale pools.",
+        "lecture-name": "Router, P/D, NIXL, KVBM & Planner",
+        "missing": "The larger system is not built; no current need has been shown.",
+        "plan-action": "Keep the existing case coordinator and simple model connection for the initial product.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L1 · Defer the large serving fleet",
+        "value": "Avoid multiple serving services before Saqr needs them."
+      },
+      "id": "02.06",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "You can explain failures and charges, including costs you cannot yet confirm.",
+        "completion": "A failed or budget-stopped case can be explained from redacted records, including uncertain or unavailable costs.",
+        "cost": "Save records without exposing private buyer text.",
+        "course-meaning": "Keep a history showing what ran, how long it took, what failed and what it cost.",
+        "course-title": "Explaining waits and charges",
+        "has": "Saved actions, search times and AI-use records.",
+        "leave-out": "Another dashboard stack duplicating the same records.",
+        "lecture-meaning": "Measure load, errors, repeated inputs and real timing.",
+        "lecture-name": "Failure, observability & prompt cost",
+        "missing": "One readable history; some provider timings and costs are still unknown.",
+        "plan-action": "Join existing usage, waiting and failure records into one case timeline.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P2 · Explain time and cost",
+        "value": "Explain stuck work and known or uncertain charges without restarting the case."
+      },
+      "id": "02.07",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "The choice has better answers, waiting or total cost for your buyers.",
+        "completion": "A repeatable API/class comparison records quality, waiting, errors and paid-cost assumptions; hardware/model differences are explicit.",
+        "cost": "Different models or free class access can make the comparison misleading.",
+        "course-meaning": "Give each setup the same tasks and note any differences in models or conditions.",
+        "course-title": "Comparing AI setups fairly",
+        "has": "Online AI calls work; the connection can be replaced.",
+        "leave-out": "Declaring a hardware winner from different tasks or free class allocation.",
+        "lecture-meaning": "Hold model, hardware and request conditions constant.",
+        "lecture-name": "Fair serving benchmark",
+        "missing": "A repeatable comparison with the class setup.",
+        "plan-action": "Compare the online baseline and class setup on matched sourcing tasks; disclose model differences.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T1 · Establish the serving baseline",
+        "value": "Choose hosting using answer quality, waiting and credible paid cost."
+      },
+      "id": "03.01",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "It explains a failure or gives you a useful request limit.",
+        "completion": "The report identifies whether memory pressure causes delays or repeated work, including configurations that fail.",
+        "cost": "Testing takes time and needs readable measurements.",
+        "course-meaning": "Watch memory use and what happens when more requests arrive than can fit.",
+        "course-title": "When memory runs short",
+        "has": "Limits on local search and online AI calls.",
+        "leave-out": "A separate Saqr model-memory controller.",
+        "lecture-meaning": "Reduce wasted allocation inside the worker.",
+        "lecture-name": "PagedAttention & memory reuse",
+        "missing": "Measurements of class GPU memory pressure and failures.",
+        "plan-action": "Reuse the memory/load test and vary one supported setting at a time.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T3 · Test short and long requests together",
+        "value": "Find memory pressure behind failed requests and repeated work."
+      },
+      "id": "03.02",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "Waiting improves without worse answers or leaving long cases stuck.",
+        "completion": "The report shows who benefits or slows down; retain only settings meeting declared quality/waiting targets.",
+        "cost": "Helping short requests may slow long ones.",
+        "course-meaning": "Read long documents in pieces while continuing to answer other requests.",
+        "course-title": "Long and short requests together",
+        "has": "Limits on AI calls and grouped local search work.",
+        "leave-out": "Helping short requests by starving long cases or weakening answers.",
+        "lecture-meaning": "Share capacity; break long prompts to limit decode interference.",
+        "lecture-name": "Continuous batching & chunked prefill",
+        "missing": "A comparison of main-AI settings with short and long requests.",
+        "plan-action": "Test built-in grouping and long-input handling with quick buyer actions beside lengthy documents.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T3 · Test short and long requests together",
+        "value": "Keep the workspace useful while larger cases run."
+      },
+      "id": "03.03",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "It saves time or money without old facts, worse answers or cross-buyer sharing.",
+        "completion": "Repeat runs report waiting/resource changes and output checks, including no benefit; cross-case data remains isolated.",
+        "cost": "Uses memory and adds information-separation checks.",
+        "course-meaning": "The AI software notices identical starting text and reuses its earlier processing.",
+        "course-title": "Automatic instruction reuse",
+        "has": "Shared instructions; each case’s evidence stays separate.",
+        "leave-out": "Another cache experiment or a second cache implementation.",
+        "lecture-meaning": "Skip repeated computation for an identical prefix.",
+        "lecture-name": "Automatic prefix caching",
+        "missing": "A test showing whether automatic reuse reduces waiting.",
+        "plan-action": "Use the same cache-off/on comparison with identical instructions and current evidence.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T2 · Test instruction reuse",
+        "value": "Measure whether instruction reuse changes real case waiting or cost."
+      },
+      "id": "03.04",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "A new tool saves time or money without worse buying advice.",
+        "completion": "Existing scorer parity/bounds checks pass; any conversion has a repeatable quality/resource comparison before adoption.",
+        "cost": "More tools mean more compatibility checks.",
+        "course-meaning": "Prepare a model file for software that can run it efficiently.",
+        "course-title": "Making an AI model run efficiently",
+        "has": "A working local tool that scores which evidence looks relevant.",
+        "leave-out": "Converting the main model to TensorRT just because the tool is taught.",
+        "lecture-meaning": "Build and hand off optimized model execution artifacts.",
+        "lecture-name": "TensorRT, compilation & ONNX",
+        "missing": "Keep checking that tool; other model conversions are optional and untested.",
+        "plan-action": "Keep working ONNX evidence scoring; verify correctness and locate any actual bottleneck.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P1 · Prove sourcing quality",
+        "value": "Retain useful local scoring without unnecessary conversion work."
+      },
+      "id": "03.05",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "The results show sensible limits, including slow and failed requests.",
+        "completion": "Normal/busy results include waiting distributions and unfinished work; unavailable first-token/token-gap metrics are labelled missing.",
+        "cost": "Tests use computing time and need answer checks.",
+        "course-meaning": "Try different document sizes and several users; include slow and failed requests.",
+        "course-title": "Testing real waiting times",
+        "has": "Records search time and total AI-call time.",
+        "leave-out": "A separate benchmark platform or conclusions from one fast response.",
+        "lecture-meaning": "Vary prompt/output lengths and actual concurrency.",
+        "lecture-name": "Lab load matrix & streaming metrics",
+        "missing": "Busy-use tests and detailed timing of the main AI’s answer.",
+        "plan-action": "Run one workload with short/long inputs and overlapping requests; retain failed runs.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T1 · Establish the serving baseline",
+        "value": "Set credible capacity and waiting expectations for buyers."
+      },
+      "id": "03.06",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "AI changes or outages do not lose the sourcing case or its history.",
+        "completion": "Case recovery and model hosting have separate responsibilities; a five-agent business workflow does not require five model workers.",
+        "cost": "The connection still needs testing when it changes.",
+        "course-meaning": "Managing a buying case is different from managing the computers that run the AI.",
+        "course-title": "Separating Saqr from its AI host",
+        "has": "A case coordinator and a replaceable AI connection.",
+        "leave-out": "Adopting Dynamo simply because the app coordinates agents.",
+        "lecture-meaning": "Distinguish generation from fleet coordination.",
+        "lecture-name": "Engine / Dynamo runtime boundary",
+        "missing": "Clear ownership of Saqr and the chosen AI-running setup.",
+        "plan-action": "Keep case coordination separate from the replaceable model connection and its operating owner.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P4 · Deploy and recover safely",
+        "value": "A model-host change need not rebuild the sourcing workflow."
+      },
+      "id": "04.01",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Several copies exist and the smarter choice clearly beats the simple one.",
+        "completion": "The report compares queue waits and prefix reuse; a single model split over two GPUs is marked inapplicable.",
+        "cost": "More routing rules can send requests to a busy computer.",
+        "course-meaning": "Choose between full AI copies using their earlier work and queue waits.",
+        "course-title": "Choosing an AI copy",
+        "has": "One path to the main online AI.",
+        "leave-out": "Cache-aware routing until multiple copies and a measured benefit exist.",
+        "lecture-meaning": "Balance prefix reuse against worker queue delay.",
+        "lecture-name": "KV-aware routing",
+        "missing": "No choice between several copies or measured benefit from doing so.",
+        "plan-action": "If class tests use full model copies, begin with simple request sharing.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L1 · Defer the large serving fleet",
+        "value": "Establish whether smarter worker choice would solve an actual queue problem."
+      },
+      "id": "04.02",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "The whole service improves enough to justify the extra cost and work.",
+        "completion": "Matched runs include transfer overhead, waiting and resources; unsupported or worse-performing splits are recorded without production adoption.",
+        "cost": "More computers, transfers and failures to manage.",
+        "course-meaning": "Use different AI computers to read requests and to write answers.",
+        "course-title": "Separating reading and writing",
+        "has": "Online AI processes long research requests.",
+        "leave-out": "Separate prompt/answer pools in the initial product; assigned labs remain separate.",
+        "lecture-meaning": "Run prompt processing and answer generation in different pools.",
+        "lecture-name": "Prefill/decode disaggregation",
+        "missing": "No split setup selected or measured reason to add one.",
+        "plan-action": "Establish the simpler serving baseline before separating input reading from answer generation.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L1 · Defer the large serving fleet",
+        "value": "Avoid idle resources and transfers without a demonstrated buyer benefit."
+      },
+      "id": "04.03",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "An already justified setup needs it and it works safely.",
+        "completion": "Transfers and failure behavior are demonstrated or marked unsupported; no separate NIXL service or supplier-memory system is built.",
+        "cost": "Extra setup, data protection and failure handling.",
+        "course-meaning": "Move earlier AI reading work between computers when a split setup requires it.",
+        "course-title": "Moving temporary AI memory",
+        "has": "Saved supplier evidence, which is different from temporary AI memory.",
+        "leave-out": "NIXL or distributed temporary-memory management without a justified split setup.",
+        "lecture-meaning": "Transfer attention state and manage its memory lifecycle.",
+        "lecture-name": "NIXL & KV block management",
+        "missing": "No selected setup needing these transfers.",
+        "plan-action": "Keep saved supplier evidence distinct from temporary AI memory; add transfers only if required.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L1 · Defer the large serving fleet",
+        "value": "Avoid a transfer service unrelated to ordinary case storage."
+      },
+      "id": "04.04",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "Repeated demand cannot be handled simply and automation shows a worthwhile saving.",
+        "completion": "The deferral/trigger is recorded; a later comparison accounts for startup time, idle resources and queueing.",
+        "cost": "Wrong guesses can increase bills or leave buyers waiting.",
+        "course-meaning": "Decide how many AI workers run, which computers they use and when capacity changes.",
+        "course-title": "Adding or removing AI capacity",
+        "has": "Workers have fixed limits, deadlines and saved case progress.",
+        "leave-out": "Automatic fleet placement and scaling for two class GPUs.",
+        "lecture-meaning": "Choose pool size and compatible hardware placement.",
+        "lecture-name": "Planner, Grove/placement & elastic scaling",
+        "missing": "No automatic AI-computer management or demonstrated need for it.",
+        "plan-action": "Measure real demand and use simple fixed capacity limits first.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L1 · Defer the large serving fleet",
+        "value": "Avoid paying for incorrect scaling decisions and unnecessary controllers."
+      },
+      "id": "04.05",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "Tests preserve progress and prevent blindly repeating external actions.",
+        "completion": "Interrupted work resumes or stops honestly; external actions are not duplicated and usage history is retained.",
+        "cost": "Unfinished calls and charges need careful checking.",
+        "course-meaning": "Check what happens when the AI service fails or many requests arrive together.",
+        "course-title": "Surviving failures and busy periods",
+        "has": "Saved progress, recovery checks and records of uncertain charges.",
+        "leave-out": "Claiming model-fleet failover from local application recovery tests.",
+        "lecture-meaning": "Bursts and failed workers change useful capacity.",
+        "lecture-name": "Fleet failures & agentic load",
+        "missing": "Repeated recovery tests on the chosen host.",
+        "plan-action": "Rehearse restarts, failed model calls and uncertain work using existing saved-case recovery.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P4 · Deploy and recover safely",
+        "value": "Buyers can continue a case without lost progress or blind repeated actions."
+      },
+      "id": "04.06",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "The checks rule out bad choices or explain a useful tradeoff.",
+        "completion": "The profile explains which two-GPU comparisons are feasible; hardware limits and missing measurements stay explicit.",
+        "cost": "Preparation time; no new buyer feature by itself.",
+        "course-meaning": "Check GPU memory, calculation speed and the connection between GPUs.",
+        "course-title": "Understanding the class hardware",
+        "has": "Local timing measurements and comparison tools.",
+        "leave-out": "A hardware purchase or a complex split before this inspection.",
+        "lecture-meaning": "Memory, compute and communication constrain distribution.",
+        "lecture-name": "GPU anatomy, tensors & collectives",
+        "missing": "The selected class model, GPU details and measurements.",
+        "plan-action": "Record GPU memory, device links and model fit before choosing the class layout.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T4 · Compare feasible two-GPU layouts",
+        "value": "Eliminate infeasible experiments and explain communication costs."
+      },
+      "id": "05.01",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "Extra completed work justifies the extra running cost and upkeep.",
+        "completion": "Concurrent-case throughput, waits and resource use are compared; distributed training and single-answer speedup are not assumed.",
+        "cost": "Two copies use more memory and need request sharing.",
+        "course-meaning": "For answering requests, each GPU can run a full model copy and handle separate requests.",
+        "course-title": "Running two AI copies",
+        "has": "One main online AI and case limits.",
+        "leave-out": "Distributed training or a promise that two copies speed one answer.",
+        "lecture-meaning": "Training replicas learn; serving replicas handle separate requests.",
+        "lecture-name": "Data parallelism",
+        "missing": "A two-copy class comparison, if the model fits each GPU.",
+        "plan-action": "If the model fits each GPU, compare one full copy with two independently serving copies.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T4 · Compare feasible two-GPU layouts",
+        "value": "Find out whether the second copy serves more buyers usefully."
+      },
+      "id": "05.02",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "You need that model’s answer quality or can show a clear overall gain.",
+        "completion": "Fit, transfer time and idle stages are measured against a simpler feasible baseline; the report may recommend dropping the split.",
+        "cost": "Moving work between stages can make answers slower.",
+        "course-meaning": "Put successive parts of one AI model on different GPUs.",
+        "course-title": "Splitting a model into stages",
+        "has": "Separate buying steps; the AI model itself is not split this way.",
+        "leave-out": "Pipeline serving solely to keep both GPUs occupied.",
+        "lecture-meaning": "Put model stages on different devices.",
+        "lecture-name": "Pipeline parallelism",
+        "missing": "No staged model setup or reason to choose one yet.",
+        "plan-action": "Consider model stages across GPUs only if the chosen model needs that supported layout.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L1 · Defer the large serving fleet",
+        "value": "Could fit necessary model quality when simpler arrangements cannot."
+      },
+      "id": "05.03",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "The change gives better answers, less waiting or lower total cost.",
+        "completion": "A repeatable comparison attributes quality, waiting and resource differences to that choice rather than several simultaneous changes.",
+        "cost": "Trying every tool takes time away from buyer features.",
+        "course-meaning": "Compare one program or request-handling setting using the same tasks.",
+        "course-title": "Choosing AI-running software",
+        "has": "An online AI starting point and comparison tools.",
+        "leave-out": "Installing every engine or changing several variables together.",
+        "lecture-meaning": "Choose engines/workers by load, targets and cache state.",
+        "lecture-name": "Lab 08 engine selection & KV routing",
+        "missing": "One focused class comparison agreed with Manzoor.",
+        "plan-action": "Choose one supported engine or worker setting with Manzoor and hold other factors fixed.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T3 · Test short and long requests together",
+        "value": "Identify a concrete improvement to serving Saqr requests."
+      },
+      "id": "05.04",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "The change improves waiting without unfairly delaying other work.",
+        "completion": "Mixed short/long tasks show acceptable waits and no starvation; retain the simpler policy if no problem is found.",
+        "cost": "Some long jobs could wait too long.",
+        "course-meaning": "Serve jobs by arrival, length, importance or deadline.",
+        "course-title": "Deciding which job goes first",
+        "has": "Queued jobs and fixed work limits.",
+        "leave-out": "Complex scheduling rules or priorities that starve longer cases.",
+        "lecture-meaning": "Order work by arrival, length, importance or deadline.",
+        "lecture-name": "FIFO, SJF, priority & EDF",
+        "missing": "Tests of buyer waiting and fairness when busy.",
+        "plan-action": "Measure short/long queue waits; add simple priority only if a fairness problem appears.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P3 · Protect shared capacity",
+        "value": "Quick buyer actions need not wait indefinitely behind lengthy research."
+      },
+      "id": "05.05",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Simple fixed settings repeatedly fail and the automatic version clearly helps.",
+        "completion": "The deferred trigger is documented; any later trial measures stability and target violations separately from ACC behavior.",
+        "cost": "Another control to tune; bad changes can worsen waiting.",
+        "course-meaning": "Change how many requests share the AI processor as demand or waiting changes.",
+        "course-title": "Adjusting request grouping automatically",
+        "has": "A controller for case information, not GPU request grouping.",
+        "leave-out": "An automatic batching controller or repurposing the case-context controller.",
+        "lecture-meaning": "Adjust batch policy using measured service conditions.",
+        "lecture-name": "Adaptive batching / SLO controller",
+        "missing": "No automatic grouping control or measured need for it.",
+        "plan-action": "Choose simple fixed request-grouping settings from the class results first.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L3 · Defer specialised scheduling",
+        "value": "Avoid an extra control loop before fixed policies are shown inadequate."
+      },
+      "id": "05.06",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "A necessary split has avoidable waiting that is worth fixing.",
+        "completion": "The report identifies stage imbalance and transfer delays, or records that pipeline serving was not selected.",
+        "cost": "Extra measuring and balancing work.",
+        "course-meaning": "In a staged model, one GPU may wait while another finishes its part.",
+        "course-title": "Idle time between model stages",
+        "has": "Recoverable case steps; no model split into stages.",
+        "leave-out": "Creating a staged model just to study its idle time.",
+        "lecture-meaning": "Slow stages and empty stages waste capacity.",
+        "lecture-name": "Pipeline stages & bubbles",
+        "missing": "A chosen staged model to measure, if ever needed.",
+        "plan-action": "Measure idle model stages only within an already justified staged layout.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L1 · Defer the large serving fleet",
+        "value": "Could reduce avoidable waiting in a necessary model split."
+      },
+      "id": "06.01",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "Better answers or more useful work justify the extra cost and setup.",
+        "completion": "Fit, correctness, waits and synchronization overhead are recorded; an infeasible one-GPU baseline is identified explicitly.",
+        "cost": "The GPUs spend time talking to each other.",
+        "course-meaning": "Split calculations inside one part of a model; the GPUs keep exchanging results.",
+        "course-title": "Sharing one calculation across GPUs",
+        "has": "Online AI and search running on this computer.",
+        "leave-out": "Assuming splitting a model guarantees faster answers.",
+        "lecture-meaning": "Split computation inside a layer across GPUs.",
+        "lecture-name": "Tensor parallelism",
+        "missing": "A supported two-GPU class test and its measurements.",
+        "plan-action": "Test a supported two-GPU split for a genuine fit or memory need; compare one GPU if feasible.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T4 · Compare feasible two-GPU layouts",
+        "value": "Find whether the split enables needed model quality or useful capacity."
+      },
+      "id": "06.02",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "A model you actually need requires it or clearly benefits from it.",
+        "completion": "The record distinguishes neural experts from sourcing agents and reports feasibility/overhead, or marks the distribution test inapplicable.",
+        "cost": "Specialized software and device communication.",
+        "course-meaning": "Some AI models contain internal specialist sections and choose which ones to use.",
+        "course-title": "Experts inside an AI model",
+        "has": "Five sourcing agents, which are different from specialist sections inside an AI model.",
+        "leave-out": "Equating five sourcing roles with model experts or distributing experts without need.",
+        "lecture-meaning": "Route tokens to internal experts; communicate between devices.",
+        "lecture-name": "MoE, expert parallelism & all-to-all",
+        "missing": "No setup selected for spreading those internal sections across devices.",
+        "plan-action": "Identify whether the selected model has internal experts; use its supported serving arrangement.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L1 · Defer the large serving fleet",
+        "value": "Understand the chosen model without inventing another product layer."
+      },
+      "id": "06.03",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "Simpler choices cannot meet a real need at acceptable cost.",
+        "completion": "The deferral and model/demand trigger are recorded; two available GPUs alone do not activate this work.",
+        "cost": "More settings and harder fault-finding.",
+        "course-meaning": "Use several ways of splitting a model to suit the available computers.",
+        "course-title": "Combining model-splitting methods",
+        "has": "A simple online AI connection and local search.",
+        "leave-out": "A combined model-splitting stack for launch.",
+        "lecture-meaning": "Combine splits according to devices and interconnects.",
+        "lecture-name": "Hybrid parallelism & topology",
+        "missing": "No demonstrated need for a combined setup.",
+        "plan-action": "Start with the simplest feasible layout; combine splitting methods only for a proven need.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L3 · Defer specialised scheduling",
+        "value": "Avoid hard-to-diagnose device communication and unnecessary settings."
+      },
+      "id": "06.04",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "Measure delays now; keep a smaller format only if savings preserve facts and acceptable answer quality.",
+        "completion": "Required-condition accuracy is preserved and resource/waiting effects are recorded; a quality regression blocks adoption.",
+        "cost": "Changing numbers can change facts and rankings.",
+        "course-meaning": "Measure first, then check whether smaller number formats save work without worse answers.",
+        "course-title": "Finding and fixing slow parts",
+        "has": "Fixed model files and checks on results and resource use.",
+        "leave-out": "A precision change accepted on speed or memory alone; share the GPU comparison.",
+        "lecture-meaning": "Find the limiting resource and validate proposed changes.",
+        "lecture-name": "Profiling, precision & debugging",
+        "missing": "Fair comparisons of model speed, cost and answer quality.",
+        "plan-action": "Keep profiling and quality checks; test a lighter numerical format only for a measured constraint.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P1 · Prove sourcing quality",
+        "value": "Potentially reduce memory or cost without losing prices, conditions or ranking quality."
+      },
+      "id": "06.05",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "The status is accurate and shows what to do next.",
+        "completion": "An operator can identify where a case waits and which limit applies; no cluster scheduler is required.",
+        "cost": "Connect records from several work queues.",
+        "course-meaning": "Choose the computer, send the request, then decide what the AI processes next.",
+        "course-title": "Three different job queues",
+        "has": "Separate queues for research and other background work.",
+        "leave-out": "A cluster scheduler when Saqr has no owned fleet.",
+        "lecture-meaning": "Placement, routing and token batching are different decisions.",
+        "lecture-name": "Cluster / request / engine schedulers",
+        "missing": "Clear buyer waiting and AI-capacity limits.",
+        "plan-action": "Show where work waits and which case or model limit is holding it.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P3 · Protect shared capacity",
+        "value": "Buyers and operators can distinguish queued work from a stuck case."
+      },
+      "id": "07.01",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "The saving matters and sharing meets the required separation and waiting limits.",
+        "completion": "The deferral is recorded; any later trial checks interference and isolation before shared buyer use.",
+        "cost": "Taking turns does not separate memory; jobs can slow each other.",
+        "course-meaning": "Jobs can take turns, run together, or use supported separate parts of a GPU.",
+        "course-title": "Sharing a GPU",
+        "has": "Local search and online AI; no shared-GPU setup.",
+        "leave-out": "MPS, MIG or time-sharing solely to improve a utilisation number.",
+        "lecture-meaning": "GPU-sharing mechanisms provide different isolation properties.",
+        "lecture-name": "Time slicing, MPS & MIG",
+        "missing": "No established need or tested separation between GPU-sharing jobs.",
+        "plan-action": "Use simple separate capacity until unrelated GPU workloads genuinely need sharing.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L3 · Defer specialised scheduling",
+        "value": "Avoid interference and unsupported assumptions about buyer isolation."
+      },
+      "id": "07.02",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "Busy-use tests enforce buyer limits, show waiting or refusal, and keep budgets separate.",
+        "completion": "Concurrent cases respect buyer/team limits and show waiting or rejection; no buyer consumes another’s budget and admitted work remains bounded.",
+        "cost": "Some useful requests must wait or be refused.",
+        "course-meaning": "Decide whether a new request may start, must wait, or is refused.",
+        "course-title": "Limits for each buyer",
+        "has": "Case budgets, deadlines and checks before starting work.",
+        "leave-out": "Complex customer priority tiers before demand requires them.",
+        "lecture-meaning": "Protect capacity and fairness before accepting more work.",
+        "lecture-name": "Quotas, priorities & admission",
+        "missing": "Buyer/team limits and clear waiting messages for shared use.",
+        "plan-action": "Complete buyer/team limits, fair concurrent work and clear queue or refusal states.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P3 · Protect shared capacity",
+        "value": "One buyer cannot consume another buyer’s budget or all shared capacity."
+      },
+      "id": "07.03",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "No new work starts and uncertain actions are checked before retrying.",
+        "completion": "Stopping prevents new dispatch; running/uncertain calls remain visible and retries cannot erase or blindly duplicate charges.",
+        "cost": "Stopping Saqr may not stop an accepted outside request.",
+        "course-meaning": "Stopping Saqr may not stop an outside AI request already accepted.",
+        "course-title": "What stopping really stops",
+        "has": "Pause/cancel history and records of known or uncertain charges.",
+        "leave-out": "A promise that stopping Saqr instantly stops remote work or its charges.",
+        "lecture-meaning": "Interrupting one layer may not cancel work already accepted elsewhere.",
+        "lecture-name": "Preemption & cancellation",
+        "missing": "Clear running status and checked decisions before retrying.",
+        "plan-action": "Keep stop controls; show running or uncertain work and reconcile before retrying.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P3 · Protect shared capacity",
+        "value": "Buyers limit new activity while retaining progress and charge history."
+      },
+      "id": "07.04",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Real competing jobs cannot be handled well by simple allocation.",
+        "completion": "The exclusion and revisit trigger are recorded; a later trial demonstrates placement/fairness on the actual constrained workload.",
+        "cost": "Another scheduling tool to operate.",
+        "course-meaning": "Some jobs need several suitable GPUs at once, not scattered free memory.",
+        "course-title": "Finding enough GPUs together",
+        "has": "Jobs with fixed limits and simple worker controls.",
+        "leave-out": "Gang scheduling and fragmentation management for launch.",
+        "lecture-meaning": "A job may need several suitable devices together.",
+        "lecture-name": "Gang placement, fragmentation & topology",
+        "missing": "No demonstrated need for a special multi-GPU job-placement tool.",
+        "plan-action": "Assign class GPUs simply; reconsider placement tools only for competing multi-device jobs.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L3 · Defer specialised scheduling",
+        "value": "Avoid another service before hardware allocation becomes a real problem."
+      },
+      "id": "07.05",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "It meets needed answer quality, waiting, privacy and realistic paid costs.",
+        "completion": "A feasible host has named operating responsibility and evidence for its limits; class access is not treated as a production commitment.",
+        "cost": "Provider dependency, or the work of running it yourself.",
+        "course-meaning": "Separate the AI program, its request connection, the hosting service and each running copy.",
+        "course-title": "The parts of AI hosting",
+        "has": "Working online AI calls and local search tools.",
+        "leave-out": "Several production serving stacks or an assumption that K2 fits two unspecified GPUs.",
+        "lecture-meaning": "Separate generation, API service and replica operation.",
+        "lecture-name": "Engine, model server, platform & replica",
+        "missing": "A checked class setup and a choice for running the product.",
+        "plan-action": "Choose one supportable hosting arrangement from the shared class and online comparison.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P4 · Deploy and recover safely",
+        "value": "Make privacy, answer quality, operating ownership and paid cost explicit."
+      },
+      "id": "08.01",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Start, stop and outage tests preserve cases and usage records.",
+        "completion": "Startup/outage/shutdown rehearsals keep unready dependencies from accepting new work and preserve case/usage records.",
+        "cost": "Wrong checks can stop a service that could still work.",
+        "course-meaning": "Check a service is alive, ready for work and safe to shut down.",
+        "course-title": "Ready to start and safe to stop",
+        "has": "Service health checks and workers with fixed limits.",
+        "leave-out": "A new monitoring platform just to add these checks.",
+        "lecture-meaning": "Loading, process health, service readiness and graceful exit differ.",
+        "lecture-name": "Startup, liveness, readiness & draining",
+        "missing": "Readiness and safe-stop tests on the chosen host.",
+        "plan-action": "Extend current health checks to actual dependency readiness and safe shutdown on the pilot host.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P4 · Deploy and recover safely",
+        "value": "Avoid accepting work the service cannot finish or abandoning cases during updates."
+      },
+      "id": "08.02",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Faster first responses are useful enough to justify the idle cost.",
+        "completion": "First-request waits and idle-resource assumptions are recorded; any warm-capacity choice follows declared response needs.",
+        "cost": "Keeping it ready can cost money while unused.",
+        "course-meaning": "Keeping AI ready can shorten the first wait, but may cost money while unused.",
+        "course-title": "Starting fresh or staying ready",
+        "has": "Reuses local models and records call times.",
+        "leave-out": "Always-on GPUs before establishing a buyer response-time need.",
+        "lecture-meaning": "Loading and warmup trade first-request wait against idle cost.",
+        "lecture-name": "Cold starts, warm replicas & startup budget",
+        "missing": "Class startup/waiting measurements and clear paid idle-cost assumptions.",
+        "plan-action": "Measure cold/warm startup waits and paid idle capacity in the same class baseline.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T1 · Establish the serving baseline",
+        "value": "Decide whether faster first responses justify keeping capacity ready."
+      },
+      "id": "08.03",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "You can recover without losing cases or sending supplier messages twice.",
+        "completion": "A bad staged release can be contained and recovered without losing current case/usage history or sending duplicate messages.",
+        "cost": "Temporary extra resources and careful handling of saved work.",
+        "course-meaning": "Release a change carefully and return to the earlier version if it fails.",
+        "course-title": "Updating without losing work",
+        "has": "Saved versions, controlled switching and local recovery.",
+        "leave-out": "Every rollout strategy or shadow tests that send real supplier messages.",
+        "lecture-meaning": "Release strategies differ in exposure, spare capacity and recovery.",
+        "lecture-name": "Rolling, blue-green, canary, shadow & rollback",
+        "missing": "An update-and-recovery rehearsal on the chosen host.",
+        "plan-action": "Rehearse one limited release and rollback while preserving newer case activity and usage.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P4 · Deploy and recover safely",
+        "value": "Contain a bad update without losing work or repeating messages."
+      },
+      "id": "08.04",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Total case cost improves while answers and waiting remain acceptable.",
+        "completion": "The comparison includes condition errors, fallback effort, waiting and full cost; a failed quality check prevents promotion.",
+        "cost": "Wrong model choices can cause extra attempts and worse answers.",
+        "course-meaning": "Use different models for different tasks, or try a stronger one after a poor answer.",
+        "course-title": "Choosing different AI models",
+        "has": "One main answering model plus separate search tools.",
+        "leave-out": "Automatic model routing, cascades and fallback chains for now.",
+        "lecture-meaning": "Choose a model before or after an initial attempt.",
+        "lecture-name": "Model choice, classifiers, cascade & fallback",
+        "missing": "No automatic model choice or proven reason to add it.",
+        "plan-action": "Keep one generation model; compare a cheaper candidate offline before considering a selector.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L2 · Defer automatic model selection",
+        "value": "Avoid maintaining several behaviours before a task-level advantage is established."
+      },
+      "id": "08.05",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "It saves useful work without old facts or another buyer’s information.",
+        "completion": "Changed prices, permissions or requirements cannot reuse an old answer; any optional reuse reports false matches and benefit.",
+        "cost": "Similar questions may involve different prices or access rights.",
+        "course-meaning": "Reuse earlier work only while its facts, access rights and request still match.",
+        "course-title": "Reusing work safely",
+        "has": "Checks on saved evidence, changed access and how current it is.",
+        "leave-out": "Whole-answer reuse for prices, availability or approvals; low-risk trials need separate evidence.",
+        "lecture-meaning": "Different caches reuse different work; similarity alone is insufficient.",
+        "lecture-name": "Cache mechanisms & semantic similarity thresholds",
+        "missing": "Whole-answer reuse is untested; existing safeguards still need checking.",
+        "plan-action": "Keep evidence-cache access/version checks; test changed facts and revoked permissions.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P1 · Prove sourcing quality",
+        "value": "Reuse prior work without reviving outdated or unauthorised information."
+      },
+      "id": "08.06",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Better evidence or fewer missed conditions justify the added time and cost.",
+        "completion": "A reproducible report shows relevance, missed conditions, waiting and cost; it supports keep/tune/drop choices without inventing gains.",
+        "cost": "Extra processing, storage and waiting.",
+        "course-meaning": "Search for useful evidence, put the best passages first and give them to the AI.",
+        "course-title": "Finding the best evidence",
+        "has": "Search, vectors, reranking and requirement checks have run in real research tests.",
+        "leave-out": "Another ranking stage or smaller evidence context without independent quality proof.",
+        "lecture-meaning": "Change which supported passages reach a fixed model.",
+        "lecture-name": "RAG, top-K, reranking, adaptive retrieval & packing",
+        "missing": "A successful latest-fix completion and independent proof that ranking improves sourcing.",
+        "plan-action": "Check existing search and reranking on human-reviewed queries and mandatory conditions.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P1 · Prove sourcing quality",
+        "value": "Find out whether added retrieval complexity improves a defensible shortlist."
+      },
+      "id": "08.07",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "The comparison shows what is affordable and useful, including failures and no improvement.",
+        "completion": "The report compares condition errors, interventions, waiting and full cost across variants; unexecuted runs remain unreported.",
+        "cost": "People must check cases and account for missing costs.",
+        "course-meaning": "Lower costs only while answers remain good enough and arrive in time.",
+        "course-title": "Useful answers at a sensible cost",
+        "has": "Usage records and a plan to compare four versions.",
+        "leave-out": "Changing the approved study or claiming a cheap request proves a profitable service.",
+        "lecture-meaning": "Optimize only among policies meeting declared quality and time floors.",
+        "lecture-name": "Cost minimization with quality/latency constraints",
+        "missing": "The planned 240 runs and full costs per outcome.",
+        "plan-action": "Link scored outcomes to waiting and full cost; run the approved comparison when ready.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P1 · Prove sourcing quality",
+        "value": "Identify which changes deliver worthwhile sourcing at a sustainable cost."
+      },
+      "id": "08.08",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "You can find a failure and recover safely; a software fix alone is not proof.",
+        "completion": "Injected dependency, overload and restart failures have inspectable outcomes without unsafe retries or private-text leakage.",
+        "cost": "Tests and records need upkeep and private-data protection.",
+        "course-meaning": "Watch each step and deliberately test slow services, heavy use and failures.",
+        "course-title": "Testing the whole chain",
+        "has": "The latest test completed report review, then stopped before correction; repairs passed offline checks.",
+        "leave-out": "Treating offline checks or an earlier passing case as current full-service proof.",
+        "lecture-meaning": "Separate worker choice from model choice; test the complete request path.",
+        "lecture-name": "Worker policies, gateway telemetry & failure tests",
+        "missing": "A fresh successful full test, plus outages, restarts and busy-period checks.",
+        "plan-action": "Retest current repairs in an authorised finite case; rehearse outages, restarts and busy periods.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P4 · Deploy and recover safely",
+        "value": "Expose failures that interrupt buyer work before a shared pilot."
+      },
+      "id": "08.09",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "It fixes persistent mistakes better than simpler changes on unseen examples.",
+        "completion": "Deferral is recorded; any later held-out comparison checks quality/cost and never treats training as refreshed supplier evidence.",
+        "cost": "Needs training examples and upkeep; training does not update supplier facts.",
+        "course-meaning": "Train a small add-on to change how an existing AI handles a task.",
+        "course-title": "Extra training for a specific task",
+        "has": "The existing model with better information and instructions.",
+        "leave-out": "LoRA/SFT/DPO now or training to refresh supplier facts.",
+        "lecture-meaning": "Serve small trained adaptations of a shared base model.",
+        "lecture-name": "LoRA adapters",
+        "missing": "No extra training yet; later work needs persistent mistakes and separate test examples.",
+        "plan-action": "Keep training for the later capstone; first fix evidence, instructions and workflow.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L5 · Keep training for the capstone",
+        "value": "Reserve training for a persistent specific error that simpler changes cannot fix."
+      },
+      "id": "08.10",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "Several needed models waste enough memory to justify the added waiting and upkeep.",
+        "completion": "The trigger is measured; a later trial reports memory savings, cold waits and contention before an adoption decision.",
+        "cost": "Loading models again can make buyers wait.",
+        "course-meaning": "Load different AI models as needed instead of keeping them all in memory.",
+        "course-title": "Taking turns in model memory",
+        "has": "Local search tools and one online answering model.",
+        "leave-out": "Dynamic model swapping until several necessary models justify it.",
+        "lecture-meaning": "Load or evict different models within shared serving capacity.",
+        "lecture-name": "Model multiplexing",
+        "missing": "No automatic model swapping or demonstrated need for it.",
+        "plan-action": "Keep one generation model instead of loading and evicting several models automatically.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L2 · Defer automatic model selection",
+        "value": "Avoid model-loading delays and another source of serving failures."
+      },
+      "id": "08.11",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "The paid bill really falls enough to justify the wait and recovery work.",
+        "completion": "A timing/billing report records savings, no saving or unsupported controls; free class allocation is not evidence of lower operating cost.",
+        "cost": "Restarting can make the next buyer wait.",
+        "course-meaning": "Pause unused AI capacity and accept a wait when it starts again.",
+        "course-title": "Pausing unused AI",
+        "has": "Online AI calls and limits on local work.",
+        "leave-out": "Pause automation without real savings or acceptable first-buyer waiting.",
+        "lecture-meaning": "Release idle capacity and accept a later cold start.",
+        "lecture-name": "Scale to zero / paused sessions",
+        "missing": "A chosen host with useful pause and billing controls.",
+        "plan-action": "Choose the host first; test pause/restart only if its billing controls make it useful.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L1 · Defer the large serving fleet",
+        "value": "Could reduce paid idle time when demand is intermittent."
+      },
+      "id": "08.12",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "The limits work in ordinary and busy use at a cost you can support.",
+        "completion": "Declared quality/waiting targets bound the chosen capacity; collection quotas are kept separate from inference capacity.",
+        "cost": "Spare computing capacity costs money.",
+        "course-meaning": "Choose a safe user limit and keep spare capacity for busy periods and failures.",
+        "course-title": "How many buyers can use Saqr",
+        "has": "Usage, failure and unfinished-case records.",
+        "leave-out": "Running capacity permanently at its apparent maximum or claiming a measured limit now.",
+        "lecture-meaning": "Size capacity from measured load while allowing bursts and failures.",
+        "lecture-name": "Capacity, target utilization & failure headroom",
+        "missing": "Measured simultaneous-buyer limits and spare AI capacity.",
+        "plan-action": "Set concurrent-buyer limits from useful completed work and allow room for failures.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P3 · Protect shared capacity",
+        "value": "Make busy-period promises consistent with actual service capacity."
+      },
+      "id": "08.13",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "It improves quality or full cost enough, without unacceptable waiting or errors.",
+        "completion": "Every routing/fallback decision is auditable and its quality, waiting and full correction-inclusive cost are compared with the baseline.",
+        "cost": "More models and wrong choices can mean extra attempts, cost and testing.",
+        "course-meaning": "Decide which language model should answer each request.",
+        "course-title": "Choosing a model for a request",
+        "has": "One main answering model behind a replaceable connection.",
+        "leave-out": "A classifier or router until it beats the full single-model baseline.",
+        "lecture-meaning": "Choose the model appropriate to a request.",
+        "lecture-name": "Switchyard / model routing",
+        "missing": "No automatic model selector or measured reason to add one.",
+        "plan-action": "Establish single-model quality and full-case cost before selecting models automatically.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L2 · Defer automatic model selection",
+        "value": "Avoid extra calls and incorrect model choices without an established benefit."
+      },
+      "id": "09.01",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "It clearly improves time or cost over simple sharing.",
+        "completion": "The trace identifies worker, queue and reuse outcomes; a single split replica is recorded as having no routing choice.",
+        "cost": "More rules can choose a computer with a long queue.",
+        "course-meaning": "Choose between full copies of the same AI using their queues and earlier work.",
+        "course-title": "Choosing between copies",
+        "has": "One main AI route and saved research tasks.",
+        "leave-out": "Dynamo routing without several copies and a measured queue/reuse problem.",
+        "lecture-meaning": "Choose a worker using queue and cached context.",
+        "lecture-name": "Dynamo / KV-aware worker routing",
+        "missing": "No Saqr-controlled model copies or comparison between them.",
+        "plan-action": "If class tests use full model copies, use simple sharing before smart cache-aware routing.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L1 · Defer the large serving fleet",
+        "value": "Measure whether choosing a different copy can actually improve time or cost."
+      },
+      "id": "09.02",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "Repeated demand defeats the simple setup and the extra system handles it economically.",
+        "completion": "The deferred trigger is recorded; a later trial includes startup delay, idle cost and late-capacity failures.",
+        "cost": "Bad guesses can waste money or add capacity too late.",
+        "course-meaning": "Start extra AI capacity before a predicted rush, allowing for startup time.",
+        "course-title": "Preparing for busy periods",
+        "has": "Fixed job limits and recorded AI-call times.",
+        "leave-out": "Predictive fleet scaling until recurring demand defeats simpler management.",
+        "lecture-meaning": "Scale prompt/answer capacity while accounting for startup delay.",
+        "lecture-name": "P/D pools, Planner & proactive scaling",
+        "missing": "Measured recurring demand and a reason to automate capacity changes.",
+        "plan-action": "Record demand and startup times before predicting rushes or automatically scaling pools.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L1 · Defer the large serving fleet",
+        "value": "Avoid idle bills or capacity arriving after buyers have already waited."
+      },
+      "id": "09.03",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "They make the work more repeatable or less laborious without bypassing approval.",
+        "completion": "A rehearsed change/rollback preserves database and usage receipts; unsafe or unapproved changes stop before application.",
+        "cost": "Scripts need maintenance; mistakes can cause outages.",
+        "course-meaning": "Automate known setup and recovery steps; keep important changes under human approval.",
+        "course-title": "Automating updates and repairs",
+        "has": "Saved operating steps and approval rules.",
+        "leave-out": "An autonomous agent with authority to change infrastructure.",
+        "lecture-meaning": "Automation proposes operational changes within explicit limits.",
+        "lecture-name": "DevOps agent & guarded changes",
+        "missing": "A rehearsed setup and recovery process on the chosen host.",
+        "plan-action": "Finish reviewed deployment, backup and recovery scripts with named human owners.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P4 · Deploy and recover safely",
+        "value": "Make routine operation repeatable and reduce reliance on memory."
+      },
+      "id": "09.04",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "The promises match buyer needs and what you can reliably afford to deliver.",
+        "completion": "A report computes target misses/budget use from scored outcomes; external guarantees stay bounded by measured evidence.",
+        "cost": "Stronger promises need more support and spare capacity.",
+        "course-meaning": "Measure reliability, set targets and track missed targets before making promises to customers.",
+        "course-title": "Targets and customer promises",
+        "has": "Records waits, failures and unfinished work.",
+        "leave-out": "Contractual availability promises before operating evidence supports them.",
+        "lecture-meaning": "Measure service targets; distinguish them from contractual promises.",
+        "lecture-name": "SLI, SLO, SLA, error budget & burn",
+        "missing": "Pilot targets, review dates and reports of missed targets.",
+        "plan-action": "Set internal pilot targets for usable completion and waiting; record every miss.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P2 · Explain time and cost",
+        "value": "Prioritise delays and failures that matter to buyers."
+      },
+      "id": "10.01",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Failures stay contained and uncertain actions are not blindly repeated.",
+        "completion": "Calls stay bounded, progress and uncertain charges survive, and rejected work has an explicit reason without duplicate external actions.",
+        "cost": "Strict limits may refuse useful work; retries add cost.",
+        "course-meaning": "Limit waits and retries; stop using broken services and refuse work when overloaded.",
+        "course-title": "Keeping failures under control",
+        "has": "Wait/retry limits, fallback checks and checks on uncertain charges.",
+        "leave-out": "Blind retries or another failure-control layer without a demonstrated gap.",
+        "lecture-meaning": "Bound waiting and contain failing dependencies.",
+        "lecture-name": "Timeout, retry, breaker & load shedding",
+        "missing": "Failure and overload tests on the chosen host.",
+        "plan-action": "Test existing timeouts and retries; close demonstrated overload and dependency-failure gaps.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P3 · Protect shared capacity",
+        "value": "A broken dependency is less likely to stall every buyer or multiply charges."
+      },
+      "id": "10.02",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Keep setup repeatable now; add a tool only if it simplifies setup or recovery.",
+        "completion": "A reviewed plan recreates a test environment and a restore rehearsal preserves permissions and usage; simpler host deployment remains acceptable.",
+        "cost": "Setup files, secrets and saved settings need care.",
+        "course-meaning": "Save reviewed setup instructions in files so the environment can be recreated.",
+        "course-title": "A repeatable computer setup",
+        "has": "Saved local setup files.",
+        "leave-out": "Terraform as a mandatory purchase or a second competing setup method.",
+        "lecture-meaning": "Preview infrastructure changes from versioned configuration.",
+        "lecture-name": "Terraform plan / apply / state",
+        "missing": "A proven setup and restore process on the chosen host.",
+        "plan-action": "Prove one reproducible pilot-host setup and restore process; use Terraform if it helps.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P4 · Deploy and recover safely",
+        "value": "Recreate or recover Saqr without depending on one person’s memory."
+      },
+      "id": "10.03",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "A clear improvement is worth the cost of switching.",
+        "completion": "The comparison selects one approach or keeps the platform default; two parallel infrastructure stacks are not maintained.",
+        "cost": "Switching tools takes time and creates maintenance work.",
+        "course-meaning": "Pulumi describes computer setup using a programming language.",
+        "course-title": "Another setup tool",
+        "has": "One setup approach; it does not use Pulumi.",
+        "leave-out": "Adding Pulumi alongside another working setup tool.",
+        "lecture-meaning": "Use a programming language for infrastructure definitions.",
+        "lecture-name": "Pulumi",
+        "missing": "No current reason to add a second setup tool.",
+        "plan-action": "Keep one deployment method; consider Pulumi only if it offers a concrete team advantage.",
+        "plan-choice": "Leave for later",
+        "plan-package": "L4 · Defer duplicate operating tools",
+        "value": "Avoid migration and duplicate setup maintenance during the pilot."
+      },
+      "id": "10.04",
+      "proposal": "later"
+    },
+    {
+      "fields": {
+        "adoption": "Current access stays correct and later work is accounted for before reopening.",
+        "completion": "Unexpected drift is visible; recovery neither revives revoked permissions nor silently loses later work/usage history.",
+        "cost": "Old backups may miss later changes and charges.",
+        "course-meaning": "Detect unexpected setup changes and recover without losing newer work or current permissions.",
+        "course-title": "Spotting changes and restoring safely",
+        "has": "Version checks, recovery controls and usage records.",
+        "leave-out": "Restoring an older database over later actions and usage.",
+        "lecture-meaning": "Detect configuration changes and preserve a safe rollback path.",
+        "lecture-name": "Drift, human gates & recovery",
+        "missing": "Checks for unexpected changes and a restore rehearsal on the chosen host.",
+        "plan-action": "Rehearse changed configuration, revoked permissions and work performed after the backup.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P4 · Deploy and recover safely",
+        "value": "Recovery cannot silently lose newer work or restore outdated access."
+      },
+      "id": "10.05",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Paid costs and unknowns are visible; free university access is shown separately.",
+        "completion": "Known charges reconcile to evidence; free quota and unpriced resources are separated from realistic paid operating costs.",
+        "cost": "Prices change; some costs need estimates.",
+        "course-meaning": "Reading, writing and reused text can have different charges; a full case includes more costs.",
+        "course-title": "What an AI request costs",
+        "has": "Tracks usage, set-aside spending and uncertain charges.",
+        "leave-out": "Calling free API access a zero-cost commercial service.",
+        "lecture-meaning": "Different work and charge categories have different rates.",
+        "lecture-name": "Input, output, cached tokens & cost",
+        "missing": "Complete case costs, including computers and services without known prices yet.",
+        "plan-action": "Join model, search, storage, hosting and operating costs; label estimates and unknowns.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P2 · Explain time and cost",
+        "value": "Price Saqr using the cost of delivering a case."
+      },
+      "id": "11.01",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Realistic demand and full costs justify the chosen way of running it.",
+        "completion": "Break-even conclusions identify their assumptions or remain unresolved; university access is never presented as commercial margin.",
+        "cost": "Unused GPUs and operating work still cost money.",
+        "course-meaning": "Compare paying per request with running GPUs, including unused time and maintenance.",
+        "course-title": "Online AI or your own GPUs",
+        "has": "Online AI and local computer-use records.",
+        "leave-out": "Declaring GPUs cheaper from class access or busy-device timings alone.",
+        "lecture-meaning": "Paid capacity includes time without useful requests.",
+        "lecture-name": "Utilization, idle capacity & API/GPU break-even",
+        "missing": "Class GPU costs, realistic demand assumptions and a fair comparison.",
+        "plan-action": "Compare online and GPU costs with explicit demand, startup, idle-time and operating assumptions.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T1 · Establish the serving baseline",
+        "value": "Choose hosting that fits plausible customer usage and pricing."
+      },
+      "id": "11.02",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "The whole case costs less or finishes sooner without missing important facts.",
+        "completion": "The report traces amplification to stages; reduced context or calls do not silently remove mandatory conditions or hide incomplete outcomes.",
+        "cost": "Cutting too much can cause mistakes or more questions.",
+        "course-meaning": "Several agents and repeated attempts can multiply text, waiting and cost.",
+        "course-title": "Extra work from several agents",
+        "has": "Records usage for each attempt and work stage.",
+        "leave-out": "Optimising one call while ignoring extra failures and corrections.",
+        "lecture-meaning": "Multiple roles, histories, repair and retries multiply spending.",
+        "lecture-name": "Agent token amplification",
+        "missing": "Clear cost views for each agent and the complete case.",
+        "plan-action": "Use existing per-role records to count repeated instructions, repairs and retries per useful case.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P2 · Explain time and cost",
+        "value": "Locate costly loops before reducing evidence or agent work."
+      },
+      "id": "11.03",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Useful results, waiting and total cost justify keeping the change.",
+        "completion": "The report isolates quality, waiting and correction-inclusive cost effects, including regressions; no combined-change saving is invented.",
+        "cost": "Fair comparisons and human checking take time.",
+        "course-meaning": "Check whether faster or cheaper settings cause worse answers or more corrections.",
+        "course-title": "The price of a speed improvement",
+        "has": "Comparison tools and starting-point checks.",
+        "leave-out": "Several simultaneous optimisations or reporting only successful runs.",
+        "lecture-meaning": "Lower cost can reduce quality or worsen waiting.",
+        "lecture-name": "Caching, batching, quantization & routing tradeoffs",
+        "missing": "A one-change comparison of answers, waiting and all costs, including worse results.",
+        "plan-action": "Compare one supported change at a time; score answer quality and the full case cost.",
+        "plan-choice": "Test on the two GPUs",
+        "plan-package": "T1 · Establish the serving baseline",
+        "value": "Reject savings that create weaker buying decisions or more rework."
+      },
+      "id": "11.04",
+      "proposal": "class"
+    },
+    {
+      "fields": {
+        "adoption": "The alert tells someone what action to take and shows uncertain costs honestly.",
+        "completion": "Limits and uncertain reservations survive interruption; estimated, free, known and unpriced spending are clearly distinguished.",
+        "cost": "Estimates need upkeep; case limits do not cap every bill.",
+        "course-meaning": "Use spending rules, estimates and alerts; another AI agent is optional.",
+        "course-title": "Keeping spending visible and limited",
+        "has": "Fixed case budgets and limits on AI and search work.",
+        "leave-out": "An autonomous cost agent or a claim that case limits cap the cloud bill.",
+        "lecture-meaning": "Programs may monitor spending; tradeoffs still need authority.",
+        "lecture-name": "Cost agent, allowance & budget decisions",
+        "missing": "Buyer/team estimates, alerts and separate computer-running cost estimates.",
+        "plan-action": "Keep deterministic case caps; add useful buyer/team forecasts and spending alerts.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P2 · Explain time and cost",
+        "value": "Give buyers and operators a clear action before excessive spending."
+      },
+      "id": "11.05",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Every serious problem has a named owner and approval route.",
+        "completion": "Each duty has a responsible role and escalation/approval boundary; no extra sourcing agent is introduced.",
+        "cost": "Those people need time and clear responsibilities.",
+        "course-meaning": "Assign responsibility for running Saqr, preventing failures and controlling costs.",
+        "course-title": "Who keeps the product running",
+        "has": "Five sourcing roles, a case workflow and spending rules.",
+        "leave-out": "Three extra sourcing agents copied from the lecture’s operating personas.",
+        "lecture-meaning": "The lecture uses three roles to expose competing objectives.",
+        "lecture-name": "One service, DevOps/Reliability/Cost roles",
+        "missing": "Named operating owners and clear routes for asking for help.",
+        "plan-action": "Name human owners for deployment, incidents, reliability and cost using existing controls.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P4 · Deploy and recover safely",
+        "value": "Conflicting operating priorities have accountable owners and approval limits."
+      },
+      "id": "12.01",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Old actions stop and the buyer can still inspect what changed.",
+        "completion": "A changed input blocks stale publication/handover, identifies what changed and preserves prior evidence and usage history.",
+        "cost": "Rechecking can delay work and raise more questions.",
+        "course-meaning": "Agents may use different case versions; changed facts must stop outdated decisions.",
+        "course-title": "Stopping out-of-date decisions",
+        "has": "Version and freshness checks; the newest offline repair preserves concurrent buyer controls.",
+        "leave-out": "Another arbitration framework before checking the native version guards.",
+        "lecture-meaning": "Two sensible changes can conflict or use old state.",
+        "lecture-name": "Concurrent proposals & stale observations",
+        "missing": "Measured outcomes when buyer changes and agent work overlap.",
+        "plan-action": "Test changing briefs, quotes and evidence while other agent work is still running.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P5 · Finish controlled delegation",
+        "value": "An outdated agent proposal cannot authorise a current commercial action."
+      },
+      "id": "12.02",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Low prices cannot override failed or unproven must-haves, and scores can be reproduced.",
+        "completion": "Low price cannot bypass failed/unknown must-haves; eligible rankings reproduce from current offers and declared buyer weights.",
+        "cost": "Missing proof may leave no acceptable offer yet.",
+        "course-meaning": "Use buyer requirements and priorities to settle conflicting recommendations before comparing scores.",
+        "course-title": "When agents disagree",
+        "has": "Must-have checks, checked calculations and early supplier screening.",
+        "leave-out": "A low price compensating for a failed or unproven mandatory condition.",
+        "lecture-meaning": "Reject inadmissible choices before ranking preferences.",
+        "lecture-name": "Arbitration, floors/ceilings & priorities",
+        "missing": "A complete live run from offers to buyer decision; factual gaps remain.",
+        "plan-action": "Check mandatory gates and current evidence before applying buyer weights to eligible offers.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P5 · Finish controlled delegation",
+        "value": "Explain why an offer is eligible and preferred; unknown proof stays unknown."
+      },
+      "id": "12.03",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Routine exchanges work within limits and important decisions need current buyer approval.",
+        "completion": "Within-mandate routine messages proceed; boundary changes/commitments require buyer authority and stale approvals cannot authorize new actions.",
+        "cost": "Unusual replies can still require buyer help.",
+        "course-meaning": "Agents handle routine work within limits; the buyer approves important changes and commitments.",
+        "course-title": "Routine work and buyer approval",
+        "has": "Buyer mandates, approval gates, sandbox messages and an earlier research handover.",
+        "leave-out": "Asking permission for every routine exchange or allowing autonomous commitments.",
+        "lecture-meaning": "Review boundary changes before effects are executed.",
+        "lecture-name": "Human quality gate & reversible plan",
+        "missing": "A passing latest-fix completion and controlled live Outlook exchanges.",
+        "plan-action": "Carry existing mandates into Outlook exchanges and buyer approval of material changes.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P5 · Finish controlled delegation",
+        "value": "Reduce repetitive correspondence without surrendering commercial authority."
+      },
+      "id": "12.04",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "A permitted case finishes with traceable buyer-approved messages, acceptable buyer effort and no blind duplicate sends.",
+        "completion": "An authorized pilot completes RFQ→revisions→buyer decision→final notice; messages are traceable and uncertain sends reconcile without duplicates.",
+        "cost": "Email, unusual replies and uncertain delivery take substantial work.",
+        "course-meaning": "One coordinator moves the case forward while specialist agents do their parts.",
+        "course-title": "Five agents, one sourcing case",
+        "has": "Research, qualification and quotation tools; shared saved-case controls.",
+        "leave-out": "Treating a mailbox connection as proof that the whole negotiation journey works.",
+        "lecture-meaning": "Coordinate bounded tasks through a shared case.",
+        "lecture-name": "Planner / orchestrator & specialist execution",
+        "missing": "The complete live journey, Outlook exchanges and buyer-approved final messages.",
+        "plan-action": "Finish handoffs, Outlook monitoring/replies, bounded negotiation and the buyer communication dashboard.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P5 · Finish controlled delegation",
+        "value": "Delegate the case through an approved award or rejection message."
+      },
+      "id": "13.01",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Wrong-case access and unauthorized actions are blocked; these protections are required.",
+        "completion": "Denied access discloses nothing and malicious content cannot grant authority; target tests retain the same case/source boundaries.",
+        "cost": "Stricter checks can sometimes block legitimate work.",
+        "course-meaning": "Give each agent only the information and actions allowed for its case and job.",
+        "course-title": "Only the access each agent needs",
+        "has": "Access checks; private data stays local. Safe error-feedback changes passed software checks.",
+        "leave-out": "Instructions in supplier documents granting tool authority or access.",
+        "lecture-meaning": "Limit what each role and case principal can access or do.",
+        "lecture-name": "Scoped tools & least privilege",
+        "missing": "Wider malicious-document tests and checks at real external connections.",
+        "plan-action": "Keep native case permissions; test malicious supplier content and each new integration boundary.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P5 · Finish controlled delegation",
+        "value": "Protect buyer information and prevent unauthorised actions or cross-case disclosure."
+      },
+      "id": "13.02",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Advice has current supporting evidence, or clearly says what is still unknown.",
+        "completion": "Changed, expired or unsupported claims remain unresolved; recommendations link current permitted support or disclose the exact gap.",
+        "cost": "Fresh checks use time and storage; AI review can still miss errors.",
+        "course-meaning": "Keep original sources and history, then revisit advice when the facts change.",
+        "course-title": "Keeping the evidence and its dates",
+        "has": "Original sources and review checks; the latest test reviewed all 28 report items.",
+        "leave-out": "Treating AI review as independent truth or uncertainty as supplier qualification.",
+        "lecture-meaning": "Stored guidance and evidence can become stale or wrong.",
+        "lecture-name": "Runbook memory, freshness & provenance",
+        "missing": "Successful completion after the newest repairs; independent quality checks. AI review can still be wrong.",
+        "plan-action": "Retest the current complete-review repair; independently check conclusions against original sources.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P1 · Prove sourcing quality",
+        "value": "Make recommendations inspectable while exposing uncertain or stale support."
+      },
+      "id": "13.03",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Buyers can intervene and old approvals cannot authorize new commitments.",
+        "completion": "Stale or changed approvals cannot send; the buyer can pause/take over, and award/rejection notices match the approved outcome.",
+        "cost": "Too many approval requests bring the work back to the buyer.",
+        "course-meaning": "The buyer sets spending and action limits, approves important decisions and takes over exceptions.",
+        "course-title": "The buyer can step in",
+        "has": "Spending, buyer-authority and private-information controls.",
+        "leave-out": "Stale approvals authorising sends or uncertain sends being repeated blindly.",
+        "lecture-meaning": "Escalate changes outside the permitted operating boundary.",
+        "lecture-name": "Human gates for quality, spend & effects",
+        "missing": "Live buyer takeover and checks that final messages match approval.",
+        "plan-action": "Finish pause/takeover, exception handling and final messages bound to current buyer approval.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P5 · Finish controlled delegation",
+        "value": "Give buyers visibility and control while routine exchanges run within limits."
+      },
+      "id": "13.04",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "A fair comparison includes failures and buyer effort; only supported gains are claimed.",
+        "completion": "A report separates replays, class runs and buyer evidence; claimed improvements have baseline comparisons and unresolved limits stay visible.",
+        "cost": "Real examples and independent checking take time.",
+        "course-meaning": "Judge the finished sourcing result and buyer effort, not just passing software tests.",
+        "course-title": "Checking whether Saqr helps buyers",
+        "has": "Tests, comparison tools and honest records of incomplete real trials.",
+        "leave-out": "Claimed savings without evidence or excluding failed and unfinished cases.",
+        "lecture-meaning": "Score supported completion and escalation, not an exact agent path.",
+        "lecture-name": "Outcome/regression evaluation & audited autonomy",
+        "missing": "Independent answer quality, full-case buyer benefit and realistic paid operating evidence.",
+        "plan-action": "Compare supported outcomes, buyer effort, waiting and full cost with a credible simpler baseline.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P1 · Prove sourcing quality",
+        "value": "Find which agents and NLP improvements earn their maintenance cost."
+      },
+      "id": "13.05",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Problems are clear and actionable; confirm Week 14 requirements with Manzoor.",
+        "completion": "The agreed scenarios show recovery/limits, while replayed mail and incomplete live capability are explicitly distinguished.",
+        "cost": "Practice takes time; sample replies do not prove working email.",
+        "course-meaning": "Demonstrate ordinary work, busy periods and failures, including the system’s limits.",
+        "course-title": "Showing normal and difficult cases",
+        "has": "Recorded real trials, saved progress and offline repair checks.",
+        "leave-out": "An invented Week 14 rubric or simulated mail presented as live communication.",
+        "lecture-meaning": "Public outline only; full lesson remains locked.",
+        "lecture-name": "Normal / peak / failure demonstration",
+        "missing": "A full normal/busy/failure demonstration; detailed Week 14 requirements need confirmation.",
+        "plan-action": "Prepare normal, busy and failure/recovery demonstrations plus the agreed two-GPU work.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P4 · Deploy and recover safely",
+        "value": "Expose operational limits before promising a live service."
+      },
+      "id": "14.01",
+      "proposal": "use"
+    },
+    {
+      "fields": {
+        "adoption": "Each addition solves a real need or provides a necessary protection.",
+        "completion": "Each claim distinguishes proposed, implemented and validated work; pending evidence stays visible and proposal edits await separate approval.",
+        "cost": "Update the record as you learn more.",
+        "course-meaning": "Explain why each addition belongs in Saqr, with its benefits, costs and supporting evidence.",
+        "course-title": "Explaining your product choices",
+        "has": "Code, saved versions, usage records, test reports and your choices.",
+        "leave-out": "A claim that every lecture tool belongs in the startup.",
+        "lecture-meaning": "Explain measured choices, exclusions and limits.",
+        "lecture-name": "Technical defence & tradeoffs",
+        "missing": "Complete independent quality, cost and recovery evidence.",
+        "plan-action": "Keep a short record of each addition, its value, simpler alternative and remaining evidence.",
+        "plan-choice": "Include / finish",
+        "plan-package": "P1 · Prove sourcing quality",
+        "value": "Explain to Manzoor why the product uses or defers each course concept."
+      },
+      "id": "14.02",
+      "proposal": "use"
+    }
+  ],
+  "weeks": [
+    "week-1",
+    "week-2",
+    "week-3",
+    "week-4",
+    "week-5",
+    "week-6",
+    "week-7",
+    "week-8",
+    "week-9",
+    "week-10",
+    "week-11",
+    "week-12",
+    "week-13",
+    "week-14"
+  ],
+  "widths": [
+    "width: 11.9996%;",
+    "width: 18.9996%;",
+    "width: 17.9997%;",
+    "width: 21.9996%;",
+    "width: 14.9997%;",
+    "width: 14.0018%;"
+  ]
+}

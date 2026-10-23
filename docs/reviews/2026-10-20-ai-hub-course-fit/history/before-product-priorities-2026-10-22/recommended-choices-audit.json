@@ -1,0 +1,935 @@
+{
+  "date": "2026-10-22",
+  "authorization": "Add recommended choice and short reason for all eighty concepts in column four without changing personal choices, filters, layout or Master.",
+  "weeks": 14,
+  "concepts": 80,
+  "columns": 6,
+  "records": {
+    "01.01": {
+      "title": "Production lifecycle & inference harness",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete the buyer journey using the saved case and controls already built."
+      },
+      "existingContentUnchanged": true
+    },
+    "01.02": {
+      "title": "Transformer, tokens & attention",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Apply context limits to real briefs and quotations; use existing models."
+      },
+      "existingContentUnchanged": true
+    },
+    "01.03": {
+      "title": "Prefill / decode & bottlenecks",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Find the stage causing buyer delay before choosing an optimization."
+      },
+      "existingContentUnchanged": true
+    },
+    "01.04": {
+      "title": "KV cache, prefix reuse & placement",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test repeated instructions with caching off/on; retain current evidence and isolation."
+      },
+      "existingContentUnchanged": true
+    },
+    "01.05": {
+      "title": "Parallelism, MoE & disaggregation overview",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use the planned two-GPU comparison to establish fit and useful capacity."
+      },
+      "existingContentUnchanged": true
+    },
+    "01.06": {
+      "title": "SLO, throughput & goodput",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Measure correct, timely case completion so speed alone cannot hide failure."
+      },
+      "existingContentUnchanged": true
+    },
+    "01.07": {
+      "title": "MLflow, experiment tracking, registry & releases",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep versioned records; add MLflow only when files become inadequate."
+      },
+      "existingContentUnchanged": true
+    },
+    "02.01": {
+      "title": "GPU memory & KV growth",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Check realistic document lengths and concurrency before selecting the class model."
+      },
+      "existingContentUnchanged": true
+    },
+    "02.02": {
+      "title": "Continuous batching",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Compare engine batching settings for completed work versus buyer waiting."
+      },
+      "existingContentUnchanged": true
+    },
+    "02.03": {
+      "title": "PagedAttention",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Inspect and measure supported engine paging; do not build an allocator."
+      },
+      "existingContentUnchanged": true
+    },
+    "02.04": {
+      "title": "Prefix caching & long context",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Reuse the prefix-cache test with long quotes and changing supplier terms."
+      },
+      "existingContentUnchanged": true
+    },
+    "02.05": {
+      "title": "Engine vs runtime",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Name who operates and recovers each application and model-serving component."
+      },
+      "existingContentUnchanged": true
+    },
+    "02.06": {
+      "title": "Router, P/D, NIXL, KVBM & Planner",
+      "workType": "defer",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "The larger fleet stack adds operating work before Saqr has multiple serving pools."
+      },
+      "existingContentUnchanged": true
+    },
+    "02.07": {
+      "title": "Failure, observability & prompt cost",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Join existing records so slow, failed and costly cases are explainable."
+      },
+      "existingContentUnchanged": true
+    },
+    "03.01": {
+      "title": "Fair serving benchmark",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use one matched-task benchmark for the API and feasible class endpoint."
+      },
+      "existingContentUnchanged": true
+    },
+    "03.02": {
+      "title": "PagedAttention & memory reuse",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Reuse the memory test to identify pressure, failed requests and repeated work."
+      },
+      "existingContentUnchanged": true
+    },
+    "03.03": {
+      "title": "Continuous batching & chunked prefill",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test mixed short/long tasks so throughput gains do not hide longer waits."
+      },
+      "existingContentUnchanged": true
+    },
+    "03.04": {
+      "title": "Automatic prefix caching",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Reuse the shared cache-off/on comparison; measure benefit rather than assume it."
+      },
+      "existingContentUnchanged": true
+    },
+    "03.05": {
+      "title": "TensorRT, compilation & ONNX",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep working ONNX scoring; defer main-model conversion until profiling justifies it."
+      },
+      "existingContentUnchanged": true
+    },
+    "03.06": {
+      "title": "Lab load matrix & streaming metrics",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use the shared load matrix to measure waits, errors and unfinished work."
+      },
+      "existingContentUnchanged": true
+    },
+    "04.01": {
+      "title": "Engine / Dynamo runtime boundary",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep case coordination separate from model hosting; Dynamo is not currently required."
+      },
+      "existingContentUnchanged": true
+    },
+    "04.02": {
+      "title": "KV-aware routing",
+      "workType": "class",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Start replica tests with simple routing; add cache-aware routing only for measured need."
+      },
+      "existingContentUnchanged": true
+    },
+    "04.03": {
+      "title": "Prefill/decode disaggregation",
+      "workType": "class",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Separate prefill/decode pools add transfer work; first establish a simpler serving baseline."
+      },
+      "existingContentUnchanged": true
+    },
+    "04.04": {
+      "title": "NIXL & KV block management",
+      "workType": "class",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "No selected class design yet requires cross-worker KV transfers or NIXL."
+      },
+      "existingContentUnchanged": true
+    },
+    "04.05": {
+      "title": "Planner, Grove/placement & elastic scaling",
+      "workType": "defer",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Two class GPUs do not justify operating fleet placement and scaling controllers."
+      },
+      "existingContentUnchanged": true
+    },
+    "04.06": {
+      "title": "Fleet failures & agentic load",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Rehearse existing recovery before live use; preserve progress and uncertain charges."
+      },
+      "existingContentUnchanged": true
+    },
+    "05.01": {
+      "title": "GPU anatomy, tensors & collectives",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Profile hardware/model fit first so the remaining experiments are feasible."
+      },
+      "existingContentUnchanged": true
+    },
+    "05.02": {
+      "title": "Data parallelism",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test two independent copies only if the model fits each GPU."
+      },
+      "existingContentUnchanged": true
+    },
+    "05.03": {
+      "title": "Pipeline parallelism",
+      "workType": "class",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Add a pipeline split only when a justified model cannot use the simpler setup."
+      },
+      "existingContentUnchanged": true
+    },
+    "05.04": {
+      "title": "Lab 08 engine selection & KV routing",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Choose one engine-policy comparison with Manzoor; keep other factors fixed."
+      },
+      "existingContentUnchanged": true
+    },
+    "05.05": {
+      "title": "FIFO, SJF, priority & EDF",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep queues; add priority only if measured waiting shows a fairness problem."
+      },
+      "existingContentUnchanged": true
+    },
+    "05.06": {
+      "title": "Adaptive batching / SLO controller",
+      "workType": "defer",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "A feedback controller adds tuning risk before fixed batching policies are evaluated."
+      },
+      "existingContentUnchanged": true
+    },
+    "06.01": {
+      "title": "Pipeline stages & bubbles",
+      "workType": "class",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Pipeline-idle analysis is unnecessary until pipeline serving is actually selected."
+      },
+      "existingContentUnchanged": true
+    },
+    "06.02": {
+      "title": "Tensor parallelism",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test a supported split only for a genuine model-fit or memory question."
+      },
+      "existingContentUnchanged": true
+    },
+    "06.03": {
+      "title": "MoE, expert parallelism & all-to-all",
+      "workType": "class",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Understand MoE now; defer expert distribution until the chosen setup requires it."
+      },
+      "existingContentUnchanged": true
+    },
+    "06.04": {
+      "title": "Hybrid parallelism & topology",
+      "workType": "defer",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Combined parallel methods add complexity without a demonstrated model or demand requirement."
+      },
+      "existingContentUnchanged": true
+    },
+    "06.05": {
+      "title": "Profiling, precision & debugging",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep profiling and quality checks; change precision only for measured benefit."
+      },
+      "existingContentUnchanged": true
+    },
+    "07.01": {
+      "title": "Cluster / request / engine schedulers",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep case queues distinct from model queues and make waiting visible."
+      },
+      "existingContentUnchanged": true
+    },
+    "07.02": {
+      "title": "Time slicing, MPS & MIG",
+      "workType": "defer",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "GPU sharing adds interference/isolation work before a shared-accelerator need is established."
+      },
+      "existingContentUnchanged": true
+    },
+    "07.03": {
+      "title": "Quotas, priorities & admission",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete fair buyer admission before several buyers share the service."
+      },
+      "existingContentUnchanged": true
+    },
+    "07.04": {
+      "title": "Preemption & cancellation",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep cancellation/accounting; expose in-flight work and reconcile before any retry."
+      },
+      "existingContentUnchanged": true
+    },
+    "07.05": {
+      "title": "Gang placement, fragmentation & topology",
+      "workType": "defer",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Simple device allocation is enough until real competing multi-GPU jobs require placement."
+      },
+      "existingContentUnchanged": true
+    },
+    "08.01": {
+      "title": "Engine, model server, platform & replica",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Use class evidence to choose hosting; keep production ownership and costs explicit."
+      },
+      "existingContentUnchanged": true
+    },
+    "08.02": {
+      "title": "Startup, liveness, readiness & draining",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Add target readiness and shutdown checks so deployment preserves ongoing cases."
+      },
+      "existingContentUnchanged": true
+    },
+    "08.03": {
+      "title": "Cold starts, warm replicas & startup budget",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Measure cold/warm waits in the shared benchmark before paying for idle capacity."
+      },
+      "existingContentUnchanged": true
+    },
+    "08.04": {
+      "title": "Rolling, blue-green, canary, shadow & rollback",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish a simple release/rollback path before exposing buyers to updates."
+      },
+      "existingContentUnchanged": true
+    },
+    "08.05": {
+      "title": "Model choice, classifiers, cascade & fallback",
+      "workType": "class",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "First establish single-model quality and costs; extra models add routing and fallback work."
+      },
+      "existingContentUnchanged": true
+    },
+    "08.06": {
+      "title": "Cache mechanisms & semantic similarity thresholds",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep guarded evidence caches; defer semantic answers unless low-risk reuse proves useful."
+      },
+      "existingContentUnchanged": true
+    },
+    "08.07": {
+      "title": "RAG, top-K, reranking, adaptive retrieval & packing",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep working retrieval; independent labels and comparisons should guide further tuning."
+      },
+      "existingContentUnchanged": true
+    },
+    "08.08": {
+      "title": "Cost minimization with quality/latency constraints",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Join quality, waiting and full cost; execute the planned study when ready."
+      },
+      "existingContentUnchanged": true
+    },
+    "08.09": {
+      "title": "Worker policies, gateway telemetry & failure tests",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep report-review repairs; verify failures and bursts before a shared pilot."
+      },
+      "existingContentUnchanged": true
+    },
+    "08.10": {
+      "title": "LoRA adapters",
+      "workType": "defer",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Keep LoRA for later capstone work after evidence/prompt improvements leave persistent errors."
+      },
+      "existingContentUnchanged": true
+    },
+    "08.11": {
+      "title": "Model multiplexing",
+      "workType": "defer",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Dynamic model loading is premature while one runtime generation model remains the baseline."
+      },
+      "existingContentUnchanged": true
+    },
+    "08.12": {
+      "title": "Scale to zero / paused sessions",
+      "workType": "class",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Select the host first; pausing is useful only when billing and waiting justify it."
+      },
+      "existingContentUnchanged": true
+    },
+    "08.13": {
+      "title": "Capacity, target utilization & failure headroom",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Set buyer-concurrency limits from useful completion, with headroom for failures."
+      },
+      "existingContentUnchanged": true
+    },
+    "09.01": {
+      "title": "Switchyard / model routing",
+      "workType": "class",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "First measure the single-model baseline; a router adds models, errors and upkeep."
+      },
+      "existingContentUnchanged": true
+    },
+    "09.02": {
+      "title": "Dynamo / KV-aware worker routing",
+      "workType": "class",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Reuse simple replica routing first; defer Dynamo/KV-aware selection until queues justify it."
+      },
+      "existingContentUnchanged": true
+    },
+    "09.03": {
+      "title": "P/D pools, Planner & proactive scaling",
+      "workType": "defer",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Proactive scaling needs recurring demand evidence and startup costs that are not yet measured."
+      },
+      "existingContentUnchanged": true
+    },
+    "09.04": {
+      "title": "DevOps agent & guarded changes",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish reviewed deployment/recovery scripts; an autonomous infrastructure agent can wait."
+      },
+      "existingContentUnchanged": true
+    },
+    "10.01": {
+      "title": "SLI, SLO, SLA, error budget & burn",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Set internal pilot targets now; promise contractual service levels only with evidence."
+      },
+      "existingContentUnchanged": true
+    },
+    "10.02": {
+      "title": "Timeout, retry, breaker & load shedding",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep bounded failure controls; add breakers only where rehearsals expose a gap."
+      },
+      "existingContentUnchanged": true
+    },
+    "10.03": {
+      "title": "Terraform plan / apply / state",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep one reproducible deployment path; adopt Terraform only if the target needs it."
+      },
+      "existingContentUnchanged": true
+    },
+    "10.04": {
+      "title": "Pulumi",
+      "workType": "class",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Choose one deployment approach; a second infrastructure tool is not a current product need."
+      },
+      "existingContentUnchanged": true
+    },
+    "10.05": {
+      "title": "Drift, human gates & recovery",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Rehearse target recovery without reviving revoked permissions or losing later usage."
+      },
+      "existingContentUnchanged": true
+    },
+    "11.01": {
+      "title": "Input, output, cached tokens & cost",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete case accounting; free API quota does not establish paid operating costs."
+      },
+      "existingContentUnchanged": true
+    },
+    "11.02": {
+      "title": "Utilization, idle capacity & API/GPU break-even",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use class measurements to compare realistic API/GPU costs and demand assumptions."
+      },
+      "existingContentUnchanged": true
+    },
+    "11.03": {
+      "title": "Agent token amplification",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Measure repeated prompts and loops before reducing calls or context."
+      },
+      "existingContentUnchanged": true
+    },
+    "11.04": {
+      "title": "Caching, batching, quantization & routing tradeoffs",
+      "workType": "class",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Compare one change at a time in the shared benchmark, including quality regressions."
+      },
+      "existingContentUnchanged": true
+    },
+    "11.05": {
+      "title": "Cost agent, allowance & budget decisions",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep deterministic caps; complete forecasts and alerts without adding a cost agent."
+      },
+      "existingContentUnchanged": true
+    },
+    "12.01": {
+      "title": "One service, DevOps/Reliability/Cost roles",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Assign operating duties to people and controls while retaining five sourcing roles."
+      },
+      "existingContentUnchanged": true
+    },
+    "12.02": {
+      "title": "Concurrent proposals & stale observations",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep stale-state guards and verify changed briefs/quotes stop outdated decisions."
+      },
+      "existingContentUnchanged": true
+    },
+    "12.03": {
+      "title": "Arbitration, floors/ceilings & priorities",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep qualification and arithmetic ahead of price ranking; expose missing evidence."
+      },
+      "existingContentUnchanged": true
+    },
+    "12.04": {
+      "title": "Human quality gate & reversible plan",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish routine exchanges within limits and buyer approval for material changes and outcomes."
+      },
+      "existingContentUnchanged": true
+    },
+    "13.01": {
+      "title": "Planner / orchestrator & specialist execution",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete handoffs and Outlook exchanges so buyers can delegate the whole sourcing case."
+      },
+      "existingContentUnchanged": true
+    },
+    "13.02": {
+      "title": "Scoped tools & least privilege",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Retain native permissions and private-local processing; test target integration boundaries."
+      },
+      "existingContentUnchanged": true
+    },
+    "13.03": {
+      "title": "Runbook memory, freshness & provenance",
+      "workType": "check",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep implemented full-report review; verify it on a fresh authorized case."
+      },
+      "existingContentUnchanged": true
+    },
+    "13.04": {
+      "title": "Human gates for quality, spend & effects",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish buyer takeover, exceptions and approved award/rejection controls before live communication."
+      },
+      "existingContentUnchanged": true
+    },
+    "13.05": {
+      "title": "Outcome/regression evaluation & audited autonomy",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Evaluate complete outcomes and buyer work before claiming product improvement."
+      },
+      "existingContentUnchanged": true
+    },
+    "14.01": {
+      "title": "Normal / peak / failure demonstration",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Demonstrate normal, busy and failed cases; label simulated communication honestly."
+      },
+      "existingContentUnchanged": true
+    },
+    "14.02": {
+      "title": "Technical defence & tradeoffs",
+      "workType": "need",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep a concise claim/decision record linking selected work to evidence and limitations."
+      },
+      "existingContentUnchanged": true
+    }
+  },
+  "choiceCounts": {
+    "use": 42,
+    "class": 18,
+    "later": 20
+  },
+  "workTypeCounts": {
+    "need": 19,
+    "check": 23,
+    "class": 29,
+    "defer": 9
+  },
+  "reasonWords": {
+    "average": 11.5,
+    "maximum": 14
+  },
+  "classComparisons": [
+    "Baseline, load and full cost",
+    "Supported batching, memory and chunked prefill settings",
+    "Prefix caching off/on with current evidence",
+    "Feasible two-GPU layout; copies or supported split conditional on model/hardware"
+  ],
+  "limits": [
+    "Reviewer choices are advice, not personal decisions or approval",
+    "Use in Saqr retains existing capabilities and completes gaps, not every named tool",
+    "Class candidates may be recommended Later to keep the first experiment focused",
+    "Later defers implementation, not learning or assigned labs",
+    "Class setup/results remain planned; no product/runtime/quality/hosting claim changes"
+  ],
+  "preservation": {
+    "all960ExistingFieldsUnchanged": true,
+    "columnTwoThreeFiveAndPersonalCellsByteIdentical": true,
+    "allPriorStructuredConceptDataUnchanged": true,
+    "weeklyGroupsRowspansAndSixColumnsUnchanged": true,
+    "workTypesAndFilterMembershipUnchanged": true,
+    "stylesheetResizeControlsAndTestsByteIdentical": true,
+    "personalChoiceLogicUntouched": true,
+    "previousViewAndAuditsPreserved": true,
+    "masterMatchesLock": true,
+    "courseProductAndOtherChatUntouched": true
+  },
+  "browserCheck": {
+    "status": "Passed",
+    "all80ChoiceAndReasonPairsMatchStructuredReview": true,
+    "recommendationCounts": {
+      "Use in Saqr": 42,
+      "Try in class": 18,
+      "Later": 20
+    },
+    "savedChoicesPreserved": [
+      [
+        "decision-concept-01-01",
+        "use"
+      ],
+      [
+        "decision-concept-01-02",
+        "later"
+      ],
+      [
+        "decision-concept-01-03",
+        "use"
+      ],
+      [
+        "decision-concept-01-04",
+        "later"
+      ],
+      [
+        "decision-concept-01-05",
+        "test"
+      ],
+      [
+        "decision-concept-01-06",
+        "use"
+      ],
+      [
+        "decision-concept-01-07",
+        "use"
+      ],
+      [
+        "decision-concept-02-02",
+        "use"
+      ],
+      [
+        "decision-concept-02-03",
+        "use"
+      ]
+    ],
+    "filtersPreserved": {
+      "recommendation-filter": [
+        "need"
+      ],
+      "personal-filter": []
+    },
+    "columnWidthsPreserved": [
+      "9.78993%",
+      "14.8433%",
+      "19.0036%",
+      "19.7528%",
+      "21.9896%",
+      "14.6207%"
+    ],
+    "visibleSummary": "19 of 80 concepts · 9 personal choices",
+    "resizeHandles": 5,
+    "noPageHorizontalOverflow": true,
+    "consoleErrors": [],
+    "visualCheck": "Reviewer choice/reason at top of column four, with personal decisions retained in column six and previous work details below.",
+    "screenshot": {
+      "path": "preview.png",
+      "sha256": "6300ef3d1a380f17dd7385bda9cac3f85cc13f45fb96c2b70b1960ff39d81af0"
+    }
+  },
+  "focusedPreferenceTests": {
+    "command": "node --test docs/reviews/2026-10-20-ai-hub-course-fit/decision-controls.test.cjs",
+    "passed": 6,
+    "failed": 0
+  },
+  "archiveFilesVerified": 15,
+  "changedArchivedFiles": [
+    "index.html",
+    "build_review.py",
+    "review.json",
+    "scope.json",
+    "verification.json",
+    "preview.png"
+  ],
+  "concurrentExternalChangesObserved": [],
+  "masterSha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+}

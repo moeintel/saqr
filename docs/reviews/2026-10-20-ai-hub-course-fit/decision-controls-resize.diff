@@ -1,0 +1,42 @@
+--- before/column-resize.js
++++ column-resize.js
+@@ -7,17 +7,27 @@
+   const headers = [...table.querySelectorAll('thead th')];
+   if (columns.length < 2 || columns.length !== headers.length) return;
+ 
+-  const key = 'saqr.course-fit.column-widths.v1';
++  const key = 'saqr.course-fit.column-widths.v2';
+   const measured = columns.map(col => col.getBoundingClientRect().width);
+   const total = measured.reduce((a, b) => a + b, 0);
+   if (!total) return;
+   const defaults = measured.map(width => width / total * 100);
+-  const minimum = defaults.map((width, i) => Math.min(width, i === 0 ? 7 : 12));
++  const minimum = defaults.map((width, i) => Math.min(width, i === 0 ? 6 : 10));
+   let widths = [...defaults];
+   let drag = null;
+   const handles = [];
+   try {
+-    const saved = JSON.parse(localStorage.getItem(key));
++    let saved = JSON.parse(localStorage.getItem(key));
++    // Retain the five-column proportions when adding the personal-choice column.
++    if (saved === null && columns.length === 6) {
++      const previous = JSON.parse(localStorage.getItem('saqr.course-fit.column-widths.v1'));
++      if (Array.isArray(previous) && previous.length === 5 &&
++          previous.every(n => Number.isFinite(n) && n > 0) &&
++          Math.abs(previous.reduce((a, b) => a + b, 0) - 100) < 0.01) {
++        const personal = defaults[5];
++        saved = [...previous.map(width => width * (100 - personal) / 100), personal];
++      }
++    }
+     if (Array.isArray(saved) && saved.length === columns.length &&
+         saved.every((n, i) => Number.isFinite(n) && n >= minimum[i] - 0.001) &&
+         Math.abs(saved.reduce((a, b) => a + b, 0) - 100) < 0.01) widths = saved;
+@@ -57,7 +67,7 @@
+     finish(true);
+     widths = [...defaults];
+     apply();
+-    try { localStorage.removeItem(key); } catch { /* Optional. */ }
++    save();
+   }
+ 
+   headers.slice(0, -1).forEach((header, i) => {

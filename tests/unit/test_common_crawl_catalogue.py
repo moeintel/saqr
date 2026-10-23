@@ -44,9 +44,21 @@ def test_archive_record_cap_counts_nonmatching_records():
     with pytest.raises(ValueError,match='record allowance'):list(records(warc('Irrelevant public text has enough characters.')*3,terms=['photography'],max_records=2))
 
 
-def test_summary_rejects_huge_lines_and_blocks():
+def test_summary_rejects_huge_lines_and_invalid_block_ranges():
     with pytest.raises(ValueError):c.summary_lines(b'a'*20000+b'\n')
-    with pytest.raises(ValueError):c.summary_lines(b'ae,a)/ 20250101000000\tcdx-00000.gz\t0\t9999999\t1\n')
+    with pytest.raises(ValueError):c.summary_lines(b'ae,a)/ 20250101000000\tcdx-00000.gz\t0\t9223372036854775808\t1\n')
+    rows=c.summary_lines(b'ae,a)/ 20250101000000\tcdx-00000.gz\t0\t9999999\t1\n')
+    assert rows[0]['length']==9999999
+    with pytest.raises(ValueError,match='Compressed catalogue block'):c.captures(b'x'*(c.BLOCK_LIMIT+1),'CC-MAIN-2025-01',AutomaticDiscovery())
+
+
+def test_robots_capture_is_counted_and_not_admitted_as_supplier_archive():
+    import gzip,json
+    row={'url':'https://studio.ae/robots.txt','status':'200','mime':'text/plain',
+         'filename':'crawl-data/CC-MAIN-2025-01/segments/fixture/robotstxt/robots.warc.gz','offset':'0','length':'100'}
+    raw=gzip.compress(('ae,studio)/robots.txt 20250101000000 '+json.dumps(row)+'\n').encode())
+    candidates,count=c.captures(raw,'CC-MAIN-2025-01',AutomaticDiscovery())
+    assert candidates==[] and count==1
 
 
 def test_idn_normalization_and_company_caps_use_offline_suffix_data():

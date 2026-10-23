@@ -1,0 +1,70 @@
+{
+  "at": "2026-10-22T21:29:12.163224+00:00",
+  "test_result": "failed_before_review",
+  "full_agent_validation": false,
+  "gate": {
+    "calls": 2,
+    "seconds": [
+      8.376,
+      2.736
+    ],
+    "full_schema_and_native_checks": "pass",
+    "semantic_verdict_differences": 1,
+    "items": 6,
+    "independent_quality_proven": false
+  },
+  "native_test": {
+    "local_checkpoints": 2,
+    "model_calls": 1,
+    "task": "research_plan",
+    "seconds": 12.786,
+    "http_status": 200,
+    "finish_reason": "stop",
+    "format": "invalid_json_at_eof_and_misnested_fields",
+    "accepted_drafts": 0,
+    "review_calls": 0,
+    "settled_review_items": 0,
+    "correction_cycles": 0,
+    "public_candidates": 0,
+    "provisional_rows": 3,
+    "handover": false,
+    "new_actions": 3,
+    "total_actions": 82,
+    "ceiling": 138,
+    "reported_input_units": 9219,
+    "reported_output_units": 10406,
+    "new_conservative_native_units": 69449,
+    "cumulative_native_units": 1358120,
+    "no_retry_continuation_or_top_up": true
+  },
+  "privacy": {
+    "owner_only_suppliers_unchanged": 616,
+    "imported_records_unchanged": 2414,
+    "owner_reads": 616,
+    "other_principal_denials": 616,
+    "needs_review_preserved": true,
+    "erp_transmitted": false
+  },
+  "runtime": {
+    "hybrid": "on",
+    "tinybert": "applied",
+    "ordinary_services_restored": true,
+    "temporary_observer_removed": true,
+    "finite_awake_guard_removed": true,
+    "collection_stopped": true,
+    "active_research": 0
+  },
+  "excluded_activity": {
+    "crawling": false,
+    "messages": false,
+    "purchases": false,
+    "sharing": false,
+    "handover": false,
+    "git_publishing": false
+  },
+  "new_unimplemented_findings": [
+    "Draft format invalid at EOF; a guessed closure still fails full schema",
+    "Generic connection/uncertain-usage notice misdescribes a received malformed answer"
+  ],
+  "private_output_in_git": false
+}

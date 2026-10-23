@@ -1,0 +1,47 @@
+{
+  "status": "proposed_not_implemented",
+  "date": "2026-10-21",
+  "scope": "Evidence-bound early mandatory screening and matching vertical architecture explanation",
+  "source_sha256": {
+    "backend/src/saqr/contracts/schemas.py": "c0d721ed0063681d3beb0938bd561ef0114079d631a468c87f3800ec74f50ae5",
+    "backend/src/saqr/contracts/research.py": "494811232a8bd4a14e8b573309676bb1603017263e223c0b2e9817c62d9e9586",
+    "backend/src/saqr/language/matching/gates.py": "fc48a533a2d42589a7bbf5b7867b8704740f2fb926bba219657e7f2f48906c84",
+    "backend/src/saqr/agents/qualification.py": "360bdd63dd24289205917cd2fbb0ad72cce7c713926a96c7f1f24b5fe5f5711b",
+    "backend/src/saqr/workflows/research_order.py": "a5edd95fba8215937e32efa5956d2f165d9485377ddc41b9fc47c5c08609a4eb",
+    "backend/src/saqr/workflows/unified_retrieval.py": "bccc04dec6bbe148ff619e1db28391750b3187350311a7513ced6a0f70e80a27",
+    "backend/src/saqr/workflows/hybrid_retrieval.py": "49a229207bcb3b0f6796462ed7ff0618123d3bcdbb2f0619a4198b14ce466631",
+    "backend/src/saqr/workflows/reranking.py": "9721d0e4ed88aa70f9bb3615dcdf63a7026fb8d718d28793628197fae7a4cba9",
+    "backend/src/saqr/workflows/research_report.py": "66869c1162b1b8c419d04416e9fa4827fec5cf0433f529280057b02ce81a3ae6",
+    "backend/src/saqr/workflows/research_privacy.py": "140e8e8cb098da8d776b60df32a8a658bbeb675fceabc405acbd83d7a90c2273",
+    "web/src/agents/research-report.js": "d78668c0ef1a1c7b566bcd16114fbbcabae42461853ac5ccf32473acf4207994",
+    "config/internal-directory-template.json": "f5c5ba9eb11f2613d5544c12704f2e1520ba2c84b7635b7a834f7283064f0567",
+    "docs/architecture.md": "fb6336f40f689dc0b607212bcb6e34adea1efe36b02735beed2fff80967e1396",
+    "five-agents-concepts.html": "d6731b314b184ec918fa984f8b180301cc728a5d13532691fb0c5f8c1d009ee9",
+    "AGENTS.md": "cfddbe299226bf9a4053e73d7b0c016c76ea771b90b6f3cef71cd12a362bbc5b",
+    "backend/src/saqr/workflows/unified_research.py": "d159ec7c6c6907808d6067b01964dfa437e4b2d1b555c47f271227897614d675",
+    "backend/src/saqr/workflows/supplier_collection.py": "78ffe7de070f5aa8d90491e195fc10f0f2d8ddf7de0784984b7e893faa37cc12",
+    "backend/src/saqr/workflows/focused_discovery.py": "03c9184c61974093b6cf7ef0e61b9c787a794fc31e897923b76e12bfa7ff53ee",
+    "backend/src/saqr/workflows/research_authorization.py": "40f94cf668f6122aab1c7bf14ef65d3f20fc340114dda030d0ec2e63d0f25654",
+    "backend/src/saqr/workflows/research_correction.py": "d0d0bfacf7510e163f6c62a96f01f613c4303e66ba62762f46cafe1d625484ca"
+  },
+  "excluded_actions": [
+    "product_mutation",
+    "runtime_config_change",
+    "private_supplier_change",
+    "crawling",
+    "external_model_call",
+    "supplier_message",
+    "purchase",
+    "push_merge"
+  ],
+  "review_html_sha256": "c44b2713c271eaf89f590cf3cb0406ea89acc422f3171fd7e53ec51511a233eb",
+  "diagram_preference": "Top-to-bottom numbered flow, parallel search branches, short labels, optional detail below; Commercial Centre theme.",
+  "revision": 2,
+  "previous_revision": "history/v1-before-visible-collection",
+  "diagram_revision_scope": [
+    "Expose existing authorized collection and index/vector refresh path.",
+    "Expose shared Model Service/public-only synthesis and local private composition.",
+    "Expose complete review, partial/blocked outcomes, durable case/usage and selected handover.",
+    "Preserve automatic-public semantics; no new zero-result prerequisite."
+  ]
+}

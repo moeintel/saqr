@@ -1,0 +1,105 @@
+{
+  "approval_sha256": "5ebd6eca7524434e2feb823dc1eeb24de4925d7e1cd904983485362b352cec50",
+  "successors": {
+    "backend/src/saqr/model_service/providers/openai_compatible.py": {
+      "before": "ecc7914b2b2c5bb5e1412420141c879fdf861f1cf677325a5e8188b24dbb5d80",
+      "after": "f81c27539dc825b278e71458f63283893bdb8b175757d9dcf0d0fd29025e27ea",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "backend/src/saqr/model_service/providers/transport.py": {
+      "before": "2609d880e6c8d3ff637bfbef9a129bc6e2f663c0e9bd251c1ae7bb67ca33eab8",
+      "after": "9cdbba42049d2369059a6c7b7668292468b9ac6ff0a7e620ee66940943db6873",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "backend/src/saqr/workflows/market_research.py": {
+      "before": "2d7be9b9a0d19276df3340c356f2322c71e4120c9708c3e7e3cdad1c46967ca0",
+      "after": "cccbf4ed9850250b76541ad0b037ec379da7a928186b65138a9e46e47c33aa80",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "tests/integration/test_ifm_draft_latency_flow.py": {
+      "before": "65566aa23e28f9d6c687188e7e353103278e952cc7eee169599595bcb0698ab5",
+      "after": "001394fc7e7c1a0e1aedf55144f9eeda31eda23a056831b4ee3141aabb5576c8",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "tests/integration/test_ifm_answer_phase_flow.py": {
+      "before": "0c17f905f8bdc6e0926f043125140a1fa4fdeaab64854dd4046525ce118aeced",
+      "after": "b76100facd78972d26aef8df6cedcd2dea2373010fcebd63d4467a57993e7ba9",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "tests/unit/test_bounded_research_transport.py": {
+      "before": "fac98bb6794489d5f11edee6b232db55889c7e2a0c6ac584bc07331d0ebc1dad",
+      "after": "e2889a0a99224f883808d41f377673098cb78ce5b65a6205bf946dbb0b54c787",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "tests/integration/test_long_source_review.py": {
+      "before": "2d662dfd324f10d1166a109ef10ceec640c4599c0eef3ac074b3d80a4ee35df2",
+      "after": "d4776ca0451d5e65bd785803a9246f2843b997b239274ca1d20c114b0e03ba34",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "tests/integration/test_live_research_protocol.py": {
+      "before": "e5b46e6868777d4be080a9ee5ca60e81d86869c7fbbd1fabaeebef764e165cd2",
+      "after": "e071544fc608504d2c845e2387f944deb4a498bc101be342fc05f802b06d87f6",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "tests/integration/test_agent_completion_repair.py": {
+      "before": "b983a890209fdb539996b48009fc1b06a9faedfe67283a9204c03d7d7675df3d",
+      "after": "3f0ba41f11310ef7750f5e818e5299c17c949c92b203928118eae162d1967d9e",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "AGENTS.md": {
+      "before": "4c100bfac47dcd69fd9ea33adc306408868327a346349932e84c3ae2aa2e42f0",
+      "after": "8f83c2bcd18cf1b6d75256426e71d8d35b70247a20c6ca95dda9ea3acb9a0a10",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "README.md": {
+      "before": "3bd7b6becde66603291b6642bba47cfbd5ee4ee91c6c02126def8fe5007a1c12",
+      "after": "7b954aaa6794894d9aba657d3e2e8a4da8a5fbc8e861bc9ac05ad5e1bb3730f3",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "backend/README.md": {
+      "before": "97a5625dfc8bf8d8a44c1b9f4e2908888bb6f9b238ee097bfee91cc123afc5fe",
+      "after": "479be9dd07eb6e70e92b413ffdd1fef4c24b744c999c306cbb5e3bedf0c2324e",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "docs/architecture.md": {
+      "before": "9aec485a993a3cb76325771617feea920e3413b78155c0aa14edae3c863b0dbe",
+      "after": "34f87bef6b0f6a6eddb439638399817f9c68d4dec33ba4d718278abb7b709cc8",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "3ef1e0a2f0addb6e211df5a16520d929037b501cc6e51ac3890c8770c0ea682f",
+      "after": "97e8180a42955ac2d7d6a4967205b5f6593776f220a7900b2b32afc2eab6cee9",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "web/src/settings-center.js": {
+      "before": "d8e37e0047495fbbce96a05174c25b2abf2aabe6734db55a33995589ab718561",
+      "after": "ea3be6317e6ff767baf2e2dda89d489fd26d85b89c22f9d943b1aae555594efc",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "five-agents-concepts.html": {
+      "before": "c9dbafeee69ff5a353462e80b4800db83ab8e3df48b844d6c649ff58e69c16fa",
+      "after": "40b99f8e3259a1447cdfbec649f8a62289bba4aa6fc8cf8a15f3819b78f94db5",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "web/tests/helpers/local-login-successor.js": {
+      "before": "66f3d2c32cf8404c51c939e32a7d8d2446b172afde5b16b5d73dd24096a9978e",
+      "after": "6b7167e2c799f80757ecae3feca7b972752ff79819a952ab39c64a70302ab652",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "web/tests/completion-audit.test.js": {
+      "before": "0fa62aada8a41bf3b75150515b9ac98f0df73367526a6289e8caab21ddd90eab",
+      "after": "0a57aea7148d436fbb4b647272ce65f8edee78164aa2f4abbce0a1c153abf60f",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "web/tests/requirement-screening.test.js": {
+      "before": "ec41f1875f82f77104448fe4faa01d6c61041da055ea5b53123c36d28b5acbe6",
+      "after": "e18ed6d75d107d33f0a07685de30b92824790e90bfcf0794cf1a273345a08f00",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    },
+    "docs/reviews/2026-10-22-keyed-quote-repair/index.html": {
+      "before": "7cd720e390e19ddda007a1ed139ba47142e866682d910f9240a2342f1045ea49",
+      "after": "95f7352688ddde299a7e2d4f719ca56ab27e4ac7d02a1b88df0108ee7b0abac5",
+      "reason": "Explicitly approved IFM review deadline/buffered timeout observation; required exact synchronization and one bounded Saved-only validation."
+    }
+  }
+}

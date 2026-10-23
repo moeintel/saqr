@@ -1,0 +1,1527 @@
+{
+  "status": "Source, 98-row semantic audit and final browser checks passed",
+  "asOf": "2026-10-22T20:27:01.354916+00:00",
+  "rowsAudited": 98,
+  "sourceRecords": "build-snapshot-2026-10-23.json",
+  "perRowAudit": [
+    {
+      "id": "N01.01",
+      "status": "local",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "case",
+        "nlp",
+        "evaluation",
+        "latest"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N01.02",
+      "status": "local",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "nlp",
+        "retrieval",
+        "evaluation"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N02.01",
+      "status": "implemented",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "documents",
+        "nlp"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N02.02",
+      "status": "local",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "nlp",
+        "evaluation"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N02.03",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "case",
+        "nlp",
+        "evaluation"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N02.04",
+      "status": "implemented",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "nlp",
+        "documents",
+        "commercial"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N02.05",
+      "status": "local",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "latest",
+        "evaluation"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N02.06",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "nlp"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N02.07",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "documents",
+        "nlp"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N03.01",
+      "status": "implemented",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "retrieval",
+        "nlp"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N03.02",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "nlp",
+        "evaluation",
+        "model"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N04.01",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "latest"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N04.02",
+      "status": "implemented",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "model",
+        "review",
+        "latest",
+        "evaluation"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N04.03",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "nlp",
+        "evaluation"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N05.01",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "nlp",
+        "proposal",
+        "case"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N05.02",
+      "status": "planned",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "review",
+        "case",
+        "nlp"
+      ],
+      "basis": "Supporting components exist; this complete feature or independent evaluation is still proposed/missing.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N05.03",
+      "status": "planned",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "case",
+        "model",
+        "nlp",
+        "commercial"
+      ],
+      "basis": "Supporting components exist; this complete feature or independent evaluation is still proposed/missing.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N06.01",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "evaluation",
+        "latest"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N06.02",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "deploy",
+        "evaluation"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N06.03",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "deploy",
+        "latest"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N06.04",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "evaluation"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N07.01",
+      "status": "local",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "review",
+        "evaluation"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N07.02",
+      "status": "local",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "nlp",
+        "evaluation",
+        "latest"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N07.03",
+      "status": "local",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "nlp",
+        "evaluation",
+        "latest"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N07.04",
+      "status": "implemented",
+      "changedFields": [
+        "now",
+        "gap",
+        "action"
+      ],
+      "evidenceCodes": [
+        "review",
+        "documents",
+        "nlp",
+        "latest"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N07.05",
+      "status": "implemented",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "evaluation",
+        "nlp",
+        "latest"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N07.06",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "deploy",
+        "nlp"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N08.01",
+      "status": "implemented",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "review",
+        "model",
+        "latest"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N08.02",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "review",
+        "nlp"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N09.01",
+      "status": "implemented",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "evaluation",
+        "nlp",
+        "usage",
+        "proposal"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N09.02",
+      "status": "local",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "review",
+        "evaluation",
+        "nlp",
+        "latest"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N09.03",
+      "status": "local",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "access",
+        "review",
+        "evaluation",
+        "latest"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N10.01",
+      "status": "implemented",
+      "changedFields": [
+        "now",
+        "gap",
+        "action"
+      ],
+      "evidenceCodes": [
+        "case",
+        "review",
+        "model",
+        "latest"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N10.02",
+      "status": "planned",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "case",
+        "access",
+        "model"
+      ],
+      "basis": "Supporting components exist; this complete feature or independent evaluation is still proposed/missing.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N10.03",
+      "status": "local",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "access",
+        "review",
+        "retrieval",
+        "proposal"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N11.01",
+      "status": "implemented",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "review",
+        "commercial",
+        "latest"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N11.02",
+      "status": "implemented",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "review",
+        "case",
+        "latest"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N11.03",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "nlp",
+        "usage",
+        "access"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N12.01",
+      "status": "planned",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "nlp",
+        "evaluation",
+        "access",
+        "latest"
+      ],
+      "basis": "Supporting components exist; this complete feature or independent evaluation is still proposed/missing.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N12.02",
+      "status": "planned",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "nlp",
+        "evaluation",
+        "latest"
+      ],
+      "basis": "Supporting components exist; this complete feature or independent evaluation is still proposed/missing.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N12.03",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "access",
+        "nlp",
+        "evaluation"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N12.04",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "nlp",
+        "evaluation",
+        "access"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N13.01",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "retrieval",
+        "deploy"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N13.02",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "proposal",
+        "model",
+        "evaluation"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N13.03",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "documents",
+        "model",
+        "proposal"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N14.01",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "evaluation",
+        "proposal"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "N14.02",
+      "status": "planned",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "proposal",
+        "nlp",
+        "evaluation",
+        "latest"
+      ],
+      "basis": "Supporting components exist; this complete feature or independent evaluation is still proposed/missing.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "01.03",
+      "status": "local",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "usage",
+        "model",
+        "latest"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "02.01",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "retrieval",
+        "deploy"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "02.05",
+      "status": "implemented",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "case",
+        "model",
+        "deploy",
+        "latest"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "02.06",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "queues",
+        "deploy"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "02.07",
+      "status": "local",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "usage",
+        "latest"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "03.02",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "deploy"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "03.04",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "access",
+        "model"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "03.05",
+      "status": "local",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "latest"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "03.06",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "usage",
+        "model",
+        "evaluation"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "04.01",
+      "status": "implemented",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "case",
+        "model",
+        "deploy",
+        "latest"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "04.02",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "deploy"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "04.03",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "deploy"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "04.04",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "model",
+        "deploy"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "04.05",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "queues",
+        "deploy"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "04.06",
+      "status": "implemented",
+      "changedFields": [
+        "now",
+        "gap",
+        "action"
+      ],
+      "evidenceCodes": [
+        "release",
+        "usage",
+        "latest"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "05.01",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "model",
+        "deploy"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "05.02",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "deploy"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "05.03",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "case",
+        "model",
+        "deploy"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "05.05",
+      "status": "implemented",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "queues"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "05.06",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "case",
+        "model",
+        "queues"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "06.01",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "case",
+        "model",
+        "deploy"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "06.02",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "retrieval",
+        "deploy"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "06.04",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "deploy"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "06.05",
+      "status": "implemented",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "usage",
+        "model",
+        "latest"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "07.01",
+      "status": "implemented",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "queues",
+        "model"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "07.02",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "model",
+        "deploy"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "07.03",
+      "status": "local",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "queues",
+        "usage",
+        "latest"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "07.04",
+      "status": "local",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "queues",
+        "usage",
+        "latest"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "07.05",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "queues",
+        "deploy"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "08.02",
+      "status": "implemented",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "deploy",
+        "release",
+        "queues"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "08.03",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "retrieval",
+        "usage",
+        "deploy"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "08.04",
+      "status": "implemented",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "release",
+        "deploy",
+        "case",
+        "latest"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "08.09",
+      "status": "implemented",
+      "changedFields": [
+        "now",
+        "gap",
+        "action"
+      ],
+      "evidenceCodes": [
+        "latest",
+        "model",
+        "release"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "08.11",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "retrieval"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "08.12",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "deploy"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "08.13",
+      "status": "implemented",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "usage",
+        "queues",
+        "evaluation"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "09.01",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "latest",
+        "evaluation"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "09.02",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "model",
+        "queues",
+        "deploy"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "09.03",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "queues",
+        "usage",
+        "deploy"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "09.04",
+      "status": "planned",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "deploy",
+        "release"
+      ],
+      "basis": "Supporting components exist; this complete feature or independent evaluation is still proposed/missing.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "10.02",
+      "status": "implemented",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "model",
+        "queues",
+        "usage",
+        "latest"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "10.03",
+      "status": "planned",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "deploy",
+        "release"
+      ],
+      "basis": "Supporting components exist; this complete feature or independent evaluation is still proposed/missing.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "10.04",
+      "status": "later",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "deploy"
+      ],
+      "basis": "Deferred from the initial product; a need or advantage is not demonstrated.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "10.05",
+      "status": "implemented",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "release",
+        "access",
+        "usage",
+        "latest"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "11.01",
+      "status": "local",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "usage",
+        "model",
+        "latest"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "11.02",
+      "status": "class",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "usage",
+        "retrieval",
+        "deploy"
+      ],
+      "basis": "Course experiment pending; no relevant completed class/two-GPU result is recorded.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "11.03",
+      "status": "local",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "usage",
+        "latest"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "11.05",
+      "status": "implemented",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "usage",
+        "queues",
+        "latest"
+      ],
+      "basis": "Current source and engineering checks; complete runtime/quality evidence remains separate.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "12.01",
+      "status": "planned",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "case",
+        "deploy",
+        "usage"
+      ],
+      "basis": "Supporting components exist; this complete feature or independent evaluation is still proposed/missing.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "12.03",
+      "status": "local",
+      "changedFields": [
+        "now"
+      ],
+      "evidenceCodes": [
+        "commercial",
+        "review"
+      ],
+      "basis": "Existing implementation and recorded exercised local/fixture/native components; not a full-product result.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    },
+    {
+      "id": "12.04",
+      "status": "planned",
+      "changedFields": [
+        "now",
+        "gap"
+      ],
+      "evidenceCodes": [
+        "case",
+        "commercial"
+      ],
+      "basis": "Supporting components exist; this complete feature or independent evaluation is still proposed/missing.",
+      "namedCoveragePartsUnchanged": true,
+      "independentQualityClaim": false
+    }
+  ],
+  "statusCounts": {
+    "local": 18,
+    "implemented": 24,
+    "class": 19,
+    "later": 27,
+    "planned": 10
+  },
+  "noPersonalChoiceChanges": true,
+  "recommendationsUnchanged": true,
+  "allCourseConceptWordingUnchanged": true,
+  "percentagesAndFourPartsUnchanged": true,
+  "layoutCssNavigationAndWidthScriptExact": true,
+  "masterExact": true,
+  "masterSha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0",
+  "noModelCollectionMailOrTrainingRunByThisTask": true,
+  "currentNativeResearchPass": false,
+  "currentReviewItems": {
+    "settled": 24,
+    "total": 33,
+    "independentQuality": false
+  },
+  "otherChatChangesNotWrittenByThisTask": [],
+  "runtimeSourceChangesSinceStart": [],
+  "browserProof": "latest-build-2026-10-23-browser.json",
+  "finalRenderedFieldsExact": 1176,
+  "preview": "preview-latest-build-2026-10-23.png",
+  "finalSourceFingerprintsCurrent": true,
+  "recordedPostResultWebStatus": "pending",
+  "notes": "Recorded checks are not new tests by this review; incomplete review and independent quality are not promoted."
+}

@@ -1,0 +1,6 @@
+{
+  "approved_test_scope": "focused unit and native flow regressions",
+  "unit": "tests/unit/test_ifm_answer_phase.py",
+  "integration": "tests/integration/test_ifm_answer_phase_flow.py",
+  "reason": "Distinct basenames avoid pytest module-import collision; same approved regression scope."
+}

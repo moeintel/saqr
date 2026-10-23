@@ -1,0 +1,90 @@
+{
+  "status": "unapproved; no adoption performed",
+  "required": [
+    [
+      "Master and archive",
+      [
+        "Publish the approved wording as a new Master (proposed v2.4); preserve exact v2.3 Markdown, JSON and source lock in its archive.",
+        "Create matching canonical/reader Markdown and reader JSON plus a successor source lock and approval/archive record."
+      ]
+    ],
+    [
+      "Current authority and app pointers",
+      [
+        "Synchronize version/path metadata in AGENTS.md, README.md, docs/REPOSITORY_AUTHORITY.md, docs/architecture.md and the requirements checklist.",
+        "Update current Master bindings in the AI project catalogue, context, reader/section navigation, harness idea and current authority links; preserve existing design/assets.",
+        "Course-source citations may point to the successor only where needed. Course questions, paragraphs, methods, targets and assessment bodies remain byte-for-byte unchanged."
+      ]
+    ],
+    [
+      "Professor comparison",
+      [
+        "Update the existing comprehensive review’s current Master reading and “After · exact updated wording” projections, section/technical-note destinations and version labels.",
+        "Preserve its original course-tab “Before” excerpts and professor comments. This new review separately compares v2.3 to the proposed editorial successor."
+      ]
+    ],
+    [
+      "Verification and records",
+      [
+        "Update version/copy/exact-projection assertions and manifests; record approved scope, exclusions, snapshots and hashes.",
+        "Run affected source/reader/professor checks after adoption. No old reviews, old source locks or original exports are rewritten as new content."
+      ]
+    ]
+  ],
+  "exclusions": [
+    "Separate Applied NLP, archived AI in Production course draft, Academic plan and Supporting appendix bodies.",
+    "The other chat’s reranking/hybrid/benchmark implementation, candidates, configuration, tests, timing limits and review/governance records.",
+    "Product behavior, architecture implementation, model/runtime/mail/source settings, permissions, budgets, study counts/targets and commitments.",
+    "PDF/PPT exports, new evidence/results, purchasing, model calls/downloads, live collection, mailbox connection or release."
+  ],
+  "files": {
+    "newAfterApproval": [
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_4_2026-10-20.md",
+      "docs/governance/reference-v2.4/SOURCE_LOCK.json",
+      "docs/reference/archive/v2.3/",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_4_2026-10-20.md",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_4_2026-10-20.json",
+      "docs/governance/implementation/master-v2.4-editorial-adoption-2026-10-20/"
+    ],
+    "authorityOrCitationOnly": [
+      "AGENTS.md",
+      "README.md",
+      "docs/REPOSITORY_AUTHORITY.md",
+      "docs/architecture.md",
+      "docs/assessments/ai_in_production/requirements-checklist.md",
+      "docs/assessments/ai_in_production/proposal-draft.md"
+    ],
+    "currentReaderBindingsOnly": [
+      "web/src/ai-project/index.html",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-body.js",
+      "web/src/ai-project/project-presentation.js",
+      "web/src/ai-project/sourcing-production-data.js",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json",
+      "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md",
+      "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json"
+    ],
+    "comprehensiveProfessorReview": [
+      "docs/reviews/2026-10-19-ai-in-production-revision/index.html",
+      "docs/reviews/2026-10-19-ai-in-production-revision/review-manifest.json",
+      "docs/reviews/2026-10-19-ai-in-production-revision/consistency-audit.json",
+      "docs/reviews/2026-10-19-ai-in-production-revision/exact-feedback-comparison.json",
+      "docs/reviews/2026-10-19-ai-in-production-revision/feedback-layout.json",
+      "docs/reviews/2026-10-19-ai-in-production-revision/five-tab-reconciliation.json"
+    ],
+    "affectedCopyAndVersionAssertionsOnly": [
+      "web/tests/master-v2.4-adoption.test.js (new)",
+      "web/tests/ai-project-copy.test.js",
+      "web/tests/course-tab-revision.test.js",
+      "web/tests/master-v2.1-adoption.test.js",
+      "web/tests/master-v2.2-adoption.test.js",
+      "web/tests/master-v2.3-adoption.test.js",
+      "web/tests/project-body-layout.test.js",
+      "web/tests/project-consolidation.test.js",
+      "web/tests/snapshot-preservation.test.js"
+    ],
+    "policy": "Only changes necessary for the new wording/current authority are covered. If adoption reveals any additional substantive representation, report it before changing it. No regeneration of dated prior review artifacts or reranking records."
+  }
+}

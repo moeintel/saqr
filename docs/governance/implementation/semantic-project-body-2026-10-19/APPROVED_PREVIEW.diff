@@ -1,0 +1,263 @@
+--- a/web/src/ai-project/index.html
++++ b/web/src/ai-project/index.html
+@@ -23,6 +23,7 @@
+   <link rel="stylesheet" href="/src/icon-library/application.css?v=20261011-icon-placement">
+   <link rel="stylesheet" href="/src/components/workspace-controls.css?v=20261015-shared-shell">
+   <link rel="stylesheet" href="/src/components/workspace-shell.css?v=20261015-shared-shell">
++  <link rel="stylesheet" href="project-body.css">
+ </head>
+ <body class="global-view" data-view="projects">
+   <a class="skip-link" href="#main-content">Skip to project documents</a>
+@@ -44,6 +45,7 @@
+   <script src="sourcing-reference-appendix.js"></script>
+   <script src="sourcing-production-data.js?v=20261010-reference-v16"></script>
+   <script src="project-workspace.js?v=20261010-reference-v16"></script>
++  <script src="project-body.js"></script>
+   <script type="module" src="boot.js?v=20261017-command-final"></script>
+ </body>
+ </html>
+--- a/web/src/ai-project/project-workspace.js
++++ b/web/src/ai-project/project-workspace.js
+@@ -216,6 +216,7 @@
+     delete documentNode.dataset.a4PageCount;
+   }
+   function paginateEditorialDocument(root,panel) {
++    if(root.dataset.semanticBody==='true')return;
+     if(!['academic','implementation'].includes(panel))return;
+     const documentNode=root.querySelector(panel==='academic'?'[data-academic-document]':'[data-complete-proposal]');
+     if(!documentNode)return;
+@@ -450,6 +451,7 @@
+     documentNode.dataset.a4PagesReady='true';
+   }
+   function syncEditorialPagination(root,panel) {
++    if(root.dataset.semanticBody==='true')return;
+     if(window.innerWidth<=960){
+       root.querySelectorAll('[data-academic-document],[data-complete-proposal]').forEach(restoreEditorialDocument);
+       return;
+@@ -1004,7 +1006,7 @@
+   }
+   function createReadingNavigation(root) {
+     const header=root.querySelector('.sourcing-header');
+-    const appHeader=document.querySelector('.atlas-header');
++    const appHeader=document.querySelector('.atlas-header,#workspace-header');
+     const appDock=document.querySelector('.atlas-dock');
+     let active=['academic','production-proposal'].includes(root.dataset.activePanel)?root.dataset.activePanel:'implementation',pending=0;
+     const update=()=>{
+@@ -1103,7 +1105,7 @@
+         const target=root.querySelector(accJump.getAttribute('href'));
+         if(target){
+           target.tabIndex=-1;target.focus({preventScroll:true});
+-          const offset=(document.querySelector('.atlas-header')?.getBoundingClientRect().height||0)+(root.dataset.freezeHeader==='true'?(root.querySelector('.sourcing-header')?.getBoundingClientRect().height||0):0)+24;
++          const offset=(document.querySelector('.atlas-header,#workspace-header')?.getBoundingClientRect().height||0)+(root.dataset.freezeHeader==='true'?(root.querySelector('.sourcing-header')?.getBoundingClientRect().height||0):0)+24;
+           const top=Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset);
+           requestAnimationFrame(()=>window.scrollTo({top,behavior:'instant'}));
+         }
+@@ -1123,7 +1125,7 @@
+           const target=root.querySelector('#'+(jump.hasAttribute('data-blueprint-jump')?'blueprint':jump.hasAttribute('data-proposal-jump')?'proposal':panel)+'-section-'+Number(jump.dataset.productionProposalJump||jump.dataset.implementationJump||jump.dataset.academicJump||jump.dataset.academicMapJump||jump.dataset.blueprintJump||jump.dataset.nlpProposalJump||jump.dataset.appendixJump||jump.dataset.proposalJump));
+           if(target){
+             target.focus({preventScroll:true});
+-            const offset=(document.querySelector('.atlas-header')?.getBoundingClientRect().height||0)+(root.dataset.freezeHeader==='true'?(root.querySelector('.sourcing-header')?.getBoundingClientRect().height||0):0)+24;
++            const offset=(document.querySelector('.atlas-header,#workspace-header')?.getBoundingClientRect().height||0)+(root.dataset.freezeHeader==='true'?(root.querySelector('.sourcing-header')?.getBoundingClientRect().height||0):0)+24;
+             const top=Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset);
+             requestAnimationFrame(()=>window.scrollTo({top,behavior:'instant'}));
+           }
+--- /dev/null
++++ b/web/src/ai-project/project-body.js
+@@ -0,0 +1,85 @@
++/* Screen-reading presentation only. Proposal sources and export files stay unchanged. */
++(() => {
++  const workspace=window.MAAI_PROJECT_WORKSPACE;
++  const originalMount=workspace.mount;
++  const originalRender=workspace.render;
++  workspace.render=options=>originalRender(options).replaceAll('src="assets/','src="/src/ai-project/assets/');
++  const normalized=node=>node.textContent.replace(/\s+/g,' ').trim();
++  const chapters=documentNode=>{
++    let chapter;
++    for(const node of [...documentNode.children]){
++      if(node.matches('h2[data-proposal-level="2"]')){
++        chapter=document.createElement('section');
++        chapter.className='body-chapter';
++        chapter.setAttribute('aria-labelledby',node.id);
++        documentNode.insertBefore(chapter,node);
++      }
++      if(chapter)chapter.append(node);
++    }
++  };
++  const illustration=(asset,alt)=>{
++    const figure=document.createElement('figure');
++    figure.className='body-illustration';
++    figure.dataset.presentationOnly='true';
++    const image=document.createElement('img');
++    image.src='/src/ai-project/assets/proposal-artwork/'+asset;
++    image.alt=alt;image.decoding='async';
++    figure.append(image);return figure;
++  };
++  const reflowAppendix=panel=>{
++    const doc=panel.querySelector('[data-appendix-document]');
++    const source=[...doc.querySelectorAll('[data-appendix-sheet]')].flatMap(sheet=>[...sheet.children]);
++    source.filter(node=>node.matches('.appendix-running-head,.appendix-folio')).forEach(node=>node.remove());
++    doc.replaceChildren();let chapter;
++    for(const node of source.filter(node=>!node.matches('.appendix-running-head,.appendix-folio'))){
++      if(!chapter||node.matches('h3[id]')){
++        chapter=document.createElement('section');chapter.className='body-chapter';
++        if(node.id)chapter.setAttribute('aria-labelledby',node.id);
++        doc.append(chapter);
++      }
++      chapter.append(node);
++    }
++  };
++  const reflowNlp=panel=>{
++    const doc=panel.querySelector('[data-nlp-proposal-document]');
++    const identity=doc.querySelector('.nlp-proposal-identity');
++    const sections=[...doc.querySelectorAll('.nlp-proposal-section')];
++    const end=doc.querySelector('.nlp-proposal-end');
++    doc.replaceChildren(identity,...sections,...(end?[end]:[]));
++    // Rejoin the single source section split by the previous two-page presentation.
++    const continuation=doc.querySelector('.nlp-proposal-section:not([aria-labelledby])');
++    if(continuation){continuation.previousElementSibling.append(...continuation.children);continuation.remove();}
++    sections.forEach(section=>section.classList.add('body-chapter'));
++  };
++  workspace.mount=(root,options)=>{
++    const panels=[...root.querySelectorAll('[data-sourcing-panel]:not([data-sourcing-panel="presentation"])')];
++    const sourceText=new Map(panels.map(panel=>{
++      const copy=panel.cloneNode(true);
++      copy.querySelectorAll('.appendix-running-head,.appendix-folio,.nlp-proposal-folio').forEach(node=>node.remove());
++      return [panel.dataset.sourcingPanel,normalized(copy)];
++    }));
++    root.dataset.semanticBody='true';
++    root.querySelectorAll('[data-complete-proposal],[data-academic-document]').forEach(chapters);
++    reflowAppendix(root.querySelector('[data-sourcing-panel="appendix"]'));
++    reflowNlp(root.querySelector('[data-sourcing-panel="nlp-proposal"]'));
++    root.querySelectorAll('[data-production-revised-draft] > .proposal-section,[data-production-revised-draft] > .references').forEach(section=>section.classList.add('body-chapter'));
++    for(const panel of panels){
++      panel.dataset.bodyTextPreserved=String(normalized(panel)===sourceText.get(panel.dataset.sourcingPanel));
++      if(panel.dataset.bodyTextPreserved!=='true')throw new Error('Preview changed proposal text: '+panel.dataset.sourcingPanel);
++    }
++    const workflow=root.querySelector('#proposal-section-3');
++    workflow?.after(illustration('production-workflow-journey-2026-10-04.png','Illustration of the sourcing journey: request, research, supplier exchanges, rechecking and comparison. See the source workflow table below.'));
++    const production=root.querySelector('[data-production-section="4"] > .section-title');
++    production?.after(illustration('production-workflow-journey-2026-10-04.png','Illustration of the proposed sourcing workflow. The five-agent responsibilities and buyer controls are defined in the unchanged section text.'));
++    for(const table of root.querySelectorAll('.sourcing-panel table')){
++      const headings=[...table.querySelectorAll('thead tr:first-child > *')].map(cell=>cell.textContent.trim());
++      if(headings.length<4)continue;
++      table.classList.add('body-record-table');table.setAttribute('role','table');
++      table.querySelectorAll('tr').forEach(row=>row.setAttribute('role','row'));
++      table.querySelectorAll('tbody tr').forEach(row=>[...row.children].forEach((cell,index)=>{
++        cell.dataset.label=headings[index];cell.setAttribute('role',cell.tagName==='TH'?'rowheader':'cell');
++      }));
++    }
++    originalMount(root,options);
++  };
++})();
+--- /dev/null
++++ b/web/src/ai-project/project-body.css
+@@ -0,0 +1,109 @@
++/* Body-only design preview. Header, stationary artwork rail, tabs and shell inherit the live styles. */
++@media screen and (min-width:961px) {
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .sourcing-panels {
++    background:transparent!important;box-shadow:none!important;border:0!important;
++  }
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .sourcing-panel {
++    position:relative;z-index:1;container-type:inline-size;
++  }
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace :is(.proposal-reading-layout,.project-full-document,.production-revised-draft,.nlp-proposal-document,.appendix-document) {
++    display:block!important;width:100%!important;max-width:none!important;min-width:0!important;
++    margin:0!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important;
++    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
++    color:#2b2d2f!important;
++  }
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter,
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace :is(.production-revised-draft > .opening,.nlp-proposal-identity) {
++    display:block!important;box-sizing:border-box;position:relative!important;
++    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:auto!important;
++    margin:0 0 20px!important;padding:24px!important;overflow:visible!important;
++    background:#fbf9f4!important;border:1px solid #d6d8d5!important;border-radius:2px!important;box-shadow:none!important;
++  }
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter > h2,
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter > .appendix-heading,
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter > .section-title {
++    display:flex!important;align-items:baseline!important;gap:12px!important;
++    width:100%!important;min-width:0!important;margin:0 0 24px!important;padding:0 0 16px!important;
++    border:0!important;border-bottom:1px solid #d6d8d5!important;background:transparent!important;
++    font:650 25px/1.2 system-ui,sans-serif!important;color:#173b57!important;text-align:left!important;
++  }
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter h2::before,
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter h2::after { content:none!important; }
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter :is(h3,h4),
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .production-revised-draft h2 {
++    color:#173b57!important;font-family:system-ui,sans-serif!important;text-align:left!important;
++  }
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter h3 {font-size:18px!important;line-height:1.35!important;margin:24px 0 12px!important;padding:0!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter h4 {font-size:15px!important;line-height:1.4!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter > :is(h3,h4):first-child {margin-top:0!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace :is(.proposal-section-number,.academic-section-number,.section-title > .number) {
++    flex:none!important;color:#742d3e!important;font:500 15px/1.4 ui-monospace,monospace!important;letter-spacing:0!important;
++  }
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .section-title h2 {margin:0!important;font:650 25px/1.2 system-ui,sans-serif!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter :is(p,li,dd,dt,blockquote),
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .nlp-proposal-identity p,
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .production-revised-draft > .opening p {
++    font:400 13.5px/1.72 system-ui,sans-serif!important;text-align:left!important;
++    color:#2b2d2f!important;letter-spacing:normal!important;max-width:none!important;
++  }
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter p {margin:0 0 16px!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter :is(ul,ol) {margin:10px 0 18px!important;padding-left:20px!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter li {margin:0 0 9px!important;padding:0!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter li::before {content:none!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter :is(.proposal-flow-section,.proposal-flow-body,.proposal-flow-pair) {display:block!important;width:100%!important;margin:0!important;padding:0!important;min-width:0!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter .proposal-flow-section + .proposal-flow-section {margin-top:28px!important;padding-top:4px!important;border-top:1px solid #d6d8d5;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter :is([data-flow-role="question"],[data-proposal-type="question"],.question,.lead,.takeaway) {padding:14px!important;background:#f3f0e8!important;border:0!important;border-left:2px solid #742d3e!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter table {display:table!important;width:100%!important;max-width:100%!important;min-width:0!important;table-layout:fixed!important;margin:16px 0 24px!important;border-collapse:collapse!important;font:400 12px/1.6 system-ui,sans-serif!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter :is(thead,tbody) {display:table-row-group!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter tr {display:table-row!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter :is(th,td) {display:table-cell!important;box-sizing:border-box;min-width:0!important;padding:11px 8px!important;vertical-align:top!important;font:inherit!important;overflow-wrap:anywhere!important;border:0!important;border-bottom:1px solid #d6d8d5!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter th {font-weight:650!important;color:#173b57!important;text-align:left!important;background:#f3f0e8!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter td::before {content:none!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter td :is(p,li) {font-size:12px!important;line-height:1.6!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter :is(figure,pre) {width:100%!important;box-sizing:border-box;margin:20px 0!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter :is(pre,code) {white-space:pre-wrap!important;overflow-wrap:anywhere!important;font:11px/1.6 ui-monospace,monospace!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter :is(figure img,figure svg) {display:block;width:100%!important;height:auto!important;max-width:100%!important;object-fit:contain;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter figcaption {font:12px/1.6 system-ui,sans-serif!important;color:#6d6b67!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter .body-illustration {padding:0 0 20px!important;border-bottom:1px solid #d6d8d5!important;}
++  /* Academic assets occupy explicit stages; the two Fall studies share a row. */
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace [data-academic-journey] {margin:0!important;padding:0!important;border:0!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .academic-journey-heading {display:block!important;margin-bottom:18px!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .academic-journey-heading h3 {font-size:19px!important;margin:8px 0!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .academic-journey-heading > span {font:11px/1.5 ui-monospace,monospace!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace [data-academic-journey] :is(small,.academic-journey-parallel) {color:#6d6b67!important;font:500 10px/1.5 ui-monospace,monospace!important;letter-spacing:.06em!important;text-transform:uppercase;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace :is(.academic-journey-axis,.academic-journey-merge) {display:none!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace :is(.academic-journey-anchor,.academic-journey-start,.academic-journey-capstone,.academic-journey-thread) {display:grid!important;grid-template-columns:1fr!important;gap:14px!important;padding:20px 0!important;margin:0!important;border:0!important;border-top:1px solid #d6d8d5!important;background:transparent!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace [data-academic-journey] strong {font:600 17px/1.4 system-ui,sans-serif!important;color:#173b57!important;display:block;margin:6px 0!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace [data-academic-journey] .academic-journey-visual {height:auto!important;width:100%!important;margin:0!important;padding:0!important;grid-area:auto!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace [data-academic-journey] .academic-journey-visual img {height:140px!important;object-fit:contain!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .academic-journey-start .academic-journey-visual img {height:90px!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .academic-journey-parallel {margin:20px 0 14px!important;color:#742d3e!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .academic-journey-lanes {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important;margin:0 0 20px!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .academic-journey-lane {display:flex!important;flex-direction:column!important;gap:10px!important;padding:16px 0!important;border:0!important;border-top:2px solid #173b57!important;background:transparent!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .academic-journey-production {border-color:#742d3e!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .academic-journey-lane > * {grid-area:auto!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .academic-journey-lane h4 {margin:0!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .academic-journey-lane .academic-journey-visual img {height:82px!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .academic-journey-lane :is(p,li) {font-size:12px!important;line-height:1.6!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .academic-journey-lane ul {margin:0!important;padding-left:15px!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace [data-academic-journey] a {font:500 11px/1.5 system-ui,sans-serif!important;color:#742d3e!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .academic-journey-thread ol {display:block!important;counter-reset:none!important;}
++  /* Appendix source positions were designed for printed pages. Keep source order in flowing sections. */
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .appendix-positioned {position:static!important;inset:auto!important;width:100%!important;max-width:100%!important;transform:none!important;margin:0 0 16px!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .appendix-title {font:650 25px/1.2 system-ui,sans-serif!important;color:#173b57!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .appendix-subheading {font:600 18px/1.4 system-ui,sans-serif!important;color:#173b57!important;margin-top:28px!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .appendix-image {overflow:visible!important;margin:20px 0!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .appendix-visual-caption {font:12px/1.6 system-ui,sans-serif!important;color:#6d6b67!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .nlp-proposal-identity {text-align:left!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .nlp-proposal-identity h2 {font:650 25px/1.3 system-ui,sans-serif!important;color:#173b57!important;}
++}
++/* Wide comparisons become labelled records inside the existing reading column. */
++@container (max-width:700px) {
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter table.body-record-table {display:block!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter .body-record-table thead {position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip-path:inset(50%);}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter .body-record-table tbody {display:block!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter .body-record-table tr {display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;padding:18px 0!important;border-bottom:1px solid #d6d8d5!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter .body-record-table :is(th,td) {display:block!important;width:auto!important;padding:0!important;border:0!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter .body-record-table :is(th,td):first-child {grid-column:1/-1!important;color:#173b57!important;font-weight:650!important;}
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter .body-record-table td:not(:first-child)::before {content:attr(data-label)!important;display:block!important;margin:0 0 6px!important;color:#6d6b67!important;font:500 9px/1.5 ui-monospace,monospace!important;text-transform:uppercase!important;letter-spacing:.04em!important;}
++}

@@ -1,0 +1,128 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saqr · Bounded draft format correction</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f0e8;color:#2b2d2f;font:15px/1.6 system-ui,-apple-system,sans-serif}main{max-width:1000px;margin:auto;padding:32px}h1,h2,h3{color:#173b57;line-height:1.25}h1{font-size:30px;letter-spacing:-.5px}h2{font-size:21px;margin:30px 0 14px}.meta{font:11px ui-monospace,monospace;color:#6d6b67}.notice,.stage{background:#fbf9f4;border:1px solid #d6d8d5;padding:15px 20px}.notice{border-left:3px solid #89651f}.flow{max-width:730px;margin:24px auto}.stage h3{margin:0 0 8px;font-size:18px}.stage p{margin:4px 0}.arrow{text-align:center;color:#6d6b67;font-size:23px;padding:7px}.branch{border-left:3px solid #742d3e;margin:12px 0 0;padding:10px 14px;background:#f4edef;font-size:14px}table{width:100%;border-collapse:collapse;background:#fbf9f4;font-size:14px}th,td{padding:11px 14px;text-align:left;border-bottom:1px solid #d6d8d5;vertical-align:top}th{color:#173b57}a{color:#742d3e}pre{background:#fbf9f4;border:1px solid #d6d8d5;padding:16px;font:12px/1.5 ui-monospace,monospace;white-space:pre-wrap;overflow-wrap:anywhere}summary{cursor:pointer;color:#173b57;font-weight:600}li{margin:7px 0}footer{border-top:1px solid #d6d8d5;padding-top:15px;margin-top:30px;color:#6d6b67;font-size:12px}</style><main><p class="notice"><strong>Historical predecessor.</strong> See <a href="../2026-10-23-native-review-basis/index.html">the current native-reference repair and measured validation</a>. All measurements below remain preserved.</p><div class="meta">SAQR / CURRENT IMPLEMENTATION / 23 OCTOBER 2026</div><h1>Fix the draft boundary. Keep every evidence check.</h1><p class="notice"><strong>Applied · Saved-only test blocked during review.</strong> The last draft arrived in 12.786 seconds but missed an object boundary. The failure was validly rejected and then mislabelled as a connection problem. This implementation adds one visible, counted recovery path instead of guessing at the answer.</p><p><a href="../../governance/implementation/draft-format-repair-2026-10-23/BEHAVIOR.diff">Concrete before/after behavior diff</a> · <a href="../../governance/implementation/draft-format-repair-2026-10-23/PROPOSAL.json">Complete scope</a> · <a href="../../governance/implementation/draft-format-repair-2026-10-23/SAVED_RESPONSE_DIAGNOSIS.json">Saved-answer diagnosis</a> · <a href="../../governance/implementation/draft-format-repair-2026-10-23/TEST_BOUNDS.json">Exact test bounds</a></p><h2>1. Current saved-source flow</h2><figure style="max-width:760px;margin:24px auto"><img src="architecture.svg" style="width:100%;display:block" alt="Five-stage current saved-source flow with one counted initial-draft format correction, complete review and bounded correction loop"></figure><h2>2. Exact changes and limits</h2><table><tr><th>Area</th><th>Change</th></tr><tr><td>Output structure</td><td>Assessment before candidates; candidates last; explicit closing-boundary instruction. Full required keys, quote/source/condition rules remain.</td></tr><tr><td>Error</td><td>Received invalid JSON / schema failure becomes a specific visible result and native model error code, preserving charges.</td></tr><tr><td>Recovery</td><td>One format correction for a received initial draft only, separately admitted and counted. No format repair for intake, review or later correction drafts. No hidden network retry.</td></tr><tr><td>Test</td><td>Preserve 82 used actions and 137 model rows. Ceiling 138 → 142; at most 60 new actions / 58 model requests. Add exactly one active minute; fresh fixed maximum 180m35.842845s. No separate diagnostic controls or Continue.</td></tr><tr><td>Why this reserve</td><td>Two known 27-request complete reviews; initial draft plus at most one format, one existing source-role and one substantive correction; two local checkpoints. Actual plans and remaining capacity are rechecked, never assumed.</td></tr><tr><td>Privacy</td><td>All 616 owner-only Needs review suppliers / 2,414 imports unchanged. Hybrid/TinyBERT on. No crawling, private sharing, messages, purchases, executed handover or Git publishing.</td></tr></table><h2>3. Actual validation</h2><p class="draft-format-measured"><strong>Fresh full validation: blocked in review.</strong> One counted draft-format correction worked (151.479 seconds). Two batches reviewed 12 of 35 items; 0 of 2 complete source sections. The third review reply added a reference to an item with no permitted references, so strict validation rejected it. This was not a timeout. The report is provisional; no substantive correction, complete re-review or handover occurred. Five model requests and two local checkpoints were counted (89/142 total case actions); every prior receipt remains. All 1,567 backend and 609 web tests passed. Your 616 suppliers remain private and unchanged; hybrid/TinyBERT on. No crawling, messages or purchases. The test ended under its stop rule. A review-protocol repair needs separate approval.</p><p>The single fresh Saved-only test stopped in review. The initial received draft failed the full schema because it added the unallowed root field outcome_note (135.223 seconds). Its one separately counted format correction produced a valid native draft (151.479 seconds). Two review batches completed in 3.782 and 21.678 seconds, settling 12 of 35 material items. The next review response arrived in 3.340 seconds but supplied one evidence reference to an item whose own allowed reference list was empty; the unchanged maxItems=0 schema rejected it. This is a review-answer contract failure, not a timeout. No rejected response was normalized or accepted. Source sections: 0 of 2 complete; complete current review and substantive correction/re-review did not finish. The report remains Blocked/provisional with 2 public candidate proposals and 2 saved local leads, not a verified shortlist. Seven new native actions (2 local checkpoints and 5 model requests) brought the case to 89/142; all 82 previous actions, 137 previous model rows, charges and the original deadline remain retained. All 616 owner-only Needs review suppliers and 2,414 imported records are unchanged; 616 owner reads and 616 other-principal denials passed. Hybrid/applied TinyBERT remain on locally. No crawling, supplier messages, purchases, private sharing, handover or Git publishing occurred. Normal local workers are restored, the temporary observer/awake guard removed, and no research is active. The approved stop-on-technical-failure rule has been used: remaining capacity is not permission to Continue or rerun. A new review-response repair requires a concrete separately approved change. Engineering verification: 1,567 backend tests and 609 web tests passed, with syntax/build checks. Passing code checks and a successful format correction do not finish Market Research or prove independent quality.</p><h2>4. What counts as finished</h2><p>The actual native report has complete and current review of every material item and source section, including the final corrected draft if any. A valid JSON answer or passing code tests alone is insufficient. Independent sourcing quality and production deployment remain separate.</p><h2>5. Audit before remote execution</h2><ol><li>Replay the exact saved rejected final answer offline: reject unchanged; no guessed closure accepted, no duplicate/nonfinite/length/ambiguous boundary acceptance.</li><li>Typed parse vs schema vs timeout/output-limit/transport/accounting/unsent errors; preserve one dispatch/receipt and all known/uncertain usage.</li><li>Once-only native branch: admitted initial malformed draft → counted format action → native evidence validation → complete review → existing substantive correction if needed → complete re-review. Include honest fully reviewed Partial.</li><li>Second invalid response, changed access/corpus/brief/config/model, stale source, Pause/Stop, restart/uncertain dispatch and insufficient complete-review capacity all stop without replay.</li><li>Verify no private names/references/raw errors/rejected text in outbound prompts; all 616 owner reads and other-principal denials, all 2,414 imports and previous 82 actions/137 model rows exact.</li></ol><p>Run focused tests plus full backend pytest and web check/test/build. Verify seven-source-only diff, named snapshot successors, exactly four concepts and all locks/other eight exact.</p><p>One fresh Saved-only real-model test, no separate probes: fixed original deadline, ≤60 new actions/58 calls, full scans/every material item, each admitted correction followed by complete re-review. Stop on any other technical failure.</p><details><summary>Every affected source and representation</summary><pre>{
+  &quot;product_sources&quot;: [
+    &quot;backend/src/saqr/model_service/providers/openai_compatible.py&quot;,
+    &quot;backend/src/saqr/model_service/service.py&quot;,
+    &quot;backend/src/saqr/workflows/market_research.py&quot;,
+    &quot;backend/src/saqr/workflows/research_correction.py&quot;,
+    &quot;backend/src/saqr/workflows/research_privacy.py&quot;,
+    &quot;backend/src/saqr/workflows/research_methods.py&quot;,
+    &quot;backend/src/saqr/workflows/research_report.py&quot;
+  ],
+  &quot;test_changes&quot;: [
+    &quot;Add focused provider invalid-JSON/schema/usage regressions&quot;,
+    &quot;Add native format-correction state-machine, privacy, ledger, restart and capacity regressions&quot;,
+    &quot;Add report status/count checks&quot;,
+    &quot;Synchronize exact named prompt/policy expectations only; retain all original evidence/decoder/timeout/insufficient-time assertions&quot;
+  ],
+  &quot;representations&quot;: [
+    &quot;AGENTS.md&quot;,
+    &quot;README.md&quot;,
+    &quot;backend/README.md&quot;,
+    &quot;docs/architecture.md&quot;,
+    &quot;docs/REPOSITORY_AUTHORITY.md&quot;,
+    &quot;web/src/settings-center.js&quot;,
+    &quot;five-agents-concepts.html&quot;,
+    &quot;web/tests/helpers/local-login-successor.js&quot;,
+    &quot;web/tests/completion-audit.test.js&quot;,
+    &quot;web/tests/requirement-screening.test.js&quot;,
+    &quot;docs/reviews/2026-10-23-ifm-review-deadline/index.html&quot;
+  ],
+  &quot;new_review&quot;: &quot;docs/reviews/2026-10-23-draft-format-repair/index.html&quot;,
+  &quot;new_governance&quot;: &quot;docs/governance/implementation/draft-format-repair-2026-10-23/&quot;,
+  &quot;only_concept_views&quot;: [
+    &quot;research/explanation&quot;,
+    &quot;research/map&quot;,
+    &quot;team/explanation&quot;,
+    &quot;team/map&quot;
+  ],
+  &quot;runtime&quot;: [
+    &quot;Synchronize registered API/research/retrieval after tests; collection stays stopped&quot;,
+    &quot;Use existing public-only final-answer observer with fresh finite test bounds; strip it and awake helper after test&quot;
+  ],
+  &quot;optional_work&quot;: [],
+  &quot;excluded&quot;: [
+    &quot;Other eight concept views&quot;,
+    &quot;Locked Master/brand/style bytes&quot;,
+    &quot;Private supplier records or permissions&quot;,
+    &quot;Checked-in BM25/off examples&quot;,
+    &quot;Crawling/current website reads&quot;,
+    &quot;Supplier messages/purchases/sharing/executed handover/Git publishing&quot;,
+    &quot;New model/provider, hosted decoder experiment or extra diagnostic controls&quot;
+  ],
+  &quot;existing_test_sync&quot;: [
+    &quot;tests/integration/test_keyed_quote_candidates.py&quot;,
+    &quot;tests/integration/test_research_completion_repair.py&quot;,
+    &quot;tests/unit/test_ifm_answer_phase.py&quot;,
+    &quot;tests/unit/test_ifm_draft_latency.py&quot;
+  ],
+  &quot;new_tests&quot;: [
+    &quot;tests/unit/test_draft_format_errors.py&quot;,
+    &quot;tests/integration/test_draft_format_correction.py&quot;,
+    &quot;tests/integration/test_draft_format_report.py&quot;
+  ],
+  &quot;existing_test_scope&quot;: &quot;Only exact named prompt/policy successors; original assertions and baselines remain. New behavioral tests go in the three named modules.&quot;
+}</pre></details><details><summary>Full concrete behavior diff</summary><pre>--- current behavior
++++ proposed bounded behavior
+@@ draft structure — market_research.py
+- Seventeen root fields can surround a large quotation-keyed candidates map; no explicit root-order closure guide.
++ Keep the identical full acceptance schema, but list retrieval_assessment before candidates; request candidates LAST.
++ Exact instruction: &quot;Write retrieval_assessment as a ROOT field before candidates. Write candidates LAST. Every quotation-keyed supplier list belongs inside candidates; close its arrays and candidates object, then the root object. Never put retrieval_assessment or other root fields inside candidates. Return one complete JSON object, without explanation or Markdown.&quot;
++ Apply the same structural guide to ordinary and substantive-correction drafts; do not alter the correction prompt/context boundary or 25,000-byte cap.
++ Use a named new draft prompt version and frozen complete-report-review-v14-draft-format policy. Review schema and review deadline do not change.
+@@ typed failure — openai_compatible.py / service.py
+- JSON parse failures collapse into ModelUnavailable / model_request_failed.
++ A received final-answer JSON parse failure has response_json_failed=true and error=invalid_json.
++ Valid JSON rejected by the full response schema retains response_schema_failed=true and error=response_schema.
++ Preserve HTTP/finish status, exact usage receipts and all conservative charges. Never retain raw errors/reasoning/private text in public fields.
++ Output-limit, timeout, incomplete transport, accounting, missing-boundary and unsent failures remain distinct and cannot trigger format correction.
+@@ visible error — market_research.py
+- &quot;This research action could not be completed ... Review the connection and continue explicitly.&quot;
++ &quot;The model replied, but its draft was not valid JSON. No draft was accepted. Usage remains counted. No automatic network retry ran.&quot;
++ If the single admitted format correction is queued, append: &quot;One separately counted draft correction is queued using the same saved public sources. Complete evidence review is still required.&quot;
++ After its failure: &quot;The single draft-format correction failed. Saved leads remain provisional; no further correction or retry ran.&quot;
+@@ one explicit recovery — research_correction.py / market_research.py
+- A known received malformed initial draft stops the investigation with no bounded recovery.
++ Only new v14 unified IFM supplier investigations may queue ONE format correction in their research phase, before any evidence-role/substantive correction. No format repair of review answers, intake or later correction drafts.
++ Queue only after a fully received HTTP-200 / finish_reason=stop response with known reported usage and typed invalid-JSON/full-schema failure. No timeout, length, uncertainty, provider failure or inferred send.
++ Keep the rejected action failed and charged. Store only fixed failure code and native bindings; NEVER guess/add braces, mine reasoning or promote the rejected answer.
++ The correction is a NEW model action/receipt with draft_format_correction_of, not a replay inside Model Service. At most one per investigation; dispatch or uncertainty consumes it permanently.
++ It regenerates a draft from the SAME saved public evidence and a fixed public-safe instruction. Do not forward rejected text, exception strings or private data.
++ Bind parent failed action/model row, source selections/exact quote map, receipt, actor/access, corpus/config/brief/scope/source policy, model, authorization hash and ORIGINAL deadline.
++ Recheck before preparation, reservation, dispatch and publication. Resume/restart cannot reset the count or replay an uncertain dispatched attempt. Current Stop/Pause always wins.
++ Keep candidate action finish/clarify only; no search/read/map, collection, altered requirements, mail, purchases or handover.
++ Native admission must afford the request and complete review reserve. After returned strict schema, native citations/roles/condition checks still run. Existing evidence-role/substantive corrections retain their own separate one-use limits.
++ New accepted draft remains provisional until complete current review; later invalid correction/review output stops. The test has no Continue or hidden retry.
+@@ privacy — research_privacy.py
++ Reconstruct only a fixed public_draft_format_feedback packet from the authenticated failed native action and current bindings.
++ Strip format-correction native metadata from public state; serialize no parent SQL rows, exception values, rejected answer or private directory data.
+@@ report — research_report.py
++ Show format correction: maximum 1, actual status and count. No private IDs/bindings in the report.
++ A successful format correction proves only syntax/schema, not factual support or qualification. Full review, current evidence and buyer handover authority remain mandatory.
+@@ frozen policy — research_methods.py
+- complete-report-review-v13-keyed-quotes
++ complete-report-review-v14-draft-format
++ Existing v13 runs remain history and cannot silently gain correction authority. One fresh confirmed Start is required; preserve every old action/model row/charge.
+</pre></details><details><summary>What the read-only diagnosis proves</summary><pre>{
+  &quot;status&quot;: &quot;read_only_diagnosis_pass&quot;,
+  &quot;saved_final_sha256&quot;: &quot;bdf79e4970eb55f09028aa3b562f12f585cf19fbcff516e80f71be351cbd73ca&quot;,
+  &quot;observed_failure&quot;: {
+    &quot;type&quot;: &quot;JSONDecodeError&quot;,
+    &quot;message&quot;: &quot;Expecting &#x27;,&#x27; delimiter&quot;,
+    &quot;line&quot;: 2,
+    &quot;column&quot;: 11371,
+    &quot;at_eof&quot;: true,
+    &quot;final_answer_bytes&quot;: 11387
+  },
+  &quot;authored_boundary_experiment&quot;: {
+    &quot;inserted_characters&quot;: 1,
+    &quot;position&quot;: &quot;before retrieval_assessment, closing candidates&quot;,
+    &quot;full_schema_error_count&quot;: 0,
+    &quot;schema_error_paths&quot;: [],
+    &quot;accepted_model_answer&quot;: false,
+    &quot;written_to_native_state&quot;: false
+  },
+  &quot;proposed_root_order_changes_only_order&quot;: true,
+  &quot;required_keys_enums_and_evidence_contract_unchanged&quot;: true,
+  &quot;remote_model_calls&quot;: 0,
+  &quot;raw_reasoning_read_or_saved&quot;: false
+}</pre></details><footer>Approved seven-source repair; previous versions, source/representation hashes and every charge remain retained. The measured outcome above is incomplete and remains preserved. Code checks do not establish a complete agent.</footer></main></html>

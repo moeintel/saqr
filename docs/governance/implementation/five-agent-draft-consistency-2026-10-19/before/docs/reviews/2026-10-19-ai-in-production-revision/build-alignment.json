@@ -1,0 +1,421 @@
+{
+  "date": "2026-10-19",
+  "gitHead": "d8df81f5aac2578856aab6967c8b4aea0a03538a",
+  "scope": "Read-only implementation alignment review; proposed correction wording is not applied to the proposal or product.",
+  "proposalArticleSha256Before": "8752e213f8bfef2f84150558d2e4bdb175061ff3651760a9c3e0c18e0016c5f0",
+  "findings": [
+    {
+      "id": "action-boundary",
+      "number": "01",
+      "severity": "Correct before approval",
+      "title": "Keep model suggestions separate from dispatch and reply review",
+      "sections": [
+        4,
+        5,
+        8
+      ],
+      "summary": "The example compresses an advisory model reply, a controlled send and a reviewed supplier reply into one apparently automatic sequence.",
+      "before": "The model links the offer’s wording to the affected requirement and proposes a targeted clarification. […] A later reply becomes new evidence; affected qualification and totals are recomputed before comparison.",
+      "actual": "Ordinary specialist chats have no tools and cannot send, change requirements or commit commercial facts. They may propose editable wording. The coordinated workflow dispatches templates built from authoritative requirements. A raw inbound reply remains needs_review; it must be reviewed and its supported quotation/claims recorded before the workflow uses it.",
+      "after": "For a five-hour photography requirement and a four-hour offer, language processing identifies the relevant source wording and can suggest a clarification. In the current build, ordinary specialist chat remains advisory; coordinated outreach uses controlled templates based on current authoritative requirements. The action path checks the case and mandate version, recipient and allowance, then records an outbound intent before sandbox delivery. A raw supplier reply is saved for review. Once its supported quotation and claims are recorded, deterministic qualification and commercial calculations are refreshed. Uncertain send outcomes are reconciled before any retry.",
+      "evidence": [
+        [
+          "backend/src/saqr/workflows/agent_conversation.py",
+          107,
+          "Chat has no tools; sending is a separate reviewed action."
+        ],
+        [
+          "backend/src/saqr/workflows/case_flow.py",
+          929,
+          "Unreviewed inbound messages block progression for that supplier."
+        ],
+        [
+          "backend/src/saqr/workflows/case_flow.py",
+          965,
+          "Coordinated dispatch uses authoritative templates."
+        ]
+      ],
+      "status": "Applied to separate new draft with explicit user approval",
+      "appliedSections": [
+        4,
+        5,
+        7,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "rollback",
+      "number": "02",
+      "severity": "Correct before approval",
+      "title": "Rollback must retain newer usage history and ownership proof",
+      "sections": [
+        6,
+        8,
+        10
+      ],
+      "summary": "The draft’s backup/rollback language is too broad for the accounting and execution-ownership protections added later.",
+      "before": "Retain the compatible prior image, database/documents and receipt backup; verify restoration.",
+      "actual": "The runbook requires the patched runtime, upgraded database, receipt directory and execution-owner proof to survive rollback. Older application source is used only with model dispatch disabled. An older database backup must never overwrite newer reported or unknown usage. A timestamp or missing lock file does not prove the old process exited.",
+      "after": "Take consistent, quiesced backups before migration and test disaster restoration on an isolated copy. For a code rollback, retain the upgraded database, documents, usage receipts and execution-owner proof; never replace newer usage history with an older backup. Keep model dispatch disabled on the patched runtime while reverting application source, and repair forward before model work resumes. Drain both writers for migrations and verify actual process exit before recovering interrupted work.",
+      "evidence": [
+        [
+          "deploy/README.md",
+          58,
+          "Safe rollback never overwrites newer usage with an older backup."
+        ],
+        [
+          "deploy/README.md",
+          65,
+          "Shared local ownership files and migration/recovery constraints."
+        ],
+        [
+          "backend/src/saqr/model_service/lifecycle.py",
+          64,
+          "Retained unlocked proof, rather than elapsed time, establishes exit."
+        ]
+      ],
+      "status": "Applied to separate new draft with explicit user approval",
+      "appliedSections": [
+        6,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "id": "direct-workspaces",
+      "number": "03",
+      "severity": "Strengthen the explanation",
+      "title": "Describe direct specialist work as well as the complete sourcing flow",
+      "sections": [
+        4,
+        5,
+        7,
+        9
+      ],
+      "summary": "Saqr is already broader than the draft’s request → supplier → quote example: a buyer can start with one specialist or an existing offer.",
+      "before": "The proposed method is illustrated primarily as one coordinated five-stage purchasing case.",
+      "actual": "All five roles have direct workspaces around the same durable case; a full coordinated flow is optional. Market Research has a separate saved investigation/allowance. Commercial Intelligence can analyse an uploaded offer for a selected supplier without first executing outreach. Model extraction retains source passages; deterministic code evaluates quantities, duration/rates, conditions, taxes and unresolved charges.",
+      "after": "Saqr supports two entry paths within the same saved case: direct work with a chosen specialist, and a coordinated sourcing workflow. A buyer may research a market, review qualification evidence or analyse an existing supplier offer without first running every stage. Both paths share the Model Service, evidence, authority versions and commercial controls. In direct offer analysis, the model extracts a source-linked commercial structure; deterministic code checks applicable quantities, durations, rates and conditions, keeping unsupported amounts and unresolved charges explicit. Ordinary chat proposes next steps; reviewed tools perform state-changing work.",
+      "evidence": [
+        [
+          "docs/architecture.md",
+          168,
+          "Approved direct specialist workspaces and conversation limits."
+        ],
+        [
+          "backend/src/saqr/workflows/agent_documents.py",
+          51,
+          "Direct supplier/document-scoped commercial analysis."
+        ],
+        [
+          "backend/src/saqr/language/extraction/commercial.py",
+          46,
+          "Extracted facts must cite matching passages and numbers."
+        ],
+        [
+          "backend/src/saqr/agents/commercial_analysis.py",
+          16,
+          "Deterministic commercial analysis follows extraction."
+        ]
+      ],
+      "status": "Applied to separate new draft with explicit user approval",
+      "appliedSections": [
+        4,
+        5,
+        7,
+        9
+      ]
+    },
+    {
+      "id": "workers-and-research",
+      "number": "04",
+      "severity": "Strengthen the explanation",
+      "title": "Show the separate collection worker and the actual research method",
+      "sections": [
+        4,
+        5,
+        6,
+        7,
+        11
+      ],
+      "summary": "The code has two distinct worker modes. Default Compose wires the API and case worker only; the finite collection worker needs explicit deployment wiring.",
+      "before": "One CPU host, two application processes, one persistent case store and an external model boundary.",
+      "actual": "Case mode constructs CaseFlow and its model/mail dependencies. Collection mode branches before that construction and runs only the finite public-source job or finite queued work. Automatic acquisition combines reviewed trusted-hub links with bounded Common Crawl catalogue/archive selection, followed by permitted current-site checks. Archive observations remain historical leads, not proof of current fit. There is no model, private case or mailbox in collection, and queue mode creates no recurring jobs.",
+      "after": "The initial deployment uses one host and a shared validated application image. Default Compose runs the API and case worker. Finite supplier collection uses a separate worker invocation in collection mode, isolated from the case/model/mail runtime; its service wiring remains deployment work. Collection accepts a reviewed recipe and finite limits, obtains candidate leads from trusted hubs and sampled archive/catalogue records, and rechecks admitted current sites. Every metadata, robots, archive and current-site attempt stays in the job/window usage ledger. Current case research queries the owned index, reads allowed evidence and completes a fresh same-model review of every final material statement in bounded batches before readiness or handoff. This review checks textual support; it does not establish independent supplier truth.",
+      "evidence": [
+        [
+          "backend/src/saqr/worker.py",
+          43,
+          "Distinct cases and collection modes; collection branches before CaseFlow."
+        ],
+        [
+          "deploy/docker-compose.yml",
+          1,
+          "Only API and case-worker services are currently declared."
+        ],
+        [
+          "backend/src/saqr/workflows/supplier_collection.py",
+          322,
+          "Frozen automatic recipe, bounded selection and coverage limitations."
+        ],
+        [
+          "backend/src/saqr/workflows/supplier_collection.py",
+          388,
+          "Finite execution, offline loader enforcement and ledgered attempts."
+        ],
+        [
+          "backend/src/saqr/workflows/market_research.py",
+          584,
+          "Exact evidence review with textual-support boundary."
+        ],
+        [
+          "backend/src/saqr/workflows/market_research.py",
+          625,
+          "All material review items are batched; changes invalidate review."
+        ]
+      ],
+      "status": "Applied to separate new draft with explicit user approval",
+      "appliedSections": [
+        4,
+        5,
+        6,
+        7,
+        11
+      ]
+    },
+    {
+      "id": "production-lifecycle",
+      "number": "05",
+      "severity": "Strengthen the explanation",
+      "title": "Make the implemented LLMOps controls the course contribution",
+      "sections": [
+        5,
+        6,
+        8,
+        9,
+        10,
+        11
+      ],
+      "summary": "Crash-safe accounting, configuration release and stale-work protection are concrete production engineering already present in Saqr.",
+      "before": "The draft mentions usage records and monitoring, but does not explain the later accounting/ownership mechanisms. It also says operational corrections enter a review queue without establishing that such a queue exists.",
+      "actual": "AccountedModelService reserves attempts before transport and retains reported/unknown usage across failures. Metadata-only durable receipts reconcile accounting without resending the model request. A live process retains ownership proof; elapsed time alone cannot recover its work. Usage Analyst exposes authorized totals/details. Configuration follows draft → validation → activation; authority changes invalidate dependent outputs and pending actions. AcademicRegistry records assessment snapshots/runs, rather than serving as an implemented model-training feedback pipeline.",
+      "after": "The production lifecycle versions the case/evidence snapshot, prompt/schema, model binding and application/runtime image, then tests both task quality and failure recovery. Every model request reserves an accounted attempt before transport; durable metadata-only receipts retain reported or unknown consumption through crashes and are reconciled without automatic resend. Monitoring separates local/replay/live and not-sent work, preserves unknown charges, and avoids double-counting reasoning or cache subsets. Configuration is validated before activation, while requirement or mandate changes invalidate dependent work. Proposed operational corrections require explicit permitted review; the current assessment registry must not be presented as an implemented automated learning queue. Training remains later work.",
+      "evidence": [
+        [
+          "backend/src/saqr/model_service/service.py",
+          100,
+          "Accounted model boundary and blocked-dispatch behavior."
+        ],
+        [
+          "backend/src/saqr/storage/model_usage.py",
+          23,
+          "Usage categories, subsets and retained unknowns."
+        ],
+        [
+          "backend/src/saqr/storage/model_usage.py",
+          53,
+          "Attempt reservation before transport and explicit retry lineage."
+        ],
+        [
+          "backend/src/saqr/model_service/receipts.py",
+          127,
+          "Receipt reconciliation; no model resend."
+        ],
+        [
+          "backend/src/saqr/controls/settings.py",
+          200,
+          "Configuration validation and released scope constraints."
+        ],
+        [
+          "backend/src/saqr/storage/repository.py",
+          1206,
+          "Authority revisions invalidate dependent work."
+        ],
+        [
+          "backend/src/saqr/evidence/academic.py",
+          15,
+          "Existing controlled assessment job tracks."
+        ],
+        [
+          "web/src/components/usage-analyst.js",
+          1,
+          "Authorized usage monitoring UI."
+        ]
+      ],
+      "status": "Applied to separate new draft with explicit user approval",
+      "appliedSections": [
+        5,
+        6,
+        8,
+        9,
+        10,
+        11
+      ]
+    }
+  ],
+  "sources": {
+    "backend/src/saqr/agents/commercial_analysis.py": "f6dab76ce068ab7c49288d1e8566fff12b56e683d6cdb2242b5e1aa443a052f0",
+    "backend/src/saqr/controls/settings.py": "8549743239d0e260a64b81fb225bb2432e66813a58fe42acf82504505badd514",
+    "backend/src/saqr/evidence/academic.py": "3f538fe0512900e1fd905f606cc35d482ce21aec3b0a1876f9344521172785dc",
+    "backend/src/saqr/language/extraction/commercial.py": "ac483f365179b515bf0c539013197ec8c968520503d2a8d6aa6c780937e4d403",
+    "backend/src/saqr/model_service/lifecycle.py": "20ae384ade3ef070b2e6a711a51f477b8b978610416ff0d32c169ceadb674ea7",
+    "backend/src/saqr/model_service/receipts.py": "824aac02dd9c08b9323225b0edac55691d0ace6a0b8ad208e1a9b190df605e56",
+    "backend/src/saqr/model_service/service.py": "61ee0d5ba369327f69869e2442fa994ec16f9412946ab785aa0e8d4d9defe96b",
+    "backend/src/saqr/storage/model_usage.py": "fcecb4693e557b283c8c944c7de34d6fe72989f3f8411125e597942751b78c4e",
+    "backend/src/saqr/storage/repository.py": "528833344e0591af754c20ee8e202697c1c8d614c19d791532bc45747f4ce5df",
+    "backend/src/saqr/worker.py": "17cbdf57ffac6f547bda57562d1309cae94078acca295a5553bafb87cb2bd167",
+    "backend/src/saqr/workflows/agent_conversation.py": "2b175ff98582ad169f53d3b2bf17b44c48873965be2e0165759bc9c670aeb5d4",
+    "backend/src/saqr/workflows/agent_documents.py": "439fc5b330953f04a2802f04545fd6d9b1d082ee45a051db96b28371ae0faae3",
+    "backend/src/saqr/workflows/case_flow.py": "5e258c2ce15dceba31961b0088f8420cef7aa2b487e6f7b3494d6dd96a312943",
+    "backend/src/saqr/workflows/market_research.py": "efaacd3fb4b493a8a41c467a8a51bca7d5bd6dff2b4009330b6507506549b3b2",
+    "backend/src/saqr/workflows/supplier_collection.py": "7a9697cf7507229b7578ff9a9d3bacd34812bf3580b44ea373153e0474c5145a",
+    "brand/BRAND_LOCK.json": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3",
+    "config/current-scope.json": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998",
+    "config/supplier-index-pilot.example.json": "e1a757fb33fe9e9ac9d9b80003cb4f5384c7c74cfe8d50b4940aae464e1df245",
+    "deploy/Dockerfile": "d2cab320be70c956acfc09dde572700808436e62a2c3fa7a77f7063761a3f0b6",
+    "deploy/README.md": "bd5f3fd52b19bd767621d6512520e52990af0bb5cd7ca7baffb13edceee64a68",
+    "deploy/docker-compose.yml": "6ee3233035837073aa3880ac9d7e7eb125017425d436b9cf9b56988273fedb61",
+    "docs/architecture.md": "5af12af924ff5ed53b84decc46130c6c63f87cda4f08855e20f9c9aea4953bd7",
+    "docs/governance/reference-v1.10/SOURCE_LOCK.json": "14e856cb7a5ebe515b606fa08c016a8365ba7ed494a5dbb0cbc2fcd8dffb5d2c",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "tests/conftest.py": "6f885ae88d89c207437010224e3e4ad349f95da7f7daca457811c2cbcbc3db3c",
+    "tests/integration/test_accounted_model_service.py": "ede1054811c8ec94f6d710eea414cbc6535df7bdc92d37519003349979c4ca64",
+    "tests/integration/test_agent_conversations.py": "fc2eb6d98394c08c3e374496d31457eb35d02f06830d61c12d93253d7eeed5b5",
+    "tests/integration/test_authority_evidence.py": "350fce0cc895c417d8b36f2274c1177b20e484229874cd4f8bb2309be6c36a9b",
+    "tests/integration/test_model_lifecycle.py": "62d2504097f01347a470a9ef9a68f3fcea425c7da72af9124eda9825e963a925",
+    "tests/integration/test_owned_research_flow.py": "d8482ede7a7513bb06de53dcfdfe9232ef239198e65d20bcbbeec8d32e91573e",
+    "tests/integration/test_research_atomic_handoff.py": "cd75ddbf7a2e5f9a2471d4e8a113ab5f04d8128268dbca79bfea230c51959366",
+    "tests/integration/test_research_review.py": "9395097ae6e37341866b65a560b4dbc3c72286af68ccb5b2210bef7eaee76eaf",
+    "web/src/components/usage-analyst.js": "4855007a2890edf36cdf3a2f042b71337e9a875959e93336706d0e05bf79de75"
+  },
+  "verification": {
+    "command": ".venv/bin/python -m pytest ../tests/integration/test_agent_conversations.py ../tests/integration/test_authority_evidence.py ../tests/integration/test_research_review.py ../tests/integration/test_accounted_model_service.py ../tests/integration/test_model_lifecycle.py ../tests/integration/test_owned_research_flow.py ../tests/integration/test_research_atomic_handoff.py -q -p no:cacheprovider",
+    "cwd": "backend",
+    "result": "90 passed, 1 warning in 26.15 seconds",
+    "warning": "Starlette TestClient/httpx deprecation; unrelated to the reviewed behavior.",
+    "network": "Existing autouse offline_network_guard blocks live socket connections.",
+    "limits": "Focused local behavior only; not a full release test, live acquisition/model validation or target-host rehearsal."
+  },
+  "notEstablished": [
+    "Authentic local buyer-case baseline, independent labels and measured outcome improvement.",
+    "Validated runtime model endpoint, complete operating costs and full 240-run study.",
+    "External OIDC/TLS deployment, live mailbox/source release and recovery rehearsal.",
+    "Professor’s exact in-class expectations or interpretation of northbound/southbound."
+  ],
+  "planningBoundaries": [
+    "Checked-in operating scope remains event photography / Abu Dhabi; the disabled owned-index pilot example is Marketing & Media / event photography / Dubai / English. Runtime private settings were not read.",
+    "The 14-category menu does not establish validated coverage across those categories.",
+    "2 vCPU / 4 GB / 20 GB, load levels 1/2/4/8 and the named operator/release-owner assignment were new draft proposals; not measured capacity or confirmed decisions."
+  ],
+  "changeScope": {
+    "applied": [
+      "Added Build alignment pane and evidence JSON to the separate editable review; preserved the prior preview."
+    ],
+    "excluded": [
+      "Proposal article text",
+      "Active tab and renderer",
+      "Locked master, research design and brand",
+      "Product code/configuration",
+      "PDF/PPT generation",
+      "Live calls, source jobs, supplier messages and spending"
+    ],
+    "futureRequiredSyncIfApproved": [
+      "Preview sections 4–11 and its feedback/before-after summaries",
+      "Active AI in Production approved source, generated data and compact renderer",
+      "Course working proposal, checklist and planned-method sections, preserving measured history",
+      "Bounded revision/approval record"
+    ],
+    "optional": [
+      "Slides/demo notes if requested",
+      "PDF/PPT only after design approval"
+    ]
+  },
+  "proposalArticleSha256After": "8752e213f8bfef2f84150558d2e4bdb175061ff3651760a9c3e0c18e0016c5f0",
+  "application": {
+    "date": "2026-10-19",
+    "approval": "ok apply all five fixes to the new AI in Production draft so it matches what im actually building. keep the master proposal unchanged and show me the updated tab",
+    "scope": "New draft/review only; active Saqr tab and course working package not changed.",
+    "record": "approved-five-fixes.json",
+    "proposalArticleSha256Applied": "510684251e6b7bba492bb0ceea38615bb24753d124e0ffeabd648c816c49d40f",
+    "originalAuditPreserved": "history/before-five-fixes/build-alignment.json"
+  },
+  "designClarification": {
+    "date": "2026-10-19",
+    "approvedUserRequest": "ok so lets update the concept and the prohjct new draft /professor comemnts",
+    "record": "docs/governance/implementation/outreach-design-clarification-2026-10-19/APPROVED_SCOPE.json",
+    "scope": "Concept text/design clarification and separate course draft/comments only; no application behavior or locked-reference change.",
+    "conceptViewsChanged": [
+      "team/explanation",
+      "team/map",
+      "outreach/explanation",
+      "outreach/map"
+    ],
+    "draftSectionsChanged": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "formalQuestionStudyBudgetUnchanged": true,
+    "implementationStatusPreserved": true,
+    "verification": {
+      "protectedFilesUnchanged": 17,
+      "otherEightConceptViewsExact": true,
+      "originalProfessorQuotesAndBeforeExcerptsUnchanged": true,
+      "exactAfterPairsSynchronized": 8,
+      "inlineJavaScriptSyntax": 38,
+      "htmlUniqueIdsAndNavigationAnchors": "passed",
+      "focusedDocumentationTests": "7 passed",
+      "gitDiffCheck": "passed",
+      "browser": "All four changed concept views, revised draft section 4, and professor comments 4–8 visibly verified; concept and review tabs left open.",
+      "masterSha256": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+      "formalQuestion40CaseSplit240RunsAndBudget": "unchanged",
+      "notRun": "Full backend/web suites and live email tests; documentation-only scope, no application code or runtime change."
+    },
+    "previews": [
+      "autonomous-communication-draft-preview.png",
+      "autonomous-communication-feedback-preview.png",
+      "buyer-dashboard-concept-preview.png"
+    ]
+  },
+  "fiveAgentDesignTable": {
+    "record": "docs/governance/implementation/five-agent-design-table-2026-10-19/APPROVED_SCOPE.json",
+    "conceptViews": [
+      "team/explanation",
+      "team/map"
+    ],
+    "draftSection": 4,
+    "comment": 4,
+    "fullSection4After": true,
+    "tableHtmlSha256": "8c30e9bf4e73743ba8c77a755227589b2c3b40d3f53b20e78d2799a14f5336f7",
+    "masterUnchanged": true,
+    "verification": {
+      "fiveAgentRows": 5,
+      "identicalTableCopies": 4,
+      "completeSection4AfterExact": true,
+      "originalBeforeExcerptsPreserved": 8,
+      "otherAfterPanelsUnchanged": 7,
+      "otherProposalSectionsUnchanged": 10,
+      "otherConceptViewsUnchanged": 10,
+      "protectedFilesUnchanged": 17,
+      "htmlIdsAndChapterLinks": "passed",
+      "inlineJavaScriptSyntax": "38 scripts passed",
+      "focusedDocumentationTests": "7 passed",
+      "gitDiffCheck": "passed",
+      "browser": "Concept explanation/map, draft section 4 and professor comment 4 visually verified; complete After view and concept table tabs kept open.",
+      "masterSha256": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+      "fullApplicationSuites": "Not run: this change updates documentation and preview layout only."
+    },
+    "previews": [
+      "five-agent-design-concept-preview.png",
+      "five-agent-design-draft-preview.png",
+      "five-agent-design-feedback-preview.png"
+    ]
+  }
+}

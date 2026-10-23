@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-21",
+  "authorization": "Make the header filters multi-select so Add and Test can be shown together. Keep saved decisions, resizable columns and Master unchanged.",
+  "change": "Replace both single-choice header controls with compact checkbox menus. Match any selected category within a header and combine the two headers with AND. Keep personal decision storage untouched.",
+  "affected": [
+    "index.html",
+    "review.css",
+    "decision-controls.js",
+    "build_review.py",
+    "scope.json",
+    "verification.json",
+    "decision-controls-audit.json",
+    "multiselect-audit.json",
+    "multiselect-baseline.json",
+    "preview.png"
+  ],
+  "preserved": [
+    "All eighty concepts, build facts, recommendations, tradeoffs and weekly layout",
+    "All row-level personal choices and the existing browser storage key/schema",
+    "Column-resize JavaScript and both existing width storage keys/data",
+    "Structured review.json, copy sources and existing copy/resize audits",
+    "Master, lock, reader, course text, AGENTS.md, product and other-chat work"
+  ],
+  "previousView": "history/before-multiselect-filters-2026-10-21/index.html",
+  "exclusions": [
+    "Changing any saved personal choice or column width",
+    "Changing proposal, course text, product behavior or roadmap",
+    "Persisting filters or adding remote storage",
+    "Live operations, new results, exports or publishing"
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "date": "2026-10-22",
+  "weeks": 14,
+  "concepts": 80,
+  "columns": 6,
+  "renderedCopyFields": 1840,
+  "rowsClarified": 29,
+  "copyFieldsChanged": 41,
+  "unchangedRenderedFields": 1799,
+  "fullerSourceDataPreserved": true,
+  "technicalDetailExact": true,
+  "choiceCounts": {
+    "use": 42,
+    "class": 18,
+    "later": 20
+  },
+  "filterDecisionAndResizeCodeUnchanged": true,
+  "stylesheetByteIdentical": true,
+  "masterMatchesLock": true,
+  "protectedSourceFilesUnchanged": 20,
+  "previousViewPreserved": true,
+  "filesOutsideReviewWrittenByThisTask": [],
+  "concurrentExternalChangesObserved": [],
+  "browserCheck": {
+    "date": "2026-10-22",
+    "status": "pass",
+    "rendered": {
+      "columns": 6,
+      "conditionLabels": 80,
+      "detailsClosed": true,
+      "mismatches": [],
+      "originalCourseNames": 80,
+      "plainFields": 640,
+      "rows": 80,
+      "weeks": 14
+    },
+    "preferencesBefore": {
+      "choices": [
+        [
+          "decision-concept-01-01",
+          "use"
+        ],
+        [
+          "decision-concept-01-02",
+          "later"
+        ],
+        [
+          "decision-concept-01-03",
+          "use"
+        ],
+        [
+          "decision-concept-01-04",
+          "later"
+        ],
+        [
+          "decision-concept-01-05",
+          "test"
+        ],
+        [
+          "decision-concept-01-06",
+          "use"
+        ],
+        [
+          "decision-concept-01-07",
+          "use"
+        ],
+        [
+          "decision-concept-02-02",
+          "use"
+        ],
+        [
+          "decision-concept-02-03",
+          "use"
+        ],
+        [
+          "decision-concept-04-01",
+          "use"
+        ],
+        [
+          "decision-concept-04-06",
+          "use"
+        ]
+      ],
+      "filters": [
+        {
+          "id": "recommendation-filter",
+          "selected": [
+            "use"
+          ]
+        },
+        {
+          "id": "personal-filter",
+          "selected": []
+        }
+      ],
+      "summary": "42 of 80 concepts · 11 personal choices",
+      "widths": [
+        "11.3712%",
+        "17.2244%",
+        "17.6629%",
+        "19.25%",
+        "19.8708%",
+        "14.6207%"
+      ]
+    },
+    "preferencesAfter": {
+      "choices": [
+        [
+          "decision-concept-01-01",
+          "use"
+        ],
+        [
+          "decision-concept-01-02",
+          "later"
+        ],
+        [
+          "decision-concept-01-03",
+          "use"
+        ],
+        [
+          "decision-concept-01-04",
+          "later"
+        ],
+        [
+          "decision-concept-01-05",
+          "test"
+        ],
+        [
+          "decision-concept-01-06",
+          "use"
+        ],
+        [
+          "decision-concept-01-07",
+          "use"
+        ],
+        [
+          "decision-concept-02-02",
+          "use"
+        ],
+        [
+          "decision-concept-02-03",
+          "use"
+        ],
+        [
+          "decision-concept-04-01",
+          "use"
+        ],
+        [
+          "decision-concept-04-06",
+          "use"
+        ]
+      ],
+      "filters": [
+        {
+          "id": "recommendation-filter",
+          "selected": [
+            "use"
+          ]
+        },
+        {
+          "id": "personal-filter",
+          "selected": []
+        }
+      ],
+      "summary": "42 of 80 concepts · 11 personal choices",
+      "widths": [
+        "11.3712%",
+        "17.2244%",
+        "17.6629%",
+        "19.25%",
+        "19.8708%",
+        "14.6207%"
+      ]
+    },
+    "preferencesIdentical": true,
+    "preferenceActionsPerformed": [],
+    "visualCheck": "Current user widths and Use in Saqr filter retained. First rows inspected with plain labels, Has now/Not yet, unchanged weekly table and conditional column-five heading. Restored communication wording is present in verified DOM for row 13.01.",
+    "preferenceRegressionTests": {
+      "passed": 7,
+      "failed": 0
+    }
+  },
+  "finalScopeCheck": {
+    "outsideReviewChangedSinceBaseline": [
+      "backend/src/saqr/contracts/research.py",
+      "backend/src/saqr/workflows/market_research.py",
+      "backend/src/saqr/workflows/research_methods.py",
+      "backend/src/saqr/workflows/research_review.py"
+    ],
+    "filesOutsideReviewWrittenByThisTask": [],
+    "frozenFullerSourcesAndControlsExact": true,
+    "masterLock": "pass",
+    "previousViewArchiveVerified": true
+  }
+}

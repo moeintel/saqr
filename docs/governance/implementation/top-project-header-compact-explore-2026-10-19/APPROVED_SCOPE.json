@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-19",
+  "authority": "User: header of saqr should be top no rails back to your workspace stuff. also reduce sizze for expolore",
+  "before": {
+    "contextStrip": "Back to your workspace plus reference metadata above the proposal",
+    "outerTopPaddingPx": 24,
+    "reservedProjectTopPaddingPx": 117,
+    "projectHeaderTopPxAtScrollZero": 292.5,
+    "exploreHeadingPx": 13,
+    "exploreLinkPx": 12,
+    "exploreLinkMinimumHeightPx": 27
+  },
+  "after": {
+    "contextStrip": "Hidden in the desktop AI Project view",
+    "outerTopPaddingPx": 0,
+    "reservedProjectTopPaddingPx": 0,
+    "projectHeaderPlacement": "Directly below the persistent app bar",
+    "exploreHeadingPx": 10.5,
+    "exploreLinkPx": 10.5,
+    "exploreLinkMinimumHeightPx": 21
+  },
+  "scope": [
+    "Remove the desktop context strip and redundant reserved space above the Saqr proposal header",
+    "Compact Explore heading, link typography, indentation and row spacing across all five tabs",
+    "Synchronize the additive stylesheet integrity record",
+    "Keep the existing version note within the reading column so it does not overlap the smaller fixed Explore index"
+  ],
+  "exclusions": [
+    "Proposal text, source order, assets and PDF/PPT bytes",
+    "Persistent outer app bar and navigation",
+    "Saqr header content, fixed behavior and elegant artwork rail",
+    "Corrected reading width and current body typography",
+    "Backend, product behavior and phone/tablet redesign"
+  ],
+  "status": "Applied and verified",
+  "previousVersion": "before/",
+  "verification": {
+    "allFiveTabs": "Header starts at the persistent app bar bottom, no reserved gap/context strip, compact Explore and no body overflow",
+    "protectedFilesUnchanged": 197,
+    "proposalTextConservation": "passed",
+    "fixedHeaderIndexAndRail": "passed",
+    "webCheck": "passed",
+    "webTests": "501 passed, 0 failed",
+    "webBuild": "passed",
+    "screenshot": "production-top-header.png"
+  }
+}

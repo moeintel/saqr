@@ -1,0 +1,76 @@
+--- before/web/src/ai-project/viewer-shell.css
++++ web/src/ai-project/viewer-shell.css
+@@ -1,2 +1,9 @@
+ /* Outer desktop geometry is shared with the app in components/workspace-shell.css. */
+ @media screen { .project-frame { min-width:1200px; } }
++
++/* Desktop correction: fit the real viewport rather than forcing a 1200px canvas. */
++@media screen and (min-width:961px) {
++  body.global-view { min-width:0; }
++  .project-frame { min-width:0; max-width:100%; }
++  #main-content .project-a4-sheet-body > h2[data-proposal-level="2"] { padding-inline:0; width:100%; min-width:0; }
++}
+--- before/web/src/ai-project/sourcing-implementation.css
++++ web/src/ai-project/sourcing-implementation.css
+@@ -1371,7 +1371,7 @@
+     top: calc(var(--header-h,0px) + var(--sourcing-frozen-header-h,0px) + 10px);
+   }
+   .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-title-block {
+-    padding-right: 248px;
++    padding-right: 280px;
+     isolation: isolate;
+   }
+   .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-title-block::after {
+@@ -1390,8 +1390,8 @@
+     opacity: .78;
+     filter: saturate(.92) contrast(.98);
+     mix-blend-mode: multiply;
+-    -webkit-mask-image: none;
+-    mask-image: none;
++    -webkit-mask-image: linear-gradient(to bottom,#000 var(--rail-fade-start,100%),rgba(0,0,0,.06) var(--rail-nav-top,100%),rgba(0,0,0,.06) var(--rail-nav-bottom,100%),#000 var(--rail-fade-end,100%));
++    mask-image: linear-gradient(to bottom,#000 var(--rail-fade-start,100%),rgba(0,0,0,.06) var(--rail-nav-top,100%),rgba(0,0,0,.06) var(--rail-nav-bottom,100%),#000 var(--rail-fade-end,100%));
+     mask-size: 100% 100%;
+     mask-repeat: no-repeat;
+     pointer-events: none;
+--- before/web/src/ai-project/project-workspace.js
++++ web/src/ai-project/project-workspace.js
+@@ -1029,6 +1029,15 @@
+           index.style.setProperty('--sourcing-index-root-top',(header.getBoundingClientRect().bottom-root.getBoundingClientRect().top+10)+'px');
+         }
+       }
++      // Keep the full stationary rail; reduce contrast only behind the reading index.
++      const rail=root.querySelector('.sourcing-header-abstract');
++      if(rail&&index&&window.innerWidth>960){
++        const railTop=rail.getBoundingClientRect().top;
++        const links=index.querySelector('.proposal-contents')||index;
++        const bounds=links.getBoundingClientRect();
++        const start=Math.max(0,bounds.top-railTop),end=Math.max(start,bounds.bottom-railTop);
++        for(const [name,value] of [['fade-start',Math.max(0,start-28)],['nav-top',start],['nav-bottom',end],['fade-end',end+48]])rail.style.setProperty('--rail-'+name,value+'px');
++      }
+       const top=appTop+(freeze?headerHeight:0)+30;
+       const headings=[...root.querySelectorAll(`[data-sourcing-panel="${active}"] ${active==='appendix'?'h3[id]':'h2'}`)];
+       let current=headings[0];
+--- before/web/tests/ai-project-copy.test.js
++++ web/tests/ai-project-copy.test.js
+@@ -14,6 +14,7 @@
+ Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/academic-production-tab-sync-2026-10-19/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+ Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/fixed-project-header-2026-10-19/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+ Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/fixed-header-full-rail-2026-10-19/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
++Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/rail-legibility-desktop-fit-2026-10-19/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+ const snapshot = JSON.parse(readFileSync(new URL('../../docs/governance/implementation/ai-project-copy-2026-10-08/SNAPSHOT.json', import.meta.url)));
+ const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+ 
+--- before/web/tests/command-refinement.test.js
++++ web/tests/command-refinement.test.js
+@@ -58,9 +58,10 @@
+   assert.equal(JSON.parse(predecessor).version,brand.previousVersion.version);
+   const manifest=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json',import.meta.url)));
+   const current=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.10/SOURCE_LOCK.json',import.meta.url)));
++  const layoutRevision=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/rail-legibility-desktop-fit-2026-10-19/ACTIVE_COPY_MANIFEST.json',import.meta.url)));
+   for(const file of ['index.html','host.css','boot.js','project-appearance.js','viewer-shell.css']){
+     const bytes=readFileSync(new URL('../src/ai-project/'+file,import.meta.url));
+-    assert.equal(createHash('sha256').update(bytes).digest('hex'),current.activeCopies.files[file]?.sha256||manifest.files[file].sha256);
++    assert.equal(createHash('sha256').update(bytes).digest('hex'),layoutRevision.files[file]?.sha256||current.activeCopies.files[file]?.sha256||manifest.files[file].sha256);
+     assert.match(manifest.files[file].scope,/academic documents and exports preserved/);
+   }
+ });

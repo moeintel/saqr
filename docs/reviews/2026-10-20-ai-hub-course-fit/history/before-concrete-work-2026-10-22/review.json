@@ -1,0 +1,3278 @@
+{
+  "date": "2026-10-22",
+  "purpose": "Learn course concepts to make startup product/engineering decisions",
+  "format": "Product needs, built checks, optional class tests and deferred work; original weekly layout and resizable columns",
+  "activeMaster": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+    "version": "2.5",
+    "sha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+  },
+  "classPlan": {
+    "status": "Planned; user confirmed 21 October 2026",
+    "participants": [
+      "Moe",
+      "Professor Manzoor"
+    ],
+    "gpuCount": 2,
+    "configuration": "Unspecified",
+    "results": "Not established",
+    "techniqueChoices": "Candidates, not an agreed protocol",
+    "productionHosting": "Separate decision",
+    "source": "AGENTS.md"
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "topic": "Lifecycle & harness",
+      "lessonTitle": "Intro to the Production AI Lifecycle",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+      "concepts": [
+        {
+          "id": "01.01",
+          "week": 1,
+          "title": "Production lifecycle & inference harness",
+          "meaning": "Authorize, prepare context, call, validate and record an outcome.",
+          "applicability": "Direct",
+          "productUse": "Coordinates a resumable sourcing case.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Earlier IFM trial reached gated handover; actions/usage saved.",
+            "gap": "Current public case is Partial; full five-agent completion unproven.",
+            "sources": [
+              "activation",
+              "public",
+              "model",
+              "case_flow"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Finish research → RFQs/replies → comparison → buyer-approved outcome. Keep the harness.",
+          "revisitWhen": "",
+          "expectedBenefit": "Buyers can delegate a sourcing case and resume it after delays.",
+          "costAndRisk": "You must build reliable handoffs, saved progress and exception handling.",
+          "worthWhen": "Now: completing the buyer’s task is central to Saqr’s value."
+        },
+        {
+          "id": "01.02",
+          "week": 1,
+          "title": "Transformer, tokens & attention",
+          "meaning": "Tokenization, embeddings, positions, attention, feed-forward layers and generation.",
+          "applicability": "Foundation",
+          "productUse": "Guides model and context choices.",
+          "buildState": "External model",
+          "buildStatus": {
+            "now": "External IFM performs generation; retrieval models run locally.",
+            "gap": "Main-model token/context behavior on Saqr workloads is not benchmarked.",
+            "sources": [
+              "provider",
+              "correction",
+              "current_guide",
+              "encoder",
+              "scorer"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Learn only",
+          "action": "Apply tokenizer/context limits to briefs and quote extraction; use existing models.",
+          "revisitWhen": "",
+          "expectedBenefit": "Understand how token limits and attention affect long briefs and quotations.",
+          "costAndRisk": "Learning takes time; building a transformer would delay sourcing features.",
+          "worthWhen": "Now for model/context choices. Apply the knowledge through an existing model."
+        },
+        {
+          "id": "01.03",
+          "week": 1,
+          "title": "Prefill / decode & bottlenecks",
+          "meaning": "Prompt processing and token generation stress different resources.",
+          "applicability": "Direct",
+          "productUse": "Explains document/report waiting time.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Whole-call and retrieval timings recorded.",
+            "gap": "Complete-JSON client lacks prefill/decode/token-event timings.",
+            "sources": [
+              "provider",
+              "public"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Add next",
+          "action": "Measure retrieval, queues and model calls; compare long inputs versus outputs.",
+          "revisitWhen": "",
+          "expectedBenefit": "Find whether retrieval, queues, prompt reading or answer generation causes delays.",
+          "costAndRisk": "Timing each stage takes work; the API may hide internal model timings.",
+          "worthWhen": "Before tuning or buying hardware: optimize the stage that actually slows buyers."
+        },
+        {
+          "id": "01.04",
+          "week": 1,
+          "title": "KV cache, prefix reuse & placement",
+          "meaning": "Reuse attention computation; manage memory and transfer costs.",
+          "applicability": "Provider",
+          "productUse": "Could reuse repeated agent instructions.",
+          "buildState": "Not verified",
+          "buildStatus": {
+            "now": "Local vector caches work; LLM prefix-cache support is unverified.",
+            "gap": "LLM KV/prefix caching and benefit unverified.",
+            "sources": [
+              "vectors",
+              "encoder",
+              "scorer"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Test first",
+          "action": "Test isolated prefix reuse if exposed; keep changing evidence current.",
+          "revisitWhen": "",
+          "expectedBenefit": "Repeated instructions may require less model computation.",
+          "costAndRisk": "Caches use memory, require data isolation and cannot remove answer-generation time.",
+          "worthWhen": "Long prefixes repeat and tests show shorter overall waits with isolation preserved."
+        },
+        {
+          "id": "01.05",
+          "week": 1,
+          "title": "Parallelism, MoE & disaggregation overview",
+          "meaning": "Split model work, experts or request phases across hardware.",
+          "applicability": "Class",
+          "productUse": "Applies to the planned two-GPU class test.",
+          "buildState": "Class test planned",
+          "buildStatus": {
+            "now": "Current runtime: CPU retrieval + external IFM.",
+            "gap": "Two-GPU setup, method and results pending.",
+            "sources": [
+              "v2",
+              "provider"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Class test",
+          "action": "Test with Manzoor. Compare one GPU if the model fits; choose production hosting afterward.",
+          "revisitWhen": "",
+          "expectedBenefit": "Learn whether two GPUs help model fit, concurrent cases or neither.",
+          "costAndRisk": "Setup and GPU communication take work; extra GPUs may not improve speed.",
+          "worthWhen": "Useful for class. Production use needs measured quality, waiting and full-cost benefits."
+        },
+        {
+          "id": "01.06",
+          "week": 1,
+          "title": "SLO, throughput & goodput",
+          "meaning": "Distinguish raw completions from useful work meeting targets.",
+          "applicability": "Direct",
+          "productUse": "Defines useful, on-time buyer outcomes.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Elapsed time, attempts and incomplete outputs recorded.",
+            "gap": "Full-service goodput/SLO results missing.",
+            "sources": [
+              "public",
+              "study"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Add next",
+          "action": "Track supported case completion, waiting, failures and full cost.",
+          "revisitWhen": "",
+          "expectedBenefit": "Measure correct, timely sourcing outcomes rather than token speed alone.",
+          "costAndRisk": "Realistic cases need scoring; tighter waiting targets may need more capacity.",
+          "worthWhen": "Before launch: define acceptable quality and waiting, then measure useful completions."
+        },
+        {
+          "id": "01.07",
+          "week": 1,
+          "title": "MLflow, experiment tracking, registry & releases",
+          "meaning": "Track runs, version candidates and govern promotion.",
+          "applicability": "Direct",
+          "productUse": "Makes releases reproducible.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Manifests, config versions and receipts exist.",
+            "gap": "Refresh benchmark freezes; model-release comparison pending.",
+            "sources": [
+              "activation",
+              "benchmark",
+              "study"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Keep versioned comparisons and rollback records; add MLflow only if useful.",
+          "revisitWhen": "",
+          "expectedBenefit": "Trace a changed result to its prompt, model or configuration.",
+          "costAndRisk": "A tracking platform adds setup and upkeep; versioned files may suffice.",
+          "worthWhen": "Keep records now. Add MLflow when comparing or sharing runs becomes difficult."
+        }
+      ],
+      "buildReferences": [
+        [
+          "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json",
+          "Earlier real IFM research acceptance"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared Model Service and attempts"
+        ],
+        [
+          "backend/src/saqr/workflows/case_flow.py",
+          "Existing case orchestration and specialist hooks"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "docs/governance/implementation/evidence-correction-2026-10-21/EXECUTION.json",
+          "Bounded evidence correction: policy and offline checks"
+        ],
+        [
+          "docs/reviews/2026-10-21-unified-market-research-v2/index.html",
+          "Latest Research guide: one real correction and offline report repairs"
+        ],
+        [
+          "backend/src/saqr/model_service/embeddings.py",
+          "Local CPU encoder"
+        ],
+        [
+          "backend/src/saqr/model_service/reranking.py",
+          "Local ONNX CPU scorer"
+        ],
+        [
+          "backend/src/saqr/storage/vector_index.py",
+          "Local sealed vector caches"
+        ],
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ],
+        [
+          "evaluations/research/benchmark_compare.py",
+          "Offline four-way comparison tooling"
+        ]
+      ],
+      "technicalReading": [
+        [
+          "MLflow · experiment tracking",
+          "https://mlflow.org/docs/latest/ml/tracking/"
+        ],
+        [
+          "vLLM · prefix caching",
+          "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/"
+        ]
+      ]
+    },
+    {
+      "week": 2,
+      "topic": "Inference costs & bottlenecks",
+      "lessonTitle": "Modern AI Inference: From Model to Serving Engine",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+      "concepts": [
+        {
+          "id": "02.01",
+          "week": 2,
+          "title": "GPU memory & KV growth",
+          "meaning": "Weights, active sequences and context consume limited memory.",
+          "applicability": "Class",
+          "productUse": "Tests context/concurrency fit on two GPUs.",
+          "buildState": "Class test planned",
+          "buildStatus": {
+            "now": "IFM generation and local CPU retrieval work.",
+            "gap": "GPU specs and memory/context fit untested.",
+            "sources": [
+              "provider",
+              "encoder",
+              "scorer"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Class test",
+          "action": "Measure class GPU memory at realistic context/concurrency; confirm hardware/model first.",
+          "revisitWhen": "",
+          "expectedBenefit": "Find whether real quotations and overlapping requests fit GPU memory.",
+          "costAndRisk": "Long contexts and concurrency consume memory; API internals may be hidden.",
+          "worthWhen": "In class, after confirming GPU specifications; before choosing model size or concurrency."
+        },
+        {
+          "id": "02.02",
+          "week": 2,
+          "title": "Continuous batching",
+          "meaning": "Re-form active request batches during generation.",
+          "applicability": "Class",
+          "productUse": "Shares generation capacity across cases.",
+          "buildState": "Not verified",
+          "buildStatus": {
+            "now": "CPU embedding/scorer batches work.",
+            "gap": "LLM continuous batching unverified.",
+            "sources": [
+              "encoder",
+              "rerank",
+              "provider"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Candidate for class",
+          "action": "Try supported engine batching in class; measure throughput and buyer waits.",
+          "revisitWhen": "",
+          "expectedBenefit": "Serve several buyers’ model requests together, potentially increasing capacity.",
+          "costAndRisk": "Larger batches use more memory and can lengthen individual waits.",
+          "worthWhen": "Class load tests show more completed work within acceptable buyer waiting times."
+        },
+        {
+          "id": "02.03",
+          "week": 2,
+          "title": "PagedAttention",
+          "meaning": "Manage attention memory in reusable blocks.",
+          "applicability": "Class",
+          "productUse": "Uses inference memory efficiently.",
+          "buildState": "Not verified",
+          "buildStatus": {
+            "now": "API and local vector retrieval work.",
+            "gap": "LLM paging/GPU capacity unverified.",
+            "sources": [
+              "v2",
+              "provider"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Candidate for class",
+          "action": "Inspect the class engine’s paging support; measure capacity. Do not build an allocator.",
+          "revisitWhen": "",
+          "expectedBenefit": "A supported engine can fit more active requests into attention memory.",
+          "costAndRisk": "Capacity still depends on memory, workload and engine support.",
+          "worthWhen": "The class engine supports it. Use its implementation; skip building an allocator."
+        },
+        {
+          "id": "02.04",
+          "week": 2,
+          "title": "Prefix caching & long context",
+          "meaning": "Reuse identical prefixes; longer context also increases pressure.",
+          "applicability": "Provider",
+          "productUse": "Reuses stable prompts, not stale facts.",
+          "buildState": "Not verified",
+          "buildStatus": {
+            "now": "Vector reuse follows access and revisions.",
+            "gap": "LLM prefix-cache benefit unmeasured.",
+            "sources": [
+              "vectors",
+              "hybrid"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Test first",
+          "action": "Separate stable instructions from current evidence; test supported cache reuse.",
+          "revisitWhen": "",
+          "expectedBenefit": "Reuse stable instructions while supplying current quotation evidence separately.",
+          "costAndRisk": "Long documents still use memory; cached computation cannot confirm supplier facts.",
+          "worthWhen": "Instructions repeat and evidence remains current. Retain separate freshness checks."
+        },
+        {
+          "id": "02.05",
+          "week": 2,
+          "title": "Engine vs runtime",
+          "meaning": "An engine generates; a runtime coordinates workers and resources.",
+          "applicability": "Direct",
+          "productUse": "Separates app and model-serving ownership.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "API, collection, retrieval and research workers verified.",
+            "gap": "Target app/engine responsibilities and recovery still need validation.",
+            "sources": [
+              "public_checks",
+              "worker",
+              "deploy",
+              "recovery"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Assign owners for the app, data, queues, model host, updates and outages. Keep existing workers.",
+          "revisitWhen": "",
+          "expectedBenefit": "Know who fixes the case worker, database and model endpoint.",
+          "costAndRisk": "Managed serving reduces operations work but leaves controls and measurements with the provider.",
+          "worthWhen": "Assign owners now. Self-host only when control or measured economics justify operating it."
+        },
+        {
+          "id": "02.06",
+          "week": 2,
+          "title": "Router, P/D, NIXL, KVBM & Planner",
+          "meaning": "Route requests, transfer/manage KV state and scale pools.",
+          "applicability": "Later",
+          "productUse": "Coordinates a larger owned inference fleet.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "One-Start finite collection/cache builds exist.",
+            "gap": "No replica router, P/D pools, NIXL or Planner.",
+            "sources": [
+              "flow",
+              "deploy"
+            ]
+          },
+          "productDecision": "Not needed now",
+          "recommendationCategory": "defer",
+          "previousRecommendation": "Later",
+          "previousRecommendationCategory": "later",
+          "originalRecommendation": "Later",
+          "action": "Learn the chain; use components only if the chosen class/production setup needs them.",
+          "revisitWhen": "Multiple owned pools with a measured need.",
+          "expectedBenefit": "Route work and allocate capacity across a larger inference fleet.",
+          "costAndRisk": "Extra components add deployment, compatibility, transfer and incident work.",
+          "worthWhen": "A selected class experiment or measured fleet problem needs a specific component."
+        },
+        {
+          "id": "02.07",
+          "week": 2,
+          "title": "Failure, observability & prompt cost",
+          "meaning": "Measure load, errors, repeated inputs and real timing.",
+          "applicability": "Direct",
+          "productUse": "Explains slow, failed or costly cases.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Checkpoint/scorer timing and HTTP/model usage saved.",
+            "gap": "TTFT/ITL, provider queue time and full cost missing.",
+            "sources": [
+              "public",
+              "provider"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Join existing records per case; alert on repeated failure and exhausted budgets.",
+          "revisitWhen": "",
+          "expectedBenefit": "Trace a slow or failed case to its stage and accumulated cost.",
+          "costAndRisk": "Logs need storage, retention and redaction; full prompts can expose private material.",
+          "worthWhen": "Join existing records now; extend telemetry only for unanswered failure, waiting or cost questions."
+        }
+      ],
+      "buildReferences": [
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "backend/src/saqr/model_service/embeddings.py",
+          "Local CPU encoder"
+        ],
+        [
+          "backend/src/saqr/model_service/reranking.py",
+          "Local ONNX CPU scorer"
+        ],
+        [
+          "backend/src/saqr/workflows/reranking.py",
+          "Bounded reranking and usage"
+        ],
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "backend/src/saqr/storage/vector_index.py",
+          "Local sealed vector caches"
+        ],
+        [
+          "backend/src/saqr/workflows/hybrid_retrieval.py",
+          "BM25/vector fusion and fallbacks"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/CHECKS.json",
+          "Latest privacy and operating audit"
+        ],
+        [
+          "backend/src/saqr/worker.py",
+          "Application worker modes"
+        ],
+        [
+          "deploy/docker-compose.yml",
+          "Local deployment recipe"
+        ],
+        [
+          "deploy/README.md",
+          "Deployment/recovery boundaries"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ]
+      ],
+      "technicalReading": [
+        [
+          "vLLM · optimization and tuning",
+          "https://docs.vllm.ai/en/latest/configuration/optimization/"
+        ],
+        [
+          "vLLM · prefix caching",
+          "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/"
+        ]
+      ]
+    },
+    {
+      "week": 3,
+      "topic": "vLLM inside one worker",
+      "lessonTitle": "vLLM and Dynamo Session 1",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+      "concepts": [
+        {
+          "id": "03.01",
+          "week": 3,
+          "title": "Fair serving benchmark",
+          "meaning": "Hold model, hardware and request conditions constant.",
+          "applicability": "Class",
+          "productUse": "Compares hosting on Saqr workloads.",
+          "buildState": "Baseline only",
+          "buildStatus": {
+            "now": "Real IFM research synthesis works.",
+            "gap": "Class-engine/GPU benchmark not run.",
+            "sources": [
+              "activation",
+              "public",
+              "provider"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Class test",
+          "action": "Benchmark the two-GPU class setup and API on matched sourcing tasks; compare feasible baselines.",
+          "revisitWhen": "",
+          "expectedBenefit": "Compare the class endpoint and API on Saqr’s sourcing tasks.",
+          "costAndRisk": "Setup and calls consume resources; different models/tasks can make comparisons misleading.",
+          "worthWhen": "In class: compare matched tasks, quality, waiting and full cost before choosing hosting."
+        },
+        {
+          "id": "03.02",
+          "week": 3,
+          "title": "PagedAttention & memory reuse",
+          "meaning": "Reduce wasted allocation inside the worker.",
+          "applicability": "Class",
+          "productUse": "Tests inference memory reuse.",
+          "buildState": "Not verified",
+          "buildStatus": {
+            "now": "Local retrieval bounds/failure paths exist.",
+            "gap": "LLM GPU allocation/preemption unprofiled.",
+            "sources": [
+              "vectors",
+              "rerank"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Candidate for class",
+          "action": "Inspect class-engine memory/preemption; tune only demonstrated pressure.",
+          "revisitWhen": "",
+          "expectedBenefit": "Reduce interrupted or repeated requests caused by GPU memory pressure.",
+          "costAndRisk": "Tuning needs experiments; excessive concurrency can still exhaust memory or increase waiting.",
+          "worthWhen": "Class profiling shows memory pressure or repeated computation is a real bottleneck."
+        },
+        {
+          "id": "03.03",
+          "week": 3,
+          "title": "Continuous batching & chunked prefill",
+          "meaning": "Share capacity; break long prompts to limit decode interference.",
+          "applicability": "Class",
+          "productUse": "Protects short requests from long documents.",
+          "buildState": "Not verified",
+          "buildStatus": {
+            "now": "Scorer batches and call deadlines are bounded.",
+            "gap": "LLM scheduling/chunked prefill unmeasured.",
+            "sources": [
+              "rerank",
+              "provider"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Candidate for class",
+          "action": "Compare supported batching/prefill settings on mixed class workloads.",
+          "revisitWhen": "",
+          "expectedBenefit": "Keep short buyer interactions responsive while long quotations are processed.",
+          "costAndRisk": "Improving one request stage can slow another.",
+          "worthWhen": "Mixed short/long class tests show a better balance of buyer waiting and throughput."
+        },
+        {
+          "id": "03.04",
+          "week": 3,
+          "title": "Automatic prefix caching",
+          "meaning": "Skip repeated computation for an identical prefix.",
+          "applicability": "Provider",
+          "productUse": "Reuses identical role-instruction prefixes.",
+          "buildState": "Not verified",
+          "buildStatus": {
+            "now": "IFM receives shared instructions.",
+            "gap": "LLM prefix caching/benefit untested.",
+            "sources": [
+              "provider"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Test first",
+          "action": "Compare supported cache off/on using matched documents and output checks.",
+          "revisitWhen": "",
+          "expectedBenefit": "Identical prefixes can avoid repeated prompt processing.",
+          "costAndRisk": "Unique prompts and answer generation gain little; caches need memory and isolation.",
+          "worthWhen": "Cache off/on tests show shorter overall waits on repeated Saqr prompts."
+        },
+        {
+          "id": "03.05",
+          "week": 3,
+          "title": "TensorRT, compilation & ONNX",
+          "meaning": "Build and hand off optimized model execution artifacts.",
+          "applicability": "Direct",
+          "productUse": "ONNX already runs the local scorer.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Pinned CPU models; TinyBERT uses ONNX.",
+            "gap": "Main-LLM conversion is optional; its benefit and quality remain untested.",
+            "sources": [
+              "encoder",
+              "scorer"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep",
+          "action": "Keep CPU/ONNX; consider LLM conversion only after profiling.",
+          "revisitWhen": "",
+          "expectedBenefit": "Keep local ONNX scoring; compilation could speed a measured bottleneck.",
+          "costAndRisk": "Conversions add compatibility and maintenance work and do not establish better supplier selection.",
+          "worthWhen": "Keep the scorer. Convert the main LLM only for a measured benefit with acceptable quality."
+        },
+        {
+          "id": "03.06",
+          "week": 3,
+          "title": "Lab load matrix & streaming metrics",
+          "meaning": "Vary prompt/output lengths and actual concurrency.",
+          "applicability": "Class",
+          "productUse": "Measures buyer waits and capacity.",
+          "buildState": "Baseline only",
+          "buildStatus": {
+            "now": "Earlier retrieval observations: 480/128 ms.",
+            "gap": "Two observations are not p95, GPU capacity or token-stream metrics.",
+            "sources": [
+              "public",
+              "provider"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Class test",
+          "action": "Run short/long sourcing tasks at rising concurrency on the class setup. Save timings/errors.",
+          "revisitWhen": "",
+          "expectedBenefit": "Find how many overlapping requests the class setup can serve acceptably.",
+          "costAndRisk": "Realistic load tests use resources; fast retrieval alone cannot establish full-case speed.",
+          "worthWhen": "Before promising capacity: test normal/busy loads, errors and unfinished cases."
+        }
+      ],
+      "buildReferences": [
+        [
+          "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json",
+          "Earlier real IFM research acceptance"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "backend/src/saqr/storage/vector_index.py",
+          "Local sealed vector caches"
+        ],
+        [
+          "backend/src/saqr/workflows/reranking.py",
+          "Bounded reranking and usage"
+        ],
+        [
+          "backend/src/saqr/model_service/embeddings.py",
+          "Local CPU encoder"
+        ],
+        [
+          "backend/src/saqr/model_service/reranking.py",
+          "Local ONNX CPU scorer"
+        ]
+      ],
+      "technicalReading": [
+        [
+          "vLLM · optimization and tuning",
+          "https://docs.vllm.ai/en/latest/configuration/optimization/"
+        ],
+        [
+          "vLLM · prefix caching",
+          "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/"
+        ],
+        [
+          "vLLM · parallelism and scaling",
+          "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+        ]
+      ]
+    },
+    {
+      "week": 4,
+      "topic": "Dynamo around workers",
+      "lessonTitle": "vLLM and Dynamo Session 2",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+      "concepts": [
+        {
+          "id": "04.01",
+          "week": 4,
+          "title": "Engine / Dynamo runtime boundary",
+          "meaning": "Distinguish generation from fleet coordination.",
+          "applicability": "Direct",
+          "productUse": "Separates case coordination from inference.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Research coordinates search, collection and re-query.",
+            "gap": "Generation is external; no Dynamo fleet.",
+            "sources": [
+              "flow",
+              "provider"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Keep Saqr’s coordinator; define host ownership. Dynamo remains optional for owned serving.",
+          "revisitWhen": "",
+          "expectedBenefit": "Keep sourcing-case coordination separate from the host’s model generation.",
+          "costAndRisk": "Self-hosting adds fleet operations; an API leaves a provider dependency.",
+          "worthWhen": "Keep this boundary now. Add Dynamo only for a demonstrated serving requirement."
+        },
+        {
+          "id": "04.02",
+          "week": 4,
+          "title": "KV-aware routing",
+          "meaning": "Balance prefix reuse against worker queue delay.",
+          "applicability": "Class",
+          "productUse": "Relevant if class GPUs serve separate replicas.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "One external model route today.",
+            "gap": "No replica routing or queue/reuse comparison.",
+            "sources": [
+              "provider",
+              "deploy"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Candidate for class",
+          "action": "Try KV routing only with separate class replicas; defer production adoption.",
+          "revisitWhen": "Separate replicas and repeated prefixes.",
+          "expectedBenefit": "Route to a model worker that already holds reusable prompt computation.",
+          "costAndRisk": "The worker with the best cache may also have the longest queue.",
+          "worthWhen": "If class GPUs host separate replicas with repeated prompts. One split replica offers no routing choice."
+        },
+        {
+          "id": "04.03",
+          "week": 4,
+          "title": "Prefill/decode disaggregation",
+          "meaning": "Run prompt processing and answer generation in different pools.",
+          "applicability": "Class",
+          "productUse": "Possible two-GPU serving experiment.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "Prompt-heavy IFM synthesis has run.",
+            "gap": "No P/D split or transfer-cost experiment.",
+            "sources": [
+              "public",
+              "provider"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Candidate for class",
+          "action": "Consider a class P/D split only if model fit/transfer support allow; keep a simple baseline.",
+          "revisitWhen": "Supported setup with measurable prompt interference.",
+          "expectedBenefit": "Reduce interference between prompt processing and answer generation.",
+          "costAndRisk": "Transferring model state and maintaining separate worker pools may outweigh the benefit.",
+          "worthWhen": "The class model fits and transfers are supported. Production requires a measured net benefit."
+        },
+        {
+          "id": "04.04",
+          "week": 4,
+          "title": "NIXL & KV block management",
+          "meaning": "Transfer attention state and manage its memory lifecycle.",
+          "applicability": "Class",
+          "productUse": "Transfers attention state across workers.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "Evidence-linked vectors/exact references exist.",
+            "gap": "Vectors are not attention KV; no NIXL layer.",
+            "sources": [
+              "vectors",
+              "retrieval"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Candidate for class",
+          "action": "Use supported KV transfer only if the chosen class design needs it.",
+          "revisitWhen": "A selected design needs cross-worker KV.",
+          "expectedBenefit": "Transfer attention state between model workers in a distributed serving setup.",
+          "costAndRisk": "Transfers add compatibility, security and failure handling; this does not store supplier evidence.",
+          "worthWhen": "The chosen class design needs it. Use supported transfers; skip a standalone NIXL implementation."
+        },
+        {
+          "id": "04.05",
+          "week": 4,
+          "title": "Planner, Grove/placement & elastic scaling",
+          "meaning": "Choose pool size and compatible hardware placement.",
+          "applicability": "Later",
+          "productUse": "Scales/places an owned GPU fleet.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "Finite workers and request/deadline caps run.",
+            "gap": "No fleet placement/scaling controller.",
+            "sources": [
+              "flow",
+              "worker",
+              "deploy"
+            ]
+          },
+          "productDecision": "Not needed now",
+          "recommendationCategory": "defer",
+          "previousRecommendation": "Later",
+          "previousRecommendationCategory": "later",
+          "originalRecommendation": "Later",
+          "action": "Keep the class setup simple; consider managed scaling before Planner/Grove.",
+          "revisitWhen": "Variable fleet demand exceeds manual management.",
+          "expectedBenefit": "Adjust owned serving capacity as demand changes.",
+          "costAndRisk": "Controllers need upkeep; startup delays, spare capacity and bad forecasts can waste resources.",
+          "worthWhen": "Measured demand exceeds simple capacity management. Two class GPUs alone do not justify it."
+        },
+        {
+          "id": "04.06",
+          "week": 4,
+          "title": "Fleet failures & agentic load",
+          "meaning": "Bursts and failed workers change useful capacity.",
+          "applicability": "Direct",
+          "productUse": "Resumes cases after host failures.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Recovery/accounting/correction controls exist; repairs have offline proof.",
+            "gap": "Target failover and repeat full-case recovery unproven.",
+            "sources": [
+              "flow",
+              "repairs",
+              "current_guide",
+              "recovery"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Rehearse failure/restart without duplicate external actions; keep saved state/accounting.",
+          "revisitWhen": "",
+          "expectedBenefit": "Resume a failed case without blindly repeating external actions.",
+          "costAndRisk": "Recovery needs state and charge reconciliation; a fallback model may change results.",
+          "worthWhen": "Before live use: verify saved progress and duplicate prevention, as well as restart."
+        }
+      ],
+      "buildReferences": [
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "deploy/docker-compose.yml",
+          "Local deployment recipe"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "backend/src/saqr/storage/vector_index.py",
+          "Local sealed vector caches"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_retrieval.py",
+          "Saved/private/public retrieval"
+        ],
+        [
+          "backend/src/saqr/worker.py",
+          "Application worker modes"
+        ],
+        [
+          "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+          "Four repairs: completed offline audit, no new live run"
+        ],
+        [
+          "docs/reviews/2026-10-21-unified-market-research-v2/index.html",
+          "Latest Research guide: one real correction and offline report repairs"
+        ],
+        [
+          "deploy/README.md",
+          "Deployment/recovery boundaries"
+        ]
+      ],
+      "technicalReading": [
+        [
+          "NVIDIA Dynamo · disaggregated serving",
+          "https://docs.nvidia.com/dynamo/components/router/disaggregated-serving"
+        ]
+      ]
+    },
+    {
+      "week": 5,
+      "topic": "Parallelism & scheduling labs",
+      "lessonTitle": "Parallelism Techniques for Training and Inference",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+      "concepts": [
+        {
+          "id": "05.01",
+          "week": 5,
+          "title": "GPU anatomy, tensors & collectives",
+          "meaning": "Memory, compute and communication constrain distribution.",
+          "applicability": "Class",
+          "productUse": "Makes the two-GPU test interpretable.",
+          "buildState": "Class test planned",
+          "buildStatus": {
+            "now": "CPU retrieval execution/timing recorded.",
+            "gap": "LLM GPU memory/compute/communication unprofiled.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "public"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Class test",
+          "action": "Profile class GPU fit and bottlenecks before tuning or buying capacity.",
+          "revisitWhen": "",
+          "expectedBenefit": "See whether compute, memory or GPU communication limits the class setup.",
+          "costAndRisk": "Profiling takes time and adds no buyer-facing feature by itself.",
+          "worthWhen": "Before optimization or hardware purchases: use measurements to choose model, context or serving layout."
+        },
+        {
+          "id": "05.02",
+          "week": 5,
+          "title": "Data parallelism",
+          "meaning": "Training replicas learn; serving replicas handle separate requests.",
+          "applicability": "Class",
+          "productUse": "Can test independent serving replicas.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "One external runtime model today.",
+            "gap": "Separate serving replicas/concurrency untested; distributed training is outside this test.",
+            "sources": [
+              "provider",
+              "deploy"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Candidate for class",
+          "action": "If replicas fit, compare parallel case serving in class. No distributed training now.",
+          "revisitWhen": "Class model fits independent replicas.",
+          "expectedBenefit": "Two model copies could serve different buyers simultaneously.",
+          "costAndRisk": "Each copy needs memory and operating capacity; you must route requests between them.",
+          "worthWhen": "In class, if the model fits each GPU. Compare throughput; a single answer may remain unchanged."
+        },
+        {
+          "id": "05.03",
+          "week": 5,
+          "title": "Pipeline parallelism",
+          "meaning": "Put model stages on different devices.",
+          "applicability": "Class",
+          "productUse": "Can split model layers across GPUs.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "Research uses staged application work; no neural-layer split.",
+            "gap": "No neural-layer pipeline serving.",
+            "sources": [
+              "flow",
+              "model"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Candidate for class",
+          "action": "Consider class pipeline parallelism if model fit requires it; keep business roles separate.",
+          "revisitWhen": "The justified model needs a device split.",
+          "expectedBenefit": "Fit a model by placing its layers across GPUs.",
+          "costAndRisk": "Transfers and idle stages can increase waiting; business agents are separate from model stages.",
+          "worthWhen": "A model split is justified in class. Keep a simpler viable setup unless splitting earns its cost."
+        },
+        {
+          "id": "05.04",
+          "week": 5,
+          "title": "Lab 08 engine selection & KV routing",
+          "meaning": "Choose engines/workers by load, targets and cache state.",
+          "applicability": "Class",
+          "productUse": "Compares class engine/worker choices.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "Hybrid/TinyBERT ranks evidence.",
+            "gap": "Lab engine/KV routing remains untested.",
+            "sources": [
+              "retrieval",
+              "v2"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Candidate for class",
+          "action": "Choose one relevant class comparison with Manzoor; do not adopt every policy.",
+          "revisitWhen": "A selectable engine/worker policy solves a measured issue.",
+          "expectedBenefit": "Find whether one engine or routing change improves efficiency.",
+          "costAndRisk": "Testing every policy uses class time and obscures what caused the result.",
+          "worthWhen": "In class: agree one bottleneck comparison with Manzoor. Adopt only a repeatable improvement."
+        },
+        {
+          "id": "05.05",
+          "week": 5,
+          "title": "FIFO, SJF, priority & EDF",
+          "meaning": "Order work by arrival, length, importance or deadline.",
+          "applicability": "Direct",
+          "productUse": "Separates quick buyer actions from long jobs.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Finite queues and leases exist.",
+            "gap": "Queue-policy fairness unmeasured.",
+            "sources": [
+              "flow",
+              "worker"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Test first",
+          "action": "Measure waits; add simple priority/aging only if long jobs block short tasks.",
+          "revisitWhen": "",
+          "expectedBenefit": "Keep quick buyer tasks from waiting behind long background jobs.",
+          "costAndRisk": "Priority can starve research work; job-duration estimates can be wrong.",
+          "worthWhen": "Queue measurements show a responsiveness/fairness problem. Start with simple priority that prevents starvation."
+        },
+        {
+          "id": "05.06",
+          "week": 5,
+          "title": "Adaptive batching / SLO controller",
+          "meaning": "Adjust batch policy using measured service conditions.",
+          "applicability": "Later",
+          "productUse": "Adapts batching under changing load.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "ACC and finite coordinator exist.",
+            "gap": "Neither controls GPU batching/SLOs.",
+            "sources": [
+              "flow",
+              "study"
+            ]
+          },
+          "productDecision": "Not needed now",
+          "recommendationCategory": "defer",
+          "previousRecommendation": "Later",
+          "previousRecommendationCategory": "later",
+          "originalRecommendation": "Later",
+          "action": "Measure fixed class-engine policies before considering adaptation.",
+          "revisitWhen": "Controlled engine with a repeatable fixed-policy limitation.",
+          "expectedBenefit": "Adjust batching automatically as request demand changes.",
+          "costAndRisk": "Feedback control adds tuning and instability risk; it serves a different purpose from Saqr’s ACC.",
+          "worthWhen": "Fixed policies repeatedly fail to handle a measured engine limit. Defer until then."
+        }
+      ],
+      "buildReferences": [
+        [
+          "backend/src/saqr/model_service/embeddings.py",
+          "Local CPU encoder"
+        ],
+        [
+          "backend/src/saqr/model_service/reranking.py",
+          "Local ONNX CPU scorer"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "deploy/docker-compose.yml",
+          "Local deployment recipe"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared Model Service and attempts"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_retrieval.py",
+          "Saved/private/public retrieval"
+        ],
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "backend/src/saqr/worker.py",
+          "Application worker modes"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ]
+      ],
+      "technicalReading": [
+        [
+          "vLLM · parallelism and scaling",
+          "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+        ]
+      ]
+    },
+    {
+      "week": 6,
+      "topic": "Tensor, pipeline & experts",
+      "lessonTitle": "Parallelism Session 2: Pipeline, Tensor and Mixture of Experts",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6",
+      "concepts": [
+        {
+          "id": "06.01",
+          "week": 6,
+          "title": "Pipeline stages & bubbles",
+          "meaning": "Slow stages and empty stages waste capacity.",
+          "applicability": "Class",
+          "productUse": "Explains pipeline idle time.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "Recoverable app stages exist.",
+            "gap": "No model pipeline or bubble measurements.",
+            "sources": [
+              "flow",
+              "deploy"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Candidate for class",
+          "action": "If class uses pipeline parallelism, measure stage waits; business roles are not model stages.",
+          "revisitWhen": "Pipeline serving is selected for class.",
+          "expectedBenefit": "Spot idle GPUs in a selected model pipeline.",
+          "costAndRisk": "Measuring and balancing stages takes work; an unnecessary pipeline creates its own inefficiency.",
+          "worthWhen": "Pipeline serving is selected for class. Otherwise study the concept without adding infrastructure."
+        },
+        {
+          "id": "06.02",
+          "week": 6,
+          "title": "Tensor parallelism",
+          "meaning": "Split computation inside a layer across GPUs.",
+          "applicability": "Class",
+          "productUse": "Possible two-GPU model split.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "CPU retrieval + external IFM today.",
+            "gap": "No tensor-parallel setup/timings yet.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "provider"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Candidate for class",
+          "action": "Try supported tensor parallelism in class; use one GPU as baseline if it fits.",
+          "revisitWhen": "Compatible model, engine and GPU link.",
+          "expectedBenefit": "Fit a justified model by splitting calculations across the two class GPUs.",
+          "costAndRisk": "GPU synchronization adds overhead; extra devices do not guarantee better answers or speed.",
+          "worthWhen": "Test supported tensor parallelism in class, against one GPU if feasible. Production needs quality/cost justification."
+        },
+        {
+          "id": "06.03",
+          "week": 6,
+          "title": "MoE, expert parallelism & all-to-all",
+          "meaning": "Route tokens to internal experts; communicate between devices.",
+          "applicability": "Foundation",
+          "productUse": "Distinguishes neural experts from agents.",
+          "buildState": "External model",
+          "buildStatus": {
+            "now": "Five business roles; external IFM model.",
+            "gap": "Expert-parallel deployment unverified; applicability depends on the chosen model/engine.",
+            "sources": [
+              "model",
+              "provider"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Use provider",
+          "action": "Apply the expert-versus-agent distinction; test expert distribution only with a supported class model/engine.",
+          "revisitWhen": "",
+          "expectedBenefit": "Understand model-internal experts when choosing the class model.",
+          "costAndRisk": "Expert distribution needs model/engine support; MoE does not guarantee lower costs or better sourcing.",
+          "worthWhen": "Apply the distinction now; test distribution only for a supported MoE class model. Use host support."
+        },
+        {
+          "id": "06.04",
+          "week": 6,
+          "title": "Hybrid parallelism & topology",
+          "meaning": "Combine splits according to devices and interconnects.",
+          "applicability": "Later",
+          "productUse": "Concerns more complex device topologies.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "CPU retrieval plus external generation work.",
+            "gap": "No hybrid-parallel GPU topology.",
+            "sources": [
+              "v2",
+              "deploy"
+            ]
+          },
+          "productDecision": "Not needed now",
+          "recommendationCategory": "defer",
+          "previousRecommendation": "Later",
+          "previousRecommendationCategory": "later",
+          "originalRecommendation": "Later",
+          "action": "Do not assume two GPUs need hybrid parallelism; use a supported topology only when justified.",
+          "revisitWhen": "Measured model/demand needs justify distributed ownership.",
+          "expectedBenefit": "Combine distribution methods for a future model that needs them.",
+          "costAndRisk": "More device and network layouts increase debugging and operations work.",
+          "worthWhen": "The model or measured demand requires it. Having two GPUs is insufficient justification."
+        },
+        {
+          "id": "06.05",
+          "week": 6,
+          "title": "Profiling, precision & debugging",
+          "meaning": "Find the limiting resource and validate proposed changes.",
+          "applicability": "Direct",
+          "productUse": "Finds worthwhile optimization targets.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Pinned artifacts and parity/bounds checks exist.",
+            "gap": "LLM GPU/precision-quality comparisons pending.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "study"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Profile class serving and retrieval; check quality before precision/model changes.",
+          "revisitWhen": "",
+          "expectedBenefit": "Target the slow component and test lighter model representations.",
+          "costAndRisk": "Profiling and labelled checks take time; lower precision can change extraction or ranking.",
+          "worthWhen": "Profile now; adopt precision changes only when required-condition accuracy is preserved and resources/waiting improve."
+        }
+      ],
+      "buildReferences": [
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "deploy/docker-compose.yml",
+          "Local deployment recipe"
+        ],
+        [
+          "backend/src/saqr/model_service/embeddings.py",
+          "Local CPU encoder"
+        ],
+        [
+          "backend/src/saqr/model_service/reranking.py",
+          "Local ONNX CPU scorer"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared Model Service and attempts"
+        ],
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ]
+      ],
+      "technicalReading": [
+        [
+          "vLLM · parallelism and scaling",
+          "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+        ]
+      ]
+    },
+    {
+      "week": 7,
+      "topic": "Shared GPUs & admission",
+      "lessonTitle": "AI Grid: Resource Pooling, Scheduling and Orchestration",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7",
+      "concepts": [
+        {
+          "id": "07.01",
+          "week": 7,
+          "title": "Cluster / request / engine schedulers",
+          "meaning": "Placement, routing and token batching are different decisions.",
+          "applicability": "Direct",
+          "productUse": "Separates case, host and engine scheduling.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Coordinator, leases and worker modes are separate.",
+            "gap": "Buyer-load queue/engine limits unmeasured; a cluster scheduler is not required yet.",
+            "sources": [
+              "flow",
+              "worker",
+              "tests"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Define buyer queues/concurrency; map class-engine limits separately. Keep existing leases.",
+          "revisitWhen": "",
+          "expectedBenefit": "Manage case queues separately from model-serving limits.",
+          "costAndRisk": "Both queues create waiting and must be monitored together.",
+          "worthWhen": "Retain leases now. Add buyer queue/concurrency controls for shared use; measure class GPU limits separately."
+        },
+        {
+          "id": "07.02",
+          "week": 7,
+          "title": "Time slicing, MPS & MIG",
+          "meaning": "GPU-sharing mechanisms provide different isolation properties.",
+          "applicability": "Later",
+          "productUse": "Only useful for shared accelerators.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "Retrieval runs on CPU.",
+            "gap": "No MPS/MIG/time-sliced tenancy.",
+            "sources": [
+              "encoder",
+              "scorer"
+            ]
+          },
+          "productDecision": "Not needed now",
+          "recommendationCategory": "defer",
+          "previousRecommendation": "Later",
+          "previousRecommendationCategory": "later",
+          "originalRecommendation": "Later",
+          "action": "Two GPUs do not require sharing; test MPS/MIG only for a compatible sharing question.",
+          "revisitWhen": "Owned GPU sharing is actually needed.",
+          "expectedBenefit": "Use idle GPU capacity through supported sharing techniques.",
+          "costAndRisk": "Sharing can cause interference or weaken isolation; hardware support varies.",
+          "worthWhen": "Shared accelerators solve a real need. A class experiment needs a specific sharing/isolation question."
+        },
+        {
+          "id": "07.03",
+          "week": 7,
+          "title": "Quotas, priorities & admission",
+          "meaning": "Protect capacity and fairness before accepting more work.",
+          "applicability": "Direct",
+          "productUse": "Protects buyers from competing jobs.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Allowances, leases and publication deadlines work.",
+            "gap": "Concurrent-buyer admission/fairness unproven.",
+            "sources": [
+              "flow",
+              "rerank",
+              "tests"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Extend existing caps into visible waiting and fair buyer concurrency.",
+          "revisitWhen": "",
+          "expectedBenefit": "Stop one busy buyer consuming capacity or another buyer’s budget.",
+          "costAndRisk": "Some work must wait or be refused, lowering apparent throughput.",
+          "worthWhen": "Before a multi-buyer pilot: turn existing caps into fair admission, visible waiting and clear overload behavior."
+        },
+        {
+          "id": "07.04",
+          "week": 7,
+          "title": "Preemption & cancellation",
+          "meaning": "Interrupting one layer may not cancel work already accepted elsewhere.",
+          "applicability": "Direct",
+          "productUse": "Stops work without blind repeat charges.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Interruptions retain known/uncertain usage.",
+            "gap": "Synchronous inference may overrun; hard cancellation unguaranteed.",
+            "sources": [
+              "flow",
+              "rerank"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Keep pause/cancel receipts; show in-flight work and reconcile uncertain calls before retry.",
+          "revisitWhen": "",
+          "expectedBenefit": "Let buyers stop cases while retaining progress and known/uncertain charges.",
+          "costAndRisk": "Stopping Saqr’s workflow may leave computation running at the provider.",
+          "worthWhen": "Keep it now; show in-flight work and reconcile before retrying. Cancellation/refunds may not be immediate."
+        },
+        {
+          "id": "07.05",
+          "week": 7,
+          "title": "Gang placement, fragmentation & topology",
+          "meaning": "A job may need several suitable devices together.",
+          "applicability": "Later",
+          "productUse": "Applies to multi-device job placement.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "No product multi-device placement jobs yet.",
+            "gap": "No gang/fragmentation/topology benchmark.",
+            "sources": [
+              "deploy",
+              "provider"
+            ]
+          },
+          "productDecision": "Not needed now",
+          "recommendationCategory": "defer",
+          "previousRecommendation": "Skip",
+          "previousRecommendationCategory": "skip",
+          "originalRecommendation": "Skip for launch",
+          "action": "Allocate class devices simply; no gang scheduler for launch.",
+          "revisitWhen": "Real multi-GPU placement complexity appears.",
+          "expectedBenefit": "Coordinate future jobs that need several GPUs allocated together.",
+          "costAndRisk": "A gang scheduler adds a system to operate for potentially unnecessary cluster placement.",
+          "worthWhen": "Real multi-device placement becomes a constraint. Use simple class-device allocation; skip it for launch."
+        }
+      ],
+      "buildReferences": [
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "backend/src/saqr/worker.py",
+          "Application worker modes"
+        ],
+        [
+          "tests/integration/test_unified_research_v2.py",
+          "Unified workflow regression tests"
+        ],
+        [
+          "backend/src/saqr/model_service/embeddings.py",
+          "Local CPU encoder"
+        ],
+        [
+          "backend/src/saqr/model_service/reranking.py",
+          "Local ONNX CPU scorer"
+        ],
+        [
+          "backend/src/saqr/workflows/reranking.py",
+          "Bounded reranking and usage"
+        ],
+        [
+          "deploy/docker-compose.yml",
+          "Local deployment recipe"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ]
+      ],
+      "technicalReading": [
+        [
+          "vLLM · parallelism and scaling",
+          "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+        ]
+      ]
+    },
+    {
+      "week": 8,
+      "topic": "Context policy & safe serving",
+      "lessonTitle": "Production Model Serving and Inference Fleets",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "concepts": [
+        {
+          "id": "08.01",
+          "week": 8,
+          "title": "Engine, model server, platform & replica",
+          "meaning": "Separate generation, API service and replica operation.",
+          "applicability": "Direct",
+          "productUse": "Chooses who operates model serving.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "IFM calls and pinned retrieval models work.",
+            "gap": "Class GPU setup and Master’s hosted candidate unvalidated.",
+            "sources": [
+              "activation",
+              "v2",
+              "provider"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Keep Model Service; test two-GPU serving in class. Choose production hosting from privacy/support/cost results.",
+          "revisitWhen": "",
+          "expectedBenefit": "Choose hosting that meets Saqr’s quality, privacy and operating needs.",
+          "costAndRisk": "APIs create provider dependence; owned hosting adds setup, idle GPU costs and operations.",
+          "worthWhen": "Use class results to learn. Choose production hosting from measured workload and support needs."
+        },
+        {
+          "id": "08.02",
+          "week": 8,
+          "title": "Startup, liveness, readiness & draining",
+          "meaning": "Loading, process health, service readiness and graceful exit differ.",
+          "applicability": "Direct",
+          "productUse": "Checks whether requests can really complete.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "App/auth health and IFM calls verified.",
+            "gap": "Model readiness/startup/draining unproven.",
+            "sources": [
+              "public_checks",
+              "provider"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Add next",
+          "action": "Add dependency readiness and graceful shutdown to the chosen deployment; Kubernetes optional.",
+          "revisitWhen": "",
+          "expectedBenefit": "Keep new requests away from unready services and shut down existing work safely.",
+          "costAndRisk": "Bad health checks can restart healthy services or block useful work.",
+          "worthWhen": "Deploying to the target environment. Add readiness/shutdown controls; choose Kubernetes only if needed."
+        },
+        {
+          "id": "08.03",
+          "week": 8,
+          "title": "Cold starts, warm replicas & startup budget",
+          "meaning": "Loading and warmup trade first-request wait against idle cost.",
+          "applicability": "Provider",
+          "productUse": "Controls first-request delays.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Local model reuse and call timings exist.",
+            "gap": "LLM cold/warm timings and host costs unmeasured.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "provider"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Test first",
+          "action": "Measure class cold/warm serving; keep idle workers warm only if latency warrants it.",
+          "revisitWhen": "",
+          "expectedBenefit": "Know how long a buyer waits after model startup.",
+          "costAndRisk": "Warm workers cost money while idle; starting on demand makes buyers wait.",
+          "worthWhen": "Measure cold/warm behavior in class. Pay for warm production capacity when response requirements justify it."
+        },
+        {
+          "id": "08.04",
+          "week": 8,
+          "title": "Rolling, blue-green, canary, shadow & rollback",
+          "meaning": "Release strategies differ in exposure, spare capacity and recovery.",
+          "applicability": "Direct",
+          "productUse": "Limits damage from releases.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Versioned activation/manifests and local recovery exist.",
+            "gap": "Target rollout/rollback and model-release comparison pending.",
+            "sources": [
+              "v2",
+              "recovery",
+              "study"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Stage releases; preserve case compatibility and rollback. Suppress external actions in shadow tests.",
+          "revisitWhen": "",
+          "expectedBenefit": "Limit how many buyers a bad release affects and recover safely.",
+          "costAndRisk": "Parallel/shadow deployments use extra resources; shadow actions must never duplicate supplier messages.",
+          "worthWhen": "Now for rollout/rollback planning. Use the simplest method that checks compatibility and limits exposure."
+        },
+        {
+          "id": "08.05",
+          "week": 8,
+          "title": "Model choice, classifiers, cascade & fallback",
+          "meaning": "Choose a model before or after an initial attempt.",
+          "applicability": "Direct",
+          "productUse": "Could use different models by task.",
+          "buildState": "Single model",
+          "buildStatus": {
+            "now": "One LLM plus retrieval models work.",
+            "gap": "No LLM cascade/router comparison.",
+            "sources": [
+              "model",
+              "encoder",
+              "scorer"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Test first",
+          "action": "Keep one-model baseline; try a cheaper model only for a proven adequate task.",
+          "revisitWhen": "",
+          "expectedBenefit": "A smaller model could handle a simple task at lower generation cost.",
+          "costAndRisk": "Routing mistakes, extra checks and fallback calls can erase savings or miss quotation conditions.",
+          "worthWhen": "A bounded test beats the single-model baseline on total cost, with acceptable quality and waiting."
+        },
+        {
+          "id": "08.06",
+          "week": 8,
+          "title": "Cache mechanisms & semantic similarity thresholds",
+          "meaning": "Different caches reuse different work; similarity alone is insufficient.",
+          "applicability": "Direct",
+          "productUse": "Reuses work while protecting current facts.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Access/version caches and offline freshness repair work.",
+            "gap": "Semantic answer caching and LLM prefix benefit unproven.",
+            "sources": [
+              "vectors",
+              "hybrid",
+              "repairs"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep",
+          "action": "Keep guarded caches. Avoid semantic reuse for prices/availability/approvals; trial stable, low-risk text only.",
+          "revisitWhen": "",
+          "expectedBenefit": "Avoid repeating work whose result is still valid.",
+          "costAndRisk": "Similar requests can have different prices, rights or requirements; invalidating caches correctly takes work.",
+          "worthWhen": "Retain guarded caches. Reuse answers only for stable, low-risk material with current access/freshness checks."
+        },
+        {
+          "id": "08.07",
+          "week": 8,
+          "title": "RAG, top-K, reranking, adaptive retrieval & packing",
+          "meaning": "Change which supported passages reach a fixed model.",
+          "applicability": "Direct",
+          "productUse": "Finds supporting supplier/quote evidence.",
+          "buildState": "Built locally",
+          "buildStatus": {
+            "now": "Saved/private/public hybrid-TinyBERT trials work.",
+            "gap": "Ranking benefit unproven; public output Partial.",
+            "sources": [
+              "retrieval",
+              "v2",
+              "public"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Test first",
+          "action": "Keep working local hybrid/TinyBERT. Test labelled relevance, condition coverage, waiting and cost before production adoption.",
+          "revisitWhen": "",
+          "expectedBenefit": "Find supplier evidence that keywords miss and prioritize useful passages.",
+          "costAndRisk": "Vectors need builds/storage; reranking adds delay; shorter context may omit mandatory conditions.",
+          "worthWhen": "Keep working stages locally. Choose/tune production retrieval only with labelled quality, condition coverage, waiting and cost evidence."
+        },
+        {
+          "id": "08.08",
+          "week": 8,
+          "title": "Cost minimization with quality/latency constraints",
+          "meaning": "Optimize only among policies meeting declared quality and time floors.",
+          "applicability": "Direct",
+          "productUse": "Balances useful quality, time and cost.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Model/retrieval usage recorded.",
+            "gap": "Four-variant, 240-run ACC study unexecuted.",
+            "sources": [
+              "public",
+              "study"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Add next",
+          "action": "Join scored outcomes to existing usage; compare approved context policies.",
+          "revisitWhen": "",
+          "expectedBenefit": "Find whether a correct sourcing outcome can support a viable service.",
+          "costAndRisk": "Cheap calls may need expensive corrections; human review, infrastructure and evaluation also cost resources.",
+          "worthWhen": "Now: connect costs to outcomes while checking quality/waiting. The planned study still needs execution."
+        },
+        {
+          "id": "08.09",
+          "week": 8,
+          "title": "Worker policies, gateway telemetry & failure tests",
+          "meaning": "Separate worker choice from model choice; test the complete request path.",
+          "applicability": "Direct",
+          "productUse": "Tests the complete dependency path.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "One real IFM correction: 23.6 s; later report fixes replayed offline.",
+            "gap": "Partial output; handover, repeat reliability and burst capacity unproven.",
+            "sources": [
+              "current_guide",
+              "correction",
+              "provider"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Keep traces and repairs; add queue times, dependency errors and burst/failure tests.",
+          "revisitWhen": "",
+          "expectedBenefit": "Diagnose stuck or overloaded cases before failures repeat.",
+          "costAndRisk": "Instrumentation and failure tests take work; logs must protect private case text.",
+          "worthWhen": "Keep existing traces now; fill known visibility gaps and rehearse failures/bursts before a shared pilot."
+        },
+        {
+          "id": "08.10",
+          "week": 8,
+          "title": "LoRA adapters",
+          "meaning": "Serve small trained adaptations of a shared base model.",
+          "applicability": "Later",
+          "productUse": "May specialize persistent NLP errors.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "Existing artifacts; no adaptation.",
+            "gap": "LoRA remains later capstone work.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "provider"
+            ]
+          },
+          "productDecision": "Not needed now",
+          "recommendationCategory": "defer",
+          "previousRecommendation": "Later",
+          "previousRecommendationCategory": "later",
+          "originalRecommendation": "Later",
+          "action": "Keep later scope; consider LoRA after labelled failures survive simpler fixes.",
+          "revisitWhen": "Enough data for a repeatable task-specific failure.",
+          "expectedBenefit": "A later adapter could improve a stable task the base model repeatedly gets wrong.",
+          "costAndRisk": "Permitted training labels, evaluation and adapter upkeep take substantial work; training cannot refresh supplier facts.",
+          "worthWhen": "Later capstone: errors persist after improving evidence, prompts and controls."
+        },
+        {
+          "id": "08.11",
+          "week": 8,
+          "title": "Model multiplexing",
+          "meaning": "Load or evict different models within shared serving capacity.",
+          "applicability": "Later",
+          "productUse": "Shares capacity across served models.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "CPU retrieval models plus external IFM coexist.",
+            "gap": "No dynamic LLM loading/eviction.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "provider"
+            ]
+          },
+          "productDecision": "Not needed now",
+          "recommendationCategory": "defer",
+          "previousRecommendation": "Later",
+          "previousRecommendationCategory": "later",
+          "originalRecommendation": "Later",
+          "action": "Keep current separation; defer a multiplexing layer.",
+          "revisitWhen": "Several owned models show measured idle waste.",
+          "expectedBenefit": "Let several rarely used models share serving capacity.",
+          "costAndRisk": "Model loading, eviction and contention can slow buyers and complicate operations.",
+          "worthWhen": "Multiple generation models are justified and measurements show substantial wasted idle resources."
+        },
+        {
+          "id": "08.12",
+          "week": 8,
+          "title": "Scale to zero / paused sessions",
+          "meaning": "Release idle capacity and accept a later cold start.",
+          "applicability": "Provider",
+          "productUse": "Can reduce idle endpoint cost.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "Finite local workers/call caps exist.",
+            "gap": "Managed endpoint pause/resume unimplemented.",
+            "sources": [
+              "flow",
+              "worker",
+              "recovery"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Test first",
+          "action": "Test only on a provisioned endpoint; class GPUs are not automatically pauseable hosting.",
+          "revisitWhen": "",
+          "expectedBenefit": "A suitable hosted endpoint could stop some charges while idle.",
+          "costAndRisk": "Restarting adds waiting; API billing and class GPU allocation may offer different controls.",
+          "worthWhen": "The chosen host supports pausing, the bill actually falls, and savings justify cold-start waits."
+        },
+        {
+          "id": "08.13",
+          "week": 8,
+          "title": "Capacity, target utilization & failure headroom",
+          "meaning": "Size capacity from measured load while allowing bursts and failures.",
+          "applicability": "Direct",
+          "productUse": "Sets realistic capacity/headroom.",
+          "buildState": "Not measured",
+          "buildStatus": {
+            "now": "One public run exhausted HTTP quota after 244.7 s.",
+            "gap": "Not a model-capacity benchmark.",
+            "sources": [
+              "public"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Add next",
+          "action": "Measure class concurrent cases and useful work; separate collection quotas from inference capacity.",
+          "revisitWhen": "",
+          "expectedBenefit": "Set credible buyer-concurrency limits and reserve capacity for disruption.",
+          "costAndRisk": "Spare capacity uses resources; running near the limit creates long queues.",
+          "worthWhen": "Planning a pilot: measure class inference capacity at acceptable quality/waiting. Collection quotas cannot establish it."
+        }
+      ],
+      "buildReferences": [
+        [
+          "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json",
+          "Earlier real IFM research acceptance"
+        ],
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/CHECKS.json",
+          "Latest privacy and operating audit"
+        ],
+        [
+          "backend/src/saqr/model_service/embeddings.py",
+          "Local CPU encoder"
+        ],
+        [
+          "backend/src/saqr/model_service/reranking.py",
+          "Local ONNX CPU scorer"
+        ],
+        [
+          "deploy/README.md",
+          "Deployment/recovery boundaries"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ],
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared Model Service and attempts"
+        ],
+        [
+          "backend/src/saqr/storage/vector_index.py",
+          "Local sealed vector caches"
+        ],
+        [
+          "backend/src/saqr/workflows/hybrid_retrieval.py",
+          "BM25/vector fusion and fallbacks"
+        ],
+        [
+          "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+          "Four repairs: completed offline audit, no new live run"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_retrieval.py",
+          "Saved/private/public retrieval"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "docs/reviews/2026-10-21-unified-market-research-v2/index.html",
+          "Latest Research guide: one real correction and offline report repairs"
+        ],
+        [
+          "docs/governance/implementation/evidence-correction-2026-10-21/EXECUTION.json",
+          "Bounded evidence correction: policy and offline checks"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "backend/src/saqr/worker.py",
+          "Application worker modes"
+        ]
+      ],
+      "technicalReading": [
+        [
+          "Kubernetes · startup, readiness and liveness",
+          "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+        ],
+        [
+          "vLLM · prefix caching",
+          "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/"
+        ],
+        [
+          "vLLM · optimization and tuning",
+          "https://docs.vllm.ai/en/latest/configuration/optimization/"
+        ]
+      ]
+    },
+    {
+      "week": 9,
+      "topic": "Model vs worker routing",
+      "lessonTitle": "Routing in the Real World: Switchyard and Dynamo",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9",
+      "concepts": [
+        {
+          "id": "09.01",
+          "week": 9,
+          "title": "Switchyard / model routing",
+          "meaning": "Choose the model appropriate to a request.",
+          "applicability": "Alternative",
+          "productUse": "Optional test of task-specific model selection.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "Model Service uses configured IFM.",
+            "gap": "No classifier/router/cascade or measured fallback.",
+            "sources": [
+              "provider",
+              "model"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Test first",
+          "action": "Keep the one-model baseline; test one task split in class/offline before considering Switchyard.",
+          "revisitWhen": "",
+          "expectedBenefit": "Send simple tasks to a cheaper model, potentially reducing generation spend.",
+          "costAndRisk": "Routing errors, fallback calls and extra model versions add tests and maintenance.",
+          "worthWhen": "A bounded task comparison shows value; adopt routing only after quality, waiting and total-cost checks."
+        },
+        {
+          "id": "09.02",
+          "week": 9,
+          "title": "Dynamo / KV-aware worker routing",
+          "meaning": "Choose a worker using queue and cached context.",
+          "applicability": "Class",
+          "productUse": "Relevant with separate class replicas.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "Local retrieval chooses evidence.",
+            "gap": "No inference-worker/KV-aware router.",
+            "sources": [
+              "retrieval",
+              "provider"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Candidate for class",
+          "action": "Try worker routing only with separate replicas; a model split across GPUs offers no replica choice.",
+          "revisitWhen": "Class setup uses multiple independent replicas.",
+          "expectedBenefit": "Balance replica queues while reusing cached prompt computation.",
+          "costAndRisk": "Routing services/metadata need upkeep; favoring a cache too strongly can increase its queue.",
+          "worthWhen": "If class GPUs host separate replicas. A single model split across both GPUs offers no replica choice."
+        },
+        {
+          "id": "09.03",
+          "week": 9,
+          "title": "P/D pools, Planner & proactive scaling",
+          "meaning": "Scale prompt/answer capacity while accounting for startup delay.",
+          "applicability": "Later",
+          "productUse": "Anticipates demand for owned pools.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "Finite recoverable app stages exist.",
+            "gap": "No P/D Planner or GPU autoscaling.",
+            "sources": [
+              "flow",
+              "worker"
+            ]
+          },
+          "productDecision": "Not needed now",
+          "recommendationCategory": "defer",
+          "previousRecommendation": "Later",
+          "previousRecommendationCategory": "later",
+          "originalRecommendation": "Later",
+          "action": "Keep class setup simple; consider pool scaling after demand/startup measurements.",
+          "revisitWhen": "Recurring bursts justify owned pool scaling.",
+          "expectedBenefit": "Have capacity ready before a predictable surge in sourcing requests.",
+          "costAndRisk": "Bad forecasts cause idle bills or late capacity; separate serving pools add complexity.",
+          "worthWhen": "Measured demand and startup times show fixed/simple capacity cannot meet the need."
+        },
+        {
+          "id": "09.04",
+          "week": 9,
+          "title": "DevOps agent & guarded changes",
+          "meaning": "Automation proposes operational changes within explicit limits.",
+          "applicability": "Direct",
+          "productUse": "Automates operations within authority.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Versioned activation is bounded and audited.",
+            "gap": "Target apply/rollback rehearsal pending; an infrastructure agent is optional.",
+            "sources": [
+              "gate_tests",
+              "v2",
+              "recovery"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Keep reviewed deploy/restore steps and approval for consequential changes. No operations agent is needed now.",
+          "revisitWhen": "",
+          "expectedBenefit": "Reduce repeated deployment and recovery work with reviewed scripts.",
+          "costAndRisk": "Autonomous infrastructure changes can cause outages, broaden access or increase bills.",
+          "worthWhen": "Keep bounded scripts and consequential-change approval. Add an operations agent only when scripts cannot solve the work."
+        }
+      ],
+      "buildReferences": [
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared Model Service and attempts"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_retrieval.py",
+          "Saved/private/public retrieval"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "backend/src/saqr/worker.py",
+          "Application worker modes"
+        ],
+        [
+          "tests/security/test_local_research_activation.py",
+          "Bounded activation tests"
+        ],
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "deploy/README.md",
+          "Deployment/recovery boundaries"
+        ]
+      ],
+      "technicalReading": [
+        [
+          "NVIDIA Dynamo · disaggregated serving",
+          "https://docs.nvidia.com/dynamo/components/router/disaggregated-serving"
+        ]
+      ]
+    },
+    {
+      "week": 10,
+      "topic": "Reliability & infrastructure",
+      "lessonTitle": "Reliability and Infrastructure as Code",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10",
+      "concepts": [
+        {
+          "id": "10.01",
+          "week": 10,
+          "title": "SLI, SLO, SLA, error budget & burn",
+          "meaning": "Measure service targets; distinguish them from contractual promises.",
+          "applicability": "Direct",
+          "productUse": "Defines customer expectations.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Durations/failures/quota exhaustion observable.",
+            "gap": "Service SLI window, error budget and availability missing.",
+            "sources": [
+              "public",
+              "study"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Add next",
+          "action": "Set a few pilot-based targets/error budgets before contractual guarantees.",
+          "revisitWhen": "",
+          "expectedBenefit": "Focus reliability work on failures that prevent useful buyer outcomes.",
+          "costAndRisk": "Tighter targets require capacity/support; contractual guarantees create obligations.",
+          "worthWhen": "Set internal pilot targets now. Offer an SLA only when repeatable operating evidence supports it."
+        },
+        {
+          "id": "10.02",
+          "week": 10,
+          "title": "Timeout, retry, breaker & load shedding",
+          "meaning": "Bound waiting and contain failing dependencies.",
+          "applicability": "Direct",
+          "productUse": "Contains slow/failing dependencies.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Timeout/fallback/redirect guards tested offline.",
+            "gap": "Live yield, oversize outcomes and overload unproven.",
+            "sources": [
+              "repairs",
+              "public",
+              "tests",
+              "rerank"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Keep bounded retries/reconciliation; add circuit breaking/overload protection only for remaining gaps.",
+          "revisitWhen": "",
+          "expectedBenefit": "Prevent one failed dependency causing repeated calls and wider failure.",
+          "costAndRisk": "Retries add load/bills; harsh timeouts or overload rejection may discard useful work.",
+          "worthWhen": "Keep bounded retries/reconciliation. Fill measured breaker/overload gaps while preserving progress and preventing duplicate external actions."
+        },
+        {
+          "id": "10.03",
+          "week": 10,
+          "title": "Terraform plan / apply / state",
+          "meaning": "Preview infrastructure changes from versioned configuration.",
+          "applicability": "Direct",
+          "productUse": "Reproduces deployment through versioned definitions.",
+          "buildState": "Local recipes only",
+          "buildStatus": {
+            "now": "Local deploy/worker recipes exist.",
+            "gap": "Target provisioning/state/restore unvalidated; Terraform is optional.",
+            "sources": [
+              "deploy",
+              "recovery"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Add next",
+          "action": "Keep versioned deploy recipes; choose one target provisioning path. Terraform only if it improves the host’s simpler path.",
+          "revisitWhen": "",
+          "expectedBenefit": "Recreate an environment from a reviewed, versioned deployment definition.",
+          "costAndRisk": "Infrastructure state, secrets and provider configuration need ongoing care.",
+          "worthWhen": "Keep reproducible deploys now; add Terraform when the chosen host needs more than its simpler path."
+        },
+        {
+          "id": "10.04",
+          "week": 10,
+          "title": "Pulumi",
+          "meaning": "Use a programming language for infrastructure definitions.",
+          "applicability": "Alternative",
+          "productUse": "Alternative to Terraform.",
+          "buildState": "Not built",
+          "buildStatus": {
+            "now": "No Pulumi deployment.",
+            "gap": "Not an extra requirement.",
+            "sources": [
+              "deploy",
+              "recovery"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Choose one",
+          "action": "Compare team/host fit with a simpler alternative; select one infrastructure stack.",
+          "revisitWhen": "",
+          "expectedBenefit": "Describe deployments in a programming workflow your team knows.",
+          "costAndRisk": "Pulumi adds dependencies/state; maintaining Terraform too duplicates ownership and upkeep.",
+          "worthWhen": "It suits the team and host better than the alternative. Choose one infrastructure stack."
+        },
+        {
+          "id": "10.05",
+          "week": 10,
+          "title": "Drift, human gates & recovery",
+          "meaning": "Detect configuration changes and preserve a safe rollback path.",
+          "applicability": "Direct",
+          "productUse": "Prevents unsafe environment drift.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Version/recovery guards exist.",
+            "gap": "Target drift/restore and safe rollback pending.",
+            "sources": [
+              "flow",
+              "recovery"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Rehearse target restore preserving current permissions and accumulated usage.",
+          "revisitWhen": "",
+          "expectedBenefit": "Detect unexpected environment changes and recover failed releases/data.",
+          "costAndRisk": "Restores may lose later updates or revive old permissions; rehearsal is essential.",
+          "worthWhen": "Before live use: test restore in the target environment with current access, case versions and usage."
+        }
+      ],
+      "buildReferences": [
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ],
+        [
+          "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+          "Four repairs: completed offline audit, no new live run"
+        ],
+        [
+          "tests/integration/test_unified_research_v2.py",
+          "Unified workflow regression tests"
+        ],
+        [
+          "backend/src/saqr/workflows/reranking.py",
+          "Bounded reranking and usage"
+        ],
+        [
+          "deploy/docker-compose.yml",
+          "Local deployment recipe"
+        ],
+        [
+          "deploy/README.md",
+          "Deployment/recovery boundaries"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ]
+      ],
+      "technicalReading": [
+        [
+          "Terraform · review an execution plan",
+          "https://developer.hashicorp.com/terraform/cli/commands/plan"
+        ]
+      ]
+    },
+    {
+      "week": 11,
+      "topic": "The token economy",
+      "lessonTitle": "The Token Economy: How It Works",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11",
+      "concepts": [
+        {
+          "id": "11.01",
+          "week": 11,
+          "title": "Input, output, cached tokens & cost",
+          "meaning": "Different work and charge categories have different rates.",
+          "applicability": "Direct",
+          "productUse": "Prices each sourcing case.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Model/HTTP/scorer usage and uncertainty retained.",
+            "gap": "API quota is zero-priced; infrastructure unpriced.",
+            "sources": [
+              "activation",
+              "public"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Price input/output tokens, caching, CPU, storage and uncertain calls; free quota is not a pricing basis.",
+          "revisitWhen": "",
+          "expectedBenefit": "Price a case using model, retrieval, storage and operating costs.",
+          "costAndRisk": "Rates and usage records need upkeep; free university quota can hide commercial costs.",
+          "worthWhen": "Now for accounting. Include realistic paid operations before setting customer prices or claiming margin."
+        },
+        {
+          "id": "11.02",
+          "week": 11,
+          "title": "Utilization, idle capacity & API/GPU break-even",
+          "meaning": "Paid capacity includes time without useful requests.",
+          "applicability": "Direct",
+          "productUse": "Compares API and owned hosting economics.",
+          "buildState": "Not measured",
+          "buildStatus": {
+            "now": "IFM/CPU usage records exist.",
+            "gap": "GPU idle/startup cost and break-even missing.",
+            "sources": [
+              "public",
+              "provider"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Test first",
+          "action": "Use class timings/utilization, then price real hosting including idle time and operations.",
+          "revisitWhen": "",
+          "expectedBenefit": "Compare API charges with the full cost of operating GPU capacity.",
+          "costAndRisk": "Owned GPUs incur idle/operations costs; API prices and terms depend on the provider.",
+          "worthWhen": "After class measurements: compare realistic paid costs at expected demand. University access alone cannot establish break-even."
+        },
+        {
+          "id": "11.03",
+          "week": 11,
+          "title": "Agent token amplification",
+          "meaning": "Multiple roles, histories, repair and retries multiply spending.",
+          "applicability": "Direct",
+          "productUse": "Controls five-agent spending amplification.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Per-attempt/stage accounting works.",
+            "gap": "Full cost per correct, on-time case unmeasured.",
+            "sources": [
+              "model",
+              "public",
+              "study"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Show stage costs; cap loops, pass only relevant evidence and keep deterministic work outside LLMs.",
+          "revisitWhen": "",
+          "expectedBenefit": "Reduce repeated prompts/loops and their hidden case cost and waiting.",
+          "costAndRisk": "Tight caps or short context may trigger clarification or leave cases incomplete.",
+          "worthWhen": "Stage measurements reveal repetition you can remove while retaining mandatory conditions and useful completion."
+        },
+        {
+          "id": "11.04",
+          "week": 11,
+          "title": "Caching, batching, quantization & routing tradeoffs",
+          "meaning": "Lower cost can reduce quality or worsen waiting.",
+          "applicability": "Direct",
+          "productUse": "Checks optimization tradeoffs.",
+          "buildState": "Not measured",
+          "buildStatus": {
+            "now": "Ranking timings/comparison tools exist.",
+            "gap": "Independent sourcing-quality/cost gains unproven.",
+            "sources": [
+              "public",
+              "benchmark"
+            ]
+          },
+          "productDecision": "Optional class test",
+          "recommendationCategory": "class",
+          "previousRecommendation": "Test first",
+          "previousRecommendationCategory": "test",
+          "originalRecommendation": "Test first",
+          "action": "Change one optimization at a time: caching, batching, precision or routing. Compare condition accuracy, waits and full cost.",
+          "revisitWhen": "",
+          "expectedBenefit": "Use fewer resources while retaining useful sourcing results.",
+          "costAndRisk": "Changing several things hides causes; precision, caching and routing each introduce different errors.",
+          "worthWhen": "One-factor tests preserve conditions and show a useful balance of buyer waiting and full cost, including corrections."
+        },
+        {
+          "id": "11.05",
+          "week": 11,
+          "title": "Cost agent, allowance & budget decisions",
+          "meaning": "Programs may monitor spending; tradeoffs still need authority.",
+          "applicability": "Direct",
+          "productUse": "Enforces spending limits.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Model, HTTP, byte and scorer limits stop work.",
+            "gap": "Not cloud-bill caps; infrastructure unpriced.",
+            "sources": [
+              "flow",
+              "public"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Keep deterministic caps; add buyer/team forecasts and alerts, not another LLM cost agent.",
+          "revisitWhen": "",
+          "expectedBenefit": "Stop runaway spending and show buyers/teams their likely future costs.",
+          "costAndRisk": "Caps can halt valuable research; model allowances omit some infrastructure bills.",
+          "worthWhen": "Before shared use: add deterministic forecasts/alerts around existing caps. A separate LLM cost agent stays deferred."
+        }
+      ],
+      "buildReferences": [
+        [
+          "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json",
+          "Earlier real IFM research acceptance"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared Model Service and attempts"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ],
+        [
+          "evaluations/research/benchmark_compare.py",
+          "Offline four-way comparison tooling"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ]
+      ],
+      "technicalReading": [
+        [
+          "vLLM · optimization and tuning",
+          "https://docs.vllm.ai/en/latest/configuration/optimization/"
+        ]
+      ]
+    },
+    {
+      "week": 12,
+      "topic": "Conflicting agent decisions",
+      "lessonTitle": "Bringing It Together: One Service, Three Agents",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12",
+      "concepts": [
+        {
+          "id": "12.01",
+          "week": 12,
+          "title": "One service, DevOps/Reliability/Cost roles",
+          "meaning": "The lecture uses three roles to expose competing objectives.",
+          "applicability": "Direct",
+          "productUse": "Balances operations, reliability and cost.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Case workflow, Model Service and deterministic budget controls exist.",
+            "gap": "Target operating responsibilities/rehearsal pending; no extra sourcing role required.",
+            "sources": [
+              "architecture",
+              "model",
+              "case_flow",
+              "budget"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep",
+          "action": "Assign responsibilities to team/controls; keep five sourcing agents.",
+          "revisitWhen": "",
+          "expectedBenefit": "Give operations, reliability and cost clear owners.",
+          "costAndRisk": "Owners need time/accountability; extra autonomous personas add coordination and model calls.",
+          "worthWhen": "Now: assign people and existing controls. These duties do not require extra sourcing agents."
+        },
+        {
+          "id": "12.02",
+          "week": 12,
+          "title": "Concurrent proposals & stale observations",
+          "meaning": "Two sensible changes can conflict or use old state.",
+          "applicability": "Direct",
+          "productUse": "Stops decisions using old case state.",
+          "buildState": "Built locally",
+          "buildStatus": {
+            "now": "Revisions/leases, correction bindings and coverage guards exist.",
+            "gap": "Scored multi-agent outcomes/current review pending.",
+            "sources": [
+              "tests",
+              "correction",
+              "current_guide",
+              "study"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Reject stale proposals; show which brief/quote change invalidated them.",
+          "revisitWhen": "",
+          "expectedBenefit": "Invalidate an old recommendation when the brief or quotation changes.",
+          "costAndRisk": "Stopping stale work requires recomputation, extra waiting and sometimes buyer clarification.",
+          "worthWhen": "Now: current, supported decisions justify the delay. Reduce repeated work while keeping version checks."
+        },
+        {
+          "id": "12.03",
+          "week": 12,
+          "title": "Arbitration, floors/ceilings & priorities",
+          "meaning": "Reject inadmissible choices before ranking preferences.",
+          "applicability": "Direct",
+          "productUse": "Keeps requirements ahead of price scores.",
+          "buildState": "Built locally",
+          "buildStatus": {
+            "now": "Local qualification gates and deterministic commercial scoring exist.",
+            "gap": "Current research review/handover incomplete; full live offer-to-decision path unproven.",
+            "sources": [
+              "repairs",
+              "public",
+              "report",
+              "qualification",
+              "commercial",
+              "report_repairs"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep",
+          "action": "Keep deterministic eligibility/authority gates; rank admissible offers and expose unknowns.",
+          "revisitWhen": "",
+          "expectedBenefit": "Compare only eligible, authorized offers, with reasons buyers can inspect.",
+          "costAndRisk": "Missing proof delays selection; strict conditions may leave no eligible supplier.",
+          "worthWhen": "Now: retain deterministic gates. Resolve missing evidence or obtain buyer-approved changes before ranking can proceed."
+        },
+        {
+          "id": "12.04",
+          "week": 12,
+          "title": "Human quality gate & reversible plan",
+          "meaning": "Review boundary changes before effects are executed.",
+          "applicability": "Direct",
+          "productUse": "Preserves buyer commercial authority.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Earlier gated handover and buyer controls exist.",
+            "gap": "Current handover blocked; live mail/purchases disabled.",
+            "sources": [
+              "activation",
+              "public",
+              "mandate",
+              "mailbox"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Keep mandate/buyer gates; complete live routine exchanges within limits. Buyer retains boundary changes and commercial decisions.",
+          "revisitWhen": "",
+          "expectedBenefit": "Routine correspondence could proceed without approval for every message.",
+          "costAndRisk": "Broad authority risks commitments; narrow limits or frequent exceptions return work to the buyer.",
+          "worthWhen": "Clear limits and exception tests show useful delegation. Material changes and commercial commitments retain buyer approval."
+        }
+      ],
+      "buildReferences": [
+        [
+          "docs/architecture.md",
+          "Current architecture; newest sections first"
+        ],
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared Model Service and attempts"
+        ],
+        [
+          "backend/src/saqr/workflows/case_flow.py",
+          "Existing case orchestration and specialist hooks"
+        ],
+        [
+          "backend/src/saqr/controls/budget.py",
+          "Deterministic case spend reservations and reconciliation"
+        ],
+        [
+          "tests/integration/test_unified_research_v2.py",
+          "Unified workflow regression tests"
+        ],
+        [
+          "docs/governance/implementation/evidence-correction-2026-10-21/EXECUTION.json",
+          "Bounded evidence correction: policy and offline checks"
+        ],
+        [
+          "docs/reviews/2026-10-21-unified-market-research-v2/index.html",
+          "Latest Research guide: one real correction and offline report repairs"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ],
+        [
+          "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+          "Four repairs: completed offline audit, no new live run"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "backend/src/saqr/workflows/research_report.py",
+          "Current report assembly; offline repairs audited"
+        ],
+        [
+          "backend/src/saqr/agents/qualification.py",
+          "Mandatory qualification gates and unknowns"
+        ],
+        [
+          "backend/src/saqr/agents/commercial_ranking.py",
+          "Deterministic eligible-offer scoring"
+        ],
+        [
+          "docs/governance/implementation/report-issues-fix-2026-10-21/EXECUTION.json",
+          "Current four report repairs: offline replay and limits"
+        ],
+        [
+          "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json",
+          "Earlier real IFM research acceptance"
+        ],
+        [
+          "backend/src/saqr/controls/mandate.py",
+          "Buyer authority and permitted routine actions"
+        ],
+        [
+          "backend/src/saqr/integrations/mailbox/sandbox.py",
+          "Current filesystem mailbox; no Outlook connection"
+        ]
+      ],
+      "technicalReading": []
+    },
+    {
+      "week": 13,
+      "topic": "A complete agentic system",
+      "lessonTitle": "A Full Agentic System",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13",
+      "concepts": [
+        {
+          "id": "13.01",
+          "week": 13,
+          "title": "Planner / orchestrator & specialist execution",
+          "meaning": "Coordinate bounded tasks through a shared case.",
+          "applicability": "Direct",
+          "productUse": "Coordinates the five-agent sourcing journey.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "One Start runs research; case workflow and qualification/quote tools exist.",
+            "gap": "Full live journey unproven; live supplier email unavailable.",
+            "sources": [
+              "flow",
+              "current_guide",
+              "architecture",
+              "case_flow",
+              "qualification",
+              "commercial",
+              "mailbox"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Keep case/coordinator and quote tools. Validate five-agent handoffs; connect Outlook send/monitor/reply and approved award/rejection notices.",
+          "revisitWhen": "",
+          "expectedBenefit": "Delegate research, supplier exchanges and offer comparison through one continuous case.",
+          "costAndRisk": "Outlook, delayed replies, negotiation limits and uncertain sends need substantial work; live email is unfinished.",
+          "worthWhen": "Core direction, delivered in stages: quotation readiness, controlled correspondence, then approved final notices."
+        },
+        {
+          "id": "13.02",
+          "week": 13,
+          "title": "Scoped tools & least privilege",
+          "meaning": "Limit what each role and case principal can access or do.",
+          "applicability": "Direct",
+          "productUse": "Protects confidential data and tools.",
+          "buildState": "Built locally",
+          "buildStatus": {
+            "now": "Source opt-outs/private-local checks pass; label fixes audited offline.",
+            "gap": "Broader adversarial/target acceptance pending.",
+            "sources": [
+              "privacy",
+              "tests",
+              "repairs"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Keep native role/case permissions; test malicious documents and wrong-case tools; expose only needed actions.",
+          "revisitWhen": "",
+          "expectedBenefit": "Reduce data exposure and unauthorized actions from hostile documents or wrong-case requests.",
+          "costAndRisk": "Permission/malicious-input tests take work; stricter controls may block legitimate requests.",
+          "worthWhen": "Before live integrations: enforce role, case and tool boundaries in code; prompts alone are insufficient."
+        },
+        {
+          "id": "13.03",
+          "week": 13,
+          "title": "Runbook memory, freshness & provenance",
+          "meaning": "Stored guidance and evidence can become stale or wrong.",
+          "applicability": "Direct",
+          "productUse": "Keeps changing supplier facts traceable.",
+          "buildState": "Built locally",
+          "buildStatus": {
+            "now": "Quotes and interpretations are separate; gap questions and coverage repaired offline.",
+            "gap": "Coverage/review incomplete; quotes do not validate interpretations.",
+            "sources": [
+              "current_guide",
+              "report",
+              "repairs",
+              "report_repairs"
+            ]
+          },
+          "productDecision": "Built—check / finish",
+          "recommendationCategory": "check",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Keep dates, passages, versions and unreviewed interpretations. Fill gaps through reviewed sources/replies.",
+          "revisitWhen": "",
+          "expectedBenefit": "Inspect original evidence and revisit recommendations when supplier terms change.",
+          "costAndRisk": "Freshness, access and interpretation checks add review time, storage and maintenance.",
+          "worthWhen": "Now for defensible sourcing: use permitted current support; investigate/disclose gaps instead of assuming stored text is proof."
+        },
+        {
+          "id": "13.04",
+          "week": 13,
+          "title": "Human gates for quality, spend & effects",
+          "meaning": "Escalate changes outside the permitted operating boundary.",
+          "applicability": "Direct",
+          "productUse": "Defines the buyer’s delegation mandate.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Case spend/mandate gates exist; private-only research stays local.",
+            "gap": "Live exceptions, escalations and approved award/rejection notices still unvalidated.",
+            "sources": [
+              "v2",
+              "public",
+              "privacy",
+              "mandate",
+              "budget",
+              "mailbox"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Keep private-local processing; finish exception/spend and approved award/rejection controls before live use.",
+          "revisitWhen": "",
+          "expectedBenefit": "With live integration, routine exchanges could run while the buyer retains commercial authority.",
+          "costAndRisk": "Exceptions need reliable escalation; blanket approval of every message removes much of the time saving.",
+          "worthWhen": "Before live use: complete approval, spend and final-notice controls; measure how much work returns to the buyer."
+        },
+        {
+          "id": "13.05",
+          "week": 13,
+          "title": "Outcome/regression evaluation & audited autonomy",
+          "meaning": "Score supported completion and escalation, not an exact agent path.",
+          "applicability": "Direct",
+          "productUse": "Tests real buyer value.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Regression/benchmark tools, trials and one real correction exist.",
+            "gap": "Independent quality, case benefit and target operations unproven.",
+            "sources": [
+              "current_guide",
+              "study",
+              "benchmark"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Add next",
+          "action": "Score full cases: condition errors, interventions, time and cost. Reuse evaluation tools.",
+          "revisitWhen": "",
+          "expectedBenefit": "Find whether agent/NLP changes improve complete sourcing outcomes or introduce regressions.",
+          "costAndRisk": "Permitted cases and independent human scoring take time; engineered tests cannot establish customer demand.",
+          "worthWhen": "Before claiming improvement: run full-case evaluation. Keep the simpler baseline if complexity shows no benefit."
+        }
+      ],
+      "buildReferences": [
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "docs/reviews/2026-10-21-unified-market-research-v2/index.html",
+          "Latest Research guide: one real correction and offline report repairs"
+        ],
+        [
+          "docs/architecture.md",
+          "Current architecture; newest sections first"
+        ],
+        [
+          "backend/src/saqr/workflows/case_flow.py",
+          "Existing case orchestration and specialist hooks"
+        ],
+        [
+          "backend/src/saqr/agents/qualification.py",
+          "Mandatory qualification gates and unknowns"
+        ],
+        [
+          "backend/src/saqr/agents/commercial_ranking.py",
+          "Deterministic eligible-offer scoring"
+        ],
+        [
+          "backend/src/saqr/integrations/mailbox/sandbox.py",
+          "Current filesystem mailbox; no Outlook connection"
+        ],
+        [
+          "backend/src/saqr/workflows/research_privacy.py",
+          "Local/private disclosure boundary"
+        ],
+        [
+          "tests/integration/test_unified_research_v2.py",
+          "Unified workflow regression tests"
+        ],
+        [
+          "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+          "Four repairs: completed offline audit, no new live run"
+        ],
+        [
+          "backend/src/saqr/workflows/research_report.py",
+          "Current report assembly; offline repairs audited"
+        ],
+        [
+          "docs/governance/implementation/report-issues-fix-2026-10-21/EXECUTION.json",
+          "Current four report repairs: offline replay and limits"
+        ],
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "backend/src/saqr/controls/mandate.py",
+          "Buyer authority and permitted routine actions"
+        ],
+        [
+          "backend/src/saqr/controls/budget.py",
+          "Deterministic case spend reservations and reconciliation"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ],
+        [
+          "evaluations/research/benchmark_compare.py",
+          "Offline four-way comparison tooling"
+        ]
+      ],
+      "technicalReading": []
+    },
+    {
+      "week": 14,
+      "topic": "Demonstration & defence",
+      "lessonTitle": "Final Project Demonstration and Technical Defense",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=14",
+      "concepts": [
+        {
+          "id": "14.01",
+          "week": 14,
+          "title": "Normal / peak / failure demonstration",
+          "meaning": "Public outline only; full lesson remains locked.",
+          "applicability": "Direct",
+          "productUse": "Tests pilot behavior under load/failure.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Real trials/correction exist; repaired report still Partial.",
+            "gap": "Complete five-agent pilot absent; Week 14 detail locked.",
+            "sources": [
+              "v2",
+              "current_guide",
+              "study"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Add next",
+          "action": "Include planned two-GPU tests, realistic cases and recovery; label delayed-reply replays clearly and confirm Week 14 requirements.",
+          "revisitWhen": "",
+          "expectedBenefit": "Find pilot blockers through normal, busy and failure scenarios.",
+          "costAndRisk": "Rehearsals use resources; simulated replies cannot validate a live mailbox.",
+          "worthWhen": "Preparing the class demonstration: include the planned two-GPU test and supported failures; confirm locked-lesson expectations with Manzoor."
+        },
+        {
+          "id": "14.02",
+          "week": 14,
+          "title": "Technical defence & tradeoffs",
+          "meaning": "Explain measured choices, exclusions and limits.",
+          "applicability": "Direct",
+          "productUse": "Explains product and engineering choices.",
+          "buildState": "Partial",
+          "buildStatus": {
+            "now": "Code, manifests, usage and trial audits inspectable.",
+            "gap": "Independent quality, full cost and target recovery incomplete.",
+            "sources": [
+              "v2",
+              "public",
+              "study",
+              "recovery"
+            ]
+          },
+          "productDecision": "Saqr needs this",
+          "recommendationCategory": "need",
+          "previousRecommendation": "Use in Saqr",
+          "previousRecommendationCategory": "use",
+          "originalRecommendation": "Keep & finish",
+          "action": "Record benefit, build, cost, risks and revisit triggers; distinguish class results from production choices.",
+          "revisitWhen": "",
+          "expectedBenefit": "Explain each selected technique’s product value and what could change your decision.",
+          "costAndRisk": "Evidence/decision records need upkeep; unjustified tools expand scope.",
+          "worthWhen": "Now: record choices, then seek approval for proposal edits. Keep untested gains and pending work explicit."
+        }
+      ],
+      "buildReferences": [
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "docs/reviews/2026-10-21-unified-market-research-v2/index.html",
+          "Latest Research guide: one real correction and offline report repairs"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "deploy/README.md",
+          "Deployment/recovery boundaries"
+        ]
+      ],
+      "technicalReading": []
+    }
+  ],
+  "buildEvidence": {
+    "report_repairs": {
+      "path": "docs/governance/implementation/report-issues-fix-2026-10-21/EXECUTION.json",
+      "label": "Current four report repairs: offline replay and limits"
+    },
+    "case_flow": {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "label": "Existing case orchestration and specialist hooks"
+    },
+    "mandate": {
+      "path": "backend/src/saqr/controls/mandate.py",
+      "label": "Buyer authority and permitted routine actions"
+    },
+    "budget": {
+      "path": "backend/src/saqr/controls/budget.py",
+      "label": "Deterministic case spend reservations and reconciliation"
+    },
+    "qualification": {
+      "path": "backend/src/saqr/agents/qualification.py",
+      "label": "Mandatory qualification gates and unknowns"
+    },
+    "commercial": {
+      "path": "backend/src/saqr/agents/commercial_ranking.py",
+      "label": "Deterministic eligible-offer scoring"
+    },
+    "mailbox": {
+      "path": "backend/src/saqr/integrations/mailbox/sandbox.py",
+      "label": "Current filesystem mailbox; no Outlook connection"
+    },
+    "activation": {
+      "path": "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json",
+      "label": "Earlier real IFM research acceptance"
+    },
+    "v2": {
+      "path": "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+      "label": "Current unified Research v2 execution"
+    },
+    "public": {
+      "path": "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+      "label": "Recorded public run: Partial, before offline repairs"
+    },
+    "repairs": {
+      "path": "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+      "label": "Four repairs: completed offline audit, no new live run"
+    },
+    "correction": {
+      "path": "docs/governance/implementation/evidence-correction-2026-10-21/EXECUTION.json",
+      "label": "Bounded evidence correction: policy and offline checks"
+    },
+    "current_guide": {
+      "path": "docs/reviews/2026-10-21-unified-market-research-v2/index.html",
+      "label": "Latest Research guide: one real correction and offline report repairs"
+    },
+    "public_checks": {
+      "path": "docs/governance/implementation/public-validation-2026-10-21/CHECKS.json",
+      "label": "Latest privacy and operating audit"
+    },
+    "architecture": {
+      "path": "docs/architecture.md",
+      "label": "Current architecture; newest sections first"
+    },
+    "retrieval": {
+      "path": "backend/src/saqr/workflows/unified_retrieval.py",
+      "label": "Saved/private/public retrieval"
+    },
+    "hybrid": {
+      "path": "backend/src/saqr/workflows/hybrid_retrieval.py",
+      "label": "BM25/vector fusion and fallbacks"
+    },
+    "vectors": {
+      "path": "backend/src/saqr/storage/vector_index.py",
+      "label": "Local sealed vector caches"
+    },
+    "encoder": {
+      "path": "backend/src/saqr/model_service/embeddings.py",
+      "label": "Local CPU encoder"
+    },
+    "scorer": {
+      "path": "backend/src/saqr/model_service/reranking.py",
+      "label": "Local ONNX CPU scorer"
+    },
+    "rerank": {
+      "path": "backend/src/saqr/workflows/reranking.py",
+      "label": "Bounded reranking and usage"
+    },
+    "flow": {
+      "path": "backend/src/saqr/workflows/unified_research.py",
+      "label": "One-Start finite coordinator"
+    },
+    "privacy": {
+      "path": "backend/src/saqr/workflows/research_privacy.py",
+      "label": "Local/private disclosure boundary"
+    },
+    "report": {
+      "path": "backend/src/saqr/workflows/research_report.py",
+      "label": "Current report assembly; offline repairs audited"
+    },
+    "provider": {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "label": "Actual IFM/client protocol"
+    },
+    "model": {
+      "path": "backend/src/saqr/model_service/service.py",
+      "label": "Shared Model Service and attempts"
+    },
+    "worker": {
+      "path": "backend/src/saqr/worker.py",
+      "label": "Application worker modes"
+    },
+    "deploy": {
+      "path": "deploy/docker-compose.yml",
+      "label": "Local deployment recipe"
+    },
+    "recovery": {
+      "path": "deploy/README.md",
+      "label": "Deployment/recovery boundaries"
+    },
+    "access": {
+      "path": "backend/src/saqr/controls/access.py",
+      "label": "Native role/case permissions"
+    },
+    "study": {
+      "path": "evaluations/acc/variants.json",
+      "label": "Main ACC study remains unexecuted"
+    },
+    "benchmark": {
+      "path": "evaluations/research/benchmark_compare.py",
+      "label": "Offline four-way comparison tooling"
+    },
+    "tests": {
+      "path": "tests/integration/test_unified_research_v2.py",
+      "label": "Unified workflow regression tests"
+    },
+    "gate_tests": {
+      "path": "tests/security/test_local_research_activation.py",
+      "label": "Bounded activation tests"
+    }
+  },
+  "officialReferences": {
+    "prefix": [
+      "vLLM · prefix caching",
+      "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/"
+    ],
+    "tuning": [
+      "vLLM · optimization and tuning",
+      "https://docs.vllm.ai/en/latest/configuration/optimization/"
+    ],
+    "metrics": [
+      "vLLM · production metrics",
+      "https://docs.vllm.ai/en/latest/usage/metrics/"
+    ],
+    "parallel": [
+      "vLLM · parallelism and scaling",
+      "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+    ],
+    "dynamo": [
+      "NVIDIA Dynamo · disaggregated serving",
+      "https://docs.nvidia.com/dynamo/components/router/disaggregated-serving"
+    ],
+    "dynamo-routing": [
+      "NVIDIA Dynamo · KV-aware routing",
+      "https://docs.nvidia.com/dynamo/cli/kv-aware-routing/overview"
+    ],
+    "probes": [
+      "Kubernetes · startup, readiness and liveness",
+      "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+    ],
+    "otel": [
+      "OpenTelemetry · Python instrumentation",
+      "https://opentelemetry.io/docs/languages/python/instrumentation/"
+    ],
+    "mlflow": [
+      "MLflow · experiment tracking",
+      "https://mlflow.org/docs/latest/ml/tracking/"
+    ],
+    "terraform": [
+      "Terraform · review an execution plan",
+      "https://developer.hashicorp.com/terraform/cli/commands/plan"
+    ],
+    "prometheus": [
+      "Prometheus · metrics and alerting",
+      "https://prometheus.io/docs/introduction/overview/"
+    ],
+    "grafana": [
+      "Grafana · dashboards",
+      "https://grafana.com/docs/grafana/latest/visualizations/dashboards/"
+    ],
+    "course": [
+      "AI Hub · public course overview",
+      "https://agent-as-a-service-five.vercel.app/ai-in-production-course.html"
+    ]
+  },
+  "learningTracks": {
+    "manzoor": "Operating the overall AI product: serving, orchestration, deployment, reliability and costs.",
+    "artem": "Current saved Applied NLP contribution: requirements/quotation understanding and evidence retrieval.",
+    "overlap": "Evaluate NLP usefulness while measuring production cost, latency, permissions and freshness."
+  },
+  "scope": "Separate review; no implementation or proposal adoption."
+}

@@ -1,0 +1,158 @@
+{
+  "created": "2026-10-19",
+  "status": "Updated separate draft: all five implementation-alignment fixes applied with user approval; active-tab replacement not applied",
+  "userRequest": "Use the Master Proposal and all other tabs, especially AI in Production, to provide a new tab version responding to Professor Manzoor’s feedback.",
+  "artifact": "index.html",
+  "artifactSha256": "6033c54f84baff3c6260c6c730d8c24e5d5ba15881bad03a1b00316a47c00bd5",
+  "baseline": "baseline/five-tab-source-snapshot.json",
+  "sourceManifest": "baseline/source-manifest.json",
+  "masterAuthority": "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md",
+  "coverage": [
+    {
+      "comment": 1,
+      "topic": "Problem evidence, existing solutions and remaining gap",
+      "sections": [
+        2
+      ]
+    },
+    {
+      "comment": 2,
+      "topic": "Course-relevant engineering question",
+      "sections": [
+        3
+      ]
+    },
+    {
+      "comment": 3,
+      "topic": "Concurrent assessment boundary",
+      "sections": [
+        3
+      ]
+    },
+    {
+      "comment": 4,
+      "topic": "Method explanation",
+      "sections": [
+        4,
+        9
+      ]
+    },
+    {
+      "comment": 5,
+      "topic": "AI layer, roles and harnesses",
+      "sections": [
+        5,
+        7
+      ]
+    },
+    {
+      "comment": 6,
+      "topic": "Deployment, orchestrator and ownership",
+      "sections": [
+        6,
+        7
+      ]
+    },
+    {
+      "comment": 7,
+      "topic": "Saqr-specific LLMOps/MLOps pipeline",
+      "sections": [
+        8
+      ]
+    },
+    {
+      "comment": 8,
+      "topic": "Sourcing-specific security",
+      "sections": [
+        10
+      ]
+    }
+  ],
+  "newProposalsForReview": [
+    "Course-facing orchestration/serving/operation question",
+    "2 vCPU / 4 GB RAM / 20 GB target-host sizing hypothesis",
+    "Development arrival-load sweep at 1, 2, 4 and 8 cases, separately resourced",
+    "Student lead as proposed implementation/operator/release owner"
+  ],
+  "preserved": [
+    "Formal ACC research question",
+    "Five existing specialist roles",
+    "One durable case and shared replaceable Model Service",
+    "Four baseline/controller variants and 20 × 4 × 3 = 240 main runs",
+    "40-case planning split: 12 development, 8 validation, 20 held out",
+    "Existing illustrative 90% / 95% / 20% / five-point targets",
+    "USD 400 non-labour planning ceiling and its 200/100/60/40 allocation",
+    "Buyer commercial authority and all existing live-release boundaries"
+  ],
+  "notApplied": [
+    "Active Saqr tab text, renderer, navigation or product behavior",
+    "Master/reference lock or brand authority changes",
+    "Other assessment tabs",
+    "Model training or multi-model routing",
+    "Live model/source acquisition, mailbox activation, supplier messages or spending",
+    "PDF or PowerPoint generation"
+  ],
+  "remainingInputs": [
+    "Permitted local buyer-case baseline and independent labels",
+    "Professor’s referenced in-class discussion and precise interface terminology",
+    "Validated runtime model, full costs and target deployment evidence"
+  ],
+  "referenceTheme": "/Users/moe/.codex/themes/commercial-centre/reference.css",
+  "externalReferencesReviewed": "2026-10-19",
+  "verification": {
+    "sections": 11,
+    "feedbackPoints": 8,
+    "sourceFilesPreserved": 17,
+    "formalQuestionExact": true,
+    "javascriptSyntax": "passed",
+    "localSourceLinks": "passed",
+    "browserNavigation": "Updated proposal, sections 4/6/8 and applied alignment status verified",
+    "reviewViews": 5
+  },
+  "buildAlignment": {
+    "date": "2026-10-19",
+    "evidence": "build-alignment.json",
+    "findings": 5,
+    "requiredCorrections": 2,
+    "focusedTests": "90 passed; 1 unrelated deprecation warning",
+    "proposalArticleUnchanged": false,
+    "preservedPreview": "history/before-build-alignment/index.html",
+    "status": "All five fixes applied to the new draft and review summaries with explicit user approval",
+    "verification": {
+      "proposalSections": 11,
+      "feedbackPoints": 8,
+      "reviewViews": 5,
+      "changedSections": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "unchangedSections": [
+        1,
+        2,
+        3
+      ],
+      "protectedBaselineFilesUnchanged": 17,
+      "auditedImplementationFilesUnchanged": 33,
+      "masterSha256": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+      "formalQuestionAndProtocol": "unchanged",
+      "localLinks": "passed",
+      "htmlIdsAndAria": "passed",
+      "javascriptSyntax": "passed; navigation code unchanged",
+      "browser": "Updated proposal, section 4/6/8 navigation and all-five-applied status verified; updated proposal left open",
+      "screenshots": {
+        "preview.png": "d5f978c8f22c960ddd271a11e3f8af0d355d72d6d20d42c92dcbf66daf66c9ed",
+        "updated-method-preview.png": "ba280776fdd6d49d936454b89185f70f5cc1a3b4620c1a96dc0bd07d88af4c49",
+        "build-alignment-preview.png": "47542dd599d5b480870059f37f8413aed5dacd59877e8cc8437bdbe08d14ae07"
+      },
+      "tests": "No product code changed; prior 90 focused offline tests remain the build evidence and were not rerun for this prose revision."
+    },
+    "approvalRecord": "approved-five-fixes.json",
+    "preservedPreviewBeforeApplication": "history/before-five-fixes/index.html"
+  }
+}

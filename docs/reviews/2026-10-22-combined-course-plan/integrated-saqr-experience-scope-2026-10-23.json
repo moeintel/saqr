@@ -1,0 +1,42 @@
+{
+  "request": "Add column 3 to the integrated topic experience.",
+  "before": "Application status remains in two separate table cells beside the merged addition/omission panel.",
+  "after": "One topic row with Week and Course concept on the left, then one Saqr panel spanning the original three application/decision width tracks. Three aligned areas show current/pending application, next addition/test and deliberate omission.",
+  "requiredSynchronization": [
+    "build.py row/header composition and layout reading note",
+    "review.css three-area panel",
+    "column-resize.js merged-header width handling",
+    "index.html",
+    "offline resize checks",
+    "verification.json"
+  ],
+  "optionalWorkApplied": [],
+  "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-integrated-saqr-experience-2026-10-23",
+  "protectedHashes": {
+    "docs/reviews/2026-10-22-combined-course-plan/topics.py": "b3fba88df12707efce7d6589d5f1a2caa51b29f3891f6671585517e3f3ff4908",
+    "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": "34cec7b40b33995bc887a77320645cb8ae742e95dafb75caf60b06d34e444c77",
+    "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": "dd891a6c116c773c2712ca044cece34da9e11b7ea24660780eef7f34c95d7e75",
+    "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": "7f6fcf3930430f7ff62af764fa3c1f51b71a155f4f24ea687a99d78df5a41aba",
+    "docs/reviews/2026-10-22-combined-course-plan/coverage.json": "11aa43e476ea4509d0f09b8a4090eb2ed0d5ea5f6bffda48b43f9f6305492afc",
+    "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": "208840ba978493999466c6c1067cbdde4c5385d021beae75c720026a14a79c6c",
+    "docs/reviews/2026-10-22-combined-course-plan/view.js": "74ce65cad3730eeae60278b24f845fb8936d08a96b8171c66cd918034f89d573",
+    "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": "5c183a2e841e7e431ec0880a38378973c8e07f0c0104a3a18cd13cee87482b26",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0",
+    "ai-production-course-plan.html": "467d63ea76b2bc333ed3630e4e7ff10802173d89f58c3a1d868af731d79bf8d6",
+    "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": "b24a4e770f209606dfa8145779b8c79ae2ebde1eb6093f63059eac89554d637a",
+    "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": "5dc904182f933cfe21c25365346bd3ee63c2f81362cf39e97985bac6a792ef01",
+    "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": "19780b935d8a802eb1e0bd5603d4e92e927671da0333273aae820c047867d32e",
+    "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": "c974cb390264a60167c5fad5db221b5f045feec96b3071dbb1ec01fea9d1d017",
+    "docs/reviews/2026-10-22-combined-course-plan/course-application-copy.json": "024e59b42c9c722c9b4af275f5d850b9f589b7cef3f7fda7d10600a348c0ed57",
+    "docs/reviews/2026-10-22-combined-course-plan/three-band-copy.json": "f1f65a68664e3246dcf6419850af459658b5ec8ed964a204ee0f145c5c892813",
+    "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": "a05aac7b7c85ee3a0e15bf70acc5bb7d70e42cf29dfcb56535694ac5d643fa07",
+    "docs/reviews/2026-10-22-combined-course-plan/decision-copy-2026-10-23.json": "d36073a53d2bec5c7341235a385bd6e7353e1759a78500d35d0f8c29ad9b0e11"
+  },
+  "preserved": [
+    "All 1274 current display fields and all 98 topic records",
+    "Source links, IDs, mappings, build status, percentages and week navigation",
+    "Original five saved width values and preference key; no writes on load",
+    "Saved choices, Master and other-chat/product work"
+  ],
+  "discoveredFitIssue": "The user\u2019s newly saved 16% Course concept width caused 72 existing footers to overflow. Preserve that width; fit regular metadata and allow long source chains to wrap within the footer, keeping the percentage at the right."
+}

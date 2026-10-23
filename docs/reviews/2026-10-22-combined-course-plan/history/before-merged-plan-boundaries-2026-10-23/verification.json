@@ -1,0 +1,4562 @@
+{
+  "status": "Static and browser checks passed",
+  "nlpWeeks": 14,
+  "nlpConcepts": 47,
+  "aiProductionPointsCovered": 80,
+  "renderedRows": 98,
+  "renderedFields": 1274,
+  "relationships": {
+    "shared": 13,
+    "related": 23,
+    "nlp": 11,
+    "production": 51
+  },
+  "masterExact": true,
+  "protectedFilesExact": 796,
+  "concurrentChangesNotWrittenByThisTask": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/providers/transport.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/research_privacy.py",
+    "backend/src/saqr/workflows/research_review.py",
+    "backend/src/saqr/workflows/unified_research.py",
+    "docs/architecture.md",
+    "five-agents-concepts.html",
+    "web/src/settings-center.js"
+  ],
+  "filesWrittenOutsideNewReview": [],
+  "noRuntimeModelOrCollectionAction": true,
+  "noSavedChoicesChanged": true,
+  "latestBuildAudit": "latest-build-2026-10-23-audit.json",
+  "currentSourceSnapshot": "build-snapshot-2026-10-23.json",
+  "allCourseWordingAndRecommendationsUnchanged": true,
+  "allPercentagesUnchanged": true,
+  "layoutAndWidthsPreserved": true,
+  "browserProof": "latest-build-2026-10-23-browser.json",
+  "preview": "preview-action-brief-interior-2026-10-23.png",
+  "visualRefresh20261023": {
+    "evidence": "visual-refresh-verification-2026-10-23.json",
+    "allOriginalTextAndLinksExact": true,
+    "rowCount": 98,
+    "fieldCount": 1176,
+    "masterExact": true,
+    "percentagesMappingsAndWidthsExact": true,
+    "noSavedChoiceOrFilterWrites": true,
+    "noContentHidden": true,
+    "navAndResizeScriptsByteIdentical": true,
+    "preview": "preview-visual-refresh-2026-10-23.png"
+  },
+  "referenceMatch20261023": {
+    "evidence": "reference-match-verification-2026-10-23.json",
+    "all1176FieldsExact": true,
+    "all98RowsVisible": true,
+    "allOriginalLinksPercentagesAndMappingsExact": true,
+    "masterExact": true,
+    "savedStatePreserved": true,
+    "preview": "preview-reference-match-2026-10-23.png"
+  },
+  "smallTopicIcons20261023": {
+    "evidence": "small-topic-icons-verification-2026-10-23.json",
+    "all98RowsAnd1176FieldsExact": true,
+    "masterAndSavedStateUnchanged": true,
+    "textOrganizationRetained": true,
+    "semanticIconMapping": "topic-icons.json",
+    "preview": "preview-small-topic-icons-2026-10-23.png"
+  },
+  "structuredSubBullets20261023": {
+    "evidence": "structured-sub-bullets-verification-2026-10-23.json",
+    "all98RowsAnd1176FieldsExact": true,
+    "masterAndSavedStateUnchanged": true,
+    "preview": "preview-structured-sub-bullets-2026-10-23.png"
+  },
+  "simpleTextColors20261023": {
+    "status": "Passed static, browser and visual checks",
+    "foregroundColorsOnly": true,
+    "htmlExactExceptCssFingerprint": true,
+    "all1176FieldsAndOriginalTextExact": true,
+    "all98RowsAnd588SubListsPreserved": true,
+    "textColorRoles": {
+      "headings": "#173b57",
+      "contentAndStatusLabels": "#2b2d2f",
+      "metadata": "#6d6b67"
+    },
+    "backgroundsLayoutIconsAndControlsUnchanged": true,
+    "savedStateAndMasterUnchanged": true,
+    "browserProof": "simple-text-colors-browser-2026-10-23.json",
+    "preview": "preview-simple-text-colors-2026-10-23.png",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-simple-text-colors-2026-10-23"
+  },
+  "vividHeaders20261023": {
+    "status": "Passed static, browser and visual checks",
+    "headings": "Navy, stronger weight and subtle shaded section strips; white column labels on navy with a fine burgundy rule",
+    "body": "Charcoal, unchanged",
+    "all98RowsAnd1176FieldsExact": true,
+    "htmlExactExceptCssFingerprint": true,
+    "savedStateMasterDataAndControlsUnchanged": true,
+    "hiddenFields": 0,
+    "clippedCells": 0,
+    "browserProof": "vivid-headers-browser-2026-10-23.json",
+    "preview": "preview-vivid-headers-2026-10-23.png",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-vivid-headers-2026-10-23"
+  },
+  "granularBullets20261023": {
+    "status": "Passed",
+    "date": "2026-10-23",
+    "scope": "granular-bullets-scope-2026-10-23.json",
+    "static": {
+      "allTextAndSpacesExact": true,
+      "allAnchorAttributesExact": true,
+      "protectedFiles": {
+        "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+        "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+        "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+        "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+        "ai-production-course-plan.html": true,
+        "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true
+      }
+    },
+    "browser": {
+      "fullTextExact": true,
+      "fieldsExact": true,
+      "linksExact": true,
+      "idsExact": true,
+      "percentagesExact": true,
+      "widthsExact": true,
+      "rowMappingsExact": true,
+      "rows": 98,
+      "fields": 1176,
+      "columns": 5,
+      "weeks": 26,
+      "notes": 98,
+      "icons": 98,
+      "subLists": 588,
+      "subBulletCount": 821,
+      "emphasizedPhrases": 71,
+      "hiddenFields": 0,
+      "clippedCells": 0,
+      "horizontalOverflow": false,
+      "leaveLabelMatchesBullet": true,
+      "widths": [
+        "width: 14.408%;",
+        "width: 26.8234%;",
+        "width: 17%;",
+        "width: 19.7686%;",
+        "width: 22%;"
+      ]
+    },
+    "copy": "No wording added, removed or reordered. Complete sentences and semicolon-separated statements get separate bullets; comma lists stay intact. Existing technical terms are bold charcoal.",
+    "preview": "preview-granular-bullets-2026-10-23.png",
+    "master": "Unchanged; protected SHA-256 verified",
+    "savedState": "No writes to saved choices or filters; navigation and resize scripts exact; browser column widths exact."
+  },
+  "compactAsymmetric20261023": {
+    "status": "Passed",
+    "date": "2026-10-23",
+    "scope": "compact-asymmetric-scope-2026-10-23.json",
+    "changes": "CSS only: tighter cell and bullet gaps, smaller icons/badges, strong primary status and compact secondary labels. Body font size unchanged.",
+    "static": {
+      "htmlBytesUnchanged": true,
+      "protectedFiles": {
+        "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+        "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+        "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+        "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+        "ai-production-course-plan.html": true,
+        "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/build.py": true
+      }
+    },
+    "browser": {
+      "textExact": true,
+      "fieldsExact": true,
+      "linksExact": true,
+      "idsExact": true,
+      "percentagesExact": true,
+      "widthsExact": true,
+      "mappingsExact": true,
+      "navExact": true,
+      "rowCountExact": true,
+      "subBulletCountExact": true,
+      "beforeHeight": 22220.64453125,
+      "afterHeight": 19201.23046875,
+      "heightReductionPercent": 13.6,
+      "hiddenFields": 0,
+      "clippedCells": 0,
+      "headingBadgeOverlaps": [],
+      "columns": 5,
+      "weeks": 26,
+      "notes": 98,
+      "details": 0,
+      "icons": 98,
+      "resizeHandles": 4,
+      "horizontalOverflow": false,
+      "widths": [
+        "width: 14.408%;",
+        "width: 26.8234%;",
+        "width: 17%;",
+        "width: 19.7686%;",
+        "width: 22%;"
+      ]
+    },
+    "visualReview": "NLP Week 7 and Production Week 2 inspected; all text remains visible.",
+    "preview": "preview-compact-asymmetric-2026-10-23.png",
+    "preservation": "98 rows, all text, percentages, links and mappings unchanged. Saved choices/filters untouched; exact widths retained. Master and runtime untouched."
+  },
+  "unifiedActionHeaders20261023": {
+    "status": "Passed",
+    "date": "2026-10-23",
+    "scope": "unified-action-headers-scope-2026-10-23.json",
+    "static": {
+      "originalTextAndSpacesExact": true,
+      "addedBenefitCostLabels": 98,
+      "protectedFiles": {
+        "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+        "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+        "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+        "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+        "ai-production-course-plan.html": true,
+        "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true
+      }
+    },
+    "browser": {
+      "fieldsExact": true,
+      "linksExact": true,
+      "idsExact": true,
+      "percentagesExact": true,
+      "widthsExact": true,
+      "mappingsExact": true,
+      "navExact": true,
+      "rows": 98,
+      "columns": 5,
+      "bullets": 821,
+      "actionGroups": 98,
+      "nestedChecks": 98,
+      "missingHeaders": 98,
+      "valueHeaders": 98,
+      "limitHeaders": 98,
+      "hiddenFields": 0,
+      "clippedCells": 0,
+      "headingBadgeOverlaps": [],
+      "horizontalOverflow": false,
+      "widths": [
+        "width: 14.408%;",
+        "width: 26.8234%;",
+        "width: 17%;",
+        "width: 19.7686%;",
+        "width: 22%;"
+      ],
+      "headerColors": {
+        "choice": "rgb(233, 236, 235)",
+        "limits": "rgb(241, 230, 231)",
+        "missing": "rgb(238, 229, 210)",
+        "status": "rgb(233, 236, 235)"
+      },
+      "fullTextPreservation": "Verified from complete source HTML; browser body-text retrieval is truncated. All 1176 DOM fields match exactly."
+    },
+    "preview": "preview-unified-action-headers-2026-10-23.png",
+    "copy": "All original wording, punctuation and spaces retained. The only additional copy is the Benefit & cost presentation heading in each of 98 rows.",
+    "savedState": "No saved decision/filter writes. Exact saved column widths retained; navigation/resize scripts unchanged.",
+    "master": "Master and other-chat runtime untouched."
+  },
+  "courseFocusPoints20261023": {
+    "status": "Passed",
+    "date": "2026-10-23",
+    "scope": "course-focus-points-scope-2026-10-23.json",
+    "static": {
+      "originalTextAndSpacesExact": true,
+      "additionalPresentationLabels": 196,
+      "pageHeaderExact": true,
+      "tableHeadingBarExact": true,
+      "protectedFiles": {
+        "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+        "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+        "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+        "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+        "ai-production-course-plan.html": true,
+        "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true
+      }
+    },
+    "browser": {
+      "fieldsExact": true,
+      "linksExact": true,
+      "idsExact": true,
+      "percentagesExact": true,
+      "widthsExact": true,
+      "mappingsExact": true,
+      "navExact": true,
+      "rows": 98,
+      "columns": 5,
+      "weeks": 26,
+      "conceptLabels": 98,
+      "connectionLists": 98,
+      "professorPoints": 150,
+      "coverageContexts": 98,
+      "coverageNotesAllVisible": true,
+      "nestedChecks": 98,
+      "hiddenFields": 0,
+      "clippedCells": 0,
+      "badgeTitleOverlaps": [],
+      "horizontalOverflow": false,
+      "widths": [
+        "width: 14.408%;",
+        "width: 26.8234%;",
+        "width: 17%;",
+        "width: 19.7686%;",
+        "width: 22%;"
+      ]
+    },
+    "preview": "preview-course-focus-points-2026-10-23.png",
+    "copy": "All original wording, punctuation and spaces retained. Additional presentation labels: Concept and of 4 parts mapped to Saqr. Existing connection statements split only at sentence/semicolon boundaries, with professor names emphasized. No faculty expectations invented.",
+    "percentageMeaning": "Unchanged count of four mapped parts, not readiness, measured quality or effort.",
+    "preservation": "Master, all 98 rows, percentages, saved choices/filters/widths, links, scripts, runtime and other-chat work unchanged."
+  },
+  "subtleAccents20261023": {
+    "status": "Passed",
+    "date": "2026-10-23",
+    "scope": "subtle-accents-scope-2026-10-23.json",
+    "allHtmlContentAndMarkupExactExceptCssCacheKey": true,
+    "protectedFiles": {
+      "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+      "ai-production-course-plan.html": true,
+      "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true
+    },
+    "browser": {
+      "clippedCells": 0,
+      "columns": 5,
+      "coverageNotes": 98,
+      "hiddenFields": 0,
+      "horizontalOverflow": false,
+      "nestedChecks": 98,
+      "rows": 98,
+      "widths": [
+        "width: 14.408%;",
+        "width: 26.8234%;",
+        "width: 17%;",
+        "width: 19.7686%;",
+        "width: 22%;"
+      ],
+      "widthsExact": true
+    },
+    "preview": "preview-subtle-accents-2026-10-23.png",
+    "changes": "Lighter section tints and borders, calmer heading weights, unboxed percentage and subtle context note. No content, structure, saved state, Master or runtime changes."
+  },
+  "titlePercentage20261023": {
+    "status": "Passed",
+    "date": "2026-10-23",
+    "scope": "title-percentage-scope-2026-10-23.json",
+    "protectedFiles": {
+      "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+      "ai-production-course-plan.html": true,
+      "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true
+    },
+    "pageHeaderExact": true,
+    "browser": {
+      "fieldsExact": true,
+      "percentagesExact": true,
+      "widthsExact": true,
+      "hrefsExact": true,
+      "rows": 98,
+      "columns": 5,
+      "titlePercentages": 98,
+      "oldPercentageNotes": 0,
+      "labels": true,
+      "hiddenFields": 0,
+      "clippedCells": 0,
+      "headingOverlaps": 0,
+      "horizontalOverflow": false,
+      "widths": [
+        "width: 14.408%;",
+        "width: 26.8234%;",
+        "width: 17%;",
+        "width: 19.7686%;",
+        "width: 22%;"
+      ]
+    },
+    "preview": "preview-title-percentage-2026-10-23.png",
+    "copy": "Only the approved percentage presentation label changed to applied in Saqr. All 1176 original content fields retained exactly.",
+    "percentageMeaning": "Numeric values still count four mapped parts, 25% each. Linked explanation and accessible context retain that this is component coverage, not readiness.",
+    "preservation": "All 98 rows, five columns, original content, saved choices/filters/widths, Master and other-chat work unchanged."
+  },
+  "alignedCourseRows20261023": {
+    "status": "Passed",
+    "date": "2026-10-23",
+    "scope": "aligned-course-rows-scope-2026-10-23.json",
+    "originalTextAndSpacesExact": true,
+    "pageHeaderExact": true,
+    "protectedFiles": {
+      "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+      "ai-production-course-plan.html": true,
+      "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true
+    },
+    "browser": {
+      "fieldsExact": true,
+      "percentagesExact": true,
+      "widthsExact": true,
+      "hrefsExact": true,
+      "percentageRightOffsets": [
+        10.63
+      ],
+      "percentageTopOffsets": [
+        0
+      ],
+      "allAppliedLabelsBelow": true,
+      "rows": 98,
+      "columns": 5,
+      "weeks": 26,
+      "hiddenFields": 0,
+      "clippedCells": 0,
+      "horizontalOverflow": false,
+      "mixedProfessorLines": [],
+      "artemRows": 75,
+      "manzoorRows": 75,
+      "weekTitleSize": "16px",
+      "professorColours": {
+        "artem": "rgb(23, 59, 87)",
+        "manzoor": "rgb(116, 45, 62)"
+      },
+      "widths": [
+        "width: 14.408%;",
+        "width: 26.8234%;",
+        "width: 17%;",
+        "width: 19.7686%;",
+        "width: 22%;"
+      ]
+    },
+    "preview": "preview-aligned-course-rows-2026-10-23.png",
+    "professorHandling": "Existing named professors are on separate lines, preserving every word and source order. Shared statements naming neither remain shared; no questions or faculty expectations invented.",
+    "preservation": "98 rows, five columns, numeric scores, links, data mappings, saved choices/filters/widths, Master and runtime unchanged."
+  },
+  "logicalSubpoints20261023": {
+    "status": "Passed",
+    "date": "2026-10-23",
+    "scope": "logical-subpoints-scope-2026-10-23.json",
+    "nonNavigationTextAndSpacesExact": true,
+    "pageHeaderExact": true,
+    "protectedFiles": {
+      "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+      "ai-production-course-plan.html": true,
+      "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true
+    },
+    "reviewedLists": {
+      "reviewedLists": 76,
+      "usedLists": 76,
+      "unused": []
+    },
+    "browser": {
+      "fieldsExact": true,
+      "percentagesExact": true,
+      "widthsExact": true,
+      "hrefsExact": true,
+      "percentageRightOffsets": [
+        8.62
+      ],
+      "rows": 98,
+      "columns": 5,
+      "weeks": 26,
+      "detailLists": 55,
+      "detailItems": 211,
+      "linkRows": 98,
+      "wrappedLinkRows": [],
+      "overflowingLinkRows": [],
+      "hiddenFields": 0,
+      "clippedCells": [],
+      "viewport": 781,
+      "tableWidth": 800,
+      "tableMinimum": "800px",
+      "mixedProfessorLines": 0,
+      "widths": [
+        "width: 14.408%;",
+        "width: 26.8234%;",
+        "width: 17%;",
+        "width: 19.7686%;",
+        "width: 22%;"
+      ]
+    },
+    "preview": "preview-logical-subpoints-2026-10-23.png",
+    "copy": "All 1176 canonical content fields remain exact. Seventy-six explicit verbatim list plans break capabilities, tests and measurements into points. Shared qualifiers remain attached. Only approved link labels are shorter.",
+    "viewportNote": "Current desktop browser panel is 781px wide. Existing unchanged table minimum is 800px; all cell content and link rows remain unclipped and horizontally reachable. No new phone/tablet layout or column-width change.",
+    "concurrentFilesObservedButUntouched": [
+      "AGENTS.md",
+      "README.md",
+      "backend/README.md",
+      "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "backend/src/saqr/model_service/providers/transport.py",
+      "backend/src/saqr/model_service/service.py",
+      "backend/src/saqr/workflows/market_research.py",
+      "backend/src/saqr/workflows/research_correction.py",
+      "backend/src/saqr/workflows/research_methods.py",
+      "backend/src/saqr/workflows/research_privacy.py",
+      "backend/src/saqr/workflows/research_report.py",
+      "backend/src/saqr/workflows/research_review.py",
+      "backend/src/saqr/workflows/unified_research.py",
+      "docs/architecture.md",
+      "five-agents-concepts.html",
+      "web/src/settings-center.js"
+    ],
+    "preservation": "98 rows, five columns, navigation destinations, percentages, professor lines, saved choices/filters/widths, Master and other-chat runtime unchanged."
+  },
+  "completeBullets20261023": {
+    "status": "Passed",
+    "date": "2026-10-23",
+    "scope": "complete-bullets-scope-2026-10-23.json",
+    "originalTextAndSpacesExact": true,
+    "protectedFiles": {
+      "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+      "ai-production-course-plan.html": true,
+      "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true
+    },
+    "browser": {
+      "fieldsExact": true,
+      "percentagesExact": true,
+      "widthsExact": true,
+      "hrefsExact": true,
+      "rows": 98,
+      "columns": 5,
+      "wordLevelSubLists": 0,
+      "detachedQualifiers": 0,
+      "hangingVerbBullets": [],
+      "linkRows": 98,
+      "wrappedLinkRows": [],
+      "overflowingLinkRows": [],
+      "hiddenFields": 0,
+      "clippedCells": [],
+      "horizontalOverflow": false,
+      "widths": [
+        "width: 14.408%;",
+        "width: 26.8234%;",
+        "width: 17%;",
+        "width: 19.7686%;",
+        "width: 22%;"
+      ]
+    },
+    "preview": "preview-complete-bullets-2026-10-23.png",
+    "archivedAndRetired": [
+      "reading-points.json",
+      "reading-points-usage.json"
+    ],
+    "preservation": "98 rows and all original text, punctuation, scores, destinations, widths and saved settings exact. Existing cost/reason/check hierarchy retained. Master and runtime untouched."
+  },
+  "textOnlyHeadings20261023": {
+    "status": "Passed",
+    "date": "2026-10-23",
+    "scope": "text-only-headings-scope-2026-10-23.json",
+    "allOtherTextAndSpacesExact": true,
+    "pageHeaderExact": true,
+    "tableHeaderExact": true,
+    "protectedFiles": {
+      "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+      "ai-production-course-plan.html": true,
+      "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true
+    },
+    "browser": {
+      "fieldsExact": true,
+      "percentagesExact": true,
+      "widthsExact": true,
+      "hrefsExact": true,
+      "rows": 98,
+      "columns": 5,
+      "conceptLabels": 0,
+      "conceptSummaries": 98,
+      "filledSectionHeaders": [],
+      "headingStyles": [
+        {
+          "color": "rgb(23, 59, 87)",
+          "text": "Works locally:",
+          "weight": "750"
+        },
+        {
+          "color": "rgb(137, 101, 31)",
+          "text": "Still missing:",
+          "weight": "750"
+        },
+        {
+          "color": "rgb(116, 45, 62)",
+          "text": "Use in Saqr",
+          "weight": "750"
+        },
+        {
+          "color": "rgb(23, 59, 87)",
+          "text": "Benefit & cost",
+          "weight": "750"
+        },
+        {
+          "color": "rgb(116, 45, 62)",
+          "text": "Leave out:",
+          "weight": "750"
+        }
+      ],
+      "hiddenFields": 0,
+      "clippedCells": [],
+      "horizontalOverflow": false,
+      "widths": [
+        "width: 14.408%;",
+        "width: 26.8234%;",
+        "width: 17%;",
+        "width: 19.7686%;",
+        "width: 22%;"
+      ]
+    },
+    "preview": "preview-text-only-headings-2026-10-23.png",
+    "copy": "Only the 98 redundant Concept helper labels removed; all 98 summaries and 1176 content fields retained.",
+    "preservation": "All percentages, links, saved choices/filters/widths, Master and runtime unchanged."
+  },
+  "headingConsistency20261023": {
+    "status": "Passed",
+    "date": "2026-10-23",
+    "scope": "heading-consistency-scope-2026-10-23.json",
+    "allHtmlContentMarkupIdsAndMappingsExactExceptCssCacheKey": true,
+    "protectedFiles": {
+      "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+      "ai-production-course-plan.html": true,
+      "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/build.py": true
+    },
+    "browser": {
+      "fieldsExact": true,
+      "percentagesExact": true,
+      "hrefsExact": true,
+      "currentSavedWidthsStableAcrossReload": true,
+      "rows": 98,
+      "columns": 5,
+      "weeks": 26,
+      "notes": 98,
+      "details": 0,
+      "hiddenRows": 0,
+      "hiddenFields": 0,
+      "hiddenNotes": 0,
+      "clippedCells": [],
+      "horizontalOverflow": false,
+      "headerSizes": [
+        "14px"
+      ],
+      "headerWeights": [
+        "750"
+      ],
+      "filledHeaders": 0,
+      "headerBottomGaps": [
+        "5px"
+      ],
+      "bulletRhythm": [
+        "16.2px"
+      ],
+      "hangingVerbBullets": 0,
+      "wrappedLinkRows": [],
+      "overflowingLinkRows": [],
+      "percentageRightOffsets": [
+        10.74
+      ],
+      "mixedProfessorLines": 0,
+      "widths": [
+        "width: 14.408%;",
+        "width: 20.3065%;",
+        "width: 22.5928%;",
+        "width: 20.6927%;",
+        "width: 22%;"
+      ]
+    },
+    "contrast": "heading-consistency-contrast-2026-10-23.json",
+    "preview": "preview-heading-consistency-2026-10-23.png",
+    "audit": "All 98 rows and 98 supporting notes visible. Exact original content and percentages. Shared 14px/750 row-heading type, 5px heading gaps and one bullet rhythm in current desktop view. No clipping, hanging verbs, mixed professor lines, hidden rows/fields/notes or wrapped links.",
+    "savedState": "No decision/filter writes; navigation/resize scripts exact. Current saved widths survived refresh unchanged.",
+    "preservation": "Master, course data, runtime and other-chat implementation untouched."
+  },
+  "unifiedReadingColours20261023": {
+    "status": "Passed",
+    "date": "2026-10-23",
+    "scope": "unified-reading-colours-scope-2026-10-23.json",
+    "allContentAndMarkupExactExceptCssCacheKey": true,
+    "protectedFiles": {
+      "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+      "ai-production-course-plan.html": true,
+      "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/build.py": true
+    },
+    "browser": {
+      "clippedCells": 0,
+      "headingColours": [
+        "rgb(23, 59, 87)"
+      ],
+      "headingSizes": [
+        "14px"
+      ],
+      "hiddenFields": 0,
+      "professorColours": {
+        "artem": "rgb(23, 59, 87)",
+        "manzoor": "rgb(116, 45, 62)"
+      },
+      "rows": 98,
+      "widths": [
+        "width: 14.408%;",
+        "width: 20.3065%;",
+        "width: 22.5928%;",
+        "width: 20.6927%;",
+        "width: 22%;"
+      ],
+      "widthsExact": true
+    },
+    "preview": "preview-unified-reading-colours-2026-10-23.png",
+    "change": "Only row-heading ink changed: one reference navy, matching concept titles. Previous heading sizes, spacing, charcoal body, metadata grey and explicit professor name coding retained."
+  },
+  "editorialLedger20261023": {
+    "status": "Passed static, browser and visual checks",
+    "date": "2026-10-23",
+    "scope": "editorial-ledger-scope-2026-10-23.json",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-editorial-ledger-2026-10-23",
+    "changes": [
+      "Editorial topic bands with open ivory reading columns and cream gutters",
+      "Typographic week anchors and underlined week navigation",
+      "Readable text rhythm and fine status/action/limit dividers",
+      "Coverage microbars derived from unchanged percentages"
+    ],
+    "static": {
+      "allTextAndSpacesExact": true,
+      "allOriginalAnchorAttributesExact": true,
+      "allIdsAndOrderExact": true,
+      "coverageStyleCount": 98,
+      "protectedFiles": {
+        "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+        "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+        "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+        "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+        "ai-production-course-plan.html": true,
+        "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true
+      }
+    },
+    "browser": {
+      "fieldsExact": true,
+      "percentagesExact": true,
+      "hrefsExact": true,
+      "idsExact": true,
+      "currentWidthsExact": true,
+      "rows": 98,
+      "columns": 5,
+      "weeks": 26,
+      "notes": 98,
+      "details": 0,
+      "icons": 98,
+      "hiddenRows": 0,
+      "hiddenFields": 0,
+      "hiddenNotes": 0,
+      "clippedCells": [],
+      "horizontalOverflow": false,
+      "coverageBarsExact": true,
+      "coverageBarCount": 98,
+      "percentagePositions": [
+        16.74
+      ],
+      "hangingVerbBullets": 0,
+      "wrappedLinks": [],
+      "mixedProfessorLines": 0,
+      "resizeHandles": 4,
+      "widths": [
+        "width: 14.408%;",
+        "width: 20.3065%;",
+        "width: 22.5928%;",
+        "width: 20.6927%;",
+        "width: 22%;"
+      ],
+      "navigation": {
+        "week": {
+          "active": "#nlp-week-7",
+          "target": "nlp-week-7"
+        },
+        "coverage": {
+          "parts": 4,
+          "target": "coverage-point-n07-03"
+        },
+        "return": {
+          "target": "point-n07-03"
+        }
+      }
+    },
+    "preview": "preview-editorial-ledger-2026-10-23.png",
+    "preservation": "All original text, 98 rows, five columns, links, IDs, percentages, mappings and supporting notes exact. Saved choices and filters not written. Current saved column widths exact; navigation and resizing scripts unchanged. Master and other-chat implementation untouched.",
+    "noRuntimeOrPdfActions": true
+  },
+  "cornerSummary20261023": {
+    "status": "Passed static, browser and visual checks",
+    "date": "2026-10-23",
+    "scope": "corner-summary-scope-2026-10-23.json",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-corner-summary-2026-10-23",
+    "changes": [
+      "98 concept explanations now render as plain paragraphs directly beneath their titles",
+      "Coverage badges anchored to the upper-right cell corner, outside normal layout flow",
+      "Titles use the full available text width; no added row"
+    ],
+    "static": {
+      "allTextAndSpacesExact": true,
+      "allAnchorAttributesExact": true,
+      "allIdsAndOrderExact": true,
+      "protectedFiles": {
+        "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+        "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+        "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+        "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+        "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+        "ai-production-course-plan.html": true,
+        "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+        "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true
+      }
+    },
+    "browser": {
+      "fieldsExact": true,
+      "percentagesExact": true,
+      "hrefsExact": true,
+      "idsExact": true,
+      "widthsExact": true,
+      "cells": [
+        {
+          "id": "point-n01-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "point-n01-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n02-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "point-n02-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n02-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n02-04",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n02-05",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n02-06",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n02-07",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n03-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "point-n03-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n04-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "point-n04-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n04-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n05-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "point-n05-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n05-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n06-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "point-n06-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n06-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n06-04",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n07-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "point-n07-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n07-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n07-04",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n07-05",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n07-06",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n08-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "point-n08-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n09-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "point-n09-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n09-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n10-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "point-n10-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n10-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n11-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "point-n11-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n11-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n12-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "point-n12-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n12-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n12-04",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n13-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "point-n13-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n13-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "point-n14-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "point-n14-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-01-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "production-02-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "production-02-05",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-02-06",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-02-07",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-03-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "production-03-04",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-03-05",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-03-06",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-04-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "production-04-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-04-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-04-04",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-04-05",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-04-06",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-05-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "production-05-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-05-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-05-05",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-05-06",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-06-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "production-06-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-06-04",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-06-05",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-07-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "production-07-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-07-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-07-04",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-07-05",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-08-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "production-08-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-08-04",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-08-09",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-08-11",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-08-12",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-08-13",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-09-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "production-09-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-09-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-09-04",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-10-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "production-10-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-10-04",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-10-05",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-11-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "production-11-02",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-11-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-11-05",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-12-01",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 8
+        },
+        {
+          "id": "production-12-03",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        },
+        {
+          "id": "production-12-04",
+          "metadataOverlap": false,
+          "right": 8.62,
+          "titleOverlap": false,
+          "top": 15.5
+        }
+      ],
+      "clippedCells": [],
+      "columns": 5,
+      "conceptLists": 0,
+      "hiddenFields": 0,
+      "hiddenNotes": 0,
+      "hiddenRows": 0,
+      "horizontalOverflow": false,
+      "notes": 98,
+      "paragraphs": 98,
+      "resizeHandles": 4,
+      "rows": 98,
+      "viewport": {
+        "height": 1375,
+        "width": 1441
+      },
+      "weeks": 26,
+      "widths": [
+        "width: 14.408%;",
+        "width: 20.3065%;",
+        "width: 22.5928%;",
+        "width: 20.6927%;",
+        "width: 22%;"
+      ]
+    },
+    "preview": "preview-corner-summary-2026-10-23.png",
+    "preservation": "All 1176 content fields, exact original text/spaces, links, IDs, mappings, percentages, five columns, 98 rows and 26 week groups retained. Saved choices and filters not written. Current column widths preserved. Master, other-chat work and original course table unchanged.",
+    "runtimeOrPdfActions": 0
+  },
+  "courseApplication20261023": {
+    "status": "Passed static, browser and visual checks",
+    "date": "2026-10-23",
+    "scope": "course-application-scope-2026-10-23.json",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-course-application-2026-10-23",
+    "columns": [
+      "Week",
+      "Course concept",
+      "How I apply it in Saqr",
+      "My next step & value",
+      "What I leave out & why"
+    ],
+    "rows": 98,
+    "fields": 1176,
+    "changedDisplayFields": {
+      "now": 98,
+      "leave": 98,
+      "why": 98
+    },
+    "unchangedDisplayFieldsPerRow": [
+      "course-title",
+      "course-meaning",
+      "connection",
+      "gap",
+      "choice",
+      "action",
+      "done",
+      "gain",
+      "cost"
+    ],
+    "allOriginalFieldsRetained": "recordedFields in combined-map.json and the archived prior version",
+    "allCourseMappingsPercentagesAndStatusCategoriesExact": true,
+    "allLinksAndIdsExact": true,
+    "exclusionTypes": {
+      "keep": 17,
+      "select": 35,
+      "class": 19,
+      "defer": 27
+    },
+    "rowChecks": [
+      {
+        "id": "N01.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "N01.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N02.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N02.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N02.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "N02.04",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N02.05",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N02.06",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "N02.07",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "N03.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N03.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "N04.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "N04.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N04.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "N05.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "N05.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N05.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N06.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "N06.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "N06.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "N06.04",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "N07.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "N07.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N07.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N07.04",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "N07.05",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "N07.06",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "N08.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N08.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "N09.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "N09.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "N09.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "N10.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N10.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N10.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N11.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N11.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "N11.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "N12.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "N12.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "N12.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "N12.04",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "N13.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "N13.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "N13.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "N14.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "N14.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "01.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "02.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "02.05",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "02.06",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "02.07",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "03.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "03.04",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "03.05",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "03.06",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "04.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "04.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "04.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "04.04",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "04.05",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "04.06",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "05.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "05.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "05.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "05.05",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "05.06",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "06.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "06.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "06.04",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "06.05",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "07.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "07.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "07.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "07.04",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "07.05",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "08.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "08.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "08.04",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "08.09",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "08.11",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "08.12",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "08.13",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "09.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "09.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "09.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "09.04",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "10.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "10.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "10.04",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "defer"
+      },
+      {
+        "id": "10.05",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "11.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "11.02",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "class"
+      },
+      {
+        "id": "11.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "11.05",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "12.01",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      },
+      {
+        "id": "12.03",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "keep"
+      },
+      {
+        "id": "12.04",
+        "sameCourseMappingsAndPercentages": true,
+        "originalFieldsRetained": true,
+        "statusCategoryUnchanged": true,
+        "changedFields": [
+          "now",
+          "leave",
+          "why"
+        ],
+        "exclusionType": "select"
+      }
+    ],
+    "protectedFiles": {
+      "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+      "ai-production-course-plan.html": true,
+      "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true
+    },
+    "browser": "course-application-browser-2026-10-23.json",
+    "savedWidthsExact": true,
+    "savedChoicesAndFilters": "No writes; original course table, decisions file and resize/navigation scripts exact",
+    "masterUnchanged": true,
+    "noProductOrOtherChatEdits": true,
+    "buildStatusBoundary": "Prior recorded 23 October snapshot retained. This pass reframes wording and column roles; it is not a fresh implementation or performance audit.",
+    "runtimeOrModelActions": 0,
+    "pdfExports": 0,
+    "preview": "preview-course-application-2026-10-23.png"
+  },
+  "subordinateColumns20261023": {
+    "status": "Passed static, browser and visual checks",
+    "date": "2026-10-23",
+    "scope": "subordinate-columns-scope-2026-10-23.json",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-subordinate-columns-2026-10-23",
+    "changes": "CSS only: column 2 stays primary at 14px. Columns 3\u20135 use 12px supporting headings/body, 11px secondary labels and smaller 10px exclusion metadata; content headings align to the course title. Saved widths unchanged.",
+    "htmlExactExceptCssFingerprint": true,
+    "protectedFiles": {
+      "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+      "ai-production-course-plan.html": true,
+      "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/build.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/course-application-copy.json": true
+    },
+    "browser": "subordinate-columns-browser-2026-10-23.json",
+    "rowsChecked": 98,
+    "headingAlignmentMaximumDifferencePx": 0.28,
+    "all1176FieldsLinksIdsPercentagesAndWidthsExact": true,
+    "noHiddenOrClippedContent": true,
+    "savedChoicesAndFilters": "No storage or preference writes; navigation/resize scripts and original course table exact.",
+    "masterAndOtherChatWork": "Unchanged",
+    "preview": "preview-subordinate-columns-2026-10-23.png",
+    "runtimeOrPdfActions": 0
+  },
+  "physicalSubrows": 294,
+  "threeBands20261023": {
+    "status": "Passed static, browser and visual checks",
+    "date": "2026-10-23",
+    "scope": "three-band-scope-2026-10-23.json",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-three-bands-2026-10-23",
+    "topics": 98,
+    "physicalSubrows": 294,
+    "subrowsPerTopic": 3,
+    "fields": 1274,
+    "newFields": "98 explicit revisit/scope-boundary fields",
+    "column4WordsBefore": 4875,
+    "column4WordsAfter": 3443,
+    "column4WordReductionPercent": 29.4,
+    "changedDisplayFields": {
+      "action": 98,
+      "done": 98,
+      "gain": 98,
+      "cost": 98
+    },
+    "unchangedFields": [
+      "course-title",
+      "course-meaning",
+      "connection",
+      "now",
+      "gap",
+      "choice",
+      "leave",
+      "why"
+    ],
+    "preservation": "Course text, build-status statements/categories, pending evidence, named exclusions/reasons, IDs, links, mappings, percentages and four-part basis exact. Original longer next-step/value/check wording retained in prior archive and recordedFields.",
+    "rowChecks": [
+      {
+        "id": "N01.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N01.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N02.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N02.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N02.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N02.04",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N02.05",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N02.06",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N02.07",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N03.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N03.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N04.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N04.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N04.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N05.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N05.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N05.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N06.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N06.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N06.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N06.04",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N07.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N07.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N07.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N07.04",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N07.05",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N07.06",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N08.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N08.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N09.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N09.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N09.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N10.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N10.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N10.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N11.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N11.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N11.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N12.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N12.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N12.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N12.04",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N13.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N13.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N13.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N14.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "N14.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "01.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "02.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "02.05",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "02.06",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "02.07",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "03.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "03.04",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "03.05",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "03.06",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "04.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "04.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "04.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "04.04",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "04.05",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "04.06",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "05.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "05.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "05.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "05.05",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "05.06",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "06.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "06.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "06.04",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "06.05",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "07.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "07.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "07.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "07.04",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "07.05",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "08.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "08.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "08.04",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "08.09",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "08.11",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "08.12",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "08.13",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "09.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "09.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "09.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "09.04",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "10.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "10.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "10.04",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "10.05",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "11.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "11.02",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "11.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "11.05",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "12.01",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "12.03",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      },
+      {
+        "id": "12.04",
+        "courseAndRecordedStatusFieldsExact": true,
+        "mappingsAndPercentagesExact": true,
+        "threeBandsAligned": true,
+        "shortenedPlanFields": [
+          "action",
+          "done",
+          "gain",
+          "cost"
+        ],
+        "exclusionConditionAdded": true
+      }
+    ],
+    "protectedFiles": {
+      "docs/reviews/2026-10-22-combined-course-plan/topics.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": true,
+      "docs/reviews/2026-10-22-combined-course-plan/coverage.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/view.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": true,
+      "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": true,
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": true,
+      "ai-production-course-plan.html": true,
+      "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": true,
+      "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": true,
+      "docs/reviews/2026-10-22-combined-course-plan/course-application-copy.json": true
+    },
+    "layout": "Native table subrows align all content without a new script. Pending spans the lower two bands. No topic grouping, hiding, expanders or fixed-height clipping.",
+    "headingColors": {
+      "localOrImplemented": "#2d684f",
+      "pendingOrUnproven": "#a15b16",
+      "classOrPlanned": "#a15b16",
+      "deferred": "muted"
+    },
+    "browser": "three-band-browser-2026-10-23.json",
+    "savedChoicesFiltersAndWidths": "No preference/storage writes; exact widths, original table, decisions file and unchanged resize/navigation scripts verified.",
+    "masterUnchanged": true,
+    "noProductOrOtherChatEdits": true,
+    "buildStatusBoundary": "Prior recorded 23 October snapshot retained. No fresh implementation, performance, readiness or faculty-approval claim.",
+    "runtimeModelOrPdfActions": 0,
+    "preview": "preview-three-bands-2026-10-23.png"
+  },
+  "bandAlignmentAndColors2026_10_23": {
+    "status": "Passed",
+    "scope": "Review CSS and generated stylesheet fingerprint only; no content or product changes.",
+    "topics": 98,
+    "physicalSubrows": 294,
+    "fieldsPreservedExactly": 1274,
+    "wholeHtmlExactExceptStylesheetFingerprint": true,
+    "columns": 5,
+    "weekLinks": 26,
+    "supportingNotes": 98,
+    "hiddenContent": false,
+    "clippedFields": false,
+    "titlePercentageOverlap": false,
+    "columnWidthsExact": true,
+    "savedChoiceAndFilterCodeUntouched": true,
+    "masterExact": true,
+    "protectedFilesExact": 19,
+    "primaryHeadingTopMaxDifferencePx": 0.625,
+    "secondBandFirstLineMaxDifferencePx": 0,
+    "thirdBandHeadingMaxDifferencePx": 0,
+    "browserNavigationChecked": [
+      "AI in Production Week 2",
+      "Applied NLP Week 7",
+      "N07.03 four-part coverage",
+      "Applied NLP Week 1"
+    ],
+    "colors": {
+      "working": "#08734e",
+      "pending": "#b45b09",
+      "actionAndBoundary": "#962b49",
+      "classAndChecks": "#15669b",
+      "body": "#2b2d2f"
+    },
+    "preview": "preview-band-alignment-colors-2026-10-23.png",
+    "noProductTestsNeeded": "Only static review CSS changed; renderer validation, exact HTML/data comparison and browser geometry checks cover this scope."
+  },
+  "compactSupportText2026_10_23": {
+    "status": "Passed",
+    "scope": "Body text and spacing in columns 3\u20135 only. CSS plus generated stylesheet fingerprint.",
+    "topics": 98,
+    "physicalSubrows": 294,
+    "fieldsExact": 1274,
+    "htmlExactExceptStylesheetFingerprint": true,
+    "bodyFontSize": "11px",
+    "bodyLineHeight": 1.35,
+    "bulletIndent": "12px",
+    "bulletGap": "2px",
+    "supportingHeaderTopDifferencePx": 0,
+    "noHiddenOrClippedFields": true,
+    "noPercentageTitleOverlap": true,
+    "savedWidthsExact": true,
+    "percentagesExact": true,
+    "masterAndProtectedFilesExact": 19,
+    "personalChoicesAndFiltersUntouched": true,
+    "productCodeUntouched": true,
+    "preview": "preview-compact-support-text-2026-10-23.png"
+  },
+  "mergedConceptProsCons2026_10_23": {
+    "status": "Passed",
+    "topics": 98,
+    "physicalBandsPerTopic": 3,
+    "mergedCourseCells": 98,
+    "courseCellContents": [
+      "Original title and explanation",
+      "Original Artem/Manzoor or course-connection text",
+      "Original point/source/evidence links"
+    ],
+    "separateProsConsPairs": 98,
+    "fieldsAndPercentagesExact": 1274,
+    "allOriginalLinksAndIdsExact": true,
+    "allFiveColumnsAligned": true,
+    "hiddenOrClippedFields": false,
+    "titlePercentageOverlap": false,
+    "savedWidthsExact": true,
+    "savedChoicesAndFiltersUntouched": true,
+    "masterExact": true,
+    "protectedFilesExact": 18,
+    "productAndOtherChatUntouched": true,
+    "preview": "preview-merged-concept-pros-cons-2026-10-23.png",
+    "checks": "Renderer static validation, all-98-row browser geometry/content audit, navigation check and protected file hashes. No product tests or runtime actions needed for this review-only layout."
+  },
+  "uniformBodyFont2026_10_23": {
+    "status": "Passed",
+    "referenceFontSize": "11px",
+    "bodyElementsChecked": 2720,
+    "bodyFontSizes": [
+      "11px"
+    ],
+    "topics": 98,
+    "fieldsExact": 1274,
+    "htmlExactExceptStylesheetFingerprint": true,
+    "savedWidthsAndPercentagesExact": true,
+    "savedChoicesAndFiltersUntouched": true,
+    "masterExact": true,
+    "protectedFilesExact": 19,
+    "clippingOrBadgeOverlap": false,
+    "headingsAndMetadataHierarchyPreserved": true,
+    "preview": "preview-uniform-body-font-2026-10-23.png"
+  },
+  "integratedNextStep2026_10_23": {
+    "status": "Passed",
+    "topics": 98,
+    "renamedUseHeadings": 52,
+    "allowedHeadingChange": "Use in Saqr \u2192 My next step",
+    "other1222FieldsExact": true,
+    "unchangedRecommendationIdsAndBuildStatus": true,
+    "classAndLaterLabelsPreserved": true,
+    "actionProsConsMergedCells": 98,
+    "exclusionWhyMergedCells": 98,
+    "doneAndBoundaryRowsPreserved": true,
+    "allFiveColumnsAligned": true,
+    "bodySize": "11px",
+    "linksIdsPercentagesExact": true,
+    "savedWidthsExact": true,
+    "savedChoicesAndFiltersUntouched": true,
+    "structuredMapExact": true,
+    "masterExact": true,
+    "protectedFilesExact": 18,
+    "noClippingOrHiddenContent": true,
+    "productAndOtherChatUntouched": true,
+    "preview": "preview-integrated-next-step-2026-10-23.png"
+  },
+  "alignedBandsSharpBadge2026_10_23": {
+    "status": "Passed",
+    "scope": "Align the shared divider and lower reading sections across columns 3\u20135; improve percentage typography/background.",
+    "topics": 98,
+    "physicalBandsPerTopic": 2,
+    "alignedDividerMaxDifferencePx": 0,
+    "alignedLowerHeadingMaxDifferencePx": 0,
+    "alignedLowerBulletMaxDifferencePx": 0,
+    "all1274DisplayFieldsExact": true,
+    "mappingsStatusesLinksIdsAndPercentagesExact": true,
+    "savedWidthsExact": true,
+    "savedChoicesAndFiltersUntouched": true,
+    "bodySize": "11px",
+    "badgeFont": "SaqrCourse sans-serif, weight 750, tabular numerals",
+    "badgeBackground": "#eeeee7",
+    "noBadgeOverlapOrClippedText": true,
+    "applicationWorkingAndPendingRemainSeparate": true,
+    "structuredMapExact": true,
+    "masterExact": true,
+    "protectedFilesExact": 18,
+    "productAndOtherChatUntouched": true,
+    "preview": "preview-aligned-bands-sharp-badge-2026-10-23.png"
+  },
+  "conceptMetadataFooter2026_10_23": {
+    "status": "Passed",
+    "scope": "Move topic ID, relationship and existing percentage badge into a single bottom-aligned concept footer.",
+    "topics": 98,
+    "footerRows": 98,
+    "metadataOneRowAtCurrentWidths": true,
+    "footersBottomAligned": true,
+    "all1274DisplayFieldsExact": true,
+    "metadataPercentagesLinksIdsAndMappingsExact": true,
+    "savedWidthsExact": true,
+    "savedChoicesAndFiltersUntouched": true,
+    "noOverlapHiddenOrClippedContent": true,
+    "coverageLinkAndFourPartsVerified": true,
+    "structuredMapExact": true,
+    "masterExact": true,
+    "protectedFilesExact": 18,
+    "productAndOtherChatUntouched": true,
+    "preview": "preview-concept-metadata-footer-2026-10-23.png"
+  },
+  "supportBody10px2026_10_23": {
+    "status": "Passed",
+    "scope": "One scoped CSS variable reduces reading copy in columns 3\u20135 to 10px.",
+    "topics": 98,
+    "supportBodySize": "10px",
+    "column2BodySize": "11px unchanged",
+    "headingsUnchanged": true,
+    "all1274FieldsAndPercentagesExact": true,
+    "htmlExactExceptStylesheetFingerprint": true,
+    "savedWidthsExact": true,
+    "savedChoicesAndFiltersUntouched": true,
+    "masterExact": true,
+    "protectedFilesExact": 19,
+    "noClippingHiddenContentOrFooterOverlap": true,
+    "sharedDividerAlignmentDifferencePx": 0,
+    "preview": "preview-support-body-10px-2026-10-23.png"
+  },
+  "singleLineSourceFooter2026_10_23": {
+    "status": "Passed",
+    "scope": "One concept footer row: original topic ID, all week-reference links, Course, Evidence and numeric percentage.",
+    "topics": 98,
+    "columns": 5,
+    "weekNavigationLinks": 26,
+    "displayFieldsExact": 1274,
+    "allOriginalLinkAttributesIdsMappingsAndPercentagesExact": true,
+    "all98FootersOneAlignedLineWithoutOverlap": true,
+    "relationshipAndAppliedCaptionRetainedInLinkedVisibleCourseNotes": true,
+    "savedWidthsExact": true,
+    "savedChoicesAndFiltersUntouched": true,
+    "protectedFilesExact": 18,
+    "masterExact": true,
+    "bodySizesAndHeadingsUnchanged": true,
+    "noProductOrOtherChatEdits": true,
+    "preview": "preview-single-line-source-footer-2026-10-23.png",
+    "browserProof": "single-line-source-footer-browser-2026-10-23.json",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-single-line-source-footer-2026-10-23"
+  },
+  "parallelProsIntegratedFooter2026_10_23": {
+    "status": "Passed",
+    "scope": "CSS only: side-by-side Pros and Cons and one unified footer strip.",
+    "topics": 98,
+    "fieldsExact": 1274,
+    "allOriginalTextLinksIdsMappingsAndPercentagesExact": true,
+    "all98TradeoffPairsSideBySide": true,
+    "all98FootersAlignedWithoutOverlap": true,
+    "htmlExactExceptStylesheetFingerprint": true,
+    "savedWidthsExact": true,
+    "savedChoicesAndFiltersUntouched": true,
+    "bodyAndHeadingSizesUnchanged": true,
+    "protectedFilesExact": 19,
+    "masterExact": true,
+    "noProductOrOtherChatEdits": true,
+    "preview": "preview-parallel-pros-integrated-footer-2026-10-23.png",
+    "browserProof": "parallel-pros-integrated-footer-browser-2026-10-23.json",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-parallel-pros-integrated-footer-2026-10-23"
+  },
+  "unifiedNextStepCell2026_10_23": {
+    "status": "Passed",
+    "scope": "Column 4 merges its upper/lower cells into one rowspan=2 cell with action, side-by-side Pros/Cons and completion check.",
+    "topics": 98,
+    "unifiedPlanCells": 98,
+    "fieldsExact": 1274,
+    "allOriginalTextNodesRetained": true,
+    "linksIdsMappingsStatusesAndPercentagesExact": true,
+    "fiveColumnsAnd26WeekLinksPreserved": true,
+    "remainingApplicationAndExclusionBandsAligned": true,
+    "noHiddenOrOverlappingContent": true,
+    "savedWidthsExact": true,
+    "savedChoicesAndFiltersUntouched": true,
+    "masterExact": true,
+    "protectedFilesExact": 18,
+    "noProductOrOtherChatEdits": true,
+    "preview": "preview-unified-next-step-cell-2026-10-23.png",
+    "browserProof": "unified-next-step-cell-browser-2026-10-23.json",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-unified-next-step-cell-2026-10-23"
+  },
+  "actionBriefInterior2026_10_23": {
+    "status": "Passed",
+    "scope": "Column 4 interior only: lead action, paired tradeoffs and completion checklist.",
+    "topics": 98,
+    "fieldsExact": 1274,
+    "linksIdsMappingsStatusesAndPercentagesExact": true,
+    "savedWidthsExact": true,
+    "masterAndProtectedFilesExact": 18,
+    "preview": "preview-action-brief-interior-2026-10-23.png",
+    "browserProof": "action-brief-interior-browser-2026-10-23.json"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "backend": {
+    "command": "cd backend && uv run pytest",
+    "passed": 1227,
+    "warnings": 3,
+    "seconds": 276.34,
+    "status": "pass"
+  },
+  "web_check": {
+    "command": "cd web && npm run check",
+    "status": "pass"
+  },
+  "web_test": {
+    "command": "cd web && npm test",
+    "passed": 598,
+    "failed": 0,
+    "status": "pass"
+  },
+  "web_build": {
+    "command": "cd web && npm run build",
+    "status": "pass"
+  },
+  "focused_screening": {
+    "passed": 47,
+    "status": "pass"
+  },
+  "scoped_diff_check": "pass",
+  "private_native_probe": "pass",
+  "paired_fixture_probe": "pass",
+  "locked_source_hashes": "pass",
+  "eight_unrelated_concept_views": "exact",
+  "raw_logs": {
+    "location": "Private OS-owner task folder, outside Git",
+    "sha256": {
+      "backend-release-check.log": "2f1961b8d7b788f39659d5fd667ce58e186e6a101f123b337628f9cbfe7265c2",
+      "web-check-final.log": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+      "web-release-check.log": "0df836479ebb3e6863f3d965fcaac4b691e591d3880ac755ad8652163b8198cf",
+      "web-build-final.log": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "focused-final.log": "f2e2fa775aa86fb1b01c2daec642c9fdbed129576d3555e11937a89b551866b7"
+    }
+  },
+  "limits": [
+    "No new external model call, acquisition, message or purchase.",
+    "Synthetic and saved-source engineering proof is not independent ranking quality or production readiness.",
+    "The running API process was not restarted under this source-validation scope."
+  ]
+}

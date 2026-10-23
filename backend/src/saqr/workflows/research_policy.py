@@ -47,6 +47,10 @@ def candidate_checks(state, candidate):
     return checks
 
 
+def freshness_days(key):
+    return 180 if 'portfolio' in key.casefold() and not regulated_purpose(key) else 30
+
+
 def source_check(source,key='',*,entity=''):
     if source.get('expired') or source.get('evidence_status') in {'superseded','contradicted'}:
         return {'status':'unresolved','reason':'Expired, superseded or contradicted evidence'}
@@ -58,7 +62,7 @@ def source_check(source,key='',*,entity=''):
         stamp=stamp.replace(tzinfo=stamp.tzinfo or UTC)
         expiry=datetime.fromisoformat(source['valid_until']) if source.get('valid_until') else None
         if expiry:expiry=expiry.replace(tzinfo=expiry.tzinfo or UTC)
-        maximum=180 if 'portfolio' in key.casefold() and not regulated_purpose(key) else 30
+        maximum=freshness_days(key)
         if stamp>now or (now-stamp).total_seconds()>maximum*86400 or (expiry and expiry<now):
             return {'status':'needs_refresh','reason':'Evidence is outside this question’s date policy'}
     except (ValueError,TypeError):return {'status':'needs_refresh','reason':'Missing or malformed source date'}

@@ -1,0 +1,574 @@
+{
+  "aiProductionPoints": {
+    "01.01": {
+      "course": "Production lifecycle & inference harness",
+      "nlpReferences": [
+        "N01.01"
+      ],
+      "productionRow": null
+    },
+    "01.02": {
+      "course": "Transformer, tokens & attention",
+      "nlpReferences": [
+        "N02.01",
+        "N03.01",
+        "N04.01"
+      ],
+      "productionRow": null
+    },
+    "01.03": {
+      "course": "Prefill / decode & bottlenecks",
+      "nlpReferences": [],
+      "productionRow": "production-01-03"
+    },
+    "01.04": {
+      "course": "KV cache, prefix reuse & placement",
+      "nlpReferences": [
+        "N08.01"
+      ],
+      "productionRow": null
+    },
+    "01.05": {
+      "course": "Parallelism, MoE & disaggregation overview",
+      "nlpReferences": [
+        "N13.01"
+      ],
+      "productionRow": null
+    },
+    "01.06": {
+      "course": "SLO, throughput & goodput",
+      "nlpReferences": [
+        "N07.05",
+        "N09.01"
+      ],
+      "productionRow": null
+    },
+    "01.07": {
+      "course": "MLflow, experiment tracking, registry & releases",
+      "nlpReferences": [
+        "N01.02",
+        "N12.01"
+      ],
+      "productionRow": null
+    },
+    "02.01": {
+      "course": "GPU memory & KV growth",
+      "nlpReferences": [],
+      "productionRow": "production-02-01"
+    },
+    "02.02": {
+      "course": "Continuous batching",
+      "nlpReferences": [
+        "N06.02"
+      ],
+      "productionRow": null
+    },
+    "02.03": {
+      "course": "PagedAttention",
+      "nlpReferences": [
+        "N06.02"
+      ],
+      "productionRow": null
+    },
+    "02.04": {
+      "course": "Prefix caching & long context",
+      "nlpReferences": [
+        "N08.01"
+      ],
+      "productionRow": null
+    },
+    "02.05": {
+      "course": "Engine vs runtime",
+      "nlpReferences": [],
+      "productionRow": "production-02-05"
+    },
+    "02.06": {
+      "course": "Router, P/D, NIXL, KVBM & Planner",
+      "nlpReferences": [],
+      "productionRow": "production-02-06"
+    },
+    "02.07": {
+      "course": "Failure, observability & prompt cost",
+      "nlpReferences": [],
+      "productionRow": "production-02-07"
+    },
+    "03.01": {
+      "course": "Fair serving benchmark",
+      "nlpReferences": [
+        "N09.01"
+      ],
+      "productionRow": null
+    },
+    "03.02": {
+      "course": "PagedAttention & memory reuse",
+      "nlpReferences": [],
+      "productionRow": "production-03-02"
+    },
+    "03.03": {
+      "course": "Continuous batching & chunked prefill",
+      "nlpReferences": [
+        "N06.02"
+      ],
+      "productionRow": null
+    },
+    "03.04": {
+      "course": "Automatic prefix caching",
+      "nlpReferences": [],
+      "productionRow": "production-03-04"
+    },
+    "03.05": {
+      "course": "TensorRT, compilation & ONNX",
+      "nlpReferences": [],
+      "productionRow": "production-03-05"
+    },
+    "03.06": {
+      "course": "Lab load matrix & streaming metrics",
+      "nlpReferences": [],
+      "productionRow": "production-03-06"
+    },
+    "04.01": {
+      "course": "Engine / Dynamo runtime boundary",
+      "nlpReferences": [],
+      "productionRow": "production-04-01"
+    },
+    "04.02": {
+      "course": "KV-aware routing",
+      "nlpReferences": [],
+      "productionRow": "production-04-02"
+    },
+    "04.03": {
+      "course": "Prefill/decode disaggregation",
+      "nlpReferences": [],
+      "productionRow": "production-04-03"
+    },
+    "04.04": {
+      "course": "NIXL & KV block management",
+      "nlpReferences": [],
+      "productionRow": "production-04-04"
+    },
+    "04.05": {
+      "course": "Planner, Grove/placement & elastic scaling",
+      "nlpReferences": [],
+      "productionRow": "production-04-05"
+    },
+    "04.06": {
+      "course": "Fleet failures & agentic load",
+      "nlpReferences": [],
+      "productionRow": "production-04-06"
+    },
+    "05.01": {
+      "course": "GPU anatomy, tensors & collectives",
+      "nlpReferences": [],
+      "productionRow": "production-05-01"
+    },
+    "05.02": {
+      "course": "Data parallelism",
+      "nlpReferences": [],
+      "productionRow": "production-05-02"
+    },
+    "05.03": {
+      "course": "Pipeline parallelism",
+      "nlpReferences": [],
+      "productionRow": "production-05-03"
+    },
+    "05.04": {
+      "course": "Lab 08 engine selection & KV routing",
+      "nlpReferences": [
+        "N06.02"
+      ],
+      "productionRow": null
+    },
+    "05.05": {
+      "course": "FIFO, SJF, priority & EDF",
+      "nlpReferences": [],
+      "productionRow": "production-05-05"
+    },
+    "05.06": {
+      "course": "Adaptive batching / SLO controller",
+      "nlpReferences": [],
+      "productionRow": "production-05-06"
+    },
+    "06.01": {
+      "course": "Pipeline stages & bubbles",
+      "nlpReferences": [],
+      "productionRow": "production-06-01"
+    },
+    "06.02": {
+      "course": "Tensor parallelism",
+      "nlpReferences": [],
+      "productionRow": "production-06-02"
+    },
+    "06.03": {
+      "course": "MoE, expert parallelism & all-to-all",
+      "nlpReferences": [
+        "N13.01"
+      ],
+      "productionRow": null
+    },
+    "06.04": {
+      "course": "Hybrid parallelism & topology",
+      "nlpReferences": [],
+      "productionRow": "production-06-04"
+    },
+    "06.05": {
+      "course": "Profiling, precision & debugging",
+      "nlpReferences": [],
+      "productionRow": "production-06-05"
+    },
+    "07.01": {
+      "course": "Cluster / request / engine schedulers",
+      "nlpReferences": [],
+      "productionRow": "production-07-01"
+    },
+    "07.02": {
+      "course": "Time slicing, MPS & MIG",
+      "nlpReferences": [],
+      "productionRow": "production-07-02"
+    },
+    "07.03": {
+      "course": "Quotas, priorities & admission",
+      "nlpReferences": [],
+      "productionRow": "production-07-03"
+    },
+    "07.04": {
+      "course": "Preemption & cancellation",
+      "nlpReferences": [],
+      "productionRow": "production-07-04"
+    },
+    "07.05": {
+      "course": "Gang placement, fragmentation & topology",
+      "nlpReferences": [],
+      "productionRow": "production-07-05"
+    },
+    "08.01": {
+      "course": "Engine, model server, platform & replica",
+      "nlpReferences": [
+        "N06.02"
+      ],
+      "productionRow": null
+    },
+    "08.02": {
+      "course": "Startup, liveness, readiness & draining",
+      "nlpReferences": [],
+      "productionRow": "production-08-02"
+    },
+    "08.03": {
+      "course": "Cold starts, warm replicas & startup budget",
+      "nlpReferences": [],
+      "productionRow": "production-08-03"
+    },
+    "08.04": {
+      "course": "Rolling, blue-green, canary, shadow & rollback",
+      "nlpReferences": [],
+      "productionRow": "production-08-04"
+    },
+    "08.05": {
+      "course": "Model choice, classifiers, cascade & fallback",
+      "nlpReferences": [
+        "N02.03"
+      ],
+      "productionRow": null
+    },
+    "08.06": {
+      "course": "Cache mechanisms & semantic similarity thresholds",
+      "nlpReferences": [
+        "N10.03"
+      ],
+      "productionRow": null
+    },
+    "08.07": {
+      "course": "RAG, top-K, reranking, adaptive retrieval & packing",
+      "nlpReferences": [
+        "N02.02",
+        "N02.05",
+        "N07.01",
+        "N07.02",
+        "N07.03",
+        "N07.04",
+        "N07.06"
+      ],
+      "productionRow": null
+    },
+    "08.08": {
+      "course": "Cost minimization with quality/latency constraints",
+      "nlpReferences": [
+        "N07.05",
+        "N09.01"
+      ],
+      "productionRow": null
+    },
+    "08.09": {
+      "course": "Worker policies, gateway telemetry & failure tests",
+      "nlpReferences": [],
+      "productionRow": "production-08-09"
+    },
+    "08.10": {
+      "course": "LoRA adapters",
+      "nlpReferences": [
+        "N03.02",
+        "N04.03",
+        "N13.02"
+      ],
+      "productionRow": null
+    },
+    "08.11": {
+      "course": "Model multiplexing",
+      "nlpReferences": [],
+      "productionRow": "production-08-11"
+    },
+    "08.12": {
+      "course": "Scale to zero / paused sessions",
+      "nlpReferences": [],
+      "productionRow": "production-08-12"
+    },
+    "08.13": {
+      "course": "Capacity, target utilization & failure headroom",
+      "nlpReferences": [],
+      "productionRow": "production-08-13"
+    },
+    "09.01": {
+      "course": "Switchyard / model routing",
+      "nlpReferences": [],
+      "productionRow": "production-09-01"
+    },
+    "09.02": {
+      "course": "Dynamo / KV-aware worker routing",
+      "nlpReferences": [],
+      "productionRow": "production-09-02"
+    },
+    "09.03": {
+      "course": "P/D pools, Planner & proactive scaling",
+      "nlpReferences": [],
+      "productionRow": "production-09-03"
+    },
+    "09.04": {
+      "course": "DevOps agent & guarded changes",
+      "nlpReferences": [],
+      "productionRow": "production-09-04"
+    },
+    "10.01": {
+      "course": "SLI, SLO, SLA, error budget & burn",
+      "nlpReferences": [
+        "N09.01"
+      ],
+      "productionRow": null
+    },
+    "10.02": {
+      "course": "Timeout, retry, breaker & load shedding",
+      "nlpReferences": [],
+      "productionRow": "production-10-02"
+    },
+    "10.03": {
+      "course": "Terraform plan / apply / state",
+      "nlpReferences": [],
+      "productionRow": "production-10-03"
+    },
+    "10.04": {
+      "course": "Pulumi",
+      "nlpReferences": [],
+      "productionRow": "production-10-04"
+    },
+    "10.05": {
+      "course": "Drift, human gates & recovery",
+      "nlpReferences": [],
+      "productionRow": "production-10-05"
+    },
+    "11.01": {
+      "course": "Input, output, cached tokens & cost",
+      "nlpReferences": [],
+      "productionRow": "production-11-01"
+    },
+    "11.02": {
+      "course": "Utilization, idle capacity & API/GPU break-even",
+      "nlpReferences": [],
+      "productionRow": "production-11-02"
+    },
+    "11.03": {
+      "course": "Agent token amplification",
+      "nlpReferences": [],
+      "productionRow": "production-11-03"
+    },
+    "11.04": {
+      "course": "Caching, batching, quantization & routing tradeoffs",
+      "nlpReferences": [
+        "N06.01"
+      ],
+      "productionRow": null
+    },
+    "11.05": {
+      "course": "Cost agent, allowance & budget decisions",
+      "nlpReferences": [],
+      "productionRow": "production-11-05"
+    },
+    "12.01": {
+      "course": "One service, DevOps/Reliability/Cost roles",
+      "nlpReferences": [],
+      "productionRow": "production-12-01"
+    },
+    "12.02": {
+      "course": "Concurrent proposals & stale observations",
+      "nlpReferences": [
+        "N10.01"
+      ],
+      "productionRow": null
+    },
+    "12.03": {
+      "course": "Arbitration, floors/ceilings & priorities",
+      "nlpReferences": [],
+      "productionRow": "production-12-03"
+    },
+    "12.04": {
+      "course": "Human quality gate & reversible plan",
+      "nlpReferences": [],
+      "productionRow": "production-12-04"
+    },
+    "13.01": {
+      "course": "Planner / orchestrator & specialist execution",
+      "nlpReferences": [
+        "N04.02",
+        "N05.03",
+        "N10.01",
+        "N11.02"
+      ],
+      "productionRow": null
+    },
+    "13.02": {
+      "course": "Scoped tools & least privilege",
+      "nlpReferences": [
+        "N09.03",
+        "N10.02"
+      ],
+      "productionRow": null
+    },
+    "13.03": {
+      "course": "Runbook memory, freshness & provenance",
+      "nlpReferences": [
+        "N05.02",
+        "N07.04",
+        "N09.02",
+        "N10.03",
+        "N11.01"
+      ],
+      "productionRow": null
+    },
+    "13.04": {
+      "course": "Human gates for quality, spend & effects",
+      "nlpReferences": [
+        "N10.02"
+      ],
+      "productionRow": null
+    },
+    "13.05": {
+      "course": "Outcome/regression evaluation & audited autonomy",
+      "nlpReferences": [
+        "N07.05",
+        "N09.01",
+        "N09.02",
+        "N11.01",
+        "N12.01",
+        "N12.02"
+      ],
+      "productionRow": null
+    },
+    "14.01": {
+      "course": "Normal / peak / failure demonstration",
+      "nlpReferences": [
+        "N14.02"
+      ],
+      "productionRow": null
+    },
+    "14.02": {
+      "course": "Technical defence & tradeoffs",
+      "nlpReferences": [
+        "N14.01",
+        "N14.02"
+      ],
+      "productionRow": null
+    }
+  },
+  "nlpWeeks": {
+    "1": [
+      "N01.01",
+      "N01.02"
+    ],
+    "2": [
+      "N02.01",
+      "N02.02",
+      "N02.03",
+      "N02.04",
+      "N02.05",
+      "N02.06",
+      "N02.07"
+    ],
+    "3": [
+      "N03.01",
+      "N03.02"
+    ],
+    "4": [
+      "N04.01",
+      "N04.02",
+      "N04.03"
+    ],
+    "5": [
+      "N05.01",
+      "N05.02",
+      "N05.03"
+    ],
+    "6": [
+      "N06.01",
+      "N06.02",
+      "N06.03",
+      "N06.04"
+    ],
+    "7": [
+      "N07.01",
+      "N07.02",
+      "N07.03",
+      "N07.04",
+      "N07.05",
+      "N07.06"
+    ],
+    "8": [
+      "N08.01",
+      "N08.02"
+    ],
+    "9": [
+      "N09.01",
+      "N09.02",
+      "N09.03"
+    ],
+    "10": [
+      "N10.01",
+      "N10.02",
+      "N10.03"
+    ],
+    "11": [
+      "N11.01",
+      "N11.02",
+      "N11.03"
+    ],
+    "12": [
+      "N12.01",
+      "N12.02",
+      "N12.03",
+      "N12.04"
+    ],
+    "13": [
+      "N13.01",
+      "N13.02",
+      "N13.03"
+    ],
+    "14": [
+      "N14.01",
+      "N14.02"
+    ]
+  },
+  "aiPoints": 80,
+  "nlpReviewPoints": 47,
+  "relationshipCounts": {
+    "shared": 13,
+    "related": 23,
+    "nlp": 11,
+    "production": 51
+  }
+}

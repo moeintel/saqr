@@ -1,0 +1,63 @@
+{
+  "status": "Passed: static content preservation and browser layout checks",
+  "nlpWeeks": 14,
+  "nlpConcepts": 47,
+  "aiProductionPointsCovered": 80,
+  "renderedRows": 98,
+  "renderedFields": 1176,
+  "relationships": {
+    "shared": 13,
+    "related": 23,
+    "nlp": 11,
+    "production": 51
+  },
+  "masterExact": true,
+  "protectedFilesExact": 798,
+  "concurrentChangesNotWrittenByThisTask": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/providers/transport.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/unified_research.py",
+    "docs/architecture.md",
+    "five-agents-concepts.html",
+    "web/src/settings-center.js"
+  ],
+  "filesWrittenOutsideNewReview": [],
+  "noRuntimeModelOrCollectionAction": true,
+  "noSavedChoicesChanged": true,
+  "typographyRevision": {
+    "rows": 98,
+    "exactFields": 1176,
+    "weekGroups": 26,
+    "columns": 4,
+    "valueParagraphs": 196,
+    "allFieldsExact": true,
+    "allRowPercentagesExact": true,
+    "allRowsVisible": true,
+    "noHorizontalOverflow": true,
+    "preferencesUnchanged": true,
+    "reviewDataAndScriptsByteExact": [
+      "build.py",
+      "view.js",
+      "column-resize.js",
+      "combined-map.json",
+      "plain_copy.py",
+      "row_parts.py",
+      "topics.py",
+      "coverage.json",
+      "nlp-syllabus.json"
+    ],
+    "masterExact": true,
+    "protectedFilesMonitored": 1178,
+    "concurrentChangesDuringFinalCheck": [],
+    "browserProof": "typography-dom-proof.json",
+    "preferencesProof": "typography-preferences-proof.json",
+    "screenshot": "preview-typography.png",
+    "previousVersion": "docs/reviews/2026-10-22-combined-course-plan/history/before-text-typography-2026-10-22"
+  }
+}

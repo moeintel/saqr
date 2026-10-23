@@ -1,0 +1,13 @@
+....................................                                     [100%]
+=============================== warnings summary ===============================
+backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+.codex/private/saqr-ifm-review-timeout-repair-2026-10-23/candidate/tests/unit/test_buffered_model_progress.py::test_buffered_headers_are_observed_before_body_without_text_or_credentials[False]
+.codex/private/saqr-ifm-review-timeout-repair-2026-10-23/candidate/tests/unit/test_buffered_model_progress.py::test_buffered_headers_are_observed_before_body_without_text_or_credentials[True]
+.codex/private/saqr-ifm-review-timeout-repair-2026-10-23/candidate/tests/unit/test_bounded_research_transport.py::test_model_child_uses_requested_socket_deadline_without_hidden_five_second_cap
+  <frozen runpy>:128: RuntimeWarning: 'saqr.model_service.providers.transport' found in sys.modules after import of package 'saqr.model_service.providers', but prior to execution of 'saqr.model_service.providers.transport'; this may result in unpredictable behaviour
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+36 passed, 4 warnings in 0.29s

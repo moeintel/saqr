@@ -1,0 +1,18 @@
+--- before/backend/src/saqr/workflows/research_intake.py
++++ backend/src/saqr/workflows/research_intake.py
+@@ -39,10 +39,12 @@
+     if result.location and result.location.split(',')[0].strip().casefold() not in text.casefold() and result.location.casefold() != state.get('confirmed_case_area','').casefold():
+         raise ValueError('Research area must come from the buyer or the confirmed case')
+     from saqr.workflows.unified_research import infer_mode
+-    state['source_mode']=infer_mode(text) or 'all'
+     state['intake'] = result.model_dump()
+-    state.update(goal=result.goal, location=result.location, mode=result.mode,
+-                 category_group=result.category_group, specific_purchase=result.specific_purchase)
++    # Proposed fields are not authority to reinterpret already saved evidence.
++    # Confirmed Start alone creates a new execution scope and native search receipt.
++    state['intake_proposal'] = {key:getattr(result,key) for key in
++        ('goal','location','mode','category_group','specific_purchase')}
++    state['intake_proposal']['source_mode']=infer_mode(text) or 'all'
+     state['conversation'].append({'role': 'saqr', 'text': ' '.join(result.questions) if result.questions else 'Review the research goal and area below, then start when ready.'})
+ 
+ 

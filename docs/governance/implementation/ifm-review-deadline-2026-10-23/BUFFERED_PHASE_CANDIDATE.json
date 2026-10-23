@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-22T20:49:17.282635+00:00",
+  "result": "candidate_repaired",
+  "fixture": "Loopback-only HTTP fixture;no external model/site access",
+  "headers_actually_sent_before_deadline": true,
+  "headers_after_seconds": 0.0491,
+  "parent_reported_phase": "waiting_body",
+  "response_body_deliberately_delayed": true,
+  "local_request_timeout": 0.35,
+  "native_case_actions_or_model_calls": 0,
+  "live_sources_or_supplier_data_used": false,
+  "finding": "Candidate observes HTTP 200 and request ID before buffered body completion; a killed body wait retains metadata and accepts no partial answer. Loopback proof does not establish IFM server latency or remote internals."
+}

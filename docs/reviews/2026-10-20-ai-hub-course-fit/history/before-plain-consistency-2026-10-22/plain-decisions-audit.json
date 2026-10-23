@@ -1,0 +1,2138 @@
+{
+  "date": "2026-10-22",
+  "authorization": "Make the decision table easier to understand; explain course concepts plainly and keep remaining columns sharp, organized and free of unnecessary jargon.",
+  "concepts": 80,
+  "weeks": 14,
+  "columns": 6,
+  "records": {
+    "01.01": {
+      "title": "Production lifecycle & inference harness",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete the buyer journey using the saved case and controls already built."
+      },
+      "plainLanguage": {
+        "explanation": "The checks around an AI request: prepare its information, run it, check the answer and save progress.",
+        "have": "Saved cases, action records and an earlier controlled handover test.",
+        "need": "A complete case through supplier replies and the buyer’s decision.",
+        "next": "Connect the existing steps, email exchanges and buyer approvals.",
+        "done": "An authorized pilot finishes the journey; interruption tests pause or stop with clear reasons and saved progress.",
+        "gain": "A buyer can delegate a case and return later.",
+        "cost": "Connecting steps and handling exceptions takes work.",
+        "worth": "The buyer needs the whole sourcing task completed.",
+        "reason": "Complete the buyer journey using the saved case and controls already built.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 138,
+      "mainViewWordsAfter": 120
+    },
+    "01.02": {
+      "title": "Transformer, tokens & attention",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Apply context limits to real briefs and quotations; use existing models."
+      },
+      "plainLanguage": {
+        "explanation": "How a language model reads small pieces of text, uses surrounding information and writes an answer.",
+        "have": "An online language model and local search models.",
+        "need": "Checks that long briefs and quotes retain every important requirement.",
+        "next": "Check document size limits and test long briefs and quotations.",
+        "done": "Required conditions survive, or the missing part is clearly reported.",
+        "gain": "Protect required facts in long documents.",
+        "cost": "Learning and checking take time; rebuilding a model is unnecessary.",
+        "worth": "Choosing document limits and preparing model inputs.",
+        "reason": "Apply context limits to real briefs and quotations; use existing models.",
+        "state": "Online model"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 138,
+      "mainViewWordsAfter": 108
+    },
+    "01.03": {
+      "title": "Prefill / decode & bottlenecks",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Find the stage causing buyer delay before choosing an optimization."
+      },
+      "plainLanguage": {
+        "explanation": "A model first reads the request, then writes the answer. Either part can cause a long wait.",
+        "have": "Total model-call and search timings.",
+        "need": "A clearer breakdown of where buyers wait.",
+        "next": "Separate waiting, search and model-call time; use internal timings only where available.",
+        "done": "A slow case can be traced to a stage; hidden timings stay labelled unknown.",
+        "gain": "Improve the stage that actually causes delay.",
+        "cost": "The model provider may hide some timings.",
+        "worth": "Before changing software settings or buying hardware.",
+        "reason": "Find the slow stage before choosing an improvement.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 129,
+      "mainViewWordsAfter": 105
+    },
+    "01.04": {
+      "title": "KV cache, prefix reuse & placement",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test repeated instructions with caching off/on; retain current evidence and isolation."
+      },
+      "plainLanguage": {
+        "explanation": "Keep a model’s earlier reading work so identical instructions do not need to be processed again.",
+        "have": "Repeated instructions and checks that evidence is current.",
+        "need": "Proof that the chosen model server supports this and saves time.",
+        "next": "Compare repeated requests with this reuse switched off and on, if supported.",
+        "done": "The comparison records waiting, memory and answer checks, including no benefit.",
+        "gain": "Repeated instructions may take less processing.",
+        "cost": "Reuse needs memory and separation between buyers’ information.",
+        "worth": "Repeated inputs save overall time without crossing access boundaries.",
+        "reason": "Compare input reuse off/on; keep each case’s information current and separate.",
+        "state": "Not checked"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 140,
+      "mainViewWordsAfter": 114
+    },
+    "01.05": {
+      "title": "Parallelism, MoE & disaggregation overview",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use the planned two-GPU comparison to establish fit and useful capacity."
+      },
+      "plainLanguage": {
+        "explanation": "Two GPUs—processors used for AI—can run separate model copies or share the work of one model.",
+        "have": "Local search and an online language model.",
+        "need": "The planned two-GPU setup and its results.",
+        "next": "With Manzoor, choose a model that fits and compare feasible serving setups.",
+        "done": "The report records fit, quality, waiting and resource use; production hosting remains a separate choice.",
+        "gain": "Learn what the second GPU actually contributes.",
+        "cost": "Setup and communication between devices take resources.",
+        "worth": "The class test answers a clear fit or capacity question.",
+        "reason": "Use the planned two-GPU comparison to establish fit and useful capacity.",
+        "state": "Class test planned"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 139,
+      "mainViewWordsAfter": 114
+    },
+    "01.06": {
+      "title": "SLO, throughput & goodput",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Measure correct, timely case completion so speed alone cannot hide failure."
+      },
+      "plainLanguage": {
+        "explanation": "Count work that is both correct and finished in time, rather than counting answers or words alone.",
+        "have": "Timings, attempts, failures and incomplete-case records.",
+        "need": "A scored measure of useful, timely case completion.",
+        "next": "Define acceptable answers and waiting, then score completed and unfinished cases.",
+        "done": "The report separates correct/on-time, late, failed and incomplete outcomes.",
+        "gain": "Measure outcomes that matter to buyers.",
+        "cost": "Realistic examples need human checking.",
+        "worth": "Before promising speed or service capacity.",
+        "reason": "Measure correct, timely case completion so speed alone cannot hide failure.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 124,
+      "mainViewWordsAfter": 99
+    },
+    "01.07": {
+      "title": "MLflow, experiment tracking, registry & releases",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep versioned records; add MLflow only when files become inadequate."
+      },
+      "plainLanguage": {
+        "explanation": "Record which model, instructions, data and software produced each result so changes can be compared.",
+        "have": "Version records, saved settings and run evidence.",
+        "need": "Updated comparison records after changes.",
+        "next": "Link each comparison to its exact inputs and software version.",
+        "done": "A result can be repeated and traced to the version that produced it.",
+        "gain": "Understand why a change helped or harmed results.",
+        "cost": "A separate tracking service adds upkeep.",
+        "worth": "Files become hard to compare or share; until then, keep simple records.",
+        "reason": "Keep a record of each version so results can be repeated.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 135,
+      "mainViewWordsAfter": 109
+    },
+    "02.01": {
+      "title": "GPU memory & KV growth",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Check realistic document lengths and concurrency before selecting the class model."
+      },
+      "plainLanguage": {
+        "explanation": "The model, long documents and simultaneous requests all compete for limited GPU memory.",
+        "have": "An online model and local search.",
+        "need": "Class hardware specifications and memory measurements.",
+        "next": "Test realistic document lengths and overlapping requests after checking model fit.",
+        "done": "A table records memory, failed settings and the workload that fits.",
+        "gain": "Avoid a setup that cannot handle real quotations.",
+        "cost": "Longer documents and more requests require more memory.",
+        "worth": "Choosing the class model and request limits.",
+        "reason": "Check real document lengths and overlapping requests before choosing the class model.",
+        "state": "Class test planned"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 137,
+      "mainViewWordsAfter": 104
+    },
+    "02.02": {
+      "title": "Continuous batching",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Compare engine batching settings for completed work versus buyer waiting."
+      },
+      "plainLanguage": {
+        "explanation": "Let several requests share the model processor, adding new requests as earlier ones finish.",
+        "have": "Grouped local search work and bounded queues.",
+        "need": "A measured comparison for the language model.",
+        "next": "Compare the model server’s existing request-grouping settings under realistic load.",
+        "done": "Results show completed work, individual waits, memory use and failures.",
+        "gain": "Potentially serve more buyers with the same equipment.",
+        "cost": "More shared work can make an individual buyer wait longer.",
+        "worth": "More useful work finishes within acceptable waiting times.",
+        "reason": "Compare grouped requests for completed work versus individual waiting.",
+        "state": "Not checked"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 122,
+      "mainViewWordsAfter": 101
+    },
+    "02.03": {
+      "title": "PagedAttention",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Inspect and measure supported engine paging; do not build an allocator."
+      },
+      "plainLanguage": {
+        "explanation": "Store the model’s temporary reading memory in reusable blocks, reducing wasted space.",
+        "have": "Working model calls and local search.",
+        "need": "Confirmation and measurements of this model-server feature.",
+        "next": "Use the server’s existing memory feature and measure what workload fits.",
+        "done": "Support and capacity are recorded, or the feature is marked unavailable.",
+        "gain": "More requests may fit in available memory.",
+        "cost": "The benefit depends on the model, server and workload.",
+        "worth": "The class server supports it; do not build your own version.",
+        "reason": "Use a supported server feature; building your own adds no buyer value.",
+        "state": "Not checked"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 126,
+      "mainViewWordsAfter": 103
+    },
+    "02.04": {
+      "title": "Prefix caching & long context",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Reuse the prefix-cache test with long quotes and changing supplier terms."
+      },
+      "plainLanguage": {
+        "explanation": "Reuse an unchanged opening part of a request while still supplying the latest document or supplier terms.",
+        "have": "Checks for changed evidence, dates and access.",
+        "need": "A time-saving result for repeated model inputs.",
+        "next": "Reuse the shared off/on test with long quotes and changed requirements.",
+        "done": "Changed facts reach the model and the comparison records waiting and memory.",
+        "gain": "Less repeated reading of stable instructions.",
+        "cost": "Long quotes still consume memory; reuse does not verify facts.",
+        "worth": "Inputs repeat, overall waiting improves and current-evidence checks still hold.",
+        "reason": "Repeat the input-reuse test with long quotes and changed supplier terms.",
+        "state": "Not checked"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 140,
+      "mainViewWordsAfter": 112
+    },
+    "02.05": {
+      "title": "Engine vs runtime",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Name who operates and recovers each application and model-serving component."
+      },
+      "plainLanguage": {
+        "explanation": "The model engine writes answers; the surrounding application starts jobs, controls access and saves progress.",
+        "have": "Application, search and research workers.",
+        "need": "Named operating duties and recovery steps for the target host.",
+        "next": "List who runs and repairs the app, database, queues and model service.",
+        "done": "Every outage has an owner and a usable recovery step.",
+        "gain": "Know who fixes each part when it fails.",
+        "cost": "Running your own model creates extra operating duties.",
+        "worth": "Preparing a real deployment or shared pilot.",
+        "reason": "Name who runs and repairs the application and model components.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 137,
+      "mainViewWordsAfter": 104
+    },
+    "02.06": {
+      "title": "Router, P/D, NIXL, KVBM & Planner",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "The larger fleet stack adds operating work before Saqr has multiple serving pools."
+      },
+      "plainLanguage": {
+        "explanation": "A larger model-serving system sends requests to different workers and moves memory or capacity between them.",
+        "have": "One case coordinator and a simple model connection.",
+        "need": "No demonstrated need for a larger serving system.",
+        "next": "Defer this stack; revisit only when several model-serving groups are genuinely needed.",
+        "done": "The reason to defer and the condition for reconsidering are recorded.",
+        "gain": "Could coordinate a future, larger model service.",
+        "cost": "More components to install, connect and repair.",
+        "worth": "Several serving groups have a measured coordination problem.",
+        "reason": "A larger computing platform adds work before several model groups are needed.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 140,
+      "mainViewWordsAfter": 109
+    },
+    "02.07": {
+      "title": "Failure, observability & prompt cost",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Join existing records so slow, failed and costly cases are explainable."
+      },
+      "plainLanguage": {
+        "explanation": "Keep a timeline of requests, waits, failures and charges so you can explain what happened.",
+        "have": "Saved action, search, timing and model-usage records.",
+        "need": "One joined view; some provider timings and costs remain unknown.",
+        "next": "Join existing records into a readable case timeline with useful alerts.",
+        "done": "A slow or failed case is explainable without exposing private text.",
+        "gain": "Find failures and expensive repeated work.",
+        "cost": "Records need storage, privacy controls and maintenance.",
+        "worth": "An operator needs to diagnose delays, failures or costs.",
+        "reason": "Join existing records so slow, failed and costly cases are explainable.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 142,
+      "mainViewWordsAfter": 108
+    },
+    "03.01": {
+      "title": "Fair serving benchmark",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use one matched-task benchmark for the API and feasible class endpoint."
+      },
+      "plainLanguage": {
+        "explanation": "Compare model-serving options using the same tasks and clearly record anything that differs.",
+        "have": "Working online-model calls and an existing model interface.",
+        "need": "A repeatable class-versus-online-service comparison.",
+        "next": "Prepare matched sourcing tasks, answer checks and run settings for the class endpoint.",
+        "done": "Quality, waits, errors and cost assumptions are recorded; different models are identified.",
+        "gain": "Choose hosting from evidence.",
+        "cost": "Different models or task sets can make comparisons misleading.",
+        "worth": "Before selecting production hosting.",
+        "reason": "Compare the online model and class setup on the same sourcing tasks.",
+        "state": "Basic setup only"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 129,
+      "mainViewWordsAfter": 99
+    },
+    "03.02": {
+      "title": "PagedAttention & memory reuse",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Reuse the memory test to identify pressure, failed requests and repeated work."
+      },
+      "plainLanguage": {
+        "explanation": "Observe how the model reuses memory and what happens when requests no longer fit.",
+        "have": "Bounded local search and model calls.",
+        "need": "GPU memory-pressure measurements.",
+        "next": "Reuse the memory test; vary one setting and record supported memory counters.",
+        "done": "The report explains failures, interruptions and repeated processing.",
+        "gain": "Find whether memory pressure causes delays.",
+        "cost": "Too many simultaneous requests may still exhaust memory.",
+        "worth": "The class setup shows memory-related failures or repeated work.",
+        "reason": "Use the shared test to find memory-related failures or repeated work.",
+        "state": "Not checked"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 125,
+      "mainViewWordsAfter": 97
+    },
+    "03.03": {
+      "title": "Continuous batching & chunked prefill",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test mixed short/long tasks so throughput gains do not hide longer waits."
+      },
+      "plainLanguage": {
+        "explanation": "Read long inputs in smaller portions while continuing to answer other requests.",
+        "have": "Limits on current calls and local search batches.",
+        "need": "A measured language-model scheduling comparison.",
+        "next": "Test short and long requests together using supported server settings.",
+        "done": "The report shows who waits longer or less and which settings meet quality needs.",
+        "gain": "Keep short buyer interactions responsive.",
+        "cost": "Helping one request can slow another.",
+        "worth": "Mixed requests show a better balance of waiting and completed work.",
+        "reason": "Test long and short requests together so more work does not hide longer waits.",
+        "state": "Not checked"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 128,
+      "mainViewWordsAfter": 106
+    },
+    "03.04": {
+      "title": "Automatic prefix caching",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Reuse the shared cache-off/on comparison; measure benefit rather than assume it."
+      },
+      "plainLanguage": {
+        "explanation": "Automatically reuse earlier processing when a new request begins with exactly the same text.",
+        "have": "Shared instructions and separation of case evidence.",
+        "need": "A measured benefit from model input reuse.",
+        "next": "Run the shared reuse-off/on comparison with current evidence supplied separately.",
+        "done": "Waiting, resources and answers are checked, even if there is no improvement.",
+        "gain": "Avoid repeating identical model reading work.",
+        "cost": "Unique inputs gain little; reuse needs memory and isolation.",
+        "worth": "Repeated instructions produce a measurable overall benefit.",
+        "reason": "Check whether reusing repeated input actually reduces waiting.",
+        "state": "Not checked"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 122,
+      "mainViewWordsAfter": 99
+    },
+    "03.05": {
+      "title": "TensorRT, compilation & ONNX",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep working ONNX scoring; defer main-model conversion until profiling justifies it."
+      },
+      "plainLanguage": {
+        "explanation": "Prepare a model in a form that supported software can run more efficiently.",
+        "have": "A working local evidence scorer using an optimized model file.",
+        "need": "A reason and quality evidence for converting the main model.",
+        "next": "Keep the scorer; test another conversion only if measurements identify a slow stage.",
+        "done": "Existing checks pass; any conversion has a fair quality and resource comparison.",
+        "gain": "Potentially reduce a measured processing delay.",
+        "cost": "Conversions add compatibility checks and maintenance.",
+        "worth": "A measured benefit justifies the extra tool without harming answers.",
+        "reason": "Keep the working scorer; consider other speed tools only after measuring a slow stage.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 143,
+      "mainViewWordsAfter": 114
+    },
+    "03.06": {
+      "title": "Lab load matrix & streaming metrics",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use the shared load matrix to measure waits, errors and unfinished work."
+      },
+      "plainLanguage": {
+        "explanation": "Try short and long requests, alone and together, and measure how long people actually wait.",
+        "have": "Individual search and whole-call timings.",
+        "need": "Realistic load, waiting distributions and model-output timing results.",
+        "next": "Use one shared test set with varied input sizes and simultaneous requests.",
+        "done": "Normal/busy results include failures and unfinished work; unavailable timings stay unknown.",
+        "gain": "Estimate useful capacity and buyer waiting.",
+        "cost": "Load tests consume resources; a fast search is not a fast complete case.",
+        "worth": "Before promising service capacity.",
+        "reason": "Test different request sizes and busy periods before promising capacity.",
+        "state": "Basic setup only"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 135,
+      "mainViewWordsAfter": 107
+    },
+    "04.01": {
+      "title": "Engine / Dynamo runtime boundary",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep case coordination separate from model hosting; Dynamo is not currently required."
+      },
+      "plainLanguage": {
+        "explanation": "Keep managing a purchasing case separate from managing the machines that generate model answers.",
+        "have": "A case coordinator and replaceable model connection.",
+        "need": "Target hosting duties; no larger model-serving system.",
+        "next": "Document the app-to-model boundary and who operates each side.",
+        "done": "Case recovery and model hosting have clear, separate responsibilities.",
+        "gain": "A simpler system with clear ownership.",
+        "cost": "An online provider creates dependency; self-hosting creates operating work.",
+        "worth": "Now; add a larger platform only for a demonstrated need.",
+        "reason": "Keep managing buying work separate from running the model.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 132,
+      "mainViewWordsAfter": 101
+    },
+    "04.02": {
+      "title": "KV-aware routing",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Start replica tests with simple routing; add cache-aware routing only for measured need."
+      },
+      "plainLanguage": {
+        "explanation": "Send a request to a model copy that has useful earlier processing, unless its queue makes waiting worse.",
+        "have": "One configured generation route.",
+        "need": "Separate model-copy routing measurements.",
+        "next": "Defer smarter routing; first compare separate copies using simple request distribution.",
+        "done": "Reconsider only when several copies exist and queue/reuse measurements justify it.",
+        "gain": "May avoid repeated reading across model copies.",
+        "cost": "A useful cached result may sit behind a long queue.",
+        "worth": "Separate copies and repeated inputs show a clear routing benefit.",
+        "reason": "Simple request distribution is enough for the first model-copy comparison.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 140,
+      "mainViewWordsAfter": 101
+    },
+    "04.03": {
+      "title": "Prefill/decode disaggregation",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Separate prefill/decode pools add transfer work; first establish a simpler serving baseline."
+      },
+      "plainLanguage": {
+        "explanation": "Use different model-serving groups for reading requests and writing answers.",
+        "have": "An online-model baseline and long research inputs.",
+        "need": "A justified split and its transfer measurements.",
+        "next": "Defer the split until model fit and measured interference justify a supported test.",
+        "done": "Any later comparison includes transfer time, waits and resources, including worse results.",
+        "gain": "May stop long inputs delaying other answers.",
+        "cost": "Moving model memory and running extra groups can outweigh savings.",
+        "worth": "A simpler setup has a measured problem this split can address.",
+        "reason": "Extra model-serving groups add work before a simpler setup has been tested.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 131,
+      "mainViewWordsAfter": 105
+    },
+    "04.04": {
+      "title": "NIXL & KV block management",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "No selected class design yet requires cross-worker KV transfers or NIXL."
+      },
+      "plainLanguage": {
+        "explanation": "Move a model’s temporary reading memory between workers when a chosen distributed setup needs it.",
+        "have": "Saved supplier evidence; this is different from model reading memory.",
+        "need": "No selected setup needing these transfers.",
+        "next": "Defer a transfer layer; use supported tools only if a chosen class design needs it.",
+        "done": "A later test demonstrates transfers and failures, or marks the feature unsupported.",
+        "gain": "Enables a model-serving design that needs shared processing.",
+        "cost": "More compatibility, privacy and failure handling.",
+        "worth": "The selected design actually requires transfers.",
+        "reason": "No chosen test yet needs to move model memory between workers.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 142,
+      "mainViewWordsAfter": 108
+    },
+    "04.05": {
+      "title": "Planner, Grove/placement & elastic scaling",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Two class GPUs do not justify operating fleet placement and scaling controllers."
+      },
+      "plainLanguage": {
+        "explanation": "Decide how many model workers to run, where to place them and when to add or remove them.",
+        "have": "Finite workers, deadlines and current capacity limits.",
+        "need": "No demonstrated need for automatic fleet management.",
+        "next": "Keep simple capacity management; revisit automation when actual demand exceeds it.",
+        "done": "A later comparison includes startup delay, waiting and idle resources.",
+        "gain": "Could adjust owned capacity as demand changes.",
+        "cost": "Extra controllers and bad demand guesses can waste resources.",
+        "worth": "Measured demand cannot be handled simply.",
+        "reason": "Two class GPUs do not require a large computing platform.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 133,
+      "mainViewWordsAfter": 104
+    },
+    "04.06": {
+      "title": "Fleet failures & agentic load",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Rehearse existing recovery before live use; preserve progress and uncertain charges."
+      },
+      "plainLanguage": {
+        "explanation": "Check whether buying work survives failed workers and sudden bursts of requests.",
+        "have": "Saved progress, recovery controls and records of uncertain charges.",
+        "need": "Repeated recovery in the target environment.",
+        "next": "Rehearse interruptions and recovery; fix only the gaps those rehearsals expose.",
+        "done": "Work resumes or stops clearly without losing charges or blindly repeating actions.",
+        "gain": "Recover cases without duplicate external actions.",
+        "cost": "Recovery must reconcile saved state and uncertain work.",
+        "worth": "Before live buyer or supplier use.",
+        "reason": "Rehearse existing recovery before live use; preserve progress and uncertain charges.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 135,
+      "mainViewWordsAfter": 102
+    },
+    "05.01": {
+      "title": "GPU anatomy, tensors & collectives",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Profile hardware/model fit first so the remaining experiments are feasible."
+      },
+      "plainLanguage": {
+        "explanation": "Learn whether the GPU’s memory, calculation speed or connection to another GPU limits the chosen model.",
+        "have": "Local processor measurements and comparison tools.",
+        "need": "The class model and GPU measurements.",
+        "next": "Record model size, available GPU memory and supported device connections.",
+        "done": "The hardware record explains which proposed comparisons are feasible.",
+        "gain": "Choose experiments that can actually run.",
+        "cost": "Measuring hardware creates no buyer feature by itself.",
+        "worth": "Before choosing a model or serving setup.",
+        "reason": "Check hardware and model size first so the remaining tests can run.",
+        "state": "Class test planned"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 128,
+      "mainViewWordsAfter": 102
+    },
+    "05.02": {
+      "title": "Data parallelism",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test two independent copies only if the model fits each GPU."
+      },
+      "plainLanguage": {
+        "explanation": "Run one full model copy on each GPU so the copies can answer different requests.",
+        "have": "One online generation model and finite case limits.",
+        "need": "Two independent class model copies and their load results.",
+        "next": "If the model fits each GPU, compare one copy with two simply routed copies.",
+        "done": "The report compares completed work, waits and resources; single-answer speedup is not assumed.",
+        "gain": "Could serve more buyers at once.",
+        "cost": "Each copy needs its own memory and request routing.",
+        "worth": "The model fits each GPU and concurrency benefits justify it.",
+        "reason": "Test two independent copies only if the model fits each GPU.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 137,
+      "mainViewWordsAfter": 113
+    },
+    "05.03": {
+      "title": "Pipeline parallelism",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Add a pipeline split only when a justified model cannot use the simpler setup."
+      },
+      "plainLanguage": {
+        "explanation": "Place successive stages of one model on different GPUs and pass work between them.",
+        "have": "Separate buying stages, not a model split across devices.",
+        "need": "No justified model-stage split or measurements.",
+        "next": "Defer this split unless a chosen model requires it and the server supports it.",
+        "done": "A later report compares fit, transfer time and idle stages with a simpler feasible setup.",
+        "gain": "May fit a model across devices.",
+        "cost": "Transfers and waiting between stages can slow answers.",
+        "worth": "The model needs the split or a measured benefit justifies it.",
+        "reason": "Split model stages only when the chosen model actually needs it.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 142,
+      "mainViewWordsAfter": 110
+    },
+    "05.04": {
+      "title": "Lab 08 engine selection & KV routing",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Choose one engine-policy comparison with Manzoor; keep other factors fixed."
+      },
+      "plainLanguage": {
+        "explanation": "Choose one model-serving program or request policy and compare it with another under the same workload.",
+        "have": "One online baseline and tools for comparisons.",
+        "need": "A focused class comparison agreed with Manzoor.",
+        "next": "Choose one question and change one engine setting or request policy.",
+        "done": "The result can be attributed to that change rather than several simultaneous changes.",
+        "gain": "Learn which setting helps Saqr’s workload.",
+        "cost": "Testing every policy uses class time and blurs causes.",
+        "worth": "One measured problem gives the comparison a clear purpose.",
+        "reason": "Compare one model-serving setting at a time, with Manzoor.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 138,
+      "mainViewWordsAfter": 110
+    },
+    "05.05": {
+      "title": "FIFO, SJF, priority & EDF",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep queues; add priority only if measured waiting shows a fairness problem."
+      },
+      "plainLanguage": {
+        "explanation": "Choose whether work runs in arrival order, shortest first, by importance or by deadline.",
+        "have": "Bounded job queues and locks that prevent duplicate work.",
+        "need": "Evidence of buyer waiting and fairness under load.",
+        "next": "Measure waits; add simple priority only when needed, without starving longer work.",
+        "done": "Short and long jobs receive acceptable service, or the simpler policy is retained.",
+        "gain": "Quick buyer actions need not wait behind long jobs.",
+        "cost": "Priority can leave some work waiting indefinitely.",
+        "worth": "Queue measurements show a real fairness problem.",
+        "reason": "Keep queues; give work priority only when measured waiting shows a problem.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 134,
+      "mainViewWordsAfter": 112
+    },
+    "05.06": {
+      "title": "Adaptive batching / SLO controller",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "A feedback controller adds tuning risk before fixed batching policies are evaluated."
+      },
+      "plainLanguage": {
+        "explanation": "Automatically change how requests share the model processor when demand or waiting changes.",
+        "have": "A case-context controller; it does not control GPU request groups.",
+        "need": "A demonstrated problem with fixed serving settings.",
+        "next": "Defer automatic adjustment; first measure simple fixed settings.",
+        "done": "A later test checks both benefit and unstable behavior before adoption.",
+        "gain": "Could adapt serving to changing demand.",
+        "cost": "Feedback rules need tuning and can behave unstably.",
+        "worth": "Fixed settings repeatedly miss an agreed target.",
+        "reason": "Automatic adjustment adds tuning risk before simple settings have been evaluated.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 143,
+      "mainViewWordsAfter": 100
+    },
+    "06.01": {
+      "title": "Pipeline stages & bubbles",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Pipeline-idle analysis is unnecessary until pipeline serving is actually selected."
+      },
+      "plainLanguage": {
+        "explanation": "In a model split into stages, find where one GPU waits because another stage is slower.",
+        "have": "Recoverable application steps, not a multi-stage model.",
+        "need": "A selected model pipeline to measure.",
+        "next": "Measure stage waits only if a model-stage split is selected.",
+        "done": "The report identifies transfer delays and idle stages, or marks the test unnecessary.",
+        "gain": "Find wasted time in a necessary model split.",
+        "cost": "An unnecessary split creates its own delays.",
+        "worth": "Pipeline serving is genuinely selected for class.",
+        "reason": "Measure model-stage waiting only after that kind of split is selected.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 125,
+      "mainViewWordsAfter": 103
+    },
+    "06.02": {
+      "title": "Tensor parallelism",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test a supported split only for a genuine model-fit or memory question."
+      },
+      "plainLanguage": {
+        "explanation": "Split calculations inside one model layer across GPUs, which must repeatedly communicate.",
+        "have": "Local search plus the online generation model.",
+        "need": "A supported class split and its measurements.",
+        "next": "Test a supported two-GPU split only for a real fit or memory question.",
+        "done": "Fit, answer checks, waiting and communication costs are recorded; infeasible baselines are identified.",
+        "gain": "May fit a model or free memory for requests.",
+        "cost": "Communication can erase the benefit of a second GPU.",
+        "worth": "The model, software and GPU connection support a justified test.",
+        "reason": "Test a supported two-GPU split only when model size or memory justifies it.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 135,
+      "mainViewWordsAfter": 111
+    },
+    "06.03": {
+      "title": "MoE, expert parallelism & all-to-all",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Understand MoE now; defer expert distribution until the chosen setup requires it."
+      },
+      "plainLanguage": {
+        "explanation": "Some models choose among internal expert networks; those experts may run on different devices.",
+        "have": "Five buying roles and an online model; these are different kinds of specialists.",
+        "need": "No selected expert-distribution setup.",
+        "next": "Learn the distinction; test expert distribution only if the chosen class model requires it.",
+        "done": "The model’s design and feasibility are recorded; an irrelevant test is left out.",
+        "gain": "Understand what the selected model needs.",
+        "cost": "Moving expert work adds communication and setup.",
+        "worth": "A supported model and class question require it.",
+        "reason": "Learn how model experts work; postpone running them across devices.",
+        "state": "Online model"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 145,
+      "mainViewWordsAfter": 108
+    },
+    "06.04": {
+      "title": "Hybrid parallelism & topology",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Combined parallel methods add complexity without a demonstrated model or demand requirement."
+      },
+      "plainLanguage": {
+        "explanation": "Combine several ways of splitting a model to suit the available devices and their connections.",
+        "have": "A simple online-model connection and local search.",
+        "need": "No justified need for combined splitting methods.",
+        "next": "Defer a combined setup unless model size or measured demand requires it.",
+        "done": "The reason to defer and a concrete trigger for reconsidering are recorded.",
+        "gain": "Could support a future model needing a complex split.",
+        "cost": "More combinations make setup and fault-finding harder.",
+        "worth": "A simpler supported setup cannot meet the need.",
+        "reason": "Combined model splits add complexity without a demonstrated need.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 131,
+      "mainViewWordsAfter": 104
+    },
+    "06.05": {
+      "title": "Profiling, precision & debugging",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep profiling and quality checks; change precision only for measured benefit."
+      },
+      "plainLanguage": {
+        "explanation": "Find the slow part, then check whether a smaller-number format can run it faster without harming answers.",
+        "have": "Fixed model files and existing consistency/resource checks.",
+        "need": "Measured model-speed and answer-quality comparisons.",
+        "next": "Measure first; compare one lighter model format only for an identified problem.",
+        "done": "Required facts remain correct and the resource/waiting effects are recorded.",
+        "gain": "Spend effort on a real bottleneck.",
+        "cost": "Lighter formats can change extracted facts or rankings.",
+        "worth": "Measured savings preserve the required answer quality.",
+        "reason": "Measure the slow part first; keep required facts correct when changing number formats.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 128,
+      "mainViewWordsAfter": 105
+    },
+    "07.01": {
+      "title": "Cluster / request / engine schedulers",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep case queues distinct from model queues and make waiting visible."
+      },
+      "plainLanguage": {
+        "explanation": "Assigning GPUs, routing requests and deciding the next model work are three separate scheduling decisions.",
+        "have": "Case queues, job locks and separate worker modes.",
+        "need": "Clear buyer-waiting and model-capacity limits.",
+        "next": "Show where a case is waiting and which component sets its limit.",
+        "done": "An operator can explain the wait without adding a cluster-management system.",
+        "gain": "Explain and manage waiting at the correct layer.",
+        "cost": "Several queues can each add delay.",
+        "worth": "Preparing shared use and measuring class-model limits.",
+        "reason": "Show where buying work waits and which service sets the limit.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 136,
+      "mainViewWordsAfter": 105
+    },
+    "07.02": {
+      "title": "Time slicing, MPS & MIG",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "GPU sharing adds interference/isolation work before a shared-accelerator need is established."
+      },
+      "plainLanguage": {
+        "explanation": "Let several jobs share a GPU, either by taking turns or by using supported partitions.",
+        "have": "Local CPU search and online generation.",
+        "need": "No established need for shared GPU tenancy.",
+        "next": "Defer GPU sharing until a real need and compatible hardware exist.",
+        "done": "A later test checks interference and separation of users before shared use.",
+        "gain": "Could use otherwise idle GPU capacity.",
+        "cost": "One job may slow another or weaken separation.",
+        "worth": "Sharing solves a demonstrated problem.",
+        "reason": "Sharing GPUs adds interference and privacy work before a need is established.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 121,
+      "mainViewWordsAfter": 101
+    },
+    "07.03": {
+      "title": "Quotas, priorities & admission",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete fair buyer admission before several buyers share the service."
+      },
+      "plainLanguage": {
+        "explanation": "Set limits and decide whether new work should start, wait or be refused.",
+        "have": "Case budgets, deadlines and controls on admitted work.",
+        "need": "Fair limits and visible waiting for several buyers.",
+        "next": "Complete buyer/team limits and clear waiting or overload messages.",
+        "done": "One buyer cannot use another’s budget; admitted work stays within its limits.",
+        "gain": "Protect buyers from each other’s heavy workloads.",
+        "cost": "Some work must wait or be refused.",
+        "worth": "Before a multi-buyer pilot.",
+        "reason": "Set fair limits before several buyers share the service.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 128,
+      "mainViewWordsAfter": 97
+    },
+    "07.04": {
+      "title": "Preemption & cancellation",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep cancellation/accounting; expose in-flight work and reconcile before any retry."
+      },
+      "plainLanguage": {
+        "explanation": "Stopping Saqr may not stop a model request that the provider has already accepted.",
+        "have": "Pause/cancel records and known or uncertain charges.",
+        "need": "Clear in-progress status and checked retry decisions.",
+        "next": "Stop new work, show what is still running and check uncertain sends/calls before retrying.",
+        "done": "Stopping cannot erase charges or blindly repeat uncertain work.",
+        "gain": "Buyers can stop a case without losing its history.",
+        "cost": "Remote work or charges may continue after cancellation.",
+        "worth": "Now; make the limits of cancellation visible.",
+        "reason": "Keep stop/spending controls; show unfinished calls and check them before retrying.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 124,
+      "mainViewWordsAfter": 105
+    },
+    "07.05": {
+      "title": "Gang placement, fragmentation & topology",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Simple device allocation is enough until real competing multi-GPU jobs require placement."
+      },
+      "plainLanguage": {
+        "explanation": "Some jobs need several suitable GPUs at the same time; scattered free space may not be enough.",
+        "have": "Application jobs with fixed limits and simple worker controls.",
+        "need": "No product job-placement problem requiring a special multi-device scheduling tool.",
+        "next": "Defer special placement tools until competing multi-device jobs create a real problem.",
+        "done": "Any later test demonstrates placement and fairness on that actual workload.",
+        "gain": "Could coordinate larger multi-device jobs.",
+        "cost": "Another scheduling system must be operated.",
+        "worth": "Simple device allocation stops being sufficient.",
+        "reason": "Simple device allocation is enough until real competing multi-GPU jobs require placement.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 135,
+      "mainViewWordsAfter": 107
+    },
+    "08.01": {
+      "title": "Engine, model server, platform & replica",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Use class evidence to choose hosting; keep production ownership and costs explicit."
+      },
+      "plainLanguage": {
+        "explanation": "Separate the software that runs the model, its request interface, the hosting service and each running copy.",
+        "have": "Working online calls and local search models.",
+        "need": "A validated class setup and a production-hosting decision.",
+        "next": "Compare feasible hosting choices and name who runs and supports each part.",
+        "done": "The chosen arrangement has evidence for its limits, privacy and full cost.",
+        "gain": "Choose hosting that fits the product.",
+        "cost": "Online providers create dependency; owned hosting creates operating work.",
+        "worth": "Class results and buyer needs support the choice.",
+        "reason": "Use class results to choose hosting, operating responsibility and realistic costs.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 150,
+      "mainViewWordsAfter": 112
+    },
+    "08.02": {
+      "title": "Startup, liveness, readiness & draining",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Add target readiness and shutdown checks so deployment preserves ongoing cases."
+      },
+      "plainLanguage": {
+        "explanation": "Check whether a service is alive, ready to work and able to finish safely before shutdown.",
+        "have": "Application health checks and workers with fixed limits.",
+        "need": "Target checks for model readiness and safe shutdown.",
+        "next": "Stop new work when dependencies are unready and preserve ongoing cases during shutdown.",
+        "done": "Outage/startup/shutdown rehearsals keep saved cases and usage records intact.",
+        "gain": "Avoid accepting work that cannot finish safely.",
+        "cost": "Incorrect checks can block useful work or trigger needless restarts.",
+        "worth": "Deploying to the chosen target environment.",
+        "reason": "Check services are ready and preserve cases when stopping the system.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 132,
+      "mainViewWordsAfter": 109
+    },
+    "08.03": {
+      "title": "Cold starts, warm replicas & startup budget",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Measure cold/warm waits in the shared benchmark before paying for idle capacity."
+      },
+      "plainLanguage": {
+        "explanation": "Starting a model can take time; keeping it ready reduces waiting but may cost money while idle.",
+        "have": "Local model reuse and call timings.",
+        "need": "Cold/warm model waits and paid idle-cost measurements.",
+        "next": "Measure startup and ready-state requests in the shared class comparison.",
+        "done": "The report records first-request waits and explicit idle-cost assumptions.",
+        "gain": "Know the cost of faster first responses.",
+        "cost": "Always-ready capacity can cost money without serving buyers.",
+        "worth": "Response needs justify paying for the waiting-time improvement.",
+        "reason": "Measure startup and ready-state waits before paying for idle capacity.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 135,
+      "mainViewWordsAfter": 105
+    },
+    "08.04": {
+      "title": "Rolling, blue-green, canary, shadow & rollback",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish a simple release/rollback path before exposing buyers to updates."
+      },
+      "plainLanguage": {
+        "explanation": "Release a new version to limited users, check it, and return to the old version if necessary.",
+        "have": "Version records, controlled activation and local recovery.",
+        "need": "A rehearsed target release and return-to-old-version procedure.",
+        "next": "Complete one simple staged release and recovery method; test copies must not send supplier messages.",
+        "done": "A bad release can be contained without losing cases or duplicating messages.",
+        "gain": "Reduce the impact of a bad update.",
+        "cost": "Running old and new versions together uses resources.",
+        "worth": "Before real buyers depend on updates.",
+        "reason": "Test a simple update-and-recovery path before buyers depend on it.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 139,
+      "mainViewWordsAfter": 111
+    },
+    "08.05": {
+      "title": "Model choice, classifiers, cascade & fallback",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "First establish single-model quality and costs; extra models add routing and fallback work."
+      },
+      "plainLanguage": {
+        "explanation": "Choose different models for different tasks, or try a stronger model when the first attempt is inadequate.",
+        "have": "One generation model plus separate search models.",
+        "need": "A fair comparison proving that extra model choices are worthwhile.",
+        "next": "Defer model routing until the single-model quality and full cost are established.",
+        "done": "Any later test includes wrong choices, second attempts, waiting and total cost.",
+        "gain": "A cheaper model might handle simple tasks.",
+        "cost": "Wrong routing and extra attempts can erase the saving.",
+        "worth": "A bounded comparison shows lower total cost with acceptable answers.",
+        "reason": "First measure one model’s quality and costs before adding model choices.",
+        "state": "One generation model"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 146,
+      "mainViewWordsAfter": 116
+    },
+    "08.06": {
+      "title": "Cache mechanisms & semantic similarity thresholds",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep guarded evidence caches; defer semantic answers unless low-risk reuse proves useful."
+      },
+      "plainLanguage": {
+        "explanation": "Reuse earlier work only when the information, access rights and request are still valid.",
+        "have": "Checks on stored evidence, changed access and freshness.",
+        "need": "Safe, worthwhile reuse of complete answers.",
+        "next": "Keep existing safeguards; consider answer reuse only for stable, low-risk material.",
+        "done": "Changed prices, requirements or permissions cannot reuse an outdated answer.",
+        "gain": "Avoid doing valid work again.",
+        "cost": "Similar wording can hide different facts or access rights.",
+        "worth": "Reuse saves enough work and still passes current-information checks.",
+        "reason": "Keep evidence safeguards; reuse whole answers only when safe and worthwhile.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 146,
+      "mainViewWordsAfter": 105
+    },
+    "08.07": {
+      "title": "RAG, top-K, reranking, adaptive retrieval & packing",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep working retrieval; independent labels and comparisons should guide further tuning."
+      },
+      "plainLanguage": {
+        "explanation": "Find relevant evidence, put the useful parts first and fit them into the model’s input.",
+        "have": "Local word-and-meaning search, a second ranking step and early must-have checks.",
+        "need": "Independent proof that the ranking improves useful sourcing answers.",
+        "next": "Use human-checked examples to compare the existing search and ranking stages before changing them.",
+        "done": "A repeatable report shows relevant evidence, missed requirements, waiting and cost.",
+        "gain": "May find useful evidence that word matching misses.",
+        "cost": "Extra ranking adds processing; shorter inputs can lose required facts.",
+        "worth": "Checked examples show worthwhile quality, waiting and cost.",
+        "reason": "Keep working search; use human-checked examples before changing its ranking.",
+        "state": "Works locally"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 159,
+      "mainViewWordsAfter": 119
+    },
+    "08.08": {
+      "title": "Cost minimization with quality/latency constraints",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Join quality, waiting and full cost; execute the planned study when ready."
+      },
+      "plainLanguage": {
+        "explanation": "Reduce cost only while the answers remain good enough and finish within the agreed time.",
+        "have": "Usage records and the approved four-version study plan.",
+        "need": "Execution of the planned 240 runs and full outcome costs.",
+        "next": "Prepare scored cases and full costs; run the approved study when data and the model service are ready.",
+        "done": "Results compare errors, interventions, waiting and full cost; unfinished runs are not reported as results.",
+        "gain": "Find whether useful sourcing can support a viable service.",
+        "cost": "Cheap calls can lead to costly corrections and human review.",
+        "worth": "You need evidence of both usefulness and realistic operating cost.",
+        "reason": "Measure useful outcomes, waiting and total cost together.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 139,
+      "mainViewWordsAfter": 124
+    },
+    "08.09": {
+      "title": "Worker policies, gateway telemetry & failure tests",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep report-review repairs; verify failures and bursts before a shared pilot."
+      },
+      "plainLanguage": {
+        "explanation": "Watch the whole request path and deliberately test slow services, busy periods and failures.",
+        "have": "Saved activity records, one real correction and later offline report checks.",
+        "need": "A fresh real-model retest, repeated recovery and realistic busy-period results.",
+        "next": "Fill monitoring gaps and rehearse failures using the existing test tools.",
+        "done": "Outcomes explain what happened without unsafe retries or private-text exposure.",
+        "gain": "Find and explain failures before they repeat.",
+        "cost": "Monitoring and failure tests need upkeep and private-data protection.",
+        "worth": "Before several buyers share a pilot.",
+        "reason": "Keep recent report checks; test interruptions and busy periods.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 146,
+      "mainViewWordsAfter": 110
+    },
+    "08.10": {
+      "title": "LoRA adapters",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Keep LoRA for later capstone work after evidence/prompt improvements leave persistent errors."
+      },
+      "plainLanguage": {
+        "explanation": "Train a small add-on to change how an existing model handles a particular task.",
+        "have": "The base model and evidence/instruction improvements.",
+        "need": "A later, separately evaluated training study.",
+        "next": "Keep training for later capstone work, only for mistakes that better evidence and instructions do not solve.",
+        "done": "A later comparison uses separate test examples; training is never treated as refreshed supplier evidence.",
+        "gain": "Could improve a stable task the model repeatedly gets wrong.",
+        "cost": "Training examples, evaluation and add-on upkeep take substantial work.",
+        "worth": "Persistent task mistakes justify later specialization.",
+        "reason": "Postpone training until better evidence and instructions leave persistent mistakes.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 135,
+      "mainViewWordsAfter": 109
+    },
+    "08.11": {
+      "title": "Model multiplexing",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Dynamic model loading is premature while one runtime generation model remains the baseline."
+      },
+      "plainLanguage": {
+        "explanation": "Let several models take turns using the same serving memory instead of keeping all of them loaded.",
+        "have": "Local search models and one online generation model.",
+        "need": "No demonstrated need for dynamic generation-model swapping.",
+        "next": "Defer swapping until several justified models create measured idle-memory waste.",
+        "done": "A later comparison includes loading waits, memory use and competing requests.",
+        "gain": "Could share capacity among rarely used models.",
+        "cost": "Loading and evicting models can slow buyers.",
+        "worth": "Several necessary models waste enough idle capacity to justify it.",
+        "reason": "One working generation model does not need automatic model swapping.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 128,
+      "mainViewWordsAfter": 103
+    },
+    "08.12": {
+      "title": "Scale to zero / paused sessions",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Select the host first; pausing is useful only when billing and waiting justify it."
+      },
+      "plainLanguage": {
+        "explanation": "Pause or release idle model capacity and accept a longer wait when it starts again.",
+        "have": "Online calls and limits on local work.",
+        "need": "A chosen host with useful pause/billing controls.",
+        "next": "Defer until a host is chosen; then compare pause/resume waiting and actual paid charges.",
+        "done": "The report can show savings, no saving or unsupported controls; free class access proves no commercial saving.",
+        "gain": "Might avoid paying for unused capacity.",
+        "cost": "Starting again delays buyers; the bill may not fall.",
+        "worth": "The host supports it and real savings justify the extra waiting.",
+        "reason": "Select the host first; pausing is useful only when billing and waiting justify it.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 142,
+      "mainViewWordsAfter": 120
+    },
+    "08.13": {
+      "title": "Capacity, target utilization & failure headroom",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Set buyer-concurrency limits from useful completion, with headroom for failures."
+      },
+      "plainLanguage": {
+        "explanation": "Choose how many buyers the service can handle while keeping spare capacity for bursts and failures.",
+        "have": "Usage, failure and incomplete-case records.",
+        "need": "Measured buyer concurrency and spare model capacity.",
+        "next": "Create a pilot-capacity sheet from useful completion and waiting measurements.",
+        "done": "The chosen limits meet declared targets and distinguish collection limits from model capacity.",
+        "gain": "Set credible limits for shared use.",
+        "cost": "Spare capacity costs resources; too little creates long queues.",
+        "worth": "Planning the pilot’s supported workload.",
+        "reason": "Use measured completion and waiting to set how many buyers can share the service.",
+        "state": "Not measured"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 131,
+      "mainViewWordsAfter": 107
+    },
+    "09.01": {
+      "title": "Switchyard / model routing",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "First measure the single-model baseline; a router adds models, errors and upkeep."
+      },
+      "plainLanguage": {
+        "explanation": "Choose which language model should answer each request.",
+        "have": "One configured generation model behind a replaceable connection.",
+        "need": "Evidence that automatic model selection beats the simple baseline.",
+        "next": "Defer a model router until one model’s quality and full costs are understood.",
+        "done": "A later comparison records each model choice, extra attempt, error, wait and total cost.",
+        "gain": "Simple tasks might use a cheaper model.",
+        "cost": "More models and wrong choices add testing and operating work.",
+        "worth": "A task comparison proves a worthwhile overall improvement.",
+        "reason": "First measure one model; extra model choices add mistakes and upkeep.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 140,
+      "mainViewWordsAfter": 106
+    },
+    "09.02": {
+      "title": "Dynamo / KV-aware worker routing",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Reuse simple replica routing first; defer Dynamo/KV-aware selection until queues justify it."
+      },
+      "plainLanguage": {
+        "explanation": "Choose which running copy of the same model should answer, using its queue and reusable prior work.",
+        "have": "One generation route and saved research workloads.",
+        "need": "Separate-copy routing measurements.",
+        "next": "Start with simple distribution between copies; add smarter selection only for measured need.",
+        "done": "Later traces show which copy ran each request and whether waiting or reuse improved.",
+        "gain": "Could reduce repeated processing across copies.",
+        "cost": "Smarter routing adds upkeep and can send work to a busy copy.",
+        "worth": "Several copies exist and measured queues justify it.",
+        "reason": "Use simple worker selection until tests justify a smarter alternative.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 141,
+      "mainViewWordsAfter": 109
+    },
+    "09.03": {
+      "title": "P/D pools, Planner & proactive scaling",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Proactive scaling needs recurring demand evidence and startup costs that are not yet measured."
+      },
+      "plainLanguage": {
+        "explanation": "Prepare extra model capacity before an expected surge, allowing for the time needed to start it.",
+        "have": "Finite jobs and recorded model-call timings.",
+        "need": "Measured recurring surges and a reason for automatic scaling.",
+        "next": "Defer prediction-based scaling; compare simple capacity rules only after demand is measured.",
+        "done": "A later report includes startup delays, idle costs and capacity arriving too late.",
+        "gain": "Could have capacity ready when buyers arrive.",
+        "cost": "Bad forecasts cause idle bills or insufficient capacity.",
+        "worth": "Fixed capacity cannot meet a measured recurring need.",
+        "reason": "Automatic scaling needs demand and startup-cost evidence that is still missing.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 142,
+      "mainViewWordsAfter": 110
+    },
+    "09.04": {
+      "title": "DevOps agent & guarded changes",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish reviewed deployment/recovery scripts; an autonomous infrastructure agent can wait."
+      },
+      "plainLanguage": {
+        "explanation": "Automate deployment or recovery steps while keeping consequential changes under human approval.",
+        "have": "Versioned operating steps and approval boundaries.",
+        "need": "A rehearsed target deployment and recovery procedure.",
+        "next": "Finish reviewed scripts for backup, deployment and recovery; defer an extra AI operations agent.",
+        "done": "A rehearsed change stops when unapproved and preserves case/usage records on recovery.",
+        "gain": "Reduce repeated manual operating work.",
+        "cost": "Uncontrolled infrastructure changes can cause outages or larger bills.",
+        "worth": "Simple scripts and clear approval steps can solve the current work.",
+        "reason": "Finish reviewed operating scripts; an extra AI operations agent can wait.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 137,
+      "mainViewWordsAfter": 108
+    },
+    "10.01": {
+      "title": "SLI, SLO, SLA, error budget & burn",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Set internal pilot targets now; promise contractual service levels only with evidence."
+      },
+      "plainLanguage": {
+        "explanation": "Measure service performance, set internal targets and distinguish those targets from promises to customers.",
+        "have": "Recorded waits, failures and incomplete outcomes.",
+        "need": "Pilot targets, review periods and a summary of target misses.",
+        "next": "Define useful service measures and report when agreed internal targets are missed.",
+        "done": "The report uses scored outcomes; customer guarantees remain limited to supported evidence.",
+        "gain": "Focus reliability effort on buyer problems.",
+        "cost": "Stronger promises require more capacity and support.",
+        "worth": "Preparing a pilot; customer guarantees come after repeatable evidence.",
+        "reason": "Set internal targets now; make customer guarantees only with evidence.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 130,
+      "mainViewWordsAfter": 109
+    },
+    "10.02": {
+      "title": "Timeout, retry, breaker & load shedding",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep bounded failure controls; add breakers only where rehearsals expose a gap."
+      },
+      "plainLanguage": {
+        "explanation": "Limit waits and retries, temporarily stop calling broken services, and refuse work during overload.",
+        "have": "Bounded waits, retries, fallback checks and charge reconciliation.",
+        "need": "Target failure and overload rehearsals.",
+        "next": "Test failures; add missing stop/reject controls only where current behavior is inadequate.",
+        "done": "Calls stay bounded, progress survives and uncertain external actions are not blindly repeated.",
+        "gain": "Prevent one failure spreading through the service.",
+        "cost": "Retries increase load; harsh limits may reject useful work.",
+        "worth": "Testing shows a gap in the existing failure controls.",
+        "reason": "Keep failure controls; add missing protection only where tests show a gap.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 139,
+      "mainViewWordsAfter": 111
+    },
+    "10.03": {
+      "title": "Terraform plan / apply / state",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep one reproducible deployment path; adopt Terraform only if the target needs it."
+      },
+      "plainLanguage": {
+        "explanation": "Describe infrastructure in reviewed files so an environment can be recreated consistently.",
+        "have": "Versioned local deployment recipes.",
+        "need": "A proven target setup and restore procedure.",
+        "next": "Complete one repeatable deployment method; use Terraform only if the host needs it.",
+        "done": "A reviewed setup recreates a test environment and recovery preserves access and usage records.",
+        "gain": "Repeat deployments without relying on memory.",
+        "cost": "Infrastructure records, secrets and saved state need care.",
+        "worth": "The host needs more than its simpler deployment method.",
+        "reason": "Keep one repeatable deployment method; add a tool only when needed.",
+        "state": "Local setup only"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 141,
+      "mainViewWordsAfter": 107
+    },
+    "10.04": {
+      "title": "Pulumi",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Choose one deployment approach; a second infrastructure tool is not a current product need."
+      },
+      "plainLanguage": {
+        "explanation": "Another way to describe infrastructure, using a programming language instead of a separate configuration language.",
+        "have": "One existing deployment approach; no Pulumi setup.",
+        "need": "No current reason to adopt a second infrastructure tool.",
+        "next": "Defer it; choose one approach if a later team/host comparison justifies a change.",
+        "done": "The decision keeps one supported deployment approach rather than two competing stacks.",
+        "gain": "Could suit a team’s existing programming skills.",
+        "cost": "Another tool and its saved state add upkeep.",
+        "worth": "It fits the team and host better than the chosen alternative.",
+        "reason": "Keep one deployment method until a better choice is justified.",
+        "state": "Not built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 124,
+      "mainViewWordsAfter": 107
+    },
+    "10.05": {
+      "title": "Drift, human gates & recovery",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Rehearse target recovery without reviving revoked permissions or losing later usage."
+      },
+      "plainLanguage": {
+        "explanation": "Spot changes made outside the approved setup, then recover safely without losing newer work or permissions.",
+        "have": "Version checks, recovery controls and usage records.",
+        "need": "A target change-detection check and restore rehearsal.",
+        "next": "Rehearse recovery with changed access, case versions and work completed after backup.",
+        "done": "Unexpected changes are visible; revoked access is not restored and later work is accounted for.",
+        "gain": "Recover safely after an unwanted change.",
+        "cost": "An old backup can revive old rights or lose newer updates.",
+        "worth": "Before live use of the target environment.",
+        "reason": "Test recovery without bringing back old permissions or losing later work.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 133,
+      "mainViewWordsAfter": 113
+    },
+    "11.01": {
+      "title": "Input, output, cached tokens & cost",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete case accounting; free API quota does not establish paid operating costs."
+      },
+      "plainLanguage": {
+        "explanation": "Different parts of a model request can have different charges; total case cost also includes other services.",
+        "have": "Usage, reserved charges and uncertain-charge records.",
+        "need": "Full case costs including currently unpriced infrastructure.",
+        "next": "Join model, search, storage and operating costs; label missing prices as unknown.",
+        "done": "Known charges match records and free quota is separate from realistic paid operation.",
+        "gain": "Set prices using the real cost of serving buyers.",
+        "cost": "Prices and usage records need upkeep.",
+        "worth": "Before setting customer prices or claiming a profit margin.",
+        "reason": "Measure full case costs; free university access does not establish paid operating costs.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 136,
+      "mainViewWordsAfter": 114
+    },
+    "11.02": {
+      "title": "Utilization, idle capacity & API/GPU break-even",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use class measurements to compare realistic API/GPU costs and demand assumptions."
+      },
+      "plainLanguage": {
+        "explanation": "Compare paying per model request with owning or renting GPUs, including idle time and operating effort.",
+        "have": "Online-model and local-processor usage records.",
+        "need": "Measured GPU costs, demand assumptions and a fair comparison.",
+        "next": "Use class measurements in a paid-cost comparison sheet with explicit assumptions.",
+        "done": "Any break-even conclusion states its assumptions or remains unresolved.",
+        "gain": "Understand which hosting option suits expected demand.",
+        "cost": "Free university access can hide commercial operating costs.",
+        "worth": "Class measurements and realistic paid prices are available.",
+        "reason": "Compare paid online-service and GPU costs using the class measurements.",
+        "state": "Not measured"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 142,
+      "mainViewWordsAfter": 105
+    },
+    "11.03": {
+      "title": "Agent token amplification",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Measure repeated prompts and loops before reducing calls or context."
+      },
+      "plainLanguage": {
+        "explanation": "Several agents and repeated attempts can multiply model input, output, waiting and cost.",
+        "have": "Per-attempt and per-stage usage records.",
+        "need": "Clear per-role and whole-case cost views.",
+        "next": "Find repeated instructions or loops before reducing calls or document context.",
+        "done": "Removed work does not drop mandatory requirements or hide incomplete cases.",
+        "gain": "Reduce avoidable work in the five-agent journey.",
+        "cost": "Overly tight limits can create more questions or incomplete answers.",
+        "worth": "Measurements identify repetition that can be removed safely.",
+        "reason": "Measure repeated instructions and attempts before cutting calls or document content.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 129,
+      "mainViewWordsAfter": 101
+    },
+    "11.04": {
+      "title": "Caching, batching, quantization & routing tradeoffs",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Compare one change at a time in the shared benchmark, including quality regressions."
+      },
+      "plainLanguage": {
+        "explanation": "Compare faster or cheaper settings without forgetting their effect on answer quality and extra corrections.",
+        "have": "Existing comparison tools and baseline checks.",
+        "need": "Independent evidence of quality and total-cost benefit.",
+        "next": "Change one setting in the shared benchmark and keep the other conditions fixed.",
+        "done": "The report isolates quality, waiting and total cost, including worse results.",
+        "gain": "Choose improvements that remain useful to buyers.",
+        "cost": "Several simultaneous changes hide what caused the result.",
+        "worth": "A fair comparison shows worthwhile benefit without losing required facts.",
+        "reason": "Reuse the shared comparison; change one setting and include worse results.",
+        "state": "Not measured"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 134,
+      "mainViewWordsAfter": 110
+    },
+    "11.05": {
+      "title": "Cost agent, allowance & budget decisions",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep deterministic caps; complete forecasts and alerts without adding a cost agent."
+      },
+      "plainLanguage": {
+        "explanation": "Use spending limits, forecasts and alerts to control costs; these duties do not automatically need another AI agent.",
+        "have": "Fixed case budgets and model/search limits.",
+        "need": "Buyer/team forecasts, alerts and separate infrastructure estimates.",
+        "next": "Complete forecasts and alerts around existing rules; defer an extra cost agent.",
+        "done": "Known, estimated, free and unknown costs are distinguishable after interruption.",
+        "gain": "Control case spending and show likely costs.",
+        "cost": "Case limits can stop useful research and do not cap the whole cloud bill.",
+        "worth": "Before several buyers share the service.",
+        "reason": "Use fixed spending rules and alerts; no extra AI worker is needed.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 142,
+      "mainViewWordsAfter": 114
+    },
+    "12.01": {
+      "title": "One service, DevOps/Reliability/Cost roles",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Assign operating duties to people and controls while retaining five sourcing roles."
+      },
+      "plainLanguage": {
+        "explanation": "Someone must balance keeping the service running, maintaining reliability and controlling cost.",
+        "have": "Five buying roles, a case workflow and fixed budget controls.",
+        "need": "Named operating duties and escalation steps.",
+        "next": "Assign deployment, incident, reliability and cost duties to people and existing controls.",
+        "done": "Each duty has an owner and an approval/escalation boundary.",
+        "gain": "Clear responsibility when service goals conflict.",
+        "cost": "Owners need time; extra AI roles add calls and coordination.",
+        "worth": "Now; the duties do not require extra sourcing agents.",
+        "reason": "Assign operating duties to people and existing controls; keep five sourcing roles.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 139,
+      "mainViewWordsAfter": 106
+    },
+    "12.02": {
+      "title": "Concurrent proposals & stale observations",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep stale-state guards and verify changed briefs/quotes stop outdated decisions."
+      },
+      "plainLanguage": {
+        "explanation": "Two agents may act on different versions of a case; an old proposal must stop when its inputs change.",
+        "have": "Version, freshness and current-review checks.",
+        "need": "Scored simultaneous-agent outcomes and target recovery proof.",
+        "next": "Change briefs, quotes and evidence in tests; check that old decisions stop with an explanation.",
+        "done": "Changed inputs block outdated publication or handover while preserving prior records.",
+        "gain": "Avoid using a recommendation based on old facts.",
+        "cost": "Rechecking can add delay and buyer questions.",
+        "worth": "Now; a current supported decision justifies the recheck.",
+        "reason": "Keep checks that stop old decisions when briefs or quotes change.",
+        "state": "Works locally"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 137,
+      "mainViewWordsAfter": 112
+    },
+    "12.03": {
+      "title": "Arbitration, floors/ceilings & priorities",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep qualification and arithmetic ahead of price ranking; expose missing evidence."
+      },
+      "plainLanguage": {
+        "explanation": "Resolve conflicting recommendations using must-have rules and buyer priorities before comparing scores.",
+        "have": "Qualification gates, fixed arithmetic and early must-have screening.",
+        "need": "A complete live offer-to-decision path and missing factual evidence.",
+        "next": "Validate the buyer comparison and fill gaps in requirements, weights and score explanations.",
+        "done": "A low price cannot override a failed/unknown must-have; eligible scores can be reproduced.",
+        "gain": "Explain why an offer is eligible and preferred.",
+        "cost": "Missing proof can delay a decision or leave no eligible offer.",
+        "worth": "Now; resolve evidence gaps or obtain a buyer-approved requirement change.",
+        "reason": "Keep must-have checks and arithmetic ahead of price ranking; show missing proof.",
+        "state": "Works locally"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 148,
+      "mainViewWordsAfter": 116
+    },
+    "12.04": {
+      "title": "Human quality gate & reversible plan",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish routine exchanges within limits and buyer approval for material changes and outcomes."
+      },
+      "plainLanguage": {
+        "explanation": "Let routine work proceed within agreed limits, while a person approves material changes and commitments.",
+        "have": "Buyer mandates, approval gates and test-mode email.",
+        "need": "Current handover proof and live email integration.",
+        "next": "Connect permitted routine messages and route exceptions or commercial outcomes to the buyer.",
+        "done": "Routine messages stay within limits; outdated approvals cannot authorize new commitments.",
+        "gain": "Delegate routine exchanges without losing buyer authority.",
+        "cost": "Too many exceptions return work to the buyer; broad authority risks commitments.",
+        "worth": "Limits and exception tests demonstrate useful, controlled delegation.",
+        "reason": "Finish routine exchanges within limits and buyer approval for material changes and outcomes.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 153,
+      "mainViewWordsAfter": 115
+    },
+    "13.01": {
+      "title": "Planner / orchestrator & specialist execution",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete handoffs and Outlook exchanges so buyers can delegate the whole sourcing case."
+      },
+      "plainLanguage": {
+        "explanation": "A coordinator keeps one sourcing case moving while specialist agents do the relevant parts.",
+        "have": "One-Start research plus qualification and quotation tools.",
+        "need": "The full live journey, including supplier email.",
+        "next": "Complete handoffs, Outlook replies/monitoring, permitted negotiation and buyer-approved award or rejection notices.",
+        "done": "An authorized case reaches its final notice with traceable messages and no blind duplicate sends.",
+        "gain": "A buyer delegates the whole sourcing task.",
+        "cost": "Email delivery, delayed replies and negotiation exceptions need substantial work.",
+        "worth": "It is core product work; deliver it in controlled stages.",
+        "reason": "Connect handoffs and supplier email so buyers can delegate the whole case.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 149,
+      "mainViewWordsAfter": 116
+    },
+    "13.02": {
+      "title": "Scoped tools & least privilege",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Retain native permissions and private-local processing; test target integration boundaries."
+      },
+      "plainLanguage": {
+        "explanation": "Give each agent access only to the information and actions allowed for its role and case.",
+        "have": "Case/source access checks and local-only private processing.",
+        "need": "Broader hostile-input and target-integration checks.",
+        "next": "Test hostile documents and wrong-case actions at each new integration.",
+        "done": "Unauthorized content/actions stay blocked and document text cannot grant permission.",
+        "gain": "Reduce unauthorized sharing and actions.",
+        "cost": "Stricter checks can block legitimate requests and need maintenance.",
+        "worth": "Before connecting live external services.",
+        "reason": "Keep access rules enforced by code, including at the email connection.",
+        "state": "Works locally"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 141,
+      "mainViewWordsAfter": 99
+    },
+    "13.03": {
+      "title": "Runbook memory, freshness & provenance",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep implemented full-report review; verify it on a fresh authorized case."
+      },
+      "plainLanguage": {
+        "explanation": "Keep the original evidence, its dates and its history, and recheck conclusions when facts change.",
+        "have": "Original passages and complete-report review, including partial results.",
+        "need": "A fresh real-model retest and independent quality evidence for the latest repairs.",
+        "next": "Run a newly authorized case through the existing review and resolve remaining questions using permitted sources.",
+        "done": "Recommendations show current support or the exact gap; unsupported claims stay unresolved.",
+        "gain": "Trace decisions and revisit changed supplier terms.",
+        "cost": "Rechecking uses time/storage; model review can still miss errors.",
+        "worth": "Keep the working review and verify its quality on fresh cases.",
+        "reason": "Keep report checks and try them on a newly authorized case.",
+        "state": "Works locally"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 153,
+      "mainViewWordsAfter": 122
+    },
+    "13.04": {
+      "title": "Human gates for quality, spend & effects",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish buyer takeover, exceptions and approved award/rejection controls before live communication."
+      },
+      "plainLanguage": {
+        "explanation": "The buyer sets boundaries for quality, spending and external actions, and can take over exceptions.",
+        "have": "Case spending, mandate and private-information controls.",
+        "need": "Live takeover/escalation and approved final-message checks.",
+        "next": "Complete buyer pause/takeover and exception controls; bind final notices to the approved decision.",
+        "done": "Changed approvals cannot send; the buyer can intervene and notices match the approved outcome.",
+        "gain": "Routine autonomy with buyer commercial authority.",
+        "cost": "Too many approval requests reduce the time saved.",
+        "worth": "Before live email use; measure how much work returns to the buyer.",
+        "reason": "Finish buyer takeover, exceptions and approved award/rejection controls before live communication.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 152,
+      "mainViewWordsAfter": 114
+    },
+    "13.05": {
+      "title": "Outcome/regression evaluation & audited autonomy",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Evaluate complete outcomes and buyer work before claiming product improvement."
+      },
+      "plainLanguage": {
+        "explanation": "Judge the finished sourcing outcome and human effort, not just whether individual software tests pass.",
+        "have": "Existing tests, comparison tools, recorded trials and one real correction.",
+        "need": "Independent quality, full-case buyer benefit and target operating evidence.",
+        "next": "Score complete cases, buyer interventions, waiting and full cost against a baseline.",
+        "done": "The report separates real trials, replays and buyer evidence; unsupported gains remain unclaimed.",
+        "gain": "Find whether changes actually help buyers.",
+        "cost": "Permitted examples and independent human checking take time.",
+        "worth": "Before claiming quality, efficiency or customer-value improvements.",
+        "reason": "Evaluate complete outcomes and buyer work before claiming product improvement.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 146,
+      "mainViewWordsAfter": 111
+    },
+    "14.01": {
+      "title": "Normal / peak / failure demonstration",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Demonstrate normal, busy and failed cases; label simulated communication honestly."
+      },
+      "plainLanguage": {
+        "explanation": "Demonstrate the system under ordinary work, busy periods and failures, and show its real limits.",
+        "have": "Recorded trials and offline repairs; saved results remain Partial.",
+        "need": "A full five-agent load/failure pilot and confirmed Week 14 details.",
+        "next": "Prepare the agreed class scenarios, include the two-GPU work and label simulated supplier replies.",
+        "done": "The demo shows limits/recovery and clearly separates simulated communication from live capability.",
+        "gain": "Find blockers before a buyer pilot.",
+        "cost": "Rehearsals consume time; simulated mail cannot validate a real mailbox.",
+        "worth": "Preparing the class demonstration; confirm the detailed requirements with Manzoor.",
+        "reason": "Demonstrate normal, busy and failed cases; label simulated communication honestly.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 147,
+      "mainViewWordsAfter": 118
+    },
+    "14.02": {
+      "title": "Technical defence & tradeoffs",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep a concise claim/decision record linking selected work to evidence and limitations."
+      },
+      "plainLanguage": {
+        "explanation": "Explain why each chosen technique belongs in Saqr and show the evidence and tradeoffs behind the choice.",
+        "have": "Code, saved versions, usage records, trial audits and your decisions.",
+        "need": "Complete independent-quality, cost and target-recovery evidence.",
+        "next": "Keep a short record of chosen work, proof, cost, risks and conditions for reconsidering.",
+        "done": "Every claim is marked planned, built or validated; proposal changes still await approval.",
+        "gain": "Defend a focused product and research plan.",
+        "cost": "Records need upkeep; unnecessary tools expand scope.",
+        "worth": "Now, while choosing course work for the final proposal.",
+        "reason": "Link each product choice to its evidence, limits and tradeoffs.",
+        "state": "Partly built"
+      },
+      "originalTechnicalDataUnchanged": true,
+      "originalCourseHeadingUnchanged": true,
+      "fullOriginalWordingAvailable": true,
+      "mainViewWordsBefore": 143,
+      "mainViewWordsAfter": 113
+    }
+  },
+  "choiceCounts": {
+    "use": 42,
+    "class": 18,
+    "later": 20
+  },
+  "reading": {
+    "mainView": "Course heading/explanation; Have/Need; choice/reason/Next step/Done when; Gain/Cost/Worth it when",
+    "technicalDetails": "All previous wording retained under More detail",
+    "averageWordsBefore": 137.0,
+    "averageWordsAfter": 108.3,
+    "maxExplanationWords": 19
+  },
+  "meaningChecks": [
+    "No build status refreshed or new trial asserted",
+    "Working retrieval retained; independent benefit unproven",
+    "Conditional GPU fit and support retained",
+    "Study planned, training later capstone, and no saving is a valid test outcome",
+    "Routine within-limit exchanges and buyer-controlled commitments kept distinct",
+    "Free access, case caps and full commercial operating costs kept distinct"
+  ],
+  "preservation": {
+    "all1120PriorContentFieldsRetainedExactly": true,
+    "allPriorStructuredConceptDataUnchanged": true,
+    "originalCourseTitlesMeaningsOrderAndBulletsUnchanged": true,
+    "all80HighLevelExplanationsVisible": true,
+    "all80FullTechnicalDetailsAvailable": true,
+    "recommendationValuesUnchanged": true,
+    "filterDecisionStorageAndResizeCodeByteIdentical": true,
+    "weeklyGroupsSixColumnsAndWidthRulesUnchanged": true,
+    "priorStylesheetRulesPreserved": true,
+    "masterMatchesLock": true,
+    "courseProductAndOtherChatUntouched": true
+  },
+  "browserCheck": {
+    "status": "Passed",
+    "all80ExplanationsAndMainSummariesMatchStructuredReview": true,
+    "all80TechnicalDetailsAvailable": true,
+    "moreDetailOpenCloseVerified": true,
+    "finalDetailsOpen": 0,
+    "savedChoicesPreserved": [
+      [
+        "decision-concept-01-01",
+        "use"
+      ],
+      [
+        "decision-concept-01-02",
+        "later"
+      ],
+      [
+        "decision-concept-01-03",
+        "use"
+      ],
+      [
+        "decision-concept-01-04",
+        "later"
+      ],
+      [
+        "decision-concept-01-05",
+        "test"
+      ],
+      [
+        "decision-concept-01-06",
+        "use"
+      ],
+      [
+        "decision-concept-01-07",
+        "use"
+      ],
+      [
+        "decision-concept-02-02",
+        "use"
+      ],
+      [
+        "decision-concept-02-03",
+        "use"
+      ]
+    ],
+    "filtersPreserved": {
+      "recommendation-filter": [
+        "use"
+      ],
+      "personal-filter": []
+    },
+    "columnWidthsPreserved": [
+      "9.78993%",
+      "14.8433%",
+      "19.0036%",
+      "19.7528%",
+      "21.9896%",
+      "14.6207%"
+    ],
+    "summary": "42 of 80 concepts · 9 personal choices",
+    "resizeHandles": 5,
+    "noPageHorizontalOverflow": true,
+    "consoleErrors": [],
+    "visualCheck": "Original course heading with visible plain explanation; concise Have/Need, choice/reason/Next/Done and Gain/Cost/When. Full detail closes by default.",
+    "screenshot": {
+      "path": "preview.png",
+      "sha256": "d41f2de5cd45838c8f28c38966509a712f1a8ad73013914a0f230d07463fb570"
+    }
+  },
+  "focusedPreferenceTests": {
+    "command": "node --test docs/reviews/2026-10-20-ai-hub-course-fit/decision-controls.test.cjs",
+    "passed": 7,
+    "failed": 0
+  },
+  "archiveFilesVerified": 16,
+  "changedArchivedFiles": [
+    "index.html",
+    "build_review.py",
+    "review.css",
+    "review.json",
+    "scope.json",
+    "verification.json",
+    "preview.png"
+  ],
+  "concurrentExternalChangesObserved": [
+    "backend/src/saqr/workflows/research_privacy.py",
+    "docs/reviews/2026-10-22-market-validation/index.html",
+    "web/tests/completion-audit.test.js",
+    "web/tests/helpers/local-login-successor.js",
+    "web/tests/requirement-screening.test.js",
+    "AGENTS.md",
+    "backend/src/saqr/workflows/market_research.py",
+    "docs/REPOSITORY_AUTHORITY.md",
+    "docs/architecture.md",
+    "five-agents-concepts.html"
+  ],
+  "masterSha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+}

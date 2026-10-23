@@ -1,0 +1,186 @@
+{
+  "date": "2026-10-19",
+  "status": "Applied and verified within user-approved draft-only scope",
+  "userApprovalExact": "ok apply all five fixes to the new AI in Production draft so it matches what im actually building. keep the master proposal unchanged and show me the updated tab",
+  "approvedFindings": {
+    "action-boundary": [
+      4,
+      5,
+      7,
+      9,
+      10
+    ],
+    "rollback": [
+      6,
+      8,
+      9,
+      10
+    ],
+    "direct-workspaces": [
+      4,
+      5,
+      7,
+      9
+    ],
+    "workers-and-research": [
+      4,
+      5,
+      6,
+      7,
+      11
+    ],
+    "production-lifecycle": [
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "representationsChanged": [
+    "index.html: proposal sections 4–11 and dependent review summaries/status",
+    "build-alignment.json: applied finding map",
+    "review-manifest.json: revision status",
+    "approved-five-fixes.json and approved-five-fixes.diff: approval and verification record",
+    "Preview screenshot after browser verification"
+  ],
+  "preservedPriorVersion": "history/before-five-fixes/",
+  "preservedHashes": {
+    "index.html": "88defd0187ee1b7ca28f140f9897d95c071cd2afac789b5f5513642408b9b543",
+    "review-manifest.json": "7bada448f158e993baa9b299f44d81be4a2a08c5ff9d6e63b9e148af026eb488",
+    "build-alignment.json": "812668782bf0a4f77b16118184a4240b76ac54210e010261d6dd9ac40517febb",
+    "preview.png": "27a5858829c50e7f61084cbd6453189e4e4a00d832012b5fb2a0b0411e7cfee1",
+    "build-alignment-preview.png": "bad27f8c8a43677cb5c0fb1fe4d96243fd3409020f2c5cd21e312b77cdf03fe9"
+  },
+  "beforeArticleSha256": "8752e213f8bfef2f84150558d2e4bdb175061ff3651760a9c3e0c18e0016c5f0",
+  "afterArticleSha256": "510684251e6b7bba492bb0ceea38615bb24753d124e0ffeabd648c816c49d40f",
+  "afterHtmlSha256": "6033c54f84baff3c6260c6c730d8c24e5d5ba15881bad03a1b00316a47c00bd5",
+  "protectedFileHashes": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_5_2026-10-18.md": "96e3fa32ad5c7c94e507cf66db7cda8a6e07dacf4536807a4193d9f2146a5308",
+    "docs/governance/reference-v1.10/SOURCE_LOCK.json": "14e856cb7a5ebe515b606fa08c016a8365ba7ed494a5dbb0cbc2fcd8dffb5d2c",
+    "brand/BRAND_LOCK.json": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3",
+    "web/src/ai-project/project-data.js": "6e011286ceeca85302ed40ae11be487704e2df41c602b855224669262dab8f5b",
+    "web/src/ai-project/project-workspace.js": "a08837945777ea43a2d90586c7eb2bdabc3e2136b1db3c16b24f8680c2f865d5",
+    "web/src/ai-project/sourcing-production-data.js": "01d98bf686f28c938fc4920f19c1927bac5049fcb1d7650008174c72a344eaab",
+    "web/src/ai-project/sourcing-reference-appendix.js": "bc4dd4e92e69ed8213c4c1721ae97a3a54223f804177d0c45d65005dfb86e5e1",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md": "cd55bdeabe70f7f07cc5eb89f4b159646218d5489604b8a270fd50048cba946b",
+    "web/src/ai-project/COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf": "eeb7d43e0f7986e4cd521b4948dd73562de39dbd8c168106992ff08e16b9bc05",
+    "docs/architecture.md": "5af12af924ff5ed53b84decc46130c6c63f87cda4f08855e20f9c9aea4953bd7",
+    "docs/runbook.md": "c96184ab0bf012e395207fc0c0fb4c3e77fb45f95e95bbb8ea26ca264b78ef01",
+    "deploy/docker-compose.yml": "6ee3233035837073aa3880ac9d7e7eb125017425d436b9cf9b56988273fedb61",
+    "backend/src/saqr/worker.py": "17cbdf57ffac6f547bda57562d1309cae94078acca295a5553bafb87cb2bd167",
+    "backend/src/saqr/workflows/case_flow.py": "5e258c2ce15dceba31961b0088f8420cef7aa2b487e6f7b3494d6dd96a312943",
+    "backend/src/saqr/context/controller.py": "d24a341b435a005f66979c8bfdd3c8313b1e20f635fc58e6f1d283100a824c7f",
+    "backend/src/saqr/model_service/service.py": "61ee0d5ba369327f69869e2442fa994ec16f9412946ab785aa0e8d4d9defe96b"
+  },
+  "sectionsUnchanged": [
+    1,
+    2,
+    3
+  ],
+  "textUpdates": [
+    "Section 4: direct specialist and offer-analysis entry paths",
+    "Section 4: advisory wording, controlled templates and reviewed raw replies",
+    "Section 4: concrete collection/research/review method and retained scope boundaries",
+    "Section 5: application interface includes direct specialist paths",
+    "Section 5: actual accounted model interface",
+    "Section 5: direct tools, advisory chat and coordinated harness boundaries",
+    "Section 5: complete same-model final-review contract",
+    "Section 5: outreach output and control boundary",
+    "Section 5: direct commercial extraction versus deterministic analysis",
+    "Section 6: correct deployment headline",
+    "Section 6: implemented collection mode versus pending service wiring",
+    "Section 6: worker separation in development arrangement",
+    "Section 6: target deployment rehearsal requirements",
+    "Section 6: accounting-preserving rollback and actual process ownership",
+    "Section 7: direct-role architecture entry",
+    "Section 7: actual model accounting and validation status",
+    "Section 7: distinguish advisory chat and effectful workflow",
+    "Section 7: actual bounded collection route and worker isolation",
+    "Section 7: deployment diagram matches current wiring",
+    "Section 7: direct paths, source policy and final-review handoff",
+    "Section 8: lifecycle rollback matches runbook",
+    "Section 8: configuration release and stale-work invalidation",
+    "Section 8: crash-safe accounting and accurate feedback/registry status",
+    "Section 9: evaluate direct work and accounting/ownership faults",
+    "Section 9: authorized usage monitoring and non-double-counted totals",
+    "Section 9: dated focused audit evidence with limits",
+    "Section 10: review, rollback and ownership security controls",
+    "Section 11: resources include finite collection and recovery evidence",
+    "Section 11: reported versus unknown cost and subset accounting",
+    "Review header status",
+    "Feedback map: method response",
+    "Feedback map: harness response",
+    "Feedback map: deployment response",
+    "Feedback map: lifecycle response",
+    "Feedback map: security response",
+    "Before/after: method summary",
+    "Before/after: deployment summary",
+    "Before/after: lifecycle summary",
+    "Before/after: security summary",
+    "Before/after: cost summary",
+    "Before/after: distinguish current approved scope from active-tab replacement",
+    "Sources: current implementation authority",
+    "Sources: deployment authority",
+    "Sources: implemented status",
+    "Sources: remaining evidence and implementation boundaries",
+    "Sources: approved draft-only status",
+    "Alignment: completion headline",
+    "Alignment: completion summary",
+    "Alignment: applied scope notice",
+    "Alignment: correction count",
+    "Alignment: strengthened count",
+    "Alignment pane: mark every finding applied; preserve prior evidence and exact scope",
+    "Alignment completion summaries and section maps synchronized with applied prose"
+  ],
+  "excluded": [
+    "Locked master/reference/brand",
+    "Active Saqr course tab/source/renderer",
+    "Other course tabs and working assessment files",
+    "Formal ACC question, 40-case split, 240-run design and budget",
+    "Product behavior, code, architecture source and runtime settings",
+    "Live model/source work, supplier messaging and spend",
+    "PDF/PPT export"
+  ],
+  "notNewlyApproved": [
+    "Host sizing and load levels remain proposed, not measured",
+    "Named operating/release ownership remains proposed",
+    "External deployment, live release and faculty acceptance remain pending"
+  ],
+  "verification": {
+    "proposalSections": 11,
+    "feedbackPoints": 8,
+    "reviewViews": 5,
+    "changedSections": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "unchangedSections": [
+      1,
+      2,
+      3
+    ],
+    "protectedBaselineFilesUnchanged": 17,
+    "auditedImplementationFilesUnchanged": 33,
+    "masterSha256": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "formalQuestionAndProtocol": "unchanged",
+    "localLinks": "passed",
+    "htmlIdsAndAria": "passed",
+    "javascriptSyntax": "passed; navigation code unchanged",
+    "browser": "Updated proposal, section 4/6/8 navigation and all-five-applied status verified; updated proposal left open",
+    "screenshots": {
+      "preview.png": "d5f978c8f22c960ddd271a11e3f8af0d355d72d6d20d42c92dcbf66daf66c9ed",
+      "updated-method-preview.png": "ba280776fdd6d49d936454b89185f70f5cc1a3b4620c1a96dc0bd07d88af4c49",
+      "build-alignment-preview.png": "47542dd599d5b480870059f37f8413aed5dacd59877e8cc8437bdbe08d14ae07"
+    },
+    "tests": "No product code changed; prior 90 focused offline tests remain the build evidence and were not rerun for this prose revision."
+  }
+}

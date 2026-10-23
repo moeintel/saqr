@@ -1,0 +1,126 @@
+{
+  "date": "2026-10-19",
+  "status": "Applied and verified; master, accepted section 4, concepts and original course tabs unchanged",
+  "userApprovalExact": "now check the rest of the new AI in Production draft and professor comments so they all match this five-agent design, not just section 4. keep the master proposal unchanged",
+  "referenceDesign": "Approved complete five-agent design/buyer visibility/control table and worked method in §4; §4 retained byte-identically.",
+  "before": "Some harness responsibilities were shortened; architecture emphasized correspondence; release, acceptance, security and resources did not explicitly cover all five roles. Dated implementation corrections could be mistaken for the full design.",
+  "after": "All five roles and buyer controls are consistent through objectives, harnesses, ownership, handoffs, lifecycle, monitoring, security and resources. Current implementation limits and planned extensions remain labelled; exact After excerpts are copied from current draft wording.",
+  "requiredSynchronizations": [
+    "Separate draft sections 3 and 5–11",
+    "Professor comment 2 and comments 5–8 current After excerpts and response summaries",
+    "Before/after, Sources/status and Build alignment review panels",
+    "Current exact-excerpt provenance, manifests and section/comment audit"
+  ],
+  "preservedBefore": "docs/governance/implementation/five-agent-draft-consistency-2026-10-19/before",
+  "preservedHashes": {
+    "docs/reviews/2026-10-19-ai-in-production-revision/index.html": "59ec0050fd0d9c27106713da6d02c35981c53523bc94dd641598497fe26a40de",
+    "docs/reviews/2026-10-19-ai-in-production-revision/review-manifest.json": "05c193e731928c6ba4cc72435970d9686d0d0b8e4f206a4188baa5e723c970eb",
+    "docs/reviews/2026-10-19-ai-in-production-revision/exact-feedback-comparison.json": "48d8b7c04da679ac01b2cdf947b081e28b6bdd559b1e6313b5ee9c3796f2bb73",
+    "docs/reviews/2026-10-19-ai-in-production-revision/feedback-layout.json": "a02d22625a80773a7e0f2b5a86689d7c39fa4f887a45d75144371ecf4f12ae54",
+    "docs/reviews/2026-10-19-ai-in-production-revision/build-alignment.json": "4f792ea52787f77b701d6c77aa62e756794aea596fb721cab67e919b8809f688",
+    "docs/reviews/2026-10-19-ai-in-production-revision/five-agent-design-draft-preview.png": "f5c5790c59792adc015e80af07cc55513a1fbc6a26ac102e4296d86bff3da77a",
+    "docs/reviews/2026-10-19-ai-in-production-revision/five-agent-design-feedback-preview.png": "1060506f051f5b78abd1c5ea5385f5a2307e638ccf866b6a27c059380d813245"
+  },
+  "sectionsChecked": 11,
+  "sectionsChanged": [
+    3,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "sectionsUnchanged": [
+    1,
+    2,
+    4
+  ],
+  "commentsChecked": 8,
+  "afterCommentsChanged": [
+    2,
+    5,
+    6,
+    7,
+    8
+  ],
+  "afterCommentsUnchanged": [
+    1,
+    3,
+    4
+  ],
+  "beforeExcerptsUnchanged": 8,
+  "protectedFiles": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_5_2026-10-18.md": "96e3fa32ad5c7c94e507cf66db7cda8a6e07dacf4536807a4193d9f2146a5308",
+    "docs/governance/reference-v1.10/SOURCE_LOCK.json": "14e856cb7a5ebe515b606fa08c016a8365ba7ed494a5dbb0cbc2fcd8dffb5d2c",
+    "brand/BRAND_LOCK.json": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3",
+    "web/src/ai-project/project-data.js": "6e011286ceeca85302ed40ae11be487704e2df41c602b855224669262dab8f5b",
+    "web/src/ai-project/project-workspace.js": "a08837945777ea43a2d90586c7eb2bdabc3e2136b1db3c16b24f8680c2f865d5",
+    "web/src/ai-project/sourcing-production-data.js": "01d98bf686f28c938fc4920f19c1927bac5049fcb1d7650008174c72a344eaab",
+    "web/src/ai-project/sourcing-reference-appendix.js": "bc4dd4e92e69ed8213c4c1721ae97a3a54223f804177d0c45d65005dfb86e5e1",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md": "cd55bdeabe70f7f07cc5eb89f4b159646218d5489604b8a270fd50048cba946b",
+    "web/src/ai-project/COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf": "eeb7d43e0f7986e4cd521b4948dd73562de39dbd8c168106992ff08e16b9bc05",
+    "docs/architecture.md": "e878960dbf1d95826f77207b1167aaef582719998e01300f790f98a6e9c8fee4",
+    "docs/runbook.md": "c96184ab0bf012e395207fc0c0fb4c3e77fb45f95e95bbb8ea26ca264b78ef01",
+    "deploy/docker-compose.yml": "6ee3233035837073aa3880ac9d7e7eb125017425d436b9cf9b56988273fedb61",
+    "backend/src/saqr/worker.py": "17cbdf57ffac6f547bda57562d1309cae94078acca295a5553bafb87cb2bd167",
+    "backend/src/saqr/workflows/case_flow.py": "5e258c2ce15dceba31961b0088f8420cef7aa2b487e6f7b3494d6dd96a312943",
+    "backend/src/saqr/context/controller.py": "d24a341b435a005f66979c8bfdd3c8313b1e20f635fc58e6f1d283100a824c7f",
+    "backend/src/saqr/model_service/service.py": "61ee0d5ba369327f69869e2442fa994ec16f9412946ab785aa0e8d4d9defe96b",
+    "five-agents-concepts.html": "91455c01611d490cadcfe477f3b2a8acd8c80f2c3470dbfe01b6900a24222292"
+  },
+  "exclusions": [
+    "Master proposal and source/brand locks",
+    "Accepted section-4 table, worked method and complete exact After wording",
+    "Concepts and original five project tabs",
+    "Application code, architecture source, configuration, runtime data and integrations",
+    "Formal course/ACC questions, academic independence, 40-case split, four variants, 240-run design, numerical targets, token formula, budget and estimates",
+    "Independent offer acceptance, award, signature, purchase or payment authority",
+    "PDF/PPT generation, live activation, supplier messages and spending"
+  ],
+  "verification": {
+    "sectionsChecked": 11,
+    "commentsChecked": 8,
+    "sectionsChanged": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sectionsPreserved": [
+      1,
+      2,
+      4
+    ],
+    "currentAfterFragmentsExact": true,
+    "allBeforeExcerptsPreserved": 8,
+    "completeSection4AndItsAfterUnchanged": true,
+    "protectedSourcesUnchanged": 18,
+    "formalQuestionsAcademicBoundarySplitRunsBudgetPreserved": true,
+    "htmlUniqueIds": "passed",
+    "inlineJavaScriptSyntax": "passed",
+    "focusedDocumentationTests": "7 passed",
+    "gitDiffCheck": "passed",
+    "browser": "All eight professor-comment panels, full draft role markers, Before/after, Sources/status and eleven-section consistency report verified.",
+    "scopeLimit": "Documentation/design consistency; no new implementation, live evaluation or faculty approval is established.",
+    "applicationSuites": "Not rerun: no application code or behavior changed."
+  },
+  "previews": {
+    "docs/reviews/2026-10-19-ai-in-production-revision/full-five-agent-consistency-preview.png": "b5288062aaad5a55591b55aa7b4ce62eaa6976f108da08462e4948ad161acaed",
+    "docs/reviews/2026-10-19-ai-in-production-revision/full-five-agent-comments-preview.png": "beb763bbe16695abc3369e15aadbc8fb585a94b27d3c996828ced56773956db5"
+  },
+  "filesAfter": {
+    "docs/reviews/2026-10-19-ai-in-production-revision/index.html": "2eb5ffe58d44356dd31076921998d218c10500e12d2f0c6114c02388f4f1fb59",
+    "docs/reviews/2026-10-19-ai-in-production-revision/review-manifest.json": "184ceb2103efeca56e8d46cbe5614617dd9cb20a5cf46dfd5f56df4e11ffdb04",
+    "docs/reviews/2026-10-19-ai-in-production-revision/exact-feedback-comparison.json": "f287083ce20c7ee87ce5e456dbb9fc1afd2c53e9965d9912bfde32d8641f601c",
+    "docs/reviews/2026-10-19-ai-in-production-revision/feedback-layout.json": "fc17b69d06cf6573eef94fd75eb52a36c54d6b00e968b0c9de3d4d6c005c888c",
+    "docs/reviews/2026-10-19-ai-in-production-revision/build-alignment.json": "e22103aace47e551ba2bc6bacce809214aaafd15f086b473919e492aa2be518a",
+    "docs/reviews/2026-10-19-ai-in-production-revision/consistency-audit.json": "dab88b857aa46c6160c3e09b715dfdd2b75a377b0721c4093b475f1668782ca7"
+  }
+}

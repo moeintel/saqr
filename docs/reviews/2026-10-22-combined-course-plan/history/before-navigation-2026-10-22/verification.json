@@ -1,0 +1,71 @@
+{
+  "status": "Passed source, static and browser checks",
+  "nlpWeeks": 14,
+  "nlpConcepts": 47,
+  "aiProductionPointsCovered": 80,
+  "renderedRows": 98,
+  "renderedFields": 1176,
+  "relationships": {
+    "shared": 13,
+    "related": 23,
+    "nlp": 11,
+    "production": 51
+  },
+  "masterExact": true,
+  "protectedFilesExact": 807,
+  "concurrentChangesNotWrittenByThisTask": [
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py"
+  ],
+  "filesWrittenOutsideNewReview": [],
+  "noRuntimeModelOrCollectionAction": true,
+  "noSavedChoicesChanged": true,
+  "browser": {
+    "rows": 98,
+    "fieldsExact": 1176,
+    "filters": [
+      {
+        "count": "98 of 98 rows · 14 NLP weeks · all 80 Production points mapped",
+        "groupsValid": true,
+        "view": "all",
+        "visible": 98
+      },
+      {
+        "count": "36 of 98 rows · 14 NLP weeks · all 80 Production points mapped",
+        "groupsValid": true,
+        "view": "overlap",
+        "visible": 36
+      },
+      {
+        "count": "51 of 98 rows · 14 NLP weeks · all 80 Production points mapped",
+        "groupsValid": true,
+        "view": "production",
+        "visible": 51
+      },
+      {
+        "count": "47 of 98 rows · 14 NLP weeks · all 80 Production points mapped",
+        "groupsValid": true,
+        "view": "nlp",
+        "visible": 47
+      }
+    ],
+    "resizingWorksAndRestores": true,
+    "noHorizontalOverflow": true,
+    "preview": "preview.png"
+  },
+  "sourceVerification": {
+    "nlpWeeks": 14,
+    "labAssessmentSpecifications": 13,
+    "nlpReviewSubdivisions": 47,
+    "aiProductionPoints": 80,
+    "allAIFragmentsResolve": true,
+    "relationshipsDistinguishDirectAndRelated": true,
+    "completedTestRecord": "ifm-answer-phase-2026-10-22",
+    "inProgressOtherChat": "ifm-draft-latency-2026-10-22",
+    "fullLmsNlpLessonsScanned": false
+  },
+  "originalPreferencesPreserved": true,
+  "likedPagePreserved": true,
+  "masterHash": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+}

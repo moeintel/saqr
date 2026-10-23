@@ -1,0 +1,44 @@
+{
+  "status": "PROPOSED ONLY; active Master and captured protected sources unchanged",
+  "sourceSha256": "994e1704d5fe3eac6ba640c7af1e2f9d805c9aa2ce31e1bbb764e80d07115e19",
+  "sourceLockMatches": true,
+  "exactUniqueBeforeAnchors": 14,
+  "replacementCount": 14,
+  "groupCount": 5,
+  "proposedBodySha256": "e87fab9be82ee01e486202966190198454633216bcdc86cff1402f56ae2dd8f6",
+  "activeFilesWritten": [],
+  "protectedSourceHashes": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V2_0_2026-10-19.md": "994e1704d5fe3eac6ba640c7af1e2f9d805c9aa2ce31e1bbb764e80d07115e19",
+    "docs/governance/reference-v2.0/SOURCE_LOCK.json": "2bf3db02c8ec079bd0b465b0e9b50f7c9df0452461787acd5d6fad427ef116fe",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_0_2026-10-19.md": "994e1704d5fe3eac6ba640c7af1e2f9d805c9aa2ce31e1bbb764e80d07115e19",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_0_2026-10-19.json": "7d59c408b0314b151b69be3ad64c332b6393206ce4a5dd86bf9d5f1712a536f1",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json": "3e7a237d4e5e4fdd4dea37ea4a8a78960ef298404983affbfc373d4c5382156f",
+    "docs/assessments/ai_in_production/proposal-draft.md": "528f240c54e9ac2b434e7c85910aeabf56d5a245aecc177105812c6935d1d29d",
+    "docs/reviews/2026-10-19-ai-in-production-revision/index.html": "60f5d54e151943d988dfafc1675e90d045c4e198519e264689a251c4ff4fd51f",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab"
+  },
+  "notes": [
+    "No runtime code or configuration written.",
+    "No course body, existing HTML or export rewritten.",
+    "All generated files live inside this separate review directory.",
+    "Reranking wording remains byte-identical to approved Master v2.0."
+  ],
+  "rerankingSectionsUnchanged": true,
+  "sectionHeadingsUnchanged": true,
+  "htmlChecks": {
+    "beforePanels": 14,
+    "afterPanels": 14,
+    "hiddenPanels": 0,
+    "collapsedDetails": 0,
+    "allAnchorsAndArtifactLinksResolve": true
+  },
+  "uiChecks": {
+    "browserReviewOpened": true,
+    "beforeAndAfterVisuallyChecked": true,
+    "fullProposedViewHasAll13Sections": true,
+    "fullViewExplicitlyMarkedNotActive": true,
+    "deliverableTabLeftAt": "index.html#evidence",
+    "proof": "before-after-preview.png"
+  },
+  "allProtectedHashesStillMatch": true
+}

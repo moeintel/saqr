@@ -20,16 +20,18 @@ _DNS = ThreadPoolExecutor(max_workers=2, thread_name_prefix="saqr-source-dns")
 
 class PageLinks(HTMLParser):
     def __init__(self):
-        super().__init__(); self.links = []; self.title = ''; self.in_title = False
+        super().__init__(); self.links = []; self.title = ''; self.in_title = False; self.anchor_labels={}; self.anchor=None
     def handle_starttag(self, tag, attrs):
         if tag == 'title': self.in_title = True
         if tag == 'a':
             value = dict(attrs).get('href')
-            if value: self.links.append(value)
+            if value and len(self.links)<500:self.links.append(value);self.anchor=value;self.anchor_labels.setdefault(value,'')
     def handle_endtag(self, tag):
         if tag == 'title': self.in_title = False
+        if tag == 'a':self.anchor=None
     def handle_data(self, data):
         if self.in_title: self.title += data
+        if self.anchor:self.anchor_labels[self.anchor]=(self.anchor_labels[self.anchor]+data)[:500]
 
 
 class Organizations(HTMLParser):
@@ -219,17 +221,17 @@ def _collection_request(entry):
     return {'status':response.status_code,'headers':saved,'body':base64.b64encode(raw).decode()}
 
 
-def parse_collection_archive(raw, *, terms, expected):
+def parse_collection_archive(raw, *, terms, expected, diagnostics=False):
     """Archive parsing has the same killable time and memory boundary as transport."""
     import base64
     process=subprocess.Popen([sys.executable,'-m','saqr.integrations.search.reader','archive-parse'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
-    payload={'body':base64.b64encode(raw).decode(),'terms':terms,'expected':expected}
+    payload={'body':base64.b64encode(raw).decode(),'terms':terms,'expected':expected,'diagnostics':diagnostics}
     try:out,_=_communicate_collection(process,json.dumps(payload).encode())
     except subprocess.TimeoutExpired:
         process.kill();process.communicate();raise ValueError('Archive parsing exceeded total time') from None
     result=json.loads(out)
     if 'error' in result:raise ValueError(result['error'])
-    return result['documents']
+    return result if diagnostics else result['documents']
 
 
 def parse_collection_page(raw, *, url, headers):
@@ -262,15 +264,16 @@ def _parse_collection_page(data):
     text=original if mime=='text/plain' else trafilatura.extract(original,url=url,include_tables=True,include_comments=False)
     if not text or len(text)<20:raise ValueError('Public source has no useful readable text')
     identity=organization_identity(original,text,url) if mime!='text/plain' else {}
-    links=[]
-    for href in page.links[:100]:
+    links=[];labels={}
+    for href in page.links[:500]:
         try:target=public_url(urljoin(url,href))
         except ValueError:continue
         if target not in links:links.append(target)
+        labels[target]=page.anchor_labels.get(href,'')
     now=utc_now()
     return {'documents':[{'url':url,'title':page.title.strip()[:240] or urlsplit(url).hostname,'text':text,
             'original_text':original,'captured_at':now,'checked_at':now,'extractor':'trafilatura-'+version('trafilatura'),**identity}],
-            'links':links[:20]}
+            'links':links[:100], 'link_labels':labels}
 
 
 if __name__ == '__main__':
@@ -282,7 +285,9 @@ if __name__ == '__main__':
         elif mode=='archive-parse':
             import base64
             from saqr.integrations.search.common_crawl import records
-            result={'documents':list(records(base64.b64decode(data['body'],validate=True),terms=data['terms'],expected=data['expected'],include_links=True))}
+            diagnostics=[]
+            result={'documents':list(records(base64.b64decode(data['body'],validate=True),terms=data['terms'],expected=data['expected'],include_links=True,diagnostics=diagnostics))}
+            if data.get('diagnostics'):result['diagnostics']=diagnostics
         else:result=ControlledPageReader()._execute(mode,url=data['url'])
     except Exception as exc:
         response=getattr(exc,'response',None)

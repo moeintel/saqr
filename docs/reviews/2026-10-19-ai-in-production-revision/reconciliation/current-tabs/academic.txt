@@ -1,0 +1,289 @@
+Academic plan updated 19 October 2026 to match the revised Production draft. Applied NLP and capstone contributions remain distinct. PDF/PPT downloads retain their previous approved versions.
+1. How the academic work fits together
+1.
+How the academic work fits together
+ACADEMIC PLAN AT A GLANCE
+One project, two Fall studies, one later capstone
+One project, two Fall studies, one later capstone
+Internal journey only
+ACADEMIC ANCHOR · ONE COMPLETE PROJECT
+Autonomous Supply Market Research and Commercial Sourcing
+One applied sourcing project supports three distinct academic contributions.
+STARTING GATE · BEFORE EVALUATION
+Confirm one credible case and the access needed to run it
+Inspect one authentic, shareable request and its quotations or correspondence; choose one category, confirm source/mailbox access and reproduce a complete sandbox workflow before assessing adaptive control.
+FALL 2026 · CONCURRENT AND INDEPENDENTLY EVALUABLE
+SECTION 2 · LANGUAGE AND EVIDENCE
+Applied NLP
+Applied NLP
+Studies whether requests, supplier evidence and quotations can be interpreted without losing conditions or making unsupported conclusions.
+Build: labelled corpus and grounded extraction/retrieval pipeline
+Evaluate: fixed documents and replayed messages
+Boundary: does not require live mailbox deployment
+SECTION 3 · RUNTIME AND RELIABILITY
+AI in Production
+AI in Production
+Studies reliable deployment and operation of the five-agent sourcing service under workload, changed requirements, delayed replies and failures.
+Build: shared five-role workflow, buyer controls and Model Service
+Evaluate: controlled runtime replay plus real-model quality, latency and cost
+Boundary: independent of NLP results; buyer retains commercial authority
+SECTION 4 · LATER FINAL SEMESTER · INDIVIDUAL
+Full project integration and model specialization
+Integrates the complete system, adds new individual work and tests SFT/DPO model specialization on fresh cases while keeping the ACC fixed.
+TECHNICAL THREAD INSIDE THE COMPLETE SOURCING PROJECT
+Keep the contribution boundaries visible
+01 NLP + retrieval construct state
+02 Assessment finds missing, stale or conflicting context
+03 ACC selects an inference-time response
+04 Workflow validates and executes
+ACADEMIC PLAN PAGE 
+01
+ /  14
+1.1 One project, three academic contributions
+1.1 One project, three academic contributions
+The Academic Plan separates one complete sourcing project into three assessed contributions. Applied NLP studies whether requests, quotations and supplier evidence can be interpreted without losing conditions or making unsupported conclusions. AI in Production studies whether the five-agent sourcing service can be deployed and operated reliably under workload, delayed replies, changed requirements and failures while preserving buyer authority and operating limits. The later individual capstone integrates the complete system, adds model specialization and evaluates new individual work on fresh cases.
+The two Fall projects run concurrently and remain independently evaluable. Applied NLP uses fixed documents and replayed messages. AI in Production isolates runtime faults with structured updates and a fixed language component, and uses real model calls to measure serving quality, latency and cost. Neither assessment depends on successful results from the other.
+Any Fall work reused in the capstone must be attributed and permitted by applicable faculty rules. The capstone must add new individual integration and fresh system and model evaluation. Faculty approval, supervision, data access and compute remain unconfirmed.
+1.2 How context control fits inside the project
+1.2 How context control fits inside the project
+As requests, quotations and conversations change over time, the system must keep the current decision state accurate. NLP and retrieval interpret the evidence and construct that state. Context assessment flags missing, conflicting, stale, ambiguous or unsupported information. The Adaptive Context Controller then chooses a bounded response before the workflow validates and executes it. The ACC remains separate from NLP, the inference engine and the agent runtime. Later SFT and DPO work tests model specialization while the ACC stays fixed.
+Working ACC/controller study title:
+Adaptive Executive Control for LLM Agents Under Context Interference
+Working research question:
+Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?
+ACADEMIC PLAN PAGE 
+02
+ /  14
+2. Applied NLP
+2.
+Applied NLP
+2.1 Academic purpose and research question
+2.1 Academic purpose and research question
+This contribution studies the language-understanding component of the sourcing service. It tests whether requests, supplier evidence and quotations can be interpreted without losing important conditions or making conclusions that the documents do not support.
+Proposed course title:
+Evidence-Grounded Supplier Discovery and Quotation Understanding
+Research question:
+Can evidence-grounded extraction and retrieval preserve requirements and quotation conditions better than direct extraction and lexical matching?
+2.2 Proposed artifact and role in the system
+2.2 Proposed artifact and role in the system
+The project will deliver a permitted, labelled set of requests, supplier records, quotations and linked correspondence, together with an evidence-grounded extraction and matching pipeline. Within the complete sourcing system, this pipeline supplies language understanding to five specialist roles: sourcing-brief development, market research, supplier qualification, supplier outreach and bounded negotiation, and commercial comparison. This assessment evaluates retrieval, extraction and evidence support; workflow reliability and procurement scoring remain separate.
+2.3 Method and evidence
+2.3 Method and evidence
+Development data will be used for prompt and schema adaptation before evidence-grounded extraction is tested. Lexical search will be compared with semantic or hybrid retrieval. A small relation classifier or reranker will be trained only if the available labels are sufficient. Arithmetic, unit normalization and explicit mandatory-condition checks remain deterministic.
+The evidence base will use permitted authentic requests, quotations and correspondence, together with public supplier and catalog material and relevant official sources. Labels will identify requirements, commercial conditions, supporting passages and the final case state. Replayed messages and sandbox mailboxes will represent delays, revisions and interruptions. Simulation can test the method but cannot establish live sourcing value.
+ACADEMIC PLAN PAGE 
+03
+ /  14
+2.4 Evaluation design
+2.4 Evaluation design
+The study will compare lexical with semantic or hybrid retrieval, direct with evidence-constrained extraction, and prompted relation labels with a small supervised classifier or reranker where feasible. It will measure critical-condition precision and recall, quotation-field accuracy, retrieval quality, source support and unsupported suitability conclusions.
+Source-span constraints and relation or condition features will be removed separately to test their contribution. Documents, model access and development budgets will be matched across comparisons. The simpler baseline will be retained unless added grounding or adaptation improves held-out condition accuracy and source support enough to justify its cost. Fixed documents and replayed messages keep this evaluation independent of mailbox deployment. Preliminary results are not required for the proposal.
+2.5 Course requirements and sources
+2.5 Course requirements and sources
+Applied Natural Language Processing · Professor Artem Shelmanov
+Item
+Recorded requirement
+Timing
+30 September 2026 · 15:59 LMS time
+Submission
+One PDF: 1–2 main proposal pages in Times New Roman with justified body text, plus an optional references page; use the five required sections in the stated order.
+Ownership
+Group project; team size and members not recorded
+ · 
+ · 
+ACADEMIC PLAN PAGE 
+04
+ /  14
+3. AI in Production
+3.
+AI in Production
+3.1 Academic purpose and research question
+3.1 Academic purpose and research question
+This contribution studies deployment and operation of the five-agent sourcing service for full-case delegation, direct specialist work and inspectable outcomes. It tests reliability under increasing workload, delayed replies, changing requirements and process failures while preserving buyer authority and declared quality, latency, throughput and total-cost limits.
+Proposed course title:
+Reliable Autonomous Sourcing with Persistent Agent State
+Research question:
+Can Saqr’s five-agent sourcing service be deployed and operated reliably under increasing workload, delayed supplier replies, changing requirements and process failures, while preserving buyer authority and meeting defined quality, latency, throughput and total cost limits?
+3.2 Proposed system artifact
+3.2 Proposed system artifact
+Deploy and operate the five-agent sourcing service for full-case delegation, direct specialist work and inspectable outcomes. Use one durable case, buyer mandate, shared Model Service, explicit role handoffs and deterministic action/commercial gates. NLP/retrieval construct state; assessment emits signals; ACC selects a bounded response before workflow validation. Controlled structured-event replays with a fixed language component isolate runtime faults; real model calls measure model-facing quality, latency, structured-output failures and full cost. Evaluate ACC separately under matched conditions.
+ACADEMIC PLAN PAGE 
+05
+ /  14
+3.3 Method and evidence
+3.3 Method and evidence
+Five bounded specialist agents cover the brief, market research, qualification, outreach and negotiation, and commercial intelligence. Buyers can delegate a case or enter through a specialist while retaining shared requirements, evidence and authority. Routine supplier exchanges are autonomous inside a confirmed mandate. Buyers control material requirement changes, exceptions and commercial decisions. Outlook/Microsoft 365 and the complete live communications workspace remain planned integration work; buyer-approved award/rejection notices remain a separate planned extension beyond quotation readiness.
+BPMN will describe process steps, messages, waits and exceptions; DMN will define eligibility and escalation rules; W3C PROV will record evidence lineage; MCDA and rated-criteria guidance will support offer comparison; and NIST AI RMF will guide risk identification, testing and monitoring. The current authoritative links remain attached to these methods.
+ · 
+ · 
+ · 
+ · 
+ · 
+A proposed same-image API and case worker share persistent case records, source files, outbox and accounting receipts on one host. A separate finite public-collection worker remains isolated from private cases and mailbox access. One validated runtime model is accessed through Model Service; K2 is the preferred candidate family, not a validated endpoint. Buyer, operator, data/model owner and release-owner responsibilities govern access, incidents and release. Record outbound intents, reconcile uncertain sends and recheck current authority before execution. Evaluate workload, failures, monitoring and backup/rollback in separate development, replay and permitted pilot environments; simulation alone cannot establish live sourcing value.
+3.4 Evaluation design
+3.4 Evaluation design
+The study will measure usable packages, mandatory-condition coverage, buyer work and corrections where observed, direct-task continuation, duplicate or unauthorized effects, recovery, stale actions, serving quality, latency, throughput and full cost including failed/incomplete work. The unchanged controller study compares four systems: a fixed sourcing workflow; a general agent with case isolation, versioning and retrieval; full context refresh; and the same agent with ACC. Match model, tools, evidence and total operating budget. Preserve 40 episodes: 12 development, 8 validation and 20 held-out cases; 20 cases × 4 variants × 3 repeats gives 240 main runs.
+Compare adaptive and fixed interventions and full refresh using the same agent and evidence store. Count missed errors, unnecessary interventions and all recovery cost; budget ablations separately from the 240 main runs. Retain the stronger simpler baseline unless adaptation justifies its quality and full cost. Structured-event tests isolate runtime behavior independently of NLP progress; real-model calls establish model-facing serving measurements. Freeze acceptance limits, labels and resources before held-out execution. Reduced buyer effort and any advantage over SAP remain hypotheses, not reported results.
+ACADEMIC PLAN PAGE 
+06
+ /  14
+3.5 Course requirements and sources
+3.5 Course requirements and sources
+Artificial Intelligence in Production · Professor Manzoor Khan
+Item
+Recorded requirement
+Timing
+30 September 2026 · 00:00 (LMS display; timezone unspecified)
+Submission
+Proposal with 11 sections and a published rubric. File format, page limit and team size are not stated.
+Ownership
+Project team size not stated in the proposal brief
+ · 
+ · 
+ACADEMIC PLAN PAGE 
+07
+ /  14
+4. Full individual capstone
+4.
+Full individual capstone
+4.1 Academic purpose and individual contribution
+4.1 Academic purpose and individual contribution
+The later individual capstone is the complete sourcing project, including the model. It integrates market research, autonomous routine supplier communication, offer comparison, accumulated supplier and pricing knowledge, and the inference-time Adaptive Context Controller. A separate SFT and DPO study tests model specialization while holding the ACC fixed.
+The capstone will deliver the integrated system and a reviewed sourcing-decision dataset. Any inherited Fall work must be attributed and reused only under applicable faculty conditions. New individual integration and fresh system and model evaluation across the five specialist roles must demonstrate the capstone contribution.
+4.2 Model-specialization question
+4.2 Model-specialization question
+Working model-specialization study title:
+Preference-Adapted K2 for Evidence-Grounded Autonomous Sourcing
+Focused model-training question:
+Does preference-based adaptation of K2 improve evidence-grounded sourcing decisions beyond supervised fine-tuning, particularly when supplier terms are conditional, revised, conflicting, or incomplete?
+Hypothesis:  Preference-based adaptation will reduce unsupported conclusions and mandatory-condition errors while improving appropriate clarification and escalation behavior.
+ACADEMIC PLAN PAGE 
+08
+ /  14
+4.3 Method and evidence
+4.3 Method and evidence
+Select one feasible K2 starting checkpoint after checking its licence, sourcing-task quality, response and tool format, training resources and serving requirements. Base K2 means that selected version before this project’s sourcing-specific training; it may already include general instruction or reasoning training. Use a strong prompt, then create one SFT checkpoint from reviewed sourcing demonstrations. From that same SFT checkpoint, create two alternatives: SFT plus DPO, and further SFT on the preferred answers without DPO. Keep the ACC policy, tools, response format, assessment thresholds and any model used for assessment fixed. Evaluation will use fresh cases, with a separately budgeted transfer test where feasible. If no K2 candidate passes the gate, revise the model-family decision explicitly.
+The dataset will use permitted sourcing cases, correct demonstrations and preferred and rejected alternatives with decision-time evidence and reviewer judgments. Fresh capstone cases will remain separate from both Fall studies, and related requests, suppliers and revision chains will be grouped to prevent leakage. The author will lead domain review; a second reviewer, data permissions, review capacity and compute remain unconfirmed.
+4.4 Evaluation design
+4.4 Evaluation design
+The complete system will be evaluated on usable sourcing packages, mandatory-condition coverage, buyer intervention, recovery and full operating cost using fresh cases. Individual decision tests give every model the same request, decision-time evidence and permitted actions. Complete workflow tests share starting records, permitted sources, replayed event schedules, communication opportunities and operating limits; later evidence may differ because model choices can lead to different searches or follow-ups.
+Compare four versions built from one selected K2 starting checkpoint: strong-prompt base; the same base after SFT; the same SFT checkpoint plus DPO; and the same SFT checkpoint trained further on the preferred answers without DPO. Score unsupported conclusions, mandatory-condition errors, appropriate, missed and unnecessary clarification or escalation, ordinary-case regressions, sourcing-package quality and full cost. The fourth alternative tests benefit beyond more preferred-answer SFT, but DPO also uses rejected answers and preference relationships, so it cannot isolate every training-information difference. Accumulated knowledge will be evaluated separately so it cannot be mistaken for a training benefit.
+The prompted or supervised baseline will be retained if DPO fails to improve held-out decision quality enough to justify its full cost, causes unacceptable regressions or lacks credible independent evaluation. Negative and inconclusive outcomes will be reported. Final scope and supervision remain unconfirmed.
+ACADEMIC PLAN PAGE 
+09
+ /  14
+4.5 Course requirements and sources
+4.5 Course requirements and sources
+Individual Capstone & Supervision · Professor Manzoor Khan · prospective supervisor
+Item
+Recorded requirement
+Timing
+Act soon · exact date not supplied
+Suggested preparation
+Suggested preparation (internal plan): develop the complete integrated sourcing project, including model specialization, for discussion, covering the business problem, individual technical contribution, implementation and deployment path, fresh evaluation and measurable impact.
+Ownership
+Individual project; supervisor and committee not confirmed
+ · 
+ · 
+ACADEMIC PLAN PAGE 
+10
+ /  14
+5. What I will learn and apply
+5.
+What I will learn and apply
+Master project-to-knowledge map
+Master project-to-knowledge map
+This master map connects the project work to the AI knowledge you will learn or apply and the evidence that will show it. The academic-home labels organize the map inside this plan; they do not replace the official syllabi or promise that every item is taught only in one course.
+MAIN ACADEMIC HOME
+PROJECT COMPONENT
+AI KNOWLEDGE I WILL LEARN OR APPLY
+EVIDENCE I WILL PRODUCE
+Phase 1 · Build and evaluate the sourcing system
+Applied NLP
+1.1 Understand requests and replies
+Text processing and extraction; classification and generation; LLM prompting and structured outputs; conditional supervised classification.
+Requirements and offer records with numbers, units, conditions, source passages and unresolved questions.
+Applied NLP
+1.2 Discover suppliers and verify claims
+Keyword, embedding and hybrid search; ranking; retrieval-augmented generation (RAG); entity matching; conditional supervised reranking.
+Evidence-backed shortlist with explicit unknowns and measured retrieval/extraction errors.
+AI in Production
+1.3 Run sourcing and communication
+Agentic AI, reasoning and tool use; workflow reliability and persistence; rule-based reasoning and numerical validation.
+Traceable conversations and recommendation or explained incomplete result, with retry and duplicate-send tests.
+AI in Production
+1.4 Keep decisions current
+Context and executive control: NLP/retrieval construct state, assessment produces signals, ACC selects a bounded response, runtime validates and executes.
+Intervention records tying changed evidence to rechecked decisions.
+ACADEMIC PLAN PAGE 
+11
+ /  14
+MAIN ACADEMIC HOME
+PROJECT COMPONENT
+AI KNOWLEDGE I WILL LEARN OR APPLY
+EVIDENCE I WILL PRODUCE
+AI in Production
+1.5 Deploy and protect
+System architecture and containers; model/mailbox/storage APIs; security, privacy and governance; human–AI interaction.
+Working service with case access, tool limits, buyer clarification and inspectable evidence.
+AI in Production
+1.6 Monitor and maintain
+Monitoring and observability; MLOps/LLMOps version, release, reproduction and rollback controls.
+Actionable alerts, experiment records and tested releases with recovery.
+AI in Production
+1.7 Test quality, capacity and cost
+Evaluation and robustness; hallucination/unsupported-claim checks; scaling and inference economics; controlled experiments.
+Matched baseline results for accuracy, completion, recovery, response time, token use and full cost.
+Phase 2 · Build reusable knowledge and reviewed experience
+Shared foundation
+2.1 Maintain supplier and pricing knowledge
+Data engineering, source-linked knowledge stores, memory retrieval and freshness checks.
+Reusable supplier and price history with dates, versions, access limits and original sources.
+Shared foundation
+2.2 Prepare reviewed examples
+Dataset design and annotation; human feedback and preference data; reviewer agreement and basic bias checks.
+Permitted demonstrations and preference pairs with reasons, corrections, alternatives and reviewer judgments.
+Shared foundation
+2.3 Keep evaluation independent
+Grouped train/development/test splits, time cutoffs and leakage prevention.
+Reserved cases with documented separation and overlap checks.
+Later capstone
+2.4 Test accumulated knowledge — conditional
+Chronological knowledge-growth evaluation with fixed model/controller and collection/freshness cost.
+Evidence of whether prior verified records improve later requests.
+ACADEMIC PLAN PAGE 
+12
+ /  14
+MAIN ACADEMIC HOME
+PROJECT COMPONENT
+AI KNOWLEDGE I WILL LEARN OR APPLY
+EVIDENCE I WILL PRODUCE
+Phase 3 · Later post-training model specialization and evaluation
+Later capstone
+3.1 Train candidate models
+Transfer learning and SFT; DPO; conditional LoRA; reproducible training experiments and compute measurement.
+Versioned base, supervised and preference-trained candidates/adapters with settings, checkpoints, memory, time and cost.
+Later capstone
+3.2 Evaluate learned decisions
+Controlled base/SFT/DPO comparison; same-example control; uncertainty; performance in new settings and gains from additional training data, where feasible.
+Held-out gains or regressions, plus separately feasible transfer and data-growth results.
+Later capstone
+3.3 Release a tested model
+Model serving, privacy/regression gates, limited pilot and rollback.
+Versioned service or a documented decision to retain the baseline.
+Sources retained with the table: Applied NLP syllabus, AI in Production syllabus and the AI Brain concept map. Conditional items still depend on data, compute and separately funded evaluation.
+ACADEMIC PLAN PAGE 
+13
+ /  14
+6. First implementation and access
+6.
+First implementation and access
+The starting scope
+The starting scope
+The full workflow is preserved, with one category, one jurisdiction, one mailbox and one primary document language as the first implementation. Real requests/quotes, permitted source access, test contacts, annotation capacity and API funding remain unconfirmed.
+First milestone
+First milestone
+Inspect one authentic, shareable request and its quotations or correspondence; choose one category, confirm source/mailbox access and reproduce a complete sandbox workflow before assessing adaptive control.
+ACADEMIC PLAN PAGE 
+14
+ /  14

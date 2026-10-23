@@ -1,6 +1,6 @@
 """Offline local retrieval controls. Similarity never grants source authority."""
 from typing import Literal
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator, model_serializer
 import hashlib
 import json
 
@@ -79,6 +79,7 @@ class RerankerManifest(Strict):
 class RerankingControl(Strict):
     passage_policy: Literal['exact-channel-anchors-v1'] = 'exact-channel-anchors-v1'
     mode: Literal['off','shadow','experiment'] = 'off'
+    recorded_data_approval: str | None = Field(default=None,min_length=20,max_length=1000,exclude_if=lambda value:value is None)
     manifest: RerankerManifest | None = None
     candidates_per_pool: Literal[20] = 20
     passages_per_candidate: Literal[2] = 2
@@ -93,11 +94,15 @@ class RerankingControl(Strict):
     @model_validator(mode='after')
     def configured(self):
         if self.mode!='off' and self.manifest is None:raise ValueError('Review a local reranker manifest first')
+        if self.recorded_data_approval is not None:
+            if len(self.recorded_data_approval.strip())<20 or self.mode!='experiment' or not self.manifest or self.manifest.fixture:
+                raise ValueError('Recorded-data reranking activation needs applied mode, real artifacts and an explicit approval note')
         return self
 
 
 class RetrievalControl(Strict):
     mode: Literal['bm25','hybrid_shadow','hybrid'] = 'bm25'
+    recorded_data_approval: str | None = Field(default=None,min_length=20,max_length=1000,exclude_if=lambda value:value is None)
     manifest: EmbeddingManifest | None = None
     offline_only: Literal[True] = True
     candidate_depth: Literal[20] = 20
@@ -116,14 +121,28 @@ class RetrievalControl(Strict):
         if self.mode!='bm25' and self.manifest is None:raise ValueError('Review a local encoder manifest first')
         if self.mode=='hybrid' and self.min_similarity is None:raise ValueError('Hybrid requires a reviewed development-calibrated similarity floor')
         if self.mode=='hybrid_shadow' and self.reranking.mode=='experiment':raise ValueError('Hybrid shadow cannot apply reranked output')
+        if self.recorded_data_approval is not None:
+            if len(self.recorded_data_approval.strip())<20 or self.mode!='hybrid' or not self.manifest or self.manifest.fixture:
+                raise ValueError('Recorded-data hybrid activation needs hybrid mode, real artifacts and an explicit approval note')
         return self
 
 
 class EmbeddingBuild(Strict):
+    @model_serializer(mode='wrap')
+    def preserve_legacy(self,handler):
+        value=handler(self)
+        if self.parent_authorization is None:value.pop('parent_authorization',None)
+        if not self.this_case_only:value.pop('this_case_only',None)
+        if not self.meaningful_leads:value.pop('meaningful_leads',None)
+        return value
+
     expected_config_id: str = Field(min_length=1,max_length=160)
     request_key: str = Field(min_length=3,max_length=160)
-    pool: Literal['public_index','internal_directory']
+    pool: Literal['public_index','internal_directory','saved_case']
     case_id: str | None = Field(default=None,min_length=3,max_length=160)
+    parent_authorization: str | None = Field(default=None,pattern=r'^[a-f0-9]{64}$')
+    this_case_only: bool = False
+    meaningful_leads: bool = False
     category: str = Field(default='Marketing & Media',min_length=2,max_length=120)
     area: str = Field(default='Dubai',min_length=2,max_length=160)
     language: Literal['en'] = 'en'

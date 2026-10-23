@@ -1,0 +1,118 @@
+{
+  "date": "2026-10-21",
+  "scope": "Approved evidence eligibility and single bounded correction using the saved received response",
+  "status": "implemented and verified offline",
+  "approval": "APPROVAL.json",
+  "policy": "public-evidence-correction-v1",
+  "maximum_corrections_per_investigation": 1,
+  "changes": [
+    "Project the same native condition/source eligibility rules into public model context; directory clues remain lead-only",
+    "Correct a known received typed evidence failure once under existing action/budget/lease ledgers and final-review reserve",
+    "Bind dispatch and publication to original authority, case/brief, corpus/access/source, model, receipt and deadline",
+    "Retain rejected proposals natively while withholding them from ordinary API/model context",
+    "Keep failed/uncertain/cancelled or changed work inspectable; no replay or silent allowance reset"
+  ],
+  "audit_repairs": [
+    "Removed repeated goal metadata to stay within the existing 25 KiB bound without truncating the full request",
+    "Added fresh native active-brief validation at correction publication",
+    "Native parent proof, exact proposal digest, authorization and single dispatch survive restart/concurrency",
+    "Correction status display escapes messages and retains five report sections and blocked handover"
+  ],
+  "checks": {
+    "backend": {
+      "command": "cd backend && uv run pytest",
+      "passed": 1153,
+      "warnings": 3,
+      "seconds": 286.24
+    },
+    "web": {
+      "command": "cd web && npm test",
+      "passed": 587,
+      "failed": 0
+    },
+    "syntax": "npm run check passed",
+    "build": "npm run build passed",
+    "focused_native_correction_regressions": 24,
+    "frozen_saved_response_replay": "passed; sockets disabled",
+    "native_database_privacy_audit": "all native tables unchanged; owner access and other-account denial verified for all 616 ERP suppliers"
+  },
+  "saved_response_proof": {
+    "original_received_bad_response_rejected": true,
+    "authored_second_response_accepted": true,
+    "report": "Partial",
+    "starting_rows": 4,
+    "handover_available": false,
+    "known_model_actions_in_disposable_copy": 2,
+    "private_copy_local_hybrid_tinybert_applied": true,
+    "checkpoint_ms": [
+      689.097,
+      427.991
+    ],
+    "warning": "The corrected second response was authored offline. This proves bounded handling, not live model self-correction success, independent ranking quality, supplier qualification or release readiness."
+  },
+  "native_privacy": {
+    "private_suppliers": 616,
+    "other_account_denied": 616,
+    "all_needs_review": true,
+    "operational_data_unchanged": true,
+    "native_database_unchanged_before_runtime_check": true,
+    "expected_anonymous_denial_audit_added": 1,
+    "hybrid_on": true,
+    "tinybert_on": true,
+    "mail_and_external_actions_disabled": true,
+    "new_http_requests": 0,
+    "new_external_model_calls": 0,
+    "messages_purchases": 0,
+    "public_allowance_used": 370,
+    "public_allowance_limit": 370,
+    "environment_unchanged": true,
+    "master_unchanged": true,
+    "integrity": "ok",
+    "no_active_jobs": true
+  },
+  "evidence_sha256": {
+    "FROZEN_REPLAY.json": "19f9cf878da9983950fd68ef00be27e764e37a119593246aca322f17925db02e",
+    "NATIVE_AUDIT.json": "33f452e1c1921d8b882d0567b3d1ee4c0c1b550d2e19819fe33c7993feb0fb10",
+    "FROZEN_RESULT.json": "7af86bce3baa299a9d463ee1881533922316114b11f8a1a8749408e106628de5",
+    "backend-full.log": "8ce97e699b20e0709effe326c5a606d0c2de24b564e7fbced4ce1a4cc816f1cf",
+    "web-test.log": "1d8112e5027dc1d843ad9ecdcd1355ca6c455a53d361eec12a08aecf0aaada3b",
+    "web-check.log": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+    "web-build.log": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+    "RUNTIME_PROOF.json": "1a176aa557a7cf1fb7e0f0831928980d14e456ec3beab13519934669331758aa",
+    "FINAL_SCOPE_AUDIT.json": "3e80e3c45d4981be0bb4afb2eeced4b1c84a513f5b7253d89b429f3355b2b49e",
+    "web-test-final.log": "c0b1ad1d86f29fe036b7520d0ba86456ad155929c4ead468660a352809b95854"
+  },
+  "raw_evidence_location": "OS-owner private storage outside repository; native supplier rows, response bodies, DB and environment files are not included",
+  "concepts": "CONCEPT_SYNC.json: four research/team views updated, other eight byte-identical",
+  "locked_master": "unchanged",
+  "runtime": {
+    "api_health": 200,
+    "anonymous_directory": 401,
+    "existing_workers_restored": 4,
+    "mailbox_worker": false,
+    "jobs_created_or_resumed": 0,
+    "configuration_unchanged": true,
+    "hybrid_tinybert_on": true,
+    "supplier_messages_purchases_disabled": true
+  },
+  "remaining": [
+    "A fresh real model correction has not been run; the saved second answer is explicitly authored",
+    "Current five-supplier condition coverage, full final evidence review and selected Qualification handover remain unproven",
+    "All 616 ERP suppliers remain Needs review; imported names/categories do not establish service-area/capability",
+    "Independent relevance labels, measured quality benefit and deployment/full-cost validation remain release gates"
+  ],
+  "exclusions": [
+    "No crawling, external model/API call, supplier messages or purchases",
+    "No ERP edits, sharing, review approval or identity promotion",
+    "No new role, provider, hosted service, model or schema",
+    "No locked proposal update, unrelated concept change, commit, push or merge"
+  ],
+  "scope_verification": {
+    "snapshot_files": 715,
+    "approved_changed_files": 16,
+    "new_code_tests": 2,
+    "changed_concepts": 4,
+    "preserved_concepts": 8,
+    "exact_successor_check": "passed"
+  }
+}

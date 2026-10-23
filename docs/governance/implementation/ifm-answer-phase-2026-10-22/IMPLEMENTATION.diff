@@ -1,0 +1,216 @@
+--- before/backend/src/saqr/model_service/providers/openai_compatible.py
++++ backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -86,6 +86,11 @@
+             # Publisher's inference recipe. Greedy sampling at zero repeatedly
+             # exhausted the live reasoning budget without a final answer.
+             body.update(temperature=1.0,top_p=.95)
++            if request.task == 'research_review':
++                # Continue after IFM's closed thinking section. Low effort alone
++                # still opens reasoning and can spend the whole answer budget.
++                body['messages'].append({'role':'assistant','content':'','reasoning_content':''})
++                body.update(add_generation_prompt=False,continue_final_message=True)
+             schema=_ifm_schema(request.response_schema)
+             if _schema_vocabulary(schema)>5000:
+                 raise ModelUnavailable('The structured response exceeds the IFM schema vocabulary allowance; narrow the request before dispatch.',attribution={'not_sent':True})
+--- before/backend/src/saqr/workflows/research_methods.py
++++ backend/src/saqr/workflows/research_methods.py
+@@ -10,8 +10,8 @@
+ from saqr.evidence.reuse import find_reusable_knowledge
+ from saqr.storage.database import json_text, read_json, utc_now
+ 
+-REVIEW_PROMPT_VERSION = 'market-research-review-v9-evidence-roles'
+-REPORT_REVIEW_POLICY = 'complete-report-review-v6-evidence-roles'
++REVIEW_PROMPT_VERSION = 'market-research-review-v10-answer-phase'
++REPORT_REVIEW_POLICY = 'complete-report-review-v7-answer-phase'
+ 
+ 
+ def report_review_enabled(state):
+--- before/AGENTS.md
++++ AGENTS.md
+@@ -360,3 +360,24 @@
+ 
+ 
+ Measured outcome of that one approved test: six new actions and four model attempts; cumulative actions 52 of 67. The draft returned two public leads and two local private leads, then review stopped at an output-limit failure after 12 of 33 material items. The native report remains provisional and handover blocked. The earlier 46 actions and charges remain exact; no top-up or hidden retry occurred. Verified terminal time is 1,655.780425 seconds, not the initial 1,750.139912. The one validation has been used; remaining capacity alone does not authorize a new run. All 616 suppliers and 2,414 directory records remain unchanged and owner-only, hybrid/TinyBERT active, and no collection, messages or purchases. Full check totals are 1,390 backend and 609 frontend tests, plus frontend syntax/build. Current measured guide and verification above retain the failure honestly.
++
++
++## IFM final-answer review phase · approved 22 October 2026
++
++This is the current successor to the evidence-role repair. Low effort still opens the published IFM thinking section; the previous real run reviewed 12 of 33 items, then exhausted 32,768 reasoning/output tokens. That failure and all earlier history remain intact.
++
++- Only IFM research_review requests append an assistant message with empty content and empty reasoning_content, set add_generation_prompt=false and continue_final_message=true. The published IFM template renders a closed empty thinking section before generation. Keep the same exact public prompt, strict keyed schema, 32,768-token output, 60-second timeout and native accounting. Planning, other tasks/models, parsing and evidence rules are unchanged. Endpoint support and semantic quality require real validation; never silently fall back to the old protocol.
++- Fresh confirmed Start freezes review v10 and complete-report-review-v7-answer-phase. Older investigations cannot acquire current authority by resuming. Preserve every item, condition, quote, date, source/access check, complete source scan and joint adjudication. No missing item, unclear verdict, changed source or unsafe citation can become a pass.
++- The user approved one Saved-only real validation: retain all 52 actions/charges, raise total native ceiling 67→80, at most 28 new actions and 26 model requests. Add exactly three active minutes to the verified 1,655.780425 seconds, yielding 1,835.780425 seconds. Tied ceilings become 3,840,000 model units and 160 tool credits. Apply only through native controls; no SQL reset, new case, further top-up or hidden retry. The existing one substantive correction must be followed by complete re-review within the same allowance.
++- Keep all 616 owner-only Needs review suppliers and 2,414 directory records unchanged; hybrid/TinyBERT remain the local approved trial. No crawling, messages, purchases, private sharing, executed handover, routing/model replacement, locked proposal change or Git publishing. Synchronize exactly four research/team concept views; preserve the other eight and unrelated work.
++
++Current implementation and measured status: `docs/reviews/2026-10-22-ifm-answer-phase/index.html`; exact scope, predecessor bytes and checks: `docs/governance/implementation/ifm-answer-phase-2026-10-22/`. A fully reviewed Partial report can complete the bounded research task; it is not supplier qualification or independent quality promotion. Incomplete or rejected review stays blocked.
++
++
++Measured final outcome of the approved answer-phase test: both the first draft request and Moe’s separately approved single continuation timed out at the unchanged 60-second limit, without a usable response or reported provider usage. No review request ran, so the answer-phase repair’s live endpoint compatibility and full completion remain unproven. Do not label this as another observed review-format failure or infer the remote cause from an absent response. The report is Blocked/provisional, with no complete material review or handover.
++
++Two successful local searches and two failed model attempts add four actions, retaining all 52 predecessors exactly: cumulative 56/80. Both uncertain conservative charges remain (134,612 new model units; cumulative 797,845). Native source mode, original fixed deadline and ceiling are unchanged; no further top-up or hidden retry ran. Stored terminal active balance is 1,409.333732 seconds; that balance alone authorizes no new run. The expressly approved continuation has been used and no second continuation is authorized.
++
++Hybrid and applied TinyBERT executed in the private directory and public-index lanes. Four directory records and eight public pages were returned; zero saved-case matches. These are records/pages, not supplier counts. The provisional projection shows two private leads and one public-source lead, without qualified suppliers or synthesized findings. All 616 owner-only Needs review suppliers and 2,414 records are unchanged; 616 owner reads and 616 denials to the other active principal passed. No private source or imported private name reached either model request. No crawling, current-site read, supplier message, purchase or handover occurred. Ordinary services are restored and temporary observation/awake instrumentation removed.
++
++Checks: 40 focused active tests including 16 new regressions; all 1,406 backend tests passed (three existing warnings), and all 609 frontend tests plus check/build passed. Request construction, exact source/item preservation and failure accounting are proven offline; a successful fresh real-model review remains necessary. Current guide and sanitized verification above distinguish implementation from runtime completion; the complete native output and both failure receipts remain in a private local artifact.
+--- before/README.md
++++ README.md
+@@ -1,6 +1,6 @@
+ <!-- unified-research-v2-2026-10-21:start -->
+ 
+-> Current Market Research repair, 22 October: public execution facts distinguish bounded search from acquisition; directory leads remain separate from supplier proof. IFM review requests lower effort and keeps strict final-answer decoding. The latest real test remains blocked after 12 of 33 review items; complete evidence review is still required. [Implementation, checks and measured validation](docs/reviews/2026-10-22-agent-completion-repair/index.html). The 616 suppliers stay private; hybrid/TinyBERT stay on. No crawling, supplier messages or purchases are authorized.
++> Current Market Research repair, 22 October: the final-answer review repair and full checks are implemented, but the real Saved-only test remains Blocked: both draft requests timed out before review. Hybrid/TinyBERT and privacy checks passed; review endpoint support and end-to-end completion remain unproven. [Actual result and audit](docs/reviews/2026-10-22-ifm-answer-phase/index.html#validation). The 616 suppliers remain private; no crawling, supplier messages or purchases.
+ ## Current local Market Research · audited v2, 21 October 2026
+ 
+ The current approved local flow is one Confirm/Start → permitted saved-case, private-directory and public-index checkpoint → finite focused public collection → native local cache builds → automatic re-query → BM25/vector fusion and local TinyBERT → privacy-safe five-part report → buyer-selected Qualification handover. Source opt-outs are enforced natively; unsupported public scope is unavailable, never searched-zero. Private ERP and saved-case text, including derived names/history/questions, stay local. The external model receives the typed request and permitted public evidence only.
+--- before/backend/README.md
++++ backend/README.md
+@@ -1,6 +1,6 @@
+ <!-- unified-research-v2-2026-10-21:start -->
+ 
+-> Current Market Research repair, 22 October: public execution facts distinguish bounded search from acquisition; directory leads remain separate from supplier proof. IFM review requests lower effort and keeps strict final-answer decoding. The latest real test remains blocked after 12 of 33 review items; complete evidence review is still required. [Implementation, checks and measured validation](../docs/reviews/2026-10-22-agent-completion-repair/index.html). The 616 suppliers stay private; hybrid/TinyBERT stay on. No crawling, supplier messages or purchases are authorized.
++> Current Market Research repair, 22 October: the final-answer review repair and full checks are implemented, but the real Saved-only test remains Blocked: both draft requests timed out before review. Hybrid/TinyBERT and privacy checks passed; review endpoint support and end-to-end completion remain unproven. [Actual result and audit](../docs/reviews/2026-10-22-ifm-answer-phase/index.html#validation). The 616 suppliers remain private; no crawling, supplier messages or purchases.
+ ## Current local Market Research · audited v2, 21 October 2026
+ 
+ The current approved local flow is one Confirm/Start → permitted saved-case, private-directory and public-index checkpoint → finite focused public collection → native local cache builds → automatic re-query → BM25/vector fusion and local TinyBERT → privacy-safe five-part report → buyer-selected Qualification handover. Source opt-outs are enforced natively; unsupported public scope is unavailable, never searched-zero. Private ERP and saved-case text, including derived names/history/questions, stay local. The external model receives the typed request and permitted public evidence only.
+--- before/docs/architecture.md
++++ docs/architecture.md
+@@ -1,6 +1,6 @@
+ ## Requirement-screened Market Research · approved 21 October 2026
+ 
+-Current implementation: [Market Research evidence roles and completion](reviews/2026-10-22-agent-completion-repair/index.html). Lower-effort bounded review, distinct model failures and honest retrieval coverage. The latest real test remains blocked after 12 of 33 items; earlier dated checkpoints below remain history.
++Current implementation: [IFM final-answer review phase](reviews/2026-10-22-ifm-answer-phase/index.html). Exact evidence and complete review remain required; measured real status is recorded in the guide.
+ 
+ A fresh confirmed supplier investigation now freezes `requirement-screen-v1` alongside the complete native comparison rule: stable key, value, operator/type, unit/tolerance, mandatory status, validity and brief version. One action-local deterministic screen reuses the existing Qualification comparator after native source/identity/context/date checks. Current permitted native facts can exclude only the exact subject they contradict. Unknown, stale, unbound, incomparable or conflicting facts remain Unknown; preferences never exclude. A failing item/offer does not reject its whole supplier.
+ 
+@@ -866,3 +866,24 @@
+ 
+ 
+ Measured outcome of that one approved test: six new actions and four model attempts; cumulative actions 52 of 67. The draft returned two public leads and two local private leads, then review stopped at an output-limit failure after 12 of 33 material items. The native report remains provisional and handover blocked. The earlier 46 actions and charges remain exact; no top-up or hidden retry occurred. Verified terminal time is 1,655.780425 seconds, not the initial 1,750.139912. The one validation has been used; remaining capacity alone does not authorize a new run. All 616 suppliers and 2,414 directory records remain unchanged and owner-only, hybrid/TinyBERT active, and no collection, messages or purchases. Full check totals are 1,390 backend and 609 frontend tests, plus frontend syntax/build. Current measured guide and verification above retain the failure honestly.
++
++
++## IFM final-answer review phase · approved 22 October 2026
++
++This is the current successor to the evidence-role repair. Low effort still opens the published IFM thinking section; the previous real run reviewed 12 of 33 items, then exhausted 32,768 reasoning/output tokens. That failure and all earlier history remain intact.
++
++- Only IFM research_review requests append an assistant message with empty content and empty reasoning_content, set add_generation_prompt=false and continue_final_message=true. The published IFM template renders a closed empty thinking section before generation. Keep the same exact public prompt, strict keyed schema, 32,768-token output, 60-second timeout and native accounting. Planning, other tasks/models, parsing and evidence rules are unchanged. Endpoint support and semantic quality require real validation; never silently fall back to the old protocol.
++- Fresh confirmed Start freezes review v10 and complete-report-review-v7-answer-phase. Older investigations cannot acquire current authority by resuming. Preserve every item, condition, quote, date, source/access check, complete source scan and joint adjudication. No missing item, unclear verdict, changed source or unsafe citation can become a pass.
++- The user approved one Saved-only real validation: retain all 52 actions/charges, raise total native ceiling 67→80, at most 28 new actions and 26 model requests. Add exactly three active minutes to the verified 1,655.780425 seconds, yielding 1,835.780425 seconds. Tied ceilings become 3,840,000 model units and 160 tool credits. Apply only through native controls; no SQL reset, new case, further top-up or hidden retry. The existing one substantive correction must be followed by complete re-review within the same allowance.
++- Keep all 616 owner-only Needs review suppliers and 2,414 directory records unchanged; hybrid/TinyBERT remain the local approved trial. No crawling, messages, purchases, private sharing, executed handover, routing/model replacement, locked proposal change or Git publishing. Synchronize exactly four research/team concept views; preserve the other eight and unrelated work.
++
++Current implementation and measured status: `docs/reviews/2026-10-22-ifm-answer-phase/index.html`; exact scope, predecessor bytes and checks: `docs/governance/implementation/ifm-answer-phase-2026-10-22/`. A fully reviewed Partial report can complete the bounded research task; it is not supplier qualification or independent quality promotion. Incomplete or rejected review stays blocked.
++
++
++Measured final outcome of the approved answer-phase test: both the first draft request and Moe’s separately approved single continuation timed out at the unchanged 60-second limit, without a usable response or reported provider usage. No review request ran, so the answer-phase repair’s live endpoint compatibility and full completion remain unproven. Do not label this as another observed review-format failure or infer the remote cause from an absent response. The report is Blocked/provisional, with no complete material review or handover.
++
++Two successful local searches and two failed model attempts add four actions, retaining all 52 predecessors exactly: cumulative 56/80. Both uncertain conservative charges remain (134,612 new model units; cumulative 797,845). Native source mode, original fixed deadline and ceiling are unchanged; no further top-up or hidden retry ran. Stored terminal active balance is 1,409.333732 seconds; that balance alone authorizes no new run. The expressly approved continuation has been used and no second continuation is authorized.
++
++Hybrid and applied TinyBERT executed in the private directory and public-index lanes. Four directory records and eight public pages were returned; zero saved-case matches. These are records/pages, not supplier counts. The provisional projection shows two private leads and one public-source lead, without qualified suppliers or synthesized findings. All 616 owner-only Needs review suppliers and 2,414 records are unchanged; 616 owner reads and 616 denials to the other active principal passed. No private source or imported private name reached either model request. No crawling, current-site read, supplier message, purchase or handover occurred. Ordinary services are restored and temporary observation/awake instrumentation removed.
++
++Checks: 40 focused active tests including 16 new regressions; all 1,406 backend tests passed (three existing warnings), and all 609 frontend tests plus check/build passed. Request construction, exact source/item preservation and failure accounting are proven offline; a successful fresh real-model review remains necessary. Current guide and sanitized verification above distinguish implementation from runtime completion; the complete native output and both failure receipts remain in a private local artifact.
+--- before/docs/REPOSITORY_AUTHORITY.md
++++ docs/REPOSITORY_AUTHORITY.md
+@@ -1,6 +1,6 @@
+ # Repository authority
+ 
+-Current implementation: [Market Research evidence roles and completion](reviews/2026-10-22-agent-completion-repair/index.html). Lower-effort bounded review, distinct model failures and honest retrieval coverage. The latest real test remains blocked after 12 of 33 items; earlier dated checkpoints below remain history.
++Current implementation: [IFM final-answer review phase](reviews/2026-10-22-ifm-answer-phase/index.html). Exact evidence and complete review remain required; measured real status is recorded in the guide.
+ 
+ ## Architecture presentation standard · locked 21 October 2026
+ 
+@@ -181,3 +181,24 @@
+ 
+ 
+ Measured outcome of that one approved test: six new actions and four model attempts; cumulative actions 52 of 67. The draft returned two public leads and two local private leads, then review stopped at an output-limit failure after 12 of 33 material items. The native report remains provisional and handover blocked. The earlier 46 actions and charges remain exact; no top-up or hidden retry occurred. Verified terminal time is 1,655.780425 seconds, not the initial 1,750.139912. The one validation has been used; remaining capacity alone does not authorize a new run. All 616 suppliers and 2,414 directory records remain unchanged and owner-only, hybrid/TinyBERT active, and no collection, messages or purchases. Full check totals are 1,390 backend and 609 frontend tests, plus frontend syntax/build. Current measured guide and verification above retain the failure honestly.
++
++
++## IFM final-answer review phase · approved 22 October 2026
++
++This is the current successor to the evidence-role repair. Low effort still opens the published IFM thinking section; the previous real run reviewed 12 of 33 items, then exhausted 32,768 reasoning/output tokens. That failure and all earlier history remain intact.
++
++- Only IFM research_review requests append an assistant message with empty content and empty reasoning_content, set add_generation_prompt=false and continue_final_message=true. The published IFM template renders a closed empty thinking section before generation. Keep the same exact public prompt, strict keyed schema, 32,768-token output, 60-second timeout and native accounting. Planning, other tasks/models, parsing and evidence rules are unchanged. Endpoint support and semantic quality require real validation; never silently fall back to the old protocol.
++- Fresh confirmed Start freezes review v10 and complete-report-review-v7-answer-phase. Older investigations cannot acquire current authority by resuming. Preserve every item, condition, quote, date, source/access check, complete source scan and joint adjudication. No missing item, unclear verdict, changed source or unsafe citation can become a pass.
++- The user approved one Saved-only real validation: retain all 52 actions/charges, raise total native ceiling 67→80, at most 28 new actions and 26 model requests. Add exactly three active minutes to the verified 1,655.780425 seconds, yielding 1,835.780425 seconds. Tied ceilings become 3,840,000 model units and 160 tool credits. Apply only through native controls; no SQL reset, new case, further top-up or hidden retry. The existing one substantive correction must be followed by complete re-review within the same allowance.
++- Keep all 616 owner-only Needs review suppliers and 2,414 directory records unchanged; hybrid/TinyBERT remain the local approved trial. No crawling, messages, purchases, private sharing, executed handover, routing/model replacement, locked proposal change or Git publishing. Synchronize exactly four research/team concept views; preserve the other eight and unrelated work.
++
++Current implementation and measured status: `docs/reviews/2026-10-22-ifm-answer-phase/index.html`; exact scope, predecessor bytes and checks: `docs/governance/implementation/ifm-answer-phase-2026-10-22/`. A fully reviewed Partial report can complete the bounded research task; it is not supplier qualification or independent quality promotion. Incomplete or rejected review stays blocked.
++
++
++Measured final outcome of the approved answer-phase test: both the first draft request and Moe’s separately approved single continuation timed out at the unchanged 60-second limit, without a usable response or reported provider usage. No review request ran, so the answer-phase repair’s live endpoint compatibility and full completion remain unproven. Do not label this as another observed review-format failure or infer the remote cause from an absent response. The report is Blocked/provisional, with no complete material review or handover.
++
++Two successful local searches and two failed model attempts add four actions, retaining all 52 predecessors exactly: cumulative 56/80. Both uncertain conservative charges remain (134,612 new model units; cumulative 797,845). Native source mode, original fixed deadline and ceiling are unchanged; no further top-up or hidden retry ran. Stored terminal active balance is 1,409.333732 seconds; that balance alone authorizes no new run. The expressly approved continuation has been used and no second continuation is authorized.
++
++Hybrid and applied TinyBERT executed in the private directory and public-index lanes. Four directory records and eight public pages were returned; zero saved-case matches. These are records/pages, not supplier counts. The provisional projection shows two private leads and one public-source lead, without qualified suppliers or synthesized findings. All 616 owner-only Needs review suppliers and 2,414 records are unchanged; 616 owner reads and 616 denials to the other active principal passed. No private source or imported private name reached either model request. No crawling, current-site read, supplier message, purchase or handover occurred. Ordinary services are restored and temporary observation/awake instrumentation removed.
++
++Checks: 40 focused active tests including 16 new regressions; all 1,406 backend tests passed (three existing warnings), and all 609 frontend tests plus check/build passed. Request construction, exact source/item preservation and failure accounting are proven offline; a successful fresh real-model review remains necessary. Current guide and sanitized verification above distinguish implementation from runtime completion; the complete native output and both failure receipts remain in a private local artifact.
+--- before/web/src/settings-center.js
++++ web/src/settings-center.js
+@@ -187,7 +187,7 @@
+   } else if(kind==='configuration') {
+     title='Prepare a configuration draft';
+     const s=admin.runtime?.operating_scope||config.operating_scope||{},r=config.retention||{},v=data.draft||{...s,...r,session_minutes:config.session_minutes};
+-    content='<p>Review this change before creating a version. Scope is fixed by the current release. Session duration applies to new sign-ins after activation. Retention records policy; it does not delete data.</p>'+form(kind,field('Category','category',s.category).replace(' required',' readonly')+field('Jurisdiction','jurisdiction',s.jurisdiction).replace(' required',' readonly')+field('Session minutes','session_minutes',v.session_minutes,'number',15)+field('Case retention · days','case_days',v.case_days,'number',30)+field('Access audit · days','access_audit_days',v.access_audit_days,'number',90)+field('Research records · days','research_days',v.research_days,'number',90)+`<details><summary>Supplier research · sources and limits</summary><p>Review index mode, source permissions and finite collection limits. Live access requires separate release approval. Final evidence review checks every retained source section within the original allowance. Long sources use bounded sections and a combined check; one shared list allows four distinct blocks, and invalid replies show a validation error rather than a connection problem; unfinished review keeps findings provisional. Open means unresolved; supported gap wording does not confirm supplier fit. Needs supplier confirmation records an unknown, not a promise of fit. Corrections retain exact continuous source spans within five passages and 25,000 bytes; no-send failures settle remaining time and identify the capacity block. Saved-only result limits are not collection exhaustion. Named directory suppliers remain leads, and an office city is not service coverage. The local IFM trial uses lower-effort evidence review with the same strict checks and limits; output-limit failures are shown distinctly. No automatic retry or extra allowance.</p>${textarea('Supplier research configuration','supplier_index',v.supplier_index||JSON.stringify(config.integrations?.supplier_index||{enabled:false,public_read:false,collection:false,sources:[]},null,2))}</details><details><summary>Local retrieval · reviewed experiment</summary>${textarea('Retrieval configuration','retrieval',v.retrieval||JSON.stringify(config.retrieval||{mode:'bm25'},null,2))}</details>`+textarea('Reason for this version','reason',v.reason), 'Review draft');
++    content='<p>Review this change before creating a version. Scope is fixed by the current release. Session duration applies to new sign-ins after activation. Retention records policy; it does not delete data.</p>'+form(kind,field('Category','category',s.category).replace(' required',' readonly')+field('Jurisdiction','jurisdiction',s.jurisdiction).replace(' required',' readonly')+field('Session minutes','session_minutes',v.session_minutes,'number',15)+field('Case retention · days','case_days',v.case_days,'number',30)+field('Access audit · days','access_audit_days',v.access_audit_days,'number',90)+field('Research records · days','research_days',v.research_days,'number',90)+`<details><summary>Supplier research · sources and limits</summary><p>Review index mode, source permissions and finite collection limits. Live access requires separate release approval. Final evidence review checks every retained source section within the original allowance. Long sources use bounded sections and a combined check; one shared list allows four distinct blocks, and invalid replies show a validation error rather than a connection problem; unfinished review keeps findings provisional. Open means unresolved; supported gap wording does not confirm supplier fit. Needs supplier confirmation records an unknown, not a promise of fit. Corrections retain exact continuous source spans within five passages and 25,000 bytes; no-send failures settle remaining time and identify the capacity block. Saved-only result limits are not collection exhaustion. Named directory suppliers remain leads, and an office city is not service coverage. The local IFM trial starts evidence review after a closed empty thinking section, with the same strict final-answer schema, evidence checks and limits; output-limit failures are shown distinctly. No automatic retry or extra allowance.</p>${textarea('Supplier research configuration','supplier_index',v.supplier_index||JSON.stringify(config.integrations?.supplier_index||{enabled:false,public_read:false,collection:false,sources:[]},null,2))}</details><details><summary>Local retrieval · reviewed experiment</summary>${textarea('Retrieval configuration','retrieval',v.retrieval||JSON.stringify(config.retrieval||{mode:'bm25'},null,2))}</details>`+textarea('Reason for this version','reason',v.reason), 'Review draft');
+   } else if(kind==='retrieval-build') {
+     title='Review finite local cache build';
+     content=form(kind,select('Source pool','pool',[['public_index','Permitted public index'],['internal_directory','Permitted internal directory']])+select('Data class','fixture',[['true','Offline fixtures'],['false','Recorded saved data']])+field('Case ID · optional','case_id','').replace(' required','')+field('Maximum sources','max_sources',5000,'number',1)+field('Maximum processed windows','max_windows',10000,'number',1)+field('Deadline · seconds','seconds',300,'number',1),'Review local build')+note('Local work only','The reviewed local encoder must already be installed. A build reads permitted saved text; it does not collect websites, send messages or enable hybrid search. Deadlines and known usage survive pauses.');
+--- before/web/tests/helpers/local-login-successor.js
++++ web/tests/helpers/local-login-successor.js
+@@ -80,6 +80,9 @@
+ const agentGov=new URL('../../../docs/governance/implementation/agent-completion-repair-2026-10-22/',import.meta.url);
+ const agentRepair=JSON.parse(readFileSync(new URL('APPROVED_SUCCESSORS.json',agentGov),'utf8'));
+ assert.equal(createHash('sha256').update(readFileSync(new URL('APPROVAL.json',agentGov))).digest('hex'),agentRepair.approval_sha256);
++const answerPhaseGov=new URL('../../../docs/governance/implementation/ifm-answer-phase-2026-10-22/',import.meta.url);
++const answerPhase=JSON.parse(readFileSync(new URL('APPROVED_SUCCESSORS.json',answerPhaseGov),'utf8'));
++assert.equal(createHash('sha256').update(readFileSync(new URL('APPROVAL.json',answerPhaseGov))).digest('hex'),answerPhase.approval_sha256);
+ export function localLoginExpected(path, previous) {
+   const entry=manifest.successors[path];
+   let expected=previous;
+@@ -114,7 +117,7 @@
+   if(corrected){assert.equal(corrected.before,expected,path+' evidence correction predecessor');assert.match(corrected.after,/^[a-f0-9]{64}$/);assert.ok(corrected.reason?.trim());expected=corrected.after;}
+   const reported=reportRepair.successors[path];
+   if(reported){assert.equal(reported.before,expected,path+' four report issue predecessor');assert.match(reported.after,/^[a-f0-9]{64}$/);assert.ok(reported.reason?.trim());expected=reported.after;}
+-  for(const [name,manifest] of [['pre-existing user-confirmed context',preexisting],['architecture style lock',style],['requirement-screening implementation',screening],['complete report review',consistency],['market validation repairs',validationRepair],['bounded public review correction',correctionPacking],['fresh saved-only validation results',freshSaved],['finding identity and public-safe syntax feedback',findingIdentity],['complete long-source review',longSource],['scan response repair',scanRepair],['open coverage wording',coverageRepair],['three completion repairs',completionRepair],['evidence-role completion repair',agentRepair]]){
++  for(const [name,manifest] of [['pre-existing user-confirmed context',preexisting],['architecture style lock',style],['requirement-screening implementation',screening],['complete report review',consistency],['market validation repairs',validationRepair],['bounded public review correction',correctionPacking],['fresh saved-only validation results',freshSaved],['finding identity and public-safe syntax feedback',findingIdentity],['complete long-source review',longSource],['scan response repair',scanRepair],['open coverage wording',coverageRepair],['three completion repairs',completionRepair],['evidence-role completion repair',agentRepair],['IFM final-answer review phase',answerPhase]]){
+     const entry=manifest.successors[path];
+     if(entry){assert.equal(entry.before,expected,path+' '+name+' predecessor');assert.match(entry.after,/^[a-f0-9]{64}$/);assert.ok(entry.reason?.trim());expected=entry.after;}
+   }
+--- before/web/tests/completion-audit.test.js
++++ web/tests/completion-audit.test.js
+@@ -21,6 +21,7 @@
+ const coverageRepair=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/open-coverage-repair-2026-10-22/CONCEPT_SYNC.json',import.meta.url),'utf8'));
+ const completionRepair=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/research-completion-repair-2026-10-22/CONCEPT_SYNC.json',import.meta.url),'utf8'));
+ const agentRepair=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/agent-completion-repair-2026-10-22/CONCEPT_SYNC.json',import.meta.url),'utf8'));
++const answerPhase=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/ifm-answer-phase-2026-10-22/CONCEPT_SYNC.json',import.meta.url),'utf8'));
+ test('completion audit updates only research/team references and preserves the other eight pages',()=>{
+  assert.deepEqual(new Set(receipt.changed_views),new Set(['research/explanation','research/map','team/explanation','team/map']));
+  assert.equal(Object.keys(payload.pages).length,12);
+@@ -42,7 +43,8 @@
+    assert.equal(coverageRepair.before[key],scanRepair.after[key],key+' exact scan-format predecessor');
+    assert.equal(completionRepair.before[key],coverageRepair.after[key],key+' exact uncertainty predecessor');
+    assert.equal(agentRepair.before[key],completionRepair.after[key],key+' exact completion predecessor');
+-   assert.equal(digest,agentRepair.after[key],key+' evidence-role successor');
++   assert.equal(answerPhase.before[key],agentRepair.after[key],key+' exact evidence-role predecessor');
++   assert.equal(digest,answerPhase.after[key],key+' IFM answer-phase successor');
+   if(receipt.changed_views.includes(key)){
+    assert.match(page.html,/id="completion-audit-2026-10-21"/);assert.match(page.html,/616 suppliers remain private and Needs review/);
+    assert.match(page.html,/Ten invented requests and twenty fictional suppliers/);
+--- before/web/tests/requirement-screening.test.js
++++ web/tests/requirement-screening.test.js
+@@ -46,6 +46,7 @@
+  const coverageRepair=JSON.parse(read('docs/governance/implementation/open-coverage-repair-2026-10-22/CONCEPT_SYNC.json'));
+  const completionRepair=JSON.parse(read('docs/governance/implementation/research-completion-repair-2026-10-22/CONCEPT_SYNC.json'));
+  const agentRepair=JSON.parse(read('docs/governance/implementation/agent-completion-repair-2026-10-22/CONCEPT_SYNC.json'));
++ const answerPhase=JSON.parse(read('docs/governance/implementation/ifm-answer-phase-2026-10-22/CONCEPT_SYNC.json'));
+  const concepts=JSON.parse(read('five-agents-concepts.html').match(/<script[^>]*id="concept-pages"[^>]*>([\s\S]*?)<\/script>/)[1]);
+  assert.equal(data.other_eight_exact,true);assert.equal(data.changed.length,4);
+  for(const [name,page] of Object.entries(concepts.pages)){
+@@ -60,7 +61,8 @@
+   assert.equal(coverageRepair.before[name],scanRepair.after[name],name+' exact scan-format predecessor');
+   assert.equal(completionRepair.before[name],coverageRepair.after[name],name+' exact uncertainty predecessor');
+   assert.equal(agentRepair.before[name],completionRepair.after[name],name+' exact completion predecessor');
+-  assert.equal(hash,agentRepair.after[name],name);
++  assert.equal(answerPhase.before[name],agentRepair.after[name],name+' exact evidence-role predecessor');
++  assert.equal(hash,answerPhase.after[name],name);
+   if(data.changed.includes(name))assert.match(page.html,/id="requirement-screening"/);
+   else assert.equal(hash,data.before[name],name+' preserved exactly');
+  }

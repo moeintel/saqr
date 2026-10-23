@@ -1,0 +1,1726 @@
+{
+  "date": "2026-10-22",
+  "authorization": "Make the table easier to understand.",
+  "concepts": 80,
+  "weeks": 14,
+  "columns": 6,
+  "records": {
+    "01.01": {
+      "title": "Production lifecycle & inference harness",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete the buyer journey using the saved case and controls already built."
+      },
+      "everydayDecision": {
+        "action": "Finish one case from the buyer’s request through supplier replies to the buyer’s final decision.",
+        "help": "Less chasing suppliers and repeating work.",
+        "downside": "Email and unusual replies take work to handle.",
+        "worth": "A buyer finishes the task with fewer manual steps and keeps control of commitments."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 75,
+      "decisionWordsAfter": 53
+    },
+    "01.02": {
+      "title": "Transformer, tokens & attention",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Apply context limits to real briefs and quotations; use existing models."
+      },
+      "everydayDecision": {
+        "action": "Keep the existing AI; check that it does not miss important details in long documents.",
+        "help": "Fewer missed conditions in briefs and offers.",
+        "downside": "Someone must check realistic examples.",
+        "worth": "Important details survive, or Saqr clearly says what it could not read."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 65,
+      "decisionWordsAfter": 49
+    },
+    "01.03": {
+      "title": "Prefill / decode & bottlenecks",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Find the stage causing buyer delay before choosing an optimization."
+      },
+      "everydayDecision": {
+        "action": "Show which part of a case makes the buyer wait.",
+        "help": "Fix the delay that matters to the buyer.",
+        "downside": "Add timing records; some provider details stay hidden.",
+        "worth": "The measurements point to a delay you can actually fix."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 73,
+      "decisionWordsAfter": 46
+    },
+    "01.04": {
+      "title": "KV cache, prefix reuse & placement",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test repeated instructions with caching off/on; retain current evidence and isolation."
+      },
+      "everydayDecision": {
+        "action": "In class, test whether reusing unchanged instructions makes the AI faster.",
+        "help": "May reduce waiting or running costs.",
+        "downside": "Uses memory; buyer information must stay separate.",
+        "worth": "It saves time or money without old facts or worse answers."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 75,
+      "decisionWordsAfter": 45
+    },
+    "01.05": {
+      "title": "Parallelism, MoE & disaggregation overview",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use the planned two-GPU comparison to establish fit and useful capacity."
+      },
+      "everydayDecision": {
+        "action": "Use the two class GPUs to compare ways of running Saqr’s AI.",
+        "help": "Find a suitable way to run the product.",
+        "downside": "Setup takes time; two GPUs may not help.",
+        "worth": "The results show better answers, lower costs, or more buyers served."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 78,
+      "decisionWordsAfter": 49
+    },
+    "01.06": {
+      "title": "SLO, throughput & goodput",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Measure correct, timely case completion so speed alone cannot hide failure."
+      },
+      "everydayDecision": {
+        "action": "Count cases finished correctly, time taken, and how much the buyer had to help.",
+        "help": "See whether Saqr actually does useful work.",
+        "downside": "People must judge the finished cases.",
+        "worth": "The numbers include failures and help you improve the buyer’s experience."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 65,
+      "decisionWordsAfter": 48
+    },
+    "01.07": {
+      "title": "MLflow, experiment tracking, registry & releases",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep versioned records; add MLflow only when files become inadequate."
+      },
+      "everydayDecision": {
+        "action": "Keep simple records of which AI, instructions and software produced each result.",
+        "help": "Find and undo changes that made things worse.",
+        "downside": "Records need updating.",
+        "worth": "You can repeat a result; add tracking software only if simple files become difficult."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 71,
+      "decisionWordsAfter": 47
+    },
+    "02.01": {
+      "title": "GPU memory & KV growth",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Check realistic document lengths and concurrency before selecting the class model."
+      },
+      "everydayDecision": {
+        "action": "In class, try long quotes and several requests together; see what fits.",
+        "help": "Avoid failures with real buyer documents.",
+        "downside": "Long documents and more users need more memory.",
+        "worth": "The setup handles the documents buyers need at acceptable cost and waiting."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 74,
+      "decisionWordsAfter": 48
+    },
+    "02.02": {
+      "title": "Continuous batching",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Compare engine batching settings for completed work versus buyer waiting."
+      },
+      "everydayDecision": {
+        "action": "In class, test the AI software’s way of handling several requests together.",
+        "help": "May serve more buyers on the same equipment.",
+        "downside": "An individual buyer may wait longer.",
+        "worth": "More useful work finishes without making individual waits unacceptable."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 75,
+      "decisionWordsAfter": 45
+    },
+    "02.03": {
+      "title": "PagedAttention",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Inspect and measure supported engine paging; do not build an allocator."
+      },
+      "everydayDecision": {
+        "action": "In class, check whether the AI software’s memory-saving feature helps.",
+        "help": "May fit more requests on one GPU.",
+        "downside": "It may not help your chosen AI or documents.",
+        "worth": "More real work fits without worse answers or excessive waiting."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 78,
+      "decisionWordsAfter": 46
+    },
+    "02.04": {
+      "title": "Prefix caching & long context",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Reuse the prefix-cache test with long quotes and changing supplier terms."
+      },
+      "everydayDecision": {
+        "action": "Repeat the instruction-reuse test with long quotes and changed supplier terms.",
+        "help": "May avoid paying to process unchanged text again.",
+        "downside": "Old prices or conditions must never slip through.",
+        "worth": "It saves time or money and still uses the latest facts."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 72,
+      "decisionWordsAfter": 48
+    },
+    "02.05": {
+      "title": "Engine vs runtime",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Name who operates and recovers each application and model-serving component."
+      },
+      "everydayDecision": {
+        "action": "Decide who fixes Saqr, its saved data and the service running the AI.",
+        "help": "A stuck case has someone responsible for fixing it.",
+        "downside": "Running your own AI means more work to maintain it.",
+        "worth": "Each important failure has an owner and a tested recovery step."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 74,
+      "decisionWordsAfter": 53
+    },
+    "02.06": {
+      "title": "Router, P/D, NIXL, KVBM & Planner",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "The larger fleet stack adds operating work before Saqr has multiple serving pools."
+      },
+      "everydayDecision": {
+        "action": "Leave this large AI-running setup for later; keep the simpler connection.",
+        "help": "Could manage many AI computers as Saqr grows.",
+        "downside": "Much more software to set up and repair.",
+        "worth": "Real demand creates a problem the simpler setup cannot handle."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 80,
+      "decisionWordsAfter": 45
+    },
+    "02.07": {
+      "title": "Failure, observability & prompt cost",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Join existing records so slow, failed and costly cases are explainable."
+      },
+      "everydayDecision": {
+        "action": "Put a case’s waits, errors and charges into one readable history.",
+        "help": "Explain stuck work and unexpected costs.",
+        "downside": "Save records without exposing private buyer text.",
+        "worth": "You can tell what failed and what to do next."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 77,
+      "decisionWordsAfter": 44
+    },
+    "03.01": {
+      "title": "Fair serving benchmark",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use one matched-task benchmark for the API and feasible class endpoint."
+      },
+      "everydayDecision": {
+        "action": "Compare the class setup with the online AI using the same sourcing tasks.",
+        "help": "Choose how to run Saqr using real results.",
+        "downside": "Different AI models can make the comparison unfair.",
+        "worth": "The choice has better answers, waiting or total cost for your buyers."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 71,
+      "decisionWordsAfter": 51
+    },
+    "03.02": {
+      "title": "PagedAttention & memory reuse",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Reuse the memory test to identify pressure, failed requests and repeated work."
+      },
+      "everydayDecision": {
+        "action": "Use the class memory test to find when requests fail or start waiting.",
+        "help": "Set sensible limits before buyers hit failures.",
+        "downside": "Testing takes time and needs readable measurements.",
+        "worth": "It explains a failure or gives you a useful request limit."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 70,
+      "decisionWordsAfter": 48
+    },
+    "03.03": {
+      "title": "Continuous batching & chunked prefill",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test mixed short/long tasks so throughput gains do not hide longer waits."
+      },
+      "everydayDecision": {
+        "action": "In class, mix quick questions with long quotes and compare the waiting.",
+        "help": "Quick buyer actions may stay responsive during research.",
+        "downside": "Helping short requests may slow long ones.",
+        "worth": "Waiting improves without leaving long cases stuck."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 72,
+      "decisionWordsAfter": 44
+    },
+    "03.04": {
+      "title": "Automatic prefix caching",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Reuse the shared cache-off/on comparison; measure benefit rather than assume it."
+      },
+      "everydayDecision": {
+        "action": "Use the same instruction-reuse experiment; do not build a second feature.",
+        "help": "May reduce repeated AI work.",
+        "downside": "Uses memory and adds information-separation checks.",
+        "worth": "The shared test shows enough time or cost saving to matter."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 77,
+      "decisionWordsAfter": 43
+    },
+    "03.05": {
+      "title": "TensorRT, compilation & ONNX",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep working ONNX scoring; defer main-model conversion until profiling justifies it."
+      },
+      "everydayDecision": {
+        "action": "Keep the tool that puts useful evidence first. Add speed tools only for a measured delay.",
+        "help": "Keep useful scoring without unnecessary new software.",
+        "downside": "More tools mean more compatibility checks.",
+        "worth": "A new tool saves time or money without worse buying advice."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 77,
+      "decisionWordsAfter": 50
+    },
+    "03.06": {
+      "title": "Lab load matrix & streaming metrics",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use the shared load matrix to measure waits, errors and unfinished work."
+      },
+      "everydayDecision": {
+        "action": "In class, measure waiting with short documents, long documents and several users.",
+        "help": "Know how many buyers Saqr can realistically support.",
+        "downside": "Tests use computing time and need answer checks.",
+        "worth": "The results show sensible limits, including slow and failed requests."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 69,
+      "decisionWordsAfter": 48
+    },
+    "04.01": {
+      "title": "Engine / Dynamo runtime boundary",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep case coordination separate from model hosting; Dynamo is not currently required."
+      },
+      "everydayDecision": {
+        "action": "Keep Saqr’s buying workflow separate from the service running the AI.",
+        "help": "Change AI providers without rebuilding the buyer features.",
+        "downside": "The connection still needs testing when it changes.",
+        "worth": "AI changes or outages do not lose the sourcing case or its history."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 74,
+      "decisionWordsAfter": 50
+    },
+    "04.02": {
+      "title": "KV-aware routing",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Start replica tests with simple routing; add cache-aware routing only for measured need."
+      },
+      "everydayDecision": {
+        "action": "Leave smart selection between AI computers for later; start with simple request sharing.",
+        "help": "Could reduce waiting when several AI copies are running.",
+        "downside": "More routing rules can send requests to a busy computer.",
+        "worth": "Several copies exist and the smarter choice clearly beats the simple one."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 79,
+      "decisionWordsAfter": 52
+    },
+    "04.03": {
+      "title": "Prefill/decode disaggregation",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Separate prefill/decode pools add transfer work; first establish a simpler serving baseline."
+      },
+      "everydayDecision": {
+        "action": "Leave separate computers for reading inputs and writing answers for later.",
+        "help": "Could stop long documents delaying other buyers.",
+        "downside": "More computers, transfers and failures to manage.",
+        "worth": "The whole service improves enough to justify the extra cost and work."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 72,
+      "decisionWordsAfter": 45
+    },
+    "04.04": {
+      "title": "NIXL & KV block management",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "No selected class design yet requires cross-worker KV transfers or NIXL."
+      },
+      "everydayDecision": {
+        "action": "Do not add AI-memory transfer software unless a chosen setup needs it.",
+        "help": "Could let different AI computers share processing work.",
+        "downside": "Extra setup, data protection and failure handling.",
+        "worth": "An already justified setup needs it and it works safely."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 77,
+      "decisionWordsAfter": 45
+    },
+    "04.05": {
+      "title": "Planner, Grove/placement & elastic scaling",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Two class GPUs do not justify operating fleet placement and scaling controllers."
+      },
+      "everydayDecision": {
+        "action": "Do not automate adding and removing AI computers yet.",
+        "help": "Could handle busy periods with less wasted capacity.",
+        "downside": "Wrong guesses can increase bills or leave buyers waiting.",
+        "worth": "Repeated demand cannot be handled simply and automation shows a worthwhile saving."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 72,
+      "decisionWordsAfter": 46
+    },
+    "04.06": {
+      "title": "Fleet failures & agentic load",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Rehearse existing recovery before live use; preserve progress and uncertain charges."
+      },
+      "everydayDecision": {
+        "action": "Check that cases survive a failed AI request or a restart.",
+        "help": "Buyers can continue without starting again.",
+        "downside": "Unfinished calls and charges need careful checking.",
+        "worth": "Tests preserve progress and prevent blindly repeating external actions."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 72,
+      "decisionWordsAfter": 43
+    },
+    "05.01": {
+      "title": "GPU anatomy, tensors & collectives",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Profile hardware/model fit first so the remaining experiments are feasible."
+      },
+      "everydayDecision": {
+        "action": "Check the class GPUs and what the chosen AI can run on them.",
+        "help": "Avoid choosing equipment that cannot do the job.",
+        "downside": "Preparation time; no new buyer feature by itself.",
+        "worth": "The checks rule out bad choices or explain a useful tradeoff."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 68,
+      "decisionWordsAfter": 50
+    },
+    "05.02": {
+      "title": "Data parallelism",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test two independent copies only if the model fits each GPU."
+      },
+      "everydayDecision": {
+        "action": "In class, compare one AI copy with two, if each fits on one GPU.",
+        "help": "May serve more buyers at once.",
+        "downside": "Two copies use more memory and need request sharing.",
+        "worth": "Extra completed work justifies the extra running cost and upkeep."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 76,
+      "decisionWordsAfter": 49
+    },
+    "05.03": {
+      "title": "Pipeline parallelism",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Add a pipeline split only when a justified model cannot use the simpler setup."
+      },
+      "everydayDecision": {
+        "action": "Do not split the AI into stages across GPUs unless it needs that to run.",
+        "help": "Could fit an AI model too large for one device.",
+        "downside": "Moving work between stages can make answers slower.",
+        "worth": "You need that model’s answer quality or can show a clear overall gain."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 71,
+      "decisionWordsAfter": 54
+    },
+    "05.04": {
+      "title": "Lab 08 engine selection & KV routing",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Choose one engine-policy comparison with Manzoor; keep other factors fixed."
+      },
+      "everydayDecision": {
+        "action": "With Manzoor, compare one AI-running program or setting at a time.",
+        "help": "Find one useful improvement for Saqr.",
+        "downside": "Trying every tool takes time away from buyer features.",
+        "worth": "The change gives better answers, less waiting or lower total cost."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 75,
+      "decisionWordsAfter": 47
+    },
+    "05.05": {
+      "title": "FIFO, SJF, priority & EDF",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep queues; add priority only if measured waiting shows a fairness problem."
+      },
+      "everydayDecision": {
+        "action": "Keep the job queue; add priority rules only if buyer waiting is a problem.",
+        "help": "Quick buyer actions need not wait behind long research.",
+        "downside": "Some long jobs could wait too long.",
+        "worth": "The change improves waiting without unfairly delaying other work."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 71,
+      "decisionWordsAfter": 49
+    },
+    "05.06": {
+      "title": "Adaptive batching / SLO controller",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "A feedback controller adds tuning risk before fixed batching policies are evaluated."
+      },
+      "everydayDecision": {
+        "action": "Leave automatic adjustment of request sizes for later.",
+        "help": "Could keep waiting reasonable as demand changes.",
+        "downside": "Another control to tune; bad changes can worsen waiting.",
+        "worth": "Simple fixed settings repeatedly fail and the automatic version clearly helps."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 68,
+      "decisionWordsAfter": 43
+    },
+    "06.01": {
+      "title": "Pipeline stages & bubbles",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Pipeline-idle analysis is unnecessary until pipeline serving is actually selected."
+      },
+      "everydayDecision": {
+        "action": "Only study idle stages if you already need to split the AI into stages.",
+        "help": "Could reduce wasted time in that setup.",
+        "downside": "Extra measuring and balancing work.",
+        "worth": "A necessary split has avoidable waiting that is worth fixing."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 74,
+      "decisionWordsAfter": 44
+    },
+    "06.02": {
+      "title": "Tensor parallelism",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test a supported split only for a genuine model-fit or memory question."
+      },
+      "everydayDecision": {
+        "action": "In class, test splitting one model’s calculations across both GPUs when needed.",
+        "help": "May let a suitable AI model fit.",
+        "downside": "The GPUs spend time talking to each other.",
+        "worth": "Better answers or more useful work justify the extra cost and setup."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 76,
+      "decisionWordsAfter": 49
+    },
+    "06.03": {
+      "title": "MoE, expert parallelism & all-to-all",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Understand MoE now; defer expert distribution until the chosen setup requires it."
+      },
+      "everydayDecision": {
+        "action": "Learn this, but do not spread the AI’s internal experts across devices now.",
+        "help": "Could help run a future expert-based AI model.",
+        "downside": "Specialized software and device communication.",
+        "worth": "A model you actually need requires it or clearly benefits from it."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 70,
+      "decisionWordsAfter": 46
+    },
+    "06.04": {
+      "title": "Hybrid parallelism & topology",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Combined parallel methods add complexity without a demonstrated model or demand requirement."
+      },
+      "everydayDecision": {
+        "action": "Leave combinations of model-splitting methods for later.",
+        "help": "Could run a model simpler setups cannot handle.",
+        "downside": "More settings and harder fault-finding.",
+        "worth": "Simpler choices cannot meet a real need at acceptable cost."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 71,
+      "decisionWordsAfter": 38
+    },
+    "06.05": {
+      "title": "Profiling, precision & debugging",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep profiling and quality checks; change precision only for measured benefit."
+      },
+      "everydayDecision": {
+        "action": "Find the slow part first; test smaller number formats only if they could help.",
+        "help": "May reduce waiting or computing cost.",
+        "downside": "Changing numbers can change facts and rankings.",
+        "worth": "The saving is real and important facts and answer quality remain acceptable."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 75,
+      "decisionWordsAfter": 49
+    },
+    "07.01": {
+      "title": "Cluster / request / engine schedulers",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep case queues distinct from model queues and make waiting visible."
+      },
+      "everydayDecision": {
+        "action": "Show where a case is waiting and which service is holding it up.",
+        "help": "Buyers can distinguish waiting from stuck work.",
+        "downside": "Connect records from several work queues.",
+        "worth": "The status is accurate and shows what to do next."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 70,
+      "decisionWordsAfter": 46
+    },
+    "07.02": {
+      "title": "Time slicing, MPS & MIG",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "GPU sharing adds interference/isolation work before a shared-accelerator need is established."
+      },
+      "everydayDecision": {
+        "action": "Do not make unrelated jobs share a GPU without a real need.",
+        "help": "Could reduce paying for unused computing time.",
+        "downside": "Jobs can slow each other; privacy needs checking.",
+        "worth": "The saving matters and sharing meets the required separation and waiting limits."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 70,
+      "decisionWordsAfter": 47
+    },
+    "07.03": {
+      "title": "Quotas, priorities & admission",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete fair buyer admission before several buyers share the service."
+      },
+      "everydayDecision": {
+        "action": "Finish buyer and team limits, with clear messages when work must wait.",
+        "help": "One buyer cannot take everyone else’s capacity.",
+        "downside": "Some useful requests must wait or be refused.",
+        "worth": "Tests keep each buyer within their limits and explain any refusal."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 69,
+      "decisionWordsAfter": 48
+    },
+    "07.04": {
+      "title": "Preemption & cancellation",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep cancellation/accounting; expose in-flight work and reconcile before any retry."
+      },
+      "everydayDecision": {
+        "action": "Let buyers stop new work and see what is still running or chargeable.",
+        "help": "More control without losing case history.",
+        "downside": "Stopping Saqr may not stop an accepted outside request.",
+        "worth": "No new work starts and uncertain actions are checked before retrying."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 77,
+      "decisionWordsAfter": 49
+    },
+    "07.05": {
+      "title": "Gang placement, fragmentation & topology",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Simple device allocation is enough until real competing multi-GPU jobs require placement."
+      },
+      "everydayDecision": {
+        "action": "Use simple GPU allocation; leave special multi-device job placement for later.",
+        "help": "Could help large jobs find enough free devices.",
+        "downside": "Another scheduling tool to operate.",
+        "worth": "Real competing jobs cannot be handled well by simple allocation."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 66,
+      "decisionWordsAfter": 42
+    },
+    "08.01": {
+      "title": "Engine, model server, platform & replica",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Use class evidence to choose hosting; keep production ownership and costs explicit."
+      },
+      "everydayDecision": {
+        "action": "Choose one initial way to run Saqr’s AI after the class and online comparisons.",
+        "help": "A service buyers can afford and you can maintain.",
+        "downside": "Provider dependency, or the work of running it yourself.",
+        "worth": "It meets needed answer quality, waiting, privacy and realistic paid costs."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 76,
+      "decisionWordsAfter": 53
+    },
+    "08.02": {
+      "title": "Startup, liveness, readiness & draining",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Add target readiness and shutdown checks so deployment preserves ongoing cases."
+      },
+      "everydayDecision": {
+        "action": "Check services are ready before accepting work; stop them without losing cases.",
+        "help": "Fewer abandoned cases during outages and updates.",
+        "downside": "Wrong checks can stop a service that could still work.",
+        "worth": "Start, stop and outage tests preserve cases and usage records."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 70,
+      "decisionWordsAfter": 49
+    },
+    "08.03": {
+      "title": "Cold starts, warm replicas & startup budget",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Measure cold/warm waits in the shared benchmark before paying for idle capacity."
+      },
+      "everydayDecision": {
+        "action": "In class, compare starting the AI from cold with keeping it ready.",
+        "help": "May shorten the buyer’s first wait.",
+        "downside": "Keeping it ready can cost money while unused.",
+        "worth": "Faster first responses are useful enough to justify the idle cost."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 74,
+      "decisionWordsAfter": 47
+    },
+    "08.04": {
+      "title": "Rolling, blue-green, canary, shadow & rollback",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish a simple release/rollback path before exposing buyers to updates."
+      },
+      "everydayDecision": {
+        "action": "Choose one safe update method and practise returning to the previous version.",
+        "help": "A bad update need not stop every buyer.",
+        "downside": "Temporary extra resources and careful handling of saved work.",
+        "worth": "You can recover without losing cases or sending supplier messages twice."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 74,
+      "decisionWordsAfter": 50
+    },
+    "08.05": {
+      "title": "Model choice, classifiers, cascade & fallback",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "First establish single-model quality and costs; extra models add routing and fallback work."
+      },
+      "everydayDecision": {
+        "action": "Keep one main AI model for now; add model choice only for a clear problem.",
+        "help": "Could use cheaper AI for simpler tasks.",
+        "downside": "Wrong model choices can cause extra attempts and worse answers.",
+        "worth": "Total case cost improves while answers and waiting remain acceptable."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 68,
+      "decisionWordsAfter": 50
+    },
+    "08.06": {
+      "title": "Cache mechanisms & semantic similarity thresholds",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep guarded evidence caches; defer semantic answers unless low-risk reuse proves useful."
+      },
+      "everydayDecision": {
+        "action": "Keep safe reuse of saved evidence; be cautious about reusing whole answers.",
+        "help": "Avoid doing still-valid work again.",
+        "downside": "Similar questions may involve different prices or access rights.",
+        "worth": "It saves useful work without old facts or another buyer’s information."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 71,
+      "decisionWordsAfter": 47
+    },
+    "08.07": {
+      "title": "RAG, top-K, reranking, adaptive retrieval & packing",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep working retrieval; independent labels and comparisons should guide further tuning."
+      },
+      "everydayDecision": {
+        "action": "Keep working search; compare whether the extra ranking step finds better evidence.",
+        "help": "May produce a better-supported supplier shortlist.",
+        "downside": "Extra processing, storage and waiting.",
+        "worth": "Better evidence or fewer missed conditions justify the added time and cost."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 78,
+      "decisionWordsAfter": 45
+    },
+    "08.08": {
+      "title": "Cost minimization with quality/latency constraints",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Join quality, waiting and full cost; execute the planned study when ready."
+      },
+      "everydayDecision": {
+        "action": "Compare the planned Saqr versions using complete cases, buyer effort and all running costs.",
+        "help": "See whether useful sourcing can be affordable to deliver.",
+        "downside": "People must check cases and account for missing costs.",
+        "worth": "The results support a worthwhile service and include unfinished or failed cases."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 79,
+      "decisionWordsAfter": 54
+    },
+    "08.09": {
+      "title": "Worker policies, gateway telemetry & failure tests",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep report-review repairs; verify failures and bursts before a shared pilot."
+      },
+      "everydayDecision": {
+        "action": "Use existing records to explain failures; check the latest fixes in an authorized test.",
+        "help": "Fewer unexplained stuck cases.",
+        "downside": "Tests and records need upkeep and private-data protection.",
+        "worth": "You can find a failure and recover safely; a software fix alone is not proof."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 79,
+      "decisionWordsAfter": 51
+    },
+    "08.10": {
+      "title": "LoRA adapters",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Keep LoRA for later capstone work after evidence/prompt improvements leave persistent errors."
+      },
+      "everydayDecision": {
+        "action": "Leave extra training for later; first improve the information and instructions.",
+        "help": "Could fix a repeated, specific AI mistake.",
+        "downside": "Training examples, testing and future maintenance take work.",
+        "worth": "It fixes persistent mistakes better than simpler changes on unseen examples."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 75,
+      "decisionWordsAfter": 45
+    },
+    "08.11": {
+      "title": "Model multiplexing",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Dynamic model loading is premature while one runtime generation model remains the baseline."
+      },
+      "everydayDecision": {
+        "action": "Do not add automatic switching of loaded AI models now.",
+        "help": "Could save memory if several models become necessary.",
+        "downside": "Loading models again can make buyers wait.",
+        "worth": "Several needed models waste enough memory to justify the added waiting and upkeep."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 70,
+      "decisionWordsAfter": 46
+    },
+    "08.12": {
+      "title": "Scale to zero / paused sessions",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Select the host first; pausing is useful only when billing and waiting justify it."
+      },
+      "everydayDecision": {
+        "action": "Wait until you choose a host before adding pause-and-restart controls.",
+        "help": "May reduce bills when nobody is using Saqr.",
+        "downside": "Restarting can make the next buyer wait.",
+        "worth": "The paid bill really falls enough to justify the wait and recovery work."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 75,
+      "decisionWordsAfter": 46
+    },
+    "08.13": {
+      "title": "Capacity, target utilization & failure headroom",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Set buyer-concurrency limits from useful completion, with headroom for failures."
+      },
+      "everydayDecision": {
+        "action": "Set realistic pilot limits and leave room for busy periods and failures.",
+        "help": "More believable buyer waiting times.",
+        "downside": "Spare computing capacity costs money.",
+        "worth": "The limits work in ordinary and busy use at a cost you can support."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 78,
+      "decisionWordsAfter": 46
+    },
+    "09.01": {
+      "title": "Switchyard / model routing",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "First measure the single-model baseline; a router adds models, errors and upkeep."
+      },
+      "everydayDecision": {
+        "action": "Keep one main AI model; leave automatic model selection for later.",
+        "help": "Could improve specific answers or reduce their cost.",
+        "downside": "More models, wrong choices and extra testing.",
+        "worth": "It beats one model on whole-case quality, waiting and total cost."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 77,
+      "decisionWordsAfter": 45
+    },
+    "09.02": {
+      "title": "Dynamo / KV-aware worker routing",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Reuse simple replica routing first; defer Dynamo/KV-aware selection until queues justify it."
+      },
+      "everydayDecision": {
+        "action": "Keep simple request sharing; add smarter AI-computer selection only when necessary.",
+        "help": "May avoid repeated work across several AI copies.",
+        "downside": "More rules can choose a computer with a long queue.",
+        "worth": "It clearly improves time or cost over simple sharing."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 73,
+      "decisionWordsAfter": 46
+    },
+    "09.03": {
+      "title": "P/D pools, Planner & proactive scaling",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Proactive scaling needs recurring demand evidence and startup costs that are not yet measured."
+      },
+      "everydayDecision": {
+        "action": "Measure real demand before predicting it and automatically adding AI capacity.",
+        "help": "Could reduce queues during regular busy periods.",
+        "downside": "Bad guesses can waste money or add capacity too late.",
+        "worth": "Repeated demand defeats the simple setup and the extra system handles it economically."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 71,
+      "decisionWordsAfter": 49
+    },
+    "09.04": {
+      "title": "DevOps agent & guarded changes",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish reviewed deployment/recovery scripts; an autonomous infrastructure agent can wait."
+      },
+      "everydayDecision": {
+        "action": "Finish simple, approved steps for updating and repairing Saqr; no extra AI agent.",
+        "help": "Less repeated manual work when updating or repairing Saqr.",
+        "downside": "Scripts need maintenance; mistakes can cause outages.",
+        "worth": "They make the work more repeatable or less laborious without bypassing approval."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 74,
+      "decisionWordsAfter": 51
+    },
+    "10.01": {
+      "title": "SLI, SLO, SLA, error budget & burn",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Set internal pilot targets now; promise contractual service levels only with evidence."
+      },
+      "everydayDecision": {
+        "action": "Decide acceptable buyer waiting and failures before making promises to customers.",
+        "help": "Focus on delays and failures buyers care about.",
+        "downside": "Stronger promises need more support and spare capacity.",
+        "worth": "The promises match buyer needs and what you can reliably afford to deliver."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 70,
+      "decisionWordsAfter": 50
+    },
+    "10.02": {
+      "title": "Timeout, retry, breaker & load shedding",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep bounded failure controls; add breakers only where rehearsals expose a gap."
+      },
+      "everydayDecision": {
+        "action": "Keep limits on waits and retries; fix only missing failure controls.",
+        "help": "One failed service is less likely to stall everyone.",
+        "downside": "Strict limits may refuse useful work; retries add cost.",
+        "worth": "Failures stay contained and uncertain actions are not blindly repeated."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 76,
+      "decisionWordsAfter": 49
+    },
+    "10.03": {
+      "title": "Terraform plan / apply / state",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep one reproducible deployment path; adopt Terraform only if the target needs it."
+      },
+      "everydayDecision": {
+        "action": "Keep one way to set up and restore Saqr; add a setup tool only if needed.",
+        "help": "Rebuild the service without relying on someone’s memory.",
+        "downside": "Setup files, secrets and saved settings need care.",
+        "worth": "The tool makes setup or recovery easier than the host’s simpler method."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 74,
+      "decisionWordsAfter": 54
+    },
+    "10.04": {
+      "title": "Pulumi",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Choose one deployment approach; a second infrastructure tool is not a current product need."
+      },
+      "everydayDecision": {
+        "action": "Keep one setup tool; do not add another doing the same job.",
+        "help": "Could suit a future team’s programming skills better.",
+        "downside": "Switching tools takes time and creates maintenance work.",
+        "worth": "A clear improvement is worth the cost of switching."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 78,
+      "decisionWordsAfter": 45
+    },
+    "10.05": {
+      "title": "Drift, human gates & recovery",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Rehearse target recovery without reviving revoked permissions or losing later usage."
+      },
+      "everydayDecision": {
+        "action": "Practise recovery without losing newer work or restoring old access permissions.",
+        "help": "Safer recovery for buyer information and actions.",
+        "downside": "Old backups may miss later changes and charges.",
+        "worth": "Current access stays correct and later work is accounted for before reopening."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 73,
+      "decisionWordsAfter": 48
+    },
+    "11.01": {
+      "title": "Input, output, cached tokens & cost",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete case accounting; free API quota does not establish paid operating costs."
+      },
+      "everydayDecision": {
+        "action": "Show the full cost of a sourcing case, including costs you still do not know.",
+        "help": "Price Saqr with a realistic view of costs.",
+        "downside": "Prices change; some costs need estimates.",
+        "worth": "Paid costs and unknowns are visible; free university access is shown separately."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 77,
+      "decisionWordsAfter": 51
+    },
+    "11.02": {
+      "title": "Utilization, idle capacity & API/GPU break-even",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use class measurements to compare realistic API/GPU costs and demand assumptions."
+      },
+      "everydayDecision": {
+        "action": "Use class measurements to compare paid online AI with paying for your own GPUs.",
+        "help": "Choose a way to run Saqr that fits expected usage.",
+        "downside": "Unused GPUs and operating work still cost money.",
+        "worth": "Realistic demand and full costs justify the chosen way of running it."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 79,
+      "decisionWordsAfter": 54
+    },
+    "11.03": {
+      "title": "Agent token amplification",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Measure repeated prompts and loops before reducing calls or context."
+      },
+      "everydayDecision": {
+        "action": "Keep the five roles; remove repeated instructions or calls only where they are wasteful.",
+        "help": "May reduce waiting and cost per case.",
+        "downside": "Cutting too much can cause mistakes or more questions.",
+        "worth": "The whole case costs less or finishes sooner without missing important facts."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 76,
+      "decisionWordsAfter": 52
+    },
+    "11.04": {
+      "title": "Caching, batching, quantization & routing tradeoffs",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Compare one change at a time in the shared benchmark, including quality regressions."
+      },
+      "everydayDecision": {
+        "action": "In class, compare one possible speed or cost improvement at a time.",
+        "help": "Avoid choosing cheaper but worse answers.",
+        "downside": "Fair comparisons and human checking take time.",
+        "worth": "Useful results, waiting and total cost justify keeping the change."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 80,
+      "decisionWordsAfter": 45
+    },
+    "11.05": {
+      "title": "Cost agent, allowance & budget decisions",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep deterministic caps; complete forecasts and alerts without adding a cost agent."
+      },
+      "everydayDecision": {
+        "action": "Keep spending rules; add clear cost estimates and alerts, not another AI agent.",
+        "help": "Buyers can see likely spend and act before overspending.",
+        "downside": "Estimates need upkeep; case limits do not cap every bill.",
+        "worth": "The alert tells someone what action to take and shows uncertain costs honestly."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 78,
+      "decisionWordsAfter": 55
+    },
+    "12.01": {
+      "title": "One service, DevOps/Reliability/Cost roles",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Assign operating duties to people and controls while retaining five sourcing roles."
+      },
+      "everydayDecision": {
+        "action": "Name people responsible for keeping Saqr running, reliable and affordable.",
+        "help": "Someone owns each important operating problem.",
+        "downside": "Those people need time and clear responsibilities.",
+        "worth": "Every serious problem has a named owner and approval route."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 70,
+      "decisionWordsAfter": 43
+    },
+    "12.02": {
+      "title": "Concurrent proposals & stale observations",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep stale-state guards and verify changed briefs/quotes stop outdated decisions."
+      },
+      "everydayDecision": {
+        "action": "Keep checks that stop an old decision when requirements, quotes or evidence change.",
+        "help": "Avoid buying decisions based on superseded facts.",
+        "downside": "Rechecking can delay work and raise more questions.",
+        "worth": "Old actions stop and the buyer can still inspect what changed."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 71,
+      "decisionWordsAfter": 49
+    },
+    "12.03": {
+      "title": "Arbitration, floors/ceilings & priorities",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep qualification and arithmetic ahead of price ranking; expose missing evidence."
+      },
+      "everydayDecision": {
+        "action": "Keep buyer rules and checked calculations ahead of an AI’s preferred offer.",
+        "help": "Explain why an offer qualifies and scores well.",
+        "downside": "Missing proof may leave no acceptable offer yet.",
+        "worth": "Low prices cannot hide failed requirements, and scores can be reproduced."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 78,
+      "decisionWordsAfter": 49
+    },
+    "12.04": {
+      "title": "Human quality gate & reversible plan",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish routine exchanges within limits and buyer approval for material changes and outcomes."
+      },
+      "everydayDecision": {
+        "action": "Allow routine supplier messages within buyer limits; ask the buyer about important changes and commitments.",
+        "help": "Less repetitive correspondence while the buyer keeps authority.",
+        "downside": "Unusual replies can still require buyer help.",
+        "worth": "Routine exchanges work within limits and important decisions need current buyer approval."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 79,
+      "decisionWordsAfter": 52
+    },
+    "13.01": {
+      "title": "Planner / orchestrator & specialist execution",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete handoffs and Outlook exchanges so buyers can delegate the whole sourcing case."
+      },
+      "everydayDecision": {
+        "action": "Connect the five agents, Outlook replies, negotiation and buyer-approved award or rejection messages.",
+        "help": "The buyer can delegate the complete sourcing task.",
+        "downside": "Email delivery, understanding replies and exceptions take substantial work.",
+        "worth": "A real permitted case finishes with traceable messages and acceptable buyer effort."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 75,
+      "decisionWordsAfter": 52
+    },
+    "13.02": {
+      "title": "Scoped tools & least privilege",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Retain native permissions and private-local processing; test target integration boundaries."
+      },
+      "everydayDecision": {
+        "action": "Keep access limits in code; test that documents cannot give agents extra permission.",
+        "help": "Protect private buyer information and block unauthorized actions.",
+        "downside": "Stricter checks can sometimes block legitimate work.",
+        "worth": "Wrong-case access and unauthorized actions are blocked; these protections are required."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 79,
+      "decisionWordsAfter": 49
+    },
+    "13.03": {
+      "title": "Runbook memory, freshness & provenance",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep implemented full-report review; verify it on a fresh authorized case."
+      },
+      "everydayDecision": {
+        "action": "Keep original evidence and dates; check conclusions again when supplier terms change.",
+        "help": "Buyers can see what supports the recommendation.",
+        "downside": "Fresh checks and saved history cost time and storage.",
+        "worth": "Advice has current supporting evidence, or clearly says what is still unknown."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 82,
+      "decisionWordsAfter": 50
+    },
+    "13.04": {
+      "title": "Human gates for quality, spend & effects",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish buyer takeover, exceptions and approved award/rejection controls before live communication."
+      },
+      "everydayDecision": {
+        "action": "Finish buyer pause, takeover and approval of final supplier messages.",
+        "help": "Delegate routine work while keeping commercial control.",
+        "downside": "Too many approval requests bring the work back to the buyer.",
+        "worth": "Buyers can intervene and old approvals cannot authorize new commitments."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 78,
+      "decisionWordsAfter": 48
+    },
+    "13.05": {
+      "title": "Outcome/regression evaluation & audited autonomy",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Evaluate complete outcomes and buyer work before claiming product improvement."
+      },
+      "everydayDecision": {
+        "action": "Compare complete cases with a simpler way of doing the work.",
+        "help": "Find whether Saqr saves worthwhile buyer effort.",
+        "downside": "Real examples and independent checking take time.",
+        "worth": "Benefits beat the simpler approach; software tests alone do not prove buyer value."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 79,
+      "decisionWordsAfter": 48
+    },
+    "14.01": {
+      "title": "Normal / peak / failure demonstration",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Demonstrate normal, busy and failed cases; label simulated communication honestly."
+      },
+      "everydayDecision": {
+        "action": "Practise ordinary, busy and failed cases, including the agreed two-GPU class work.",
+        "help": "Find problems before a buyer pilot.",
+        "downside": "Practice takes time; sample replies do not prove working email.",
+        "worth": "Problems are clear and actionable; confirm Week 14 requirements with Manzoor."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 74,
+      "decisionWordsAfter": 49
+    },
+    "14.02": {
+      "title": "Technical defence & tradeoffs",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep a concise claim/decision record linking selected work to evidence and limitations."
+      },
+      "everydayDecision": {
+        "action": "For each addition, record the buyer problem, benefit, downside and simpler alternative.",
+        "help": "Keep the product focused on useful work.",
+        "downside": "Update the record as you learn more.",
+        "worth": "Each addition solves a real need or provides a necessary protection."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "courseAndCurrentBuildCellsExact": true,
+      "technicalDetailExact": true,
+      "decisionWordsBefore": 81,
+      "decisionWordsAfter": 47
+    }
+  },
+  "choiceCounts": {
+    "use": 42,
+    "class": 18,
+    "later": 20
+  },
+  "reading": {
+    "columnFour": [
+      "Same recommendation",
+      "One short suggested action"
+    ],
+    "columnFive": [
+      "Helps with",
+      "The downside",
+      "Worth it when"
+    ],
+    "averageDecisionWordsBefore": 74.1,
+    "averageDecisionWordsAfter": 48,
+    "wordReductionPercent": 35.2,
+    "layout": "Unchanged"
+  },
+  "meaningChecks": [
+    "Fuller product reasons and limits remain in structured data and archive",
+    "Every main decision uses everyday wording and at most fifty words total",
+    "Same recommendation categories and implementation boundaries",
+    "Class comparisons remain separate from choosing how to run the product",
+    "Existing features retained; optional additions need a useful benefit",
+    "No fabricated results, numeric targets or faculty requirements",
+    "Buyer approval, permissions, uncertain actions and current evidence remain explicit"
+  ],
+  "preservation": {
+    "columnsTwoAndThreeByteIdentical": true,
+    "allPriorStructuredConceptDataExact": true,
+    "all80FullTechnicalDetailsExact": true,
+    "recommendationValuesUnchanged": true,
+    "filterDecisionStorageAndResizeCodeByteIdentical": true,
+    "weeklyGroupsSixColumnsAndStylesheetByteIdentical": true,
+    "masterMatchesLock": true,
+    "courseProductAndOtherChatUntouched": true
+  },
+  "browserCheck": {
+    "date": "2026-10-22",
+    "status": "pass",
+    "rendered": {
+      "columns": 6,
+      "detailsClosed": true,
+      "everydayFields": 320,
+      "mismatches": [],
+      "rows": 80,
+      "unchangedMeaningAndBuildFields": 320,
+      "weeks": 14
+    },
+    "preferencesBefore": {
+      "choices": [
+        [
+          "decision-concept-01-01",
+          "use"
+        ],
+        [
+          "decision-concept-01-02",
+          "later"
+        ],
+        [
+          "decision-concept-01-03",
+          "use"
+        ],
+        [
+          "decision-concept-01-04",
+          "later"
+        ],
+        [
+          "decision-concept-01-05",
+          "test"
+        ],
+        [
+          "decision-concept-01-06",
+          "use"
+        ],
+        [
+          "decision-concept-01-07",
+          "use"
+        ],
+        [
+          "decision-concept-02-02",
+          "use"
+        ],
+        [
+          "decision-concept-02-03",
+          "use"
+        ],
+        [
+          "decision-concept-04-01",
+          "use"
+        ],
+        [
+          "decision-concept-04-06",
+          "use"
+        ]
+      ],
+      "filters": [
+        {
+          "id": "recommendation-filter",
+          "selected": [
+            "use"
+          ]
+        },
+        {
+          "id": "personal-filter",
+          "selected": []
+        }
+      ],
+      "summary": "42 of 80 concepts · 11 personal choices",
+      "widths": [
+        "9.78993%",
+        "14.8433%",
+        "19.0036%",
+        "19.7528%",
+        "21.9896%",
+        "14.6207%"
+      ]
+    },
+    "preferencesAfter": {
+      "choices": [
+        [
+          "decision-concept-01-01",
+          "use"
+        ],
+        [
+          "decision-concept-01-02",
+          "later"
+        ],
+        [
+          "decision-concept-01-03",
+          "use"
+        ],
+        [
+          "decision-concept-01-04",
+          "later"
+        ],
+        [
+          "decision-concept-01-05",
+          "test"
+        ],
+        [
+          "decision-concept-01-06",
+          "use"
+        ],
+        [
+          "decision-concept-01-07",
+          "use"
+        ],
+        [
+          "decision-concept-02-02",
+          "use"
+        ],
+        [
+          "decision-concept-02-03",
+          "use"
+        ],
+        [
+          "decision-concept-04-01",
+          "use"
+        ],
+        [
+          "decision-concept-04-06",
+          "use"
+        ]
+      ],
+      "filters": [
+        {
+          "id": "recommendation-filter",
+          "selected": [
+            "use"
+          ]
+        },
+        {
+          "id": "personal-filter",
+          "selected": []
+        }
+      ],
+      "summary": "42 of 80 concepts · 11 personal choices",
+      "widths": [
+        "9.78993%",
+        "14.8433%",
+        "19.0036%",
+        "19.7528%",
+        "21.9896%",
+        "14.6207%"
+      ]
+    },
+    "preferencesIdentical": true,
+    "preferenceActionsPerformed": [],
+    "visualCheck": "Week one inspected with current Use in Saqr filter: one action per recommendation; Helps with, The downside and Worth it when are short, aligned and readable. Six columns, widths and technical details preserved.",
+    "preferenceRegressionTests": {
+      "passed": 7,
+      "failed": 0
+    }
+  }
+}

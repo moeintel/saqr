@@ -1,0 +1,28 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User requested clearer column-to-column mapping and all main weekly concepts clearly listed in column 2.",
+  "change": "Replace week-wide aggregated cells with one aligned concept row, explicit status/recommendation/proof/decision, numbered anchors and fourteen visible week groups.",
+  "affected": [
+    "index.html",
+    "review.css",
+    "build_review.py",
+    "concept_reconciliation.py",
+    "review.json",
+    "concept-coverage.json",
+    "scope.json",
+    "verification.json",
+    "preview.png",
+    "alignment-preview.png"
+  ],
+  "preserved": [
+    "Master and course source text",
+    "Product behavior/code/settings/navigation",
+    "Other-chat work including reranking",
+    "Existing episode counts, limits and planned release boundaries"
+  ],
+  "previousDesign": "history/before-concept-alignment-2026-10-21/index.html",
+  "exclusions": [
+    "Adopting recommendations",
+    "Model calls, paid operations, deployment, quizzes, supplier actions and exports"
+  ]
+}

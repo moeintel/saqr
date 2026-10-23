@@ -1,0 +1,42 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+const root=new URL('../../',import.meta.url);
+const reportURL=new URL('docs/reviews/2026-10-18-automatic-wider-web-discovery-implementation/index.html',root);
+
+test('current discovery architecture has valid local artifact links and five explicit live gates',()=>{
+ const html=readFileSync(reportURL,'utf8');
+ for(const [,value] of html.matchAll(/href="([^"]+)"/g)){
+  assert.doesNotMatch(value,/[<>\n]/,'No template replacement inside an href');
+  const link=new URL(value,reportURL);
+  if(link.protocol==='file:'){link.hash='';link.search='';assert.ok(existsSync(link),value);}
+ }
+ assert.equal((html.match(/class="gate"/g)||[]).length,5);
+ assert.match(html,/cannot automatically prove independent quality/);
+ assert.match(html,/Common Crawl remains an external public dataset/);
+ assert.match(html,/Merging this change does not deploy it/);
+});
+
+test('only four current concept views change while eight preserved views keep their exact bytes',()=>{
+ const html=readFileSync(new URL('five-agents-concepts.html',root),'utf8');
+ const pages=JSON.parse(html.match(/<script[^>]*type="application\/json"[^>]*>([\s\S]*?)<\/script>/)[1]).pages;
+ const preserved=JSON.parse(readFileSync(new URL('docs/governance/implementation/automatic-wider-web-discovery-2026-10-18/CONCEPT_VIEWS_PRESERVED.json',root)));
+ assert.equal(Object.keys(preserved).length,8);
+ const clarification=JSON.parse(readFileSync(new URL('docs/governance/implementation/outreach-design-clarification-2026-10-19/APPROVED_SCOPE.json',root)));
+ for(const [key,hash] of Object.entries(preserved)){
+  const expected=key.startsWith('outreach/')?clarification.conceptViewsAfter[key]:hash;
+  assert.equal(createHash('sha256').update(pages[key].html).digest('hex'),expected,key);
+ }
+ for(const key of ['research/map','research/explanation','team/map','team/explanation'])assert.match(pages[key].html,/Old live manual jobs cannot resume/);
+});
+
+test('current operator instructions require no manual archive selection or individual job launch',()=>{
+ const readme=readFileSync(new URL('README.md',root),'utf8');
+ assert.doesNotMatch(readme,/Archive jobs require a frozen Common Crawl input manifest|collection CLI requires an explicit saved job ID/);
+ assert.match(readme,/--mode collection --queued/);
+ assert.match(readme,/Live manual-archive jobs are retired/);
+ const cfg=JSON.parse(readFileSync(new URL('config/supplier-index-pilot.example.json',root)));
+ for(const key of ['enabled','public_read','collection','live_approved'])assert.equal(cfg[key],false);
+ assert.equal(cfg.automatic_discovery.enabled,false);
+});

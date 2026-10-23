@@ -1,0 +1,27 @@
+{
+  "approved_at_recorded": "2026-10-22T20:12:40.950931+00:00",
+  "question_item": "call_bc5673fb5d094017b9224f23db4ce09f",
+  "answer": "Approve observer and one bounded continuation (Recommended)",
+  "proposal_sha256": "1523dd74439800a98452e211b1bcff88a115a6ffb97128ac665dc3f595ca3304",
+  "observer_diff_sha256": "19690b365ec1829b5a3f58f899e2e2ff73cad96e7c1897b806e845cf85166c3a",
+  "scope": "Exact private observer,31offlinechecks,one authenticated native Continue in same v13Saved-onlyinvestigation;actualaudits/docs/fourviews. No application source change.",
+  "retained_actions": 76,
+  "retained_model_calls_this_test": 5,
+  "action_ceiling": 128,
+  "maximum_additional_actions": 52,
+  "maximum_additional_model_calls": 52,
+  "original_deadline_utc": "2026-10-22T20:58:20.373669+00:00",
+  "additional_minutes": 0,
+  "new_allowance": 0,
+  "stop_after_any_further_technical_failure": true,
+  "second_continuation": false,
+  "exclusions": [
+    "crawling",
+    "current-site reads",
+    "private sharing",
+    "supplier messages",
+    "purchases",
+    "handover",
+    "Git publishing"
+  ]
+}

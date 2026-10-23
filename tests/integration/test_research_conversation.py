@@ -45,8 +45,8 @@ class HypotheticalModel(ReplayModelService):
             body={'goal':'Find two photographers for five hours each' + (' for a university event in Abu Dhabi' if clarified else ''),
                   'category_group':'Marketing & Media','specific_purchase':'Event photography',
                   'location':'Abu Dhabi' if clarified else '',
-                  'known_details':[{'label':'Crew','value':'two photographers','passage':'two photographers'},
-                                   {'label':'Duration','value':'five hours each','passage':'five hours each'}],
+                  'known_details':[{'label':'Crew','value':'two photographers','passage':'two photographers','role':'supplier_requirement'},
+                                   {'label':'Duration','value':'five hours each','passage':'five hours each','role':'supplier_requirement'}],
                   'questions':[] if clarified else ['What are they photographing?', 'Which city is the event in?'],
                   'unknowns':['Event date','Budget','Edited-image deliverables']}
         else:
@@ -91,7 +91,7 @@ def test_hypothetical_photographers_end_to_end(client):
     assert result.status_code==200, result.text
     prepared=result.json()
     assert prepared['status']=='needs_detail'
-    assert prepared['state']['location']=='' # map suggestion is not buyer consent
+    assert prepared['state']['intake_proposal']['location']=='' # map suggestion is not buyer consent
     assert len(prepared['state']['intake']['questions'])==2
     assert prepared['usage']['requests']==1 and not search.calls
     remaining=prepared['state']['remaining_seconds']
@@ -100,7 +100,7 @@ def test_hypothetical_photographers_end_to_end(client):
     reply=client.post(base+'/prepare',json={'message':'A university event in Abu Dhabi, date undecided','request_key':'conversation-two'}).json()
     assert reply['status']=='prepared' and reply['usage']['requests']==2
     assert reply['state']['remaining_seconds'] <= remaining
-    state=reply['state']
+    state=reply['state']['intake_proposal']
     response=client.post(base+'/start',json={'goal':state['goal'],'location':state['location'],'category_group':state['category_group'],'specific_purchase':state['specific_purchase'],'request_key':'search-three'})
     assert response.status_code==200, response.text
     saved=client.get(f'/api/cases/{case}').json()

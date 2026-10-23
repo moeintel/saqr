@@ -1,0 +1,406 @@
+{
+  "date": "2026-10-19",
+  "status": "Applied and verified; clearer feedback reader open",
+  "userRequestExact": "be more visually easier strucutre",
+  "scope": "Visual structure and navigation of the separate Professor’s comments review pane only.",
+  "before": "Eight long comparisons in one continuous column, with provenance and explanatory text above them.",
+  "after": "Numbered eight-comment navigator, one visible comment, distinct professor/response blocks, Compare and Updated only modes, previous/next controls and direct comment links; original provenance retained in contextual details.",
+  "representationsChanged": [
+    "index.html: feedback panel, scoped feedback styles and navigation script",
+    "review-manifest.json: current artifact and layout status",
+    "feedback-layout.json and feedback-layout.diff: bounded change evidence",
+    "Feedback preview screenshot after visual verification"
+  ],
+  "preservedPriorVersion": "history/before-feedback-layout/",
+  "preservedHashes": {
+    "index.html": "d7e8912444af58a71df519d35a483747bd9e4b4b773a0878c0c883659d4d76be",
+    "review-manifest.json": "f6e1b8965dca77d62c2aa828446b937cc98b0882c1c12187e45f2073a823dd99",
+    "exact-feedback-preview.png": "8de0be627df8b8427982d8a3958a3b7738703b22565601edc3202ede5ca544c1",
+    "exact-feedback-comparison.json": "2188ea529d78a3c4051904f5fe429ba612f2581ea381a57a46e56fa456df1805"
+  },
+  "verbatimContentHashes": [
+    {
+      "comment": 1,
+      "titleSha256": "7c3ec1fc0fd9605a7269677a856370389becbe41e57de580e7b958c9ef272cde",
+      "quoteSha256": "0a628d5823de322b796952c831eb85d82ccc0dd89673110217bc512b25629eae",
+      "summarySha256": "2e45fca696c0343d460073d64348a94def05854917a4ffbd19785a40db6cdfaa",
+      "exactComparisonSha256": "070aaf0b863db457b0821a116737ded11ddbb41580ce4bb6210587f934407d78",
+      "sectionButtonSha256": "33cc171eb18e6963fcb75b0256875069e6324536cf4f720ad9bd61c19832954a"
+    },
+    {
+      "comment": 2,
+      "titleSha256": "172c2e06408e4170ddbf02b1a1531e86994f02f08e54cd1c0fe5cf5680bc42b6",
+      "quoteSha256": "af72ee2640ec4a6d70e64b270d26c556f25a78e0f970242001cfb03a161767fa",
+      "summarySha256": "adacb77e19b36e0b59df3cf2deb78c527e33f33f8debbc49079fe330b88cc973",
+      "exactComparisonSha256": "623dee687d5a1e49e6f75bc3eff29ce8c33ff0536d0b1d90269e93f7ec58582f",
+      "sectionButtonSha256": "995e0e31b6429236f1dfe260cc6a79a52a1a8163e172022922e942936f87b0e3"
+    },
+    {
+      "comment": 3,
+      "titleSha256": "a9d7bd67ca7159038904249d759c3ae1ea181d5e4102f40a547b6e701347bcc9",
+      "quoteSha256": "051be6e415aa662de1da75d352b39f0823b8d0bbe11d71881d74409b6a397277",
+      "summarySha256": "a1c802b1c0274639d863a9da7649ab716fb9301736ccd1c4e8e92b4a21189d81",
+      "exactComparisonSha256": "3b1995207fc613e9b5331ec2700ce129c2c4cb7fbd3548dfa14eedcc685ccb22",
+      "sectionButtonSha256": "603f40ab86d5876dccc79cef72cd295327e89d250c5ad6fecc1873b448d9d53c"
+    },
+    {
+      "comment": 4,
+      "titleSha256": "ff9f362b439429a36896e53b242e54669f5bac350f20e2c59f2e3e423d6274ae",
+      "quoteSha256": "ff9a1c2afe3ac1baa4631c1749ae457944e5cdfdd5d20cfc0f00120f426bcac9",
+      "summarySha256": "bb3ea2db289994652fad4f6438cc8f33d16b147c4b9c136636ef2889b0f862d7",
+      "exactComparisonSha256": "bcdcdc89853b7a08b5b7b668112b77d1f97cdc12aecb171f620f5657289b2a82",
+      "sectionButtonSha256": "3a479e682cd1d4f27c55ae6557e7174679cab7b7aa9112184f2870875572ea7f"
+    },
+    {
+      "comment": 5,
+      "titleSha256": "eb460320d044ff5b407e99c3da97fc6b7b91ab30ca5686a488e5d3b08c787c2e",
+      "quoteSha256": "0d1cf6ae08988ff677e189f934513f184170f2bac3ee4f8bdbb687f6b1ee3be9",
+      "summarySha256": "defe6b8d42b44f8e6a89f71318fa7e5e17c58a0cc31af8d6166f4ef606b8b88a",
+      "exactComparisonSha256": "99053c111e93f5879330adfcea1b7f308e76e760edad5e15d14de82d54e44a0c",
+      "sectionButtonSha256": "876b4835b42743b7b47166599e6ec361fc37e44f2805c1504a14a5b5e579d7dc"
+    },
+    {
+      "comment": 6,
+      "titleSha256": "cee1e1e90f9f56ffc96c9bb35b09fea908b2c6555ae4d8dccb3179e7cf6016e1",
+      "quoteSha256": "16a721458481c0548ead7243c7b082d11434e71c6605e0286125ddda888cb3c9",
+      "summarySha256": "7966832449e23dc5c76ef1576fe44e06e6985be814968225ac9885ec2bb8fcdb",
+      "exactComparisonSha256": "d15cd49de51dc84ccd7f9498a860cbf720ff5a99ccacbc012c0fae2933ae9a9e",
+      "sectionButtonSha256": "6b61378786af9c250d5bd73c6bcd60122965cb689a911cfb4d5d80bd0f63f3e9"
+    },
+    {
+      "comment": 7,
+      "titleSha256": "9af0e3eb47521330fe974ee1cc39d9da4ab24ce284d8c037445dcc9266f1106c",
+      "quoteSha256": "541f55f752afd6466afbc738cba5514bf02216401cc12af146884927dc9b7a86",
+      "summarySha256": "cb3ddc8ec19858ba2b8a894debad750f66da245591d14decd98c9613b45cbb0c",
+      "exactComparisonSha256": "247ced2f5b0fc5ced7b072a69ed92572eb338cf29501b38eb6860e4290336d96",
+      "sectionButtonSha256": "f3c81fe3beb97dd3b7112a60afd447ea7a5eba8dba723efd53e43d36a348aab2"
+    },
+    {
+      "comment": 8,
+      "titleSha256": "77443c9245ed23d9195af775c98a51af7fe17ac30f6d4bd151393436b2487169",
+      "quoteSha256": "8db795f7421747c3c59319dc0bdc46ff6d3783436a8b8d751e7cd7dda415d4f4",
+      "summarySha256": "6b43f0d7e80518a7d0211b468ee460eab18c7c2f5508f75bfd05f0ade5cdaebb",
+      "exactComparisonSha256": "6174bad71fbd6931cb176a0aa9cf7423b8bb2c208ffdbb5efa6822a8b8147089",
+      "sectionButtonSha256": "0671e0ad9b4812b89f5f30a9e41e6fafab9bb90b91de80b81ca64cacc3e208ae"
+    }
+  ],
+  "proposalArticleSha256": "dc9e92f6f10c2858849f967573f1ee1682ccba174dc579b29006b4f221ee4de3",
+  "htmlSha256": "88dff465503b1d781ca3659410200c646dfa5878bd517fb1031a20cbc294be13",
+  "exactExcerptRecordUnchanged": "2188ea529d78a3c4051904f5fe429ba612f2581ea381a57a46e56fa456df1805",
+  "exclusions": [
+    "Any proposal or professor-comment wording changes",
+    "Master, active Saqr tab, other four review panes and product code/configuration",
+    "Phone/tablet layout work",
+    "PDF/PPT export, live calls and spending"
+  ],
+  "verification": {
+    "exactCommentAndComparisonContentUnchanged": 8,
+    "proposalArticleUnchanged": true,
+    "otherFourPanelsUnchanged": true,
+    "protectedBaselineFilesUnchanged": 17,
+    "uniqueIdsAndAria": "passed",
+    "localLinks": "passed",
+    "javascriptSyntax": "passed",
+    "browser": [
+      "One selected comment shown with numbered navigator",
+      "Next-comment navigation and last-comment boundary",
+      "Updated only hides the original and retains revised wording",
+      "Keyboard End selects final comment",
+      "Direct feedback-8 URL restores selection after refresh",
+      "Section button opens revised proposal section 10",
+      "Returned to comment 1 in Compare mode"
+    ],
+    "screenshot": "feedback-layout-preview.png",
+    "screenshotSha256": "f70f9b04895af396b49c8cf96e20bfadb6048ee0aede8f2456633595f7dff109",
+    "scope": "Desktop feedback review structure only; no product changes or backend tests needed."
+  },
+  "designClarification": {
+    "date": "2026-10-19",
+    "approvedUserRequest": "ok so lets update the concept and the prohjct new draft /professor comemnts",
+    "record": "docs/governance/implementation/outreach-design-clarification-2026-10-19/APPROVED_SCOPE.json",
+    "scope": "Concept text/design clarification and separate course draft/comments only; no application behavior or locked-reference change.",
+    "conceptViewsChanged": [
+      "team/explanation",
+      "team/map",
+      "outreach/explanation",
+      "outreach/map"
+    ],
+    "draftSectionsChanged": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "formalQuestionStudyBudgetUnchanged": true,
+    "implementationStatusPreserved": true,
+    "verification": {
+      "protectedFilesUnchanged": 17,
+      "otherEightConceptViewsExact": true,
+      "originalProfessorQuotesAndBeforeExcerptsUnchanged": true,
+      "exactAfterPairsSynchronized": 8,
+      "inlineJavaScriptSyntax": 38,
+      "htmlUniqueIdsAndNavigationAnchors": "passed",
+      "focusedDocumentationTests": "7 passed",
+      "gitDiffCheck": "passed",
+      "browser": "All four changed concept views, revised draft section 4, and professor comments 4–8 visibly verified; concept and review tabs left open.",
+      "masterSha256": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+      "formalQuestion40CaseSplit240RunsAndBudget": "unchanged",
+      "notRun": "Full backend/web suites and live email tests; documentation-only scope, no application code or runtime change."
+    },
+    "previews": [
+      "autonomous-communication-draft-preview.png",
+      "autonomous-communication-feedback-preview.png",
+      "buyer-dashboard-concept-preview.png"
+    ]
+  },
+  "fiveAgentDesignTable": {
+    "record": "docs/governance/implementation/five-agent-design-table-2026-10-19/APPROVED_SCOPE.json",
+    "conceptViews": [
+      "team/explanation",
+      "team/map"
+    ],
+    "draftSection": 4,
+    "comment": 4,
+    "fullSection4After": true,
+    "tableHtmlSha256": "8c30e9bf4e73743ba8c77a755227589b2c3b40d3f53b20e78d2799a14f5336f7",
+    "masterUnchanged": true,
+    "verification": {
+      "fiveAgentRows": 5,
+      "identicalTableCopies": 4,
+      "completeSection4AfterExact": true,
+      "originalBeforeExcerptsPreserved": 8,
+      "otherAfterPanelsUnchanged": 7,
+      "otherProposalSectionsUnchanged": 10,
+      "otherConceptViewsUnchanged": 10,
+      "protectedFilesUnchanged": 17,
+      "htmlIdsAndChapterLinks": "passed",
+      "inlineJavaScriptSyntax": "38 scripts passed",
+      "focusedDocumentationTests": "7 passed",
+      "gitDiffCheck": "passed",
+      "browser": "Concept explanation/map, draft section 4 and professor comment 4 visually verified; complete After view and concept table tabs kept open.",
+      "masterSha256": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+      "fullApplicationSuites": "Not run: this change updates documentation and preview layout only."
+    },
+    "previews": [
+      "five-agent-design-concept-preview.png",
+      "five-agent-design-draft-preview.png",
+      "five-agent-design-feedback-preview.png"
+    ]
+  },
+  "fullFiveAgentConsistency": {
+    "record": "docs/governance/implementation/five-agent-draft-consistency-2026-10-19/APPROVED_SCOPE.json",
+    "audit": "consistency-audit.json",
+    "sectionsChecked": 11,
+    "sectionsChanged": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sectionsPreserved": [
+      1,
+      2,
+      4
+    ],
+    "commentsChecked": 8,
+    "afterCommentsChanged": [
+      2,
+      5,
+      6,
+      7,
+      8
+    ],
+    "allBeforeExcerptsPreserved": true,
+    "masterAndStudyBudgetUnchanged": true,
+    "verification": {
+      "sectionsChecked": 11,
+      "commentsChecked": 8,
+      "sectionsChanged": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "sectionsPreserved": [
+        1,
+        2,
+        4
+      ],
+      "currentAfterFragmentsExact": true,
+      "allBeforeExcerptsPreserved": 8,
+      "completeSection4AndItsAfterUnchanged": true,
+      "protectedSourcesUnchanged": 18,
+      "formalQuestionsAcademicBoundarySplitRunsBudgetPreserved": true,
+      "htmlUniqueIds": "passed",
+      "inlineJavaScriptSyntax": "passed",
+      "focusedDocumentationTests": "7 passed",
+      "gitDiffCheck": "passed",
+      "browser": "All eight professor-comment panels, full draft role markers, Before/after, Sources/status and eleven-section consistency report verified.",
+      "scopeLimit": "Documentation/design consistency; no new implementation, live evaluation or faculty approval is established.",
+      "applicationSuites": "Not rerun: no application code or behavior changed."
+    }
+  },
+  "alwaysVisibleComparisons": {
+    "date": "2026-10-19",
+    "record": "docs/governance/implementation/professor-comparison-default-2026-10-19/APPROVED_SCOPE.json",
+    "scope": "Professor comments presentation only; all eight comparisons always show both versions.",
+    "previousBehavior": "Updated only could hide every original; comment 4 original wording was collapsed.",
+    "currentBehavior": "Before and After always render for the selected comment; comment 4 original wording is directly visible; no comparison mode switch remains.",
+    "commentCount": 8,
+    "proposalAndExactWordingUnchanged": true,
+    "masterUnchanged": true,
+    "verification": {
+      "exactCommentBodiesPreserved": 8,
+      "completeDraftArticleUnchanged": true,
+      "protectedSourcesUnchanged": 7,
+      "htmlUniqueIds": "passed",
+      "inlineJavaScriptSyntax": "passed",
+      "browser": "All eight comments show Before and After without switching; comment 4 original wording visible after refresh; first comment left open.",
+      "gitDiffCheck": "passed",
+      "applicationSuites": "Not run: separate HTML review presentation only; no application code changed.",
+      "screenshots": {
+        "professor-comments-always-visible.png": "c4c013c18fcd968d21053e7fd001d40762058788f72701d9e3f1d255a1b9a0fb",
+        "professor-method-always-visible.png": "77f773e7c3bb8016210c065bc3b137f13b3b619dd0bbaaeb0f94fd18bba0f448"
+      }
+    }
+  },
+  "sourcingDelegationPositioning": {
+    "date": "2026-10-19",
+    "record": "docs/governance/implementation/sourcing-delegation-positioning-2026-10-19/APPROVED_SCOPE.json",
+    "approvedPositioning": "Full sourcing delegation supported by direct specialist entry and inspectable commercial decisions.",
+    "draftSection": 2,
+    "professorComment": 1,
+    "evidenceBoundary": "Industry and vendor sources do not establish local unmet need, buyer savings or superiority over SAP; permitted buyer-case baseline remains pending.",
+    "preserved": "Other ten sections, seven other comment pairs, every original Before excerpt, accepted section 4, study protocol, budget, current build limits and always-visible comparisons.",
+    "verification": {
+      "proposalSectionsChanged": [
+        2
+      ],
+      "proposalSectionsPreserved": 10,
+      "commentPairsChanged": [
+        1
+      ],
+      "otherCommentPairsPreserved": 7,
+      "originalBeforeExcerptsPreserved": 8,
+      "completeSection2AfterExact": true,
+      "protectedSourcesUnchanged": 8,
+      "htmlIdsLocalLinksAndInlineJavaScript": "passed",
+      "alwaysVisibleComparisonsPreserved": true,
+      "focusedDocumentationTests": "7 passed",
+      "gitDiffCheck": "passed",
+      "browser": "Revised first-comment response, unchanged original Before, complete current After and proposal section 2 visibly verified; §2 left open.",
+      "applicationSuites": "Not run: separate draft/review prose only; no product code changed.",
+      "evidenceLimits": "No local buyer baseline, comparative SAP trial, realized buyer savings or live supplier loop claimed.",
+      "screenshots": {
+        "sourcing-delegation-professor-response-preview.png": "5f86f458d4cb1b17c1e5fc287b29ba0124ec7fac7b666cb7922a11a35ed69132",
+        "sourcing-delegation-section2-evidence-preview.png": "09cf1b2445c1e104e63c44471e1a2aa1aafd1334db81e5a3a3928467a04efd75",
+        "sourcing-delegation-section2-value-preview.png": "8c8a9fb5d03586f4cbc3eb72b5c9b6e2ee31c401e935f4518d051a78b183c272"
+      }
+    }
+  },
+  "fullPositioningConsistency": {
+    "date": "2026-10-19",
+    "record": "docs/governance/implementation/five-agent-positioning-consistency-2026-10-19/APPROVED_SCOPE.json",
+    "audit": "positioning-audit.json",
+    "positioning": "Full-case sourcing delegation, direct specialist entry and inspectable decision basis.",
+    "sectionsChecked": 11,
+    "sectionsChanged": [
+      3,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sectionsPreserved": [
+      1,
+      2,
+      4,
+      7
+    ],
+    "commentsChecked": 8,
+    "beforeExcerptsPreserved": 8,
+    "acceptedSection2AndResponse1Unchanged": true,
+    "acceptedSection4TableAndCompleteAfterUnchanged": true,
+    "studyQuestionsCountsBudgetAndBuildLimitsPreserved": true,
+    "verification": {
+      "sectionsChecked": 11,
+      "sectionsChanged": [
+        3,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11
+      ],
+      "sectionsPreserved": [
+        1,
+        2,
+        4,
+        7
+      ],
+      "commentsChecked": 8,
+      "originalBeforeExcerptsPreserved": 8,
+      "acceptedSection2AndResponse1Unchanged": true,
+      "acceptedSection4TableMethodAndCompleteAfterUnchanged": true,
+      "allCurrentAfterFragmentsExact": true,
+      "formalQuestionsAcademicBoundaryStudyCountsTargetsBudgetAndTokenFormula": "preserved verbatim",
+      "sourcePermissionsBuyerAuthorityAndBuildLimits": "preserved",
+      "cssAndJavaScript": "unchanged; inline syntax passed",
+      "htmlUniqueIdsAndLocalLinks": "passed",
+      "protectedSourcesUnchanged": 9,
+      "focusedDocumentationTests": "7 passed",
+      "gitDiffCheck": "passed",
+      "browser": "All 8 comparisons show Before and After; revised draft markers, three buyer-value checks, current audit, Before/after and Sources/status visibly verified. Build alignment left open.",
+      "applicationSuites": "Not run: separate documentation/review wording only; no product code changed.",
+      "scopeLimit": "Wording consistency only. Local buyer baseline, real buyer value and live operation remain to establish; no SAP trial or superiority claim added.",
+      "screenshots": {
+        "full-positioning-audit-preview.png": "d798e38fa13742cb8d024d6654f7cefaa31a994bd48af8af5d780c497852257f",
+        "full-positioning-buyer-value-preview.png": "1576d4905fd8f57f1f09b796173c085704bfecf88f4e786e1004f868099c1767"
+      }
+    }
+  },
+  "courseQuestionAndFiveTabReconciliation": {
+    "date": "2026-10-19",
+    "record": "docs/governance/implementation/course-question-five-tab-reconciliation-2026-10-19/APPROVED_SCOPE.json",
+    "courseQuestion": "Can Saqr’s five-agent sourcing service be deployed and operated reliably under increasing workload, delayed supplier replies, changing requirements and process failures, while preserving buyer authority and meeting defined quality, latency, throughput and total cost limits?",
+    "courseQuestionCopiesSynchronized": [
+      "Draft §3",
+      "Professor comment 2 exact After",
+      "Before / after course-question row"
+    ],
+    "reconciliation": "five-tab-reconciliation.json",
+    "originalProjectTabs": 5,
+    "allOriginalTabsAndMasterUnchanged": true,
+    "view": "Existing Sources view renamed 5-tab reconciliation; source/status material retained.",
+    "verification": {
+      "status": "passed",
+      "sourceGuards": "All 11 sections inspected; only section 3 changed in this pass. Three question copies match. All 8 exact After excerpts match their draft sections; all original Before excerpts and 7 other comment panels preserved.",
+      "reconciliation": "Five current on-screen project documents captured with hashes and exact source excerpts; matching scope and unapplied differences displayed.",
+      "browser": "Verified draft section 3, professor response 2 and exact After, before/after course-question summary, all 5 reconciliation rows and version-label flag in the rendered review.",
+      "focusedTests": "7 focused documentation tests passed: discovery-documentation.test.js and research-final-audit.test.js.",
+      "javascript": "Inline script passed node --check.",
+      "protectedSources": "Nine protected files unchanged, including locked master, locks and original project tabs/data/renderer.",
+      "previewFiles": [
+        "course-question-draft-preview.png",
+        "course-question-professor-response-preview.png",
+        "five-tab-reconciliation-preview.png"
+      ],
+      "fullApplicationTests": "Not run; changes are confined to separate review HTML, supporting records and snapshots."
+    }
+  }
+}

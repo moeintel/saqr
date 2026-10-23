@@ -1,0 +1,766 @@
+{
+  "date": "2026-10-21",
+  "format": "Single connected reconciliation table; all fourteen weeks visible",
+  "activeMaster": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+    "version": "2.5",
+    "sha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+  },
+  "coverage": "Live signed-in lessons 1–13 scanned; Week 14 locked, public outline only. Lab listings and selected Week 8 experiment slides inspected. No quizzes answered or notebooks run.",
+  "weeks": [
+    {
+      "week": 1,
+      "bridge": [
+        [
+          "Harness / lifecycle",
+          "Saqr’s request → context → model → validation → controlled action path."
+        ],
+        [
+          "Tracking / MLflow",
+          "Version prompts, model, data, controller and serving settings together."
+        ],
+        [
+          "SLO / goodput",
+          "Judge useful sourcing outcomes delivered within a declared target."
+        ]
+      ],
+      "built": "Shared Model Service, role contracts, permissions, durable attempts and receipts.",
+      "planned": "Versioned releases, quality gates and a reproducible operating study.",
+      "unproven": "A validated main-model baseline and an executed release comparison.",
+      "include": [
+        "Keep the current harness; make one full request trace inspectable.",
+        "Use run manifests; add MLflow if it helps compare runs."
+      ],
+      "proof": "A repeatable baseline/candidate report joining quality, time, usage and failures.",
+      "defer": "A larger tracking platform until simple manifests become insufficient.",
+      "exclude": "A new agent framework solely to replace working orchestration.",
+      "links": [
+        [
+          2,
+          "measure the request"
+        ],
+        [
+          8,
+          "compare policies"
+        ]
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Model Service"
+        ]
+      ],
+      "masterSections": "§§5, 8–9",
+      "topic": "Lifecycle & harness",
+      "lessonTitle": "Intro to the Production AI Lifecycle",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1"
+    },
+    {
+      "week": 2,
+      "bridge": [
+        [
+          "Prefill / decode",
+          "Processing source-heavy prompts and generating structured outputs have different costs."
+        ],
+        [
+          "KV memory / batching / paging",
+          "These belong to the serving engine; saved case evidence is application state."
+        ],
+        [
+          "TTFT / ITL",
+          "First-token wait and later-token gaps need actual streaming measurements."
+        ]
+      ],
+      "built": "Prompt/output bounds, provider token accounting and total call latency.",
+      "planned": "Load tests, tail latency and throughput measurements.",
+      "unproven": "Main-model queue/engine timing; the inspected adapter reads complete JSON.",
+      "include": [
+        "Benchmark short briefs, long evidence and quotation outputs on the same endpoint.",
+        "Record actual concurrent model calls as well as case concurrency."
+      ],
+      "proof": "Queue and full-response p50/p95, failures and useful throughput; token timing only when observed.",
+      "defer": "Engine tuning until the phase causing delay is measured.",
+      "exclude": "Deriving TTFT from total response time or calling replay timing model performance.",
+      "links": [
+        [
+          3,
+          "tune the measured bottleneck"
+        ],
+        [
+          7,
+          "test overload"
+        ]
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Provider adapter"
+        ]
+      ],
+      "masterSections": "§§5, 9",
+      "topic": "Inference costs & bottlenecks",
+      "lessonTitle": "Modern AI Inference: From Model to Serving Engine",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2"
+    },
+    {
+      "week": 3,
+      "bridge": [
+        [
+          "PagedAttention / continuous batching",
+          "Improve memory use and mix requests inside one model worker."
+        ],
+        [
+          "Chunked prefill / prefix reuse",
+          "Reduce long-prompt interference or repeated prefix computation."
+        ],
+        [
+          "TensorRT",
+          "An alternative compiled-engine path, not another sourcing agent."
+        ]
+      ],
+      "built": "An OpenAI-compatible client boundary; no validated engine is established by it.",
+      "planned": "Conditional K2 Horizon / managed endpoint / A10G candidate validation.",
+      "unproven": "Actual model/engine compatibility, context fit, GPU capacity and serving results.",
+      "include": [
+        "Evaluate vLLM first if the named model and host support the required interface.",
+        "After validation, test one scheduling or cache change at a time."
+      ],
+      "proof": "Pinned engine/model/hardware; matched quality, memory, queue, latency and cost results.",
+      "defer": "TensorRT or extra GPUs unless measured benefit outweighs integration cost.",
+      "exclude": "Building a custom engine or assuming prefix reuse speeds all output generation.",
+      "links": [
+        [
+          2,
+          "use the timing baseline"
+        ],
+        [
+          4,
+          "fleet only after worker limits"
+        ]
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Client contract"
+        ]
+      ],
+      "masterSections": "§6; technical note C",
+      "topic": "vLLM inside one worker",
+      "lessonTitle": "vLLM and Dynamo Session 1",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3"
+    },
+    {
+      "week": 4,
+      "bridge": [
+        [
+          "Dynamo / KV router",
+          "Choose among model workers using cache reuse and queue conditions."
+        ],
+        [
+          "P/D split + NIXL",
+          "Separate prompt/answer pools and transfer attention state between them."
+        ],
+        [
+          "Planner / KV manager / placement",
+          "Manage fleet capacity and cache location around engines."
+        ]
+      ],
+      "built": "Case orchestration and background work; these are application workers.",
+      "planned": "One external runtime model; the local Compose recipe has API and case-worker services.",
+      "unproven": "No inspected model fleet, KV-transfer or disaggregated-serving measurements.",
+      "include": [
+        "Keep one validated model replica initially.",
+        "Document its measured operating limit and the point at which a fleet might help."
+      ],
+      "proof": "Single-replica load curve; any fleet comparison must include transfer, warmup and idle cost.",
+      "defer": "Dynamo, NIXL and extra pools until replicas or prefill/decode interference justify them.",
+      "exclude": "Treating the sourcing case worker as a GPU worker or a demonstrated model failover.",
+      "links": [
+        [
+          3,
+          "one worker first"
+        ],
+        [
+          7,
+          "capacity and admission"
+        ]
+      ],
+      "evidence": [
+        [
+          "deploy/docker-compose.yml",
+          "Actual local services"
+        ],
+        [
+          "backend/src/saqr/worker.py",
+          "Case worker"
+        ]
+      ],
+      "masterSections": "§§5–7",
+      "topic": "Dynamo around workers",
+      "lessonTitle": "vLLM and Dynamo Session 2",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4"
+    },
+    {
+      "week": 5,
+      "bridge": [
+        [
+          "Data / pipeline parallelism",
+          "Replicate model work or divide its layers; device communication has a cost."
+        ],
+        [
+          "Lab 08 routing / scheduling",
+          "Compare engine choice, KV-aware scores, FIFO/SJF/priority/EDF and adaptive batching."
+        ],
+        [
+          "Saqr connection",
+          "Memory fit and fair service of short/long role tasks precede distributed training."
+        ]
+      ],
+      "built": "Finite allowances and case leases; no main-model GPU-splitting implementation is established.",
+      "planned": "One-model operating envelope and controlled load evaluation.",
+      "unproven": "Measured memory fit, safe concurrency and per-task queue fairness.",
+      "include": [
+        "Prove the candidate fits the chosen GPU at required context lengths.",
+        "Choose one Lab 08 policy comparison only if it answers an observed queue problem."
+      ],
+      "proof": "Matched arrivals, real or declared estimated job lengths, per-class p95 and deadline misses.",
+      "defer": "Additional serving replicas or pipeline stages after a capacity/model-fit trigger.",
+      "exclude": "Distributed training now, or treating five specialist roles as five model shards.",
+      "links": [
+        [
+          6,
+          "profile the model split"
+        ],
+        [
+          7,
+          "turn capacity into admission limits"
+        ]
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/worker.py",
+          "Workflow boundary"
+        ]
+      ],
+      "masterSections": "§§6, 9, 11",
+      "topic": "Parallelism & scheduling labs",
+      "lessonTitle": "Parallelism Techniques for Training and Inference",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5"
+    },
+    {
+      "week": 6,
+      "bridge": [
+        [
+          "Tensor / pipeline parallelism",
+          "Split layer computation or stages; links and pipeline idle time affect benefit."
+        ],
+        [
+          "MoE / expert parallelism",
+          "Distribute internal neural experts, not Saqr’s five product roles."
+        ],
+        [
+          "Profiling / topology",
+          "Identify memory, compute or communication limits before choosing a split."
+        ]
+      ],
+      "built": "A replaceable Model Service; separate retrieval components do not establish main-model parallelism.",
+      "planned": "Conditional model/host screening; K2 specialization remains later capstone work.",
+      "unproven": "A main-model resource profile and any distributed speedup evidence.",
+      "include": [
+        "Profile weights, attention memory and prompt/generation timing.",
+        "If lower precision is proposed, obtain a candidate revision and validate quality."
+      ],
+      "proof": "Measured memory/phase timing; a matched quality comparison for any precision change.",
+      "defer": "TP/PP/expert parallelism until model fit or useful capacity requires it.",
+      "exclude": "Calling specialist personas MoE, or using SFT/DPO/LoRA as an unmeasured serving fix.",
+      "links": [
+        [
+          3,
+          "validate the engine"
+        ],
+        [
+          5,
+          "justify distribution"
+        ]
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared model boundary"
+        ]
+      ],
+      "masterSections": "§§6, 8, 11",
+      "topic": "Tensor, pipeline & experts",
+      "lessonTitle": "Parallelism Session 2: Pipeline, Tensor and Mixture of Experts",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6"
+    },
+    {
+      "week": 7,
+      "bridge": [
+        [
+          "Three schedulers",
+          "Cluster placement, request routing and engine batching operate at different layers."
+        ],
+        [
+          "Quotas / priority / admission",
+          "Bound accepted work and protect competing cases from starvation."
+        ],
+        [
+          "MPS / MIG / time slicing / gang placement",
+          "Hardware-sharing and multi-device choices require a genuine cluster need."
+        ]
+      ],
+      "built": "Role/case access, finite budgets, leases and recovery; collection stays separate.",
+      "planned": "Bounded operating load, visible work states and containment at exhausted limits.",
+      "unproven": "Measured model-queue admission, overload and fairness behavior.",
+      "include": [
+        "Declare queue/concurrency limits, expiry and rejection behavior.",
+        "Test mixed cases and ensure cancellation preserves known/uncertain usage."
+      ],
+      "proof": "Accepted/queued/rejected/completed counts, waits by task class and recovery receipts.",
+      "defer": "GPU partitions or a cluster scheduler until hardware sharing and isolation needs are known.",
+      "exclude": "Equating workflow leases with GPU scheduling or assuming case cancellation retracts an accepted call.",
+      "links": [
+        [
+          2,
+          "measure waits"
+        ],
+        [
+          10,
+          "handle overload safely"
+        ]
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/worker.py",
+          "Worker modes"
+        ],
+        [
+          "backend/src/saqr/model_service/receipts.py",
+          "Usage receipts"
+        ]
+      ],
+      "masterSections": "§§6, 9",
+      "topic": "Shared GPUs & admission",
+      "lessonTitle": "AI Grid: Resource Pooling, Scheduling and Orchestration",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7"
+    },
+    {
+      "week": 8,
+      "bridge": [
+        [
+          "Context / production RAG",
+          "The deck varies retrieval, top-K, reranking and adaptive retrieval; Saqr has its own approved context variants."
+        ],
+        [
+          "Readiness / release strategies",
+          "Distinguish model readiness, cold/warm operation, shadow testing, promotion and rollback."
+        ],
+        [
+          "LoRA / multiplexing / scale to zero",
+          "Specialization and shared/idle-capacity tradeoffs, not automatic requirements."
+        ]
+      ],
+      "built": "Evidence state, rule-based ACC, version checks, usage receipts and local deployment files.",
+      "planned": "Four controller variants; 40 episodes / 240 main runs; target rehearsal and release gates.",
+      "unproven": "Executed main-model study, model readiness, serving load and target rollback results.",
+      "include": [
+        "Make the fixed-model context comparison the core experiment; keep serving, tools and retrieval configuration fixed.",
+        "Pair it with load/failure measurements and an operating release demonstration."
+      ],
+      "proof": "Scored current-evidence outcomes, full cost, useful throughput, raw traces and recovery records.",
+      "defer": "A separate retrieval/engine/cache experiment after its own question, allowance and controls are agreed.",
+      "exclude": "Copying teaching top-K into Saqr’s caps, changing study counts or altering the other chat’s reranking work.",
+      "links": [
+        [
+          1,
+          "version every run"
+        ],
+        [
+          2,
+          "timing"
+        ],
+        [
+          11,
+          "complete cost"
+        ],
+        [
+          13,
+          "score outcomes"
+        ]
+      ],
+      "evidence": [
+        [
+          "evaluations/acc/variants.json",
+          "Prepared protocol"
+        ],
+        [
+          "backend/src/saqr/context/controller.py",
+          "ACC code"
+        ]
+      ],
+      "masterSections": "§§3, 8–9, 12–13",
+      "topic": "Context policy & safe serving",
+      "lessonTitle": "Production Model Serving and Inference Fleets",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8"
+    },
+    {
+      "week": 9,
+      "bridge": [
+        [
+          "Switchyard / model routing",
+          "Choose a model by task capability, quality, price and service constraints."
+        ],
+        [
+          "Dynamo / replica routing",
+          "Choose a compatible worker using cache/queue information."
+        ],
+        [
+          "Fallback / operations policy",
+          "Count the whole path and gate changes to service configuration."
+        ]
+      ],
+      "built": "One replaceable runtime-model interface; no main-service routing comparison is established.",
+      "planned": "One validated model initially; more complex routing only on measured need.",
+      "unproven": "Evidence that model or worker routing improves the constrained sourcing outcome.",
+      "include": [
+        "Keep the fixed-model baseline first.",
+        "If labels justify another model, compare the full routed path including fallbacks."
+      ],
+      "proof": "Per-task quality, unsupported actions, total cost, fallback rate and tail latency.",
+      "defer": "Switchyard or fleet routing until need, compatibility and current support are verified.",
+      "exclude": "Choosing a model from prompt length or advertised price alone; bypassing Model Service.",
+      "links": [
+        [
+          3,
+          "validate candidate engines"
+        ],
+        [
+          11,
+          "price the complete path"
+        ]
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Replaceable boundary"
+        ]
+      ],
+      "masterSections": "§§5–6, 11",
+      "topic": "Model vs worker routing",
+      "lessonTitle": "Routing in the Real World: Switchyard and Dynamo",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9"
+    },
+    {
+      "week": 10,
+      "bridge": [
+        [
+          "SLI / SLO / error budget",
+          "Observe service indicators, set targets and contain sustained breaches."
+        ],
+        [
+          "Timeouts / retries / circuit breakers / load shedding",
+          "Bound waiting and avoid amplifying failed dependencies."
+        ],
+        [
+          "Terraform / Pulumi / drift",
+          "Review reproducible infrastructure changes before applying them."
+        ]
+      ],
+      "built": "Durable attempts, ownership recovery, uncertainty controls, fault tests and local Compose.",
+      "planned": "Named operating responsibilities, target rehearsal and accounting-preserving rollback.",
+      "unproven": "Target-host restore times, tested alerts and actual cloud provisioning evidence.",
+      "include": [
+        "Exercise failure, stop/recovery and rollback with current receipts intact.",
+        "Use one small reviewed Terraform plan if cloud provisioning is in agreed scope."
+      ],
+      "proof": "Target failure/restore report, alert conditions, release manifest and reviewed infrastructure plan.",
+      "defer": "Kubernetes/automatic scaling until a replica or cluster requirement is demonstrated.",
+      "exclude": "Blind retries of uncertain calls/sends, autonomous infrastructure apply, or restoring old billing state.",
+      "links": [
+        [
+          7,
+          "contain overload"
+        ],
+        [
+          8,
+          "gate releases"
+        ],
+        [
+          14,
+          "demonstrate recovery"
+        ]
+      ],
+      "evidence": [
+        [
+          "tests/integration/test_model_lifecycle.py",
+          "Lifecycle fault tests"
+        ],
+        [
+          "deploy/README.md",
+          "Operating recipe"
+        ]
+      ],
+      "masterSections": "§§6, 8–10; note C",
+      "topic": "Reliability & infrastructure",
+      "lessonTitle": "Reliability and Infrastructure as Code",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10"
+    },
+    {
+      "week": 11,
+      "bridge": [
+        [
+          "Token amplification",
+          "Specialist calls, histories, repair and retries multiply one buyer request’s cost."
+        ],
+        [
+          "API vs GPU hours",
+          "Usage billing and provisioned-capacity billing need different evidence."
+        ],
+        [
+          "Cache / batch / precision / routing",
+          "A cheaper configuration is useful only while quality and deadlines hold."
+        ]
+      ],
+      "built": "Per-attempt usage, unknown-charge handling, budgets and role/case attribution.",
+      "planned": "Full-cost reporting and a dated, illustrative hourly-endpoint resource envelope.",
+      "unproven": "Observed main-model bills joined to scored, on-time sourcing outcomes.",
+      "include": [
+        "Report cost per correct, on-time package, including failed/unfinished work.",
+        "Reconcile call receipts and hosting bills; include startup, idle time and repair."
+      ],
+      "proof": "A joined quality/time/cost ledger with explicit missing charges and demand assumptions.",
+      "defer": "Model routing or answer caching until their quality, authority and freshness value is proven.",
+      "exclude": "Savings claims from fewer tokens alone; monitoring metrics as a substitute for billing receipts.",
+      "links": [
+        [
+          8,
+          "cost the context study"
+        ],
+        [
+          9,
+          "count routing fallbacks"
+        ]
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/storage/model_usage.py",
+          "Usage accounting"
+        ]
+      ],
+      "masterSections": "§§9, 11; note C",
+      "topic": "The token economy",
+      "lessonTitle": "The Token Economy: How It Works",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11"
+    },
+    {
+      "week": 12,
+      "bridge": [
+        [
+          "Three infrastructure agents",
+          "The lesson’s DevOps, Reliability and Cost roles illustrate conflicting service proposals."
+        ],
+        [
+          "Arbitration / hard gates",
+          "Saqr must check current state, mandatory conditions and authority before preferences."
+        ],
+        [
+          "Dry run / human gate",
+          "Inspect proposals; return exceptions and commitments to the authorized buyer."
+        ]
+      ],
+      "built": "Shared cases, deterministic qualification/commercial checks, version gates and buyer escalation.",
+      "planned": "Five sourcing roles; routine exchanges within mandate, with live Outlook integration still planned.",
+      "unproven": "Scored conflict/stale-state comparisons and target live-communication release evidence.",
+      "include": [
+        "Keep the five sourcing roles and test their conflicting recommendations.",
+        "Verify that missing qualification proof or changed mandates prevent unsafe continuation."
+      ],
+      "proof": "Current-revision traces showing admissibility, supported decisions and buyer-visible holds.",
+      "defer": "Infrastructure-agent personas only for a separately justified operations project.",
+      "exclude": "Extra product roles just to mirror the lecture, or weighted ranking that waives a must-have.",
+      "links": [
+        [
+          13,
+          "test scoped autonomy"
+        ],
+        [
+          8,
+          "compare context responses"
+        ]
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/workflows/case_flow.py",
+          "Workflow gates"
+        ],
+        [
+          "backend/src/saqr/controls/mandate.py",
+          "Mandates"
+        ]
+      ],
+      "masterSections": "§§4–5, 7, 9",
+      "topic": "Conflicting agent decisions",
+      "lessonTitle": "Bringing It Together: One Service, Three Agents",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12"
+    },
+    {
+      "week": 13,
+      "bridge": [
+        [
+          "Planner / specialists / tools",
+          "Coordinate bounded roles through one durable sourcing case."
+        ],
+        [
+          "Runbook memory / security",
+          "Keep evidence current; scope case/tools; treat supplier text as untrusted; check private payloads and logs."
+        ],
+        [
+          "Outcome / regression evaluation",
+          "Score supported completion and useful escalation, not one exact agent path."
+        ]
+      ],
+      "built": "Five-role workflows, evidence revisions, access controls and a rule-based ACC.",
+      "planned": "Matched baselines, independent review, provider/privacy admission and separate NLP error analysis.",
+      "unproven": "The executed main-model study, independent scores and target operating evidence.",
+      "include": [
+        "Run approved baselines and ACC; retain the stronger simpler policy if ACC adds no value.",
+        "Test stale evidence, untrusted replies, denied tools, authority limits and target-log redaction."
+      ],
+      "proof": "Case-level scores with independent review, current evidence and audited permitted actions.",
+      "defer": "Learned ACC, SFT/DPO/LoRA and model specialization remain later capstone work.",
+      "exclude": "An unrestricted planner, hidden-reasoning requirements or treating saved memory as current proof.",
+      "links": [
+        [
+          8,
+          "run matched comparisons"
+        ],
+        [
+          12,
+          "test conflicting actions"
+        ],
+        [
+          14,
+          "assemble proof"
+        ]
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/controls/access.py",
+          "Access controls"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Study status"
+        ]
+      ],
+      "masterSections": "§§4–5, 9–10, 12",
+      "topic": "A complete agentic system",
+      "lessonTitle": "A Full Agentic System",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13"
+    },
+    {
+      "week": 14,
+      "bridge": [
+        [
+          "Final demonstration / defence",
+          "Public outline: normal load, peak load and failure, with defended measurements."
+        ],
+        [
+          "Coverage limit",
+          "The full lesson is locked; detailed expectations have not been verified."
+        ]
+      ],
+      "built": "Dated local system replay: 25 fixture cases and zero runtime model calls.",
+      "planned": "Reproduction, deployment, operating evidence and handover in the Master.",
+      "unproven": "A measured main-model demo and confirmed detailed faculty expectations.",
+      "include": [
+        "Show one sourcing case, increased load and a controlled failure/restore.",
+        "Defend inclusion/exclusion decisions using the same traces and manifests."
+      ],
+      "proof": "A reproducible bundle separating real-model results, replay checks and remaining release gates.",
+      "defer": "Further demo requirements until the locked lesson or faculty direction is available.",
+      "exclude": "Replay latency as GPU performance, hypothetical cases as buyer evidence or assumed faculty acceptance.",
+      "links": [
+        [
+          8,
+          "experiment"
+        ],
+        [
+          10,
+          "recovery"
+        ],
+        [
+          11,
+          "cost"
+        ]
+      ],
+      "evidence": [
+        [
+          "evaluations/system/results/local_replay_results.json",
+          "Dated replay evidence"
+        ]
+      ],
+      "masterSections": "§§9, 13",
+      "topic": "Demonstration & defence",
+      "lessonTitle": "Final Project Demonstration and Technical Defense",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=14"
+    }
+  ],
+  "officialReferences": {
+    "prefix": [
+      "vLLM · prefix caching",
+      "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/"
+    ],
+    "tuning": [
+      "vLLM · optimization and tuning",
+      "https://docs.vllm.ai/en/latest/configuration/optimization/"
+    ],
+    "metrics": [
+      "vLLM · production metrics",
+      "https://docs.vllm.ai/en/latest/usage/metrics/"
+    ],
+    "parallel": [
+      "vLLM · parallelism and scaling",
+      "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+    ],
+    "dynamo": [
+      "NVIDIA Dynamo · disaggregated serving",
+      "https://docs.nvidia.com/dynamo/components/router/disaggregated-serving"
+    ],
+    "dynamo-routing": [
+      "NVIDIA Dynamo · KV-aware routing",
+      "https://docs.nvidia.com/dynamo/cli/kv-aware-routing/overview"
+    ],
+    "probes": [
+      "Kubernetes · startup, readiness and liveness",
+      "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+    ],
+    "otel": [
+      "OpenTelemetry · Python instrumentation",
+      "https://opentelemetry.io/docs/languages/python/instrumentation/"
+    ],
+    "mlflow": [
+      "MLflow · experiment tracking",
+      "https://mlflow.org/docs/latest/ml/tracking/"
+    ],
+    "terraform": [
+      "Terraform · review an execution plan",
+      "https://developer.hashicorp.com/terraform/cli/commands/plan"
+    ],
+    "prometheus": [
+      "Prometheus · metrics and alerting",
+      "https://prometheus.io/docs/introduction/overview/"
+    ],
+    "grafana": [
+      "Grafana · dashboards",
+      "https://grafana.com/docs/grafana/latest/visualizations/dashboards/"
+    ],
+    "course": [
+      "AI Hub · public course overview",
+      "https://agent-as-a-service-five.vercel.app/ai-in-production-course.html"
+    ]
+  },
+  "scope": "Map course concepts, local implementation, approved plans, evidence gaps and recommended inclusions/exclusions; no product changes.",
+  "previousTable": "history/before-reconciliation-2026-10-21/index.html"
+}

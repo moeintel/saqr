@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-19",
+  "userRequest": "undo",
+  "status": "Restored and verified",
+  "revertedChange": "Latest wider-reading changes only",
+  "sourceRecord": "docs/governance/implementation/wider-project-reading-2026-10-19/APPROVED_SCOPE.json",
+  "restoredFiles": {
+    "web/src/ai-project/viewer-shell.css": "eebcd886fb4d0f21d09faba70e351c721eb6bcd817b7c0e238ebd81d13496fc4",
+    "web/src/ai-project/sourcing-implementation.css": "37148c8c436ed3a0f5e448cc64395d7488525c973a5284e8ef4e29e79e0aaa71",
+    "web/src/ai-project/project-workspace.js": "cdd581625622a55578cff45f9c5d4c7bf357025fa88be8df54adf29211c674fc",
+    "web/tests/ai-project-copy.test.js": "a2c0ac3a8e3138c567d668853a702af6ef56a3873ec2349382e17f6abec404fe",
+    "web/tests/command-refinement.test.js": "baae10a6666045c26a61e93065eec590841fe486f93c0d3d0a1ef6af9dcbdd68"
+  },
+  "preservedCurrentVersion": "docs/governance/implementation/undo-wider-project-reading-2026-10-19/before",
+  "exclusions": [
+    "Earlier fixed-header and elegant-rail fixes",
+    "Every proposal text and source document",
+    "All existing PDF/PPT exports and runtime behavior"
+  ],
+  "verification": "All five edited files exactly match the pre-widening snapshots; protected text/source/export hashes unchanged; check, 496 tests and build passed."
+}

@@ -1,0 +1,32 @@
+{
+  "authorization": "Audit all 80 rows of the separate course table against the latest Saqr build including the other chat; clarify built/planned/unproven; explain every exclusion; show exact saved course wording expanded and smaller.",
+  "affected": [
+    "build_audit_copy.py",
+    "build.py",
+    "review.css",
+    "index.html",
+    "review.json",
+    "scope.json",
+    "verification.json",
+    "build-audit.json",
+    "build-audit-baseline.json",
+    "build-audit-browser-before.json",
+    "build-audit-dom-proof.json",
+    "build-audit-preferences-check.json",
+    "preview.png"
+  ],
+  "unchanged": [
+    "Original course table and its 99 files",
+    "Saved choices, filters and both tables’ widths",
+    "Frozen course source-map and separate resize script",
+    "All 80 course points, week order, proposed choices, groups and completion criteria",
+    "Master and course text",
+    "Product implementation, runtime and other-chat work"
+  ],
+  "previousView": "docs/reviews/2026-10-22-course-priorities/history/before-latest-build-audit-2026-10-22/index.html",
+  "exclusions": [
+    "Product or proposal changes",
+    "New model/collection/mail/purchase actions",
+    "Production-readiness or independent-quality claims"
+  ]
+}

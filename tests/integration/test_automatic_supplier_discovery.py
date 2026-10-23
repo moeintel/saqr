@@ -3,7 +3,7 @@ from test_market_research_loop import fixture_assessment
 import gzip,hashlib,json
 from urllib.parse import urlsplit
 import pytest
-from saqr.contracts.supplier_index import IndexControl,AutomaticDiscovery
+from saqr.contracts.supplier_index import IndexControl,AutomaticDiscovery,CollectionJob
 from saqr.storage.supplier_index import SupplierIndex
 from saqr.storage.database import read_json,json_text
 from saqr.workflows.supplier_collection import SupplierCollection
@@ -12,6 +12,23 @@ from test_supplier_index import profile
 
 CRAWL='CC-MAIN-2025-01'
 STAMP='2025-01-01T00:00:00+00:00'
+
+
+def test_received_oversized_item_does_not_abandon_other_admitted_archives(repository,monkeypatch):
+    flow,fixture,job,_=automatic(repository,monkeypatch)
+    original=flow._auto_parse;rejected=[]
+    def bounded(work,state,result):
+        if work['work_kind']=='archive' and not rejected:
+            rejected.append(work['id'])
+            raise ValueError('ValueError: Selected archived page exceeds its allowance')
+        return original(work,state,result)
+    monkeypatch.setattr(flow,'_auto_parse',bounded)
+    done=drive(flow,job)
+    assert done['status']=='partial' and done['usage']['failures']==1
+    assert done['state']['coverage']['failed_content_items']==1
+    assert done['state']['coverage']['current_pages']==2
+    assert not flow.database.fetch_one("SELECT 1 FROM index_urls WHERE job_id=? AND status IN ('queued','running')",(job['id'],))
+    assert len([r for r in flow.database.fetch_all('SELECT * FROM index_requests WHERE job_id=?',(job['id'],)) if r['usage_known']])==len(fixture.calls)
 
 
 def page(name,links=''):
@@ -74,6 +91,7 @@ def test_recipe_only_selects_archives_and_checks_neutral_suppliers(repository,mo
     assert 'archive_manifest' not in {k:v for k,v in done['input'].items() if v}
     assert done['state']['releases']==[CRAWL] and done['state']['selected_captures']
     assert done['state']['coverage']['archived_leads']==3 and done['state']['coverage']['current_pages']==3
+
     hits=flow.index.search('photography',category='Marketing & Media',area='Dubai',fixture=True)
     assert {h['supplier_name'] for h in hits if not h['archived']}=={'Amber','Acme','Bright'}
     assert all(h['captured_at'].startswith('2025-01-01') for h in hits if h['archived'])
@@ -83,6 +101,21 @@ def test_recipe_only_selects_archives_and_checks_neutral_suppliers(repository,mo
     assert len(receipts)==len(fixture.calls) and all(r['usage_known'] for r in receipts)
     assert done['usage']['bytes']==sum(read_json(r['charged_json'])['bytes'] for r in receipts)
     assert done['usage']['reserved_bytes']==0 and not repository.database.fetch_all('SELECT id FROM cases')
+
+
+def test_oversized_sampled_catalogue_block_is_explained_without_download(repository,monkeypatch):
+    from saqr.integrations.search import common_crawl_catalogue as catalogue
+    flow,fixture,job,config=automatic(repository,monkeypatch)
+    row=flow.database.fetch_one('SELECT * FROM index_jobs WHERE id=?',(job['id'],))
+    from saqr.storage.database import read_json
+    state=read_json(row['state_json'])
+    work={'work_kind':'sample','request_json':json.dumps({'crawl':CRAWL})}
+    with flow.database.transaction() as connection:
+        flow._auto_apply(connection,job['id'],state,flow.index.profile('auto-web'),CollectionJob.model_validate(job['input']),work,
+            {'part':'cdx-00000.gz','offset':0,'length':catalogue.BLOCK_LIMIT+1},{})
+    assert state['coverage']['oversized_catalogue_blocks']==1
+    assert 'skipped before admission' in state['coverage']['cutoffs'][0]
+    assert not flow.database.fetch_one("SELECT 1 FROM index_urls WHERE job_id=? AND work_kind='cdx'",(job['id'],))
 
 
 def test_restart_keeps_frozen_selection_and_usage(repository,monkeypatch):

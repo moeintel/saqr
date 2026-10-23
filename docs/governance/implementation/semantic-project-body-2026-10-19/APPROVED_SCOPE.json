@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-19",
+  "authority": "User: ok apply this layout to all five AI project tabs. keep the fixed header, elegant rail, existing assets and all proposal text unchanged",
+  "status": "Applied and verified",
+  "approvedPreview": "web/src/ai-project/design-reviews/body-organization-2026-10-19/index.html",
+  "scope": [
+    "Apply the approved desktop body presentation to all five AI Project tabs",
+    "Use flowing source sections and explicit academic visual stages",
+    "Show wide comparisons as labelled records when the body column needs it",
+    "Retain the fixed header and elegant full artwork rail; align section jumps below the existing workspace header",
+    "Synchronize HTML resource loading, integrity tests and the additive active-copy manifest"
+  ],
+  "representations": [
+    "Master Proposal HTML body",
+    "Academic plan HTML body",
+    "AI in Production HTML body",
+    "Applied NLP HTML body",
+    "Supporting Appendix HTML body"
+  ],
+  "exclusions": [
+    "All proposal wording, source order and locked master bytes",
+    "Image and export bytes; no PDF/PPT generation",
+    "Header, rail, branding and tab design",
+    "Product behavior, research design, live actions and backend changes",
+    "Phone/tablet design work and unrelated local changes"
+  ],
+  "previousVersion": "before/",
+  "integrationNotes": [
+    "The approved layout is applied through the new body presentation files; the review-only renderer copy is not promoted.",
+    "A desktop breakpoint guard keeps the pre-existing mobile path outside this change."
+  ],
+  "protectedFiles": 197,
+  "changedFiles": [
+    "web/src/ai-project/index.html",
+    "web/src/ai-project/project-workspace.js",
+    "web/tests/ai-project-copy.test.js",
+    "web/tests/command-refinement.test.js",
+    "web/src/ai-project/project-body.css",
+    "web/src/ai-project/project-body.js",
+    "web/tests/project-body-layout.test.js"
+  ],
+  "verification": {
+    "protectedFilesUnchanged": 197,
+    "proposalText": "All five live tabs passed normalized source-text conservation; only repeated page heads and folios removed from the screen presentation.",
+    "webCheck": "passed",
+    "webTests": {
+      "passed": 501,
+      "failed": 0
+    },
+    "previewAndActiveScriptSyntax": "passed",
+    "webBuild": "passed; active body resources match built copies",
+    "browserEvidence": "BROWSER_CHECKS.json",
+    "headerRailEvidence": "HEADER_RAIL_CHECKS.json",
+    "previousVersion": "before/",
+    "finalDiff": "FINAL_DIFF.patch"
+  }
+}

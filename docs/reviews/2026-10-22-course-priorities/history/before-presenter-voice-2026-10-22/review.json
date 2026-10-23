@@ -1,0 +1,1982 @@
+{
+  "date": "2026-10-22",
+  "purpose": "Explain the proposed Saqr plan to Manzoor in his course order",
+  "readingOrder": [
+    "Your course",
+    "What I have now",
+    "What I plan to include",
+    "Value added",
+    "What I leave out for now"
+  ],
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Intro to the Production AI Lifecycle",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+      "concepts": [
+        {
+          "id": "01.01",
+          "week": 1,
+          "courseName": "Production lifecycle & inference harness",
+          "courseMeaning": "Authorize, prepare context, call, validate and record an outcome.",
+          "simpleCourse": "Keeping a case moving",
+          "simpleMeaning": "Prepare the information, run the AI, check its answer and save the work.",
+          "hasNow": "Saved cases and earlier handover; the latest test reviewed the report but stopped before correction.",
+          "stillMissing": "Newest repairs need a fresh successful test; the full five-agent journey is unfinished.",
+          "proposal": {
+            "group": "P5",
+            "action": "Finish the saved case from request through supplier exchanges to a buyer-approved outcome.",
+            "value": "The buyer delegates a task instead of coordinating isolated agent answers.",
+            "leaveOut": "A second coordinator or separate case history for each agent."
+          },
+          "recommendation": "use",
+          "completionCheck": "A supported pilot completes the journey; interruption/gap cases resume or block honestly, with every action traceable.",
+          "adoptionCheck": "A buyer finishes the task with fewer manual steps and keeps control of commitments.",
+          "cost": "Email and unusual replies take work to handle.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+          "anchor": "concept-01-01"
+        },
+        {
+          "id": "01.02",
+          "week": 1,
+          "courseName": "Transformer, tokens & attention",
+          "courseMeaning": "Tokenization, embeddings, positions, attention, feed-forward layers and generation.",
+          "simpleCourse": "How AI reads and writes",
+          "simpleMeaning": "The AI uses small pieces of text and their relationships to write an answer.",
+          "hasNow": "Online AI for answers; search tools run on this computer.",
+          "stillMissing": "Evidence from long briefs and quotes that important conditions are not missed.",
+          "proposal": {
+            "group": "P1",
+            "action": "Check that long briefs and quotations retain required facts within the chosen model’s limits.",
+            "value": "A price or mandatory condition is less likely to disappear unnoticed.",
+            "leaveOut": "Building a transformer or replacing the model without a measured problem."
+          },
+          "recommendation": "use",
+          "completionCheck": "Long-document checks preserve mandatory conditions or show what cannot fit; oversized input never disappears silently.",
+          "adoptionCheck": "Important details survive, or Saqr clearly says what it could not read.",
+          "cost": "Someone must check realistic examples.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+          "anchor": "concept-01-02"
+        },
+        {
+          "id": "01.03",
+          "week": 1,
+          "courseName": "Prefill / decode & bottlenecks",
+          "courseMeaning": "Prompt processing and token generation stress different resources.",
+          "simpleCourse": "Why an answer takes time",
+          "simpleMeaning": "The AI first reads your request, then writes its answer. Either can be slow.",
+          "hasNow": "Records total AI-call and search time.",
+          "stillMissing": "A clear breakdown of where the buyer is waiting.",
+          "proposal": {
+            "group": "P2",
+            "action": "Separate search, queue, supplier waiting and AI-call time in the existing case records.",
+            "value": "Fix the delay the buyer actually experiences.",
+            "leaveOut": "Buying faster hardware before locating the delay."
+          },
+          "recommendation": "use",
+          "completionCheck": "A slow case can be traced to a stage; unavailable provider timings are labelled unavailable.",
+          "adoptionCheck": "The measurements point to a delay you can actually fix.",
+          "cost": "Add timing records; some provider details stay hidden.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+          "anchor": "concept-01-03"
+        },
+        {
+          "id": "01.04",
+          "week": 1,
+          "courseName": "KV cache, prefix reuse & placement",
+          "courseMeaning": "Reuse attention computation; manage memory and transfer costs.",
+          "simpleCourse": "Reusing unchanged instructions",
+          "simpleMeaning": "Keep earlier AI reading work so identical instructions need less processing.",
+          "hasNow": "Uses repeated instructions and checks whether evidence is current.",
+          "stillMissing": "A check of class-software support and a comparison showing whether reuse helps.",
+          "proposal": {
+            "group": "T2",
+            "action": "Compare built-in reuse off/on for identical instructions; keep current case evidence and buyer boundaries.",
+            "value": "May avoid repeated input processing across specialist calls.",
+            "leaveOut": "A custom cache or assuming every answer becomes faster."
+          },
+          "recommendation": "class",
+          "completionCheck": "A cache-off/on report records answer checks, waiting and resource use; private case boundaries remain intact.",
+          "adoptionCheck": "It saves time or money without old facts, worse answers or cross-buyer sharing.",
+          "cost": "Uses memory; buyer information must stay separate.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+          "anchor": "concept-01-04"
+        },
+        {
+          "id": "01.05",
+          "week": 1,
+          "courseName": "Parallelism, MoE & disaggregation overview",
+          "courseMeaning": "Split model work, experts or request phases across hardware.",
+          "simpleCourse": "Ways to share AI work",
+          "simpleMeaning": "GPUs are AI processors. Models can run copies, split work, or use internal specialist sections.",
+          "hasNow": "Uses online AI and search on this computer.",
+          "stillMissing": "The planned two-GPU class setup and its results.",
+          "proposal": {
+            "group": "T4",
+            "action": "Inspect the class GPUs and model first; select feasible copies or a supported split.",
+            "value": "Avoid a layout that cannot fit the required model or buying workload.",
+            "leaveOut": "A production fleet or every possible split just to use both GPUs."
+          },
+          "recommendation": "class",
+          "completionCheck": "Hardware/model feasibility and results are recorded; compare one GPU where feasible and make production hosting a separate decision.",
+          "adoptionCheck": "The results show better answers, lower costs, or more buyers served.",
+          "cost": "Setup takes time; two GPUs may not help.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+          "anchor": "concept-01-05"
+        },
+        {
+          "id": "01.06",
+          "week": 1,
+          "courseName": "SLO, throughput & goodput",
+          "courseMeaning": "Distinguish raw completions from useful work meeting targets.",
+          "simpleCourse": "Counting useful results",
+          "simpleMeaning": "Count work finished correctly and on time, not just how many answers the AI produces.",
+          "hasNow": "Records time, attempts, failures and unfinished work.",
+          "stillMissing": "Human-checked scores for useful, timely case completion.",
+          "proposal": {
+            "group": "P2",
+            "action": "Count supported, timely case outcomes, unfinished work and buyer effort together.",
+            "value": "Fast but unusable answers no longer look like product success.",
+            "leaveOut": "Using answer count or token speed alone as success."
+          },
+          "recommendation": "use",
+          "completionCheck": "A scored report distinguishes correct/on-time, late, failed and incomplete cases against declared targets.",
+          "adoptionCheck": "The numbers include failures and help you improve the buyer’s experience.",
+          "cost": "People must judge the finished cases.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+          "anchor": "concept-01-06"
+        },
+        {
+          "id": "01.07",
+          "week": 1,
+          "courseName": "MLflow, experiment tracking, registry & releases",
+          "courseMeaning": "Track runs, version candidates and govern promotion.",
+          "simpleCourse": "Knowing which version worked",
+          "simpleMeaning": "Record the AI, instructions, source data and software behind each result.",
+          "hasNow": "Saved versions, settings and test records.",
+          "stillMissing": "Updated comparison records whenever the software changes.",
+          "proposal": {
+            "group": "P4",
+            "action": "Keep code, model, instructions, source data and results versioned for each release comparison.",
+            "value": "Identify and reverse a change that damages sourcing results.",
+            "leaveOut": "A separate MLflow server until existing records become inadequate."
+          },
+          "recommendation": "use",
+          "completionCheck": "A comparison is repeatable and a changed result is traceable to its inputs; rollback retains usage history.",
+          "adoptionCheck": "You can repeat a result; add tracking software only if simple files become difficult.",
+          "cost": "Records need updating.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+          "anchor": "concept-01-07"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "Modern AI Inference: From Model to Serving Engine",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+      "concepts": [
+        {
+          "id": "02.01",
+          "week": 2,
+          "courseName": "GPU memory & KV growth",
+          "courseMeaning": "Weights, active sequences and context consume limited memory.",
+          "simpleCourse": "How much GPU memory is needed",
+          "simpleMeaning": "Longer documents and more requests at once use more GPU memory.",
+          "hasNow": "Online AI and search running on this computer.",
+          "stillMissing": "Class GPU details and measurements of what fits.",
+          "proposal": {
+            "group": "T1",
+            "action": "Measure model memory with realistic long quotations and overlapping requests.",
+            "value": "Establish safe document and user limits before choosing hosting.",
+            "leaveOut": "Assuming a named GPU proves that the model and workload fit."
+          },
+          "recommendation": "class",
+          "completionCheck": "A table shows memory use, failures and feasible concurrency; unsupported configurations are recorded rather than promised.",
+          "adoptionCheck": "The setup handles the documents buyers need at acceptable cost and waiting.",
+          "cost": "Long documents and more users need more memory.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+          "anchor": "concept-02-01"
+        },
+        {
+          "id": "02.02",
+          "week": 2,
+          "courseName": "Continuous batching",
+          "courseMeaning": "Re-form active request batches during generation.",
+          "simpleCourse": "Handling requests together",
+          "simpleMeaning": "Let requests share the AI processor, adding new ones as others finish.",
+          "hasNow": "Groups local search work and limits queued jobs.",
+          "stillMissing": "Main-AI request grouping and its waiting/capacity benefit are not yet checked.",
+          "proposal": {
+            "group": "T3",
+            "action": "Compare the server’s built-in request-grouping settings on the same mix of Saqr tasks.",
+            "value": "May serve more buyers from the same hardware.",
+            "leaveOut": "A new scheduler or capacity gains that hide excessive buyer waiting."
+          },
+          "recommendation": "class",
+          "completionCheck": "The report shows completed work, buyer waiting and memory/errors for each setting; no custom batching engine is required.",
+          "adoptionCheck": "More useful work finishes without making individual waits unacceptable.",
+          "cost": "An individual buyer may wait longer.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+          "anchor": "concept-02-02"
+        },
+        {
+          "id": "02.03",
+          "week": 2,
+          "courseName": "PagedAttention",
+          "courseMeaning": "Manage attention memory in reusable blocks.",
+          "simpleCourse": "Using GPU memory efficiently",
+          "simpleMeaning": "Store the AI’s temporary reading work in small blocks to waste less memory.",
+          "hasNow": "Working online AI calls and local search.",
+          "stillMissing": "Check whether the class AI software supports this and how much it helps.",
+          "proposal": {
+            "group": "T3",
+            "action": "Use supported model-memory management and measure fit and failures under the shared load test.",
+            "value": "May fit more useful quotation work into the same hardware.",
+            "leaveOut": "Writing an allocator or calling this a new buyer-facing feature."
+          },
+          "recommendation": "class",
+          "completionCheck": "Support is confirmed and a capacity/memory comparison is recorded, or the technique is explicitly marked unavailable.",
+          "adoptionCheck": "More real work fits without worse answers or excessive waiting.",
+          "cost": "It may not help your chosen AI or documents.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+          "anchor": "concept-02-03"
+        },
+        {
+          "id": "02.04",
+          "week": 2,
+          "courseName": "Prefix caching & long context",
+          "courseMeaning": "Reuse identical prefixes; longer context also increases pressure.",
+          "simpleCourse": "Reuse without old facts",
+          "simpleMeaning": "Reuse unchanged instructions while still giving the AI the latest quotation and requirements.",
+          "hasNow": "Checks changed evidence, dates and access rights.",
+          "stillMissing": "A reuse-on/off comparison, including changed facts and possible no benefit.",
+          "proposal": {
+            "group": "T2",
+            "action": "Reuse the same instruction-cache test with long quotes and changed buyer requirements.",
+            "value": "Check whether repeat processing falls while changing facts still reach the AI.",
+            "leaveOut": "Treating reusable instructions as permission to reuse old prices or approvals."
+          },
+          "recommendation": "class",
+          "completionCheck": "Changed prices/requirements reach the model correctly; the report measures long-context waits and memory without treating reuse as freshness proof.",
+          "adoptionCheck": "It saves time or money and still uses the latest facts.",
+          "cost": "Long quotes still use memory; reused instructions do not check current facts.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+          "anchor": "concept-02-04"
+        },
+        {
+          "id": "02.05",
+          "week": 2,
+          "courseName": "Engine vs runtime",
+          "courseMeaning": "An engine generates; a runtime coordinates workers and resources.",
+          "simpleCourse": "Who runs each part",
+          "simpleMeaning": "One part writes AI answers; other software manages the requests and computers.",
+          "hasNow": "Runs case work and calls an online AI service.",
+          "stillMissing": "Named owners and recovery steps for Saqr and the AI service.",
+          "proposal": {
+            "group": "P4",
+            "action": "Name who operates and recovers the app, saved data, workers and model host.",
+            "value": "A stuck case has a clear recovery owner.",
+            "leaveOut": "Owning a model fleet solely to demonstrate the course distinction."
+          },
+          "recommendation": "use",
+          "completionCheck": "A worker/database/model outage has a named responsible role and a rehearsable recovery step; no GPU fleet is assumed.",
+          "adoptionCheck": "Each important failure has an owner and a tested recovery step.",
+          "cost": "Running your own AI means more work to maintain it.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+          "anchor": "concept-02-05"
+        },
+        {
+          "id": "02.06",
+          "week": 2,
+          "courseName": "Router, P/D, NIXL, KVBM & Planner",
+          "courseMeaning": "Route requests, transfer/manage KV state and scale pools.",
+          "simpleCourse": "Managing many AI computers",
+          "simpleMeaning": "Send requests between AI computers, move temporary memory and adjust available capacity.",
+          "hasNow": "One case coordinator and a simple online AI connection.",
+          "stillMissing": "The larger system is not built; no current need has been shown.",
+          "proposal": {
+            "group": "L1",
+            "action": "Keep the existing case coordinator and simple model connection for the initial product.",
+            "value": "Avoid multiple serving services before Saqr needs them.",
+            "leaveOut": "Separate model pools, transfer services and automatic fleet planning for now."
+          },
+          "recommendation": "later",
+          "completionCheck": "The deferred decision has a measured trigger; any later component has a bounded comparison against the simple baseline.",
+          "adoptionCheck": "Real demand creates a problem the simpler setup cannot handle.",
+          "cost": "Much more software to set up and repair.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+          "anchor": "concept-02-06"
+        },
+        {
+          "id": "02.07",
+          "week": 2,
+          "courseName": "Failure, observability & prompt cost",
+          "courseMeaning": "Measure load, errors, repeated inputs and real timing.",
+          "simpleCourse": "Explaining waits and charges",
+          "simpleMeaning": "Keep a history showing what ran, how long it took, what failed and what it cost.",
+          "hasNow": "Saved actions, search times and AI-use records.",
+          "stillMissing": "One readable history; some provider timings and costs are still unknown.",
+          "proposal": {
+            "group": "P2",
+            "action": "Join existing usage, waiting and failure records into one case timeline.",
+            "value": "Explain stuck work and known or uncertain charges without restarting the case.",
+            "leaveOut": "Another dashboard stack duplicating the same records."
+          },
+          "recommendation": "use",
+          "completionCheck": "A failed or budget-stopped case can be explained from redacted records, including uncertain or unavailable costs.",
+          "adoptionCheck": "You can explain failures and charges, including costs you cannot yet confirm.",
+          "cost": "Save records without exposing private buyer text.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+          "anchor": "concept-02-07"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "vLLM and Dynamo Session 1",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+      "concepts": [
+        {
+          "id": "03.01",
+          "week": 3,
+          "courseName": "Fair serving benchmark",
+          "courseMeaning": "Hold model, hardware and request conditions constant.",
+          "simpleCourse": "Comparing AI setups fairly",
+          "simpleMeaning": "Give each setup the same tasks and note any differences in models or conditions.",
+          "hasNow": "Online AI calls work; the connection can be replaced.",
+          "stillMissing": "A repeatable comparison with the class setup.",
+          "proposal": {
+            "group": "T1",
+            "action": "Compare the online baseline and class setup on matched sourcing tasks; disclose model differences.",
+            "value": "Choose hosting using answer quality, waiting and credible paid cost.",
+            "leaveOut": "Declaring a hardware winner from different tasks or free class allocation."
+          },
+          "recommendation": "class",
+          "completionCheck": "A repeatable API/class comparison records quality, waiting, errors and paid-cost assumptions; hardware/model differences are explicit.",
+          "adoptionCheck": "The choice has better answers, waiting or total cost for your buyers.",
+          "cost": "Different models or free class access can make the comparison misleading.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+          "anchor": "concept-03-01"
+        },
+        {
+          "id": "03.02",
+          "week": 3,
+          "courseName": "PagedAttention & memory reuse",
+          "courseMeaning": "Reduce wasted allocation inside the worker.",
+          "simpleCourse": "When memory runs short",
+          "simpleMeaning": "Watch memory use and what happens when more requests arrive than can fit.",
+          "hasNow": "Limits on local search and online AI calls.",
+          "stillMissing": "Measurements of class GPU memory pressure and failures.",
+          "proposal": {
+            "group": "T3",
+            "action": "Reuse the memory/load test and vary one supported setting at a time.",
+            "value": "Find memory pressure behind failed requests and repeated work.",
+            "leaveOut": "A separate Saqr model-memory controller."
+          },
+          "recommendation": "class",
+          "completionCheck": "The report identifies whether memory pressure causes delays or repeated work, including configurations that fail.",
+          "adoptionCheck": "It explains a failure or gives you a useful request limit.",
+          "cost": "Testing takes time and needs readable measurements.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+          "anchor": "concept-03-02"
+        },
+        {
+          "id": "03.03",
+          "week": 3,
+          "courseName": "Continuous batching & chunked prefill",
+          "courseMeaning": "Share capacity; break long prompts to limit decode interference.",
+          "simpleCourse": "Long and short requests together",
+          "simpleMeaning": "Read long documents in pieces while continuing to answer other requests.",
+          "hasNow": "Limits on AI calls and grouped local search work.",
+          "stillMissing": "A comparison of main-AI settings with short and long requests.",
+          "proposal": {
+            "group": "T3",
+            "action": "Test built-in grouping and long-input handling with quick buyer actions beside lengthy documents.",
+            "value": "Keep the workspace useful while larger cases run.",
+            "leaveOut": "Helping short requests by starving long cases or weakening answers."
+          },
+          "recommendation": "class",
+          "completionCheck": "The report shows who benefits or slows down; retain only settings meeting declared quality/waiting targets.",
+          "adoptionCheck": "Waiting improves without worse answers or leaving long cases stuck.",
+          "cost": "Helping short requests may slow long ones.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+          "anchor": "concept-03-03"
+        },
+        {
+          "id": "03.04",
+          "week": 3,
+          "courseName": "Automatic prefix caching",
+          "courseMeaning": "Skip repeated computation for an identical prefix.",
+          "simpleCourse": "Automatic instruction reuse",
+          "simpleMeaning": "The AI software notices identical starting text and reuses its earlier processing.",
+          "hasNow": "Shared instructions; each case’s evidence stays separate.",
+          "stillMissing": "A test showing whether automatic reuse reduces waiting.",
+          "proposal": {
+            "group": "T2",
+            "action": "Use the same cache-off/on comparison with identical instructions and current evidence.",
+            "value": "Measure whether instruction reuse changes real case waiting or cost.",
+            "leaveOut": "Another cache experiment or a second cache implementation."
+          },
+          "recommendation": "class",
+          "completionCheck": "Repeat runs report waiting/resource changes and output checks, including no benefit; cross-case data remains isolated.",
+          "adoptionCheck": "It saves time or money without old facts, worse answers or cross-buyer sharing.",
+          "cost": "Uses memory and adds information-separation checks.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+          "anchor": "concept-03-04"
+        },
+        {
+          "id": "03.05",
+          "week": 3,
+          "courseName": "TensorRT, compilation & ONNX",
+          "courseMeaning": "Build and hand off optimized model execution artifacts.",
+          "simpleCourse": "Making an AI model run efficiently",
+          "simpleMeaning": "Prepare a model file for software that can run it efficiently.",
+          "hasNow": "A working local tool that scores which evidence looks relevant.",
+          "stillMissing": "Keep checking that tool; other model conversions are optional and untested.",
+          "proposal": {
+            "group": "P1",
+            "action": "Keep working ONNX evidence scoring; verify correctness and locate any actual bottleneck.",
+            "value": "Retain useful local scoring without unnecessary conversion work.",
+            "leaveOut": "Converting the main model to TensorRT just because the tool is taught."
+          },
+          "recommendation": "use",
+          "completionCheck": "Existing scorer parity/bounds checks pass; any conversion has a repeatable quality/resource comparison before adoption.",
+          "adoptionCheck": "A new tool saves time or money without worse buying advice.",
+          "cost": "More tools mean more compatibility checks.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+          "anchor": "concept-03-05"
+        },
+        {
+          "id": "03.06",
+          "week": 3,
+          "courseName": "Lab load matrix & streaming metrics",
+          "courseMeaning": "Vary prompt/output lengths and actual concurrency.",
+          "simpleCourse": "Testing real waiting times",
+          "simpleMeaning": "Try different document sizes and several users; include slow and failed requests.",
+          "hasNow": "Records search time and total AI-call time.",
+          "stillMissing": "Busy-use tests and detailed timing of the main AI’s answer.",
+          "proposal": {
+            "group": "T1",
+            "action": "Run one workload with short/long inputs and overlapping requests; retain failed runs.",
+            "value": "Set credible capacity and waiting expectations for buyers.",
+            "leaveOut": "A separate benchmark platform or conclusions from one fast response."
+          },
+          "recommendation": "class",
+          "completionCheck": "Normal/busy results include waiting distributions and unfinished work; unavailable first-token/token-gap metrics are labelled missing.",
+          "adoptionCheck": "The results show sensible limits, including slow and failed requests.",
+          "cost": "Tests use computing time and need answer checks.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+          "anchor": "concept-03-06"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "title": "vLLM and Dynamo Session 2",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+      "concepts": [
+        {
+          "id": "04.01",
+          "week": 4,
+          "courseName": "Engine / Dynamo runtime boundary",
+          "courseMeaning": "Distinguish generation from fleet coordination.",
+          "simpleCourse": "Separating Saqr from its AI host",
+          "simpleMeaning": "Managing a buying case is different from managing the computers that run the AI.",
+          "hasNow": "A case coordinator and a replaceable AI connection.",
+          "stillMissing": "Clear ownership of Saqr and the chosen AI-running setup.",
+          "proposal": {
+            "group": "P4",
+            "action": "Keep case coordination separate from the replaceable model connection and its operating owner.",
+            "value": "A model-host change need not rebuild the sourcing workflow.",
+            "leaveOut": "Adopting Dynamo simply because the app coordinates agents."
+          },
+          "recommendation": "use",
+          "completionCheck": "Case recovery and model hosting have separate responsibilities; a five-agent business workflow does not require five model workers.",
+          "adoptionCheck": "AI changes or outages do not lose the sourcing case or its history.",
+          "cost": "The connection still needs testing when it changes.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+          "anchor": "concept-04-01"
+        },
+        {
+          "id": "04.02",
+          "week": 4,
+          "courseName": "KV-aware routing",
+          "courseMeaning": "Balance prefix reuse against worker queue delay.",
+          "simpleCourse": "Choosing an AI copy",
+          "simpleMeaning": "Choose between full AI copies using their earlier work and queue waits.",
+          "hasNow": "One path to the main online AI.",
+          "stillMissing": "No choice between several copies or measured benefit from doing so.",
+          "proposal": {
+            "group": "L1",
+            "action": "If class tests use full model copies, begin with simple request sharing.",
+            "value": "Establish whether smarter worker choice would solve an actual queue problem.",
+            "leaveOut": "Cache-aware routing until multiple copies and a measured benefit exist."
+          },
+          "recommendation": "later",
+          "completionCheck": "The report compares queue waits and prefix reuse; a single model split over two GPUs is marked inapplicable.",
+          "adoptionCheck": "Several copies exist and the smarter choice clearly beats the simple one.",
+          "cost": "More routing rules can send requests to a busy computer.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+          "anchor": "concept-04-02"
+        },
+        {
+          "id": "04.03",
+          "week": 4,
+          "courseName": "Prefill/decode disaggregation",
+          "courseMeaning": "Run prompt processing and answer generation in different pools.",
+          "simpleCourse": "Separating reading and writing",
+          "simpleMeaning": "Use different AI computers to read requests and to write answers.",
+          "hasNow": "Online AI processes long research requests.",
+          "stillMissing": "No split setup selected or measured reason to add one.",
+          "proposal": {
+            "group": "L1",
+            "action": "Establish the simpler serving baseline before separating input reading from answer generation.",
+            "value": "Avoid idle resources and transfers without a demonstrated buyer benefit.",
+            "leaveOut": "Separate prompt/answer pools in the initial product; assigned labs remain separate."
+          },
+          "recommendation": "later",
+          "completionCheck": "Matched runs include transfer overhead, waiting and resources; unsupported or worse-performing splits are recorded without production adoption.",
+          "adoptionCheck": "The whole service improves enough to justify the extra cost and work.",
+          "cost": "More computers, transfers and failures to manage.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+          "anchor": "concept-04-03"
+        },
+        {
+          "id": "04.04",
+          "week": 4,
+          "courseName": "NIXL & KV block management",
+          "courseMeaning": "Transfer attention state and manage its memory lifecycle.",
+          "simpleCourse": "Moving temporary AI memory",
+          "simpleMeaning": "Move earlier AI reading work between computers when a split setup requires it.",
+          "hasNow": "Saved supplier evidence, which is different from temporary AI memory.",
+          "stillMissing": "No selected setup needing these transfers.",
+          "proposal": {
+            "group": "L1",
+            "action": "Keep saved supplier evidence distinct from temporary AI memory; add transfers only if required.",
+            "value": "Avoid a transfer service unrelated to ordinary case storage.",
+            "leaveOut": "NIXL or distributed temporary-memory management without a justified split setup."
+          },
+          "recommendation": "later",
+          "completionCheck": "Transfers and failure behavior are demonstrated or marked unsupported; no separate NIXL service or supplier-memory system is built.",
+          "adoptionCheck": "An already justified setup needs it and it works safely.",
+          "cost": "Extra setup, data protection and failure handling.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+          "anchor": "concept-04-04"
+        },
+        {
+          "id": "04.05",
+          "week": 4,
+          "courseName": "Planner, Grove/placement & elastic scaling",
+          "courseMeaning": "Choose pool size and compatible hardware placement.",
+          "simpleCourse": "Adding or removing AI capacity",
+          "simpleMeaning": "Decide how many AI workers run, which computers they use and when capacity changes.",
+          "hasNow": "Workers have fixed limits, deadlines and saved case progress.",
+          "stillMissing": "No automatic AI-computer management or demonstrated need for it.",
+          "proposal": {
+            "group": "L1",
+            "action": "Measure real demand and use simple fixed capacity limits first.",
+            "value": "Avoid paying for incorrect scaling decisions and unnecessary controllers.",
+            "leaveOut": "Automatic fleet placement and scaling for two class GPUs."
+          },
+          "recommendation": "later",
+          "completionCheck": "The deferral/trigger is recorded; a later comparison accounts for startup time, idle resources and queueing.",
+          "adoptionCheck": "Repeated demand cannot be handled simply and automation shows a worthwhile saving.",
+          "cost": "Wrong guesses can increase bills or leave buyers waiting.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+          "anchor": "concept-04-05"
+        },
+        {
+          "id": "04.06",
+          "week": 4,
+          "courseName": "Fleet failures & agentic load",
+          "courseMeaning": "Bursts and failed workers change useful capacity.",
+          "simpleCourse": "Surviving failures and busy periods",
+          "simpleMeaning": "Check what happens when the AI service fails or many requests arrive together.",
+          "hasNow": "Saved progress, recovery checks and records of uncertain charges.",
+          "stillMissing": "Repeated recovery tests on the chosen host.",
+          "proposal": {
+            "group": "P4",
+            "action": "Rehearse restarts, failed model calls and uncertain work using existing saved-case recovery.",
+            "value": "Buyers can continue a case without lost progress or blind repeated actions.",
+            "leaveOut": "Claiming model-fleet failover from local application recovery tests."
+          },
+          "recommendation": "use",
+          "completionCheck": "Interrupted work resumes or stops honestly; external actions are not duplicated and usage history is retained.",
+          "adoptionCheck": "Tests preserve progress and prevent blindly repeating external actions.",
+          "cost": "Unfinished calls and charges need careful checking.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+          "anchor": "concept-04-06"
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "title": "Parallelism Techniques for Training and Inference",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+      "concepts": [
+        {
+          "id": "05.01",
+          "week": 5,
+          "courseName": "GPU anatomy, tensors & collectives",
+          "courseMeaning": "Memory, compute and communication constrain distribution.",
+          "simpleCourse": "Understanding the class hardware",
+          "simpleMeaning": "Check GPU memory, calculation speed and the connection between GPUs.",
+          "hasNow": "Local timing measurements and comparison tools.",
+          "stillMissing": "The selected class model, GPU details and measurements.",
+          "proposal": {
+            "group": "T4",
+            "action": "Record GPU memory, device links and model fit before choosing the class layout.",
+            "value": "Eliminate infeasible experiments and explain communication costs.",
+            "leaveOut": "A hardware purchase or a complex split before this inspection."
+          },
+          "recommendation": "class",
+          "completionCheck": "The profile explains which two-GPU comparisons are feasible; hardware limits and missing measurements stay explicit.",
+          "adoptionCheck": "The checks rule out bad choices or explain a useful tradeoff.",
+          "cost": "Preparation time; no new buyer feature by itself.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+          "anchor": "concept-05-01"
+        },
+        {
+          "id": "05.02",
+          "week": 5,
+          "courseName": "Data parallelism",
+          "courseMeaning": "Training replicas learn; serving replicas handle separate requests.",
+          "simpleCourse": "Running two AI copies",
+          "simpleMeaning": "For answering requests, each GPU can run a full model copy and handle separate requests.",
+          "hasNow": "One main online AI and case limits.",
+          "stillMissing": "A two-copy class comparison, if the model fits each GPU.",
+          "proposal": {
+            "group": "T4",
+            "action": "If the model fits each GPU, compare one full copy with two independently serving copies.",
+            "value": "Find out whether the second copy serves more buyers usefully.",
+            "leaveOut": "Distributed training or a promise that two copies speed one answer."
+          },
+          "recommendation": "class",
+          "completionCheck": "Concurrent-case throughput, waits and resource use are compared; distributed training and single-answer speedup are not assumed.",
+          "adoptionCheck": "Extra completed work justifies the extra running cost and upkeep.",
+          "cost": "Two copies use more memory and need request sharing.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+          "anchor": "concept-05-02"
+        },
+        {
+          "id": "05.03",
+          "week": 5,
+          "courseName": "Pipeline parallelism",
+          "courseMeaning": "Put model stages on different devices.",
+          "simpleCourse": "Splitting a model into stages",
+          "simpleMeaning": "Put successive parts of one AI model on different GPUs.",
+          "hasNow": "Separate buying steps; the AI model itself is not split this way.",
+          "stillMissing": "No staged model setup or reason to choose one yet.",
+          "proposal": {
+            "group": "L1",
+            "action": "Consider model stages across GPUs only if the chosen model needs that supported layout.",
+            "value": "Could fit necessary model quality when simpler arrangements cannot.",
+            "leaveOut": "Pipeline serving solely to keep both GPUs occupied."
+          },
+          "recommendation": "later",
+          "completionCheck": "Fit, transfer time and idle stages are measured against a simpler feasible baseline; the report may recommend dropping the split.",
+          "adoptionCheck": "You need that model’s answer quality or can show a clear overall gain.",
+          "cost": "Moving work between stages can make answers slower.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+          "anchor": "concept-05-03"
+        },
+        {
+          "id": "05.04",
+          "week": 5,
+          "courseName": "Lab 08 engine selection & KV routing",
+          "courseMeaning": "Choose engines/workers by load, targets and cache state.",
+          "simpleCourse": "Choosing AI-running software",
+          "simpleMeaning": "Compare one program or request-handling setting using the same tasks.",
+          "hasNow": "An online AI starting point and comparison tools.",
+          "stillMissing": "One focused class comparison agreed with Manzoor.",
+          "proposal": {
+            "group": "T3",
+            "action": "Choose one supported engine or worker setting with Manzoor and hold other factors fixed.",
+            "value": "Identify a concrete improvement to serving Saqr requests.",
+            "leaveOut": "Installing every engine or changing several variables together."
+          },
+          "recommendation": "class",
+          "completionCheck": "A repeatable comparison attributes quality, waiting and resource differences to that choice rather than several simultaneous changes.",
+          "adoptionCheck": "The change gives better answers, less waiting or lower total cost.",
+          "cost": "Trying every tool takes time away from buyer features.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+          "anchor": "concept-05-04"
+        },
+        {
+          "id": "05.05",
+          "week": 5,
+          "courseName": "FIFO, SJF, priority & EDF",
+          "courseMeaning": "Order work by arrival, length, importance or deadline.",
+          "simpleCourse": "Deciding which job goes first",
+          "simpleMeaning": "Serve jobs by arrival, length, importance or deadline.",
+          "hasNow": "Queued jobs and fixed work limits.",
+          "stillMissing": "Tests of buyer waiting and fairness when busy.",
+          "proposal": {
+            "group": "P3",
+            "action": "Measure short/long queue waits; add simple priority only if a fairness problem appears.",
+            "value": "Quick buyer actions need not wait indefinitely behind lengthy research.",
+            "leaveOut": "Complex scheduling rules or priorities that starve longer cases."
+          },
+          "recommendation": "use",
+          "completionCheck": "Mixed short/long tasks show acceptable waits and no starvation; retain the simpler policy if no problem is found.",
+          "adoptionCheck": "The change improves waiting without unfairly delaying other work.",
+          "cost": "Some long jobs could wait too long.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+          "anchor": "concept-05-05"
+        },
+        {
+          "id": "05.06",
+          "week": 5,
+          "courseName": "Adaptive batching / SLO controller",
+          "courseMeaning": "Adjust batch policy using measured service conditions.",
+          "simpleCourse": "Adjusting request grouping automatically",
+          "simpleMeaning": "Change how many requests share the AI processor as demand or waiting changes.",
+          "hasNow": "A controller for case information, not GPU request grouping.",
+          "stillMissing": "No automatic grouping control or measured need for it.",
+          "proposal": {
+            "group": "L3",
+            "action": "Choose simple fixed request-grouping settings from the class results first.",
+            "value": "Avoid an extra control loop before fixed policies are shown inadequate.",
+            "leaveOut": "An automatic batching controller or repurposing the case-context controller."
+          },
+          "recommendation": "later",
+          "completionCheck": "The deferred trigger is documented; any later trial measures stability and target violations separately from ACC behavior.",
+          "adoptionCheck": "Simple fixed settings repeatedly fail and the automatic version clearly helps.",
+          "cost": "Another control to tune; bad changes can worsen waiting.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+          "anchor": "concept-05-06"
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "title": "Parallelism Session 2: Pipeline, Tensor and Mixture of Experts",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6",
+      "concepts": [
+        {
+          "id": "06.01",
+          "week": 6,
+          "courseName": "Pipeline stages & bubbles",
+          "courseMeaning": "Slow stages and empty stages waste capacity.",
+          "simpleCourse": "Idle time between model stages",
+          "simpleMeaning": "In a staged model, one GPU may wait while another finishes its part.",
+          "hasNow": "Recoverable case steps; no model split into stages.",
+          "stillMissing": "A chosen staged model to measure, if ever needed.",
+          "proposal": {
+            "group": "L1",
+            "action": "Measure idle model stages only within an already justified staged layout.",
+            "value": "Could reduce avoidable waiting in a necessary model split.",
+            "leaveOut": "Creating a staged model just to study its idle time."
+          },
+          "recommendation": "later",
+          "completionCheck": "The report identifies stage imbalance and transfer delays, or records that pipeline serving was not selected.",
+          "adoptionCheck": "A necessary split has avoidable waiting that is worth fixing.",
+          "cost": "Extra measuring and balancing work.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6",
+          "anchor": "concept-06-01"
+        },
+        {
+          "id": "06.02",
+          "week": 6,
+          "courseName": "Tensor parallelism",
+          "courseMeaning": "Split computation inside a layer across GPUs.",
+          "simpleCourse": "Sharing one calculation across GPUs",
+          "simpleMeaning": "Split calculations inside one part of a model; the GPUs keep exchanging results.",
+          "hasNow": "Online AI and search running on this computer.",
+          "stillMissing": "A supported two-GPU class test and its measurements.",
+          "proposal": {
+            "group": "T4",
+            "action": "Test a supported two-GPU split for a genuine fit or memory need; compare one GPU if feasible.",
+            "value": "Find whether the split enables needed model quality or useful capacity.",
+            "leaveOut": "Assuming splitting a model guarantees faster answers."
+          },
+          "recommendation": "class",
+          "completionCheck": "Fit, correctness, waits and synchronization overhead are recorded; an infeasible one-GPU baseline is identified explicitly.",
+          "adoptionCheck": "Better answers or more useful work justify the extra cost and setup.",
+          "cost": "The GPUs spend time talking to each other.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6",
+          "anchor": "concept-06-02"
+        },
+        {
+          "id": "06.03",
+          "week": 6,
+          "courseName": "MoE, expert parallelism & all-to-all",
+          "courseMeaning": "Route tokens to internal experts; communicate between devices.",
+          "simpleCourse": "Experts inside an AI model",
+          "simpleMeaning": "Some AI models contain internal specialist sections and choose which ones to use.",
+          "hasNow": "Five sourcing agents, which are different from specialist sections inside an AI model.",
+          "stillMissing": "No setup selected for spreading those internal sections across devices.",
+          "proposal": {
+            "group": "L1",
+            "action": "Identify whether the selected model has internal experts; use its supported serving arrangement.",
+            "value": "Understand the chosen model without inventing another product layer.",
+            "leaveOut": "Equating five sourcing roles with model experts or distributing experts without need."
+          },
+          "recommendation": "later",
+          "completionCheck": "The record distinguishes neural experts from sourcing agents and reports feasibility/overhead, or marks the distribution test inapplicable.",
+          "adoptionCheck": "A model you actually need requires it or clearly benefits from it.",
+          "cost": "Specialized software and device communication.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6",
+          "anchor": "concept-06-03"
+        },
+        {
+          "id": "06.04",
+          "week": 6,
+          "courseName": "Hybrid parallelism & topology",
+          "courseMeaning": "Combine splits according to devices and interconnects.",
+          "simpleCourse": "Combining model-splitting methods",
+          "simpleMeaning": "Use several ways of splitting a model to suit the available computers.",
+          "hasNow": "A simple online AI connection and local search.",
+          "stillMissing": "No demonstrated need for a combined setup.",
+          "proposal": {
+            "group": "L3",
+            "action": "Start with the simplest feasible layout; combine splitting methods only for a proven need.",
+            "value": "Avoid hard-to-diagnose device communication and unnecessary settings.",
+            "leaveOut": "A combined model-splitting stack for launch."
+          },
+          "recommendation": "later",
+          "completionCheck": "The deferral and model/demand trigger are recorded; two available GPUs alone do not activate this work.",
+          "adoptionCheck": "Simpler choices cannot meet a real need at acceptable cost.",
+          "cost": "More settings and harder fault-finding.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6",
+          "anchor": "concept-06-04"
+        },
+        {
+          "id": "06.05",
+          "week": 6,
+          "courseName": "Profiling, precision & debugging",
+          "courseMeaning": "Find the limiting resource and validate proposed changes.",
+          "simpleCourse": "Finding and fixing slow parts",
+          "simpleMeaning": "Measure first, then check whether smaller number formats save work without worse answers.",
+          "hasNow": "Fixed model files and checks on results and resource use.",
+          "stillMissing": "Fair comparisons of model speed, cost and answer quality.",
+          "proposal": {
+            "group": "P1",
+            "action": "Keep profiling and quality checks; test a lighter numerical format only for a measured constraint.",
+            "value": "Potentially reduce memory or cost without losing prices, conditions or ranking quality.",
+            "leaveOut": "A precision change accepted on speed or memory alone; share the GPU comparison."
+          },
+          "recommendation": "use",
+          "completionCheck": "Required-condition accuracy is preserved and resource/waiting effects are recorded; a quality regression blocks adoption.",
+          "adoptionCheck": "Measure delays now; keep a smaller format only if savings preserve facts and acceptable answer quality.",
+          "cost": "Changing numbers can change facts and rankings.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6",
+          "anchor": "concept-06-05"
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "title": "AI Grid: Resource Pooling, Scheduling and Orchestration",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7",
+      "concepts": [
+        {
+          "id": "07.01",
+          "week": 7,
+          "courseName": "Cluster / request / engine schedulers",
+          "courseMeaning": "Placement, routing and token batching are different decisions.",
+          "simpleCourse": "Three different job queues",
+          "simpleMeaning": "Choose the computer, send the request, then decide what the AI processes next.",
+          "hasNow": "Separate queues for research and other background work.",
+          "stillMissing": "Clear buyer waiting and AI-capacity limits.",
+          "proposal": {
+            "group": "P3",
+            "action": "Show where work waits and which case or model limit is holding it.",
+            "value": "Buyers and operators can distinguish queued work from a stuck case.",
+            "leaveOut": "A cluster scheduler when Saqr has no owned fleet."
+          },
+          "recommendation": "use",
+          "completionCheck": "An operator can identify where a case waits and which limit applies; no cluster scheduler is required.",
+          "adoptionCheck": "The status is accurate and shows what to do next.",
+          "cost": "Connect records from several work queues.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7",
+          "anchor": "concept-07-01"
+        },
+        {
+          "id": "07.02",
+          "week": 7,
+          "courseName": "Time slicing, MPS & MIG",
+          "courseMeaning": "GPU-sharing mechanisms provide different isolation properties.",
+          "simpleCourse": "Sharing a GPU",
+          "simpleMeaning": "Jobs can take turns, run together, or use supported separate parts of a GPU.",
+          "hasNow": "Local search and online AI; no shared-GPU setup.",
+          "stillMissing": "No established need or tested separation between GPU-sharing jobs.",
+          "proposal": {
+            "group": "L3",
+            "action": "Use simple separate capacity until unrelated GPU workloads genuinely need sharing.",
+            "value": "Avoid interference and unsupported assumptions about buyer isolation.",
+            "leaveOut": "MPS, MIG or time-sharing solely to improve a utilisation number."
+          },
+          "recommendation": "later",
+          "completionCheck": "The deferral is recorded; any later trial checks interference and isolation before shared buyer use.",
+          "adoptionCheck": "The saving matters and sharing meets the required separation and waiting limits.",
+          "cost": "Taking turns does not separate memory; jobs can slow each other.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7",
+          "anchor": "concept-07-02"
+        },
+        {
+          "id": "07.03",
+          "week": 7,
+          "courseName": "Quotas, priorities & admission",
+          "courseMeaning": "Protect capacity and fairness before accepting more work.",
+          "simpleCourse": "Limits for each buyer",
+          "simpleMeaning": "Decide whether a new request may start, must wait, or is refused.",
+          "hasNow": "Case budgets, deadlines and checks before starting work.",
+          "stillMissing": "Buyer/team limits and clear waiting messages for shared use.",
+          "proposal": {
+            "group": "P3",
+            "action": "Complete buyer/team limits, fair concurrent work and clear queue or refusal states.",
+            "value": "One buyer cannot consume another buyer’s budget or all shared capacity.",
+            "leaveOut": "Complex customer priority tiers before demand requires them."
+          },
+          "recommendation": "use",
+          "completionCheck": "Concurrent cases respect buyer/team limits and show waiting or rejection; no buyer consumes another’s budget and admitted work remains bounded.",
+          "adoptionCheck": "Busy-use tests enforce buyer limits, show waiting or refusal, and keep budgets separate.",
+          "cost": "Some useful requests must wait or be refused.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7",
+          "anchor": "concept-07-03"
+        },
+        {
+          "id": "07.04",
+          "week": 7,
+          "courseName": "Preemption & cancellation",
+          "courseMeaning": "Interrupting one layer may not cancel work already accepted elsewhere.",
+          "simpleCourse": "What stopping really stops",
+          "simpleMeaning": "Stopping Saqr may not stop an outside AI request already accepted.",
+          "hasNow": "Pause/cancel history and records of known or uncertain charges.",
+          "stillMissing": "Clear running status and checked decisions before retrying.",
+          "proposal": {
+            "group": "P3",
+            "action": "Keep stop controls; show running or uncertain work and reconcile before retrying.",
+            "value": "Buyers limit new activity while retaining progress and charge history.",
+            "leaveOut": "A promise that stopping Saqr instantly stops remote work or its charges."
+          },
+          "recommendation": "use",
+          "completionCheck": "Stopping prevents new dispatch; running/uncertain calls remain visible and retries cannot erase or blindly duplicate charges.",
+          "adoptionCheck": "No new work starts and uncertain actions are checked before retrying.",
+          "cost": "Stopping Saqr may not stop an accepted outside request.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7",
+          "anchor": "concept-07-04"
+        },
+        {
+          "id": "07.05",
+          "week": 7,
+          "courseName": "Gang placement, fragmentation & topology",
+          "courseMeaning": "A job may need several suitable devices together.",
+          "simpleCourse": "Finding enough GPUs together",
+          "simpleMeaning": "Some jobs need several suitable GPUs at once, not scattered free memory.",
+          "hasNow": "Jobs with fixed limits and simple worker controls.",
+          "stillMissing": "No demonstrated need for a special multi-GPU job-placement tool.",
+          "proposal": {
+            "group": "L3",
+            "action": "Assign class GPUs simply; reconsider placement tools only for competing multi-device jobs.",
+            "value": "Avoid another service before hardware allocation becomes a real problem.",
+            "leaveOut": "Gang scheduling and fragmentation management for launch."
+          },
+          "recommendation": "later",
+          "completionCheck": "The exclusion and revisit trigger are recorded; a later trial demonstrates placement/fairness on the actual constrained workload.",
+          "adoptionCheck": "Real competing jobs cannot be handled well by simple allocation.",
+          "cost": "Another scheduling tool to operate.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7",
+          "anchor": "concept-07-05"
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "title": "Production Model Serving and Inference Fleets",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "concepts": [
+        {
+          "id": "08.01",
+          "week": 8,
+          "courseName": "Engine, model server, platform & replica",
+          "courseMeaning": "Separate generation, API service and replica operation.",
+          "simpleCourse": "The parts of AI hosting",
+          "simpleMeaning": "Separate the AI program, its request connection, the hosting service and each running copy.",
+          "hasNow": "Working online AI calls and local search tools.",
+          "stillMissing": "A checked class setup and a choice for running the product.",
+          "proposal": {
+            "group": "P4",
+            "action": "Choose one supportable hosting arrangement from the shared class and online comparison.",
+            "value": "Make privacy, answer quality, operating ownership and paid cost explicit.",
+            "leaveOut": "Several production serving stacks or an assumption that K2 fits two unspecified GPUs."
+          },
+          "recommendation": "use",
+          "completionCheck": "A feasible host has named operating responsibility and evidence for its limits; class access is not treated as a production commitment.",
+          "adoptionCheck": "It meets needed answer quality, waiting, privacy and realistic paid costs.",
+          "cost": "Provider dependency, or the work of running it yourself.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+          "anchor": "concept-08-01"
+        },
+        {
+          "id": "08.02",
+          "week": 8,
+          "courseName": "Startup, liveness, readiness & draining",
+          "courseMeaning": "Loading, process health, service readiness and graceful exit differ.",
+          "simpleCourse": "Ready to start and safe to stop",
+          "simpleMeaning": "Check a service is alive, ready for work and safe to shut down.",
+          "hasNow": "Service health checks and workers with fixed limits.",
+          "stillMissing": "Readiness and safe-stop tests on the chosen host.",
+          "proposal": {
+            "group": "P4",
+            "action": "Extend current health checks to actual dependency readiness and safe shutdown on the pilot host.",
+            "value": "Avoid accepting work the service cannot finish or abandoning cases during updates.",
+            "leaveOut": "A new monitoring platform just to add these checks."
+          },
+          "recommendation": "use",
+          "completionCheck": "Startup/outage/shutdown rehearsals keep unready dependencies from accepting new work and preserve case/usage records.",
+          "adoptionCheck": "Start, stop and outage tests preserve cases and usage records.",
+          "cost": "Wrong checks can stop a service that could still work.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+          "anchor": "concept-08-02"
+        },
+        {
+          "id": "08.03",
+          "week": 8,
+          "courseName": "Cold starts, warm replicas & startup budget",
+          "courseMeaning": "Loading and warmup trade first-request wait against idle cost.",
+          "simpleCourse": "Starting fresh or staying ready",
+          "simpleMeaning": "Keeping AI ready can shorten the first wait, but may cost money while unused.",
+          "hasNow": "Reuses local models and records call times.",
+          "stillMissing": "Class startup/waiting measurements and clear paid idle-cost assumptions.",
+          "proposal": {
+            "group": "T1",
+            "action": "Measure cold/warm startup waits and paid idle capacity in the same class baseline.",
+            "value": "Decide whether faster first responses justify keeping capacity ready.",
+            "leaveOut": "Always-on GPUs before establishing a buyer response-time need."
+          },
+          "recommendation": "class",
+          "completionCheck": "First-request waits and idle-resource assumptions are recorded; any warm-capacity choice follows declared response needs.",
+          "adoptionCheck": "Faster first responses are useful enough to justify the idle cost.",
+          "cost": "Keeping it ready can cost money while unused.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+          "anchor": "concept-08-03"
+        },
+        {
+          "id": "08.04",
+          "week": 8,
+          "courseName": "Rolling, blue-green, canary, shadow & rollback",
+          "courseMeaning": "Release strategies differ in exposure, spare capacity and recovery.",
+          "simpleCourse": "Updating without losing work",
+          "simpleMeaning": "Release a change carefully and return to the earlier version if it fails.",
+          "hasNow": "Saved versions, controlled switching and local recovery.",
+          "stillMissing": "An update-and-recovery rehearsal on the chosen host.",
+          "proposal": {
+            "group": "P4",
+            "action": "Rehearse one limited release and rollback while preserving newer case activity and usage.",
+            "value": "Contain a bad update without losing work or repeating messages.",
+            "leaveOut": "Every rollout strategy or shadow tests that send real supplier messages."
+          },
+          "recommendation": "use",
+          "completionCheck": "A bad staged release can be contained and recovered without losing current case/usage history or sending duplicate messages.",
+          "adoptionCheck": "You can recover without losing cases or sending supplier messages twice.",
+          "cost": "Temporary extra resources and careful handling of saved work.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+          "anchor": "concept-08-04"
+        },
+        {
+          "id": "08.05",
+          "week": 8,
+          "courseName": "Model choice, classifiers, cascade & fallback",
+          "courseMeaning": "Choose a model before or after an initial attempt.",
+          "simpleCourse": "Choosing different AI models",
+          "simpleMeaning": "Use different models for different tasks, or try a stronger one after a poor answer.",
+          "hasNow": "One main answering model plus separate search tools.",
+          "stillMissing": "No automatic model choice or proven reason to add it.",
+          "proposal": {
+            "group": "L2",
+            "action": "Keep one generation model; compare a cheaper candidate offline before considering a selector.",
+            "value": "Avoid maintaining several behaviours before a task-level advantage is established.",
+            "leaveOut": "Automatic model routing, cascades and fallback chains for now."
+          },
+          "recommendation": "later",
+          "completionCheck": "The comparison includes condition errors, fallback effort, waiting and full cost; a failed quality check prevents promotion.",
+          "adoptionCheck": "Total case cost improves while answers and waiting remain acceptable.",
+          "cost": "Wrong model choices can cause extra attempts and worse answers.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+          "anchor": "concept-08-05"
+        },
+        {
+          "id": "08.06",
+          "week": 8,
+          "courseName": "Cache mechanisms & semantic similarity thresholds",
+          "courseMeaning": "Different caches reuse different work; similarity alone is insufficient.",
+          "simpleCourse": "Reusing work safely",
+          "simpleMeaning": "Reuse earlier work only while its facts, access rights and request still match.",
+          "hasNow": "Checks on saved evidence, changed access and how current it is.",
+          "stillMissing": "Whole-answer reuse is untested; existing safeguards still need checking.",
+          "proposal": {
+            "group": "P1",
+            "action": "Keep evidence-cache access/version checks; test changed facts and revoked permissions.",
+            "value": "Reuse prior work without reviving outdated or unauthorised information.",
+            "leaveOut": "Whole-answer reuse for prices, availability or approvals; low-risk trials need separate evidence."
+          },
+          "recommendation": "use",
+          "completionCheck": "Changed prices, permissions or requirements cannot reuse an old answer; any optional reuse reports false matches and benefit.",
+          "adoptionCheck": "It saves useful work without old facts or another buyer’s information.",
+          "cost": "Similar questions may involve different prices or access rights.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+          "anchor": "concept-08-06"
+        },
+        {
+          "id": "08.07",
+          "week": 8,
+          "courseName": "RAG, top-K, reranking, adaptive retrieval & packing",
+          "courseMeaning": "Change which supported passages reach a fixed model.",
+          "simpleCourse": "Finding the best evidence",
+          "simpleMeaning": "Search for useful evidence, put the best passages first and give them to the AI.",
+          "hasNow": "Search, vectors, reranking and requirement checks have run in real research tests.",
+          "stillMissing": "A successful latest-fix completion and independent proof that ranking improves sourcing.",
+          "proposal": {
+            "group": "P1",
+            "action": "Check existing search and reranking on human-reviewed queries and mandatory conditions.",
+            "value": "Find out whether added retrieval complexity improves a defensible shortlist.",
+            "leaveOut": "Another ranking stage or smaller evidence context without independent quality proof."
+          },
+          "recommendation": "use",
+          "completionCheck": "A reproducible report shows relevance, missed conditions, waiting and cost; it supports keep/tune/drop choices without inventing gains.",
+          "adoptionCheck": "Better evidence or fewer missed conditions justify the added time and cost.",
+          "cost": "Extra processing, storage and waiting.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+          "anchor": "concept-08-07"
+        },
+        {
+          "id": "08.08",
+          "week": 8,
+          "courseName": "Cost minimization with quality/latency constraints",
+          "courseMeaning": "Optimize only among policies meeting declared quality and time floors.",
+          "simpleCourse": "Useful answers at a sensible cost",
+          "simpleMeaning": "Lower costs only while answers remain good enough and arrive in time.",
+          "hasNow": "Usage records and a plan to compare four versions.",
+          "stillMissing": "The planned 240 runs and full costs per outcome.",
+          "proposal": {
+            "group": "P1",
+            "action": "Link scored outcomes to waiting and full cost; run the approved comparison when ready.",
+            "value": "Identify which changes deliver worthwhile sourcing at a sustainable cost.",
+            "leaveOut": "Changing the approved study or claiming a cheap request proves a profitable service."
+          },
+          "recommendation": "use",
+          "completionCheck": "The report compares condition errors, interventions, waiting and full cost across variants; unexecuted runs remain unreported.",
+          "adoptionCheck": "The comparison shows what is affordable and useful, including failures and no improvement.",
+          "cost": "People must check cases and account for missing costs.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+          "anchor": "concept-08-08"
+        },
+        {
+          "id": "08.09",
+          "week": 8,
+          "courseName": "Worker policies, gateway telemetry & failure tests",
+          "courseMeaning": "Separate worker choice from model choice; test the complete request path.",
+          "simpleCourse": "Testing the whole chain",
+          "simpleMeaning": "Watch each step and deliberately test slow services, heavy use and failures.",
+          "hasNow": "The latest test completed report review, then stopped before correction; repairs passed offline checks.",
+          "stillMissing": "A fresh successful full test, plus outages, restarts and busy-period checks.",
+          "proposal": {
+            "group": "P4",
+            "action": "Retest current repairs in an authorised finite case; rehearse outages, restarts and busy periods.",
+            "value": "Expose failures that interrupt buyer work before a shared pilot.",
+            "leaveOut": "Treating offline checks or an earlier passing case as current full-service proof."
+          },
+          "recommendation": "use",
+          "completionCheck": "Injected dependency, overload and restart failures have inspectable outcomes without unsafe retries or private-text leakage.",
+          "adoptionCheck": "You can find a failure and recover safely; a software fix alone is not proof.",
+          "cost": "Tests and records need upkeep and private-data protection.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+          "anchor": "concept-08-09"
+        },
+        {
+          "id": "08.10",
+          "week": 8,
+          "courseName": "LoRA adapters",
+          "courseMeaning": "Serve small trained adaptations of a shared base model.",
+          "simpleCourse": "Extra training for a specific task",
+          "simpleMeaning": "Train a small add-on to change how an existing AI handles a task.",
+          "hasNow": "The existing model with better information and instructions.",
+          "stillMissing": "No extra training yet; later work needs persistent mistakes and separate test examples.",
+          "proposal": {
+            "group": "L5",
+            "action": "Keep training for the later capstone; first fix evidence, instructions and workflow.",
+            "value": "Reserve training for a persistent specific error that simpler changes cannot fix.",
+            "leaveOut": "LoRA/SFT/DPO now or training to refresh supplier facts."
+          },
+          "recommendation": "later",
+          "completionCheck": "Deferral is recorded; any later held-out comparison checks quality/cost and never treats training as refreshed supplier evidence.",
+          "adoptionCheck": "It fixes persistent mistakes better than simpler changes on unseen examples.",
+          "cost": "Needs training examples and upkeep; training does not update supplier facts.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+          "anchor": "concept-08-10"
+        },
+        {
+          "id": "08.11",
+          "week": 8,
+          "courseName": "Model multiplexing",
+          "courseMeaning": "Load or evict different models within shared serving capacity.",
+          "simpleCourse": "Taking turns in model memory",
+          "simpleMeaning": "Load different AI models as needed instead of keeping them all in memory.",
+          "hasNow": "Local search tools and one online answering model.",
+          "stillMissing": "No automatic model swapping or demonstrated need for it.",
+          "proposal": {
+            "group": "L2",
+            "action": "Keep one generation model instead of loading and evicting several models automatically.",
+            "value": "Avoid model-loading delays and another source of serving failures.",
+            "leaveOut": "Dynamic model swapping until several necessary models justify it."
+          },
+          "recommendation": "later",
+          "completionCheck": "The trigger is measured; a later trial reports memory savings, cold waits and contention before an adoption decision.",
+          "adoptionCheck": "Several needed models waste enough memory to justify the added waiting and upkeep.",
+          "cost": "Loading models again can make buyers wait.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+          "anchor": "concept-08-11"
+        },
+        {
+          "id": "08.12",
+          "week": 8,
+          "courseName": "Scale to zero / paused sessions",
+          "courseMeaning": "Release idle capacity and accept a later cold start.",
+          "simpleCourse": "Pausing unused AI",
+          "simpleMeaning": "Pause unused AI capacity and accept a wait when it starts again.",
+          "hasNow": "Online AI calls and limits on local work.",
+          "stillMissing": "A chosen host with useful pause and billing controls.",
+          "proposal": {
+            "group": "L1",
+            "action": "Choose the host first; test pause/restart only if its billing controls make it useful.",
+            "value": "Could reduce paid idle time when demand is intermittent.",
+            "leaveOut": "Pause automation without real savings or acceptable first-buyer waiting."
+          },
+          "recommendation": "later",
+          "completionCheck": "A timing/billing report records savings, no saving or unsupported controls; free class allocation is not evidence of lower operating cost.",
+          "adoptionCheck": "The paid bill really falls enough to justify the wait and recovery work.",
+          "cost": "Restarting can make the next buyer wait.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+          "anchor": "concept-08-12"
+        },
+        {
+          "id": "08.13",
+          "week": 8,
+          "courseName": "Capacity, target utilization & failure headroom",
+          "courseMeaning": "Size capacity from measured load while allowing bursts and failures.",
+          "simpleCourse": "How many buyers can use Saqr",
+          "simpleMeaning": "Choose a safe user limit and keep spare capacity for busy periods and failures.",
+          "hasNow": "Usage, failure and unfinished-case records.",
+          "stillMissing": "Measured simultaneous-buyer limits and spare AI capacity.",
+          "proposal": {
+            "group": "P3",
+            "action": "Set concurrent-buyer limits from useful completed work and allow room for failures.",
+            "value": "Make busy-period promises consistent with actual service capacity.",
+            "leaveOut": "Running capacity permanently at its apparent maximum or claiming a measured limit now."
+          },
+          "recommendation": "use",
+          "completionCheck": "Declared quality/waiting targets bound the chosen capacity; collection quotas are kept separate from inference capacity.",
+          "adoptionCheck": "The limits work in ordinary and busy use at a cost you can support.",
+          "cost": "Spare computing capacity costs money.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+          "anchor": "concept-08-13"
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "title": "Routing in the Real World: Switchyard and Dynamo",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9",
+      "concepts": [
+        {
+          "id": "09.01",
+          "week": 9,
+          "courseName": "Switchyard / model routing",
+          "courseMeaning": "Choose the model appropriate to a request.",
+          "simpleCourse": "Choosing a model for a request",
+          "simpleMeaning": "Decide which language model should answer each request.",
+          "hasNow": "One main answering model behind a replaceable connection.",
+          "stillMissing": "No automatic model selector or measured reason to add one.",
+          "proposal": {
+            "group": "L2",
+            "action": "Establish single-model quality and full-case cost before selecting models automatically.",
+            "value": "Avoid extra calls and incorrect model choices without an established benefit.",
+            "leaveOut": "A classifier or router until it beats the full single-model baseline."
+          },
+          "recommendation": "later",
+          "completionCheck": "Every routing/fallback decision is auditable and its quality, waiting and full correction-inclusive cost are compared with the baseline.",
+          "adoptionCheck": "It improves quality or full cost enough, without unacceptable waiting or errors.",
+          "cost": "More models and wrong choices can mean extra attempts, cost and testing.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9",
+          "anchor": "concept-09-01"
+        },
+        {
+          "id": "09.02",
+          "week": 9,
+          "courseName": "Dynamo / KV-aware worker routing",
+          "courseMeaning": "Choose a worker using queue and cached context.",
+          "simpleCourse": "Choosing between copies",
+          "simpleMeaning": "Choose between full copies of the same AI using their queues and earlier work.",
+          "hasNow": "One main AI route and saved research tasks.",
+          "stillMissing": "No Saqr-controlled model copies or comparison between them.",
+          "proposal": {
+            "group": "L1",
+            "action": "If class tests use full model copies, use simple sharing before smart cache-aware routing.",
+            "value": "Measure whether choosing a different copy can actually improve time or cost.",
+            "leaveOut": "Dynamo routing without several copies and a measured queue/reuse problem."
+          },
+          "recommendation": "later",
+          "completionCheck": "The trace identifies worker, queue and reuse outcomes; a single split replica is recorded as having no routing choice.",
+          "adoptionCheck": "It clearly improves time or cost over simple sharing.",
+          "cost": "More rules can choose a computer with a long queue.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9",
+          "anchor": "concept-09-02"
+        },
+        {
+          "id": "09.03",
+          "week": 9,
+          "courseName": "P/D pools, Planner & proactive scaling",
+          "courseMeaning": "Scale prompt/answer capacity while accounting for startup delay.",
+          "simpleCourse": "Preparing for busy periods",
+          "simpleMeaning": "Start extra AI capacity before a predicted rush, allowing for startup time.",
+          "hasNow": "Fixed job limits and recorded AI-call times.",
+          "stillMissing": "Measured recurring demand and a reason to automate capacity changes.",
+          "proposal": {
+            "group": "L1",
+            "action": "Record demand and startup times before predicting rushes or automatically scaling pools.",
+            "value": "Avoid idle bills or capacity arriving after buyers have already waited.",
+            "leaveOut": "Predictive fleet scaling until recurring demand defeats simpler management."
+          },
+          "recommendation": "later",
+          "completionCheck": "The deferred trigger is recorded; a later trial includes startup delay, idle cost and late-capacity failures.",
+          "adoptionCheck": "Repeated demand defeats the simple setup and the extra system handles it economically.",
+          "cost": "Bad guesses can waste money or add capacity too late.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9",
+          "anchor": "concept-09-03"
+        },
+        {
+          "id": "09.04",
+          "week": 9,
+          "courseName": "DevOps agent & guarded changes",
+          "courseMeaning": "Automation proposes operational changes within explicit limits.",
+          "simpleCourse": "Automating updates and repairs",
+          "simpleMeaning": "Automate known setup and recovery steps; keep important changes under human approval.",
+          "hasNow": "Saved operating steps and approval rules.",
+          "stillMissing": "A rehearsed setup and recovery process on the chosen host.",
+          "proposal": {
+            "group": "P4",
+            "action": "Finish reviewed deployment, backup and recovery scripts with named human owners.",
+            "value": "Make routine operation repeatable and reduce reliance on memory.",
+            "leaveOut": "An autonomous agent with authority to change infrastructure."
+          },
+          "recommendation": "use",
+          "completionCheck": "A rehearsed change/rollback preserves database and usage receipts; unsafe or unapproved changes stop before application.",
+          "adoptionCheck": "They make the work more repeatable or less laborious without bypassing approval.",
+          "cost": "Scripts need maintenance; mistakes can cause outages.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9",
+          "anchor": "concept-09-04"
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "title": "Reliability and Infrastructure as Code",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10",
+      "concepts": [
+        {
+          "id": "10.01",
+          "week": 10,
+          "courseName": "SLI, SLO, SLA, error budget & burn",
+          "courseMeaning": "Measure service targets; distinguish them from contractual promises.",
+          "simpleCourse": "Targets and customer promises",
+          "simpleMeaning": "Measure reliability, set targets and track missed targets before making promises to customers.",
+          "hasNow": "Records waits, failures and unfinished work.",
+          "stillMissing": "Pilot targets, review dates and reports of missed targets.",
+          "proposal": {
+            "group": "P2",
+            "action": "Set internal pilot targets for usable completion and waiting; record every miss.",
+            "value": "Prioritise delays and failures that matter to buyers.",
+            "leaveOut": "Contractual availability promises before operating evidence supports them."
+          },
+          "recommendation": "use",
+          "completionCheck": "A report computes target misses/budget use from scored outcomes; external guarantees stay bounded by measured evidence.",
+          "adoptionCheck": "The promises match buyer needs and what you can reliably afford to deliver.",
+          "cost": "Stronger promises need more support and spare capacity.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10",
+          "anchor": "concept-10-01"
+        },
+        {
+          "id": "10.02",
+          "week": 10,
+          "courseName": "Timeout, retry, breaker & load shedding",
+          "courseMeaning": "Bound waiting and contain failing dependencies.",
+          "simpleCourse": "Keeping failures under control",
+          "simpleMeaning": "Limit waits and retries; stop using broken services and refuse work when overloaded.",
+          "hasNow": "Wait/retry limits, fallback checks and checks on uncertain charges.",
+          "stillMissing": "Failure and overload tests on the chosen host.",
+          "proposal": {
+            "group": "P3",
+            "action": "Test existing timeouts and retries; close demonstrated overload and dependency-failure gaps.",
+            "value": "A broken dependency is less likely to stall every buyer or multiply charges.",
+            "leaveOut": "Blind retries or another failure-control layer without a demonstrated gap."
+          },
+          "recommendation": "use",
+          "completionCheck": "Calls stay bounded, progress and uncertain charges survive, and rejected work has an explicit reason without duplicate external actions.",
+          "adoptionCheck": "Failures stay contained and uncertain actions are not blindly repeated.",
+          "cost": "Strict limits may refuse useful work; retries add cost.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10",
+          "anchor": "concept-10-02"
+        },
+        {
+          "id": "10.03",
+          "week": 10,
+          "courseName": "Terraform plan / apply / state",
+          "courseMeaning": "Preview infrastructure changes from versioned configuration.",
+          "simpleCourse": "A repeatable computer setup",
+          "simpleMeaning": "Save reviewed setup instructions in files so the environment can be recreated.",
+          "hasNow": "Saved local setup files.",
+          "stillMissing": "A proven setup and restore process on the chosen host.",
+          "proposal": {
+            "group": "P4",
+            "action": "Prove one reproducible pilot-host setup and restore process; use Terraform if it helps.",
+            "value": "Recreate or recover Saqr without depending on one person’s memory.",
+            "leaveOut": "Terraform as a mandatory purchase or a second competing setup method."
+          },
+          "recommendation": "use",
+          "completionCheck": "A reviewed plan recreates a test environment and a restore rehearsal preserves permissions and usage; simpler host deployment remains acceptable.",
+          "adoptionCheck": "Keep setup repeatable now; add a tool only if it simplifies setup or recovery.",
+          "cost": "Setup files, secrets and saved settings need care.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10",
+          "anchor": "concept-10-03"
+        },
+        {
+          "id": "10.04",
+          "week": 10,
+          "courseName": "Pulumi",
+          "courseMeaning": "Use a programming language for infrastructure definitions.",
+          "simpleCourse": "Another setup tool",
+          "simpleMeaning": "Pulumi describes computer setup using a programming language.",
+          "hasNow": "One setup approach; it does not use Pulumi.",
+          "stillMissing": "No current reason to add a second setup tool.",
+          "proposal": {
+            "group": "L4",
+            "action": "Keep one deployment method; consider Pulumi only if it offers a concrete team advantage.",
+            "value": "Avoid migration and duplicate setup maintenance during the pilot.",
+            "leaveOut": "Adding Pulumi alongside another working setup tool."
+          },
+          "recommendation": "later",
+          "completionCheck": "The comparison selects one approach or keeps the platform default; two parallel infrastructure stacks are not maintained.",
+          "adoptionCheck": "A clear improvement is worth the cost of switching.",
+          "cost": "Switching tools takes time and creates maintenance work.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10",
+          "anchor": "concept-10-04"
+        },
+        {
+          "id": "10.05",
+          "week": 10,
+          "courseName": "Drift, human gates & recovery",
+          "courseMeaning": "Detect configuration changes and preserve a safe rollback path.",
+          "simpleCourse": "Spotting changes and restoring safely",
+          "simpleMeaning": "Detect unexpected setup changes and recover without losing newer work or current permissions.",
+          "hasNow": "Version checks, recovery controls and usage records.",
+          "stillMissing": "Checks for unexpected changes and a restore rehearsal on the chosen host.",
+          "proposal": {
+            "group": "P4",
+            "action": "Rehearse changed configuration, revoked permissions and work performed after the backup.",
+            "value": "Recovery cannot silently lose newer work or restore outdated access.",
+            "leaveOut": "Restoring an older database over later actions and usage."
+          },
+          "recommendation": "use",
+          "completionCheck": "Unexpected drift is visible; recovery neither revives revoked permissions nor silently loses later work/usage history.",
+          "adoptionCheck": "Current access stays correct and later work is accounted for before reopening.",
+          "cost": "Old backups may miss later changes and charges.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10",
+          "anchor": "concept-10-05"
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "title": "The Token Economy: How It Works",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11",
+      "concepts": [
+        {
+          "id": "11.01",
+          "week": 11,
+          "courseName": "Input, output, cached tokens & cost",
+          "courseMeaning": "Different work and charge categories have different rates.",
+          "simpleCourse": "What an AI request costs",
+          "simpleMeaning": "Reading, writing and reused text can have different charges; a full case includes more costs.",
+          "hasNow": "Tracks usage, set-aside spending and uncertain charges.",
+          "stillMissing": "Complete case costs, including computers and services without known prices yet.",
+          "proposal": {
+            "group": "P2",
+            "action": "Join model, search, storage, hosting and operating costs; label estimates and unknowns.",
+            "value": "Price Saqr using the cost of delivering a case.",
+            "leaveOut": "Calling free API access a zero-cost commercial service."
+          },
+          "recommendation": "use",
+          "completionCheck": "Known charges reconcile to evidence; free quota and unpriced resources are separated from realistic paid operating costs.",
+          "adoptionCheck": "Paid costs and unknowns are visible; free university access is shown separately.",
+          "cost": "Prices change; some costs need estimates.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11",
+          "anchor": "concept-11-01"
+        },
+        {
+          "id": "11.02",
+          "week": 11,
+          "courseName": "Utilization, idle capacity & API/GPU break-even",
+          "courseMeaning": "Paid capacity includes time without useful requests.",
+          "simpleCourse": "Online AI or your own GPUs",
+          "simpleMeaning": "Compare paying per request with running GPUs, including unused time and maintenance.",
+          "hasNow": "Online AI and local computer-use records.",
+          "stillMissing": "Class GPU costs, realistic demand assumptions and a fair comparison.",
+          "proposal": {
+            "group": "T1",
+            "action": "Compare online and GPU costs with explicit demand, startup, idle-time and operating assumptions.",
+            "value": "Choose hosting that fits plausible customer usage and pricing.",
+            "leaveOut": "Declaring GPUs cheaper from class access or busy-device timings alone."
+          },
+          "recommendation": "class",
+          "completionCheck": "Break-even conclusions identify their assumptions or remain unresolved; university access is never presented as commercial margin.",
+          "adoptionCheck": "Realistic demand and full costs justify the chosen way of running it.",
+          "cost": "Unused GPUs and operating work still cost money.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11",
+          "anchor": "concept-11-02"
+        },
+        {
+          "id": "11.03",
+          "week": 11,
+          "courseName": "Agent token amplification",
+          "courseMeaning": "Multiple roles, histories, repair and retries multiply spending.",
+          "simpleCourse": "Extra work from several agents",
+          "simpleMeaning": "Several agents and repeated attempts can multiply text, waiting and cost.",
+          "hasNow": "Records usage for each attempt and work stage.",
+          "stillMissing": "Clear cost views for each agent and the complete case.",
+          "proposal": {
+            "group": "P2",
+            "action": "Use existing per-role records to count repeated instructions, repairs and retries per useful case.",
+            "value": "Locate costly loops before reducing evidence or agent work.",
+            "leaveOut": "Optimising one call while ignoring extra failures and corrections."
+          },
+          "recommendation": "use",
+          "completionCheck": "The report traces amplification to stages; reduced context or calls do not silently remove mandatory conditions or hide incomplete outcomes.",
+          "adoptionCheck": "The whole case costs less or finishes sooner without missing important facts.",
+          "cost": "Cutting too much can cause mistakes or more questions.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11",
+          "anchor": "concept-11-03"
+        },
+        {
+          "id": "11.04",
+          "week": 11,
+          "courseName": "Caching, batching, quantization & routing tradeoffs",
+          "courseMeaning": "Lower cost can reduce quality or worsen waiting.",
+          "simpleCourse": "The price of a speed improvement",
+          "simpleMeaning": "Check whether faster or cheaper settings cause worse answers or more corrections.",
+          "hasNow": "Comparison tools and starting-point checks.",
+          "stillMissing": "A one-change comparison of answers, waiting and all costs, including worse results.",
+          "proposal": {
+            "group": "T1",
+            "action": "Compare one supported change at a time; score answer quality and the full case cost.",
+            "value": "Reject savings that create weaker buying decisions or more rework.",
+            "leaveOut": "Several simultaneous optimisations or reporting only successful runs."
+          },
+          "recommendation": "class",
+          "completionCheck": "The report isolates quality, waiting and correction-inclusive cost effects, including regressions; no combined-change saving is invented.",
+          "adoptionCheck": "Useful results, waiting and total cost justify keeping the change.",
+          "cost": "Fair comparisons and human checking take time.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11",
+          "anchor": "concept-11-04"
+        },
+        {
+          "id": "11.05",
+          "week": 11,
+          "courseName": "Cost agent, allowance & budget decisions",
+          "courseMeaning": "Programs may monitor spending; tradeoffs still need authority.",
+          "simpleCourse": "Keeping spending visible and limited",
+          "simpleMeaning": "Use spending rules, estimates and alerts; another AI agent is optional.",
+          "hasNow": "Fixed case budgets and limits on AI and search work.",
+          "stillMissing": "Buyer/team estimates, alerts and separate computer-running cost estimates.",
+          "proposal": {
+            "group": "P2",
+            "action": "Keep deterministic case caps; add useful buyer/team forecasts and spending alerts.",
+            "value": "Give buyers and operators a clear action before excessive spending.",
+            "leaveOut": "An autonomous cost agent or a claim that case limits cap the cloud bill."
+          },
+          "recommendation": "use",
+          "completionCheck": "Limits and uncertain reservations survive interruption; estimated, free, known and unpriced spending are clearly distinguished.",
+          "adoptionCheck": "The alert tells someone what action to take and shows uncertain costs honestly.",
+          "cost": "Estimates need upkeep; case limits do not cap every bill.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11",
+          "anchor": "concept-11-05"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "title": "Bringing It Together: One Service, Three Agents",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12",
+      "concepts": [
+        {
+          "id": "12.01",
+          "week": 12,
+          "courseName": "One service, DevOps/Reliability/Cost roles",
+          "courseMeaning": "The lecture uses three roles to expose competing objectives.",
+          "simpleCourse": "Who keeps the product running",
+          "simpleMeaning": "Assign responsibility for running Saqr, preventing failures and controlling costs.",
+          "hasNow": "Five sourcing roles, a case workflow and spending rules.",
+          "stillMissing": "Named operating owners and clear routes for asking for help.",
+          "proposal": {
+            "group": "P4",
+            "action": "Name human owners for deployment, incidents, reliability and cost using existing controls.",
+            "value": "Conflicting operating priorities have accountable owners and approval limits.",
+            "leaveOut": "Three extra sourcing agents copied from the lecture’s operating personas."
+          },
+          "recommendation": "use",
+          "completionCheck": "Each duty has a responsible role and escalation/approval boundary; no extra sourcing agent is introduced.",
+          "adoptionCheck": "Every serious problem has a named owner and approval route.",
+          "cost": "Those people need time and clear responsibilities.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12",
+          "anchor": "concept-12-01"
+        },
+        {
+          "id": "12.02",
+          "week": 12,
+          "courseName": "Concurrent proposals & stale observations",
+          "courseMeaning": "Two sensible changes can conflict or use old state.",
+          "simpleCourse": "Stopping out-of-date decisions",
+          "simpleMeaning": "Agents may use different case versions; changed facts must stop outdated decisions.",
+          "hasNow": "Version and freshness checks; the newest offline repair preserves concurrent buyer controls.",
+          "stillMissing": "Measured outcomes when buyer changes and agent work overlap.",
+          "proposal": {
+            "group": "P5",
+            "action": "Test changing briefs, quotes and evidence while other agent work is still running.",
+            "value": "An outdated agent proposal cannot authorise a current commercial action.",
+            "leaveOut": "Another arbitration framework before checking the native version guards."
+          },
+          "recommendation": "use",
+          "completionCheck": "A changed input blocks stale publication/handover, identifies what changed and preserves prior evidence and usage history.",
+          "adoptionCheck": "Old actions stop and the buyer can still inspect what changed.",
+          "cost": "Rechecking can delay work and raise more questions.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12",
+          "anchor": "concept-12-02"
+        },
+        {
+          "id": "12.03",
+          "week": 12,
+          "courseName": "Arbitration, floors/ceilings & priorities",
+          "courseMeaning": "Reject inadmissible choices before ranking preferences.",
+          "simpleCourse": "When agents disagree",
+          "simpleMeaning": "Use buyer requirements and priorities to settle conflicting recommendations before comparing scores.",
+          "hasNow": "Must-have checks, checked calculations and early supplier screening.",
+          "stillMissing": "A complete live run from offers to buyer decision; factual gaps remain.",
+          "proposal": {
+            "group": "P5",
+            "action": "Check mandatory gates and current evidence before applying buyer weights to eligible offers.",
+            "value": "Explain why an offer is eligible and preferred; unknown proof stays unknown.",
+            "leaveOut": "A low price compensating for a failed or unproven mandatory condition."
+          },
+          "recommendation": "use",
+          "completionCheck": "Low price cannot bypass failed/unknown must-haves; eligible rankings reproduce from current offers and declared buyer weights.",
+          "adoptionCheck": "Low prices cannot override failed or unproven must-haves, and scores can be reproduced.",
+          "cost": "Missing proof may leave no acceptable offer yet.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12",
+          "anchor": "concept-12-03"
+        },
+        {
+          "id": "12.04",
+          "week": 12,
+          "courseName": "Human quality gate & reversible plan",
+          "courseMeaning": "Review boundary changes before effects are executed.",
+          "simpleCourse": "Routine work and buyer approval",
+          "simpleMeaning": "Agents handle routine work within limits; the buyer approves important changes and commitments.",
+          "hasNow": "Buyer mandates, approval gates, sandbox messages and an earlier research handover.",
+          "stillMissing": "A passing latest-fix completion and controlled live Outlook exchanges.",
+          "proposal": {
+            "group": "P5",
+            "action": "Carry existing mandates into Outlook exchanges and buyer approval of material changes.",
+            "value": "Reduce repetitive correspondence without surrendering commercial authority.",
+            "leaveOut": "Asking permission for every routine exchange or allowing autonomous commitments."
+          },
+          "recommendation": "use",
+          "completionCheck": "Within-mandate routine messages proceed; boundary changes/commitments require buyer authority and stale approvals cannot authorize new actions.",
+          "adoptionCheck": "Routine exchanges work within limits and important decisions need current buyer approval.",
+          "cost": "Unusual replies can still require buyer help.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12",
+          "anchor": "concept-12-04"
+        }
+      ]
+    },
+    {
+      "week": 13,
+      "title": "A Full Agentic System",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13",
+      "concepts": [
+        {
+          "id": "13.01",
+          "week": 13,
+          "courseName": "Planner / orchestrator & specialist execution",
+          "courseMeaning": "Coordinate bounded tasks through a shared case.",
+          "simpleCourse": "Five agents, one sourcing case",
+          "simpleMeaning": "One coordinator moves the case forward while specialist agents do their parts.",
+          "hasNow": "Research, qualification and quotation tools; shared saved-case controls.",
+          "stillMissing": "The complete live journey, Outlook exchanges and buyer-approved final messages.",
+          "proposal": {
+            "group": "P5",
+            "action": "Finish handoffs, Outlook monitoring/replies, bounded negotiation and the buyer communication dashboard.",
+            "value": "Delegate the case through an approved award or rejection message.",
+            "leaveOut": "Treating a mailbox connection as proof that the whole negotiation journey works."
+          },
+          "recommendation": "use",
+          "completionCheck": "An authorized pilot completes RFQ→revisions→buyer decision→final notice; messages are traceable and uncertain sends reconcile without duplicates.",
+          "adoptionCheck": "A permitted case finishes with traceable buyer-approved messages, acceptable buyer effort and no blind duplicate sends.",
+          "cost": "Email, unusual replies and uncertain delivery take substantial work.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13",
+          "anchor": "concept-13-01"
+        },
+        {
+          "id": "13.02",
+          "week": 13,
+          "courseName": "Scoped tools & least privilege",
+          "courseMeaning": "Limit what each role and case principal can access or do.",
+          "simpleCourse": "Only the access each agent needs",
+          "simpleMeaning": "Give each agent only the information and actions allowed for its case and job.",
+          "hasNow": "Access checks; private data stays local. Safe error-feedback changes passed software checks.",
+          "stillMissing": "Wider malicious-document tests and checks at real external connections.",
+          "proposal": {
+            "group": "P5",
+            "action": "Keep native case permissions; test malicious supplier content and each new integration boundary.",
+            "value": "Protect buyer information and prevent unauthorised actions or cross-case disclosure.",
+            "leaveOut": "Instructions in supplier documents granting tool authority or access."
+          },
+          "recommendation": "use",
+          "completionCheck": "Denied access discloses nothing and malicious content cannot grant authority; target tests retain the same case/source boundaries.",
+          "adoptionCheck": "Wrong-case access and unauthorized actions are blocked; these protections are required.",
+          "cost": "Stricter checks can sometimes block legitimate work.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13",
+          "anchor": "concept-13-02"
+        },
+        {
+          "id": "13.03",
+          "week": 13,
+          "courseName": "Runbook memory, freshness & provenance",
+          "courseMeaning": "Stored guidance and evidence can become stale or wrong.",
+          "simpleCourse": "Keeping the evidence and its dates",
+          "simpleMeaning": "Keep original sources and history, then revisit advice when the facts change.",
+          "hasNow": "Original sources and review checks; the latest test reviewed all 28 report items.",
+          "stillMissing": "Successful completion after the newest repairs; independent quality checks. AI review can still be wrong.",
+          "proposal": {
+            "group": "P1",
+            "action": "Retest the current complete-review repair; independently check conclusions against original sources.",
+            "value": "Make recommendations inspectable while exposing uncertain or stale support.",
+            "leaveOut": "Treating AI review as independent truth or uncertainty as supplier qualification."
+          },
+          "recommendation": "use",
+          "completionCheck": "Changed, expired or unsupported claims remain unresolved; recommendations link current permitted support or disclose the exact gap.",
+          "adoptionCheck": "Advice has current supporting evidence, or clearly says what is still unknown.",
+          "cost": "Fresh checks use time and storage; AI review can still miss errors.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13",
+          "anchor": "concept-13-03"
+        },
+        {
+          "id": "13.04",
+          "week": 13,
+          "courseName": "Human gates for quality, spend & effects",
+          "courseMeaning": "Escalate changes outside the permitted operating boundary.",
+          "simpleCourse": "The buyer can step in",
+          "simpleMeaning": "The buyer sets spending and action limits, approves important decisions and takes over exceptions.",
+          "hasNow": "Spending, buyer-authority and private-information controls.",
+          "stillMissing": "Live buyer takeover and checks that final messages match approval.",
+          "proposal": {
+            "group": "P5",
+            "action": "Finish pause/takeover, exception handling and final messages bound to current buyer approval.",
+            "value": "Give buyers visibility and control while routine exchanges run within limits.",
+            "leaveOut": "Stale approvals authorising sends or uncertain sends being repeated blindly."
+          },
+          "recommendation": "use",
+          "completionCheck": "Stale or changed approvals cannot send; the buyer can pause/take over, and award/rejection notices match the approved outcome.",
+          "adoptionCheck": "Buyers can intervene and old approvals cannot authorize new commitments.",
+          "cost": "Too many approval requests bring the work back to the buyer.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13",
+          "anchor": "concept-13-04"
+        },
+        {
+          "id": "13.05",
+          "week": 13,
+          "courseName": "Outcome/regression evaluation & audited autonomy",
+          "courseMeaning": "Score supported completion and escalation, not an exact agent path.",
+          "simpleCourse": "Checking whether Saqr helps buyers",
+          "simpleMeaning": "Judge the finished sourcing result and buyer effort, not just passing software tests.",
+          "hasNow": "Tests, comparison tools and honest records of incomplete real trials.",
+          "stillMissing": "Independent answer quality, full-case buyer benefit and realistic paid operating evidence.",
+          "proposal": {
+            "group": "P1",
+            "action": "Compare supported outcomes, buyer effort, waiting and full cost with a credible simpler baseline.",
+            "value": "Find which agents and NLP improvements earn their maintenance cost.",
+            "leaveOut": "Claimed savings without evidence or excluding failed and unfinished cases."
+          },
+          "recommendation": "use",
+          "completionCheck": "A report separates replays, class runs and buyer evidence; claimed improvements have baseline comparisons and unresolved limits stay visible.",
+          "adoptionCheck": "A fair comparison includes failures and buyer effort; only supported gains are claimed.",
+          "cost": "Real examples and independent checking take time.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13",
+          "anchor": "concept-13-05"
+        }
+      ]
+    },
+    {
+      "week": 14,
+      "title": "Final Project Demonstration and Technical Defense",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=14",
+      "concepts": [
+        {
+          "id": "14.01",
+          "week": 14,
+          "courseName": "Normal / peak / failure demonstration",
+          "courseMeaning": "Public outline only; full lesson remains locked.",
+          "simpleCourse": "Showing normal and difficult cases",
+          "simpleMeaning": "Demonstrate ordinary work, busy periods and failures, including the system’s limits.",
+          "hasNow": "Recorded real trials, saved progress and offline repair checks.",
+          "stillMissing": "A full normal/busy/failure demonstration; detailed Week 14 requirements need confirmation.",
+          "proposal": {
+            "group": "P4",
+            "action": "Prepare normal, busy and failure/recovery demonstrations plus the agreed two-GPU work.",
+            "value": "Expose operational limits before promising a live service.",
+            "leaveOut": "An invented Week 14 rubric or simulated mail presented as live communication."
+          },
+          "recommendation": "use",
+          "completionCheck": "The agreed scenarios show recovery/limits, while replayed mail and incomplete live capability are explicitly distinguished.",
+          "adoptionCheck": "Problems are clear and actionable; confirm Week 14 requirements with Manzoor.",
+          "cost": "Practice takes time; sample replies do not prove working email.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=14",
+          "anchor": "concept-14-01"
+        },
+        {
+          "id": "14.02",
+          "week": 14,
+          "courseName": "Technical defence & tradeoffs",
+          "courseMeaning": "Explain measured choices, exclusions and limits.",
+          "simpleCourse": "Explaining your product choices",
+          "simpleMeaning": "Explain why each addition belongs in Saqr, with its benefits, costs and supporting evidence.",
+          "hasNow": "Code, saved versions, usage records, test reports and your choices.",
+          "stillMissing": "Complete independent quality, cost and recovery evidence.",
+          "proposal": {
+            "group": "P1",
+            "action": "Keep a short record of each addition, its value, simpler alternative and remaining evidence.",
+            "value": "Explain to Manzoor why the product uses or defers each course concept.",
+            "leaveOut": "A claim that every lecture tool belongs in the startup."
+          },
+          "recommendation": "use",
+          "completionCheck": "Each claim distinguishes proposed, implemented and validated work; pending evidence stays visible and proposal edits await separate approval.",
+          "adoptionCheck": "Each addition solves a real need or provides a necessary protection.",
+          "cost": "Update the record as you learn more.",
+          "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=14",
+          "anchor": "concept-14-02"
+        }
+      ]
+    }
+  ],
+  "priorityGroups": {
+    "P1": {
+      "title": "Prove sourcing quality",
+      "stage": "Start now",
+      "action": "Check the latest research repair and independently score realistic sourcing cases before promoting changes.",
+      "value": "Find out whether search, NLP and agent changes improve the buying decision.",
+      "limit": "Keep existing search and reranking; do not add another ranking stage without useful evidence."
+    },
+    "P2": {
+      "title": "Explain time and cost",
+      "stage": "Start now",
+      "action": "Extend existing usage records into case-level waiting, failures, buyer effort and full operating cost.",
+      "value": "Diagnose stuck cases and work out a sustainable price for Saqr.",
+      "limit": "Reuse Usage Analyst; another monitoring platform or autonomous cost agent is not the starting point."
+    },
+    "P3": {
+      "title": "Protect shared capacity",
+      "stage": "Before a shared pilot",
+      "action": "Finish fair buyer/team limits, visible queues and stopping rules using the existing case controls.",
+      "value": "Keep one long investigation from exhausting capacity or budgets for other buyers.",
+      "limit": "Use simple limits first; do not promise an immediate stop of work already accepted by a provider."
+    },
+    "P4": {
+      "title": "Deploy and recover safely",
+      "stage": "Before a shared pilot",
+      "action": "Rehearse startup, shutdown, one update/rollback method and recovery on the chosen pilot host.",
+      "value": "Keep buyer cases, current permissions and usage history safe during outages and updates.",
+      "limit": "Keep one deployment method; extra platforms and autonomous infrastructure changes can wait."
+    },
+    "P5": {
+      "title": "Finish controlled delegation",
+      "stage": "Finish the product journey",
+      "action": "Complete handoffs, Outlook exchanges, bounded negotiation and the buyer communication dashboard.",
+      "value": "Let a buyer delegate supplier chasing through an approved award or rejection message.",
+      "limit": "Scope changes and commitments still need current buyer authority; the live journey is unfinished."
+    },
+    "T1": {
+      "title": "Establish the serving baseline",
+      "stage": "GPU test 1",
+      "action": "Connect a compatible class model through Model Service; measure quality, document fit, waits, failures and full cost.",
+      "value": "Decide whether a GPU-served model can support Saqr better than the current online baseline.",
+      "limit": "Hardware and model are not selected. Record cold/warm waits and realistic paid idle cost; class access is not a cost advantage."
+    },
+    "T2": {
+      "title": "Test instruction reuse",
+      "stage": "GPU test 2",
+      "action": "Compare built-in prefix caching off/on for identical specialist instructions and changing case evidence.",
+      "value": "Potentially avoid processing the same instructions repeatedly.",
+      "limit": "Reuse helps input processing, not every answer. It grants no permission to share private data or reuse stale facts."
+    },
+    "T3": {
+      "title": "Test short and long requests together",
+      "stage": "GPU test 3",
+      "action": "Compare supported request grouping and long-input handling on mixed Saqr tasks.",
+      "value": "Keep quick buyer interactions usable while lengthy quotation or research work runs.",
+      "limit": "Measure both useful completions and individual waits; do not write a custom scheduler or memory allocator."
+    },
+    "T4": {
+      "title": "Compare feasible two-GPU layouts",
+      "stage": "GPU test 4",
+      "action": "Test separate full copies if each fits, or a supported model split if required; profile memory and communication.",
+      "value": "Find out what useful capacity or model quality the second GPU actually enables.",
+      "limit": "No K2 fit or speed gain is assumed. Test lighter number formats only if needed and recheck sourcing quality."
+    },
+    "L1": {
+      "title": "Defer the large serving fleet",
+      "stage": "Later",
+      "action": "Keep the simple model connection until measured demand or model fit justifies additional serving machinery.",
+      "value": "Avoid operating services that do not yet solve a demonstrated buyer problem.",
+      "limit": "Reconsider split pools, memory transfers and smart routing when simpler serving cannot meet a measured need."
+    },
+    "L2": {
+      "title": "Defer automatic model selection",
+      "stage": "Later",
+      "action": "Establish one generation model first; compare alternatives offline before adding automatic switching.",
+      "value": "Avoid routing mistakes, repeated attempts and multiple model behaviours to maintain.",
+      "limit": "Reconsider only when task-level quality, total case cost and waiting beat the single-model baseline."
+    },
+    "L3": {
+      "title": "Defer specialised scheduling",
+      "stage": "Later",
+      "action": "Use simple supported device allocation and fixed limits before adding sharing or feedback controllers.",
+      "value": "Avoid extra interference, isolation checks and controls before competing workloads require them.",
+      "limit": "Reconsider when actual demand defeats simpler policies and the extra system demonstrably helps."
+    },
+    "L4": {
+      "title": "Defer duplicate operating tools",
+      "stage": "Later",
+      "action": "Keep one reproducible deployment approach and named human operating responsibilities.",
+      "value": "Spend effort on a working pilot rather than another tool doing the same job.",
+      "limit": "An alternative tool or extra operational agent needs a specific gain that exceeds migration and upkeep."
+    },
+    "L5": {
+      "title": "Keep training for the capstone",
+      "stage": "Later capstone",
+      "action": "First fix evidence, instructions and workflow; collect persistent errors and separate test examples.",
+      "value": "Give later training a specific problem to solve and an honest comparison.",
+      "limit": "No LoRA/SFT/DPO now. Training does not refresh supplier facts or replace source checks."
+    }
+  },
+  "master": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+    "version": "2.5",
+    "sha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+  },
+  "currentCheckpoint": {
+    "source": "docs/governance/implementation/research-completion-repair-2026-10-22/VERIFICATION.json",
+    "status": "Latest real run stopped before correction; newest repair verified offline only",
+    "independentQuality": "Not established"
+  },
+  "scope": "Separate proposed plan; no personal decisions, product or Master change."
+}

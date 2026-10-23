@@ -1,0 +1,68 @@
+{
+  "approved": "2026-10-20",
+  "userInstruction": "ok approved, apply the 13 replacements and two cover edits, including the conditional endpoint plan. make v2.3 active and archive v2.2. keep course text unchanged and don’t touch the other chat’s reranking work.",
+  "approvedChanges": "docs/reviews/2026-10-20-master-evidence-feasibility/changes.json",
+  "approvedChangesSha256": "68758e4edb191dc0b97a4dfd64fd6b28442819386f4469537eceeaa0cef3cc03",
+  "approvedScope": "docs/reviews/2026-10-20-master-evidence-feasibility/scope.json",
+  "approvedScopeSha256": "93d54e13342d0fd9312ce5b9de27136baa86495a3433b7c254995cae486c2d81",
+  "priorSource": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_2_2026-10-20.md",
+    "sha256": "808a7ada5c8131eff0a603ba6c869d31dbf897a13610d2be7e701ad9ad74335a"
+  },
+  "activeSource": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_3_2026-10-20.md",
+    "version": "2.3",
+    "sha256": "1c07a641a87721aada444a5873592d431b70328d0d9fe8b3335d4e760a28a1d2"
+  },
+  "replacements": [
+    "commencement-context",
+    "commencement-method",
+    "course-decisions",
+    "scored-example",
+    "managed-serving-scope",
+    "named-cpu-host",
+    "named-model-candidate",
+    "manifest-template",
+    "provider-admission",
+    "resource-host-sync",
+    "resource-model-sync",
+    "billing-scope-sync",
+    "dated-cost-scenario"
+  ],
+  "bodyReplacements": 13,
+  "coverEdits": 2,
+  "requiredSynchronization": [
+    {
+      "group": "Versioned Master and archive",
+      "items": [
+        "Create docs/reference/SAQR_MASTER_PROPOSAL_V2_3_2026-10-20.md and matching web/src/ai-project/PROJECTS/REQUIREMENTS/ Markdown + JSON projections.",
+        "Archive the exact v2.2 source, reader and SOURCE_LOCK.json under docs/reference/archive/v2.2/; keep original versioned files and every previous lock immutable.",
+        "Create docs/governance/reference-v2.3/SOURCE_LOCK.json and a dated adoption approval/diff/preservation record."
+      ]
+    },
+    {
+      "group": "Current authority and reader bindings — metadata only",
+      "items": [
+        "AGENTS.md, README.md, docs/REPOSITORY_AUTHORITY.md, docs/architecture.md and docs/assessments/ai_in_production/requirements-checklist.md: current reference/version and links only; no implementation rewrite.",
+        "web/src/ai-project/index.html; project-data.js; project-body.js; project-presentation.js; project-workspace.js; sourcing-production-data.js; web/src/settings-definition.js: current source binding/version only, with layout and assets preserved.",
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md and its project.json; PROJECTS/REQUIREMENTS/project-context.json and SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json: current Master citations only; their independent course bodies remain unchanged."
+      ]
+    },
+    {
+      "group": "Professor comparison and evidence projections",
+      "items": [
+        "docs/reviews/2026-10-19-ai-in-production-revision/index.html and exact-feedback-comparison.json, consistency-audit.json, feedback-layout.json, five-tab-reconciliation.json, review-manifest.json: synchronize current After excerpts, responses and status with the adopted text; preserve exact original Before and dated history.",
+        "This review’s index.html, full-proposed.html and verification.json: record adoption status and immutable approved diff; preserve the before/ source snapshots and original changes.json.",
+        "Current-reference assertions in the web adoption/copy/consistency tests: change only what the approved new version requires; add focused source/projection preservation checks. No runtime test or behavior change is included."
+      ]
+    }
+  ],
+  "exclusions": [
+    "Applied NLP, academic-plan, supporting appendix and archived course proposal bodies; official course/LMS text; Master §12 and §13; study counts, targets, buyer authority and all other Master wording.",
+    "The other chat’s reranking implementation, candidate work, tests, configuration, governance and reviews. Reranking stays planned in Master; BM25 stays default and live controls stay disabled.",
+    "Product code behavior, architecture implementation, navigation, layout, branding, assets, exports and prior approved PDF/PPT bytes.",
+    "Account creation, spending, endpoint provisioning, model/container downloads, model calls, data collection, mailbox access, contacting buyers/faculty or actual release.",
+    "Claims of authentic case records, measured timings, savings, model capacity, independent scores, owner acceptance, privacy approval or faculty acceptance that do not exist."
+  ],
+  "conditionalEndpoint": "Proposal plan only; no spending, provisioning, download, model call, confidential dispatch or live release."
+}

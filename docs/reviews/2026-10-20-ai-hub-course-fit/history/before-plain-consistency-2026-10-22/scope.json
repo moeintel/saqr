@@ -1,0 +1,32 @@
+{
+  "date": "2026-10-22",
+  "authorization": "Explain all course concepts at a high level in column two and make the rest sharp, organized and clear without jargon. Preserve existing choices, filters, widths and Master.",
+  "change": "Add eighty visible plain-English explanations. Show concise Have/Need, recommended choice/reason/Next step/Done when, and Gain/Cost/Worth it when. Move all original technical wording to optional More detail within each row; keep original course headings and all recommendation values.",
+  "affected": [
+    "index.html",
+    "review.json",
+    "build_review.py",
+    "review.css",
+    "plain_decisions.py",
+    "scope.json",
+    "verification.json",
+    "plain-decisions-audit.json",
+    "plain-decisions-baseline.json",
+    "preview.png"
+  ],
+  "preserved": [
+    "All eighty original course headings, meanings, ordering and weekly groups",
+    "All prior 1120 content fields in the page, including full technical build/work/tradeoff wording",
+    "All prior structured concept data; plainLanguage is additive",
+    "Forty-two Use in Saqr, eighteen Try in class, twenty Later; no decision-value changes",
+    "Personal choices, multi-select filter storage/logic, six columns, resize script and saved widths",
+    "Master v2.5, lock/reader, course text, product code, build results and other-chat work"
+  ],
+  "previousView": "history/before-plain-decisions-2026-10-22/index.html",
+  "exclusions": [
+    "Changing or selecting personal choices or filters",
+    "Changing recommendation categories or claiming new build evidence/results",
+    "Changing product/proposal/runtime or other-chat work",
+    "New columns, mobile work, theme changes, exports or remote storage"
+  ]
+}

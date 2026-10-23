@@ -7,6 +7,7 @@ from saqr.contracts.supplier_index import CollectionJob
 
 class ResearchStart(BaseModel):
     model_config = ConfigDict(extra='forbid')
+    contract_version: Literal['request-candidate-v1'] = 'request-candidate-v1'
     goal: str = Field(min_length=10, max_length=4000)
     location: str = Field(default='', max_length=160)
     mode: Literal['suppliers', 'overview', 'company'] = 'suppliers'
@@ -14,6 +15,8 @@ class ResearchStart(BaseModel):
     specific_purchase: str = Field(default='', max_length=240)
     area_override_confirmed: bool = False
     target_supplier_count: int | None = Field(default=None,ge=1,le=100,strict=True)
+    source_mode: Literal['all','saved','public','case','private'] = 'all'
+    automatic_public: bool = True
     depth: Literal['quick', 'standard', 'deep'] = 'standard'
     request_key: str = Field(min_length=3, max_length=160)
     max_requests: int = Field(default=12, ge=4, le=200)
@@ -26,12 +29,13 @@ class ResearchPrepare(BaseModel):
     message: str = Field(min_length=3, max_length=4000)
     request_key: str = Field(min_length=3, max_length=160)
     region_suggestion: str = Field(default='', max_length=160)
-    max_requests: int = Field(default=12, ge=4, le=200)
-    minutes: int = Field(default=5, ge=1, le=15)
+    max_requests: int = Field(default=16, ge=4, le=200)
+    minutes: int = Field(default=15, ge=1, le=15)
 
 
 class ResearchDetail(BaseModel):
     model_config = ConfigDict(extra='forbid')
+    role: Literal['buyer_fact','buyer_unknown','research_instruction','supplier_requirement','unclassified'] = 'unclassified'
     label: str = Field(min_length=2, max_length=80)
     value: str = Field(min_length=1, max_length=240)
     passage: str = Field(min_length=1, max_length=500)
@@ -83,13 +87,13 @@ class ResearchCandidate(BaseModel):
     expected_review_fingerprint: str | None = Field(default=None,min_length=64,max_length=64)
     model_config = ConfigDict(extra='forbid')
     name: str = Field(min_length=2, max_length=200)
-    website: str = Field(max_length=2000)
+    website: str = Field(max_length=2000,description="Company's own evidenced website, or an empty string when unknown; never a directory/evidence URL")
     source_id: str = Field(max_length=160)
     passage: str = Field(min_length=10, max_length=1600)
     summary: str = Field(min_length=3, max_length=800)
     fit: Literal['potential', 'partial'] = 'partial'
     claims: list[ResearchClaim] = Field(default_factory=list, max_length=8)
-    questions: list[ResearchQuestion] = Field(default_factory=list, max_length=5)
+    questions: list[ResearchQuestion] = Field(default_factory=list, max_length=40)
 
 
 class ResearchCoverage(BaseModel):
@@ -102,7 +106,7 @@ class ResearchCoverage(BaseModel):
 
 class ResearchFinding(BaseModel):
     model_config = ConfigDict(extra='forbid')
-    statement: str = Field(min_length=3, max_length=800)
+    statement: str = Field(min_length=3, max_length=1600)
     source_id: str = Field(min_length=3, max_length=160)
     passage: str = Field(min_length=10, max_length=1600)
 
@@ -251,6 +255,56 @@ class SearchPoolReceipt(BaseModel):
     retrieval: RetrievalChannel | None = None
 
 
+class RequirementScreenCheck(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    requirement_key: str
+    label: str
+    mandatory: bool
+    operator: str
+    expected: object = None
+    actual: object = None
+    unit: str | None = None
+    actual_unit: str | None = None
+    subject_kind: Literal['unknown','company','case','item','offer'] = 'unknown'
+    subject_ref: str = ''
+    observed_at: str | None = None
+    valid_until: str | None = None
+    status: Literal['pass', 'fail', 'unknown']
+    reason: str
+    source_refs: list[str] = Field(default_factory=list, max_length=8)
+    fact_refs: list[str] = Field(default_factory=list, max_length=8)
+    exclusion_applied: bool = False
+
+
+class ScreenedSource(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    source_ref: str
+    subject_ref: str
+    checks: list[RequirementScreenCheck] = Field(default_factory=list, max_length=40)
+
+
+class RequirementScreenPool(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    examined_sources: int = Field(ge=0, le=5000)
+    excluded_sources: int = Field(ge=0, le=5000)
+    selection_digest: str
+    excluded: list[ScreenedSource] = Field(default_factory=list, max_length=40)
+    exclusions_cutoff: bool = False
+    selected: list[ScreenedSource] = Field(default_factory=list, max_length=8)
+
+
+class RequirementScreenReceipt(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    policy_version: Literal['requirement-screen-v1']
+    status: Literal['complete', 'incomplete']
+    reason: str = ''
+    requirement_version: int
+    confirmed_scope_hash: str
+    pools: dict[str, RequirementScreenPool]
+    valid_until: str | None = None
+    wall_ms: float = Field(ge=0, allow_inf_nan=False)
+
+
 class RetrievalReceipt(BaseModel):
     model_config = ConfigDict(extra='forbid')
     context_binding: dict
@@ -264,6 +318,14 @@ class RetrievalReceipt(BaseModel):
     known_suppliers: int = Field(ge=0,le=100)
     limitation: str
     collection_return: str = ''
+    requirement_screening: RequirementScreenReceipt | None = None
+
+    @model_serializer(mode='wrap')
+    def without_unused_screen(self, handler):
+        value = handler(self)
+        if self.requirement_screening is None:
+            value.pop('requirement_screening', None)
+        return value
 
 
 class ResearchCollectionRequest(BaseModel):
@@ -307,3 +369,36 @@ class ResearchReviewItem(BaseModel):
 class ResearchReview(BaseModel):
     model_config = ConfigDict(extra='forbid')
     items: list[ResearchReviewItem] = Field(min_length=1, max_length=6)
+
+
+class ResearchReviewScanItem(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    item_id: str = Field(min_length=3, max_length=80)
+    support: list[str] = Field(max_length=4)
+    challenge: list[str] = Field(max_length=4)
+    overflow: bool = Field(strict=True)
+    unresolved_context: bool = Field(strict=True)
+
+
+class ResearchReviewScan(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    items: list[ResearchReviewScanItem] = Field(min_length=1, max_length=6)
+
+
+class ResearchScanSelection(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    block_id: str = Field(min_length=3, max_length=80)
+    relation: Literal['support', 'challenge', 'both']
+
+
+class ResearchScanWireItem(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    item_id: str = Field(min_length=3, max_length=80)
+    selections: list[ResearchScanSelection] = Field(max_length=4)
+    overflow: bool = Field(strict=True)
+    unresolved_context: bool = Field(strict=True)
+
+
+class ResearchScanWire(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    items: list[ResearchScanWireItem] = Field(min_length=1, max_length=6)

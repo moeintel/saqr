@@ -1,0 +1,22 @@
+.env
+.venv/
+backend/.pytest_cache/
+backend/.coverage
+**/__pycache__/
+**/*.py[cod]
+web/dist/
+var/*.db
+var/*.db-*
+var/documents/*
+var/mailbox/*
+var/outbox/*
+var/run/
+!var/documents/.gitkeep
+!var/mailbox/.gitkeep
+!var/outbox/.gitkeep
+
+var/model-usage-receipts/
+
+# Local reviewed encoder artifacts and private derived cache assets
+var/models/
+backend/var/models/

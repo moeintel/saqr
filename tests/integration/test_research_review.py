@@ -124,12 +124,16 @@ def test_saved_reads_never_call_model_and_missing_legacy_review_stays_provisiona
     assert len(model.calls) == count
 
 
-def test_oversized_essential_review_never_truncates_to_ready(repository):
-    case, flow, _, _, state = drafted(repository)
+def test_oversized_essential_review_plans_complete_scans_without_truncating_to_ready(repository):
+    case, flow, _, _, state = drafted(repository,max_requests=40)
     source = state['sources'][-1]
     source['text'] = 'Conditions: ' + 'requires careful checking ' * 1300 + source['text']
-    with pytest.raises(ValueError, match='Essential review evidence'):
-        flow._begin_review(case, state)
+    flow._begin_review(case, state)
+    scans=[s for s in state['review']['plan']['steps'] if s['stage']=='scan']
+    assert scans and scans[0]['start']==0 and scans[-1]['end']==len(source['text'])
+    assert not review_is_current(state) and not state['review']['complete']
+    assert all(len(flow._review_request(case,state,n,capacity=True).prompt.encode())<=25000
+        for n in range(len(state['review']['batches'])))
 
 
 def test_repair_requires_remaining_review_allowance_before_paid_attempt(repository):

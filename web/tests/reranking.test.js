@@ -11,7 +11,7 @@ test('research distinguishes the base method from applied or failed reranking an
 });
 test('Connected services shows reviewed reranker status without a download or promotion action',()=>{
  const page=renderSettingsCenter({section:'integrations',roles:['operator'],administration:{permissions:[],configurations:[],integrations:{},retrieval:{mode:'bm25',reranking:{mode:'off',manifest_id:'reviewed-only'},jobs:[]}}});
- assert.match(page,/Reranking/);assert.match(page,/reviewed-only/);assert.match(page,/Not promoted/);assert.ok(!page.includes('reranking-promote'));
+ assert.match(page,/Reranking/);assert.match(page,/reviewed-only/);assert.match(page,/Not independently proven/);assert.ok(!page.includes('reranking-promote'));
 });
 test('configuration preserves reranking off unless explicitly edited',()=>{
  const base={retrieval:{mode:'bm25',reranking:{mode:'off'}},retention:{}};const fields={category:'Marketing & Media',jurisdiction:'Dubai',session_minutes:60,case_days:365,access_audit_days:365,research_days:730};

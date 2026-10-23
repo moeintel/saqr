@@ -1,0 +1,89 @@
+{
+  "approved_at": "2026-10-22T14:39:45.413861+00:00",
+  "human_reply": "Approve repair and one bounded full test",
+  "proposal_sha256": "869bea76b5d53d74f91e871eb2111646d50087b639bd63e1f90c6dbea616898d",
+  "code_diff_sha256": "e9f7a3202f7898e65ec8c209cf537995673a881eb0771f1adbd71eb06adf8c13",
+  "approved_scope": {
+    "prepared_at": "2026-10-22T14:38:04.250418+00:00",
+    "diagnosis": {
+      "tiny_connection_seconds": 1.265,
+      "exact_draft_high_seconds": 125.844,
+      "exact_draft_low_seconds": 95.968,
+      "proved_failure": "The client 60-second deadline expires before these actual successful responses. Underlying server queue/throughput internals are not observed.",
+      "additional_observation": "High-effort answer omitted parent required condition fields; native validation rejects it. Low-effort answer still took more than 60 seconds and proposed readiness despite fewer suppliers; native validation rejects it too. No result was imported."
+    },
+    "code_changes": {
+      "draft_deadline": "IFM research_plan 60 to 180 seconds, including existing correction drafts; review/intake remain 60. Keep high draft effort, 32,768 tokens, no new provider or retry.",
+      "native_reservation": "Pass actual per-request seconds into admission; closure sums actual review request seconds plus the draft deadline. No work starts without full current request and required closure time.",
+      "condition_schema": "Equivalent complete objects in each condition anyOf branch, preserving six required fields, source enum, max eight refs, status/owner rules and exact native validation.",
+      "fresh_authority": "complete-report-review-v8-draft-latency; preserve v7 history and require fresh confirmed Start."
+    },
+    "source_files": [
+      "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "backend/src/saqr/workflows/market_research.py",
+      "backend/src/saqr/workflows/research_methods.py"
+    ],
+    "required_sync": [
+      "AGENTS.md",
+      "README.md",
+      "backend/README.md",
+      "docs/architecture.md",
+      "docs/REPOSITORY_AUTHORITY.md",
+      "web/src/settings-center.js",
+      "five-agents-concepts.html",
+      "tests/unit/test_ifm_answer_phase.py",
+      "web/tests/helpers/local-login-successor.js",
+      "web/tests/completion-audit.test.js",
+      "web/tests/requirement-screening.test.js"
+    ],
+    "new_files": [
+      "tests/unit/test_ifm_draft_latency.py",
+      "tests/integration/test_ifm_draft_latency_flow.py",
+      "docs/reviews/2026-10-22-ifm-draft-latency/index.html",
+      "docs/governance/implementation/ifm-draft-latency-2026-10-22/"
+    ],
+    "optional_excluded": [
+      "Other eight concept views",
+      "Locked Master/brand/style",
+      "Unrelated course work",
+      "Suppliers UI, import, ERP data or grants",
+      "Crawling, messages, purchases, executed handover",
+      "Model replacement/routing, extra features, Git publishing"
+    ],
+    "verification": {
+      "candidate_tests": 6,
+      "condition_schema_equivalence_cases": 1056,
+      "planned": "Focused native/transport regressions, all backend tests, frontend check/test/build, exact scope/privacy/history audits and one real-model saved-only investigation."
+    },
+    "private_boundary": "All 616 Needs review suppliers and 2,414 records remain owner-only and unchanged. Hybrid/TinyBERT remain on. Only typed buying need and permitted saved public passages may reach existing IFM. No crawling/current-site reads, supplier messages, purchases or handover.",
+    "candidate_real_call": {
+      "seconds": 21.314,
+      "usable_response": true,
+      "native_offline_application": "pass",
+      "public_candidates": 2,
+      "findings": 4,
+      "material_items": 36,
+      "complete_review_requests": 12,
+      "largest_prompt_bytes": 24313,
+      "private_sources_unchanged": true,
+      "review_completed": false,
+      "quality_promotion": false
+    }
+  },
+  "native_validation_bounds": {
+    "prior_actions_preserved": 56,
+    "ceiling_before": 80,
+    "ceiling_after": 88,
+    "maximum_new_actions": 32,
+    "maximum_model_requests": 30,
+    "stored_verified_active_seconds": 1409.333732,
+    "additional_minutes": 15,
+    "fresh_active_seconds": 2309.333732,
+    "tied_model_units": 4224000,
+    "tied_tool_credits": 176,
+    "native_start": "One fresh confirmed Saved-only Start after tests/restart. No new case and no SQL changes. New fixed deadline freezes at Start.",
+    "existing_correction": "At most one existing substantive correction, followed by complete re-review, only if affordable.",
+    "explicit_continuation": "At most one native Continue after a model timeout or received response-validation failure in this same investigation; preserve all prior/unknown usage and the fixed deadline. No further top-up or hidden retry.",
+    "stop": "Stop on source/access/config/brief changes, exhausted allowance, or a second model failure. Incomplete review stays Blocked; a completely reviewed Partial may complete research without qualification."
+  }
+}

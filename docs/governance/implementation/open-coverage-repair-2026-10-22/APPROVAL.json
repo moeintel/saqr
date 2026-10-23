@@ -1,0 +1,42 @@
+{
+  "user_request": "ok fix the open-coverage wording issue too, audit it, update docs and five agents concepts and run all checks. keep my 616 suppliers private, hybrid and TinyBERT on, no crawling, messages or purchases",
+  "supersedes": "Previous scan-response approval excluded this semantic wording repair; this request now approves it.",
+  "before_after": {
+    "before": "coverage statement = bare research label; status is separate metadata",
+    "open": "Research area \"<area>\" remains open: relevant requirements are unresolved. This does not establish supplier fit or show that no suitable suppliers exist.",
+    "needs_supplier": "Research area \"<area>\" needs supplier confirmation: relevant supplier-only facts remain unconfirmed. This does not establish current availability or supplier fit.",
+    "investigated": "Research area \"<area>\" has been investigated using the cited sources. Research activity does not establish that every requirement is met or that suppliers are qualified.",
+    "guidance": "Coverage rows describe research progress, not supplier fit. Review status + wording: open = unresolved; needs_supplier = confirmation pending; investigated = examined, not all needs met. Unknowns do not refute an open gap. Never auto-accept a status.",
+    "authority": "Fresh review protocol v7 / report-review policy v4; unchanged native readiness, evidence, finite budgets and scan format. Old verdicts, IDs and failures remain history."
+  },
+  "required_existing_representations": [
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/research_review.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "web/src/settings-center.js",
+    "web/tests/helpers/local-login-successor.js",
+    "web/tests/completion-audit.test.js",
+    "web/tests/requirement-screening.test.js",
+    "AGENTS.md",
+    "docs/architecture.md",
+    "docs/REPOSITORY_AUTHORITY.md",
+    "docs/reviews/2026-10-22-scan-response-repair/index.html",
+    "five-agents-concepts.html"
+  ],
+  "new_files": [
+    "tests/integration/test_open_coverage_review.py",
+    "docs/reviews/2026-10-22-open-coverage-review/index.html"
+  ],
+  "exclusions": [
+    "new model calls or model verdict rewrites",
+    "crawling",
+    "supplier messages",
+    "purchases",
+    "private data/config/access edits",
+    "allowance increases",
+    "automatic support or qualification",
+    "other eight concept views",
+    "locked Master/brand/style",
+    "concurrent course-guide work"
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "date": "2026-10-20",
+  "status": "Approved Master v2.5 simpler hypothetical example applied; buyer evidence remains pending",
+  "reference": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+    "version": "2.5",
+    "sha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+  },
+  "comments": [
+    {
+      "number": "01",
+      "id": "comment-1",
+      "title": "Evidence, existing solutions and the remaining gap",
+      "quote": "I don't see the evidence of it still an exisitng problem? What is out there? What is still missing?",
+      "sections": [
+        2
+      ],
+      "status": "Buyer evidence pending",
+      "tone": "open",
+      "provides": [
+        "§2 uses a short, explicitly hypothetical university photography example. It retains the existing-product comparison and the planned buyer baseline."
+      ],
+      "remaining": [
+        "Actual three-case/two-buyer observations are still missing. No unresolved SAP deficiency or measured Saqr benefit is claimed."
+      ],
+      "technicalNotes": []
+    },
+    {
+      "number": "02",
+      "id": "comment-2",
+      "title": "Connect the question to AI in Production",
+      "quote": "Your text piece on \"AI IN PRODUCTION QUESTION\" does not seem to reflect the challenges of the course. You need a better connection between the problem and course relevant solution.",
+      "sections": [
+        3,
+        5,
+        9
+      ],
+      "status": "Course connection explained; scope to confirm",
+      "tone": "confirm",
+      "provides": [
+        "§3 asks about operating the service under load, change and failure. §5–§11 connect it to serving, orchestration, monitoring, release, security and cost."
+      ],
+      "remaining": [
+        "Manzoor must accept the managed-endpoint serving depth and sandbox semester boundary; the proposed mapping is not his approval."
+      ],
+      "technicalNotes": [
+        "F"
+      ]
+    },
+    {
+      "number": "03",
+      "id": "comment-3",
+      "title": "Explain “Concurrent…” and the academic split",
+      "quote": "I coundn'f fully comprehend the \"Concurrent ....\" on page 3.",
+      "sections": [
+        3
+      ],
+      "status": "Academic split explained",
+      "tone": "addressed",
+      "provides": [
+        "§3 plainly separates the two Fall assessments from the later individual capstone. §12 explains the NLP contribution."
+      ],
+      "remaining": [
+        "Faculty attribution/reuse rules and actual dates must be agreed."
+      ],
+      "technicalNotes": [
+        "F"
+      ]
+    },
+    {
+      "number": "04",
+      "id": "comment-4",
+      "title": "Explain the proposed method",
+      "quote": "Proposed method needs explanation.",
+      "sections": [
+        4,
+        9,
+        13
+      ],
+      "status": "Method and scoring explained; execution pending",
+      "tone": "confirm",
+      "provides": [
+        "§4 follows one request through all five roles. §9 shows Q1/Q2/Q3 scoring, counts, controls and review."
+      ],
+      "remaining": [
+        "Permitted corpus, accepted reviewer and real executions are still required. The worked example is constructed."
+      ],
+      "technicalNotes": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "number": "05",
+      "id": "comment-5",
+      "title": "Specify the layers, harness and agent roles",
+      "quote": "Are we optimizing the northbound? the southbound? the AI infrastruction? suggesting harnesses? which harnesses? what agent personas and what relevant harnesses?",
+      "sections": [
+        5
+      ],
+      "status": "Harness explained; serving depth to confirm",
+      "tone": "confirm",
+      "provides": [
+        "§5 names the three interfaces, shared harness and evaluated responsibilities. §4 defines all five roles and buyer controls; Technical note B retains boundaries."
+      ],
+      "remaining": [
+        "Confirm in-class terminology and assessed serving depth with Manzoor."
+      ],
+      "technicalNotes": [
+        "B"
+      ]
+    },
+    {
+      "number": "06",
+      "id": "comment-6",
+      "title": "Make deployment and ownership specific",
+      "quote": "The deployment strategy is very generic and can be applied to any project. I wanted to see how to plan to deploy from AI in production topics perspective e.g.., will there be any orchestrator? where will it exist? who owns what?",
+      "sections": [
+        6,
+        11
+      ],
+      "status": "Conditional deployment plan; validation pending",
+      "tone": "confirm",
+      "provides": [
+        "§6 places orchestration in the existing case worker on the CPU host, states proposed owners and candidate endpoint checks, and separates collection/mail work."
+      ],
+      "remaining": [
+        "No host/model account, validated endpoint, capacity, accepted owners or recovery measurements are established by this proposal."
+      ],
+      "technicalNotes": [
+        "C"
+      ]
+    },
+    {
+      "number": "07",
+      "id": "comment-7",
+      "title": "Tailor the LLMOps / MLOps pipeline",
+      "quote": "I was expecting a more tailored version of the pipeline for your project. Let's discuss it.",
+      "sections": [
+        8,
+        9
+      ],
+      "status": "Lifecycle explained; operating evidence pending",
+      "tone": "confirm",
+      "provides": [
+        "§8 uses Saqr artifacts, the four-hour/five-hour quotation check, trigger/owner responses, promotion gates and a sample manifest. Later training has separate arms/resources."
+      ],
+      "remaining": [
+        "The manifest remains a template. Actual hashes, permissions, review, runtime measurements and release records are pending."
+      ],
+      "technicalNotes": [
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "number": "08",
+      "id": "comment-8",
+      "title": "Tailor security and privacy to Saqr",
+      "quote": "Your security section is generic as well.",
+      "sections": [
+        10
+      ],
+      "status": "Tailored controls; provider admission pending",
+      "tone": "confirm",
+      "provides": [
+        "§10 links procurement-specific threats to checks and tests, then states minimal payloads, actual provider admission and retention/deletion requirements."
+      ],
+      "remaining": [
+        "Data-owner acceptance, actual provider/custom-log terms and control/deletion/restore verification are pending."
+      ],
+      "technicalNotes": []
+    }
+  ],
+  "courseArticleUnchanged": true,
+  "originalBeforeExcerptsUnchanged": true,
+  "historicalBuildEvidence": "build-alignment.json (dated 19 October; retained without rerun)",
+  "record": "docs/governance/implementation/master-v2.5-simple-example-2026-10-20/APPROVED_SCOPE.json",
+  "pendingClarifications": [],
+  "appliedClarifications": [
+    {
+      "group": "reranking",
+      "title": "Separate proposal status from implementation approval",
+      "status": "Applied in Master v2.2",
+      "changeIds": [
+        "reranking-status",
+        "reranking-roadmap"
+      ]
+    },
+    {
+      "group": "acc",
+      "title": "Name the comparison that tests ACC’s contribution",
+      "status": "Applied in Master v2.2",
+      "changeIds": [
+        "acc-attribution"
+      ]
+    },
+    {
+      "group": "buyer",
+      "title": "Make the three-case buyer check interpretable",
+      "status": "Applied in Master v2.2",
+      "changeIds": [
+        "buyer-metric"
+      ]
+    },
+    {
+      "group": "heldout",
+      "title": "Distinguish reviewer access from system access",
+      "status": "Applied in Master v2.2",
+      "changeIds": [
+        "heldout-inputs",
+        "heldout-reviewers",
+        "heldout-milestone"
+      ]
+    }
+  ],
+  "priorPendingClarifications": [
+    {
+      "number": "01",
+      "id": "clarification-reranking",
+      "title": "Reranking approval status",
+      "sections": [
+        7
+      ],
+      "current": "As of this draft, the plan is awaiting implementation approval.",
+      "needed": "Keep reranking planned in the approved Master, but distinguish that document status from the separately approved implementation work. “Awaiting implementation approval” is stale.",
+      "boundary": "Update neither the implementation nor its promotion status through this review."
+    },
+    {
+      "number": "02",
+      "id": "clarification-acc",
+      "title": "What the ACC comparison can establish",
+      "sections": [
+        9
+      ],
+      "current": "For the primary ACC contrast, select the strongest non-ACC variant on the eight validation cases by usable-package completion, then lower full variable operating cost to break a tie; freeze that reference before opening held-out tests.",
+      "needed": "Distinguish overall performance against the strongest baseline from the existing matched same-agent comparison with and without ACC. Use the matched comparison to isolate ACC’s contribution.",
+      "boundary": "No extra episodes or model runs are proposed by this clarification."
+    },
+    {
+      "number": "03",
+      "id": "clarification-buyer-metric",
+      "title": "Precision of the three-case buyer metric",
+      "sections": [
+        2,
+        9
+      ],
+      "current": "Explore a 20% reduction in median paired active buyer minutes, with no completion reduction over five percentage points, on the three development usability cases in §2. Include correction work and assisted steps.",
+      "needed": "Describe the completion check as exploratory and report observed case outcomes. With three cases, one completed case is about 33 percentage points, so a five-point margin implies more precision than this subset supports.",
+      "boundary": "No representative saving or formal non-inferiority conclusion is established."
+    },
+    {
+      "number": "04",
+      "id": "clarification-heldout",
+      "title": "Who may see held-out rubrics and when",
+      "sections": [
+        9,
+        13
+      ],
+      "current": "A feasible versioned acceptance protocol approved before held-out labels/results are opened.",
+      "needed": "Specify role-based access: the independent reviewer must inspect the held-out rubrics; the evaluated system must not receive hidden answers or future replies. Freeze the protocol before test results are inspected for tuning.",
+      "boundary": "Preserve the existing reviewer plan, split integrity and 240-run study."
+    }
+  ],
+  "appliedV2_3ReplacementIds": [
+    "commencement-context",
+    "commencement-method",
+    "course-decisions",
+    "scored-example",
+    "managed-serving-scope",
+    "named-cpu-host",
+    "named-model-candidate",
+    "manifest-template",
+    "provider-admission",
+    "resource-host-sync",
+    "resource-model-sync",
+    "billing-scope-sync",
+    "dated-cost-scenario"
+  ],
+  "editorialRewrite": {
+    "numberedSections": 13,
+    "technicalNotes": 6
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "backend_behavior_sources": [
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_review.py",
+    "backend/src/saqr/workflows/research_methods.py"
+  ],
+  "frontend_copy_only": [
+    "web/src/settings-center.js"
+  ],
+  "existing_tests": {
+    "paths": [
+      "tests/integration/test_draft_format_correction.py",
+      "tests/unit/test_ifm_answer_phase.py",
+      "tests/unit/test_ifm_draft_latency.py"
+    ],
+    "allowed_changes": "Exact v15 policy successors and protocol-matched authored fake review responses; retain original baseline and evidence/access/timeout/uncertain/insufficient-capacity assertions."
+  },
+  "new_tests": [
+    "tests/unit/test_native_review_basis.py",
+    "tests/integration/test_native_review_basis_flow.py"
+  ],
+  "new_test_behaviors": [
+    "Empty/nonempty immutable item evidence basis; all four verdicts retained; strict unknown/missing/extra IDs and reference fields rejected; original failed reply remains rejected.",
+    "Current unified IFM direct and full-source joint paths; legacy/generic/scan unchanged; actual prompt capacity, full coverage, overflow/unclear, stale basis/access/source/config/lease publication guards.",
+    "Counted draft-format repair \u2192 complete first review \u2192 at most one substantive correction \u2192 complete re-review; each item and every source section mandatory. Native accounting, restart/uncertainty and no hidden retry."
+  ],
+  "required_representations": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "docs/architecture.md",
+    "docs/REPOSITORY_AUTHORITY.md",
+    "web/src/settings-center.js",
+    "five-agents-concepts.html",
+    "web/tests/helpers/local-login-successor.js",
+    "web/tests/completion-audit.test.js",
+    "web/tests/requirement-screening.test.js",
+    "docs/reviews/2026-10-23-draft-format-repair/index.html"
+  ],
+  "new_current_review": "docs/reviews/2026-10-23-native-review-basis/index.html",
+  "new_governance": "docs/governance/implementation/native-review-basis-2026-10-23/",
+  "only_concept_views": [
+    "team/explanation",
+    "team/map",
+    "research/explanation",
+    "research/map"
+  ],
+  "runtime": "Synchronize API/research/retrieval after checks. Fresh Saved-only Start in same case, no Continue. Temporary public-only final-answer observer and finite awake support, removed after test. Collection worker remains stopped.",
+  "optional_work": [],
+  "excluded": [
+    "616 private suppliers and 2,414 imported records/permissions",
+    "Other eight concepts",
+    "Locked Master/brand/style references",
+    "Checked-in BM25/off examples",
+    "Draft acceptance schema and quotation/source checks",
+    "Scan selection semantics",
+    "Any auto-support or qualification",
+    "Crawling/current-site requests",
+    "Supplier messages, purchases, private sharing, executed handover",
+    "Git publishing",
+    "Diagnostic model calls, hidden retry, Continue, second test, extra allowance or time"
+  ]
+}

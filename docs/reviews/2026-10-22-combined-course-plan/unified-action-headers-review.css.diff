@@ -1,0 +1,46 @@
+--- before/review.css
++++ after/review.css
+@@ -75,14 +75,11 @@
+ .cell-bullets>.cell-section+.cell-section{margin-top:9px}
+ .status-prefix{display:block;margin-bottom:5px;font-weight:700;color:var(--ink)}
+ .cell-label{display:inline;margin-right:3px;font-size:12px;line-height:1.25;font-weight:700;color:var(--ink)}
+-.value-cell .cell-section:has(.label-leave){list-style:none}
+-.value-cell .cell-section:has(.label-leave)::before{content:"";position:absolute;left:-15px;top:4px;width:7px;height:7px;border-radius:50%}
++/* Primary status, missing work and recommendation share one clear header system. */
+ .structured-notes>.cell-section+.cell-section{margin-top:8px}
+ .structured-notes .cell-label{display:block;margin:0 0 4px}
+-/* Unequal visual weight: status strip first, quieter supporting labels below. */
+-.structured-notes .status-prefix{padding:3px 6px;margin-bottom:4px;border-left:2px solid var(--navy);border-radius:0 2px 2px 0;background:#e9eceb;color:var(--navy);font-weight:750}
+-.structured-notes .cell-label{width:fit-content;padding:0 0 0 6px;border-left:2px solid var(--rule);background:transparent;color:var(--navy);font-weight:700}
+-.value-cell .label-leave{display:inline-block;margin-bottom:3px;padding:2px 5px;border-radius:2px;background:#f1e6e7;color:var(--burgundy);font-weight:750}
++.structured-notes .status-prefix,.structured-notes .label-gap,.decision-title,.value-body>.value-section>.cell-label,.value-body>.limit-section>.cell-label{display:block;width:auto;padding:3px 6px;margin:0 0 5px;border-left:2px solid var(--navy);border-radius:0 2px 2px 0;background:#e9eceb;color:var(--navy);font-size:12px;line-height:1.25;font-weight:750}
++.structured-notes .label-gap{border-left-color:var(--gold);background:#eee5d2;color:#75551b}
+ 
+ .field-outline{margin:0}
+ .sub-bullets{margin:0;padding-left:14px;list-style:circle}
+@@ -94,13 +91,19 @@
+ [data-field="done"]>.sub-bullets>li::marker{color:var(--navy)}
+ .value-body .field-outline{margin-top:4px;margin-left:2px;color:var(--ink)}
+ .value-body [data-field="why"]>.sub-bullets>li::marker{color:var(--burgundy)}
+-.decision-title{display:table;margin:0 0 6px;padding:3px 8px;border-left:2px solid var(--burgundy);border-radius:0 2px 2px 0;background:#f1e6e7;color:var(--navy);font-size:12px;line-height:1.25;font-weight:750}
+-.choice-class{border-left-color:var(--navy);background:#e8ecec;color:var(--navy)}
+-.choice-later{border-left-color:var(--gold);background:#f2ecde;color:var(--navy)}
++.action-group{border-left:2px solid var(--navy);background:#f5f5ef}
++.action-group>.decision-title{border-left:0;margin:0 0 5px}
++.action-group>.structured-notes{padding:0 6px 6px}
++.action-group .cell-section+.cell-section{margin-top:7px;padding:6px 0 0 6px;border-top:1px solid var(--rule)}
++.action-group .label-done{display:block;width:auto;margin:0 0 3px;padding:0;border:0;background:none;color:var(--navy);font-size:11px;font-weight:700}
++.action-class{border-left-color:var(--navy)}
++.action-later{border-left-color:var(--gold)}
++.action-later>.decision-title{background:#eee5d2;color:#75551b}
+ .value-body{display:block;min-width:0}
+-.value-body>.cell-notes{flex:1;min-width:0}
+-.value-body .cell-section+.cell-section{margin-top:10px}
+-.value-cell .cell-section:has(.label-leave)::before{background:var(--burgundy)}
++.value-body>.limit-section{margin-top:9px}
++.value-body>.limit-section>.label-leave{border-left-color:var(--burgundy);background:#f1e6e7;color:var(--burgundy)}
++.value-body .cell-section{margin:0}
++.limit-section .cell-bullets>li::marker{color:var(--burgundy)}
+ .topic-icon{display:block;flex:none;width:32px;height:32px;margin-top:2px;pointer-events:none;overflow:hidden}
+ .reading-tools{display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap;margin:20px 0 0;padding:12px 0;border-bottom:1px solid var(--rule);font-size:11px}
+ .reading-tools>a{color:var(--muted)}

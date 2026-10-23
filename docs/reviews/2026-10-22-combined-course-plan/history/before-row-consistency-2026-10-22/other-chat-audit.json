@@ -1,0 +1,53 @@
+{
+  "observedAtUtc": "2026-10-22T17:00:40.719639+00:00",
+  "threadTitle": "Discuss the five agents",
+  "threadId": "01a14dbd-18e5-7421-aaed-0be64dcb8a2d",
+  "status": "Diagnostics completed; bounded product repair being prepared. No full saved-source success yet.",
+  "controls": [
+    {
+      "label": "json_stream",
+      "format": "json_object",
+      "stream": true,
+      "state": "received",
+      "seconds": 75.024,
+      "schema_check": "pass",
+      "error_type": null,
+      "finished_at": "2026-10-22T16:55:24.954088+00:00"
+    },
+    {
+      "label": "json_buffered",
+      "format": "json_object",
+      "stream": false,
+      "state": "received",
+      "seconds": 82.836,
+      "schema_check": "pass",
+      "error_type": null,
+      "finished_at": "2026-10-22T16:56:47.902918+00:00"
+    },
+    {
+      "label": "schema_buffered",
+      "format": "json_schema",
+      "stream": false,
+      "state": "failed",
+      "seconds": 22.613,
+      "schema_check": null,
+      "error_type": "ModelUnavailable",
+      "finished_at": "2026-10-22T16:57:10.631931+00:00"
+    }
+  ],
+  "sourceChecksums": {
+    "RESULTS.json": "ec67cec4e28251ec80b5ae884479bc8d6dc68f9782e268015d4b82c865d30311",
+    "JOB_RESULT.json": "71d16fe0dcacd03e8cb170035811d0ced92365dcb7be23a14bbd88870bbd3184"
+  },
+  "boundaries": {
+    "controls_completed": 3,
+    "requests_dispatched": 3,
+    "runtime_database_unchanged": true,
+    "product_source_unchanged": true,
+    "no_retry": true,
+    "private_sources_transmitted": 0,
+    "raw_reasoning_saved": false,
+    "output_imported": false
+  },
+  "limitation": "These isolated public-source request controls are not a full sourcing run, independent quality study or two-GPU class load test. No raw prompts, answers, reasoning, credentials, request IDs or private supplier records are copied here."
+}

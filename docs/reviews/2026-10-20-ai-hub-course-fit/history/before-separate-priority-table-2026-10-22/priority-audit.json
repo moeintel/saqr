@@ -1,0 +1,1589 @@
+{
+  "date": "2026-10-22",
+  "authorization": "Apply the recommended course priorities to the table; preserve all personal choices, filters, widths and Master.",
+  "weeks": 14,
+  "concepts": 80,
+  "productPriorities": 5,
+  "gpuExperiments": 4,
+  "deferredGroups": 5,
+  "groupCounts": {
+    "P5": 7,
+    "P1": 9,
+    "P2": 7,
+    "T2": 3,
+    "T4": 4,
+    "P4": 13,
+    "T1": 6,
+    "T3": 5,
+    "L1": 11,
+    "P3": 6,
+    "L3": 4,
+    "L2": 3,
+    "L5": 1,
+    "L4": 1
+  },
+  "currentBuildRowsRefreshed": [
+    "01.01",
+    "08.07",
+    "08.09",
+    "12.02",
+    "12.04",
+    "13.01",
+    "13.03",
+    "13.05",
+    "14.01"
+  ],
+  "currentBuildSource": "docs/governance/implementation/research-completion-repair-2026-10-22/VERIFICATION.json",
+  "records": {
+    "01.01": {
+      "week": 1,
+      "point": 1,
+      "courseTitle": "Production lifecycle & inference harness",
+      "pointAnchor": "concept-01-01",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete the buyer journey using the saved case and controls already built."
+      },
+      "proposal": {
+        "group": "P5",
+        "action": "Finish the saved case from request through supplier exchanges to a buyer-approved outcome.",
+        "value": "The buyer delegates a task instead of coordinating isolated agent answers.",
+        "leaveOut": "A second coordinator or separate case history for each agent."
+      },
+      "currentBuildRefreshed": true
+    },
+    "01.02": {
+      "week": 1,
+      "point": 2,
+      "courseTitle": "Transformer, tokens & attention",
+      "pointAnchor": "concept-01-02",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Apply context limits to real briefs and quotations; use existing models."
+      },
+      "proposal": {
+        "group": "P1",
+        "action": "Check that long briefs and quotations retain required facts within the chosen model’s limits.",
+        "value": "A price or mandatory condition is less likely to disappear unnoticed.",
+        "leaveOut": "Building a transformer or replacing the model without a measured problem."
+      },
+      "currentBuildRefreshed": false
+    },
+    "01.03": {
+      "week": 1,
+      "point": 3,
+      "courseTitle": "Prefill / decode & bottlenecks",
+      "pointAnchor": "concept-01-03",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Find the stage causing buyer delay before choosing an optimization."
+      },
+      "proposal": {
+        "group": "P2",
+        "action": "Separate search, queue, supplier waiting and AI-call time in the existing case records.",
+        "value": "Fix the delay the buyer actually experiences.",
+        "leaveOut": "Buying faster hardware before locating the delay."
+      },
+      "currentBuildRefreshed": false
+    },
+    "01.04": {
+      "week": 1,
+      "point": 4,
+      "courseTitle": "KV cache, prefix reuse & placement",
+      "pointAnchor": "concept-01-04",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test repeated instructions with caching off/on; retain current evidence and isolation."
+      },
+      "proposal": {
+        "group": "T2",
+        "action": "Compare built-in reuse off/on for identical instructions; keep current case evidence and buyer boundaries.",
+        "value": "May avoid repeated input processing across specialist calls.",
+        "leaveOut": "A custom cache or assuming every answer becomes faster."
+      },
+      "currentBuildRefreshed": false
+    },
+    "01.05": {
+      "week": 1,
+      "point": 5,
+      "courseTitle": "Parallelism, MoE & disaggregation overview",
+      "pointAnchor": "concept-01-05",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use the planned two-GPU comparison to establish fit and useful capacity."
+      },
+      "proposal": {
+        "group": "T4",
+        "action": "Inspect the class GPUs and model first; select feasible copies or a supported split.",
+        "value": "Avoid a layout that cannot fit the required model or buying workload.",
+        "leaveOut": "A production fleet or every possible split just to use both GPUs."
+      },
+      "currentBuildRefreshed": false
+    },
+    "01.06": {
+      "week": 1,
+      "point": 6,
+      "courseTitle": "SLO, throughput & goodput",
+      "pointAnchor": "concept-01-06",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Measure correct, timely case completion so speed alone cannot hide failure."
+      },
+      "proposal": {
+        "group": "P2",
+        "action": "Count supported, timely case outcomes, unfinished work and buyer effort together.",
+        "value": "Fast but unusable answers no longer look like product success.",
+        "leaveOut": "Using answer count or token speed alone as success."
+      },
+      "currentBuildRefreshed": false
+    },
+    "01.07": {
+      "week": 1,
+      "point": 7,
+      "courseTitle": "MLflow, experiment tracking, registry & releases",
+      "pointAnchor": "concept-01-07",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep versioned records; add MLflow only when files become inadequate."
+      },
+      "proposal": {
+        "group": "P4",
+        "action": "Keep code, model, instructions, source data and results versioned for each release comparison.",
+        "value": "Identify and reverse a change that damages sourcing results.",
+        "leaveOut": "A separate MLflow server until existing records become inadequate."
+      },
+      "currentBuildRefreshed": false
+    },
+    "02.01": {
+      "week": 2,
+      "point": 1,
+      "courseTitle": "GPU memory & KV growth",
+      "pointAnchor": "concept-02-01",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Check realistic document lengths and concurrency before selecting the class model."
+      },
+      "proposal": {
+        "group": "T1",
+        "action": "Measure model memory with realistic long quotations and overlapping requests.",
+        "value": "Establish safe document and user limits before choosing hosting.",
+        "leaveOut": "Assuming a named GPU proves that the model and workload fit."
+      },
+      "currentBuildRefreshed": false
+    },
+    "02.02": {
+      "week": 2,
+      "point": 2,
+      "courseTitle": "Continuous batching",
+      "pointAnchor": "concept-02-02",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Compare engine batching settings for completed work versus buyer waiting."
+      },
+      "proposal": {
+        "group": "T3",
+        "action": "Compare the server’s built-in request-grouping settings on the same mix of Saqr tasks.",
+        "value": "May serve more buyers from the same hardware.",
+        "leaveOut": "A new scheduler or capacity gains that hide excessive buyer waiting."
+      },
+      "currentBuildRefreshed": false
+    },
+    "02.03": {
+      "week": 2,
+      "point": 3,
+      "courseTitle": "PagedAttention",
+      "pointAnchor": "concept-02-03",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Inspect and measure supported engine paging; do not build an allocator."
+      },
+      "proposal": {
+        "group": "T3",
+        "action": "Use supported model-memory management and measure fit and failures under the shared load test.",
+        "value": "May fit more useful quotation work into the same hardware.",
+        "leaveOut": "Writing an allocator or calling this a new buyer-facing feature."
+      },
+      "currentBuildRefreshed": false
+    },
+    "02.04": {
+      "week": 2,
+      "point": 4,
+      "courseTitle": "Prefix caching & long context",
+      "pointAnchor": "concept-02-04",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Reuse the prefix-cache test with long quotes and changing supplier terms."
+      },
+      "proposal": {
+        "group": "T2",
+        "action": "Reuse the same instruction-cache test with long quotes and changed buyer requirements.",
+        "value": "Check whether repeat processing falls while changing facts still reach the AI.",
+        "leaveOut": "Treating reusable instructions as permission to reuse old prices or approvals."
+      },
+      "currentBuildRefreshed": false
+    },
+    "02.05": {
+      "week": 2,
+      "point": 5,
+      "courseTitle": "Engine vs runtime",
+      "pointAnchor": "concept-02-05",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Name who operates and recovers each application and model-serving component."
+      },
+      "proposal": {
+        "group": "P4",
+        "action": "Name who operates and recovers the app, saved data, workers and model host.",
+        "value": "A stuck case has a clear recovery owner.",
+        "leaveOut": "Owning a model fleet solely to demonstrate the course distinction."
+      },
+      "currentBuildRefreshed": false
+    },
+    "02.06": {
+      "week": 2,
+      "point": 6,
+      "courseTitle": "Router, P/D, NIXL, KVBM & Planner",
+      "pointAnchor": "concept-02-06",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "The larger fleet stack adds operating work before Saqr has multiple serving pools."
+      },
+      "proposal": {
+        "group": "L1",
+        "action": "Keep the existing case coordinator and simple model connection for the initial product.",
+        "value": "Avoid multiple serving services before Saqr needs them.",
+        "leaveOut": "Separate model pools, transfer services and automatic fleet planning for now."
+      },
+      "currentBuildRefreshed": false
+    },
+    "02.07": {
+      "week": 2,
+      "point": 7,
+      "courseTitle": "Failure, observability & prompt cost",
+      "pointAnchor": "concept-02-07",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Join existing records so slow, failed and costly cases are explainable."
+      },
+      "proposal": {
+        "group": "P2",
+        "action": "Join existing usage, waiting and failure records into one case timeline.",
+        "value": "Explain stuck work and known or uncertain charges without restarting the case.",
+        "leaveOut": "Another dashboard stack duplicating the same records."
+      },
+      "currentBuildRefreshed": false
+    },
+    "03.01": {
+      "week": 3,
+      "point": 1,
+      "courseTitle": "Fair serving benchmark",
+      "pointAnchor": "concept-03-01",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use one matched-task benchmark for the API and feasible class endpoint."
+      },
+      "proposal": {
+        "group": "T1",
+        "action": "Compare the online baseline and class setup on matched sourcing tasks; disclose model differences.",
+        "value": "Choose hosting using answer quality, waiting and credible paid cost.",
+        "leaveOut": "Declaring a hardware winner from different tasks or free class allocation."
+      },
+      "currentBuildRefreshed": false
+    },
+    "03.02": {
+      "week": 3,
+      "point": 2,
+      "courseTitle": "PagedAttention & memory reuse",
+      "pointAnchor": "concept-03-02",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Reuse the memory test to identify pressure, failed requests and repeated work."
+      },
+      "proposal": {
+        "group": "T3",
+        "action": "Reuse the memory/load test and vary one supported setting at a time.",
+        "value": "Find memory pressure behind failed requests and repeated work.",
+        "leaveOut": "A separate Saqr model-memory controller."
+      },
+      "currentBuildRefreshed": false
+    },
+    "03.03": {
+      "week": 3,
+      "point": 3,
+      "courseTitle": "Continuous batching & chunked prefill",
+      "pointAnchor": "concept-03-03",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test mixed short/long tasks so throughput gains do not hide longer waits."
+      },
+      "proposal": {
+        "group": "T3",
+        "action": "Test built-in grouping and long-input handling with quick buyer actions beside lengthy documents.",
+        "value": "Keep the workspace useful while larger cases run.",
+        "leaveOut": "Helping short requests by starving long cases or weakening answers."
+      },
+      "currentBuildRefreshed": false
+    },
+    "03.04": {
+      "week": 3,
+      "point": 4,
+      "courseTitle": "Automatic prefix caching",
+      "pointAnchor": "concept-03-04",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Reuse the shared cache-off/on comparison; measure benefit rather than assume it."
+      },
+      "proposal": {
+        "group": "T2",
+        "action": "Use the same cache-off/on comparison with identical instructions and current evidence.",
+        "value": "Measure whether instruction reuse changes real case waiting or cost.",
+        "leaveOut": "Another cache experiment or a second cache implementation."
+      },
+      "currentBuildRefreshed": false
+    },
+    "03.05": {
+      "week": 3,
+      "point": 5,
+      "courseTitle": "TensorRT, compilation & ONNX",
+      "pointAnchor": "concept-03-05",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep working ONNX scoring; defer main-model conversion until profiling justifies it."
+      },
+      "proposal": {
+        "group": "P1",
+        "action": "Keep working ONNX evidence scoring; verify correctness and locate any actual bottleneck.",
+        "value": "Retain useful local scoring without unnecessary conversion work.",
+        "leaveOut": "Converting the main model to TensorRT just because the tool is taught."
+      },
+      "currentBuildRefreshed": false
+    },
+    "03.06": {
+      "week": 3,
+      "point": 6,
+      "courseTitle": "Lab load matrix & streaming metrics",
+      "pointAnchor": "concept-03-06",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use the shared load matrix to measure waits, errors and unfinished work."
+      },
+      "proposal": {
+        "group": "T1",
+        "action": "Run one workload with short/long inputs and overlapping requests; retain failed runs.",
+        "value": "Set credible capacity and waiting expectations for buyers.",
+        "leaveOut": "A separate benchmark platform or conclusions from one fast response."
+      },
+      "currentBuildRefreshed": false
+    },
+    "04.01": {
+      "week": 4,
+      "point": 1,
+      "courseTitle": "Engine / Dynamo runtime boundary",
+      "pointAnchor": "concept-04-01",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep case coordination separate from model hosting; Dynamo is not currently required."
+      },
+      "proposal": {
+        "group": "P4",
+        "action": "Keep case coordination separate from the replaceable model connection and its operating owner.",
+        "value": "A model-host change need not rebuild the sourcing workflow.",
+        "leaveOut": "Adopting Dynamo simply because the app coordinates agents."
+      },
+      "currentBuildRefreshed": false
+    },
+    "04.02": {
+      "week": 4,
+      "point": 2,
+      "courseTitle": "KV-aware routing",
+      "pointAnchor": "concept-04-02",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Start replica tests with simple routing; add cache-aware routing only for measured need."
+      },
+      "proposal": {
+        "group": "L1",
+        "action": "If class tests use full model copies, begin with simple request sharing.",
+        "value": "Establish whether smarter worker choice would solve an actual queue problem.",
+        "leaveOut": "Cache-aware routing until multiple copies and a measured benefit exist."
+      },
+      "currentBuildRefreshed": false
+    },
+    "04.03": {
+      "week": 4,
+      "point": 3,
+      "courseTitle": "Prefill/decode disaggregation",
+      "pointAnchor": "concept-04-03",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Separate prefill/decode pools add transfer work; first establish a simpler serving baseline."
+      },
+      "proposal": {
+        "group": "L1",
+        "action": "Establish the simpler serving baseline before separating input reading from answer generation.",
+        "value": "Avoid idle resources and transfers without a demonstrated buyer benefit.",
+        "leaveOut": "Separate prompt/answer pools in the initial product; assigned labs remain separate."
+      },
+      "currentBuildRefreshed": false
+    },
+    "04.04": {
+      "week": 4,
+      "point": 4,
+      "courseTitle": "NIXL & KV block management",
+      "pointAnchor": "concept-04-04",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "No selected class design yet requires cross-worker KV transfers or NIXL."
+      },
+      "proposal": {
+        "group": "L1",
+        "action": "Keep saved supplier evidence distinct from temporary AI memory; add transfers only if required.",
+        "value": "Avoid a transfer service unrelated to ordinary case storage.",
+        "leaveOut": "NIXL or distributed temporary-memory management without a justified split setup."
+      },
+      "currentBuildRefreshed": false
+    },
+    "04.05": {
+      "week": 4,
+      "point": 5,
+      "courseTitle": "Planner, Grove/placement & elastic scaling",
+      "pointAnchor": "concept-04-05",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Two class GPUs do not justify operating fleet placement and scaling controllers."
+      },
+      "proposal": {
+        "group": "L1",
+        "action": "Measure real demand and use simple fixed capacity limits first.",
+        "value": "Avoid paying for incorrect scaling decisions and unnecessary controllers.",
+        "leaveOut": "Automatic fleet placement and scaling for two class GPUs."
+      },
+      "currentBuildRefreshed": false
+    },
+    "04.06": {
+      "week": 4,
+      "point": 6,
+      "courseTitle": "Fleet failures & agentic load",
+      "pointAnchor": "concept-04-06",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Rehearse existing recovery before live use; preserve progress and uncertain charges."
+      },
+      "proposal": {
+        "group": "P4",
+        "action": "Rehearse restarts, failed model calls and uncertain work using existing saved-case recovery.",
+        "value": "Buyers can continue a case without lost progress or blind repeated actions.",
+        "leaveOut": "Claiming model-fleet failover from local application recovery tests."
+      },
+      "currentBuildRefreshed": false
+    },
+    "05.01": {
+      "week": 5,
+      "point": 1,
+      "courseTitle": "GPU anatomy, tensors & collectives",
+      "pointAnchor": "concept-05-01",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Profile hardware/model fit first so the remaining experiments are feasible."
+      },
+      "proposal": {
+        "group": "T4",
+        "action": "Record GPU memory, device links and model fit before choosing the class layout.",
+        "value": "Eliminate infeasible experiments and explain communication costs.",
+        "leaveOut": "A hardware purchase or a complex split before this inspection."
+      },
+      "currentBuildRefreshed": false
+    },
+    "05.02": {
+      "week": 5,
+      "point": 2,
+      "courseTitle": "Data parallelism",
+      "pointAnchor": "concept-05-02",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test two independent copies only if the model fits each GPU."
+      },
+      "proposal": {
+        "group": "T4",
+        "action": "If the model fits each GPU, compare one full copy with two independently serving copies.",
+        "value": "Find out whether the second copy serves more buyers usefully.",
+        "leaveOut": "Distributed training or a promise that two copies speed one answer."
+      },
+      "currentBuildRefreshed": false
+    },
+    "05.03": {
+      "week": 5,
+      "point": 3,
+      "courseTitle": "Pipeline parallelism",
+      "pointAnchor": "concept-05-03",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Add a pipeline split only when a justified model cannot use the simpler setup."
+      },
+      "proposal": {
+        "group": "L1",
+        "action": "Consider model stages across GPUs only if the chosen model needs that supported layout.",
+        "value": "Could fit necessary model quality when simpler arrangements cannot.",
+        "leaveOut": "Pipeline serving solely to keep both GPUs occupied."
+      },
+      "currentBuildRefreshed": false
+    },
+    "05.04": {
+      "week": 5,
+      "point": 4,
+      "courseTitle": "Lab 08 engine selection & KV routing",
+      "pointAnchor": "concept-05-04",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Choose one engine-policy comparison with Manzoor; keep other factors fixed."
+      },
+      "proposal": {
+        "group": "T3",
+        "action": "Choose one supported engine or worker setting with Manzoor and hold other factors fixed.",
+        "value": "Identify a concrete improvement to serving Saqr requests.",
+        "leaveOut": "Installing every engine or changing several variables together."
+      },
+      "currentBuildRefreshed": false
+    },
+    "05.05": {
+      "week": 5,
+      "point": 5,
+      "courseTitle": "FIFO, SJF, priority & EDF",
+      "pointAnchor": "concept-05-05",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep queues; add priority only if measured waiting shows a fairness problem."
+      },
+      "proposal": {
+        "group": "P3",
+        "action": "Measure short/long queue waits; add simple priority only if a fairness problem appears.",
+        "value": "Quick buyer actions need not wait indefinitely behind lengthy research.",
+        "leaveOut": "Complex scheduling rules or priorities that starve longer cases."
+      },
+      "currentBuildRefreshed": false
+    },
+    "05.06": {
+      "week": 5,
+      "point": 6,
+      "courseTitle": "Adaptive batching / SLO controller",
+      "pointAnchor": "concept-05-06",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "A feedback controller adds tuning risk before fixed batching policies are evaluated."
+      },
+      "proposal": {
+        "group": "L3",
+        "action": "Choose simple fixed request-grouping settings from the class results first.",
+        "value": "Avoid an extra control loop before fixed policies are shown inadequate.",
+        "leaveOut": "An automatic batching controller or repurposing the case-context controller."
+      },
+      "currentBuildRefreshed": false
+    },
+    "06.01": {
+      "week": 6,
+      "point": 1,
+      "courseTitle": "Pipeline stages & bubbles",
+      "pointAnchor": "concept-06-01",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Pipeline-idle analysis is unnecessary until pipeline serving is actually selected."
+      },
+      "proposal": {
+        "group": "L1",
+        "action": "Measure idle model stages only within an already justified staged layout.",
+        "value": "Could reduce avoidable waiting in a necessary model split.",
+        "leaveOut": "Creating a staged model just to study its idle time."
+      },
+      "currentBuildRefreshed": false
+    },
+    "06.02": {
+      "week": 6,
+      "point": 2,
+      "courseTitle": "Tensor parallelism",
+      "pointAnchor": "concept-06-02",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test a supported split only for a genuine model-fit or memory question."
+      },
+      "proposal": {
+        "group": "T4",
+        "action": "Test a supported two-GPU split for a genuine fit or memory need; compare one GPU if feasible.",
+        "value": "Find whether the split enables needed model quality or useful capacity.",
+        "leaveOut": "Assuming splitting a model guarantees faster answers."
+      },
+      "currentBuildRefreshed": false
+    },
+    "06.03": {
+      "week": 6,
+      "point": 3,
+      "courseTitle": "MoE, expert parallelism & all-to-all",
+      "pointAnchor": "concept-06-03",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Understand MoE now; defer expert distribution until the chosen setup requires it."
+      },
+      "proposal": {
+        "group": "L1",
+        "action": "Identify whether the selected model has internal experts; use its supported serving arrangement.",
+        "value": "Understand the chosen model without inventing another product layer.",
+        "leaveOut": "Equating five sourcing roles with model experts or distributing experts without need."
+      },
+      "currentBuildRefreshed": false
+    },
+    "06.04": {
+      "week": 6,
+      "point": 4,
+      "courseTitle": "Hybrid parallelism & topology",
+      "pointAnchor": "concept-06-04",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Combined parallel methods add complexity without a demonstrated model or demand requirement."
+      },
+      "proposal": {
+        "group": "L3",
+        "action": "Start with the simplest feasible layout; combine splitting methods only for a proven need.",
+        "value": "Avoid hard-to-diagnose device communication and unnecessary settings.",
+        "leaveOut": "A combined model-splitting stack for launch."
+      },
+      "currentBuildRefreshed": false
+    },
+    "06.05": {
+      "week": 6,
+      "point": 5,
+      "courseTitle": "Profiling, precision & debugging",
+      "pointAnchor": "concept-06-05",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep profiling and quality checks; change precision only for measured benefit."
+      },
+      "proposal": {
+        "group": "P1",
+        "action": "Keep profiling and quality checks; test a lighter numerical format only for a measured constraint.",
+        "value": "Potentially reduce memory or cost without losing prices, conditions or ranking quality.",
+        "leaveOut": "A precision change accepted on speed or memory alone; share the GPU comparison."
+      },
+      "currentBuildRefreshed": false
+    },
+    "07.01": {
+      "week": 7,
+      "point": 1,
+      "courseTitle": "Cluster / request / engine schedulers",
+      "pointAnchor": "concept-07-01",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep case queues distinct from model queues and make waiting visible."
+      },
+      "proposal": {
+        "group": "P3",
+        "action": "Show where work waits and which case or model limit is holding it.",
+        "value": "Buyers and operators can distinguish queued work from a stuck case.",
+        "leaveOut": "A cluster scheduler when Saqr has no owned fleet."
+      },
+      "currentBuildRefreshed": false
+    },
+    "07.02": {
+      "week": 7,
+      "point": 2,
+      "courseTitle": "Time slicing, MPS & MIG",
+      "pointAnchor": "concept-07-02",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "GPU sharing adds interference/isolation work before a shared-accelerator need is established."
+      },
+      "proposal": {
+        "group": "L3",
+        "action": "Use simple separate capacity until unrelated GPU workloads genuinely need sharing.",
+        "value": "Avoid interference and unsupported assumptions about buyer isolation.",
+        "leaveOut": "MPS, MIG or time-sharing solely to improve a utilisation number."
+      },
+      "currentBuildRefreshed": false
+    },
+    "07.03": {
+      "week": 7,
+      "point": 3,
+      "courseTitle": "Quotas, priorities & admission",
+      "pointAnchor": "concept-07-03",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete fair buyer admission before several buyers share the service."
+      },
+      "proposal": {
+        "group": "P3",
+        "action": "Complete buyer/team limits, fair concurrent work and clear queue or refusal states.",
+        "value": "One buyer cannot consume another buyer’s budget or all shared capacity.",
+        "leaveOut": "Complex customer priority tiers before demand requires them."
+      },
+      "currentBuildRefreshed": false
+    },
+    "07.04": {
+      "week": 7,
+      "point": 4,
+      "courseTitle": "Preemption & cancellation",
+      "pointAnchor": "concept-07-04",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep cancellation/accounting; expose in-flight work and reconcile before any retry."
+      },
+      "proposal": {
+        "group": "P3",
+        "action": "Keep stop controls; show running or uncertain work and reconcile before retrying.",
+        "value": "Buyers limit new activity while retaining progress and charge history.",
+        "leaveOut": "A promise that stopping Saqr instantly stops remote work or its charges."
+      },
+      "currentBuildRefreshed": false
+    },
+    "07.05": {
+      "week": 7,
+      "point": 5,
+      "courseTitle": "Gang placement, fragmentation & topology",
+      "pointAnchor": "concept-07-05",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Simple device allocation is enough until real competing multi-GPU jobs require placement."
+      },
+      "proposal": {
+        "group": "L3",
+        "action": "Assign class GPUs simply; reconsider placement tools only for competing multi-device jobs.",
+        "value": "Avoid another service before hardware allocation becomes a real problem.",
+        "leaveOut": "Gang scheduling and fragmentation management for launch."
+      },
+      "currentBuildRefreshed": false
+    },
+    "08.01": {
+      "week": 8,
+      "point": 1,
+      "courseTitle": "Engine, model server, platform & replica",
+      "pointAnchor": "concept-08-01",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Use class evidence to choose hosting; keep production ownership and costs explicit."
+      },
+      "proposal": {
+        "group": "P4",
+        "action": "Choose one supportable hosting arrangement from the shared class and online comparison.",
+        "value": "Make privacy, answer quality, operating ownership and paid cost explicit.",
+        "leaveOut": "Several production serving stacks or an assumption that K2 fits two unspecified GPUs."
+      },
+      "currentBuildRefreshed": false
+    },
+    "08.02": {
+      "week": 8,
+      "point": 2,
+      "courseTitle": "Startup, liveness, readiness & draining",
+      "pointAnchor": "concept-08-02",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Add target readiness and shutdown checks so deployment preserves ongoing cases."
+      },
+      "proposal": {
+        "group": "P4",
+        "action": "Extend current health checks to actual dependency readiness and safe shutdown on the pilot host.",
+        "value": "Avoid accepting work the service cannot finish or abandoning cases during updates.",
+        "leaveOut": "A new monitoring platform just to add these checks."
+      },
+      "currentBuildRefreshed": false
+    },
+    "08.03": {
+      "week": 8,
+      "point": 3,
+      "courseTitle": "Cold starts, warm replicas & startup budget",
+      "pointAnchor": "concept-08-03",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Measure cold/warm waits in the shared benchmark before paying for idle capacity."
+      },
+      "proposal": {
+        "group": "T1",
+        "action": "Measure cold/warm startup waits and paid idle capacity in the same class baseline.",
+        "value": "Decide whether faster first responses justify keeping capacity ready.",
+        "leaveOut": "Always-on GPUs before establishing a buyer response-time need."
+      },
+      "currentBuildRefreshed": false
+    },
+    "08.04": {
+      "week": 8,
+      "point": 4,
+      "courseTitle": "Rolling, blue-green, canary, shadow & rollback",
+      "pointAnchor": "concept-08-04",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish a simple release/rollback path before exposing buyers to updates."
+      },
+      "proposal": {
+        "group": "P4",
+        "action": "Rehearse one limited release and rollback while preserving newer case activity and usage.",
+        "value": "Contain a bad update without losing work or repeating messages.",
+        "leaveOut": "Every rollout strategy or shadow tests that send real supplier messages."
+      },
+      "currentBuildRefreshed": false
+    },
+    "08.05": {
+      "week": 8,
+      "point": 5,
+      "courseTitle": "Model choice, classifiers, cascade & fallback",
+      "pointAnchor": "concept-08-05",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "First establish single-model quality and costs; extra models add routing and fallback work."
+      },
+      "proposal": {
+        "group": "L2",
+        "action": "Keep one generation model; compare a cheaper candidate offline before considering a selector.",
+        "value": "Avoid maintaining several behaviours before a task-level advantage is established.",
+        "leaveOut": "Automatic model routing, cascades and fallback chains for now."
+      },
+      "currentBuildRefreshed": false
+    },
+    "08.06": {
+      "week": 8,
+      "point": 6,
+      "courseTitle": "Cache mechanisms & semantic similarity thresholds",
+      "pointAnchor": "concept-08-06",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep guarded evidence caches; defer semantic answers unless low-risk reuse proves useful."
+      },
+      "proposal": {
+        "group": "P1",
+        "action": "Keep evidence-cache access/version checks; test changed facts and revoked permissions.",
+        "value": "Reuse prior work without reviving outdated or unauthorised information.",
+        "leaveOut": "Whole-answer reuse for prices, availability or approvals; low-risk trials need separate evidence."
+      },
+      "currentBuildRefreshed": false
+    },
+    "08.07": {
+      "week": 8,
+      "point": 7,
+      "courseTitle": "RAG, top-K, reranking, adaptive retrieval & packing",
+      "pointAnchor": "concept-08-07",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep working retrieval; independent labels and comparisons should guide further tuning."
+      },
+      "proposal": {
+        "group": "P1",
+        "action": "Check existing search and reranking on human-reviewed queries and mandatory conditions.",
+        "value": "Find out whether added retrieval complexity improves a defensible shortlist.",
+        "leaveOut": "Another ranking stage or smaller evidence context without independent quality proof."
+      },
+      "currentBuildRefreshed": true
+    },
+    "08.08": {
+      "week": 8,
+      "point": 8,
+      "courseTitle": "Cost minimization with quality/latency constraints",
+      "pointAnchor": "concept-08-08",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Join quality, waiting and full cost; execute the planned study when ready."
+      },
+      "proposal": {
+        "group": "P1",
+        "action": "Link scored outcomes to waiting and full cost; run the approved comparison when ready.",
+        "value": "Identify which changes deliver worthwhile sourcing at a sustainable cost.",
+        "leaveOut": "Changing the approved study or claiming a cheap request proves a profitable service."
+      },
+      "currentBuildRefreshed": false
+    },
+    "08.09": {
+      "week": 8,
+      "point": 9,
+      "courseTitle": "Worker policies, gateway telemetry & failure tests",
+      "pointAnchor": "concept-08-09",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep report-review repairs; verify failures and bursts before a shared pilot."
+      },
+      "proposal": {
+        "group": "P4",
+        "action": "Retest current repairs in an authorised finite case; rehearse outages, restarts and busy periods.",
+        "value": "Expose failures that interrupt buyer work before a shared pilot.",
+        "leaveOut": "Treating offline checks or an earlier passing case as current full-service proof."
+      },
+      "currentBuildRefreshed": true
+    },
+    "08.10": {
+      "week": 8,
+      "point": 10,
+      "courseTitle": "LoRA adapters",
+      "pointAnchor": "concept-08-10",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Keep LoRA for later capstone work after evidence/prompt improvements leave persistent errors."
+      },
+      "proposal": {
+        "group": "L5",
+        "action": "Keep training for the later capstone; first fix evidence, instructions and workflow.",
+        "value": "Reserve training for a persistent specific error that simpler changes cannot fix.",
+        "leaveOut": "LoRA/SFT/DPO now or training to refresh supplier facts."
+      },
+      "currentBuildRefreshed": false
+    },
+    "08.11": {
+      "week": 8,
+      "point": 11,
+      "courseTitle": "Model multiplexing",
+      "pointAnchor": "concept-08-11",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Dynamic model loading is premature while one runtime generation model remains the baseline."
+      },
+      "proposal": {
+        "group": "L2",
+        "action": "Keep one generation model instead of loading and evicting several models automatically.",
+        "value": "Avoid model-loading delays and another source of serving failures.",
+        "leaveOut": "Dynamic model swapping until several necessary models justify it."
+      },
+      "currentBuildRefreshed": false
+    },
+    "08.12": {
+      "week": 8,
+      "point": 12,
+      "courseTitle": "Scale to zero / paused sessions",
+      "pointAnchor": "concept-08-12",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Select the host first; pausing is useful only when billing and waiting justify it."
+      },
+      "proposal": {
+        "group": "L1",
+        "action": "Choose the host first; test pause/restart only if its billing controls make it useful.",
+        "value": "Could reduce paid idle time when demand is intermittent.",
+        "leaveOut": "Pause automation without real savings or acceptable first-buyer waiting."
+      },
+      "currentBuildRefreshed": false
+    },
+    "08.13": {
+      "week": 8,
+      "point": 13,
+      "courseTitle": "Capacity, target utilization & failure headroom",
+      "pointAnchor": "concept-08-13",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Set buyer-concurrency limits from useful completion, with headroom for failures."
+      },
+      "proposal": {
+        "group": "P3",
+        "action": "Set concurrent-buyer limits from useful completed work and allow room for failures.",
+        "value": "Make busy-period promises consistent with actual service capacity.",
+        "leaveOut": "Running capacity permanently at its apparent maximum or claiming a measured limit now."
+      },
+      "currentBuildRefreshed": false
+    },
+    "09.01": {
+      "week": 9,
+      "point": 1,
+      "courseTitle": "Switchyard / model routing",
+      "pointAnchor": "concept-09-01",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "First measure the single-model baseline; a router adds models, errors and upkeep."
+      },
+      "proposal": {
+        "group": "L2",
+        "action": "Establish single-model quality and full-case cost before selecting models automatically.",
+        "value": "Avoid extra calls and incorrect model choices without an established benefit.",
+        "leaveOut": "A classifier or router until it beats the full single-model baseline."
+      },
+      "currentBuildRefreshed": false
+    },
+    "09.02": {
+      "week": 9,
+      "point": 2,
+      "courseTitle": "Dynamo / KV-aware worker routing",
+      "pointAnchor": "concept-09-02",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Reuse simple replica routing first; defer Dynamo/KV-aware selection until queues justify it."
+      },
+      "proposal": {
+        "group": "L1",
+        "action": "If class tests use full model copies, use simple sharing before smart cache-aware routing.",
+        "value": "Measure whether choosing a different copy can actually improve time or cost.",
+        "leaveOut": "Dynamo routing without several copies and a measured queue/reuse problem."
+      },
+      "currentBuildRefreshed": false
+    },
+    "09.03": {
+      "week": 9,
+      "point": 3,
+      "courseTitle": "P/D pools, Planner & proactive scaling",
+      "pointAnchor": "concept-09-03",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Proactive scaling needs recurring demand evidence and startup costs that are not yet measured."
+      },
+      "proposal": {
+        "group": "L1",
+        "action": "Record demand and startup times before predicting rushes or automatically scaling pools.",
+        "value": "Avoid idle bills or capacity arriving after buyers have already waited.",
+        "leaveOut": "Predictive fleet scaling until recurring demand defeats simpler management."
+      },
+      "currentBuildRefreshed": false
+    },
+    "09.04": {
+      "week": 9,
+      "point": 4,
+      "courseTitle": "DevOps agent & guarded changes",
+      "pointAnchor": "concept-09-04",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish reviewed deployment/recovery scripts; an autonomous infrastructure agent can wait."
+      },
+      "proposal": {
+        "group": "P4",
+        "action": "Finish reviewed deployment, backup and recovery scripts with named human owners.",
+        "value": "Make routine operation repeatable and reduce reliance on memory.",
+        "leaveOut": "An autonomous agent with authority to change infrastructure."
+      },
+      "currentBuildRefreshed": false
+    },
+    "10.01": {
+      "week": 10,
+      "point": 1,
+      "courseTitle": "SLI, SLO, SLA, error budget & burn",
+      "pointAnchor": "concept-10-01",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Set internal pilot targets now; promise contractual service levels only with evidence."
+      },
+      "proposal": {
+        "group": "P2",
+        "action": "Set internal pilot targets for usable completion and waiting; record every miss.",
+        "value": "Prioritise delays and failures that matter to buyers.",
+        "leaveOut": "Contractual availability promises before operating evidence supports them."
+      },
+      "currentBuildRefreshed": false
+    },
+    "10.02": {
+      "week": 10,
+      "point": 2,
+      "courseTitle": "Timeout, retry, breaker & load shedding",
+      "pointAnchor": "concept-10-02",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep bounded failure controls; add breakers only where rehearsals expose a gap."
+      },
+      "proposal": {
+        "group": "P3",
+        "action": "Test existing timeouts and retries; close demonstrated overload and dependency-failure gaps.",
+        "value": "A broken dependency is less likely to stall every buyer or multiply charges.",
+        "leaveOut": "Blind retries or another failure-control layer without a demonstrated gap."
+      },
+      "currentBuildRefreshed": false
+    },
+    "10.03": {
+      "week": 10,
+      "point": 3,
+      "courseTitle": "Terraform plan / apply / state",
+      "pointAnchor": "concept-10-03",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep one reproducible deployment path; adopt Terraform only if the target needs it."
+      },
+      "proposal": {
+        "group": "P4",
+        "action": "Prove one reproducible pilot-host setup and restore process; use Terraform if it helps.",
+        "value": "Recreate or recover Saqr without depending on one person’s memory.",
+        "leaveOut": "Terraform as a mandatory purchase or a second competing setup method."
+      },
+      "currentBuildRefreshed": false
+    },
+    "10.04": {
+      "week": 10,
+      "point": 4,
+      "courseTitle": "Pulumi",
+      "pointAnchor": "concept-10-04",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10",
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Choose one deployment approach; a second infrastructure tool is not a current product need."
+      },
+      "proposal": {
+        "group": "L4",
+        "action": "Keep one deployment method; consider Pulumi only if it offers a concrete team advantage.",
+        "value": "Avoid migration and duplicate setup maintenance during the pilot.",
+        "leaveOut": "Adding Pulumi alongside another working setup tool."
+      },
+      "currentBuildRefreshed": false
+    },
+    "10.05": {
+      "week": 10,
+      "point": 5,
+      "courseTitle": "Drift, human gates & recovery",
+      "pointAnchor": "concept-10-05",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Rehearse target recovery without reviving revoked permissions or losing later usage."
+      },
+      "proposal": {
+        "group": "P4",
+        "action": "Rehearse changed configuration, revoked permissions and work performed after the backup.",
+        "value": "Recovery cannot silently lose newer work or restore outdated access.",
+        "leaveOut": "Restoring an older database over later actions and usage."
+      },
+      "currentBuildRefreshed": false
+    },
+    "11.01": {
+      "week": 11,
+      "point": 1,
+      "courseTitle": "Input, output, cached tokens & cost",
+      "pointAnchor": "concept-11-01",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete case accounting; free API quota does not establish paid operating costs."
+      },
+      "proposal": {
+        "group": "P2",
+        "action": "Join model, search, storage, hosting and operating costs; label estimates and unknowns.",
+        "value": "Price Saqr using the cost of delivering a case.",
+        "leaveOut": "Calling free API access a zero-cost commercial service."
+      },
+      "currentBuildRefreshed": false
+    },
+    "11.02": {
+      "week": 11,
+      "point": 2,
+      "courseTitle": "Utilization, idle capacity & API/GPU break-even",
+      "pointAnchor": "concept-11-02",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use class measurements to compare realistic API/GPU costs and demand assumptions."
+      },
+      "proposal": {
+        "group": "T1",
+        "action": "Compare online and GPU costs with explicit demand, startup, idle-time and operating assumptions.",
+        "value": "Choose hosting that fits plausible customer usage and pricing.",
+        "leaveOut": "Declaring GPUs cheaper from class access or busy-device timings alone."
+      },
+      "currentBuildRefreshed": false
+    },
+    "11.03": {
+      "week": 11,
+      "point": 3,
+      "courseTitle": "Agent token amplification",
+      "pointAnchor": "concept-11-03",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Measure repeated prompts and loops before reducing calls or context."
+      },
+      "proposal": {
+        "group": "P2",
+        "action": "Use existing per-role records to count repeated instructions, repairs and retries per useful case.",
+        "value": "Locate costly loops before reducing evidence or agent work.",
+        "leaveOut": "Optimising one call while ignoring extra failures and corrections."
+      },
+      "currentBuildRefreshed": false
+    },
+    "11.04": {
+      "week": 11,
+      "point": 4,
+      "courseTitle": "Caching, batching, quantization & routing tradeoffs",
+      "pointAnchor": "concept-11-04",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11",
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Compare one change at a time in the shared benchmark, including quality regressions."
+      },
+      "proposal": {
+        "group": "T1",
+        "action": "Compare one supported change at a time; score answer quality and the full case cost.",
+        "value": "Reject savings that create weaker buying decisions or more rework.",
+        "leaveOut": "Several simultaneous optimisations or reporting only successful runs."
+      },
+      "currentBuildRefreshed": false
+    },
+    "11.05": {
+      "week": 11,
+      "point": 5,
+      "courseTitle": "Cost agent, allowance & budget decisions",
+      "pointAnchor": "concept-11-05",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep deterministic caps; complete forecasts and alerts without adding a cost agent."
+      },
+      "proposal": {
+        "group": "P2",
+        "action": "Keep deterministic case caps; add useful buyer/team forecasts and spending alerts.",
+        "value": "Give buyers and operators a clear action before excessive spending.",
+        "leaveOut": "An autonomous cost agent or a claim that case limits cap the cloud bill."
+      },
+      "currentBuildRefreshed": false
+    },
+    "12.01": {
+      "week": 12,
+      "point": 1,
+      "courseTitle": "One service, DevOps/Reliability/Cost roles",
+      "pointAnchor": "concept-12-01",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Assign operating duties to people and controls while retaining five sourcing roles."
+      },
+      "proposal": {
+        "group": "P4",
+        "action": "Name human owners for deployment, incidents, reliability and cost using existing controls.",
+        "value": "Conflicting operating priorities have accountable owners and approval limits.",
+        "leaveOut": "Three extra sourcing agents copied from the lecture’s operating personas."
+      },
+      "currentBuildRefreshed": false
+    },
+    "12.02": {
+      "week": 12,
+      "point": 2,
+      "courseTitle": "Concurrent proposals & stale observations",
+      "pointAnchor": "concept-12-02",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep stale-state guards and verify changed briefs/quotes stop outdated decisions."
+      },
+      "proposal": {
+        "group": "P5",
+        "action": "Test changing briefs, quotes and evidence while other agent work is still running.",
+        "value": "An outdated agent proposal cannot authorise a current commercial action.",
+        "leaveOut": "Another arbitration framework before checking the native version guards."
+      },
+      "currentBuildRefreshed": true
+    },
+    "12.03": {
+      "week": 12,
+      "point": 3,
+      "courseTitle": "Arbitration, floors/ceilings & priorities",
+      "pointAnchor": "concept-12-03",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep qualification and arithmetic ahead of price ranking; expose missing evidence."
+      },
+      "proposal": {
+        "group": "P5",
+        "action": "Check mandatory gates and current evidence before applying buyer weights to eligible offers.",
+        "value": "Explain why an offer is eligible and preferred; unknown proof stays unknown.",
+        "leaveOut": "A low price compensating for a failed or unproven mandatory condition."
+      },
+      "currentBuildRefreshed": false
+    },
+    "12.04": {
+      "week": 12,
+      "point": 4,
+      "courseTitle": "Human quality gate & reversible plan",
+      "pointAnchor": "concept-12-04",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish routine exchanges within limits and buyer approval for material changes and outcomes."
+      },
+      "proposal": {
+        "group": "P5",
+        "action": "Carry existing mandates into Outlook exchanges and buyer approval of material changes.",
+        "value": "Reduce repetitive correspondence without surrendering commercial authority.",
+        "leaveOut": "Asking permission for every routine exchange or allowing autonomous commitments."
+      },
+      "currentBuildRefreshed": true
+    },
+    "13.01": {
+      "week": 13,
+      "point": 1,
+      "courseTitle": "Planner / orchestrator & specialist execution",
+      "pointAnchor": "concept-13-01",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete handoffs and Outlook exchanges so buyers can delegate the whole sourcing case."
+      },
+      "proposal": {
+        "group": "P5",
+        "action": "Finish handoffs, Outlook monitoring/replies, bounded negotiation and the buyer communication dashboard.",
+        "value": "Delegate the case through an approved award or rejection message.",
+        "leaveOut": "Treating a mailbox connection as proof that the whole negotiation journey works."
+      },
+      "currentBuildRefreshed": true
+    },
+    "13.02": {
+      "week": 13,
+      "point": 2,
+      "courseTitle": "Scoped tools & least privilege",
+      "pointAnchor": "concept-13-02",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Retain native permissions and private-local processing; test target integration boundaries."
+      },
+      "proposal": {
+        "group": "P5",
+        "action": "Keep native case permissions; test malicious supplier content and each new integration boundary.",
+        "value": "Protect buyer information and prevent unauthorised actions or cross-case disclosure.",
+        "leaveOut": "Instructions in supplier documents granting tool authority or access."
+      },
+      "currentBuildRefreshed": false
+    },
+    "13.03": {
+      "week": 13,
+      "point": 3,
+      "courseTitle": "Runbook memory, freshness & provenance",
+      "pointAnchor": "concept-13-03",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep implemented full-report review; verify it on a fresh authorized case."
+      },
+      "proposal": {
+        "group": "P1",
+        "action": "Retest the current complete-review repair; independently check conclusions against original sources.",
+        "value": "Make recommendations inspectable while exposing uncertain or stale support.",
+        "leaveOut": "Treating AI review as independent truth or uncertainty as supplier qualification."
+      },
+      "currentBuildRefreshed": true
+    },
+    "13.04": {
+      "week": 13,
+      "point": 4,
+      "courseTitle": "Human gates for quality, spend & effects",
+      "pointAnchor": "concept-13-04",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish buyer takeover, exceptions and approved award/rejection controls before live communication."
+      },
+      "proposal": {
+        "group": "P5",
+        "action": "Finish pause/takeover, exception handling and final messages bound to current buyer approval.",
+        "value": "Give buyers visibility and control while routine exchanges run within limits.",
+        "leaveOut": "Stale approvals authorising sends or uncertain sends being repeated blindly."
+      },
+      "currentBuildRefreshed": false
+    },
+    "13.05": {
+      "week": 13,
+      "point": 5,
+      "courseTitle": "Outcome/regression evaluation & audited autonomy",
+      "pointAnchor": "concept-13-05",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Evaluate complete outcomes and buyer work before claiming product improvement."
+      },
+      "proposal": {
+        "group": "P1",
+        "action": "Compare supported outcomes, buyer effort, waiting and full cost with a credible simpler baseline.",
+        "value": "Find which agents and NLP improvements earn their maintenance cost.",
+        "leaveOut": "Claimed savings without evidence or excluding failed and unfinished cases."
+      },
+      "currentBuildRefreshed": true
+    },
+    "14.01": {
+      "week": 14,
+      "point": 1,
+      "courseTitle": "Normal / peak / failure demonstration",
+      "pointAnchor": "concept-14-01",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=14",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Demonstrate normal, busy and failed cases; label simulated communication honestly."
+      },
+      "proposal": {
+        "group": "P4",
+        "action": "Prepare normal, busy and failure/recovery demonstrations plus the agreed two-GPU work.",
+        "value": "Expose operational limits before promising a live service.",
+        "leaveOut": "An invented Week 14 rubric or simulated mail presented as live communication."
+      },
+      "currentBuildRefreshed": true
+    },
+    "14.02": {
+      "week": 14,
+      "point": 2,
+      "courseTitle": "Technical defence & tradeoffs",
+      "pointAnchor": "concept-14-02",
+      "lesson": "https://agent-as-a-service-five.vercel.app/lesson.html?week=14",
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep a concise claim/decision record linking selected work to evidence and limitations."
+      },
+      "proposal": {
+        "group": "P1",
+        "action": "Keep a short record of each addition, its value, simpler alternative and remaining evidence.",
+        "value": "Explain to Manzoor why the product uses or defers each course concept.",
+        "leaveOut": "A claim that every lecture tool belongs in the startup."
+      },
+      "currentBuildRefreshed": false
+    }
+  },
+  "preservation": {
+    "originalCourseColumnExactApartFromPointLinks": true,
+    "originalFullWorkPlansAndTradeoffsExact": true,
+    "recommendationValuesUnchanged": true,
+    "decisionFilterAndResizeScriptsByteIdentical": true,
+    "sixColumnWeeklyStructureAndRowspansExact": true,
+    "masterMatchesLock": true,
+    "protectedCourseAndMasterFilesUnchanged": true,
+    "previousViewPreserved": true,
+    "personalDecisionCellsExact": true
+  },
+  "browserCheck": {
+    "status": "Passed",
+    "renderedFieldsMatched": 1920,
+    "rowsMatched": 80,
+    "weekGroups": 14,
+    "columns": 6,
+    "savedChoices": 24,
+    "recommendationFilter": "Later",
+    "all80DecisionValuesUnchanged": true,
+    "filtersUnchanged": true,
+    "allSixWidthsExact": true,
+    "overflow": false,
+    "priorityLinkOpenedExplanationWithoutChangingFilter": true,
+    "pointReferencesVerified": 80,
+    "rowPriorityLinksVerified": 80,
+    "preferenceRegressionTests": 7,
+    "preview": "preview.png"
+  },
+  "concurrentExternalChangesObserved": []
+}

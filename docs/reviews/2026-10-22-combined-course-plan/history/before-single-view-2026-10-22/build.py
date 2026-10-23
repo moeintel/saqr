@@ -1,0 +1,179 @@
+"""Render the separate two-course decision exercise; no product/proposal changes."""
+from collections import Counter
+from html import escape
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlsplit
+import hashlib
+import json
+import re
+import sys
+from topics import TOPICS
+
+OUT = Path(__file__).resolve().parent
+ROOT = OUT.parents[2]
+ORIGINAL = ROOT / 'docs/reviews/2026-10-22-course-priorities'
+sys.path.insert(0, str(ORIGINAL))
+from build_audit_copy import EVIDENCE as OLD_EVIDENCE
+
+BASELINE = json.loads((OUT / 'baseline.json').read_text())
+NLP = json.loads((OUT / 'nlp-syllabus.json').read_text())
+AI = json.loads((ORIGINAL / 'review.json').read_text())
+AI_ROWS = {c['id']:c for w in AI['weeks'] for c in w['concepts']}
+LATEST_PATH = 'docs/governance/implementation/ifm-answer-phase-2026-10-22/VERIFICATION.json'
+LATEST = json.loads((ROOT / LATEST_PATH).read_text())
+assert LATEST['real_test']['usable_responses'] == 0
+assert LATEST['real_test']['review_attempts'] == 0
+EVIDENCE = {key:value for key,value in OLD_EVIDENCE.items()}
+EVIDENCE.update({
+ 'latest': {'label':'Newest measured test · two planning timeouts', 'paths':[LATEST_PATH,'docs/reviews/2026-10-22-ifm-answer-phase/index.html']},
+ 'nlp': {'label':'NLP study / fixture boundaries', 'paths':['evaluations/nlp/run.py','evaluations/nlp/README.md','docs/assessments/applied_nlp/data-card-and-annotation.md','docs/assessments/applied_nlp/methods-and-results.md']},
+ 'documents': {'label':'Current document / extraction code', 'paths':['backend/src/saqr/integrations/documents/parser.py','backend/src/saqr/workflows/agent_documents.py','backend/src/saqr/language/extraction/commercial.py','backend/src/saqr/language/extraction/requirements.py']},
+ 'proposal': {'label':'Locked scope and course requirements', 'paths':[AI['master']['path'],'web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md']},
+})
+sha = lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+dump = lambda name,value:(OUT/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n')
+CHOICES = {'use':'Use in Saqr','class':'Try in class','later':'Later'}
+RELATIONS = {'shared':'Shared topic','related':'Related scope','nlp':'NLP addition','production':'Production only'}
+SHORT = {1:'NLP lifecycle',2:'Text, labels & baselines',3:'Transformers',4:'Language models',5:'Language features',6:'Generation efficiency',7:'Search & RAG',8:'Long context',9:'Quality & robustness',10:'Tools & memory',11:'Applied systems',12:'Data & annotation',13:'Model design & modalities',14:'Demo & evidence'}
+rows = []
+covered = set()
+expected = {}
+
+
+def link(url,label,external=False):
+    extra=' target="_blank" rel="noopener"' if external else ''
+    return '<a href="'+escape(url,quote=True)+'"'+extra+'>'+escape(label)+'</a>'
+
+
+def field(key,value,tag='span',cls=''):
+    return '<'+tag+' data-field="'+key+'"'+(' class="'+cls+'"' if cls else '')+'>'+escape(value)+'</'+tag+'>'
+
+
+def block(label,key,value):
+    return '<p class="cell-section"><strong class="cell-label">'+escape(label)+'</strong>'+field(key,value)+'</p>'
+
+
+def evidence(codes):
+    text='<details class="work-detail build-evidence"><summary>Evidence</summary>'
+    for code in codes:
+        record=EVIDENCE[code]
+        text+='<p>'+escape(record['label'])+': '+' · '.join(link('/'+path,Path(path).name,True) for path in record['paths'])+'</p>'
+    return text+'</details>'
+
+
+def render_body(group_id,week_cell,items):
+    rendered=[]
+    for index,row in enumerate(items):
+        cid=row['id']; values=row['fields']
+        expected.update({(cid,key):value for key,value in values.items()})
+        courses='<p class="point-reference">'+link('#'+row['anchor'],cid)+' · '+escape(RELATIONS[row['relation']])+'</p>'
+        courses+=field('course-title',values['course-title'],'strong','cell-lead')
+        courses+=field('course-meaning',values['course-meaning'],'p','course-meaning')
+        if row['course']=='nlp':
+            refs=' · '.join(link('/ai-production-course-plan.html#concept-'+ref.replace('.','-'),'W'+ref,True) for ref in row['ai'])
+            courses+='<p class="cross-reference">'+('Manzoor '+refs if refs else 'No direct counterpart in the stored Production map.')+'</p>'
+            courses+=field('connection',values['connection'],'p','connection')
+            week=NLP['weeks'][row['week']-1]
+            courses+='<details class="work-detail course-source"><summary>Course wording & links</summary><p><strong>Applied NLP · Week '+str(row['week'])+'</strong></p><p>'+escape(week['title'])+'</p><p>'+escape(week['lecture'])+'</p><p><strong>Lab</strong> '+escape(week['lab'])+'</p>'
+            courses+='<p>'+link('/'+NLP['source']+'#page='+str(week['pdfPage']),'Official syllabus · page '+str(week['pdfPage']),True)+'</p>'
+            if week.get('assessmentLab'):
+                courses+='<p><strong>Assessment table · lab specification</strong> '+escape(week['assessmentLab'])+'</p><p>'+link('/'+NLP['source']+'#page='+str(week['assessmentLabPage']),'Assessment table · page '+str(week['assessmentLabPage']),True)+'</p>'
+            for ref in row['ai']:
+                a=AI_ROWS[ref]
+                courses+='<p><strong>Manzoor W'+ref+'</strong> '+escape(a['courseName'])+'<br>'+escape(a['courseMeaning'])+'</p>'
+            courses+='</details>'
+        else:
+            courses+=field('connection',values['connection'],'p','connection')
+            a=AI_ROWS[cid]
+            courses+='<p class="course-links">'+link('/ai-production-course-plan.html#'+a['anchor'],'Production source row ↗',True)+'</p>'
+        current='<div class="cell-notes">'+block('Now','now',values['now'])+block('Gap','gap',values['gap'])+evidence(row['evidence'])+'</div>'
+        plan='<div class="cell-notes">'+field('choice',CHOICES[row['choice']],'strong','decision-title choice-'+row['choice'])+field('action',values['action'],'p')
+        plan+='<details class="work-detail"><summary>Done when…</summary>'+field('done',values['done'],'p')+'</details></div>'
+        value='<div class="cell-notes">'+block('Gain','gain',values['gain'])+block('Cost','cost',values['cost'])+'</div>'
+        leave='<div class="cell-notes">'+block('Leave out','leave',values['leave'])+block('Why','why',values['why'])+'</div>'
+        heading='<th class="week-cell" scope="rowgroup" rowspan="'+str(len(items))+'">'+week_cell+'</th>' if index==0 else ''
+        rendered.append('<tr id="'+row['anchor']+'" data-concept="'+cid+'" data-course="'+row['course']+'" data-relation="'+row['relation']+'">'+heading+'<td class="course-cell">'+courses+'</td><td class="current-cell">'+current+'</td><td class="recommend-cell">'+plan+'</td><td class="show-cell">'+value+'</td><td class="boundary-cell">'+leave+'</td></tr>')
+    return '<tbody id="'+group_id+'" data-week="'+str(items[0]['week'])+'" data-title="'+escape(SHORT[items[0]['week']] if items[0]['course']=='nlp' else next(w['title'] for w in AI['weeks'] if w['week']==items[0]['week']),quote=True)+'">'+''.join(rendered)+'</tbody>'
+
+
+sections=[]
+for week in NLP['weeks']:
+    items=[]
+    for row in [r for r in TOPICS if r['week']==week['week']]:
+        assert set(row['ai']) <= set(AI_ROWS)
+        covered.update(row['ai'])
+        values={'course-title':row['title'],'course-meaning':row['meaning'],'connection':row['connection'],'now':row['now'],'gap':row['gap'],'choice':CHOICES[row['choice']],'action':row['action'],'done':row['done'],'gain':row['gain'],'cost':row['cost'],'leave':row['leave'],'why':row['why']}
+        item={**row,'course':'nlp','anchor':'point-'+row['id'].lower().replace('.','-'),'fields':values}
+        items.append(item);rows.append(item)
+    heading='<div class="week-summary"><span class="week-number">ARTEM · '+str(week['week']).zfill(2)+'</span><strong>'+escape(SHORT[week['week']])+'</strong>'+link('/'+NLP['source']+'#page='+str(week['pdfPage']),'Syllabus ↗',True)+'</div>'
+    sections.append(render_body('nlp-week-'+str(week['week']),heading,items))
+
+# Keep every Production point available; matched points link from the NLP rows.
+for week in AI['weeks']:
+    items=[]
+    for row in [c for c in week['concepts'] if c['id'] not in covered]:
+        values={'course-title':row['courseName'],'course-meaning':row['courseMeaning'],'connection':'This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.','now':row['hasNow'],'gap':row['stillMissing'],'choice':CHOICES[row['recommendation']],'action':row['proposal']['action'],'done':row['completionCheck'],'gain':row['proposal']['value'],'cost':row['cost'],'leave':row['proposal']['leaveOut'],'why':row['proposal']['leaveWhy']}
+        item={'id':row['id'],'week':week['week'],'anchor':'production-'+row['id'].replace('.','-'),'course':'production','relation':'production','ai':[row['id']],'choice':row['recommendation'],'evidence':row['evidence'],'fields':values}
+        items.append(item);rows.append(item)
+    if items:
+        heading='<div class="week-summary"><span class="week-number">MANZOOR · '+str(week['week']).zfill(2)+'</span><strong>Production-specific work</strong>'+link('/ai-production-course-plan.html#week-'+str(week['week']),'Original week ↗',True)+'</div>'
+        sections.append(render_body('production-week-'+str(week['week']),heading,items))
+
+coverage=covered|{r['id'] for r in rows if r['course']=='production'}
+assert coverage==set(AI_ROWS) and len(coverage)==80
+assert len({r['id'] for r in rows})==len(rows)
+counts=Counter(r['relation'] for r in rows)
+template='''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saqr · Two courses, one product plan</title><link rel="stylesheet" href="review.css?v=CSS"><script src="column-resize.js" defer></script><script src="view.js" defer></script></head><body>
+<header><div><p class="eyebrow">SAQR / MANZOOR + ARTEM</p><h1>Two courses → one Saqr plan</h1></div><p class="meta">22 OCTOBER 2026<br>Master and saved choices unchanged</p></header>
+<nav class="reading-nav" aria-label="Course and week navigation"><div class="course-tabs" role="group" aria-label="Choose a course view"><button type="button" data-view="nlp" aria-pressed="true">Applied NLP <span>Artem · 14 weeks</span></button><button type="button" data-view="overlap" aria-pressed="false">Shared topics <span>Both courses</span></button><button type="button" data-view="production" aria-pressed="false">Production-only <span>Manzoor · unmatched points</span></button><div class="related-pages"><a href="/ai-production-course-plan.html" target="_blank" rel="noopener">Full Production plan ↗</a><a href="/five-agents-concepts.html" target="_blank" rel="noopener">Five agents ↗</a></div></div><div class="week-controls"><div class="week-picker"><label for="week-select">Choose a week</label><select id="week-select"></select></div><p id="view-count" role="status" aria-live="polite"></p><div class="step-controls"><button id="previous-week" type="button">← Previous</button><button id="next-week" type="button">Next →</button></div></div></nav>
+<main id="course-map"><div class="reading-tools"><details class="reading-notes" id="reading-notes"><summary>How to read this plan · status & boundaries</summary><div class="orientation"><p class="main-point"><strong>Artem: does the language feature work? Manzoor: can the service run it reliably and affordably?</strong></p><p class="build-summary">Build shared components once; measure each course’s contribution separately. These are proposed choices, not edits to your saved decisions. NLP topics use Artem’s official 14-week syllabus; full LMS lecture bodies have not been scanned.</p><p class="course-example"><strong>Example:</strong> search and reranking already run locally. Artem’s comparison checks relevance; Manzoor’s comparison checks waiting, resources and cost.</p><p class="checkpoint"><strong>Test record · 22 Oct, 18:13 Dubai:</strong> local vectors and TinyBERT ran; two model planning attempts timed out. No review request ran. Full review completion and independent quality remain unproven. <a href="/docs/reviews/2026-10-22-ifm-answer-phase/index.html" target="_blank" rel="noopener">Measured record ↗</a></p></div></details><button id="reset-column-widths" type="button" title="Reset this exercise’s widths only" hidden>Reset widths</button></div>
+<table aria-label="Both course plans reconciled to Saqr build, proposed work, value and exclusions"><colgroup><col class="week-col"><col class="concept-col"><col class="current-col"><col class="recommend-col"><col class="show-col"><col class="personal-col"></colgroup><thead><tr><th scope="col">Course / week</th><th scope="col">1 · Concept & overlap<br><span>Meaning · Exact Production references</span></th><th scope="col">2 · Saqr now<br><span>What exists · Missing proof</span></th><th scope="col">3 · My next step<br><span>Use · Try in class · Later</span></th><th scope="col">4 · Expected value<br><span>Potential gain · Cost or complexity</span></th><th scope="col">5 · Leave out & why<br><span>What I will not add or buy · Reason</span></th></tr></thead>SECTIONS</table>
+<details id="sources"><summary>Coverage, source wording and boundaries</summary><p>All fourteen Applied NLP syllabus weeks are represented through 47 review subdivisions. All eighty saved AI in Production points are either linked to a specific NLP row or retained as Production-specific rows. A relationship is our reasoned comparison, not a claim that either professor taught every detail or requires a particular product feature.</p><p>Applied NLP: official MAAI7601 syllabus v1.1, published 17 August 2026. The stored <a href="/web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md" target="_blank" rel="noopener">29 September student-supplied LMS notice</a> separately requires a five-section, 1–2-page proposal. The thirteen-section Master is not substituted for that course format. Manzoor’s map uses the saved signed-in 20 October scan; full Week 14 content was locked, so its final-demonstration points are limited to the public outline.</p><p>“Try in class” proposes a bounded learning comparison, not automatic product adoption. You and Manzoor confirmed planned two-GPU class work; hardware, model, engine, layout and exact experiments remain unspecified. Product deferral does not excuse assigned labs. Small task-model lab work is separate from later K2 SFT/DPO specialization and learned ACC.</p><p>Quality, elapsed time, throughput and paid cost remain separate measures. Reuse across assessments needs faculty agreement, attribution, grouped splits and retained held-out boundaries. A common permitted corpus does not merge the approved controller study with the independent NLP study or authorize new runs.</p><p>The inspected completed record is the answer-phase test (22 October, 18:13 Dubai): two planning timeouts, no usable answer and no review request. The prior 12-of-33 review belongs to an earlier test. The other chat’s subsequent draft-latency repair was observed in progress; this completed test does not validate those newer edits. Complete current-protocol research success remains unproven. The 616 private suppliers remain Needs review and the 2,414 directory records remain unchanged. No new model, collection, mailbox, purchase or training action was run for this exercise.</p><p><a href="combined-map.json">Structured map</a> · <a href="nlp-syllabus.json">Extracted syllabus and source hash</a> · <a href="coverage.json">Point-by-point coverage</a> · <a href="verification.json">Verification</a></p></details></main><footer>Separate proposed exercise · Existing course-plan pages, saved choices, Master and other-chat implementation preserved.</footer></body></html>'''
+html=template.replace('CSS',sha(OUT/'review.css')[:12]).replace('SECTIONS',''.join(sections))
+(OUT/'index.html').write_text(html)
+
+
+class Check(HTMLParser):
+    def __init__(self):
+        super().__init__();self.ids=[];self.links=[];self.rows=[];self.values={};self.row=None;self.field=None;self.tag=None
+    def handle_starttag(self,tag,attrs):
+        a=dict(attrs)
+        if 'id' in a:self.ids.append(a['id'])
+        if tag in ('a','link','script'):self.links.append(a.get('href',a.get('src','')))
+        if tag=='tr' and 'data-concept' in a:self.row=a['data-concept'];self.rows.append(self.row)
+        if 'data-field' in a:
+            assert self.field is None
+            self.field=(self.row,a['data-field']);self.tag=tag;self.values[self.field]=''
+    def handle_data(self,text):
+        if self.field:self.values[self.field]+=text
+    def handle_endtag(self,tag):
+        if tag==self.tag:self.field=None;self.tag=None
+
+
+check=Check();check.feed(html)
+assert check.values==expected and len(check.rows)==len(rows)
+assert len(check.ids)==len(set(check.ids))
+assert sha(ROOT/BASELINE['master'])==BASELINE['masterSha256']
+changed=[p for p,h in BASELINE['protectedFiles'].items() if not (ROOT/p).is_file() or sha(ROOT/p)!=h]
+frozen=[p for p in BASELINE['protectedFiles'] if '/reference/' in p or '/reference-v2.5/' in p or '/COURSES/' in p or '/REQUIREMENTS/' in p or '/2026-10-22-course-priorities/' in p or '/2026-10-20-ai-hub-course-fit/' in p or p=='ai-production-course-plan.html']
+assert all(p not in changed for p in frozen)
+assert 'saqr.course-fit.' not in (OUT/'column-resize.js').read_text()
+assert 'saqr.course-priorities.' not in (OUT/'column-resize.js').read_text()
+coverage={cid:{'course':AI_ROWS[cid]['courseName'],'nlpReferences':[r['id'] for r in TOPICS if cid in r['ai']],'productionRow':'production-'+cid.replace('.','-') if cid not in covered else None} for cid in AI_ROWS}
+if '--layout-only' not in sys.argv:dump('coverage.json',{'aiProductionPoints':coverage,'nlpWeeks':{str(w['week']):[r['id'] for r in TOPICS if r['week']==w['week']] for w in NLP['weeks']},'aiPoints':80,'nlpReviewPoints':len(TOPICS),'relationshipCounts':dict(counts)})
+source_paths={p for r in EVIDENCE.values() for p in r['paths']}|{NLP['source'],'AGENTS.md','docs/architecture.md','docs/reviews/2026-10-22-course-priorities/review.json'}
+assert all((ROOT/p).is_file() for p in source_paths)
+if '--layout-only' not in sys.argv:dump('combined-map.json',{'status':'Separate proposed exercise; no personal decisions or proposal changes applied','sources':{'nlp':NLP,'production':{'path':'docs/reviews/2026-10-22-course-priorities/review.json','sourceScan':'docs/reviews/2026-10-20-ai-hub-course-fit/live-source-inventory.json'},'build':LATEST_PATH},'master':AI['master'],'rows':rows,'sourceFingerprints':{p:sha(ROOT/p) for p in sorted(source_paths)},'pending':['Moe’s adoption decisions','Exact two-GPU class setup','Independent authentic language/retrieval results','Successful current research review','Faculty assessment/reuse agreement']})
+if '--layout-only' in sys.argv:
+    assert rows == json.loads((OUT/'combined-map.json').read_text())['rows']
+dump('verification.json',{'status':'Static checks passed; browser checks pending','nlpWeeks':14,'nlpConcepts':len(TOPICS),'aiProductionPointsCovered':80,'renderedRows':len(rows),'renderedFields':len(expected),'relationships':dict(counts),'masterExact':True,'protectedFilesExact':len(BASELINE['protectedFiles'])-len(changed),'concurrentChangesNotWrittenByThisTask':changed,'filesWrittenOutsideNewReview':[],'noRuntimeModelOrCollectionAction':True,'noSavedChoicesChanged':True})
+for url in check.links:
+    parsed=urlsplit(url)
+    if parsed.scheme:continue
+    if not parsed.path:
+        assert parsed.fragment in check.ids,url
+    else:
+        path=ROOT/parsed.path.lstrip('/') if parsed.path.startswith('/') else OUT/parsed.path
+        assert path.is_file(),url
+print(json.dumps({'nlpWeeks':14,'nlpConcepts':len(TOPICS),'aiPoints':80,'rows':len(rows),'fields':len(expected),'relationships':dict(counts),'protectedChanges':changed}))

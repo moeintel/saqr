@@ -1,0 +1,117 @@
+{
+  "date": "2026-10-22",
+  "weeks": 14,
+  "concepts": 80,
+  "columns": 6,
+  "renderedCopyFields": 1920,
+  "priorFieldsRetainedExactly": 1120,
+  "newPlainLanguageFields": 800,
+  "allOriginalCourseHeadingsPreserved": true,
+  "allPriorConceptDataUnchanged": true,
+  "choiceCounts": {
+    "use": 42,
+    "class": 18,
+    "later": 20
+  },
+  "filterDecisionAndResizeCodeUnchanged": true,
+  "masterMatchesLock": true,
+  "protectedSourceFilesUnchanged": 20,
+  "previousViewPreserved": true,
+  "filesOutsideReviewWrittenByThisTask": [],
+  "concurrentExternalChangesObserved": [
+    "backend/src/saqr/workflows/research_privacy.py",
+    "docs/reviews/2026-10-22-market-validation/index.html",
+    "web/tests/completion-audit.test.js",
+    "web/tests/helpers/local-login-successor.js",
+    "web/tests/requirement-screening.test.js",
+    "AGENTS.md",
+    "backend/src/saqr/workflows/market_research.py",
+    "docs/REPOSITORY_AUTHORITY.md",
+    "docs/architecture.md",
+    "five-agents-concepts.html"
+  ],
+  "browserCheck": {
+    "status": "Passed",
+    "all80ExplanationsAndMainSummariesMatchStructuredReview": true,
+    "all80TechnicalDetailsAvailable": true,
+    "moreDetailOpenCloseVerified": true,
+    "finalDetailsOpen": 0,
+    "savedChoicesPreserved": [
+      [
+        "decision-concept-01-01",
+        "use"
+      ],
+      [
+        "decision-concept-01-02",
+        "later"
+      ],
+      [
+        "decision-concept-01-03",
+        "use"
+      ],
+      [
+        "decision-concept-01-04",
+        "later"
+      ],
+      [
+        "decision-concept-01-05",
+        "test"
+      ],
+      [
+        "decision-concept-01-06",
+        "use"
+      ],
+      [
+        "decision-concept-01-07",
+        "use"
+      ],
+      [
+        "decision-concept-02-02",
+        "use"
+      ],
+      [
+        "decision-concept-02-03",
+        "use"
+      ]
+    ],
+    "filtersPreserved": {
+      "recommendation-filter": [
+        "use"
+      ],
+      "personal-filter": []
+    },
+    "columnWidthsPreserved": [
+      "9.78993%",
+      "14.8433%",
+      "19.0036%",
+      "19.7528%",
+      "21.9896%",
+      "14.6207%"
+    ],
+    "summary": "42 of 80 concepts · 9 personal choices",
+    "resizeHandles": 5,
+    "noPageHorizontalOverflow": true,
+    "consoleErrors": [],
+    "visualCheck": "Original course heading with visible plain explanation; concise Have/Need, choice/reason/Next/Done and Gain/Cost/When. Full detail closes by default.",
+    "screenshot": {
+      "path": "preview.png",
+      "sha256": "d41f2de5cd45838c8f28c38966509a712f1a8ad73013914a0f230d07463fb570"
+    }
+  },
+  "focusedPreferenceTests": {
+    "command": "node --test docs/reviews/2026-10-20-ai-hub-course-fit/decision-controls.test.cjs",
+    "passed": 7,
+    "failed": 0
+  },
+  "archiveFilesVerified": 16,
+  "changedArchivedFiles": [
+    "index.html",
+    "build_review.py",
+    "review.css",
+    "review.json",
+    "scope.json",
+    "verification.json",
+    "preview.png"
+  ],
+  "masterSha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+}

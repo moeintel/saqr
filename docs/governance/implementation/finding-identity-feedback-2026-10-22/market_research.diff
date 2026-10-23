@@ -1,0 +1,50 @@
+--- before/backend/src/saqr/workflows/market_research.py
++++ backend/src/saqr/workflows/market_research.py
+@@ -536,6 +536,9 @@
+                     if reviewing:
+                         status, reason = self._apply_review(case_id, state, decision)
+                     else:
++                        supplied_ids=request.response_schema.get('$defs',{}).get('ResearchFindingUpdate',{}).get('properties',{}).get('item_id',{}).get('enum')
++                        if supplied_ids is not None and any(update.item_id not in supplied_ids for update in decision.finding_updates):
++                            raise ValueError('Update references an unknown saved finding')
+                         if correcting and decision.action not in {'finish','clarify'}:
+                             raise ValueError('Evidence correction cannot start another search or page read')
+                         proposed = deepcopy(state)
+@@ -1087,7 +1090,8 @@
+ 
+         if state.get('unified') or state.get('private_processing')=='local-only-v2':
+             from saqr.workflows.research_privacy import public_context
+-            context=public_context(context,state,review_state=review_state)
++            context=public_context(context,state,review_state=review_state,
++                database=self.database,case_id=case_id,model_binding=self._model_binding())
+         state['selected_source_ids'] = list(dict.fromkeys(source['id'] for source in context['sources']))
+         context['condition_evidence']=order_rules.condition_evidence(state,context['sources'])
+         context.update(mode=state.get('mode', 'suppliers'), category_group=state.get('category_group',''),
+@@ -1106,7 +1110,7 @@
+             "Use finding_updates, coverage_updates and open_point_updates for new/changed work; empty updates retain saved work. "
+             "A finding update cites an evidence_ref from this prompt. If its passage exceeds 1600 characters, supply an exact shorter passage retaining conditions. "
+             "Saved findings keep the exact single-source quotation as evidence and your statement as an unreviewed interpretation. Split statements by source; do not attach one source citation to claims about another. Every interpretation must separately pass complete final text-support review. "
+-            "Use item_id to replace a saved finding; removals need a reason and current evidence_refs. Legacy findings/coverage/open_points are snapshots, not patches. "
++            "New findings use item_id=''; replacements copy working_findings.item_id exactly. Removals need reason and current evidence_refs. Legacy findings/coverage/open_points are snapshots, not patches. "
+             "Do not rewrite unchanged findings or duplicate quotations. Saved notes are provisional interpretations, not evidence. "
+             "Search discovers leads; inspect pages for stated capability. Configured scope, website suffix and language are discovery hints, never evidence of service area. Read/map only observed URLs. Keep private names, prices and document text out of searches. "
+             "Use exact supplied passages and source IDs. A quotation must be ONE contiguous substring of a supplied source text: never join separated headings or sentences. "
+@@ -1134,12 +1138,17 @@
+             "Before choosing ready_for_qualification, include at least one evidence-linked finding_updates entry and the candidate records; neither a rationale nor a coverage assessment replaces those saved outputs. "
+             "A directory is third-party starting evidence. Leave a company website empty unless its own source establishes it; never use a listing URL as the company website. Directory categories and addresses cannot support individual purchase, service-area, requirement or supplier-only facts. "
+             "Retain owned open_points for gaps. Clarify missing buyer details instead of guessing; finish partial when evidence or allowance is insufficient. "
+-            + ("public_review_feedback lists rejected public review items. Correct their wording or preserve the unresolved conditions; its review references are not new evidence. Use current quote_refs/evidence_refs for updates. " if state.get('phase')=='repair' else "") +
++            + ("Correct the syntax using public_action_feedback; it grants no execution or evidence authority. " if context.get('public_action_feedback') else "") +
++            ("public_review_feedback lists rejected public review items. Correct their wording or preserve the unresolved conditions; its review references are not new evidence. Use current quote_refs/evidence_refs for updates. " if state.get('phase')=='repair' else "") +
+             "Account for reserved final review before more discovery; at most one substantive repair cycle. Never claim an exhaustive market search. "
+             "No indexed matches means our permitted collection did not answer this request; it never establishes that no suitable suppliers exist. "
+             "Respond with JSON.\n" + json_text(context))
+         if len(prompt.encode()) > 25000: raise ResearchContextLimit('Research context exceeded its input limit')
+         schema=ResearchDecision.model_json_schema()
++        if state.get('unified') or state.get('private_processing')=='local-only-v2' or self.model.research_protocol.get('constrained'):
++            # The provider schema is advice; acceptance also checks this exact set.
++            schema['$defs']['ResearchFindingUpdate']['properties']['item_id']['enum']=[
++                '',*(item['item_id'] for item in context['working_findings'])]
+         if self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' and state.get('plan'):
+             # Constrain only the model's response vocabulary. Native validation
+             # still rechecks current scope, permissions and source evidence.

@@ -218,6 +218,36 @@ def import_authorization(database, username):
     return dict(row)
 
 
+def activate_research(database, username, config, *, expected_config_id, reason):
+    """OS-owner command: only research settings, never general administration.
+
+    The CLI checks the owned DB before entering here. Browser routes do not call
+    this function; their existing release-role requirements are unchanged.
+    """
+    from saqr.contracts.schemas import OperatingConfigInput
+    from saqr.controls.settings import SettingsService
+    require_current_schema(database)
+    row=database.fetch_one("SELECT p.id FROM principals p JOIN local_credentials l ON l.principal_id=p.id WHERE l.username_key=? AND p.issuer=? AND p.status='active'",(username_key(username),LOCAL_ISSUER))
+    if not row:raise ValueError('An active local account was not found.')
+    if not 20<=len(reason.strip())<=1000:raise ValueError('Record the explicit research activation reason (20–1000 characters).')
+    active=database.fetch_one("SELECT id,config_json FROM operating_config_versions WHERE status='active' ORDER BY rowid DESC LIMIT 1")
+    if not active or active['id']!=expected_config_id:raise ValueError('Active configuration changed; review a fresh activation')
+    previous=OperatingConfigInput.model_validate(json.loads(active['config_json']))
+    candidate=OperatingConfigInput.model_validate(config)
+    old,new=previous.model_dump(mode='json'),candidate.model_dump(mode='json')
+    for value in (old,new):
+        value.pop('retrieval')
+        value['integrations'].pop('supplier_index')
+    if old!=new:raise ValueError('This owner command changes only retrieval and supplier-index settings.')
+    if candidate.integrations.search.enabled or candidate.integrations.mailbox.enabled or candidate.release.external_actions!='disabled':
+        raise ValueError('Keep retired search, supplier correspondence and external actions disabled.')
+    service=SettingsService(database,previous.operating_scope.model_dump(),previous.session_minutes)
+    draft=service.create_draft(row['id'],candidate,f'Local OS owner uid={os.getuid()}: {reason.strip()}')
+    reviewed=service.validate(draft['id'],row['id'])
+    if not reviewed['validation']['valid']:raise ValueError('Research configuration rejected: '+ '; '.join(reviewed['validation']['errors']))
+    return service.activate(draft['id'],row['id'],expected_active_id=expected_config_id,local_owner=True)
+
+
 def require_import_session(connection, authorization, principal_id):
     if not isinstance(authorization,dict) or set(authorization)!={'principal_id','credential_version','session_hash'} or authorization['principal_id']!=principal_id:
         raise PermissionError('A current personal sign-in is required for import')
@@ -284,13 +314,26 @@ def require_current_schema(database, *, connection=None):
 
 def main():
     parser=argparse.ArgumentParser(description='Manage the single local Saqr account without email.')
-    parser.add_argument('action',choices=['init','reset-password','roles','grant-operator','revoke-operator'])
+    parser.add_argument('action',choices=['init','reset-password','roles','grant-operator','revoke-operator','activate-research'])
     parser.add_argument('--username',required=True)
     parser.add_argument('--database',default=os.getenv('SAQR_DATABASE_PATH',str(Path(__file__).parents[4]/'var/saqr.db')))
+    parser.add_argument('--config')
+    parser.add_argument('--expected-config-id')
+    parser.add_argument('--reason')
     args=parser.parse_args()
     try:
         username_key(args.username)
         db=Database(owner_database(args.database))
+        if args.action=='activate-research':
+            if not args.config or not args.expected_config_id or not args.reason:raise ValueError('Supply the reviewed private config, expected active ID and activation reason.')
+            path=Path(args.config).absolute()
+            if any(p.is_symlink() for p in (path,*path.parents)):raise ValueError('Use an owned regular private configuration file.')
+            info=path.stat()
+            if not stat.S_ISREG(info.st_mode) or info.st_uid!=os.getuid() or info.st_nlink!=1 or info.st_mode&0o077 or info.st_size>262144:
+                raise ValueError('Use an owned, single-link configuration file of at most 256 KiB with owner-only permissions.')
+            result=activate_research(db,args.username,json.loads(path.read_text()),expected_config_id=args.expected_config_id,reason=args.reason)
+            print(json.dumps({'id':result['id'],'status':result['status'],'version':result['version'],'validation':result['validation']}))
+            return
         if args.action in {'roles','grant-operator','revoke-operator'}:
             require_current_schema(db)
             enabled={'roles':None,'grant-operator':True,'revoke-operator':False}[args.action]

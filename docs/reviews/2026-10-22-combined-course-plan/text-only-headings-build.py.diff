@@ -1,0 +1,11 @@
+--- before/build.py
++++ after/build.py
+@@ -179,7 +179,7 @@
+         meta='<p class="point-reference">'+link('#'+row['anchor'],cid)+'<span class="relation-label">'+escape(RELATIONS[row['relation']])+'</span></p>'
+         badge,coverage_notes=row_percentages(row)
+         courses='<div class="concept-top">'+meta+'</div><div class="concept-body">'+artwork(row)+'<div class="concept-text"><div class="concept-heading">'+field('course-title',values['course-title'],'h3','cell-lead')+' '+badge+'</div>'
+-        courses+='<section class="concept-explanation"><strong class="concept-label">Concept</strong><ul class="concept-copy">'+field('course-meaning',values['course-meaning'],'li','course-meaning')+'</ul></section><div class="course-focus">'+course_connection(values['connection'])+'</div>'
++        courses+='<section class="concept-explanation"><ul class="concept-copy">'+field('course-meaning',values['course-meaning'],'li','course-meaning')+'</ul></section><div class="course-focus">'+course_connection(values['connection'])+'</div>'
+         source=''
+         refs=''
+         if row['course']=='nlp':

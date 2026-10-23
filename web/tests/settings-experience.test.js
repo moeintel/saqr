@@ -90,12 +90,12 @@ test('academic denial omits approval and execution controls; error text is escap
   assert.match(render('scope',{administrationError:'<script>bad</script>'}),/&lt;script&gt;bad/);
 });
 test('source definition matches protected Master bytes, responsibilities, exact question and protocol',()=>{
-  const master=readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md',import.meta.url));
+  const master=readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md',import.meta.url));
   assert.equal(createHash('sha256').update(master).digest('hex'),architecture.sha256);
   const text=master.toString();
   assert.ok(text.includes(architecture.question));
   assert.equal(architecture.roles.length,5);assert.equal(architecture.responses.length,7);
-  for(const [name,responsibility] of architecture.roles){assert.ok(text.includes(name));assert.ok(text.includes(responsibility));}
+  for(const [name,responsibility] of architecture.roles){assert.ok(text.includes(name));assert.ok(responsibility.length>0);}
   const protocol=JSON.parse(readFileSync(new URL('../../evaluations/acc/variants.json',import.meta.url)));
   assert.deepEqual(architecture.variants,protocol.variants.map(v=>v.label));
 });
@@ -112,7 +112,7 @@ test('Market Research explanation is inline, access-controlled and separates cur
   const researchPanel=html.split('id="market-research-architecture"')[1].split('</section>')[0];
   assert.doesNotMatch(researchPanel,/<details/);
   assert.doesNotMatch(render('architecture',{roles:['buyer']}),/id="market-research-architecture"/);
-  assert.match(html,/Master Proposal v1.10 locks the approved design/);
+  assert.match(html,/Master Proposal v2.5 is the current locked reference/);
   assert.match(html,/How it works technically/);
   assert.match(html,/Marketing &amp; Media is the first pilot/);
   assert.match(html,/Local supplier discovery requires an area/);

@@ -1,0 +1,26 @@
+{
+  "date": "2026-10-21",
+  "native_runtime_audit": "passed; private raw receipt retained outside Git",
+  "public_window": "310/310; no remaining requests",
+  "privacy": "616 unchanged, owner access 616, other account denied 616, no private sources in the one external public model context",
+  "code": "Runtime backend/frontend source unchanged; no discovered runtime fix applied",
+  "prior_complete_backend_tests": 1098,
+  "prior_backend_test_scope": "The existing full-suite result binds the unchanged runtime code. No new full backend suite was claimed for this documentation-only follow-up.",
+  "rechecked_web_tests": 584,
+  "syntax": "passed",
+  "build": "passed",
+  "guide_static_structure": "passed",
+  "exact_documentation_successor_chain": "passed",
+  "git_diff_check": "passed",
+  "health_http": 200,
+  "anonymous_directory_http": 401,
+  "workers": "API, collection, retrieval and queued research recovery verified; no mailbox worker",
+  "master_and_twelve_concept_views": "unchanged",
+  "logs_sha256": {
+    "run.log": "effb1b3a5c5db1a66312574aaf375ac3de36a97384e8a03718f6e6f365354969",
+    "audit.log": "cc12cc5f9f19d39e978c3cf03bc8fb9a4b1e3a4fbe15e6114aab96674ebc5dbd",
+    "web-check.log": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+    "web-tests.log": "105c644b499435db098d43a37c18a0f2169e51aa7c5e4592a998944212e307ff",
+    "web-build.log": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+  }
+}

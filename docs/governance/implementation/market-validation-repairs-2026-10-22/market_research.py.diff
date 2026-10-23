@@ -1,0 +1,49 @@
+--- before/backend/src/saqr/workflows/market_research.py
++++ backend/src/saqr/workflows/market_research.py
+@@ -147,7 +147,7 @@
+         if not prior:
+             self.start(case_id, {'goal': payload['message'] if len(payload['message']) >= 10 else 'Research: ' + payload['message'],
+                 'location': '', 'mode': 'overview', 'depth': 'standard', 'request_key': new_id('draft'),
+-                'max_requests': payload['max_requests'], 'minutes': payload['minutes']}, principal_id=principal_id)
++                'max_requests': payload['max_requests'], 'minutes': payload['minutes'], '_intake_only':True}, principal_id=principal_id)
+         with self.database.transaction() as connection:
+             row = connection.execute('SELECT * FROM market_research WHERE case_id=?', (case_id,)).fetchone()
+             if prior and (row['status'] in ACTIVE or (row['lease_until'] and row['lease_until'] > datetime.now(UTC).isoformat())):
+@@ -160,7 +160,9 @@
+             if not messages:
+                 self.repository.record_agent_entry(connection, case_id, 'research', 'user_direct_existing', requirement_version=case['active_requirement_version'])
+             messages.append({'role':'buyer', 'text':payload['message'], 'at':utc_now()})
+-            state['draft_changed'] = bool(state.get('candidates') or state.get('findings'))
++            state['draft_changed'] = bool(state.get('candidates') or state.get('findings') or (state.get('order') or {}).get('confirmed'))
++            # A new buyer message is a new interpretation, not a retry of another task.
++            state.pop('_retry_model',None)
+             state.update(conversation=messages, confirmed_case_area=case['jurisdiction'], region_suggestion=payload.get('region_suggestion',''),
+                 pending={'action':'intake', 'task':'research_intake'},
+                 deadline=(datetime.now(UTC) + timedelta(seconds=state['remaining_seconds'])).isoformat())
+@@ -251,7 +253,7 @@
+         if money is not None and price is None:
+             raise ValueError('Money limits need configured AED prices. Use the visible request and time limits until prices are configured.')
+         now = utc_now()
+-        saved_sources, historical_suppliers = ([],[]) if source_mode=='public' or mode=='suppliers' and 'source_mode' in payload and getattr(self.search,'local',False) else prepare_records(self.repository, case_id, goal, principal_id,scope=directory_scope(case,payload),include_directory=mode!='suppliers' and source_mode!='case',this_case_only=source_mode=='case',include_saved=source_mode!='private')
++        saved_sources, historical_suppliers = ([],[]) if payload.get('_intake_only') or source_mode=='public' or mode=='suppliers' and 'source_mode' in payload and getattr(self.search,'local',False) else prepare_records(self.repository, case_id, goal, principal_id,scope=directory_scope(case,payload),include_directory=mode!='suppliers' and source_mode!='case',this_case_only=source_mode=='case',include_saved=source_mode!='private')
+         with self.database.transaction() as connection:
+             current = connection.execute('SELECT status,active_requirement_version FROM cases WHERE id=?', (case_id,)).fetchone()
+             if current['status'] == 'stopped' or current['active_requirement_version'] != case['active_requirement_version']:
+@@ -494,7 +496,7 @@
+                 cost = self._cost(state, credits=0, input_units=response.input_units if response.input_units is not None else units - request.max_output_tokens,
+                                   output_units=response.output_units if response.output_units is not None else request.max_output_tokens)
+                 content = dict(response.content)
+-                if reviewing and request.prompt_version=='market-research-review-structured-v3':
++                if reviewing and request.prompt_version in {'market-research-review-structured-v3','market-research-review-structured-v4'}:
+                     reviews=content.get('items')
+                     if not isinstance(reviews,dict) or any(not isinstance(value,dict) or 'item_id' in value for value in reviews.values()):
+                         raise ValueError('Structured final review must be keyed by the requested item IDs')
+@@ -1319,7 +1321,7 @@
+                     raise ValueError('Claim excerpt is not in its saved source')
+                 same_site = bool(website and claim_source.get('source_family','supplier')=='supplier' and urlsplit(claim_source['url']).hostname and urlsplit(website).hostname == urlsplit(claim_source['url']).hostname)
+                 claims.append({**claim.model_dump(), 'source_type': claim_source['type'],
+-                    'evidence_state': 'supplier_stated' if same_site and claim_source['type'] == 'page' else 'unresolved',
++                    'evidence_state': 'directory_lead' if claim_source.get('source_family')=='directory' else 'supplier_stated' if same_site and claim_source['type'] == 'page' else 'unresolved',
+                     'source_relationship': 'supplier' if same_site else 'third_party_or_record', 'retrieved_at': claim_source.get('retrieved_at')})
+             entry = {**candidate.model_dump(), 'claims': claims, 'website': website, 'source_type': source['type'], 'evidence_state': source_state(source)}
+             match = next((item for item in state['candidates'] if item['website'] == website and item['name'] == candidate.name), None)

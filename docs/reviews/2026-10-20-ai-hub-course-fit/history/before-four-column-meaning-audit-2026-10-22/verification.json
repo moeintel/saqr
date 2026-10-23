@@ -1,0 +1,200 @@
+{
+  "date": "2026-10-22",
+  "weeks": 14,
+  "concepts": 80,
+  "columns": 6,
+  "renderedCopyFields": 1840,
+  "unchangedRenderedFields": 1440,
+  "simpleFields": 320,
+  "originalCourseNameFields": 80,
+  "allPriorConceptDataPreserved": true,
+  "columnsFourFiveSixByteIdentical": true,
+  "technicalDetailExact": true,
+  "choiceCounts": {
+    "use": 42,
+    "class": 18,
+    "later": 20
+  },
+  "filterDecisionAndResizeCodeUnchanged": true,
+  "stylesheetByteIdentical": true,
+  "masterMatchesLock": true,
+  "protectedSourceFilesUnchanged": 20,
+  "previousViewPreserved": true,
+  "filesOutsideReviewWrittenByThisTask": [],
+  "concurrentExternalChangesObserved": [
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_review.py",
+    "web/src/settings-center.js"
+  ],
+  "browserCheck": {
+    "date": "2026-10-22",
+    "status": "pass",
+    "rendered": {
+      "columns": 6,
+      "detailsClosed": true,
+      "mismatches": [],
+      "originalCourseNames": 80,
+      "rows": 80,
+      "simpleFields": 320,
+      "unchangedDecisionFields": 320,
+      "weeks": 14
+    },
+    "preferencesBefore": {
+      "choices": [
+        [
+          "decision-concept-01-01",
+          "use"
+        ],
+        [
+          "decision-concept-01-02",
+          "later"
+        ],
+        [
+          "decision-concept-01-03",
+          "use"
+        ],
+        [
+          "decision-concept-01-04",
+          "later"
+        ],
+        [
+          "decision-concept-01-05",
+          "test"
+        ],
+        [
+          "decision-concept-01-06",
+          "use"
+        ],
+        [
+          "decision-concept-01-07",
+          "use"
+        ],
+        [
+          "decision-concept-02-02",
+          "use"
+        ],
+        [
+          "decision-concept-02-03",
+          "use"
+        ],
+        [
+          "decision-concept-04-01",
+          "use"
+        ],
+        [
+          "decision-concept-04-06",
+          "use"
+        ]
+      ],
+      "filters": [
+        {
+          "id": "recommendation-filter",
+          "selected": [
+            "use"
+          ]
+        },
+        {
+          "id": "personal-filter",
+          "selected": []
+        }
+      ],
+      "summary": "42 of 80 concepts · 11 personal choices",
+      "widths": [
+        "9.78993%",
+        "14.8433%",
+        "19.0036%",
+        "19.7528%",
+        "21.9896%",
+        "14.6207%"
+      ]
+    },
+    "preferencesAfter": {
+      "choices": [
+        [
+          "decision-concept-01-01",
+          "use"
+        ],
+        [
+          "decision-concept-01-02",
+          "later"
+        ],
+        [
+          "decision-concept-01-03",
+          "use"
+        ],
+        [
+          "decision-concept-01-04",
+          "later"
+        ],
+        [
+          "decision-concept-01-05",
+          "test"
+        ],
+        [
+          "decision-concept-01-06",
+          "use"
+        ],
+        [
+          "decision-concept-01-07",
+          "use"
+        ],
+        [
+          "decision-concept-02-02",
+          "use"
+        ],
+        [
+          "decision-concept-02-03",
+          "use"
+        ],
+        [
+          "decision-concept-04-01",
+          "use"
+        ],
+        [
+          "decision-concept-04-06",
+          "use"
+        ]
+      ],
+      "filters": [
+        {
+          "id": "recommendation-filter",
+          "selected": [
+            "use"
+          ]
+        },
+        {
+          "id": "personal-filter",
+          "selected": []
+        }
+      ],
+      "summary": "42 of 80 concepts · 11 personal choices",
+      "widths": [
+        "9.78993%",
+        "14.8433%",
+        "19.0036%",
+        "19.7528%",
+        "21.9896%",
+        "14.6207%"
+      ]
+    },
+    "preferencesIdentical": true,
+    "preferenceActionsPerformed": [],
+    "courseNameControl": "Opened first row: Production lifecycle & inference harness is visible under Course name; reload restored collapsed view.",
+    "visualCheck": "Week one inspected: plain topic bullets, short meanings and Has now/Not yet align across rows; columns four/five unchanged; no clipping or width changes.",
+    "preferenceRegressionTests": {
+      "passed": 7,
+      "failed": 0
+    }
+  },
+  "finalScopeCheck": {
+    "outsideReviewChangedSinceBaseline": [
+      "backend/src/saqr/workflows/market_research.py",
+      "backend/src/saqr/workflows/research_review.py",
+      "web/src/settings-center.js"
+    ],
+    "filesOutsideReviewWrittenByThisTask": [],
+    "frozenReviewInputsExact": true,
+    "masterLock": "pass",
+    "previousViewArchiveVerified": true
+  }
+}

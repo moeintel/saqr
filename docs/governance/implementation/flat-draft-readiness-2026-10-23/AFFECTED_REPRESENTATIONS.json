@@ -1,0 +1,39 @@
+{
+  "backend_source": [
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/research_correction.py",
+    "backend/src/saqr/workflows/research_privacy.py"
+  ],
+  "tests": [
+    "tests/integration/test_draft_format_correction.py",
+    "tests/integration/test_flat_draft_completion.py"
+  ],
+  "current_docs": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "docs/architecture.md",
+    "docs/REPOSITORY_AUTHORITY.md",
+    "web/src/settings-center.js"
+  ],
+  "concepts": {
+    "file": "five-agents-concepts.html",
+    "exactly": [
+      "team/explanation",
+      "team/map",
+      "research/explanation",
+      "research/map"
+    ],
+    "other_eight": "preserve exact"
+  },
+  "snapshot_chain_helpers": [
+    "web/tests/helpers/local-login-successor.js",
+    "web/tests/completion-audit.test.js",
+    "web/tests/requirement-screening.test.js"
+  ],
+  "current_review": "docs/reviews/2026-10-23-flat-draft-readiness/index.html",
+  "current_governance": "docs/governance/implementation/flat-draft-readiness-2026-10-23/",
+  "predecessor_notice_only": "docs/reviews/2026-10-23-complete-source-review/index.html",
+  "local_services": "Synchronize API/research/retrieval after all checks, same private config. Collection stays stopped. Temporary final-answer-only observer/finite awake support removed after the one test."
+}

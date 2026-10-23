@@ -20,6 +20,8 @@ class CollectionRequests:
 
     def admitted(self, connection, row, token):
         from saqr.contracts.supplier_index import CollectionJob
+        from saqr.workflows.research_authorization import collection_guard
+        collection_guard(self.database,row['id'],connection)
         spec=CollectionJob.model_validate(read_json(row['input_json']))
         config_id, config=self.index.configuration(connection)
         self.index.profile(row['source_id'],connection,version=row['source_version'])

@@ -331,19 +331,19 @@ class SupplierCollection:
                'sampling_seed':hashlib.sha256(json_text([profile.id,profile.version,config_id,config.budget_window,VERSION]).encode()).hexdigest(),
                'releases':[],'release_candidates':[],'catalogues':{},'candidates':[],'archives_selected':False,
                'coverage':{'catalogue_blocks_inspected':0,'capture_rows_inspected':0,'archived_leads':0,'current_pages':0,'denied_sources':0,'new_companies':0,'duplicates':0,'cutoffs':[],
-                 'limitations':['Bounded sampled archive/catalogue coverage; the wider web is not exhaustively searched.','Configured Dubai scope is a hint, not evidence of a supplier service area.']}}
+                 'limitations':['Bounded sampled archive/catalogue coverage; the wider web is not exhaustively searched.','Configured '+profile.area+' scope is a hint, not evidence of a supplier service area.']}}
         self.index.require_storage(connection,262144+len(json_text(state).encode())*8)
         usage={'requests':0,'bytes':0,'published':0,'failures':0,'reserved_bytes':0,'elapsed_seconds':0,'cost_aed':'0','reserved_cost_aed':'0'}
         connection.execute('INSERT INTO index_jobs VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
             (ident,spec.request_key,profile.id,profile.version,config_id,config.budget_window or 'fixture',actor,'queued',json_text(spec.model_dump()),json_text(usage),None,None,later(spec.seconds),'',now,now,json_text(state)))
-        self._auto_enqueue(connection,ident,state,'releases',COLLECTIONS,{},100)
+        self._auto_enqueue(connection,ident,state,'releases',COLLECTIONS,{},10 if recipe.get('strategy') else 100)
         for url in profile.seed_urls:
             self._auto_enqueue(connection,ident,state,'page',url,{'seed':True},50)
         for source in self.index.snapshot()['profiles']:
             if source['id']==profile.id or source['kind']!='trusted_hub' or source['fixture']!=spec.fixture or source['permission']!='permitted':continue
             if any(source[k]!=getattr(profile,k) for k in ('category','area','language')):continue
             for url in source['seed_urls']:
-                self._auto_enqueue(connection,ident,state,'page',url,{'seed':True,'hub_profile':source['id'],'hub_version':source['version']},50)
+                self._auto_enqueue(connection,ident,state,'page',url,{'seed':True,'hub_profile':source['id'],'hub_version':source['version']},100 if recipe.get('strategy') else 50)
         connection.execute('UPDATE index_jobs SET state_json=? WHERE id=?',(json_text(state),ident))
         self.index.event(connection,'automatic_collection_requested',{'recipe_version':recipe['version'],'mode':spec.mode},actor=actor,job_id=ident)
         return self.job(ident,connection)
@@ -352,17 +352,24 @@ class SupplierCollection:
         from saqr.integrations.search.common_crawl_catalogue import normalized_address
         url=normalized_address(url)
         identity=[kind,url] if kind in {'page','robots'} else [kind,url,data]
+        if kind=='robots' and data.get('robots_origin'):identity.append(data['robots_origin'])
         key=hashlib.sha256(json_text(identity).encode()).hexdigest()
         if connection.execute('SELECT id FROM index_urls WHERE job_id=? AND request_key=?',(ident,key)).fetchone():return
         if connection.execute('SELECT count(*) FROM index_urls WHERE job_id=?',(ident,)).fetchone()[0]>=state['recipe']['queue_items']:
             if 'Queue item allowance reached' not in state['coverage']['cutoffs']:state['coverage']['cutoffs'].append('Queue item allowance reached')
             return
+        if kind=='sitemap':
+            known=[r[0] for r in connection.execute("SELECT url FROM index_urls WHERE job_id=? AND work_kind='sitemap'",(ident,))]
+            if sum(urlsplit(u).hostname==urlsplit(url).hostname for u in known)>=2:
+                reason='Two sitemap requests per host reached'
+                if reason not in state['coverage']['cutoffs']:state['coverage']['cutoffs'].append(reason)
+                return
         if kind=='page':
             from saqr.integrations.search.common_crawl_catalogue import company_key
             company=company_key(url);data={**data,'company':company}
             existing=[read_json(r[0]) for r in connection.execute("SELECT request_json FROM index_urls WHERE job_id=? AND work_kind='page'",(ident,))]
-            companies={r['company'] for r in existing}
-            if company not in companies and len(companies)>=state['recipe']['companies']:
+            companies={r['company'] for r in existing if not r.get('hub_profile')}
+            if not data.get('hub_profile') and company not in companies and len(companies)>=state['recipe']['companies']:
                 if 'Supplier company allowance reached' not in state['coverage']['cutoffs']:state['coverage']['cutoffs'].append('Supplier company allowance reached')
                 return
             if sum(r['company']==company for r in existing)>=state['recipe']['pages_per_company']:
@@ -377,6 +384,7 @@ class SupplierCollection:
         host=urlsplit(public_url(url)).hostname
         recipe=state['recipe']
         if any(host==deny or host.endswith('.'+deny) for deny in recipe['deny_hosts']):raise ValueError('Source denied by reviewed public-site rule')
+        if data.get('hub_profile') and data['hub_profile'] in state.get('quarantined_hubs',[]):raise ValueError('Reviewed hub quarantined for this finite job')
         if data.get('hub_profile'):
             hub=self.index.profile(data['hub_profile'],connection,version=data['hub_version'])
             if host not in hub.named_hosts:raise ValueError('Source is outside its reviewed hub hosts')
@@ -436,18 +444,23 @@ class SupplierCollection:
             work=dict(work);data=read_json(work['request_json'])
             if row['deadline']<=utc_now():
                 connection.execute("UPDATE index_jobs SET status='partial',reason='Collection time allowance exhausted' WHERE id=?",(ident,));return self.job(ident,connection)
-            if work['work_kind'] in {'page','robots'}:
+            if work['work_kind'] in {'page','robots','sitemap'}:
                 try:hub=self._auto_admit_site(profile,state,work['url'],data,connection)
                 except ValueError as exc:
                     state['coverage']['denied_sources']+=1
                     connection.execute("UPDATE index_urls SET status='failed',result_json=? WHERE id=?",(json_text({'error':str(exc)}),work['id']))
                     connection.execute('UPDATE index_jobs SET state_json=? WHERE id=?',(json_text(state),ident));return self.job(ident,connection)
-                if work['work_kind']=='page':
+                if work['work_kind'] in {'page','sitemap'}:
                     origin=urlunsplit((*urlsplit(work['url'])[:2],'','',''));origin_key=('fixture:' if spec.fixture else 'live:')+origin
                     robots=connection.execute('SELECT * FROM index_origins WHERE origin=?',(origin_key,)).fetchone()
                     current=robots and robots['robots_checked_at'] and datetime.fromisoformat(robots['robots_checked_at'])>datetime.now(UTC)-timedelta(hours=24)
                     if not current:
-                        self._auto_enqueue(connection,ident,state,'robots',origin+'/robots.txt',data,work['priority']+1)
+                        failed_robots=connection.execute("SELECT 1 FROM index_urls WHERE job_id=? AND work_kind='robots' AND (url=? OR json_extract(request_json,'$.robots_origin')=?) AND status IN ('failed','discarded')",(ident,origin+'/robots.txt',origin)).fetchone()
+                        if failed_robots:
+                            state['coverage']['denied_sources']+=1
+                            connection.execute("UPDATE index_urls SET status='failed',result_json=? WHERE id=?",(json_text({'error':'Current robots access unavailable; page not dispatched'}),work['id']))
+                            connection.execute('UPDATE index_jobs SET state_json=? WHERE id=?',(json_text(state),ident));return self.job(ident,connection)
+                        self._auto_enqueue(connection,ident,state,'robots',origin+'/robots.txt',{**data,'robots_origin':origin,'robots_chain':[origin+'/robots.txt']},work['priority']+1)
                         connection.execute('UPDATE index_urls SET due_at=? WHERE id=?',(utc_now() if spec.fixture else later(2),work['id']))
                         connection.execute('UPDATE index_jobs SET state_json=? WHERE id=?',(json_text(state),ident));return self.job(ident,connection)
                     parser=RobotFileParser();parser.parse(read_json(robots['robots_json'],{}).get('text','').splitlines())
@@ -464,7 +477,7 @@ class SupplierCollection:
             result=requests.perform(ident,work['id'],token,payload)
             if result['status'] in {429,503}:
                 raise ValueError('Source returned '+str(result['status'])+'; explicit safe retry required')
-            if result['status'] not in {200,206} and not (work['work_kind'] in {'robots','probe'} and result['status'] in {404,410}) and not (work['work_kind']=='page' and result['status'] in {301,302,303,307,308}):
+            if result['status'] not in {200,206} and not (work['work_kind'] in {'robots','probe'} and result['status'] in {404,410}) and not (work['work_kind'] in {'page','robots'} and result['status'] in {301,302,303,307,308}):
                 raise ValueError('Source returned HTTP '+str(result['status']))
             parsed=self._auto_parse(work,state,result)
             # Only validated immutable ranges may be reused by another checkpoint.
@@ -477,7 +490,7 @@ class SupplierCollection:
             usage=read_json(current['usage_json']);usage['elapsed_seconds']+=monotonic()-started
             try:
                 requests.admitted(connection,current,token)
-                if work['work_kind'] in {'page','robots'}:self._auto_admit_site(profile,state,work['url'],data,connection)
+                if work['work_kind'] in {'page','robots','sitemap'}:self._auto_admit_site(profile,state,work['url'],data,connection)
                 admitted=True
             except ValueError:admitted=False
             status='queued'
@@ -494,6 +507,33 @@ class SupplierCollection:
                     state,usage=saved_state,saved_usage
                     error='Source result rejected: '+str(exc)[:240];work_status='failed'
             if error:usage['failures']+=1;status='partial'
+            # A fully received unsupported page is a failed item, not authority
+            # to enlarge its allowance or abandon other admitted work. Unknown
+            # usage, changed admissions and metadata identity errors still stop.
+            content_rejections=('Selected archived page exceeds its allowance',
+                'Decoded public page exceeds its allowance or is truncated',
+                'Public page exceeds its text allowance','Public source has no useful readable text',
+                'Public reader accepts HTML or plain text only','Unsupported public page encoding',
+                'Collection response exceeds its reservation')
+            if error and admitted and result is not None and work['work_kind'] in {'archive','page'} and any(note in error for note in content_rejections):
+                status='queued'
+                state['coverage']['failed_content_items']=state['coverage'].get('failed_content_items',0)+1
+            if state['recipe'].get('strategy') and admitted and error and work['work_kind'] in {'page','robots','sitemap'}:
+                # Ordinary unreadable/denied public work consumes its reservation and settles once.
+                # Identity/admission failures do not take this path, and uncertain GETs never replay.
+                recoverable=('Source returned HTTP ','Source returned 429','Source returned 503',
+                    'Robots redirect ', 'Robots content ',
+                    'Collection response exceeds its reservation','Collection request exceeded total time',
+                    'ConnectTimeout','ReadTimeout','ConnectError','gaierror','SSLError','CERTIFICATE_VERIFY_FAILED','NameResolutionError','ParseError','Unsafe or oversized sitemap','Unsupported sitemap root','Public source has no useful readable text',
+                    'Public reader accepts HTML or plain text only','Public page exceeds','Decoded public page exceeds')
+                if any(reason in error for reason in recoverable):
+                    status='queued';state['coverage']['failed_content_items']=state['coverage'].get('failed_content_items',0)+1
+            if state['recipe'].get('strategy') and admitted and error and 'Reviewed source markers changed' in error and data.get('hub_profile'):
+                quarantined=state.setdefault('quarantined_hubs',[])
+                if data['hub_profile'] not in quarantined:quarantined.append(data['hub_profile'])
+                connection.execute("UPDATE index_urls SET status='discarded',result_json=? WHERE job_id=? AND status='queued' AND json_extract(request_json,'$.hub_profile')=?",(json_text({'error':'Reviewed hub quarantined; source review required'}),ident,data['hub_profile']))
+                state['coverage']['cutoffs'].append('One reviewed hub quarantined after content-marker change')
+                status='queued'
             if not admitted:status=current['status'] if current['status'] in {'paused','stopped'} else 'partial'
             if error and 'stage byte allowance' in error:
                 # Preserve other lanes' allocations; settle them, but retain a partial outcome.
@@ -510,7 +550,7 @@ class SupplierCollection:
                 except (ValueError,TypeError):delay=60
                 origin=urlunsplit((*urlsplit(work['url'])[:2],'','',''));key=('fixture:' if spec.fixture else 'live:')+origin
                 connection.execute('UPDATE index_origins SET next_at=MAX(next_at,?) WHERE origin=?',(later(min(86400,max(2,delay))),key))
-            connection.execute('UPDATE index_urls SET status=?,result_json=? WHERE id=?',(work_status,json_text({'error':error or (None if admitted else 'Late result discarded'),'bytes':len(result['body']) if result else None}),work['id']))
+            connection.execute('UPDATE index_urls SET status=?,result_json=? WHERE id=?',(work_status,json_text({'error':error or (None if admitted else 'Late result discarded'),'bytes':len(result['body']) if result else None,**({'diagnostics':parsed.get('diagnostics',[])} if isinstance(parsed,dict) and work['work_kind']=='archive' else {})}),work['id']))
             connection.execute('UPDATE index_jobs SET status=?,reason=?,state_json=?,usage_json=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE id=?',(status,error or ('' if admitted else 'Late result fenced by current controls'),json_text(state),json_text(usage),utc_now(),ident))
             self.index.event(connection,'automatic_checkpoint',{'kind':work['work_kind'],'status':status,'error':error},actor=current['actor'],job_id=ident)
         return self.job(ident)
@@ -563,9 +603,18 @@ class SupplierCollection:
         if kind=='cdx':return cat.captures(body,data['crawl'],AutomaticDiscovery.model_validate(state['recipe']))
         if kind=='archive':
             from saqr.integrations.search.reader import parse_collection_archive
-            return parse_collection_archive(body,terms=state['terms'],expected=data)
+            return parse_collection_archive(body,terms=state['terms'],expected=data,diagnostics=True) if state['recipe'].get('strategy') else parse_collection_archive(body,terms=state['terms'],expected=data)
+        if kind=='sitemap':
+            from saqr.workflows.focused_discovery import sitemap_urls
+            return sitemap_urls(body,work['url'])
         if kind=='robots':
-            text='User-agent: *\nAllow: /' if result['status']==404 else body.decode('utf-8',errors='replace')
+            if result['status'] in {301,302,303,307,308}:
+                from saqr.workflows.focused_discovery import robots_redirect
+                target,chain=robots_redirect(work['url'],headers.get('location',''),data.get('robots_chain',[]))
+                return {'redirect':target,'redirect_chain':chain}
+            text='User-agent: *\nAllow: /' if result['status'] in {404,410} else body.decode('utf-8',errors='replace')
+            if result['status']==200 and (headers.get('content-type','').split(';')[0].strip().lower() not in {'','text/plain'} or re.search(r'<(?:html|!doctype)',text,re.I)):
+                raise ValueError('Robots content is not a plain-text policy')
             return {'text':text}
         if result['status'] in {301,302,303,307,308}:
             from urllib.parse import urljoin
@@ -604,7 +653,11 @@ class SupplierCollection:
                     for i,point in enumerate(points):self._auto_enqueue(connection,ident,state,'sample',work['url'],{'crawl':data['crawl'],'prefix':data['suffix']+',','point':point,'first':i==0},80)
         elif kind=='sample' and parsed:
             count=connection.execute("SELECT count(*) FROM index_urls WHERE job_id=? AND work_kind='cdx'",(ident,)).fetchone()[0]
-            if count>=recipe['catalogue_blocks']:
+            if parsed['length']>cat.BLOCK_LIMIT:
+                coverage['oversized_catalogue_blocks']=coverage.get('oversized_catalogue_blocks',0)+1
+                note='Sampled catalogue block exceeds the retained 1 MiB download limit; skipped before admission'
+                if note not in coverage['cutoffs']:coverage['cutoffs'].append(note)
+            elif count>=recipe['catalogue_blocks']:
                 coverage['cutoffs'].append('Catalogue block allowance reached')
             else:
                 block={k:parsed[k] for k in ('part','offset','length')}
@@ -615,8 +668,38 @@ class SupplierCollection:
             state['candidates']=cat.select_candidates(state['candidates']+rows,AutomaticDiscovery.model_validate(recipe),state['sampling_seed'])
             coverage['candidate_rows_considered']=coverage.get('candidate_rows_considered',0)+len(rows)
             coverage['candidate_selection_limited']=before>len(state['candidates'])
+        elif kind=='sitemap':
+            coverage['sitemaps_inspected']=coverage.get('sitemaps_inspected',0)+1
+            from saqr.workflows.focused_discovery import prioritized_links
+            if parsed['nested']:
+                for target in sorted(parsed['urls'],key=lambda u:('page' not in u.casefold(),u))[:1]:
+                    if work['depth']<1:self._auto_enqueue(connection,ident,state,'sitemap',target,data,75,parent=work['url'],depth=work['depth']+1)
+            else:
+                for target in prioritized_links(work['url'],parsed['urls'],{},state['terms'])[:20]:
+                    from saqr.workflows.focused_discovery import link_priority
+                    self._auto_enqueue(connection,ident,state,'page',target,{},link_priority(target,'',state['terms']),parent=work['url'],depth=1)
         elif kind=='robots':
-            origin=urlunsplit((*urlsplit(work['url'])[:2],'','',''));key=('fixture:' if spec.fixture else 'live:')+origin
+            if parsed.get('redirect'):
+                origin=data.get('robots_origin') or urlunsplit((*urlsplit(work['url'])[:2],'','',''))
+                try:
+                    self._auto_admit_site(profile,state,origin+'/robots.txt',data,connection)
+                    self._auto_admit_site(profile,state,parsed['redirect'],data,connection)
+                except ValueError as exc:raise ValueError('Robots redirect rejected: '+str(exc)) from None
+                self._auto_enqueue(connection,ident,state,'robots',parsed['redirect'],
+                    {**data,'robots_origin':origin,'robots_chain':parsed['redirect_chain']},work['priority']+1,parent=work['url'])
+                coverage['robots_redirects']=coverage.get('robots_redirects',0)+1
+                self.index.require_storage(connection,131072+len(json_text(state).encode())*8)
+                return
+            if recipe.get('strategy'):
+                from urllib.parse import urljoin
+                candidates=[line.split(':',1)[1].strip() for line in parsed['text'].splitlines() if line.lower().startswith('sitemap:')]
+                for target in candidates[:1]:
+                    try:target=public_url(urljoin(work['url'],target))
+                    except ValueError:continue
+                    if urlsplit(target).hostname==urlsplit(work['url']).hostname:
+                        self._auto_enqueue(connection,ident,state,'sitemap',target,data,75,parent=work['url'])
+            origin=data.get('robots_origin') or urlunsplit((*urlsplit(work['url'])[:2],'','',''));key=('fixture:' if spec.fixture else 'live:')+origin
+            parsed={**parsed,'source_url':work['url'],'redirect_chain':data.get('robots_chain',[work['url']])}
             parser=RobotFileParser();parser.parse(parsed['text'].splitlines())
             delay=parser.crawl_delay('Saqr-Research') or parser.crawl_delay('*') or 2
             rate=parser.request_rate('Saqr-Research') or parser.request_rate('*')
@@ -625,7 +708,15 @@ class SupplierCollection:
                                (json_text(parsed),utc_now(),utc_now() if spec.fixture else later(max(2,delay)),key))
         elif kind in {'archive','page'}:
             state['phase']='archive_reading' if kind=='archive' else 'current_checks'
-            documents=parsed if kind=='archive' else parsed['documents'];links=[] if kind=='archive' else parsed['links']
+            documents=(parsed['documents'] if isinstance(parsed,dict) else parsed) if kind=='archive' else parsed['documents']
+            links=[] if kind=='archive' else parsed['links']
+            if kind=='archive' and isinstance(parsed,dict):
+                diagnostics=parsed.get('diagnostics',[])
+                for item in diagnostics:
+                    reason=item['reason'];coverage.setdefault('archive_outcomes',{})[reason]=coverage.setdefault('archive_outcomes',{}).get(reason,0)+1
+                # Only a fully identity-validated, safely decoded nonmatch can request an independent current check.
+                if not documents and any(d['reason'] in {'empty_extraction','no_service_terms'} for d in diagnostics):
+                    self._auto_enqueue(connection,ident,state,'page',data['target'],{'capture':data},80,parent=data['target'])
             if data.get('seed'):
                 hub=self.index.profile(data['hub_profile'],connection,version=data['hub_version']) if data.get('hub_profile') else profile
                 if not spec.fixture and not hub.required_markers:raise ValueError('Live hub needs reviewed content markers')
@@ -635,11 +726,14 @@ class SupplierCollection:
             admission=self.index.admission_version(source,AutomaticDiscovery.model_validate(recipe))
             for doc in documents:
                 links+=doc.pop('links',[])
+                if recipe.get('strategy') and not data.get('seed') and not any(t.casefold() in doc['text'].casefold() for t in state['terms']):
+                    coverage['irrelevant_pages']=coverage.get('irrelevant_pages',0)+1
+                    continue
                 doc.update(scope_hint=profile.area,discovery={'job_id':ident,'selector_version':state['selector_version'],'recipe_version':recipe['version'],
                     'admission_version':admission,'route':'archive' if kind=='archive' else 'hub' if data.get('seed') else 'current_original' if data.get('capture') else 'observed_link',
                     'parent_url':work['parent_url'],'crawl':data.get('crawl') or (data.get('capture') or {}).get('crawl'),'capture_target':data.get('target')},parent_url=work['parent_url'])
                 if kind=='page':
-                    doc['family']='directory' if data.get('seed') else 'supplier'
+                    doc['family']='directory' if data.get('seed') or data.get('hub_profile') else 'supplier'
                     for line in doc['text'].splitlines():
                         if any(t.casefold() in line.casefold() for t in recipe['location_terms']) and any(t.casefold() in line.casefold() for t in state['terms']):
                             # This remains exact text for later interpretation, not qualification.
@@ -655,8 +749,18 @@ class SupplierCollection:
                 if kind=='archive':self._auto_enqueue(connection,ident,state,'page',doc['url'],{'capture':data},40,parent=doc['url'])
             relevant=any(t.casefold() in doc['text'].casefold() for doc in documents for t in state['terms'])
             if (relevant or not documents) and work['depth']<spec.max_depth:
+                if recipe.get('strategy'):
+                    from saqr.workflows.focused_discovery import prioritized_links
+                    links=prioritized_links(work['url'],links,parsed.get('link_labels',{}) if isinstance(parsed,dict) else {},state['terms'])
                 for url in list(dict.fromkeys(links))[:20]:
-                    self._auto_enqueue(connection,ident,state,'page',url,{},35,parent=work['url'],depth=work['depth']+1)
+                    next_data={}
+                    if data.get('hub_profile') and urlsplit(url).hostname==urlsplit(work['url']).hostname:
+                        next_data={'hub_profile':data['hub_profile'],'hub_version':data['hub_version'],'hub_follow':True}
+                    priority=35
+                    if recipe.get('strategy'):
+                        from saqr.workflows.focused_discovery import link_priority
+                        priority=link_priority(url,parsed.get('link_labels',{}).get(url,''),state['terms'])
+                    self._auto_enqueue(connection,ident,state,'page',url,next_data,priority,parent=work['url'],depth=work['depth']+1)
         self.index.require_storage(connection,131072+len(json_text(state).encode())*8)
 
     def next_job(self, *, fixture=False):

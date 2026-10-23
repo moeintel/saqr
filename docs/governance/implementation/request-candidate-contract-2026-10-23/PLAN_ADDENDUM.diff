@@ -1,0 +1,73 @@
+--- a/backend/src/saqr/workflows/research_methods.py
++++ b/backend/src/saqr/workflows/research_methods.py
+@@ -60,6 +60,7 @@
+     if state.get('request_facts_policy')=='request-candidate-v1':
+         data.update(request_facts_policy=state['request_facts_policy'],
+             confirmed_request_facts=state.get('confirmed_request_facts',[]),assessment_basis=state.get('assessment_basis'),
++            completion_proposal=state.get('completion_proposal'),
+             candidate_history=state.get('candidate_history',[]))
+     data['recorded_answers'] = [{key: item.get(key) for key in ('question', 'answer', 'answer_supported',
+         'answer_evidence_id', 'requirement_version')} for item in state.get('supplier_questions', []) if item.get('answer')]
+@@ -93,6 +94,11 @@
+         if not any(old['item_id'] == item['item_id'] for old in items): items.append(item)
+ 
+     if state.get('request_facts_policy')=='request-candidate-v1':
++        if state.get('completion_proposal'):
++            rationale_refs=[packet(item['source_id'],item['passage']) for c in state.get('candidates',[]) for item in [c,*c.get('claims',[])]]
++            rationale_refs += [packet(f['source_id'],f['passage']) for f in state.get('findings',[])]
++            add('completion_rationale',state['completion_proposal']['rationale'],'',rationale_refs,
++                check='Review this proposed completion explanation too. Execution facts establish operations only. Saved-only mode does not attempt new collection; a cutoff never proves collection or market exhaustion. Supplier claims still require exact source evidence.')
+         for fact in state.get('confirmed_request_facts',[]):
+             add('request_fact','Buyer-provided '+fact['label']+': '+fact['value'],'',[],
+                 request_fact=fact,check='Verify the quoted buyer request only. This is not supplier evidence; unknown values stay unknown.')
+--- a/backend/src/saqr/workflows/research_order.py
++++ b/backend/src/saqr/workflows/research_order.py
+@@ -363,6 +363,8 @@
+     for c in a.conditions:
+         if c.area not in state['plan'] or not set(c.source_refs)<=set(sources):raise ValueError('Coverage needs a current plan area and source references')
+         if state.get('unified') and c.request_key=='goal':continue
++        if request_facts_enabled(state) and c.request_key=='supplier_target' and (c.status=='needs_supplier' or c.gap_owner!=('none' if c.status=='supported' else 'public_source')):
++            raise ValueError('The supplier-count target is research coverage, not a supplier-only question; an unresolved target belongs to public_source')
+         purpose=claim_purpose(state,c.request_key.removeprefix('req:'),expected[c.request_key]['text'])
+         if c.status=='supported':
+             if c.gap_owner!='none' or not c.source_refs:raise ValueError('Supported coverage requires eligible current source evidence')
+--- a/backend/src/saqr/workflows/market_research.py
++++ b/backend/src/saqr/workflows/market_research.py
+@@ -1094,8 +1094,12 @@
+             'shared_remaining_aed': shared['remaining_aed'], 'closure_reserve': self._closure_allowance(state,case_id=case_id)}
+ 
+     def _review_base(self,case_id,state):
+-        from saqr.workflows.research_privacy import execution_facts
+-        return {**({'confirmed_request_facts':state.get('confirmed_request_facts',[]),
++        from saqr.workflows.research_privacy import execution_facts,public_source
++        by_id={source['id']:source for source in state['sources']}
++        public_refs=[c['candidate_ref'] for c in state['candidates'] if public_source(by_id[c['source_id']]) and c.get('candidate_ref')]
++        return {**({'public_candidate_selection':{'origin':'native_retained_public_proposals','candidate_refs':public_refs,'count':len(public_refs),
++                    'meaning':'Current retained public proposals only; not a count of eligible, qualified or all market suppliers.'},
++                'confirmed_request_facts':state.get('confirmed_request_facts',[]),
+                 'public_selection_eligibility':state.get('assessment_basis',{}),
+                 'request_fact_review_rule':'Buyer facts establish only what was requested/provided, not supplier truth. Native selection/eligibility describes research activity only; supplier assertions still need their own exact evidence.'}
+                 if order_rules.request_facts_enabled(state) else {}),
+@@ -1565,7 +1569,7 @@
+             context['working_candidates']=[{'candidate_ref':c['candidate_ref'],'name':c['name'],'website':c['website'],
+                 'source_id':c['source_id'],'summary':c['summary'],'quote_ref':evidence_reference(retained[c['source_id']],c['passage']),
+                 'claims':[{**{k:x[k] for k in ('claim_key','statement','source_id')},'quote_ref':evidence_reference(retained[x['source_id']],x['passage'])} for x in c.get('claims',[])]} for c in working]
+-            context['candidate_update_instruction']='Address every retained claim_key exactly once inside its supplier, correcting its wording with its own exact quote. Use every working candidate_ref exactly once for corrections, with the same name and source. Omission retains old wording and is not removal. An empty website preserves its established website. New suppliers use candidate_ref=empty string.'
++            context['candidate_update_instruction']='Requested supplier count is research coverage, never needs_supplier; any shortfall belongs to public_source. Copy plan exactly from context.plan, without extra stages. Address every retained claim_key exactly once inside its supplier, correcting its wording with its own exact quote. Use every working candidate_ref exactly once for corrections, with the same name and source. Omission retains old wording and is not removal. An empty website preserves its established website. New suppliers use candidate_ref=empty string.'
+             prefix,separator,_=prompt.partition('\n');prompt=prefix+' Confirmed_request_facts describe only the buyer request, not supplier proof. Supplier requirements remain in research_conditions. '+separator+json_text(context)
+         if context.get('public_draft_format_feedback'):
+             prefix,separator,body=prompt.partition('\n')
+@@ -1640,6 +1644,13 @@
+                 schema['properties']['candidates']={'type':'array','maxItems':8 if references else 0,
+                     'items':{'$ref':'#/$defs/ResearchCandidate'}}
+                 if order_rules.request_facts_enabled(state):
++                    schema['properties']['plan']['const']=state['plan']
++                    schema['properties']['plan']['description']='Copy the exact confirmed native plan array; do not add, remove or rename stages.'
++                    schema['$defs']['RetrievalCondition']['allOf']=[{'if':{'properties':{'request_key':{'const':'supplier_target'}},'required':['request_key']},
++                        'then':{'properties':{'status':{'enum':['supported','missing','stale','conflict','outside_scope']}},
++                            'if':{'properties':{'status':{'const':'supported'}},'required':['status']},
++                            'then':{'properties':{'gap_owner':{'const':'none'}}},
++                            'else':{'properties':{'gap_owner':{'const':'public_source'}}}}}]
+                     refs=[c['candidate_ref'] for c in state['candidates']]
+                     candidate_schema['properties']['candidate_ref']={'type':'string','enum':['',*refs]}
+                     candidate_schema['required'].append('candidate_ref')

@@ -58,9 +58,19 @@ test('brand predecessor is preserved and viewer changes retain controlled source
   assert.equal(JSON.parse(predecessor).version,brand.previousVersion.version);
   const manifest=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json',import.meta.url)));
   const current=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.10/SOURCE_LOCK.json',import.meta.url)));
+  const layoutRevision=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/rail-legibility-desktop-fit-2026-10-19/ACTIVE_COPY_MANIFEST.json',import.meta.url)));
+  const bodyRevision=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/semantic-project-body-2026-10-19/ACTIVE_COPY_MANIFEST.json',import.meta.url)));
+  const adopted=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2-adoption-2026-10-19/ACTIVE_COPY_MANIFEST.json',import.meta.url)));
+  Object.assign(adopted.files,JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.1-manzoor-adoption-2026-10-19/ACTIVE_COPY_MANIFEST.json',import.meta.url))).files);
+  Object.assign(adopted.files,JSON.parse(readFileSync(new URL('../../docs/governance/implementation/ai-project-consolidation-2026-10-20/ACTIVE_COPY_MANIFEST.json',import.meta.url))).files);
+  Object.assign(adopted.files,JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.2-clarifications-2026-10-20/ACTIVE_COPY_MANIFEST.json',import.meta.url))).files);
+  Object.assign(adopted.files,JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.3-evidence-feasibility-2026-10-20/ACTIVE_COPY_MANIFEST.json',import.meta.url))).files);
+  Object.assign(adopted.files,JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.4-editorial-adoption-2026-10-20/ACTIVE_COPY_MANIFEST.json',import.meta.url))).files);
+  Object.assign(adopted.files,JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.5-simple-example-2026-10-20/ACTIVE_COPY_MANIFEST.json',import.meta.url))).files);
+  Object.assign(adopted.files,JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.6-course-adoption-2026-10-23/ACTIVE_COPY_MANIFEST.json',import.meta.url))).files);
   for(const file of ['index.html','host.css','boot.js','project-appearance.js','viewer-shell.css']){
     const bytes=readFileSync(new URL('../src/ai-project/'+file,import.meta.url));
-    assert.equal(createHash('sha256').update(bytes).digest('hex'),current.activeCopies.files[file]?.sha256||manifest.files[file].sha256);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'),adopted.files[file]?.sha256||bodyRevision.files[file]?.sha256||layoutRevision.files[file]?.sha256||current.activeCopies.files[file]?.sha256||manifest.files[file].sha256);
     assert.match(manifest.files[file].scope,/academic documents and exports preserved/);
   }
 });

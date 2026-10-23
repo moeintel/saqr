@@ -1,0 +1,78 @@
+{
+  "status": "Static and browser checks passed",
+  "nlpWeeks": 14,
+  "nlpConcepts": 47,
+  "aiProductionPointsCovered": 80,
+  "renderedRows": 98,
+  "renderedFields": 1176,
+  "relationships": {
+    "shared": 13,
+    "related": 23,
+    "nlp": 11,
+    "production": 51
+  },
+  "masterExact": true,
+  "protectedFilesExact": 796,
+  "concurrentChangesNotWrittenByThisTask": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/providers/transport.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/research_privacy.py",
+    "backend/src/saqr/workflows/research_review.py",
+    "backend/src/saqr/workflows/unified_research.py",
+    "docs/architecture.md",
+    "five-agents-concepts.html",
+    "web/src/settings-center.js"
+  ],
+  "filesWrittenOutsideNewReview": [],
+  "noRuntimeModelOrCollectionAction": true,
+  "noSavedChoicesChanged": true,
+  "browserChecks": {
+    "active": [
+      "#nlp-week-7"
+    ],
+    "allFieldsVisible": true,
+    "bullets": "disc",
+    "expanders": 0,
+    "fields": 1176,
+    "groups": 0,
+    "notes": 98,
+    "overflow": false,
+    "percentages": 98,
+    "rows": 98,
+    "weekCells": 26,
+    "widths": [
+      "width: 14.408%;",
+      "width: 26.8234%;",
+      "width: 17%;",
+      "width: 19.7686%;",
+      "width: 22%;"
+    ],
+    "widthsPreserved": true,
+    "notesLink": {
+      "active": [
+        "#nlp-week-7"
+      ],
+      "hash": "#coverage-point-n07-03",
+      "notesVisible": true,
+      "overflow": false,
+      "record": "N07.03"
+    },
+    "returnLink": {
+      "hash": "#point-n07-03",
+      "target": "N07.03"
+    }
+  },
+  "allWordsRetained": true,
+  "allOriginalFieldsExact": true,
+  "allOriginalPercentagesExact": true,
+  "original98RowsRetained": true,
+  "noGroupingOrHiddenText": true,
+  "protectedChangesSinceThisFormattingTask": [],
+  "preview": "preview-98-row-format.png"
+}

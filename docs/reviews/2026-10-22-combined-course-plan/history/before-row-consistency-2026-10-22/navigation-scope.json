@@ -1,0 +1,21 @@
+{
+  "request": "Make the combined review page easier to navigate",
+  "before": "Long scroll with separate week links and a view dropdown",
+  "after": "Course tabs, named week selector, previous/next controls; one week visible at a time; source context in disclosures",
+  "required": [
+    "build.py",
+    "index.html",
+    "review.css",
+    "view.js"
+  ],
+  "optional": [],
+  "preserved": [
+    "All 98 rows and 1,176 exact data fields",
+    "All content, recommendations and source data",
+    "Original course maps and saved choices/filters/widths",
+    "Master v2.5, course text and other chat work",
+    "Combined review column widths and storage key"
+  ],
+  "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-navigation-2026-10-22",
+  "approval": "User requested this separate review layout change; no product or proposal change"
+}

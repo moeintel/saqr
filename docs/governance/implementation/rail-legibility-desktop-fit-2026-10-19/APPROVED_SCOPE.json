@@ -1,0 +1,82 @@
+{
+  "date": "2026-10-19",
+  "status": "Applied and verified",
+  "userRequest": "User supplied a screenshot after requesting a fixed top header with the full elegant rail retained.",
+  "before": "A forced 1200px desktop canvas clips the header in the 1108px window, and the restored full rail overlaps navigation text.",
+  "after": "Fit the desktop frame to the viewport. Preserve the fixed header and full-height stationary rail; soften only the measured reading-index band.",
+  "scope": [
+    "Desktop frame minimum width",
+    "Rail contrast behind the navigation only",
+    "Existing navigation geometry update and controlled-copy manifest",
+    "Reserve a clear gap between header text and the tab controls.",
+    "Remove stale 288px artwork reserve from paginated document headings so they wrap within the fitted desktop frame."
+  ],
+  "exclusions": [
+    "All document content, research questions, budgets and exports",
+    "Rail asset/height/position and product behavior",
+    "Mobile/tablet layout"
+  ],
+  "protectedFiles": {
+    "web/src/ai-project/project-data.js": "bebd13eef4ad00101752e269f741419dc9544e442f8febe43a6fd395d63be52d",
+    "web/src/ai-project/sourcing-production-data.js": "57311319c22623d35ad554e2df183385a50c30a088d8682e74a504ecabab24d0",
+    "web/src/ai-project/sourcing-reference-appendix.js": "bc4dd4e92e69ed8213c4c1721ae97a3a54223f804177d0c45d65005dfb86e5e1",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "docs/governance/reference-v1.10/SOURCE_LOCK.json": "14e856cb7a5ebe515b606fa08c016a8365ba7ed494a5dbb0cbc2fcd8dffb5d2c",
+    "brand/BRAND_LOCK.json": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3",
+    "web/src/ai-project/supporting-appendix-business-methods-and-nlp-foundations.pdf": "9a1919c052f795b1b89a967232a3ca1888285c3b80be0caeafc234a8c813d37a",
+    "web/src/ai-project/autonomous-sourcing-presentation.pptx": "1903bdf5839d1a56a8a1c77aebf94bd0188121a404454acf903949a72cdb3231",
+    "web/src/ai-project/proposal-pdfs/autonomous-sourcing-ai-in-production-proposal.pdf": "c8e498fa8e39dba07699ecf4c6c081a6ca6b861b002a33478ba0dbba2fa5592e",
+    "web/src/ai-project/proposal-pdfs/harness-executive-control-production.pdf": "205af41026e49c516f916bc4b62f4e1948b85be957c7cbda16af710c34e9580d",
+    "web/src/ai-project/proposal-pdfs/autonomous-sourcing-project-and-blueprint.pdf": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef",
+    "web/src/ai-project/proposal-pdfs/autonomous-sourcing-ai-it-blueprint.pdf": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef",
+    "web/src/ai-project/proposal-pdfs/autonomous-sourcing-implementation-baseline.pdf": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef",
+    "web/src/ai-project/proposal-pdfs/autonomous-sourcing-ai-in-production-full-detail.pdf": "e23bbed6789143a004ecbde6e8dccb58b095d697eec9ca24eddb7ce49f90370b",
+    "web/src/ai-project/proposal-pdfs/harness-executive-control-capstone.pdf": "58e0e009b32c2db0cc4edd13a63411b4f01b552478159e148509244f61f0fdb1",
+    "web/src/ai-project/proposal-pdfs/harness-executive-control-nlp.pdf": "d74657e2c0196652a75b341cf0efea9d5bf7fdc817fb1cd27b435aea566af765",
+    "web/src/ai-project/proposal-pdfs/autonomous-sourcing-academic-plan.pdf": "5f76a6e667769a1db82bb61b0cc51817ae2705ce6f2749d12ccb1c8e2284e140",
+    "web/src/ai-project/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf": "df27ff7ed2424cc6bad4d6099821c4f95cc22f2eda38629d56df7647192177db",
+    "web/src/ai-project/proposal-pdfs/history/reference-v1.1/harness-executive-control-production.pdf": "1e96c8e724b96be260f18abf0b9300d6919f9ac0357bfaf1aee659da489691ad",
+    "web/src/ai-project/proposal-pdfs/history/reference-v1.1/autonomous-sourcing-ai-in-production-full-detail.pdf": "fb1f63b2bd2723e77213e2cd58483394b063468513964c2932fdcfd11222a893",
+    "web/src/ai-project/proposal-pdfs/history/reference-v1.1/autonomous-market-research-and-supplier-sourcing-full.pdf": "b45d5fd4204222b9a8f13da383c0dbe0c820c42ed7460330cd85801fc98a94ef",
+    "web/src/ai-project/proposal-pdfs/history/reference-v1.3/harness-executive-control-production.pdf": "2081f22ad415f9ae3b2bcb03aa9226b036b1fc9d7b502d68aa1fb889ce966884",
+    "web/src/ai-project/proposal-pdfs/history/reference-v1.3/autonomous-sourcing-ai-in-production-full-detail.pdf": "8e12cff97f340cacf0238e3ddaa96f3470e0997b4266e3c3f5f0de226edd47de",
+    "web/src/ai-project/proposal-pdfs/history/reference-v1.3/autonomous-market-research-and-supplier-sourcing-full.pdf": "a6facd52142c9aba35ddf2c9364d95f729e445ef2a8c07ca6975218b816c6f7e",
+    "web/src/ai-project/proposal-pdfs/history/reference-v1.2/harness-executive-control-production.pdf": "7d91ad11ffb997bd98cfe05b8d19aff4db1cd2bc17b0576fe5f0f510b2d8e11d",
+    "web/src/ai-project/proposal-pdfs/history/reference-v1.2/autonomous-sourcing-ai-in-production-full-detail.pdf": "0bb51b11b093414b83d95151921f0dfce40f4beea8593f4c66d36f43e16e776b",
+    "web/src/ai-project/proposal-pdfs/history/reference-v1.2/autonomous-market-research-and-supplier-sourcing-full.pdf": "a9af18bb7defeddb96c0a03ebb3e541a406789fa47e14ad22c6a27a663c8de23",
+    "web/src/ai-project/history/reference-v1.1/autonomous-sourcing-presentation.pptx": "52406f247ddef0ec0e5e2702a493cdd0f4b492aa37be33e99da635f035a7492f",
+    "web/src/ai-project/history/reference-v1.3/autonomous-sourcing-presentation.pptx": "aaa95d57b06a05ca3744ffdc617fdec85408cc25edc45a5d22e30de6e4b9c172",
+    "web/src/ai-project/history/reference-v1.2/autonomous-sourcing-presentation.pptx": "f42432318a3a1f75d8fb0f4c7294da213aa296dcf8fe3f4a8aee9ac02eb89a35",
+    "web/src/ai-project/COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf": "eeb7d43e0f7986e4cd521b4948dd73562de39dbd8c168106992ff08e16b9bc05",
+    "web/src/ai-project/COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf": "c0721473b4d9f6802408e274a01a9a2413f98d5a5c5d56e213f8510770525b1d",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-discussion.pdf": "7768711a0b9cced1df4362c51947c1f5c0941b3afe88edbed35b1fc3a75021f7",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms.pdf": "a60127f258cc3e7c1d9a48b202de4fee4d9a353db4b2792b1cbecdedd16f2c38",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-sample-2026-09-29.pdf": "f5166720b879083f523f0afd9925615f252b057f9f4153207dbe95d439269515"
+  },
+  "preservedFiles": {
+    "web/src/ai-project/viewer-shell.css": "d7d168bc86f0445aac4388faf415f4f890952b62205f76d8282275feafc4a481",
+    "web/src/ai-project/sourcing-implementation.css": "58e10db46c6bb88b8d300c6c54fd579103243fbcf7c93ff3f7a2dad5b350763e",
+    "web/src/ai-project/project-workspace.js": "f83fae5a414c4953328cbf16193804747b4c14f3ae7df329304ba354fd03103d",
+    "web/tests/ai-project-copy.test.js": "b99781527ef9890f186af2f8a126ca6acc8ee679ccc82222db1b3c07c64a017a",
+    "web/tests/command-refinement.test.js": "2ca5f2427c26faf866b123325fda731635cfc037b7584fe7ca35dfadb400e34a"
+  },
+  "verification": {
+    "browser": "At 1108px viewport: 1093px document width, all buttons within window, 14px title/control clearance. Full-height 520px rail retained; navigation band softened without scroll-driven fade.",
+    "headings": "Removed stale decorative padding: title column now 224px instead of zero, with normal heading wrapping.",
+    "documents": "Protected document data, master/source locks and all existing exports unchanged.",
+    "checks": "npm run check, all 496 tests and npm run build passed.",
+    "geometry": [
+      "LAYOUT_QA.json",
+      "HEADING_QA.json"
+    ],
+    "preview": "rail-layout-corrected.png"
+  },
+  "currentHashes": {
+    "web/src/ai-project/viewer-shell.css": "eebcd886fb4d0f21d09faba70e351c721eb6bcd817b7c0e238ebd81d13496fc4",
+    "web/src/ai-project/sourcing-implementation.css": "37148c8c436ed3a0f5e448cc64395d7488525c973a5284e8ef4e29e79e0aaa71",
+    "web/src/ai-project/project-workspace.js": "cdd581625622a55578cff45f9c5d4c7bf357025fa88be8df54adf29211c674fc",
+    "web/tests/ai-project-copy.test.js": "a2c0ac3a8e3138c567d668853a702af6ef56a3873ec2349382e17f6abec404fe",
+    "web/tests/command-refinement.test.js": "baae10a6666045c26a61e93065eec590841fe486f93c0d3d0a1ef6af9dcbdd68"
+  },
+  "previewSha256": "97bec258a20a8f6a0881ceeb958222dbb46859d7fd912fb30b0b1013e19ef001"
+}

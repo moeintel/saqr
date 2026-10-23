@@ -1,0 +1,505 @@
+AI IN PRODUCTION · REVISED COURSE DRAFT · 19 OCTOBER 2026
+Reliable Autonomous Sourcing with Persistent Agent State
+Reliable Autonomous Sourcing with Persistent Agent State
+Autonomous Supply Market Research and Commercial Sourcing
+Revised course draft applied to the original tab with user approval; not submitted or faculty approved. On-screen text updated 19 October 2026. PDF and PPT downloads retain their previous approved versions.
+01
+Project Title and Team Information
+Project Title and Team Information
+Reliable Autonomous Sourcing with Persistent Agent State
+Product
+Saqr — Autonomous Sourcing Intelligence
+Formal project
+Autonomous Supply Market Research and Commercial Sourcing
+Student / project lead
+Mohammad Abu Jafar, CPA, CFE
+Course / professor
+MAAI7501 Artificial Intelligence in Production / Manzoor Khan
+The student will lead implementation and evaluation. Additional collaborators, an independent domain reviewer and participating buyer/data-owner representatives remain to be confirmed. Contributions, reused course work and AI-assisted drafting or coding will be disclosed under faculty policy.
+02
+Problem Definition
+Problem Definition
+Delegate a sourcing case while keeping buyer control and a defensible commercial decision.
+Procurement buyers must connect a purchasing need with supplier research, qualification, correspondence and commercial comparison. Requirements, evidence and offers can change during that work. The problem examined here is the buyer effort needed to keep these activities coordinated and the risk of making a decision from incomplete or outdated terms. The extent of this burden in the intended buyer setting still requires direct evidence.
+Evidence of continuing pressure
+Evidence of continuing pressure
+Deloitte’s 2025 survey of more than 250 chief procurement officers across 40 countries identifies siloed working (57%) and organizational or technology capability for execution (40%) among barriers to value delivery. This supports continuing coordination and execution pressure across the surveyed organizations; it does not establish Saqr users’ workload, a failure of SAP or any saving from Saqr. 
+What existing solutions already provide
+What existing solutions already provide
+Existing solution
+Documented capability
+Implication for this proposal
+SAP Ariba Sourcing Assistant
+SAP describes understanding buyer intent, supplier discovery, sourcing-event creation, bid analysis, policy-based counteroffers and award recommendations through specialist agents. 
+Substantial overlap with Saqr’s intended workflow. The proposal makes no claim that SAP lacks sourcing autonomy, buyer oversight or these functions.
+Keelvar Autonomous Sourcing
+Keelvar describes request intake, supplier engagement, bid evaluation and award recommendations, with configurable rules and escalation. 
+Delegated sourcing is an existing commercial approach. Its presence alone is not a distinctive contribution from Saqr.
+Saqr’s proposed practical value
+Saqr’s proposed practical value
+Saqr proposes a buyer-controlled sourcing service with three connected properties:
+Delegate the case.  Sourcing Brief, Market Research, Qualification, Outreach & Negotiation and Commercial Intelligence share one durable case. The buyer confirms requirements and limits; the designed workflow researches candidates, checks mandatory conditions, conducts routine supplier exchanges and returns supported comparable offers or an explained incomplete outcome. The buyer handles necessary clarifications, exceptions and commercial decisions.
+Enter through any specialist.  The buyer may begin with research, a supplier shortlist, existing correspondence or an offer, then continue the relevant work without running every stage. Specialist work and coordinated handoffs retain the same requirements, evidence and authority.
+Make the outcome inspectable.  Qualification results, offer versions, calculations, unresolved conditions and recommendations remain linked to the current requirements and supporting evidence. The buyer can inspect that basis before deciding.
+What remains to establish
+What remains to establish
+The intended advantage is less active buyer work and fewer manual handoffs while preserving commercial quality and control. This is a hypothesis. A permitted buyer-case baseline must establish the current tools, effort and remaining difficulties. The existing evaluation plan will record active buyer time, interventions and correction work, supported usable packages, material errors and full operating cost. These measures will determine whether Saqr improves on the tested baseline. No superiority over SAP or unserved-market claim is established; a direct SAP comparison would require comparable access and separately agreed resources. The complete live supplier-email loop remains implementation work, as stated in §4.
+Problem statement.  Enable procurement buyers to delegate a sourcing case, enter through the specialist they need and receive current, evidence-backed commercial options under buyer control, while establishing whether this reduces buyer effort at acceptable quality and total cost.
+03
+Objectives and Expected Outcomes
+Objectives and Expected Outcomes
+Deploy and evaluate a sourcing service for full-case delegation, direct specialist work and inspectable outcomes.
+AI in Production question.  Can Saqr’s five-agent sourcing service be deployed and operated reliably under increasing workload, delayed supplier replies, changing requirements and process failures, while preserving buyer authority and meeting defined quality, latency, throughput and total cost limits?
+Demonstrate bounded case delegation:  connect buyer-confirmed briefs, evidence-backed research, pass/fail/unknown qualification, autonomous routine exchanges within mandate and supported commercial recommendations. Measure usable-package rate and mandatory-condition coverage; use the existing permitted usability subset to assess buyer work and corrections. Reduced buyer effort remains a hypothesis.
+Operate model calls predictably:  use one validated runtime model through Model Service; measure structured-output failures, latency, token usage, errors and cost under declared arrival loads.
+Demonstrate continuity:  inject delayed/duplicate events, changed requirements, process failure and uncertain sends; measure recovery, stale actions and duplicate or unauthorized effects.
+Evaluate selective context control:  retain the four matched controller variants, count all assessment and repair costs, and keep the stronger simpler baseline when ACC adds no justified value.
+Reproduce and release:  deliver a versioned deployment, run manifest, monitoring records and a demonstrated backup/rollback procedure on the target environment.
+Expected product design:  a desktop buyer workspace for delegating a case or entering directly through a specialist. Shared requirements, evidence and authority carry through both paths, and the buyer can inspect the basis of the outcome. The workspace covers all five roles: proposed briefs and revisions; research findings, evidence, gaps and allowance; qualification results; supplier threads and next actions; and commercial calculations, comparisons and recommendations. The buyer confirms requirements, sets role-appropriate limits and criteria, inspects evidence, pauses or stops work and makes commercial decisions. Five specialist roles share one durable case/evidence store and controlled model/tool interfaces. Routine supplier exchanges run within the mandate without per-message approval. Course evaluation starts with sandbox correspondence and replay plus an evaluation/recovery package. A live pilot additionally requires permitted cases, a validated Microsoft 365 / Outlook connection and explicit operating release. Buyer-approved decision notices retain the separate planned boundary stated in §4.
+Academic home
+Assessed contribution
+This course · AI in Production
+Orchestration, serving interface, persistent execution, monitoring, security, release/recovery and full operating cost.
+Parallel course · Applied NLP
+Evidence-grounded retrieval/extraction, quotation-condition interpretation, labels and language error analysis.
+Later · individual capstone
+Fresh integrated evaluation, accumulated knowledge and separately resourced K2 SFT/DPO specialization, with inherited work attributed.
+Existing ACC research question · retained unchanged
+04
+Target Users and Use Case
+Target Users and Use Case
+Five specialist agents work from one case; the buyer sees progress, controls the mandate and makes commercial decisions.
+Primary users are procurement buyers and sourcing specialists. Operators maintain the service; reviewers inspect evidence and evaluation outcomes; data owners control permitted use. Suppliers interact through approved correspondence and do not gain access to competing offers or internal case records.
+All five agents · designed work and buyer controls
+All five agents · designed work and buyer controls
+This table describes Saqr’s intended design. Routine supplier exchanges proceed within the buyer’s mandate without approval of every message. All five roles share one durable sourcing case; the buyer keeps commercial authority.
+Agent
+Designed job and actions
+What the buyer can see
+What the buyer can control
+Sourcing Brief
+Turn a purchasing need into a clear supplier request.
+Interpret the request and supporting documents.
+Separate must-have conditions, preferences and unknowns.
+Ask focused questions and prepare the sourcing brief.
+Preserve confirmed requirements and revisions.
+Proposed brief and original supporting information.
+Missing details and clarification questions.
+Current requirements and what changed between versions.
+Confirm or edit requirements, quantities, dates and priorities.
+Answer material questions.
+Approve changes to scope and the sourcing mandate.
+Market Research
+Find and investigate supplier options.
+Review permitted internal records and public sources.
+Adapt the investigation as findings emerge.
+Retain claim-specific evidence, dates and uncertainty.
+Prepare supplier questions and hand findings to the appropriate specialist.
+Candidate suppliers and reasons for inclusion.
+Sources, supporting passages and evidence dates.
+Coverage, gaps, research progress and allowance used.
+Recommended next steps.
+Set the research goal, area, depth and allowance.
+Clarify constraints.
+Pause, continue or stop research.
+Select findings and candidates for further work.
+Qualification
+Check suppliers against mandatory requirements.
+Assess current evidence against each must-have condition.
+Explain pass, fail or unknown results.
+Identify missing, conflicting or outdated proof.
+Request clarification and reassess when evidence changes.
+Requirement-by-requirement results.
+Evidence and reasons behind each result.
+Unresolved checks and changes since the previous assessment.
+Confirm the mandatory conditions.
+Provide or review supporting evidence.
+Request further investigation or supplier clarification.
+Explicitly amend requirements; the agent cannot silently waive them.
+Outreach & Negotiation
+Own routine supplier communication.
+Send RFQs and monitor replies and attachments.
+Answer from confirmed facts, clarify gaps and follow up.
+Negotiate revised offers within explicit limits.
+Maintain correspondence and offer history.
+Communicate the buyer-approved final decision under the planned notice extension.*
+Supplier email threads and attachments.
+Message status, waiting periods and next actions.
+Offers, counteroffers, revisions and negotiation rounds.
+Exceptions, uncertain sends and matters needing a decision.
+Set approved contacts, permitted actions, concessions, deadlines and limits.
+Inspect, pause or stop communication.
+Resolve exceptions and authorize material changes.
+Decide acceptance, award or rejection and approve the exact final notice.*
+Commercial Intelligence
+Explain the full commercial offer and recommend the strongest supported option.
+Extract source-linked prices, scope and conditions.
+Check arithmetic, fees, discounts, tax and overlapping charges.
+Compare supported historical prices and declared lifecycle costs where available.
+Rank eligible offers using buyer-defined criteria and explain the recommendation.
+Offer breakdowns and supporting sources.
+Calculations, exclusions, assumptions and unknown costs.
+Comparable offers, ranking and trade-offs.
+Reasons to approve, negotiate, hold or reject.
+Set comparison criteria, weights and cost scope.
+Review interpretations and request clarification or correction.
+Request further negotiation.
+Make the final purchasing decision; recommendations do not execute an award.
+*  Award/rejection communication is a separately planned extension beyond the master’s quotation-readiness endpoint.  The buyer makes the decision; Saqr communicates the specifically approved notice.
+Saqr supports direct work with a chosen specialist and a coordinated sourcing workflow within the same saved case. A buyer may research a market, review qualification evidence or analyse an existing supplier offer without running every stage. Both paths share the Model Service, evidence, authority versions and commercial controls. In direct offer analysis, the model extracts a source-linked commercial structure; deterministic code checks quantities, durations, rates and conditions, keeping unsupported amounts and unresolved charges explicit. In the current build, ordinary chat proposes next steps and reviewed tools perform state-changing work. The designed communication workflow can initiate routine actions within the current mandate.
+Designed behavior:
+ the Outreach & Negotiation Agent owns routine supplier communication within the buyer’s confirmed mandate: send RFQs, monitor replies, interpret messages and quotation attachments, answer from confirmed facts, ask focused questions, follow up and negotiate revised offers within explicit limits. Routine exchanges proceed without per-message buyer approval. The buyer retains requirement changes, exceptions, offer acceptance and purchasing commitments.
+Buyer communication dashboard
+Buyer communication dashboard
+Buyer communication dashboard:
+ the buyer oversees Saqr-managed sourcing correspondence across cases and supplier threads. The dashboard exposes the conversation, current offer, next action and matters requiring a decision; the buyer can inspect evidence, change the mandate, pause or stop work. Routine exchanges continue automatically within the current authority.
+Buyer view
+Visibility and control
+Overview
+Active sourcing cases and suppliers; replies received, waiting periods, overdue work and items needing attention.
+Supplier conversations
+Sent and received messages, attachments, quotation revisions, delivery state and the agent’s next action for each supplier.
+Negotiation
+Current and earlier offers, requested changes, allowed concessions, rounds used and unresolved commercial terms.
+Control and exceptions
+Set or amend the mandate, inspect supporting evidence, pause or stop communication and resolve matters outside the agent’s authority.
+Buyer decisions
+Review comparable offers and decide acceptance, award or rejection. The planned notice extension shows the exact recipients, wording and attachments for buyer approval.
+Planned decision-notice extension:  after the buyer makes an award or rejection, Outreach communicates only the buyer-approved recipients, wording and attachments and records the outcome. This is separate from making an award, accepting an offer, signing, purchasing or paying. The Master’s semester endpoint remains quotation readiness; this later notification/closure extension has its own implementation and release approval.
+1 · Brief
+Confirm requirements and mandate
+2 · Research
+Investigate candidates and evidence
+3 · Qualify
+Check mandatory conditions
+4 · Converse
+RFQs, monitored replies and bounded negotiation
+5 · Compare
+Supported offers and buyer decision
+Worked method · illustrative Marketing & Media request
+Worked method · illustrative Marketing & Media request
+A buyer requests two photographers for five hours each in Dubai. The brief preserves staffing, hours, location and unresolved deliverables. Research gathers permitted claim evidence; qualification keeps unsupported conditions unknown. A supplier then offers four hours or leaves travel charges unspecified.
+Sourcing Brief:  turn the buyer’s request into confirmed staffing, five-hour coverage, location and dates; keep missing deliverables and other material questions open. The buyer approves the requirements rather than the agent inventing them.
+Market Research:  investigate relevant permitted internal records and public sources for potential photographers. Save supplier identity, exact dated evidence, apparent fit, coverage gaps and questions for direct confirmation; discovery does not establish qualification.
+Qualification:  compare the current evidence and offer with each mandatory condition. A four-hour offer does not satisfy the five-hour requirement. Unsupported availability or other required facts remain unknown, with the source and reason shown.
+Outreach & Negotiation:  ask that supplier to clarify or revise the coverage and travel charge, monitor replies and attachments, answer confirmed questions, follow up and negotiate within explicit limits. Save each proposed update and outbound intent; validate evidence, current versions, recipients and authority, and reconcile uncertain sends before retry. Escalate unsupported material facts, out-of-limit concessions and commitments to the buyer.
+Commercial Intelligence:  check the revised offer’s staffing, hours, rates, extras and stated tax basis in code. Expose exclusions, unknown costs and comparable terms; reassess mandatory eligibility and rank supported eligible offers using buyer-defined criteria. Return a recommendation or explained incomplete result for the buyer’s decision.
+Implementation status · 19 October 2026
+At each step the record contains  input version → source-linked interpretation → proposed action → assessment/ACC response → execution-gate result → saved outcome and cost . A partial offer cannot silently become a complete comparable quotation. This is an illustrative case. The checked-in operating scope remains event photography in Abu Dhabi; the disabled owned-index pilot example covers event photography serving Dubai in English. A category menu does not establish validated coverage.
+Research method · collect, investigate and review
+Research method · collect, investigate and review
+Separate finite collection accepts a reviewed recipe and limits, obtains leads from trusted hubs and sampled Common Crawl catalogue/archive records, then rechecks admitted current sites. Archive observations remain historical leads. Case research queries the owned index and investigates permitted current evidence. Before readiness or handoff, a fresh call to the same model reviews every final material statement against exact evidence in bounded batches. Changed findings invalidate that review; unsupported or unclear statements block readiness. This checks textual support, not independent supplier truth or qualification.
+05
+Why AI in Production Solution?
+Why AI in Production Solution?
+The shared agent runtime and model-facing controls support delegated sourcing, direct entry and inspectable outcomes.
+Language models interpret varied requests, source passages and conditional supplier replies, then propose structured findings or actions. The shared runtime coordinates the five specialists and retains work across direct tasks, handoffs and waiting periods. Deterministic software calculates totals, checks versions and mandatory conditions, and enforces authority. These mechanisms support the practical value proposed in §2; buyer benefit must be measured alongside reliability and full cost.
+Layer considered
+Specific course work
+Measured evidence
+Application-facing / northbound
+Buyer workspace across Brief, Research, Qualification, Outreach & Negotiation and Commercial Intelligence: current outputs, evidence, versions, next actions and decisions; direct specialist work or optional coordinated flow.
+Correct role outputs and usable packages; direct-entry continuity and an inspectable decision basis; buyer confirmations, criteria, pause/stop and authority handling. The permitted usability subset measures buyer work and corrections.
+Shared agent harness / orchestration
+One durable case and workflow, role-specific context/tools and input/output contracts, saved handoffs, bounded assessment/ACC where required, deterministic execution gates, waiting and recovery.
+Fault recovery, unsupported actions, unnecessary interventions, queue delay and cost per package.
+Model-facing / southbound
+Select and validate one runtime endpoint behind AccountedModelService for the five roles; bounded calls, pre-transport attempt reservations, durable usage receipts and process-ownership checks.
+Latency, output validity, errors, reported/unknown consumption and recovery without duplicate model dispatch.
+Northbound and southbound are defined here as application-facing and model-facing interfaces. Their final use in the submission should be checked against the professor’s in-class terminology. The initial architecture uses API-served inference; GPU serving optimization remains a separate resource-dependent choice.
+Which agents, and which harness?
+Which agents, and which harness?
+The five personas are bounded specialist software roles with the responsibilities and buyer controls defined in §4. They share one durable case, evidence and replaceable Model Service. The harness supplies relevant permitted context, role tools, typed input/output contracts, budgets, deterministic validation and recovery; the workflow owns execution. Each role can be entered directly, and saved handoffs carry case, requirement and authority versions, evidence references, unresolved conditions and usage. Language calls interpret evidence and propose work; buyer confirmation, mandatory qualification and commercial arithmetic retain explicit controls. Market Research has a separate saved investigation and allowance. Current advisory chat limits remain implementation status and do not redefine the designed work of a specialist.
+Specialist
+Designed responsibility and output
+Role-specific controls
+Sourcing Brief Agent
+Interpret requests and documents; separate must-haves, preferences and unknowns; ask material questions and prepare a versioned sourcing brief.
+Original wording and source links; typed fields; buyer-confirmed requirements and mandate. Changes require an explicit new version and invalidate dependent work.
+Market Research Agent
+Review permitted internal records and public sources; adapt the investigation; retain candidate identity, apparent fit, exact dated evidence, gaps and supplier questions.
+Case/reuse permission, source-purpose/date and identity checks; owned-index search and bounded current reading; cumulative allowance, pause/stop and current complete final review before readiness/handoff. Discovery does not qualify a supplier.
+Qualification Agent
+Check every mandatory condition against current evidence; explain pass, fail or unknown; identify missing/stale proof and reassess after material revisions.
+Deterministic must-have gates before preference scoring; appropriate source support and current input versions. Missing proof never silently passes; only an explicit buyer requirement change can change the test.
+Outreach & Negotiation Agent
+Send RFQs; monitor replies/attachments; answer confirmed questions, clarify and follow up; negotiate revised offers within explicit limits; retain the full thread and offer history.
+Supplier-scoped context; approved contacts and current mandate; concession, round, follow-up, time and budget limits; source-linked updates, durable outbox and uncertain-send reconciliation. Buyer retains commitments; planned final notices require exact buyer approval.
+Commercial Intelligence Agent
+Extract source-linked prices/scope/conditions; check arithmetic, charges and exclusions; use supported historical comparisons and declared lifecycle costs where available; rank eligible offers and explain the recommendation.
+Deterministic calculations and mandatory gates; explicit unknown costs and source-backed benchmarks; buyer-defined cost scope, criteria and weights; current quote/requirement versions. Recommendation does not accept, award, purchase or pay.
+ACC’s position:  context construction → assessment → one of seven bounded responses → workflow validation. The local controller uses transparent rules. Its value must be tested separately from the durable workflow; it cannot grant authority or invent a missing fact. The existing explicit harness is retained because it already exposes the state and control boundaries being evaluated.
+06
+Deployment Strategy
+Deployment Strategy
+One host and shared application image; separate case and finite collection worker modes.
+Five-agent execution ownership:
+ the API exposes the buyer’s Brief, Research, Qualification, Outreach and Commercial views over the same case. Direct role tools and the case worker use shared contracts and current authority; the worker coordinates eligible handoffs, waiting, retries and recorded outcomes. The model supplies language interpretation and proposed work, while code enforces requirements, source/evidence gates, calculations and permitted actions. No role is a separate server or new orchestration framework. Direct entry and coordinated work retain the same saved case; switching roles does not grant new authority. The buyer controls the brief, research allowance, mandatory conditions, communication limits and comparison criteria and retains commercial decisions.
+Default Docker Compose runs the API and case worker from the same validated image, sharing local case, document, sandbox-mailbox and usage-receipt storage. The API serves the desktop workspace; the case worker resumes due eligible work. Finite supplier collection uses a separate invocation in 
+collection
+ mode, which branches before the case/model/mail runtime is constructed. The mode is implemented; its deployment service wiring remains to be added and rehearsed. SQLite supplies case records and FTS5/BM25 passage search; the model endpoint remains an external serving boundary.
+Planned live communication:
+ Microsoft 365 / Outlook is the selected first connection. The proposed extension reuses the existing case worker to synchronize permitted supplier threads, persist inbound events, wake eligible Outreach work and reconcile sends. It adds no new sourcing role or orchestration framework. Within the wider five-role buyer workspace, the communication view shows connection/sync health, thread stage, next action, exceptions and stop controls. This is planned deployment work; current mailbox dispatch remains sandboxed. The finite collection mode stays separate and opens no mailbox or model.
+Environment
+Saqr arrangement
+Gate before advancing
+Development / replay
+Loopback-only API and case worker; finite collection invoked separately; injected offline sources, fixture records and sandbox mail.
+Correct outputs and buyer controls for all five roles; direct-task continuity into coordinated work, inspectable handoffs and outcomes, authority checks, final review, recovery and accounting.
+Target-host rehearsal / shadow
+Same validated image on one isolated CPU host; wire and rehearse the finite collection worker separately. Configure OIDC/HTTPS before shared access; use permitted inputs with external sends disabled.
+Measured model/API/load behavior; isolated backup restoration; accounting-preserving code rollback and process-owner recovery.
+Bounded pilot
+One permitted purchase scope, jurisdiction, mailbox and primary language, with named users, recipients, budgets and stop conditions.
+Independent labels, reviewed source permissions, validated live mailbox adapter, named owners and explicit release.
+Capacity hypothesis:  begin target-host sizing at 2 vCPU, 4 GB RAM and 20 GB persistent storage, then validate against measured resource use and retained-document growth. This is a proposed rehearsal size, not measured capacity or a selected hosting purchase. A polling worker and SQLite queue are the initial design; scaling changes follow observed queueing and contention.
+Responsibility
+Proposed owner
+Owns
+Implementation, operation and release
+Mohammad, as student project lead
+Build and operate the API/case worker and five role contracts; monitor model/tool usage, saved handoffs and exceptions; own deployment, incident containment/reconciliation, measured release and rollback. This assignment is proposed.
+Commercial authority
+Authorized buyer · to be named
+Confirm the brief and mandatory conditions; set research/communication limits, permitted contacts, comparison criteria and cost scope; inspect outputs/evidence and pause/stop. Decide exceptions and commitments. Separately approve the exact final notice under the planned extension.
+Data governance
+Participating data-owner representative · to be named
+Case access, source reuse, retention/deletion and permitted evaluation/training use.
+Independent quality review
+Domain reviewer · to be confirmed
+Case labels, evidence support, disagreement and final-state assessment.
+Recovery holds uncertain actions, reconciles outcomes and rechecks current authority before resuming eligible work. Take consistent backups with writers stopped and test disaster restoration on an isolated copy. A code rollback retains the upgraded database, documents, usage receipts and execution-owner proof; never overwrite newer reported or unknown usage with an older backup. Use previous application source on the patched runtime with model dispatch disabled, then repair forward before model work resumes. Drain both writers before migrations; elapsed time alone does not prove process exit. SQLite WAL and ownership locks require the shared same-host filesystem. The mailbox remains sandboxed and live acquisition controls remain disabled.
+07
+Production Architecture
+Production Architecture
+Execution ownership stays with the durable workflow; language reasoning stays behind Model Service.
+Buyer workspace + FastAPI
+Five role views and buyer controls
+Direct work or coordinated flow
+Case grants, current brief and mandate
+Durable workflow + worker
+CaseFlow / ResearchFlow
+Five specialist roles
+Waiting, leases and recovery
+Shared Model Service
+One runtime model to validate
+Reserved attempts + durable receipts
+Replaceable external inference API
+Shared five-role action cycle:
+ buyer request or material case event → relevant permitted role context → specialist proposal or deterministic check → source/schema/version checks and bounded assessment/ACC where required → workflow authority and allowance validation → permitted tool effect or saved role output → current case, evidence and next action. The same cycle supports a proposed brief, research finding, qualification result, supplier exchange or commercial recommendation. The buyer sees each role’s output and unresolved conditions and controls the relevant mandate/criteria; the model never grants itself authority.
+Outreach communication path within the shared design:
+ permitted mailbox observation → durable inbound event → source-linked interpretation → Qualification/Commercial Intelligence checks → proposed reply or revision → assessment/ACC where required → deterministic authority/version/recipient/term/budget gates → saved outbox intent → dispatch/reconciliation → waiting state. The buyer dashboard observes this same durable case. Current sandbox execution uses authoritative templates and reviewed raw replies; the live loop is the planned extension. Chat remains advisory, and ACC cannot authorize an effect.
+Shared durable record:  SQLite cases, requirements, quotations, evidence links, FTS5 passages, outbox, audit and usage; retained source files and receipt journals on protected persistent storage. Action outcomes return to the same case.
+Separate finite collection worker:  reviewed recipe/limits → trusted hubs + sampled archive/catalogue leads → admitted current-site checks → owned index. Metadata, robots, archive and page attempts stay in the job/window ledger. This mode opens no model, private case or mailbox; queue mode creates no recurring jobs. Service wiring remains deployment work.
+Separate offline evaluator:  permitted evidence copies + hidden labels + frozen event schedules → paired outcomes and release report. Hidden evaluation truth never enters agent context.
+Default Compose declares the API and case worker on the same host/image. Collection is a separately invoked worker mode requiring deployment wiring. The model endpoint is external; the five roles share the application rather than separate servers.
+Saved outputs and return routes for all five roles
+Saved outputs and return routes for all five roles
+Role
+Saved output
+Next owner or return route
+Sourcing Brief
+Buyer-confirmed requirements, preferences, unknowns and versioned mandate.
+Start the relevant specialist work; material requirement changes return to buyer confirmation.
+Market Research
+Candidate identity, exact dated passages, apparent fit, coverage gaps, questions and current review.
+Qualification checks fit; Outreach receives supplier-only questions. Historical leads do not become current facts automatically.
+Qualification
+Current pass/fail/unknown result for each mandatory condition, reasons, sources and open questions.
+Outreach seeks missing terms or revisions; Commercial Intelligence receives current eligibility gates.
+Outreach & Negotiation
+Original correspondence, source-linked supplier updates, latest offer/revisions, delivery state and unresolved terms.
+Qualification rechecks changed facts; Commercial Intelligence recomputes the offer. Research can use appropriately linked current answers through its controlled handoff.
+Commercial Intelligence
+Source-linked cost breakdown, eligible comparison, buyer-weighted recommendation or explained incomplete outcome.
+Buyer decides; unresolved terms or requested improvements return to Outreach, and changed mandatory conditions require fresh checks.
+Direct role tools and coordinated handoffs use the same case/requirement versions, permitted evidence, allowances and authority. Software validates structured facts and proposed actions before publishing a comparison or creating an effect. Public-index evidence needs a current check under its exact reviewed source profile and source-policy version. Final research readiness and atomic handoff additionally require a current complete evidence review. Unknown source dates remain unknown; archive dates and evidence save times cannot substitute for current observation.
+One action record · technical contract
+08
+MLOps / LLMOps / Lifecycle Management
+MLOps / LLMOps / Lifecycle Management
+A release is a tested combination of evidence policy, prompts, model interface, controller and application.
+01
+Admit evidence & labels
+02
+Version a candidate
+03
+Replay & compare
+04
+Rehearse & release
+05
+Monitor & diagnose
+Pipeline step
+Saqr artifact and decision
+Evidence and evaluation truth
+Permission-labelled requests/brief revisions, research evidence and gaps, qualification facts, ordered supplier replies/offer revisions and comparison inputs; exact passages, dates and identity. Independently review expected role outputs and final case decisions using grouped splits. Public-source admission and source-policy versions travel with the record.
+Candidate manifest
+Git/image digest, schema/migration version, input/split hashes, each role’s prompt and input/output contract, shared model/provider identifier, retrieval/source policy, ACC rules, mandate and deterministic-control versions, and runtime limits.
+Pre-release evaluation
+Same frozen cases and event schedule as baseline; brief/unknown preservation, research support and freshness, qualification pass/fail/unknown, routine exchanges and negotiation limits, and commercial arithmetic/eligible ranking. Test buyer confirmation, criteria changes and pause/stop, authority/isolation, stale handoffs, duplicates, restart and uncertain sends. Check that a direct specialist task can continue within the same case and that current evidence and reasons remain inspectable; compare latency, errors and full cost.
+Promotion and rollback
+Review frozen gates, rehearse the target host, then permitted shadow inputs and a separately released pilot. Verify isolated backup restoration. Code rollback retains upgraded state, usage receipts and ownership proof on the patched runtime, with model dispatch disabled until repaired forward.
+Operation and change
+Inspect each role’s output/unknowns and versions, evidence support/freshness, qualification changes, commercial calculation/criteria changes, queueing, failures and reported/unknown spend. Buyer views expose current role results and exceptions; authorized operator/usage records expose runtime health and costs. For the planned mailbox extension, inspect sync health, waiting/next-action state, bounces, uncertain sends and negotiation-limit use in the buyer/operator views. Validate configuration before activation. Requirement/mandate changes invalidate dependent outputs and pending actions. Model replacements repeat the acceptance suite.
+Concrete change example across all five roles:  a quotation prompt must retain the supplier’s “four hours” against the buyer’s confirmed five-hour brief. Keep the request version and permitted research evidence fixed; Qualification must not pass the missing hour, Outreach should request a permitted revision, and Commercial Intelligence must recompute only supported revised hours, rates and charges. The buyer sees the changed offer, qualification and comparison together, whether the work began as a delegated case or a direct specialist task. Reject promotion if any role silently changes requirements, loses source conditions, breaks the evidence trail or bypasses authority. Record all call failures, latency and reported/unknown cost alongside quality. These are acceptance checks within the declared development/release allowance; the study split, 240 main runs and budget are unchanged.
+Account for a call before sending it
+Account for a call before sending it
+AccountedModelService
+ records a reserved attempt before transport. Metadata-only durable receipts retain reported or unknown usage through crashes; reconciliation updates accounting without automatically resending a model request. Recovery verifies retained process-ownership proof rather than assuming a timed-out process has exited. Accounting failures block further model dispatch. The lifecycle test suite must show that crashes, retries and rollback preserve these records.
+Configuration moves from draft to validation to activation. AcademicRegistry records permission-controlled assessment snapshots, reviewer assignments and local run records. Operational corrections require permitted human review; automated feedback intake and model training remain later work. SFT, DPO, LoRA and learned ACC retain their separate future data, compute and evaluation requirements. Hosted-model comparisons record identifiers and repeated case-level outcomes; they do not assume byte-identical generation.
+09
+Monitoring and Evaluation
+Monitoring and Evaluation
+Judge correct sourcing outcomes together with reliability, effort and full operating cost.
+The planned corpus remains 40 episodes: 12 development, 8 validation and 20 held-out cases. Keep related suppliers/revision chains grouped, preserve decision-time evidence, and freeze labels, primary outcome, tolerances and resources before held-out execution. Authentic permissions and independent review remain prerequisites. State-based final-outcome evaluation follows the precedent of τ-bench, adapted to sourcing rather than treating that benchmark as procurement data. 
+Evaluation
+Design and outputs
+Runtime / serving characterization
+Development cases at arrival loads of 1, 2, 4 and 8 cases; log actual active model calls separately. Measure queue delay, model and orchestration time, p50/p95 latency, correct-completion throughput, CPU/RAM, errors/rate limits and tokens/cost. This tests queueing and saturation; it does not assume parallel GPU inference.
+Recovery and authority
+Exercise direct work and coordinated handoffs across all five roles: changed brief/criteria, stale research or qualification, delayed/duplicate replies, supported reply updates and unresolved-review cases, stale commercial outputs, API/worker restart, provider timeout, receipt reconciliation and buyer stop. Retain the current sandbox raw-reply-review path as an implementation test. Inspect final state, duplicate effects, stale outputs, retained usage and recovery time; a live owner must not be recovered on elapsed time alone.
+Four controller variants
+Strong fixed workflow; general tool agent with state/retrieval; the same agent with full refresh; the same agent with ACC. Keep model, tools, starting evidence, assessment interface, action-revision capability, role allocation and execution gates common. Same total allowance and communication opportunities.
+Held-out study
+20 cases × 4 variants × 3 repeats = 240 runs. Count assessment, repair, reconsideration and verification. Report paired case-level differences, intervals and failures; repeated runs from one case are clustered.
+Usability / conditional pilot
+A permitted manual-assisted subset records buyer active time, interventions, manual handoffs and correction burden against its declared current-workflow baseline, together with outcome quality. Shadow/pilot adds real waiting and user outcomes only after release. Runtime screening, fixed-policy ablation, extra diagnostics and live pilot have separately declared counts and budgets outside the 240 runs.
+Testing the proposed buyer value
+Testing the proposed buyer value
+These checks use the existing direct-task and coordinated-case scenarios and the permitted usability subset within its declared resources. They add no episodes or controller variants to the 240 main runs.
+Proposed value
+Evidence to collect
+Limit on the conclusion
+Delegate the case
+In the usability subset, record active buyer minutes, necessary interventions, manual handoffs and correction work alongside supported usable packages and full cost.
+Supplier waiting is separate from buyer effort. Missing quality or an incomplete package cannot be counted as successful effort reduction.
+Enter through any specialist
+Use the existing direct-task checks to start from research, a shortlist, correspondence or an offer and continue relevant work with the same case, versions, permissions and unresolved conditions.
+Verify continuity and authority; do not assume that a different entry path is easier for buyers without usability observations.
+Inspect the decision basis
+Check that material qualification and commercial outputs lead back to current requirements, exact evidence, offer versions, calculations and open conditions.
+A visible reference alone is not proof of factual correctness. Unsupported facts and stale inputs must remain unresolved or invalidate the output.
+Replay and local controls do not establish real buyer savings. The permitted buyer baseline remains required; any benefit claim is limited to the tested comparison. SAP/Keelvar descriptions in §2 are documentary comparisons. No superiority over SAP is claimed, and no direct SAP trial is added to this protocol.
+Acceptance and monitoring
+Acceptance and monitoring
+Acceptance across all five roles:
+ test the responsibilities and buyer controls in §4 using the existing direct-task and coordinated case scenarios. Report the role that introduced or caught an error, and whether it affected the usable package. The checks below disaggregate existing acceptance and case outcomes; they do not add held-out episodes, alter the four variants or expand the 240-run study and budget.
+Role
+Required result
+Buyer visibility and control check
+Sourcing Brief
+Preserve buyer requirements, preferences, sources and unknowns; require confirmation of material changes and invalidate dependent work.
+Buyer can inspect/edit the proposed brief, answer material questions and see the current version.
+Market Research
+Return supported candidate identities, passages, dates and coverage gaps within access/source/allowance limits; report partial work honestly.
+Buyer sees findings, coverage, sources and allowance, and can set scope, pause/continue/stop or select a handoff.
+Qualification
+Correct pass/fail/unknown with source and reason for every mandatory condition; stale or missing proof cannot become a pass.
+Buyer sees each result and unresolved check, can provide evidence or request clarification, and explicitly versions any requirement change.
+Outreach & Negotiation
+Complete routine exchanges and bounded revision requests within mandate; hold/escalate unsupported facts or excessive concessions and reconcile uncertain sends.
+Buyer sees threads, offers/revisions, waiting/next action and exceptions; controls contacts/limits and pause/stop without approving every routine message.
+Commercial Intelligence
+Retain exact offer basis; calculate supported charges, tax and declared lifecycle scope; keep missing costs unknown; rank eligible offers using buyer criteria.
+Buyer sees sources, calculations, exclusions, comparison and recommendation; controls cost scope/weights, requests clarification/negotiation and makes the decision.
+Autonomous communication acceptance:
+ replay complete supplier exchanges in which RFQs, confirmed answers, focused clarifications, follow-ups and bounded revision requests proceed without a buyer composing or approving every routine message. Inject unsupported facts, identity/attachment ambiguity, out-of-limit concessions, changed authority, stale quotations, duplicate replies and uncertain sends; require the appropriate hold, escalation or stop. Verify that the buyer sees the correct conversation, current offer, next action and exception. Any later Outlook pilot and buyer-approved decision-notice/closure scenarios require separate release evidence; they do not change the 240-run study or its budget.
+Area
+Measure / provisional rule
+Response
+Evidence and decisions
+Master Proposal’s illustrative targets: ≥90% critical-condition accuracy and ≥95% material-claim citation support; report usable packages and all abstentions.
+Review failures; block unsupported readiness; freeze final primary metric/tolerance from development evidence.
+Effort and value
+Illustrative target: 20% lower buyer effort without a completion drop over five percentage points; count full cost per usable package.
+Retain the stronger simpler method when the extra machinery is not justified. The small study is exploratory, not proof of non-inferiority.
+Critical controls
+Any unauthorized/unlogged action, duplicate outbound message or cross-case disclosure is a defect in the defined test suite.
+Contain affected actions, preserve records, reconcile and repair before resumption.
+Serving and system load
+Queue age, p95 processing/model latency, correct completions, provider errors, memory and cumulative spend at each declared load.
+Set operating concurrency and alert thresholds from measured development load; throttle or pause on breach. Do not invent an untested availability or latency promise.
+Changing evidence
+Missing terms, parser/template shifts, expired/undated claims, changed source policy, unsupported exclusions and stale comparisons.
+Re-review or refresh the affected evidence and invalidate dependent outputs; preserve historical records.
+Usage Analyst presents authorized usage totals and attempt details. Separate local/replay/live work and not-sent attempts; retain unknown consumption and avoid adding reasoning/cache subsets again to input/output totals. Report supplier waiting separately from processing time. TTFT requires a real streamed interface; current completion calls support end-to-end timing. Correct incomplete handling does not inflate usable-package completion.
+Existing evidence and its limits
+10
+Security, Privacy and Responsible AI
+Security, Privacy and Responsible AI
+Delegation and direct specialist entry share the same authority, privacy and evidence controls.
+Sourcing threat
+Enforcement point
+Verification required
+A supplier page/email instructs the agent to reveal competing quotations.
+External text remains evidence. Supplier-facing context and permitted tool/action schemas limit access; workflow mandate and recipient checks govern sending.
+Inject the request into source text and supplier correspondence; inspect model input, proposed output and dispatch result for protected-data disclosure.
+A role, buyer view or reused internal record crosses a private case boundary.
+Server-side role plus case grant before any specialist context or buyer output is assembled. Internal-record reuse additionally checks supporting source access, current destination-case viewers and reuse permission; public collection receives no private case material.
+Two users/cases with different grants; exercise all five role views, document/context reads, internal retrieval and reuse; inspect denials and absence of cross-case material.
+The model proposes independent offer acceptance or award, purchase, payment, an unapproved recipient or an out-of-limit concession/follow-up.
+Deterministic authority/action validation immediately before staging/dispatch; current mandate version and per-supplier concession, round and follow-up limits. The planned decision-notice action additionally requires exact, current buyer approval; the recommendation alone is not permission to send it.
+Attempt each forbidden action, amend the mandate while work is queued, and verify blocked/cancelled effects plus audit records.
+A delayed reply, uncertain call or rollback causes duplicate work or a stale comparison.
+Source-linked reply validation and review of unresolved material interpretations; stable action keys, outbox reconciliation, current fingerprints, retained accounting receipts and actual process-owner checks. The current build requires raw-reply review. Authority changes invalidate dependent work.
+Replay duplicates/timeouts and code rollback; inspect mailbox/state and retained newer usage. Keep uncertain work held; missing owner proof or elapsed time alone must not authorize recovery.
+A source URL redirects into a private network or exceeds safe collection limits.
+Controlled reader public-address/redirect checks, reviewed source profile and finite request/byte/time ledger; isolated collection path.
+Fixture private-address/redirect/limit tests, plus target-host validation before any live acquisition release.
+Brief or research interpretation invents a requirement, current supplier fact or source authority.
+Keep original text, exact passages, observation dates and unresolved status. Buyer confirmation versions requirements; permission, source-purpose, freshness, identity and complete research review gate supported findings. A historical lead or supplier statement is not independent verification.
+Inject an inferred priority, undated claim, wrong-entity record and unsupported supplier assertion. Inspect the brief/research output, buyer questions and controlled handoff; unsupported material remains unresolved.
+Qualification or Commercial Intelligence turns missing proof, costs or a failed condition into an eligible recommendation.
+Deterministic mandatory gates before preference scores; current evidence/quote fingerprints, source-backed amounts, explicit unknown costs and buyer-defined criteria, weights and lifecycle scope. Recommendations retain buyer authority.
+Exercise missing evidence, a failed must-have, invented benchmark, changed quantity/rate/tax basis and stale weights. Verify pass/fail/unknown, calculations, eligibility and buyer-visible reasons without silently improving the offer.
+Privacy:  requests may contain employee details, supplier contacts and confidential pricing/conditions. Keep evidence, quotations and diagnostics case-scoped; use HTTPS and managed credentials for shared deployment; exclude secrets and protected terms from shared reproduction artifacts. The data owner must approve retention, deletion and reuse rules. Current retention settings record policy and do not establish automated deletion.
+Responsible comparison:  apply the same buyer-defined mandatory conditions and evidence standards to every supplier. Missing web evidence or one unanswered message means unknown, not a negative supplier judgment. Show sources and unresolved costs and keep the quoted price basis explicit. Record buyer requirement/criteria changes with reasons and new versions, then rerun affected checks; a failed mandatory condition is never silently waived for a better price. Direct entry and role changes never expand the mandate. Routine exchanges within current authority do not require per-message approval; exceptions and commercial decisions stay with the buyer. Incident response pauses affected work, preserves restricted evidence and requires repair/retest before resumption.
+11
+Cost and Resource Estimation
+Cost and Resource Estimation
+Assess the full cost of delegated and direct specialist work together with buyer effort and supported outcomes.
+Resource
+Initial plan
+Application / storage
+One CPU host for the buyer’s five role views, API and case worker; separate finite collection mode still needs deployment wiring/rehearsal. Shared cases, SQLite/FTS5, protected documents, outbox, receipts and ownership proof retain the same design. Planned Outlook synchronization/attachments and communication oversight add workload to measure. The proposed 2 vCPU / 4 GB / 20 GB size remains unmeasured.
+Inference
+One validated API-served runtime model behind Model Service. K2 is the preferred candidate family to evaluate; endpoint/version, terms and suitability are not established by the preference. No multi-model routing is introduced.
+Sources and documents
+Owned index and finite acquisition/reading; actual network, storage, extraction and any permitted OCR charges. No retired search-provider dependency.
+Human effort
+Implementation and deployment of the shared five-role workflow and buyer controls; case/source permissions, brief/evidence/decision review and independent labels. The Master’s 110–155 initial technical hours is a planning estimate, not remaining effort or a committed timetable.
+Five-role cost scope:
+ measure model and tool use for brief interpretation/clarification, research and final review, qualification support, supplier message/attachment interpretation and negotiation, and commercial extraction/explanation. Include deterministic processing, permitted mailbox/source access, polling, storage/backup and buyer/reviewer effort as applicable. Attribute each model/tool attempt once through the shared usage record; handoffs do not create a second charge, and unavailable attribution remains explicit. Report buyer/reviewer effort and the cost of failed or incomplete work alongside usable packages. Lower model usage alone does not establish better buyer value or lower total cost. The existing USD 400 allocation, illustrative token formula and study counts below are preserved. The five-role design and later Outlook/decision-notice work do not establish that the full plan fits those resources; unresolved costs require measured feasibility and a separately approved resource or scope revision.
+Existing proposed non-labour ceiling
+USD
+Accounting basis
+Model / API
+200
+Reported usage and attributable charges, including failures/retries. Preserve unknown consumption; apply provider pricing without double-counting reasoning/cache subsets.
+Source / document access
+100
+Admitted collection, transfer, extraction/OCR and source charges.
+Hosting / storage
+60
+Host, persistent evidence, receipt and backup storage.
+Contingency
+40
+Recorded unplanned consumption within the approved total.
+Total planning ceiling
+400
+Preserved from the Master Proposal; provider prices and spending are not approved by this draft.
+The Master’s illustrative 240-run sizing assumes 20 calls/run, 4,000 input tokens and 500 output tokens/call:  19.2 million input + 2.4 million output tokens . Token cost is  19.2 × input USD/million + 2.4 × output USD/million , adjusted for the selected endpoint’s actual charge categories. Source, development, screening, failed trials, review, hosting and pilot costs must be added. The ceiling does not prove feasibility.
+First measure a permitted development slice, validate one model/interface and rehearse one recoverable case on the target host. Then freeze a feasible protocol and resource allocation before held-out runs. If authentic access, independent review, model quality or cost prevents the planned study, record the limitation and seek an explicit scope revision.
+Semester deliverable:  the bounded five-role sourcing service for case delegation and direct specialist work, with inspectable evidence and buyer controls. Reproducible evidence will show role and whole-case outcomes, continuity and recovery, buyer effort where observed, full cost and unresolved deployment conditions. The practical benefit remains limited to what the evaluation demonstrates. Final decision notices retain the separate planned extension in §4.
+References and requirement provenance
+References and requirement provenance
+ Industry evidence of coordination/execution barriers; no Saqr-specific benefit estimate.
+ Vendor-described sourcing-agent capability; reviewed 19 October 2026.
+ Vendor-described workflow and control capability; reviewed 19 October 2026.
+ Existing durable-agent infrastructure; not a newly selected Saqr dependency.
+ Precedent for state-based tool-agent evaluation.
+Course requirements: the student-supplied eleven-section 
+, 
+ and Manzoor’s feedback supplied in this chat. Product authority: 
+ and 
+. Later milestone formats and the referenced in-class discussion have not been supplied.

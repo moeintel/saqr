@@ -1,0 +1,150 @@
+{
+  "N02.02": {
+    "now": {
+      "before": "Word-based search exists. Older NLP tests also contain a simple word-overlap comparison.",
+      "after": "Word search and real word/meaning/combined-search comparison runners exist; the older NLP runner uses a small word-overlap example."
+    },
+    "action": {
+      "before": "Compare word, meaning and combined search on the same labelled requests.",
+      "after": "Use the existing real-search runners on the same independently labelled requests."
+    }
+  },
+  "N02.05": {
+    "now": {
+      "before": "A local meaning-search model and protected saved search data run in the approved trial.",
+      "after": "The local CPU meaning-search model runs. Fresh finite jobs checked the admitted saved/private/public search data."
+    },
+    "gap": {
+      "before": "Independent search improvements and full sourcing quality are unproven.",
+      "after": "The vector-policy repair passed; independent relevance gains and complete sourcing quality remain unproven."
+    }
+  },
+  "N04.02": {
+    "gap": {
+      "before": "The recorded 18:13 trial timed out before review; full completion and independent quality remain unproven.",
+      "after": "The latest saved-source draft hit its output limit with no final answer; review and independent quality remain unproven."
+    }
+  },
+  "N06.02": {
+    "now": {
+      "before": "Online model calls are connected, with recorded failures; no two-GPU class server is validated.",
+      "after": "Hosted model calls and streaming-response handling exist; a two-GPU class server is not yet validated."
+    }
+  },
+  "N07.02": {
+    "now": {
+      "before": "The local CPU matching model, permission-separated saved data and meaning search are active.",
+      "after": "The local matching model, protected search data and real-model comparison runners exist. The older NLP runner still uses a substitute."
+    },
+    "gap": {
+      "before": "Older NLP tests use a simplified substitute; they do not measure the real matching model.",
+      "after": "Independent labels and fair unseen-case results for the real matching model are missing."
+    },
+    "action": {
+      "before": "Connect independent evaluation to the actual model, keeping its version and allowed candidates fixed.",
+      "after": "Use the existing real-model runners with independent labels, fixed versions and the same allowed candidates."
+    }
+  },
+  "N07.03": {
+    "now": {
+      "before": "Combined search and TinyBERT result reordering run in the approved local trial.",
+      "after": "Word + meaning search and TinyBERT reordering ran in the latest saved-source trial; the vector-policy repair passed."
+    },
+    "gap": {
+      "before": "An independent advantage and a full successful research run remain unproven.",
+      "after": "Independent relevance gains remain unproven; the later model draft failed before review."
+    },
+    "action": {
+      "before": "Compare word, meaning and combined search; test the existing result reorderer where the approved study allows.",
+      "after": "Use the existing runners to compare word, meaning and combined search, with and without the current reorderer."
+    }
+  },
+  "N07.04": {
+    "gap": {
+      "before": "The 18:13 trial timed out during planning. Later repair work was ongoing; full review success was unproven.",
+      "after": "The latest saved-source draft hit its output limit before review. Separate JSON-mode controls passed local checks; a repaired full research review is still unproven."
+    },
+    "action": {
+      "before": "Check passage selection, retained conditions and answer support separately, including valid “unknown” outcomes.",
+      "after": "Keep the existing full-source review; verify a complete run, then judge missed conditions and answer support independently."
+    }
+  },
+  "N07.05": {
+    "now": {
+      "before": "Search comparison and labelling tools exist; small NLP results use hand-made test examples.",
+      "after": "Real search-comparison runners, label-file formats and labelling guides exist. Older NLP scores use hand-made examples."
+    },
+    "action": {
+      "before": "Measure search mistakes, then show their effect on cases without combining the two scores.",
+      "after": "Run the existing comparisons with independent real-case labels; report search errors and their case effects separately."
+    }
+  },
+  "N10.01": {
+    "gap": {
+      "before": "The 18:13 trial timed out before review; full research success and the live five-agent journey remain unproven.",
+      "after": "The latest draft produced no final answer before its output limit. Full research success and the live five-agent journey remain unproven."
+    }
+  },
+  "N11.02": {
+    "now": {
+      "before": "Private/public search, limited collection and research screens exist. The 18:13 saved-source test remained blocked.",
+      "after": "Private/public search, finite collection and research screens exist; vectors and TinyBERT ran in the latest blocked saved-source trial."
+    }
+  },
+  "01.03": {
+    "now": {
+      "before": "Search/call time and model usage are recorded; output-length failures have a separate reason.",
+      "after": "Search/call time, usage and stream progress states are recorded; answer-limit failures have a distinct cause."
+    },
+    "gap": {
+      "before": "Input-reading time, answer-writing time, first-word timing and the full buyer wait are not all measured.",
+      "after": "Reliable first-answer and reading/writing phase measurements, plus the full buyer wait, are still missing."
+    },
+    "action": {
+      "before": "Separate search, queues, supplier waiting and model-call time in existing case records.",
+      "after": "Keep the current call/stream records; join them with queue and supplier waits, adding only missing timing fields."
+    }
+  },
+  "03.06": {
+    "now": {
+      "before": "Overall search/call time and failures are recorded; generation returns whole answers rather than streaming timings.",
+      "after": "Call/search timing, failure records and streaming handling exist; isolated controls now include a first-byte timing."
+    },
+    "gap": {
+      "before": "Normal/busy tests, first-word timing and gaps between generated words are missing.",
+      "after": "A repeatable load comparison and dependable first-answer/token-gap measurements are missing."
+    },
+    "action": {
+      "before": "Use the existing runner to test varied input lengths and overlapping requests, including failures.",
+      "after": "Extend the existing runner for short/long and overlapping requests; record stream timings without exposing private text."
+    },
+    "done": {
+      "before": "Report normal/busy waits and unfinished work; label unavailable streaming measurements as missing.",
+      "after": "Report useful answers, failures, first-answer waits, gaps and resources; mark unavailable timings as missing."
+    }
+  },
+  "06.05": {
+    "now": {
+      "before": "Model-setting checks, CPU search timing and usage records exist; review effort changed within the same online model.",
+      "after": "Model-setting checks, CPU timings and usage records exist. The latest saved-source low-effort draft failed at its output limit."
+    },
+    "gap": {
+      "before": "Generation GPU profiling and lower-precision comparisons on unseen sourcing cases are missing.",
+      "after": "Isolated controls point to the strict-schema response path; a repaired full run and GPU/precision comparisons remain unproven."
+    }
+  },
+  "08.09": {
+    "now": {
+      "before": "Timeout, input, output-length and validation failures are distinguished; usage/history guards and offline regression checks exist.",
+      "after": "Streaming, format checks, distinct failure reasons and usage/history guards are implemented; recorded code checks passed."
+    },
+    "gap": {
+      "before": "The recorded real run failed; full completion, target-host restart/outage and busy-load evidence are missing.",
+      "after": "The latest saved-source draft failed at its output limit. Full research completion and target-host/load tests are missing."
+    },
+    "action": {
+      "before": "Diagnose the observed model failure, test an approved repair within fixed limits, then rehearse operating failures.",
+      "after": "Finish the current diagnosis and test only an approved repair; then rehearse host outages, restarts and busy periods."
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "approval_sha256": "3a8fbff5805c5c045b5e6cd76ff1577df4fd2f8a861ae6bc103ad2c877f7f966",
+  "successors": {
+    "backend/src/saqr/contracts/research.py": {
+      "before": "8953ae5e8b4476aa10351d575037268ad0973fa203a8e93e6cb4497519047110",
+      "after": "b32fa8d3adcb35c08fe8515ad793a342707201e05b67524a1dc431fe012d8281",
+      "reason": "Explicitly approved shared scan selection budget, received-validation notice and required synchronized representations; no live activity."
+    },
+    "backend/src/saqr/workflows/research_review.py": {
+      "before": "c71ccbbe0a346657fd33c383f243a418509ccf05228796959df8d8ae1deca2f6",
+      "after": "e039221846a3d4b43434a4de7f6e48bbcad33feda7ca0affeb54378eaf002d7a",
+      "reason": "Explicitly approved shared scan selection budget, received-validation notice and required synchronized representations; no live activity."
+    },
+    "backend/src/saqr/workflows/market_research.py": {
+      "before": "94cc6f7f0f8ace522818d39f26b250fc1779b0408a202c84538aac377cf01c55",
+      "after": "3ae89afe8e4081607970341cc50019515920f4898dd663d9d19c5584d4a07bf7",
+      "reason": "Explicitly approved shared scan selection budget, received-validation notice and required synchronized representations; no live activity."
+    },
+    "backend/src/saqr/workflows/research_methods.py": {
+      "before": "1f0403a65765cae51d8fac89baff1d23c94708813937625238192778490450c8",
+      "after": "703f567afb8242d1af660c153bbb55cc1f05402bb118dcf15ab3d5ed8fd6dee0",
+      "reason": "Explicitly approved shared scan selection budget, received-validation notice and required synchronized representations; no live activity."
+    },
+    "tests/integration/test_long_source_review.py": {
+      "before": "a741d4728fb7a93f19e88387c0c5bfc87f972223bd1707f897930255ba17b63e",
+      "after": "14687c8e5d57443f10b4e09eaaee964e1fced47714f40e1517835e58f082e56e",
+      "reason": "Explicitly approved shared scan selection budget, received-validation notice and required synchronized representations; no live activity."
+    },
+    "web/src/settings-center.js": {
+      "before": "0322e2c14a6e52075f59c77d7fc55fd94a10f72643c6fef0a8467d66337cc000",
+      "after": "b121bc5c413247735b43c5113afb0985be31c40fff984759d2e956115fe7881c",
+      "reason": "Explicitly approved shared scan selection budget, received-validation notice and required synchronized representations; no live activity."
+    },
+    "web/tests/helpers/local-login-successor.js": {
+      "before": "b5b08646ba422627935a336753c8550381a012a48230260e109ac1077425bb7a",
+      "after": "0adb5a8c4b1c22a5e6f6bd0fb07e34ef7b914d87dec30a71d7913b69e18b44de",
+      "reason": "Explicitly approved shared scan selection budget, received-validation notice and required synchronized representations; no live activity."
+    },
+    "web/tests/completion-audit.test.js": {
+      "before": "99820e330cf2e2f49a75b0d788f06c598dbd6416892330abccc2447c9825785c",
+      "after": "e550543f33b79690c4502a492f08f98b1a67739ae1f892ff69abea0f2ac71266",
+      "reason": "Explicitly approved shared scan selection budget, received-validation notice and required synchronized representations; no live activity."
+    },
+    "web/tests/requirement-screening.test.js": {
+      "before": "ae0784bd069c4674e59f2e53836322a3b34f9950b18a72f8efade192f31a1eb4",
+      "after": "788ab48434709436372f2e1d0ea1b67d8a015b031b2e46fc7491824edfc0a6c7",
+      "reason": "Explicitly approved shared scan selection budget, received-validation notice and required synchronized representations; no live activity."
+    },
+    "AGENTS.md": {
+      "before": "fceeb6428809e6b969bb5916d72646d867d8bccc78f1d1603565fe2405f185ac",
+      "after": "5a9839380ac2c69295ba3f2bb5ed4ac6e695436a843dbdd94d1476c5ae653bb2",
+      "reason": "Explicitly approved shared scan selection budget, received-validation notice and required synchronized representations; no live activity."
+    },
+    "docs/architecture.md": {
+      "before": "3d028fbd6d25cd1184181443c9a5fef357f6be277ff6d265b8f61c795e635f49",
+      "after": "c5366974174b58c613adbee923330616bf3673f15fcad4a2fa58fc34bdf39eec",
+      "reason": "Explicitly approved shared scan selection budget, received-validation notice and required synchronized representations; no live activity."
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "dce15a3e8b93d56cd1104a0a03ee0e8faef3322c8d9f14b06dc7c451ff2577aa",
+      "after": "eafc23308063ef18d21129d5b0ed1eb5c132c19127dac547f232e369a25581ee",
+      "reason": "Explicitly approved shared scan selection budget, received-validation notice and required synchronized representations; no live activity."
+    },
+    "docs/reviews/2026-10-22-long-source-review/index.html": {
+      "before": "ab3f8d10c1d0862deb597a068920a29b280176524bce76b59c4f43c24f1f94ae",
+      "after": "43e66e5a617ca4126e0e94b3936bcb80bafdbe14e8c962afbbd571c9a47285dd",
+      "reason": "Explicitly approved shared scan selection budget, received-validation notice and required synchronized representations; no live activity."
+    },
+    "five-agents-concepts.html": {
+      "before": "ec05e9610013875ae18735c17b8035e8ab9bc2ab1cb4638c20e13948a752f3ca",
+      "after": "9736e77c35bb2b1738f7dcc4e5981d7940b113e3d7866281ebac4037486e6ef2",
+      "reason": "Explicitly approved shared scan selection budget, received-validation notice and required synchronized representations; no live activity."
+    }
+  }
+}

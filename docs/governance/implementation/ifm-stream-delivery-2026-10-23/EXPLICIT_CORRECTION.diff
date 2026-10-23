@@ -1,0 +1,32 @@
+--- a/backend/src/saqr/workflows/market_research.py
++++ b/backend/src/saqr/workflows/market_research.py
+@@ -1515,6 +1515,11 @@
+             'Every quotation-keyed supplier list belongs inside candidates; close its arrays and candidates object, '
+             'then the root object. Never put retrieval_assessment or other root fields inside candidates. '
+             'Return one complete JSON object, without explanation or Markdown. ') if keyed_quotes else ''
++        if flat_draft and state.get('phase')=='repair':
++            structure_instruction += ('Correction uses explicit updates only: findings=[] and open_points=[]. '
++                'Keep saved findings and open questions through empty updates; use finding_updates/open_point_updates to add or replace, '
++                'and explicit evidence-linked removals for deletion. A directory verification badge is the directory claim, '
++                'not Saqr qualification. Preserve a stated badge while distinguishing it from independent company verification. ')
+         if structure_instruction:
+             if state.get('phase')=='repair' and context.get('public_review_feedback'):
+                 context['draft_structure_instruction']=structure_instruction
+@@ -1527,6 +1532,8 @@
+             prompt=prefix+' '+correction.FORMAT_INSTRUCTION+' '+separator+body
+         if len(prompt.encode()) > 25000: raise ResearchContextLimit('Research context exceeded its input limit')
+         schema=ResearchDecision.model_json_schema()
++        if flat_draft and state.get('phase')=='repair':
++            for field in ('findings','open_points'):schema['properties'][field]['maxItems']=0
+         if derived_coverage:
+             # apply_assessment already derives this summary deterministically.
+             # Do not ask the model for a second, potentially conflicting copy.
+@@ -1707,6 +1714,8 @@
+         return self.search.execute(kind, query=pending.get('query', ''), url=pending.get('url', ''), case_id=case_id)
+ 
+     def _apply_decision(self, case_id, state, decision, *, derive_outcome=False):
++        if derive_outcome and state.get('phase')=='repair' and (decision.findings or decision.open_points):
++            raise ValueError('Current native correction requires explicit finding and open-point updates')
+         merge_research_updates(state, decision)
+         state['focus_area'], state['focus_question'] = decision.focus_area, decision.focus_question
+         plan = [area.strip()[:240] for area in decision.plan if area.strip()]

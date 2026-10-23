@@ -1,0 +1,11 @@
+--- after-three-approved-repairs
++++ after-additional-approved-label-fix
+@@ -1321,7 +1321,7 @@
+                     raise ValueError('Claim excerpt is not in its saved source')
+                 same_site = bool(website and claim_source.get('source_family','supplier')=='supplier' and urlsplit(claim_source['url']).hostname and urlsplit(website).hostname == urlsplit(claim_source['url']).hostname)
+                 claims.append({**claim.model_dump(), 'source_type': claim_source['type'],
+-                    'evidence_state': 'supplier_stated' if same_site and claim_source['type'] == 'page' else 'unresolved',
++                    'evidence_state': 'directory_lead' if claim_source.get('source_family')=='directory' else 'supplier_stated' if same_site and claim_source['type'] == 'page' else 'unresolved',
+                     'source_relationship': 'supplier' if same_site else 'third_party_or_record', 'retrieved_at': claim_source.get('retrieved_at')})
+             entry = {**candidate.model_dump(), 'claims': claims, 'website': website, 'source_type': source['type'], 'evidence_state': source_state(source)}
+             match = next((item for item in state['candidates'] if item['website'] == website and item['name'] == candidate.name), None)

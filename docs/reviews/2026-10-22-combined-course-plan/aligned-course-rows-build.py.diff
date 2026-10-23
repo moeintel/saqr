@@ -1,0 +1,52 @@
+--- before/build.py
++++ after/build.py
+@@ -70,7 +70,8 @@
+ def scan_text(text):
+     result='';start=0
+     for match in SCAN_TERMS.finditer(text):
+-        result+=escape(text[start:match.start()])+'<strong class="scan-term">'+escape(match.group())+'</strong>'
++        professor=' professor-artem' if match.group().lower().startswith('artem') else ' professor-manzoor' if match.group().lower().startswith('manzoor') else ''
++        result+=escape(text[start:match.start()])+'<strong class="scan-term'+professor+'">'+escape(match.group())+'</strong>'
+         start=match.end()
+     return result+escape(text[start:])
+ 
+@@ -98,6 +99,30 @@
+     return '<div data-field="'+key+'" class="field-outline">'+prefix+'<ul class="sub-bullets">'+items+'</ul></div>'
+ 
+ 
++
++def course_connection(value):
++    # Keep the exact sentence and its source order; never invent a professor's claim.
++    names=list(re.finditer(r'\b(?:Artem|Manzoor)(?:[’\']s)?\b',value))
++    cuts=[0]
++    for previous,current in zip(names,names[1:]):
++        if previous.group().lower().startswith(current.group().lower().split('’')[0].split("'")[0]):
++            continue
++        between=value[previous.end():current.start()]
++        separators=list(re.finditer(r'(?<=[.!?;])\s+',between))
++        conjunctions=list(re.finditer(r'\s+(?=and\s+)',between))
++        if separators:cut=previous.end()+separators[-1].end()
++        elif conjunctions:cut=previous.end()+conjunctions[-1].start()
++        else:cut=current.start()
++        if cut>cuts[-1]:cuts.append(cut)
++    cuts.append(len(value))
++    items=''
++    for start,end in zip(cuts,cuts[1:]):
++        text=value[start:end]
++        kind=' professor-row-artem' if re.search(r'\bArtem',text) else ' professor-row-manzoor' if re.search(r'\bManzoor',text) else ' shared-course-row'
++        items+='<li class="course-point'+kind+'">'+scan_text(text)+'</li>'
++    return '<div data-field="connection" class="field-outline"><ul class="course-points">'+items+'</ul></div>'
++
++
+ def point_group(label,key,value):
+     return '<section class="cell-section"><strong class="cell-label label-'+key+'">'+escape(label)+'</strong> '+point_field(key,value)+'</section>'
+ 
+@@ -153,7 +178,7 @@
+         meta='<p class="point-reference">'+link('#'+row['anchor'],cid)+'<span class="relation-label">'+escape(RELATIONS[row['relation']])+'</span></p>'
+         badge,coverage_notes=row_percentages(row)
+         courses='<div class="concept-top">'+meta+'</div><div class="concept-body">'+artwork(row)+'<div class="concept-text"><div class="concept-heading">'+field('course-title',values['course-title'],'h3','cell-lead')+' '+badge+'</div>'
+-        courses+='<section class="concept-explanation"><strong class="concept-label">Concept</strong><ul class="concept-copy">'+field('course-meaning',values['course-meaning'],'li','course-meaning')+'</ul></section><div class="course-focus">'+point_field('connection',values['connection'])+'</div>'
++        courses+='<section class="concept-explanation"><strong class="concept-label">Concept</strong><ul class="concept-copy">'+field('course-meaning',values['course-meaning'],'li','course-meaning')+'</ul></section><div class="course-focus">'+course_connection(values['connection'])+'</div>'
+         source=''
+         if row['course']=='nlp':
+             refs=' · '.join(link('/ai-production-course-plan.html#concept-'+ref.replace('.','-'),'W'+ref,True) for ref in row['ai'])

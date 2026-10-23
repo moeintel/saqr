@@ -1,0 +1,145 @@
+{
+  "created": "2026-10-19",
+  "updated": "2026-10-20",
+  "status": "Comprehensive Master v2.2 / professor / five-document comparison; four clarifications applied",
+  "artifact": "index.html",
+  "artifactSha256": "8baca882571b104b50f8a185141c69918401e7b0daa5a14c54d19e55fceae0d2",
+  "masterAuthority": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_2_2026-10-20.md",
+    "version": "2.2",
+    "sha256": "808a7ada5c8131eff0a603ba6c869d31dbf897a13610d2be7e701ad9ad74335a"
+  },
+  "coverage": [
+    {
+      "comment": "01",
+      "topic": "Evidence, existing solutions and the remaining gap",
+      "sections": [
+        2
+      ],
+      "status": "Evidence pending"
+    },
+    {
+      "comment": "02",
+      "topic": "Connect the question to AI in Production",
+      "sections": [
+        3
+      ],
+      "status": "Scope confirmation needed"
+    },
+    {
+      "comment": "03",
+      "topic": "Explain “Concurrent…” and the academic split",
+      "sections": [
+        3
+      ],
+      "status": "Explanation addressed"
+    },
+    {
+      "comment": "04",
+      "topic": "Explain the proposed method",
+      "sections": [
+        4,
+        9
+      ],
+      "status": "Method clarified; evidence pending"
+    },
+    {
+      "comment": "05",
+      "topic": "Specify the layers, harness and agent roles",
+      "sections": [
+        5
+      ],
+      "status": "Design explained; terminology to confirm"
+    },
+    {
+      "comment": "06",
+      "topic": "Make deployment and ownership specific",
+      "sections": [
+        6
+      ],
+      "status": "Plan concrete; resources unconfirmed"
+    },
+    {
+      "comment": "07",
+      "topic": "Tailor the LLMOps / MLOps pipeline",
+      "sections": [
+        8,
+        9
+      ],
+      "status": "Pipeline tailored; validation pending"
+    },
+    {
+      "comment": "08",
+      "topic": "Tailor security and privacy to Saqr",
+      "sections": [
+        10
+      ],
+      "status": "Policy tailored; verification pending"
+    }
+  ],
+  "courseArticlePreserved": {
+    "sha256": "5bd47e46b2cf98f7cc3606ffc2c70200fa8274a5c20e37f69777fc8c06292f4e",
+    "status": "Exact eleven-section article unchanged; independent course body"
+  },
+  "preservedPriorVersion": "history/before-master-v2.1-reconciliation-2026-10-20",
+  "notApplied": [
+    "No course bodies, runtime, other-chat code/configuration/governance, live controls or exports changed."
+  ],
+  "pendingClarifications": [],
+  "adoptedChanges": 21,
+  "referenceTheme": "/Users/moe/.codex/themes/commercial-centre/reference.css",
+  "record": "docs/governance/implementation/master-v2.2-clarifications-2026-10-20/APPROVED_SCOPE.json",
+  "documentNavigation": {
+    "primaryTabs": [
+      "Master Proposal · AI in Production",
+      "Applied NLP",
+      "Supporting"
+    ],
+    "retainedDocuments": 5,
+    "academicPlan": "Supporting",
+    "previousCourseDraft": "Archived under Supporting",
+    "approvalRecord": "docs/governance/implementation/ai-project-consolidation-2026-10-20/APPROVED_SCOPE.json"
+  },
+  "appliedClarifications": [
+    {
+      "group": "reranking",
+      "title": "Separate proposal status from implementation approval",
+      "status": "Applied in Master v2.2",
+      "changeIds": [
+        "reranking-status",
+        "reranking-roadmap"
+      ]
+    },
+    {
+      "group": "acc",
+      "title": "Name the comparison that tests ACC’s contribution",
+      "status": "Applied in Master v2.2",
+      "changeIds": [
+        "acc-attribution"
+      ]
+    },
+    {
+      "group": "buyer",
+      "title": "Make the three-case buyer check interpretable",
+      "status": "Applied in Master v2.2",
+      "changeIds": [
+        "buyer-metric"
+      ]
+    },
+    {
+      "group": "heldout",
+      "title": "Distinguish reviewer access from system access",
+      "status": "Applied in Master v2.2",
+      "changeIds": [
+        "heldout-inputs",
+        "heldout-reviewers",
+        "heldout-milestone"
+      ]
+    }
+  ],
+  "adoptedChangeGroups": {
+    "priorV2_1": 14,
+    "currentV2_2": 4,
+    "currentBodyReplacements": 7
+  }
+}

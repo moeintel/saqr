@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-22",
+  "authorization": "Update the course table with the recommended priorities and clear reasons linked to exact weeks and points; show what exists, proposed additions and value, and what waits; preserve choices, filters, widths and Master.",
+  "change": "Add an eighty-point priority plan, exact point/related-work links and a compact faculty discussion summary. Refresh nine research checkpoint rows against the latest read-only repair evidence.",
+  "affected": [
+    "index.html",
+    "review.json",
+    "build_review.py",
+    "course_priorities.py",
+    "review.css",
+    "scope.json",
+    "verification.json",
+    "priority-audit.json",
+    "priority-baseline.json",
+    "priority-browser-before.json",
+    "priority-browser-after.json",
+    "preview.png"
+  ],
+  "preserved": [
+    "Eighty original course names, meanings, simple explanations, order and weekly groups",
+    "All recommendation categories and personal decision/filter/width scripts",
+    "Six-column table structure and saved widths",
+    "Full work plans, original plain advice and tradeoffs in structured data",
+    "Master v2.5, course source text, product code and other-chat implementation"
+  ],
+  "previousView": "history/before-product-priorities-2026-10-22/index.html",
+  "exclusions": [
+    "Applying a product roadmap or Master revision",
+    "Changing personal choices, saved filters or column widths",
+    "Changing recommendation categories or assigned course requirements",
+    "New model calls, crawling, mailbox connections, messages, purchases or exports"
+  ]
+}

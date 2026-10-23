@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-22",
+  "user_answer": "Approve the review-label fix (Recommended)",
+  "scope": [
+    "Initialize directory-backed claim evidence_state as directory_lead, matching existing refresh semantics before the final review fingerprint is frozen",
+    "Regression test, required checks, synchronized docs/concepts and fresh saved-source validation"
+  ],
+  "before_sha256": "9f3ea899cf382c3569f153623a27e133dde55ae5409110d905148683a1ad7224",
+  "exclusions": [
+    "No higher evidence authority, source access change, fingerprint bypass or automatic old-review regeneration",
+    "No extra crawling, ERP edit, messages or purchases"
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "at": "2026-10-23T15:53:33.771845+00:00",
+  "observed": "records-v2 draft accepted in 71.926 s. First review completed in 3.932 s but copied one native item hash with two characters omitted. The entire review remains rejected, 0 items accepted.",
+  "before_after": [
+    "Current IFM review copies 24-hex native IDs. Declared json-lines-v3-alias gives only i1..i6 labels; a frozen one-to-one schema map restores EXACT native IDs locally before unchanged full canonical/native checks. No fuzzy matching, guessed IDs, changed evidence or imported verdict.",
+    "Only typed item_id fields in the actual outgoing review packet change; statement/evidence text remains byte-equivalent as JSON values. Local ModelRequest/canonical schema retain native IDs and the explicit mapping; request fingerprints bind the exact aliased HTTP body. Existing v2/replay/source scans remain."
+  ],
+  "scope": [
+    "existing Model Service provider",
+    "existing native review request annotation",
+    "focused/full checks",
+    "docs/Settings/four concepts",
+    "matching workers"
+  ],
+  "trial": {
+    "preserve_actions": 147,
+    "preserve_model_rows": 188,
+    "ceiling": 180,
+    "at_most_further_actions_or_model_rows": 33,
+    "original_deadline": "2026-10-23T16:44:10.924851+00:00",
+    "one_explicit_continue_same_pending_review_batch": true,
+    "new_start": false,
+    "extra_allowance_or_time": false,
+    "diagnostic_calls": 0,
+    "complete_review_and_affordable_substantive_correction_with_full_rereview": true,
+    "stop_after_further_technical_or_uncertain_failure": true
+  },
+  "authority": "Latest user fix/full bounded test request plus standing do-not-reask instruction; necessary declared-reference successor to the self-imposed technical-stop.",
+  "exclusions": [
+    "private data changes/sharing",
+    "crawling",
+    "messages",
+    "purchases",
+    "handover",
+    "Git publishing",
+    "native item ID changes",
+    "old action/receipt edits",
+    "imported judgments",
+    "hidden retry",
+    "new Start or top-up"
+  ]
+}

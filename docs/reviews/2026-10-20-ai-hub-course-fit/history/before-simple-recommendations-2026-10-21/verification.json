@@ -1,0 +1,55 @@
+{
+  "date": "2026-10-21",
+  "weeks": 14,
+  "concepts": 80,
+  "columns": 6,
+  "renderedCopyFieldsUnchanged": 818,
+  "standardDecisions": 4,
+  "default": "Not decided",
+  "perChoiceMeaningVisibleAndAccessible": true,
+  "legacyIntentPreserved": true,
+  "legacyKeysReadOnly": true,
+  "newPreferencesUseSeparateVersionedKeys": true,
+  "allConceptBuildRecommendationTradeoffDataUnchanged": true,
+  "structuredReviewUnchanged": true,
+  "stylesheetAndResizeScriptUnchanged": true,
+  "masterMatchesLock": true,
+  "protectedSourceFilesUnchanged": 20,
+  "previousViewPreserved": true,
+  "filesOutsideReviewWrittenByThisTask": [],
+  "concurrentExternalChangesObserved": [],
+  "browserCheck": {
+    "status": "Passed",
+    "rowSelectors": 80,
+    "standardOptions": [
+      "Use in Saqr",
+      "Test first",
+      "Later",
+      "Skip"
+    ],
+    "default": "Not decided",
+    "all80SelectorsHaveFiveOptions": true,
+    "personalHeaderMatchesChoices": true,
+    "definitionGuideVisibleAndDescribedByEverySelector": true,
+    "useChoiceSurvivesRefresh": true,
+    "personalUseFilterShowsOnlyMatchingRow": true,
+    "testChoiceClearedAndAllOriginalChoicesRestored": true,
+    "originalFiltersAndSavedWidthsRestored": true,
+    "copyFields": 818,
+    "resizeHandles": 5,
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "preview": "preview.png"
+  },
+  "focusedTests": {
+    "command": "node --test docs/reviews/2026-10-20-ai-hub-course-fit/decision-controls.test.cjs",
+    "passed": 3,
+    "failed": 0,
+    "covers": [
+      "Legacy Add/Keep/provider display as Use without rewriting original stored values.",
+      "Legacy Learn only remains explicit; not reinterpreted as Skip.",
+      "New keys preserve old decision/filter bytes and store new selections independently.",
+      "Multi-select compatibility, v2 precedence and malformed data without initialization writes."
+    ]
+  }
+}

@@ -1,0 +1,167 @@
+--- before/backend/src/saqr/model_service/providers/openai_compatible.py
++++ candidate/backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -75,7 +75,7 @@
+         self.api_key = api_key
+         self.model_id = model_id
+         self.timeout_seconds = timeout_seconds
+-        self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,'review_timeout_seconds':180,
++        self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,'review_timeout_seconds':180,'direct_review_prompt_bytes':64000,
+             'units_per_request':48000,'reasoning_effort':'high','draft_reasoning_effort':'low',
+             'review_reasoning_effort':'low','streaming':False,'session_routing':True,
+             'response_format':'none','schema_validation':'local','constrained':True}
+--- before/backend/src/saqr/workflows/market_research.py
++++ candidate/backend/src/saqr/workflows/market_research.py
+@@ -580,7 +580,7 @@
+                                   output_units=response.output_units if response.output_units is not None else request.max_output_tokens)
+                 content = dict(response.content)
+                 if reviewing and request.prompt_version in {'market-research-review-structured-v6-native-basis',
+-                        'market-research-review-structured-v7-native-basis'}:
++                        'market-research-review-structured-v7-native-basis','market-research-review-structured-v8-complete-context'}:
+                     review=state['review']
+                     if not report_review_enabled(state) or not self.model.research_protocol.get('constrained'):
+                         raise ValueError('Native review basis requires its current reviewed protocol')
+@@ -591,7 +591,7 @@
+                     items,_=final_review_items(state);by_id={item['item_id']:item for item in items}
+                     content=complete_review.decode_native_verdicts(content,[by_id[key] for key in keys]).model_dump()
+                 elif reviewing and request.prompt_version in {'market-research-review-structured-v3','market-research-review-structured-v4',
+-                        'market-research-review-structured-v5','market-research-scan-structured-v2'}:
++                        'market-research-review-structured-v5','market-research-scan-structured-v2','market-research-scan-structured-v3-aligned'}:
+                     reviews=content.get('items')
+                     if not isinstance(reviews,dict) or any(not isinstance(value,dict) or 'item_id' in value for value in reviews.values()):
+                         raise ValueError('Structured final review must be keyed by the requested item IDs')
+@@ -793,11 +793,13 @@
+                     reason='The IFM request reached its original deadline '+timeout_phases[phase]+'. No complete answer was accepted. Known and uncertain usage remain counted; no automatic retry ran.'
+                     result.update(notice=reason,operational_block='model_timeout')
+                 elif attribution.get('response_json_failed'):
+-                    label='intake answer' if intake else 'review answer' if reviewing else 'draft'
++                    label=('intake answer' if intake else 'source-scan answer' if reviewing and (pending or {}).get('review_stage')=='scan'
++                        else 'review answer' if reviewing else 'draft')
+                     reason=f'The model replied, but its {label} was not valid JSON. No answer was accepted. Usage remains counted. No automatic network retry ran.'
+                     result.update(notice=reason,operational_block='model_json',received_response=True,validation_stage='invalid_json')
+                 elif attribution.get('response_schema_failed'):
+-                    reason='The model replied, but its answer failed the complete response schema. No answer was accepted. Reported and uncertain usage remain counted; no automatic retry ran.'
++                    label='source-scan answer' if reviewing and (pending or {}).get('review_stage')=='scan' else 'answer'
++                    reason=f'The model replied, but its {label} failed the complete response schema. No answer was accepted. Reported and uncertain usage remain counted; no automatic retry ran.'
+                     result.update(notice=reason,operational_block='model_schema',received_response=True,validation_stage='response_schema')
+                 elif phase=='request_format_rejected':
+                     reason='The IFM gateway rejected the request format. No answer was accepted. Usage remains recorded; review the connection protocol before continuing.'
+@@ -1061,6 +1063,16 @@
+             'goal':state['goal'],'delivery_area':state['location'],
+             'requirements':self.repository.requirement_versions(case_id)[-1]['requirements']}
+ 
++    def _direct_review_limit(self, state):
++        # Only the current, explicitly authorized unified protocol may use the
++        # provider's bounded complete-context review envelope. Drafts, scan and
++        # joint payloads retain their existing 25,000-byte bound.
++        if not report_review_enabled(state) or not self.model.research_protocol.get('constrained'):return 25000
++        limit=self.model.research_protocol.get('direct_review_prompt_bytes',25000)
++        if type(limit) is not int or limit not in {25000,64000}:
++            raise ValueError('The reviewed complete-context input envelope changed')
++        return limit
++
+     def _review_request(self, case_id, state, batch, *, capacity=False):
+         if not isinstance(batch,int):return self._direct_review_request(case_id,state,batch)
+         review=state['review']
+@@ -1068,6 +1080,10 @@
+             raise ValueError('Final findings, evidence or model changed during review')
+         items,evidence=final_review_items(state);sources={s['id']:s for s in state['sources']}
+         complete_review.settled_scans(review,items,evidence,sources)
++        if (review['plan'].get('direct_prompt_limit_bytes',25000)!=self._direct_review_limit(state)
++                or review['plan'].get('scan_prompt_sha256',hashlib.sha256(complete_review.SCAN_PROMPT.encode()).hexdigest())!=
++                    hashlib.sha256(complete_review.scan_prompt(keyed=bool(self.model.research_protocol.get('constrained') and report_review_enabled(state))).encode()).hexdigest()):
++            raise ValueError('The frozen complete-source review envelope changed')
+         step=review['plan']['steps'][batch];by_id={i['item_id']:i for i in items}
+         selected=[by_id[key] for key in step['item_ids']]
+         if step['stage']=='direct':return self._direct_review_request(case_id,state,selected)
+@@ -1079,9 +1095,10 @@
+         constrained=self.model.research_protocol.get('constrained')
+         if step['stage']=='scan':
+             payload=complete_review.scan_payload(self._review_base(case_id,state),selected,evidence,sources[step['source_id']],step['blocks'],step['selection_limit'])
+-            prompt=complete_review.bounded_prompt(complete_review.SCAN_PROMPT,payload)
++            prompt=complete_review.bounded_prompt(complete_review.scan_prompt(keyed=bool(constrained and report_review_enabled(state))),payload)
+             schema=complete_review.scan_schema(selected,step['blocks'],constrained,step['selection_limit'])
+-            version='market-research-scan-structured-v2' if constrained else 'market-research-scan-v2'
++            version=('market-research-scan-structured-v3-aligned' if constrained and report_review_enabled(state) else
++                'market-research-scan-structured-v2' if constrained else 'market-research-scan-v2')
+         else:
+             scans=[review['plan']['steps'][n] for n in step['scan_indices']]
+             if not capacity and any(str(n) not in review['scan_results'] for n in step['scan_indices']):
+@@ -1141,9 +1158,11 @@
+                 "For supported factual items cite nonempty evidence_refs supplied for that item. A material question may be supported without a citation if it correctly preserves an unknown. ") +
+             "Review shared contexts as well as passages. Missing context or unclear meaning requires unclear, never a guess. "
+             "Text support does not establish independent truth or supplier qualification. Return concise reasons, not copied quotations. JSON only.\n" + json_text(context))
+-        if len(prompt.encode()) > 25000: raise ResearchContextLimit('Essential review evidence exceeds the existing input bound')
++        if len(prompt.encode()) > self._direct_review_limit(state):
++            raise ResearchContextLimit('Complete review evidence exceeds its reviewed input envelope')
+         schema=self._review_schema(items,native_refs=native_refs);version=REVIEW_PROMPT_VERSION
+-        if native_refs:version='market-research-review-structured-v6-native-basis'
++        if native_refs:version=('market-research-review-structured-v8-complete-context' if self._direct_review_limit(state)>25000
++            else 'market-research-review-structured-v6-native-basis')
+         elif self.model.research_protocol.get('constrained'):version='market-research-review-structured-v4'
+         return ModelRequest(task='research_review', case_id=case_id, prompt=prompt,
+             response_schema=schema, prompt_version=version,
+@@ -1177,7 +1196,11 @@
+         plan=complete_review.build_plan(items,evidence,source_map,
+             lambda batch:self._direct_review_request(case_id,deepcopy(state),batch),self._review_base(case_id,state),
+             max_steps=state['limits']['max_requests'],
+-            final_prefix=complete_review.native_final_prompt() if self.model.research_protocol.get('constrained') and report_review_enabled(state) else complete_review.FINAL_PROMPT)
++            final_prefix=complete_review.native_final_prompt() if self.model.research_protocol.get('constrained') and report_review_enabled(state) else complete_review.FINAL_PROMPT,
++            scan_prefix=complete_review.scan_prompt(keyed=bool(self.model.research_protocol.get('constrained') and report_review_enabled(state))))
++        plan['direct_prompt_limit_bytes']=self._direct_review_limit(state)
++        plan['scan_prompt_sha256']=hashlib.sha256(complete_review.scan_prompt(keyed=bool(self.model.research_protocol.get('constrained') and report_review_enabled(state))).encode()).hexdigest()
++        plan['digest']=complete_review.digest({k:v for k,v in plan.items() if k!='digest'})
+         complete_review.validate_plan(plan,items,evidence,source_map)
+         batches=[s['item_ids'] for s in plan['steps']]
+         state['review'] = {'fingerprint': review_fingerprint(state), 'prompt_version': REVIEW_PROMPT_VERSION,
+--- before/backend/src/saqr/workflows/research_review.py
++++ candidate/backend/src/saqr/workflows/research_review.py
+@@ -105,6 +105,20 @@
+     "If meaning requires unavailable context, set unresolved_context true. Empty selections in this window do not prove absence in the whole source. "
+     "Claims such as 'no supplier identity' require every source window to be checked, including later named profiles. "
+     "Return only item_id, selections, overflow and unresolved_context; no source summary or free-form notes. JSON only.\n")
++
++
++# Same selection contract, with instructions matching the current keyed wire.
++# Generic/legacy scans keep their existing prompt and response schema.
++KEYED_SCAN_PROMPT = SCAN_PROMPT.replace(
++    "Return only item_id, selections, overflow and unresolved_context; no source summary or free-form notes. JSON only.\n",
++    "Return ONE JSON object with exactly the root field items. Its value is an object keyed by exactly the supplied item IDs. "
++    "Each item value has exactly selections, overflow and unresolved_context. Each selection has exactly block_id and relation. "
++    "Do not output an item_id field inside an item, repeat item keys, add another wrapper, append extra braces, prose or notes. "
++    "Return valid JSON matching the supplied schema; a partial or malformed answer is rejected.\n")
++
++
++def scan_prompt(*, keyed=False):
++    return KEYED_SCAN_PROMPT if keyed else SCAN_PROMPT
+ 
+ 
+ FINAL_PROMPT = ("Review each original material item jointly against its original exact anchors and ALL selected exact support/challenge blocks. "
+@@ -222,7 +236,7 @@
+         'coverage':coverage,'observations':observations,'selected_blocks':[wire_block(b,sources) for b in selected]}
+ 
+ 
+-def build_plan(items, evidence, sources, direct_request, base, max_steps=200, *, final_prefix=FINAL_PROMPT):
++def build_plan(items, evidence, sources, direct_request, base, max_steps=200, *, final_prefix=FINAL_PROMPT, scan_prefix=SCAN_PROMPT):
+     """Plan actual byte-aware direct/scan/final work before any review call."""
+     steps, short, long = [], [], []
+     if not items: raise ReviewCapacity('A final result needs material statements to review')
+@@ -253,7 +267,7 @@
+                         while end < len(blocks) and size+len(source['text'][blocks[end]['start']:blocks[end]['end']].encode()) <= WINDOW_BYTES:
+                             size += len(source['text'][blocks[end]['start']:blocks[end]['end']].encode()); end += 1
+                         while end > cursor:
+-                            try: bounded_prompt(SCAN_PROMPT,scan_payload(base,own,evidence,source,blocks[cursor:end],selection_limit)); break
++                            try: bounded_prompt(scan_prefix,scan_payload(base,own,evidence,source,blocks[cursor:end],selection_limit)); break
+                             except ReviewCapacity: end -= 1
+                         if end <= cursor: raise ReviewCapacity('Essential review metadata cannot fit with a complete source block')
+                         scans.append({'stage':'scan','item_ids':[i['item_id'] for i in own], 'source_id':sid,
+--- before/backend/src/saqr/workflows/research_methods.py
++++ candidate/backend/src/saqr/workflows/research_methods.py
+@@ -11,7 +11,7 @@
+ from saqr.storage.database import json_text, read_json, utc_now
+ 
+ REVIEW_PROMPT_VERSION = 'market-research-review-v11-ifm-gateway'
+-REPORT_REVIEW_POLICY = 'complete-report-review-v15-native-review-basis'
++REPORT_REVIEW_POLICY = 'complete-report-review-v16-complete-source-first'
+ 
+ 
+ def report_review_enabled(state):

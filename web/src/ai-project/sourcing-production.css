@@ -6381,3 +6381,67 @@ body.production-pdf-export .production-document-controls {
     grid-template-columns:1fr;
   }
 }
+
+/* Approved 19 October 2026 course-text revision. Scoped to the Production tab. */
+.sourcing-workspace .production-revised-draft{--ink:#2b2d2f;--muted:#6d6b67;--line:#d6d8d5;--canvas:#f3f0e8;--surface:#fbf9f4;--navy:#173b57;--burgundy:#742d3e;--gold:#89651f;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;box-sizing:border-box;min-width:0;width:100%;max-width:1150px;margin:0 auto;padding:28px 32px;background:var(--canvas);color:var(--ink);font:400 15px/1.65 ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.sourcing-workspace .production-revised-draft *{box-sizing:border-box}
+.sourcing-workspace .production-revised-draft h1,.sourcing-workspace .production-revised-draft h2,.sourcing-workspace .production-revised-draft h3{color:var(--navy);font-family:inherit;letter-spacing:-.025em;line-height:1.3}
+.sourcing-workspace .production-revised-draft h1{font-size:27px;margin:.4rem 0 .65rem}
+.sourcing-workspace .production-revised-draft h2{font-size:22px;margin:0}
+.sourcing-workspace .production-revised-draft h3{font-size:16px;margin:1.35rem 0 .5rem}
+.sourcing-workspace .production-revised-draft p{margin:.8rem 0;text-align:left}
+.sourcing-workspace .production-revised-draft a{color:var(--burgundy);text-underline-offset:.18em;overflow-wrap:anywhere}
+.sourcing-workspace .production-revised-draft a:hover{color:var(--navy)}
+.sourcing-workspace .production-revised-draft :focus-visible{outline:3px solid var(--burgundy);outline-offset:4px}
+.sourcing-workspace .production-revised-draft .opening{border-left:4px solid var(--navy);padding:.2rem 0 .2rem 1.25rem;margin-bottom:1.6rem}
+.sourcing-workspace .production-revised-draft .kicker{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.sourcing-workspace .production-revised-draft .small{font-size:12px;color:var(--muted)}
+.sourcing-workspace .production-revised-draft .lead{font-size:16px;color:var(--navy);font-weight:650}
+.sourcing-workspace .production-revised-draft .proposal-section{border-top:1px solid var(--line);padding:1.8rem 0 1.5rem;scroll-margin-top:110px}
+.sourcing-workspace .production-revised-draft .section-title{display:flex;align-items:baseline;gap:1rem;margin-bottom:.7rem}
+.sourcing-workspace .production-revised-draft .number{font:14px/1.5 var(--mono);color:var(--burgundy);min-width:1.6rem}
+.sourcing-workspace .production-revised-draft ul,.sourcing-workspace .production-revised-draft ol{padding-left:1.4rem;margin:.8rem 0}
+.sourcing-workspace .production-revised-draft li{padding-left:.2rem;margin:.45rem 0}
+.sourcing-workspace .production-revised-draft li::marker{color:var(--burgundy)}
+.sourcing-workspace .production-revised-draft .statement{border-left:3px solid var(--burgundy);padding:.8rem 1rem;background:var(--surface);margin:1.1rem 0}
+.sourcing-workspace .production-revised-draft .statement p{margin:0}
+.sourcing-workspace .production-revised-draft strong{color:var(--navy)}
+.sourcing-workspace .production-revised-draft .table-wrap{max-width:100%;overflow:auto;margin:1rem 0}
+.sourcing-workspace .production-revised-draft table{width:100%;border-collapse:collapse;font-family:inherit;font-size:13px;line-height:1.55}
+.sourcing-workspace .production-revised-draft th,.sourcing-workspace .production-revised-draft td{padding:.75rem .85rem;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}
+.sourcing-workspace .production-revised-draft th{color:var(--navy);font-weight:650;background:var(--surface);border-top:1px solid var(--line)}
+.sourcing-workspace .production-revised-draft td p{margin:.1rem 0}
+.sourcing-workspace .production-revised-draft td ul{padding-left:1.05rem;margin:.1rem 0}
+.sourcing-workspace .production-revised-draft td li{margin:.3rem 0}
+.sourcing-workspace .production-revised-draft .five-agent-design-table{min-width:1000px;table-layout:fixed}
+.sourcing-workspace .production-revised-draft .five-agent-design-table .agent-job{font-weight:600;color:var(--navy);margin:0 0 .6rem}
+.sourcing-workspace .production-revised-draft .five-agent-design-intro,.sourcing-workspace .production-revised-draft .five-agent-table-footnote{color:var(--muted);font-size:13px}
+.sourcing-workspace .production-revised-draft .design-extension{border-left:2px solid var(--gold);padding:.5rem .85rem;background:var(--surface);font-size:13px}
+.sourcing-workspace .production-revised-draft .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 2rem;margin:1rem 0}
+.sourcing-workspace .production-revised-draft .meta-grid>div{padding:.55rem 0;border-bottom:1px solid var(--line)}
+.sourcing-workspace .production-revised-draft dt{color:var(--muted);font-size:12px}
+.sourcing-workspace .production-revised-draft dd{margin:.15rem 0 0;font-weight:600}
+.sourcing-workspace .production-revised-draft details{margin:1rem 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sourcing-workspace .production-revised-draft summary{cursor:pointer;padding:.75rem 0;color:var(--navy);font-size:13px;font-weight:650}
+.sourcing-workspace .production-revised-draft .details-body{padding:0 0 1rem;font-size:13px}
+.sourcing-workspace .production-revised-draft code{font:12px/1.4 var(--mono);background:#eae6dd;padding:.12rem .25rem;overflow-wrap:anywhere}
+.sourcing-workspace .production-revised-draft .cite{font-size:12px;white-space:nowrap}
+.sourcing-workspace .production-revised-draft .flow{display:flex;align-items:stretch;gap:.5rem;margin:1rem 0;flex-wrap:wrap}
+.sourcing-workspace .production-revised-draft .flow-node{flex:1;min-width:120px;border-top:2px solid var(--navy);padding:.65rem .25rem}
+.sourcing-workspace .production-revised-draft .flow-node strong,.sourcing-workspace .production-revised-draft .flow-node span{display:block;font-size:13px}
+.sourcing-workspace .production-revised-draft .flow-node span{color:var(--muted);font-size:12px;margin-top:.2rem}
+.sourcing-workspace .production-revised-draft .arrow{align-self:center;color:var(--burgundy)}
+.sourcing-workspace .production-revised-draft .diagram{margin:1.2rem 0;padding:1.25rem;border:1px solid var(--line);background:var(--surface)}
+.sourcing-workspace .production-revised-draft .diagram-row{display:grid;grid-template-columns:1fr 1.7rem 1.2fr 1.7rem 1fr;align-items:stretch;gap:.35rem}
+.sourcing-workspace .production-revised-draft .diagram-node{border:1px solid var(--line);padding:.85rem;background:var(--canvas)}
+.sourcing-workspace .production-revised-draft .diagram-node strong,.sourcing-workspace .production-revised-draft .diagram-node span{display:block;font-size:13px}
+.sourcing-workspace .production-revised-draft .diagram-node span{color:var(--muted);font-size:12px;margin-top:.3rem}
+.sourcing-workspace .production-revised-draft .diagram-arrow{align-self:center;text-align:center;color:var(--burgundy);font-size:18px}
+.sourcing-workspace .production-revised-draft .diagram-band{border-left:3px solid var(--navy);margin-top:.75rem;padding:.6rem .8rem;background:var(--canvas);font-size:13px}
+.sourcing-workspace .production-revised-draft .diagram-band.separate{border-left-color:var(--gold)}
+.sourcing-workspace .production-revised-draft figcaption{font-size:12px;color:var(--muted);margin-top:.8rem}
+.sourcing-workspace .production-revised-draft .stage-line{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin:1rem 0}
+.sourcing-workspace .production-revised-draft .stage-line>div{border-top:2px solid var(--navy);padding:.6rem 0;font-size:12px}
+.sourcing-workspace .production-revised-draft .stage-line b{display:block;font:11px var(--mono);color:var(--burgundy);margin-bottom:.3rem}
+.sourcing-workspace .production-revised-draft .references{padding-top:1rem;border-top:1px solid var(--line);font-size:13px}
+.sourcing-workspace .production-revised-draft .references li{margin:.65rem 0;overflow-wrap:anywhere}

@@ -1,0 +1,151 @@
+{
+  "status": "Explicitly approved by Moe",
+  "date": "2026-10-23",
+  "userAnswer": "Approve draft and required synchronization",
+  "question": "Approve the exact proposed Master v2.6 and synchronization scope; preserve v2.5; interpret W01.05 Test first as the bounded class comparison; runtime implementation and experiments remain separate.",
+  "review": {
+    "path": "docs/reviews/2026-10-23-master-course-adoption",
+    "changesSha256": "45e8e9854dd704f2bd66a62cb37badf06793bd2262a3ff2bcd90047bdc9b4cc5",
+    "scopeSha256": "0ed74d60ff5b5b1d3cbf47aac618def335995dcaa1771839b9598d9e5e41d52c",
+    "proposedSha256": "0f5657067353a1bcd95d074945a45d388ca2e7e36a54137e46cbe222f312c3b1"
+  },
+  "previousMaster": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+    "version": "2.5",
+    "sha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+  },
+  "activeMaster": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md",
+    "version": "2.6",
+    "sha256": "32895095fab71e81c1772d09042d3aa044a5e3ba6f165de6108ee51d3248faf2"
+  },
+  "bodyChanges": 16,
+  "coverChanges": 3,
+  "activationMetadata": [
+    {
+      "before": "**Reference version:** Proposed 2.6 · 23 October 2026. Based on approved Master v2.5.",
+      "after": "**Reference version:** 2.6 · 23 October 2026."
+    },
+    {
+      "before": "**Reference control:** Review draft only. Master v2.5 remains the active approved reference. On approval, preserve its source, reader and lock bytes in the v2.5 archive before activating this successor.",
+      "after": "**Reference control:** Active Master approved by Moe; v2.5 and all earlier archived references retain their original source, reader and lock bytes."
+    },
+    {
+      "before": "**Adoption status:** Awaiting Moe’s approval. Faculty approval, empirical outcomes and live release are separate. Local hybrid retrieval and TinyBERT reranking are implemented and enabled for the separately approved local trial; independent quality promotion remains pending.",
+      "after": "**Adoption status:** Product reference approved by Moe. Faculty approval, empirical outcomes and live release are separate. Local hybrid retrieval and TinyBERT reranking are implemented and enabled for the separately approved local trial; independent quality promotion remains pending."
+    }
+  ],
+  "requiredSynchronization": [
+    {
+      "kind": "Required after approval",
+      "purpose": "Create the new canonical Master and reader; preserve v2.5 bytes and its old lock.",
+      "paths": [
+        "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md",
+        "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md",
+        "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.json",
+        "docs/reference/archive/v2.5/ARCHIVE.json",
+        "docs/reference/archive/v2.5/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+        "docs/reference/archive/v2.5/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.json",
+        "docs/reference/archive/v2.5/SOURCE_LOCK.json",
+        "docs/governance/reference-v2.6/SOURCE_LOCK.json"
+      ]
+    },
+    {
+      "kind": "Required after approval",
+      "purpose": "Synchronize the active Master body, version, hash and archive labels only; preserve the surrounding UI and other course bodies.",
+      "paths": [
+        "web/src/ai-project/project-data.js",
+        "web/src/ai-project/project-presentation.js",
+        "web/src/ai-project/project-workspace.js",
+        "web/src/ai-project/project-body.js",
+        "web/src/ai-project/index.html",
+        "web/src/ai-project/sourcing-production-data.js",
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md",
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+        "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json",
+        "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json",
+        "web/src/settings-definition.js"
+      ]
+    },
+    {
+      "kind": "Required after approval",
+      "purpose": "Update current authority citations and reference metadata only. Preserve the other chat’s implementation sections and existing course body text.",
+      "paths": [
+        "AGENTS.md",
+        "README.md",
+        "docs/REPOSITORY_AUTHORITY.md",
+        "docs/architecture.md",
+        "docs/assessments/ai_in_production/requirements-checklist.md"
+      ]
+    },
+    {
+      "kind": "Required after approval",
+      "purpose": "Refresh projections labelled as the active Master After text. Preserve original feedback, Before excerpts, dated judgments and review history.",
+      "paths": [
+        "docs/reviews/2026-10-19-ai-in-production-revision/index.html",
+        "docs/reviews/2026-10-19-ai-in-production-revision/exact-feedback-comparison.json",
+        "docs/reviews/2026-10-19-ai-in-production-revision/feedback-layout.json",
+        "docs/reviews/2026-10-19-ai-in-production-revision/five-tab-reconciliation.json",
+        "docs/reviews/2026-10-19-ai-in-production-revision/review-manifest.json",
+        "docs/reviews/2026-10-19-ai-in-production-revision/consistency-audit.json",
+        "docs/reviews/2026-10-20-master-v2.4-manzoor-readiness/build_review.py",
+        "docs/reviews/2026-10-20-master-v2.4-manzoor-readiness/review.json",
+        "docs/reviews/2026-10-20-master-v2.4-manzoor-readiness/index.html",
+        "docs/reviews/2026-10-20-master-v2.4-manzoor-readiness/verification.json"
+      ]
+    },
+    {
+      "kind": "Required after approval",
+      "purpose": "Add bounded approval, before/after hashes, synchronized-file evidence and focused adoption tests. Synchronize only assertions that identify the active reader; preserve prior version locks and historical contracts without weakening their coverage.",
+      "paths": [
+        "docs/governance/implementation/master-v2.6-course-adoption-2026-10-23/",
+        "web/tests/master-v2.6-adoption.test.js",
+        "web/tests/ai-project-copy.test.js",
+        "web/tests/project-consolidation.test.js",
+        "web/tests/project-body-layout.test.js",
+        "web/tests/course-tab-revision.test.js",
+        "web/tests/settings-experience.test.js",
+        "web/tests/command-refinement.test.js",
+        "web/tests/integration-repairs.test.js",
+        "web/tests/master-v2.1-adoption.test.js",
+        "web/tests/master-v2.4-adoption.test.js",
+        "web/tests/master-v2.5-adoption.test.js"
+      ]
+    },
+    {
+      "kind": "Excluded from this approval",
+      "purpose": "No runtime feature, model call, class run, purchase, supplier communication or ranking promotion. No change to saved decisions or the accepted 98-topic table.",
+      "paths": [
+        "backend/src/",
+        "web/src/agents/",
+        "config/",
+        "deploy/",
+        "evaluations/",
+        "tests/",
+        "five-agents-concepts.html",
+        "ai-production-course-plan.html",
+        "docs/reviews/2026-10-22-combined-course-plan/",
+        "docs/reviews/2026-10-22-course-priorities/"
+      ]
+    },
+    {
+      "kind": "Optional separate work",
+      "purpose": "New or refreshed PDFs/PPT, figures, or standalone assessment rewrites need their own explicit request and settled design. Existing export bytes retain their version labels.",
+      "paths": [
+        "docs/exports/",
+        "web/src/ai-project/ASSETS/",
+        "docs/assessments/ai_in_production/proposal-draft.md"
+      ]
+    }
+  ],
+  "necessaryTestSynchronization": "One exact-hash successor entry in the shared preservation checker; current-version assertions synchronized, historical v2.5 reader assertions bound to exact before snapshots. No runtime behavior or prior approval chain removed.",
+  "exclusions": [
+    "Research questions",
+    "40 episodes / 12 development / 8 validation / 20 held out",
+    "Four controller arms and 240 runs",
+    "Five roles and buyer authority",
+    "Later K2 SFT/DPO study",
+    "Current saved choices, course tables and widths",
+    "Runtime and other-chat implementation"
+  ]
+}

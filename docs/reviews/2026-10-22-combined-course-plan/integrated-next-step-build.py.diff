@@ -1,0 +1,32 @@
+--- before/build.py
++++ after/build.py
+@@ -185,6 +185,9 @@
+         row['exclusionType']=application['exclusionType']
+         row['coverage']=coverage_for(row)
+         expected.update({(cid,key):value for key,value in values.items()})
++        # A visible heading alias does not revise recommendation IDs or saved decisions.
++        display_choice='My next step' if row['choice']=='use' else CHOICES[row['choice']]
++        expected[(cid,'choice')]=display_choice
+         meta='<p class="point-reference">'+link('#'+row['anchor'],cid)+'<span class="relation-label">'+escape(RELATIONS[row['relation']])+'</span></p>'
+         badge,coverage_notes=row_percentages(row)
+         courses='<div class="concept-top">'+meta+'</div><div class="concept-body">'+artwork(row)+'<div class="concept-text"><div class="concept-heading">'+field('course-title',values['course-title'],'h3','cell-lead')+' '+badge+'</div>'
+@@ -215,7 +218,7 @@
+         supporting_notes.append(note)
+         current='<div class="cell-notes structured-notes">'+point_field('now',values['now'],status=True)+'</div>'
+         pending='<div class="cell-notes structured-notes pending-block">'+point_group('Pending or unproven:','gap',values['gap'])+'</div>'
+-        plan='<section class="action-group action-'+row['choice']+'">'+field('choice',CHOICES[row['choice']],'strong','decision-title choice-'+row['choice'])+'<div class="cell-notes">'+point_field('action',values['action'])+'</div></section>'
++        plan='<section class="action-group action-'+row['choice']+'">'+field('choice',display_choice,'strong','decision-title choice-'+row['choice'])+'<div class="cell-notes">'+point_field('action',values['action'])+'</div></section>'
+         value='<section class="exclusion-body exclusion-'+row['exclusionType']+'"><p class="exclusion-kind">'+escape(APPLICATION_PLAN['labels'][row['exclusionType']])+'</p>'+field('leave',values['leave'],'strong','excluded-concept')+'</section>'
+         benefit='<div class="cell-notes tradeoff-notes"><ul class="pros-cons" aria-label="Pros and cons"><li><strong class="tradeoff-pro">Pros:</strong> '+field('gain',values['gain'])+'</li><li><strong class="tradeoff-con">Cons:</strong> '+field('cost',values['cost'])+'</li></ul></div>'
+         reason='<div class="cell-notes"><strong class="band-heading">Why</strong>'+point_field('why',values['why'])+'</div>'
+@@ -225,8 +228,8 @@
+         week_cell=''
+         if index==0:
+             week_cell='<th class="week-cell" rowspan="'+str(len(items)*3)+'" scope="rowgroup"><div class="week-label"><p class="week-course">'+escape(course_name)+'</p>\n<a href="#'+group_id+'" aria-label="'+escape(course_name+' week '+str(row['week']),quote=True)+'"><span>Week </span><strong>'+str(row['week']).zfill(2)+'</strong></a>\n<p class="week-topic">'+escape(week_title)+'</p>\n<p class="week-count">'+str(len(items))+' topics</p></div></th>'
+-        body='<tr class="topic-row" id="'+row['anchor']+'" data-concept="'+cid+'" data-week-group="'+group_id+'" data-course="'+row['course']+'" data-relation="'+row['relation']+'" data-choice="'+row['choice']+'" data-build-status="'+row['buildStatus']+'">'+week_cell+'<td class="course-cell merged-course-cell" rowspan="3">'+courses+focus+course_links+'</td><td class="current-cell">'+current+'</td><td class="recommend-cell">'+plan+'</td><td class="value-cell">'+value+'</td></tr>'
+-        second='<tr class="topic-subrow topic-band-two" data-topic="'+cid+'"><td class="current-cell" rowspan="2">'+pending+'</td><td class="recommend-cell">'+benefit+'</td><td class="value-cell">'+reason+'</td></tr>'
++        body='<tr class="topic-row" id="'+row['anchor']+'" data-concept="'+cid+'" data-week-group="'+group_id+'" data-course="'+row['course']+'" data-relation="'+row['relation']+'" data-choice="'+row['choice']+'" data-build-status="'+row['buildStatus']+'">'+week_cell+'<td class="course-cell merged-course-cell" rowspan="3">'+courses+focus+course_links+'</td><td class="current-cell">'+current+'</td><td class="recommend-cell merged-plan-cell" rowspan="2">'+plan+benefit+'</td><td class="value-cell merged-exclusion-cell" rowspan="2">'+value+reason+'</td></tr>'
++        second='<tr class="topic-subrow topic-band-two" data-topic="'+cid+'"><td class="current-cell" rowspan="2">'+pending+'</td></tr>'
+         third='<tr class="topic-subrow topic-band-three" data-topic="'+cid+'"><td class="recommend-cell">'+check_step+'</td><td class="value-cell">'+revisit+'</td></tr>'
+         rendered.append(body+second+third)
+     return ''.join(rendered)+'</tbody>'

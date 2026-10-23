@@ -34,11 +34,12 @@ def fuse(lexical, semantic, *, k=60, limit=8, capture_anchors=False):
 
 
 class HybridRetrieval:
-    def __init__(self, database, control, *, fixture, encoder=None, scope_supported=True):
+    def __init__(self, database, control, *, fixture, encoder=None, scope_supported=True, deadline=None):
         self.database = database; self.control = control; self.fixture = fixture
         self.encoder = encoder; self.query_vectors = None; self.query_error = None
         self.scope_supported=scope_supported
         self.deadline = monotonic() + control.query_deadline_ms / 1000
+        if deadline is not None:self.deadline = min(self.deadline, deadline)
         self.query_ms = 0; self.query_tokens = 0
         self.query_text=None
         self.reranking_candidates={}
@@ -80,7 +81,7 @@ class HybridRetrieval:
             selected = lexical[:8]
         elif not self.scope_supported:
             selected=lexical[:8];channel['fallback_reason']='Local encoder experiment is outside the reviewed English pilot scope'
-        elif control.mode == 'hybrid' and not self.fixture:
+        elif control.mode == 'hybrid' and not self.fixture and not control.recorded_data_approval:
             selected = lexical[:8]; channel['fallback_reason'] = 'Recorded-data promotion is not approved; hybrid remains an offline fixture experiment'
         else:
             try:
@@ -122,11 +123,25 @@ class HybridRetrieval:
         stage=RerankingSession(self.control.reranking,deadline=self.deadline,scorer=scorer,work=work)
         count=sum(bool(self.reranking_candidates.get(pool)) for pool,_,channel in pools if channel)
         result=[]
+        quotas=None
+        if len(pools)==3:
+            sizes={p:min(20,len(self.reranking_candidates.get(p,[]))) for p,_,_ in pools}
+            quotas={p:min(sizes[p],10 if p=='saved_case' else 15) for p in sizes}
+            while sum(quotas.values())<40:
+                changed=False
+                for p in sizes:
+                    if quotas[p]<sizes[p] and sum(quotas.values())<40:quotas[p]+=1;changed=True
+                if not changed:break
         for pool,original,channel in pools:
             if channel is None:result.append((pool,original,channel));continue
-            selected,receipt=stage.run(query,self.reranking_candidates.get(pool,[]),original,pool_count=count,
+            selected,receipt=stage.run(query,self.reranking_candidates.get(pool,[])[:quotas[pool]] if quotas is not None else self.reranking_candidates.get(pool,[]),original,pool_count=count,
                 fixture=self.fixture,scope_supported=self.scope_supported,blocked_reason=channel['fallback_reason'] or self.reranking_errors.get(pool,''))
             if pool in self.reranking_errors:receipt['actual_stage']='fallback'
+            if quotas is not None:
+                channel['coverage']['ranking_policy']='three-pool-bounded-v3'
+                channel['coverage']['reranking_admitted_sources']=quotas[pool]
+                channel['coverage']['reranking_available_sources']=len(self.reranking_candidates.get(pool,[]))
+                receipt['candidate_cutoff']=len(self.reranking_candidates.get(pool,[]))>quotas[pool]
             channel['reranking']=receipt
             if receipt['actual_stage']=='applied':channel['context_policy']='retrieval_windows'
             result.append((pool,selected,channel))

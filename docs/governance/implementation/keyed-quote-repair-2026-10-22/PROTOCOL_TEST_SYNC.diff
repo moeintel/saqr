@@ -1,0 +1,27 @@
+--- a/tests/integration/test_live_research_protocol.py
++++ b/tests/integration/test_live_research_protocol.py
+@@ -29,7 +29,10 @@
+         assert branch['properties']['source_refs']['items']['enum']==[s['id'] for s in json.loads(request.prompt.split('\n',1)[1])['sources']]
+     assert schema['$defs']['ResearchCoverage']['properties']['requirement_keys']['items']['enum']==['lead_time_days']
+     assert 'passage' not in schema['$defs']['ResearchCandidate']['properties']
+-    assert schema['$defs']['ResearchCandidate']['properties']['quote_ref']['enum']==list(state['evidence_refs'])
++    assert schema['properties']['candidates']['type']=='object'
++    assert list(schema['properties']['candidates']['properties'])==list(state['evidence_refs'])
++    assert schema['properties']['candidates']['additionalProperties'] is False
++    assert not {'quote_ref','source_id'} & set(schema['$defs']['ResearchCandidate']['properties'])
+     assert all(10<=len(item['passage'])<=1600 for item in state['evidence_refs'].values())
+     sources=json.loads(request.prompt.split('\n',1)[1])['sources']
+     assert all(any(item['passage'] in source['text'] for source in sources) for item in state['evidence_refs'].values())
+@@ -101,9 +104,9 @@
+             ctx=json.loads(request.prompt.split('\n',1)[1]);source=ctx['sources'][0]
+             body={'action':{'kind':'finish'},'outcome':'diminishing_returns','plan':ctx['plan'],
+                 'rationale':'Offline protocol test; public evidence is incomplete.',
+-                'candidates':[{'name':'Example Studio','website':source['url'],'source_id':source['id'],
+-                    'quote_ref':'e_unknown' if self.wrong else source['quote_refs'][0]['ref'],
+-                    'summary':'Potential supplier; verification remains incomplete.','questions':[]}],
++                'candidates':{'e_unknown' if self.wrong else source['quote_refs'][0]['ref']:[
++                    {'name':'Example Studio','website':source['url'],
++                     'summary':'Potential supplier; verification remains incomplete.','questions':[]}]},
+                 'finding_updates':[],
+                 'retrieval_assessment':{'retrieval_action_id':ctx['retrieval_receipt']['action_id'],
+                     'conditions':[{'request_key':c['key'],'area':ctx['plan'][0],'status':'missing','source_refs':[],

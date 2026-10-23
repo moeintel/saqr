@@ -40,11 +40,22 @@ def run_once(*, flow: CaseFlow | None = None) -> dict:
 def run() -> None:
     parser = argparse.ArgumentParser(description="Run the Saqr durable-workflow worker")
     parser.add_argument("--once", action="store_true", help="Process current work then exit")
-    parser.add_argument('--mode', choices=['cases','collection','retrieval'], default='cases')
+    parser.add_argument('--mode', choices=['cases','collection','retrieval','research'], default='cases')
     parser.add_argument('--queued',action='store_true',help='Run only approved saved collection jobs; creates no recurring jobs')
     parser.add_argument('--job-id', help='Explicit approved collection job; collection mode never opens a mailbox')
     parser.add_argument("--interval", type=float, default=2.0, help="Polling interval in seconds")
     args = parser.parse_args()
+    if args.mode=='research':
+        if not args.queued or args.job_id:parser.error('Research recovery requires --queued; it admits no new runs')
+        # Research recovery constructs no mailbox and never enters delivery recovery.
+        from saqr.storage.database import read_json,utc_now
+        database=Database(os.getenv('SAQR_DATABASE_PATH',ROOT/'var'/'saqr.db'));database.migrate()
+        flow=CaseFlow(CaseRepository(database),mailbox=None).research
+        while True:
+            row=database.fetch_one("SELECT case_id FROM market_research WHERE status IN ('queued','running') AND json_extract(state_json,'$.unified.version')=2 AND (lease_until IS NULL OR lease_until<=?) ORDER BY updated_at LIMIT 1",(utc_now(),))
+            result=flow.drive(row['case_id']) if row else {'status':'idle'}
+            if args.once:return
+            time.sleep(max(.1,args.interval))
     if args.mode == 'retrieval':
         from saqr.workflows.embedding_build import EmbeddingBuilds
         if bool(args.job_id)==bool(args.queued):parser.error('Retrieval mode requires exactly one of --job-id or --queued')

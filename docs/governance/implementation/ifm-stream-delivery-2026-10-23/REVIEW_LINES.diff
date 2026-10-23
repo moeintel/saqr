@@ -1,0 +1,112 @@
+--- a/backend/src/saqr/model_service/providers/openai_compatible.py
++++ b/backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -67,6 +67,37 @@
+     raise ValueError('Non-finite JSON constant')
+ 
+ 
++REVIEW_LINES_KEY = 'x-saqr-review-wire'
++REVIEW_LINES_VERSION = 'json-lines-v1'
++
++
++def _review_line_properties(schema):
++    items=schema.get('properties',{}).get('items',{})
++    properties=items.get('properties',{})
++    if (not isinstance(properties,dict) or not 1<=len(properties)<=6
++            or items.get('additionalProperties') is not False
++            or set(items.get('required',[]))!=set(properties)
++            or any(set(value.get('properties',{}))!={'text_support','reason'} for value in properties.values())):
++        raise ValueError('JSON Lines review requires its exact bounded native item schema')
++    return properties
++
++
++def _decode_review_lines(text,schema):
++    """Decode an explicitly declared wire; never repair, omit or infer a row."""
++    expected=_review_line_properties(schema);lines=text.strip().split('\n')
++    if len(lines)!=len(expected):raise SchemaValidationError('Review row count differs from requested native items')
++    items={}
++    for line in lines:
++        row=json.loads(line,object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
++        if not isinstance(row,dict) or set(row)!={'item_id','text_support','reason'}:
++            raise SchemaValidationError('Review row fields differ from the declared wire')
++        key=row['item_id']
++        if not isinstance(key,str) or key not in expected or key in items:
++            raise SchemaValidationError('Review row has an unknown or duplicate native item ID')
++        items[key]={'text_support':row['text_support'],'reason':row['reason']}
++    return {'items':items}
++
++
+ class OpenAICompatibleProvider:
+     def __init__(
+         self, *, base_url: str, api_key: str, model_id: str, timeout_seconds: int = 60
+@@ -78,7 +109,7 @@
+         self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,'review_timeout_seconds':180,'direct_review_prompt_bytes':64000,
+             'units_per_request':48000,'reasoning_effort':'high','draft_reasoning_effort':'low',
+             'review_reasoning_effort':'low','streaming':True,'session_routing':True,
+-            'response_format':'none','schema_validation':'local','constrained':True}
++            'response_format':'none','schema_validation':'local','review_wire_format':REVIEW_LINES_VERSION,'constrained':True}
+             if model_id.casefold().startswith('ifm/k2-horizon') else {})
+ 
+     def complete(self, request: ModelRequest) -> ModelResponse:
+@@ -99,6 +130,22 @@
+             "response_format": {"type": "json_object"},
+             "max_tokens": request.max_output_tokens,
+         }
++        wire=request.response_schema.get(REVIEW_LINES_KEY)
++        if wire is not None:
++            if (wire!=REVIEW_LINES_VERSION or request.task!='research_review'
++                    or not self.model_id.casefold().startswith('ifm/k2-horizon')):
++                raise ModelUnavailable('Unsupported declared model response wire; no request was sent.',attribution={'not_sent':True})
++            try:_review_line_properties(request.response_schema)
++            except ValueError as exc:raise ModelUnavailable('Invalid native review wire; no request was sent.',attribution={'not_sent':True}) from exc
++            body['messages'][0]['content']=(
++                'Return exactly ONE compact JSON object PER LINE for each supplied native item_id. '
++                'Each line has exactly item_id, text_support and reason. Judge every requested item; do not assume support. '
++                'Use supported, unsupported, contradicted or unclear for text_support, with a concise reason. '
++                'Do not emit an outer object or array, an items wrapper, Markdown or explanation. '
++                'Close each line object completely. Never escape the whole line as a JSON string. '
++                'Saqr assembles the rows as {items:{item_id:{text_support,reason}}}; that canonical object MUST satisfy '
++                'this complete schema. The canonical wrapper is for local validation only; NEVER emit it: '
++                +json.dumps(request.response_schema))
+         if request.reasoning_effort:
+             body["chat_template_kwargs"] = {
+                 "reasoning_effort": request.reasoning_effort
+@@ -251,8 +298,11 @@
+                     if found:raw = raw.partition(found[0])[2]
+             if not isinstance(raw, str):
+                 raise TypeError('Response content must be text')
+-            fenced = re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*', raw, re.S)
+-            content = json.loads(fenced[1] if fenced else raw,object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
++            if request.response_schema.get(REVIEW_LINES_KEY)==REVIEW_LINES_VERSION:
++                content=_decode_review_lines(raw,request.response_schema)
++            else:
++                fenced = re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*', raw, re.S)
++                content = json.loads(fenced[1] if fenced else raw,object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
+             if not isinstance(content, dict):
+                 raise TypeError('Structured response must be an object')
+             if self.research_protocol and request.task in {'research_plan','research_review'}:
+--- a/backend/src/saqr/workflows/market_research.py
++++ b/backend/src/saqr/workflows/market_research.py
+@@ -1102,6 +1102,11 @@
+ 
+     def _review_request(self, case_id, state, batch, *, capacity=False):
+         request=self._review_request_native(case_id,state,batch,capacity=capacity)
++        if (self.model.research_protocol.get('review_wire_format')=='json-lines-v1'
++                and request.prompt_version in {'market-research-review-structured-v6-native-basis',
++                    'market-research-review-structured-v7-native-basis','market-research-review-structured-v8-complete-context'}):
++            schema=deepcopy(request.response_schema);schema['x-saqr-review-wire']='json-lines-v1'
++            request=replace(request,response_schema=schema)
+         if not correction.format_active(state) or state['draft_format_correction'].get('task')!='research_review':return request
+         packet=correction.review_format_feedback(self.database,case_id,state,self._model_binding(),batch,capacity=capacity)
+         if packet:
+--- a/backend/src/saqr/workflows/research_correction.py
++++ b/backend/src/saqr/workflows/research_correction.py
+@@ -104,7 +104,8 @@
+ 
+ REVIEW_FORMAT_POLICY = 'public-review-format-correction-v1'
+ REVIEW_FORMAT_INSTRUCTION = ('Regenerate this one review response using the same complete supplied saved public evidence and exact requested item IDs. '
+-    'Return one COMPLETE JSON object matching the unchanged full schema, with every required item and all closing braces. '
++    'Use exactly the currently declared response wire and unchanged full schema, with every required item. '
++    'For JSON Lines return one complete compact object per line without a wrapper; otherwise close the single JSON object completely. '
+     'Do not add, omit or change item IDs or evidence references. Judge the evidence anew; do not assume support. '
+     'This is the single counted response-format correction, not authority to search, change requirements or declare readiness.')
+ 

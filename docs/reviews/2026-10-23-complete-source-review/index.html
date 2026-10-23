@@ -1,0 +1,319 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saqr · Complete-source review</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f0e8;color:#2b2d2f;font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1040px;margin:auto;padding:32px}h1,h2,h3,strong{color:#173b57}h1{font-size:32px;line-height:1.2;letter-spacing:-.6px;margin:10px 0 16px}h2{font-size:21px;margin:30px 0 14px}.meta{font:11px/1.6 ui-monospace,monospace;color:#6d6b67}.notice{background:#fbf9f4;border:1px solid #d6d8d5;border-left:3px solid #89651f;padding:14px 18px}.flow{max-width:750px;margin:25px auto}.stage{background:#fbf9f4;border:1px solid #d6d8d5;padding:18px 22px}.stage h3{font-size:19px;line-height:1.3;margin:0 0 6px}.stage p{margin:4px 0}.arrow{text-align:center;color:#6d6b67;font-size:24px;line-height:1;padding:10px}.branch{border-left:3px solid #742d3e;background:#f4edef;padding:10px 14px;margin-top:12px}a{color:#742d3e}table{width:100%;border-collapse:collapse;background:#fbf9f4;font-size:14px}th,td{padding:12px 14px;border-bottom:1px solid #d6d8d5;text-align:left;vertical-align:top}th{color:#173b57}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#fbf9f4;border:1px solid #d6d8d5;padding:16px;font:12px/1.5 ui-monospace,monospace}summary{cursor:pointer;color:#173b57;font-weight:600}details{margin:16px 0}footer{margin-top:30px;border-top:1px solid #d6d8d5;padding-top:14px;color:#6d6b67;font-size:12px}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}.kpis div{padding:14px 18px;border:1px solid #d6d8d5;background:#fbf9f4}.kpis b{font-size:28px;display:block;color:#173b57;line-height:1.3}.kpis span{font-size:12px;color:#6d6b67}img{max-width:100%;height:auto}</style><main><p class="notice"><strong>Historical predecessor.</strong> See <a href="../2026-10-23-flat-draft-readiness/index.html">the current flat-draft repair and measured validation</a>. Its failed-before-review run remains preserved below.</p><div class="meta">SAQR / CURRENT IMPLEMENTATION / 23 OCTOBER 2026</div><h1>Read the complete source before splitting it.</h1><p class="notice"><strong>Applied · fresh test failed before review.</strong> The initial draft was malformed JSON; its one counted format correction passed the schema but contradicted its own material public-source gap. Saqr rejected it. No review request ran. Previous tests and all usage remain preserved.</p><p><a href="../../governance/implementation/complete-source-review-2026-10-23/SOURCE.diff">Four-source code diff</a> · <a href="../../governance/implementation/complete-source-review-2026-10-23/TESTS.diff">Exact existing-test successors</a> · <a href="../../governance/implementation/complete-source-review-2026-10-23/NEW_TEST.py">Complete new regression file</a> · <a href="../../governance/implementation/complete-source-review-2026-10-23/OFFLINE_PROBE.json">Offline measurements</a> · <a href="../../governance/implementation/complete-source-review-2026-10-23/TEST_BOUNDS.json">Test bounds</a> · <a href="../../governance/implementation/complete-source-review-2026-10-23/AFFECTED_REPRESENTATIONS.json">Every affected representation</a></p><div class="kpis"><div><b>33 → 5</b><span>Offline planned calls for the same saved report</span></div><div><b>26 / 26</b><span>Original material statements retained</span></div><div><b>52,889 B</b><span>Largest complete-source prompt</span></div></div><p><strong>The design fault:</strong> a 30,072-byte public page is slightly too large for the old 25,000-byte review envelope. The previous planner repeatedly split it, asks for a few blocks, then reviewed those selections. The implementation fits its complete text into direct review instead. It also removes the scan prompt/schema mismatch. That mismatch is confirmed; its causal role in the extra brace is unproven.</p><figure style="margin:25px auto;max-width:760px"><img src="architecture.svg" alt="Applied complete-source research review with bounded scan fallback, strict validation and full correction loop"></figure><h2>1. Before and after</h2><table><tr><th>Before this repair</th><th>Applied bounded change</th></tr><tr><td>25,000-byte direct review; a 30 KB source causes repeated scan/joint requests.</td><td>Current unified IFM direct review only: hard 64,000-byte prompt cap. Complete unchanged contexts, original exact anchors, at most six items. Other providers and all draft/correction/scan/joint bounds stay 25,000.</td></tr><tr><td>Scan instructions ask for an item_id field forbidden by the keyed schema.</td><td>Current keyed scan prompt names exactly the root items map, item keys and three item fields required by the existing schema. The same actual prompt is used in planning and dispatch.</td></tr><tr><td>Envelope and scan prompt are implicit in the running code.</td><td>Freeze both into the native review plan and recheck them before every review request. Fresh v16 authorization required; older results retain their history.</td></tr><tr><td>Malformed scan notice calls it a generic review answer.</td><td>Name source-scan JSON/schema failures explicitly. Preserve the rejected answer and counted usage; stop without a new scan/review retry.</td></tr></table><h2>2. What remains strict</h2><p>Every material statement and complete cited source context must be reviewed. Saqr keeps exact own-item evidence bindings and every explicit model judgment. Sources that exceed the new direct envelope still use complete bounded scan coverage plus joint review, with unchanged exact blocks, selection limits, overflow/unclear rules and 25,000-byte requests. Missing tails, malformed JSON, extra fields, duplicates, invalid native refs, changed rights/dates/configuration or inadequate complete capacity still block publication. No JSON brace repair or automatic support.</p><h2>3. Offline evidence and limits</h2><p>113 assertions pass against a separate private candidate with network disabled. All 26 original item IDs remain exact; all 13 delivered evidence bindings retain their complete original source text and exact passage offsets. The five complete prompts are 18,360 / 52,889 / 46,485 / 46,685 / 5,252 bytes. An authored oversized fallback retains six complete scan sections within the original bounds. The rejected real 227-byte answer remains unchanged and invalid. These are engineering measurements, not a new model answer or independent sourcing-quality proof.</p><p id="checks-status"><strong>Applied verification: 68 focused tests, 113 offline assertions, 1,610 backend tests, 609 web tests, syntax and build pass.</strong> <strong>68 focused candidate tests pass</strong>, including complete-context source retention, private/expired source refusal, frozen-envelope changes, complete scan fallback, malformed-scan wording and retained usage, and the existing counted draft correction → full review → one substantive correction → full re-review. Earlier private test-harness setup errors and the corrected new charge assertion remain recorded. Full backend/web checks passed after application; the subsequent real test failed before review.</p><p><strong>Measured limitation:</strong> the 64,000-byte envelope is an application bound. IFM acceptance, latency and judgment quality at that size remain unproven: the one bounded native test stopped before review. Larger complete prompts can increase per-call latency; fewer calls do not prove a speedup. The test records complete request/total timings and actual or uncertain usage.</p><h2>4. One full Saved-only test</h2><table><tr><th>Boundary</th><th>Exact rule</th></tr><tr><td>History</td><td>Retain 105 case actions, 156 global model rows and every prior charge. Same case; no new case or usage reset.</td></tr><tr><td>Allowance</td><td>Ceiling stays 142. At most 37 new actions: two local checkpoints and at most 35 model requests. Zero diagnostic calls or extra requests.</td></tr><tr><td>Time</td><td>Use only 10,158.10242 saved active seconds (169m18.10242s maximum reserve), with one fixed deadline after the fresh confirmed Start. Zero added minutes; this reserve is not an expected duration.</td></tr><tr><td>Review and correction</td><td>Complete first review. At most the existing eligible initial-draft format/source-role corrections and one affordable substantive correction; completely review the corrected report again. Capacity is recomputed from each actual report. The measured same-shape first review needs five calls/900 seconds of reserved request time; an actual new response may differ.</td></tr><tr><td>Stop</td><td>Technical/uncertain failure, changed state/access/source/configuration, original deadline or insufficient complete capacity. No Continue, scan/review format regeneration, hidden retry, second test or top-up.</td></tr><tr><td>Privacy</td><td>616 private Needs review suppliers and all 2,414 imported records/grants unchanged. Only typed request and permitted saved public sources reach IFM. Hybrid/TinyBERT on. No crawling, current-site reads, supplier messages, purchases, sharing, executed handover or Git publishing.</td></tr></table><h2>5. Actual validation</h2><p class="complete-source-measured"><strong>Fresh Saved-only test: failed before review.</strong> The first draft was invalid JSON. Its one counted format correction passed the schema, but called two possible leads ready while recording that five supplier options were missing. Saqr rejected the contradiction. Neither draft was applied. Zero review requests ran, so the new 64,000-byte review path remains unproven with IFM. Hybrid/TinyBERT ran; your 616 suppliers stayed private and unchanged. No crawling, messages, purchases or handover. Four new actions and two model attempts stayed inside the unchanged allowance/deadline; the case is at 109/142. All 1,610 backend and 609 web tests pass. The agent is not fully validated; no further run or repair was executed.</p><p>The single approved fresh Saved-only test failed before review. The initial final answer was invalid JSON (9.729 seconds, HTTP 200 / finish_reason=stop). Its one existing counted initial-draft format correction passed strict JSON and the complete response schema (19.553 seconds), but declared ready_for_qualification while explicitly recording a material public-source gap: saved evidence did not establish five distinct suppliers. The existing native guard rejected that contradiction; neither draft was accepted or imported. No direct review, source scan, substantive correction or complete re-review started. The 64,000-byte real-provider review path therefore remains untested; its capacity, latency and judgments are not established. Four new actions (two local checkpoints and two model attempts) bring the case to 109/142; all 105 previous actions, 156 previous global model rows and charges remain exact. The unchanged fixed Start deadline is 23 October 2026 09:18:56.481031 UTC (13:18:56 Dubai). No extra time, allowance, probe, Continue, second test or hidden retry. All 616 owner-only Needs review suppliers and 2,414 imported records/grants are unchanged. All 616 owner reads and 616 other-principal denials passed; zero private suppliers were transmitted. Hybrid/applied TinyBERT remained active in both nonempty retrieval pools. Checked-in BM25/off examples remain exact. No crawling/current-site reads, private sharing, supplier messages, purchases, executed handover or Git publishing. Ordinary services are restored, collection remains stopped, the temporary observer and finite awake guard are removed, and no research is active. Engineering verification: 68 focused tests, 113 offline assertions, 1,610 backend tests and 609 web tests plus syntax/build pass. These checks do not complete functional validation. A further repair and model test require a separate bounded approval; remaining numerical capacity is not retry authority. Independent sourcing quality, supplier qualification, collection coverage and deployment remain separate.</p><h2>6. Approved verification scope</h2><ol><li>Apply only the exact four-source diff, one new regression file and four named existing-test successors. Preserve every predecessor.</li><li>Run focused checks and full backend pytest plus web syntax/tests/build. Preserve test assertions; synchronize named snapshot successors.</li><li>Update the listed current docs, Settings explanation, new implementation review and exactly four research/team concept views. Preserve the other eight and locked sources.</li><li>Synchronize API/research/retrieval, keep collection stopped, then perform one fresh Saved-only native test under the unchanged remaining allowance.</li><li>Audit the complete output, privacy/access, original usage/deadline and cleanup. A fully reviewed honest Partial can complete functional validation. Incomplete or rejected review remains blocked; independent ranking quality and deployment stay separate.</li></ol><details><summary>Exact four-source code diff</summary><pre>--- before/backend/src/saqr/model_service/providers/openai_compatible.py
++++ candidate/backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -75,7 +75,7 @@
+         self.api_key = api_key
+         self.model_id = model_id
+         self.timeout_seconds = timeout_seconds
+-        self.research_protocol=({&#x27;output_tokens&#x27;:32768,&#x27;timeout_seconds&#x27;:60,&#x27;draft_timeout_seconds&#x27;:180,&#x27;review_timeout_seconds&#x27;:180,
++        self.research_protocol=({&#x27;output_tokens&#x27;:32768,&#x27;timeout_seconds&#x27;:60,&#x27;draft_timeout_seconds&#x27;:180,&#x27;review_timeout_seconds&#x27;:180,&#x27;direct_review_prompt_bytes&#x27;:64000,
+             &#x27;units_per_request&#x27;:48000,&#x27;reasoning_effort&#x27;:&#x27;high&#x27;,&#x27;draft_reasoning_effort&#x27;:&#x27;low&#x27;,
+             &#x27;review_reasoning_effort&#x27;:&#x27;low&#x27;,&#x27;streaming&#x27;:False,&#x27;session_routing&#x27;:True,
+             &#x27;response_format&#x27;:&#x27;none&#x27;,&#x27;schema_validation&#x27;:&#x27;local&#x27;,&#x27;constrained&#x27;:True}
+--- before/backend/src/saqr/workflows/market_research.py
++++ candidate/backend/src/saqr/workflows/market_research.py
+@@ -580,7 +580,7 @@
+                                   output_units=response.output_units if response.output_units is not None else request.max_output_tokens)
+                 content = dict(response.content)
+                 if reviewing and request.prompt_version in {&#x27;market-research-review-structured-v6-native-basis&#x27;,
+-                        &#x27;market-research-review-structured-v7-native-basis&#x27;}:
++                        &#x27;market-research-review-structured-v7-native-basis&#x27;,&#x27;market-research-review-structured-v8-complete-context&#x27;}:
+                     review=state[&#x27;review&#x27;]
+                     if not report_review_enabled(state) or not self.model.research_protocol.get(&#x27;constrained&#x27;):
+                         raise ValueError(&#x27;Native review basis requires its current reviewed protocol&#x27;)
+@@ -591,7 +591,7 @@
+                     items,_=final_review_items(state);by_id={item[&#x27;item_id&#x27;]:item for item in items}
+                     content=complete_review.decode_native_verdicts(content,[by_id[key] for key in keys]).model_dump()
+                 elif reviewing and request.prompt_version in {&#x27;market-research-review-structured-v3&#x27;,&#x27;market-research-review-structured-v4&#x27;,
+-                        &#x27;market-research-review-structured-v5&#x27;,&#x27;market-research-scan-structured-v2&#x27;}:
++                        &#x27;market-research-review-structured-v5&#x27;,&#x27;market-research-scan-structured-v2&#x27;,&#x27;market-research-scan-structured-v3-aligned&#x27;}:
+                     reviews=content.get(&#x27;items&#x27;)
+                     if not isinstance(reviews,dict) or any(not isinstance(value,dict) or &#x27;item_id&#x27; in value for value in reviews.values()):
+                         raise ValueError(&#x27;Structured final review must be keyed by the requested item IDs&#x27;)
+@@ -793,11 +793,13 @@
+                     reason=&#x27;The IFM request reached its original deadline &#x27;+timeout_phases[phase]+&#x27;. No complete answer was accepted. Known and uncertain usage remain counted; no automatic retry ran.&#x27;
+                     result.update(notice=reason,operational_block=&#x27;model_timeout&#x27;)
+                 elif attribution.get(&#x27;response_json_failed&#x27;):
+-                    label=&#x27;intake answer&#x27; if intake else &#x27;review answer&#x27; if reviewing else &#x27;draft&#x27;
++                    label=(&#x27;intake answer&#x27; if intake else &#x27;source-scan answer&#x27; if reviewing and (pending or {}).get(&#x27;review_stage&#x27;)==&#x27;scan&#x27;
++                        else &#x27;review answer&#x27; if reviewing else &#x27;draft&#x27;)
+                     reason=f&#x27;The model replied, but its {label} was not valid JSON. No answer was accepted. Usage remains counted. No automatic network retry ran.&#x27;
+                     result.update(notice=reason,operational_block=&#x27;model_json&#x27;,received_response=True,validation_stage=&#x27;invalid_json&#x27;)
+                 elif attribution.get(&#x27;response_schema_failed&#x27;):
+-                    reason=&#x27;The model replied, but its answer failed the complete response schema. No answer was accepted. Reported and uncertain usage remain counted; no automatic retry ran.&#x27;
++                    label=&#x27;source-scan answer&#x27; if reviewing and (pending or {}).get(&#x27;review_stage&#x27;)==&#x27;scan&#x27; else &#x27;answer&#x27;
++                    reason=f&#x27;The model replied, but its {label} failed the complete response schema. No answer was accepted. Reported and uncertain usage remain counted; no automatic retry ran.&#x27;
+                     result.update(notice=reason,operational_block=&#x27;model_schema&#x27;,received_response=True,validation_stage=&#x27;response_schema&#x27;)
+                 elif phase==&#x27;request_format_rejected&#x27;:
+                     reason=&#x27;The IFM gateway rejected the request format. No answer was accepted. Usage remains recorded; review the connection protocol before continuing.&#x27;
+@@ -1061,6 +1063,16 @@
+             &#x27;goal&#x27;:state[&#x27;goal&#x27;],&#x27;delivery_area&#x27;:state[&#x27;location&#x27;],
+             &#x27;requirements&#x27;:self.repository.requirement_versions(case_id)[-1][&#x27;requirements&#x27;]}
+ 
++    def _direct_review_limit(self, state):
++        # Only the current, explicitly authorized unified protocol may use the
++        # provider&#x27;s bounded complete-context review envelope. Drafts, scan and
++        # joint payloads retain their existing 25,000-byte bound.
++        if not report_review_enabled(state) or not self.model.research_protocol.get(&#x27;constrained&#x27;):return 25000
++        limit=self.model.research_protocol.get(&#x27;direct_review_prompt_bytes&#x27;,25000)
++        if type(limit) is not int or limit not in {25000,64000}:
++            raise ValueError(&#x27;The reviewed complete-context input envelope changed&#x27;)
++        return limit
++
+     def _review_request(self, case_id, state, batch, *, capacity=False):
+         if not isinstance(batch,int):return self._direct_review_request(case_id,state,batch)
+         review=state[&#x27;review&#x27;]
+@@ -1068,6 +1080,10 @@
+             raise ValueError(&#x27;Final findings, evidence or model changed during review&#x27;)
+         items,evidence=final_review_items(state);sources={s[&#x27;id&#x27;]:s for s in state[&#x27;sources&#x27;]}
+         complete_review.settled_scans(review,items,evidence,sources)
++        if (review[&#x27;plan&#x27;].get(&#x27;direct_prompt_limit_bytes&#x27;,25000)!=self._direct_review_limit(state)
++                or review[&#x27;plan&#x27;].get(&#x27;scan_prompt_sha256&#x27;,hashlib.sha256(complete_review.SCAN_PROMPT.encode()).hexdigest())!=
++                    hashlib.sha256(complete_review.scan_prompt(keyed=bool(self.model.research_protocol.get(&#x27;constrained&#x27;) and report_review_enabled(state))).encode()).hexdigest()):
++            raise ValueError(&#x27;The frozen complete-source review envelope changed&#x27;)
+         step=review[&#x27;plan&#x27;][&#x27;steps&#x27;][batch];by_id={i[&#x27;item_id&#x27;]:i for i in items}
+         selected=[by_id[key] for key in step[&#x27;item_ids&#x27;]]
+         if step[&#x27;stage&#x27;]==&#x27;direct&#x27;:return self._direct_review_request(case_id,state,selected)
+@@ -1079,9 +1095,10 @@
+         constrained=self.model.research_protocol.get(&#x27;constrained&#x27;)
+         if step[&#x27;stage&#x27;]==&#x27;scan&#x27;:
+             payload=complete_review.scan_payload(self._review_base(case_id,state),selected,evidence,sources[step[&#x27;source_id&#x27;]],step[&#x27;blocks&#x27;],step[&#x27;selection_limit&#x27;])
+-            prompt=complete_review.bounded_prompt(complete_review.SCAN_PROMPT,payload)
++            prompt=complete_review.bounded_prompt(complete_review.scan_prompt(keyed=bool(constrained and report_review_enabled(state))),payload)
+             schema=complete_review.scan_schema(selected,step[&#x27;blocks&#x27;],constrained,step[&#x27;selection_limit&#x27;])
+-            version=&#x27;market-research-scan-structured-v2&#x27; if constrained else &#x27;market-research-scan-v2&#x27;
++            version=(&#x27;market-research-scan-structured-v3-aligned&#x27; if constrained and report_review_enabled(state) else
++                &#x27;market-research-scan-structured-v2&#x27; if constrained else &#x27;market-research-scan-v2&#x27;)
+         else:
+             scans=[review[&#x27;plan&#x27;][&#x27;steps&#x27;][n] for n in step[&#x27;scan_indices&#x27;]]
+             if not capacity and any(str(n) not in review[&#x27;scan_results&#x27;] for n in step[&#x27;scan_indices&#x27;]):
+@@ -1141,9 +1158,11 @@
+                 &quot;For supported factual items cite nonempty evidence_refs supplied for that item. A material question may be supported without a citation if it correctly preserves an unknown. &quot;) +
+             &quot;Review shared contexts as well as passages. Missing context or unclear meaning requires unclear, never a guess. &quot;
+             &quot;Text support does not establish independent truth or supplier qualification. Return concise reasons, not copied quotations. JSON only.\n&quot; + json_text(context))
+-        if len(prompt.encode()) &gt; 25000: raise ResearchContextLimit(&#x27;Essential review evidence exceeds the existing input bound&#x27;)
++        if len(prompt.encode()) &gt; self._direct_review_limit(state):
++            raise ResearchContextLimit(&#x27;Complete review evidence exceeds its reviewed input envelope&#x27;)
+         schema=self._review_schema(items,native_refs=native_refs);version=REVIEW_PROMPT_VERSION
+-        if native_refs:version=&#x27;market-research-review-structured-v6-native-basis&#x27;
++        if native_refs:version=(&#x27;market-research-review-structured-v8-complete-context&#x27; if self._direct_review_limit(state)&gt;25000
++            else &#x27;market-research-review-structured-v6-native-basis&#x27;)
+         elif self.model.research_protocol.get(&#x27;constrained&#x27;):version=&#x27;market-research-review-structured-v4&#x27;
+         return ModelRequest(task=&#x27;research_review&#x27;, case_id=case_id, prompt=prompt,
+             response_schema=schema, prompt_version=version,
+@@ -1177,7 +1196,11 @@
+         plan=complete_review.build_plan(items,evidence,source_map,
+             lambda batch:self._direct_review_request(case_id,deepcopy(state),batch),self._review_base(case_id,state),
+             max_steps=state[&#x27;limits&#x27;][&#x27;max_requests&#x27;],
+-            final_prefix=complete_review.native_final_prompt() if self.model.research_protocol.get(&#x27;constrained&#x27;) and report_review_enabled(state) else complete_review.FINAL_PROMPT)
++            final_prefix=complete_review.native_final_prompt() if self.model.research_protocol.get(&#x27;constrained&#x27;) and report_review_enabled(state) else complete_review.FINAL_PROMPT,
++            scan_prefix=complete_review.scan_prompt(keyed=bool(self.model.research_protocol.get(&#x27;constrained&#x27;) and report_review_enabled(state))))
++        plan[&#x27;direct_prompt_limit_bytes&#x27;]=self._direct_review_limit(state)
++        plan[&#x27;scan_prompt_sha256&#x27;]=hashlib.sha256(complete_review.scan_prompt(keyed=bool(self.model.research_protocol.get(&#x27;constrained&#x27;) and report_review_enabled(state))).encode()).hexdigest()
++        plan[&#x27;digest&#x27;]=complete_review.digest({k:v for k,v in plan.items() if k!=&#x27;digest&#x27;})
+         complete_review.validate_plan(plan,items,evidence,source_map)
+         batches=[s[&#x27;item_ids&#x27;] for s in plan[&#x27;steps&#x27;]]
+         state[&#x27;review&#x27;] = {&#x27;fingerprint&#x27;: review_fingerprint(state), &#x27;prompt_version&#x27;: REVIEW_PROMPT_VERSION,
+--- before/backend/src/saqr/workflows/research_review.py
++++ candidate/backend/src/saqr/workflows/research_review.py
+@@ -105,6 +105,20 @@
+     &quot;If meaning requires unavailable context, set unresolved_context true. Empty selections in this window do not prove absence in the whole source. &quot;
+     &quot;Claims such as &#x27;no supplier identity&#x27; require every source window to be checked, including later named profiles. &quot;
+     &quot;Return only item_id, selections, overflow and unresolved_context; no source summary or free-form notes. JSON only.\n&quot;)
++
++
++# Same selection contract, with instructions matching the current keyed wire.
++# Generic/legacy scans keep their existing prompt and response schema.
++KEYED_SCAN_PROMPT = SCAN_PROMPT.replace(
++    &quot;Return only item_id, selections, overflow and unresolved_context; no source summary or free-form notes. JSON only.\n&quot;,
++    &quot;Return ONE JSON object with exactly the root field items. Its value is an object keyed by exactly the supplied item IDs. &quot;
++    &quot;Each item value has exactly selections, overflow and unresolved_context. Each selection has exactly block_id and relation. &quot;
++    &quot;Do not output an item_id field inside an item, repeat item keys, add another wrapper, append extra braces, prose or notes. &quot;
++    &quot;Return valid JSON matching the supplied schema; a partial or malformed answer is rejected.\n&quot;)
++
++
++def scan_prompt(*, keyed=False):
++    return KEYED_SCAN_PROMPT if keyed else SCAN_PROMPT
+ 
+ 
+ FINAL_PROMPT = (&quot;Review each original material item jointly against its original exact anchors and ALL selected exact support/challenge blocks. &quot;
+@@ -222,7 +236,7 @@
+         &#x27;coverage&#x27;:coverage,&#x27;observations&#x27;:observations,&#x27;selected_blocks&#x27;:[wire_block(b,sources) for b in selected]}
+ 
+ 
+-def build_plan(items, evidence, sources, direct_request, base, max_steps=200, *, final_prefix=FINAL_PROMPT):
++def build_plan(items, evidence, sources, direct_request, base, max_steps=200, *, final_prefix=FINAL_PROMPT, scan_prefix=SCAN_PROMPT):
+     &quot;&quot;&quot;Plan actual byte-aware direct/scan/final work before any review call.&quot;&quot;&quot;
+     steps, short, long = [], [], []
+     if not items: raise ReviewCapacity(&#x27;A final result needs material statements to review&#x27;)
+@@ -253,7 +267,7 @@
+                         while end &lt; len(blocks) and size+len(source[&#x27;text&#x27;][blocks[end][&#x27;start&#x27;]:blocks[end][&#x27;end&#x27;]].encode()) &lt;= WINDOW_BYTES:
+                             size += len(source[&#x27;text&#x27;][blocks[end][&#x27;start&#x27;]:blocks[end][&#x27;end&#x27;]].encode()); end += 1
+                         while end &gt; cursor:
+-                            try: bounded_prompt(SCAN_PROMPT,scan_payload(base,own,evidence,source,blocks[cursor:end],selection_limit)); break
++                            try: bounded_prompt(scan_prefix,scan_payload(base,own,evidence,source,blocks[cursor:end],selection_limit)); break
+                             except ReviewCapacity: end -= 1
+                         if end &lt;= cursor: raise ReviewCapacity(&#x27;Essential review metadata cannot fit with a complete source block&#x27;)
+                         scans.append({&#x27;stage&#x27;:&#x27;scan&#x27;,&#x27;item_ids&#x27;:[i[&#x27;item_id&#x27;] for i in own], &#x27;source_id&#x27;:sid,
+--- before/backend/src/saqr/workflows/research_methods.py
++++ candidate/backend/src/saqr/workflows/research_methods.py
+@@ -11,7 +11,7 @@
+ from saqr.storage.database import json_text, read_json, utc_now
+ 
+ REVIEW_PROMPT_VERSION = &#x27;market-research-review-v11-ifm-gateway&#x27;
+-REPORT_REVIEW_POLICY = &#x27;complete-report-review-v15-native-review-basis&#x27;
++REPORT_REVIEW_POLICY = &#x27;complete-report-review-v16-complete-source-first&#x27;
+ 
+ 
+ def report_review_enabled(state):
+</pre></details><details><summary>Exact four existing-test successor diffs</summary><pre>--- before/tests/unit/test_ifm_answer_phase.py
++++ candidate/tests/unit/test_ifm_answer_phase.py
+@@ -53,7 +53,7 @@
+ 
+ 
+ def test_old_policy_cannot_be_reused_as_current_review_authority():
+-    assert REPORT_REVIEW_POLICY == &#x27;complete-report-review-v15-native-review-basis&#x27;
++    assert REPORT_REVIEW_POLICY == &#x27;complete-report-review-v16-complete-source-first&#x27;
+     assert not report_review_enabled({&#x27;unified&#x27;:{&#x27;authorization&#x27;:{&#x27;report_review&#x27;:&#x27;complete-report-review-v7-answer-phase&#x27;}}})
+     assert not report_review_enabled({&#x27;unified&#x27;:{&#x27;authorization&#x27;:{&#x27;report_review&#x27;:&#x27;complete-report-review-v6-evidence-roles&#x27;}}})
+     assert report_review_enabled({&#x27;unified&#x27;:{&#x27;authorization&#x27;:{&#x27;report_review&#x27;:REPORT_REVIEW_POLICY}}})
+--- before/tests/unit/test_ifm_draft_latency.py
++++ candidate/tests/unit/test_ifm_draft_latency.py
+@@ -35,6 +35,6 @@
+ 
+ 
+ def test_predecessor_authority_cannot_inherit_new_draft_protocol():
+-    assert REPORT_REVIEW_POLICY==&#x27;complete-report-review-v15-native-review-basis&#x27;
++    assert REPORT_REVIEW_POLICY==&#x27;complete-report-review-v16-complete-source-first&#x27;
+     assert not report_review_enabled({&#x27;unified&#x27;:{&#x27;authorization&#x27;:{&#x27;report_review&#x27;:&#x27;complete-report-review-v7-answer-phase&#x27;}}})
+     assert report_review_enabled({&#x27;unified&#x27;:{&#x27;authorization&#x27;:{&#x27;report_review&#x27;:REPORT_REVIEW_POLICY}}})
+--- before/tests/integration/test_draft_format_correction.py
++++ candidate/tests/integration/test_draft_format_correction.py
+@@ -34,7 +34,7 @@
+    body={&#x27;action&#x27;:{&#x27;kind&#x27;:&#x27;finish&#x27;},&#x27;rationale&#x27;:&#x27;Saved evidence does not establish a complete supplier shortlist.&#x27;,&#x27;plan&#x27;:context[&#x27;plan&#x27;],&#x27;outcome&#x27;:&#x27;diminishing_returns&#x27;,&#x27;finding_updates&#x27;:[],&#x27;candidates&#x27;:{},
+     &#x27;retrieval_assessment&#x27;:{&#x27;retrieval_action_id&#x27;:context[&#x27;retrieval_receipt&#x27;][&#x27;action_id&#x27;],&#x27;conditions&#x27;:[{&#x27;request_key&#x27;:x[&#x27;key&#x27;],&#x27;area&#x27;:area,&#x27;status&#x27;:&#x27;missing&#x27;,&#x27;source_refs&#x27;:[],&#x27;reason&#x27;:&#x27;Current supplier facts remain unconfirmed.&#x27;,&#x27;gap_owner&#x27;:&#x27;public_source&#x27;} for x in context[&#x27;research_conditions&#x27;]],&#x27;next_step&#x27;:&#x27;partial&#x27;,&#x27;reason&#x27;:&#x27;Keep unresolved supplier facts visible.&#x27;}}
+   else:
+-   native=request.prompt_version in {&#x27;market-research-review-structured-v6-native-basis&#x27;,&#x27;market-research-review-structured-v7-native-basis&#x27;}
++   native=request.prompt_version in {&#x27;market-research-review-structured-v6-native-basis&#x27;,&#x27;market-research-review-structured-v7-native-basis&#x27;,&#x27;market-research-review-structured-v8-complete-context&#x27;}
+    body={&#x27;items&#x27;:{i[&#x27;item_id&#x27;]:{&#x27;text_support&#x27;:&#x27;supported&#x27;,**({} if native else {&#x27;evidence_refs&#x27;:i[&#x27;evidence_refs&#x27;]}),&#x27;reason&#x27;:&#x27;Authored fixture verdict for engineering controls only.&#x27;} for i in context[&#x27;items&#x27;]}}
+   if request.task==&#x27;research_plan&#x27; and behaviour==&#x27;tool&#x27;:body[&#x27;action&#x27;]={&#x27;kind&#x27;:&#x27;search&#x27;,&#x27;query&#x27;:&#x27;unapproved further supplier search&#x27;}
+   else:_local_response_schema(request.response_schema).validate(body)
+@@ -112,7 +112,7 @@
+ @pytest.mark.parametrize(&#x27;field,value&#x27;,[(&#x27;provider_outcome&#x27;,&#x27;timeout_waiting_body&#x27;),(&#x27;finish_reason&#x27;,&#x27;length&#x27;),(&#x27;http_status&#x27;,503),(&#x27;not_sent&#x27;,True),(&#x27;input_units&#x27;,None)])
+ def test_unknown_or_incomplete_response_is_never_format_retry_authority(field,value):
+  a={&#x27;provider_outcome&#x27;:&#x27;response&#x27;,&#x27;http_status&#x27;:200,&#x27;finish_reason&#x27;:&#x27;stop&#x27;,&#x27;attempt_id&#x27;:&#x27;native&#x27;,&#x27;input_units&#x27;:1,&#x27;output_units&#x27;:2,&#x27;response_json_failed&#x27;:True};a[field]=value
+- s={&#x27;phase&#x27;:&#x27;research&#x27;,&#x27;unified&#x27;:{&#x27;authorization&#x27;:{&#x27;report_review&#x27;:&#x27;complete-report-review-v15-native-review-basis&#x27;}}}
++ s={&#x27;phase&#x27;:&#x27;research&#x27;,&#x27;unified&#x27;:{&#x27;authorization&#x27;:{&#x27;report_review&#x27;:&#x27;complete-report-review-v16-complete-source-first&#x27;}}}
+  assert correction.queue_format(None,s,&#x27;action&#x27;,a,&#x27;binding&#x27;,constrained=True) is False
+ 
+ 
+@@ -127,7 +127,7 @@
+ def test_format_queue_excludes_later_repairs_unapproved_models_and_private_sources(phase,constrained,private,existing):
+  source={&#x27;id&#x27;:&#x27;source&#x27;,&#x27;url&#x27;:&#x27;https://fixture.example/services&#x27;,&#x27;source_profile_id&#x27;:&#x27;reviewed&#x27;}
+  if private:source[&#x27;directory_record_id&#x27;]=&#x27;private-native-record&#x27;
+- s={&#x27;phase&#x27;:phase,&#x27;unified&#x27;:{&#x27;authorization&#x27;:{&#x27;report_review&#x27;:&#x27;complete-report-review-v15-native-review-basis&#x27;}},&#x27;selected_source_ids&#x27;:[&#x27;source&#x27;],&#x27;sources&#x27;:[source]}
++ s={&#x27;phase&#x27;:phase,&#x27;unified&#x27;:{&#x27;authorization&#x27;:{&#x27;report_review&#x27;:&#x27;complete-report-review-v16-complete-source-first&#x27;}},&#x27;selected_source_ids&#x27;:[&#x27;source&#x27;],&#x27;sources&#x27;:[source]}
+  if existing:s[&#x27;draft_format_correction&#x27;]={&#x27;status&#x27;:&#x27;blocked&#x27;}
+  a={&#x27;provider_outcome&#x27;:&#x27;response&#x27;,&#x27;http_status&#x27;:200,&#x27;finish_reason&#x27;:&#x27;stop&#x27;,&#x27;attempt_id&#x27;:&#x27;native&#x27;,&#x27;input_units&#x27;:1,&#x27;output_units&#x27;:2,&#x27;response_json_failed&#x27;:True}
+  assert correction.queue_format(None,s,&#x27;action&#x27;,a,&#x27;binding&#x27;,constrained=constrained) is False
+--- before/tests/integration/test_native_review_basis_flow.py
++++ candidate/tests/integration/test_native_review_basis_flow.py
+@@ -14,7 +14,7 @@
+ from test_long_source_review import long_draft
+ 
+ 
+-VERSIONS={&#x27;market-research-review-structured-v6-native-basis&#x27;,&#x27;market-research-review-structured-v7-native-basis&#x27;}
++VERSIONS={&#x27;market-research-review-structured-v6-native-basis&#x27;,&#x27;market-research-review-structured-v7-native-basis&#x27;,&#x27;market-research-review-structured-v8-complete-context&#x27;}
+ 
+ 
+ def test_current_unified_flow_binds_each_review_basis_after_counted_format_correction(hybrid,repository,monkeypatch):
+@@ -109,6 +109,7 @@
+     state[&#x27;model_binding&#x27;]=flow._model_binding()
+     for source in state[&#x27;sources&#x27;]:source[&#x27;source_profile_id&#x27;]=&#x27;authored-reviewed-source&#x27;
+     state[&#x27;unified&#x27;]={&#x27;authorization&#x27;:{&#x27;report_review&#x27;:REPORT_REVIEW_POLICY}}
++    state[&#x27;sources&#x27;][-1][&#x27;text&#x27;]*=3  # Authored oversized fallback beyond the new direct envelope.
+     flow._begin_review(case,state)
+     requests=[flow._review_request(case,state,n,capacity=True) for n in range(len(state[&#x27;review&#x27;][&#x27;batches&#x27;]))]
+     joint=[q for q in requests if q.prompt_version==&#x27;market-research-review-structured-v7-native-basis&#x27;]
+</pre></details><details><summary>Required synchronization and exclusions</summary><pre>{
+  &quot;source_files&quot;: [
+    &quot;backend/src/saqr/model_service/providers/openai_compatible.py&quot;,
+    &quot;backend/src/saqr/workflows/market_research.py&quot;,
+    &quot;backend/src/saqr/workflows/research_review.py&quot;,
+    &quot;backend/src/saqr/workflows/research_methods.py&quot;
+  ],
+  &quot;existing_test_successors&quot;: [
+    &quot;tests/unit/test_ifm_answer_phase.py&quot;,
+    &quot;tests/unit/test_ifm_draft_latency.py&quot;,
+    &quot;tests/integration/test_draft_format_correction.py&quot;,
+    &quot;tests/integration/test_native_review_basis_flow.py&quot;
+  ],
+  &quot;new_tests&quot;: [
+    &quot;tests/integration/test_complete_source_review.py&quot;
+  ],
+  &quot;required_representations&quot;: [
+    &quot;AGENTS.md&quot;,
+    &quot;README.md&quot;,
+    &quot;backend/README.md&quot;,
+    &quot;docs/architecture.md&quot;,
+    &quot;docs/REPOSITORY_AUTHORITY.md&quot;,
+    &quot;web/src/settings-center.js&quot;,
+    &quot;five-agents-concepts.html&quot;,
+    &quot;web/tests/helpers/local-login-successor.js&quot;,
+    &quot;web/tests/completion-audit.test.js&quot;,
+    &quot;web/tests/requirement-screening.test.js&quot;,
+    &quot;docs/reviews/2026-10-23-native-review-basis/index.html&quot;
+  ],
+  &quot;new_review&quot;: &quot;docs/reviews/2026-10-23-complete-source-review/index.html&quot;,
+  &quot;new_governance&quot;: &quot;docs/governance/implementation/complete-source-review-2026-10-23/&quot;,
+  &quot;only_concept_views&quot;: [
+    &quot;team/explanation&quot;,
+    &quot;team/map&quot;,
+    &quot;research/explanation&quot;,
+    &quot;research/map&quot;
+  ],
+  &quot;required_synchronization&quot;: &quot;Current facts in the listed docs and Settings help; exact named successor hashes in affected snapshots; new review with editable HTML/SVG and measured result; four concept views only. Prior review gets a successor link while its measured failure remains intact.&quot;,
+  &quot;runtime&quot;: &quot;After focused/full checks, synchronize API/research/retrieval to frozen candidates. Collection stays stopped. One fresh native Saved-only Start using only remaining case allowance. Existing public-only final-answer observer and finite awake support, removed afterward; no additional probe.&quot;,
+  &quot;optional_changes&quot;: [],
+  &quot;excluded&quot;: [
+    &quot;Any ERP, directory, access/grant, account or catalogue change&quot;,
+    &quot;Draft/correction, scan, joint-review or other-provider input-bound increase&quot;,
+    &quot;Automatic JSON brace repair, relaxed schemas, missing source tails or selected challenges&quot;,
+    &quot;New review-format retry or recovery authority&quot;,
+    &quot;Any automatic support, qualification or handover&quot;,
+    &quot;Other eight concepts&quot;,
+    &quot;Locked Master, brand and style bytes&quot;,
+    &quot;Checked-in BM25/off examples&quot;,
+    &quot;Crawling, current-site inspection, supplier messages, purchases or private sharing&quot;,
+    &quot;Provider/model change, training or deployment&quot;,
+    &quot;Git publishing&quot;,
+    &quot;Extra test, Continue, diagnostics, allowance/time increase, usage reset or hidden retry&quot;
+  ]
+}
+</pre></details><details><summary>Exact runtime/test bounds</summary><pre>{
+  &quot;case&quot;: &quot;case_faa6bc6fbff84454&quot;,
+  &quot;preserve_used_actions&quot;: 105,
+  &quot;preserve_global_model_rows&quot;: 156,
+  &quot;case_ceiling&quot;: 142,
+  &quot;maximum_new_actions&quot;: 37,
+  &quot;two_local_checkpoints_included&quot;: true,
+  &quot;maximum_new_model_requests&quot;: 35,
+  &quot;maximum_active_seconds&quot;: 10158.10242,
+  &quot;added_active_minutes&quot;: 0,
+  &quot;native_tied_ceilings&quot;: {
+    &quot;max_requests&quot;: 142,
+    &quot;max_model_units&quot;: 6816000,
+    &quot;max_tool_credits&quot;: 284,
+    &quot;max_cost_aed&quot;: null
+  },
+  &quot;fresh_confirmed_start&quot;: true,
+  &quot;one_deadline_frozen_after_start&quot;: true,
+  &quot;new_diagnostic_model_calls&quot;: 0,
+  &quot;continue_actions&quot;: 0,
+  &quot;full_tests&quot;: 1,
+  &quot;saved_only&quot;: true,
+  &quot;corrections&quot;: &quot;Only existing one eligible initial-draft format correction, one eligible source-role correction, and one affordable substantive correction with complete re-review. No new review/scan formatting retry.&quot;,
+  &quot;closure&quot;: &quot;Reserve actual complete prompts, schemas, output and deadlines. Replan corrected report and stop before dispatch when it cannot fit.&quot;,
+  &quot;stop&quot;: &quot;Other technical/uncertain error, state/access/source/config/brief/deadline change or insufficient complete capacity. No Continue, hidden retry, extra allowance, second test or top-up.&quot;,
+  &quot;protected&quot;: &quot;616 owner-only Needs review suppliers and all 2,414 imported records/grants unchanged. Only typed need and permitted saved public sources may reach IFM. Hybrid/TinyBERT stay on. No crawling/current-site reads/messages/purchases/private sharing/executed handover/Git publishing.&quot;
+}
+</pre></details><footer>This approved implementation requires the measured native outcome below; passing code checks alone is not functional completion. Full source retention is verified offline; real-model syntax, semantic review and successful correction are not guaranteed. Every previous real failure remains inspectable. No PDF or external publication.</footer></main></html>

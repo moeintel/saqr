@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-21",
+  "authorization": "Simplify Worth using in Saqr (column 4) just as My decision was simplified.",
+  "change": "Group eleven recommendation titles into Use in Saqr, Test first, Later and Skip. Match the recommendation header filter, preserve saved filter selections through aliases, and retain all specific actions and conditions.",
+  "affected": [
+    "index.html",
+    "review.json",
+    "decision-controls.js",
+    "decision-controls.test.cjs",
+    "build_review.py",
+    "scope.json",
+    "verification.json",
+    "simple-recommendations-audit.json",
+    "simple-recommendations-baseline.json",
+    "preview.png"
+  ],
+  "preserved": [
+    "All eighty original course concepts, current build facts, concrete actions, conditions and tradeoffs",
+    "Column-six personal choices and raw legacy intent; decisions.v2 stays unchanged",
+    "Earlier filter keys remain read-only; new grouped filters save to filters.v3",
+    "Stylesheet, column resizing and saved widths",
+    "Master v2.5, lock/reader, course text, AGENTS.md, product and other-chat work"
+  ],
+  "previousView": "history/before-simple-recommendations-2026-10-21/index.html",
+  "exclusions": [
+    "Choosing course concepts for Moe or implementing them",
+    "Revising the Master before approval",
+    "Changing layout, technical advice, tradeoffs or class commitments"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User requested multiple selections in both header filters while preserving saved decisions, widths and Master.",
+  "weeks": 14,
+  "concepts": 80,
+  "categories": [
+    "Add",
+    "Test",
+    "Keep",
+    "Later",
+    "Skip",
+    "Use provider",
+    "Learn only",
+    "Undecided"
+  ],
+  "suggestedCounts": {
+    "keep": 30,
+    "learn": 1,
+    "add": 9,
+    "test": 29,
+    "later": 8,
+    "provider": 1,
+    "skip": 1,
+    "decide": 1
+  },
+  "semantics": {
+    "default": "No personal selection; original exact advice remains visible.",
+    "override": "Personal choice changes only column six and its filter; Not selected clears it.",
+    "storage": "Browser-local only, saqr.course-fit.decisions.v1; independent from saved column widths.",
+    "filter": "Multiple checked categories combine with OR within each header; the two headers combine with AND. An empty selection means All. Counts reflect the whole table; reload starts with All.",
+    "weeks": "Move existing week heading to first matching subrow and hide empty weeks; week navigation clears the filter."
+  },
+  "renderedCopyFieldsUnchanged": 738,
+  "columnsTwoThreeFiveUnchanged": true,
+  "structuredMapUnchanged": true,
+  "columnResizingPreserved": true,
+  "originalWidthStoragePreserved": true,
+  "sixColumnWidthKey": "saqr.course-fit.column-widths.v2",
+  "previousViewPreserved": true,
+  "masterUnchanged": true,
+  "browserCheck": {
+    "status": "Passed",
+    "headerFilters": [
+      4,
+      6
+    ],
+    "checkboxOptions": 17,
+    "addPlusTestVisibleRows": 38,
+    "addPlusTestPlusKeepVisibleRows": 68,
+    "testAfterRemovingAddVisibleRows": 29,
+    "emptyHeaderSelectionShowsAll80": true,
+    "personalHeaderMultipleSelections": true,
+    "withinHeaderUsesAnySelectedCategory": true,
+    "betweenHeadersRequiresBoth": true,
+    "clearingPersonalHeaderPreservesRecommendationSelections": true,
+    "emptyResultShowAllClearsBoth": true,
+    "escapeDismissesMenu": true,
+    "openingOneMenuClosesOther": true,
+    "weekNavigationClearsFilters": true,
+    "allWeekHeadingsAndRowspansCorrect": true,
+    "columnAlignmentPreserved": true,
+    "all80PersonalDecisionsUnchangedAfterReload": true,
+    "noPersonalDecisionsModifiedDuringTests": true,
+    "savedWidthsUnchangedAfterReload": true,
+    "resizeHandles": 5,
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "preview": "preview.png",
+    "previewState": "Column four: Add + Test selected; 38 concepts. Column six: all personal choices."
+  }
+}

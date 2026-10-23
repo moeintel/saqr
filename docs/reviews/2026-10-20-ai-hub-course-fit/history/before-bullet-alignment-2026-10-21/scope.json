@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User: no undo., 2 should tay as is, the rest need to be like it.",
+  "change": "Undo the eighty-row layout. Restore column two verbatim from the prior fourteen-week bullet table. Make columns three, four and five matching bullet lists with identical concept headings and order; retain the original weekly layout/theme.",
+  "affected": [
+    "index.html",
+    "review.css",
+    "build_review.py",
+    "review.json",
+    "scope.json",
+    "verification.json",
+    "preview.png",
+    "weekly-list-baseline.json"
+  ],
+  "preserved": [
+    "Master and course source text",
+    "Product behavior/code/settings/navigation",
+    "Other-chat work including reranking",
+    "Current research counts, budgets and release boundaries",
+    "Column two original concept wording/list markup and typography",
+    "Original concept data and weekly takeaways"
+  ],
+  "previousView": "history/before-weekly-list-correction-2026-10-21/index.html",
+  "exclusions": [
+    "Adopting recommendations",
+    "Claiming faculty acceptance",
+    "Models, paid operations, deployment, quizzes, live mail and exports"
+  ]
+}

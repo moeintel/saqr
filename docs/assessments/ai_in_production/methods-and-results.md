@@ -57,3 +57,9 @@ These results are actual local measurements from labelled structured fixtures. T
 ## Full controller study readiness
 
 `evaluations/acc/variants.json` preserves the four arms and controls. The comparison has not run: authentic grouped cases, frozen protocol, runtime model access and approved budget are absent. No ACC-superiority claim is made.
+
+## Revised planned evaluation · 19 October 2026
+
+This paragraph records the revised proposal, not additional measured results. The updated course question is: Can Saqr’s five-agent sourcing service be deployed and operated reliably under increasing workload, delayed supplier replies, changing requirements and process failures, while preserving buyer authority and meeting defined quality, latency, throughput and total cost limits?
+
+Use controlled structured-event replay with a fixed language component to isolate workflow faults, and real model calls to measure model-facing quality, structured-output failures, latency and cost. The revised proposal §§6–10 specify workload/failure/recovery checks, role and buyer-authority boundaries, deployment/release responsibilities and full-cost accounting. The formal ACC question, 40-episode split and 240-main-run design remain unchanged. Authentic access, independent labels, acceptance limits, one validated model and target-host rehearsal remain prerequisites. The 6 October measurements above remain zero-model fixture evidence; no buyer benefit, SAP superiority or live readiness follows from them.

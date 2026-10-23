@@ -1,0 +1,115 @@
+{
+  "approval_sha256": "3c907d7dfecd5f44ee23d644510c51b2b74c7ab884aead159e587249b4d3bb57",
+  "successors": {
+    "backend/src/saqr/model_service/providers/openai_compatible.py": {
+      "before": "f81c27539dc825b278e71458f63283893bdb8b175757d9dcf0d0fd29025e27ea",
+      "after": "c5afd18123706453b62c60d568d1b1e9c6387fe12cd5982bd6a497e7df6012a6",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "backend/src/saqr/model_service/service.py": {
+      "before": "28ffaca488aa0aea9f90e370e85ae3a874aae2015d5281ef76c67d10cbeeebba",
+      "after": "3f0c2df9291ce06acedcfcdd71cf89b3e9f9387318945365c9c355eea3d8d53d",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "backend/src/saqr/workflows/market_research.py": {
+      "before": "cccbf4ed9850250b76541ad0b037ec379da7a928186b65138a9e46e47c33aa80",
+      "after": "4da09a13279469749625f051ff6cd0ad7bcc3ff3903f59e3026cb9ac5801ef99",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "backend/src/saqr/workflows/research_correction.py": {
+      "before": "d0d0bfacf7510e163f6c62a96f01f613c4303e66ba62762f46cafe1d625484ca",
+      "after": "24fd777f51cc676a5eb246af7001a3507d1bec008b2c7a3a70fe6d2a0de3ab41",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "backend/src/saqr/workflows/research_privacy.py": {
+      "before": "d29f1da5e6556c408267f8b0b24e88ec21c34630f614e966fe56a808953414a4",
+      "after": "e76b9214c8f1e77e0fe760306b1376334b52f150de9ebf81cb081db2a5613045",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "backend/src/saqr/workflows/research_methods.py": {
+      "before": "94a51d258159f89fe869f47797bd215d26ed46f093f107d795e09e651121209b",
+      "after": "9dbfa416f97064d92d9d3826876e5d5d3e0f8bd23b70556a2233646126c76b04",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "backend/src/saqr/workflows/research_report.py": {
+      "before": "87e9640b560616c65f0177143dbb7339c0d0d08dde1b01f1951bdda17c227343",
+      "after": "464da88bdd648e44f9797456e98ad7fcd908e81f582ebf3864347ce355ce01ce",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "tests/integration/test_keyed_quote_candidates.py": {
+      "before": "3a4c7b06c4e7ee3331cac5dc7d8ba0e91322431328a496333b2a266be1b2470d",
+      "after": "a5a9d6f6ed7b612b258da927b93c7726d54f5ecb3c9c6b189bba1f95d8675281",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "tests/integration/test_research_completion_repair.py": {
+      "before": "a15052e1f94d01d2b60517e3898933cecffadd40fa86bdd2ac550c4f1f1f9562",
+      "after": "c073d1a74d4ee5d804a6d97d1549be3fb06de6aa9bbe0bf96d79cdfcbfd0e035",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "tests/unit/test_ifm_answer_phase.py": {
+      "before": "97135483b485f0c691bb7aba711319be9cc5aede0cdd821783e2bcbe960c7571",
+      "after": "562651fa1a8877410bb1bb05a746205e7afc33f6b39c56e5d5f7d1849f49bc3b",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "tests/unit/test_ifm_draft_latency.py": {
+      "before": "2a6ba794272b843e65b9d94ed90bd87d40f30f32c74d7b33eb935c104d84ccca",
+      "after": "1d9daceffa0124175f62c176491fa2ded05db48a3424ef7ada4807129b5f7623",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "AGENTS.md": {
+      "before": "2594a1a0f5dfdc2ebf9c0daad3df578dd853a0b699a517d0ce611d5bbc4dbc0c",
+      "after": "5e3514463dfcd4d2fe8a664550eaacd2ee5ff4f4631a7c2a8bd050cecfb2ef41",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "README.md": {
+      "before": "0a12304ecc931be609427e3993863569a1872204e67476c9e358d5656ce0a362",
+      "after": "1c06e417ac767d9d9a9c662d19c31d639e06caa1109fdf11d59bf0388fd3f8b3",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "backend/README.md": {
+      "before": "4721c3dfd01e80cfa6283a640c3fef7e4fd90670380e7001e126e2c27782fe1f",
+      "after": "f28afd95ae5368e5edaa8b6ca726208d61be3b33d0cad9311fe5a35d3b3dcc61",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "docs/architecture.md": {
+      "before": "e92bdfca8f1be76011a45b351bf6edf340d0cdbf5b96d1074697d7ae63ec8ec0",
+      "after": "e9a8d92794d4308ef4740c7acc21ce103c167c81eb92bd0017c879bd386e2c58",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "63b960f4681c645e0c3e813d3e0fbbeab579304aa41e408bc755e8c082b0bcd1",
+      "after": "1129d35a5bea05fd074056375c5a37285ffdea77399cb6ee5738769cd4737784",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "web/src/settings-center.js": {
+      "before": "ea3be6317e6ff767baf2e2dda89d489fd26d85b89c22f9d943b1aae555594efc",
+      "after": "7b5cb9faa7916ac9614e5830e5c2a38f5debbcdf304b333f6aaf3a36d89d6c33",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "five-agents-concepts.html": {
+      "before": "0bcc30605da48041c5063c3a726ac10c8733295022ff6a0eb83f21aff676690f",
+      "after": "0d2d865876c0185382c8f23381df75c963d51c8e6d4a9bb409c8b953db020250",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "web/tests/helpers/local-login-successor.js": {
+      "before": "0da7e1acde030aa9b9b57f71fff8aea30e84b22ff9f41b0cebb4dfb80eb38d59",
+      "after": "f625d0cc996d23935c547e95c2af9ce69af7f7aca3b7eaea75acfddb625755fe",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "web/tests/completion-audit.test.js": {
+      "before": "b87760a6c2bd074a31a0d8c818b913720057632b69f42ce107bc6c8cdd13b0e8",
+      "after": "9ca3f84645aa0787a3188c57521affb9592e587ef8ae579c83096746d4d72d4f",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "web/tests/requirement-screening.test.js": {
+      "before": "575c7af8581a6873ff0ea3c08deb89010e3391ca01ed5b6fc75169e76bb042d5",
+      "after": "32f6c09d6c9ec32dd340784f280ad7aa064a450a057c9510acdb5139dbb30697",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    },
+    "docs/reviews/2026-10-23-ifm-review-deadline/index.html": {
+      "before": "ea54e4efd1a376d08f9f3098d804882ba0835469aa38035c5e9270341077c64f",
+      "after": "26e1c6480a725fd77f9005396797ce19f3780aaa3629230732fc65a2dd4c6696",
+      "reason": "Explicitly approved bounded initial-draft format correction, accurate errors, required tests/docs and one full Saved-only validation."
+    }
+  }
+}

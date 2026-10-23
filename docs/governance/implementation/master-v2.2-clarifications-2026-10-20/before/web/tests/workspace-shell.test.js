@@ -1,0 +1,83 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {workspaceLinks,renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,currentCaseView,requestHandoff,observeWorkspaceHeader} from '../src/components/workspace-shell.js';
+import {settingsGroups,settingsPages} from '../src/settings-definition.js';
+import {sourcingDeskHeading,renderSourcingDesk} from '../src/cases/desk.js';
+import {renderSettingsCenter} from '../src/settings-center.js';
+import {renderPortfolioWorkspace} from '../src/portfolio.js';
+import {renderIntroduction} from '../src/introduction.js';
+import {renderUsageWorkspace} from '../src/components/usage-analyst.js';
+const read=path=>readFileSync(new URL('../src/'+path,import.meta.url),'utf8');
+const cases=Array.from({length:8},(_,i)=>({id:`case-${i}`,title:`Recorded ${i}`,status:'active',supplier_count:i}));
+
+test('main and project share the exact navigation labels, order and destinations',()=>{
+ const main=renderWorkspaceNavigation(),project=renderWorkspaceNavigation({project:true});
+ for(const [id,label,href] of workspaceLinks){
+  assert.match(main,new RegExp(`<button[^>]+id="${id}"[^>]+aria-label="${label.replace('&','&')}"`));
+  assert.ok(project.includes(`href="${href.replaceAll('&','&amp;')}"`));
+  assert.match(project,new RegExp(`<a[^>]+id="${id}"`));
+ }
+ assert.deepEqual([...main.matchAll(/id="([^"]+-nav)"/g)].map(m=>m[1]),[...project.matchAll(/id="([^"]+-nav)"/g)].map(m=>m[1]));
+ assert.ok(main.indexOf('id="settings-nav"')<main.indexOf('id="usage-analyst-nav"'));
+ assert.doesNotMatch(main,/id="case-list"|id="case-count"|mobile-case-select|CURRENT CASES/);
+ assert.doesNotMatch(project,/id="case-list"|id="case-count"/);
+ assert.match(project,/id="load-demo" hidden/);assert.match(project,/Runtime status is not checked/);
+});
+test('one persistent header owns all global controls, with content actions retained locally',()=>{
+ const shell=renderWorkspaceHeader({principal:{display_name:'Buyer'}});
+ assert.equal((shell.match(/data-workspace-theme/g)||[]).length,1);
+ for(const content of [renderSourcingDesk([]),renderIntroduction(),renderUsageWorkspace({roles:['buyer']}),renderSettingsCenter({section:'appearance'}),...['cases','suppliers','quotations','knowledge'].map(p=>renderPortfolioWorkspace(p))])assert.doesNotMatch(content,/data-workspace-theme|data-workspace-profile|<h1/);
+ for(const path of ['index.html','ai-project/index.html']){const html=read(path);assert.equal((html.match(/id="workspace-header"/g)||[]).length,1);assert.equal((html.match(/id="workspace-navigation"/g)||[]).length,1);assert.match(html,/workspace-shell.css/);}
+ assert.match(renderSourcingDesk([]),/<h2>Sourcing overview<\/h2><button[^>]+data-action="new-request"/);
+});
+test('all settings and specialist headings use the same header contract',()=>{
+ for(const [id,def] of Object.entries(settingsPages)){
+  const group=settingsGroups.find(g=>g.pages.includes(id));const h=workspaceHeading({page:'settings',settingsPage:id,settingsTab:group.id});assert.equal(h.title,'Settings');assert.equal(h.description,'Your workspace, connected services and research controls.');assert.equal(h.eyebrow,'Saqr / Settings');
+ }
+ for(const name of ['Sourcing Brief Agent','Market Research Agent','Qualification Agent','Outreach & Negotiation Agent','Commercial Intelligence Agent'])assert.equal(workspaceHeading({page:'case',agentName:name,current:{title:'Saved context'}}).title,name);
+ assert.equal(workspaceHeading({page:'desk'},sourcingDeskHeading([])).title,sourcingDeskHeading([]).title);
+});
+test('header updates only text, retaining controls and escaping titles through textContent',()=>{
+ const nodes=Object.fromEntries(['workspace-eyebrow','workspace-title','workspace-description','workspace-header-controls'].map(id=>[id,{textContent:'before'}]));const controls=nodes['workspace-header-controls'];
+ syncWorkspaceHeader({getElementById:id=>nodes[id]},{eyebrow:'Case',title:'<img onerror=bad()>',description:'& saved'});
+ assert.equal(nodes['workspace-title'].textContent,'<img onerror=bad()>');assert.equal(nodes['workspace-description'].textContent,'& saved');assert.equal(nodes['workspace-header-controls'],controls);assert.equal(controls.textContent,'before');
+});
+test('current-case renderer preserves saved order, selected case and exact disclosure count',()=>{
+ const before=JSON.stringify(cases),closed=currentCaseView(cases),open=currentCaseView(cases,{expanded:true,currentId:'case-6'});
+ assert.equal(closed.count,8);assert.equal((closed.markup.match(/data-case=/g)||[]).length,5);assert.equal(closed.moreText,'Show more (3)');
+ assert.equal((open.markup.match(/data-case=/g)||[]).length,8);assert.match(open.markup,/data-case="case-6"[^>]*aria-current="page"/);assert.equal(open.moreText,'Show less');
+ assert.equal(JSON.stringify(cases),before);assert.equal(currentCaseView(cases.slice(0,4),{expanded:true}).expanded,false);
+});
+test('missing case data is explicit and saved titles and IDs remain inert in both shells',()=>{
+ const unavailable=currentCaseView([],{error:'offline'});assert.equal(unavailable.count,'Unavailable');assert.match(unavailable.markup,/Saved cases unavailable/);assert.equal(currentCaseView([]).count,0);
+ for(const project of [false,true]){const view=currentCaseView([{id:'bad"<id>',title:'<script>bad()</script>',status:'active'}],{project,error:'offline'});assert.equal(view.count,1);assert.match(view.markup,/Suppliers not reported/);assert.doesNotMatch(view.markup,/<script>|data-case="bad"/);if(project)assert.match(view.markup,/href="\/\?case=bad%22%3Cid%3E&amp;view=desk"/);}
+});
+test('new-request handoff opens only the existing dialog on the allowlisted empty Command route',()=>{
+ for(const [url,expected] of [['view=desk&request=new',true],['view=desk&request=new&case=recorded',false],['view=settings&request=new',false],['view=desk&request=research',false],['request=new',false]])assert.equal(requestHandoff(new URLSearchParams(url)),expected);
+ const source=read('app.js');assert.match(source,/if\(requestHandoff\(params\)&&!state.busy\) \$\("request-dialog"\)\.showModal\(\)/);
+});
+test('measured header height stays scoped to the app frame and updates when text wraps',()=>{
+ let height=117,callback,observed;const properties={};const header={getBoundingClientRect:()=>({height})},app={style:{setProperty:(k,v)=>properties[k]=v}};
+ const prior=globalThis.ResizeObserver;globalThis.ResizeObserver=class{constructor(fn){callback=fn;}observe(node){observed=node;}};
+ try{observeWorkspaceHeader({getElementById:id=>id==='app'?app:header});assert.equal(properties['--workspace-header-height'],'117px');height=140;callback();assert.equal(properties['--workspace-header-height'],'140px');assert.equal(observed,header);}finally{globalThis.ResizeObserver=prior;}
+});
+test('Settings keeps permissions and section search inside content while the outer sidebar stays mounted',()=>{
+ const html=renderSettingsCenter({section:'appearance',roles:[]});assert.match(html,/settings-local-nav/);assert.match(html,/id="settings-search"/);assert.match(html,/Permission required/);assert.doesNotMatch(html,/data-sidebar-toggle|data-brand-home/);
+ const css=read('components/workspace-shell.css');assert.match(css,/#workspace-navigation\{position:sticky;inset:auto;top:0;align-self:start/);assert.match(css,/settings-local-nav\{position:sticky;top:calc\(var\(--workspace-header-height\)/);assert.doesNotMatch(read('styles.css'),/data-settings-open="true"[^\n]*\.navigation/);
+});
+test('AI project loads the authenticated profile without sidebar cases and keeps document appearance independent',()=>{
+ const boot=read('ai-project/boot.js');assert.match(boot,/if \(!session.authenticated\) return/);assert.equal((boot.match(/api.listCases\(/g)||[]).length,0);assert.doesNotMatch(boot,/api\.(?:start|research|createCase|sendMessage)/);assert.match(boot,/shellRoot.dataset.shellAppearance/);assert.doesNotMatch(boot,/shellRoot.dataset.appearance\s*=/);
+ const css=read('components/workspace-shell.css');assert.match(css,/@media print\{#workspace-header,#workspace-navigation,\.project-contextbar\{display:none!important/);
+});
+
+test('project direct entry reads saved appearance without modifying independent document preferences',async()=>{
+ const {default:vm}=await import('node:vm');const source=read('ai-project/boot.js'),start=source.indexOf('async function readWorkspaceProfile()'),end=source.indexOf('// Read signed-in identity once.',start);
+ const saved={visual_style:'command',appearance:'dark',text_scale:'larger'},cache={'saqr.projectAppearance.v1':'document-sentinel'},notices=[];
+ for(const fail of [false,true]){
+  const ctx={verifiedProfile:null,api:{preferences:async()=>{if(fail)throw Error('offline');return {values:saved};}},localStorage:{setItem:(k,v)=>cache[k]=v},controlsNotice:s=>notices.push(s),refreshShell(){this.refreshed=true;}};
+  vm.runInNewContext(source.slice(start,end)+'this.readProfile=readWorkspaceProfile;',ctx);await ctx.readProfile();
+  if(fail){assert.equal(ctx.verifiedProfile,null);assert.match(notices.at(-1),/Cached appearance is retained/);}else{assert.equal(ctx.verifiedProfile,saved);assert.equal(JSON.parse(cache['saqr.visualProfile']).style,'command');assert.equal(cache['saqr.textScale'],'larger');}
+  assert.equal(cache['saqr.projectAppearance.v1'],'document-sentinel');
+ }
+});

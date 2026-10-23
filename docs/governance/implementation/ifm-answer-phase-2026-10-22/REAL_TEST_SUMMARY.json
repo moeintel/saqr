@@ -1,0 +1,121 @@
+{
+  "status": "blocked",
+  "audit": "pass",
+  "request_mode": "saved_only",
+  "review_protocol_attempted": false,
+  "server_support": "unproven",
+  "known_remote_failure": "Two initial-draft response timeouts; remote cause unknown. No usable response received.",
+  "retrieval": {
+    "internal_directory": {
+      "actual_method": "hybrid",
+      "context_policy": "retrieval_windows",
+      "coverage": {
+        "cache_hit": true,
+        "eligible_sources": 6,
+        "ranking_policy": "three-pool-bounded-v3",
+        "reranking_admitted_sources": 4,
+        "reranking_available_sources": 4,
+        "scoring_ms": 0.203,
+        "windows": 6
+      },
+      "cutoff": false,
+      "fallback_reason": "",
+      "records_returned": 4,
+      "requested_method": "hybrid",
+      "reranking": {
+        "actual_stage": "applied",
+        "known_pairs": 4,
+        "reason": "",
+        "requested_stage": "experiment",
+        "uncertain_pairs": 0,
+        "wall_ms": 31.041
+      },
+      "status": "results"
+    },
+    "public_index": {
+      "actual_method": "hybrid",
+      "context_policy": "retrieval_windows",
+      "coverage": {
+        "cache_hit": true,
+        "eligible_sources": 28,
+        "ranking_policy": "three-pool-bounded-v3",
+        "reranking_admitted_sources": 20,
+        "reranking_available_sources": 22,
+        "scoring_ms": 0.28,
+        "windows": 106
+      },
+      "cutoff": true,
+      "fallback_reason": "",
+      "records_returned": 8,
+      "requested_method": "hybrid",
+      "reranking": {
+        "actual_stage": "applied",
+        "known_pairs": 31,
+        "reason": "",
+        "requested_stage": "experiment",
+        "uncertain_pairs": 0,
+        "wall_ms": 93.511
+      },
+      "status": "results"
+    },
+    "saved_case": {
+      "actual_method": "hybrid",
+      "context_policy": "retrieval_windows",
+      "coverage": {
+        "eligible_sources": 0,
+        "ranking_policy": "three-pool-bounded-v3",
+        "reranking_admitted_sources": 0,
+        "reranking_available_sources": 0,
+        "scoring_ms": 0,
+        "windows": 0
+      },
+      "cutoff": false,
+      "fallback_reason": "",
+      "records_returned": 0,
+      "requested_method": "hybrid",
+      "reranking": {
+        "actual_stage": "skipped",
+        "known_pairs": 0,
+        "reason": "No permitted candidates to score",
+        "requested_stage": "experiment",
+        "uncertain_pairs": 0,
+        "wall_ms": 0.0
+      },
+      "status": "zero"
+    }
+  },
+  "privacy": {
+    "private_suppliers_unchanged": 616,
+    "directory_records_unchanged": 2414,
+    "owner_reads": 616,
+    "other_active_principals_tested": 1,
+    "other_principal_denials": 616,
+    "needs_review_preserved": true,
+    "private_name_matches": 0,
+    "private_sources_transmitted": 0
+  },
+  "review": {
+    "complete": false,
+    "current": false,
+    "steps": 0,
+    "settled_scans": 0,
+    "material_items": 0,
+    "settled_items": 0,
+    "verdict_counts": {},
+    "repair_cycles": 0,
+    "blocking_reason": null
+  },
+  "native_usage": {
+    "requests": 56,
+    "model_units": 797845,
+    "tool_credits": 0,
+    "cost_aed": "0.000000",
+    "estimated": true
+  },
+  "preserved_actions": 52,
+  "total_actions": 56,
+  "ceiling": 80,
+  "ordinary_services_restored": true,
+  "no_crawling_messages_purchases_handover": true,
+  "raw_reasoning_saved": false
+}

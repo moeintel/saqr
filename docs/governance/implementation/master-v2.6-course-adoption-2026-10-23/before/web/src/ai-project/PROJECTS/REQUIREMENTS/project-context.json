@@ -1,0 +1,575 @@
+{
+  "updated": "25 September 2026",
+  "selected": null,
+  "qualityRule": "Require a substantial applied-AI system, an emerging practical need and a fair test against strong existing solutions. The latest student instruction adds a justified provisional novelty floor of 5/10: exclude weaker candidates rather than inflate scores. Claims of limited competition or likely success require evidence. Check official assessment fit independently.",
+  "workstreams": [
+    {
+      "id": "nlp",
+      "priority": "Urgent",
+      "code": "MAAI7601",
+      "course": "Applied Natural Language Processing",
+      "owner": "Professor Artem Shelmanov",
+      "ask": "Select a defensible NLP research problem, then submit the proposal.",
+      "deliverable": "One PDF: 1–2 main proposal pages in Times New Roman with justified body text, plus an optional references page; use the five required sections in the stated order.",
+      "deadline": "30 September 2026 · 15:59 LMS time",
+      "deadlineAt": "2026-09-30T15:59:00",
+      "status": "No topic selected",
+      "next": "Investigate the aligned state/control candidates; choose a distinct course question, artifact and evaluation.",
+      "href": "/PROJECTS/COURSES/APPLIED_NLP.md",
+      "official": "/PROJECTS/REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md",
+      "period": "Fall · 14 weeks · concurrent with AI in Production",
+      "ownership": "Group project; team size and members not recorded",
+      "outcome": "An end-to-end NLP system with data/annotation, model development, retrieval and evaluation. The syllabus lists the group project at 44% and a separate midterm project presentation at 15%.",
+      "requirementsSource": "/COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf",
+      "facultySource": "artem-profile"
+    },
+    {
+      "id": "production",
+      "priority": "Urgent",
+      "code": "MAAI7501",
+      "course": "Artificial Intelligence in Production",
+      "owner": "Professor Manzoor Khan",
+      "ask": "Choose a production-AI project and prepare its proposal.",
+      "deliverable": "Proposal with 11 sections and a published rubric. File format, page limit and team size are not stated.",
+      "deadline": "30 September 2026 · 00:00 (LMS display; timezone unspecified)",
+      "status": "Exploration required now",
+      "next": "Investigate the aligned state/control candidates; choose a distinct course question, artifact and evaluation.",
+      "href": "/PROJECTS/COURSES/AI_IN_PRODUCTION.md",
+      "official": "/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md",
+      "period": "Fall · 14 weeks · concurrent with Applied NLP",
+      "ownership": "Project team size not stated in the proposal brief",
+      "outcome": "A deployed end-to-end AI system with architecture, lifecycle, monitoring, reliability and operating-cost evidence. Production Strategy and MLOps/LLMOps each carry 20% of the proposal rubric.",
+      "requirementsSource": "/COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf",
+      "facultySource": "manzoor-profile",
+      "scheduleSource": "/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-assignment-calendar-2026-10-03.md",
+      "milestones": [
+        {
+          "title": "Assigned 2: Project Proposal Deliverable",
+          "date": "30 September 2026 · 00:00 (LMS display)"
+        },
+        {
+          "title": "Architecture Deliverable",
+          "date": "15 October 2026 · 00:00 (LMS display)"
+        },
+        {
+          "title": "Validation and Implementation Deliverable - Version 1",
+          "date": "29 October 2026 · 00:00 (LMS display)"
+        },
+        {
+          "title": "Validation and Implementation Deliverable Final",
+          "date": "18 November 2026 · 00:00 (LMS display)"
+        },
+        {
+          "title": "Beta version deployment results and feedback",
+          "date": "29 November 2026 · 00:00 (LMS display)"
+        }
+      ]
+    },
+    {
+      "id": "capstone",
+      "priority": "Urgent",
+      "code": "MAAI Final Project",
+      "course": "Individual Capstone & Supervision",
+      "owner": "Professor Manzoor Khan · prospective supervisor",
+      "ask": "Prepare a credible final-project discussion and contact Manzoor if seeking his supervision.",
+      "deliverable": "Suggested preparation (internal plan): develop the complete integrated sourcing project, including model specialization, for discussion, covering the business problem, individual technical contribution, implementation and deployment path, fresh evaluation and measurable impact.",
+      "deadline": "Act soon · exact date not supplied",
+      "status": "No topic or supervisor confirmed",
+      "next": "Investigate the aligned state/control candidates; choose a distinct individual discussion direction with an alternate.",
+      "href": "/PROJECTS/COURSES/FINAL_CAPSTONE.md",
+      "official": "/PROJECTS/REQUIREMENTS/OFFICIAL/manzoor-final-project-supervision-message.md",
+      "period": "Later final semester · supervision planning now",
+      "ownership": "Individual project; supervisor and committee not confirmed",
+      "outcome": "A substantial individual implementation, evaluation, documentation and defense under committee-approved requirements. No formal date is supplied.",
+      "requirementsSource": "/PROJECTS/REQUIREMENTS/OFFICIAL/maai-final-project-rules-2026.docx",
+      "facultySource": "manzoor-guidance"
+    }
+  ],
+  "links": [
+    {
+      "label": "Master Proposal",
+      "href": "/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+      "note": "Approved active Master v2.5: simpler hypothetical commencement photography example; v2.4 and earlier versions preserved in the archive."
+    },
+    {
+      "label": "Product repository",
+      "href": "https://github.com/moeintel/saqr",
+      "note": "Private standalone repository for the active Saqr application, controlled proposal copies, brand authority, tests and deployment files."
+    },
+    {
+      "label": "Project workspace plan",
+      "href": "/PROJECTS/PROJECTS_PAGE_PLAN.md",
+      "note": "One project with three independent assessment versions."
+    },
+    {
+      "label": "Academic requirements",
+      "href": "/PROJECTS/REQUIREMENTS/DECISION_CONTEXT.md",
+      "note": "Official sources, assessed contributions and ownership boundaries."
+    },
+    {
+      "label": "Final Project programme rules",
+      "href": "/PROJECTS/REQUIREMENTS/OFFICIAL/maai-final-project-rules-2026.docx"
+    }
+  ],
+  "comparison": {
+    "status": "One active sourcing project and forty-two archived identities. Historical scores are retained for provenance and are not displayed in the focused workspace.",
+    "basis": "Browse four operational groups with three alternatives each. Group order is not a quality ranking. Separate course priorities reflect scope, accessible evidence and the independent assessment contribution.",
+    "assumptions": "Finance and procurement operations are the requested applications. Four AI topics remain supporting definitions; no inference-systems contribution is claimed merely because an app uses an LLM. Both Fall projects run concurrently; the capstone is later and individual. Domain data, reviewers and compute remain unconfirmed.",
+    "effort": {
+      "Moderate": "One task using standard tools, small-model fitting or fixed-model comparisons; annotation and compute still need a pilot.",
+      "High": "Custom labels, repeated agent runs, several interacting components, or serving infrastructure. Scope and access must be checked before commitment."
+    },
+    "fit": {
+      "Direct": "The stated experiment directly tests a central question for this assessment.",
+      "Possible": "A relevant contribution is possible, but much of the proposed work belongs to another area.",
+      "Weak": "The bounded study has little direct contribution to this assessment."
+    },
+    "gates": {
+      "Run a small test": "A small test is specified; verify data, licence, budget and the literature gap before choosing.",
+      "Check prior work": "Close work exists. Write the precise difference and compare the strongest baseline before choosing.",
+      "Confirm access": "Essential data, compute or review access is unconfirmed. Resolve that dependency first.",
+      "Revise idea": "The broad proposal directly overlaps existing work or lacks a suitable course contribution."
+    },
+    "fields": {
+      "build": "What you would build",
+      "data": "Data and access",
+      "compare": "Fair comparisons",
+      "measure": "What you would measure",
+      "stop": "What would make this idea fail",
+      "why": "Why investigate it in this order"
+    },
+    "fairTest": "Use the same held-out cases and resource limits for each method within an experiment. Fit thresholds only on development data. Include simple and close research baselines, count all overhead, report uncertainty and errors. Different ideas use different task metrics; their proposed accuracy gains are not directly comparable.",
+    "separation": "These are alternative project scopes. Choosing related ideas for two assessments requires distinct questions, artifacts and evaluation, with any necessary faculty permission. Nothing here selects a topic, confirms supervision or permits resubmission.",
+    "scoreDimensions": {
+      "novelty": "Research novelty",
+      "depth": "Academic depth",
+      "relevance": "Production relevance",
+      "thesis": "Thesis potential",
+      "feasibility": "Feasibility",
+      "risk": "Risk · higher is worse",
+      "payoff": "Potential payoff",
+      "production": "AI in Production fit",
+      "capstone": "Final capstone fit"
+    },
+    "scoreBasis": "Archived records retain earlier estimates and provenance. New identities have fresh provisional planning scores; all pass the requested novelty floor of 5/10 on a stated proposed difference, subject to disqualification by closer prior work or experiments. No score proves novelty, customer demand or success. The nine planning dimensions are distinct from current criterion-based assessment fits.",
+    "fitRubric": {
+      "id": "assessment-fit-v1",
+      "reviewed": "2026-09-21",
+      "title": "Assessment fit: five criteria, two points each",
+      "authority": "Internal planning assessment of the documented scope; not a faculty grade or research result.",
+      "basis": "Add the five 0–2 criteria, then apply the requirement-match ceiling: Weak at most 4/10, Possible at most 7/10, Direct at most 10/10. A good implementation plan cannot compensate for a weak assessment match. Assess all three contributions independently. Research alignment and historical novelty, feasibility and risk remain separate; do not average the columns into an overall quality score.",
+      "limitation": "This review uses saved assessment requirements and candidate plans, with sourced faculty context inside each fit explanation. Professor alignment adds no points and does not imply approval. The review does not establish novelty, confirm access or report pilot results. Equal totals are ties.",
+      "criteria": {
+        "match": {
+          "label": "Requirement match",
+          "field": "fit",
+          "anchors": [
+            "Little direct contribution to the assessment.",
+            "A supporting contribution, with much of the work in another area.",
+            "The question directly addresses the assessment’s central work."
+          ]
+        },
+        "artifact": {
+          "label": "Clear output",
+          "field": "build",
+          "anchors": [
+            "No assessable output specified.",
+            "The output depends on an unresolved method or contribution.",
+            "A concrete output and its role are specified."
+          ]
+        },
+        "evaluation": {
+          "label": "Evaluation plan",
+          "field": "measure",
+          "anchors": [
+            "No meaningful evaluation specified.",
+            "A measure is proposed, but a fair comparison or independent target is unclear.",
+            "Independent outcomes and fair comparisons are specified in the plan."
+          ]
+        },
+        "inputs": {
+          "label": "Inputs and access",
+          "field": "data",
+          "anchors": [
+            "Critical data, specialist review or serving access is an explicit blocker.",
+            "A public or reproducible route is described; access and labels remain unverified.",
+            "Required inputs and access are confirmed in registered evidence."
+          ]
+        },
+        "scope": {
+          "label": "Manageable scope",
+          "field": "question",
+          "anchors": [
+            "The assessment contribution still needs to be formulated.",
+            "A contribution is proposed, but a major scope or originality decision remains.",
+            "One bounded contribution can be tested independently of the other assessments."
+          ]
+        }
+      },
+      "matchCaps": [
+        4,
+        7,
+        10
+      ]
+    }
+  },
+  "direction": {
+    "id": "long-horizon-context-state-control",
+    "status": "locked",
+    "title": "Executive control of context and state in long-horizon AI agents",
+    "question": "Does the agent’s current working state still reconcile with the evidence and instructions it should follow?",
+    "scope": "Study how working state becomes unreliable as context is updated, summarized, retrieved or reconstructed, and whether detection or corrective control improves later decisions.",
+    "meaning": "Working state means represented task facts, goals and constraints. Access to hidden neural state is not assumed. The research area is locked; the exact mechanism, thesis and assessment topics remain open.",
+    "lens": "Finance and procurement operations are now the requested application domains. Earlier finance or ERP application is not required wording is superseded for this portfolio. Reconciliation, evidence and control still connect these applications to the locked research area.",
+    "source": "/PROJECTS/REQUIREMENTS/DECISION_CONTEXT.md",
+    "provenance": {
+      "threadTitle": "Explain vLLM Story",
+      "threadId": "6aa97de5-acf0-83eb-8027-8a957623c236",
+      "userMessageId": "e740af5a-2431-4550-b651-fde6138ace6b",
+      "quote": "ok lets lock the esearch neighborhood"
+    },
+    "changeRule": "Change the locked research area only following an explicit student instruction. A new paper or failed pilot can revise a candidate mechanism without silently replacing the area."
+  },
+  "decisionPolicy": {
+    "version": 2,
+    "updated": "25 September 2026",
+    "tiers": [
+      "Direct",
+      "Related",
+      "Adjacent",
+      "Alternative"
+    ],
+    "method": "Develop the sourcing project through three distinct assessment versions. Historical candidate rankings no longer control the Projects page.",
+    "limitation": "The workspace focus records the student’s choice of application, not faculty approval, confirmed resources or demonstrated research performance.",
+    "next": "Inspect an authentic request and available quotations, confirm the first category and access, and prepare the independent NLP and Production proposals. Develop the later individual capstone scope with the relevant faculty.",
+    "recommendedIds": {
+      "nlp": "harness-executive-control",
+      "production": "harness-executive-control",
+      "capstone": "harness-executive-control"
+    }
+  },
+  "schemaVersion": 1,
+  "catalog": [
+    "dependency-aware-confidence-for-rag",
+    "reliability-transfer-across-model-upgrades",
+    "cross-lingual-equivalence-calibration",
+    "controlgate",
+    "versioned-operational-memory",
+    "proof-before-action",
+    "agent-change-assurance",
+    "contract-change-impact-assurance",
+    "harness-aware-agent-scheduling",
+    "semantic-kv-cache-valuation",
+    "adaptive-context-intervention",
+    "constraint-lifecycle-compaction",
+    "natural-language-revision-recovery",
+    "tool-observation-reconciliation",
+    "constraint-preserving-delegation",
+    "adaptive-executive-runtime",
+    "incremental-research-engine",
+    "cross-application-recovery",
+    "validity-aware-analysis-skills",
+    "revision-aware-agent-scheduling",
+    "inference-revision-budgets",
+    "inference-validity-residency",
+    "inference-draft-regimes",
+    "reasoning-evidence-allocation",
+    "reasoning-independent-checks",
+    "reasoning-completion-stopping",
+    "memory-scoped-revisions",
+    "memory-recoverable-compaction",
+    "memory-procedure-validity",
+    "harness-executive-control",
+    "harness-uncertain-effects",
+    "harness-tool-contracts",
+    "invoice-evidence-resolution",
+    "period-close-accruals",
+    "settlement-reconciliation",
+    "commitment-cash-visibility",
+    "operating-cost-allocation",
+    "management-variance-evidence",
+    "contract-charge-assurance",
+    "service-acceptance-assurance",
+    "spend-identity-memory",
+    "services-bid-comparability",
+    "procurement-savings-assurance"
+  ],
+  "management": {
+    "version": 1,
+    "sourceRule": "Edit each idea’s project.json and the shared project-context.json, then regenerate. Browser data and Markdown summaries are derived outputs.",
+    "selectionRule": "Shortlisting and setting an idea aside are reversible personal decisions. Assessment topics, faculty approvals and research results are separate records.",
+    "stages": [
+      "Scoping",
+      "Pilot planned",
+      "Piloting",
+      "Evidence reviewed"
+    ],
+    "promotionRule": "A stage advances only with linked evidence records. A plan, source count or historical score cannot establish a validated thesis."
+  },
+  "selectionApproach": {
+    "id": "three-strong-assessment-choices",
+    "recorded": "2026-09-21",
+    "summary": "One sourcing project, with distinct versions for Applied NLP, AI in Production and the later individual capstone.",
+    "objective": "Develop the student-selected sourcing system into three strong, independently assessable contributions, preserving practical value and fair evaluation.",
+    "strength": "Prioritize substantial finance and procurement operations applications, with a specific bottleneck, proposed mechanism, closest ordinary and research baselines, and a test that can reject the claim. Practical value leads; conditional novelty scores never establish originality or commercial success.",
+    "overlap": {
+      "preferred": true,
+      "required": false,
+      "distinctContributions": true,
+      "rule": "Prefer shared background, data or infrastructure where useful, with a distinct question, artifact and evaluation for each assessment. Do not force one idea into all three or lower the research standard to create overlap. Both Fall projects need an independent path; confirm applicable faculty conditions before relying on reuse."
+    },
+    "facultyRule": "Explain the relevant professor’s research interests within each assessment-fit rationale, with a source and any weak connection stated plainly. Profiles inform scope and discussion; official requirements control assessment fit. Faculty alignment earns no bonus points and does not establish approval, supervision or novelty.",
+    "scoreRule": "Keep the same five-criterion rubric and requirement-match ceiling. Change points only when evidence changes an anchored criterion, recording the reason; never add a professor-fit bonus or average the three assessments into one quality score.",
+    "changeRule": "The research area remains locked. Revise candidate methods, contribution boundaries and readiness as evidence changes. If a strong three-assessment combination does not emerge, state the trade-off and seek an explicit student decision before changing the area; do not silently substitute it or force a shared topic.",
+    "source": "/PROJECTS/REQUIREMENTS/FOUR_TOPIC_PROPOSALS_2026-09-24.md",
+    "provenance": {
+      "kind": "student instruction in this task",
+      "recorded": "2026-09-21",
+      "quote": "include that within the course fit itself subtly, and make sure this is configred proeprly as our appraoch to avoid drifting, my first priorty is being able to choose projects for the 3 we discussed, withhope i can find something that overlap wth the level of strenght i want"
+    },
+    "updated": "2026-09-24",
+    "clarifications": [
+      {
+        "recorded": "2026-09-24",
+        "kind": "student instruction in this task",
+        "quote": "novelty is not my main concenr, i want an applied ai project that is tackling an emerging thesis that could win and not many people bet on it",
+        "interpretation": "Evaluate emerging practical need, measurable upside, competitive coverage and buildability before methodological originality. Existing research can validate a direction and supply components; overlap alone does not disqualify an applied project. Preserve the locked area, separate assessment contributions and unselected status.",
+        "source": "/PROJECTS/REQUIREMENTS/DECISION_CONTEXT.md#applied-ai-priority-clarified-24-september-2026"
+      },
+      {
+        "recorded": "2026-09-24",
+        "kind": "student instruction in this task",
+        "quote": "keep them in archive, and do a proper resarch and find me the best top 5 candidates for harnessing accross different ways, make sure we dont deviate again, audit your self, and i like the design we have for current project and langaige as a benchmark, and im in love with the Adaptive Executive Control for LLM Agents Under Context Interference if you were able to find something better to be filled under it",
+        "interpretation": "Archive the ten previous candidates; replace the active comparison with five distinct researched harness candidates within the locked context/state control area. Preserve the established presentation and plain language. Retain the preferred title only with a concrete bounded build and explicit prior-work comparisons.",
+        "source": "/PROJECTS/REQUIREMENTS/HARNESS_RESEARCH_2026-09-24.md"
+      },
+      {
+        "recorded": "2026-09-24",
+        "kind": "student instruction in this task",
+        "quote": "fix them all",
+        "interpretation": "Revise all five current proposals to address their specific vLLM-analogy audit gaps. Preserve the locked area, distinct alternatives, preferred title and established design. Specify mechanisms and fair tests without claiming implementation or proven advantage.",
+        "source": "/PROJECTS/REQUIREMENTS/HARNESS_MECHANISM_REPAIR_2026-09-24.md"
+      },
+      {
+        "date": "2026-09-24",
+        "quote": "use what i gave you hot topics to find me a better 5 porjects options and update. think deep",
+        "interpretation": "Five alternative applied coding systems; workload explicitly chosen as Software engineering agents working on real repositories; compute answer: Not confirmed yet. Update candidates and exports; no assessment selected.",
+        "source": "/PROJECTS/REQUIREMENTS/REAL_REPOSITORY_SHORTLIST_2026-09-24.md"
+      },
+      {
+        "recorded": "2026-09-24",
+        "kind": "student instruction in this task",
+        "quote": "why is this mainly about coding / fix radically / increase novelty level 5 and above, and target these hot topics i sent you",
+        "interpretation": "Supersedes the coding-only shortlist assumption. Five new system identities span workplace operations, research updates, cross-app recovery, data-analysis skills and inference scheduling. Provisional novelty must be at least 5, with explicit evidence boundaries and no score inflation.",
+        "source": "/PROJECTS/REQUIREMENTS/BROAD_AGENT_SHORTLIST_2026-09-24.md"
+      },
+      {
+        "recorded": "2026-09-24",
+        "kind": "student instruction in this task",
+        "quote": "Top 5 for 2026 to 2027: Agentic AI; Inference Systems; Reasoning & Test-Time Compute; Agent Memory & State; Agent Harnesses",
+        "interpretation": "Use this updated topic map to explain and audit coverage. Preserve long-horizon reliability and inference economics as cross-cutting concerns. The map does not itself select or rescore a project; record the missing reasoning contribution openly.",
+        "source": "/PROJECTS/REQUIREMENTS/TOPIC_MAP_2026_2027.md"
+      },
+      {
+        "recorded": "2026-09-24",
+        "kind": "student instruction in this task",
+        "quote": "give me three porposal for each hot topic.. also lets skip agentic ai its too broad,. re build radically, dont drift make sure we do this properly",
+        "interpretation": "Supersede the five-candidate comparison with twelve proposals, three per remaining topic. Archive the prior five with PDFs and provenance. Preserve the preferred executive-control title with a specific audited mechanism, official assessment distinctions and no coding-only scope.",
+        "source": "/PROJECTS/REQUIREMENTS/FOUR_TOPIC_PROPOSALS_2026-09-24.md"
+      },
+      {
+        "recorded": "2026-09-24",
+        "kind": "student clarification in this task",
+        "quote": "Keep the 12 distinct ideas; improve every proposal",
+        "interpretation": "Apply the practical-and-technical motive method to all twelve distinct ideas and the full Projects page. Preserve four topics, identities, evidence boundaries, assessment separation and score provenance. Do not reorganize the portfolio around sourcing.",
+        "source": "/PROJECTS/REQUIREMENTS/APPLIED_MOTIVES_PORTFOLIO_2026-09-24.md"
+      },
+      {
+        "date": "2026-09-24",
+        "source": "Student instruction in this task",
+        "quote": "find use cases evidence based like we did here like to motive, use my experience backgroumd, know me from chats. make this solid and well researched",
+        "meaning": "Use relevant earlier finance/procurement conversations and primary public sources to ground all twelve proposals. Preserve distinct mechanisms and distinguish personal motivation, existing capability, proposed application and experimental evidence."
+      },
+      {
+        "date": "2026-09-24",
+        "source": "Student instruction in this task",
+        "quote": "make the practical motive is the mean, then technical secondary. also use the proposal we generated fully dont tryim the idea",
+        "meaning": "Lead every current proposal with practical purpose and present technical research second. Preserve the full autonomous market-research/sourcing application and its complete development proposal, with bounded course studies beneath it."
+      }
+    ]
+  },
+  "facultySources": {
+    "artem-profile": {
+      "label": "Artem’s research profile",
+      "href": "https://mbzuai.ac.ae/academics/faculty-directory/artem-shelmanov",
+      "reviewed": "2026-09-21",
+      "authority": "Official public faculty profile; research context, not assessment instructions.",
+      "locator": "Research Interests; Biography; Research",
+      "summary": "Reliable language models, uncertainty estimation, hallucination detection, reasoning and agent workflows; earlier work includes active learning and information extraction."
+    },
+    "manzoor-profile": {
+      "label": "Manzoor’s research profile",
+      "href": "https://mbzuai.ac.ae/academics/faculty-directory/manzoor-ahmed-khan",
+      "reviewed": "2026-09-21",
+      "authority": "Official public faculty profile; research context, not assessment instructions.",
+      "locator": "Research Interests; Biography",
+      "summary": "Efficient, scalable and controllable AI; distributed deployment, governance and trustworthy autonomous systems, with practical implementation and impact."
+    },
+    "manzoor-guidance": {
+      "label": "Manzoor’s supervision guidance",
+      "href": "/PROJECTS/REQUIREMENTS/OFFICIAL/manzoor-final-project-supervision-message.md",
+      "reviewed": "2026-09-21",
+      "authority": "Student-supplied direct faculty guidance; supervision remains unconfirmed.",
+      "locator": "Supplied message: preferred areas and practical impact",
+      "summary": "Agentic AI, agent reliability and evaluation, trusted and distributed AI, control, governance and deployment; real business problems with industry-grade potential. Other ideas are welcome."
+    }
+  },
+  "collections": {
+    "current": {
+      "label": "Sourcing project",
+      "ids": [
+        "harness-executive-control"
+      ],
+      "recorded": "2026-09-25",
+      "source": "/PROJECTS/REQUIREMENTS/SOURCING_WORKSPACE_2026-09-25.md"
+    },
+    "archive": {
+      "label": "Archived candidates",
+      "ids": [
+        "dependency-aware-confidence-for-rag",
+        "reliability-transfer-across-model-upgrades",
+        "cross-lingual-equivalence-calibration",
+        "controlgate",
+        "versioned-operational-memory",
+        "proof-before-action",
+        "agent-change-assurance",
+        "contract-change-impact-assurance",
+        "harness-aware-agent-scheduling",
+        "semantic-kv-cache-valuation",
+        "adaptive-context-intervention",
+        "constraint-lifecycle-compaction",
+        "natural-language-revision-recovery",
+        "tool-observation-reconciliation",
+        "constraint-preserving-delegation",
+        "adaptive-executive-runtime",
+        "incremental-research-engine",
+        "cross-application-recovery",
+        "validity-aware-analysis-skills",
+        "revision-aware-agent-scheduling",
+        "inference-revision-budgets",
+        "inference-validity-residency",
+        "inference-draft-regimes",
+        "reasoning-evidence-allocation",
+        "reasoning-independent-checks",
+        "reasoning-completion-stopping",
+        "memory-scoped-revisions",
+        "memory-recoverable-compaction",
+        "memory-procedure-validity",
+        "harness-uncertain-effects",
+        "harness-tool-contracts",
+        "invoice-evidence-resolution",
+        "period-close-accruals",
+        "settlement-reconciliation",
+        "commitment-cash-visibility",
+        "operating-cost-allocation",
+        "management-variance-evidence",
+        "contract-charge-assurance",
+        "service-acceptance-assurance",
+        "spend-identity-memory",
+        "services-bid-comparability",
+        "procurement-savings-assurance"
+      ],
+      "recorded": "2026-09-25",
+      "source": "/PROJECTS/ARCHIVE/BEFORE_SINGLE_SOURCING_WORKSPACE_2026-09-25/README.md"
+    }
+  },
+  "noveltyPolicy": {
+    "minimum": 5,
+    "source": "/PROJECTS/REQUIREMENTS/FINANCE_PROCUREMENT_PORTFOLIO_2026-09-25.md",
+    "status": "Provisional screening, never score inflation",
+    "hotTopics": [
+      "Inference Systems",
+      "Reasoning & Test-Time Compute",
+      "Agent Memory & State",
+      "Agent Harnesses"
+    ],
+    "topicSource": "/PROJECTS/REQUIREMENTS/FINANCE_PROCUREMENT_PORTFOLIO_2026-09-25.md"
+  },
+  "topicMap": {
+    "recorded": "2026-09-25",
+    "source": "/PROJECTS/REQUIREMENTS/SOURCING_WORKSPACE_2026-09-25.md",
+    "authority": "Retained AI topic definitions; business-first grouping is a stated implementation assumption for the latest student domain request.",
+    "summary": "Supporting AI topics describe the sourcing system; they are no longer separate project options or coverage quotas.",
+    "proposalsPerTopic": null,
+    "topics": [
+      {
+        "label": "Inference Systems",
+        "meaning": "Make model serving efficient under changing agent workloads.",
+        "coverage": "A model API is infrastructure; no inference-engine contribution is claimed."
+      },
+      {
+        "label": "Reasoning & Test-Time Compute",
+        "meaning": "Allocate extra reasoning, checks and stopping decisions.",
+        "coverage": "The agent chooses supported business actions; the study does not claim a new reasoning model."
+      },
+      {
+        "label": "Agent Memory & State",
+        "meaning": "Keep useful knowledge, revisions and procedures valid.",
+        "coverage": "Versioned requirements, evidence, commercial offers and working context."
+      },
+      {
+        "label": "Agent Harnesses",
+        "meaning": "Control context repairs, tool effects and adapter behavior.",
+        "coverage": "Durable execution and the proposed Adaptive Context Controller."
+      }
+    ],
+    "gap": "The sourcing project studies agent state and harness control. It does not claim a dedicated inference-engine innovation or a separate reasoning-model contribution.",
+    "crossCutting": "Changing evidence, persistent case state and accountable decisions connect these operations to the locked research area.",
+    "selectionRule": "The student selected the sourcing application as the sole workspace focus. The three academic versions retain different questions, artifacts and evaluation."
+  },
+  "proposalMethodology": {
+    "id": "applied-motives-v1",
+    "recorded": "2026-09-24",
+    "summary": "Practical sourcing value leads, followed by the supporting technical study. Keep the complete approved proposal and three distinct assessment versions intact.",
+    "source": "/PROJECTS/REQUIREMENTS/APPLIED_MOTIVES_PORTFOLIO_2026-09-24.md",
+    "scope": "Twelve distinct alternatives across the existing four topics; the sourcing discussion is a clarity benchmark, not a common application.",
+    "fields": [
+      "user",
+      "input",
+      "deliverable",
+      "practicalMotive",
+      "technicalMotive",
+      "workflow",
+      "success",
+      "access",
+      "firstMilestone"
+    ],
+    "evidenceSource": "/PROJECTS/REQUIREMENTS/APPLIED_USE_CASE_EVIDENCE_2026-09-24.md",
+    "hierarchy": "practical-first"
+  },
+  "portfolioGroups": {
+    "recorded": "2026-09-25",
+    "source": "/PROJECTS/REQUIREMENTS/SOURCING_WORKSPACE_2026-09-25.md",
+    "basis": "One student-selected project, with three distinct assessment versions. Historical topic quotas and comparison groups are superseded.",
+    "groups": [
+      {
+        "label": "Autonomous commercial sourcing",
+        "meaning": "A single applied system with distinct language, production and individual research contributions.",
+        "ids": [
+          "harness-executive-control"
+        ]
+      }
+    ]
+  },
+  "projectFocus": {
+    "mode": "single-project",
+    "id": "harness-executive-control",
+    "recorded": "2026-09-26",
+    "source": "/PROJECTS/REVIEWS/SOURCING_ACADEMIC_PLAN_2026-09-26/PLAN.md",
+    "status": "Student-selected working project; academic approval and submission remain separate.",
+    "sections": [
+      "proposal",
+      "academic"
+    ]
+  }
+}

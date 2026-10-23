@@ -1,0 +1,95 @@
+{
+  "status": "Not approved or applied",
+  "requiredSynchronization": [
+    [
+      "Master source and archive",
+      "Publish only the two approved paragraphs and successor cover metadata as Master v2.5; archive exact v2.4 source, reader and lock bytes. Keep all other Master wording unchanged."
+    ],
+    [
+      "Reader and current references",
+      "Synchronize canonical/reader Markdown and JSON, the current project catalogue, source/hash/version bindings, current-reference metadata and affected copy assertions. Existing layout, assets and exports stay unchanged."
+    ],
+    [
+      "Professor comparisons",
+      "In the comprehensive professor page, synchronize current After excerpts for comments 1 (§2) and 4 (§4), change the response-basis passage shown here and update current source/version provenance. Keep his comments, original course Before excerpts, other response wording and evidence-pending status."
+    ],
+    [
+      "Readiness view currently open",
+      "Synchronize the same §2/§4 excerpt text and active-source labels in the readiness view. Preserve its prior bytes before update; keep the judgement and missing-evidence findings unchanged."
+    ]
+  ],
+  "exclusions": [
+    "Separate course bodies and questions, Academic plan, Applied NLP and Supporting appendix.",
+    "Five-agent behavior, scope, research questions, methods, study counts, scoring, requirements and authority.",
+    "The other chat’s reranking/hybrid/benchmark code, configuration, tests and governance/review records; reranking stays planned in the Master.",
+    "Existing PDF/PPT exports, empirical evidence/results, live settings, deployments, model calls, source acquisition and mailbox operations."
+  ],
+  "affectedRepresentations": {
+    "newAfterApproval": [
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+      "docs/governance/reference-v2.5/SOURCE_LOCK.json",
+      "docs/reference/archive/v2.4/",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.json",
+      "docs/governance/implementation/master-v2.5-simple-example-2026-10-20/"
+    ],
+    "authorityOrCitationOnly": [
+      "AGENTS.md",
+      "README.md",
+      "docs/REPOSITORY_AUTHORITY.md",
+      "docs/architecture.md",
+      "docs/assessments/ai_in_production/requirements-checklist.md",
+      "docs/assessments/ai_in_production/proposal-draft.md"
+    ],
+    "currentReaderBindingsOnly": [
+      "web/src/ai-project/index.html",
+      "web/src/ai-project/project-data.js",
+      "web/src/ai-project/project-workspace.js",
+      "web/src/ai-project/project-body.js",
+      "web/src/ai-project/project-presentation.js",
+      "web/src/ai-project/sourcing-production-data.js",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json",
+      "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md",
+      "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json"
+    ],
+    "comprehensiveProfessorReview": [
+      "docs/reviews/2026-10-19-ai-in-production-revision/index.html",
+      "docs/reviews/2026-10-19-ai-in-production-revision/review-manifest.json",
+      "docs/reviews/2026-10-19-ai-in-production-revision/consistency-audit.json",
+      "docs/reviews/2026-10-19-ai-in-production-revision/exact-feedback-comparison.json",
+      "docs/reviews/2026-10-19-ai-in-production-revision/feedback-layout.json",
+      "docs/reviews/2026-10-19-ai-in-production-revision/five-tab-reconciliation.json"
+    ],
+    "affectedCopyAndVersionAssertionsOnly": [
+      "web/tests/master-v2.5-adoption.test.js (new)",
+      "web/tests/ai-project-copy.test.js",
+      "web/tests/course-tab-revision.test.js",
+      "web/tests/master-v2.1-adoption.test.js",
+      "web/tests/master-v2.2-adoption.test.js",
+      "web/tests/master-v2.3-adoption.test.js",
+      "web/tests/project-body-layout.test.js",
+      "web/tests/project-consolidation.test.js",
+      "web/tests/snapshot-preservation.test.js"
+    ],
+    "additionalCurrentReferenceOnly": [
+      "web/src/settings-definition.js",
+      "web/tests/settings-experience.test.js",
+      "web/tests/integration-repairs.test.js",
+      "web/tests/master-v2.4-adoption.test.js"
+    ],
+    "currentReadinessView": [
+      "docs/reviews/2026-10-20-master-v2.4-manzoor-readiness/index.html",
+      "docs/reviews/2026-10-20-master-v2.4-manzoor-readiness/review.json",
+      "docs/reviews/2026-10-20-master-v2.4-manzoor-readiness/verification.json",
+      "docs/reviews/2026-10-20-master-v2.4-manzoor-readiness/build_review.py"
+    ],
+    "approvalReviewStatusOnly": [
+      "docs/reviews/2026-10-20-simple-commencement-example/index.html",
+      "docs/reviews/2026-10-20-simple-commencement-example/verification.json",
+      "docs/reviews/2026-10-20-simple-commencement-example/ADOPTION.json (new after approval)"
+    ]
+  },
+  "versionPolicy": "v2.4 remains active during review. Proposed v2.5 and archive wording describe only the post-approval state.",
+  "preserveHistory": "Do not edit prior source/lock/export bytes or regenerate dated historical reviews. Only current provenance and the exact changed excerpts are synchronized."
+}

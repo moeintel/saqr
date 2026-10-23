@@ -1,0 +1,40 @@
+--- before/review.css
++++ after/review.css
+@@ -43,7 +43,10 @@
+ .week-label>a>strong{font:750 40px/1.05 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.06em}
+ .week-topic{margin:12px 0 0;padding-top:0;border-top:0;color:var(--navy);font-size:17px;line-height:1.3;font-weight:650;overflow-wrap:break-word}
+ .week-count{margin:10px 0 0;color:var(--muted);font:11px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace}
+-.topic-row>td{padding:16px 16px 18px;vertical-align:top;text-align:left;background:var(--ivory);border:0;border-top:8px solid var(--cream);border-bottom:1px solid var(--rule)}
++.topic-row>td{padding:16px 16px 14px;vertical-align:top;text-align:left;background:var(--ivory);border:0;border-top:8px solid var(--cream)}
++.topic-subrow>td{padding:11px 14px;vertical-align:top;text-align:left;background:var(--ivory);border:0;border-top:1px solid #e5e4dc}
++.topic-band-three>td{border-bottom:1px solid var(--rule)}
++.topic-subrow>.course-cell{padding-inline:16px;border-right:1px solid #e5e4dc}
+ .topic-row:first-child>td{border-top:0}
+ .topic-row:first-child>td:last-child{border-top-right-radius:2px}
+ .topic-row:last-child>td:last-child{border-bottom-right-radius:2px}
+@@ -130,6 +133,17 @@
+ .exclusion-body{position:relative}
+ .exclusion-body>.exclusion-kind{position:absolute;top:-20px;left:0;margin:0;font-size:10px;line-height:1.3}
+ .exclusion-body>.excluded-concept{margin-bottom:7px}
++.topic-row .concept-explanation{margin-bottom:0}
++.topic-subrow .course-focus{padding-top:0;border-top:0}
++.topic-subrow .topic-links{margin:0;line-height:1.5}
++.topic-subrow .cell-notes{font-size:12px;line-height:1.45}
++.topic-subrow .sub-bullets>li+li{margin-top:4px}
++.band-heading{display:block;margin:0 0 5px;color:var(--navy);font-size:11px;line-height:1.3;font-weight:650}
++.compact-value{margin:0;font-size:inherit;line-height:1.45}
++.pending-block .label-gap{font-size:11px;line-height:1.3;font-weight:650;color:#a15b16}
++.topic-row[data-build-status="local"] .status-prefix,.topic-row[data-build-status="implemented"] .status-prefix{color:#2d684f}
++.topic-row[data-build-status="class"] .status-prefix,.topic-row[data-build-status="planned"] .status-prefix{color:#a15b16}
++.topic-row[data-build-status="later"] .status-prefix{color:var(--muted)}
+ .action-class{border-left-color:#8d9ca5;background:transparent}
+ .action-class>.decision-title{color:var(--navy)}
+ .action-use .label-done{color:var(--navy)}
+@@ -190,5 +204,7 @@
+   .topic-row>:is(.current-cell,.recommend-cell,.value-cell){padding:35px 11px 14px}
+   .topic-row>:is(.current-cell,.recommend-cell,.value-cell) :is(.cell-notes,.exclusion-body){font-size:11.5px}
+   .topic-row>:is(.current-cell,.recommend-cell,.value-cell) :is(.status-prefix,.decision-title,.excluded-concept){font-size:11px}
++  .topic-subrow>td{padding:9px 11px}.topic-subrow>.course-cell{padding-inline:12px}
++  .topic-subrow .cell-notes{font-size:11.5px}
+ }
+ @media print{header,.reading-nav,thead th,.week-label{position:static}.column-resizer{display:none}table{min-width:0}.topic-row{break-inside:avoid}.reading-tools{display:flex}}

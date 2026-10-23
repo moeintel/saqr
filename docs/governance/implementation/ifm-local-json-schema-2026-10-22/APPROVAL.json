@@ -1,0 +1,138 @@
+{
+  "at": "2026-10-22T17:20:32.006369+00:00",
+  "question_id": "call_740d43af0a3b4743b9c8bf36cf23c6bb",
+  "answer": "Approve repair and bounded full test",
+  "proposal_sha256": "ead4c3df0542786e996478a6e0f0996ca57a78f3ef4779e52c6fddc6dc1921ce",
+  "code_diff_sha256": "8ba5b5e21c620b8cc0ab9012cf99e60558aa0117b4cc045232b0763d5c2eb909",
+  "scope": {
+    "status": "proposed_not_applied",
+    "created_at": "2026-10-22T17:07:47.159403+00:00",
+    "user_goal": "Isolate IFM streaming/schema issue, repair root cause and finish one Saved-only E2E. Keep 616 private/hybrid/TinyBERT on; no crawling/messages/purchases.",
+    "diagnostic_evidence": {
+      "actual_controls": 3,
+      "total_seconds": 181.191,
+      "json_stream": {
+        "seconds": 75.024,
+        "full_schema": "pass",
+        "native_application": "pass",
+        "complete_review_calls": 11,
+        "usage": "not reported; uncertainty retained"
+      },
+      "json_buffered": {
+        "seconds": 82.836,
+        "full_schema": "pass",
+        "native_application": "pass",
+        "complete_review_calls": 5,
+        "usage": "reported17263 tokens"
+      },
+      "schema_buffered": {
+        "seconds": 22.613,
+        "outcome": "length;32768 output and reported reasoning tokens; no complete final answer"
+      },
+      "scope_of_conclusion": "Strict-schema path failed for this request even without streaming; two actual JSON-mode answers satisfy the same full schema and native evidence checks. This rules out an impossible schema and a streaming-parser-only explanation for the observed failures. Internal IFM queue/compiler/model internals and provider-wide reliability remain unproven."
+    },
+    "source_files": [
+      "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "backend/src/saqr/workflows/market_research.py",
+      "backend/src/saqr/workflows/research_methods.py",
+      "backend/pyproject.toml",
+      "backend/uv.lock"
+    ],
+    "exact_diff_sha256": "8ba5b5e21c620b8cc0ab9012cf99e60558aa0117b4cc045232b0763d5c2eb909",
+    "changes": [
+      "IFM research_plan/research_review use the measured buffered json_object wire. Keep exact full response-schema instructions, low effort, sampling,32768 output tokens and180/60-second limits. Intake/other models keep their original wire. No adaptive fallback.",
+      "Validate the entire frozen per-request schema locally using jsonschema4.25.1 before ModelResponse acceptance, then preserve all native contract/source/quote/permission/freshness/coverage and full final-review checks. Block external schema references and use an empty resource registry; no schema network lookup.",
+      "Keep known/uncertain usage on local rejection and show a fixed received-schema error rather than a connection error. No raw rejected input or reasoning enters feedback.",
+      "Fresh Start freezes complete-report-review-v10-local-json-schema; historicalv9/v8 results stay unchanged. Review prompt text/version remainsv11; source/access/lease and current policy still govern.",
+      "Pin jsonschema and the resolved five-package dependency graph. All75 existing non-project lock entries remain exact. No service, new model/provider or model provisioning."
+    ],
+    "existing_tests_sync": [
+      "tests/unit/test_model_service.py",
+      "tests/unit/test_ifm_gateway_protocol.py",
+      "tests/unit/test_ifm_draft_latency.py",
+      "tests/unit/test_ifm_answer_phase.py",
+      "tests/integration/test_ifm_answer_phase_flow.py"
+    ],
+    "new_tests": [
+      "tests/unit/test_ifm_local_schema.py",
+      "tests/integration/test_ifm_local_schema_flow.py"
+    ],
+    "required_docs_sync": [
+      "AGENTS.md",
+      "README.md",
+      "backend/README.md",
+      "docs/architecture.md",
+      "docs/REPOSITORY_AUTHORITY.md",
+      "web/src/settings-center.js",
+      "five-agents-concepts.html: exactly team/explanation,team/map,research/explanation,research/map",
+      "web/tests/helpers/local-login-successor.js",
+      "web/tests/completion-audit.test.js",
+      "web/tests/requirement-screening.test.js",
+      "docs/reviews/2026-10-22-ifm-gateway-repair/index.html: preserved-history notice/link",
+      "new docs/reviews/2026-10-22-ifm-local-json-schema/index.html",
+      "new docs/governance/implementation/ifm-local-json-schema-2026-10-22/"
+    ],
+    "concrete_copy": {
+      "before": "The hosted IFM trial uses supported complete streaming and an opaque routing ID per investigation; drafts and reviews use low effort under the same strict schema and evidence checks.",
+      "after": "IFM research uses buffered JSON output and an opaque routing ID per investigation. Saqr validates the complete frozen response schema locally before accepting an answer; external schema lookups are blocked. Exact source, quote, permission, date and coverage checks plus complete evidence review still apply. Draft/review limits remain180/60 seconds, low effort and32768 output tokens. Incomplete or schema-invalid answers stay blocked, with usage retained and no automatic retry."
+    },
+    "runtime": "After passing checks, synchronize API/research/retrieval with the current policy/dependency/source hashes. Collection stays stopped and no mailbox worker starts. Restore ordinary workers/remove temporary observation and awake instrumentation after test.",
+    "checks": "82private candidate checks including19new regressions passed, plus6transport instrumentation fixtures. Run focused/fullbackend pytest and frontend check/test/build after actual integration; audit approved source hashes/other8concepts/locked Master-brand-style/unrelatedwork, inspect actual rendered app/report, save full private output.",
+    "candidate_validation": {
+      "offline_candidate_checks": 82,
+      "new_regressions": 19,
+      "local_complete_schema_check_and_validation_ms": [
+        14.972,
+        14.778,
+        15.178,
+        14.595,
+        14.966,
+        14.772,
+        14.93,
+        14.787,
+        14.912,
+        14.789
+      ],
+      "local_median_ms": 14.8505,
+      "scope": "Current Mac, same exact 30-item received draft, ten repetitions; engineering overhead only, not production latency proof.",
+      "new_locked_packages": [
+        "attrs",
+        "jsonschema",
+        "jsonschema-specifications",
+        "referencing",
+        "rpds-py"
+      ],
+      "existing_dependency_entries_unchanged": 75,
+      "unrelated_dependency_drift": []
+    },
+    "native_test": {
+      "same_case": "case_faa6bc6fbff84454",
+      "preserve_actions": 63,
+      "preserve_charged_model_units": 1004041,
+      "total_action_ceiling": 88,
+      "maximum_new_actions": 25,
+      "maximum_new_model_requests": 23,
+      "verified_active_seconds": 1878.314642,
+      "extra_action_slots": 0,
+      "extra_active_minutes": 0,
+      "native_max_model_units": 4224000,
+      "native_max_tool_credits": 176,
+      "fresh_start": "Exactly one confirmed Saved-only Start through native controls. No Review-allowance increase, SQL reset, new case or output import. Freeze one fixed new deadline using the verified balance.",
+      "correction": "Only the existing one affordable correction followed by complete re-review. Replan actual closure and stop if it cannot fit; no hidden retry, continuation or top-up.",
+      "stop": "Stopafter any model/transport/schema failure or source/access/config/brief change, incomplete vector build, exhausted bounds or incomplete final review. No executed handover.",
+      "pass": "All admitted finite vector sources inspected; hybrid/applied TinyBERT receipts; actual complete current review of every material item; existing correction re-reviewed ifused; honest reviewedPartial allowed; privacy/history/usage/locks exact."
+    },
+    "exclusions": [
+      "616 owner-only Needs review suppliers and all 2414records unchanged",
+      "No crawling/current-site read, supplier message, purchase, sharing or executedhandover",
+      "Hybrid and applied TinyBERT stayon; checked-in BM25/off defaults unchanged",
+      "No new model/provider,unsupportedflags,largertime/tokenlimits,training,source-rule relaxation or supplierqualification",
+      "No extra probes beyond the completedthree diagnostic controls and one approved native test",
+      "Other 8concepts,locked Master/brand/style and concurrentcourse work preserved",
+      "No Git publishing"
+    ],
+    "optional_work": "None. No request to replace IFM or rewrite retrieval/architecture beyond required explanatory synchronization.",
+    "previous_versions_preserved": true,
+    "product_changed": false
+  }
+}

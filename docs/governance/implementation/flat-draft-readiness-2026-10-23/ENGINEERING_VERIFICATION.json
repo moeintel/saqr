@@ -1,0 +1,28 @@
+{
+  "at": "2026-10-23T07:14:36.270821+00:00",
+  "backend_exit": 0,
+  "web_exit": 0,
+  "backend_tests": 1629,
+  "web_tests": 609,
+  "web_check": "pass",
+  "web_build": "pass",
+  "backend_session": 10906,
+  "web_session": 6687,
+  "backend_junit_sha256": "d88876f4cd3dc83f19afa45e18b78e5795611eb83bf9357715e3e27ef0ca09e4",
+  "web_log_sha256": "75682d6f7795a785afe3d4c994dfbfee6c8e8f15b7d071c11d8079f90be3b3af",
+  "applied_focused_tests": 93,
+  "test_version_alignment_controls": 2,
+  "observer_controls": 31,
+  "candidate_source_test_hashes": {
+    "backend/src/saqr/workflows/market_research.py": "ce34e04ee04817800aa6ff01eeff23e0028b7b9931ff958ee80f202d0f057da5",
+    "backend/src/saqr/workflows/research_methods.py": "b63207062e46bd563975f0bc51fd9dc2b1a762b71b3fdf62f1181930adcc2886",
+    "backend/src/saqr/workflows/research_correction.py": "8d7ac7d994806638d2a2347f69c96f49abbb2cc4e06d889ab471168d6290defe",
+    "backend/src/saqr/workflows/research_privacy.py": "ee7e7aa3f79fbdbec058700e5a33559a52ecca5276d0774264211c54781c109b",
+    "tests/integration/test_draft_format_correction.py": "bae14709a7ead7a78a5f1f5df8f184ae6fafb05056a2d207f293f922088d39ea",
+    "tests/integration/test_flat_draft_completion.py": "6d1c82a18e22683a3e7fa3f23c9a10a442caf073f9f9b07d0ca01ca7cff8fe8a",
+    "tests/unit/test_ifm_answer_phase.py": "cdf0609ebff250901564c95e260662b345ccd7833d1bd936e45e577f02891612",
+    "tests/unit/test_ifm_draft_latency.py": "9d65af6b07c5eb42868b029809ff319953547aa18121093b083becdd199a02b2"
+  },
+  "native_test": "not_started",
+  "independent_quality_proof": false
+}

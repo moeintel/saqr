@@ -1,0 +1,96 @@
+{
+  "approval_sha256": "08b14322bdcfe5ddbd3bd0192c8155bf04a5594b84cc17ea063dcb6793dd442d",
+  "scope": "Approved flat supplier draft and native completion; exact four sources, named tests, required docs/Settings and four concepts.",
+  "successors": {
+    "backend/src/saqr/workflows/market_research.py": {
+      "before": "82b53204b4bcebc94f39f8498d94f0cd938f8a6a9dd75a04f5f1c20760fde05a",
+      "after": "ce34e04ee04817800aa6ff01eeff23e0028b7b9931ff958ee80f202d0f057da5",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "backend/src/saqr/workflows/research_methods.py": {
+      "before": "ca9141f61ede135a25ce2fd74aabb61b7c3b69cfffa52503ebf5085a19158b23",
+      "after": "b63207062e46bd563975f0bc51fd9dc2b1a762b71b3fdf62f1181930adcc2886",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "backend/src/saqr/workflows/research_correction.py": {
+      "before": "24fd777f51cc676a5eb246af7001a3507d1bec008b2c7a3a70fe6d2a0de3ab41",
+      "after": "8d7ac7d994806638d2a2347f69c96f49abbb2cc4e06d889ab471168d6290defe",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "backend/src/saqr/workflows/research_privacy.py": {
+      "before": "e76b9214c8f1e77e0fe760306b1376334b52f150de9ebf81cb081db2a5613045",
+      "after": "ee7e7aa3f79fbdbec058700e5a33559a52ecca5276d0774264211c54781c109b",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "tests/integration/test_draft_format_correction.py": {
+      "before": "c9934796c33bb4c705b7826c124c73e5ba9517fa6c1848ba725fba994f4ce6d1",
+      "after": "bae14709a7ead7a78a5f1f5df8f184ae6fafb05056a2d207f293f922088d39ea",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "AGENTS.md": {
+      "before": "38b05aa60109e96fdf124d594b69e1cf09f65fe791e0561e0b01ec4353b4dd68",
+      "after": "825ea086dec807654728eedaa3865191871e5af9b4815123e0f94d7ea44a2219",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "README.md": {
+      "before": "7606452781da9d98592dfc9875e745507d974274af178e56ba537cf4a8fbe9a9",
+      "after": "c8027603bfbab1416baa4a2d46d5fe0d15e05399141ea9bf13ad80a3b93e40c8",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "backend/README.md": {
+      "before": "7486ca2a7181fb76240e386edeaf1877f25aa9da743de1636bf7bb6b7a8475f7",
+      "after": "487aa5bac0028424a038d1536a6b22b822380dc67a86bb74c8e29686ece261aa",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "docs/architecture.md": {
+      "before": "9d8ed2f33c337ae4f1dd0b5f26d3acab2ea2f6ae2608f60e9f48308af014fcb9",
+      "after": "0e864832f361f28fe6e9ae03e264a3f4a26f67e03c5fe3c93611594e350978e1",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "8e89ae195cf0f7cb45fa94c9c1fcadb8174221b3f13df7501d14e7d9c12c9c9c",
+      "after": "243692f404cdcd015754ae65cd7d6f6065bcc63b04fad2b9400018f2324825c3",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "web/src/settings-center.js": {
+      "before": "2cc83df13ec2ff023c57ae2041bffb5a0f60433e67d521c1d93faca1d26d5afc",
+      "after": "03bcbb982ad84e7a0063edd7354d95c7726f06cdf323bb7ea275fe006211b58a",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "five-agents-concepts.html": {
+      "before": "b2337aa931ae9aae8a0d79cd091ed0dd06abf180dc56407052eb8fc3cc518aa9",
+      "after": "bcaa244bc4cb855efb87ea198ad8b22506e82b20b746656c47229b43de1bff3b",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "web/tests/helpers/local-login-successor.js": {
+      "before": "fbf846ff1844f5cdc51ef70c79d82d27471d7487f7ca85e89c564b2df3fc5034",
+      "after": "015590f8c1e81df772eeddb9c5e562bdab110ef5b971d6adbf5ae7a290136ae5",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "web/tests/completion-audit.test.js": {
+      "before": "b3a74d45b3f45593e916ec6e6d8413cc06eea4edec1406ab7c92ea1c2e1e4ad9",
+      "after": "dd6a29843ff08f0fcdaa006403326a9972e1ba7002a6caae991570f29520cf9e",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "web/tests/requirement-screening.test.js": {
+      "before": "7adccb1b3a09169a5221dafc48ea256152d607100447edca7d351968202cd3f6",
+      "after": "e495067248cfe7756d3a1787247eb0727cceb5a6671fb55cb3732f0a804f08f0",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "docs/reviews/2026-10-23-complete-source-review/index.html": {
+      "before": "e6f6b9afcfd0ba02a1ac214be9594681891bb883b43518730651b39289564680",
+      "after": "5daea88a2ed3401cf19b5f2afefe84ae33921b0c17e4be74a62f7a7984e1e82f",
+      "reason": "Approved bounded repair and required synchronization; predecessor bytes preserved."
+    },
+    "tests/unit/test_ifm_answer_phase.py": {
+      "before": "14e3c445b3fcfa5376758de3d2bb7af6ae5bfb0a4fd146d224d0a6caa5fe6895",
+      "after": "cdf0609ebff250901564c95e260662b345ccd7833d1bd936e45e577f02891612",
+      "reason": "Keep exact current v17 pin and explicitly refuse its v16 predecessor; preserve all existing assertions."
+    },
+    "tests/unit/test_ifm_draft_latency.py": {
+      "before": "fa52a51842d4bb40b821d4e95810f20327e8b5ffdf8bb9df8cc5f309e8dc9ff8",
+      "after": "9d65af6b07c5eb42868b029809ff319953547aa18121093b083becdd199a02b2",
+      "reason": "Keep exact current v17 pin and explicitly refuse its v16 predecessor; preserve all existing assertions."
+    }
+  }
+}

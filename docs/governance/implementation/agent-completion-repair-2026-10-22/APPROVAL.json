@@ -1,0 +1,90 @@
+{
+  "human_reply": "Approve the full repair and bounded validation",
+  "proposal_sha256": "dee0f8a1f4b1396d5d12358995567e0d0794a6ee14705aa4ed30af2d5be1caac",
+  "scope": {
+    "status": "reviewable candidate only; active product unchanged; approval required by root AGENTS.md",
+    "user_goal": "Finish the Market Research Agent so one confirmed request returns an organized, fully reviewed result or an honest material gap, with no supplier action authority.",
+    "prepared_at": "2026-10-22T12:25:48.920971+00:00",
+    "before": {
+      "actions_used": 46,
+      "total_action_ceiling": 67,
+      "remaining_actions": 21,
+      "verified_remaining_active_seconds": 1750.139912,
+      "current_status": "failed"
+    },
+    "approved_change_requested": {
+      "source_files": [
+        "backend/src/saqr/model_service/providers/openai_compatible.py",
+        "backend/src/saqr/workflows/market_research.py",
+        "backend/src/saqr/workflows/research_methods.py",
+        "backend/src/saqr/workflows/research_privacy.py",
+        "backend/src/saqr/workflows/research_review.py"
+      ],
+      "changes": [
+        "IFM evidence-review requests use the documented low-effort mode while planning stays high. Keep 32,768 tokens, 60 seconds, strict schema and all native safeguards. This remains an unpromoted local operational trial.",
+        "Strict final-answer decoding supports all three exact IFM closing tags and an alternate reasoning field only when one explicit final boundary exists. Reject truncation, ambiguous boundaries, arbitrary prose, duplicate/non-finite JSON and incomplete answers. Never expose reasoning.",
+        "Public execution_facts distinguish Saved-only restrictions and bounded retrieval results from actual acquisition state. Keep native receipt bytes; rename cutoff only in the public projection. Supply the same facts to planning, review and correction; they confer no supplier truth.",
+        "Clarify directory lead inclusion versus company-condition support, confirmed buyer context versus capability, and office city versus service coverage. Preserve every condition, source/date/quote, independent review and unresolved state. No automatic supplier extraction, support or status upgrade.",
+        "Report output_limit distinctly from connection/timeout/input/validation failures. Preserve all known/uncertain usage, original deadlines, buyer authority and incomplete-review handover blocks. Fresh Start freezes new review policy; historical reports stay historical."
+      ]
+    },
+    "required_synchronization": [
+      "AGENTS.md",
+      "README.md",
+      "backend/README.md",
+      "docs/architecture.md",
+      "docs/REPOSITORY_AUTHORITY.md",
+      "web/src/settings-center.js",
+      "five-agents-concepts.html",
+      "New focused regressions in tests/unit and tests/integration; affected existing fixtures and named snapshot successor versions only, preserving predecessor expectations.",
+      "New docs/reviews/2026-10-22-agent-completion-repair/index.html and docs/governance/implementation/agent-completion-repair-2026-10-22/ with exact scope, predecessors, tests and privacy audit.",
+      "Exactly team/explanation, team/map, research/explanation and research/map in five-agents-concepts.html; the other eight views stay byte-identical."
+    ],
+    "optional_work": [],
+    "verification": [
+      "Saved failed review request rebuilt offline against the candidate; every original item and own-source dependency retained. New wire/prompt sizes and full closure calculated before dispatch.",
+      "37 isolated provider/parser/privacy checks already pass in private candidate copies; no real model result claimed. Add full native failed-output, no-send, stale/access/buyer-control, correction capacity and directory-lead regressions.",
+      "Run full backend pytest and web check/test/build, inspect final diff and preserve all unrelated shared work.",
+      "One fresh real-model Saved-only investigation, observed and audited. Preserve all 46 prior actions, charges and histories. Use ONLY the existing 21 remaining actions, at most 19 model requests and 1,750.139912 verified active seconds. No increase to action/unit/credit/time ceilings. No hidden retry, source-policy change or counter reset. A larger draft still stops honestly before unaffordable review.",
+      "Restore ordinary API/research processes; verify all 616 owner reads and denials to every other active principal, all 2,414 records unchanged, no acquisition/mail/purchase, actual hybrid/TinyBERT execution; save complete private output."
+    ],
+    "success_criteria": [
+      "All required backend/web checks pass and code diff stays inside the approved repair.",
+      "Fresh actual result completes current review for every material item; factual and semantic challenges remain authoritative. A fully reviewed Partial report is a completed research result, not a verified shortlist.",
+      "No invented target attainment, directory qualification, certainty, service area or collection exhaustion; gaps and exact source evidence visible.",
+      "No changes to private source records/grants, active hybrid/TinyBERT choice, locked Master, role count, other eight concept views, unrelated work or external action authority."
+    ],
+    "excluded": [
+      "Crawling/current website reads or archive discovery",
+      "Private data sharing or ERP edits",
+      "Supplier messages, purchases, awards, payments or handover execution",
+      "New providers/models, downloads, training, frameworks or services",
+      "Removing complete review, dropping failed items/challenges, auto-support or invented evidence",
+      "Increasing native budgets or deadlines; new cases to bypass retained usage",
+      "Locked Master/brand/architecture reference bytes",
+      "Push/merge or unrelated redesign"
+    ],
+    "important_limits": [
+      "The publisher recommends high effort for its reported model evaluations; lower-effort review is a bounded operational experiment, not proven equivalent quality. Independent Moe review remains required.",
+      "The current test is not allowed to spend the old 844.762362 uncheckpointed balance; only the newer verified 1,750.139912-second terminal balance is proposed.",
+      "No real-model request or active product edit occurred while preparing this proposal."
+    ],
+    "primary_references": [
+      {
+        "url": "https://recipes.vllm.ai/IFM/K2-Horizon-375B-A23B",
+        "use": "Official serving recipe documents high, medium and low per-request thinking modes."
+      },
+      {
+        "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B/blob/main/README.md",
+        "use": "Publisher sampling, thinking/answer separation and high-effort evaluation recommendation; lower-effort quality must be validated."
+      }
+    ]
+  },
+  "explicit_exclusions": [
+    "No crawling or current public site reads",
+    "No private supplier sharing or record edits",
+    "No supplier messages, purchases or handover execution",
+    "No native budget/time top-up or hidden retry",
+    "No locked master/brand/style change, other eight concept views, push or merge"
+  ]
+}

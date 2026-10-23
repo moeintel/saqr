@@ -1,0 +1,89 @@
+{
+  "status": "PROPOSED ONLY; no active file changes",
+  "date": "2026-10-20",
+  "before": "Five equal top-level documents, including overlapping Master and course drafts.",
+  "after": "One main Master/Production submission, one Applied NLP focus and Supporting materials.",
+  "mainTabs": [
+    [
+      "implementation",
+      "Master Proposal · AI in Production"
+    ],
+    [
+      "nlp-proposal",
+      "Applied NLP"
+    ],
+    [
+      "appendix",
+      "Supporting"
+    ]
+  ],
+  "supportingItems": [
+    "Supporting Appendix",
+    "Academic plan",
+    "Previous AI in Production draft · archived"
+  ],
+  "requiredSynchronization": [
+    {
+      "representation": "web/src/ai-project/project-workspace.js",
+      "change": "Three primary tabs; treat Academic plan and the previous course draft as Supporting items; retain existing routes, renderers, document bodies and assets. Main status: AI in Production · Master v2.1 · Not submitted. NLP status identifies the same Saqr project."
+    },
+    {
+      "representation": "web/src/components/workspace-shell.js and web/src/ai-project/index.html",
+      "change": "Update project-only heading description and document metadata to the three-document structure. Preserve the fixed header, rail, layout and other app pages."
+    },
+    {
+      "representation": "Current course / catalogue reference metadata, where required",
+      "change": "Mark the preserved duplicate Production draft historical and identify Master v2.1 as the main Production submission source. Update source-binding hashes if metadata changes; do not rewrite course bodies or questions."
+    },
+    {
+      "representation": "Focused navigation / reference tests and approval records",
+      "change": "Check three primary tabs, Supporting access, old links, keyboard selection, exact document-body preservation and source hashes. Preserve previous sources before application and record only the approved change."
+    }
+  ],
+  "behaviorChanges": [
+    [
+      "Main Master",
+      "Master Proposal · AI in Production",
+      "Open the unchanged active Master v2.1. It is the main document intended for the Production submission; faculty acceptance remains unconfirmed."
+    ],
+    [
+      "Applied NLP",
+      "Applied NLP",
+      "Retain its existing focused language study and evaluation within the same Saqr project. No new NLP wording is approved here."
+    ],
+    [
+      "Supporting",
+      "Supporting",
+      "Open the existing Supporting Appendix and provide access to Academic plan and the archived earlier AI in Production draft."
+    ],
+    [
+      "Academic plan URL",
+      "Supporting / Academic plan",
+      "Keep the existing URL and body accessible, with Supporting selected in the main navigation."
+    ],
+    [
+      "Earlier Production URL",
+      "Supporting / Previous AI in Production draft",
+      "Keep the existing URL and eleven-section body accessible as history, with a clear link to the current Master."
+    ]
+  ],
+  "excluded": [
+    "No Master, NLP, academic-plan, appendix or old Production body rewrites.",
+    "No faculty approval, submission, new results, revised methods, runtime changes or live activation.",
+    "No PDF/PPT regeneration, layout/asset changes or other chat’s reranking work.",
+    "The four Master wording clarifications remain unapplied; reranking remains planned in Master."
+  ],
+  "protectedHashes": {
+    "web/src/ai-project/project-workspace.js": "fd5aa1d7f47b5e6e909959789f33ec0bfb24fe5b66aca542ef2116f71c435c37",
+    "web/src/components/workspace-shell.js": "fa1def2fcc0982a71704e402933179e545b653ac8f5df3b2e9fc00adaba76d9f",
+    "web/src/ai-project/index.html": "f5ef5cfce4acacf4111e2e0ae96c013fffae0900fbeb7768018b5ba5eff4d6d3",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md": "e69f653524dbeb85089e29178c2b1554d2856ffc716eb367af6b1d864564ca91",
+    "docs/governance/reference-v2.1/SOURCE_LOCK.json": "374f040d05deec64efe47dbb927cff0d7189cc80723a407cab9a9502e11babb9",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json": "e38952ea2276f7741b731ff4d6c999a6e789cd6825368ae25234bede50f4bafc",
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json": "0218195e6dafac5491747db1f21f1abc8f71b84f4974bea443cbbd2e697ad659",
+    "web/src/ai-project/project-data.js": "a747b59f3429715256a466907188a69236253b939f29b5ce6582bcce79d05888",
+    "web/src/ai-project/sourcing-production-data.js": "c666f69241ffa4dc78739eb6fbd453f289c9e0e372a66924511e9dc6ca38e75b",
+    "five-agents-concepts.html": "d9ec6865e5d7e806189c8ed62d99dfa0c7d41459a79d508e35eadaabd10c6031"
+  },
+  "approvalRule": "AGENTS.md: Preserve the previous version and wait for explicit approval of that bounded change."
+}

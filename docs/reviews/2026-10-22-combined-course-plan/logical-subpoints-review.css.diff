@@ -1,0 +1,34 @@
+--- before/review.css
++++ after/review.css
+@@ -79,7 +79,9 @@
+ .concept-copy>li::marker{color:var(--navy);font-size:8px}
+ .concept-copy>.connection{color:var(--ink)}
+ .cross-reference{margin:4px 0 0;font-size:11px;line-height:1.35;color:var(--muted)}
+-.topic-source-links{margin:5px 0 0;font-size:12px;line-height:1.25}
++.topic-links{margin:6px 0 0;font-size:10px;line-height:1.25;color:var(--muted);white-space:nowrap}
++.topic-links a{color:var(--muted);text-decoration-color:#b6b7af;text-underline-offset:2px}
++.topic-links a:hover,.topic-links a:focus-visible{color:var(--navy);text-decoration-color:var(--navy)}
+ .cell-notes{font-size:12px;line-height:1.25;text-wrap:wrap}
+ .cell-bullets{margin:0;padding-left:18px;list-style:disc}
+ .cell-bullets>li{position:relative;margin:0;padding-left:1px;overflow-wrap:break-word}
+@@ -97,6 +99,11 @@
+ .sub-bullets{margin:0;padding-left:15px;list-style:disc}
+ .sub-bullets>li{margin:0;padding-left:2px;line-height:1.35;overflow-wrap:break-word}
+ .sub-bullets>li+li{margin-top:4px}
++.detail-points{margin:4px 0 0;padding-left:15px;list-style:circle}
++.detail-points>li{padding-left:1px;line-height:1.35}
++.detail-points>li+li{margin-top:3px}
++.detail-points>li::marker{font-size:8px;color:var(--muted)}
++.list-context{display:block;margin-top:4px}
+ .scan-term{color:var(--ink);font-weight:700}
+ .sub-bullets>li::marker{font-size:9px;color:var(--muted)}
+ [data-field="gap"]>.sub-bullets>li::marker{color:var(--gold)}
+@@ -162,7 +169,7 @@
+   .concept-body{gap:7px}.topic-icon{width:32px;height:32px;margin-top:2px}
+   .point-reference{margin-left:1px;font-size:9px;gap:3px 6px}.relation-label{font-size:9px}
+   .coverage-badge{margin-left:0}.coverage-badge strong{font-size:10px}.coverage-badge span{font-size:9px}
+-  .cell-lead{font-size:12px;line-height:1.25}.concept-copy>li{font-size:11px;line-height:1.3}.cross-reference{font-size:9px}.topic-source-links{font-size:10px}
++  .cell-lead{font-size:12px;line-height:1.25}.concept-copy>li{font-size:11px;line-height:1.3}.cross-reference{font-size:9px}.topic-links{font-size:9px}
+   .cell-lead::before{width:48px;height:13px}
+   .cell-notes{font-size:11.5px;line-height:1.3}.cell-label,.decision-title{font-size:11px}.decision-title{padding:3px 7px}
+ }

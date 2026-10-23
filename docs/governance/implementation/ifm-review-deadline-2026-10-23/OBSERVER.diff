@@ -1,0 +1,20 @@
+--- previous-private-observer/audit_model.py
++++ fresh-test-observer/audit_model.py
+@@ -63,7 +63,7 @@
+   sources=context.get('sources',[]);evidence=context.get('evidence',[]);metadata=context.get('source_metadata',[])
+   problems=[]
+   if state.get('source_mode')!='saved' or state.get('unified',{}).get('authorization',{}).get('automatic_public') is not False:problems.append('Saved-only authority changed')
+-  if state.get('limits',{}).get('max_requests')!=128:problems.append('Approved action ceiling changed')
++  if state.get('limits',{}).get('max_requests')!=138:problems.append('Approved action ceiling changed')
+   start_file=BASE/'START_STATE.json'
+   if start_file.exists():
+    admitted=json.loads(start_file.read_text())
+@@ -84,7 +84,7 @@
+   if len(request.prompt.encode())>25000:problems.append('Prompt exceeds native byte ceiling')
+   if request.task=='research_review' and request.reasoning_effort!='low':problems.append('Approved review effort changed')
+   if request.task=='research_plan' and request.reasoning_effort!='low':problems.append('Planning effort changed')
+-  if request.max_output_tokens!=32768 or request.timeout_seconds!=(180 if request.task=='research_plan' else 60):problems.append('Native model bounds changed')
++  if request.max_output_tokens!=32768 or request.timeout_seconds!=(180 if request.task in {'research_plan','research_review'} else 60):problems.append('Native model bounds changed')
+   if state.get('unified',{}).get('authorization',{}).get('report_review')!='complete-report-review-v13-keyed-quotes':problems.append('Current review authority missing')
+ 
+   def verify_public(value):

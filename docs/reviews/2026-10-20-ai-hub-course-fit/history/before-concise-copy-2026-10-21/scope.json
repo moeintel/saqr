@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User requested columns they can resize.",
+  "before": "Five fixed-width columns.",
+  "after": "Draggable header dividers resize adjacent columns; arrow keys provide keyboard control. Widths persist locally, minimum sizes preserve readability, and Reset widths restores the original layout.",
+  "affected": [
+    "index.html",
+    "review.css",
+    "column-resize.js",
+    "build_review.py",
+    "scope.json",
+    "verification.json",
+    "column-resize-audit.json",
+    "preview.png",
+    "column-resize-baseline.json"
+  ],
+  "preserved": [
+    "Every concept, product-use explanation, build state/fact/gap, recommendation, action, trigger and tradeoff string",
+    "Original column-two wording/order/bullets/meanings",
+    "Original default widths, fourteen weekly groups, eighty aligned subrows and fixed header",
+    "Master, course/assessment text, product code/configuration and other-chat implementation",
+    "Existing structured startup map and its decision/source audit"
+  ],
+  "previousView": "history/before-column-resize-2026-10-21/index.html",
+  "exclusions": [
+    "New recommendations, status updates or meaning changes",
+    "Product implementation or new runtime actions",
+    "Master/course changes, exports, publication or commits"
+  ]
+}

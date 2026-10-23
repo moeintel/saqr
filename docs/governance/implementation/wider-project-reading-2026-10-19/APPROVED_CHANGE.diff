@@ -1,0 +1,64 @@
+--- before/web/src/ai-project/viewer-shell.css
++++ web/src/ai-project/viewer-shell.css
+@@ -7,3 +7,29 @@
+   .project-frame { min-width:0; max-width:100%; }
+   #main-content .project-a4-sheet-body > h2[data-proposal-level="2"] { padding-inline:0; width:100%; min-width:0; }
+ }
++
++/* Wider desktop reading, preserving the fixed header and full decorative rail. */
++@media screen and (min-width:961px) {
++  #main-content .sourcing-workspace[data-project-square-shell="a4"] {
++    --project-paper-width:960px;
++    --project-index-width:184px;
++    --project-frame-gap:20px;
++  }
++  #main-content .sourcing-workspace[data-project-square-shell="a4"] .sourcing-panels {
++    margin:10px 0 0!important;
++    padding:0 0 56px!important;
++  }
++  #main-content .project-a4-sheet { padding:36px 28px 28px; }
++  #main-content .project-a4-sheet-body { --document-body-inset:0px; --document-right-inset:0px; }
++  #main-content .project-a4-sheet-body > p,
++  #main-content .project-a4-sheet-body .proposal-flow-body > p,
++  #main-content .project-a4-sheet-body .proposal-flow-body > ol > li,
++  #main-content .project-a4-sheet-body .proposal-flow-body > ul > li {
++    font-size:15px;
++    line-height:1.7;
++    text-align:left!important;
++    text-align-last:start;
++    max-width:78ch;
++  }
++  #main-content .production-revised-draft { padding:28px; }
++}
+--- before/web/src/ai-project/sourcing-implementation.css
++++ web/src/ai-project/sourcing-implementation.css
+@@ -1390,8 +1390,10 @@
+     opacity: .78;
+     filter: saturate(.92) contrast(.98);
+     mix-blend-mode: multiply;
+-    -webkit-mask-image: linear-gradient(to bottom,#000 var(--rail-fade-start,100%),rgba(0,0,0,.06) var(--rail-nav-top,100%),rgba(0,0,0,.06) var(--rail-nav-bottom,100%),#000 var(--rail-fade-end,100%));
+-    mask-image: linear-gradient(to bottom,#000 var(--rail-fade-start,100%),rgba(0,0,0,.06) var(--rail-nav-top,100%),rgba(0,0,0,.06) var(--rail-nav-bottom,100%),#000 var(--rail-fade-end,100%));
++    -webkit-mask-image: linear-gradient(to bottom,#000 var(--rail-fade-start,100%),rgba(0,0,0,.06) var(--rail-nav-top,100%),rgba(0,0,0,.06) var(--rail-nav-bottom,100%),#000 var(--rail-fade-end,100%)),linear-gradient(to bottom,#000 var(--rail-header-end,100%),transparent calc(var(--rail-header-end,100%) + 24px)),linear-gradient(to right,transparent var(--rail-reading-edge,0px),#000 calc(var(--rail-reading-edge,0px) + 32px));
++    mask-image: linear-gradient(to bottom,#000 var(--rail-fade-start,100%),rgba(0,0,0,.06) var(--rail-nav-top,100%),rgba(0,0,0,.06) var(--rail-nav-bottom,100%),#000 var(--rail-fade-end,100%)),linear-gradient(to bottom,#000 var(--rail-header-end,100%),transparent calc(var(--rail-header-end,100%) + 24px)),linear-gradient(to right,transparent var(--rail-reading-edge,0px),#000 calc(var(--rail-reading-edge,0px) + 32px));
++    -webkit-mask-composite: source-in,source-over;
++    mask-composite: intersect,add;
+     mask-size: 100% 100%;
+     mask-repeat: no-repeat;
+     pointer-events: none;
+--- before/web/src/ai-project/project-workspace.js
++++ web/src/ai-project/project-workspace.js
+@@ -1032,11 +1032,13 @@
+       // Keep the full stationary rail; reduce contrast only behind the reading index.
+       const rail=root.querySelector('.sourcing-header-abstract');
+       if(rail&&index&&window.innerWidth>960){
+-        const railTop=rail.getBoundingClientRect().top;
++        const railBox=rail.getBoundingClientRect(),railTop=railBox.top;
+         const links=index.querySelector('.proposal-contents')||index;
+         const bounds=links.getBoundingClientRect();
+         const start=Math.max(0,bounds.top-railTop),end=Math.max(start,bounds.bottom-railTop);
+         for(const [name,value] of [['fade-start',Math.max(0,start-28)],['nav-top',start],['nav-bottom',end],['fade-end',end+48]])rail.style.setProperty('--rail-'+name,value+'px');
++        rail.style.setProperty('--rail-header-end',Math.max(0,header.getBoundingClientRect().bottom-railTop)+'px');
++        rail.style.setProperty('--rail-reading-edge',Math.max(0,index.getBoundingClientRect().left-railBox.left-20)+'px');
+       }
+       const top=appTop+(freeze?headerHeight:0)+30;
+       const headings=[...root.querySelectorAll(`[data-sourcing-panel="${active}"] ${active==='appendix'?'h3[id]':'h2'}`)];

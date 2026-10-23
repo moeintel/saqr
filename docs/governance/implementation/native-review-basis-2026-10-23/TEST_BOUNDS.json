@@ -1,0 +1,26 @@
+{
+  "case": "case_faa6bc6fbff84454",
+  "preserve_used_actions": 89,
+  "preserve_global_model_rows": 142,
+  "native_case_ceiling": 142,
+  "maximum_new_actions": 53,
+  "maximum_new_model_requests": 51,
+  "two_local_checkpoints_included": true,
+  "added_active_minutes": 0,
+  "maximum_fresh_active_seconds": 10509.344398,
+  "tied_ceilings_unchanged": {
+    "max_cost_aed": null,
+    "max_model_units": 6816000,
+    "max_requests": 142,
+    "max_tool_credits": 284
+  },
+  "fresh_start_required": true,
+  "fresh_start_deadline_fixed_once": true,
+  "saved_only": true,
+  "initial_format_corrections": "at most the existing one received initial-draft format correction",
+  "source_role_corrections": "at most the existing one eligible source-role correction",
+  "substantive_corrections": "at most the existing one affordable substantive correction, with complete re-review",
+  "complete_capacity_recomputed_before_dispatch": true,
+  "stop": "Any technical, unknown/uncertain, state/access/source/config failure or insufficient complete closure. No Continue, replay, separate probes, hidden retry, top-up or second fresh test.",
+  "no_crawling_messages_purchases_sharing_handover_git_publishing": true
+}

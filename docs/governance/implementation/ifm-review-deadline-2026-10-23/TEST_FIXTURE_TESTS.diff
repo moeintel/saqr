@@ -1,0 +1,55 @@
+--- before/tests/integration/test_ifm_draft_latency_flow.py
++++ after/tests/integration/test_ifm_draft_latency_flow.py
+@@ -13,6 +13,9 @@
+     provider=OpenAICompatibleProvider(base_url='https://fixture.invalid',api_key='fixture',model_id='IFM/K2-Horizon-375B-A23B')
+     flow.model=accounted_model(provider,repository)
+     state['model_binding']=flow._model_binding()
++    # Authored IFM-shape fixture reserves complete180-second review closure.
++    state['deadline']=(datetime.now(UTC)+timedelta(seconds=900)).isoformat();state['remaining_seconds']=900
++    state['limits']['max_model_units']=state['limits']['max_requests']*flow.model_units_per_request
+     flow._begin_review(case,state)
+     return case,flow,state,provider
+ 
+--- before/tests/integration/test_ifm_gateway_flow.py
++++ after/tests/integration/test_ifm_gateway_flow.py
+@@ -1,5 +1,6 @@
+ """Native offline gateways and worker guards. No supplier quality claim/network."""
+ from copy import deepcopy
++from datetime import datetime,UTC,timedelta
+ from dataclasses import replace
+ import hashlib, json
+ import pytest
+@@ -44,6 +45,11 @@
+         seen.append(request)
+         raise ModelUnavailable('Authored no-send stop',attribution={'not_sent':True})
+     monkeypatch.setattr(provider,'_complete',stop)
++    state=read_json(flow.database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?',(case,))['state_json'])
++    # The live-shaped draft now reserves a180-second complete review as well.
++    state['deadline']=(datetime.now(UTC)+timedelta(seconds=900)).isoformat();state['remaining_seconds']=900
++    state['limits']['max_model_units']=state['limits']['max_requests']*flow.model_units_per_request
++    save_state(repository,case,state)
+     before=flow.database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?',(case,))
+     authorization=read_json(before['state_json'])['unified']['authorization_hash']
+     result=flow.drive(case)
+--- before/tests/integration/test_market_validation_repairs.py
++++ after/tests/integration/test_market_validation_repairs.py
+@@ -1,5 +1,6 @@
+ """Real-run defect regressions; authored fixtures do not establish sourcing quality."""
+ from copy import deepcopy
++from datetime import datetime,UTC,timedelta
+ import json
+ import pytest
+ from saqr.storage.database import read_json,json_text
+@@ -77,7 +78,11 @@
+             if bad=='foreign_citation':body['items'][first]['evidence_refs']=['e_foreign']
+             return ModelResponse(body,'openai_compatible',self.model_id,self.model_id,1,100,50)
+     model=Keyed(base_url='https://fixture.invalid',api_key='fixture',model_id='IFM/K2-Horizon-375B-A23B')
+-    flow.model=accounted_model(model,repository);state['runtime_model']={'provider':'openai_compatible','model_id':model.model_id,'model_version':model.model_id};state['model_binding']=flow._model_binding();flow._begin_review(case,state);save_state(repository,case,state)
++    flow.model=accounted_model(model,repository);state['runtime_model']={'provider':'openai_compatible','model_id':model.model_id,'model_version':model.model_id};state['model_binding']=flow._model_binding();flow._begin_review(case,state)
++    # Exercise exact v4 decoding, with the newly explicit IFM review reserve.
++    state['deadline']=(datetime.now(UTC)+timedelta(seconds=900)).isoformat();state['remaining_seconds']=900
++    state['limits']['max_model_units']=state['limits']['max_requests']*flow.model_units_per_request
++    save_state(repository,case,state)
+     result=flow.drive(case)
+     if bad is None:
+         assert result['status']=='ready_for_qualification' and result['state']['review_current'],result['reason']

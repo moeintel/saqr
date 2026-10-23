@@ -1,0 +1,561 @@
+{
+  "date": "2026-10-22",
+  "authorization": "Filter column four by reviewer Use in Saqr, Try in class and Later with multi-select, preserving decisions, widths and Master.",
+  "concepts": 80,
+  "categories": {
+    "use": {
+      "label": "Use in Saqr",
+      "count": 42
+    },
+    "class": {
+      "label": "Try in class",
+      "count": 18
+    },
+    "later": {
+      "label": "Later",
+      "count": 20
+    }
+  },
+  "records": {
+    "01.01": {
+      "title": "Production lifecycle & inference harness",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "01.02": {
+      "title": "Transformer, tokens & attention",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "01.03": {
+      "title": "Prefill / decode & bottlenecks",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "01.04": {
+      "title": "KV cache, prefix reuse & placement",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "01.05": {
+      "title": "Parallelism, MoE & disaggregation overview",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "01.06": {
+      "title": "SLO, throughput & goodput",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "01.07": {
+      "title": "MLflow, experiment tracking, registry & releases",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "02.01": {
+      "title": "GPU memory & KV growth",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "02.02": {
+      "title": "Continuous batching",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "02.03": {
+      "title": "PagedAttention",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "02.04": {
+      "title": "Prefix caching & long context",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "02.05": {
+      "title": "Engine vs runtime",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "02.06": {
+      "title": "Router, P/D, NIXL, KVBM & Planner",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "02.07": {
+      "title": "Failure, observability & prompt cost",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "03.01": {
+      "title": "Fair serving benchmark",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "03.02": {
+      "title": "PagedAttention & memory reuse",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "03.03": {
+      "title": "Continuous batching & chunked prefill",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "03.04": {
+      "title": "Automatic prefix caching",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "03.05": {
+      "title": "TensorRT, compilation & ONNX",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "03.06": {
+      "title": "Lab load matrix & streaming metrics",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "04.01": {
+      "title": "Engine / Dynamo runtime boundary",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "04.02": {
+      "title": "KV-aware routing",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "04.03": {
+      "title": "Prefill/decode disaggregation",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "04.04": {
+      "title": "NIXL & KV block management",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "04.05": {
+      "title": "Planner, Grove/placement & elastic scaling",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "04.06": {
+      "title": "Fleet failures & agentic load",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "05.01": {
+      "title": "GPU anatomy, tensors & collectives",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "05.02": {
+      "title": "Data parallelism",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "05.03": {
+      "title": "Pipeline parallelism",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "05.04": {
+      "title": "Lab 08 engine selection & KV routing",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "05.05": {
+      "title": "FIFO, SJF, priority & EDF",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "05.06": {
+      "title": "Adaptive batching / SLO controller",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "06.01": {
+      "title": "Pipeline stages & bubbles",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "06.02": {
+      "title": "Tensor parallelism",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "06.03": {
+      "title": "MoE, expert parallelism & all-to-all",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "06.04": {
+      "title": "Hybrid parallelism & topology",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "06.05": {
+      "title": "Profiling, precision & debugging",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "07.01": {
+      "title": "Cluster / request / engine schedulers",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "07.02": {
+      "title": "Time slicing, MPS & MIG",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "07.03": {
+      "title": "Quotas, priorities & admission",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "07.04": {
+      "title": "Preemption & cancellation",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "07.05": {
+      "title": "Gang placement, fragmentation & topology",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "08.01": {
+      "title": "Engine, model server, platform & replica",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "08.02": {
+      "title": "Startup, liveness, readiness & draining",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "08.03": {
+      "title": "Cold starts, warm replicas & startup budget",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "08.04": {
+      "title": "Rolling, blue-green, canary, shadow & rollback",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "08.05": {
+      "title": "Model choice, classifiers, cascade & fallback",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "08.06": {
+      "title": "Cache mechanisms & semantic similarity thresholds",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "08.07": {
+      "title": "RAG, top-K, reranking, adaptive retrieval & packing",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "08.08": {
+      "title": "Cost minimization with quality/latency constraints",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "08.09": {
+      "title": "Worker policies, gateway telemetry & failure tests",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "08.10": {
+      "title": "LoRA adapters",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "08.11": {
+      "title": "Model multiplexing",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "08.12": {
+      "title": "Scale to zero / paused sessions",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "08.13": {
+      "title": "Capacity, target utilization & failure headroom",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "09.01": {
+      "title": "Switchyard / model routing",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "09.02": {
+      "title": "Dynamo / KV-aware worker routing",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "09.03": {
+      "title": "P/D pools, Planner & proactive scaling",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "09.04": {
+      "title": "DevOps agent & guarded changes",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "10.01": {
+      "title": "SLI, SLO, SLA, error budget & burn",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "10.02": {
+      "title": "Timeout, retry, breaker & load shedding",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "10.03": {
+      "title": "Terraform plan / apply / state",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "10.04": {
+      "title": "Pulumi",
+      "filterChoice": "later",
+      "label": "Later"
+    },
+    "10.05": {
+      "title": "Drift, human gates & recovery",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "11.01": {
+      "title": "Input, output, cached tokens & cost",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "11.02": {
+      "title": "Utilization, idle capacity & API/GPU break-even",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "11.03": {
+      "title": "Agent token amplification",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "11.04": {
+      "title": "Caching, batching, quantization & routing tradeoffs",
+      "filterChoice": "class",
+      "label": "Try in class"
+    },
+    "11.05": {
+      "title": "Cost agent, allowance & budget decisions",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "12.01": {
+      "title": "One service, DevOps/Reliability/Cost roles",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "12.02": {
+      "title": "Concurrent proposals & stale observations",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "12.03": {
+      "title": "Arbitration, floors/ceilings & priorities",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "12.04": {
+      "title": "Human quality gate & reversible plan",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "13.01": {
+      "title": "Planner / orchestrator & specialist execution",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "13.02": {
+      "title": "Scoped tools & least privilege",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "13.03": {
+      "title": "Runbook memory, freshness & provenance",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "13.04": {
+      "title": "Human gates for quality, spend & effects",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "13.05": {
+      "title": "Outcome/regression evaluation & audited autonomy",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "14.01": {
+      "title": "Normal / peak / failure demonstration",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    },
+    "14.02": {
+      "title": "Technical defence & tradeoffs",
+      "filterChoice": "use",
+      "label": "Use in Saqr"
+    }
+  },
+  "filterBehavior": {
+    "withinHeader": "OR",
+    "betweenHeaders": "AND",
+    "emptySelection": "All",
+    "writeKey": "saqr.course-fit.filters.v5",
+    "readFallbackKeys": [
+      "saqr.course-fit.filters.v4",
+      "saqr.course-fit.filters.v3",
+      "saqr.course-fit.filters.v2",
+      "saqr.course-fit.filters.v1"
+    ],
+    "oldRecommendations": "Remain saved under old keys; new recommendation header starts at All rather than reinterpret work-type/old advice categories.",
+    "oldPersonalFilters": "Restore with unchanged personal-decision meanings.",
+    "personalDecisions": "Use existing v3 write key and v2/v1 read fallbacks; no migration or initialization write."
+  },
+  "preservation": {
+    "all1120ContentFieldsUnchanged": true,
+    "allStructuredWeeksUnchanged": true,
+    "allTableCellContentByteIdentical": true,
+    "onlyReviewerChoiceAttributeAdded": true,
+    "stylesheetResizeAndRecommendationDataByteIdentical": true,
+    "personalDecisionStorageAndLegacyIntentUnchanged": true,
+    "noInitializationStorageWrite": true,
+    "oldFilterKeysReadOnly": true,
+    "masterMatchesLock": true,
+    "courseProductAndOtherChatUntouched": true
+  },
+  "browserCheck": {
+    "status": "Passed",
+    "menu": [
+      {
+        "value": "use",
+        "label": "Use in Saqr",
+        "count": 42
+      },
+      {
+        "value": "class",
+        "label": "Try in class",
+        "count": 18
+      },
+      {
+        "value": "later",
+        "label": "Later",
+        "count": 20
+      }
+    ],
+    "multiSelect": {
+      "selected": [
+        "use",
+        "class"
+      ],
+      "visibleConcepts": 60,
+      "visibleMembership": [
+        "use",
+        "class"
+      ],
+      "refreshRestoresSelections": true
+    },
+    "finalState": {
+      "recommendations": [],
+      "personal": [],
+      "summary": "80 of 80 concepts · 9 personal choices"
+    },
+    "savedChoicesPreserved": [
+      [
+        "decision-concept-01-01",
+        "use"
+      ],
+      [
+        "decision-concept-01-02",
+        "later"
+      ],
+      [
+        "decision-concept-01-03",
+        "use"
+      ],
+      [
+        "decision-concept-01-04",
+        "later"
+      ],
+      [
+        "decision-concept-01-05",
+        "test"
+      ],
+      [
+        "decision-concept-01-06",
+        "use"
+      ],
+      [
+        "decision-concept-01-07",
+        "use"
+      ],
+      [
+        "decision-concept-02-02",
+        "use"
+      ],
+      [
+        "decision-concept-02-03",
+        "use"
+      ]
+    ],
+    "columnWidthsPreserved": [
+      "9.78993%",
+      "14.8433%",
+      "19.0036%",
+      "19.7528%",
+      "21.9896%",
+      "14.6207%"
+    ],
+    "resizeHandles": 5,
+    "noPageHorizontalOverflow": true,
+    "consoleErrors": [],
+    "screenshot": {
+      "path": "preview.png",
+      "sha256": "88a08597fbd66cf715570f6375d0880a6c2c34f60a73dbd1afb196a207deb964"
+    }
+  },
+  "focusedPreferenceTests": {
+    "command": "node --test docs/reviews/2026-10-20-ai-hub-course-fit/decision-controls.test.cjs",
+    "passed": 7,
+    "failed": 0
+  },
+  "archiveFilesVerified": 16,
+  "changedArchivedFiles": [
+    "index.html",
+    "build_review.py",
+    "review.json",
+    "decision-controls.js",
+    "decision-controls.test.cjs",
+    "scope.json",
+    "verification.json",
+    "preview.png"
+  ],
+  "concurrentExternalChangesObserved": [
+    "docs/governance/implementation/market-correction-packing-2026-10-22/APPROVED_SUCCESSORS.json",
+    "docs/governance/implementation/market-correction-packing-2026-10-22/VERIFICATION.json",
+    "docs/governance/implementation/market-correction-packing-2026-10-22/verify_scope.py",
+    "docs/reviews/2026-10-22-market-validation/index.html"
+  ],
+  "masterSha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+}

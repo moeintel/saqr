@@ -1,0 +1,91 @@
+{
+  "approval_sha256": "98ee3346930844131241bb63bda341c7ddad91abd39a43087821107ad28bb7bd",
+  "implementation_correction": "IMPLEMENTATION_CORRECTION.json",
+  "successors": {
+    "backend/src/saqr/workflows/market_research.py": {
+      "before": "4da09a13279469749625f051ff6cd0ad7bcc3ff3903f59e3026cb9ac5801ef99",
+      "after": "093981a249265a7f79f919be792533e548667bf100295f0fb19293c6c3d71a45",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "backend/src/saqr/workflows/research_review.py": {
+      "before": "804f1ccbfeb57687bd2d1fff5b9df86da662be62dfaa6183ec1ab5e1938fa96c",
+      "after": "4cc56663ac55593c248ff3af12f3ba595be17dff937fcc08ae06913aa04bfd41",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "backend/src/saqr/workflows/research_methods.py": {
+      "before": "9dbfa416f97064d92d9d3826876e5d5d3e0f8bd23b70556a2233646126c76b04",
+      "after": "e8bfea4add9ce0a181d6ccc5314dbd956e5c644c028299a9ab08484cab75a246",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "tests/integration/test_draft_format_correction.py": {
+      "before": "493cd149d250f08e96bdf12db05cbe7130630581d2bec2ac5b789c233d62efee",
+      "after": "b65796cba4edfbc1da617f1111aed2c23a2183658f9a0b8ff6f940072c4c83ef",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "tests/unit/test_ifm_answer_phase.py": {
+      "before": "562651fa1a8877410bb1bb05a746205e7afc33f6b39c56e5d5f7d1849f49bc3b",
+      "after": "fbe4165146fbf8c8f96db0ef109ff388a8c1e0c56089abb5357d13f542d20337",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "tests/unit/test_ifm_draft_latency.py": {
+      "before": "1d9daceffa0124175f62c176491fa2ded05db48a3424ef7ada4807129b5f7623",
+      "after": "54f82c4e46fc78783e35cb3dad16e87225cbc2dd300ef1064e86a477fbb4759b",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "AGENTS.md": {
+      "before": "afdfd5de4da004a7df1e1a604bdac6021b7849888585473c2e04b169238e1d79",
+      "after": "0692a4cce0cd0e53d509fcee08c3eb5fa2f2c2e5853fba9076375a6f905e62a5",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "README.md": {
+      "before": "4e4a7aaa142909e438d821a67de71f9dcc216c7c2eb0639eba1ab79d6228f6b5",
+      "after": "049fb54bad386c89e9fe276e2bbe4d2fd2f1b208b5e6c826240f6b9072e32336",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "backend/README.md": {
+      "before": "2927b202ddb29064b35800477cfd189b24766df93d3b8d4597718e75c9036aff",
+      "after": "782c8e6aca9ec7634a6836f14b9cb09745fb0361c3a90cb863b35f551862bae4",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "docs/architecture.md": {
+      "before": "aa099b4ae78aebae993de58374ab1fa8cb18375059fa90fdcdfe18b339de9a1c",
+      "after": "7a5fad71b0d8aba07e998587e1b0b3572154727ac60a27f20a1c8b8c38c99dcb",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "ac27205689a02932553d1969879dad3e96f310018307000fd6468ede3ac9ba0e",
+      "after": "3bba2923598a0caa47cd9292dcd5c3c437e4e4b2d3b260e40db558b343998250",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "web/src/settings-center.js": {
+      "before": "7b5cb9faa7916ac9614e5830e5c2a38f5debbcdf304b333f6aaf3a36d89d6c33",
+      "after": "52705408468ed121826bfcfdf49d1628ec1ed763c50256396077f50188a2a1e5",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "five-agents-concepts.html": {
+      "before": "8330f786501493c981acd726c1697c7ac797e4e7e7cee01e19c77c417bbc81fb",
+      "after": "e5811264021be82ef2d8072c47e2e117d4ab1a4912c7d46dcf55fe57e5f1eb7e",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "web/tests/helpers/local-login-successor.js": {
+      "before": "cabc560c48a12947d4f1d1f7f690f2e45f1b6bea79b2815ec7c9f503b1337739",
+      "after": "4c024f2264c718121e02a2575d3454a354a885f0c9fdef5226fe78167bdd23f6",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "web/tests/completion-audit.test.js": {
+      "before": "b0ed3f347bf48f6619a5141cdd462452bd998510a0838c2efc74c412841aa7bc",
+      "after": "d043c09ee0bc7260e8a217868789bf5623a573ac63dc07559ad7bb09f195385f",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "web/tests/requirement-screening.test.js": {
+      "before": "2f47d1586b1b88dac0c62d632f6699d01ead2160071abaaa0929905ba374aceb",
+      "after": "990699ac4d71b344c2ee1c2b3074eb8f3f5c08c6ae29d715e7eb5bcd96466754",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    },
+    "docs/reviews/2026-10-23-draft-format-repair/index.html": {
+      "before": "dce54ab56427a96f13aba7507ee09ee38f965fb64867f4498af6fddc2e90eaed",
+      "after": "3dc330b6b07929332cc649c0e5c0a6be1ad72a6857822d460505e85c0a903f0f",
+      "reason": "Approved native item evidence binding, full-review planning, named test/Settings/document synchronization; no extra execution authority."
+    }
+  }
+}

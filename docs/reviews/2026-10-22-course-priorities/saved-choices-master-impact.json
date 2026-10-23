@@ -1,0 +1,551 @@
+{
+  "purpose": "Reduce course-selection decisions to concrete effects on the existing Master; not proposed replacement text or approval.",
+  "master": "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+  "masterSha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0",
+  "rows": [
+    {
+      "id": "01.01",
+      "course": "Production lifecycle & inference harness",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Existing scope",
+      "evidence": [
+        {
+          "key": "journey",
+          "line": 17,
+          "exactCurrentText": "The buyer can delegate the case or start with a particular task, such as researching a market or analysing an existing offer. Saqr returns a supported shortlist, comparable quotations, checked calculations and a recommendation. Where the evidence or terms remain incomplete, it explains what is missing. Routine supplier exchanges run within the buyer’s mandate; the buyer decides material requirement changes, exceptions and commercial commitments."
+        },
+        {
+          "key": "boundary",
+          "line": 128,
+          "exactCurrentText": "The five agents are software roles sharing this harness, not separate serving models or servers. Each receives permitted context and role tools. Handoffs retain the case, requirement and authority versions, evidence references, unresolved conditions and usage. Research also has its own saved investigation and allowance. Brief changes require buyer confirmation; qualification gates precede preference scoring; Outreach checks supplier-specific recipients and negotiation limits; Commercial Intelligence uses supported figures and buyer-defined criteria. These controls also apply to direct specialist work."
+        }
+      ],
+      "meaningForRevision": "Retain the five-agent journey. This selection adds no second coordinator or new endpoint commitment."
+    },
+    {
+      "id": "01.02",
+      "course": "Transformer, tokens & attention",
+      "savedChoice": "later",
+      "savedLabel": "Later",
+      "pageRecommendation": "use",
+      "coverage": "Later choice; core checks already required",
+      "evidence": [
+        {
+          "key": "gates",
+          "line": 148,
+          "exactCurrentText": "Both candidates are unvalidated. Before accepting them, confirm availability/quota, processing regions, memory/context fit, output format across the five roles, timeouts/accounting, quality, latency, CPU/RAM, storage growth, queue contention, recovery and full cost. Optional encoder work also has to fit the CPU host. Pin the model revision/licence, serving image and response/reasoning configuration. The model-card serving recipe and custom-container support do not prove that their combination works for Saqr."
+        },
+        {
+          "key": "measures",
+          "line": 254,
+          "exactCurrentText": "The following are design targets for development calibration, not measured results or service guarantees. Choose the supported operating point from arrival loads of **1, 2, 4 and 8 cases** before testing. Measure actual active model calls, queue/model/orchestration time, p50/p95 latency, correct-completion throughput, CPU/RAM, errors/rate limits and usage. Processing includes queueing, inference and source handling; only recorded external buyer/supplier waiting is excluded. No parallel GPU capacity is assumed."
+        }
+      ],
+      "meaningForRevision": "Preserve the user’s Later choice for deeper transformer work. Existing mandatory-condition/input checks remain required; no custom-transformer project follows from this concept."
+    },
+    {
+      "id": "01.03",
+      "course": "Prefill / decode & bottlenecks",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Existing measurement commitment",
+      "evidence": [
+        {
+          "key": "measures",
+          "line": 254,
+          "exactCurrentText": "The following are design targets for development calibration, not measured results or service guarantees. Choose the supported operating point from arrival loads of **1, 2, 4 and 8 cases** before testing. Measure actual active model calls, queue/model/orchestration time, p50/p95 latency, correct-completion throughput, CPU/RAM, errors/rate limits and usage. Processing includes queueing, inference and source handling; only recorded external buyer/supplier waiting is excluded. No parallel GPU capacity is assumed."
+        },
+        {
+          "key": "roles",
+          "line": 126,
+          "exactCurrentText": "| Model-facing / southbound | One endpoint through AccountedModelService, with bounded calls, reserved attempts and durable usage records. | Output validity, latency, errors, known/unknown consumption and recovery without duplicate dispatch. |"
+        }
+      ],
+      "meaningForRevision": "Clarify stage-level timing if needed; do not present latency measurement as a new feature or claim new phase metrics exist."
+    },
+    {
+      "id": "01.04",
+      "course": "KV cache, prefix reuse & placement",
+      "savedChoice": "later",
+      "savedLabel": "Later",
+      "pageRecommendation": "class",
+      "coverage": "Explicit user deferral",
+      "evidence": [
+        {
+          "key": "cache",
+          "line": 421,
+          "exactCurrentText": "Resolve current native permission/scope before ranking, vector loading and top-k. Missing, stale, partial, corrupt or over-budget optional caches fall back per pool with a visible reason; permission exceptions stop work. Cache construction does not change dates or canonical evidence. Keep **20 candidates/channel, RRF60, eight records/pool, six tool sources, five default model passages and a 25 KiB prompt limit**. These count records, not distinct suppliers. Freshness, all-condition coverage, supplier questions and complete final review still gate handoff."
+        }
+      ],
+      "meaningForRevision": "Do not add a prefix-caching experiment merely because the recommendation says Try in class. Retain permission/freshness checks already in scope."
+    },
+    {
+      "id": "01.05",
+      "course": "Parallelism, MoE & disaggregation overview",
+      "savedChoice": "test",
+      "savedLabel": "Test first",
+      "pageRecommendation": "class",
+      "coverage": "Experiment intent needs interpretation",
+      "evidence": [
+        {
+          "key": "host",
+          "line": 146,
+          "exactCurrentText": "The CPU candidate is a **DigitalOcean Basic Regular Linux Droplet: 2 vCPU, 4 GiB RAM and 80 GiB SSD**, with daily disk backups. The model candidate is **IFM/K2-Horizon-7B on one Hugging Face Inference Endpoint using one AWS A10G 24 GB instance**. It uses token-authenticated HTTPS over the public network; private-link access is not assumed. Official sources and the dated cost scenario are in §11."
+        },
+        {
+          "key": "gates",
+          "line": 148,
+          "exactCurrentText": "Both candidates are unvalidated. Before accepting them, confirm availability/quota, processing regions, memory/context fit, output format across the five roles, timeouts/accounting, quality, latency, CPU/RAM, storage growth, queue contention, recovery and full cost. Optional encoder work also has to fit the CPU host. Pin the model revision/licence, serving image and response/reasoning configuration. The model-card serving recipe and custom-container support do not prove that their combination works for Saqr."
+        },
+        {
+          "key": "candidate",
+          "line": 150,
+          "exactCurrentText": "At Stage 1, record the host, application image, protected storage/backup arrangement, OIDC/TLS route, exact endpoint/configuration, regions, prices and accepted provider terms. If a gate fails, hold the study and obtain a reviewed candidate/resource revision; do not silently change provider, model size or quantization. No account, endpoint or deployment is created by this proposal. Interface and recovery details are in Technical note C."
+        }
+      ],
+      "meaningForRevision": "The existing Test first value is preserved. The confirmed two-GPU class plan needs a bounded model/hardware-feasibility comparison, separate from buying a production host."
+    },
+    {
+      "id": "01.06",
+      "course": "SLO, throughput & goodput",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Existing evaluation commitment",
+      "evidence": [
+        {
+          "key": "measures",
+          "line": 254,
+          "exactCurrentText": "The following are design targets for development calibration, not measured results or service guarantees. Choose the supported operating point from arrival loads of **1, 2, 4 and 8 cases** before testing. Measure actual active model calls, queue/model/orchestration time, p50/p95 latency, correct-completion throughput, CPU/RAM, errors/rate limits and usage. Processing includes queueing, inference and source handling; only recorded external buyer/supplier waiting is excluded. No parallel GPU capacity is assumed."
+        }
+      ],
+      "meaningForRevision": "Correct/on-time usable outcomes and failures already belong to the study. Keep the measurement, not a new analytics service."
+    },
+    {
+      "id": "01.07",
+      "course": "MLflow, experiment tracking, registry & releases",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Existing release commitment",
+      "evidence": [
+        {
+          "key": "versions",
+          "line": 201,
+          "exactCurrentText": "2. Version the candidate: code/image/schema, data/split hashes, five role contracts, model/provider, retrieval/source policy, ACC, mandate, controls and limits."
+        },
+        {
+          "key": "updates",
+          "line": 208,
+          "exactCurrentText": "Configuration moves from draft through validation to activation. AcademicRegistry holds permission-controlled assessment snapshots, reviewer assignments and local run records. The initial operating loop uses these, the existing usage view and a versioned batch/release report. The [sample manifest](/docs/reviews/2026-10-20-master-evidence-feasibility/sample-run-release-manifest.json) illustrates the structure; its actual hashes, participants, permissions, results and approvals are null. It is not a registry implementation or executed run. Hidden labels stay outside agent inputs, and original scores/failures are retained before adjudication."
+        }
+      ],
+      "meaningForRevision": "Versioning and release evidence are already specified. No MLflow purchase or added server is implied."
+    },
+    {
+      "id": "02.02",
+      "course": "Continuous batching",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "class",
+      "coverage": "New explicit class comparison before product adoption",
+      "evidence": [
+        {
+          "key": "host",
+          "line": 146,
+          "exactCurrentText": "The CPU candidate is a **DigitalOcean Basic Regular Linux Droplet: 2 vCPU, 4 GiB RAM and 80 GiB SSD**, with daily disk backups. The model candidate is **IFM/K2-Horizon-7B on one Hugging Face Inference Endpoint using one AWS A10G 24 GB instance**. It uses token-authenticated HTTPS over the public network; private-link access is not assumed. Official sources and the dated cost scenario are in §11."
+        },
+        {
+          "key": "gates",
+          "line": 148,
+          "exactCurrentText": "Both candidates are unvalidated. Before accepting them, confirm availability/quota, processing regions, memory/context fit, output format across the five roles, timeouts/accounting, quality, latency, CPU/RAM, storage growth, queue contention, recovery and full cost. Optional encoder work also has to fit the CPU host. Pin the model revision/licence, serving image and response/reasoning configuration. The model-card serving recipe and custom-container support do not prove that their combination works for Saqr."
+        }
+      ],
+      "meaningForRevision": "Saved Use intent can be preserved while first comparing built-in continuous batching on the class setup. Whether class-first describes the user’s intent remains unresolved."
+    },
+    {
+      "id": "02.03",
+      "course": "PagedAttention",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "class",
+      "coverage": "New explicit class comparison before product adoption",
+      "evidence": [
+        {
+          "key": "host",
+          "line": 146,
+          "exactCurrentText": "The CPU candidate is a **DigitalOcean Basic Regular Linux Droplet: 2 vCPU, 4 GiB RAM and 80 GiB SSD**, with daily disk backups. The model candidate is **IFM/K2-Horizon-7B on one Hugging Face Inference Endpoint using one AWS A10G 24 GB instance**. It uses token-authenticated HTTPS over the public network; private-link access is not assumed. Official sources and the dated cost scenario are in §11."
+        },
+        {
+          "key": "gates",
+          "line": 148,
+          "exactCurrentText": "Both candidates are unvalidated. Before accepting them, confirm availability/quota, processing regions, memory/context fit, output format across the five roles, timeouts/accounting, quality, latency, CPU/RAM, storage growth, queue contention, recovery and full cost. Optional encoder work also has to fit the CPU host. Pin the model revision/licence, serving image and response/reasoning configuration. The model-card serving recipe and custom-container support do not prove that their combination works for Saqr."
+        }
+      ],
+      "meaningForRevision": "Confirm PagedAttention support and actual memory/concurrency benefit in the selected engine. No new memory allocator is proposed; class-first intent needs confirmation."
+    },
+    {
+      "id": "02.05",
+      "course": "Engine vs runtime",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Existing responsibility boundary",
+      "evidence": [
+        {
+          "key": "boundary",
+          "line": 128,
+          "exactCurrentText": "The five agents are software roles sharing this harness, not separate serving models or servers. Each receives permitted context and role tools. Handoffs retain the case, requirement and authority versions, evidence references, unresolved conditions and usage. Research also has its own saved investigation and allowance. Brief changes require buyer confirmation; qualification gates precede preference scoring; Outreach checks supplier-specific recipients and negotiation limits; Commercial Intelligence uses supported figures and buyer-defined criteria. These controls also apply to direct specialist work."
+        },
+        {
+          "key": "roles",
+          "line": 126,
+          "exactCurrentText": "| Model-facing / southbound | One endpoint through AccountedModelService, with bounded calls, reserved attempts and durable usage records. | Output validity, latency, errors, known/unknown consumption and recovery without duplicate dispatch. |"
+        },
+        {
+          "key": "host",
+          "line": 146,
+          "exactCurrentText": "The CPU candidate is a **DigitalOcean Basic Regular Linux Droplet: 2 vCPU, 4 GiB RAM and 80 GiB SSD**, with daily disk backups. The model candidate is **IFM/K2-Horizon-7B on one Hugging Face Inference Endpoint using one AWS A10G 24 GB instance**. It uses token-authenticated HTTPS over the public network; private-link access is not assumed. Official sources and the dated cost scenario are in §11."
+        }
+      ],
+      "meaningForRevision": "Keep app/runtime/model ownership distinct. This does not require Saqr to own a GPU fleet."
+    },
+    {
+      "id": "02.07",
+      "course": "Failure, observability & prompt cost",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Existing usage and observability commitment",
+      "evidence": [
+        {
+          "key": "roles",
+          "line": 126,
+          "exactCurrentText": "| Model-facing / southbound | One endpoint through AccountedModelService, with bounded calls, reserved attempts and durable usage records. | Output validity, latency, errors, known/unknown consumption and recovery without duplicate dispatch. |"
+        },
+        {
+          "key": "usage",
+          "line": 331,
+          "exactCurrentText": "Measure the full cost of each role’s work: model/tool attempts, deterministic processing, acquisition/reading, extraction/permitted OCR, mailbox access/polling, storage/backups and human effort. Count each attempt once across handoffs; retain unallocated and unknown consumption, failed work and incomplete outcomes. Lower token use alone does not establish better buyer value. No retired search-provider dependency is assumed."
+        }
+      ],
+      "meaningForRevision": "Extend/read the existing records when needed. No duplicate ledger or dashboard is necessary."
+    },
+    {
+      "id": "03.05",
+      "course": "TensorRT, compilation & ONNX",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Partial: implementation status and scope need precise wording",
+      "evidence": [
+        {
+          "key": "retrieval",
+          "line": 419,
+          "exactCurrentText": "**Optional hybrid:** use one reviewed local encoder, separate public/private caches and explicit finite builds. No query/startup downloads, hosted vector service, new discovery provider or reranker is introduced by the hybrid baseline. Real recorded-data retrieval remains BM25 until independently supported quality/cost/deployment evidence and separate promotion approval. Offline vector-only, matched lexical and hybrid results are diagnostics."
+        },
+        {
+          "key": "rerank",
+          "line": 423,
+          "exactCurrentText": "**Planned reranking:** the optional local scorer sits after permitted retrieval and before the eight-record cutoff. Retain exact lexical/semantic passages and the unchanged off path and shadow output. Recheck permission, scope, versions, lease and deadline before scoring/publishing. Keep Model Service, finite work/usage records, source dates and case authority. Candidate/token/timing/test limits belong to the separately approved implementation records, not product guarantees. This Master does not activate it."
+        },
+        {
+          "key": "candidate",
+          "line": 150,
+          "exactCurrentText": "At Stage 1, record the host, application image, protected storage/backup arrangement, OIDC/TLS route, exact endpoint/configuration, regions, prices and accepted provider terms. If a gate fails, hold the study and obtain a reviewed candidate/resource revision; do not silently change provider, model size or quantization. No account, endpoint or deployment is created by this proposal. Interface and recovery details are in Technical note C."
+        }
+      ],
+      "meaningForRevision": "Existing local ONNX scorer belongs to the separate implementation record. Use does not authorize TensorRT conversion or quality promotion; proposed status synchronization needs a fresh dated evidence check."
+    },
+    {
+      "id": "04.01",
+      "course": "Engine / Dynamo runtime boundary",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Existing responsibility boundary",
+      "evidence": [
+        {
+          "key": "boundary",
+          "line": 128,
+          "exactCurrentText": "The five agents are software roles sharing this harness, not separate serving models or servers. Each receives permitted context and role tools. Handoffs retain the case, requirement and authority versions, evidence references, unresolved conditions and usage. Research also has its own saved investigation and allowance. Brief changes require buyer confirmation; qualification gates precede preference scoring; Outreach checks supplier-specific recipients and negotiation limits; Commercial Intelligence uses supported figures and buyer-defined criteria. These controls also apply to direct specialist work."
+        },
+        {
+          "key": "host",
+          "line": 146,
+          "exactCurrentText": "The CPU candidate is a **DigitalOcean Basic Regular Linux Droplet: 2 vCPU, 4 GiB RAM and 80 GiB SSD**, with daily disk backups. The model candidate is **IFM/K2-Horizon-7B on one Hugging Face Inference Endpoint using one AWS A10G 24 GB instance**. It uses token-authenticated HTTPS over the public network; private-link access is not assumed. Official sources and the dated cost scenario are in §11."
+        }
+      ],
+      "meaningForRevision": "Keep business orchestration and model serving separate. No Dynamo adoption follows from using five agents."
+    },
+    {
+      "id": "04.06",
+      "course": "Fleet failures & agentic load",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Existing recovery commitment",
+      "evidence": [
+        {
+          "key": "recovery",
+          "line": 203,
+          "exactCurrentText": "4. Rehearse the target host and isolated restoration, then permitted shadow inputs and a separately released pilot. Keep the accounting-preserving rollback procedure available."
+        },
+        {
+          "key": "measures",
+          "line": 254,
+          "exactCurrentText": "The following are design targets for development calibration, not measured results or service guarantees. Choose the supported operating point from arrival loads of **1, 2, 4 and 8 cases** before testing. Measure actual active model calls, queue/model/orchestration time, p50/p95 latency, correct-completion throughput, CPU/RAM, errors/rate limits and usage. Processing includes queueing, inference and source handling; only recorded external buyer/supplier waiting is excluded. No parallel GPU capacity is assumed."
+        }
+      ],
+      "meaningForRevision": "Retain recovery/failure tests. Local app recovery and untested model-fleet failover remain distinct."
+    },
+    {
+      "id": "05.05",
+      "course": "FIFO, SJF, priority & EDF",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Partial: queueing is covered; fairness policy needs specificity",
+      "evidence": [
+        {
+          "key": "operation",
+          "line": 159,
+          "exactCurrentText": "These participants must accept their roles. Until permissions and operating decisions are in place, use permitted constructed/redacted inputs and keep confidential dispatch, live acquisition and external correspondence disabled. SQLite’s polling queue is the starting design; scaling changes follow measured load and separate review."
+        },
+        {
+          "key": "measures",
+          "line": 254,
+          "exactCurrentText": "The following are design targets for development calibration, not measured results or service guarantees. Choose the supported operating point from arrival loads of **1, 2, 4 and 8 cases** before testing. Measure actual active model calls, queue/model/orchestration time, p50/p95 latency, correct-completion throughput, CPU/RAM, errors/rate limits and usage. Processing includes queueing, inference and source handling; only recorded external buyer/supplier waiting is excluded. No parallel GPU capacity is assumed."
+        }
+      ],
+      "meaningForRevision": "State a simple shared-work waiting/fairness check if included. Do not silently add SJF/EDF, paid priorities or a new scheduler."
+    },
+    {
+      "id": "06.05",
+      "course": "Profiling, precision & debugging",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Partial: profiling covered; precision changes remain conditional",
+      "evidence": [
+        {
+          "key": "measures",
+          "line": 254,
+          "exactCurrentText": "The following are design targets for development calibration, not measured results or service guarantees. Choose the supported operating point from arrival loads of **1, 2, 4 and 8 cases** before testing. Measure actual active model calls, queue/model/orchestration time, p50/p95 latency, correct-completion throughput, CPU/RAM, errors/rate limits and usage. Processing includes queueing, inference and source handling; only recorded external buyer/supplier waiting is excluded. No parallel GPU capacity is assumed."
+        },
+        {
+          "key": "candidate",
+          "line": 150,
+          "exactCurrentText": "At Stage 1, record the host, application image, protected storage/backup arrangement, OIDC/TLS route, exact endpoint/configuration, regions, prices and accepted provider terms. If a gate fails, hold the study and obtain a reviewed candidate/resource revision; do not silently change provider, model size or quantization. No account, endpoint or deployment is created by this proposal. Interface and recovery details are in Technical note C."
+        }
+      ],
+      "meaningForRevision": "Keep profiling within the measured service. Lower precision is a separate reviewed candidate change, not automatically authorized by Use."
+    },
+    {
+      "id": "07.01",
+      "course": "Cluster / request / engine schedulers",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Existing worker/queue boundary; presentation can be clarified",
+      "evidence": [
+        {
+          "key": "operation",
+          "line": 159,
+          "exactCurrentText": "These participants must accept their roles. Until permissions and operating decisions are in place, use permitted constructed/redacted inputs and keep confidential dispatch, live acquisition and external correspondence disabled. SQLite’s polling queue is the starting design; scaling changes follow measured load and separate review."
+        },
+        {
+          "key": "roles",
+          "line": 126,
+          "exactCurrentText": "| Model-facing / southbound | One endpoint through AccountedModelService, with bounded calls, reserved attempts and durable usage records. | Output validity, latency, errors, known/unknown consumption and recovery without duplicate dispatch. |"
+        }
+      ],
+      "meaningForRevision": "Keep the existing app worker and case queues; explain their waiting states. No cluster scheduler is required."
+    },
+    {
+      "id": "07.03",
+      "course": "Quotas, priorities & admission",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Partial: existing case caps do not specify shared buyer/team capacity",
+      "evidence": [
+        {
+          "key": "operation",
+          "line": 159,
+          "exactCurrentText": "These participants must accept their roles. Until permissions and operating decisions are in place, use permitted constructed/redacted inputs and keep confidential dispatch, live acquisition and external correspondence disabled. SQLite’s polling queue is the starting design; scaling changes follow measured load and separate review."
+        },
+        {
+          "key": "measures",
+          "line": 254,
+          "exactCurrentText": "The following are design targets for development calibration, not measured results or service guarantees. Choose the supported operating point from arrival loads of **1, 2, 4 and 8 cases** before testing. Measure actual active model calls, queue/model/orchestration time, p50/p95 latency, correct-completion throughput, CPU/RAM, errors/rate limits and usage. Processing includes queueing, inference and source handling; only recorded external buyer/supplier waiting is excluded. No parallel GPU capacity is assumed."
+        }
+      ],
+      "meaningForRevision": "An explicit buyer/team admission-and-fairness requirement would add useful detail before shared use. Distinguish it from the current per-case caps."
+    },
+    {
+      "id": "07.04",
+      "course": "Preemption & cancellation",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Existing authority and recovery commitment",
+      "evidence": [
+        {
+          "key": "stop",
+          "line": 268,
+          "exactCurrentText": "Role acceptance uses the §4 duties and buyer controls: report which role introduced/caught each error and its effect on the package. Test direct tasks and coordinated handoffs, including criteria/brief changes, stale findings/offers, API/worker restarts, timeouts, receipts and buyer stop. Replay routine RFQs, confirmed answers, clarifications, follow-ups and bounded revisions without per-message buyer approval, then test the required holds/escalations for ambiguity, unsupported facts and authority exceptions. Preserve the current raw-reply-review path as a separate implementation test. The full fault pack and role checks are in Technical note D."
+        },
+        {
+          "key": "drain",
+          "line": 460,
+          "exactCurrentText": "Stop writers for consistent application backups and test restoration on an isolated copy. Cloud disk backups do not establish application consistency. Before migration, drain both writers and verify exit. SQLite WAL/ownership locks require a shared same-host filesystem. A code rollback keeps the upgraded database, documents, newer usage receipts and ownership proof. Use previous application source on the patched runtime with model dispatch disabled, then repair forward before resuming model work; an old backup must not erase newer reported or unknown consumption."
+        }
+      ],
+      "meaningForRevision": "Retain stop/reconciliation checks; stopping local dispatch must not imply remote cancellation or erased charges."
+    },
+    {
+      "id": "08.01",
+      "course": "Engine, model server, platform & replica",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Existing conditional host plan; class context missing",
+      "evidence": [
+        {
+          "key": "host",
+          "line": 146,
+          "exactCurrentText": "The CPU candidate is a **DigitalOcean Basic Regular Linux Droplet: 2 vCPU, 4 GiB RAM and 80 GiB SSD**, with daily disk backups. The model candidate is **IFM/K2-Horizon-7B on one Hugging Face Inference Endpoint using one AWS A10G 24 GB instance**. It uses token-authenticated HTTPS over the public network; private-link access is not assumed. Official sources and the dated cost scenario are in §11."
+        },
+        {
+          "key": "gates",
+          "line": 148,
+          "exactCurrentText": "Both candidates are unvalidated. Before accepting them, confirm availability/quota, processing regions, memory/context fit, output format across the five roles, timeouts/accounting, quality, latency, CPU/RAM, storage growth, queue contention, recovery and full cost. Optional encoder work also has to fit the CPU host. Pin the model revision/licence, serving image and response/reasoning configuration. The model-card serving recipe and custom-container support do not prove that their combination works for Saqr."
+        },
+        {
+          "key": "candidate",
+          "line": 150,
+          "exactCurrentText": "At Stage 1, record the host, application image, protected storage/backup arrangement, OIDC/TLS route, exact endpoint/configuration, regions, prices and accepted provider terms. If a gate fails, hold the study and obtain a reviewed candidate/resource revision; do not silently change provider, model size or quantization. No account, endpoint or deployment is created by this proposal. Interface and recovery details are in Technical note C."
+        }
+      ],
+      "meaningForRevision": "Add the confirmed two-GPU class comparison as a learning/feasibility step if decisions permit. Production hosting remains separately justified; no purchase or endpoint creation is approved."
+    },
+    {
+      "id": "08.02",
+      "course": "Startup, liveness, readiness & draining",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Partial: health checks do not fully specify service readiness/draining",
+      "evidence": [
+        {
+          "key": "measures",
+          "line": 254,
+          "exactCurrentText": "The following are design targets for development calibration, not measured results or service guarantees. Choose the supported operating point from arrival loads of **1, 2, 4 and 8 cases** before testing. Measure actual active model calls, queue/model/orchestration time, p50/p95 latency, correct-completion throughput, CPU/RAM, errors/rate limits and usage. Processing includes queueing, inference and source handling; only recorded external buyer/supplier waiting is excluded. No parallel GPU capacity is assumed."
+        },
+        {
+          "key": "drain",
+          "line": 460,
+          "exactCurrentText": "Stop writers for consistent application backups and test restoration on an isolated copy. Cloud disk backups do not establish application consistency. Before migration, drain both writers and verify exit. SQLite WAL/ownership locks require a shared same-host filesystem. A code rollback keeps the upgraded database, documents, newer usage receipts and ownership proof. Use previous application source on the patched runtime with model dispatch disabled, then repair forward before resuming model work; an old backup must not erase newer reported or unknown consumption."
+        }
+      ],
+      "meaningForRevision": "Make dependency readiness and safe shutdown explicit if included. Migration drain instructions and basic health probes are narrower than these service behaviours."
+    },
+    {
+      "id": "08.04",
+      "course": "Rolling, blue-green, canary, shadow & rollback",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Existing release/recovery commitment",
+      "evidence": [
+        {
+          "key": "recovery",
+          "line": 203,
+          "exactCurrentText": "4. Rehearse the target host and isolated restoration, then permitted shadow inputs and a separately released pilot. Keep the accounting-preserving rollback procedure available."
+        },
+        {
+          "key": "updates",
+          "line": 208,
+          "exactCurrentText": "Configuration moves from draft through validation to activation. AcademicRegistry holds permission-controlled assessment snapshots, reviewer assignments and local run records. The initial operating loop uses these, the existing usage view and a versioned batch/release report. The [sample manifest](/docs/reviews/2026-10-20-master-evidence-feasibility/sample-run-release-manifest.json) illustrates the structure; its actual hashes, participants, permissions, results and approvals are null. It is not a registry implementation or executed run. Hidden labels stay outside agent inputs, and original scores/failures are retained before adjudication."
+        },
+        {
+          "key": "drain",
+          "line": 460,
+          "exactCurrentText": "Stop writers for consistent application backups and test restoration on an isolated copy. Cloud disk backups do not establish application consistency. Before migration, drain both writers and verify exit. SQLite WAL/ownership locks require a shared same-host filesystem. A code rollback keeps the upgraded database, documents, newer usage receipts and ownership proof. Use previous application source on the patched runtime with model dispatch disabled, then repair forward before resuming model work; an old backup must not erase newer reported or unknown consumption."
+        }
+      ],
+      "meaningForRevision": "Keep one rehearsed update/rollback path with current usage retained. No need to implement every rollout strategy."
+    },
+    {
+      "id": "08.06",
+      "course": "Cache mechanisms & semantic similarity thresholds",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Existing source/cache safeguards",
+      "evidence": [
+        {
+          "key": "cache",
+          "line": 421,
+          "exactCurrentText": "Resolve current native permission/scope before ranking, vector loading and top-k. Missing, stale, partial, corrupt or over-budget optional caches fall back per pool with a visible reason; permission exceptions stop work. Cache construction does not change dates or canonical evidence. Keep **20 candidates/channel, RRF60, eight records/pool, six tool sources, five default model passages and a 25 KiB prompt limit**. These count records, not distinct suppliers. Freshness, all-condition coverage, supplier questions and complete final review still gate handoff."
+        }
+      ],
+      "meaningForRevision": "Keep current permissions/versions/freshness. A semantic whole-answer cache remains a separate unselected feature."
+    },
+    {
+      "id": "08.07",
+      "course": "RAG, top-K, reranking, adaptive retrieval & packing",
+      "savedChoice": "use",
+      "savedLabel": "Use in Saqr",
+      "pageRecommendation": "use",
+      "coverage": "Partial: retrieval already planned; dated implementation status differs",
+      "evidence": [
+        {
+          "key": "retrieval",
+          "line": 419,
+          "exactCurrentText": "**Optional hybrid:** use one reviewed local encoder, separate public/private caches and explicit finite builds. No query/startup downloads, hosted vector service, new discovery provider or reranker is introduced by the hybrid baseline. Real recorded-data retrieval remains BM25 until independently supported quality/cost/deployment evidence and separate promotion approval. Offline vector-only, matched lexical and hybrid results are diagnostics."
+        },
+        {
+          "key": "rerank",
+          "line": 423,
+          "exactCurrentText": "**Planned reranking:** the optional local scorer sits after permitted retrieval and before the eight-record cutoff. Retain exact lexical/semantic passages and the unchanged off path and shadow output. Recheck permission, scope, versions, lease and deadline before scoring/publishing. Keep Model Service, finite work/usage records, source dates and case authority. Candidate/token/timing/test limits belong to the separately approved implementation records, not product guarantees. This Master does not activate it."
+        }
+      ],
+      "meaningForRevision": "Keep and independently assess the existing retrieval stages. Updating dated implementation status is not quality promotion, a new vector-service purchase or permission to edit the other chat’s code."
+    }
+  ],
+  "pendingDecisions": [
+    {
+      "concepts": [
+        "02.02",
+        "02.03"
+      ],
+      "decision": "Does Use mean retain product intent but validate the engine features in class first?"
+    },
+    {
+      "concepts": [
+        "01.05"
+      ],
+      "decision": "Should the legacy Test first choice be expressed as the confirmed two-GPU class comparison?"
+    },
+    {
+      "concepts": [
+        "01.02",
+        "01.04"
+      ],
+      "decision": "Retain the user’s Later choices unless explicitly changed; core existing checks remain."
+    }
+  ],
+  "unselectedRowsPolicy": "No unrecorded row is an approved addition or deletion; existing approved Master commitments remain.",
+  "preserved": [
+    "Master text/hash",
+    "All original course-table files",
+    "Saved choices, filters and widths",
+    "Liked repository page",
+    "Other-chat implementation"
+  ]
+}

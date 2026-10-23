@@ -1,0 +1,58 @@
+--- before/build.py
++++ after/build.py
+@@ -61,17 +61,32 @@
+ 
+ 
+ def field(key,value,tag='span',cls=''):
+-    content=escape(value)
+-    if key=='now':
+-        for prefix in ('Works locally:', 'Implemented:', 'Class test pending:', 'Deferred:', 'Planned, not complete:'):
+-            if value.startswith(prefix):
+-                content='<strong class="status-prefix">'+escape(prefix)+'</strong>'+escape(value[len(prefix):])
++    return '<'+tag+' data-field="'+key+'"'+(' class="'+cls+'"' if cls else '')+'>'+escape(value)+'</'+tag+'>'
++
++
++def point_field(key,value,status=False):
++    # Preserve every character; only complete sentences become separate bullets.
++    prefix=''
++    text=value
++    if status:
++        for label in ('Works locally:', 'Implemented:', 'Class test pending:', 'Deferred:', 'Planned, not complete:'):
++            if text.startswith(label):
++                prefix='<strong class="status-prefix">'+escape(label)+'</strong>'
++                text=text[len(label):]
++                leading=re.match(r'\s*',text).group()
++                prefix+=escape(leading)
++                text=text[len(leading):]
+                 break
+-    return '<'+tag+' data-field="'+key+'"'+(' class="'+cls+'"' if cls else '')+'>'+content+'</'+tag+'>'
+-
+-
+-def block(label,key,value):
+-    return '<li class="cell-section"><strong class="cell-label label-'+key+'">'+escape(label)+'</strong> '+field(key,value)+'</li>'
++    parts=re.split(r'(?<=[.!?])(\s+)(?=[A-Z])',text)
++    items=''
++    for i in range(0,len(parts),2):
++        items+='<li>'+escape(parts[i])+'</li>'
++        if i+1<len(parts):items+=escape(parts[i+1])
++    return '<div data-field="'+key+'" class="field-outline">'+prefix+'<ul class="sub-bullets">'+items+'</ul></div>'
++
++
++def point_group(label,key,value):
++    return '<section class="cell-section"><strong class="cell-label label-'+key+'">'+escape(label)+'</strong> '+point_field(key,value)+'</section>'
+ 
+ 
+ def artwork(row):
+@@ -148,9 +163,9 @@
+         courses+='<p class="topic-source-links">'+link('#'+note_id,source_label)+' · '+link('#'+evidence_id,'Evidence')+'</p></div></div>'
+         note='<article class="topic-note" id="'+note_id+'" data-note-for="'+cid+'" data-week-group="'+group_id+'"><h3>'+link('#'+row['anchor'],cid+' · '+values['course-title'])+'</h3><div class="note-columns">'+coverage_notes+'<div class="topic-sources">'+source+'</div>'+evidence(row['evidence']).replace('<section class=', '<section id="'+evidence_id+'" class=',1)+'</div></article>'
+         supporting_notes.append(note)
+-        current='<ul class="cell-notes cell-bullets">'+field('now',values['now'],'li','cell-section')+block('Still missing:','gap',values['gap'])+'</ul>'
+-        plan=field('choice',CHOICES[row['choice']],'strong','decision-title choice-'+row['choice'])+'<ul class="cell-notes cell-bullets">'+field('action',values['action'],'li','cell-section')+block('Check:','done',values['done'])+'</ul>'
+-        value='<div class="value-body"><ul class="cell-notes cell-bullets decision-notes"><li class="cell-section">'+field('gain',values['gain'])+' '+field('cost',values['cost'])+'</li><li class="cell-section"><strong class="cell-label label-leave">Leave out:</strong> '+field('leave',values['leave'])+' '+field('why',values['why'])+'</li></ul></div>'
++        current='<div class="cell-notes structured-notes"><section class="cell-section">'+point_field('now',values['now'],status=True)+'</section>'+point_group('Still missing:','gap',values['gap'])+'</div>'
++        plan=field('choice',CHOICES[row['choice']],'strong','decision-title choice-'+row['choice'])+'<div class="cell-notes structured-notes"><section class="cell-section">'+point_field('action',values['action'])+'</section>'+point_group('Check:','done',values['done'])+'</div>'
++        value='<div class="value-body"><ul class="cell-notes cell-bullets decision-notes"><li class="cell-section">'+field('gain',values['gain'])+' '+point_field('cost',values['cost'])+'</li><li class="cell-section"><strong class="cell-label label-leave">Leave out:</strong> '+field('leave',values['leave'])+' '+point_field('why',values['why'])+'</li></ul></div>'
+         week_cell=''
+         if index==0:
+             week_cell='<th class="week-cell" rowspan="'+str(len(items))+'" scope="rowgroup"><div class="week-label"><p class="week-course">'+escape(course_name)+'</p>\n<a href="#'+group_id+'" aria-label="'+escape(course_name+' week '+str(row['week']),quote=True)+'"><span>Week </span><strong>'+str(row['week']).zfill(2)+'</strong></a>\n<p class="week-topic">'+escape(week_title)+'</p>\n<p class="week-count">'+str(len(items))+' topics</p></div></th>'

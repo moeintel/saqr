@@ -1,0 +1,1045 @@
+{
+  "date": "2026-10-21",
+  "authorization": "Clarify what each course concept gains, costs and needs to justify adoption, before Moe chooses what to include in Saqr’s proposal.",
+  "goal": "Moe decides → proposal before/after → approval → versioned proposal update; semantic meaning and context preserved.",
+  "weeks": 14,
+  "concepts": 80,
+  "records": {
+    "01.01": {
+      "before": {
+        "gain": "Cases survive supplier delays and buyer decisions.",
+        "cost": "More states/integrations; one model reply is not case completion."
+      },
+      "after": {
+        "gain": "A buyer can delegate work and resume the same sourcing case after delays.",
+        "cost": "Building the handoffs, saved state and exception handling takes more work than a chat demo.",
+        "worth": "Core product work: buyers need a completed sourcing task, not isolated agent replies."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "01.02": {
+      "before": {
+        "gain": "Better NLP and prompt choices.",
+        "cost": "Learn the internals; rebuilding transformers would delay sourcing features."
+      },
+      "after": {
+        "gain": "You can explain why long quotations, token limits and attention affect answers.",
+        "cost": "Learning takes time; rebuilding a transformer would compete with sourcing features.",
+        "worth": "Learn the concept for model/context decisions. Use an existing model rather than building one."
+      },
+      "existingRecommendation": "Learn only"
+    },
+    "01.03": {
+      "before": {
+        "gain": "Find the real source of buyer delay.",
+        "cost": "Instrumentation effort; provider internals may remain hidden."
+      },
+      "after": {
+        "gain": "You can identify whether retrieval, queues, reading the prompt or generating the answer causes delay.",
+        "cost": "Timing instrumentation takes work; an API may hide the model’s internal timings.",
+        "worth": "Measure before buying GPUs or tuning an engine, so effort targets an observed bottleneck."
+      },
+      "existingRecommendation": "Add next"
+    },
+    "01.04": {
+      "before": {
+        "gain": "Less repeated prompt processing.",
+        "cost": "Unique prefixes and answer generation gain nothing; host support/isolation vary."
+      },
+      "after": {
+        "gain": "Repeated role instructions may need less model computation on later calls.",
+        "cost": "Cache memory and isolation need management; generating new answer tokens still takes time.",
+        "worth": "Test if long prefixes repeat. Keep it only if end-to-end waiting improves without weakening data isolation."
+      },
+      "existingRecommendation": "Test first"
+    },
+    "01.05": {
+      "before": {
+        "gain": "Learn model fit and useful capacity.",
+        "cost": "More GPUs add communication, operating work and cost; benefit must be measured."
+      },
+      "after": {
+        "gain": "The class test can show whether two GPUs help model fit, concurrent cases or neither.",
+        "cost": "Setup, communication and operation consume time; two GPUs do not guarantee faster answers.",
+        "worth": "Useful class learning. Adopt a production configuration only after quality, waiting and full cost justify it."
+      },
+      "existingRecommendation": "Class test"
+    },
+    "01.06": {
+      "before": {
+        "gain": "Optimize buyer outcomes, not token counts.",
+        "cost": "Needs realistic labelled cases; tighter targets may cost more."
+      },
+      "after": {
+        "gain": "You judge Saqr by correct, timely sourcing outcomes instead of impressive token speed.",
+        "cost": "Realistic cases need scoring; stricter response targets may require extra capacity.",
+        "worth": "Core measurement before launch: define acceptable quality and waiting, then measure useful completions."
+      },
+      "existingRecommendation": "Add next"
+    },
+    "01.07": {
+      "before": {
+        "gain": "Identify helpful and harmful changes.",
+        "cost": "Tracking-server overhead; files may suffice for a small team."
+      },
+      "after": {
+        "gain": "You can identify which prompt, model or configuration improved or broke a result.",
+        "cost": "A separate tracking platform adds setup and upkeep; versioned files may already suffice.",
+        "worth": "Keep reproducible records now. Add MLflow if comparing or sharing runs becomes difficult with existing records."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "02.01": {
+      "before": {
+        "gain": "Avoid an endpoint that cannot handle real quotes.",
+        "cost": "Larger memory/context costs more; API GPU allocation stays hidden."
+      },
+      "after": {
+        "gain": "The class test reveals whether real quotations and concurrent requests fit GPU memory.",
+        "cost": "Longer context and more simultaneous requests consume memory; API internals may stay hidden.",
+        "worth": "Test before choosing a model or concurrency promise. Confirm the two GPUs’ actual specifications first."
+      },
+      "existingRecommendation": "Class test"
+    },
+    "02.02": {
+      "before": {
+        "gain": "More work per accelerator.",
+        "cost": "Throughput can increase waiting; scorer batching is separate."
+      },
+      "after": {
+        "gain": "An engine can work on several buyers’ model requests together, improving capacity.",
+        "cost": "Packing in more work can lengthen individual waits; larger batches consume more memory.",
+        "worth": "Test in class under overlapping requests. Keep settings that improve completed work within acceptable waiting."
+      },
+      "existingRecommendation": "Candidate for class"
+    },
+    "02.03": {
+      "before": {
+        "gain": "More active requests may fit.",
+        "cost": "Memory is still finite; engine support needs workload testing."
+      },
+      "after": {
+        "gain": "The serving engine may fit more active requests through better management of attention memory.",
+        "cost": "It cannot create unlimited memory; engine support and workload still determine capacity.",
+        "worth": "Use supported engine functionality in the class test. Building your own memory allocator adds little product value."
+      },
+      "existingRecommendation": "Candidate for class"
+    },
+    "02.04": {
+      "before": {
+        "gain": "Less repeated computation/context.",
+        "cost": "Long context costs memory; cached computation does not validate old supplier answers."
+      },
+      "after": {
+        "gain": "Stable shared instructions can be reused while current quotation evidence is supplied separately.",
+        "cost": "Long documents still consume memory; reusing computation does not verify an old supplier fact.",
+        "worth": "Test repeated instructions with current evidence. Do not use caching as a substitute for freshness checks."
+      },
+      "existingRecommendation": "Test first"
+    },
+    "02.05": {
+      "before": {
+        "gain": "Clear deployment and incident responsibility.",
+        "cost": "Managed hosting saves work but reduces control and visibility."
+      },
+      "after": {
+        "gain": "You know who must fix a case worker, database failure or model endpoint outage.",
+        "cost": "Managed serving reduces operational work but leaves some controls and measurements with the provider.",
+        "worth": "Define ownership now. Operate the model engine yourself only if control or measured economics warrants the burden."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "02.06": {
+      "before": {
+        "gain": "Efficient routing/scaling at larger demand.",
+        "cost": "Extra services, compatibility and transfer costs."
+      },
+      "after": {
+        "gain": "A larger owned serving fleet could route requests and allocate capacity more efficiently.",
+        "cost": "Each added component creates deployment, compatibility, transfer and incident work.",
+        "worth": "Learn the architecture. Add only the component a chosen class experiment or measured fleet problem actually needs."
+      },
+      "existingRecommendation": "Later"
+    },
+    "02.07": {
+      "before": {
+        "gain": "Faster diagnosis; fewer hidden costs.",
+        "cost": "Telemetry needs redaction/retention; prompts may contain confidential data."
+      },
+      "after": {
+        "gain": "A slow or failed case can be traced to the responsible stage and its accumulated cost.",
+        "cost": "Logs need storage, retention and redaction; recording full prompts can expose confidential material.",
+        "worth": "Join existing safe records first. Add telemetry only when it answers an operational or cost question."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "03.01": {
+      "before": {
+        "gain": "Choose hosting from relevant results.",
+        "cost": "Tests use quota/time; different model quality invalidates a simple speed comparison."
+      },
+      "after": {
+        "gain": "You can compare the class endpoint and API on tasks Saqr actually performs.",
+        "cost": "Setup and test calls use resources; different models or missed conditions make a speed-only comparison misleading.",
+        "worth": "High class value: compare matched tasks, quality, waiting and full cost before selecting production hosting."
+      },
+      "existingRecommendation": "Class test"
+    },
+    "03.02": {
+      "before": {
+        "gain": "Less wasted memory/recomputation.",
+        "cost": "Too much concurrency still adds delay or exhausts memory."
+      },
+      "after": {
+        "gain": "Better memory settings may reduce interrupted and recomputed requests under load.",
+        "cost": "Too much concurrency can still exhaust memory or increase waiting; tuning adds experiments.",
+        "worth": "Profile the class engine first. Tune only when memory pressure or recomputation is visible in the results."
+      },
+      "existingRecommendation": "Candidate for class"
+    },
+    "03.03": {
+      "before": {
+        "gain": "More responsive short requests.",
+        "cost": "Prompt wait, generation speed and throughput trade off; no universal setting."
+      },
+      "after": {
+        "gain": "Short buyer interactions may remain responsive while long quotations are being processed.",
+        "cost": "Favoring one request stage can worsen another; no setting optimizes every workload.",
+        "worth": "Compare mixed short/long class tasks. Keep a change only if its waiting/throughput balance suits Saqr."
+      },
+      "existingRecommendation": "Candidate for class"
+    },
+    "03.04": {
+      "before": {
+        "gain": "Less repeated prompt processing.",
+        "cost": "Needs repeated prefixes, isolation and cache capacity."
+      },
+      "after": {
+        "gain": "Later requests with identical prefixes can avoid repeating some prompt processing.",
+        "cost": "Unique prompts and answer generation gain little or nothing; cache capacity and isolation still matter.",
+        "worth": "Run cache off/on on repeated sourcing prompts. Keep it for measured end-to-end improvement, not a cache-hit count."
+      },
+      "existingRecommendation": "Test first"
+    },
+    "03.05": {
+      "before": {
+        "gain": "Retain local scoring without disclosure.",
+        "cost": "Artifact/runtime compatibility work; conversion proves no sourcing-quality gain."
+      },
+      "after": {
+        "gain": "Existing ONNX scoring can remain local; further compilation might speed a proven bottleneck.",
+        "cost": "Conversions create compatibility and maintenance work, without proving better supplier selection.",
+        "worth": "Keep the working scorer. Convert the main LLM only if profiling justifies it and quality remains acceptable."
+      },
+      "existingRecommendation": "Keep"
+    },
+    "03.06": {
+      "before": {
+        "gain": "Find launch capacity and queueing points.",
+        "cost": "Tests spend quota; retrieval speed is not whole-case performance."
+      },
+      "after": {
+        "gain": "You learn how many overlapping sourcing requests the class setup can serve acceptably.",
+        "cost": "Load tests consume resources and require realistic tasks; a fast retrieval step does not establish full-case speed.",
+        "worth": "Run before promising capacity. Compare normal and busy conditions, including errors and unfinished work."
+      },
+      "existingRecommendation": "Class test"
+    },
+    "04.01": {
+      "before": {
+        "gain": "Avoid duplicate orchestration.",
+        "cost": "Provider dependence versus infrastructure ownership/work."
+      },
+      "after": {
+        "gain": "Saqr keeps case coordination while the chosen model host handles generation.",
+        "cost": "Owning an inference fleet adds operating work; using a provider leaves a dependency.",
+        "worth": "Keep the boundary. Add Dynamo only for a serving requirement, not because Saqr has five business agents."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "04.02": {
+      "before": {
+        "gain": "Less repeated prompt work.",
+        "cost": "Cache-rich workers may be busy; affinity can worsen queues."
+      },
+      "after": {
+        "gain": "A request may reuse prompt computation already held by one of several model workers.",
+        "cost": "The worker with the best cache may also be busiest, increasing its queue.",
+        "worth": "A class candidate with separate replicas and repeated prompts. There is no worker choice in one split model replica."
+      },
+      "existingRecommendation": "Candidate for class"
+    },
+    "04.03": {
+      "before": {
+        "gain": "Separate prompt and generation capacity.",
+        "cost": "KV transfer, networking and idle pools may erase gains."
+      },
+      "after": {
+        "gain": "Separate prompt-processing and answer-generation workers may reduce interference between those stages.",
+        "cost": "Moving model state and keeping separate pools busy can cost more than the delay saved.",
+        "worth": "A conditional class comparison if the model fits and transfers are supported; production needs a measured net benefit."
+      },
+      "existingRecommendation": "Candidate for class"
+    },
+    "04.04": {
+      "before": {
+        "gain": "Enables that distributed design.",
+        "cost": "Extra transfer/security/recovery paths; not supplier-evidence storage."
+      },
+      "after": {
+        "gain": "A selected distributed design can move attention state between model workers.",
+        "cost": "Transfers add compatibility, security and failure handling; this is separate from storing supplier evidence.",
+        "worth": "Use the supported transfer mechanism only when the chosen class design requires it; skip a standalone NIXL build."
+      },
+      "existingRecommendation": "Candidate for class"
+    },
+    "04.05": {
+      "before": {
+        "gain": "Match capacity to demand.",
+        "cost": "Startup delay, headroom and controller operations cost money."
+      },
+      "after": {
+        "gain": "An owned fleet could add or place capacity as demand changes.",
+        "cost": "Scaling controllers need operations, startup time and paid spare capacity; poor forecasts waste resources.",
+        "worth": "Defer until measured demand exceeds simple capacity management. Two class GPUs alone do not justify a fleet platform."
+      },
+      "existingRecommendation": "Later"
+    },
+    "04.06": {
+      "before": {
+        "gain": "Buyers resume instead of restarting.",
+        "cost": "State-handling work; model fallback can change answer quality."
+      },
+      "after": {
+        "gain": "A buyer’s case can continue after a worker failure without blindly repeating external actions.",
+        "cost": "Recovery needs careful state/accounting checks; a fallback model may produce different results.",
+        "worth": "Core reliability work before live use. Test saved progress and duplicate prevention, not just process restart."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "05.01": {
+      "before": {
+        "gain": "Better model/context/hosting decisions.",
+        "cost": "Profiling takes time; hardware work alone adds no sourcing feature."
+      },
+      "after": {
+        "gain": "You learn whether compute, memory or communication limits the class setup.",
+        "cost": "Profiling takes time and adds no buyer-facing feature on its own.",
+        "worth": "Useful before optimizing or buying hardware: use the result to choose a model, context limit or serving layout."
+      },
+      "existingRecommendation": "Class test"
+    },
+    "05.02": {
+      "before": {
+        "gain": "More concurrency/failure headroom.",
+        "cost": "Replica cost and routing; training replication is different."
+      },
+      "after": {
+        "gain": "Two independent model copies could serve different buyers at the same time.",
+        "cost": "Each copy needs memory and operating capacity; request routing becomes another responsibility.",
+        "worth": "A class candidate if the model fits each GPU. Compare concurrent throughput; this does not make one answer inherently faster."
+      },
+      "existingRecommendation": "Candidate for class"
+    },
+    "05.03": {
+      "before": {
+        "gain": "Makes a larger selected model fit.",
+        "cost": "Communication and empty stages may increase latency/cost."
+      },
+      "after": {
+        "gain": "Splitting model layers can make a chosen model fit across devices.",
+        "cost": "Transfers and idle stages may increase response time; five business agents are not five model stages.",
+        "worth": "Compare in class if a model split is justified. Prefer a simpler viable setup unless the split earns its cost."
+      },
+      "existingRecommendation": "Candidate for class"
+    },
+    "05.04": {
+      "before": {
+        "gain": "Better serving efficiency.",
+        "cost": "Policy complexity; other workloads’ results may not transfer."
+      },
+      "after": {
+        "gain": "One controlled engine/routing comparison can reveal a useful efficiency improvement.",
+        "cost": "Trying every policy consumes class time and makes it harder to explain the cause of a result.",
+        "worth": "Choose one comparison with Manzoor tied to an observed bottleneck; adopt only a repeatable improvement."
+      },
+      "existingRecommendation": "Candidate for class"
+    },
+    "05.05": {
+      "before": {
+        "gain": "Responsive buyer interactions.",
+        "cost": "Priority can starve background work; duration predictions can be wrong."
+      },
+      "after": {
+        "gain": "Quick buyer tasks need not wait behind long background jobs.",
+        "cost": "Priority can starve research work; estimates of job duration can be wrong.",
+        "worth": "Measure queue delays first. Add simple priority with aging only if it solves a visible fairness or responsiveness problem."
+      },
+      "existingRecommendation": "Test first"
+    },
+    "05.06": {
+      "before": {
+        "gain": "Potentially better useful capacity.",
+        "cost": "Feedback can oscillate/miss deadlines; separate from ACC."
+      },
+      "after": {
+        "gain": "A serving controller could adjust batching as demand changes.",
+        "cost": "Feedback adds tuning and instability risk; it is a different controller from Saqr’s ACC.",
+        "worth": "Defer until a controlled engine shows a repeatable limit that fixed policies cannot solve."
+      },
+      "existingRecommendation": "Later"
+    },
+    "06.01": {
+      "before": {
+        "gain": "Spot inefficient hardware use.",
+        "cost": "No direct feature; unnecessary pipelines add work."
+      },
+      "after": {
+        "gain": "You can see when a selected model pipeline leaves GPUs waiting rather than doing useful work.",
+        "cost": "Measuring and balancing stages adds work; an unnecessary pipeline creates its own inefficiency.",
+        "worth": "Useful class analysis if pipeline serving is selected. Otherwise learn the concept without adding infrastructure."
+      },
+      "existingRecommendation": "Candidate for class"
+    },
+    "06.02": {
+      "before": {
+        "gain": "Fit a justified larger model.",
+        "cost": "Extra GPUs and synchronization may add cost without better sourcing."
+      },
+      "after": {
+        "gain": "Splitting model calculations may make a justified model fit on the two class GPUs.",
+        "cost": "GPUs must communicate and synchronize; extra devices need not improve answer quality or speed.",
+        "worth": "Test supported tensor parallelism in class. Compare one GPU if feasible; production adoption needs a quality/cost case."
+      },
+      "existingRecommendation": "Candidate for class"
+    },
+    "06.03": {
+      "before": {
+        "gain": "Avoid false architecture claims.",
+        "cost": "MoE alone guarantees neither lower cost nor better answers; host dependence remains."
+      },
+      "after": {
+        "gain": "You can distinguish a model’s internal experts from Saqr’s five sourcing roles.",
+        "cost": "Expert distribution depends on the model and engine; MoE does not guarantee cheaper or better sourcing.",
+        "worth": "Understand it when selecting the class model. Use host support; do not build expert routing around business-agent names."
+      },
+      "existingRecommendation": "Use provider"
+    },
+    "06.04": {
+      "before": {
+        "gain": "Could support a demanding future model.",
+        "cost": "Interconnects and multiple split modes complicate operations."
+      },
+      "after": {
+        "gain": "A demanding future model might use several forms of distribution together.",
+        "cost": "More device/network layouts increase debugging and operations work.",
+        "worth": "Defer unless the chosen model or measured demand requires it. Two available GPUs do not by themselves create that need."
+      },
+      "existingRecommendation": "Later"
+    },
+    "06.05": {
+      "before": {
+        "gain": "Work on the actual bottleneck.",
+        "cost": "Profiling/labels cost time; lower precision may hurt extraction/ranking."
+      },
+      "after": {
+        "gain": "You can focus effort on the slow component and test lighter model representations safely.",
+        "cost": "Profiling and labelled checks take time; lower precision can change extraction or ranking results.",
+        "worth": "Measure first. Keep the change only if required condition accuracy is preserved and the resource or waiting improvement matters."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "07.01": {
+      "before": {
+        "gain": "Predictable service and ownership.",
+        "cost": "Limits create waits; several layers still need monitoring."
+      },
+      "after": {
+        "gain": "Case queues and model-serving limits can be managed without confusing their responsibilities.",
+        "cost": "Limits create waiting; application and engine queues still need joint monitoring.",
+        "worth": "Keep existing leases. Add visible queue/concurrency controls when buyers share the service; map class GPU limits separately."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "07.02": {
+      "before": {
+        "gain": "Better use of spare capacity.",
+        "cost": "Isolation, interference and hardware support differ."
+      },
+      "after": {
+        "gain": "Compatible GPU-sharing techniques may use otherwise idle capacity.",
+        "cost": "Sharing can introduce interference or weaker isolation; hardware support varies.",
+        "worth": "Defer unless you actually need shared accelerators. A class test is useful only with a clear sharing/isolation question."
+      },
+      "existingRecommendation": "Later"
+    },
+    "07.03": {
+      "before": {
+        "gain": "Predictable service and customer spending.",
+        "cost": "Queueing/rejection reduces apparent throughput but contains overload."
+      },
+      "after": {
+        "gain": "One busy buyer is less likely to consume the service or another buyer’s budget.",
+        "cost": "Some work must queue or be refused, reducing apparent throughput.",
+        "worth": "Worth before a multi-buyer pilot: extend existing caps into clear waiting, fair admission and overload behavior."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "07.04": {
+      "before": {
+        "gain": "Safer buyer control; fewer duplicates.",
+        "cost": "Workflow cancellation may not cancel provider computation."
+      },
+      "after": {
+        "gain": "Buyers can stop a case while Saqr retains progress and known or uncertain charges.",
+        "cost": "Stopping the workflow may not stop computation already running at the model provider.",
+        "worth": "Keep the control. Show in-flight work honestly and reconcile before retrying; do not promise instant refunds or cancellation."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "07.05": {
+      "before": {
+        "gain": "Keeps focus on sourcing delivery.",
+        "cost": "Delegates placement; an owned cluster may change the need."
+      },
+      "after": {
+        "gain": "A future cluster could coordinate jobs that require several GPUs together.",
+        "cost": "A gang scheduler adds a system to run when the launch workload may not need cluster placement.",
+        "worth": "Skip for launch; allocate the class devices simply. Revisit only when real multi-device placement becomes a constraint."
+      },
+      "existingRecommendation": "Skip for launch"
+    },
+    "08.01": {
+      "before": {
+        "gain": "A supportable NLP dependency.",
+        "cost": "API simplicity versus self-hosting control, fixed cost and staffing."
+      },
+      "after": {
+        "gain": "You can choose a model host that meets Saqr’s quality, privacy and operating needs.",
+        "cost": "An API reduces setup work but creates provider dependence; owned hosting adds idle cost and operating responsibility.",
+        "worth": "Use the class test to learn the difference. Choose production hosting from measured workload and support requirements."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "08.02": {
+      "before": {
+        "gain": "Avoid dropped or doomed requests.",
+        "cost": "Probe logic/thresholds can trigger unnecessary restarts."
+      },
+      "after": {
+        "gain": "New requests can avoid an unready dependency while existing work is shut down safely.",
+        "cost": "Incorrect health checks can cause unnecessary restarts or block healthy work.",
+        "worth": "Add appropriate readiness and shutdown behavior to the target deployment. Kubernetes itself is an optional implementation choice."
+      },
+      "existingRecommendation": "Add next"
+    },
+    "08.03": {
+      "before": {
+        "gain": "Predictable first requests.",
+        "cost": "Warm workers cost idle resources; cold workers add wait."
+      },
+      "after": {
+        "gain": "You can predict how long the first buyer request waits after model startup.",
+        "cost": "Keeping workers warm spends idle resources; starting them on demand makes the buyer wait.",
+        "worth": "Measure cold/warm class behavior. Pay for warm production capacity only when the response requirement justifies the idle cost."
+      },
+      "existingRecommendation": "Test first"
+    },
+    "08.04": {
+      "before": {
+        "gain": "Fewer buyers exposed to bad changes.",
+        "cost": "Extra inference/capacity cost; shadow actions must never send twice."
+      },
+      "after": {
+        "gain": "Bad releases can affect fewer buyers and have a tested recovery path.",
+        "cost": "Parallel or shadow serving uses extra resources; shadow actions must never send duplicate supplier messages.",
+        "worth": "Keep staged rollout/rollback. Choose the simplest method that tests compatibility and limits exposure at your current scale."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "08.05": {
+      "before": {
+        "gain": "Potential savings on easy tasks.",
+        "cost": "Routing errors and fallback work can erase savings or hurt extraction."
+      },
+      "after": {
+        "gain": "A smaller model might handle a simple task with less generation cost.",
+        "cost": "Wrong routing, extra checks and fallback calls can remove savings or lose important quotation conditions.",
+        "worth": "Test one bounded task against the single-model baseline. Keep the split only if total cost falls with acceptable quality and waiting."
+      },
+      "existingRecommendation": "Test first"
+    },
+    "08.06": {
+      "before": {
+        "gain": "Less repeated work.",
+        "cost": "Similar text can hide different conditions/rights; invalidation adds maintenance."
+      },
+      "after": {
+        "gain": "Safe reuse avoids repeating already-valid work.",
+        "cost": "Similar requests can differ in prices, permissions or requirements; maintaining correct invalidation takes effort.",
+        "worth": "Keep existing guarded caches. Consider answer reuse only for stable, low-risk material with the required access/freshness checks."
+      },
+      "existingRecommendation": "Keep"
+    },
+    "08.07": {
+      "before": {
+        "gain": "Find/prioritize evidence keywords miss.",
+        "cost": "Embedding storage/builds and reranking add latency; small context can drop conditions."
+      },
+      "after": {
+        "gain": "Retrieval can surface relevant supplier evidence that exact keywords miss and prioritize useful passages.",
+        "cost": "Embeddings need builds/storage; reranking adds delay. Cutting context too far can omit mandatory conditions.",
+        "worth": "Keep the working stages while evaluating them. Retain or tune each using labelled queries, condition coverage, waiting and cost."
+      },
+      "existingRecommendation": "Test first"
+    },
+    "08.08": {
+      "before": {
+        "gain": "Viable cost per useful outcome.",
+        "cost": "Cheap models/prompts can miss conditions; review/evaluation also cost."
+      },
+      "after": {
+        "gain": "You can assess whether a correct sourcing outcome costs enough to support a viable service.",
+        "cost": "Cheap calls can create expensive corrections; human review, infrastructure and evaluation also consume resources.",
+        "worth": "Add outcome-linked costing now. Judge savings only while quality and waiting remain acceptable; the planned study is still unexecuted."
+      },
+      "existingRecommendation": "Add next"
+    },
+    "08.09": {
+      "before": {
+        "gain": "Fewer unexplained stuck cases.",
+        "cost": "Telemetry/testing effort; private text must be redacted."
+      },
+      "after": {
+        "gain": "A stuck or overloaded case becomes diagnosable before it repeatedly disappoints buyers.",
+        "cost": "Instrumentation and failure tests take work; logs must avoid exposing private case text.",
+        "worth": "Extend existing traces for actual blind spots, then rehearse queue, dependency and recovery failures rather than adding dashboards alone."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "08.10": {
+      "before": {
+        "gain": "Better performance on a stable task.",
+        "cost": "Needs permitted labels, training/evaluation and adapter operations; not fresh supplier facts."
+      },
+      "after": {
+        "gain": "Later adaptation might improve a stable sourcing task that the base model repeatedly mishandles.",
+        "cost": "Permitted training labels, evaluation and adapter maintenance are substantial; training does not refresh supplier facts.",
+        "worth": "Later capstone work, after errors remain despite better evidence, prompts and controls. Do not add training merely to use the technique."
+      },
+      "existingRecommendation": "Later"
+    },
+    "08.11": {
+      "before": {
+        "gain": "Less idle memory across seldom-used models.",
+        "cost": "Loading/eviction and contention can worsen waits."
+      },
+      "after": {
+        "gain": "Several rarely used models might share serving capacity rather than each occupying idle memory.",
+        "cost": "Loading, eviction and contention can slow buyers and complicate operation.",
+        "worth": "Defer until multiple generation models are justified and measurements show meaningful idle-resource waste."
+      },
+      "existingRecommendation": "Later"
+    },
+    "08.12": {
+      "before": {
+        "gain": "Lower idle hosting spend.",
+        "cost": "Cold starts delay requests; a per-call API cannot be paused like an owned GPU."
+      },
+      "after": {
+        "gain": "A suitable hosted endpoint could avoid some charges while unused.",
+        "cost": "Restarting creates cold-start delays; a per-call API and class GPU allocation have different charging/control models.",
+        "worth": "Test only after choosing a host that supports pausing and changes the bill; keep it if idle savings justify the wait."
+      },
+      "existingRecommendation": "Test first"
+    },
+    "08.13": {
+      "before": {
+        "gain": "Credible customer limits and capacity budgets.",
+        "cost": "Spare capacity costs; high utilization increases queues and failure exposure."
+      },
+      "after": {
+        "gain": "You can set credible limits for simultaneous buyers and reserve capacity for disruption.",
+        "cost": "Unused headroom costs resources; running near maximum capacity can create long queues.",
+        "worth": "Measure class capacity at acceptable quality/waiting. Use it to plan a pilot; collection quotas alone do not measure inference capacity."
+      },
+      "existingRecommendation": "Add next"
+    },
+    "09.01": {
+      "before": {
+        "gain": "Potentially lower generation cost.",
+        "cost": "Wrong routes, fallback calls and more model versions add risk."
+      },
+      "after": {
+        "gain": "Routing simple tasks to a cheaper model could reduce generation spend.",
+        "cost": "Routing mistakes, fallback calls and multiple model versions add testing and maintenance.",
+        "worth": "Test one task split through Model Service first. Add a routing platform only if the simpler comparison establishes a need."
+      },
+      "existingRecommendation": "Test first"
+    },
+    "09.02": {
+      "before": {
+        "gain": "Balance queues and prefix reuse.",
+        "cost": "Extra services/metadata; cache affinity can overload a worker."
+      },
+      "after": {
+        "gain": "Several replicas can balance request queues while reusing cached prompt computation.",
+        "cost": "Routing metadata and extra services need operation; over-favoring one cache can worsen its queue.",
+        "worth": "A class candidate with separate replicas. A single model split across both GPUs provides no replica choice to route between."
+      },
+      "existingRecommendation": "Candidate for class"
+    },
+    "09.03": {
+      "before": {
+        "gain": "Smaller queues during predictable bursts.",
+        "cost": "Wrong forecasts cause idle bills or late capacity."
+      },
+      "after": {
+        "gain": "Extra capacity could arrive before a predictable burst of sourcing requests.",
+        "cost": "Wrong forecasts create idle bills or capacity that arrives too late; separate serving pools add complexity.",
+        "worth": "Defer until demand and startup measurements show why fixed/simple capacity is inadequate."
+      },
+      "existingRecommendation": "Later"
+    },
+    "09.04": {
+      "before": {
+        "gain": "Less manual work with a recovery path.",
+        "cost": "Broad autonomy risks outages/spend; scripts may suffice."
+      },
+      "after": {
+        "gain": "Reviewed deployment and recovery scripts can reduce repetitive operations work.",
+        "cost": "Autonomous infrastructure changes can cause outages, widen access or increase bills.",
+        "worth": "Keep bounded scripts and approval for consequential changes. Add an operations agent only if it solves work scripts cannot."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "10.01": {
+      "before": {
+        "gain": "Focus on buyer-visible failures.",
+        "cost": "Tighter targets cost capacity/support; premature SLAs create commercial risk."
+      },
+      "after": {
+        "gain": "You can prioritize failures that stop buyers obtaining a useful result.",
+        "cost": "Tighter targets need capacity/support; premature contractual guarantees create obligations you may not meet.",
+        "worth": "Set a few internal pilot targets first. Offer an SLA only after repeatable operating evidence supports it."
+      },
+      "existingRecommendation": "Add next"
+    },
+    "10.02": {
+      "before": {
+        "gain": "Limits cascading failures and repeat work.",
+        "cost": "Retries add load/cost; aggressive cutoffs reject useful work."
+      },
+      "after": {
+        "gain": "One failing dependency is less likely to trigger repeated calls and wider failure.",
+        "cost": "Retries increase load and bills; strict timeouts or overload rejection can discard useful work.",
+        "worth": "Keep bounded retries/reconciliation. Fill measured breaker or overload gaps while preserving progress and avoiding duplicate external actions."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "10.03": {
+      "before": {
+        "gain": "Recreate and review environments.",
+        "cost": "State/secrets/provider work; managed platforms may need less IaC."
+      },
+      "after": {
+        "gain": "A reviewed, versioned deployment definition can recreate an environment.",
+        "cost": "Infrastructure state, secrets and provider configuration require ongoing care.",
+        "worth": "Choose one reproducible approach when hosting is chosen. Use Terraform if it improves on the platform’s simpler deployment path."
+      },
+      "existingRecommendation": "Add next"
+    },
+    "10.04": {
+      "before": {
+        "gain": "Reuse familiar tooling.",
+        "cost": "More dependencies; duplicate stacks add state/ownership risk."
+      },
+      "after": {
+        "gain": "Pulumi can express deployment changes using a programming workflow your team knows.",
+        "cost": "It adds dependencies and its own state; maintaining both it and Terraform duplicates responsibility.",
+        "worth": "Choose it instead of another stack if it fits the team and target host. Do not adopt two tools to cover two lectures."
+      },
+      "existingRecommendation": "Choose one"
+    },
+    "10.05": {
+      "before": {
+        "gain": "Safer recovery; fewer surprises.",
+        "cost": "Data rollback is harder than code; restores can lose updates."
+      },
+      "after": {
+        "gain": "Unexpected environment changes and failed releases can be detected and recovered more safely.",
+        "cost": "Restoring data can lose later updates or revive old permissions; recovery needs rehearsal.",
+        "worth": "Core before live use: test target restore with current access, case versions and usage, not just a successful backup command."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "11.01": {
+      "before": {
+        "gain": "Realistic pricing and limits.",
+        "cost": "Rates/accounting need upkeep; zero API price is not zero total cost."
+      },
+      "after": {
+        "gain": "You can price a case using its real model, retrieval, storage and operating work.",
+        "cost": "Usage/rate records need upkeep; free university quota does not establish a commercial margin.",
+        "worth": "Keep full accounting now. Estimate paid operating costs separately before pricing a customer service."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "11.02": {
+      "before": {
+        "gain": "Avoid uneconomic API or GPU bills.",
+        "cost": "Class access does not prove cheap production; GPUs need staffing, API terms can change."
+      },
+      "after": {
+        "gain": "You can compare paying per API request with paying to operate serving capacity.",
+        "cost": "Owned GPUs incur idle time and operations; API costs/terms depend on the provider.",
+        "worth": "Use class measurements plus realistic paid costs and demand. University access alone cannot establish production break-even."
+      },
+      "existingRecommendation": "Test first"
+    },
+    "11.03": {
+      "before": {
+        "gain": "Less hidden repeat work.",
+        "cost": "Short context/caps can force clarification or incomplete answers."
+      },
+      "after": {
+        "gain": "Fewer repeated prompts and loops may reduce the cost and waiting hidden inside one case.",
+        "cost": "Aggressive caps or short context can force clarification or leave the case incomplete.",
+        "worth": "Keep deterministic controls and measure each stage. Reduce repetition while preserving mandatory conditions and useful completion."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "11.04": {
+      "before": {
+        "gain": "Savings without losing useful results.",
+        "cost": "Combined changes hide causes; cheap errors cost correction/trust."
+      },
+      "after": {
+        "gain": "A controlled optimization may reduce resources without making the sourcing result less useful.",
+        "cost": "Combining several changes hides their effects; precision, caching or routing changes can introduce different errors.",
+        "worth": "Change one factor at a time; retain it only after checking conditions, buyer waits and the full correction-inclusive cost."
+      },
+      "existingRecommendation": "Test first"
+    },
+    "11.05": {
+      "before": {
+        "gain": "Predictable spend; fewer runaway cases.",
+        "cost": "Caps can stop useful work; cloud costs need separate controls."
+      },
+      "after": {
+        "gain": "Buyer/team budgets can stop runaway work and make future spending visible.",
+        "cost": "Caps may stop a valuable investigation; model allowances do not cover every infrastructure bill.",
+        "worth": "Extend deterministic forecasts and alerts around existing caps. Defer an extra cost agent while those controls meet the need."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "12.01": {
+      "before": {
+        "gain": "Clear ownership without product clutter.",
+        "cost": "Responsibilities still need owners; extra personas add coordination/model cost."
+      },
+      "after": {
+        "gain": "Operations, reliability and cost have named responsibilities rather than becoming everyone’s problem.",
+        "cost": "Owners still need time and accountability; extra autonomous personas add coordination and model calls.",
+        "worth": "Assign these duties to people and existing controls first. They need not become extra sourcing agents."
+      },
+      "existingRecommendation": "Keep"
+    },
+    "12.02": {
+      "before": {
+        "gain": "Current recommendations and supplier replies.",
+        "cost": "More blocking/recomputation and occasional buyer intervention."
+      },
+      "after": {
+        "gain": "A changed brief or quotation can invalidate an earlier recommendation before it is used.",
+        "cost": "Stopping stale work creates recomputation, waiting and occasional buyer clarification.",
+        "worth": "Keep version checks: current, supported decisions justify the delay. Reduce repeated work without accepting stale authority."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "12.03": {
+      "before": {
+        "gain": "Defensible buyer-led decisions.",
+        "cost": "Missing evidence can delay selection; ranking cannot invent proof."
+      },
+      "after": {
+        "gain": "Only eligible, authorized offers reach the comparison, with decision reasons the buyer can inspect.",
+        "cost": "Missing proof can delay selection, and hard conditions may leave no eligible supplier.",
+        "worth": "Keep deterministic gates. Ask for missing evidence or buyer-approved changes instead of letting ranking override a requirement."
+      },
+      "existingRecommendation": "Keep"
+    },
+    "12.04": {
+      "before": {
+        "gain": "Less repetitive work; buyer keeps authority.",
+        "cost": "Too many approvals reduce convenience; too few risk unauthorized commitments."
+      },
+      "after": {
+        "gain": "Routine correspondence can run without asking the buyer to approve every message.",
+        "cost": "Broad authority risks commitments; narrow authority and too many exceptions can return most work to the buyer.",
+        "worth": "Use clear limits and test exception frequency. Keep buyer approval for material changes and commercial commitments."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "13.01": {
+      "before": {
+        "gain": "Delegate a case, not five isolated tools.",
+        "cost": "Mailbox integration, waiting, reply understanding and delivery reconciliation remain substantial; live mail disabled."
+      },
+      "after": {
+        "gain": "A buyer could delegate research, supplier exchanges and comparison as one continuous case.",
+        "cost": "Outlook integration, delayed replies, negotiation limits and uncertain deliveries require substantial work; live email is unfinished.",
+        "worth": "Core product direction, delivered in stages. Validate quotation readiness first, then controlled correspondence and approved final notices."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "13.02": {
+      "before": {
+        "gain": "Fewer unauthorized disclosures/actions.",
+        "cost": "Controls can block useful work; prompts alone cannot enforce permissions."
+      },
+      "after": {
+        "gain": "A document or wrong-case request is less likely to expose data or trigger an unauthorized action.",
+        "cost": "Permission and malicious-input tests take effort; stricter controls sometimes block legitimate work.",
+        "worth": "Keep enforceable role/case/tool boundaries before live integrations. Model instructions alone cannot provide that protection."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "13.03": {
+      "before": {
+        "gain": "Revisit decisions when terms change.",
+        "cost": "Fresh checks and review take time; stored evidence needs access, retention and maintenance controls."
+      },
+      "after": {
+        "gain": "The buyer can inspect the original evidence and revisit a recommendation when terms change.",
+        "cost": "Checking freshness, permissions and interpretations adds review time and continuing storage/maintenance.",
+        "worth": "Core for defensible sourcing. Reuse permitted current support; investigate or disclose gaps instead of treating stored text as proof."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "13.04": {
+      "before": {
+        "gain": "Routine autonomy with commercial control.",
+        "cost": "Needs reliable integration/escalation; per-message approval defeats much of the value."
+      },
+      "after": {
+        "gain": "The buyer retains commercial authority while routine permitted exchanges can proceed automatically.",
+        "cost": "Exceptions need reliable delivery and escalation; blanket per-message approval erodes the time-saving proposition.",
+        "worth": "Finish approval, spend and final-notice controls before live use; measure how much work still returns to the buyer."
+      },
+      "existingRecommendation": "Keep & finish"
+    },
+    "13.05": {
+      "before": {
+        "gain": "Keep NLP/agents that earn their place.",
+        "cost": "Needs permitted data/human review; regression passes alone prove no customer value."
+      },
+      "after": {
+        "gain": "You can see whether new agent/NLP features improve complete sourcing outcomes or introduce regressions.",
+        "cost": "Permitted cases and independent human scoring take time; passing engineered tests does not prove customer demand.",
+        "worth": "Add full-case evaluation before claiming improvement. Keep the simpler baseline when added complexity has no demonstrated benefit."
+      },
+      "existingRecommendation": "Add next"
+    },
+    "14.01": {
+      "before": {
+        "gain": "Find launch blockers.",
+        "cost": "Time/quota cost; simulated replies do not prove live mailbox operation."
+      },
+      "after": {
+        "gain": "Normal, busy and failure scenarios can reveal what blocks a credible pilot.",
+        "cost": "Rehearsals use time/resources; simulated supplier replies cannot validate a live mailbox.",
+        "worth": "Include the planned two-GPU class test and supported failure scenarios; confirm the locked lesson’s detailed expectations with Manzoor."
+      },
+      "existingRecommendation": "Add next"
+    },
+    "14.02": {
+      "before": {
+        "gain": "Aligned product/technical priorities.",
+        "cost": "Requires upkeep; unmeasured claims create false confidence."
+      },
+      "after": {
+        "gain": "You can explain why each selected technique belongs in Saqr and what would change the decision.",
+        "cost": "Evidence and decision records need upkeep; adding tools without a reason expands scope.",
+        "worth": "Record your choices here, then prepare proposal changes for approval. Keep untested benefits and pending work explicit."
+      },
+      "existingRecommendation": "Keep & finish"
+    }
+  },
+  "averageCellWords": 42.9,
+  "maximumCellWords": 50,
+  "semanticChecks": [
+    "No new feature, model, technique or infrastructure is implemented or selected.",
+    "Every current-state fact, column-four recommendation and buyer boundary is unchanged.",
+    "Current hybrid/TinyBERT remains working locally with independent gains unproven; existing stages are evaluated rather than proposed as new.",
+    "Planned two-GPU class work remains useful learning; named techniques require feasible hardware/model support and are not commitments.",
+    "Separate replicas increase concurrent capacity; a split replica is not a set of independent worker choices.",
+    "Prefix computation reuse is distinct from answer reuse, freshness and evidence permissions.",
+    "Core sourcing/control work has value beyond speed; comparison still needs condition accuracy, buyer authority and complete cost.",
+    "Training remains later capstone work; live email, GPU results and the 240-run study remain unestablished.",
+    "The university example stays hypothetical; no new buyer proof, gains or money/time estimates are invented."
+  ],
+  "technicalReferencesCheckedOn": "2026-10-21",
+  "technicalReferences": {
+    "prefix": [
+      "vLLM · prefix caching",
+      "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/"
+    ],
+    "tuning": [
+      "vLLM · optimization and tuning",
+      "https://docs.vllm.ai/en/latest/configuration/optimization/"
+    ],
+    "parallel": [
+      "vLLM · parallelism and scaling",
+      "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+    ],
+    "dynamo": [
+      "NVIDIA Dynamo · disaggregated serving",
+      "https://docs.nvidia.com/dynamo/components/router/disaggregated-serving"
+    ],
+    "dynamo-routing": [
+      "NVIDIA Dynamo · KV-aware routing",
+      "https://docs.nvidia.com/dynamo/cli/kv-aware-routing/overview"
+    ],
+    "probes": [
+      "Kubernetes · startup, readiness and liveness",
+      "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+    ],
+    "mlflow": [
+      "MLflow · experiment tracking",
+      "https://mlflow.org/docs/latest/ml/tracking/"
+    ],
+    "terraform": [
+      "Terraform · review an execution plan",
+      "https://developer.hashicorp.com/terraform/cli/commands/plan"
+    ]
+  },
+  "originalSourcesPreserved": true,
+  "originalRecommendationFieldsPreserved": true,
+  "interactionCodeAndStylesheetUnchanged": true,
+  "masterMatchesLock": true,
+  "browserCheck": {
+    "status": "Passed",
+    "weeks": 14,
+    "conceptRows": 80,
+    "columns": 6,
+    "renderedFields": 818,
+    "tradeoffParagraphs": 240,
+    "decisionTests": 80,
+    "allFieldsVisibleBeforeUserScroll": true,
+    "allOtherColumnsAndUnderlyingConceptDataUnchanged": true,
+    "savedDecisionsUnchanged": true,
+    "savedHeaderFiltersUnchanged": true,
+    "savedColumnWidthsUnchanged": true,
+    "interactionsAndStylesheetByteIdentical": true,
+    "resizeHandles": 5,
+    "nativeSubrowAlignment": true,
+    "horizontalOverflow": false,
+    "viewport": [
+      1221,
+      1027
+    ],
+    "consoleErrors": [],
+    "preview": "preview.png"
+  }
+}

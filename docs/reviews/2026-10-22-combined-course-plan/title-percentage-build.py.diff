@@ -1,0 +1,20 @@
+--- before/build.py
++++ after/build.py
+@@ -129,7 +129,7 @@
+     if row['choice']=='class':assert shares['class'] and not shares['add_check'] and not shares['later']
+     if row['choice']=='later':assert shares['later']==100
+     row['rowCoverage']={'parts':parts,'percentages':shares,'basis':'Four named parts, 25% each; component coverage, not readiness or effort'}
+-    badge='<a class="coverage-badge" href="#coverage-'+row['anchor']+'" aria-label="'+escape(row['id']+': '+str(shares['exists'])+'% present; four-part coverage below.',quote=True)+'"><strong data-row-percentage="exists">'+str(shares['exists'])+'%</strong><span>present</span><small class="coverage-context">of 4 parts mapped to Saqr</small></a>'
++    badge='<a class="coverage-badge" href="#coverage-'+row['anchor']+'" aria-label="'+escape(row['id']+': '+str(shares['exists'])+'% present; four-part coverage below.',quote=True)+'" title="Four mapped parts, 25% each; component coverage, not production readiness."><strong data-row-percentage="exists">'+str(shares['exists'])+'%</strong> <span>applied in Saqr</span></a>'
+     result='<section class="row-coverage row-parts" id="coverage-'+row['anchor']+'"><p class="coverage-explanation">Four listed parts, 25% each. This counts the named parts present, not product completion or readiness.</p>'
+     for key in ('add_check','class','later'):
+         if shares[key]:result+='<p class="row-percent-rest" data-row-percentage="'+key+'">'+str(shares[key])+'% '+escape(ROW_LABELS[key].lower())+'</p>'
+@@ -152,7 +152,7 @@
+         expected.update({(cid,key):value for key,value in values.items()})
+         meta='<p class="point-reference">'+link('#'+row['anchor'],cid)+'<span class="relation-label">'+escape(RELATIONS[row['relation']])+'</span></p>'
+         badge,coverage_notes=row_percentages(row)
+-        courses='<div class="concept-top">'+meta+badge+'</div><div class="concept-body">'+artwork(row)+'<div class="concept-text">'+field('course-title',values['course-title'],'h3','cell-lead')
++        courses='<div class="concept-top">'+meta+'</div><div class="concept-body">'+artwork(row)+'<div class="concept-text"><div class="concept-heading">'+field('course-title',values['course-title'],'h3','cell-lead')+' '+badge+'</div>'
+         courses+='<section class="concept-explanation"><strong class="concept-label">Concept</strong><ul class="concept-copy">'+field('course-meaning',values['course-meaning'],'li','course-meaning')+'</ul></section><div class="course-focus">'+point_field('connection',values['connection'])+'</div>'
+         source=''
+         if row['course']=='nlp':

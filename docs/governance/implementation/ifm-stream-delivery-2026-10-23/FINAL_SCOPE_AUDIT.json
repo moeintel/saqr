@@ -1,0 +1,58 @@
+{
+  "at": "2026-10-23T10:18:01.303730+00:00",
+  "audit_status": "pass",
+  "saved_source_e2e_pass": false,
+  "native_result": "diminishing_returns",
+  "review": {
+    "complete": true,
+    "current": false,
+    "steps": 6,
+    "settled_scans": 0,
+    "material_items": 36,
+    "settled_items": 36,
+    "verdict_counts": {
+      "supported": 31,
+      "contradicted": 3,
+      "unsupported": 2
+    },
+    "repair_cycles": 1,
+    "blocking_reason": null
+  },
+  "source_files_changed": [
+    "backend/src/saqr/workflows/research_correction.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/model_service/providers/openai_compatible.py"
+  ],
+  "other_backend_sources_exact": 104,
+  "locked_files_exact": 10,
+  "changed_concept_views": [
+    "team/explanation",
+    "team/map",
+    "research/explanation",
+    "research/map"
+  ],
+  "other_eight_exact": true,
+  "backend_tests": 1689,
+  "focused_tests": 132,
+  "observer_checks": 31,
+  "web_tests": 609,
+  "web_syntax_and_build": "pass",
+  "private_suppliers_unchanged": 616,
+  "directory_records_unchanged": 2414,
+  "owner_access_and_other_principal_denial": "pass",
+  "private_data_transmitted": 0,
+  "all_prior_actions_models_charges_preserved": true,
+  "model_attempts": 20,
+  "all_model_outcomes_and_failures_retained": true,
+  "original_deadline_and_allowance_preserved": true,
+  "explicit_continues_recorded": 5,
+  "no_hidden_retry": true,
+  "ordinary_workers_restored": true,
+  "observer_and_awake_guard_removed": true,
+  "collection_stopped": true,
+  "hybrid": "on",
+  "TinyBERT": "applied",
+  "no_crawling_messages_purchases_sharing_handover_or_git_publishing": true,
+  "historic_upstream_timeout_cause": "unproven",
+  "independent_quality_promotion": false
+}

@@ -1,0 +1,108 @@
+{
+  "approved_at": "2026-10-22T13:55:59.328670+00:00",
+  "human_reply": "Approve repair and bounded full validation (Recommended)",
+  "scope": {
+    "status": "Prepared private candidate; active product unchanged; bounded approval required by root AGENTS.md",
+    "goal": "Complete Market Research under the full evidence-review gate, allowing a reviewed Partial result while retaining real gaps.",
+    "prepared_at": "2026-10-22T13:54:12.896123+00:00",
+    "finding": "Low effort still opens IFM reasoning. Two review answers completed, a third exhausted 32,768 reasoning/output tokens. Exact request-body reconstruction shows low was requested. The serving endpoint cause is not yet proven.",
+    "before_after": {
+      "before": "Every IFM review starts a new open thinking section, even at low effort.",
+      "after": "Only research_review adds an assistant message with empty content and empty reasoning_content, sets add_generation_prompt=false and continue_final_message=true. The official template renders a closed thinking section before generation. Strict JSON schema and every native check remain. Planning and other models/tasks are byte-equivalent to the predecessor."
+    },
+    "source_files": [
+      "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "backend/src/saqr/workflows/research_methods.py"
+    ],
+    "candidate_hashes": {
+      "backend/src/saqr/model_service/providers/openai_compatible.py": "61edbf731977c8afb292a123c9502495a8af42cc09b11792586cfd6309053d3a",
+      "backend/src/saqr/workflows/research_methods.py": "e200c1c42527ad0839c77c952b8fa61eaacd721cd2665e4fd44f1c3f22bf50a9"
+    },
+    "required_synchronization": [
+      "AGENTS.md",
+      "README.md",
+      "backend/README.md",
+      "docs/architecture.md",
+      "docs/REPOSITORY_AUTHORITY.md",
+      "web/src/settings-center.js",
+      "five-agents-concepts.html",
+      "web/tests/helpers/local-login-successor.js",
+      "web/tests/completion-audit.test.js",
+      "web/tests/requirement-screening.test.js"
+    ],
+    "new_artifacts": [
+      "tests/unit/test_ifm_answer_phase.py",
+      "tests/integration/test_ifm_answer_phase.py",
+      "docs/reviews/2026-10-22-ifm-answer-phase/index.html",
+      "docs/governance/implementation/ifm-answer-phase-2026-10-22/"
+    ],
+    "concept_views": [
+      "team/explanation",
+      "team/map",
+      "research/explanation",
+      "research/map"
+    ],
+    "other_eight_views": "byte-identical",
+    "optional_work": [],
+    "verification": {
+      "private_focused_checks": 97,
+      "official_template_render": "pass; both reasoning_content and reasoning aliases",
+      "saved_items_exact": 33,
+      "complete_review_plan": {
+        "direct": 6,
+        "source_scans": 4,
+        "joint_adjudication": 2,
+        "largest_full_prompt_bytes": 24313
+      },
+      "real_endpoint_compatibility": "unproven; do not claim fixed before real validation",
+      "required_checks": [
+        "full backend pytest",
+        "web check/test/build",
+        "final scoped diff and predecessor/locked-reference audit",
+        "native owner/access/source/date/evidence/budget checks",
+        "complete private output and exact response/usage receipts"
+      ]
+    },
+    "real_test": {
+      "source_mode": "saved",
+      "prior_actions_retained": 52,
+      "old_total_action_ceiling": 67,
+      "proposed_total_action_ceiling": 80,
+      "maximum_new_actions": 28,
+      "maximum_new_model_requests": 26,
+      "verified_existing_active_seconds": 1655.780425,
+      "additional_active_minutes": 3,
+      "maximum_total_active_seconds": 1835.780425,
+      "native_model_unit_ceiling": 3840000,
+      "native_tool_credit_ceiling": 160,
+      "justification": "Same saved 33-item shape needs 12 complete review calls. Two local searches + synthesis + 12 review calls + at most one existing substantive correction + 12 complete re-review calls = 28 actions, 26 model requests. More expensive output stops honestly; no further top-up.",
+      "original_history": "All 52 actions, charges, sources and earlier results preserved. Explicitly add only the reviewed new allowance through native controls; no direct SQL counter/deadline edit.",
+      "start": "One fresh confirmed Start freezes v10/v7. Do not continue old review as current.",
+      "retry_policy": "No hidden transport retry, alternate protocol fallback, second test, second correction, or post-failure continuation without separate authorization.",
+      "output": "Full private report, every actual model answer and native receipt, complete current review or an explicit block; no handover execution."
+    },
+    "excluded": [
+      "Crawling/current-site/archives, Tavily/Brave or any search provider",
+      "Private ERP edits, sharing, exported private model context or bank/employee data",
+      "Supplier messages, purchases, awards, payments or executed handover",
+      "New model/provider/routing, training, model downloads, frameworks, services or dependencies in the product",
+      "Relaxed semantic review, missing items, lost evidence, fabricated support or target attainment",
+      "Further time/action/usage top-ups, new cases to evade history, hidden retry",
+      "Locked Master/brand/style changes, other eight concept views, unrelated work, commit/push/merge"
+    ],
+    "primary_references": [
+      {
+        "url": "https://huggingface.co/IFM/K2-Horizon-375B-A23B/blob/78272de/chat_template.jinja",
+        "use": "Published thinking-mode selection and assistant message with explicit empty reasoning section."
+      },
+      {
+        "url": "https://github.com/vllm-project/vllm/blob/main/vllm/entrypoints/openai/chat_completion/protocol.py",
+        "use": "Documented add_generation_prompt and continue_final_message request controls; not proof of the university server version."
+      },
+      {
+        "url": "https://github.com/huggingface/transformers/blob/v4.57.6/src/transformers/utils/chat_template_utils.py",
+        "use": "Continuation marker removes EOS even for empty final content; offline render semantics, not endpoint proof."
+      }
+    ]
+  }
+}

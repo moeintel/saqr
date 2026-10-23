@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "artifact_only": true,
+  "product_source_hashes_unchanged": true,
+  "inspected_source_count": 15,
+  "changed_sources": [],
+  "five_waves": true,
+  "duplicate_ids": false,
+  "missing_anchor_targets": [],
+  "external_assets_or_scripts": [],
+  "proposed_status_explicit": true,
+  "runtime_or_private_data_written": false,
+  "visual_browser_check": "not_performed_local_file_protocol_blocked",
+  "design_audit": [
+    "Unknowns and conflicts stay eligible; no inferred fact authority.",
+    "Both channels use the same eligibility before top-k.",
+    "Offer/item scope cannot reject an entire company.",
+    "Permissions, expiry and original time/budget guards survive publication and fallback.",
+    "Existing question-based handover remains possible; no all-facts-known gate.",
+    "Private source records remain unchanged and local."
+  ],
+  "implementation_and_quality_results": "not_claimed_plan_only"
+}

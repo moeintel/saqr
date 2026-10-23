@@ -1,0 +1,19 @@
+--- before/sourcing-implementation.css
++++ sourcing-implementation.css
+@@ -1379,12 +1379,12 @@
+   }
+   .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-header-abstract {
+     display: block;
+-    position: absolute;
++    position: fixed;
+     z-index: 1;
+-    inset: 0 0 0 auto;
++    inset: var(--header-h,80px) 16px var(--dock-h,96px) auto;
+     float: none;
+-    width: min(520px,48%);
+-    height: 100%;
++    width: 520px;
++    height: auto;
+     margin: 0;
+     overflow: hidden;
+     opacity: .78;

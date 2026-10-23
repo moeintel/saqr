@@ -1,0 +1,330 @@
+--- before/backend/src/saqr/model_service/providers/openai_compatible.py
++++ after/backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -75,7 +75,7 @@
+         self.api_key = api_key
+         self.model_id = model_id
+         self.timeout_seconds = timeout_seconds
+-        self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,
++        self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,'review_timeout_seconds':180,
+             'units_per_request':48000,'reasoning_effort':'high','draft_reasoning_effort':'low',
+             'review_reasoning_effort':'low','streaming':False,'session_routing':True,
+             'response_format':'none','schema_validation':'local','constrained':True}
+@@ -224,7 +224,7 @@
+                 payload=progress.get('partial_response');http_status=progress.get('http_status')
+                 provider_request_id=progress.get('provider_request_id')
+                 phase=progress.get('phase')
+-                provider_outcome=('timeout_'+phase if isinstance(exc,TimeoutError) and phase in {'waiting_headers','waiting_tokens','generating_reasoning','generating_answer'} else 'stream_incomplete')
++                provider_outcome=('timeout_'+phase if isinstance(exc,TimeoutError) and phase in {'waiting_headers','waiting_body','waiting_tokens','generating_reasoning','generating_answer'} else 'stream_incomplete')
+             error = failure(f'Configured model request failed: {type(exc).__name__}')
+             capture_observation(failed=True)
+             raise error from exc
+--- before/backend/src/saqr/model_service/providers/transport.py
++++ after/backend/src/saqr/model_service/providers/transport.py
+@@ -51,6 +51,7 @@
+         raise ModelTransportTimeout(_progress(out)) from None
+     try:result=json.loads(out.splitlines()[-1])
+     except (ValueError,IndexError,UnicodeDecodeError):raise ModelTransportError('Invalid model transport response',_progress(out)) from None
++    if result.get('error')=='TimeoutError':raise ModelTransportTimeout(result.get('progress') or _progress(out))
+     if result.get('error'):raise ModelTransportError(result['error'],result.get('progress') or _progress(out))
+     if result['status']>=400:
+         raise HTTPError(request.full_url,result['status'],'Model HTTP error',result['headers'],BytesIO(result['body'].encode()))
+@@ -147,6 +148,12 @@
+                 raw=json.dumps(read_stream(response,emit)).encode()
+                 if len(raw)>MAX_SUCCESS_BYTES:raise ValueError('Model response exceeds byte limit')
+             else:
++                # Buffered responses report headers before waiting for the body.
++                # No prompt, partial answer, reasoning or credentials are emitted.
++                sys.stdout.write(json.dumps({'type':'progress','value':{
++                    'phase':'waiting_body','http_status':response.status,
++                    'provider_request_id':response.headers.get('x-request-id')}})+'\n')
++                sys.stdout.flush()
+                 raw=response.read((65536 if response.status>=400 else MAX_SUCCESS_BYTES)+1)
+                 if len(raw)>(65536 if response.status>=400 else MAX_SUCCESS_BYTES):raise ValueError('Model response exceeds byte limit')
+             result={'status':response.status,'headers':{'x-request-id':response.headers.get('x-request-id')},'body':raw.decode()}
+--- before/backend/src/saqr/workflows/market_research.py
++++ after/backend/src/saqr/workflows/market_research.py
+@@ -231,6 +231,10 @@
+     @property
+     def model_timeout_seconds(self):
+         return self.model.research_protocol.get('timeout_seconds',30)
++
++    @property
++    def model_review_timeout_seconds(self):
++        return self.model.research_protocol.get('review_timeout_seconds',self.model_timeout_seconds)
+ 
+     @property
+     def model_draft_timeout_seconds(self):
+@@ -766,7 +770,8 @@
+                         '. Saved findings remain provisional and usage stays counted. No automatic retry ran.')
+                     result.update(notice=reason, operational_block='model_output_limit')
+                 phase=attribution.get('provider_outcome','')
+-                timeout_phases={'timeout_waiting_headers':'before the server returned headers','timeout_waiting_tokens':'while waiting for model output',
++                timeout_phases={'timeout_waiting_headers':'before response headers were observed','timeout_waiting_body':'while waiting for the complete response body',
++                    'timeout_waiting_tokens':'while waiting for model output',
+                     'timeout_generating_reasoning':'while the model was reasoning','timeout_generating_answer':'before the answer was complete'}
+                 if phase in timeout_phases:
+                     reason='The IFM request reached its original deadline '+timeout_phases[phase]+'. No complete answer was accepted. Known and uncertain usage remain counted; no automatic retry ran.'
+@@ -936,7 +941,7 @@
+                 correction.admit(self.database,case_id,state,latest,action_input,self._model_binding(),connection)
+                 connection.execute('UPDATE market_research SET state_json=? WHERE case_id=?',(json_text(latest),case_id))
+             if kind=='model' and request_seconds>self.model_timeout_seconds:
+-                # The work lease must cover the admitted long draft, including
++                # The work lease must cover the admitted long model request, including
+                 # settlement slack, without extending the investigation itself.
+                 lease_end=min(datetime.fromisoformat(latest['deadline']),
+                     datetime.now(UTC)+timedelta(seconds=request_seconds+30))
+@@ -987,7 +992,7 @@
+         else:
+             batches=max(1,(len(items)+5)//6,len((state.get('review') or {}).get('batches',[])))
+             inputs=[25000+schema+2048]*batches
+-            review_seconds=[self.model_timeout_seconds]*batches
++            review_seconds=[self.model_review_timeout_seconds]*batches
+         batches=len(inputs)
+         finish_input = 25000 + len(json_text(ResearchDecision.model_json_schema()).encode()) + 2048 if include_finish else 0
+         requests = batches + int(include_finish)
+@@ -1047,7 +1052,7 @@
+             schema=self._review_schema(selected)
+             version='market-research-review-structured-v5' if constrained else REVIEW_PROMPT_VERSION
+         return ModelRequest(task='research_review',case_id=case_id,prompt=prompt,response_schema=schema,prompt_version=version,
+-            max_output_tokens=self.model_output_tokens,timeout_seconds=self.model_timeout_seconds,
++            max_output_tokens=self.model_output_tokens,timeout_seconds=self.model_review_timeout_seconds,
+             reasoning_effort=self.model.research_protocol.get('review_reasoning_effort',self.model_reasoning_effort))
+ 
+     def _direct_review_request(self, case_id, state, batch):
+@@ -1097,7 +1102,7 @@
+         if self.model.research_protocol.get('constrained'):version='market-research-review-structured-v4'
+         return ModelRequest(task='research_review', case_id=case_id, prompt=prompt,
+             response_schema=schema, prompt_version=version,
+-            max_output_tokens=self.model_output_tokens, timeout_seconds=self.model_timeout_seconds,
++            max_output_tokens=self.model_output_tokens, timeout_seconds=self.model_review_timeout_seconds,
+             reasoning_effort=self.model.research_protocol.get('review_reasoning_effort',self.model_reasoning_effort))
+ 
+     def _review_schema(self,items):
+--- before/tests/integration/test_ifm_draft_latency_flow.py
++++ after/tests/integration/test_ifm_draft_latency_flow.py
+@@ -17,10 +17,10 @@
+     return case,flow,state,provider
+ 
+ 
+-def test_draft_and_review_use_distinct_times_without_changing_sources_or_items(repository):
++def test_draft_and_review_have_explicit_times_without_changing_sources_or_items(repository):
+     case,flow,state,_=configured(repository);before=deepcopy(state)
+     review=flow._model_request(case,state)
+-    assert review.task=='research_review' and review.timeout_seconds==60
++    assert review.task=='research_review' and review.timeout_seconds==180
+     state['pending']=None;state['phase']='research'
+     draft=flow._model_request(case,state)
+     assert draft.task=='research_plan' and draft.timeout_seconds==180
+@@ -33,8 +33,8 @@
+     case,flow,state,_=configured(repository);before=deepcopy(state)
+     with_finish=flow._closure_allowance(state,case_id=case)
+     without_finish=flow._closure_allowance(state,case_id=case,include_finish=False)
+-    assert with_finish['seconds']==180+60*with_finish['review_requests']
+-    assert without_finish['seconds']==60*without_finish['review_requests']
++    assert with_finish['seconds']==180+180*with_finish['review_requests']
++    assert without_finish['seconds']==180*without_finish['review_requests']
+     assert with_finish['seconds']-without_finish['seconds']==180
+     assert state==before
+ 
+@@ -75,12 +75,12 @@
+     assert schema['anyOf'][1]['properties']['gap_owner']['enum']==['supplier']
+ 
+ 
+-@pytest.mark.parametrize(('stage','remaining'),[('draft',240),('draft',185),('review',240)])
++@pytest.mark.parametrize(('stage','remaining'),[('draft',240),('draft',185),('review',600)])
+ def test_admitted_lease_covers_exact_request_but_never_extends_investigation(repository,monkeypatch,stage,remaining):
+     case,flow,state,provider=configured(repository)
+     if stage=='draft':state['pending']=None;state['phase']='research';state['review']=None
+     request=flow._model_request(case,state)
+-    assert request.timeout_seconds==(180 if stage=='draft' else 60)
++    assert request.timeout_seconds==180
+     state['deadline']=(datetime.now(UTC)+timedelta(seconds=remaining)).isoformat();state['remaining_seconds']=remaining
+     state['price_rates']=['0','0','0']
+     monkeypatch.setenv('SAQR_MODEL_INPUT_AED_PER_MILLION','0')
+@@ -97,6 +97,6 @@
+     expiry,now=observed[0];duration=(expiry-now).total_seconds()
+     assert duration>=request.timeout_seconds-1
+     assert expiry<=datetime.fromisoformat(state['deadline'])
+-    if stage=='review':assert duration<=90
++    if stage=='review':assert 208<duration<=210
+     if stage=='draft' and remaining==240:assert 208<duration<=210
+     assert result['state']['deadline']==state['deadline'] and result['state']['limits']==state['limits']
+--- before/tests/integration/test_ifm_answer_phase_flow.py
++++ after/tests/integration/test_ifm_answer_phase_flow.py
+@@ -31,7 +31,7 @@
+         assert 'add_generation_prompt' not in body and 'continue_final_message' not in body
+         assert body['messages'][1]['content'] == request.prompt
+         assert body.get('response_format') is None
+-        assert request.max_output_tokens == 32768 and request.timeout_seconds == 60
++        assert request.max_output_tokens == 32768 and request.timeout_seconds == 180
+         assert len(request.prompt.encode()) <= 25000
+     assert stages == {'direct','scan','adjudicate'}
+     assert final_review_items(state)[0] == items_before and state['sources'] == source_before
+--- before/tests/unit/test_bounded_research_transport.py
++++ after/tests/unit/test_bounded_research_transport.py
+@@ -72,4 +72,6 @@
+     monkeypatch.setattr(sys,'stdin',Input())
+     output=io.StringIO();monkeypatch.setattr(sys,'stdout',output)
+     runpy.run_module('saqr.model_service.providers.transport',run_name='__main__')
+-    assert seen==[30] and json.loads(output.getvalue())['status']==200
++    records=[json.loads(line) for line in output.getvalue().splitlines()]
++    assert seen==[30] and records[-1]['status']==200
++    assert records[0]=={'type':'progress','value':{'phase':'waiting_body','http_status':200,'provider_request_id':None}}
+--- before/tests/integration/test_long_source_review.py
++++ after/tests/integration/test_long_source_review.py
+@@ -242,6 +242,9 @@
+     # This authored fixture started under replay's smaller output reservation.
+     # Configure its explicit test allowance for the IFM-shape replay protocol.
+     state['limits']['max_model_units']=state['limits']['max_requests']*flow.model_units_per_request
++    # Authored IFM-shape control reserves all 180-second review requests.
++    # Generic replay fixtures and deliberate insufficient-time tests stay unchanged.
++    state['deadline']=(datetime.now(UTC)+timedelta(seconds=3600)).isoformat();state['remaining_seconds']=3600
+     flow._begin_review(case,state);save_state(repository,case,state)
+     return case,flow,tool,model,state
+ 
+--- before/tests/integration/test_live_research_protocol.py
++++ after/tests/integration/test_live_research_protocol.py
+@@ -120,7 +120,7 @@
+         repository.database.execute('UPDATE cases SET mandate_json=? WHERE id=?',(json_text(mandate),case))
+         model=Quoted(base_url='https://fixture.invalid',api_key='fixture',model_id='IFM/K2-Horizon-375B-A23B');model.wrong=wrong
+         flow=ResearchFlow(repository,model,Tools())
+-        flow.start(case,{'goal':'Find photography suppliers in Abu Dhabi','location':'Abu Dhabi','depth':'quick','request_key':'exact-quotes','max_requests':12,'minutes':5})
++        flow.start(case,{'goal':'Find photography suppliers in Abu Dhabi','location':'Abu Dhabi','depth':'quick','request_key':'exact-quotes','max_requests':12,'minutes':15})
+         result=flow.drive(case)
+         if wrong:
+             assert result['status']=='failed' and not result['state']['candidates']
+--- before/tests/integration/test_agent_completion_repair.py
++++ after/tests/integration/test_agent_completion_repair.py
+@@ -19,7 +19,7 @@
+  state['private_note']='PRIVATE_EXECUTION_CANARY';flow._begin_review(case,state);stages=set()
+  for n,step in enumerate(state['review']['plan']['steps']):
+   req=flow._review_request(case,deepcopy(state),n,capacity=True);ctx=json.loads(req.prompt.rsplit('\n',1)[-1]);stages.add(step['stage'])
+-  assert req.reasoning_effort=='low' and req.max_output_tokens==32768 and req.timeout_seconds==60
++  assert req.reasoning_effort=='low' and req.max_output_tokens==32768 and req.timeout_seconds==180
+   assert ctx['execution_facts']['fresh_collection']=='not_permitted'
+   assert 'PRIVATE_EXECUTION_CANARY' not in req.prompt and len(req.prompt.encode())<=25000
+  assert stages=={'direct','scan','adjudicate'} and state['sources']==original and state['deadline']==deadline and state['limits']==limits
+--- before/tests/unit/test_buffered_model_progress.py
++++ after/tests/unit/test_buffered_model_progress.py
+@@ -0,0 +1,54 @@
++"""Controlled transport metadata; no external endpoint or supplier input."""
++import io,json,runpy,sys
++from urllib.request import Request
++import pytest
++from saqr.model_service.providers import transport as module
++from saqr.model_service.providers import openai_compatible as provider
++from saqr.model_service.service import ModelRequest,ModelUnavailable
++
++@pytest.mark.parametrize('failure',[False,True])
++def test_buffered_headers_are_observed_before_body_without_text_or_credentials(monkeypatch,failure):
++ class Input:
++  buffer=io.BytesIO(json.dumps({'url':'https://fixture.invalid/fixture','body':'{"stream":false}', 'headers':{},'timeout':180}).encode())
++ class Reply:
++  status=200;headers={'x-request-id':'public-fixture-id'}
++  def read(self,n):
++   assert n==module.MAX_SUCCESS_BYTES+1
++   if failure:raise TimeoutError('Authored buffered-body wait')
++   return b'{"private_final":"not in progress"}'
++  def close(self):pass
++ monkeypatch.setattr('urllib.request.urlopen',lambda *a,**kw:Reply());monkeypatch.setattr(sys,'stdin',Input());out=io.StringIO();monkeypatch.setattr(sys,'stdout',out)
++ monkeypatch.delitem(sys.modules,'saqr.model_service.providers.transport',raising=False)
++ runpy.run_module('saqr.model_service.providers.transport',run_name='__main__')
++ records=[json.loads(line) for line in out.getvalue().splitlines()];progress=records[0]
++ assert progress=={'type':'progress','value':{'phase':'waiting_body','http_status':200,'provider_request_id':'public-fixture-id'}}
++ assert 'private_final' not in json.dumps(progress) and 'Authorization' not in json.dumps(progress)
++ assert module._progress(out.getvalue().encode())['phase']=='waiting_body'
++ assert records[-1].get('error')=='TimeoutError' if failure else records[-1]['body']=='{"private_final":"not in progress"}'
++
++
++def test_body_timeout_preserves_observed_http_metadata_once_without_accepting_text(monkeypatch):
++ calls=[];observed=[]
++ def timeout(request,*,timeout):
++  calls.append(timeout);raise module.ModelTransportTimeout({'phase':'waiting_body','http_status':200,'provider_request_id':'public-fixture-id'})
++ monkeypatch.setattr(provider,'urlopen',timeout)
++ p=provider.OpenAICompatibleProvider(base_url='https://fixture.invalid',api_key='fixture',model_id='IFM/K2-Horizon-375B-A23B')
++ with pytest.raises(ModelUnavailable):p._complete(ModelRequest('research_review','Public fixture',{'type':'object'},timeout_seconds=180),capture_usage=lambda d,**k:observed.append(d))
++ assert calls==[180] and len(observed)==1
++ assert observed[0]['provider_outcome']=='timeout_waiting_body' and observed[0]['http_status']==200
++ assert observed[0]['provider_request_id']=='public-fixture-id' and observed[0]['input_units'] is None and observed[0]['output_units'] is None
++
++
++def test_no_header_checkpoint_remains_observation_not_server_fact():
++ assert module._progress(b'')['phase']=='waiting_headers'
++
++
++@pytest.mark.parametrize('phase',['waiting_headers','waiting_body'])
++def test_child_socket_timeout_keeps_timeout_type_and_observed_phase(monkeypatch,phase):
++ progress={'phase':phase,'http_status':200 if phase=='waiting_body' else None}
++ class Child:
++  def communicate(self,*a,**kw):
++   return ('\n'.join(json.dumps(x) for x in [{'type':'progress','value':progress},{'error':'TimeoutError','progress':None}])).encode(),b''
++ monkeypatch.setattr(module.subprocess,'Popen',lambda *a,**kw:Child())
++ with pytest.raises(module.ModelTransportTimeout) as caught:module.bounded_urlopen(Request('https://fixture.invalid',data=b'{}'),timeout=180)
++ assert caught.value.progress==progress
+--- before/tests/integration/test_ifm_review_deadline.py
++++ after/tests/integration/test_ifm_review_deadline.py
+@@ -0,0 +1,64 @@
++"""Review-specific deadline, complete closure and native publication controls."""
++from copy import deepcopy
++from datetime import datetime,UTC,timedelta
++import json,pytest
++from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
++from saqr.model_service.service import accounted_model,ModelUnavailable
++from saqr.workflows.research_methods import final_review_items
++from test_research_review import drafted,save_state
++
++
++def configured(repository,model_id='IFM/K2-Horizon-375B-A23B'):
++ case,flow,_,_,state=drafted(repository)
++ p=OpenAICompatibleProvider(base_url='https://fixture.invalid',api_key='fixture',model_id=model_id);flow.model=accounted_model(p,repository);state['model_binding']=flow._model_binding();flow._begin_review(case,state)
++ return case,flow,state,p
++
++
++def test_only_ifm_review_profile_changes_with_intake_and_draft_unchanged(repository):
++ case,flow,state,p=configured(repository);assert flow.model_review_timeout_seconds==180 and flow.model_timeout_seconds==60 and flow.model_draft_timeout_seconds==180
++ before=deepcopy(state);request=flow._review_request(case,state,0)
++ assert request.timeout_seconds==180 and request.max_output_tokens==32768 and request.reasoning_effort=='low'
++ assert state['sources']==before['sources'] and state['limits']==before['limits'] and state['deadline']==before['deadline']
++ assert final_review_items(state)[0]==final_review_items(before)[0] and p.request_body(request)['stream'] is False
++ assert 'response_format' not in p.request_body(request)
++
++
++def test_generic_and_replay_review_keep_the_original_bound(repository):
++ case,flow,_,_,state=drafted(repository);assert flow.model_review_timeout_seconds==flow.model_timeout_seconds==30
++ case,flow,state,p=configured(repository,'other-model');assert p.research_protocol=={} and flow.model_review_timeout_seconds==flow.model_timeout_seconds==30
++
++
++def test_ninety_seconds_cannot_admit_a_one_hundred_eighty_second_review(repository,monkeypatch):
++ case,flow,state,p=configured(repository);state['deadline']=(datetime.now(UTC)+timedelta(seconds=90)).isoformat();state['remaining_seconds']=90;save_state(repository,case,state);calls=[]
++ monkeypatch.setattr(p,'_complete',lambda *a,**k:calls.append(True))
++ before=flow.database.fetch_all('select * from research_actions where case_id=? order by rowid',(case,));result=flow.step(case)
++ assert result['status']=='limit' and not calls and flow.database.fetch_all('select * from research_actions where case_id=? order by rowid',(case,))==before
++ assert result['state']['deadline']==state['deadline']
++
++
++def test_body_wait_notice_does_not_claim_missing_headers_or_accept_an_answer(repository,monkeypatch):
++ case,flow,state,p=configured(repository);state['deadline']=(datetime.now(UTC)+timedelta(seconds=900)).isoformat();state['remaining_seconds']=900
++ # Authored replay began under the smaller replay-model reservation.
++ state['limits']['max_model_units']=state['limits']['max_requests']*flow.model_units_per_request
++ state['price_rates']=['0','0','0']
++ monkeypatch.setenv('SAQR_MODEL_INPUT_AED_PER_MILLION','0');monkeypatch.setenv('SAQR_MODEL_OUTPUT_AED_PER_MILLION','0')
++ save_state(repository,case,state)
++ def timeout(*a,**k):raise ModelUnavailable('Authored body timeout',attribution={'provider_outcome':'timeout_waiting_body','http_status':200})
++ monkeypatch.setattr(p,'_complete',timeout);result=flow.step(case)
++ assert result['status']=='failed' and 'complete response body' in result['reason'] and 'before the server returned headers' not in result['reason']
++ assert not result['state']['review']['complete'] and result['state']['deadline']==state['deadline']
++ action=flow.database.fetch_all('select * from research_actions where case_id=? order by rowid',(case,))[-1];assert action['charged_units']>0
++
++
++@pytest.mark.parametrize('remaining',[600,185])
++def test_existing_coordinator_lease_covers_review_and_caps_original_deadline(repository,remaining):
++ from saqr.workflows.unified_research import _coordinate
++ case,flow,state,p=configured(repository)
++ state['deadline']=(datetime.now(UTC)+timedelta(seconds=remaining)).isoformat();state['remaining_seconds']=remaining
++ save_state(repository,case,state);before=datetime.now(UTC);token=_coordinate(flow,case)
++ current=json.loads(flow.database.fetch_one('select state_json from market_research where case_id=?',(case,))['state_json'])
++ until=datetime.fromisoformat(current['_unified_coordinator']['until'])
++ assert token and until>=before+timedelta(seconds=180) and until<=datetime.fromisoformat(state['deadline'])
++ assert until<=datetime.now(UTC)+timedelta(seconds=210) and current['limits']==state['limits'] and current['deadline']==state['deadline']
++ assert _coordinate(flow,case) is None
++ _coordinate(flow,case,token,release=True)

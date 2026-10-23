@@ -1,0 +1,51 @@
+{
+  "approval_sha256": "554f399e4358826f8a940d1ab3beb5a90bcb4944b7285bb3f3a471c016d452da",
+  "scope": "Record the actual outcome of the single approved test and required synchronization only; no new source behavior or authority.",
+  "successors": {
+    "AGENTS.md": {
+      "before": "0d718ec4810cab4eefb8e140f363955fc0de27079ac3dc5dd4cadb20983e3d3d",
+      "after": "38b05aa60109e96fdf124d594b69e1cf09f65fe791e0561e0b01ec4353b4dd68",
+      "reason": "Observed failed-before-review result; exact prior checkpoints preserved."
+    },
+    "README.md": {
+      "before": "0f0802f689dd957190da99c2a6a3905c7051fddc50c4421ac8c5f97e5d77c84e",
+      "after": "7606452781da9d98592dfc9875e745507d974274af178e56ba537cf4a8fbe9a9",
+      "reason": "Observed failed-before-review result; exact prior checkpoints preserved."
+    },
+    "backend/README.md": {
+      "before": "56f47ad30676c501e804447070d81338b327424baa03e3edc695b8b8c54b950c",
+      "after": "7486ca2a7181fb76240e386edeaf1877f25aa9da743de1636bf7bb6b7a8475f7",
+      "reason": "Observed failed-before-review result; exact prior checkpoints preserved."
+    },
+    "docs/architecture.md": {
+      "before": "d36ef8e50cbf4247dc2c8e9a514f25526b4214110a586687aeca211a95da25d8",
+      "after": "9d8ed2f33c337ae4f1dd0b5f26d3acab2ea2f6ae2608f60e9f48308af014fcb9",
+      "reason": "Observed failed-before-review result; exact prior checkpoints preserved."
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "33e62c41d34276ba639b7b893101d876b1578198963178252acf91259313fb0b",
+      "after": "8e89ae195cf0f7cb45fa94c9c1fcadb8174221b3f13df7501d14e7d9c12c9c9c",
+      "reason": "Observed failed-before-review result; exact prior checkpoints preserved."
+    },
+    "five-agents-concepts.html": {
+      "before": "d116e55974b04e439983128d72f4190d5732338ae185e5deb9da2c45daf69063",
+      "after": "b2337aa931ae9aae8a0d79cd091ed0dd06abf180dc56407052eb8fc3cc518aa9",
+      "reason": "Observed failed-before-review result; exact prior checkpoints preserved."
+    },
+    "web/tests/helpers/local-login-successor.js": {
+      "before": "0f42a2f98111840bf9496e99115ab3569c5f86bb8a9dfed08d39b5031e5858d4",
+      "after": "fbf846ff1844f5cdc51ef70c79d82d27471d7487f7ca85e89c564b2df3fc5034",
+      "reason": "Observed failed-before-review result; exact prior checkpoints preserved."
+    },
+    "web/tests/completion-audit.test.js": {
+      "before": "34cc464b097edf8ef81949276d4744b0274a9d83ffb64b676e2dfad0274b4d8e",
+      "after": "b3a74d45b3f45593e916ec6e6d8413cc06eea4edec1406ab7c92ea1c2e1e4ad9",
+      "reason": "Observed failed-before-review result; exact prior checkpoints preserved."
+    },
+    "web/tests/requirement-screening.test.js": {
+      "before": "da4e2d1979878318c9bef9a09e698d10daa5577bd55efd3075b3e37379fa30e3",
+      "after": "7adccb1b3a09169a5221dafc48ea256152d607100447edca7d351968202cd3f6",
+      "reason": "Observed failed-before-review result; exact prior checkpoints preserved."
+    }
+  }
+}

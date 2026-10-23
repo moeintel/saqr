@@ -1,0 +1,105 @@
+{
+  "approval_sha256": "b2cd78c99af1a3b021ae88d0e237cba16978372f5f1b038c6b26784a1944c385",
+  "successors": {
+    "backend/src/saqr/workflows/market_research.py": {
+      "before": "4343ed4a8c75aba7fba7926cfda0b60492ae8726db03ee8c81b701a2f50b17e9",
+      "after": "2d7be9b9a0d19276df3340c356f2322c71e4120c9708c3e7e3cdad1c46967ca0",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "backend/src/saqr/workflows/research_methods.py": {
+      "before": "89fedad1392c4caa75bb5b5f031243dadcef5994c3db61f61be6d869bbf69638",
+      "after": "94a51d258159f89fe869f47797bd215d26ed46f093f107d795e09e651121209b",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "backend/src/saqr/workflows/research_privacy.py": {
+      "before": "616137f66b3686d477d03f523e5648bfe8bd5d63397c76dae140e7f323bcef18",
+      "after": "d29f1da5e6556c408267f8b0b24e88ec21c34630f614e966fe56a808953414a4",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "backend/src/saqr/workflows/research_review.py": {
+      "before": "3b5a3f69c5ebb0c62d962178db1594df4e9e70e3291e090932f150a4e166f775",
+      "after": "804f1ccbfeb57687bd2d1fff5b9df86da662be62dfaa6183ec1ab5e1938fa96c",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "tests/unit/test_ifm_answer_phase.py": {
+      "before": "e3a44dda90370b0e603a1c95e918f9da1576db51b708010cbc86a75b182b5452",
+      "after": "97135483b485f0c691bb7aba711319be9cc5aede0cdd821783e2bcbe960c7571",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "tests/unit/test_ifm_draft_latency.py": {
+      "before": "881c35aa72ecc6b08d125e9b6b0ee534948bd315db605736c178516c0e44e443",
+      "after": "2a6ba794272b843e65b9d94ed90bd87d40f30f32c74d7b33eb935c104d84ccca",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "tests/integration/test_research_completion_repair.py": {
+      "before": "7a0d06e3601c9700c0c2999bccd19ca02e40d3c0f64e144e3ea03c5365deb986",
+      "after": "a15052e1f94d01d2b60517e3898933cecffadd40fa86bdd2ac550c4f1f1f9562",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "tests/integration/test_scan_response_repair.py": {
+      "before": "8548fb5158fe0bbe40b997923a0d283e660db313ebbed3ae56453a2b6a3b94d7",
+      "after": "8557ec936ca9429245460ccc90125ec5a22e5af86828092d9c4befa4739d7f4c",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "AGENTS.md": {
+      "before": "5ee0ca70276790b9698a0ee237f6403dff07726701793c7d5b16741ba2a97018",
+      "after": "ecd9d27c1b14313dea7668abe5a5e28e4a5b25ba53ed08b35a66ae8d4b12293a",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "README.md": {
+      "before": "1b6c3637436365ba49bd4afe79f8314e9b6b28d20005a10eab35c83d6b580869",
+      "after": "6b15cbf8bf6779a339811f5c0bb29066fbfad0c95498a2d12597a14ead830950",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "backend/README.md": {
+      "before": "3fe40d8f2d0df00ee74629494a10fbb9c2c607765dc707067aa07e730ce29ba1",
+      "after": "ce99b59c38f8ea65ce4fd9f9d89037b34b4e2127a52bd1f29b3138cf7950925f",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "docs/architecture.md": {
+      "before": "066a9281a0660363cb19fa282f6a29a2fb6594871764595a44dadafbcc4baed9",
+      "after": "eedd90a4e9602a18081b403e76e1a1ccb38a853230081945551c35ed76c98c74",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "b22323bc148766ab4c48c9067accc8e36bfcb92c920c7e60b491527cff5fcf33",
+      "after": "77e8ceeb1b3847c2a30c703ea259cf27bec9ae1223e4e54e0a7325c0a55f38c0",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "web/src/settings-center.js": {
+      "before": "06465be336e7061576d206ab5fbcf427f2efe764bf9b0327fc2f2ef9516a08f5",
+      "after": "d8e37e0047495fbbce96a05174c25b2abf2aabe6734db55a33995589ab718561",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "five-agents-concepts.html": {
+      "before": "16991518341eb64b214cee8835d7e52209b230c4e30d901fabc54f2ff6293b4b",
+      "after": "a84471c5cd3def5d72602e201f6ac90e8771c80bfe27c2b4bdaea715ed90afce",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "web/tests/helpers/local-login-successor.js": {
+      "before": "3134db721556c9d2c51200e2d92eda5a519d0273fcbe28668c6a86e3c8cdef02",
+      "after": "2d950ffa94d433f9b80257636a4f9a6f2e6b242156da2d2b9729a05467bf81b5",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "web/tests/completion-audit.test.js": {
+      "before": "14773e3662b9cc297aabe8695c29a18836ecee166e2fbc7272b65a4a918de1e4",
+      "after": "7486ffd2886860e48e824229011ff7ecbaf8cccab7ca5ffc3b79b547fa5b51f5",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "web/tests/requirement-screening.test.js": {
+      "before": "440c00b0edc7473a40de668fb1de9d8e5d3abc4bcbcad254975d3827ece928eb",
+      "after": "a6edf6069344a89cf8bcc462c422fe4dff4780c0309a62fb679e7df6b266cb15",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "docs/reviews/2026-10-22-saved-research-completion/index.html": {
+      "before": "00b8f628393e3fe45f87456d87d023edea8bd85d085b5777cfbda76abe3a66ce",
+      "after": "5f12304e1110574b0d33fd662df92294d398ae79b3f43f5e10b87183977c897b",
+      "reason": "Explicitly approved quote-key and finite complete-review repair; required synchronization, checks and one bounded Saved-only trial."
+    },
+    "tests/integration/test_live_research_protocol.py": {
+      "before": "ecf8cdadc7639bac8713a618805196d0b44fc1f2b955906d16f171f0ec41d82c",
+      "after": "e5b46e6868777d4be080a9ee5ca60e81d86869c7fbbd1fabaeebef764e165cd2",
+      "reason": "Required existing protocol fixture/assertion synchronization under approved regression/full-check scope; four runtime source files unchanged."
+    }
+  }
+}

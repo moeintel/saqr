@@ -1,0 +1,20 @@
+{
+  "oldFourUnchanged": true,
+  "resizingPersists": true,
+  "restoredFive": [
+    "width: 6.99971%;",
+    "width: 25.9996%;",
+    "width: 25.9996%;",
+    "width: 21.9998%;",
+    "width: 19.0013%;"
+  ],
+  "originalPreferencesUnchanged": true,
+  "separatePreferencesUnchanged": true,
+  "partCheck": "See the 4 parts · 25% eachExists · Word-search connectionExists · Meaning-search connectionExists · Combined ranking and TinyBERT reorderingAdd / check · Independent relevance, missed-condition and service-cost comparison",
+  "week12Proof": {
+    "current": "#production-week-12",
+    "headerBottom": 168.54167556762695,
+    "top": 178.57640075683594
+  },
+  "streamProof": "PROD0303.06Production onlyTry in classLab load matrix & streaming metricsTest short/long requests and several users, including when the first words arrive.Manzoor-only in this map; no direct match in Artem’s stored syllabus.Production source row ↗25% present75% class testSee the 4 parts · 25% eachExists · Overall call timing and streaming parser/progress statesClass test · Repeatable first-answer and token-gap measurementsClass test · Short/long input-output tests with overlapping requestsClass test · Answer quality, failures and resource comparisonHasCall/search timing, failure records and streaming handling exist; isolated controls now include a first-byte timing.MissingA repeatable load comparison and dependable first-answer/token-gap measurements are missing.NextExtend the existing runner for short/long and overlapping requests; record stream timings without exposing private text.Done whenReport useful answers, failures, first-answer waits, gaps and resources; mark unavailable timings as missing.ValueCould give credible capacity limits and buyer waiting expectations.Cost / effortTests use computing time and need answer-quality checks.Not nowA separate testing platform or conclusions from one fast answer.WhyOne timing misses failures and delays when users overlap.EvidenceExisting usage / budgets: model_usage.py · receipts.py · budget.py · usage-analyst.jsModel connection / limits: service.py · openai_compatible.py · transport.py · test_ifm_gateway_protocol.pyEvaluation / missing proof: variants.json · benchmark_compare.py · README.md · VERIFICATION.jsonOther-chat isolated controls · not a full research pass: other-chat-audit.json"
+}

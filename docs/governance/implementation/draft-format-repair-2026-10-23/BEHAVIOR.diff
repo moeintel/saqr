@@ -1,0 +1,41 @@
+--- current behavior
++++ proposed bounded behavior
+@@ draft structure — market_research.py
+- Seventeen root fields can surround a large quotation-keyed candidates map; no explicit root-order closure guide.
++ Keep the identical full acceptance schema, but list retrieval_assessment before candidates; request candidates LAST.
++ Exact instruction: "Write retrieval_assessment as a ROOT field before candidates. Write candidates LAST. Every quotation-keyed supplier list belongs inside candidates; close its arrays and candidates object, then the root object. Never put retrieval_assessment or other root fields inside candidates. Return one complete JSON object, without explanation or Markdown."
++ Apply the same structural guide to ordinary and substantive-correction drafts; do not alter the correction prompt/context boundary or 25,000-byte cap.
++ Use a named new draft prompt version and frozen complete-report-review-v14-draft-format policy. Review schema and review deadline do not change.
+@@ typed failure — openai_compatible.py / service.py
+- JSON parse failures collapse into ModelUnavailable / model_request_failed.
++ A received final-answer JSON parse failure has response_json_failed=true and error=invalid_json.
++ Valid JSON rejected by the full response schema retains response_schema_failed=true and error=response_schema.
++ Preserve HTTP/finish status, exact usage receipts and all conservative charges. Never retain raw errors/reasoning/private text in public fields.
++ Output-limit, timeout, incomplete transport, accounting, missing-boundary and unsent failures remain distinct and cannot trigger format correction.
+@@ visible error — market_research.py
+- "This research action could not be completed ... Review the connection and continue explicitly."
++ "The model replied, but its draft was not valid JSON. No draft was accepted. Usage remains counted. No automatic network retry ran."
++ If the single admitted format correction is queued, append: "One separately counted draft correction is queued using the same saved public sources. Complete evidence review is still required."
++ After its failure: "The single draft-format correction failed. Saved leads remain provisional; no further correction or retry ran."
+@@ one explicit recovery — research_correction.py / market_research.py
+- A known received malformed initial draft stops the investigation with no bounded recovery.
++ Only new v14 unified IFM supplier investigations may queue ONE format correction in their research phase, before any evidence-role/substantive correction. No format repair of review answers, intake or later correction drafts.
++ Queue only after a fully received HTTP-200 / finish_reason=stop response with known reported usage and typed invalid-JSON/full-schema failure. No timeout, length, uncertainty, provider failure or inferred send.
++ Keep the rejected action failed and charged. Store only fixed failure code and native bindings; NEVER guess/add braces, mine reasoning or promote the rejected answer.
++ The correction is a NEW model action/receipt with draft_format_correction_of, not a replay inside Model Service. At most one per investigation; dispatch or uncertainty consumes it permanently.
++ It regenerates a draft from the SAME saved public evidence and a fixed public-safe instruction. Do not forward rejected text, exception strings or private data.
++ Bind parent failed action/model row, source selections/exact quote map, receipt, actor/access, corpus/config/brief/scope/source policy, model, authorization hash and ORIGINAL deadline.
++ Recheck before preparation, reservation, dispatch and publication. Resume/restart cannot reset the count or replay an uncertain dispatched attempt. Current Stop/Pause always wins.
++ Keep candidate action finish/clarify only; no search/read/map, collection, altered requirements, mail, purchases or handover.
++ Native admission must afford the request and complete review reserve. After returned strict schema, native citations/roles/condition checks still run. Existing evidence-role/substantive corrections retain their own separate one-use limits.
++ New accepted draft remains provisional until complete current review; later invalid correction/review output stops. The test has no Continue or hidden retry.
+@@ privacy — research_privacy.py
++ Reconstruct only a fixed public_draft_format_feedback packet from the authenticated failed native action and current bindings.
++ Strip format-correction native metadata from public state; serialize no parent SQL rows, exception values, rejected answer or private directory data.
+@@ report — research_report.py
++ Show format correction: maximum 1, actual status and count. No private IDs/bindings in the report.
++ A successful format correction proves only syntax/schema, not factual support or qualification. Full review, current evidence and buyer handover authority remain mandatory.
+@@ frozen policy — research_methods.py
+- complete-report-review-v13-keyed-quotes
++ complete-report-review-v14-draft-format
++ Existing v13 runs remain history and cannot silently gain correction authority. One fresh confirmed Start is required; preserve every old action/model row/charge.

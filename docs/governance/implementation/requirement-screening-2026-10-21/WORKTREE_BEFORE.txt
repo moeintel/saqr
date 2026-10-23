@@ -1,0 +1,257 @@
+## codex/internal-supplier-directory...origin/codex/internal-supplier-directory [ahead 3, behind 1]
+ M .env.example
+ M .gitignore
+ M AGENTS.md
+ M README.md
+ M backend/README.md
+ M backend/pyproject.toml
+ M backend/src/saqr/api/app.py
+ M backend/src/saqr/contracts/research.py
+ M backend/src/saqr/contracts/retrieval.py
+ M backend/src/saqr/contracts/supplier_index.py
+ M backend/src/saqr/controls/access.py
+ M backend/src/saqr/controls/identity.py
+ M backend/src/saqr/controls/settings.py
+ M backend/src/saqr/evidence/reuse.py
+ M backend/src/saqr/integrations/search/common_crawl.py
+ M backend/src/saqr/integrations/search/common_crawl_catalogue.py
+ M backend/src/saqr/integrations/search/reader.py
+ M backend/src/saqr/model_service/providers/openai_compatible.py
+ M backend/src/saqr/model_service/providers/transport.py
+ M backend/src/saqr/model_service/reranking.py
+ M backend/src/saqr/model_service/service.py
+ M backend/src/saqr/storage/database.py
+ M backend/src/saqr/storage/directory.py
+ M backend/src/saqr/storage/supplier_index.py
+ M backend/src/saqr/storage/vector_index.py
+ M backend/src/saqr/worker.py
+ M backend/src/saqr/workflows/collection_requests.py
+ M backend/src/saqr/workflows/embedding_build.py
+ M backend/src/saqr/workflows/hybrid_retrieval.py
+ M backend/src/saqr/workflows/market_research.py
+ M backend/src/saqr/workflows/reranking.py
+ M backend/src/saqr/workflows/research_intake.py
+ M backend/src/saqr/workflows/research_methods.py
+ M backend/src/saqr/workflows/research_order.py
+ M backend/src/saqr/workflows/supplier_collection.py
+ M backend/uv.lock
+ M docs/REPOSITORY_AUTHORITY.md
+ M docs/architecture.md
+ M docs/assessments/ai_in_production/methods-and-results.md
+ M docs/assessments/ai_in_production/proposal-draft.md
+ M docs/assessments/ai_in_production/requirements-checklist.md
+ M docs/governance/implementation/reranking-2026-10-19/AUDIT.json
+ M docs/governance/implementation/reranking-2026-10-19/CONCEPT_SYNC.json
+ M docs/governance/implementation/reranking-2026-10-19/conformance_probe.py
+ M docs/governance/implementation/reranking-audit-2026-10-19/conformance_probe.py
+ M docs/reviews/2026-10-19-internal-supplier-directory/index.html
+ M docs/reviews/2026-10-19-reranking-implementation/index.html
+ M evaluations/research/README.md
+ M evaluations/research/hybrid_search.py
+ M evaluations/research/reranking.py
+ M five-agents-concepts.html
+ M tests/integration/test_automatic_supplier_discovery.py
+ M tests/integration/test_internal_directory.py
+ M tests/integration/test_supplier_index.py
+ M tests/unit/test_bounded_research_transport.py
+ M tests/unit/test_common_crawl_catalogue.py
+ M tests/unit/test_model_service.py
+ M tests/unit/test_reranking_contracts.py
+ M tests/unit/test_reranking_evaluation.py
+ M web/package.json
+ M web/src/agents/market-research-explanation.js
+ M web/src/agents/research.js
+ M web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md
+ M web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json
+ M web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json
+ M web/src/ai-project/index.html
+ M web/src/ai-project/project-data.js
+ M web/src/ai-project/project-presentation.js
+ M web/src/ai-project/project-workspace.js
+ M web/src/ai-project/sourcing-implementation.css
+ M web/src/ai-project/sourcing-production-data.js
+ M web/src/ai-project/sourcing-production.css
+ M web/src/ai-project/viewer-shell.css
+ M web/src/api.js
+ M web/src/app.js
+ M web/src/components/workspace-shell.js
+ M web/src/directory.js
+ M web/src/portfolio.css
+ M web/src/portfolio.js
+ M web/src/settings-center.js
+ M web/src/settings-definition.js
+ M web/src/styles.css
+ M web/tests/agent-workspaces.test.js
+ M web/tests/ai-project-copy.test.js
+ M web/tests/buyer-workspace.test.js
+ M web/tests/command-refinement.test.js
+ M web/tests/command-search.test.js
+ M web/tests/directory.test.js
+ M web/tests/discovery-documentation.test.js
+ M web/tests/hybrid-retrieval.test.js
+ M web/tests/integration-repairs.test.js
+ M web/tests/portfolio-inline.test.js
+ M web/tests/reranking.test.js
+ M web/tests/research-final-audit.test.js
+ M web/tests/search-review-fixes.test.js
+ M web/tests/settings-experience.test.js
+?? backend/migrations/028_local_credentials.sql
+?? backend/migrations/029_saved_case_retrieval.sql
+?? backend/src/saqr/contracts/auth.py
+?? backend/src/saqr/controls/local_accounts.py
+?? backend/src/saqr/workflows/focused_discovery.py
+?? backend/src/saqr/workflows/research_authorization.py
+?? backend/src/saqr/workflows/research_correction.py
+?? backend/src/saqr/workflows/research_privacy.py
+?? backend/src/saqr/workflows/research_report.py
+?? backend/src/saqr/workflows/saved_case_retrieval.py
+?? backend/src/saqr/workflows/unified_research.py
+?? backend/src/saqr/workflows/unified_retrieval.py
+?? config/reranking-tinybert.example.json
+?? docs/assessments/ai_in_production/archive/
+?? docs/design/
+?? docs/governance/implementation/academic-production-tab-sync-2026-10-19/
+?? docs/governance/implementation/ai-project-consolidation-2026-10-20/
+?? docs/governance/implementation/architecture-style-lock-2026-10-21/
+?? docs/governance/implementation/compact-project-sizing-2026-10-19/
+?? docs/governance/implementation/compact-suppliers-completion-plan-2026-10-20/
+?? docs/governance/implementation/completion-audit-2026-10-21/
+?? docs/governance/implementation/comprehensive-manzoor-review-2026-10-20/
+?? docs/governance/implementation/course-question-five-tab-reconciliation-2026-10-19/
+?? docs/governance/implementation/dubai-photography-benchmark-2026-10-20/
+?? docs/governance/implementation/evidence-correction-2026-10-21/
+?? docs/governance/implementation/five-agent-design-table-2026-10-19/
+?? docs/governance/implementation/five-agent-draft-consistency-2026-10-19/
+?? docs/governance/implementation/five-agent-positioning-consistency-2026-10-19/
+?? docs/governance/implementation/five-tab-reconciliation-bullets-2026-10-19/
+?? docs/governance/implementation/fixed-header-full-rail-2026-10-19/
+?? docs/governance/implementation/fixed-project-header-2026-10-19/
+?? docs/governance/implementation/four-way-benchmark-2026-10-20/
+?? docs/governance/implementation/four-way-benchmark-audit-2026-10-20/
+?? docs/governance/implementation/hybrid-search-2026-10-19/before/
+?? docs/governance/implementation/hybrid-search-audit-2026-10-19/before/
+?? docs/governance/implementation/local-login-audit-2026-10-20/
+?? docs/governance/implementation/local-username-login-2026-10-20/
+?? docs/governance/implementation/market-research-activation-2026-10-21/
+?? docs/governance/implementation/master-manzoor-comment-review-2026-10-20/
+?? docs/governance/implementation/master-v2-adoption-2026-10-19/
+?? docs/governance/implementation/master-v2.1-manzoor-adoption-2026-10-19/
+?? docs/governance/implementation/master-v2.2-clarifications-2026-10-20/
+?? docs/governance/implementation/master-v2.3-evidence-feasibility-2026-10-20/
+?? docs/governance/implementation/master-v2.4-editorial-adoption-2026-10-20/
+?? docs/governance/implementation/master-v2.5-simple-example-2026-10-20/
+?? docs/governance/implementation/outreach-design-clarification-2026-10-19/
+?? docs/governance/implementation/professor-comparison-default-2026-10-19/
+?? docs/governance/implementation/project-reading-width-correction-2026-10-19/
+?? docs/governance/implementation/public-findings-fix-2026-10-21/
+?? docs/governance/implementation/public-validation-2026-10-21/
+?? docs/governance/implementation/rail-legibility-desktop-fit-2026-10-19/
+?? docs/governance/implementation/report-issues-fix-2026-10-21/
+?? docs/governance/implementation/requirement-screening-2026-10-21/
+?? docs/governance/implementation/reranking-performance-2026-10-20/
+?? docs/governance/implementation/reranking-tinybert-2026-10-20/
+?? docs/governance/implementation/reranking-tinybert-audit-2026-10-20/
+?? docs/governance/implementation/saqr-finish-execution-2026-10-20/
+?? docs/governance/implementation/semantic-project-body-2026-10-19/
+?? docs/governance/implementation/sourcing-delegation-positioning-2026-10-19/
+?? docs/governance/implementation/suppliers-page-2026-10-20/
+?? docs/governance/implementation/suppliers-page-audit-2026-10-20/
+?? docs/governance/implementation/top-project-header-compact-explore-2026-10-19/
+?? docs/governance/implementation/undo-wider-project-reading-2026-10-19/
+?? docs/governance/implementation/unified-research-v2-2026-10-21/
+?? docs/governance/implementation/wider-project-reading-2026-10-19/
+?? docs/governance/reference-v2.0/
+?? docs/governance/reference-v2.1/
+?? docs/governance/reference-v2.2/
+?? docs/governance/reference-v2.3/
+?? docs/governance/reference-v2.4/
+?? docs/governance/reference-v2.5/
+?? docs/reference/SAQR_MASTER_PROPOSAL_V2_0_2026-10-19.md
+?? docs/reference/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md
+?? docs/reference/SAQR_MASTER_PROPOSAL_V2_2_2026-10-20.md
+?? docs/reference/SAQR_MASTER_PROPOSAL_V2_3_2026-10-20.md
+?? docs/reference/SAQR_MASTER_PROPOSAL_V2_4_2026-10-20.md
+?? docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md
+?? docs/reference/archive/
+?? docs/reviews/2026-10-19-ai-in-production-revision/
+?? docs/reviews/2026-10-19-manzoor-feedback-map/
+?? docs/reviews/2026-10-19-master-proposal-v2/
+?? docs/reviews/2026-10-19-master-v2-manzoor-gap-proposal/
+?? docs/reviews/2026-10-19-outreach-gap-closure-plan/
+?? docs/reviews/2026-10-20-ai-hub-course-fit/
+?? docs/reviews/2026-10-20-ai-project-consolidation/
+?? docs/reviews/2026-10-20-dubai-photography-benchmark-plan/
+?? docs/reviews/2026-10-20-dubai-photography-benchmark-tools/
+?? docs/reviews/2026-10-20-local-username-login-implementation/
+?? docs/reviews/2026-10-20-local-username-login-plan/
+?? docs/reviews/2026-10-20-master-clarifications/
+?? docs/reviews/2026-10-20-master-editorial-rewrite/
+?? docs/reviews/2026-10-20-master-evidence-feasibility/
+?? docs/reviews/2026-10-20-master-v2.4-manzoor-readiness/
+?? docs/reviews/2026-10-20-reranking-performance-review/
+?? docs/reviews/2026-10-20-saqr-completion-plan/
+?? docs/reviews/2026-10-20-simple-commencement-example/
+?? docs/reviews/2026-10-20-suppliers-page-implementation/
+?? docs/reviews/2026-10-20-suppliers-page-plan/
+?? docs/reviews/2026-10-20-tinybert-offline-candidate/
+?? docs/reviews/2026-10-21-market-research-activation/
+?? docs/reviews/2026-10-21-requirement-aware-research-plan/
+?? docs/reviews/2026-10-21-unified-market-research-v2/
+?? evaluations/research/benchmark-templates/
+?? evaluations/research/benchmark.py
+?? evaluations/research/benchmark_compare.py
+?? evaluations/research/benchmark_metrics.py
+?? evaluations/research/benchmark_timing.py
+?? evaluations/research/synthetic_completion.py
+?? scripts/
+?? tests/integration/test_evidence_correction.py
+?? tests/integration/test_live_research_protocol.py
+?? tests/integration/test_private_directory_import.py
+?? tests/integration/test_private_import_cli.py
+?? tests/integration/test_public_validation_fixes.py
+?? tests/integration/test_report_issues.py
+?? tests/integration/test_unified_research_v2.py
+?? tests/security/test_local_identity.py
+?? tests/security/test_local_operator_cli.py
+?? tests/security/test_local_research_activation.py
+?? tests/unit/test_recorded_retrieval_activation.py
+?? tests/unit/test_reranking_driver.py
+?? tests/unit/test_supplier_benchmark.py
+?? tests/unit/test_synthetic_completion.py
+?? web/src/agents/research-report.js
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_0_2026-10-19.json
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_0_2026-10-19.md
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.json
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_2_2026-10-20.json
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_2_2026-10-20.md
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_3_2026-10-20.json
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_3_2026-10-20.md
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_4_2026-10-20.json
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_4_2026-10-20.md
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.json
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_BUILD_ALIGNMENT_2026-10-19.json
+?? web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_METHODS_AND_RESULTS_2026-10-19.md
+?? web/src/ai-project/design-reviews/
+?? web/src/ai-project/project-body.css
+?? web/src/ai-project/project-body.js
+?? web/src/auth.js
+?? web/tests/auth.test.js
+?? web/tests/completion-audit.test.js
+?? web/tests/course-tab-revision.test.js
+?? web/tests/helpers/
+?? web/tests/master-v2-adoption.test.js
+?? web/tests/master-v2.1-adoption.test.js
+?? web/tests/master-v2.2-adoption.test.js
+?? web/tests/master-v2.3-adoption.test.js
+?? web/tests/master-v2.4-adoption.test.js
+?? web/tests/master-v2.5-adoption.test.js
+?? web/tests/project-body-layout.test.js
+?? web/tests/project-body-text-preservation.test.js
+?? web/tests/project-consolidation.test.js
+?? web/tests/snapshot-preservation.test.js
+?? web/tests/supplier-directory-page.test.js
+?? web/tests/supplier-page-audit.test.js
+?? web/tests/unified-research-v2.test.js

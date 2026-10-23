@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-10-22T20:22:54.128267+00:00",
+  "question_item": "call_50ba6cc8a03e42eb8ea36b4a64f530ce",
+  "answer": "Approve audited recovery and one continuation (Recommended)",
+  "proposal_sha256": "a537e656ec577a6efb8b8c1d8297b43fc56b1ab2f341f55ee3df740d64715e86",
+  "recovery_diff_sha256": "0da06a41f1b57f431965d0dcbda8eee349a81e2e2b04feae36c3bf4e7195ced4",
+  "retained_actions": 77,
+  "retained_model_calls": 5,
+  "ceiling": 128,
+  "maximum_additional_actions": 51,
+  "maximum_additional_model_requests": 51,
+  "deadline": "2026-10-22T20:58:20.373669+00:00",
+  "additional_minutes": 0,
+  "no_second_continuation": true,
+  "stop_on_technical_failure": true,
+  "exclusions": [
+    "crawling",
+    "current-site reads",
+    "private sharing",
+    "messages",
+    "purchases",
+    "handover",
+    "Git publishing"
+  ]
+}

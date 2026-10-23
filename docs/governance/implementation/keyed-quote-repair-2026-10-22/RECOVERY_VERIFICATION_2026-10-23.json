@@ -1,0 +1,108 @@
+{
+  "at": "2026-10-22T20:27:01.354916+00:00",
+  "source_repair_applied": true,
+  "runtime_source_changes_this_approval": 0,
+  "accounting_recovery": {
+    "native_recovery": "pass",
+    "receipts_verified": 100,
+    "model_rows_preserved": 134,
+    "usage_edits": 0,
+    "model_calls": 0,
+    "old_marker_preserved": "/Users/moe/.codex/private/saqr-accounting-preflight-recovery-2026-10-23/marker-history/blocked-before-recovery.saved",
+    "live_marker_cleared_after_audit": true,
+    "at": "2026-10-22T20:22:54.740161+00:00",
+    "case_actions_preserved": 77,
+    "deadline": "2026-10-22T20:58:20.373669+00:00",
+    "same_investigation": true
+  },
+  "history": {
+    "all77_actions_exact": true,
+    "all134_model_rows_exact": true,
+    "new_actions": 2,
+    "new_model_calls": 2,
+    "new_charged_units": 54688,
+    "new_call_usage": [
+      {
+        "task": "research_review",
+        "status": "succeeded",
+        "error": null,
+        "http_status": 200,
+        "finish_reason": "stop",
+        "usage_state": "reported",
+        "input_units": 3573,
+        "output_units": 3456
+      },
+      {
+        "task": "research_review",
+        "status": "failed",
+        "error": "timeout",
+        "http_status": null,
+        "finish_reason": null,
+        "usage_state": "unknown",
+        "input_units": null,
+        "output_units": null
+      }
+    ]
+  },
+  "actual_e2e_pass": false,
+  "reason": "Review request timed out before headers at60.016seconds; no complete answer or provider usage observed.",
+  "review": {
+    "complete": false,
+    "current": false,
+    "steps": 9,
+    "settled_scans": 0,
+    "material_items": 33,
+    "settled_items": 24,
+    "verdict_counts": {
+      "supported": 22,
+      "unsupported": 2
+    },
+    "repair_cycles": 0,
+    "blocking_reason": null
+  },
+  "native_total_usage": {
+    "requests": 79,
+    "model_units": 1288671,
+    "tool_credits": 0,
+    "cost_aed": "0.000000",
+    "estimated": true
+  },
+  "original_deadline": "2026-10-22T20:58:20.373669+00:00",
+  "native_ceiling": 128,
+  "all616suppliers_private_unchanged": true,
+  "all2414directory_records_unchanged": true,
+  "owner_reads": 616,
+  "other_active_principal_denials": 616,
+  "private_sources_or_names_transmitted": 0,
+  "hybrid_tinybert": "on",
+  "ordinary_services_restored": true,
+  "temporary_observer_awake_removed": true,
+  "collection_stopped": true,
+  "second_continue_or_hidden_retry": false,
+  "new_allowance_or_time": 0,
+  "checks": {
+    "existing_backend_passed": 1516,
+    "existing_focused_passed": 207,
+    "private_observer": 31,
+    "private_recovery": 10,
+    "post_result_web": "pass",
+    "backend_tests_passed": 1516,
+    "backend_warnings": 3,
+    "backend_duration_seconds": 470.68,
+    "web_tests_passed": 609,
+    "web_syntax": "pass",
+    "web_build": "pass",
+    "private_guard_tests_passed": 41,
+    "private_observer_tests_passed": 31,
+    "private_recovery_tests_passed": 10
+  },
+  "no_crawling_messages_purchases_handover_git": true,
+  "independent_quality_or_production_claim": false,
+  "remaining": "9materialitems,2fullsourcescans,existingsemanticcorrectionandcompletere-review;noauthorityforfurthermodelwork.",
+  "final_verified_at": "2026-10-22T20:36:37.807011+00:00",
+  "check_log_digests": {
+    "backend-final.log": "a58936b92d043b5aecade0e989955e478aee147fbf61504311c2ea2269197349",
+    "web-final.log": "90635cd7a528e1568b1d7f30a82fe14239483857d539c7e26c6f3c3059aa6cf1",
+    "private-final.log": "77721228ded234488e0f4c72bbac8be0fded37459fcf2c1745a6e57715299233"
+  }
+}

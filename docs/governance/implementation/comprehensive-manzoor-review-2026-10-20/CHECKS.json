@@ -1,0 +1,33 @@
+{
+  "status": "Verified: original comprehensive five-view review updated; source, browser and focused course-preservation checks passed",
+  "commentCount": 8,
+  "exactOriginalBeforePreserved": true,
+  "afterSource": "Active Master v2.1 locked reader",
+  "adoptedPairs": 14,
+  "pendingClarifications": 4,
+  "reviewViews": 5,
+  "courseArticleByteIdentical": true,
+  "masterAndProtectedSourcesUnchanged": true,
+  "currentReviewSha256": "c66e434100d8d2a8b8a7b11c2536591927dc79c66701b1d21fbf002d415bd594",
+  "uniqueIds": true,
+  "newLocalLinksAndViewRoutesValid": true,
+  "inlineScriptUnchanged": true,
+  "protectedSourcesUnchanged": true,
+  "coursePreservationTests": {
+    "passed": 3,
+    "failed": 0,
+    "command": "node --test --test-name-pattern='all eleven Production|actual Production|Academic plan adopts' tests/course-tab-revision.test.js"
+  },
+  "browser": {
+    "reviewViewsNavigated": 5,
+    "professorComments": 8,
+    "originalBeforeAndMasterAfterVisible": true,
+    "methodAfterContainsAllFiveAgents": true,
+    "appliedChanges": 14,
+    "pendingClarifications": 4,
+    "reconciliationRows": 5,
+    "courseSections": 11,
+    "historicalBuildEvidenceRetained": true,
+    "desktopHorizontalOverflow": false
+  }
+}

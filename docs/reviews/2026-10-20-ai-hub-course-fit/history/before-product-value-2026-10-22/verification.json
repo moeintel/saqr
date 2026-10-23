@@ -1,0 +1,175 @@
+{
+  "date": "2026-10-22",
+  "weeks": 14,
+  "concepts": 80,
+  "columns": 6,
+  "renderedCopyFields": 1920,
+  "rowsWithCopyClarifications": 38,
+  "unchangedCopyFields": 1842,
+  "allOriginalCourseHeadingsAndMeaningsPreserved": true,
+  "choiceCounts": {
+    "use": 42,
+    "class": 18,
+    "later": 20
+  },
+  "filterDecisionAndResizeCodeUnchanged": true,
+  "stylesheetByteIdentical": true,
+  "masterMatchesLock": true,
+  "protectedSourceFilesUnchanged": 20,
+  "previousViewPreserved": true,
+  "filesOutsideReviewWrittenByThisTask": [],
+  "concurrentExternalChangesObserved": [],
+  "browserCheck": {
+    "date": "2026-10-22",
+    "status": "pass",
+    "rendered": {
+      "columns": 6,
+      "concepts": 80,
+      "mismatches": [],
+      "openDetails": 0,
+      "plainFieldsChecked": 800,
+      "visibleRows": 42,
+      "weeks": 14
+    },
+    "preferencesBefore": {
+      "choices": [
+        [
+          "decision-concept-01-01",
+          "use"
+        ],
+        [
+          "decision-concept-01-02",
+          "later"
+        ],
+        [
+          "decision-concept-01-03",
+          "use"
+        ],
+        [
+          "decision-concept-01-04",
+          "later"
+        ],
+        [
+          "decision-concept-01-05",
+          "test"
+        ],
+        [
+          "decision-concept-01-06",
+          "use"
+        ],
+        [
+          "decision-concept-01-07",
+          "use"
+        ],
+        [
+          "decision-concept-02-02",
+          "use"
+        ],
+        [
+          "decision-concept-02-03",
+          "use"
+        ]
+      ],
+      "filters": [
+        {
+          "id": "recommendation-filter",
+          "selected": [
+            "use"
+          ]
+        },
+        {
+          "id": "personal-filter",
+          "selected": []
+        }
+      ],
+      "summary": "42 of 80 concepts · 9 personal choices",
+      "widths": [
+        "9.78993%",
+        "14.8433%",
+        "19.0036%",
+        "19.7528%",
+        "21.9896%",
+        "14.6207%"
+      ]
+    },
+    "preferencesAfter": {
+      "choices": [
+        [
+          "decision-concept-01-01",
+          "use"
+        ],
+        [
+          "decision-concept-01-02",
+          "later"
+        ],
+        [
+          "decision-concept-01-03",
+          "use"
+        ],
+        [
+          "decision-concept-01-04",
+          "later"
+        ],
+        [
+          "decision-concept-01-05",
+          "test"
+        ],
+        [
+          "decision-concept-01-06",
+          "use"
+        ],
+        [
+          "decision-concept-01-07",
+          "use"
+        ],
+        [
+          "decision-concept-02-02",
+          "use"
+        ],
+        [
+          "decision-concept-02-03",
+          "use"
+        ]
+      ],
+      "filters": [
+        {
+          "id": "recommendation-filter",
+          "selected": [
+            "use"
+          ]
+        },
+        {
+          "id": "personal-filter",
+          "selected": []
+        }
+      ],
+      "summary": "42 of 80 concepts · 9 personal choices",
+      "widths": [
+        "9.78993%",
+        "14.8433%",
+        "19.0036%",
+        "19.7528%",
+        "21.9896%",
+        "14.6207%"
+      ]
+    },
+    "preferencesIdentical": true,
+    "detailCheck": "13.03 expanded: plain and full details both show latest case Blocked, latest fixes offline-only, successful real review and independent quality pending; closed afterward.",
+    "visualCheck": "Unchanged six-column weekly layout, original bullets, resized widths and recommendation filter visible; main and technical detail labels distinct.",
+    "preferenceActionsPerformed": [],
+    "actualFilter": "Use in Saqr only",
+    "visibleRows": 42,
+    "personalChoices": 9
+  },
+  "preferenceRegressionTests": {
+    "passed": 7,
+    "failed": 0,
+    "command": "node --test docs/reviews/2026-10-20-ai-hub-course-fit/decision-controls.test.cjs"
+  },
+  "finalScopeCheck": {
+    "outsideReviewChangedSinceBaseline": [],
+    "allMasterCourseAndOtherChatFilesUnchanged": true,
+    "stylesheetControlsWidthsCodeExact": true,
+    "previousArchiveDigestVerified": true
+  }
+}

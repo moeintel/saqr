@@ -1,0 +1,22 @@
+{
+  "at": "2026-10-23T09:16:50.362055+00:00",
+  "standing_user_authority": "Fix the root cause and finish a complete saved-source test; do not reask for requested fixes.",
+  "reason": "Second complete review reply mixed JSON escaping part-way through the nested document. The first format correction passed but cannot guarantee a later nested document. Do not repair or reparse malformed bytes.",
+  "repair": "Declared one-JSON-object-per-line native review transport. Each row has exact item_id/text_support/reason. Validate every row strictly, reject duplicates/unknown/missing IDs, assemble the unchanged canonical full-schema review object locally, then run all existing native evidence checks. No model judgment, ID, quotation or reason is inferred.",
+  "source_files": [
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_correction.py"
+  ],
+  "required_sync": "Focused/full tests, current docs, same four concepts, private observer and matching workers. No new service, field migration, model, provider or research method.",
+  "same_native_test": "All120actions/165model rows and charges stay counted. One additional explicit Continue after checks, no new Start. At most16 further model calls/actions; ceiling142 unchanged; original10:36:07.198172UTC deadline unchanged. No fresh probe or allowance. Preserve18accepted native review judgments; finish the other14 and any affordable substantive correction plus full re-review. Stop on further technical failure.",
+  "exclusions": [
+    "crawling",
+    "ERP edits or sharing",
+    "supplier messages",
+    "purchases",
+    "handover",
+    "Git publishing"
+  ],
+  "format_feedback": "Existing fixed format feedback follows the declared wire, preserving exact item/schema/evidence requirements."
+}

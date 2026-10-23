@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User requested clearer column-four additions, benefits and exclusions, more compact subrows, restored bullets in column two, same layout and unchanged Master.",
+  "change": "Rewrite only column-four recommendations as concise Add/Why/Leave out fields; reduce cell padding/line spacing and restore bullet markers in column two. Keep all fourteen week groups and eighty concept subrows.",
+  "affected": [
+    "index.html",
+    "review.css",
+    "build_review.py",
+    "practical_recommendations.py",
+    "review.json",
+    "scope.json",
+    "verification.json",
+    "preview.png",
+    "column-four-baseline.json"
+  ],
+  "preserved": [
+    "Column two concept wording and order",
+    "Column three comparison and column five evidence wording",
+    "Fourteen week groups, native subrow alignment, theme, column widths and fixed header",
+    "Master, course text and product code/behavior/settings/navigation",
+    "Other-chat work including reranking",
+    "Research counts, budgets and release boundaries"
+  ],
+  "previousView": "history/before-actionable-column-four-2026-10-21/index.html",
+  "exclusions": [
+    "Applying recommendations to the product or Master",
+    "New course requirements, evidence or results",
+    "Models, paid operations, deployment, quizzes, live mail and exports"
+  ]
+}

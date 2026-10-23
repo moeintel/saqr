@@ -1,0 +1,826 @@
+{
+  "status": "Passed all 98 rows",
+  "date": "23 October 2026",
+  "scope": "Read-only consistency, preservation and visibility audit; no build-status or proposal-content changes",
+  "rows": 98,
+  "sameOriginalOrder": true,
+  "exactOriginalFields": 1176,
+  "consistentBulletAndSpacingPattern": true,
+  "weekColumnGroups": 26,
+  "originalPercentagesAnd392CoveragePartsExact": true,
+  "sourceAndEvidenceTextExactForAll98": true,
+  "noLostOriginalWords": true,
+  "allFieldsAndNotesRenderedVisible": true,
+  "noExpandersOrGroupedRows": true,
+  "noClippingOrHorizontalOverflow": true,
+  "samePageAnchorsValid": 544,
+  "localLinkedFilesExist": 67,
+  "loadedStylesAndNavigationMatchSavedFiles": true,
+  "masterExact": true,
+  "masterSha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0",
+  "canonicalDataAndResizeScriptExact": true,
+  "protectedChangesSinceFormattingBaseline": [],
+  "noSavedChoicesOrFiltersWritten": true,
+  "activeFileHashes": {
+    "build.py": "74eaec8469530dd4f145adfeee67751b6308f32000e2480f31855b971cdd5b73",
+    "review.css": "f6e655dcc64e9415c7c77219e4557f3cb8e0bac48830fcdc315940cec15c2e51",
+    "view.js": "74ce65cad3730eeae60278b24f845fb8936d08a96b8171c66cd918034f89d573",
+    "index.html": "dc48ba58c48583776c092ad1c55d21c860c24ebd7967a921a7452f3715ab6cf9",
+    "column-resize.js": "c8b7abf5ffb5f67a844732f611cd733862caca4e33becc06ab85ab9cf714edaf",
+    "combined-map.json": "fc2879632a9e9a96af4deebf70895bb14bff89374885963496738b745762cb2b",
+    "coverage.json": "11aa43e476ea4509d0f09b8a4090eb2ed0d5ea5f6bffda48b43f9f6305492afc",
+    "scope.json": "466b8af6a0d0156039e1e42886ece8425ffd53f0d8d7602f4bac72d343104649"
+  },
+  "perRowChecks": [
+    {
+      "id": "N01.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N01.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N02.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N02.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N02.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N02.04",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N02.05",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N02.06",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N02.07",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N03.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N03.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N04.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N04.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N04.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N05.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N05.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N05.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N06.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N06.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N06.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N06.04",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N07.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N07.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N07.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N07.04",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N07.05",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N07.06",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N08.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N08.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N09.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N09.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N09.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N10.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N10.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N10.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N11.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N11.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N11.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N12.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N12.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N12.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N12.04",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N13.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N13.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N13.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N14.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "N14.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "01.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "02.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "02.05",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "02.06",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "02.07",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "03.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "03.04",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "03.05",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "03.06",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "04.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "04.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "04.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "04.04",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "04.05",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "04.06",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "05.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "05.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "05.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "05.05",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "05.06",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "06.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "06.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "06.04",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "06.05",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "07.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "07.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "07.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "07.04",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "07.05",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "08.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "08.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "08.04",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "08.09",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "08.11",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "08.12",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "08.13",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "09.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "09.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "09.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "09.04",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "10.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "10.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "10.04",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "10.05",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "11.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "11.02",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "11.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "11.05",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "12.01",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "12.03",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    },
+    {
+      "id": "12.04",
+      "exactFields": 12,
+      "samePercentages": true,
+      "fourCoveragePartsExact": true,
+      "sourceAndEvidenceTextExact": true,
+      "noLostRowText": true
+    }
+  ],
+  "browserAudit": "98-row-consistency-dom-2026-10-23.json",
+  "widthPersistence": "Passed: exact saved widths retained after refresh",
+  "changesMade": "Audit reports and read-only verifier only",
+  "interactionProof": "98-row-consistency-interaction-2026-10-23.json",
+  "lastRowNotesAndReturnLinkPassed": true,
+  "noActiveTextLayoutOrProposalEditsNeeded": true
+}

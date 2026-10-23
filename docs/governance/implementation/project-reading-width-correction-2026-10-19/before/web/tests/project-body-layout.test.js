@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+
+const root=new URL('../../',import.meta.url);
+const record=new URL('docs/governance/implementation/semantic-project-body-2026-10-19/',root);
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+
+test('the body layout preserves every protected proposal, header/rail style, image and export byte',()=>{
+  const protectedFiles=JSON.parse(readFileSync(new URL('PROTECTED_FILES.json',record)));
+  for(const [path,digest] of Object.entries(protectedFiles))assert.equal(hash(readFileSync(new URL(path,root))),digest,path);
+});
+
+test('the approved shared body resources remain complete and load before the workspace mounts',()=>{
+  const manifest=JSON.parse(readFileSync(new URL('ACTIVE_COPY_MANIFEST.json',record)));
+  const app=new URL('web/src/ai-project/',root);
+  for(const [path,file] of Object.entries(manifest.files))assert.equal(hash(readFileSync(new URL(path,app))),file.sha256,path);
+  const html=readFileSync(new URL('index.html',app),'utf8');
+  assert.match(html,/<link rel="stylesheet" href="project-body\.css">/);
+  assert.ok(html.indexOf('src="project-workspace.js')<html.indexOf('src="project-body.js"'));
+  assert.ok(html.indexOf('src="project-body.js"')<html.indexOf('type="module" src="boot.js'));
+});

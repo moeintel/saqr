@@ -6688,3 +6688,16 @@ html[data-visual-style="command"] .agent-heading h2 { font-family: Inter,Arial,s
 
 .market-research-explanation .mr-diagram-sheet{overflow-x:auto}
 .market-research-explanation .mr-diagram svg{width:100%;max-width:1000px;font-family:Inter,Arial,sans-serif}
+
+/* Approved unified research result: the existing Commercial Centre editorial language. */
+.unified-research-report{background:#fbf9f4;color:#2b2d2f;border:1px solid #d6d8d5;padding:20px;margin:0 0 20px;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.unified-research-report header{padding-bottom:14px;border-bottom:1px solid #d6d8d5}.unified-research-report h2{font-size:22px;color:#173b57}.unified-research-report h3{font-size:16px;color:#173b57;margin:0 0 12px}.unified-research-report section{padding:18px 0;border-bottom:1px solid #d6d8d5}.unified-research-report section:last-child{border:0;padding-bottom:0}.unified-research-report th{font:11px ui-monospace,monospace;text-transform:uppercase;color:#6d6b67}.unified-research-report td,.unified-research-report th{padding:9px 12px;vertical-align:top;border-bottom:1px solid #d6d8d5}.unified-research-report small{display:block;color:#6d6b67}.unified-research-report summary{color:#742d3e;cursor:pointer}.unified-research-report blockquote{margin:12px 0;padding:10px 12px;border-left:2px solid #89651f;font-size:13px}.unified-research-report td:first-child{max-width:130px;overflow-wrap:anywhere;font:11px/1.5 ui-monospace,monospace}
+
+/* Keep the report readable inside the existing desktop work pane. */
+.unified-research-report .table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.unified-research-report table{min-width:720px;width:100%;table-layout:auto}
+.unified-research-report section:nth-of-type(2) table{min-width:960px}
+.unified-research-report td{min-width:140px;overflow-wrap:break-word}
+.unified-research-report td:first-child{min-width:120px;max-width:220px}
+.unified-research-report section:nth-of-type(2) td:nth-child(3){min-width:280px}
+.unified-research-report .table-wrap:focus-visible{outline:2px solid #742d3e;outline-offset:2px}

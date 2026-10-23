@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-19",
+  "status": "Separate plan complete; static and browser verification passed; implementation not started",
+  "artifact": "index.html",
+  "artifactSha256": "1caf6d9003943f219e5c0983e4e8b4126ab8aff298c51a9fd561a9f5d449100a",
+  "provider": "Microsoft 365 / Outlook",
+  "planningOnly": true,
+  "phaseCount": 5,
+  "viewCount": 4,
+  "sourceHashes": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "docs/governance/reference-v1.10/SOURCE_LOCK.json": "14e856cb7a5ebe515b606fa08c016a8365ba7ed494a5dbb0cbc2fcd8dffb5d2c",
+    "brand/BRAND_LOCK.json": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3",
+    "docs/reviews/2026-10-19-ai-in-production-revision/index.html": "2cb70ea68f8569403f63ea96934cb05c71954d2eeb69f9bfb87eee4f28cb89ce",
+    "backend/src/saqr/integrations/mailbox/sandbox.py": "e502ac3b296a9e1da28eb83e89d191d63af3d18e359a51889c06c35894da9070",
+    "backend/src/saqr/workflows/outbox.py": "19c1e6bec0dafa5547b513fb04730be96b97883a7458c8a584b64d574fc44c8e",
+    "backend/src/saqr/workflows/recovery.py": "50e9daa29efbf598923d55f537b696b09dc2b6000b43a93674194694d3dd74dd",
+    "backend/src/saqr/workflows/case_flow.py": "5e258c2ce15dceba31961b0088f8420cef7aa2b487e6f7b3494d6dd96a312943",
+    "backend/src/saqr/workflows/agent_documents.py": "439fc5b330953f04a2802f04545fd6d9b1d082ee45a051db96b28371ae0faae3",
+    "backend/src/saqr/controls/mandate.py": "147e7a7d54980dc8774b54a205e889724a46c6b0c6bade42c246dd9f207b5f8a",
+    "backend/src/saqr/contracts/schemas.py": "e30e78c38fa4c4032b75a6cf8ac50e365f3cc1ecc9dac0bd48d48fe5dd302f85",
+    "backend/src/saqr/api/app.py": "7944a487a17858c97ba7ae189e0a4fc4f0c40db6e6c67f9baaa7e493c844c8b7",
+    "backend/src/saqr/worker.py": "17cbdf57ffac6f547bda57562d1309cae94078acca295a5553bafb87cb2bd167",
+    "backend/src/saqr/storage/repository.py": "528833344e0591af754c20ee8e202697c1c8d614c19d791532bc45747f4ce5df",
+    "backend/src/saqr/controls/settings.py": "8549743239d0e260a64b81fb225bb2432e66813a58fe42acf82504505badd514",
+    "web/src/cases/workspace.js": "ebce9f7f39f877d7f2b7423f56b8b52d2a9d957a4523dff8aa3d1b74e95556e6",
+    "web/src/cases/authority.js": "3c9a3e006c58b46750c6817a282a6958233fd88e5fb8274eeb095b5b966446d9",
+    "config/current-scope.json": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998",
+    "docs/architecture.md": "5af12af924ff5ed53b84decc46130c6c63f87cda4f08855e20f9c9aea4953bd7",
+    "docs/runbook.md": "c96184ab0bf012e395207fc0c0fb4c3e77fb45f95e95bbb8ea26ca264b78ef01",
+    "deploy/docker-compose.yml": "6ee3233035837073aa3880ac9d7e7eb125017425d436b9cf9b56988273fedb61"
+  },
+  "masterUnchanged": true,
+  "existingProposalDraftUnchanged": true,
+  "newProposals": [
+    "Outlook adapter and dedicated-user OAuth access",
+    "Released automatic reply/evidence admission policy",
+    "Term-level negotiation bounds and autonomous loop",
+    "Exact one-use buyer approval for award/rejection communication",
+    "60-second pilot poll interval and controlled first operating envelope",
+    "20–31 focused engineering-day provisional estimate"
+  ],
+  "notApplied": [
+    "Product code/configuration or active navigation",
+    "Master/reference/brand changes",
+    "Existing new AI in Production draft changes",
+    "Live account connection, external email or paid calls",
+    "PDF/PPT export"
+  ],
+  "verification": {
+    "phaseCount": 5,
+    "viewCount": 4,
+    "uniqueIdsAndAria": "passed",
+    "localLinks": "passed",
+    "javascriptSyntax": "passed",
+    "protectedSourceFilesUnchanged": 21,
+    "masterSha256": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "existingProposalDraftUnchanged": true,
+    "browser": [
+      "Initial stage and complete overview rendered",
+      "Next stage selects inbox monitoring",
+      "Keyboard End selects approved decision communication",
+      "How the loop works, Build & acceptance and Scope & sources panels verified",
+      "Returned to stage 1 overview and marked as deliverable"
+    ],
+    "screenshot": "preview.png",
+    "screenshotSha256": "4c07754b2b6aa63fda317a6031d464cb3b18e2351a53565bc61800f08b2280f2",
+    "tests": "Planning artifact only; no product implementation or live acceptance run. Existing 37-test evidence is referenced, not rerun."
+  },
+  "previewRefinement": "Offset direct stage links below the sticky tab bar; initial preview preserved in history/initial-preview/"
+}

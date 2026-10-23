@@ -1,0 +1,30 @@
+{
+  "finding": "All 21 real review items decoded and settled. One unsupported coverage judgment triggered the existing one-repair path. Its prompt is 29,306 bytes against the unchanged 25,000-byte limit; its review_issues field is removed by public_context.",
+  "before_after": [
+    {
+      "before": "Pinned quotations plus selected windows repeat contained text from the same current source.",
+      "after": "Collapse only exact same-source contained passages into the retained enclosing passage; keep all required quotations represented, unchanged source bindings and evidence checks. No lossy quote truncation; reject if required content cannot fit."
+    },
+    {
+      "before": "public_context removes every review_issues entry.",
+      "after": "Build a separate allowlisted correction packet from current public-only final review items and matching failed results. Exclude all private/saved-case IDs, raw state/history and unbound reviewer prose; retain exact failed item IDs, public evidence references and bounded public reason. Check complete packet under the same 25,000-byte ceiling; do not dispatch a partial packet."
+    },
+    {
+      "before": "Every prompt-construction ValueError is described as a reading-limit error.",
+      "after": "Preserve safe distinct state-change versus prompt-limit error categories; show source/access/state errors without private values. Never dispatch after an authority failure."
+    }
+  ],
+  "concrete_diff_intent": [
+    "research_retrieval.select_passages: remove an exact same-source contained duplicate before final passage selection; never drop a uniquely required quotation.",
+    "market_research._model_request_native + research_privacy.public_context: add approved public_review_feedback projection for phase=repair; do not re-enable raw review_issues.",
+    "market_research.step: distinguish known bounded prompt-overflow from authority/state failures instead of relabelling every ValueError."
+  ],
+  "required_sync": [
+    "Three named workflow files, focused saved-response/permission/oversize tests, docs/architecture.md, AGENTS.md, current validation review, exactly four research/team concept views, immutable approval/successor records."
+  ],
+  "optional_not_included": [
+    "No UI redesign, provider changes, broader crawling, ERP editing, sharing, new retrieval method, supplier messages or purchases."
+  ],
+  "validation": "Saved-response regression and offline envelope audit first; real-model saved-source continuation only if the original case deadline and counted allowances permit. Otherwise request a new bounded saved-only allowance rather than reset it.",
+  "status": "proposed_not_implemented"
+}

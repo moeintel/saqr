@@ -23,7 +23,12 @@ test('only four current concept views change while eight preserved views keep th
  const pages=JSON.parse(html.match(/<script[^>]*type="application\/json"[^>]*>([\s\S]*?)<\/script>/)[1]).pages;
  const preserved=JSON.parse(readFileSync(new URL('docs/governance/implementation/automatic-wider-web-discovery-2026-10-18/CONCEPT_VIEWS_PRESERVED.json',root)));
  assert.equal(Object.keys(preserved).length,8);
- for(const [key,hash] of Object.entries(preserved))assert.equal(createHash('sha256').update(pages[key].html).digest('hex'),hash,key);
+ const clarification=JSON.parse(readFileSync(new URL('docs/governance/implementation/outreach-design-clarification-2026-10-19/APPROVED_SCOPE.json',root)));
+ const adopted=JSON.parse(readFileSync(new URL('docs/governance/implementation/master-v2-adoption-2026-10-19/CONCEPT_SOURCE_REFERENCES.json',root)));
+ for(const [key,hash] of Object.entries(preserved)){
+  const expected=adopted[key]||(key.startsWith('outreach/')?clarification.conceptViewsAfter[key]:hash);
+  assert.equal(createHash('sha256').update(pages[key].html).digest('hex'),expected,key);
+ }
  for(const key of ['research/map','research/explanation','team/map','team/explanation'])assert.match(pages[key].html,/Old live manual jobs cannot resume/);
 });
 

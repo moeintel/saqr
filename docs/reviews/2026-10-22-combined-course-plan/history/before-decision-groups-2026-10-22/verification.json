@@ -1,0 +1,63 @@
+{
+  "status": "Passed: concept percentages placed at the top-right; content and percentage bases preserved",
+  "nlpWeeks": 14,
+  "nlpConcepts": 47,
+  "aiProductionPointsCovered": 80,
+  "renderedRows": 98,
+  "renderedFields": 1176,
+  "relationships": {
+    "shared": 13,
+    "related": 23,
+    "nlp": 11,
+    "production": 51
+  },
+  "masterExact": true,
+  "protectedFilesExact": 798,
+  "concurrentChangesNotWrittenByThisTask": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/providers/transport.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/unified_research.py",
+    "docs/architecture.md",
+    "five-agents-concepts.html",
+    "web/src/settings-center.js"
+  ],
+  "filesWrittenOutsideNewReview": [],
+  "noRuntimeModelOrCollectionAction": true,
+  "noSavedChoicesChanged": true,
+  "cornerPercentageRevision": {
+    "topics": 98,
+    "fieldsExact": 1176,
+    "weekCells": 26,
+    "allPercentageValuesExact": true,
+    "allFourPartBreakdownsExact": true,
+    "allBadgesAtTopRight": true,
+    "breakdownToggleTestPassed": true,
+    "savedWidthsUnchanged": true,
+    "allRowsVisible": true,
+    "noHorizontalOverflow": true,
+    "dataAndNavigationByteExact": [
+      "combined-map.json",
+      "plain_copy.py",
+      "row_parts.py",
+      "topics.py",
+      "coverage.json",
+      "nlp-syllabus.json",
+      "view.js",
+      "column-resize.js"
+    ],
+    "masterExact": true,
+    "groupingApplied": false,
+    "protectedFilesChecked": 1178,
+    "concurrentChangesDuringEdit": [],
+    "filesWrittenOutsideReview": [],
+    "domProof": "corner-percent-dom-proof.json",
+    "preview": "preview-corner-percent.png",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-corner-percentages-2026-10-22"
+  }
+}

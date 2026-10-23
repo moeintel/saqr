@@ -1,0 +1,217 @@
+{
+  "status": "proposed_only_not_applied",
+  "created_at": "2026-10-22T20:58:18.621803+00:00",
+  "request": "Fix IFM review timeout, finish one full Saved-only test with complete review and affordable correction. Keep 616 private, hybrid/TinyBERT on; no crawling/messages/purchases.",
+  "observed": {
+    "status": "failed",
+    "actions": 79,
+    "ceiling": 128,
+    "model_rows": 136,
+    "reviewed": 24,
+    "material_items": 33,
+    "current_plan_requests": 9,
+    "current_max_prompt_bytes": 24757,
+    "remaining_plan_requests": 5,
+    "remaining_plan_seconds": 900,
+    "fresh_same_shape_review_seconds": 1620,
+    "private_supplier_records": 616,
+    "private_directory_records": 2414,
+    "original_deadline": "2026-10-22T20:58:20.373669+00:00",
+    "stored_active_seconds": 2037.887553
+  },
+  "diagnosis": {
+    "established": [
+      "Last real IFM review request stopped at 60.016 seconds without an accepted answer.",
+      "The same post-recovery run accepted the previous review batch in 4.950 seconds.",
+      "Buffered transport lacks a header checkpoint: loopback proves headers can arrive while the parent still reports waiting_headers.",
+      "A child socket TimeoutError can otherwise be classified as incomplete stream."
+    ],
+    "unknown": [
+      "Remote queue, generation and reasoning timing on the failed call.",
+      "Whether a 180-second review deadline reliably completes the hosted IFM path.",
+      "Independent supplier ranking quality."
+    ]
+  },
+  "conceptual_change": {
+    "before": "IFM draft180/review60/intake60. Buffered header receipt is invisible until the whole body returns; child timeouts can look like incomplete streams.",
+    "after": "IFM draft180/review180/intake60; every review stage uses the same explicit review timeout. Complete closure reserves exact request time. Buffered progress records only status/request ID before the bounded body; child timeout type is preserved.",
+    "unchanged": "Complete source scans and every material item; strict full schema/duplicate/nonfinite rejection; exact item IDs, citations, quotes, source roles, dates, rights, report policy v13, original prompt/output bounds, low effort, opaque routing, no retries or partial acceptance. Existing lease logic already covers180+30seconds, capped by the fixed deadline."
+  },
+  "source_files": [
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/providers/transport.py",
+    "backend/src/saqr/workflows/market_research.py"
+  ],
+  "existing_test_sync": [
+    "tests/integration/test_ifm_draft_latency_flow.py",
+    "tests/integration/test_ifm_answer_phase_flow.py",
+    "tests/unit/test_bounded_research_transport.py",
+    "tests/integration/test_long_source_review.py",
+    "tests/integration/test_live_research_protocol.py",
+    "tests/integration/test_agent_completion_repair.py"
+  ],
+  "new_tests": [
+    "tests/unit/test_buffered_model_progress.py",
+    "tests/integration/test_ifm_review_deadline.py"
+  ],
+  "exact_diff": "CODE.diff",
+  "exact_diff_sha256": "9f31785513f8d40304e94d6eb7421aec06901046d717ccbe9f7c3e14caee8730",
+  "representations": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "docs/architecture.md",
+    "docs/REPOSITORY_AUTHORITY.md",
+    "web/src/settings-center.js",
+    "five-agents-concepts.html",
+    "web/tests/helpers/local-login-successor.js",
+    "web/tests/completion-audit.test.js",
+    "web/tests/requirement-screening.test.js",
+    "docs/reviews/2026-10-22-keyed-quote-repair/index.html"
+  ],
+  "required_synchronization": {
+    "new_current_guide": "docs/reviews/2026-10-23-ifm-review-deadline/index.html",
+    "new_guide_assets": [
+      "architecture.svg",
+      "architecture.png"
+    ],
+    "new_governance": "docs/governance/implementation/ifm-review-deadline-2026-10-23/",
+    "generated_receipts": [
+      "APPROVAL.json (the exact approval and proposal digest)",
+      "SOURCE_BEFORE.json",
+      "CANDIDATE_HASHES.json",
+      "CODE.diff",
+      "APPROVED_SUCCESSORS.json (append-only named predecessor hashes)",
+      "CONCEPT_SYNC.json (exact four-view successor)",
+      "VERIFICATION.json (actual checks and native result)",
+      "SCOPE_AUDIT.json"
+    ],
+    "concept_views_only": [
+      "team/explanation",
+      "team/map",
+      "research/explanation",
+      "research/map"
+    ],
+    "public_copy": "Exact proposed wording/diffs are staged privately. After the test, replace only newly introduced measured-status paragraphs with actual counts/result and append verification receipts; retain all preceding files/results as history. Public docs contain no ERP names, contacts or private supplier details.",
+    "runtime": "After the gate and full checks, restart only registered API/research/retrieval with exact source/dependency/policy guards. Keep collection stopped; no automatic download/crawl. Install the exact public-only final-answer observer with updated138/180 bounds, a finite awake guard and a fresh empty call folder; remove both temporary helpers afterward."
+  },
+  "execution_order": [
+    {
+      "step": 1,
+      "name": "Finish offline audit",
+      "actions": [
+        "Loopback before/after phase proof",
+        "Focused provider/complete-review/privacy/deadline/lease/correction regressions",
+        "Freeze exact source/representation/observer digests"
+      ]
+    },
+    {
+      "step": 2,
+      "name": "Gate the remote deadline",
+      "actions": [
+        "Exactly two separately counted controls using the last failed9638-byte saved public review request; only timeout changes to180.",
+        "Use a proper private native DB copy with receipts/owner proofs; no Model Service through a read-only adapter.",
+        "Fresh seven-minute diagnostic window. Stop immediately on the first technical/schema/native-reference failure; do not send a second control after failure.",
+        "Both complete local schema and native item/citation checks must pass in disposable state; no verdict imported into live case. Record both calls and known/uncertain diagnostic charges separately."
+      ]
+    },
+    {
+      "step": 3,
+      "name": "Apply the exact candidate only after the gate",
+      "actions": [
+        "Verify unchanged predecessors, apply three source files and focused tests, synchronize the eleven listed representations and named new guide/receipts.",
+        "Run focused tests and complete backend/web checks.",
+        "Synchronize registered services and verify hybrid/applied TinyBERT, accounting health and stopped collection."
+      ]
+    },
+    {
+      "step": 4,
+      "name": "Run one complete native Saved-only test",
+      "actions": [
+        "Use authenticated native allowance controls and one fresh Start in the same case; no SQL authority edits or new live case.",
+        "Preserve79oldactions/136modelrows/allcharges,616Needsreviewsuppliers/2414directoryrecords; copy prior output privately.",
+        "Search saved/private/public pools, draft, complete every source scan/material review, at most one existing source-role correction and one substantive correction with complete re-review when needed.",
+        "Recompute actual closure before every request; stop on technical/schema/reference/access/source/config/brief failure or insufficient bounds. No Continue, hidden retry or further top-up."
+      ]
+    },
+    {
+      "step": 5,
+      "name": "Audit and show the full result",
+      "actions": [
+        "Verify original ledger/history and all616records/access boundaries; compare source hashes, locks and exactly four changed concept views.",
+        "Save full report, findings, evidence, all review verdicts, gaps, unsent questions, source scans and actual known/uncertain usage in a private HTML/JSON report.",
+        "Update new measured-status paragraphs with actual success or failure; never label an incomplete/provisional report finished. Restore ordinary services; remove temporary observer/awake guard."
+      ]
+    }
+  ],
+  "test_bounds": {
+    "known_authored_largest_review_plan": 27,
+    "full_reviews_budgeted": 2,
+    "max_drafts_including_existing_role_and_substantive_corrections": 3,
+    "new_local_actions": 2,
+    "new_case_actions": 59,
+    "new_native_model_requests": 57,
+    "total_case_ceiling": 138,
+    "tied_model_unit_ceiling": 6624000,
+    "tied_tool_credit_ceiling": 276,
+    "additional_minutes": 146,
+    "new_active_seconds_max": 10797.887553,
+    "known_shape_worst_request_seconds": 10320,
+    "planning_and_settlement_margin_seconds": 477.887553,
+    "separate_diagnostic_model_calls_max": 2,
+    "separate_diagnostic_seconds_max": 420
+  },
+  "bounds_explanation": "One fixed maximum reserve of179m57.887553s after native Start, not an expected run time. Add exactly146active minutes through nine15-minute entries plus one11-minute native entry with no research between them; total case ceiling138. Previous00:58:20Dubai deadline remains historical, never implicitly extended. Separate gate is at most two180-second model calls in sevenminutes. Known worst authored27-step review twice plus three drafts and two local actions needs172minutes;7m57.887553s remains for local planning/settlement. Larger actual plans still stop.",
+  "acceptance": [
+    "Both controls pass before product application.",
+    "Full backend/web checks and exact scope/lock audits pass.",
+    "Actual final native review is complete/current for every material item and required full source section, including the final corrected draft.",
+    "An honest fully reviewed Partial can pass the functional test while preserving unknowns; readiness/qualification and independent sourcing quality are separate.",
+    "616suppliers/2414records unchanged and owner-only, all79oldactions/136modelrows/knownuncertaincharges preserved, no crawling/current-site reads/messages/purchases/handover/Git publishing."
+  ],
+  "exclusions": [
+    "No schema/prompt/evidence weakening, item omission, imported control answer, auto-support or partial output acceptance.",
+    "No new model/provider, streaming/hosted-format change, training or retrieval promotion.",
+    "No private-data sharing, ERP edit, crawling/current-site read, supplier message, purchase, executed handover or Git publishing.",
+    "No locked Master/brand/style or other eight concept views/coursework/unrelated work changes.",
+    "No retry, continuation, hidden allowance reset or further top-up."
+  ],
+  "product_changed": false,
+  "new_model_calls": 0,
+  "approval_reason": "AGENTS.md explicit before-change rule requires this new three-source operational change and all affected representations to be reviewed. The preceding test stop rule is consumed; a fresh fixed deadline,10additionalcaseactionslots and146active minutes plus two separate controls require explicit approval.",
+  "offline_verification": {
+    "at": "2026-10-22T20:59:25.141648+00:00",
+    "status": "offline_candidate_pass",
+    "frozen_candidate_regressions": 297,
+    "warnings": 2,
+    "warnings_detail": [
+      "Existing FastAPI/Starlette TestClient deprecation",
+      "Existing runpy transport test import warning"
+    ],
+    "observer_checks": 31,
+    "staged_js_syntax_files": 4,
+    "loopback_before_after_phase": "pass",
+    "product_sources_changed": 0,
+    "real_model_calls_this_proposal": 0,
+    "source_candidates": 3,
+    "existing_test_sync": 6,
+    "new_test_modules": 2,
+    "required_existing_representations": 11,
+    "other104_backend_sources_exact": true,
+    "exactly_four_concept_views_changed_privately": [
+      "team/explanation",
+      "team/map",
+      "research/explanation",
+      "research/map"
+    ],
+    "other_eight_exact": true,
+    "locked_bytes_exact": true,
+    "all616_and2414_private_records_unchanged": true,
+    "all79_actions_and136_model_rows_unchanged": true,
+    "accounting_marker_absent": true,
+    "native_validation": "not_started_pending_explicit_approval",
+    "full_repository_checks": "required_after_gate_and_application",
+    "goal_complete": false
+  },
+  "preservation": "All previous source/representation bytes are preserved under before/, with exact digests. Historical failures, old deadline, usage and prior approvals remain unchanged. Initial candidate-test failures are preserved as diagnostic history; the final frozen candidate passes297 checks."
+}

@@ -1,0 +1,71 @@
+{
+  "status": "Static and browser checks passed; compact topic icons and Commercial Centre palette verified",
+  "nlpWeeks": 14,
+  "nlpConcepts": 47,
+  "aiProductionPointsCovered": 80,
+  "renderedRows": 98,
+  "renderedFields": 1176,
+  "relationships": {
+    "shared": 13,
+    "related": 23,
+    "nlp": 11,
+    "production": 51
+  },
+  "masterExact": true,
+  "protectedFilesExact": 796,
+  "concurrentChangesNotWrittenByThisTask": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/providers/transport.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/research_privacy.py",
+    "backend/src/saqr/workflows/research_review.py",
+    "backend/src/saqr/workflows/unified_research.py",
+    "docs/architecture.md",
+    "five-agents-concepts.html",
+    "web/src/settings-center.js"
+  ],
+  "filesWrittenOutsideNewReview": [],
+  "noRuntimeModelOrCollectionAction": true,
+  "noSavedChoicesChanged": true,
+  "latestBuildAudit": "latest-build-2026-10-23-audit.json",
+  "currentSourceSnapshot": "build-snapshot-2026-10-23.json",
+  "allCourseWordingAndRecommendationsUnchanged": true,
+  "allPercentagesUnchanged": true,
+  "layoutAndWidthsPreserved": true,
+  "browserProof": "latest-build-2026-10-23-browser.json",
+  "preview": "preview-latest-build-2026-10-23.png",
+  "visualRefresh20261023": {
+    "evidence": "visual-refresh-verification-2026-10-23.json",
+    "allOriginalTextAndLinksExact": true,
+    "rowCount": 98,
+    "fieldCount": 1176,
+    "masterExact": true,
+    "percentagesMappingsAndWidthsExact": true,
+    "noSavedChoiceOrFilterWrites": true,
+    "noContentHidden": true,
+    "navAndResizeScriptsByteIdentical": true,
+    "preview": "preview-visual-refresh-2026-10-23.png"
+  },
+  "referenceMatch20261023": {
+    "evidence": "reference-match-verification-2026-10-23.json",
+    "all1176FieldsExact": true,
+    "all98RowsVisible": true,
+    "allOriginalLinksPercentagesAndMappingsExact": true,
+    "masterExact": true,
+    "savedStatePreserved": true,
+    "preview": "preview-reference-match-2026-10-23.png"
+  },
+  "smallTopicIcons20261023": {
+    "evidence": "small-topic-icons-verification-2026-10-23.json",
+    "all98RowsAnd1176FieldsExact": true,
+    "masterAndSavedStateUnchanged": true,
+    "textOrganizationRetained": true,
+    "semanticIconMapping": "topic-icons.json",
+    "preview": "preview-small-topic-icons-2026-10-23.png"
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "approval_sha256": "f87b637c6141a762095e83130aa277f8f64009b5f02278a625529d0b11dc7cc2",
+  "successors": {
+    "backend/src/saqr/model_service/providers/openai_compatible.py": {
+      "before": "5144dccbc4aab101e3c1288209690121ceafe6f9ba08498ce309bf787a705aa3",
+      "after": "61edbf731977c8afb292a123c9502495a8af42cc09b11792586cfd6309053d3a",
+      "reason": "Explicitly approved two-file IFM answer-phase repair, focused tests/docs and four concepts; one saved-source validation with exact approved new bounds."
+    },
+    "backend/src/saqr/workflows/research_methods.py": {
+      "before": "922acaa0f930ce9068cb18408dbe7461033419f131608bb1d4280574ce0673fe",
+      "after": "e200c1c42527ad0839c77c952b8fa61eaacd721cd2665e4fd44f1c3f22bf50a9",
+      "reason": "Explicitly approved two-file IFM answer-phase repair, focused tests/docs and four concepts; one saved-source validation with exact approved new bounds."
+    },
+    "AGENTS.md": {
+      "before": "88e904b40258e3722be0ed1047caed1e804220fdb56726df4249f942f9a77701",
+      "after": "5679532fe5028da1028a1c0bc4dbad20f30293dff8ee0439085bb6a6e354abe4",
+      "reason": "Explicitly approved two-file IFM answer-phase repair, focused tests/docs and four concepts; one saved-source validation with exact approved new bounds."
+    },
+    "README.md": {
+      "before": "a2ee70136586983f0fd5225b7c4fd5b66881912b35ddaad42a46f43bdb8d2024",
+      "after": "aa0b9d6b16ccd27ba21ce8dcfe506022e59e66b354d5bab8db9252bef647ecdd",
+      "reason": "Explicitly approved two-file IFM answer-phase repair, focused tests/docs and four concepts; one saved-source validation with exact approved new bounds."
+    },
+    "backend/README.md": {
+      "before": "5856bc99dbb52edec942ab1b145cd93e3a4e04e406de8ab976f651946f9736ee",
+      "after": "6b7d50404724cbbcbe46afca0005828afa0b8c2b69307e0b1f4702820eb91adf",
+      "reason": "Explicitly approved two-file IFM answer-phase repair, focused tests/docs and four concepts; one saved-source validation with exact approved new bounds."
+    },
+    "docs/architecture.md": {
+      "before": "b75267d9f19a27ba5db03e5b139c753c79eadafd11cb50413185a8da2c73f056",
+      "after": "e82ddc41580764c7890d274b89e7de6e6fd4126286950d8e91f12e9451f36045",
+      "reason": "Explicitly approved two-file IFM answer-phase repair, focused tests/docs and four concepts; one saved-source validation with exact approved new bounds."
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "905f4d0011a55d83ce8ee1817ea73febfdf201d78c8662c5b86bb042875ed805",
+      "after": "25c81ac2eb529f5ffa7a3ee6287b446600394f120a39f0f656e1939d72b55215",
+      "reason": "Explicitly approved two-file IFM answer-phase repair, focused tests/docs and four concepts; one saved-source validation with exact approved new bounds."
+    },
+    "web/src/settings-center.js": {
+      "before": "6bf5a63d01c5fd93d9d7ba990194e6c1b05bc37ceefbd14a2563f35533eb2e8e",
+      "after": "758244c0832bf78f004a80618b109690900f2af906f47ff377c41c305a97ab0c",
+      "reason": "Explicitly approved two-file IFM answer-phase repair, focused tests/docs and four concepts; one saved-source validation with exact approved new bounds."
+    },
+    "five-agents-concepts.html": {
+      "before": "048e534ad408b940083be7ab9a35869b42c034c0c482107c4d84c3da5119a848",
+      "after": "b9241b0c1bb36cc030ff33def46443e095b9b0f7528a00bd37e97efd9f736b6b",
+      "reason": "Explicitly approved two-file IFM answer-phase repair, focused tests/docs and four concepts; one saved-source validation with exact approved new bounds."
+    },
+    "web/tests/helpers/local-login-successor.js": {
+      "before": "e980bd3c2da246eec0182ca0ccf314c6b11c3628eed4c70b3f2e5224747c8231",
+      "after": "7f404e30eb8853b5ec038656285fba0257edf9b841c5cee93413c8dbb04d1e80",
+      "reason": "Explicitly approved two-file IFM answer-phase repair, focused tests/docs and four concepts; one saved-source validation with exact approved new bounds."
+    },
+    "web/tests/completion-audit.test.js": {
+      "before": "c5a99014a9e85643b58c0c570653fb25a0baabe338f7bfbf729f0135a460d2c4",
+      "after": "6043c81776d7df5dcf4f7cf89bae4b1a2d17aeaacbc5077f1e904d7e1dee792a",
+      "reason": "Explicitly approved two-file IFM answer-phase repair, focused tests/docs and four concepts; one saved-source validation with exact approved new bounds."
+    },
+    "web/tests/requirement-screening.test.js": {
+      "before": "a6391e282ca2c4eb303c56ea9d613c493f10f1e3a5e58152de0eb2cc100b8d1e",
+      "after": "8c949127478a2429cf6c4b1a096fd6228e7f92b4e6bfccdbf55566aa38ec080d",
+      "reason": "Explicitly approved two-file IFM answer-phase repair, focused tests/docs and four concepts; one saved-source validation with exact approved new bounds."
+    }
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "created": "2026-10-19",
+  "updated": "2026-10-20",
+  "status": "Comprehensive Master v2.1 / professor / five-tab comparison; four clarifications remain pending",
+  "artifact": "index.html",
+  "artifactSha256": "d39f042646df2e83fb5483660fe3b4075f2b438a8a50e7c1edae03c29eb09b74",
+  "masterAuthority": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md",
+    "version": "2.1",
+    "sha256": "e69f653524dbeb85089e29178c2b1554d2856ffc716eb367af6b1d864564ca91"
+  },
+  "coverage": [
+    {
+      "comment": "01",
+      "topic": "Evidence, existing solutions and the remaining gap",
+      "sections": [
+        2
+      ],
+      "status": "Evidence pending"
+    },
+    {
+      "comment": "02",
+      "topic": "Connect the question to AI in Production",
+      "sections": [
+        3
+      ],
+      "status": "Scope confirmation needed"
+    },
+    {
+      "comment": "03",
+      "topic": "Explain “Concurrent…” and the academic split",
+      "sections": [
+        3
+      ],
+      "status": "Explanation addressed"
+    },
+    {
+      "comment": "04",
+      "topic": "Explain the proposed method",
+      "sections": [
+        4,
+        9
+      ],
+      "status": "Method clarifications remain"
+    },
+    {
+      "comment": "05",
+      "topic": "Specify the layers, harness and agent roles",
+      "sections": [
+        5
+      ],
+      "status": "Design explained; terminology to confirm"
+    },
+    {
+      "comment": "06",
+      "topic": "Make deployment and ownership specific",
+      "sections": [
+        6
+      ],
+      "status": "Plan concrete; resources unconfirmed"
+    },
+    {
+      "comment": "07",
+      "topic": "Tailor the LLMOps / MLOps pipeline",
+      "sections": [
+        8,
+        9
+      ],
+      "status": "Pipeline tailored; validation pending"
+    },
+    {
+      "comment": "08",
+      "topic": "Tailor security and privacy to Saqr",
+      "sections": [
+        10
+      ],
+      "status": "Policy tailored; verification pending"
+    }
+  ],
+  "courseArticlePreserved": {
+    "sha256": "5bd47e46b2cf98f7cc3606ffc2c70200fa8274a5c20e37f69777fc8c06292f4e",
+    "status": "Exact eleven-section article unchanged; independent course body"
+  },
+  "preservedPriorVersion": "history/before-master-v2.1-reconciliation-2026-10-20",
+  "notApplied": [
+    "No Master, course, runtime, concept, configuration, other-chat, live-control or export changes.",
+    "No proposed clarification applied; reranking remains planned in Master.",
+    "No new measured results, buyer evidence or faculty approval."
+  ],
+  "pendingClarifications": [
+    {
+      "number": "01",
+      "id": "clarification-reranking",
+      "title": "Reranking approval status",
+      "sections": [
+        7
+      ],
+      "current": "As of this draft, the plan is awaiting implementation approval.",
+      "needed": "Keep reranking planned in the approved Master, but distinguish that document status from the separately approved implementation work. “Awaiting implementation approval” is stale.",
+      "boundary": "Update neither the implementation nor its promotion status through this review."
+    },
+    {
+      "number": "02",
+      "id": "clarification-acc",
+      "title": "What the ACC comparison can establish",
+      "sections": [
+        9
+      ],
+      "current": "For the primary ACC contrast, select the strongest non-ACC variant on the eight validation cases by usable-package completion, then lower full variable operating cost to break a tie; freeze that reference before opening held-out tests.",
+      "needed": "Distinguish overall performance against the strongest baseline from the existing matched same-agent comparison with and without ACC. Use the matched comparison to isolate ACC’s contribution.",
+      "boundary": "No extra episodes or model runs are proposed by this clarification."
+    },
+    {
+      "number": "03",
+      "id": "clarification-buyer-metric",
+      "title": "Precision of the three-case buyer metric",
+      "sections": [
+        2,
+        9
+      ],
+      "current": "Explore a 20% reduction in median paired active buyer minutes, with no completion reduction over five percentage points, on the three development usability cases in §2. Include correction work and assisted steps.",
+      "needed": "Describe the completion check as exploratory and report observed case outcomes. With three cases, one completed case is about 33 percentage points, so a five-point margin implies more precision than this subset supports.",
+      "boundary": "No representative saving or formal non-inferiority conclusion is established."
+    },
+    {
+      "number": "04",
+      "id": "clarification-heldout",
+      "title": "Who may see held-out rubrics and when",
+      "sections": [
+        9,
+        13
+      ],
+      "current": "A feasible versioned acceptance protocol approved before held-out labels/results are opened.",
+      "needed": "Specify role-based access: the independent reviewer must inspect the held-out rubrics; the evaluated system must not receive hidden answers or future replies. Freeze the protocol before test results are inspected for tuning.",
+      "boundary": "Preserve the existing reviewer plan, split integrity and 240-run study."
+    }
+  ],
+  "adoptedChanges": 14,
+  "referenceTheme": "/Users/moe/.codex/themes/commercial-centre/reference.css",
+  "record": "docs/governance/implementation/comprehensive-manzoor-review-2026-10-20/REVIEW_UPDATE.json",
+  "documentNavigation": {
+    "primaryTabs": [
+      "Master Proposal · AI in Production",
+      "Applied NLP",
+      "Supporting"
+    ],
+    "retainedDocuments": 5,
+    "academicPlan": "Supporting",
+    "previousCourseDraft": "Archived under Supporting",
+    "approvalRecord": "docs/governance/implementation/ai-project-consolidation-2026-10-20/APPROVED_SCOPE.json"
+  }
+}

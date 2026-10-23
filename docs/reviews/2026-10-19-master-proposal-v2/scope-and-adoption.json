@@ -1,0 +1,93 @@
+{
+  "scope": "Separate proposed Master v2 based on revised Production plus five approved carry-over areas. No active authority/tab/source edits.",
+  "sources": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json": "25e32a6365674442c115966195158e728824d44a40a7b0b8a261aad032e9e051",
+    "docs/architecture.md": "53bfeb1912be671a4b428cad5a7f7ce70176f4011671d9993279f3f400f39f73"
+  },
+  "requiredOnAdoption": [
+    "Adopt one new product master source/version and archive v1.10 as history without deleting its bytes.",
+    "Synchronize Master tab/catalogue/bundle, source labels/locks, governance pointers and tests for the new authority.",
+    "Reconcile source-reference metadata in Academic plan, Production review and concept; preserve independent course questions, protocols and submissions.",
+    "If replacing source metadata in existing course pages, update references and hashes without silently rewriting their assessment content.",
+    "Document archival location and verify the active source, review evidence and tab agree."
+  ],
+  "optionalNotAuthorized": [
+    "Regenerate PDF/PPT exports only after design approval.",
+    "Merge/remove project tabs or rewrite Applied NLP/supporting appendix.",
+    "Implement or activate Outlook, live collection/model use, hybrid promotion, training or new architecture."
+  ],
+  "drafts": 13,
+  "carryOverAreas": 5,
+  "activeAuthorityChanged": false,
+  "parallelWork": {
+    "threadTitle": "Discuss the five agents",
+    "threadId": "01a14dbd-18e5-7421-aaed-0be64dcb8a2d",
+    "inspected": "2026-10-19",
+    "request": "Plan full reranking implementation; keep BM25 default and live operations disabled.",
+    "status": "proposal_only_awaiting_implementation_approval",
+    "source": "docs/reviews/2026-10-19-reranking-plan/plan.json",
+    "sha256": "4da485ab7db0dbcedfde85975361a0962f9676b6f5afd60a5467dc64a89cde22",
+    "newMasterSections": [
+      7,
+      9,
+      11,
+      13
+    ]
+  },
+  "affectedRepresentationsOnAdoption": [
+    {
+      "group": "Authority and preserved history",
+      "files": [
+        "docs/reference/new versioned Master source",
+        "web/src/ai-project/PROJECTS/REQUIREMENTS/new versioned Master copy",
+        "docs/governance/new Master source lock and adoption record",
+        "AGENTS.md"
+      ],
+      "change": "Adopt one authority and retain v1.10 bytes as dated history."
+    },
+    {
+      "group": "Master tab and shared reader",
+      "files": [
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+        "web/src/ai-project/project-data.js",
+        "web/src/ai-project/project-workspace.js",
+        "web/src/ai-project/project-presentation.js"
+      ],
+      "change": "Render 13 Master sections and current source metadata; preserve existing fixed header, rail/assets and other tab text. Label prior Master PDF/PPT as previous versions; do not regenerate exports."
+    },
+    {
+      "group": "Academic dependency and source labels",
+      "files": [
+        "web/src/ai-project/project-workspace.js: academicPlan",
+        "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json",
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md",
+        "web/src/settings-definition.js"
+      ],
+      "change": "Preserve the 14 existing academic learning-map rows independently of the old Master block layout; update current-authority labels and links. No rewrite of the academic study contributions."
+    },
+    {
+      "group": "Current cross-references",
+      "files": [
+        "docs/architecture.md: current-authority pointer only",
+        "five-agents-concepts.html: source-reference metadata only",
+        "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json: authority metadata/reference only",
+        "web/src/ai-project/sourcing-production-data.js: corresponding metadata",
+        "docs/assessments/ai_in_production/proposal-draft.md: authority reference only",
+        "docs/reviews/2026-10-19-ai-in-production-revision/index.html: current-authority cross-reference only"
+      ],
+      "change": "Keep course questions, assessment protocols, exact historical before excerpts and dated methods/build snapshots intact. Historical evidence remains pinned to its original source."
+    },
+    {
+      "group": "Focused integrity checks",
+      "files": [
+        "web/tests/ai-project-copy.test.js",
+        "web/tests/course-tab-revision.test.js",
+        "web/tests/project-body-layout.test.js",
+        "affected Settings/source-label and navigation integrity guards"
+      ],
+      "change": "Verify adopted Master source/hash, all 13 sections, preserved other-tab text and archived exports against a new bounded adoption record. Run required repository checks where applicable."
+    }
+  ],
+  "discoveredAdoptionDependency": "Academic plan currently derives 14 learning-map rows from completeProposal.blocks. Replacing those blocks without retaining the rows would break the academic view. Preserve its content in the academic source rather than relying on the new Master layout."
+}

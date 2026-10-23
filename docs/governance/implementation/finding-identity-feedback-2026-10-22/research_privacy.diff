@@ -1,0 +1,64 @@
+--- before/backend/src/saqr/workflows/research_privacy.py
++++ backend/src/saqr/workflows/research_privacy.py
+@@ -69,7 +69,49 @@
+     return {'version':'public-review-feedback-v1','issues':issues}
+ 
+ 
+-def public_context(context,state, *, review_state=None):
++def action_feedback(database, case_id, state, public, model_binding):
++    """Fixed syntax advice from a current, known received native failure only."""
++    from saqr.storage.database import read_json,utc_now
++    from saqr.workflows import research_order as order
++    expected=[{'check':'Update references an unknown saved finding'}]
++    if (state.get('phase')!='research' or state.get('last_validation_error')!=expected
++            or not state.get('_retry_model') or state.get('model_binding')!=model_binding
++            or state.get('deadline','')<=utc_now()):return None
++    current=database.fetch_one('''SELECT m.request_key,m.requirement_version,m.state_json,
++        c.active_requirement_version,c.status,c.data_label FROM market_research m
++        JOIN cases c ON c.id=m.case_id WHERE m.case_id=?''',(case_id,))
++    if not current or current['status']=='stopped' or current['requirement_version']!=current['active_requirement_version']:return None
++    saved=read_json(current['state_json'],{})
++    if (current['request_key']!=(state.get('order') or {}).get('investigation_key')
++            or any(saved.get(k)!=state.get(k) for k in ('deadline','model_binding','source_mode','limits','order','unified'))
++            or saved.get('sources')!=state.get('sources')
++            or not order.receipt(database,case_id,state)):return None
++    action=database.fetch_one('SELECT * FROM research_actions WHERE case_id=? ORDER BY rowid DESC LIMIT 1',(case_id,))
++    if (not action or action['kind']!='model' or action['status']!='failed'
++            or action['request_key']!=current['request_key'] or action['model_call_id']!=state['_retry_model']):return None
++    inputs=read_json(action['input_json'],{});result=read_json(action['result_json'],{})
++    ids={s['id'] for s in public['sources'] if public_source(s)}
++    selected=inputs.get('source_ids') or []
++    from saqr.workflows.research_policy import source_check
++    if any(source_check(s)['status']!='usable' for s in public['sources'] if s['id'] in selected):return None
++    if (inputs.get('task')!='research_plan' or inputs.get('requirement_version')!=current['requirement_version']
++            or inputs.get('scope_hash')!=state['order'].get('confirmed_scope_hash')
++            or not selected or not set(selected)<=ids or result.get('error_type')!='ValueError'
++            or result.get('validation_issues')!=expected
++            or (result.get('model') or {}).get('attempt_id')!=action['model_call_id']):return None
++    call=database.fetch_one('SELECT * FROM model_calls WHERE id=?',(action['model_call_id'],))
++    if (not call or call['case_id']!=case_id or call['operation_key']!=action['id']
++            or call['task']!='research_plan' or call['agent']!='research' or call['status']!='failed'
++            or call['requirement_version']!=current['requirement_version'] or call['usage_state']!='reported'
++            or any(call[k]!=(state.get('runtime_model') or {}).get(k) for k in ('provider','model_id','model_version'))):return None
++    received=call['provider_outcome']=='response' and call['http_status']==200
++    fixture=current['data_label']=='development_fixture' and call['dispatch_state']=='local'
++    if not (received or fixture):return None
++    return {'version':'public-action-feedback-v1','code':'unknown_finding_id',
++        'instruction':"New findings use item_id=''. Replace only an exact working_findings.item_id supplied in this request. Never invent an ID."}
++
++
++def public_context(context,state, *, review_state=None, database=None, case_id=None, model_binding=None):
+     """Allowlisted fields only; derived private names/history cannot bypass source filtering."""
+     ids={s['id'] for s in state.get('sources',[]) if public_source(s)}
+     context.pop('requirement_screening',None)
+@@ -88,6 +130,10 @@
+     if not context['public_current_read_allowed']:context['available_links']=[]
+     context['gaps']=[]
+     context['previous_validation_error']=None
++    context.pop('public_action_feedback',None)
++    if database is not None and review_state is not None:
++        packet=action_feedback(database,case_id,review_state,state,model_binding)
++        if packet:context['public_action_feedback']=packet
+     feedback=state.get('evidence_correction_feedback')
+     context['evidence_correction_feedback']=feedback if feedback and all(
+         set(i['rejected_source_ids'])<=ids for i in feedback['issues']) else None

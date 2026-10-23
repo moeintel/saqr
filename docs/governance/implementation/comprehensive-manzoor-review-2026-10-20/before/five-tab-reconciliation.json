@@ -1,0 +1,398 @@
+{
+  "date": "2026-10-19",
+  "status": "Reconciled after approved application to the original Academic plan and AI in Production tabs.",
+  "comparisonTarget": "Separate revised AI in Production HTML; not the PDF downloads.",
+  "currentDraftCourseQuestion": "Can Saqr’s five-agent sourcing service be deployed and operated reliably under increasing workload, delayed supplier replies, changing requirements and process failures, while preserving buyer authority and meeting defined quality, latency, throughput and total cost limits?",
+  "rows": [
+    {
+      "key": "implementation",
+      "title": "Master Proposal",
+      "status": "Core aligned · boundaries retained",
+      "matches": "Five roles: Brief, Research, Qualification, Outreach & Negotiation, and Commercial Intelligence remain the same. Shared case: Requirements, evidence, supplier threads and decision history stay together, including direct specialist work. Routine autonomy: RFQs, replies, clarifications, follow-ups and bounded negotiation proceed within the confirmed mandate. Buyer authority: Material request changes, exceptions and commercial commitments remain buyer decisions.",
+      "difference": "Semester endpoint: The master ends at quotation readiness. Buyer-approved award/rejection notices remain a separate planned extension in this draft. Runtime evidence: The master describes structured updates and a fixed language component for isolated runtime tests. The revision additionally requires real-model serving measurements. Value claims: Delegation, direct access and inspectable decisions are compatible with the master. Reduced buyer effort and an advantage over SAP remain unproven.",
+      "action": "Keep locked: Leave master v1.10 and its scope unchanged. Keep research stable: Preserve the formal ACC question, matched comparisons, study counts and budget assumptions. Keep status explicit: Treat the full Outlook loop and decision notices as planned work, not established live capabilities.",
+      "url": "http://127.0.0.1:4310/src/ai-project/index.html#view=projects&project=implementation",
+      "capturedText": "reconciliation/current-tabs/implementation.txt",
+      "capturedTextSha256": "5474c7276285ce620df99fd63ad8709cf9a5afe68876aa766b5618339ca6202d",
+      "evidenceExcerpts": [
+        "The first implementation includes public external discovery, claim verification, supplier records, RFQs (requests for quotation), email replies/follow-ups, attached quotation extraction, comparison, and historical price observations. It delivers decision support through quotation readiness. Autonomous contract signing, purchase awards, payments, broad ERP integration and unrestricted negotiation are outside this semester build. Within an agreed mandate, the system autonomously progresses the sourcing case and manages routine supplier communication without requiring the requester to direct each step. Commercial commitments remain separate decisions."
+      ],
+      "noOriginalEdits": true,
+      "matchesBullets": [
+        {
+          "label": "Five roles",
+          "text": "Brief, Research, Qualification, Outreach & Negotiation, and Commercial Intelligence remain the same."
+        },
+        {
+          "label": "Shared case",
+          "text": "Requirements, evidence, supplier threads and decision history stay together, including direct specialist work."
+        },
+        {
+          "label": "Routine autonomy",
+          "text": "RFQs, replies, clarifications, follow-ups and bounded negotiation proceed within the confirmed mandate."
+        },
+        {
+          "label": "Buyer authority",
+          "text": "Material request changes, exceptions and commercial commitments remain buyer decisions."
+        }
+      ],
+      "differenceBullets": [
+        {
+          "label": "Semester endpoint",
+          "text": "The master ends at quotation readiness. Buyer-approved award/rejection notices remain a separate planned extension in this draft."
+        },
+        {
+          "label": "Runtime evidence",
+          "text": "The master describes structured updates and a fixed language component for isolated runtime tests. The revision additionally requires real-model serving measurements."
+        },
+        {
+          "label": "Value claims",
+          "text": "Delegation, direct access and inspectable decisions are compatible with the master. Reduced buyer effort and an advantage over SAP remain unproven."
+        }
+      ],
+      "actionBullets": [
+        {
+          "label": "Keep locked",
+          "text": "Leave master v1.10 and its scope unchanged."
+        },
+        {
+          "label": "Keep research stable",
+          "text": "Preserve the formal ACC question, matched comparisons, study counts and budget assumptions."
+        },
+        {
+          "label": "Keep status explicit",
+          "text": "Treat the full Outlook loop and decision notices as planned work, not established live capabilities."
+        }
+      ]
+    },
+    {
+      "key": "academic",
+      "title": "Academic plan",
+      "status": "Updated · Production framing synchronized",
+      "matches": "Two Fall studies: Applied NLP and AI in Production remain concurrent and independently evaluable. Different questions: NLP tests language understanding; Production tests workflow reliability and operation. ACC comparison: The four matched systems, buyer intervention, recovery and full-cost evaluation remain. Later capstone: Integration and SFT/DPO specialization remain later individual work with fresh evaluation and attribution.",
+      "difference": "Question synchronized: The original Academic plan now uses the revised deployment, workload, failure, buyer-authority and operating-limits question. Measurements clarified: Structured-event tests isolate runtime faults; real-model calls measure serving quality, latency and cost. Both remain independent of NLP results. Boundaries preserved: The NLP and capstone contributions, formal ACC question, four matched systems, 40 episodes and 240 main runs remain unchanged.",
+      "action": "Applied: Production descriptions in the overview, journey map and Section 3 now match the revised draft. Evidence still needed: Confirm authentic cases, independent review, model suitability, deployment feasibility and acceptance limits before evaluation. Exports preserved: The PDF/PPT downloads remain previous approved exports; on-screen text carries the 19 October revision note.",
+      "url": "http://127.0.0.1:4310/src/ai-project/index.html#view=projects&project=academic",
+      "capturedText": "reconciliation/current-tabs/academic.txt",
+      "capturedTextSha256": "91832344139df33c78c393d2b5aadcc0b5f0e85f6a5ee7d3d02cb8fc7a48ae48",
+      "evidenceExcerpts": [
+        "Can Saqr’s five-agent sourcing service be deployed and operated reliably under increasing workload, delayed supplier replies, changing requirements and process failures, while preserving buyer authority and meeting defined quality, latency, throughput and total cost limits?",
+        "The two Fall projects run concurrently and remain independently evaluable. Applied NLP uses fixed documents and replayed messages. AI in Production isolates runtime faults with structured updates and a fixed language component, and uses real model calls to measure serving quality, latency and cost. Neither assessment depends on successful results from the other.",
+        "The study will measure usable packages, mandatory-condition coverage, buyer work and corrections where observed, direct-task continuation, duplicate or unauthorized effects, recovery, stale actions, serving quality, latency, throughput and full cost including failed/incomplete work. The unchanged controller study compares four systems: a fixed sourcing workflow; a general agent with case isolation, versioning and retrieval; full context refresh; and the same agent with ACC. Match model, tools, evidence and total operating budget. Preserve 40 episodes: 12 development, 8 validation and 20 held-out cases; 20 cases × 4 variants × 3 repeats gives 240 main runs."
+      ],
+      "noOriginalEdits": false,
+      "matchesBullets": [
+        {
+          "label": "Two Fall studies",
+          "text": "Applied NLP and AI in Production remain concurrent and independently evaluable."
+        },
+        {
+          "label": "Different questions",
+          "text": "NLP tests language understanding; Production tests workflow reliability and operation."
+        },
+        {
+          "label": "ACC comparison",
+          "text": "The four matched systems, buyer intervention, recovery and full-cost evaluation remain."
+        },
+        {
+          "label": "Later capstone",
+          "text": "Integration and SFT/DPO specialization remain later individual work with fresh evaluation and attribution."
+        }
+      ],
+      "differenceBullets": [
+        {
+          "label": "Question synchronized",
+          "text": "The original Academic plan now uses the revised deployment, workload, failure, buyer-authority and operating-limits question."
+        },
+        {
+          "label": "Measurements clarified",
+          "text": "Structured-event tests isolate runtime faults; real-model calls measure serving quality, latency and cost. Both remain independent of NLP results."
+        },
+        {
+          "label": "Boundaries preserved",
+          "text": "The NLP and capstone contributions, formal ACC question, four matched systems, 40 episodes and 240 main runs remain unchanged."
+        }
+      ],
+      "actionBullets": [
+        {
+          "label": "Applied",
+          "text": "Production descriptions in the overview, journey map and Section 3 now match the revised draft."
+        },
+        {
+          "label": "Evidence still needed",
+          "text": "Confirm authentic cases, independent review, model suitability, deployment feasibility and acceptance limits before evaluation."
+        },
+        {
+          "label": "Exports preserved",
+          "text": "The PDF/PPT downloads remain previous approved exports; on-screen text carries the 19 October revision note."
+        }
+      ],
+      "appliedToOriginalTab": "2026-10-19",
+      "applicationRecord": "docs/governance/implementation/academic-production-tab-sync-2026-10-19/APPROVED_SCOPE.json"
+    },
+    {
+      "key": "production-proposal",
+      "title": "AI in Production",
+      "status": "Updated · all eleven revised sections applied",
+      "matches": "Same project: Eleven required sections and the full five-role sourcing workflow remain. Same autonomy: Routine supplier communication stays autonomous within mandate; the buyer retains commercial decisions. Same control split: The model interprets and proposes; code enforces arithmetic, permissions, versions and limits. Same reliability goal: Persistent state, safe retry/recovery, usable outcomes and full operating cost remain central.",
+      "difference": "Full replacement applied: The original Production tab now displays all eleven revised sections and the updated references in full, including the five-agent design and buyer controls. Older summaries bypassed: The revised text is no longer replaced by the earlier compressed question, lifecycle, deployment or security summaries. Evidence limits remain: Buyer benefit and SAP superiority remain unproven. Outlook, the complete live communication loop and approved decision notices remain planned work.",
+      "action": "Applied: The original tab, editable course source, bundled data and renderer now carry the same revised wording. Review for submission: Confirm course fit with Manzoor and obtain the missing case/evaluation evidence; updating a tab does not establish faculty approval. Exports preserved: Existing PDF/PPT files remain unchanged and are identified as previous exports.",
+      "url": "http://127.0.0.1:4310/src/ai-project/index.html#view=projects&project=production-proposal",
+      "capturedText": "reconciliation/current-tabs/production-proposal.txt",
+      "capturedTextSha256": "8484c020d567c8826feb79020656c856113101de8cd4f5507ce575ac3aefb974",
+      "evidenceExcerpts": [
+        "AI in Production question.  Can Saqr’s five-agent sourcing service be deployed and operated reliably under increasing workload, delayed supplier replies, changing requirements and process failures, while preserving buyer authority and meeting defined quality, latency, throughput and total cost limits?",
+        "Delegate a sourcing case while keeping buyer control and a defensible commercial decision.",
+        "Five specialist agents work from one case; the buyer sees progress, controls the mandate and makes commercial decisions."
+      ],
+      "noOriginalEdits": false,
+      "matchesBullets": [
+        {
+          "label": "Same project",
+          "text": "Eleven required sections and the full five-role sourcing workflow remain."
+        },
+        {
+          "label": "Same autonomy",
+          "text": "Routine supplier communication stays autonomous within mandate; the buyer retains commercial decisions."
+        },
+        {
+          "label": "Same control split",
+          "text": "The model interprets and proposes; code enforces arithmetic, permissions, versions and limits."
+        },
+        {
+          "label": "Same reliability goal",
+          "text": "Persistent state, safe retry/recovery, usable outcomes and full operating cost remain central."
+        }
+      ],
+      "differenceBullets": [
+        {
+          "label": "Full replacement applied",
+          "text": "The original Production tab now displays all eleven revised sections and the updated references in full, including the five-agent design and buyer controls."
+        },
+        {
+          "label": "Older summaries bypassed",
+          "text": "The revised text is no longer replaced by the earlier compressed question, lifecycle, deployment or security summaries."
+        },
+        {
+          "label": "Evidence limits remain",
+          "text": "Buyer benefit and SAP superiority remain unproven. Outlook, the complete live communication loop and approved decision notices remain planned work."
+        }
+      ],
+      "actionBullets": [
+        {
+          "label": "Applied",
+          "text": "The original tab, editable course source, bundled data and renderer now carry the same revised wording."
+        },
+        {
+          "label": "Review for submission",
+          "text": "Confirm course fit with Manzoor and obtain the missing case/evaluation evidence; updating a tab does not establish faculty approval."
+        },
+        {
+          "label": "Exports preserved",
+          "text": "Existing PDF/PPT files remain unchanged and are identified as previous exports."
+        }
+      ],
+      "appliedToOriginalTab": "2026-10-19",
+      "applicationRecord": "docs/governance/implementation/academic-production-tab-sync-2026-10-19/APPROVED_SCOPE.json"
+    },
+    {
+      "key": "nlp-proposal",
+      "title": "Applied NLP",
+      "status": "Aligned · separate language assessment",
+      "matches": "Whole-product context: The NLP proposal already describes delegation, all five roles and autonomous routine correspondence. Evidence links: Requirements, supplier facts and quotation conditions retain supporting passages and explicit unknowns. Changing terms: Later replies can qualify or supersede an affected term without erasing unrelated conditions. Deterministic controls: Arithmetic, unit normalization and mandatory-condition checks remain outside model judgment.",
+      "difference": "Assessment scope: NLP evaluates interpretation and retrieval; it does not establish the reliability of the complete deployed service. Mailbox boundary: Fixed documents and replayed messages are sufficient for NLP evaluation; a live Outlook connection is not a prerequisite. Candidate methods: Semantic/hybrid retrieval and a classifier/reranker are experiments or conditional options, not claims that the current runtime already uses them.",
+      "action": "No wording change needed: Preserve the NLP research question, baselines, metrics and separate submission. Preserve data validity: Reuse evidence only with permission; retain case/conversation splits, source spans and decision-time ordering. Keep benefits qualified: Language-quality gains require held-out results; commercial benefits require integrated-system evidence.",
+      "url": "http://127.0.0.1:4310/src/ai-project/index.html#view=projects&project=nlp-proposal",
+      "capturedText": "reconciliation/current-tabs/nlp-proposal.txt",
+      "capturedTextSha256": "695851fca4c3f9c61ffd03de17e595784b585ba790f9b9401eba69f592295903",
+      "evidenceExcerpts": [
+        "The Applied NLP research question is:  Can evidence-grounded extraction and retrieval preserve requirements and quotation conditions better than direct extraction and lexical matching?  The objective is to build and evaluate a pipeline that helps distinguish supported, incompatible and uncertain supplier offers, including when conditions change across messages.",
+        "For example, when a supplier later says that ten-day delivery requires 500 units, the pipeline should not retain ten-day delivery as confirmed for a 200-unit request. It should link the qualification to the affected offer and expose the unresolved condition to the correspondence agent. Evaluation uses fixed documents and replayed messages; a live mailbox is not a prerequisite for this NLP contribution. Existing extraction, retrieval and classification methods are baselines, not claims of methodological novelty."
+      ],
+      "noOriginalEdits": true,
+      "matchesBullets": [
+        {
+          "label": "Whole-product context",
+          "text": "The NLP proposal already describes delegation, all five roles and autonomous routine correspondence."
+        },
+        {
+          "label": "Evidence links",
+          "text": "Requirements, supplier facts and quotation conditions retain supporting passages and explicit unknowns."
+        },
+        {
+          "label": "Changing terms",
+          "text": "Later replies can qualify or supersede an affected term without erasing unrelated conditions."
+        },
+        {
+          "label": "Deterministic controls",
+          "text": "Arithmetic, unit normalization and mandatory-condition checks remain outside model judgment."
+        }
+      ],
+      "differenceBullets": [
+        {
+          "label": "Assessment scope",
+          "text": "NLP evaluates interpretation and retrieval; it does not establish the reliability of the complete deployed service."
+        },
+        {
+          "label": "Mailbox boundary",
+          "text": "Fixed documents and replayed messages are sufficient for NLP evaluation; a live Outlook connection is not a prerequisite."
+        },
+        {
+          "label": "Candidate methods",
+          "text": "Semantic/hybrid retrieval and a classifier/reranker are experiments or conditional options, not claims that the current runtime already uses them."
+        }
+      ],
+      "actionBullets": [
+        {
+          "label": "No wording change needed",
+          "text": "Preserve the NLP research question, baselines, metrics and separate submission."
+        },
+        {
+          "label": "Preserve data validity",
+          "text": "Reuse evidence only with permission; retain case/conversation splits, source spans and decision-time ordering."
+        },
+        {
+          "label": "Keep benefits qualified",
+          "text": "Language-quality gains require held-out results; commercial benefits require integrated-system evidence."
+        }
+      ]
+    },
+    {
+      "key": "appendix",
+      "title": "Supporting Appendix",
+      "status": "Aligned · methods and caveats retained",
+      "matches": "Brief and research: Requirements decomposition, market mapping and evidence triangulation support the first two roles. Qualification: Mandatory gates and risk-based due diligence distinguish failure from missing evidence. Commercial analysis: Declared TCO scope and buyer-defined MCDA criteria support offer comparison after mandatory gates. Workflow and evidence: Durable workflows, decision rules, provenance and NLP methods explain shared responsibilities across the five roles.",
+      "difference": "Methods are background: A cited method, framework or diagram does not prove an implemented feature, production readiness or a measured result. Evidence still needs checking: A source link does not make a claim true; a valid schema does not guarantee correctly extracted facts. Commercial limits remain: Missing costs stay unknown; low price cannot waive a mandatory failure. Search coverage does not prove completeness or savings.",
+      "action": "No wording change needed: Keep the appendix as supporting explanation with its existing caveats. Use the tailored draft: Use §§4–10 for Saqr-specific harnesses, owners, release tests and security controls; general references do not supply those details. Keep comparisons honest: Treat supporting citations as method references, not evidence that Saqr outperforms SAP.",
+      "url": "http://127.0.0.1:4310/src/ai-project/index.html#view=projects&project=appendix",
+      "capturedText": "reconciliation/current-tabs/appendix.txt",
+      "capturedTextSha256": "3c8041f41c9c7bdbbff99f573fb7bc6175142e6907e7a5f9a6d21fbf214ce09e",
+      "evidenceExcerpts": [
+        "Missing costs remain unknown. A purchase-plus-delivery total must not be presented as complete lifecycle cost.",
+        "Scores and weights need justification. Low price cannot offset a failed mandatory condition in this project."
+      ],
+      "noOriginalEdits": true,
+      "matchesBullets": [
+        {
+          "label": "Brief and research",
+          "text": "Requirements decomposition, market mapping and evidence triangulation support the first two roles."
+        },
+        {
+          "label": "Qualification",
+          "text": "Mandatory gates and risk-based due diligence distinguish failure from missing evidence."
+        },
+        {
+          "label": "Commercial analysis",
+          "text": "Declared TCO scope and buyer-defined MCDA criteria support offer comparison after mandatory gates."
+        },
+        {
+          "label": "Workflow and evidence",
+          "text": "Durable workflows, decision rules, provenance and NLP methods explain shared responsibilities across the five roles."
+        }
+      ],
+      "differenceBullets": [
+        {
+          "label": "Methods are background",
+          "text": "A cited method, framework or diagram does not prove an implemented feature, production readiness or a measured result."
+        },
+        {
+          "label": "Evidence still needs checking",
+          "text": "A source link does not make a claim true; a valid schema does not guarantee correctly extracted facts."
+        },
+        {
+          "label": "Commercial limits remain",
+          "text": "Missing costs stay unknown; low price cannot waive a mandatory failure. Search coverage does not prove completeness or savings."
+        }
+      ],
+      "actionBullets": [
+        {
+          "label": "No wording change needed",
+          "text": "Keep the appendix as supporting explanation with its existing caveats."
+        },
+        {
+          "label": "Use the tailored draft",
+          "text": "Use §§4–10 for Saqr-specific harnesses, owners, release tests and security controls; general references do not supply those details."
+        },
+        {
+          "label": "Keep comparisons honest",
+          "text": "Treat supporting citations as method references, not evidence that Saqr outperforms SAP."
+        }
+      ]
+    }
+  ],
+  "sharedVersionNotice": "The shared project notice still says “Active editable design: Master v1.6”, while the workspace header and locked master identify v1.10. This is display-version drift, not a change to the master authority; it is flagged here and not repaired in the original application.",
+  "originalTabsUnchanged": false,
+  "masterSha256": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+  "record": "docs/governance/implementation/course-question-five-tab-reconciliation-2026-10-19/APPROVED_SCOPE.json",
+  "verification": {
+    "status": "passed",
+    "sourceGuards": "All 11 sections inspected; only section 3 changed in this pass. Three question copies match. All 8 exact After excerpts match their draft sections; all original Before excerpts and 7 other comment panels preserved.",
+    "reconciliation": "Five current on-screen project documents captured with hashes and exact source excerpts; matching scope and unapplied differences displayed.",
+    "browser": "Verified draft section 3, professor response 2 and exact After, before/after course-question summary, all 5 reconciliation rows and version-label flag in the rendered review.",
+    "focusedTests": "7 focused documentation tests passed: discovery-documentation.test.js and research-final-audit.test.js.",
+    "javascript": "Inline script passed node --check.",
+    "protectedSources": "Nine protected files unchanged, including locked master, locks and original project tabs/data/renderer.",
+    "previewFiles": [
+      "course-question-draft-preview.png",
+      "course-question-professor-response-preview.png",
+      "five-tab-reconciliation-preview.png"
+    ],
+    "fullApplicationTests": "Not run; changes are confined to separate review HTML, supporting records and snapshots."
+  },
+  "bulletExpansion": {
+    "date": "2026-10-19",
+    "record": "docs/governance/implementation/five-tab-reconciliation-bullets-2026-10-19/APPROVED_SCOPE.json",
+    "scope": "Expanded five-row reconciliation into labelled bullets across four columns; clarified scope compatibility versus identical wording or implemented capability.",
+    "originalTabsAndMasterUnchanged": true,
+    "draftAndProfessorComparisonsUnchanged": true,
+    "verification": {
+      "status": "passed",
+      "content": "Five rows, four columns and 51 labelled bullet points; source captures unchanged.",
+      "scope": "All eleven proposal sections, eight exact comparisons, inline JavaScript, original five tabs and master remain unchanged.",
+      "browser": "Rendered all five rows verified in the accessibility tree; spacing, labels and four-column layout visually checked at desktop width.",
+      "checks": "Unique IDs, valid local links, preserved source hashes and git diff --check.",
+      "preview": "five-tab-bullets-preview.png",
+      "tests": "No application tests needed for this review-only HTML/text and scoped-CSS change; no JavaScript or product behavior changed."
+    }
+  },
+  "unchangedTabs": [
+    "Master Proposal",
+    "Applied NLP",
+    "Supporting Appendix"
+  ],
+  "updatedTabs": [
+    "Academic plan",
+    "AI in Production"
+  ],
+  "activeTabApplication": {
+    "date": "2026-10-19",
+    "record": "docs/governance/implementation/academic-production-tab-sync-2026-10-19/APPROVED_SCOPE.json",
+    "updatedTabs": [
+      "Academic plan",
+      "AI in Production"
+    ],
+    "protectedTabs": [
+      "Master Proposal",
+      "Applied NLP",
+      "Supporting Appendix"
+    ],
+    "sourceArticleUnchanged": true,
+    "verification": {
+      "status": "passed",
+      "production": "All 11 original-tab sections and references use the revised draft wording; full content is visible without the prior compact replacement.",
+      "academic": "Production question, overview, journey and Section 3 synchronized; NLP and capstone sections and journey entries preserved.",
+      "protectedRenderedDocuments": "Master Proposal, Applied NLP and Supporting Appendix match their pre-change on-screen text exactly.",
+      "protectedFiles": "35 protected files, including locked master, source locks, appendix/presentation renderer and every prior PDF/PPT export, retain their hashes.",
+      "research": "Formal ACC question, four variants, 40-episode split, 240 main runs, buyer authority and budget assumptions preserved.",
+      "coursePackage": "Current proposal/checklist synchronized; original methods/results bytes retained as prefix with an appended planned-evaluation note.",
+      "webChecks": "npm run check passed; 496 web tests passed; final focused source/preservation checks passed 11/11; npm run build passed.",
+      "browser": "Both original tabs and their question navigation verified; reconciled current status verified in review HTML.",
+      "backendTests": "Not applicable: no backend or runtime behavior changed.",
+      "previewFiles": [
+        "production-tab-updated.png",
+        "academic-tab-updated.png"
+      ],
+      "exclusions": "No deployment, external actions, mailbox connection, runtime model validation, spending, export regeneration or faculty approval."
+    }
+  }
+}

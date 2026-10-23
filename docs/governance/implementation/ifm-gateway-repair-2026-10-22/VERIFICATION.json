@@ -1,0 +1,71 @@
+{
+  "status": "checks_passed_native_test_blocked",
+  "focused": {
+    "passed": 67,
+    "new_regressions": 29
+  },
+  "backend": {
+    "passed": 1446,
+    "warnings": 3,
+    "seconds": 356.18
+  },
+  "frontend": {
+    "passed": 609,
+    "syntax_check": "pass",
+    "build": "pass"
+  },
+  "native_test": {
+    "status": "failed",
+    "vector_repair": "passed_current_policy_all_admitted_sources",
+    "http_status": 200,
+    "model_seconds": 19.305,
+    "failure": "output_limit",
+    "reported_reasoning_tokens": 32768,
+    "final_answer_bytes": 0,
+    "new_actions": 3,
+    "total_actions": 63,
+    "max_actions": 88,
+    "new_model_attempts": 1,
+    "review_reached": false,
+    "saved_source_e2e_pass": false,
+    "no_retry_or_topup": true
+  },
+  "source_files": 6,
+  "other_eight_concept_views_preserved": true,
+  "log_sha256": {
+    "focused-final.log": "5035c561d1576aca80c9120121da039d12051a2e30a8acda0131b5698a3b0d79",
+    "backend-full.log": "905cbd24d700a4fc48b3788288ae227728b2731901e17c6cd928ab2c1093abc3",
+    "web-check.log": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+    "web-tests.log": "991c69e736f25bb8e795271e7324efcad1c10c75fec577e2d71f200ce58dcac0",
+    "web-build.log": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+  },
+  "privacy": {
+    "private_suppliers_unchanged": 616,
+    "directory_records_unchanged": 2414,
+    "owner_reads": 616,
+    "other_active_principals_tested": 1,
+    "other_principal_denials": 616,
+    "needs_review_preserved": true,
+    "private_name_matches": 0,
+    "private_sources_transmitted": 0
+  },
+  "runtime_restored": true,
+  "collection_stopped": true,
+  "temporary_observer_removed": true,
+  "awake_guard_removed": true,
+  "independent_quality_promotion": false,
+  "final_frontend_recheck": {
+    "passed": 609,
+    "syntax": "pass",
+    "build": "pass",
+    "log_sha256": "1d3485b6ef46a8f49519ba4e8d4a42d7444b1f209575e28b397a25a01a6e23ef"
+  },
+  "final_readonly_audit": {
+    "old_embedding_job_history_exact": 57,
+    "current_policy_exact": true,
+    "three_finite_builds_complete": true,
+    "hybrid_and_applied_tinybert_verified": true,
+    "one_model_attempt_only": true,
+    "public_additions_private_name_matches": 0
+  }
+}

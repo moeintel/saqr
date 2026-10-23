@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-21",
+  "format": "Single table",
+  "tables": 1,
+  "weeks": 14,
+  "columns": 5,
+  "uniqueIds": true,
+  "masterMatchesLock": true,
+  "protectedSourceFilesUnchanged": 20,
+  "previousDetailedReviewPreserved": true,
+  "filesOutsideReviewWrittenByThisTask": [],
+  "concurrentExternalChangesObserved": [
+    "docs/architecture.md",
+    "tests/unit/test_synthetic_completion.py",
+    "backend/README.md",
+    "evaluations/research/reranking.py",
+    "evaluations/research/README.md",
+    "docs/governance/implementation/completion-audit-2026-10-21/APPROVAL.json"
+  ],
+  "browserCheck": {
+    "tables": 1,
+    "rows": 14,
+    "columns": 5,
+    "allRowsVisibleByDefault": true,
+    "horizontalOverflow": false,
+    "fixedHeaderAndColumnHeadings": true,
+    "consoleErrors": [],
+    "screenshot": "preview.png"
+  },
+  "reviewFileHashes": {
+    "index.html": "3829b6a98454e16bf8e4b6deff736638b429485e73acfa3e2db0884eb8dc05aa",
+    "review.css": "d817a1831381152f893510aaab5454a45f3aab3777e7c13acd910779730d1360",
+    "build_review.py": "cdc4fd1fac6f99ffdb652da54c626e715bc10e5fc9c075818d95195c91a6512e",
+    "table_recommendations.py": "08676f65e9cbe7bdb2b181a3ce237d00a07e77bc90f00d4d0b7077f5249cc421",
+    "review.json": "bc3dbafe649d86422b24dcbad81327ae1b01b63e3a684e5511b59e900a0addbe",
+    "preview.png": "63ae8d5259cf8b78c9622471f265b0e901db6a68ec12bfce316becbb3e183ec3"
+  }
+}

@@ -1,0 +1,11 @@
+--- before/review.css
++++ review.css
+@@ -160,6 +160,8 @@
+ .tradeoff-pro{color:var(--works)}.tradeoff-con{color:var(--pending)}
+ .topic-row>.merged-course-cell{border-bottom:1px solid var(--rule)}
+ .merged-plan-cell>.tradeoff-notes,.merged-exclusion-cell>.cell-notes{margin-top:8px}
++.topic-row>.unified-plan-cell{border-bottom:1px solid var(--rule)}
++.unified-plan-cell>.plan-completion{margin-top:10px;padding-top:8px;border-top:1px solid #e3e1d9}
+ .merged-course-cell .course-focus{margin:8px 0 0 32px;padding:6px 0 0;border-top:1px solid #e3e1d9;font-size:var(--body-size);line-height:1.35}
+ .merged-course-cell .course-point+.course-point{margin-top:5px}
+ .merged-course-cell .cross-reference{font-size:var(--body-size);line-height:1.35}

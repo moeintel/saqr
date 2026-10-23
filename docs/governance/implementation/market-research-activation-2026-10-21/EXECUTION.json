@@ -1,0 +1,112 @@
+{
+  "status": "local_activation_and_bounded_acceptance_passed",
+  "verified_at": "2026-10-21T05:19:02.779136+00:00",
+  "approval_sha256": "639abb3764afa956be6643710606a61382bb35a9d6ba99a89837df6651db7e2c",
+  "runtime": {
+    "config_version": 4,
+    "retrieval": "hybrid",
+    "reranking": "TinyBERT applied under explicit recorded-data approval",
+    "public_collection": true,
+    "current_public_reading": true,
+    "model": "configured IFM K2 / owner-confirmed free quota",
+    "supplier_correspondence": false,
+    "purchases": false,
+    "api_health": {
+      "status": "ok",
+      "product": "Saqr",
+      "authentication": {
+        "mode": "local",
+        "ready": true
+      }
+    },
+    "approved_finite_job_workers": [
+      "collection queued",
+      "retrieval queued"
+    ],
+    "recurring_jobs_created": false
+  },
+  "acceptance": {
+    "request": "Authored event-photography supplier-lead request serving Dubai; real public evidence",
+    "stages": [
+      "interpret request",
+      "explicitly confirm canonical purchase/category/area",
+      "mandatory index-first search",
+      "real hybrid with applied TinyBERT",
+      "exact website evidence and supplier questions",
+      "complete final evidence review",
+      "atomic handover to Qualification"
+    ],
+    "status": "ready_for_qualification",
+    "qualification_status": "unknown",
+    "request_actions": 9,
+    "model_units": 87691,
+    "api_cost_aed": "0.000000",
+    "usage_estimated": false,
+    "rejected_actions_retained": 1,
+    "explicit_resume": true,
+    "first_attempt_success": false,
+    "source_scope": "one real public supplier page; no matching private pilot records"
+  },
+  "privacy": {
+    "directory_unchanged": {
+      "directory_records": true,
+      "directory_grants": true,
+      "directory_references": true,
+      "directory_versions": true,
+      "directory_case_links": true,
+      "directory_passages": true,
+      "quotations": true,
+      "messages": true,
+      "outbox": true,
+      "local_credentials": true
+    },
+    "suppliers": 616,
+    "needs_review": 616,
+    "private_to_owner": true,
+    "other_active_accounts_checked": 1,
+    "private_record_denials_per_account": [
+      616
+    ],
+    "integrity": "ok",
+    "foreign_key_violations": 0
+  },
+  "checks": {
+    "backend_pytest": {
+      "passed": 1069,
+      "failed": 0,
+      "warnings": 3,
+      "seconds": 244.89,
+      "log_sha256": "e9ba0bf3bbd8ba600ccb02e6d93962bd34fc20d213810e3a5111c4a1edbbacda"
+    },
+    "web_tests": {
+      "passed": 581,
+      "failed": 0,
+      "log_sha256": "94f61d3e7d62dbc69abad25d9e6d2b7597439a823f7188b98438970ac1ae32fc"
+    },
+    "web_check": {
+      "status": "passed",
+      "log_sha256": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771"
+    },
+    "web_build": {
+      "status": "passed",
+      "log_sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "diff_check": "passed",
+    "locked_master_sha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0",
+    "other_concept_views_preserved": 8,
+    "anonymous_directory_http": 401,
+    "final_documentation_preservation": {
+      "passed": 12,
+      "failed": 0,
+      "log_sha256": "ec8abac793d544faf940f01460d8978a18f6318507b66f93ee9b5f1ec37ad15b"
+    }
+  },
+  "remaining_limits": [
+    "Only the reviewed event-photography/Dubai public pilot is enabled; broader categories require source/scope review.",
+    "No private ERP records currently satisfy the reviewed category/service-area filters; review data before they can contribute to this pilot.",
+    "The latest bounded automatic wider-web sample inspected 24000 capture rows and attempted ten archives, but published zero new suppliers. Coverage remains insufficient.",
+    "Hybrid/TinyBERT activation is not independent relevance proof; frozen benchmark calibrations require regeneration against the changed implementation.",
+    "Local infrastructure/full costs and target production deployment remain unvalidated; supplier messages and purchases remain disabled."
+  ],
+  "custody": "Full source/config/database backups, native results, failure history, process logs and screenshot stay in the private OS-owned evidence directory outside Git. No ERP names/contacts, credentials or runtime databases are included here."
+}

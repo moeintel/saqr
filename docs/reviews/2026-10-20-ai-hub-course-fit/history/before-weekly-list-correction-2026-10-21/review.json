@@ -1,0 +1,1603 @@
+{
+  "date": "2026-10-21",
+  "format": "One row per concept: columns 3, 4 and 5 map directly to column 2; fourteen week groups",
+  "activeMaster": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+    "version": "2.5",
+    "sha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "have": "The five agents, saved case records, output checks and one shared route for model calls exist locally.",
+      "need": "One real model running through that workflow, with reproducible versions and measured results.",
+      "use": "Keep the harness. Make one task repeatable and track code, data, model, prompts and settings; MLflow is an optional way to organize runs.",
+      "benefit": "You can prove what ran and compare an improvement fairly.",
+      "later": "A replacement agent framework or larger tracking platform without a clear need.",
+      "show": "One complete request trace and a repeatable baseline-versus-change report.",
+      "explain": "Where each of the five roles, the model and deterministic controls sit in the service.",
+      "topic": "Lifecycle & harness",
+      "lessonTitle": "Intro to the Production AI Lifecycle",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+      "concepts": [
+        {
+          "id": "01.01",
+          "week": 1,
+          "title": "Production lifecycle & inference harness",
+          "meaning": "Authorize, prepare context, call, validate and record an outcome.",
+          "status": "Built locally",
+          "current": "Shared Model Service and workflow controls provide this boundary.",
+          "action": "Trace one complete sourcing request.",
+          "proof": "Versioned request-to-outcome trace.",
+          "decision": "Include",
+          "why": "This is the service being assessed.",
+          "benefit": "Makes a sourcing result traceable from the buyer’s request through model use to a checked output.",
+          "proposal": "Explain where authorization, context preparation, model calls and output checks happen in one sourcing case.",
+          "finalEvidence": "Versioned request-to-outcome trace."
+        },
+        {
+          "id": "01.02",
+          "week": 1,
+          "title": "Transformer, tokens & attention",
+          "meaning": "Tokenization, embeddings, positions, attention, feed-forward layers and generation.",
+          "status": "External model",
+          "current": "Saqr calls a model; it does not implement its transformer.",
+          "action": "Understand tokenizer/context limits and structured output behavior.",
+          "proof": "Candidate interface checks.",
+          "decision": "Learn only",
+          "why": "Do not rebuild model internals.",
+          "benefit": "Helps you avoid oversized prompts and outputs the application cannot use.",
+          "proposal": "State the candidate’s verified input/output limits and how Saqr checks its responses; do not propose building a transformer.",
+          "finalEvidence": "Show understanding, without building it: Candidate interface checks."
+        },
+        {
+          "id": "01.03",
+          "week": 1,
+          "title": "Prefill / decode & bottlenecks",
+          "meaning": "Prompt processing and token generation stress different resources.",
+          "status": "Not measured",
+          "current": "The client records total latency, not phase timing.",
+          "action": "Measure prompt-heavy and output-heavy tasks separately.",
+          "proof": "Phase or explicitly limited endpoint timings.",
+          "decision": "Include",
+          "why": "Explains user wait and capacity.",
+          "benefit": "Shows whether long evidence inputs or long generated answers cause the buyer’s wait.",
+          "proposal": "Plan separate prompt-heavy and output-heavy tests; say which timings the endpoint can actually expose.",
+          "finalEvidence": "Phase or explicitly limited endpoint timings."
+        },
+        {
+          "id": "01.04",
+          "week": 1,
+          "title": "KV cache, prefix reuse & placement",
+          "meaning": "Reuse attention computation; manage memory and transfer costs.",
+          "status": "Unverified",
+          "current": "Case persistence does not establish engine cache behavior.",
+          "action": "Inspect the chosen engine; see Weeks 2–4.",
+          "proof": "Pinned cache configuration and benchmark.",
+          "decision": "Conditional",
+          "why": "Reuse must benefit the actual workload.",
+          "benefit": "May reduce repeated prompt processing, if supported and useful for Saqr’s actual requests.",
+          "proposal": "Describe cache testing as conditional; separate engine computation reuse from saved sourcing evidence.",
+          "finalEvidence": "If selected for testing: Pinned cache configuration and benchmark."
+        },
+        {
+          "id": "01.05",
+          "week": 1,
+          "title": "Parallelism, MoE & disaggregation overview",
+          "meaning": "Split model work, experts or request phases across hardware.",
+          "status": "Outside initial build",
+          "current": "Five sourcing roles share one runtime-model boundary.",
+          "action": "Justify the single-replica choice; see Weeks 5–7.",
+          "proof": "Measured memory/capacity envelope.",
+          "decision": "Defer",
+          "why": "Additional devices need a demonstrated reason.",
+          "benefit": "Helps you defend a simpler deployment instead of paying for devices without a demonstrated need.",
+          "proposal": "Justify starting with one replica and name the memory or capacity limit that would trigger a distributed design.",
+          "finalEvidence": "Measured memory/capacity envelope supporting the one-replica choice. A distributed implementation needs separate scope agreement."
+        },
+        {
+          "id": "01.06",
+          "week": 1,
+          "title": "SLO, throughput & goodput",
+          "meaning": "Distinguish raw completions from useful work meeting targets.",
+          "status": "Planned",
+          "current": "Master defines operating targets; real-model results remain pending.",
+          "action": "Count correct, on-time packages and failures.",
+          "proof": "Quality-plus-deadline results.",
+          "decision": "Include",
+          "why": "Fast unsupported answers are not success.",
+          "benefit": "Counts useful sourcing work, rather than rewarding a fast answer that is wrong or late.",
+          "proposal": "Define a successful, supported, on-time sourcing package and the operating targets you will test.",
+          "finalEvidence": "Quality-plus-deadline results."
+        },
+        {
+          "id": "01.07",
+          "week": 1,
+          "title": "MLflow, experiment tracking, registry & releases",
+          "meaning": "Track runs, version candidates and govern promotion.",
+          "status": "Partial",
+          "current": "Audit/usage records exist; main-model release evidence is missing.",
+          "action": "Keep manifests; use MLflow if helpful.",
+          "proof": "Matched baseline/candidate report.",
+          "decision": "Include",
+          "why": "Reproducibility is required; a new platform is optional.",
+          "benefit": "Lets another person reproduce a comparison and see exactly what changed before a release.",
+          "proposal": "Name the model, prompt, evidence, code and configuration versions recorded for each run; MLflow is one optional implementation.",
+          "finalEvidence": "Matched baseline/candidate report."
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Model Service"
+        ]
+      ],
+      "masterSections": "§§5, 8–9"
+    },
+    {
+      "week": 2,
+      "have": "The client limits inputs/outputs and records usage plus total model-call time.",
+      "need": "Measurements showing whether waiting comes from long prompts, generation, queues or another stage.",
+      "use": "Benchmark representative brief, research and quotation tasks at increasing concurrent load.",
+      "benefit": "You find the actual cause of delay and the service’s capacity limit.",
+      "later": "Measure streaming TTFT/ITL only if supported. Total-response time cannot supply those metrics.",
+      "show": "A timing/load chart with prompt lengths, output lengths, p50/p95, failures and actual concurrent calls.",
+      "explain": "Why a long research prompt and a short clarification stress the same model differently.",
+      "topic": "Inference costs & bottlenecks",
+      "lessonTitle": "Modern AI Inference: From Model to Serving Engine",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+      "concepts": [
+        {
+          "id": "02.01",
+          "week": 2,
+          "title": "GPU memory & KV growth",
+          "meaning": "Weights, active sequences and context consume limited memory.",
+          "status": "Not measured",
+          "current": "The candidate GPU/context combination is unvalidated.",
+          "action": "Measure memory at representative context lengths.",
+          "proof": "Memory/context/concurrency table.",
+          "decision": "Include",
+          "why": "A named GPU does not prove fit.",
+          "benefit": "Establishes whether the candidate can handle Saqr’s evidence and concurrent requests without running out of memory.",
+          "proposal": "Make model/GPU fit a validation gate; plan tests across representative context lengths and concurrency.",
+          "finalEvidence": "Memory/context/concurrency table."
+        },
+        {
+          "id": "02.02",
+          "week": 2,
+          "title": "Continuous batching",
+          "meaning": "Re-form active request batches during generation.",
+          "status": "Unverified",
+          "current": "No inspected main-model engine configuration establishes its behavior.",
+          "action": "Use engine support; benchmark the request mix.",
+          "proof": "Queue, latency and throughput traces.",
+          "decision": "Conditional",
+          "why": "Tune after establishing a serving baseline.",
+          "benefit": "May increase completed requests per GPU while buyers are waiting on several cases.",
+          "proposal": "Check whether the chosen engine supports continuous batching; compare latency and throughput before changing its settings.",
+          "finalEvidence": "If selected for testing: Queue, latency and throughput traces."
+        },
+        {
+          "id": "02.03",
+          "week": 2,
+          "title": "PagedAttention",
+          "meaning": "Manage attention memory in reusable blocks.",
+          "status": "Unverified",
+          "current": "An API-compatible client is not proof of paged serving.",
+          "action": "Validate the chosen engine and memory use.",
+          "proof": "Pinned configuration and capacity results.",
+          "decision": "Conditional",
+          "why": "Reuse the engine implementation.",
+          "benefit": "Can make more of the GPU’s memory usable for active requests.",
+          "proposal": "Identify the engine’s actual memory mechanism and verify capacity; do not claim API compatibility proves PagedAttention support.",
+          "finalEvidence": "If selected for testing: Pinned configuration and capacity results."
+        },
+        {
+          "id": "02.04",
+          "week": 2,
+          "title": "Prefix caching & long context",
+          "meaning": "Reuse identical prefixes; longer context also increases pressure.",
+          "status": "Unverified",
+          "current": "Evidence versioning exists; prefix-cache benefit is unmeasured.",
+          "action": "Test stable prefixes with cold/warm controls.",
+          "proof": "Matched prompt and quality results.",
+          "decision": "Conditional",
+          "why": "Cached computation must not replace current evidence.",
+          "benefit": "Tests whether repeated instructions save work without allowing old supplier information to stand in for current evidence.",
+          "proposal": "Propose matched cold/warm prefix tests, while keeping evidence versions and answer-quality checks fixed.",
+          "finalEvidence": "If selected for testing: Matched prompt and quality results."
+        },
+        {
+          "id": "02.05",
+          "week": 2,
+          "title": "Engine vs runtime",
+          "meaning": "An engine generates; a runtime coordinates workers and resources.",
+          "status": "Partial",
+          "current": "Case workers exist; a model fleet is not established.",
+          "action": "Name the owner of each serving layer.",
+          "proof": "Application/engine/platform boundary.",
+          "decision": "Include",
+          "why": "Avoid claiming workflow orchestration as GPU orchestration.",
+          "benefit": "Prevents gaps in responsibility between the Saqr application and the service generating its answers.",
+          "proposal": "Name who operates the case workers, model engine and hosting platform, and which component enforces each limit.",
+          "finalEvidence": "Application/engine/platform boundary."
+        },
+        {
+          "id": "02.06",
+          "week": 2,
+          "title": "Router, P/D, NIXL, KVBM & Planner",
+          "meaning": "Route requests, transfer/manage KV state and scale pools.",
+          "status": "Not established",
+          "current": "The local deployment contains API and sourcing workers.",
+          "action": "Learn the fleet path; deepen in Week 4.",
+          "proof": "Fleet evidence only if separately tested.",
+          "decision": "Defer",
+          "why": "One replica currently offers no fleet choice.",
+          "benefit": "Teaches what a larger inference fleet would need if one replica eventually becomes insufficient.",
+          "proposal": "Keep fleet components outside the initial build; explain the measured trigger for adding replica routing or separate pools.",
+          "finalEvidence": "Outside the initial build. If later included: Fleet evidence only if separately tested."
+        },
+        {
+          "id": "02.07",
+          "week": 2,
+          "title": "Failure, observability & prompt cost",
+          "meaning": "Measure load, errors, repeated inputs and real timing.",
+          "status": "Partial",
+          "current": "Receipts and total-call timing exist; streaming timing is absent.",
+          "action": "Benchmark token lengths, concurrency and failures.",
+          "proof": "Raw traces; actual TTFT/ITL if available.",
+          "decision": "Include",
+          "why": "Do not infer token timing from total latency.",
+          "benefit": "Connects a slow or costly sourcing outcome to the requests, tokens and failures that caused it.",
+          "proposal": "Plan request-level traces covering lengths, queue/load, total latency, errors and charges; label unavailable token timings.",
+          "finalEvidence": "Raw traces; actual TTFT/ITL if available."
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Provider adapter"
+        ]
+      ],
+      "masterSections": "§§5, 9"
+    },
+    {
+      "week": 3,
+      "have": "Saqr has an OpenAI-compatible client; that does not establish a working model server.",
+      "need": "Validation of the named K2 model, serving container and candidate GPU/endpoint combination.",
+      "use": "Evaluate vLLM if compatible. Once it works, test one useful serving setting such as chunked prefill or prefix reuse.",
+      "benefit": "You turn the proposed model connection into a measured service and learn which tuning actually helps.",
+      "later": "TensorRT or another engine only after a measured reason. Keep the model candidate unchanged unless separately revised.",
+      "show": "The exact model/engine/host configuration and real latency, quality and capacity results.",
+      "explain": "Which engine mechanisms you will test and why. The supplied vLLM lab is separate assessed work.",
+      "topic": "vLLM inside one worker",
+      "lessonTitle": "vLLM and Dynamo Session 1",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+      "concepts": [
+        {
+          "id": "03.01",
+          "week": 3,
+          "title": "Fair serving benchmark",
+          "meaning": "Hold model, hardware and request conditions constant.",
+          "status": "Not executed",
+          "current": "No inspected real-model benchmark establishes serving performance.",
+          "action": "Validate one compatible vLLM candidate first.",
+          "proof": "Model/image/hardware manifest and results.",
+          "decision": "Include",
+          "why": "Compatibility precedes optimization claims.",
+          "benefit": "Gives you a trustworthy baseline before saying an optimization improved Saqr.",
+          "proposal": "Validate the model/engine/host combination first, then freeze the model, hardware, inputs and load for comparisons.",
+          "finalEvidence": "Model/image/hardware manifest and results."
+        },
+        {
+          "id": "03.02",
+          "week": 3,
+          "title": "PagedAttention & memory reuse",
+          "meaning": "Reduce wasted allocation inside the worker.",
+          "status": "Unverified",
+          "current": "Main-model memory behavior has not been measured.",
+          "action": "Observe engine memory and preemption behavior.",
+          "proof": "Capacity and memory profile.",
+          "decision": "Conditional",
+          "why": "No custom attention allocator is needed.",
+          "benefit": "Shows whether memory pressure limits the number or size of sourcing requests you can serve.",
+          "proposal": "Observe the selected engine’s allocation and preemption behavior; reuse its allocator rather than building one.",
+          "finalEvidence": "If selected for testing: Capacity and memory profile."
+        },
+        {
+          "id": "03.03",
+          "week": 3,
+          "title": "Continuous batching & chunked prefill",
+          "meaning": "Share capacity; break long prompts to limit decode interference.",
+          "status": "Unverified",
+          "current": "Case concurrency is not an engine scheduling measurement.",
+          "action": "Check defaults; compare one scheduling setting.",
+          "proof": "Long/short task latency under matched load.",
+          "decision": "Conditional",
+          "why": "Keep engine changes separate from context-policy changes.",
+          "benefit": "Tests whether a long sourcing brief delays other requests and whether one engine setting reduces that delay.",
+          "proposal": "Separate an engine-scheduling test from the ACC/context experiment so their effects are not mixed.",
+          "finalEvidence": "If selected for testing: Long/short task latency under matched load."
+        },
+        {
+          "id": "03.04",
+          "week": 3,
+          "title": "Automatic prefix caching",
+          "meaning": "Skip repeated computation for an identical prefix.",
+          "status": "Unverified",
+          "current": "Shared instructions may repeat; measured reuse is absent.",
+          "action": "Test cache-off/on where supported.",
+          "proof": "Cold/warm cache and quality comparison.",
+          "decision": "Conditional",
+          "why": "It saves prefill work, not all generation.",
+          "benefit": "May reduce the time spent processing instructions shared across Saqr’s requests.",
+          "proposal": "Test prefix caching only where supported, with matched requests and separate cold/warm runs.",
+          "finalEvidence": "If selected for testing: Cold/warm cache and quality comparison."
+        },
+        {
+          "id": "03.05",
+          "week": 3,
+          "title": "TensorRT, compilation & ONNX",
+          "meaning": "Build and hand off optimized model execution artifacts.",
+          "status": "Not built",
+          "current": "No compiled main-model engine is established.",
+          "action": "Consider only after profiling a bottleneck.",
+          "proof": "Compatibility, quality and cost comparison.",
+          "decision": "Defer",
+          "why": "A second engine adds integration work.",
+          "benefit": "Provides a possible later response to an execution bottleneck, once one has been measured.",
+          "proposal": "Keep a second engine or compiled artifact outside the initial build unless profiling justifies its compatibility and maintenance cost.",
+          "finalEvidence": "Outside the initial build. If later included: Compatibility, quality and cost comparison."
+        },
+        {
+          "id": "03.06",
+          "week": 3,
+          "title": "Lab load matrix & streaming metrics",
+          "meaning": "Vary prompt/output lengths and actual concurrency.",
+          "status": "Partial",
+          "current": "The complete-JSON adapter cannot supply token-event timing.",
+          "action": "Use an accounted benchmark path if streaming is supported.",
+          "proof": "TTFT/ITL, full p95, failures and capacity.",
+          "decision": "Include",
+          "why": "The lab’s 6-second SLO is not automatically Saqr’s.",
+          "benefit": "Reveals the workload Saqr can handle and how long buyers wait under that load.",
+          "proposal": "Specify prompt/output lengths, concurrency and metrics; collect TTFT/ITL only from real token events, not complete-response timing.",
+          "finalEvidence": "TTFT/ITL, full p95, failures and capacity."
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Client contract"
+        ]
+      ],
+      "masterSections": "§6; technical note C"
+    },
+    {
+      "week": 4,
+      "have": "The existing worker coordinates sourcing cases. It is not a Dynamo model-serving fleet.",
+      "need": "Evidence showing whether one model replica is sufficient for the intended load.",
+      "use": "Start with one validated replica and measure its limit. Use this week to explain when multiple workers or a P/D split would help.",
+      "benefit": "You can justify a simple deployment and recognize when a fleet becomes worthwhile.",
+      "later": "Dynamo, NIXL, KV-aware routing and separate prefill/decode pools until measurements justify their added cost.",
+      "show": "A single-replica capacity result and a clear engine-versus-fleet responsibility diagram.",
+      "explain": "The workload or failure condition that would make you change the design. Confirm any required fleet demonstration.",
+      "topic": "Dynamo around workers",
+      "lessonTitle": "vLLM and Dynamo Session 2",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+      "concepts": [
+        {
+          "id": "04.01",
+          "week": 4,
+          "title": "Engine / Dynamo runtime boundary",
+          "meaning": "Distinguish generation from fleet coordination.",
+          "status": "Partial",
+          "current": "Saqr orchestrates cases, not a validated inference fleet.",
+          "action": "Document the single-replica arrangement.",
+          "proof": "Serving-layer and ownership diagram.",
+          "decision": "Include",
+          "why": "Clear boundaries close the architecture ambiguity.",
+          "benefit": "Makes the architecture understandable and assigns each serving failure to a responsible component.",
+          "proposal": "Draw the application, engine and platform boundaries for the initial single-replica arrangement.",
+          "finalEvidence": "Serving-layer and ownership diagram."
+        },
+        {
+          "id": "04.02",
+          "week": 4,
+          "title": "KV-aware routing",
+          "meaning": "Balance prefix reuse against worker queue delay.",
+          "status": "Not established",
+          "current": "One model worker provides no replica-routing choice.",
+          "action": "Compare routing only after replicas are justified.",
+          "proof": "Reuse, queue and latency comparison.",
+          "decision": "Defer",
+          "why": "Cache affinity alone can send work to a busy worker.",
+          "benefit": "Could reduce repeated prompt work across replicas without sending requests to an overloaded worker.",
+          "proposal": "Defer replica routing until multiple workers are justified; compare cache benefit against queue delay if added.",
+          "finalEvidence": "Outside the initial build. If later included: Reuse, queue and latency comparison."
+        },
+        {
+          "id": "04.03",
+          "week": 4,
+          "title": "Prefill/decode disaggregation",
+          "meaning": "Run prompt processing and answer generation in different pools.",
+          "status": "Not established",
+          "current": "No P/D serving experiment is recorded.",
+          "action": "First measure long-prompt interference.",
+          "proof": "Benefit versus transfer and idle cost.",
+          "decision": "Defer",
+          "why": "A split can cost more than it saves.",
+          "benefit": "Could reduce interference between long evidence inputs and ongoing answer generation at larger scale.",
+          "proposal": "Defer separate prefill/decode pools unless measured interference outweighs transfer and idle-capacity costs.",
+          "finalEvidence": "Outside the initial build. If later included: Benefit versus transfer and idle cost."
+        },
+        {
+          "id": "04.04",
+          "week": 4,
+          "title": "NIXL & KV block management",
+          "meaning": "Transfer attention state and manage its memory lifecycle.",
+          "status": "Not built",
+          "current": "Application evidence storage is a different mechanism.",
+          "action": "Use fleet components only for a chosen distributed design.",
+          "proof": "Transfer, memory and recovery traces.",
+          "decision": "Defer",
+          "why": "Not a standalone sourcing feature.",
+          "benefit": "Becomes useful when a distributed engine must move and retain attention state reliably.",
+          "proposal": "Explain why KV-transfer infrastructure is unnecessary for the initial arrangement; it is different from Saqr’s evidence store.",
+          "finalEvidence": "Outside the initial build. If later included: Transfer, memory and recovery traces."
+        },
+        {
+          "id": "04.05",
+          "week": 4,
+          "title": "Planner, Grove/placement & elastic scaling",
+          "meaning": "Choose pool size and compatible hardware placement.",
+          "status": "Not built",
+          "current": "There is no measured main-model fleet controller.",
+          "action": "Use observed demand before proposing scaling.",
+          "proof": "Readiness, queue, capacity and billing data.",
+          "decision": "Defer",
+          "why": "Scaling needs real observations and resources.",
+          "benefit": "Could match a future fleet to demand while avoiding unsuitable placement or unnecessary GPU hours.",
+          "proposal": "Use measured demand and startup behavior as the prerequisite for a planner; do not present an autoscaling fleet as built.",
+          "finalEvidence": "Outside the initial build. If later included: Readiness, queue, capacity and billing data."
+        },
+        {
+          "id": "04.06",
+          "week": 4,
+          "title": "Fleet failures & agentic load",
+          "meaning": "Bursts and failed workers change useful capacity.",
+          "status": "Partial",
+          "current": "Application recovery exists; model-fleet failover is unproven.",
+          "action": "Test the actual endpoint failure boundary.",
+          "proof": "Target failure/recovery report.",
+          "decision": "Include",
+          "why": "Claim only the layer actually exercised.",
+          "benefit": "Shows whether a burst or worker failure leaves sourcing cases stuck, duplicated or incorrectly charged.",
+          "proposal": "Plan burst and failure tests with recovery and accounting checks; distinguish application replay from a real fleet test.",
+          "finalEvidence": "Target failure/recovery report."
+        }
+      ],
+      "evidence": [
+        [
+          "deploy/docker-compose.yml",
+          "Actual local services"
+        ],
+        [
+          "backend/src/saqr/worker.py",
+          "Case worker"
+        ]
+      ],
+      "masterSections": "§§5–7"
+    },
+    {
+      "week": 5,
+      "have": "Per-case budgets and checks prevent duplicate case work. No main-model multi-GPU setup is established.",
+      "need": "Proof that the model fits the chosen GPU and that mixed short/long tasks receive acceptable service.",
+      "use": "Measure memory fit first. If queue contention appears, use one Lab 08 scheduling/routing comparison to investigate it.",
+      "benefit": "You avoid oversizing hardware and can improve waiting without changing the sourcing product.",
+      "later": "Distributed training and extra replicas unless required by model fit, measured demand or an assigned exercise.",
+      "show": "A memory/capacity table; if scheduling is tested, show per-task waits and missed deadlines.",
+      "explain": "Data parallelism versus serving replicas versus pipeline stages. Complete separately assigned labs; confirm their project depth.",
+      "topic": "Parallelism & scheduling labs",
+      "lessonTitle": "Parallelism Techniques for Training and Inference",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+      "concepts": [
+        {
+          "id": "05.01",
+          "week": 5,
+          "title": "GPU anatomy, tensors & collectives",
+          "meaning": "Memory, compute and communication constrain distribution.",
+          "status": "Not profiled",
+          "current": "No main-model hardware profile proves fit or communication cost.",
+          "action": "Measure the candidate before buying complexity.",
+          "proof": "Memory and timing profile.",
+          "decision": "Include",
+          "why": "Hardware names alone explain no bottleneck.",
+          "benefit": "Finds whether memory, compute or communication is the actual constraint before you choose an optimization.",
+          "proposal": "Plan a memory/timing profile of the candidate and explain the bottleneck it is intended to identify.",
+          "finalEvidence": "Memory and timing profile."
+        },
+        {
+          "id": "05.02",
+          "week": 5,
+          "title": "Data parallelism",
+          "meaning": "Training replicas learn; serving replicas handle separate requests.",
+          "status": "Outside initial build",
+          "current": "The initial service uses one validated runtime model.",
+          "action": "Distinguish training from serving replication.",
+          "proof": "A capacity reason for additional replicas.",
+          "decision": "Defer",
+          "why": "No distributed training is required by Saqr’s current scope.",
+          "benefit": "Helps you distinguish more serving capacity from training a model on several devices.",
+          "proposal": "Keep distributed training outside the current Saqr scope; justify extra serving replicas only through measured capacity needs.",
+          "finalEvidence": "Outside the initial build. If later included: A capacity reason for additional replicas."
+        },
+        {
+          "id": "05.03",
+          "week": 5,
+          "title": "Pipeline parallelism",
+          "meaning": "Put model stages on different devices.",
+          "status": "Not built",
+          "current": "Specialist handoffs do not split model layers.",
+          "action": "Consider only for fit or measured capacity.",
+          "proof": "Stage/communication timing.",
+          "decision": "Defer",
+          "why": "Five agents are not five GPU shards.",
+          "benefit": "Offers a way to fit a model across devices if a single device cannot meet the requirement.",
+          "proposal": "Keep model-layer splitting outside the initial build; specialist handoffs are application workflow, not pipeline parallelism.",
+          "finalEvidence": "Outside the initial build. If later included: Stage/communication timing."
+        },
+        {
+          "id": "05.04",
+          "week": 5,
+          "title": "Lab 08 engine selection & KV routing",
+          "meaning": "Choose engines/workers by load, targets and cache state.",
+          "status": "Not measured",
+          "current": "No main-model policy comparison is established.",
+          "action": "Choose one relevant lab comparison after baseline measurement.",
+          "proof": "Matched arrivals and full policy results.",
+          "decision": "Conditional",
+          "why": "Do not add every lab policy to the product.",
+          "benefit": "Lets you test one relevant policy against the same arrivals rather than copying every lab technique.",
+          "proposal": "Select a lab comparison only after the serving baseline reveals a concrete routing or engine-selection problem.",
+          "finalEvidence": "If selected for testing: Matched arrivals and full policy results."
+        },
+        {
+          "id": "05.05",
+          "week": 5,
+          "title": "FIFO, SJF, priority & EDF",
+          "meaning": "Order work by arrival, length, importance or deadline.",
+          "status": "Partial",
+          "current": "Workflow leases exist; model-queue fairness is unmeasured.",
+          "action": "Test long/short task waits if contention occurs.",
+          "proof": "Per-class p95, starvation and deadline misses.",
+          "decision": "Conditional",
+          "why": "Predicted job length must be labelled as estimated.",
+          "benefit": "Can stop long tasks from dominating short or time-sensitive sourcing requests.",
+          "proposal": "Start with a clear queue policy; compare fairness and deadline misses if contention appears, using estimated job lengths honestly.",
+          "finalEvidence": "If selected for testing: Per-class p95, starvation and deadline misses."
+        },
+        {
+          "id": "05.06",
+          "week": 5,
+          "title": "Adaptive batching / SLO controller",
+          "meaning": "Adjust batch policy using measured service conditions.",
+          "status": "Not built",
+          "current": "No adaptive serving controller is established.",
+          "action": "Compare against a fixed policy only if needed.",
+          "proof": "Benefit, instability and control-lag results.",
+          "decision": "Defer",
+          "why": "Adaptive does not automatically mean better.",
+          "benefit": "Could adjust serving behavior as load changes, but only if it beats a stable fixed policy.",
+          "proposal": "Leave an adaptive serving controller for a measured need; distinguish it from Saqr’s context controller.",
+          "finalEvidence": "Outside the initial build. If later included: Benefit, instability and control-lag results."
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/worker.py",
+          "Workflow boundary"
+        ]
+      ],
+      "masterSections": "§§6, 9, 11"
+    },
+    {
+      "week": 6,
+      "have": "The five agents share a model connection. This does not mean the model itself is spread across GPUs.",
+      "need": "A profile of the main model’s memory and execution on the candidate hardware.",
+      "use": "Profile the model and justify your hardware choice. Use TP/PP/expert parallelism only if the model or load requires it.",
+      "benefit": "You can defend the architecture using measured bottlenecks rather than a list of technologies.",
+      "later": "Hybrid parallelism, model training and precision changes without a reviewed resource/quality justification.",
+      "show": "A resource profile and an explanation of why the selected deployment fits.",
+      "explain": "Tensor, pipeline and expert parallelism; communication cost and pipeline bubbles. Assigned distributed labs still apply.",
+      "topic": "Tensor, pipeline & experts",
+      "lessonTitle": "Parallelism Session 2: Pipeline, Tensor and Mixture of Experts",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6",
+      "concepts": [
+        {
+          "id": "06.01",
+          "week": 6,
+          "title": "Pipeline stages & bubbles",
+          "meaning": "Slow stages and empty stages waste capacity.",
+          "status": "Not applicable yet",
+          "current": "No pipeline-parallel main model is established.",
+          "action": "Study the lab; profile only if distributing.",
+          "proof": "Stage utilization if implemented.",
+          "decision": "Learn only",
+          "why": "Do not restructure business roles as model stages.",
+          "benefit": "Explains why a distributed model can waste time even when its total device capacity looks sufficient.",
+          "proposal": "Explain pipeline bubbles as course learning; stage-utilization work is relevant only if Saqr later distributes the model.",
+          "finalEvidence": "Show understanding, without building it: Stage utilization if implemented."
+        },
+        {
+          "id": "06.02",
+          "week": 6,
+          "title": "Tensor parallelism",
+          "meaning": "Split computation inside a layer across GPUs.",
+          "status": "Not built",
+          "current": "The candidate’s single-GPU fit is still unvalidated.",
+          "action": "Use only after a model-fit/capacity trigger.",
+          "proof": "Matched latency and communication cost.",
+          "decision": "Defer",
+          "why": "Extra devices can add synchronization overhead.",
+          "benefit": "May solve a model-fit or compute problem when one GPU is insufficient.",
+          "proposal": "Defer tensor parallelism until the single-device fit/capacity test establishes a need and the communication cost is justified.",
+          "finalEvidence": "Outside the initial build. If later included: Matched latency and communication cost."
+        },
+        {
+          "id": "06.03",
+          "week": 6,
+          "title": "MoE, expert parallelism & all-to-all",
+          "meaning": "Route tokens to internal experts; communicate between devices.",
+          "status": "External architecture",
+          "current": "Saqr’s specialist personas are application roles.",
+          "action": "Check the selected model’s actual architecture.",
+          "proof": "Model manifest and hardware requirements.",
+          "decision": "Learn only",
+          "why": "Do not claim a product agent team is neural MoE.",
+          "benefit": "Avoids confusing five business agents with experts inside a neural model.",
+          "proposal": "Verify the selected model’s architecture and requirements; do not describe Saqr’s specialist roles as neural MoE.",
+          "finalEvidence": "Show understanding, without building it: Model manifest and hardware requirements."
+        },
+        {
+          "id": "06.04",
+          "week": 6,
+          "title": "Hybrid parallelism & topology",
+          "meaning": "Combine splits according to devices and interconnects.",
+          "status": "Not built",
+          "current": "No distributed model topology is established.",
+          "action": "Justify topology only for a distributed candidate.",
+          "proof": "End-to-end communication/compute profile.",
+          "decision": "Defer",
+          "why": "Avoid adding an unneeded cluster.",
+          "benefit": "Helps choose compatible hardware if a distributed model is eventually necessary.",
+          "proposal": "Keep hybrid parallelism and cluster topology outside the initial build; revisit them only with a distributed candidate.",
+          "finalEvidence": "Outside the initial build. If later included: End-to-end communication/compute profile."
+        },
+        {
+          "id": "06.05",
+          "week": 6,
+          "title": "Profiling, precision & debugging",
+          "meaning": "Find the limiting resource and validate proposed changes.",
+          "status": "Planned",
+          "current": "Candidate validation includes memory, output quality and cost.",
+          "action": "Profile first; review any precision/model revision.",
+          "proof": "Matched quality, memory and timing results.",
+          "decision": "Include",
+          "why": "No silent quantization or model switch.",
+          "benefit": "Tests whether a memory or speed improvement damages the quality of commercial outputs.",
+          "proposal": "Profile first, then compare any approved precision/model revision on the same quality, memory, latency and cost measures.",
+          "finalEvidence": "Matched quality, memory and timing results."
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared model boundary"
+        ]
+      ],
+      "masterSections": "§§6, 8, 11"
+    },
+    {
+      "week": 7,
+      "have": "Case limits, permissions and spending records survive interruptions. Fair sharing of model capacity has not been demonstrated.",
+      "need": "A measured overload limit and clear behavior when too many cases request the model.",
+      "use": "Define how much work to accept, how waiting is shown, and when work expires or is rejected. Test competing cases.",
+      "benefit": "Buyers get predictable waiting and the model is protected from uncontrolled demand.",
+      "later": "MIG/MPS, GPU time sharing, gang scheduling or a cluster manager until there is an actual shared-hardware need.",
+      "show": "A load test showing accepted, queued, completed, rejected and expired work plus recovery receipts.",
+      "explain": "Which scheduler controls cases, requests and GPU tokens; what happens when capacity is exhausted.",
+      "topic": "Shared GPUs & admission",
+      "lessonTitle": "AI Grid: Resource Pooling, Scheduling and Orchestration",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7",
+      "concepts": [
+        {
+          "id": "07.01",
+          "week": 7,
+          "title": "Cluster / request / engine schedulers",
+          "meaning": "Placement, routing and token batching are different decisions.",
+          "status": "Partial",
+          "current": "Case-worker scheduling covers a separate application layer.",
+          "action": "Map each limit to the component enforcing it.",
+          "proof": "Queue and ownership boundary.",
+          "decision": "Include",
+          "why": "Do not relabel case leases as GPU scheduling.",
+          "benefit": "Shows which component can actually prevent overload or unfair waiting.",
+          "proposal": "Separate application case scheduling, replica routing and engine token scheduling; assign ownership for each relevant limit.",
+          "finalEvidence": "Queue and ownership boundary."
+        },
+        {
+          "id": "07.02",
+          "week": 7,
+          "title": "Time slicing, MPS & MIG",
+          "meaning": "GPU-sharing mechanisms provide different isolation properties.",
+          "status": "Not built",
+          "current": "No shared accelerator tenancy is established.",
+          "action": "Select only for compatible hardware and a real sharing need.",
+          "proof": "Isolation and contention measurements.",
+          "decision": "Defer",
+          "why": "Time sharing is not strong tenant isolation.",
+          "benefit": "Provides ways to share an accelerator if Saqr later has a genuine compatible multi-tenant workload.",
+          "proposal": "Defer GPU sharing until hardware support and a sharing/isolation need are established; do not promise strong isolation from time slicing.",
+          "finalEvidence": "Outside the initial build. If later included: Isolation and contention measurements."
+        },
+        {
+          "id": "07.03",
+          "week": 7,
+          "title": "Quotas, priorities & admission",
+          "meaning": "Protect capacity and fairness before accepting more work.",
+          "status": "Partial",
+          "current": "Case budgets exist; measured model admission is missing.",
+          "action": "Declare queue/concurrency limits and waiting behavior.",
+          "proof": "Accepted/queued/rejected/expired counts.",
+          "decision": "Include",
+          "why": "Prevent unbounded dispatch and invisible overload.",
+          "benefit": "Keeps a burst of cases from creating unbounded waits and uncontrolled model dispatch.",
+          "proposal": "Declare admission, queue, concurrency and expiry behavior, including what the buyer sees when capacity is unavailable.",
+          "finalEvidence": "Accepted/queued/rejected/expired counts."
+        },
+        {
+          "id": "07.04",
+          "week": 7,
+          "title": "Preemption & cancellation",
+          "meaning": "Interrupting one layer may not cancel work already accepted elsewhere.",
+          "status": "Built locally",
+          "current": "Attempts and uncertain usage survive workflow interruption.",
+          "action": "Exercise cancellation without resetting accounting.",
+          "proof": "Durable receipts after interruption/restart.",
+          "decision": "Include",
+          "why": "Never blindly repeat an uncertain paid call.",
+          "benefit": "Prevents restart or cancellation from hiding charges or causing the same uncertain call to be repeated.",
+          "proposal": "Explain what can be cancelled, what must be reconciled and how known/unknown usage survives interruption.",
+          "finalEvidence": "Durable receipts after interruption/restart."
+        },
+        {
+          "id": "07.05",
+          "week": 7,
+          "title": "Gang placement, fragmentation & topology",
+          "meaning": "A job may need several suitable devices together.",
+          "status": "Outside initial build",
+          "current": "The service has no multi-GPU placement requirement.",
+          "action": "Learn the tradeoff; revisit only after distribution.",
+          "proof": "Placement/utilization evidence if adopted.",
+          "decision": "Learn only",
+          "why": "No cluster scheduler solely for this lesson.",
+          "benefit": "Explains why a future multi-GPU job may wait despite apparently free capacity.",
+          "proposal": "Treat gang placement as course knowledge; add cluster scheduling only if Saqr later needs several devices for one job.",
+          "finalEvidence": "Show understanding, without building it: Placement/utilization evidence if adopted."
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/worker.py",
+          "Worker modes"
+        ],
+        [
+          "backend/src/saqr/model_service/receipts.py",
+          "Usage receipts"
+        ]
+      ],
+      "masterSections": "§§6, 9"
+    },
+    {
+      "week": 8,
+      "have": "Evidence state, rule-based ACC and receipts exist. The main comparison protocol is prepared, not executed.",
+      "need": "A real running model, scored context-policy results, load behavior, readiness and recovery evidence.",
+      "use": "Run the service, then compare the approved context variants on the same model and evidence. Join correctness, latency and full cost.",
+      "benefit": "You can show whether a Saqr design choice improves a useful sourcing outcome under real operating constraints.",
+      "later": "Keep routing, retrieval promotion and engine changes as separate comparisons. LoRA/multiplexing stay later; measure planned endpoint pause/resume.",
+      "show": "One connected experiment: exact versions, matched inputs, scores, timings, costs, failures and recovery.",
+      "explain": "Which policies you will compare, what counts as improvement and when the simpler baseline is sufficient. Confirm the required serving/fleet depth.",
+      "topic": "Context policy & safe serving",
+      "lessonTitle": "Production Model Serving and Inference Fleets",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "concepts": [
+        {
+          "id": "08.01",
+          "week": 8,
+          "title": "Engine, model server, platform & replica",
+          "meaning": "Separate generation, API service and replica operation.",
+          "status": "Partial",
+          "current": "The client/local app exist; the serving candidate is unvalidated.",
+          "action": "Validate the named model/container/host combination.",
+          "proof": "Pinned runtime manifest and interface checks.",
+          "decision": "Include",
+          "why": "A replica is not one sourcing role.",
+          "benefit": "Replaces a named but unproven hosting plan with a checked model-serving combination.",
+          "proposal": "Name the candidate model, container, interface and host, with compatibility gates and the conditional endpoint plan.",
+          "finalEvidence": "Pinned runtime manifest and interface checks."
+        },
+        {
+          "id": "08.02",
+          "week": 8,
+          "title": "Startup, liveness, readiness & draining",
+          "meaning": "Loading, process health, service readiness and graceful exit differ.",
+          "status": "Partial",
+          "current": "API health reports app/auth state, not model readiness.",
+          "action": "Measure model readiness and safe shutdown.",
+          "proof": "Cold-start and in-flight recovery checks.",
+          "decision": "Include",
+          "why": "Do not restart healthy busy workers from an expensive probe.",
+          "benefit": "Stops requests going to an unloaded model and protects in-flight work during shutdown.",
+          "proposal": "Separate app health from model readiness; state startup, readiness, draining and recovery checks.",
+          "finalEvidence": "Cold-start and in-flight recovery checks."
+        },
+        {
+          "id": "08.03",
+          "week": 8,
+          "title": "Cold starts, warm replicas & startup budget",
+          "meaning": "Loading and warmup trade first-request wait against idle cost.",
+          "status": "Planned",
+          "current": "The hourly endpoint plan counts initialization and idle time.",
+          "action": "Separate cold, warm and steady-state runs.",
+          "proof": "Measured startup stages and billable time.",
+          "decision": "Include",
+          "why": "Use measured figures, not the lesson’s examples.",
+          "benefit": "Makes first-request wait and billable startup time visible in the deployment decision.",
+          "proposal": "Plan cold, warm and steady-state measurements; include loading, warmup and idle time in cost estimates.",
+          "finalEvidence": "Measured startup stages and billable time."
+        },
+        {
+          "id": "08.04",
+          "week": 8,
+          "title": "Rolling, blue-green, canary, shadow & rollback",
+          "meaning": "Release strategies differ in exposure, spare capacity and recovery.",
+          "status": "Planned",
+          "current": "Release/rollback gates exist in Master; target proof is pending.",
+          "action": "Start with sandbox shadow and quality-based promotion.",
+          "proof": "Candidate comparison and accounting-preserving restore.",
+          "decision": "Include",
+          "why": "No duplicated live sends; two fleets need justified resources.",
+          "benefit": "Lets you compare a candidate safely and recover without losing new case evidence or charges.",
+          "proposal": "Choose a practical sandbox release/rollback path, name the approval owner, and justify any extra serving capacity.",
+          "finalEvidence": "Candidate comparison and accounting-preserving restore."
+        },
+        {
+          "id": "08.05",
+          "week": 8,
+          "title": "Model choice, classifiers, cascade & fallback",
+          "meaning": "Choose a model before or after an initial attempt.",
+          "status": "Later design",
+          "current": "The initial runtime remains one validated model.",
+          "action": "Keep a fixed-model baseline before routing.",
+          "proof": "Held-out quality and all fallback costs.",
+          "decision": "Defer",
+          "why": "A cheaper first call may increase total cost.",
+          "benefit": "Offers a later way to match different requests to different models if one-model evidence shows a benefit.",
+          "proposal": "Keep one fixed runtime model initially; defer cascades and fallbacks until held-out quality and total retry costs justify them.",
+          "finalEvidence": "Outside the initial build. If later included: Held-out quality and all fallback costs."
+        },
+        {
+          "id": "08.06",
+          "week": 8,
+          "title": "Cache mechanisms & semantic similarity thresholds",
+          "meaning": "Different caches reuse different work; similarity alone is insufficient.",
+          "status": "Unverified",
+          "current": "Case evidence and usage exist; answer-cache safety is unproven.",
+          "action": "Identify cache type, identity, access, freshness and invalidation.",
+          "proof": "False-hit, stale-evidence and scope tests.",
+          "decision": "Conditional",
+          "why": "Supplier terms are a poor default for semantic answer reuse.",
+          "benefit": "Avoids a plausible cached answer reusing the wrong supplier, old terms or evidence the buyer cannot access.",
+          "proposal": "Identify the proposed cache and its invalidation rules; avoid semantic reuse of supplier answers as the default.",
+          "finalEvidence": "If selected for testing: False-hit, stale-evidence and scope tests."
+        },
+        {
+          "id": "08.07",
+          "week": 8,
+          "title": "RAG, top-K, reranking, adaptive retrieval & packing",
+          "meaning": "Change which supported passages reach a fixed model.",
+          "status": "Partial",
+          "current": "BM25/evidence paths exist; reranking stays planned in Master.",
+          "action": "Use approved context variants; preserve current caps and retrieval configuration.",
+          "proof": "Actual delivered evidence and scored outcomes.",
+          "decision": "Include",
+          "why": "The deck’s R0–R4 are teaching arms, not adopted Saqr limits.",
+          "benefit": "Directly tests whether better context selection produces more supported sourcing answers with acceptable time and cost.",
+          "proposal": "Connect the approved context variants to this course topic; keep retrieval caps/configuration fixed and reranking planned in the Master.",
+          "finalEvidence": "Actual delivered evidence and scored outcomes."
+        },
+        {
+          "id": "08.08",
+          "week": 8,
+          "title": "Cost minimization with quality/latency constraints",
+          "meaning": "Optimize only among policies meeting declared quality and time floors.",
+          "status": "Planned",
+          "current": "The four-variant, 240-run controller study is pending.",
+          "action": "Freeze model, tools, evidence, serving and budgets.",
+          "proof": "Paired quality/time/full-cost results.",
+          "decision": "Include",
+          "why": "Report if a simpler baseline beats ACC.",
+          "benefit": "Makes the decision about ACC depend on useful outcomes, rather than assuming a more elaborate policy is better.",
+          "proposal": "Describe the existing four-variant, 240-run plan as pending; compare quality, latency and full cost under fixed conditions.",
+          "finalEvidence": "Paired quality/time/full-cost results."
+        },
+        {
+          "id": "08.09",
+          "week": 8,
+          "title": "Worker policies, gateway telemetry & failure tests",
+          "meaning": "Separate worker choice from model choice; test the complete request path.",
+          "status": "Partial",
+          "current": "Application receipts exist; main-model load evidence is missing.",
+          "action": "Measure the actual endpoint; label any worker replay.",
+          "proof": "Timeout, wrong cache hit, missing evidence and queue-spike traces.",
+          "decision": "Include",
+          "why": "A replay is not a real multi-GPU benchmark.",
+          "benefit": "Shows whether the complete Saqr-to-endpoint path holds up when context is missing, queues grow or calls fail.",
+          "proposal": "Define endpoint telemetry and failure tests separately from model-selection or multi-worker claims.",
+          "finalEvidence": "Timeout, wrong cache hit, missing evidence and queue-spike traces."
+        },
+        {
+          "id": "08.10",
+          "week": 8,
+          "title": "LoRA adapters",
+          "meaning": "Serve small trained adaptations of a shared base model.",
+          "status": "Later design",
+          "current": "K2 adaptation remains a separately resourced capstone study.",
+          "action": "Keep adapter training and serving outside the initial build.",
+          "proof": "Separate data, training and quality evidence.",
+          "decision": "Defer",
+          "why": "No adaptation is justified by the current serving baseline.",
+          "benefit": "May support later model specialization after suitable data and a separate evaluation are available.",
+          "proposal": "Keep LoRA training and adapter serving in later capstone work, outside this initial production baseline.",
+          "finalEvidence": "Outside the initial build. If later included: Separate data, training and quality evidence."
+        },
+        {
+          "id": "08.11",
+          "week": 8,
+          "title": "Model multiplexing",
+          "meaning": "Load or evict different models within shared serving capacity.",
+          "status": "Not built",
+          "current": "The initial runtime is one validated model.",
+          "action": "Consider only after a measured multi-model need.",
+          "proof": "Load/eviction latency, memory and quality results.",
+          "decision": "Defer",
+          "why": "One model does not need multiplexing.",
+          "benefit": "Could share capacity across several models if a future multi-model workload warrants loading and eviction.",
+          "proposal": "Defer multiplexing: the initial runtime has one model, so no current loading/eviction policy is needed.",
+          "finalEvidence": "Outside the initial build. If later included: Load/eviction latency, memory and quality results."
+        },
+        {
+          "id": "08.12",
+          "week": 8,
+          "title": "Scale to zero / paused sessions",
+          "meaning": "Release idle capacity and accept a later cold start.",
+          "status": "Planned",
+          "current": "Master requires pausing the endpoint outside planned sessions.",
+          "action": "Measure pause/resume and initialization charges.",
+          "proof": "Endpoint-hour log and first-request wait.",
+          "decision": "Include",
+          "why": "Session economics matter without adding an autoscaling fleet.",
+          "benefit": "Reduces idle endpoint hours while making the next session’s startup wait an explicit tradeoff.",
+          "proposal": "Explain the planned manual session pause/resume, counted endpoint hours and startup test; do not imply an autoscaling fleet is built.",
+          "finalEvidence": "Endpoint-hour log and first-request wait."
+        },
+        {
+          "id": "08.13",
+          "week": 8,
+          "title": "Capacity, target utilization & failure headroom",
+          "meaning": "Size capacity from measured load while allowing bursts and failures.",
+          "status": "Not measured",
+          "current": "No main-model replica-capacity result establishes the target host.",
+          "action": "Load-test one replica before proposing more.",
+          "proof": "Useful capacity, p95, failures and full cost.",
+          "decision": "Include",
+          "why": "The lesson’s fleet sizing numbers are illustrative.",
+          "benefit": "Establishes a defensible capacity limit before you promise throughput or pay for extra replicas.",
+          "proposal": "Load-test one replica, include failure headroom, and base capacity claims on measured useful work rather than lecture examples.",
+          "finalEvidence": "Useful capacity, p95, failures and full cost."
+        }
+      ],
+      "evidence": [
+        [
+          "evaluations/acc/variants.json",
+          "Prepared protocol"
+        ],
+        [
+          "backend/src/saqr/context/controller.py",
+          "ACC code"
+        ]
+      ],
+      "masterSections": "§§3, 8–9, 12–13"
+    },
+    {
+      "week": 9,
+      "have": "There is one replaceable Model Service. Multiple validated models/workers and routing benefits are not established.",
+      "need": "Evidence that another model or worker choice would improve quality, waiting or total cost.",
+      "use": "Keep the fixed-model baseline first. Add routing only when labelled tasks demonstrate a useful difference.",
+      "benefit": "You can judge a router by the whole sourcing outcome rather than a cheaper advertised model price.",
+      "later": "Switchyard or Dynamo integration until need, compatibility, quality and complete fallback cost are demonstrated.",
+      "show": "Initially, a justified one-model decision. If routing is tested, a matched comparison including every failed/fallback call.",
+      "explain": "Model choice and worker choice solve different problems; short input does not necessarily mean an easy task.",
+      "topic": "Model vs worker routing",
+      "lessonTitle": "Routing in the Real World: Switchyard and Dynamo",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9",
+      "concepts": [
+        {
+          "id": "09.01",
+          "week": 9,
+          "title": "Switchyard / model routing",
+          "meaning": "Choose the model appropriate to a request.",
+          "status": "Later design",
+          "current": "One replaceable Model Service is the current boundary.",
+          "action": "Verify need and current gateway compatibility first.",
+          "proof": "Fixed-model versus routed-path comparison.",
+          "decision": "Defer",
+          "why": "The lecture name does not establish suitability.",
+          "benefit": "Could reduce cost for a mixed workload if cheaper-model calls still produce acceptable sourcing outcomes.",
+          "proposal": "Defer a model router until one-model results show a need; validate any chosen gateway rather than adopting a lecture name.",
+          "finalEvidence": "Outside the initial build. If later included: Fixed-model versus routed-path comparison."
+        },
+        {
+          "id": "09.02",
+          "week": 9,
+          "title": "Dynamo / KV-aware worker routing",
+          "meaning": "Choose a worker using queue and cached context.",
+          "status": "Not built",
+          "current": "A main-model multi-worker fleet is not established.",
+          "action": "Add only after measured replica demand.",
+          "proof": "Cache/queue/tail-latency results.",
+          "decision": "Defer",
+          "why": "One worker gives no routing choice.",
+          "benefit": "Could balance queue delay and prefix reuse once Saqr has several inference workers.",
+          "proposal": "Defer KV-aware worker routing until replica demand is measured; distinguish it from choosing a different model.",
+          "finalEvidence": "Outside the initial build. If later included: Cache/queue/tail-latency results."
+        },
+        {
+          "id": "09.03",
+          "week": 9,
+          "title": "P/D pools, Planner & proactive scaling",
+          "meaning": "Scale prompt/answer capacity while accounting for startup delay.",
+          "status": "Not built",
+          "current": "No such fleet controller is established.",
+          "action": "Use load and cold-start evidence before automation.",
+          "proof": "Capacity, readiness and hourly-cost traces.",
+          "decision": "Defer",
+          "why": "Avoid paying for unneeded pools.",
+          "benefit": "Could prepare future capacity before a burst arrives, if startup delay and demand justify the expense.",
+          "proposal": "Keep proactive pool scaling outside the initial build; establish load, readiness and cost evidence first.",
+          "finalEvidence": "Outside the initial build. If later included: Capacity, readiness and hourly-cost traces."
+        },
+        {
+          "id": "09.04",
+          "week": 9,
+          "title": "DevOps agent & guarded changes",
+          "meaning": "Automation proposes operational changes within explicit limits.",
+          "status": "Partial",
+          "current": "Saqr has authority gates, not autonomous infrastructure management.",
+          "action": "Keep inspectable plans and release-owner approval.",
+          "proof": "Reviewed plan and audit trail.",
+          "decision": "Include",
+          "why": "The principle fits; another product persona is unnecessary.",
+          "benefit": "Applies the course’s controlled-change principle without adding an infrastructure agent to Saqr.",
+          "proposal": "Name the release owner and reviewed change plan; leave resource creation and deployment changes under explicit authority.",
+          "finalEvidence": "Reviewed plan and audit trail."
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Replaceable boundary"
+        ]
+      ],
+      "masterSections": "§§5–6, 11"
+    },
+    {
+      "week": 10,
+      "have": "Durable attempts, uncertainty handling, recovery tests and a local Compose recipe exist.",
+      "need": "Target-host deployment, alert behavior and measured failure/restore results.",
+      "use": "Demonstrate deployment and recovery using the existing recipe. Add one reviewed IaC plan if required for the agreed cloud scope.",
+      "benefit": "An operator can reproduce, monitor and restore Saqr without losing case state or newer charges.",
+      "later": "A Kubernetes cluster or autonomous infrastructure agent without a demonstrated need. Never blindly retry uncertain calls or sends.",
+      "show": "A deployment manifest, operating targets, failure drill, alert record and accounting-preserving restore.",
+      "explain": "Who owns each recovery step and how infrastructure changes are reviewed before execution.",
+      "topic": "Reliability & infrastructure",
+      "lessonTitle": "Reliability and Infrastructure as Code",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10",
+      "concepts": [
+        {
+          "id": "10.01",
+          "week": 10,
+          "title": "SLI, SLO, SLA, error budget & burn",
+          "meaning": "Measure service targets; distinguish them from contractual promises.",
+          "status": "Planned",
+          "current": "Master proposes operating targets, not observed availability.",
+          "action": "Report targets, window, breaches and missing observations.",
+          "proof": "Target-host SLI/error report.",
+          "decision": "Include",
+          "why": "Do not turn a proposal target into an SLA claim.",
+          "benefit": "Gives the buyer and operator a clear definition of acceptable service and visible breaches.",
+          "proposal": "Declare the SLI, target, observation window and breach handling; targets are not measured availability or a contractual SLA.",
+          "finalEvidence": "Target-host SLI/error report."
+        },
+        {
+          "id": "10.02",
+          "week": 10,
+          "title": "Timeout, retry, breaker & load shedding",
+          "meaning": "Bound waiting and contain failing dependencies.",
+          "status": "Partial",
+          "current": "Uncertain-call and recovery controls exist; full overload proof is pending.",
+          "action": "Test safe retry boundaries and admission containment.",
+          "proof": "Failure/duplicate/receipt traces.",
+          "decision": "Include",
+          "why": "Unknown supplier sends or billed calls need reconciliation.",
+          "benefit": "Contains a failing dependency without multiplying charges or supplier messages.",
+          "proposal": "Specify bounded waits and recovery rules, including uncertain-call reconciliation and overload behavior to test.",
+          "finalEvidence": "Failure/duplicate/receipt traces."
+        },
+        {
+          "id": "10.03",
+          "week": 10,
+          "title": "Terraform plan / apply / state",
+          "meaning": "Preview infrastructure changes from versioned configuration.",
+          "status": "Not built",
+          "current": "Local Compose is not cloud infrastructure provisioning.",
+          "action": "Use one small reviewed plan if target scope needs it.",
+          "proof": "Plan, pinned release and restore proof.",
+          "decision": "Conditional",
+          "why": "No unreviewed apply or new cloud resources here.",
+          "benefit": "Can make the target deployment reproducible and let a reviewer inspect changes before resources are created.",
+          "proposal": "If IaC is selected, propose one small reviewed Terraform plan with state ownership; local Compose alone does not provision the cloud.",
+          "finalEvidence": "If selected for testing: Plan, pinned release and restore proof."
+        },
+        {
+          "id": "10.04",
+          "week": 10,
+          "title": "Pulumi",
+          "meaning": "Use a programming language for infrastructure definitions.",
+          "status": "Not built",
+          "current": "No Pulumi deployment is established.",
+          "action": "Choose one IaC approach, not both.",
+          "proof": "Equivalent preview/reproduction evidence if selected.",
+          "decision": "Defer",
+          "why": "Terraform is the first course-aligned candidate.",
+          "benefit": "Offers an alternative way to define infrastructure when its language/tooling better fits the team.",
+          "proposal": "Choose one IaC approach; do not add Pulumi alongside Terraform just to cover both lecture tools.",
+          "finalEvidence": "Outside the initial build. If later included: Equivalent preview/reproduction evidence if selected."
+        },
+        {
+          "id": "10.05",
+          "week": 10,
+          "title": "Drift, human gates & recovery",
+          "meaning": "Detect configuration changes and preserve a safe rollback path.",
+          "status": "Partial",
+          "current": "Application recovery exists; target deployment rehearsal is pending.",
+          "action": "Restore without erasing newer evidence or charges.",
+          "proof": "Drift/restore record and release decision.",
+          "decision": "Include",
+          "why": "An old billing snapshot is not a safe rollback.",
+          "benefit": "Shows that a configuration change or failed release can be recovered without erasing new commercial records.",
+          "proposal": "Plan target-host drift/restore checks and identify the owner; rollback must preserve current evidence and usage.",
+          "finalEvidence": "Drift/restore record and release decision."
+        }
+      ],
+      "evidence": [
+        [
+          "tests/integration/test_model_lifecycle.py",
+          "Lifecycle fault tests"
+        ],
+        [
+          "deploy/README.md",
+          "Operating recipe"
+        ]
+      ],
+      "masterSections": "§§6, 8–10; note C"
+    },
+    {
+      "week": 11,
+      "have": "Per-attempt usage and role/case budgets exist. Actual full cost per successful case has not been established.",
+      "need": "A joined record of outcome quality, elapsed time, all attempts and actual hosting/model charges.",
+      "use": "Calculate cost per correct, on-time sourcing package. Include repair, failures, startup, idle capacity and unknown charges.",
+      "benefit": "You learn whether Saqr’s complete workflow is economically sensible and which role or policy drives cost.",
+      "later": "Do not claim savings from fewer prompt tokens alone or treat the cost scenario as an observed bill.",
+      "show": "A reproducible cost breakdown tied to the same cases used for quality and latency evaluation.",
+      "explain": "Why token-billed calls and an hourly endpoint need different accounting, and how agent loops amplify cost.",
+      "topic": "The token economy",
+      "lessonTitle": "The Token Economy: How It Works",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11",
+      "concepts": [
+        {
+          "id": "11.01",
+          "week": 11,
+          "title": "Input, output, cached tokens & cost",
+          "meaning": "Different work and charge categories have different rates.",
+          "status": "Built locally",
+          "current": "Attempt receipts preserve known and unknown usage.",
+          "action": "Reconcile actual fields and dated prices.",
+          "proof": "Usage ledger and billing reconciliation.",
+          "decision": "Include",
+          "why": "Unknown consumption is never zero.",
+          "benefit": "Shows what each model attempt actually consumed instead of treating missing usage as free.",
+          "proposal": "State recorded charge categories, price date and reconciliation rules for known and uncertain usage.",
+          "finalEvidence": "Usage ledger and billing reconciliation."
+        },
+        {
+          "id": "11.02",
+          "week": 11,
+          "title": "Utilization, idle capacity & API/GPU break-even",
+          "meaning": "Paid capacity includes time without useful requests.",
+          "status": "Planned",
+          "current": "The endpoint-hour scenario is illustrative and unmeasured.",
+          "action": "Compare observed demand and full capacity cost.",
+          "proof": "Startup/idle/active hours and actual bills.",
+          "decision": "Include",
+          "why": "Do not invent a break-even volume.",
+          "benefit": "Tests whether the chosen endpoint schedule is economical for Saqr’s real demand.",
+          "proposal": "Separate active, startup and idle hours; label current budget scenarios as estimates until measured.",
+          "finalEvidence": "Startup/idle/active hours and actual bills."
+        },
+        {
+          "id": "11.03",
+          "week": 11,
+          "title": "Agent token amplification",
+          "meaning": "Multiple roles, histories, repair and retries multiply spending.",
+          "status": "Partial",
+          "current": "Role/case attribution exists; full outcome costs are unmeasured.",
+          "action": "Count every attempt on the same scored cases.",
+          "proof": "Cost per correct, on-time package.",
+          "decision": "Include",
+          "why": "Failed and unfinished work stays in the denominator.",
+          "benefit": "Reveals when extra specialist calls, repairs or retries cost more than the completed result is worth.",
+          "proposal": "Define full cost per correct, on-time package, counting all attempts, failures and unfinished work.",
+          "finalEvidence": "Cost per correct, on-time package."
+        },
+        {
+          "id": "11.04",
+          "week": 11,
+          "title": "Caching, batching, quantization & routing tradeoffs",
+          "meaning": "Lower cost can reduce quality or worsen waiting.",
+          "status": "Unproven",
+          "current": "No main-model optimization superiority is established.",
+          "action": "Accept changes only under quality/latency gates.",
+          "proof": "Matched full-cost and quality results.",
+          "decision": "Conditional",
+          "why": "Fewer prompt tokens alone establish no benefit.",
+          "benefit": "Prevents a cheaper-looking optimization from silently reducing supported answer quality or increasing waits.",
+          "proposal": "Accept an optimization only after a matched comparison meets declared quality/time floors and lowers full cost.",
+          "finalEvidence": "If selected for testing: Matched full-cost and quality results."
+        },
+        {
+          "id": "11.05",
+          "week": 11,
+          "title": "Cost agent, allowance & budget decisions",
+          "meaning": "Programs may monitor spending; tradeoffs still need authority.",
+          "status": "Partial",
+          "current": "Call budgets exist; they do not cap cloud instance charges.",
+          "action": "Reconcile hourly bills and operator stop decisions.",
+          "proof": "Complete forecast, limits and stop log.",
+          "decision": "Include",
+          "why": "No extra agent or automatic billing guarantee is established.",
+          "benefit": "Closes the gap between per-call allowances and cloud costs that continue while the GPU is idle.",
+          "proposal": "Name who watches endpoint hours, reconciles bills and stops spending; do not claim call budgets cap the cloud bill.",
+          "finalEvidence": "Complete forecast, limits and stop log."
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/storage/model_usage.py",
+          "Usage accounting"
+        ]
+      ],
+      "masterSections": "§§9, 11; note C"
+    },
+    {
+      "week": 12,
+      "have": "Shared cases, mandatory qualification gates, commercial checks and buyer escalation exist.",
+      "need": "Scored demonstrations of conflicting agent proposals, stale observations and authority limits.",
+      "use": "Test a cheap offer with missing mandatory proof, changed requirements and late replies. Show how the current case controls the outcome.",
+      "benefit": "You demonstrate that autonomous specialists cooperate without silently making an invalid commercial decision.",
+      "later": "Adding the lecture’s DevOps/Reliability/Cost roles to Saqr. They illustrate infrastructure operations; the five procurement roles stay.",
+      "show": "A few concrete conflict traces showing the inputs, current version, permitted decision and buyer-visible hold.",
+      "explain": "Which decisions can be automatic within a mandate and which require the buyer. Live Outlook remains a later stage.",
+      "topic": "Conflicting agent decisions",
+      "lessonTitle": "Bringing It Together: One Service, Three Agents",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12",
+      "concepts": [
+        {
+          "id": "12.01",
+          "week": 12,
+          "title": "One service, DevOps/Reliability/Cost roles",
+          "meaning": "The lecture uses three roles to expose competing objectives.",
+          "status": "Different domain",
+          "current": "Saqr has five procurement specialists sharing one case.",
+          "action": "Keep the five existing roles.",
+          "proof": "Role/authority map.",
+          "decision": "Exclude now",
+          "why": "Do not copy infrastructure personas into the product.",
+          "benefit": "Keeps the course lesson about competing objectives while preserving Saqr’s coherent five-agent design.",
+          "proposal": "Explain the analogy to procurement coordination; do not add DevOps, Reliability and Cost as new product agents.",
+          "finalEvidence": "Role/authority map."
+        },
+        {
+          "id": "12.02",
+          "week": 12,
+          "title": "Concurrent proposals & stale observations",
+          "meaning": "Two sensible changes can conflict or use old state.",
+          "status": "Built locally",
+          "current": "Version checks and deterministic gates protect saved cases.",
+          "action": "Test changed requirements and late supplier replies.",
+          "proof": "Current-revision conflict traces.",
+          "decision": "Include",
+          "why": "Local controls still need scored end-to-end proof.",
+          "benefit": "Prevents a late supplier reply or old brief from silently changing a current commercial decision.",
+          "proposal": "Use changed requirements and delayed replies to explain version checks, rejected stale output and safe resumption.",
+          "finalEvidence": "Current-revision conflict traces."
+        },
+        {
+          "id": "12.03",
+          "week": 12,
+          "title": "Arbitration, floors/ceilings & priorities",
+          "meaning": "Reject inadmissible choices before ranking preferences.",
+          "status": "Built locally",
+          "current": "Qualification gates precede commercial preference scoring.",
+          "action": "Prove price cannot waive mandatory evidence.",
+          "proof": "Supported decisions and explicit holds.",
+          "decision": "Include",
+          "why": "A weighted vote cannot manufacture a pass.",
+          "benefit": "Stops a cheap offer from beating a mandatory qualification or authority rule.",
+          "proposal": "Show mandatory admissibility checks before buyer-weighted preference ranking, with explicit unknown/hold outcomes.",
+          "finalEvidence": "Supported decisions and explicit holds."
+        },
+        {
+          "id": "12.04",
+          "week": 12,
+          "title": "Human quality gate & reversible plan",
+          "meaning": "Review boundary changes before effects are executed.",
+          "status": "Partial",
+          "current": "Buyer/mandate gates exist; live correspondence remains planned.",
+          "action": "Test exceptions, stop and approved notices.",
+          "proof": "Authority and sandbox action records.",
+          "decision": "Include",
+          "why": "Routine mandated exchanges differ from commitments.",
+          "benefit": "Allows routine work within a mandate while preserving the buyer’s control of commitments and exceptions.",
+          "proposal": "Explain which routine exchanges may be delegated, what stops/escalates, and how an approved award/rejection is communicated.",
+          "finalEvidence": "Authority and sandbox action records."
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/workflows/case_flow.py",
+          "Workflow gates"
+        ],
+        [
+          "backend/src/saqr/controls/mandate.py",
+          "Mandates"
+        ]
+      ],
+      "masterSections": "§§4–5, 7, 9"
+    },
+    {
+      "week": 13,
+      "have": "The five-role workflow, evidence revisions, case/tool permissions and rule-based ACC exist.",
+      "need": "Permitted labelled cases, independent scoring and the executed main-model evaluation.",
+      "use": "Evaluate complete sourcing outcomes against the approved baselines. Test stale evidence, untrusted replies, denied tools and sensitive logging.",
+      "benefit": "You can defend useful autonomy, safety and current evidence using observable outcomes.",
+      "later": "SFT/DPO, LoRA, learned ACC and an unrestricted planner remain outside the initial course build.",
+      "show": "A full case walkthrough plus scored baseline comparisons, permission tests and an audit trail.",
+      "explain": "How the orchestration, tools, memory, human gates and evaluation work together. Hidden reasoning is not required evidence.",
+      "topic": "A complete agentic system",
+      "lessonTitle": "A Full Agentic System",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13",
+      "concepts": [
+        {
+          "id": "13.01",
+          "week": 13,
+          "title": "Planner / orchestrator & specialist execution",
+          "meaning": "Coordinate bounded tasks through a shared case.",
+          "status": "Built locally",
+          "current": "Workflow and five-role boundaries exist.",
+          "action": "Show the actual case path and handoffs.",
+          "proof": "Versioned case-to-output trace.",
+          "decision": "Include",
+          "why": "An unrestricted planner is unnecessary.",
+          "benefit": "Shows how the five specialists produce one coherent sourcing outcome instead of five disconnected chats.",
+          "proposal": "Describe the orchestrator, saved case, handoffs and current implementation boundaries.",
+          "finalEvidence": "Versioned case-to-output trace."
+        },
+        {
+          "id": "13.02",
+          "week": 13,
+          "title": "Scoped tools & least privilege",
+          "meaning": "Limit what each role and case principal can access or do.",
+          "status": "Built locally",
+          "current": "Role/case access and controlled actions are enforced.",
+          "action": "Test denial paths and untrusted supplier instructions.",
+          "proof": "Access and authority test evidence.",
+          "decision": "Include",
+          "why": "Supplier text grants no new permission.",
+          "benefit": "Prevents supplier text or one specialist from gaining access or action authority it was never granted.",
+          "proposal": "Map tools and permissions to roles/cases and plan denial tests, including malicious instructions in supplier material.",
+          "finalEvidence": "Access and authority test evidence."
+        },
+        {
+          "id": "13.03",
+          "week": 13,
+          "title": "Runbook memory, freshness & provenance",
+          "meaning": "Stored guidance and evidence can become stale or wrong.",
+          "status": "Built locally",
+          "current": "Evidence versions and rule-based ACC track current state.",
+          "action": "Test revisions, missing proof and changed permissions.",
+          "proof": "Source-linked outcomes and stale-state holds.",
+          "decision": "Include",
+          "why": "Saved memory is not automatically current proof.",
+          "benefit": "Keeps recommendations tied to current, permitted evidence when requirements or supplier facts change.",
+          "proposal": "Explain source versions, freshness checks and rule-based ACC interventions; stored memory is not automatically current proof.",
+          "finalEvidence": "Source-linked outcomes and stale-state holds."
+        },
+        {
+          "id": "13.04",
+          "week": 13,
+          "title": "Human gates for quality, spend & effects",
+          "meaning": "Escalate changes outside the permitted operating boundary.",
+          "status": "Partial",
+          "current": "Buyer gates exist; target provider/privacy checks are pending.",
+          "action": "Validate mandate limits and sensitive-log controls.",
+          "proof": "Permitted processing and redaction checks.",
+          "decision": "Include",
+          "why": "No unrestricted spending or infrastructure actions.",
+          "benefit": "Keeps sensitive evidence, spending and commercial effects inside an explicit approved boundary.",
+          "proposal": "Name buyer/provider/privacy responsibilities, mandate limits and redaction checks still needed for target operation.",
+          "finalEvidence": "Permitted processing and redaction checks."
+        },
+        {
+          "id": "13.05",
+          "week": 13,
+          "title": "Outcome/regression evaluation & audited autonomy",
+          "meaning": "Score supported completion and escalation, not an exact agent path.",
+          "status": "Prepared, not executed",
+          "current": "The main controller protocol and independent-review plan await execution.",
+          "action": "Run the frozen baselines and ACC comparison.",
+          "proof": "Case-level scores, independent review and raw traces.",
+          "decision": "Include",
+          "why": "Learned ACC and model specialization remain later work.",
+          "benefit": "Tests whether autonomy improves supported outcomes without rewarding a particular sequence of agent steps.",
+          "proposal": "State the frozen baselines, scoring and independent-review plan; keep unexecuted results and learned ACC out of present claims.",
+          "finalEvidence": "Case-level scores, independent review and raw traces."
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/controls/access.py",
+          "Access controls"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Study status"
+        ]
+      ],
+      "masterSections": "§§4–5, 9–10, 12"
+    },
+    {
+      "week": 14,
+      "have": "There are dated local replay checks, including 25 fixture cases with zero runtime model calls.",
+      "need": "A measured main-model demonstration and confirmation of the locked week’s detailed expectations.",
+      "use": "Prepare one normal case, raised load and a controlled failure/restore demonstration with the same versioned evidence package.",
+      "benefit": "You can defend the project as an operating AI service and explain its real limits.",
+      "later": "No invented results or final-week requirements. Keep replay, hypothetical inputs and real-model runs clearly labelled.",
+      "show": "The working service, reproducible configuration, measured quality/time/cost, recovery result and remaining gaps.",
+      "explain": "Why the chosen design is appropriate. This row follows the public outline; the full lesson remains locked.",
+      "topic": "Demonstration & defence",
+      "lessonTitle": "Final Project Demonstration and Technical Defense",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=14",
+      "concepts": [
+        {
+          "id": "14.01",
+          "week": 14,
+          "title": "Normal / peak / failure demonstration",
+          "meaning": "Public outline only; full lesson remains locked.",
+          "status": "Locked / pending",
+          "current": "The dated 25-case replay used zero runtime model calls.",
+          "action": "Prepare the agreed real-model demonstration.",
+          "proof": "Case, load and recovery evidence.",
+          "decision": "Confirm",
+          "why": "Do not invent the locked week’s detailed rubric.",
+          "benefit": "Connects the proposal to a demonstration of useful work under ordinary load, overload and failure.",
+          "proposal": "Plan a real-model demonstration subject to the agreed scope; label the existing zero-model-call replay correctly.",
+          "finalEvidence": "Once scope is agreed: Case, load and recovery evidence."
+        },
+        {
+          "id": "14.02",
+          "week": 14,
+          "title": "Technical defence & tradeoffs",
+          "meaning": "Explain measured choices, exclusions and limits.",
+          "status": "Planned",
+          "current": "Master proposes reproduction and handover evidence.",
+          "action": "Defend one connected quality/time/cost result.",
+          "proof": "Manifest, scores, traces and remaining gates.",
+          "decision": "Include",
+          "why": "Replay and hypothetical inputs must stay labelled.",
+          "benefit": "Lets you defend why the chosen design is sufficient, what the measurements establish and what remains unproven.",
+          "proposal": "Summarize the planned comparison, reproducibility package, exclusions and remaining release gates; do not claim results in advance.",
+          "finalEvidence": "Manifest, scores, traces and remaining gates."
+        }
+      ],
+      "evidence": [
+        [
+          "evaluations/system/results/local_replay_results.json",
+          "Dated replay evidence"
+        ]
+      ],
+      "masterSections": "§§9, 13"
+    }
+  ],
+  "officialReferences": {
+    "prefix": [
+      "vLLM · prefix caching",
+      "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/"
+    ],
+    "tuning": [
+      "vLLM · optimization and tuning",
+      "https://docs.vllm.ai/en/latest/configuration/optimization/"
+    ],
+    "metrics": [
+      "vLLM · production metrics",
+      "https://docs.vllm.ai/en/latest/usage/metrics/"
+    ],
+    "parallel": [
+      "vLLM · parallelism and scaling",
+      "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+    ],
+    "dynamo": [
+      "NVIDIA Dynamo · disaggregated serving",
+      "https://docs.nvidia.com/dynamo/components/router/disaggregated-serving"
+    ],
+    "dynamo-routing": [
+      "NVIDIA Dynamo · KV-aware routing",
+      "https://docs.nvidia.com/dynamo/cli/kv-aware-routing/overview"
+    ],
+    "probes": [
+      "Kubernetes · startup, readiness and liveness",
+      "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+    ],
+    "otel": [
+      "OpenTelemetry · Python instrumentation",
+      "https://opentelemetry.io/docs/languages/python/instrumentation/"
+    ],
+    "mlflow": [
+      "MLflow · experiment tracking",
+      "https://mlflow.org/docs/latest/ml/tracking/"
+    ],
+    "terraform": [
+      "Terraform · review an execution plan",
+      "https://developer.hashicorp.com/terraform/cli/commands/plan"
+    ],
+    "prometheus": [
+      "Prometheus · metrics and alerting",
+      "https://prometheus.io/docs/introduction/overview/"
+    ],
+    "grafana": [
+      "Grafana · dashboards",
+      "https://grafana.com/docs/grafana/latest/visualizations/dashboards/"
+    ],
+    "course": [
+      "AI Hub · public course overview",
+      "https://agent-as-a-service-five.vercel.app/ai-in-production-course.html"
+    ]
+  },
+  "expectationBasis": {
+    "explicit": "Student-supplied proposal brief: production architecture, lifecycle, monitoring, security/privacy and resources.",
+    "interpretation": "Recommended demonstrations and explanations; not a confirmed extra rubric or faculty acceptance.",
+    "confirm": "Required serving/distributed depth inside Saqr; assigned labs remain separate obligations."
+  },
+  "scope": "Separate review only; no adoption of product or research changes."
+}

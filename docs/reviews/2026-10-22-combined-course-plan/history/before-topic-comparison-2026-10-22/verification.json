@@ -1,0 +1,63 @@
+{
+  "status": "Passed: grouped-week semantics, exact content preservation and browser layout checks",
+  "nlpWeeks": 14,
+  "nlpConcepts": 47,
+  "aiProductionPointsCovered": 80,
+  "renderedRows": 98,
+  "renderedFields": 1176,
+  "relationships": {
+    "shared": 13,
+    "related": 23,
+    "nlp": 11,
+    "production": 51
+  },
+  "masterExact": true,
+  "protectedFilesExact": 798,
+  "concurrentChangesNotWrittenByThisTask": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/providers/transport.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/unified_research.py",
+    "docs/architecture.md",
+    "five-agents-concepts.html",
+    "web/src/settings-center.js"
+  ],
+  "filesWrittenOutsideNewReview": [],
+  "noRuntimeModelOrCollectionAction": true,
+  "noSavedChoicesChanged": true,
+  "weekAndLanguageRevision": {
+    "topicCount": 98,
+    "weekGroups": 26,
+    "oneWeekCellPerWeek": true,
+    "correctWeekRowspans": true,
+    "contentFieldsExact": 1176,
+    "percentagesExact": true,
+    "allTopicsVisible": true,
+    "columns": 4,
+    "horizontalOverflow": false,
+    "preferencesUnchanged": true,
+    "dataAndScriptsByteExact": [
+      "view.js",
+      "column-resize.js",
+      "combined-map.json",
+      "plain_copy.py",
+      "row_parts.py",
+      "topics.py",
+      "coverage.json",
+      "nlp-syllabus.json"
+    ],
+    "masterExact": true,
+    "protectedFilesChecked": 1178,
+    "concurrentChangesDuringEdit": [],
+    "filesWrittenOutsideReview": [],
+    "browserProof": "week-language-dom-proof.json",
+    "preferencesProof": "week-language-preferences-proof.json",
+    "preview": "preview-week-flow.png",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-week-language-flow-2026-10-22"
+  }
+}

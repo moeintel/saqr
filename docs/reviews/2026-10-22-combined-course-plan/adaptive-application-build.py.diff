@@ -1,0 +1,11 @@
+--- before/build.py
++++ after/build.py
+@@ -235,7 +235,7 @@
+         week_cell=''
+         if index==0:
+             week_cell='<th class="week-cell" rowspan="'+str(len(items))+'" scope="rowgroup"><div class="week-label"><p class="week-course">'+escape(course_name)+'</p>\n<a href="#'+group_id+'" aria-label="'+escape(course_name+' week '+str(row['week']),quote=True)+'"><span>Week </span><strong>'+str(row['week']).zfill(2)+'</strong></a>\n<p class="week-topic">'+escape(week_title)+'</p>\n<p class="week-count">'+str(len(items))+' topics</p></div></th>'
+-        decision='<div class="decision-brief topic-experience"><section class="application-decision">'+current+pending+'</section><section class="plan-brief addition-decision">'+plan+benefit+check_step+'</section><section class="omission-decision">'+value+reason+revisit+'</section></div>'
++        decision='<div class="application-layout"><div class="decision-brief topic-experience"><section class="application-decision">'+current+pending+'</section><section class="plan-brief addition-decision">'+plan+benefit+check_step+'</section><section class="omission-decision">'+value+reason+revisit+'</section></div></div>'
+         body='<tr class="topic-row" id="'+row['anchor']+'" data-concept="'+cid+'" data-week-group="'+group_id+'" data-course="'+row['course']+'" data-relation="'+row['relation']+'" data-choice="'+row['choice']+'" data-build-status="'+row['buildStatus']+'">'+week_cell+'<td class="course-cell merged-course-cell">'+courses+focus+metadata_footer+'</td><td class="recommend-cell merged-plan-cell unified-plan-cell decision-cell" colspan="3">'+decision+'</td></tr>'
+         rendered.append(body)
+     return ''.join(rendered)+'</tbody>'

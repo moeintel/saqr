@@ -1,0 +1,40 @@
+--- before/web/tests/completion-audit.test.js
++++ after/web/tests/completion-audit.test.js
+@@ -28,6 +28,7 @@
+ const savedCompletion=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/saved-research-completion-2026-10-22/CONCEPT_SYNC.json',import.meta.url),'utf8'));
+ const keyedQuotes=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/keyed-quote-repair-2026-10-22/CONCEPT_SYNC.json',import.meta.url),'utf8'));
+ test('completion audit updates only research/team references and preserves the other eight pages',()=>{
++ const keyedContinuation=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/keyed-quote-repair-2026-10-22/CONTINUATION_CONCEPT_SYNC_2026-10-23.json',import.meta.url),'utf8'));
+  assert.deepEqual(new Set(receipt.changed_views),new Set(['research/explanation','research/map','team/explanation','team/map']));
+  assert.equal(Object.keys(payload.pages).length,12);
+  for(const [key,page] of Object.entries(payload.pages)){
+@@ -54,7 +55,8 @@
+    assert.equal(ifmLocal.before[key],ifmGateway.after[key],key+' exact gateway predecessor');
+    assert.equal(savedCompletion.before[key],ifmLocal.after[key],key+' exact full-schema predecessor');
+    assert.equal(keyedQuotes.before[key],savedCompletion.after[key],key+' exact quote-key predecessor');
+-   assert.equal(digest,keyedQuotes.after[key],key+' quote-key successor');
++   assert.equal(keyedContinuation.before[key],keyedQuotes.after[key],key+' exact quote-key checkpoint retained');
++   assert.equal(digest,keyedContinuation.after[key],key+' observed continuation successor');
+   if(receipt.changed_views.includes(key)){
+    assert.match(page.html,/id="completion-audit-2026-10-21"/);assert.match(page.html,/616 suppliers remain private and Needs review/);
+    assert.match(page.html,/Ten invented requests and twenty fictional suppliers/);
+--- before/web/tests/requirement-screening.test.js
++++ after/web/tests/requirement-screening.test.js
+@@ -52,6 +52,7 @@
+  const ifmLocal=JSON.parse(read('docs/governance/implementation/ifm-local-json-schema-2026-10-22/CONCEPT_SYNC.json'));
+  const savedCompletion=JSON.parse(read('docs/governance/implementation/saved-research-completion-2026-10-22/CONCEPT_SYNC.json'));
+  const keyedQuotes=JSON.parse(read('docs/governance/implementation/keyed-quote-repair-2026-10-22/CONCEPT_SYNC.json'));
++ const keyedContinuation=JSON.parse(read('docs/governance/implementation/keyed-quote-repair-2026-10-22/CONTINUATION_CONCEPT_SYNC_2026-10-23.json'));
+  const concepts=JSON.parse(read('five-agents-concepts.html').match(/<script[^>]*id="concept-pages"[^>]*>([\s\S]*?)<\/script>/)[1]);
+  assert.equal(data.other_eight_exact,true);assert.equal(data.changed.length,4);
+  for(const [name,page] of Object.entries(concepts.pages)){
+@@ -72,7 +73,8 @@
+   assert.equal(ifmLocal.before[name],ifmGateway.after[name],name+' exact gateway predecessor');
+   assert.equal(savedCompletion.before[name],ifmLocal.after[name],name+' exact full-schema predecessor');
+   assert.equal(keyedQuotes.before[name],savedCompletion.after[name],name+' exact quote-key predecessor');
+-  assert.equal(hash,keyedQuotes.after[name],name);
++  assert.equal(keyedContinuation.before[name],keyedQuotes.after[name],name+' exact quote-key checkpoint retained');
++  assert.equal(hash,keyedContinuation.after[name],name);
+   if(data.changed.includes(name))assert.match(page.html,/id="requirement-screening"/);
+   else assert.equal(hash,data.before[name],name+' preserved exactly');
+  }

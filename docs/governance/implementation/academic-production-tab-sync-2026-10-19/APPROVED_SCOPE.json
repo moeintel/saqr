@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-19",
+  "status": "Applied and verified",
+  "userApprovalExact": "ok update the Academic plan and AI in Production tabs to match the revised draft. keep the master proposal, Applied NLP and supporting appendix unchanged",
+  "approvedScope": [
+    "Original Academic plan Production question, overview and related course descriptions",
+    "Original AI in Production complete eleven-section revised text and references",
+    "Editable Production course source, bundled data and renderer; full text visible by default",
+    "Reconciliation status and current controlled-copy manifest; previous exports labelled",
+    "Synchronize the current proposal working draft and requirements checklist; append a clearly labelled planned-protocol note without changing dated measured results."
+  ],
+  "exclusions": [
+    "Master Proposal and locked reference bytes",
+    "Applied NLP and supporting appendix content",
+    "Capstone contribution and formal ACC question; study counts and budgets",
+    "Product behavior, runtime permissions, integrations, live actions and regenerated exports"
+  ],
+  "sourceDraftArticleSha256": "dc9e92f6f10c2858849f967573f1ee1682ccba174dc579b29006b4f221ee4de3",
+  "sourceDraftHtmlSha256": "c3aceaf1e72806d2512a2b5cdfe482ee70edae4efe11f49917c22ab2c68f4f62",
+  "protectedFiles": "PROTECTED_FILES.json",
+  "protectedObjects": "PROTECTED_OBJECTS.json",
+  "preservedFiles": {
+    "web/src/ai-project/project-workspace.js": "a08837945777ea43a2d90586c7eb2bdabc3e2136b1db3c16b24f8680c2f865d5",
+    "web/src/ai-project/project-data.js": "6e011286ceeca85302ed40ae11be487704e2df41c602b855224669262dab8f5b",
+    "web/src/ai-project/sourcing-production-data.js": "01d98bf686f28c938fc4920f19c1927bac5049fcb1d7650008174c72a344eaab",
+    "web/src/ai-project/sourcing-production.css": "302fcdb7fe7e00314f565ec949ed68973f3dc3631f2450eb18ba0ba3ba096211",
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json": "e252670586c8149b43762d1d4bf601e731af6f376d0064f91934a29b007fce75",
+    "web/tests/ai-project-copy.test.js": "9b640430eed48aa679c907c7a7694db12eb26f9374ec026a895f1f25b8ba19d5",
+    "docs/reviews/2026-10-19-ai-in-production-revision/index.html": "c3aceaf1e72806d2512a2b5cdfe482ee70edae4efe11f49917c22ab2c68f4f62",
+    "docs/reviews/2026-10-19-ai-in-production-revision/five-tab-reconciliation.json": "6f4343177f6e62600ceb7b96b96119aa813ba78c1d33634538ee89459466885e",
+    "docs/reviews/2026-10-19-ai-in-production-revision/review-manifest.json": "3e8a1d15eaa6bc5102d860b401b7e4f890d97b114f8b6c26bee7228d096c289b",
+    "docs/reviews/2026-10-19-ai-in-production-revision/exact-feedback-comparison.json": "255220872689b49bf0594fa7aba52cf4f859e9b59d2c3e26c9963386e7687bb6",
+    "docs/reviews/2026-10-19-ai-in-production-revision/feedback-layout.json": "c6362fbdb8de56e1281e634fe5644785fb76638eb556cb46e1c7150fa0bfad24",
+    "docs/reviews/2026-10-19-ai-in-production-revision/consistency-audit.json": "f07adb9d80c330d0ac8cd824861fde618c07e0f998dff4f9ff59388645c38c11",
+    "docs/reviews/2026-10-19-ai-in-production-revision/positioning-audit.json": "bb4022142e44c5a465b334fcfa7e1721bdd6ffe2fbc2413b05aa67cf07727c26",
+    "docs/assessments/ai_in_production/proposal-draft.md": "2457450b1556aefc837a532d76f6dfe69a205bdddd0652f905b498cec8ad3f5a",
+    "docs/assessments/ai_in_production/requirements-checklist.md": "42bee30b3ef061997d6949b61c26112fee158eec4ee8beeaba125824cebd88f9",
+    "docs/assessments/ai_in_production/methods-and-results.md": "38226de1547b65ef2fc9281a4d160bf48d54d2bf1069bfd56f9f3cab0d20f37d"
+  },
+  "verification": {
+    "status": "passed",
+    "production": "All 11 original-tab sections and references use the revised draft wording; full content is visible without the prior compact replacement.",
+    "academic": "Production question, overview, journey and Section 3 synchronized; NLP and capstone sections and journey entries preserved.",
+    "protectedRenderedDocuments": "Master Proposal, Applied NLP and Supporting Appendix match their pre-change on-screen text exactly.",
+    "protectedFiles": "35 protected files, including locked master, source locks, appendix/presentation renderer and every prior PDF/PPT export, retain their hashes.",
+    "research": "Formal ACC question, four variants, 40-episode split, 240 main runs, buyer authority and budget assumptions preserved.",
+    "coursePackage": "Current proposal/checklist synchronized; original methods/results bytes retained as prefix with an appended planned-evaluation note.",
+    "webChecks": "npm run check passed; 496 web tests passed; final focused source/preservation checks passed 11/11; npm run build passed.",
+    "browser": "Both original tabs and their question navigation verified; reconciled current status verified in review HTML.",
+    "backendTests": "Not applicable: no backend or runtime behavior changed.",
+    "previewFiles": [
+      "production-tab-updated.png",
+      "academic-tab-updated.png"
+    ],
+    "exclusions": "No deployment, external actions, mailbox connection, runtime model validation, spending, export regeneration or faculty approval."
+  },
+  "currentHashes": {
+    "web/src/ai-project/project-workspace.js": "901f9920ddfacfa15eea4d793d0637c580aca92473686e5debb76f03e92a1e28",
+    "web/src/ai-project/project-data.js": "bebd13eef4ad00101752e269f741419dc9544e442f8febe43a6fd395d63be52d",
+    "web/src/ai-project/sourcing-production-data.js": "57311319c22623d35ad554e2df183385a50c30a088d8682e74a504ecabab24d0",
+    "web/src/ai-project/sourcing-production.css": "62ce3c1f7aad30708d0be33930ad141ea4c9d705435769ed31d4ac24b0cad4f4",
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json": "d1cbef6eb6c36da1021108644393220cd573739fd3d9c0aaa594586abcca4940",
+    "web/tests/ai-project-copy.test.js": "27f028d0b264a4ba4c07767c3ae593313966737d54607a5fa1227be5bdb9e6d8",
+    "docs/reviews/2026-10-19-ai-in-production-revision/index.html": "a0d27dbba67c983889f300756b6c524a3bb5fe7288636af3873d2a757a038f4b",
+    "docs/reviews/2026-10-19-ai-in-production-revision/five-tab-reconciliation.json": "0a1ddc8aafdc338bf2d2a7f8da67c41114d168a5e5fe9481b1ddd872a7987463",
+    "docs/reviews/2026-10-19-ai-in-production-revision/review-manifest.json": "bd1d3d75dec98740b20eb181cbd0aae0a208e4a64e6558871d5f27a6aa7bf9a2",
+    "docs/reviews/2026-10-19-ai-in-production-revision/exact-feedback-comparison.json": "f83375fd71cbd574803033865061e7d079e83417bfe3e0176fa1cced8ea48b1c",
+    "docs/reviews/2026-10-19-ai-in-production-revision/feedback-layout.json": "d0102dfd0f6b76c0857413b4317ccd7fc20f3cf15c617566bc5c40b224622f5c",
+    "docs/reviews/2026-10-19-ai-in-production-revision/consistency-audit.json": "ceeff33c50bc27fad58fb8a4207543340068193d3d3e9e0b5ef4ddc741887ae9",
+    "docs/reviews/2026-10-19-ai-in-production-revision/positioning-audit.json": "977c9876834812231b03d5bfbf2b614ccf4a42d4d4723796ef1ad8e325bfac1b",
+    "docs/assessments/ai_in_production/proposal-draft.md": "80a7c141caf97ca79939e9838ed4aa618f5fc5cae4fb20602fcc11bee982d7b5",
+    "docs/assessments/ai_in_production/requirements-checklist.md": "df2f44b87048cfcdef261abf4d507a64101120f5a91f2664965906e885260230",
+    "docs/assessments/ai_in_production/methods-and-results.md": "575a864e390ba4fbea61fd290959e513a9b6ec4dd13a7086a80cdf6a9ff6aac5",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json": "25e32a6365674442c115966195158e728824d44a40a7b0b8a261aad032e9e051",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_BUILD_ALIGNMENT_2026-10-19.json": "e22103aace47e551ba2bc6bacce809214aaafd15f086b473919e492aa2be518a",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_METHODS_AND_RESULTS_2026-10-19.md": "575a864e390ba4fbea61fd290959e513a9b6ec4dd13a7086a80cdf6a9ff6aac5",
+    "web/tests/course-tab-revision.test.js": "924de5174e90ee2f6fdafd2f0ed87961ee87a9614b3ec1dd58b8e888cbed2464"
+  },
+  "previewHashes": {
+    "production-tab-updated.png": "85b97073ff4a57eca045e223763906eb2377e350f1409d0265b79fd9a1a453d8",
+    "academic-tab-updated.png": "e669f32949f5dcfa9858b281714eea3ec7d77d57341390f36002c7a251a0ac9c"
+  }
+}

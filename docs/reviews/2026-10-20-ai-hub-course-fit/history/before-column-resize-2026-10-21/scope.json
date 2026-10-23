@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User rejected the decorative cell hierarchy and asked for a neat, sharp reading format.",
+  "before": "Badges, symbols, tiny uppercase labels and several visual sections in every cell.",
+  "after": "Plain reading notes: one readable type scale, a bold lead, short paragraphs and clear inline Build/Missing/Benefit/Tradeoff labels. No badges, icons or inner rules.",
+  "affected": [
+    "index.html",
+    "review.css",
+    "build_review.py",
+    "scope.json",
+    "verification.json",
+    "cell-presentation-audit.json",
+    "preview.png",
+    "clean-cells-baseline.json"
+  ],
+  "preserved": [
+    "Every concept, product-use explanation, build state/fact/gap, recommendation, action, trigger and tradeoff string",
+    "Original column-two wording/order/bullets/meanings",
+    "Five-column widths, fourteen weekly groups, eighty aligned subrows and fixed header",
+    "Master, course/assessment text, product code/configuration and other-chat implementation",
+    "Existing structured startup map and its decision/source audit"
+  ],
+  "previousView": "history/before-clean-cells-2026-10-21/index.html",
+  "exclusions": [
+    "New recommendations, status updates or meaning changes",
+    "Product implementation or new runtime actions",
+    "Master/course changes, exports, publication or commits"
+  ]
+}

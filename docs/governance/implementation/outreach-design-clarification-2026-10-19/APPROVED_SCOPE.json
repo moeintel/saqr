@@ -1,0 +1,127 @@
+{
+  "date": "2026-10-19",
+  "status": "Applied approved documentation/design clarification; implementation and live release not authorized by this record",
+  "userApprovalExact": "ok so lets update the concept and the prohjct new draft /professor comemnts",
+  "approvalContext": "User clarified design rather than current connectivity, confirmed autonomous routine exchanges and requested buyer dashboard oversight; then explicitly asked to update the concept, new draft and professor comments.",
+  "before": "Outreach wording emphasized drafting, controlled RFQ/clarification templates and manual raw-reply review, obscuring the intended complete autonomous supplier communication role. Buyer communication oversight was under-described.",
+  "after": "Autonomous RFQs, monitored replies/attachments, confirmed answers, clarifications, follow-ups and bounded negotiation; buyer dashboard visibility, mandate controls, pause/stop, exceptions and retained commercial decisions. Current sandbox limits stay in separately labelled implementation notes. Buyer-approved final notices remain a separately planned extension beyond quotation readiness.",
+  "requiredSynchronizations": [
+    "Four concept views and their navigation/chrome scoped to those views",
+    "Separate draft sections 3–10 and corresponding exact after excerpts for comments 4–8",
+    "Review summaries, excerpt provenance, hashes and this record",
+    "web/tests/discovery-documentation.test.js — preserve historical hashes; recognize approved Outreach successor",
+    "web/tests/research-final-audit.test.js — preserve historical hashes; recognize approved Outreach successor"
+  ],
+  "optionalNotApplied": [
+    "Original on-screen course-tab replacement",
+    "New buyer dashboard implementation or finalized screen layout",
+    "Outlook integration, mailbox activation and real supplier communication"
+  ],
+  "preservedBefore": "docs/governance/implementation/outreach-design-clarification-2026-10-19/before",
+  "preservedHashes": {
+    "five-agents-concepts.html": "02db447fb9bbd7eefa364d88a5ab69b241856bdcea6c0752f309cb1db0876a89",
+    "docs/reviews/2026-10-19-ai-in-production-revision/index.html": "2cb70ea68f8569403f63ea96934cb05c71954d2eeb69f9bfb87eee4f28cb89ce",
+    "docs/reviews/2026-10-19-ai-in-production-revision/review-manifest.json": "1a5c4b51d2d7bc81c3790e77bb31e736c82500d093645f0b443dd1b58e1334b6",
+    "docs/reviews/2026-10-19-ai-in-production-revision/exact-feedback-comparison.json": "2188ea529d78a3c4051904f5fe429ba612f2581ea381a57a46e56fa456df1805",
+    "docs/reviews/2026-10-19-ai-in-production-revision/feedback-layout.json": "6d445a117e17d6d0523f63522b61b4e5bf427f0f0d1181e376849598e86f8962",
+    "docs/reviews/2026-10-19-ai-in-production-revision/build-alignment.json": "dc46ef78401dfb727d246517654205a0fc9b3f1267d164505e38a26fe6e188db",
+    "docs/reviews/2026-10-19-ai-in-production-revision/preview.png": "d5f978c8f22c960ddd271a11e3f8af0d355d72d6d20d42c92dcbf66daf66c9ed",
+    "docs/reviews/2026-10-19-ai-in-production-revision/feedback-layout-preview.png": "f70f9b04895af396b49c8cf96e20bfadb6048ee0aede8f2456633595f7dff109",
+    "docs/reviews/2026-10-19-ai-in-production-revision/updated-method-preview.png": "ba280776fdd6d49d936454b89185f70f5cc1a3b4620c1a96dc0bd07d88af4c49",
+    "web/tests/discovery-documentation.test.js": "b0f4bcd74b85122f536afa36fadbea0ba6cfd6bd3e754bad1a1c0e7c3db2324f",
+    "web/tests/research-final-audit.test.js": "e9f9cb8a4ad01f9644c82dd6c45a918165058437b8f246c6cda192df00496ff6"
+  },
+  "changedConceptViews": [
+    "team/explanation",
+    "team/map",
+    "outreach/explanation",
+    "outreach/map"
+  ],
+  "otherEightConceptViewsExact": true,
+  "draftSectionsChanged": [
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "draftSectionsUnchanged": [
+    1,
+    2,
+    11
+  ],
+  "professorCommentsOriginalAndBeforeExcerptsUnchanged": true,
+  "exclusions": [
+    "Locked master and source lock",
+    "Brand lock",
+    "Original five project tabs and their source data/renderers",
+    "Application code and behavior, active configuration and runtime data",
+    "Other eight concept views",
+    "Formal ACC question, model choices, study/240 runs and budget",
+    "Independent award/acceptance/signature/purchase/payment authority",
+    "PDF/PPT generation, live connections, supplier messages and spending"
+  ],
+  "protectedFiles": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "docs/reference/SAQR_MARKET_RESEARCH_CORE_V1_5_2026-10-18.md": "96e3fa32ad5c7c94e507cf66db7cda8a6e07dacf4536807a4193d9f2146a5308",
+    "docs/governance/reference-v1.10/SOURCE_LOCK.json": "14e856cb7a5ebe515b606fa08c016a8365ba7ed494a5dbb0cbc2fcd8dffb5d2c",
+    "brand/BRAND_LOCK.json": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3",
+    "web/src/ai-project/project-data.js": "6e011286ceeca85302ed40ae11be487704e2df41c602b855224669262dab8f5b",
+    "web/src/ai-project/project-workspace.js": "a08837945777ea43a2d90586c7eb2bdabc3e2136b1db3c16b24f8680c2f865d5",
+    "web/src/ai-project/sourcing-production-data.js": "01d98bf686f28c938fc4920f19c1927bac5049fcb1d7650008174c72a344eaab",
+    "web/src/ai-project/sourcing-reference-appendix.js": "bc4dd4e92e69ed8213c4c1721ae97a3a54223f804177d0c45d65005dfb86e5e1",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md": "cd55bdeabe70f7f07cc5eb89f4b159646218d5489604b8a270fd50048cba946b",
+    "web/src/ai-project/COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf": "eeb7d43e0f7986e4cd521b4948dd73562de39dbd8c168106992ff08e16b9bc05",
+    "docs/architecture.md": "5970fd6e6ba55c1e909208ba699df9a94c5cc446bda1047df97bafc56158d3f6",
+    "docs/runbook.md": "c96184ab0bf012e395207fc0c0fb4c3e77fb45f95e95bbb8ea26ca264b78ef01",
+    "deploy/docker-compose.yml": "6ee3233035837073aa3880ac9d7e7eb125017425d436b9cf9b56988273fedb61",
+    "backend/src/saqr/worker.py": "17cbdf57ffac6f547bda57562d1309cae94078acca295a5553bafb87cb2bd167",
+    "backend/src/saqr/workflows/case_flow.py": "5e258c2ce15dceba31961b0088f8420cef7aa2b487e6f7b3494d6dd96a312943",
+    "backend/src/saqr/context/controller.py": "d24a341b435a005f66979c8bfdd3c8313b1e20f635fc58e6f1d283100a824c7f",
+    "backend/src/saqr/model_service/service.py": "61ee0d5ba369327f69869e2442fa994ec16f9412946ab785aa0e8d4d9defe96b"
+  },
+  "verification": {
+    "protectedFilesUnchanged": 17,
+    "otherEightConceptViewsExact": true,
+    "originalProfessorQuotesAndBeforeExcerptsUnchanged": true,
+    "exactAfterPairsSynchronized": 8,
+    "inlineJavaScriptSyntax": 38,
+    "htmlUniqueIdsAndNavigationAnchors": "passed",
+    "focusedDocumentationTests": "7 passed",
+    "gitDiffCheck": "passed",
+    "browser": "All four changed concept views, revised draft section 4, and professor comments 4–8 visibly verified; concept and review tabs left open.",
+    "masterSha256": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "formalQuestion40CaseSplit240RunsAndBudget": "unchanged",
+    "notRun": "Full backend/web suites and live email tests; documentation-only scope, no application code or runtime change."
+  },
+  "preExistingReviewBaselineDifferences": {
+    "docs/architecture.md": {
+      "originalReviewBaseline": "5af12af924ff5ed53b84decc46130c6c63f87cda4f08855e20f9c9aea4953bd7",
+      "beforeThisEdit": "5970fd6e6ba55c1e909208ba699df9a94c5cc446bda1047df97bafc56158d3f6"
+    }
+  },
+  "conceptViewsAfter": {
+    "team/explanation": "4d736e3aba6322b4c7bdb5132bf92cf4713a0af300aa2426c16994276c4dd70e",
+    "team/map": "9ad6d1a40668c45c692f0585256b174f564948ac2b1778eb9739f2e65dc4be91",
+    "outreach/explanation": "cc751bfeb33fc9a1b67ccdbf4eb20d29acb94d799da0983eb069c6347f6175f4",
+    "outreach/map": "56029b2c3f7c592a58b079b7c5269280ac6bf2d3dc91d722b38289aba0fd3056"
+  },
+  "concurrentSourceSnapshots": {
+    "concurrent-before/five-agents-concepts-093051c644a4.html": "093051c644a428c2f2e65ee4ab5f0e62665d4d23bec3d4e1d312fcfa14b4bfdd"
+  },
+  "previews": {
+    "docs/reviews/2026-10-19-ai-in-production-revision/autonomous-communication-draft-preview.png": "0d13e9b999d2b9c50a1081302a385b16a5e4c33fcd4361e60c678e8a299e2383",
+    "docs/reviews/2026-10-19-ai-in-production-revision/autonomous-communication-feedback-preview.png": "bda74eb16ed2ac07c6d0a1a79e6b406d1f8af030abeead106ffe4475d16d0ffc",
+    "docs/reviews/2026-10-19-ai-in-production-revision/buyer-dashboard-concept-preview.png": "89e3af7f7a5fc68ca708abb64e8d0c93d3ac02639d2a73811641944fdf565abf"
+  },
+  "filesAfter": {
+    "five-agents-concepts.html": "6c97dd75235fc1edae6fece3395996333022fe4980764d65e956bbb577735c83",
+    "web/tests/discovery-documentation.test.js": "761ff855b2d92a864cb6e88347001d29d35e283da2cd83fff62d7dd0d1ddf76b",
+    "web/tests/research-final-audit.test.js": "bca27412bed6f81f2684bb0c223fd8b05767b37b41660d1543ee793b54a1ed0a",
+    "docs/reviews/2026-10-19-ai-in-production-revision/index.html": "58e793fced60430f701bd28072fe38d2cffb259102e16019b8d34c59bf27831d",
+    "docs/reviews/2026-10-19-ai-in-production-revision/exact-feedback-comparison.json": "255810049cbb52cae9fc31b2fd00255a91a7d965f803e6f853e920d88eed0b68"
+  }
+}

@@ -1,0 +1,54 @@
+--- approved-before/research_retrieval.py
++++ approved-after/research_retrieval.py
+@@ -1,6 +1,10 @@
+ """Question-led passages from already permission-filtered research sources."""
+ import re
+ from saqr.workflows.research_methods import evidence_reference
++
++
++class ResearchContextLimit(ValueError):
++    """Essential research context cannot fit the existing input allowance."""
+ 
+ 
+ def passages(text, size=2200):
+@@ -18,7 +22,7 @@
+         **({'requirement_screening':receipt['requirement_screening']} if receipt.get('requirement_screening') else {})}
+ 
+ 
+-def select_passages(database, case_id, sources, question, limit=5, pinned=(), retrieval_action_id=None):
++def select_passages(database, case_id, sources, question, limit=5, pinned=(), retrieval_action_id=None, compact_contained=False):
+     terms = list(dict.fromkeys(re.findall(r'[^\W_]{3,}', question.lower(), re.UNICODE)))[:32]
+     by_id = {source['id']: source for source in sources}
+     with database.transaction() as connection:
+@@ -67,11 +71,29 @@
+             raise ValueError('Pinned evidence is missing or stale')
+         required.append({**{k: v for k, v in source.items() if k in fields},
+                          'text': item['passage'], 'locator': 'retained exact quotation'})
++    candidates = required + selected
++    if compact_contained:
++        # A containing exact passage represents the smaller quote without
++        # joining text, changing its source, or losing a required qualification.
++        packed, seen = [], set()
++        by_source = {}
++        for item in candidates:
++            by_source.setdefault(item['id'], {}).setdefault(item['text'], item)
++        required_keys = set()
++        for index, item in enumerate(candidates):
++            enclosing = max((other for other in by_source[item['id']].values() if item['text'] in other['text']),
++                            key=lambda other: len(other['text']))
++            key = (enclosing['id'], enclosing['text'])
++            if index < len(required): required_keys.add(key)
++            if key not in seen: packed.append(enclosing); seen.add(key)
++        if len(required_keys) > limit:
++            raise ResearchContextLimit('Essential correction quotations exceed the passage allowance')
++        candidates = packed
+     result, seen = [], set()
+-    for item in required + selected:
++    for item in candidates:
+         key = (item['id'], item['text'])
+         if key in seen: continue
+-        if len(result) >= max(limit, len(required)): break
++        if len(result) >= (limit if compact_contained else max(limit, len(required))): break
+         item['evidence_ref'] = evidence_reference(by_id[item['id']], item['text'])
+         result.append(item); seen.add(key)
+     return result

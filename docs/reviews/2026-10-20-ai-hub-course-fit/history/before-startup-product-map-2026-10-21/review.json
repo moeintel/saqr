@@ -1,0 +1,3850 @@
+{
+  "date": "2026-10-21",
+  "format": "Existing compact subrows; current build, remaining recommendations and show-now/missing evidence reconciled per concept",
+  "activeMaster": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+    "version": "2.5",
+    "sha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+  },
+  "weeks": [
+    {
+      "week": 1,
+      "have": "The five agents, saved case records, output checks and one shared route for model calls exist locally.",
+      "need": "One real model running through that workflow, with reproducible versions and measured results.",
+      "use": "Keep the harness. Make one task repeatable and track code, data, model, prompts and settings; MLflow is an optional way to organize runs.",
+      "benefit": "You can prove what ran and compare an improvement fairly.",
+      "later": "A replacement agent framework or larger tracking platform without a clear need.",
+      "show": "One complete request trace and a repeatable baseline-versus-change report.",
+      "explain": "Where each of the five roles, the model and deterministic controls sit in the service.",
+      "topic": "Lifecycle & harness",
+      "lessonTitle": "Intro to the Production AI Lifecycle",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+      "concepts": [
+        {
+          "id": "01.01",
+          "week": 1,
+          "title": "Production lifecycle & inference harness",
+          "meaning": "Authorize, prepare context, call, validate and record an outcome.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "An earlier bounded IFM run reached gated handover; actions/usage are retained.",
+          "action": "Trace one complete sourcing request.",
+          "proof": "Versioned request-to-outcome trace.",
+          "decision": "Include",
+          "why": "This is the service being assessed.",
+          "remaining": "Latest public v2 run is Partial; full five-agent completion is unproven.",
+          "buildStatus": {
+            "now": "An earlier bounded IFM run reached gated handover; actions/usage are retained.",
+            "gap": "Latest public v2 run is Partial; full five-agent completion is unproven.",
+            "sources": [
+              "activation",
+              "public",
+              "model"
+            ]
+          },
+          "finalEvidence": "Show now: Earlier IFM acceptance receipt: actions, usage, review and gated handover. Still missing: A complete five-agent case; the latest public Research run remains Partial.",
+          "facultyEvidence": {
+            "show": "Earlier IFM acceptance receipt: actions, usage, review and gated handover.",
+            "missing": "A complete five-agent case; the latest public Research run remains Partial.",
+            "sources": [
+              "activation",
+              "public",
+              "architecture"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep the traces; validate a complete five-agent sourcing case.",
+            "why": "Close the gap beyond one research handover.",
+            "leave": "Rebuilding the harness or adding another framework."
+          }
+        },
+        {
+          "id": "01.02",
+          "week": 1,
+          "title": "Transformer, tokens & attention",
+          "meaning": "Tokenization, embeddings, positions, attention, feed-forward layers and generation.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "IFM K2 schema-constrained responses and native validation work.",
+          "action": "Understand tokenizer/context limits and structured output behavior.",
+          "proof": "Candidate interface checks.",
+          "decision": "Learn only",
+          "why": "Do not rebuild model internals.",
+          "remaining": "One acceptance needed rejection/resume; broad five-role output quality is unproven.",
+          "buildStatus": {
+            "now": "IFM K2 schema-constrained responses and native validation work.",
+            "gap": "One acceptance needed rejection/resume; broad five-role output quality is unproven.",
+            "sources": [
+              "activation",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Provider schema checks and the recorded rejection/resume example. Still missing: Scored real outputs across all five roles, including invalid-output handling.",
+          "facultyEvidence": {
+            "show": "Provider schema checks and the recorded rejection/resume example.",
+            "missing": "Scored real outputs across all five roles, including invalid-output handling.",
+            "sources": [
+              "provider",
+              "activation"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep schema checks; extend real-output validation across roles.",
+            "why": "Find failures outside the tested Research path.",
+            "leave": "Rebuilding validation or transformer internals."
+          }
+        },
+        {
+          "id": "01.03",
+          "week": 1,
+          "title": "Prefill / decode & bottlenecks",
+          "meaning": "Prompt processing and token generation stress different resources.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Actual total model-call and retrieval durations are recorded.",
+          "action": "Measure prompt-heavy and output-heavy tasks separately.",
+          "proof": "Phase or explicitly limited endpoint timings.",
+          "decision": "Include",
+          "why": "Explains user wait and capacity.",
+          "remaining": "The client returns complete JSON; prefill/decode and token-event timings are missing.",
+          "buildStatus": {
+            "now": "Actual total model-call and retrieval durations are recorded.",
+            "gap": "The client returns complete JSON; prefill/decode and token-event timings are missing.",
+            "sources": [
+              "provider",
+              "public"
+            ]
+          },
+          "finalEvidence": "Show now: Recorded whole-call and retrieval timings; explain where the client can measure. Still missing: Short/long input-output comparisons; prefill/decode timings require provider events.",
+          "facultyEvidence": {
+            "show": "Recorded whole-call and retrieval timings; explain where the client can measure.",
+            "missing": "Short/long input-output comparisons; prefill/decode timings require provider events.",
+            "sources": [
+              "provider",
+              "public"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep total timings; test short/long inputs and outputs.",
+            "why": "Identify the source of user-visible delays.",
+            "leave": "Phase timings without engine/token events; P/D pools now."
+          }
+        },
+        {
+          "id": "01.04",
+          "week": 1,
+          "title": "KV cache, prefix reuse & placement",
+          "meaning": "Reuse attention computation; manage memory and transfer costs.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Sealed vector caches and local model reuse are implemented.",
+          "action": "Inspect the chosen engine; see Weeks 2–4.",
+          "proof": "Pinned cache configuration and benchmark.",
+          "decision": "Conditional",
+          "why": "Reuse must benefit the actual workload.",
+          "remaining": "These are not LLM KV/prefix caches; provider cache benefit is unmeasured.",
+          "buildStatus": {
+            "now": "Sealed vector caches and local model reuse are implemented.",
+            "gap": "These are not LLM KV/prefix caches; provider cache benefit is unmeasured.",
+            "sources": [
+              "vectors",
+              "encoder",
+              "scorer"
+            ]
+          },
+          "finalEvidence": "Show now: Local vector-cache code, manifests and reuse checks; distinguish these from attention state. Still missing: LLM prefix-reuse measurements only if the provider exposes that control.",
+          "facultyEvidence": {
+            "show": "Local vector-cache code, manifests and reuse checks; distinguish these from attention state.",
+            "missing": "LLM prefix-reuse measurements only if the provider exposes that control.",
+            "sources": [
+              "vectors",
+              "encoder",
+              "scorer"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep vector caches; test LLM prefix reuse only if exposed.",
+            "why": "Check a separate, still-unmeasured optimization.",
+            "leave": "Rebuilding vector caches or assuming they cache answers."
+          }
+        },
+        {
+          "id": "01.05",
+          "week": 1,
+          "title": "Parallelism, MoE & disaggregation overview",
+          "meaning": "Split model work, experts or request phases across hardware.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Local CPU vectors/TinyBERT integrate with external IFM requests.",
+          "action": "Justify the single-replica choice; see Weeks 5–7.",
+          "proof": "Measured memory/capacity envelope.",
+          "decision": "Defer",
+          "why": "Additional devices need a demonstrated reason.",
+          "remaining": "No Saqr multi-GPU or disaggregated LLM deployment is established.",
+          "buildStatus": {
+            "now": "Local CPU vectors/TinyBERT integrate with external IFM requests.",
+            "gap": "No Saqr multi-GPU or disaggregated LLM deployment is established.",
+            "sources": [
+              "v2",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Current configuration: CPU retrieval plus an external LLM; explain this starting choice. Still missing: Realistic API load results; distributed work only if measured need or course scope requires it.",
+          "facultyEvidence": {
+            "show": "Current configuration: CPU retrieval plus an external LLM; explain this starting choice.",
+            "missing": "Realistic API load results; distributed work only if measured need or course scope requires it.",
+            "sources": [
+              "v2",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Measure the working API route under realistic load first.",
+            "why": "See whether different hosting is actually needed.",
+            "leave": "Multi-GPU work without a measured or course requirement."
+          }
+        },
+        {
+          "id": "01.06",
+          "week": 1,
+          "title": "SLO, throughput & goodput",
+          "meaning": "Distinguish raw completions from useful work meeting targets.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "The latest run records elapsed time, attempts and incomplete output.",
+          "action": "Count correct, on-time packages and failures.",
+          "proof": "Quality-plus-deadline results.",
+          "decision": "Include",
+          "why": "Fast unsupported answers are not success.",
+          "remaining": "No measured useful-throughput/SLO result for the full five-agent service.",
+          "buildStatus": {
+            "now": "The latest run records elapsed time, attempts and incomplete output.",
+            "gap": "No measured useful-throughput/SLO result for the full five-agent service.",
+            "sources": [
+              "public",
+              "study"
+            ]
+          },
+          "finalEvidence": "Show now: Public-run timing, attempts and Partial outcome as an honest baseline. Still missing: Correct, on-time packages per workload and their full cost.",
+          "facultyEvidence": {
+            "show": "Public-run timing, attempts and Partial outcome as an honest baseline.",
+            "missing": "Correct, on-time packages per workload and their full cost.",
+            "sources": [
+              "public",
+              "study"
+            ]
+          },
+          "recommendation": {
+            "add": "Join existing timing records to correctness/deadline scores.",
+            "why": "Measure useful outcomes rather than mere call completion.",
+            "leave": "A second usage ledger or throughput without quality."
+          }
+        },
+        {
+          "id": "01.07",
+          "week": 1,
+          "title": "MLflow, experiment tracking, registry & releases",
+          "meaning": "Track runs, version candidates and govern promotion.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Artifact manifests, config versions and durable receipts exist.",
+          "action": "Keep manifests; use MLflow if helpful.",
+          "proof": "Matched baseline/candidate report.",
+          "decision": "Include",
+          "why": "Reproducibility is required; a new platform is optional.",
+          "remaining": "Benchmark freezes need renewal after code changes; main-model release comparison is pending.",
+          "buildStatus": {
+            "now": "Artifact manifests, config versions and durable receipts exist.",
+            "gap": "Benchmark freezes need renewal after code changes; main-model release comparison is pending.",
+            "sources": [
+              "activation",
+              "benchmark",
+              "study"
+            ]
+          },
+          "finalEvidence": "Show now: Versioned artifacts, activation receipts and existing comparison tooling. Still missing: A fresh code/data/model freeze and reproducible quality comparison after the repairs.",
+          "facultyEvidence": {
+            "show": "Versioned artifacts, activation receipts and existing comparison tooling.",
+            "missing": "A fresh code/data/model freeze and reproducible quality comparison after the repairs.",
+            "sources": [
+              "v2",
+              "benchmark",
+              "repairs"
+            ]
+          },
+          "recommendation": {
+            "add": "Reuse manifests; renew benchmark freezes after code stabilizes.",
+            "why": "Make the next comparison reproducible.",
+            "leave": "Rebuilding tracking; mandatory MLflow adoption."
+          }
+        }
+      ],
+      "evidence": [
+        [
+          "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json",
+          "Earlier real IFM research acceptance"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared Model Service and attempts"
+        ],
+        [
+          "docs/architecture.md",
+          "Current architecture; newest sections first"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "backend/src/saqr/storage/vector_index.py",
+          "Local sealed vector caches"
+        ],
+        [
+          "backend/src/saqr/model_service/embeddings.py",
+          "Local CPU encoder"
+        ],
+        [
+          "backend/src/saqr/model_service/reranking.py",
+          "Local ONNX CPU scorer"
+        ],
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ],
+        [
+          "evaluations/research/benchmark_compare.py",
+          "Offline four-way comparison tooling"
+        ],
+        [
+          "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+          "Four repairs: completed offline audit, no new live run"
+        ]
+      ],
+      "masterSections": "§§5, 8–9"
+    },
+    {
+      "week": 2,
+      "have": "The client limits inputs/outputs and records usage plus total model-call time.",
+      "need": "Measurements showing whether waiting comes from long prompts, generation, queues or another stage.",
+      "use": "Benchmark representative brief, research and quotation tasks at increasing concurrent load.",
+      "benefit": "You find the actual cause of delay and the service’s capacity limit.",
+      "later": "Measure streaming TTFT/ITL only if supported. Total-response time cannot supply those metrics.",
+      "show": "A timing/load chart with prompt lengths, output lengths, p50/p95, failures and actual concurrent calls.",
+      "explain": "Why a long research prompt and a short clarification stress the same model differently.",
+      "topic": "Inference costs & bottlenecks",
+      "lessonTitle": "Modern AI Inference: From Model to Serving Engine",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+      "concepts": [
+        {
+          "id": "02.01",
+          "week": 2,
+          "title": "GPU memory & KV growth",
+          "meaning": "Weights, active sequences and context consume limited memory.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "IFM serves model requests; the encoder/scorer use local CPU.",
+          "action": "Measure memory at representative context lengths.",
+          "proof": "Memory/context/concurrency table.",
+          "decision": "Include",
+          "why": "A named GPU does not prove fit.",
+          "remaining": "GPU memory/context/concurrency fit for the proposed hosted candidate is untested.",
+          "buildStatus": {
+            "now": "IFM serves model requests; the encoder/scorer use local CPU.",
+            "gap": "GPU memory/context/concurrency fit for the proposed hosted candidate is untested.",
+            "sources": [
+              "provider",
+              "encoder",
+              "scorer"
+            ]
+          },
+          "finalEvidence": "Show now: Working API/CPU configuration and the proposed hosting boundary. Still missing: GPU memory/context/concurrency fit only if the managed-GPU candidate is selected.",
+          "facultyEvidence": {
+            "show": "Working API/CPU configuration and the proposed hosting boundary.",
+            "missing": "GPU memory/context/concurrency fit only if the managed-GPU candidate is selected.",
+            "sources": [
+              "provider",
+              "encoder",
+              "scorer"
+            ]
+          },
+          "recommendation": {
+            "add": "GPU-fit tests only if the managed-GPU candidate is selected.",
+            "why": "The current API does not expose GPU memory.",
+            "leave": "Buying or profiling a GPU just for an API trial."
+          }
+        },
+        {
+          "id": "02.02",
+          "week": 2,
+          "title": "Continuous batching",
+          "meaning": "Re-form active request batches during generation.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Local embedding/scoring batches are implemented.",
+          "action": "Use engine support; benchmark the request mix.",
+          "proof": "Queue, latency and throughput traces.",
+          "decision": "Conditional",
+          "why": "Tune after establishing a serving baseline.",
+          "remaining": "Continuous batching inside the external LLM engine is not verified or benchmarked.",
+          "buildStatus": {
+            "now": "Local embedding/scoring batches are implemented.",
+            "gap": "Continuous batching inside the external LLM engine is not verified or benchmarked.",
+            "sources": [
+              "encoder",
+              "rerank",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Encoder/scorer batch bounds in code; explain their difference from LLM batching. Still missing: A controlled-engine batching comparison only if that serving experiment is agreed.",
+          "facultyEvidence": {
+            "show": "Encoder/scorer batch bounds in code; explain their difference from LLM batching.",
+            "missing": "A controlled-engine batching comparison only if that serving experiment is agreed.",
+            "sources": [
+              "encoder",
+              "rerank",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep local batches; compare LLM batching only on a controlled engine.",
+            "why": "Avoid confusing scorer batching with LLM scheduling.",
+            "leave": "A custom batching engine or speculative tuning."
+          }
+        },
+        {
+          "id": "02.03",
+          "week": 2,
+          "title": "PagedAttention",
+          "meaning": "Manage attention memory in reusable blocks.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "API inference and local vector retrieval are operational in the trial.",
+          "action": "Validate the chosen engine and memory use.",
+          "proof": "Pinned configuration and capacity results.",
+          "decision": "Conditional",
+          "why": "Reuse the engine implementation.",
+          "remaining": "The provider’s LLM paging configuration and GPU capacity are unverified.",
+          "buildStatus": {
+            "now": "API inference and local vector retrieval are operational in the trial.",
+            "gap": "The provider’s LLM paging configuration and GPU capacity are unverified.",
+            "sources": [
+              "v2",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: The actual provider integration; identify paging as an engine responsibility. Still missing: Provider paging evidence, or an owned-engine test if selected; no paging claim now.",
+          "facultyEvidence": {
+            "show": "The actual provider integration; identify paging as an engine responsibility.",
+            "missing": "Provider paging evidence, or an owned-engine test if selected; no paging claim now.",
+            "sources": [
+              "provider",
+              "v2"
+            ]
+          },
+          "recommendation": {
+            "add": "No runtime addition now; verify paging if an engine is selected.",
+            "why": "Paging belongs to that engine, not vector search.",
+            "leave": "A custom PagedAttention implementation."
+          }
+        },
+        {
+          "id": "02.04",
+          "week": 2,
+          "title": "Prefix caching & long context",
+          "meaning": "Reuse identical prefixes; longer context also increases pressure.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Vector-cache reuse is bound to native revisions and access.",
+          "action": "Test stable prefixes with cold/warm controls.",
+          "proof": "Matched prompt and quality results.",
+          "decision": "Conditional",
+          "why": "Cached computation must not replace current evidence.",
+          "remaining": "LLM prefix-cache off/on benefit remains unmeasured.",
+          "buildStatus": {
+            "now": "Vector-cache reuse is bound to native revisions and access.",
+            "gap": "LLM prefix-cache off/on benefit remains unmeasured.",
+            "sources": [
+              "vectors",
+              "hybrid"
+            ]
+          },
+          "finalEvidence": "Show now: Revision/access-bound vector-cache checks and invalidation behavior. Still missing: LLM prefix-cache off/on results only where supported; no semantic answer-cache claim.",
+          "facultyEvidence": {
+            "show": "Revision/access-bound vector-cache checks and invalidation behavior.",
+            "missing": "LLM prefix-cache off/on results only where supported; no semantic answer-cache claim.",
+            "sources": [
+              "vectors",
+              "hybrid"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep revision-bound caches; test prefix reuse only if supported.",
+            "why": "Validate benefit without duplicating cache controls.",
+            "leave": "Semantic reuse of supplier answers by default."
+          }
+        },
+        {
+          "id": "02.05",
+          "week": 2,
+          "title": "Engine vs runtime",
+          "meaning": "An engine generates; a runtime coordinates workers and resources.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "API, collection, retrieval and queued research workers were verified.",
+          "action": "Name the owner of each serving layer.",
+          "proof": "Application/engine/platform boundary.",
+          "decision": "Include",
+          "why": "Avoid claiming workflow orchestration as GPU orchestration.",
+          "remaining": "These coordinate application work; no GPU fleet scheduler is demonstrated.",
+          "buildStatus": {
+            "now": "API, collection, retrieval and queued research workers were verified.",
+            "gap": "These coordinate application work; no GPU fleet scheduler is demonstrated.",
+            "sources": [
+              "public_checks",
+              "worker"
+            ]
+          },
+          "finalEvidence": "Show now: Worker modes and deployment recipe; explain app coordination versus model serving. Still missing: Documented operational ownership/limits for the deployment actually used.",
+          "facultyEvidence": {
+            "show": "Worker modes and deployment recipe; explain app coordination versus model serving.",
+            "missing": "Documented operational ownership/limits for the deployment actually used.",
+            "sources": [
+              "worker",
+              "deploy",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep workers; document their limits versus the IFM boundary.",
+            "why": "Make responsibility clear without another orchestrator.",
+            "leave": "Replacing workers or describing them as a GPU fleet."
+          }
+        },
+        {
+          "id": "02.06",
+          "week": 2,
+          "title": "Router, P/D, NIXL, KVBM & Planner",
+          "meaning": "Route requests, transfer/manage KV state and scale pools.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "One-Start research coordinates finite collection and local cache builds.",
+          "action": "Learn the fleet path; deepen in Week 4.",
+          "proof": "Fleet evidence only if separately tested.",
+          "decision": "Defer",
+          "why": "One replica currently offers no fleet choice.",
+          "remaining": "No LLM replica router, P/D pools, NIXL or fleet Planner is deployed.",
+          "buildStatus": {
+            "now": "One-Start research coordinates finite collection and local cache builds.",
+            "gap": "No LLM replica router, P/D pools, NIXL or fleet Planner is deployed.",
+            "sources": [
+              "flow",
+              "deploy"
+            ]
+          },
+          "finalEvidence": "Show now: One-Start coordinator code and finite child-job boundaries. Still missing: No fleet demonstration needed now; confirm required serving depth with Manzoor.",
+          "facultyEvidence": {
+            "show": "One-Start coordinator code and finite child-job boundaries.",
+            "missing": "No fleet demonstration needed now; confirm required serving depth with Manzoor.",
+            "sources": [
+              "flow",
+              "deploy"
+            ]
+          },
+          "recommendation": {
+            "add": "No fleet addition; retain the finite one-Start coordinator.",
+            "why": "There is no demonstrated replica-routing need.",
+            "leave": "Dynamo, NIXL, P/D pools and a fleet Planner now."
+          }
+        },
+        {
+          "id": "02.07",
+          "week": 2,
+          "title": "Failure, observability & prompt cost",
+          "meaning": "Measure load, errors, repeated inputs and real timing.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Real checkpoint/scorer timings and cumulative HTTP/model usage are saved.",
+          "action": "Benchmark token lengths, concurrency and failures.",
+          "proof": "Raw traces; actual TTFT/ITL if available.",
+          "decision": "Include",
+          "why": "Do not infer token timing from total latency.",
+          "remaining": "TTFT/ITL, provider queue time and complete infrastructure cost remain missing.",
+          "buildStatus": {
+            "now": "Real checkpoint/scorer timings and cumulative HTTP/model usage are saved.",
+            "gap": "TTFT/ITL, provider queue time and complete infrastructure cost remain missing.",
+            "sources": [
+              "public",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Saved checkpoint/scorer timings and cumulative model/HTTP usage. Still missing: Full infrastructure cost; token-event metrics only if exposed by the provider.",
+          "facultyEvidence": {
+            "show": "Saved checkpoint/scorer timings and cumulative model/HTTP usage.",
+            "missing": "Full infrastructure cost; token-event metrics only if exposed by the provider.",
+            "sources": [
+              "public",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Reuse receipts; add full-cost reconciliation and exposed token events.",
+            "why": "Complete missing cost/timing evidence.",
+            "leave": "A new trace system or inferred TTFT/ITL."
+          }
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "backend/src/saqr/model_service/embeddings.py",
+          "Local CPU encoder"
+        ],
+        [
+          "backend/src/saqr/model_service/reranking.py",
+          "Local ONNX CPU scorer"
+        ],
+        [
+          "backend/src/saqr/workflows/reranking.py",
+          "Bounded reranking and usage"
+        ],
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "backend/src/saqr/storage/vector_index.py",
+          "Local sealed vector caches"
+        ],
+        [
+          "backend/src/saqr/workflows/hybrid_retrieval.py",
+          "BM25/vector fusion and fallbacks"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/CHECKS.json",
+          "Latest privacy and operating audit"
+        ],
+        [
+          "backend/src/saqr/worker.py",
+          "Application worker modes"
+        ],
+        [
+          "deploy/docker-compose.yml",
+          "Local deployment recipe"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ]
+      ],
+      "masterSections": "§§5, 9"
+    },
+    {
+      "week": 3,
+      "have": "Saqr has an OpenAI-compatible client; that does not establish a working model server.",
+      "need": "Validation of the named K2 model, serving container and candidate GPU/endpoint combination.",
+      "use": "Evaluate vLLM if compatible. Once it works, test one useful serving setting such as chunked prefill or prefix reuse.",
+      "benefit": "You turn the proposed model connection into a measured service and learn which tuning actually helps.",
+      "later": "TensorRT or another engine only after a measured reason. Keep the model candidate unchanged unless separately revised.",
+      "show": "The exact model/engine/host configuration and real latency, quality and capacity results.",
+      "explain": "Which engine mechanisms you will test and why. The supplied vLLM lab is separate assessed work.",
+      "topic": "vLLM inside one worker",
+      "lessonTitle": "vLLM and Dynamo Session 1",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+      "concepts": [
+        {
+          "id": "03.01",
+          "week": 3,
+          "title": "Fair serving benchmark",
+          "meaning": "Hold model, hardware and request conditions constant.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "The real IFM API path has completed research synthesis.",
+          "action": "Validate one compatible vLLM candidate first.",
+          "proof": "Model/image/hardware manifest and results.",
+          "decision": "Include",
+          "why": "Compatibility precedes optimization claims.",
+          "remaining": "No validated vLLM/managed-GPU serving benchmark or engine comparison.",
+          "buildStatus": {
+            "now": "The real IFM API path has completed research synthesis.",
+            "gap": "No validated vLLM/managed-GPU serving benchmark or engine comparison.",
+            "sources": [
+              "activation",
+              "public",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Real IFM synthesis receipts as the available serving baseline. Still missing: Repeatable API load results; matched vLLM comparison only if agreed.",
+          "facultyEvidence": {
+            "show": "Real IFM synthesis receipts as the available serving baseline.",
+            "missing": "Repeatable API load results; matched vLLM comparison only if agreed.",
+            "sources": [
+              "activation",
+              "public"
+            ]
+          },
+          "recommendation": {
+            "add": "Benchmark IFM first; add vLLM only for agreed serving scope.",
+            "why": "Use the working model route as the baseline.",
+            "leave": "Replacing the API simply to claim engine ownership."
+          }
+        },
+        {
+          "id": "03.02",
+          "week": 3,
+          "title": "PagedAttention & memory reuse",
+          "meaning": "Reduce wasted allocation inside the worker.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Local vector/scoring memory bounds and failure paths are implemented.",
+          "action": "Observe engine memory and preemption behavior.",
+          "proof": "Capacity and memory profile.",
+          "decision": "Conditional",
+          "why": "No custom attention allocator is needed.",
+          "remaining": "Main-LLM GPU allocation/preemption has not been profiled.",
+          "buildStatus": {
+            "now": "Local vector/scoring memory bounds and failure paths are implemented.",
+            "gap": "Main-LLM GPU allocation/preemption has not been profiled.",
+            "sources": [
+              "vectors",
+              "rerank"
+            ]
+          },
+          "finalEvidence": "Show now: Local memory/bounds checks; explain that provider GPU allocation is outside Saqr. Still missing: GPU allocation/preemption measurements only if Saqr self-hosts.",
+          "facultyEvidence": {
+            "show": "Local memory/bounds checks; explain that provider GPU allocation is outside Saqr.",
+            "missing": "GPU allocation/preemption measurements only if Saqr self-hosts.",
+            "sources": [
+              "vectors",
+              "rerank",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep local bounds; profile GPU allocation only if self-hosting.",
+            "why": "Test the resource actually under Saqr’s control.",
+            "leave": "A GPU allocator or profiling inaccessible provider internals."
+          }
+        },
+        {
+          "id": "03.03",
+          "week": 3,
+          "title": "Continuous batching & chunked prefill",
+          "meaning": "Share capacity; break long prompts to limit decode interference.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "TinyBERT scoring has bounded batches; model calls have finite deadlines.",
+          "action": "Check defaults; compare one scheduling setting.",
+          "proof": "Long/short task latency under matched load.",
+          "decision": "Conditional",
+          "why": "Keep engine changes separate from context-policy changes.",
+          "remaining": "LLM continuous-batching/chunked-prefill scheduling is unmeasured.",
+          "buildStatus": {
+            "now": "TinyBERT scoring has bounded batches; model calls have finite deadlines.",
+            "gap": "LLM continuous-batching/chunked-prefill scheduling is unmeasured.",
+            "sources": [
+              "rerank",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Bounded TinyBERT batches and finite model-call deadlines. Still missing: Long-input interference results; engine scheduling tests only with engine control.",
+          "facultyEvidence": {
+            "show": "Bounded TinyBERT batches and finite model-call deadlines.",
+            "missing": "Long-input interference results; engine scheduling tests only with engine control.",
+            "sources": [
+              "rerank",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep scorer batches; test LLM scheduling only if controlled.",
+            "why": "Isolate a real long-input interference problem.",
+            "leave": "New scorer batching or concurrent ACC/engine changes."
+          }
+        },
+        {
+          "id": "03.04",
+          "week": 3,
+          "title": "Automatic prefix caching",
+          "meaning": "Skip repeated computation for an identical prefix.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Shared instructions pass through the working IFM client.",
+          "action": "Test cache-off/on where supported.",
+          "proof": "Cold/warm cache and quality comparison.",
+          "decision": "Conditional",
+          "why": "It saves prefill work, not all generation.",
+          "remaining": "Automatic LLM prefix caching and its benefit have not been tested.",
+          "buildStatus": {
+            "now": "Shared instructions pass through the working IFM client.",
+            "gap": "Automatic LLM prefix caching and its benefit have not been tested.",
+            "sources": [
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: The actual prompt/client path; explain which repeated instructions could be reused. Still missing: Supported LLM prefix-cache off/on measurements; no benefit established yet.",
+          "facultyEvidence": {
+            "show": "The actual prompt/client path; explain which repeated instructions could be reused.",
+            "missing": "Supported LLM prefix-cache off/on measurements; no benefit established yet.",
+            "sources": [
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Test LLM prefix-cache off/on only where configuration is exposed.",
+            "why": "Establish the missing prompt-reuse evidence.",
+            "leave": "Assuming working IFM calls prove prefix-cache benefit."
+          }
+        },
+        {
+          "id": "03.05",
+          "week": 3,
+          "title": "TensorRT, compilation & ONNX",
+          "meaning": "Build and hand off optimized model execution artifacts.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Pinned local retrieval models run on CPU; TinyBERT uses ONNX Runtime.",
+          "action": "Consider only after profiling a bottleneck.",
+          "proof": "Compatibility, quality and cost comparison.",
+          "decision": "Defer",
+          "why": "A second engine adds integration work.",
+          "remaining": "This is not a compiled main-LLM engine; no TensorRT/LLM conversion is proven.",
+          "buildStatus": {
+            "now": "Pinned local retrieval models run on CPU; TinyBERT uses ONNX Runtime.",
+            "gap": "This is not a compiled main-LLM engine; no TensorRT/LLM conversion is proven.",
+            "sources": [
+              "encoder",
+              "scorer"
+            ]
+          },
+          "finalEvidence": "Show now: Pinned CPU/ONNX retrieval artifacts and audited offline neural execution. Still missing: No extra conversion now; main-LLM compilation evidence only if that option is selected.",
+          "facultyEvidence": {
+            "show": "Pinned CPU/ONNX retrieval artifacts and audited offline neural execution.",
+            "missing": "No extra conversion now; main-LLM compilation evidence only if that option is selected.",
+            "sources": [
+              "scorer",
+              "repairs"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep the working CPU/ONNX retrieval path; nothing new now.",
+            "why": "Avoid replacing a functioning component.",
+            "leave": "Another ONNX conversion or speculative TensorRT work."
+          }
+        },
+        {
+          "id": "03.06",
+          "week": 3,
+          "title": "Lab load matrix & streaming metrics",
+          "meaning": "Vary prompt/output lengths and actual concurrency.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Real retrieval checkpoints were 480/128 ms in the latest public run.",
+          "action": "Use an accounted benchmark path if streaming is supported.",
+          "proof": "TTFT/ITL, full p95, failures and capacity.",
+          "decision": "Include",
+          "why": "The lab’s 6-second SLO is not automatically Saqr’s.",
+          "remaining": "These are two observations, not GPU capacity/p95 or token-stream benchmarks.",
+          "buildStatus": {
+            "now": "Real retrieval checkpoints were 480/128 ms in the latest public run.",
+            "gap": "These are two observations, not GPU capacity/p95 or token-stream benchmarks.",
+            "sources": [
+              "public",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Two public retrieval observations, 480/128 ms, labelled as individual measurements. Still missing: Repeated workload distributions, failure rates and exposed streaming metrics; no p95 claim yet.",
+          "facultyEvidence": {
+            "show": "Two public retrieval observations, 480/128 ms, labelled as individual measurements.",
+            "missing": "Repeated workload distributions, failure rates and exposed streaming metrics; no p95 claim yet.",
+            "sources": [
+              "public",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Extend two checkpoint observations into a repeatable load matrix.",
+            "why": "Measure distributions and failures, not isolated speed.",
+            "leave": "Calling retrieval timings LLM p95 or GPU capacity."
+          }
+        }
+      ],
+      "evidence": [
+        [
+          "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json",
+          "Earlier real IFM research acceptance"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "backend/src/saqr/storage/vector_index.py",
+          "Local sealed vector caches"
+        ],
+        [
+          "backend/src/saqr/workflows/reranking.py",
+          "Bounded reranking and usage"
+        ],
+        [
+          "backend/src/saqr/model_service/embeddings.py",
+          "Local CPU encoder"
+        ],
+        [
+          "backend/src/saqr/model_service/reranking.py",
+          "Local ONNX CPU scorer"
+        ],
+        [
+          "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+          "Four repairs: completed offline audit, no new live run"
+        ]
+      ],
+      "masterSections": "§6; technical note C"
+    },
+    {
+      "week": 4,
+      "have": "The existing worker coordinates sourcing cases. It is not a Dynamo model-serving fleet.",
+      "need": "Evidence showing whether one model replica is sufficient for the intended load.",
+      "use": "Start with one validated replica and measure its limit. Use this week to explain when multiple workers or a P/D split would help.",
+      "benefit": "You can justify a simple deployment and recognize when a fleet becomes worthwhile.",
+      "later": "Dynamo, NIXL, KV-aware routing and separate prefill/decode pools until measurements justify their added cost.",
+      "show": "A single-replica capacity result and a clear engine-versus-fleet responsibility diagram.",
+      "explain": "The workload or failure condition that would make you change the design. Confirm any required fleet demonstration.",
+      "topic": "Dynamo around workers",
+      "lessonTitle": "vLLM and Dynamo Session 2",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+      "concepts": [
+        {
+          "id": "04.01",
+          "week": 4,
+          "title": "Engine / Dynamo runtime boundary",
+          "meaning": "Distinguish generation from fleet coordination.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Unified research coordinates search, collection, builds and re-query.",
+          "action": "Document the single-replica arrangement.",
+          "proof": "Serving-layer and ownership diagram.",
+          "decision": "Include",
+          "why": "Clear boundaries close the architecture ambiguity.",
+          "remaining": "LLM hosting remains external; a Dynamo fleet is not implemented.",
+          "buildStatus": {
+            "now": "Unified research coordinates search, collection, builds and re-query.",
+            "gap": "LLM hosting remains external; a Dynamo fleet is not implemented.",
+            "sources": [
+              "flow",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Coordinator code and external-provider boundary in the architecture. Still missing: A concise ownership explanation; Dynamo implementation only if fleet scope is agreed.",
+          "facultyEvidence": {
+            "show": "Coordinator code and external-provider boundary in the architecture.",
+            "missing": "A concise ownership explanation; Dynamo implementation only if fleet scope is agreed.",
+            "sources": [
+              "flow",
+              "architecture",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep the coordinator; document its boundary with external IFM.",
+            "why": "Explain the built architecture accurately.",
+            "leave": "Dynamo or a replacement research coordinator."
+          }
+        },
+        {
+          "id": "04.02",
+          "week": 4,
+          "title": "KV-aware routing",
+          "meaning": "Balance prefix reuse against worker queue delay.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Saqr has one external research-model route.",
+          "action": "Compare routing only after replicas are justified.",
+          "proof": "Reuse, queue and latency comparison.",
+          "decision": "Defer",
+          "why": "Cache affinity alone can send work to a busy worker.",
+          "remaining": "No multi-replica KV-aware routing or queue/reuse comparison.",
+          "buildStatus": {
+            "now": "Saqr has one external research-model route.",
+            "gap": "No multi-replica KV-aware routing or queue/reuse comparison.",
+            "sources": [
+              "provider",
+              "deploy"
+            ]
+          },
+          "finalEvidence": "Show now: Single-provider configuration; explain why no replica chooser currently exists. Still missing: Replica-routing evidence only after a measured multi-replica need.",
+          "facultyEvidence": {
+            "show": "Single-provider configuration; explain why no replica chooser currently exists.",
+            "missing": "Replica-routing evidence only after a measured multi-replica need.",
+            "sources": [
+              "provider",
+              "deploy"
+            ]
+          },
+          "recommendation": {
+            "add": "No router now; revisit only after replica demand is measured.",
+            "why": "Avoid complexity with no worker choice.",
+            "leave": "KV-aware routing for the current API integration."
+          }
+        },
+        {
+          "id": "04.03",
+          "week": 4,
+          "title": "Prefill/decode disaggregation",
+          "meaning": "Run prompt processing and answer generation in different pools.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Prompt-heavy public synthesis has executed through IFM.",
+          "action": "First measure long-prompt interference.",
+          "proof": "Benefit versus transfer and idle cost.",
+          "decision": "Defer",
+          "why": "A split can cost more than it saves.",
+          "remaining": "No separated prefill/decode pools or interference/transfer-cost experiment.",
+          "buildStatus": {
+            "now": "Prompt-heavy public synthesis has executed through IFM.",
+            "gap": "No separated prefill/decode pools or interference/transfer-cost experiment.",
+            "sources": [
+              "public",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: A completed prompt-heavy IFM synthesis and the current integrated API path. Still missing: Long-prompt interference evidence; split-pool tests only if hosting permits and need is shown.",
+          "facultyEvidence": {
+            "show": "A completed prompt-heavy IFM synthesis and the current integrated API path.",
+            "missing": "Long-prompt interference evidence; split-pool tests only if hosting permits and need is shown.",
+            "sources": [
+              "public",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Measure long-prompt interference before considering a split.",
+            "why": "Establish whether there is a problem to solve.",
+            "leave": "P/D pools without control of a serving engine."
+          }
+        },
+        {
+          "id": "04.04",
+          "week": 4,
+          "title": "NIXL & KV block management",
+          "meaning": "Transfer attention state and manage its memory lifecycle.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Evidence-FK vector stores and exact passage references exist.",
+          "action": "Use fleet components only for a chosen distributed design.",
+          "proof": "Transfer, memory and recovery traces.",
+          "decision": "Defer",
+          "why": "Not a standalone sourcing feature.",
+          "remaining": "Application vectors are not attention KV state; no NIXL transfer layer.",
+          "buildStatus": {
+            "now": "Evidence-FK vector stores and exact passage references exist.",
+            "gap": "Application vectors are not attention KV state; no NIXL transfer layer.",
+            "sources": [
+              "vectors",
+              "retrieval"
+            ]
+          },
+          "finalEvidence": "Show now: Evidence-linked vector storage; distinguish application evidence from attention KV state. Still missing: No KV-transfer implementation needed now; test transfer only if distributed hosting is chosen.",
+          "facultyEvidence": {
+            "show": "Evidence-linked vector storage; distinguish application evidence from attention KV state.",
+            "missing": "No KV-transfer implementation needed now; test transfer only if distributed hosting is chosen.",
+            "sources": [
+              "vectors",
+              "retrieval"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep evidence/vector stores; no KV-transfer addition now.",
+            "why": "Application memory already has its own implementation.",
+            "leave": "NIXL or a second evidence store."
+          }
+        },
+        {
+          "id": "04.05",
+          "week": 4,
+          "title": "Planner, Grove/placement & elastic scaling",
+          "meaning": "Choose pool size and compatible hardware placement.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Finite application workers and request/deadline allowances run.",
+          "action": "Use observed demand before proposing scaling.",
+          "proof": "Readiness, queue, capacity and billing data.",
+          "decision": "Defer",
+          "why": "Scaling needs real observations and resources.",
+          "remaining": "No observed LLM fleet scaling, placement or elastic-GPU controller.",
+          "buildStatus": {
+            "now": "Finite application workers and request/deadline allowances run.",
+            "gap": "No observed LLM fleet scaling, placement or elastic-GPU controller.",
+            "sources": [
+              "flow",
+              "worker",
+              "deploy"
+            ]
+          },
+          "finalEvidence": "Show now: Finite worker/job/deadline configuration as the current operating design. Still missing: Demand and headroom measurements before considering elastic GPU placement.",
+          "facultyEvidence": {
+            "show": "Finite worker/job/deadline configuration as the current operating design.",
+            "missing": "Demand and headroom measurements before considering elastic GPU placement.",
+            "sources": [
+              "flow",
+              "worker",
+              "deploy"
+            ]
+          },
+          "recommendation": {
+            "add": "Use worker records to measure demand before any fleet proposal.",
+            "why": "Avoid scaling from assumptions.",
+            "leave": "Grove/elastic GPU automation now."
+          }
+        },
+        {
+          "id": "04.06",
+          "week": 4,
+          "title": "Fleet failures & agentic load",
+          "meaning": "Bursts and failed workers change useful capacity.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Local recovery/usage controls exist; the four public-run repairs passed offline audit.",
+          "action": "Test the actual endpoint failure boundary.",
+          "proof": "Target failure/recovery report.",
+          "decision": "Include",
+          "why": "Claim only the layer actually exercised.",
+          "remaining": "Target failover/restore and a fresh post-repair public result remain unproven.",
+          "buildStatus": {
+            "now": "Local recovery/usage controls exist; the four public-run repairs passed offline audit.",
+            "gap": "Target failover/restore and a fresh post-repair public result remain unproven.",
+            "sources": [
+              "flow",
+              "repairs",
+              "public",
+              "recovery"
+            ]
+          },
+          "finalEvidence": "Show now: Recovery controls plus the completed offline public-output repair audit. Still missing: Target restore/failover rehearsal; a fresh public run is still needed after repair.",
+          "facultyEvidence": {
+            "show": "Recovery controls plus the completed offline public-output repair audit.",
+            "missing": "Target restore/failover rehearsal; a fresh public run is still needed after repair.",
+            "sources": [
+              "repairs",
+              "flow",
+              "recovery"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep the offline repair proof; rehearse target restore and fresh public review.",
+            "why": "Extend evidence beyond local recovery and offline replay.",
+            "leave": "Reimplementing completed repairs or claiming fleet failover."
+          }
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "docs/architecture.md",
+          "Current architecture; newest sections first"
+        ],
+        [
+          "deploy/docker-compose.yml",
+          "Local deployment recipe"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "backend/src/saqr/storage/vector_index.py",
+          "Local sealed vector caches"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_retrieval.py",
+          "Saved/private/public retrieval"
+        ],
+        [
+          "backend/src/saqr/worker.py",
+          "Application worker modes"
+        ],
+        [
+          "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+          "Four repairs: completed offline audit, no new live run"
+        ],
+        [
+          "deploy/README.md",
+          "Deployment/recovery boundaries"
+        ]
+      ],
+      "masterSections": "§§5–7"
+    },
+    {
+      "week": 5,
+      "have": "Per-case budgets and checks prevent duplicate case work. No main-model multi-GPU setup is established.",
+      "need": "Proof that the model fits the chosen GPU and that mixed short/long tasks receive acceptable service.",
+      "use": "Measure memory fit first. If queue contention appears, use one Lab 08 scheduling/routing comparison to investigate it.",
+      "benefit": "You avoid oversizing hardware and can improve waiting without changing the sourcing product.",
+      "later": "Distributed training and extra replicas unless required by model fit, measured demand or an assigned exercise.",
+      "show": "A memory/capacity table; if scheduling is tested, show per-task waits and missed deadlines.",
+      "explain": "Data parallelism versus serving replicas versus pipeline stages. Complete separately assigned labs; confirm their project depth.",
+      "topic": "Parallelism & scheduling labs",
+      "lessonTitle": "Parallelism Techniques for Training and Inference",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+      "concepts": [
+        {
+          "id": "05.01",
+          "week": 5,
+          "title": "GPU anatomy, tensors & collectives",
+          "meaning": "Memory, compute and communication constrain distribution.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Encoder/TinyBERT CPU execution and durations are recorded.",
+          "action": "Measure the candidate before buying complexity.",
+          "proof": "Memory and timing profile.",
+          "decision": "Include",
+          "why": "Hardware names alone explain no bottleneck.",
+          "remaining": "No main-model GPU memory/compute/communication profile.",
+          "buildStatus": {
+            "now": "Encoder/TinyBERT CPU execution and durations are recorded.",
+            "gap": "No main-model GPU memory/compute/communication profile.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "public"
+            ]
+          },
+          "finalEvidence": "Show now: Measured CPU encoder/scorer execution and pinned runtime settings. Still missing: GPU compute/memory/communication profiling only for selected GPU hosting.",
+          "facultyEvidence": {
+            "show": "Measured CPU encoder/scorer execution and pinned runtime settings.",
+            "missing": "GPU compute/memory/communication profiling only for selected GPU hosting.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "public"
+            ]
+          },
+          "recommendation": {
+            "add": "Reuse CPU timings; add GPU profiling only for selected hosting.",
+            "why": "Profile a relevant resource rather than a hypothetical one.",
+            "leave": "Multi-GPU setup without a fit/capacity trigger."
+          }
+        },
+        {
+          "id": "05.02",
+          "week": 5,
+          "title": "Data parallelism",
+          "meaning": "Training replicas learn; serving replicas handle separate requests.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "One external runtime model serves the local trial.",
+          "action": "Distinguish training from serving replication.",
+          "proof": "A capacity reason for additional replicas.",
+          "decision": "Defer",
+          "why": "No distributed training is required by Saqr’s current scope.",
+          "remaining": "No replicated training or measured multi-replica serving; these remain deferred.",
+          "buildStatus": {
+            "now": "One external runtime model serves the local trial.",
+            "gap": "No replicated training or measured multi-replica serving; these remain deferred.",
+            "sources": [
+              "provider",
+              "deploy"
+            ]
+          },
+          "finalEvidence": "Show now: One external model route; explain the absence of replicated model workers. Still missing: Actual API capacity measurements; replicas/training only for agreed, justified scope.",
+          "facultyEvidence": {
+            "show": "One external model route; explain the absence of replicated model workers.",
+            "missing": "Actual API capacity measurements; replicas/training only for agreed, justified scope.",
+            "sources": [
+              "provider",
+              "deploy"
+            ]
+          },
+          "recommendation": {
+            "add": "No replicas/training now; measure actual API service limits.",
+            "why": "Separate current demand from future distribution.",
+            "leave": "Distributed training or extra replicas without need."
+          }
+        },
+        {
+          "id": "05.03",
+          "week": 5,
+          "title": "Pipeline parallelism",
+          "meaning": "Put model stages on different devices.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Five specialists and research stages coordinate application tasks.",
+          "action": "Consider only for fit or measured capacity.",
+          "proof": "Stage/communication timing.",
+          "decision": "Defer",
+          "why": "Five agents are not five GPU shards.",
+          "remaining": "They do not split neural model layers; pipeline-parallel serving is absent.",
+          "buildStatus": {
+            "now": "Five specialists and research stages coordinate application tasks.",
+            "gap": "They do not split neural model layers; pipeline-parallel serving is absent.",
+            "sources": [
+              "flow",
+              "model"
+            ]
+          },
+          "finalEvidence": "Show now: Five business-role handoffs and application stages; explain their purpose. Still missing: No model-layer pipeline now; a fit study is needed only if self-hosting is chosen.",
+          "facultyEvidence": {
+            "show": "Five business-role handoffs and application stages; explain their purpose.",
+            "missing": "No model-layer pipeline now; a fit study is needed only if self-hosting is chosen.",
+            "sources": [
+              "architecture",
+              "flow"
+            ]
+          },
+          "recommendation": {
+            "add": "No pipeline addition; test single-device fit only if hosting.",
+            "why": "The existing agent stages are not model layers.",
+            "leave": "Splitting the five roles into GPU stages."
+          }
+        },
+        {
+          "id": "05.04",
+          "week": 5,
+          "title": "Lab 08 engine selection & KV routing",
+          "meaning": "Choose engines/workers by load, targets and cache state.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "BM25/vector fusion plus local TinyBERT are implemented and active.",
+          "action": "Choose one relevant lab comparison after baseline measurement.",
+          "proof": "Matched arrivals and full policy results.",
+          "decision": "Conditional",
+          "why": "Do not add every lab policy to the product.",
+          "remaining": "This ranks evidence, not inference workers; Lab 08 engine/KV routing is untested.",
+          "buildStatus": {
+            "now": "BM25/vector fusion plus local TinyBERT are implemented and active.",
+            "gap": "This ranks evidence, not inference workers; Lab 08 engine/KV routing is untested.",
+            "sources": [
+              "retrieval",
+              "v2"
+            ]
+          },
+          "finalEvidence": "Show now: Active hybrid/TinyBERT receipts; explain evidence ranking versus worker routing. Still missing: Separate Lab 08 evidence if assigned; a Saqr queue-policy experiment only for a real gap.",
+          "facultyEvidence": {
+            "show": "Active hybrid/TinyBERT receipts; explain evidence ranking versus worker routing.",
+            "missing": "Separate Lab 08 evidence if assigned; a Saqr queue-policy experiment only for a real gap.",
+            "sources": [
+              "v2",
+              "retrieval"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep evidence ranking; add one lab test only for a real queue issue.",
+            "why": "Apply the remaining serving lesson where useful.",
+            "leave": "Re-adding hybrid/TinyBERT or every lab policy."
+          }
+        },
+        {
+          "id": "05.05",
+          "week": 5,
+          "title": "FIFO, SJF, priority & EDF",
+          "meaning": "Order work by arrival, length, importance or deadline.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Parent/child leases and finite queues protect research work.",
+          "action": "Test long/short task waits if contention occurs.",
+          "proof": "Per-class p95, starvation and deadline misses.",
+          "decision": "Conditional",
+          "why": "Predicted job length must be labelled as estimated.",
+          "remaining": "FIFO/SJF/priority/EDF model-queue fairness has not been measured.",
+          "buildStatus": {
+            "now": "Parent/child leases and finite queues protect research work.",
+            "gap": "FIFO/SJF/priority/EDF model-queue fairness has not been measured.",
+            "sources": [
+              "flow",
+              "worker"
+            ]
+          },
+          "finalEvidence": "Show now: Existing finite queues, leases and worker code. Still missing: Mixed short/long-case wait times and fairness before selecting a new scheduling policy.",
+          "facultyEvidence": {
+            "show": "Existing finite queues, leases and worker code.",
+            "missing": "Mixed short/long-case wait times and fairness before selecting a new scheduling policy.",
+            "sources": [
+              "flow",
+              "worker"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep leases; add mixed short/long-case waiting measurements.",
+            "why": "Detect unfair waiting before changing queue policy.",
+            "leave": "Complex priorities or assumed true job lengths."
+          }
+        },
+        {
+          "id": "05.06",
+          "week": 5,
+          "title": "Adaptive batching / SLO controller",
+          "meaning": "Adjust batch policy using measured service conditions.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "The context controller and finite research coordinator exist.",
+          "action": "Compare against a fixed policy only if needed.",
+          "proof": "Benefit, instability and control-lag results.",
+          "decision": "Defer",
+          "why": "Adaptive does not automatically mean better.",
+          "remaining": "Neither is an adaptive GPU batching/SLO controller.",
+          "buildStatus": {
+            "now": "The context controller and finite research coordinator exist.",
+            "gap": "Neither is an adaptive GPU batching/SLO controller.",
+            "sources": [
+              "flow",
+              "study"
+            ]
+          },
+          "finalEvidence": "Show now: The rule-based context controller and finite coordinator; explain their distinct jobs. Still missing: Fixed-policy performance first; adaptive GPU batching only after a measured need.",
+          "facultyEvidence": {
+            "show": "The rule-based context controller and finite coordinator; explain their distinct jobs.",
+            "missing": "Fixed-policy performance first; adaptive GPU batching only after a measured need.",
+            "sources": [
+              "flow",
+              "study"
+            ]
+          },
+          "recommendation": {
+            "add": "No adaptive controller now; measure a fixed-policy baseline.",
+            "why": "Check that adaptation would solve a measured problem.",
+            "leave": "Equating ACC with a GPU batching controller."
+          }
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/model_service/embeddings.py",
+          "Local CPU encoder"
+        ],
+        [
+          "backend/src/saqr/model_service/reranking.py",
+          "Local ONNX CPU scorer"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "deploy/docker-compose.yml",
+          "Local deployment recipe"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared Model Service and attempts"
+        ],
+        [
+          "docs/architecture.md",
+          "Current architecture; newest sections first"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_retrieval.py",
+          "Saved/private/public retrieval"
+        ],
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "backend/src/saqr/worker.py",
+          "Application worker modes"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ]
+      ],
+      "masterSections": "§§6, 9, 11"
+    },
+    {
+      "week": 6,
+      "have": "The five agents share a model connection. This does not mean the model itself is spread across GPUs.",
+      "need": "A profile of the main model’s memory and execution on the candidate hardware.",
+      "use": "Profile the model and justify your hardware choice. Use TP/PP/expert parallelism only if the model or load requires it.",
+      "benefit": "You can defend the architecture using measured bottlenecks rather than a list of technologies.",
+      "later": "Hybrid parallelism, model training and precision changes without a reviewed resource/quality justification.",
+      "show": "A resource profile and an explanation of why the selected deployment fits.",
+      "explain": "Tensor, pipeline and expert parallelism; communication cost and pipeline bubbles. Assigned distributed labs still apply.",
+      "topic": "Tensor, pipeline & experts",
+      "lessonTitle": "Parallelism Session 2: Pipeline, Tensor and Mixture of Experts",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6",
+      "concepts": [
+        {
+          "id": "06.01",
+          "week": 6,
+          "title": "Pipeline stages & bubbles",
+          "meaning": "Slow stages and empty stages waste capacity.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "The coordinator has sequential/recoverable application stages.",
+          "action": "Study the lab; profile only if distributing.",
+          "proof": "Stage utilization if implemented.",
+          "decision": "Learn only",
+          "why": "Do not restructure business roles as model stages.",
+          "remaining": "No pipeline-parallel LLM or stage-bubble measurements; deferred in initial scope.",
+          "buildStatus": {
+            "now": "The coordinator has sequential/recoverable application stages.",
+            "gap": "No pipeline-parallel LLM or stage-bubble measurements; deferred in initial scope.",
+            "sources": [
+              "flow",
+              "deploy"
+            ]
+          },
+          "finalEvidence": "Show now: Application-stage design; explain why it is not neural pipeline parallelism. Still missing: Assigned lab evidence if required; no Saqr pipeline/bubble experiment in current scope.",
+          "facultyEvidence": {
+            "show": "Application-stage design; explain why it is not neural pipeline parallelism.",
+            "missing": "Assigned lab evidence if required; no Saqr pipeline/bubble experiment in current scope.",
+            "sources": [
+              "flow",
+              "architecture"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep application stages; study pipeline bubbles in the lab.",
+            "why": "Cover the concept without unnecessary runtime changes.",
+            "leave": "Turning business roles into model stages."
+          }
+        },
+        {
+          "id": "06.02",
+          "week": 6,
+          "title": "Tensor parallelism",
+          "meaning": "Split computation inside a layer across GPUs.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Local retrieval runs on CPU; IFM handles external generation.",
+          "action": "Use only after a model-fit/capacity trigger.",
+          "proof": "Matched latency and communication cost.",
+          "decision": "Defer",
+          "why": "Extra devices can add synchronization overhead.",
+          "remaining": "No Saqr tensor-parallel deployment or matched distributed timing.",
+          "buildStatus": {
+            "now": "Local retrieval runs on CPU; IFM handles external generation.",
+            "gap": "No Saqr tensor-parallel deployment or matched distributed timing.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: CPU retrieval/external inference configuration; explain the deployment choice. Still missing: Tensor-parallel timings only if a future hosting limit requires that experiment.",
+          "facultyEvidence": {
+            "show": "CPU retrieval/external inference configuration; explain the deployment choice.",
+            "missing": "Tensor-parallel timings only if a future hosting limit requires that experiment.",
+            "sources": [
+              "encoder",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "No tensor parallelism now; revisit a measured hosting limit.",
+            "why": "The present model route is external.",
+            "leave": "Extra GPUs or synchronization work now."
+          }
+        },
+        {
+          "id": "06.03",
+          "week": 6,
+          "title": "MoE, expert parallelism & all-to-all",
+          "meaning": "Route tokens to internal experts; communicate between devices.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "The five specialists remain business roles; IFM is the model route.",
+          "action": "Check the selected model’s actual architecture.",
+          "proof": "Model manifest and hardware requirements.",
+          "decision": "Learn only",
+          "why": "Do not claim a product agent team is neural MoE.",
+          "remaining": "No expert-parallel/all-to-all deployment evidence.",
+          "buildStatus": {
+            "now": "The five specialists remain business roles; IFM is the model route.",
+            "gap": "No expert-parallel/all-to-all deployment evidence.",
+            "sources": [
+              "model",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Five specialist roles and Model Service; distinguish personas from neural experts. Still missing: Assigned expert-parallel lab evidence if required; no product all-to-all experiment now.",
+          "facultyEvidence": {
+            "show": "Five specialist roles and Model Service; distinguish personas from neural experts.",
+            "missing": "Assigned expert-parallel lab evidence if required; no product all-to-all experiment now.",
+            "sources": [
+              "architecture",
+              "model"
+            ]
+          },
+          "recommendation": {
+            "add": "Document the model/agent distinction; no new runtime component.",
+            "why": "Avoid presenting product personas as neural experts.",
+            "leave": "Expert-parallel infrastructure without a serving need."
+          }
+        },
+        {
+          "id": "06.04",
+          "week": 6,
+          "title": "Hybrid parallelism & topology",
+          "meaning": "Combine splits according to devices and interconnects.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "The current trial combines CPU retrieval with external inference.",
+          "action": "Justify topology only for a distributed candidate.",
+          "proof": "End-to-end communication/compute profile.",
+          "decision": "Defer",
+          "why": "Avoid adding an unneeded cluster.",
+          "remaining": "No multi-GPU topology or hybrid-parallelism implementation.",
+          "buildStatus": {
+            "now": "The current trial combines CPU retrieval with external inference.",
+            "gap": "No multi-GPU topology or hybrid-parallelism implementation.",
+            "sources": [
+              "v2",
+              "deploy"
+            ]
+          },
+          "finalEvidence": "Show now: The actual CPU-plus-API architecture and current deployment recipe. Still missing: Hybrid-parallel topology results only if a measured distributed requirement arises.",
+          "facultyEvidence": {
+            "show": "The actual CPU-plus-API architecture and current deployment recipe.",
+            "missing": "Hybrid-parallel topology results only if a measured distributed requirement arises.",
+            "sources": [
+              "v2",
+              "deploy"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep CPU retrieval plus external inference; no cluster now.",
+            "why": "Preserve a working, simpler deployment.",
+            "leave": "Hybrid-parallel topology solely for course coverage."
+          }
+        },
+        {
+          "id": "06.05",
+          "week": 6,
+          "title": "Profiling, precision & debugging",
+          "meaning": "Find the limiting resource and validate proposed changes.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Pinned local artifacts and native parity/bounds checks exist.",
+          "action": "Profile first; review any precision/model revision.",
+          "proof": "Matched quality, memory and timing results.",
+          "decision": "Include",
+          "why": "No silent quantization or model switch.",
+          "remaining": "Main-model GPU profiling and quality-safe precision comparison are pending.",
+          "buildStatus": {
+            "now": "Pinned local artifacts and native parity/bounds checks exist.",
+            "gap": "Main-model GPU profiling and quality-safe precision comparison are pending.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "study"
+            ]
+          },
+          "finalEvidence": "Show now: Pinned artifact manifests and existing parity/bounds checks. Still missing: Independent quality comparison for any proposed precision change; GPU profiling only if hosted.",
+          "facultyEvidence": {
+            "show": "Pinned artifact manifests and existing parity/bounds checks.",
+            "missing": "Independent quality comparison for any proposed precision change; GPU profiling only if hosted.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "benchmark"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep pinned artifacts; quality-test any proposed precision revision.",
+            "why": "Protect useful output when an optimization is proposed.",
+            "leave": "Unrequested model conversion or silent quantization."
+          }
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "deploy/docker-compose.yml",
+          "Local deployment recipe"
+        ],
+        [
+          "docs/architecture.md",
+          "Current architecture; newest sections first"
+        ],
+        [
+          "backend/src/saqr/model_service/embeddings.py",
+          "Local CPU encoder"
+        ],
+        [
+          "backend/src/saqr/model_service/reranking.py",
+          "Local ONNX CPU scorer"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared Model Service and attempts"
+        ],
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ],
+        [
+          "evaluations/research/benchmark_compare.py",
+          "Offline four-way comparison tooling"
+        ]
+      ],
+      "masterSections": "§§6, 8, 11"
+    },
+    {
+      "week": 7,
+      "have": "Case limits, permissions and spending records survive interruptions. Fair sharing of model capacity has not been demonstrated.",
+      "need": "A measured overload limit and clear behavior when too many cases request the model.",
+      "use": "Define how much work to accept, how waiting is shown, and when work expires or is rejected. Test competing cases.",
+      "benefit": "Buyers get predictable waiting and the model is protected from uncontrolled demand.",
+      "later": "MIG/MPS, GPU time sharing, gang scheduling or a cluster manager until there is an actual shared-hardware need.",
+      "show": "A load test showing accepted, queued, completed, rejected and expired work plus recovery receipts.",
+      "explain": "Which scheduler controls cases, requests and GPU tokens; what happens when capacity is exhausted.",
+      "topic": "Shared GPUs & admission",
+      "lessonTitle": "AI Grid: Resource Pooling, Scheduling and Orchestration",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7",
+      "concepts": [
+        {
+          "id": "07.01",
+          "week": 7,
+          "title": "Cluster / request / engine schedulers",
+          "meaning": "Placement, routing and token batching are different decisions.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Research coordinator, child/action leases and worker modes are separate.",
+          "action": "Map each limit to the component enforcing it.",
+          "proof": "Queue and ownership boundary.",
+          "decision": "Include",
+          "why": "Do not relabel case leases as GPU scheduling.",
+          "remaining": "No cluster/request/LLM-engine scheduler measurement.",
+          "buildStatus": {
+            "now": "Research coordinator, child/action leases and worker modes are separate.",
+            "gap": "No cluster/request/LLM-engine scheduler measurement.",
+            "sources": [
+              "flow",
+              "worker",
+              "tests"
+            ]
+          },
+          "finalEvidence": "Show now: Coordinator, child leases and worker modes; explain the three scheduling levels. Still missing: Measured concurrent service behavior; cluster/engine scheduling evidence only where controlled.",
+          "facultyEvidence": {
+            "show": "Coordinator, child leases and worker modes; explain the three scheduling levels.",
+            "missing": "Measured concurrent service behavior; cluster/engine scheduling evidence only where controlled.",
+            "sources": [
+              "flow",
+              "worker",
+              "tests"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep leases/workers; document the three scheduling boundaries.",
+            "why": "Explain which limits Saqr actually controls.",
+            "leave": "A replacement scheduler or GPU-scheduler claims."
+          }
+        },
+        {
+          "id": "07.02",
+          "week": 7,
+          "title": "Time slicing, MPS & MIG",
+          "meaning": "GPU-sharing mechanisms provide different isolation properties.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Encoder/scorer execute on local CPU.",
+          "action": "Select only for compatible hardware and a real sharing need.",
+          "proof": "Isolation and contention measurements.",
+          "decision": "Defer",
+          "why": "Time sharing is not strong tenant isolation.",
+          "remaining": "MPS/MIG/time-sliced GPU tenancy is not used or tested.",
+          "buildStatus": {
+            "now": "Encoder/scorer execute on local CPU.",
+            "gap": "MPS/MIG/time-sliced GPU tenancy is not used or tested.",
+            "sources": [
+              "encoder",
+              "scorer"
+            ]
+          },
+          "finalEvidence": "Show now: CPU runtime configuration; explain why GPU sharing is currently unnecessary. Still missing: Assigned sharing lab if required; no MPS/MIG product demonstration needed now.",
+          "facultyEvidence": {
+            "show": "CPU runtime configuration; explain why GPU sharing is currently unnecessary.",
+            "missing": "Assigned sharing lab if required; no MPS/MIG product demonstration needed now.",
+            "sources": [
+              "encoder",
+              "scorer"
+            ]
+          },
+          "recommendation": {
+            "add": "No GPU-sharing addition; retain CPU retrieval.",
+            "why": "There is no demonstrated shared-accelerator need.",
+            "leave": "MPS/MIG/time slicing now."
+          }
+        },
+        {
+          "id": "07.03",
+          "week": 7,
+          "title": "Quotas, priorities & admission",
+          "meaning": "Protect capacity and fairness before accepting more work.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Parent/child allowances and query/scorer publication-deadline guards operate.",
+          "action": "Declare queue/concurrency limits and waiting behavior.",
+          "proof": "Accepted/queued/rejected/expired counts.",
+          "decision": "Include",
+          "why": "Prevent unbounded dispatch and invisible overload.",
+          "remaining": "End-to-end LLM admission/fairness under concurrent buyer load remains unproven.",
+          "buildStatus": {
+            "now": "Parent/child allowances and query/scorer publication-deadline guards operate.",
+            "gap": "End-to-end LLM admission/fairness under concurrent buyer load remains unproven.",
+            "sources": [
+              "flow",
+              "rerank",
+              "tests"
+            ]
+          },
+          "finalEvidence": "Show now: Allowance, lease and publication-deadline regression checks. Still missing: Concurrent buyer admission, fairness and end-to-end deadline results.",
+          "facultyEvidence": {
+            "show": "Allowance, lease and publication-deadline regression checks.",
+            "missing": "Concurrent buyer admission, fairness and end-to-end deadline results.",
+            "sources": [
+              "tests",
+              "flow",
+              "rerank"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep allowances; add concurrent-case admission/fairness tests.",
+            "why": "Validate service under competing buyer requests.",
+            "leave": "Reimplementing existing deadline and budget guards."
+          }
+        },
+        {
+          "id": "07.04",
+          "week": 7,
+          "title": "Preemption & cancellation",
+          "meaning": "Interrupting one layer may not cancel work already accepted elsewhere.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Pause/deadline guards and known/uncertain usage survive research interruption.",
+          "action": "Exercise cancellation without resetting accounting.",
+          "proof": "Durable receipts after interruption/restart.",
+          "decision": "Include",
+          "why": "Never blindly repeat an uncertain paid call.",
+          "remaining": "Synchronous local inference can overrun; hard cancellation is not guaranteed.",
+          "buildStatus": {
+            "now": "Pause/deadline guards and known/uncertain usage survive research interruption.",
+            "gap": "Synchronous local inference can overrun; hard cancellation is not guaranteed.",
+            "sources": [
+              "flow",
+              "rerank"
+            ]
+          },
+          "finalEvidence": "Show now: Interruption/deadline guards and retained known/uncertain usage. Still missing: Target-host recovery rehearsal; do not claim synchronous inference can always be cancelled.",
+          "facultyEvidence": {
+            "show": "Interruption/deadline guards and retained known/uncertain usage.",
+            "missing": "Target-host recovery rehearsal; do not claim synchronous inference can always be cancelled.",
+            "sources": [
+              "flow",
+              "rerank",
+              "recovery"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep cancellation/accounting guards; test target-host recovery later.",
+            "why": "Extend proof beyond tested local interruption.",
+            "leave": "Blind retries or a hard-cancellation guarantee."
+          }
+        },
+        {
+          "id": "07.05",
+          "week": 7,
+          "title": "Gang placement, fragmentation & topology",
+          "meaning": "A job may need several suitable devices together.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "There is no multi-device local model-placement requirement.",
+          "action": "Learn the tradeoff; revisit only after distribution.",
+          "proof": "Placement/utilization evidence if adopted.",
+          "decision": "Learn only",
+          "why": "No cluster scheduler solely for this lesson.",
+          "remaining": "No gang scheduler, GPU-fragmentation or topology benchmark; deferred.",
+          "buildStatus": {
+            "now": "There is no multi-device local model-placement requirement.",
+            "gap": "No gang scheduler, GPU-fragmentation or topology benchmark; deferred.",
+            "sources": [
+              "deploy",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Current deployment showing no multi-device placement job; explain the exclusion. Still missing: Assigned placement lab if required; gang-scheduling evidence only if cluster scope changes.",
+          "facultyEvidence": {
+            "show": "Current deployment showing no multi-device placement job; explain the exclusion.",
+            "missing": "Assigned placement lab if required; gang-scheduling evidence only if cluster scope changes.",
+            "sources": [
+              "deploy",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "No runtime addition; cover placement constraints in course labs.",
+            "why": "Current Saqr has no multi-device placement job.",
+            "leave": "A gang scheduler or GPU cluster now."
+          }
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "backend/src/saqr/worker.py",
+          "Application worker modes"
+        ],
+        [
+          "tests/integration/test_unified_research_v2.py",
+          "Unified workflow regression tests"
+        ],
+        [
+          "backend/src/saqr/model_service/embeddings.py",
+          "Local CPU encoder"
+        ],
+        [
+          "backend/src/saqr/model_service/reranking.py",
+          "Local ONNX CPU scorer"
+        ],
+        [
+          "backend/src/saqr/workflows/reranking.py",
+          "Bounded reranking and usage"
+        ],
+        [
+          "deploy/README.md",
+          "Deployment/recovery boundaries"
+        ],
+        [
+          "deploy/docker-compose.yml",
+          "Local deployment recipe"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ]
+      ],
+      "masterSections": "§§6, 9"
+    },
+    {
+      "week": 8,
+      "have": "Evidence state, rule-based ACC and receipts exist. The main comparison protocol is prepared, not executed.",
+      "need": "A real running model, scored context-policy results, load behavior, readiness and recovery evidence.",
+      "use": "Run the service, then compare the approved context variants on the same model and evidence. Join correctness, latency and full cost.",
+      "benefit": "You can show whether a Saqr design choice improves a useful sourcing outcome under real operating constraints.",
+      "later": "Keep routing, retrieval promotion and engine changes as separate comparisons. LoRA/multiplexing stay later; measure planned endpoint pause/resume.",
+      "show": "One connected experiment: exact versions, matched inputs, scores, timings, costs, failures and recovery.",
+      "explain": "Which policies you will compare, what counts as improvement and when the simpler baseline is sufficient. Confirm the required serving/fleet depth.",
+      "topic": "Context policy & safe serving",
+      "lessonTitle": "Production Model Serving and Inference Fleets",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "concepts": [
+        {
+          "id": "08.01",
+          "week": 8,
+          "title": "Engine, model server, platform & replica",
+          "meaning": "Separate generation, API service and replica operation.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Live IFM K2 research calls and pinned local retrieval artifacts work.",
+          "action": "Validate the named model/container/host combination.",
+          "proof": "Pinned runtime manifest and interface checks.",
+          "decision": "Include",
+          "why": "A replica is not one sourcing role.",
+          "remaining": "The Master’s conditional managed-endpoint/GPU candidate remains unvalidated.",
+          "buildStatus": {
+            "now": "Live IFM K2 research calls and pinned local retrieval artifacts work.",
+            "gap": "The Master’s conditional managed-endpoint/GPU candidate remains unvalidated.",
+            "sources": [
+              "activation",
+              "v2",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Real IFM acceptance and pinned local retrieval artifacts. Still missing: Managed-endpoint/GPU feasibility only if selected; current API success does not validate that candidate.",
+          "facultyEvidence": {
+            "show": "Real IFM acceptance and pinned local retrieval artifacts.",
+            "missing": "Managed-endpoint/GPU feasibility only if selected; current API success does not validate that candidate.",
+            "sources": [
+              "activation",
+              "v2",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep working IFM/artifacts; validate GPU hosting only if selected.",
+            "why": "The API path works; the alternative host is still conditional.",
+            "leave": "Reconnecting IFM or deploying an unneeded fleet."
+          }
+        },
+        {
+          "id": "08.02",
+          "week": 8,
+          "title": "Startup, liveness, readiness & draining",
+          "meaning": "Loading, process health, service readiness and graceful exit differ.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "API/auth health and finite workers were verified; IFM calls completed.",
+          "action": "Measure model readiness and safe shutdown.",
+          "proof": "Cold-start and in-flight recovery checks.",
+          "decision": "Include",
+          "why": "Do not restart healthy busy workers from an expensive probe.",
+          "remaining": "App health is not model readiness; target startup/draining proof is missing.",
+          "buildStatus": {
+            "now": "API/auth health and finite workers were verified; IFM calls completed.",
+            "gap": "App health is not model readiness; target startup/draining proof is missing.",
+            "sources": [
+              "public_checks",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Recorded app/auth health checks and completed model calls. Still missing: Model startup/readiness/draining evidence for the chosen target deployment.",
+          "facultyEvidence": {
+            "show": "Recorded app/auth health checks and completed model calls.",
+            "missing": "Model startup/readiness/draining evidence for the chosen target deployment.",
+            "sources": [
+              "public_checks",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep app health; validate target model readiness/draining if hosted.",
+            "why": "Complete the untested operating boundary.",
+            "leave": "Rebuilding health checks or treating them as model readiness."
+          }
+        },
+        {
+          "id": "08.03",
+          "week": 8,
+          "title": "Cold starts, warm replicas & startup budget",
+          "meaning": "Loading and warmup trade first-request wait against idle cost.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Local encoder/scorer reuse and external-call timing are available.",
+          "action": "Separate cold, warm and steady-state runs.",
+          "proof": "Measured startup stages and billable time.",
+          "decision": "Include",
+          "why": "Use measured figures, not the lesson’s examples.",
+          "remaining": "LLM cold/warm startup and billable target-host hours are unmeasured.",
+          "buildStatus": {
+            "now": "Local encoder/scorer reuse and external-call timing are available.",
+            "gap": "LLM cold/warm startup and billable target-host hours are unmeasured.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Local model reuse settings and actual external-call durations. Still missing: Repeatable service warm/idle timings; GPU cold-start/billing measurements only if provisioned.",
+          "facultyEvidence": {
+            "show": "Local model reuse settings and actual external-call durations.",
+            "missing": "Repeatable service warm/idle timings; GPU cold-start/billing measurements only if provisioned.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "public"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep local model reuse; measure hosted cold/warm cost only if used.",
+            "why": "Price the deployment actually chosen.",
+            "leave": "An always-warm replica for the existing API trial."
+          }
+        },
+        {
+          "id": "08.04",
+          "week": 8,
+          "title": "Rolling, blue-green, canary, shadow & rollback",
+          "meaning": "Release strategies differ in exposure, spare capacity and recovery.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Versioned activation, manifests and local recovery controls exist.",
+          "action": "Start with sandbox shadow and quality-based promotion.",
+          "proof": "Candidate comparison and accounting-preserving restore.",
+          "decision": "Include",
+          "why": "No duplicated live sends; two fleets need justified resources.",
+          "remaining": "Cloud rollout/rollback and a measured main-model release comparison are pending.",
+          "buildStatus": {
+            "now": "Versioned activation, manifests and local recovery controls exist.",
+            "gap": "Cloud rollout/rollback and a measured main-model release comparison are pending.",
+            "sources": [
+              "v2",
+              "recovery",
+              "study"
+            ]
+          },
+          "finalEvidence": "Show now: Versioned activation, artifacts and local recovery controls. Still missing: Measured candidate release comparison and target rollout/rollback rehearsal.",
+          "facultyEvidence": {
+            "show": "Versioned activation, artifacts and local recovery controls.",
+            "missing": "Measured candidate release comparison and target rollout/rollback rehearsal.",
+            "sources": [
+              "v2",
+              "study",
+              "recovery"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep release records; complete candidate-quality and target-restore proof.",
+            "why": "Extend existing controls into operating evidence.",
+            "leave": "A second fleet or duplicated supplier sends."
+          }
+        },
+        {
+          "id": "08.05",
+          "week": 8,
+          "title": "Model choice, classifiers, cascade & fallback",
+          "meaning": "Choose a model before or after an initial attempt.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "One runtime LLM plus separate embedding/reranking models run.",
+          "action": "Keep a fixed-model baseline before routing.",
+          "proof": "Held-out quality and all fallback costs.",
+          "decision": "Defer",
+          "why": "A cheaper first call may increase total cost.",
+          "remaining": "Retrieval models do not form an LLM cascade; no model-router comparison.",
+          "buildStatus": {
+            "now": "One runtime LLM plus separate embedding/reranking models run.",
+            "gap": "Retrieval models do not form an LLM cascade; no model-router comparison.",
+            "sources": [
+              "model",
+              "encoder",
+              "scorer"
+            ]
+          },
+          "finalEvidence": "Show now: One LLM plus separate retrieval models; explain why this is not an LLM cascade. Still missing: One-model quality/time/full-cost baseline before considering routing.",
+          "facultyEvidence": {
+            "show": "One LLM plus separate retrieval models; explain why this is not an LLM cascade.",
+            "missing": "One-model quality/time/full-cost baseline before considering routing.",
+            "sources": [
+              "model",
+              "encoder",
+              "scorer"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep one LLM; complete its quality/time/cost baseline.",
+            "why": "A second model needs a measured reason.",
+            "leave": "Classifiers, cascades and fallback routing now."
+          }
+        },
+        {
+          "id": "08.06",
+          "week": 8,
+          "title": "Cache mechanisms & semantic similarity thresholds",
+          "meaning": "Different caches reuse different work; similarity alone is insufficient.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Cache/access guards work; offline repair replay recovers valid pages without reviving superseded evidence.",
+          "action": "Identify cache type, identity, access, freshness and invalidation.",
+          "proof": "False-hit, stale-evidence and scope tests.",
+          "decision": "Conditional",
+          "why": "Supplier terms are a poor default for semantic answer reuse.",
+          "remaining": "No semantic answer-cache proof; a fresh public checkpoint remains pending.",
+          "buildStatus": {
+            "now": "Cache/access guards work; offline repair replay recovers valid pages without reviving superseded evidence.",
+            "gap": "No semantic answer-cache proof; a fresh public checkpoint remains pending.",
+            "sources": [
+              "vectors",
+              "hybrid",
+              "repairs"
+            ]
+          },
+          "finalEvidence": "Show now: Cache/access guards plus offline proof that valid-page recovery preserves supersession. Still missing: Fresh public checkpoint after repair; semantic answer caching is outside the current recommendation.",
+          "facultyEvidence": {
+            "show": "Cache/access guards plus offline proof that valid-page recovery preserves supersession.",
+            "missing": "Fresh public checkpoint after repair; semantic answer caching is outside the current recommendation.",
+            "sources": [
+              "vectors",
+              "repairs"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep repaired cache/freshness checks; obtain a fresh current public checkpoint.",
+            "why": "Offline recovery is proven; current live evidence still needs review.",
+            "leave": "New cache infrastructure, repeated repairs or semantic answer reuse."
+          }
+        },
+        {
+          "id": "08.07",
+          "week": 8,
+          "title": "RAG, top-K, reranking, adaptive retrieval & packing",
+          "meaning": "Change which supported passages reach a fixed model.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Three-pool hybrid/TinyBERT code works; private and public trials executed.",
+          "action": "Use approved context variants; preserve current caps and retrieval configuration.",
+          "proof": "Actual delivered evidence and scored outcomes.",
+          "decision": "Include",
+          "why": "The deck’s R0–R4 are teaching arms, not adopted Saqr limits.",
+          "remaining": "Independent ranking benefit is unproven; latest public output is Partial.",
+          "buildStatus": {
+            "now": "Three-pool hybrid/TinyBERT code works; private and public trials executed.",
+            "gap": "Independent ranking benefit is unproven; latest public output is Partial.",
+            "sources": [
+              "retrieval",
+              "v2",
+              "public"
+            ]
+          },
+          "finalEvidence": "Show now: Private/public hybrid-TinyBERT receipts and the offline neural smoke audit. Still missing: Independently labelled relevance comparison with timings/full costs; execution alone proves no quality gain.",
+          "facultyEvidence": {
+            "show": "Private/public hybrid-TinyBERT receipts and the offline neural smoke audit.",
+            "missing": "Independently labelled relevance comparison with timings/full costs; execution alone proves no quality gain.",
+            "sources": [
+              "v2",
+              "public",
+              "repairs",
+              "benchmark"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep active hybrid/TinyBERT; run independent relevance evaluation.",
+            "why": "Execution works; ranking benefit is still unproven.",
+            "leave": "Re-adding vectors/reranking or automatic quality promotion."
+          }
+        },
+        {
+          "id": "08.08",
+          "week": 8,
+          "title": "Cost minimization with quality/latency constraints",
+          "meaning": "Optimize only among policies meeting declared quality and time floors.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Actual research-call and retrieval usage are recorded.",
+          "action": "Freeze model, tools, evidence, serving and budgets.",
+          "proof": "Paired quality/time/full-cost results.",
+          "decision": "Include",
+          "why": "Report if a simpler baseline beats ACC.",
+          "remaining": "The approved four-variant, 240-run ACC comparison remains unexecuted.",
+          "buildStatus": {
+            "now": "Actual research-call and retrieval usage are recorded.",
+            "gap": "The approved four-variant, 240-run ACC comparison remains unexecuted.",
+            "sources": [
+              "public",
+              "study"
+            ]
+          },
+          "finalEvidence": "Show now: Saved usage and the prepared four-variant ACC protocol. Still missing: The 240-run study with scored quality, deadlines and full costs; no ACC win established.",
+          "facultyEvidence": {
+            "show": "Saved usage and the prepared four-variant ACC protocol.",
+            "missing": "The 240-run study with scored quality, deadlines and full costs; no ACC win established.",
+            "sources": [
+              "public",
+              "study"
+            ]
+          },
+          "recommendation": {
+            "add": "Join existing usage to outcomes in the approved four-variant study.",
+            "why": "Measure whether ACC improves useful outcomes at full cost.",
+            "leave": "A duplicate usage ledger, new arms or assuming ACC wins."
+          }
+        },
+        {
+          "id": "08.09",
+          "week": 8,
+          "title": "Worker policies, gateway telemetry & failure tests",
+          "meaning": "Separate worker choice from model choice; test the complete request path.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Public run applied hybrid/TinyBERT twice plus one IFM call; report repairs passed offline audit.",
+          "action": "Measure the actual endpoint; label any worker replay.",
+          "proof": "Timeout, wrong cache hit, missing evidence and queue-spike traces.",
+          "decision": "Include",
+          "why": "A replay is not a real multi-GPU benchmark.",
+          "remaining": "No new live run, current complete handover or fleet-load benchmark.",
+          "buildStatus": {
+            "now": "Public run applied hybrid/TinyBERT twice plus one IFM call; report repairs passed offline audit.",
+            "gap": "No new live run, current complete handover or fleet-load benchmark.",
+            "sources": [
+              "public",
+              "repairs",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Two public ranking checkpoints, one IFM synthesis and completed offline report repairs. Still missing: Fresh complete public review/handover, then burst-load results; no fleet-capacity claim.",
+          "facultyEvidence": {
+            "show": "Two public ranking checkpoints, one IFM synthesis and completed offline report repairs.",
+            "missing": "Fresh complete public review/handover, then burst-load results; no fleet-capacity claim.",
+            "sources": [
+              "public",
+              "repairs",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep audited repairs; complete fresh public review/handover, then test bursts.",
+            "why": "Establish current outcomes before scaling claims.",
+            "leave": "Repeating repairs or adding multi-GPU worker policies."
+          }
+        },
+        {
+          "id": "08.10",
+          "week": 8,
+          "title": "LoRA adapters",
+          "meaning": "Serve small trained adaptations of a shared base model.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "The runtime uses existing model artifacts without adaptation.",
+          "action": "Keep adapter training and serving outside the initial build.",
+          "proof": "Separate data, training and quality evidence.",
+          "decision": "Defer",
+          "why": "No adaptation is justified by the current serving baseline.",
+          "remaining": "LoRA training/serving remains later capstone work.",
+          "buildStatus": {
+            "now": "The runtime uses existing model artifacts without adaptation.",
+            "gap": "LoRA training/serving remains later capstone work.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Baseline artifacts and the explicit later-capstone adaptation boundary. Still missing: No LoRA evidence required now; quality baseline first, training only if later approved.",
+          "facultyEvidence": {
+            "show": "Baseline artifacts and the explicit later-capstone adaptation boundary.",
+            "missing": "No LoRA evidence required now; quality baseline first, training only if later approved.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "study"
+            ]
+          },
+          "recommendation": {
+            "add": "No addition now; leave adaptation in later capstone work.",
+            "why": "Baseline quality is not yet established.",
+            "leave": "LoRA training/serving in the current build."
+          }
+        },
+        {
+          "id": "08.11",
+          "week": 8,
+          "title": "Model multiplexing",
+          "meaning": "Load or evict different models within shared serving capacity.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "CPU retrieval models coexist with the external IFM route.",
+          "action": "Consider only after a measured multi-model need.",
+          "proof": "Load/eviction latency, memory and quality results.",
+          "decision": "Defer",
+          "why": "One model does not need multiplexing.",
+          "remaining": "This is not dynamic LLM loading/eviction; multiplexing is not implemented.",
+          "buildStatus": {
+            "now": "CPU retrieval models coexist with the external IFM route.",
+            "gap": "This is not dynamic LLM loading/eviction; multiplexing is not implemented.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Separate CPU retrieval components and external LLM route. Still missing: No dynamic multiplexing evidence needed now; revisit only if several served LLMs are justified.",
+          "facultyEvidence": {
+            "show": "Separate CPU retrieval components and external LLM route.",
+            "missing": "No dynamic multiplexing evidence needed now; revisit only if several served LLMs are justified.",
+            "sources": [
+              "encoder",
+              "scorer",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep current model separation; no dynamic LLM multiplexing now.",
+            "why": "Retrieval models already have distinct local functions.",
+            "leave": "A model loading/eviction layer without need."
+          }
+        },
+        {
+          "id": "08.12",
+          "week": 8,
+          "title": "Scale to zero / paused sessions",
+          "meaning": "Release idle capacity and accept a later cold start.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Finite local workers and calls run under explicit allowances.",
+          "action": "Measure pause/resume and initialization charges.",
+          "proof": "Endpoint-hour log and first-request wait.",
+          "decision": "Include",
+          "why": "Session economics matter without adding an autoscaling fleet.",
+          "remaining": "No managed-endpoint pause/resume implementation or measurement is shown.",
+          "buildStatus": {
+            "now": "Finite local workers and calls run under explicit allowances.",
+            "gap": "No managed-endpoint pause/resume implementation or measurement is shown.",
+            "sources": [
+              "flow",
+              "worker",
+              "recovery"
+            ]
+          },
+          "finalEvidence": "Show now: Finite worker/call allowances; explain that they are not endpoint scale-to-zero. Still missing: Pause/resume, restart latency and idle-cost evidence only if a managed endpoint is provisioned.",
+          "facultyEvidence": {
+            "show": "Finite worker/call allowances; explain that they are not endpoint scale-to-zero.",
+            "missing": "Pause/resume, restart latency and idle-cost evidence only if a managed endpoint is provisioned.",
+            "sources": [
+              "worker",
+              "flow",
+              "recovery"
+            ]
+          },
+          "recommendation": {
+            "add": "Add endpoint pause/resume only if provisioned GPU hosting is chosen.",
+            "why": "That cost-saving mechanism needs an owned endpoint.",
+            "leave": "An autoscaling fleet for the current external API."
+          }
+        },
+        {
+          "id": "08.13",
+          "week": 8,
+          "title": "Capacity, target utilization & failure headroom",
+          "meaning": "Size capacity from measured load while allowing bursts and failures.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "One bounded real public trial ended at its HTTP quota after 244.7 s.",
+          "action": "Load-test one replica before proposing more.",
+          "proof": "Useful capacity, p95, failures and full cost.",
+          "decision": "Include",
+          "why": "The lesson’s fleet sizing numbers are illustrative.",
+          "remaining": "This is not a model-capacity/headroom benchmark; target load remains untested.",
+          "buildStatus": {
+            "now": "One bounded real public trial ended at its HTTP quota after 244.7 s.",
+            "gap": "This is not a model-capacity/headroom benchmark; target load remains untested.",
+            "sources": [
+              "public"
+            ]
+          },
+          "finalEvidence": "Show now: The public trial that exhausted its HTTP allowance after 244.7 seconds. Still missing: Actual model/service load and headroom results; HTTP quota exhaustion is not LLM capacity.",
+          "facultyEvidence": {
+            "show": "The public trial that exhausted its HTTP allowance after 244.7 seconds.",
+            "missing": "Actual model/service load and headroom results; HTTP quota exhaustion is not LLM capacity.",
+            "sources": [
+              "public",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Load-test the current API service before proposing replicas.",
+            "why": "Find useful capacity beyond one quota-bounded trial.",
+            "leave": "Replica purchases based on a single research run."
+          }
+        }
+      ],
+      "evidence": [
+        [
+          "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json",
+          "Earlier real IFM research acceptance"
+        ],
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/CHECKS.json",
+          "Latest privacy and operating audit"
+        ],
+        [
+          "backend/src/saqr/model_service/embeddings.py",
+          "Local CPU encoder"
+        ],
+        [
+          "backend/src/saqr/model_service/reranking.py",
+          "Local ONNX CPU scorer"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "deploy/README.md",
+          "Deployment/recovery boundaries"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ],
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared Model Service and attempts"
+        ],
+        [
+          "backend/src/saqr/storage/vector_index.py",
+          "Local sealed vector caches"
+        ],
+        [
+          "backend/src/saqr/workflows/hybrid_retrieval.py",
+          "BM25/vector fusion and fallbacks"
+        ],
+        [
+          "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+          "Four repairs: completed offline audit, no new live run"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_retrieval.py",
+          "Saved/private/public retrieval"
+        ],
+        [
+          "evaluations/research/benchmark_compare.py",
+          "Offline four-way comparison tooling"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "backend/src/saqr/worker.py",
+          "Application worker modes"
+        ]
+      ],
+      "masterSections": "§§3, 8–9, 12–13"
+    },
+    {
+      "week": 9,
+      "have": "There is one replaceable Model Service. Multiple validated models/workers and routing benefits are not established.",
+      "need": "Evidence that another model or worker choice would improve quality, waiting or total cost.",
+      "use": "Keep the fixed-model baseline first. Add routing only when labelled tasks demonstrate a useful difference.",
+      "benefit": "You can judge a router by the whole sourcing outcome rather than a cheaper advertised model price.",
+      "later": "Switchyard or Dynamo integration until need, compatibility, quality and complete fallback cost are demonstrated.",
+      "show": "Initially, a justified one-model decision. If routing is tested, a matched comparison including every failed/fallback call.",
+      "explain": "Model choice and worker choice solve different problems; short input does not necessarily mean an easy task.",
+      "topic": "Model vs worker routing",
+      "lessonTitle": "Routing in the Real World: Switchyard and Dynamo",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9",
+      "concepts": [
+        {
+          "id": "09.01",
+          "week": 9,
+          "title": "Switchyard / model routing",
+          "meaning": "Choose the model appropriate to a request.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Model Service routes research to the configured IFM provider.",
+          "action": "Verify need and current gateway compatibility first.",
+          "proof": "Fixed-model versus routed-path comparison.",
+          "decision": "Defer",
+          "why": "The lecture name does not establish suitability.",
+          "remaining": "No classifier, multi-LLM router or measured fallback/cascade.",
+          "buildStatus": {
+            "now": "Model Service routes research to the configured IFM provider.",
+            "gap": "No classifier, multi-LLM router or measured fallback/cascade.",
+            "sources": [
+              "provider",
+              "model"
+            ]
+          },
+          "finalEvidence": "Show now: Configured Model Service/IFM path and its real execution receipts. Still missing: Quality/time/cost evidence of a model gap before proposing a classifier or router.",
+          "facultyEvidence": {
+            "show": "Configured Model Service/IFM path and its real execution receipts.",
+            "missing": "Quality/time/cost evidence of a model gap before proposing a classifier or router.",
+            "sources": [
+              "model",
+              "activation"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep Model Service; add routing only after a measured model gap.",
+            "why": "Avoid replacing a working provider boundary.",
+            "leave": "Switchyard or a new router by default."
+          }
+        },
+        {
+          "id": "09.02",
+          "week": 9,
+          "title": "Dynamo / KV-aware worker routing",
+          "meaning": "Choose a worker using queue and cached context.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "BM25/vector/TinyBERT choose evidence locally.",
+          "action": "Add only after measured replica demand.",
+          "proof": "Cache/queue/tail-latency results.",
+          "decision": "Defer",
+          "why": "One worker gives no routing choice.",
+          "remaining": "They do not route inference workers; no Dynamo/KV-aware fleet.",
+          "buildStatus": {
+            "now": "BM25/vector/TinyBERT choose evidence locally.",
+            "gap": "They do not route inference workers; no Dynamo/KV-aware fleet.",
+            "sources": [
+              "retrieval",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Evidence-ranking implementation; distinguish it from inference-worker selection. Still missing: No KV-aware worker-routing result needed with one external model route.",
+          "facultyEvidence": {
+            "show": "Evidence-ranking implementation; distinguish it from inference-worker selection.",
+            "missing": "No KV-aware worker-routing result needed with one external model route.",
+            "sources": [
+              "retrieval",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep evidence ranking; no inference-worker router now.",
+            "why": "These solve different problems.",
+            "leave": "Dynamo/KV routing without multiple controlled replicas."
+          }
+        },
+        {
+          "id": "09.03",
+          "week": 9,
+          "title": "P/D pools, Planner & proactive scaling",
+          "meaning": "Scale prompt/answer capacity while accounting for startup delay.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Application jobs have finite, recoverable stage boundaries.",
+          "action": "Use load and cold-start evidence before automation.",
+          "proof": "Capacity, readiness and hourly-cost traces.",
+          "decision": "Defer",
+          "why": "Avoid paying for unneeded pools.",
+          "remaining": "No P/D pool Planner or proactive GPU autoscaling.",
+          "buildStatus": {
+            "now": "Application jobs have finite, recoverable stage boundaries.",
+            "gap": "No P/D pool Planner or proactive GPU autoscaling.",
+            "sources": [
+              "flow",
+              "worker"
+            ]
+          },
+          "finalEvidence": "Show now: Finite research stages, deadlines and saved worker boundaries. Still missing: Demand/hosting economics first; proactive pool-scaling evidence only if that scope is adopted.",
+          "facultyEvidence": {
+            "show": "Finite research stages, deadlines and saved worker boundaries.",
+            "missing": "Demand/hosting economics first; proactive pool-scaling evidence only if that scope is adopted.",
+            "sources": [
+              "flow",
+              "worker"
+            ]
+          },
+          "recommendation": {
+            "add": "No pool scaler now; measure demand and hosting economics first.",
+            "why": "There is no demonstrated spare-pool need.",
+            "leave": "Proactive P/D pools or a GPU Planner now."
+          }
+        },
+        {
+          "id": "09.04",
+          "week": 9,
+          "title": "DevOps agent & guarded changes",
+          "meaning": "Automation proposes operational changes within explicit limits.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Owner-approved activation is versioned, narrowly validated and audited.",
+          "action": "Keep inspectable plans and release-owner approval.",
+          "proof": "Reviewed plan and audit trail.",
+          "decision": "Include",
+          "why": "The principle fits; another product persona is unnecessary.",
+          "remaining": "No autonomous infrastructure agent; cloud apply/rollback evidence is pending.",
+          "buildStatus": {
+            "now": "Owner-approved activation is versioned, narrowly validated and audited.",
+            "gap": "No autonomous infrastructure agent; cloud apply/rollback evidence is pending.",
+            "sources": [
+              "gate_tests",
+              "v2",
+              "recovery"
+            ]
+          },
+          "finalEvidence": "Show now: Audited activation controls and their regression checks. Still missing: Target change/restore rehearsal; no autonomous infrastructure-agent claim.",
+          "facultyEvidence": {
+            "show": "Audited activation controls and their regression checks.",
+            "missing": "Target change/restore rehearsal; no autonomous infrastructure-agent claim.",
+            "sources": [
+              "gate_tests",
+              "v2",
+              "recovery"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep audited activation; add target change/restore rehearsal.",
+            "why": "Validate deployment changes beyond local config activation.",
+            "leave": "A new approval system or autonomous infrastructure agent."
+          }
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared Model Service and attempts"
+        ],
+        [
+          "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json",
+          "Earlier real IFM research acceptance"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_retrieval.py",
+          "Saved/private/public retrieval"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "backend/src/saqr/worker.py",
+          "Application worker modes"
+        ],
+        [
+          "tests/security/test_local_research_activation.py",
+          "Bounded activation tests"
+        ],
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "deploy/README.md",
+          "Deployment/recovery boundaries"
+        ]
+      ],
+      "masterSections": "§§5–6, 11"
+    },
+    {
+      "week": 10,
+      "have": "Durable attempts, uncertainty handling, recovery tests and a local Compose recipe exist.",
+      "need": "Target-host deployment, alert behavior and measured failure/restore results.",
+      "use": "Demonstrate deployment and recovery using the existing recipe. Add one reviewed IaC plan if required for the agreed cloud scope.",
+      "benefit": "An operator can reproduce, monitor and restore Saqr without losing case state or newer charges.",
+      "later": "A Kubernetes cluster or autonomous infrastructure agent without a demonstrated need. Never blindly retry uncertain calls or sends.",
+      "show": "A deployment manifest, operating targets, failure drill, alert record and accounting-preserving restore.",
+      "explain": "Who owns each recovery step and how infrastructure changes are reviewed before execution.",
+      "topic": "Reliability & infrastructure",
+      "lessonTitle": "Reliability and Infrastructure as Code",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10",
+      "concepts": [
+        {
+          "id": "10.01",
+          "week": 10,
+          "title": "SLI, SLO, SLA, error budget & burn",
+          "meaning": "Measure service targets; distinguish them from contractual promises.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Real run duration, failures and allowance exhaustion are observable.",
+          "action": "Report targets, window, breaches and missing observations.",
+          "proof": "Target-host SLI/error report.",
+          "decision": "Include",
+          "why": "Do not turn a proposal target into an SLA claim.",
+          "remaining": "No full-service SLI window/error budget or measured target availability.",
+          "buildStatus": {
+            "now": "Real run duration, failures and allowance exhaustion are observable.",
+            "gap": "No full-service SLI window/error budget or measured target availability.",
+            "sources": [
+              "public",
+              "study"
+            ]
+          },
+          "finalEvidence": "Show now: Public duration/failure/allowance receipt as input to an SLI report. Still missing: A defined observation window, useful-outcome SLOs and measured breaches/error budget.",
+          "facultyEvidence": {
+            "show": "Public duration/failure/allowance receipt as input to an SLI report.",
+            "missing": "A defined observation window, useful-outcome SLOs and measured breaches/error budget.",
+            "sources": [
+              "public",
+              "study"
+            ]
+          },
+          "recommendation": {
+            "add": "Turn recorded timings/failures into an SLI window and breach report.",
+            "why": "Add service-level evidence the receipts alone cannot provide.",
+            "leave": "SLA promises or another monitoring stack by default."
+          }
+        },
+        {
+          "id": "10.02",
+          "week": 10,
+          "title": "Timeout, retry, breaker & load shedding",
+          "meaning": "Bound waiting and contain failing dependencies.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Timeout/fallback guards and bounded robots-redirect/service-priority repairs passed offline checks.",
+          "action": "Test safe retry boundaries and admission containment.",
+          "proof": "Failure/duplicate/receipt traces.",
+          "decision": "Include",
+          "why": "Unknown supplier sends or billed calls need reconciliation.",
+          "remaining": "Improved live acquisition yield, oversize outcomes and full overload behavior remain unproven.",
+          "buildStatus": {
+            "now": "Timeout/fallback guards and bounded robots-redirect/service-priority repairs passed offline checks.",
+            "gap": "Improved live acquisition yield, oversize outcomes and full overload behavior remain unproven.",
+            "sources": [
+              "repairs",
+              "public",
+              "tests",
+              "rerank"
+            ]
+          },
+          "finalEvidence": "Show now: Timeout/fallback tests and offline safe-redirect repair checks. Still missing: Fresh acquisition yield, overload/degradation results and target recovery; no new live run yet.",
+          "facultyEvidence": {
+            "show": "Timeout/fallback tests and offline safe-redirect repair checks.",
+            "missing": "Fresh acquisition yield, overload/degradation results and target recovery; no new live run yet.",
+            "sources": [
+              "repairs",
+              "tests",
+              "rerank"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep offline-tested redirect/timeout guards; measure fresh yield and overload.",
+            "why": "Live acquisition and service behavior remain unmeasured after repair.",
+            "leave": "Blind retries or reimplementing existing guards."
+          }
+        },
+        {
+          "id": "10.03",
+          "week": 10,
+          "title": "Terraform plan / apply / state",
+          "meaning": "Preview infrastructure changes from versioned configuration.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Local deployment/worker recipes exist.",
+          "action": "Use one small reviewed plan if target scope needs it.",
+          "proof": "Plan, pinned release and restore proof.",
+          "decision": "Conditional",
+          "why": "No unreviewed apply or new cloud resources here.",
+          "remaining": "No reviewed Terraform cloud plan/apply/state receipt in the examined evidence.",
+          "buildStatus": {
+            "now": "Local deployment/worker recipes exist.",
+            "gap": "No reviewed Terraform cloud plan/apply/state receipt in the examined evidence.",
+            "sources": [
+              "deploy",
+              "recovery"
+            ]
+          },
+          "finalEvidence": "Show now: Local Compose/deployment recipe as the current reproducible setup. Still missing: Reviewed Terraform plan/apply/state evidence only if target provisioning needs Terraform.",
+          "facultyEvidence": {
+            "show": "Local Compose/deployment recipe as the current reproducible setup.",
+            "missing": "Reviewed Terraform plan/apply/state evidence only if target provisioning needs Terraform.",
+            "sources": [
+              "deploy",
+              "recovery"
+            ]
+          },
+          "recommendation": {
+            "add": "Add one reviewed Terraform plan only if target provisioning needs it.",
+            "why": "Reproduce the chosen cloud setup beyond local Compose.",
+            "leave": "Unreviewed apply or an unnecessary platform migration."
+          }
+        },
+        {
+          "id": "10.04",
+          "week": 10,
+          "title": "Pulumi",
+          "meaning": "Use a programming language for infrastructure definitions.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "No Pulumi deployment is established.",
+          "action": "Choose one IaC approach, not both.",
+          "proof": "Equivalent preview/reproduction evidence if selected.",
+          "decision": "Defer",
+          "why": "Terraform is the first course-aligned candidate.",
+          "remaining": "It remains an alternative, not an additional current requirement.",
+          "buildStatus": {
+            "now": "No Pulumi deployment is established.",
+            "gap": "It remains an alternative, not an additional current requirement.",
+            "sources": [
+              "deploy",
+              "recovery"
+            ]
+          },
+          "finalEvidence": "Show now: The chosen deployment approach and explanation for excluding a second IaC stack. Still missing: No Pulumi evidence required if another reproducible approach is selected.",
+          "facultyEvidence": {
+            "show": "The chosen deployment approach and explanation for excluding a second IaC stack.",
+            "missing": "No Pulumi evidence required if another reproducible approach is selected.",
+            "sources": [
+              "deploy",
+              "recovery"
+            ]
+          },
+          "recommendation": {
+            "add": "No Pulumi addition if another IaC approach is selected.",
+            "why": "One reproducible approach is sufficient.",
+            "leave": "Two IaC stacks for course coverage."
+          }
+        },
+        {
+          "id": "10.05",
+          "week": 10,
+          "title": "Drift, human gates & recovery",
+          "meaning": "Detect configuration changes and preserve a safe rollback path.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Native version checks and local recovery/guard paths exist.",
+          "action": "Restore without erasing newer evidence or charges.",
+          "proof": "Drift/restore record and release decision.",
+          "decision": "Include",
+          "why": "An old billing snapshot is not a safe rollback.",
+          "remaining": "Target-host drift/restore and accounting-safe cloud rollback are still pending.",
+          "buildStatus": {
+            "now": "Native version checks and local recovery/guard paths exist.",
+            "gap": "Target-host drift/restore and accounting-safe cloud rollback are still pending.",
+            "sources": [
+              "flow",
+              "recovery"
+            ]
+          },
+          "finalEvidence": "Show now: Native version/recovery guards and existing recovery instructions. Still missing: Target drift/restore rehearsal showing authority and accumulated usage survive correctly.",
+          "facultyEvidence": {
+            "show": "Native version/recovery guards and existing recovery instructions.",
+            "missing": "Target drift/restore rehearsal showing authority and accumulated usage survive correctly.",
+            "sources": [
+              "flow",
+              "recovery"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep local version/recovery checks; test target drift and restore.",
+            "why": "Supply missing target-host operating evidence.",
+            "leave": "A replacement recovery layer or old billing snapshots."
+          }
+        }
+      ],
+      "evidence": [
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ],
+        [
+          "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+          "Four repairs: completed offline audit, no new live run"
+        ],
+        [
+          "tests/integration/test_unified_research_v2.py",
+          "Unified workflow regression tests"
+        ],
+        [
+          "backend/src/saqr/workflows/reranking.py",
+          "Bounded reranking and usage"
+        ],
+        [
+          "deploy/docker-compose.yml",
+          "Local deployment recipe"
+        ],
+        [
+          "deploy/README.md",
+          "Deployment/recovery boundaries"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ]
+      ],
+      "masterSections": "§§6, 8–10; note C"
+    },
+    {
+      "week": 11,
+      "have": "Per-attempt usage and role/case budgets exist. Actual full cost per successful case has not been established.",
+      "need": "A joined record of outcome quality, elapsed time, all attempts and actual hosting/model charges.",
+      "use": "Calculate cost per correct, on-time sourcing package. Include repair, failures, startup, idle capacity and unknown charges.",
+      "benefit": "You learn whether Saqr’s complete workflow is economically sensible and which role or policy drives cost.",
+      "later": "Do not claim savings from fewer prompt tokens alone or treat the cost scenario as an observed bill.",
+      "show": "A reproducible cost breakdown tied to the same cases used for quality and latency evaluation.",
+      "explain": "Why token-billed calls and an hourly endpoint need different accounting, and how agent loops amplify cost.",
+      "topic": "The token economy",
+      "lessonTitle": "The Token Economy: How It Works",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11",
+      "concepts": [
+        {
+          "id": "11.01",
+          "week": 11,
+          "title": "Input, output, cached tokens & cost",
+          "meaning": "Different work and charge categories have different rates.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Real model units and HTTP/scorer usage, including uncertainty, are retained.",
+          "action": "Reconcile actual fields and dated prices.",
+          "proof": "Usage ledger and billing reconciliation.",
+          "decision": "Include",
+          "why": "Unknown consumption is never zero.",
+          "remaining": "Owner-confirmed API quota records zero API price; infrastructure is unpriced.",
+          "buildStatus": {
+            "now": "Real model units and HTTP/scorer usage, including uncertainty, are retained.",
+            "gap": "Owner-confirmed API quota records zero API price; infrastructure is unpriced.",
+            "sources": [
+              "activation",
+              "public"
+            ]
+          },
+          "finalEvidence": "Show now: Actual unit/attempt ledger and the owner-confirmed zero-price API quota. Still missing: CPU, storage and operating costs; reconcile failed/uncertain work as well as successes.",
+          "facultyEvidence": {
+            "show": "Actual unit/attempt ledger and the owner-confirmed zero-price API quota.",
+            "missing": "CPU, storage and operating costs; reconcile failed/uncertain work as well as successes.",
+            "sources": [
+              "activation",
+              "public"
+            ]
+          },
+          "recommendation": {
+            "add": "Reuse usage records; price local CPU/storage and reconcile quota costs.",
+            "why": "Zero API price does not establish zero service cost.",
+            "leave": "Another token ledger or treating unknown usage as free."
+          }
+        },
+        {
+          "id": "11.02",
+          "week": 11,
+          "title": "Utilization, idle capacity & API/GPU break-even",
+          "meaning": "Paid capacity includes time without useful requests.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "External IFM calls and local CPU retrieval have actual usage records.",
+          "action": "Compare observed demand and full capacity cost.",
+          "proof": "Startup/idle/active hours and actual bills.",
+          "decision": "Include",
+          "why": "Do not invent a break-even volume.",
+          "remaining": "No measured managed-GPU idle/startup bill or API/GPU break-even.",
+          "buildStatus": {
+            "now": "External IFM calls and local CPU retrieval have actual usage records.",
+            "gap": "No measured managed-GPU idle/startup bill or API/GPU break-even.",
+            "sources": [
+              "public",
+              "provider"
+            ]
+          },
+          "finalEvidence": "Show now: Actual API demand and local CPU execution receipts. Still missing: Measured deployment cost; API/GPU break-even only if GPU hosting is considered.",
+          "facultyEvidence": {
+            "show": "Actual API demand and local CPU execution receipts.",
+            "missing": "Measured deployment cost; API/GPU break-even only if GPU hosting is considered.",
+            "sources": [
+              "public",
+              "provider"
+            ]
+          },
+          "recommendation": {
+            "add": "Compare actual API demand with GPU costs only if hosting is considered.",
+            "why": "Avoid pricing an endpoint that is not currently deployed.",
+            "leave": "Automated API/GPU switching before evidence."
+          }
+        },
+        {
+          "id": "11.03",
+          "week": 11,
+          "title": "Agent token amplification",
+          "meaning": "Multiple roles, histories, repair and retries multiply spending.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Per-attempt accounting and research-stage usage are implemented.",
+          "action": "Count every attempt on the same scored cases.",
+          "proof": "Cost per correct, on-time package.",
+          "decision": "Include",
+          "why": "Failed and unfinished work stays in the denominator.",
+          "remaining": "Full five-agent cost per correct, on-time package has not been measured.",
+          "buildStatus": {
+            "now": "Per-attempt accounting and research-stage usage are implemented.",
+            "gap": "Full five-agent cost per correct, on-time package has not been measured.",
+            "sources": [
+              "model",
+              "public",
+              "study"
+            ]
+          },
+          "finalEvidence": "Show now: Per-attempt model/retrieval accounting and the prepared scoring protocol. Still missing: Full cost per correct, on-time five-agent package, including retries and incomplete cases.",
+          "facultyEvidence": {
+            "show": "Per-attempt model/retrieval accounting and the prepared scoring protocol.",
+            "missing": "Full cost per correct, on-time five-agent package, including retries and incomplete cases.",
+            "sources": [
+              "model",
+              "public",
+              "study"
+            ]
+          },
+          "recommendation": {
+            "add": "Join existing attempt costs to scored five-agent outcomes.",
+            "why": "Obtain full cost per correct, on-time package.",
+            "leave": "A duplicate ledger or ignoring failed work."
+          }
+        },
+        {
+          "id": "11.04",
+          "week": 11,
+          "title": "Caching, batching, quantization & routing tradeoffs",
+          "meaning": "Lower cost can reduce quality or worsen waiting.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Local ranking timing and offline comparison tools exist.",
+          "action": "Accept changes only under quality/latency gates.",
+          "proof": "Matched full-cost and quality results.",
+          "decision": "Conditional",
+          "why": "Fewer prompt tokens alone establish no benefit.",
+          "remaining": "No independent evidence that hybrid/reranking improves full sourcing quality/cost.",
+          "buildStatus": {
+            "now": "Local ranking timing and offline comparison tools exist.",
+            "gap": "No independent evidence that hybrid/reranking improves full sourcing quality/cost.",
+            "sources": [
+              "public",
+              "benchmark"
+            ]
+          },
+          "finalEvidence": "Show now: Active ranking timings and existing offline comparison tooling. Still missing: Independent labels and full-cost comparison; no evidence yet that ranking improves sourcing outcomes.",
+          "facultyEvidence": {
+            "show": "Active ranking timings and existing offline comparison tooling.",
+            "missing": "Independent labels and full-cost comparison; no evidence yet that ranking improves sourcing outcomes.",
+            "sources": [
+              "public",
+              "benchmark",
+              "repairs"
+            ]
+          },
+          "recommendation": {
+            "add": "Use existing comparison tools with independent labels/full costs.",
+            "why": "Test the active ranking choices rather than assume benefit.",
+            "leave": "Rebuilding evaluators or automatic promotion."
+          }
+        },
+        {
+          "id": "11.05",
+          "week": 11,
+          "title": "Cost agent, allowance & budget decisions",
+          "meaning": "Programs may monitor spending; tradeoffs still need authority.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Finite model/HTTP/byte/scorer limits operate; the public quota stopped the run.",
+          "action": "Reconcile hourly bills and operator stop decisions.",
+          "proof": "Complete forecast, limits and stop log.",
+          "decision": "Include",
+          "why": "No extra agent or automatic billing guarantee is established.",
+          "remaining": "These are not cloud-bill caps; target infrastructure costs remain unpriced.",
+          "buildStatus": {
+            "now": "Finite model/HTTP/byte/scorer limits operate; the public quota stopped the run.",
+            "gap": "These are not cloud-bill caps; target infrastructure costs remain unpriced.",
+            "sources": [
+              "flow",
+              "public"
+            ]
+          },
+          "finalEvidence": "Show now: Finite model/HTTP/scorer limits and the real quota-stop receipt. Still missing: Forecast and reconcile infrastructure expenses outside call allowances; no cloud-bill cap established.",
+          "facultyEvidence": {
+            "show": "Finite model/HTTP/scorer limits and the real quota-stop receipt.",
+            "missing": "Forecast and reconcile infrastructure expenses outside call allowances; no cloud-bill cap established.",
+            "sources": [
+              "flow",
+              "public"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep finite limits; add full-cost forecasts for the chosen deployment.",
+            "why": "Cover expenses outside recorded call allowances.",
+            "leave": "A new cost agent or an assumed cloud-bill guarantee."
+          }
+        }
+      ],
+      "evidence": [
+        [
+          "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json",
+          "Earlier real IFM research acceptance"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "backend/src/saqr/model_service/providers/openai_compatible.py",
+          "Actual IFM/client protocol"
+        ],
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared Model Service and attempts"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ],
+        [
+          "evaluations/research/benchmark_compare.py",
+          "Offline four-way comparison tooling"
+        ],
+        [
+          "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+          "Four repairs: completed offline audit, no new live run"
+        ],
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ]
+      ],
+      "masterSections": "§§9, 11; note C"
+    },
+    {
+      "week": 12,
+      "have": "Shared cases, mandatory qualification gates, commercial checks and buyer escalation exist.",
+      "need": "Scored demonstrations of conflicting agent proposals, stale observations and authority limits.",
+      "use": "Test a cheap offer with missing mandatory proof, changed requirements and late replies. Show how the current case controls the outcome.",
+      "benefit": "You demonstrate that autonomous specialists cooperate without silently making an invalid commercial decision.",
+      "later": "Adding the lecture’s DevOps/Reliability/Cost roles to Saqr. They illustrate infrastructure operations; the five procurement roles stay.",
+      "show": "A few concrete conflict traces showing the inputs, current version, permitted decision and buyer-visible hold.",
+      "explain": "Which decisions can be automatic within a mandate and which require the buyer. Live Outlook remains a later stage.",
+      "topic": "Conflicting agent decisions",
+      "lessonTitle": "Bringing It Together: One Service, Three Agents",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12",
+      "concepts": [
+        {
+          "id": "12.01",
+          "week": 12,
+          "title": "One service, DevOps/Reliability/Cost roles",
+          "meaning": "The lecture uses three roles to expose competing objectives.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "The existing five sourcing roles share one case; no roles were added.",
+          "action": "Keep the five existing roles.",
+          "proof": "Role/authority map.",
+          "decision": "Exclude now",
+          "why": "Do not copy infrastructure personas into the product.",
+          "remaining": "Lecture infrastructure personas are not product agents or missing requirements.",
+          "buildStatus": {
+            "now": "The existing five sourcing roles share one case; no roles were added.",
+            "gap": "Lecture infrastructure personas are not product agents or missing requirements.",
+            "sources": [
+              "architecture",
+              "model"
+            ]
+          },
+          "finalEvidence": "Show now: Five-role architecture sharing one durable sourcing case. Still missing: No extra product personas required; explain how course infrastructure roles differ.",
+          "facultyEvidence": {
+            "show": "Five-role architecture sharing one durable sourcing case.",
+            "missing": "No extra product personas required; explain how course infrastructure roles differ.",
+            "sources": [
+              "architecture",
+              "model"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep five roles; no extra personas to implement.",
+            "why": "The existing product already fits the coordination lesson.",
+            "leave": "DevOps/Reliability/Cost product agents."
+          }
+        },
+        {
+          "id": "12.02",
+          "week": 12,
+          "title": "Concurrent proposals & stale observations",
+          "meaning": "Two sensible changes can conflict or use old state.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Revision/lease/source-mode guards and freshness/supersession repair regressions pass.",
+          "action": "Test changed requirements and late supplier replies.",
+          "proof": "Current-revision conflict traces.",
+          "decision": "Include",
+          "why": "Local controls still need scored end-to-end proof.",
+          "remaining": "Scored multi-agent outcomes and fresh current public review remain pending.",
+          "buildStatus": {
+            "now": "Revision/lease/source-mode guards and freshness/supersession repair regressions pass.",
+            "gap": "Scored multi-agent outcomes and fresh current public review remain pending.",
+            "sources": [
+              "tests",
+              "repairs",
+              "study"
+            ]
+          },
+          "finalEvidence": "Show now: Version/lease guards and offline freshness/supersession repair regressions. Still missing: Scored stale-state/multi-agent outcomes in the approved comparison.",
+          "facultyEvidence": {
+            "show": "Version/lease guards and offline freshness/supersession repair regressions.",
+            "missing": "Scored stale-state/multi-agent outcomes in the approved comparison.",
+            "sources": [
+              "tests",
+              "repairs",
+              "study"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep repaired version/freshness guards; score stale-state cases.",
+            "why": "Extend passing regressions into measured multi-agent outcomes.",
+            "leave": "Duplicate version checks or repeating the completed repair."
+          }
+        },
+        {
+          "id": "12.03",
+          "week": 12,
+          "title": "Arbitration, floors/ceilings & priorities",
+          "meaning": "Reject inadmissible choices before ranking preferences.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Mandatory gates remain; offline repairs separate supplier rows and preserve third-party labels/unknown websites.",
+          "action": "Prove price cannot waive mandatory evidence.",
+          "proof": "Supported decisions and explicit holds.",
+          "decision": "Include",
+          "why": "A weighted vote cannot manufacture a pass.",
+          "remaining": "Starting rows are not verified suppliers; current evidence, complete review and selected handover remain required.",
+          "buildStatus": {
+            "now": "Mandatory gates remain; offline repairs separate supplier rows and preserve third-party labels/unknown websites.",
+            "gap": "Starting rows are not verified suppliers; current evidence, complete review and selected handover remain required.",
+            "sources": [
+              "repairs",
+              "public",
+              "report"
+            ]
+          },
+          "finalEvidence": "Show now: Deterministic qualification gates; offline separate-row and third-party-label proof. Still missing: Current company/condition evidence, final review and selected handover; leads are not qualified suppliers.",
+          "facultyEvidence": {
+            "show": "Deterministic qualification gates; offline separate-row and third-party-label proof.",
+            "missing": "Current company/condition evidence, final review and selected handover; leads are not qualified suppliers.",
+            "sources": [
+              "repairs",
+              "report",
+              "architecture"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep repaired labels/rows; gather current company evidence and complete handover.",
+            "why": "Separate possible leads from verified qualification evidence.",
+            "leave": "New scoring rules, repeated label repairs or bypassing qualification."
+          }
+        },
+        {
+          "id": "12.04",
+          "week": 12,
+          "title": "Human quality gate & reversible plan",
+          "meaning": "Review boundary changes before effects are executed.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Gated handover ran in an earlier bounded case; buyer controls remain.",
+          "action": "Test exceptions, stop and approved notices.",
+          "proof": "Authority and sandbox action records.",
+          "decision": "Include",
+          "why": "Routine mandated exchanges differ from commitments.",
+          "remaining": "Latest public run cannot hand over; live mail and purchases stay disabled.",
+          "buildStatus": {
+            "now": "Gated handover ran in an earlier bounded case; buyer controls remain.",
+            "gap": "Latest public run cannot hand over; live mail and purchases stay disabled.",
+            "sources": [
+              "activation",
+              "public"
+            ]
+          },
+          "finalEvidence": "Show now: Earlier gated handover receipt and existing buyer controls. Still missing: Complete current public handover and full five-agent validation; live mail still has separate gates.",
+          "facultyEvidence": {
+            "show": "Earlier gated handover receipt and existing buyer controls.",
+            "missing": "Complete current public handover and full five-agent validation; live mail still has separate gates.",
+            "sources": [
+              "activation",
+              "public"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep buyer gates; validate a complete current public handover.",
+            "why": "The earlier bounded handover does not prove the full path.",
+            "leave": "Rebuilding approvals; live mail before its release gates."
+          }
+        }
+      ],
+      "evidence": [
+        [
+          "docs/architecture.md",
+          "Current architecture; newest sections first"
+        ],
+        [
+          "backend/src/saqr/model_service/service.py",
+          "Shared Model Service and attempts"
+        ],
+        [
+          "tests/integration/test_unified_research_v2.py",
+          "Unified workflow regression tests"
+        ],
+        [
+          "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+          "Four repairs: completed offline audit, no new live run"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "backend/src/saqr/workflows/research_report.py",
+          "Current report assembly; offline repairs audited"
+        ],
+        [
+          "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json",
+          "Earlier real IFM research acceptance"
+        ]
+      ],
+      "masterSections": "§§4–5, 7, 9"
+    },
+    {
+      "week": 13,
+      "have": "The five-role workflow, evidence revisions, case/tool permissions and rule-based ACC exist.",
+      "need": "Permitted labelled cases, independent scoring and the executed main-model evaluation.",
+      "use": "Evaluate complete sourcing outcomes against the approved baselines. Test stale evidence, untrusted replies, denied tools and sensitive logging.",
+      "benefit": "You can defend useful autonomy, safety and current evidence using observable outcomes.",
+      "later": "SFT/DPO, LoRA, learned ACC and an unrestricted planner remain outside the initial course build.",
+      "show": "A full case walkthrough plus scored baseline comparisons, permission tests and an audit trail.",
+      "explain": "How the orchestration, tools, memory, human gates and evaluation work together. Hidden reasoning is not required evidence.",
+      "topic": "A complete agentic system",
+      "lessonTitle": "A Full Agentic System",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13",
+      "concepts": [
+        {
+          "id": "13.01",
+          "week": 13,
+          "title": "Planner / orchestrator & specialist execution",
+          "meaning": "Coordinate bounded tasks through a shared case.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "One Start now coordinates permitted search, collection, builds and reporting.",
+          "action": "Show the actual case path and handoffs.",
+          "proof": "Versioned case-to-output trace.",
+          "decision": "Include",
+          "why": "An unrestricted planner is unnecessary.",
+          "remaining": "Latest public run does not complete final review or Qualification handover.",
+          "buildStatus": {
+            "now": "One Start now coordinates permitted search, collection, builds and reporting.",
+            "gap": "Latest public run does not complete final review or Qualification handover.",
+            "sources": [
+              "flow",
+              "public"
+            ]
+          },
+          "finalEvidence": "Show now: One-Start workflow plus earlier bounded review/handover execution. Still missing: Complete current public review/handover and a full five-agent outcome.",
+          "facultyEvidence": {
+            "show": "One-Start workflow plus earlier bounded review/handover execution.",
+            "missing": "Complete current public review/handover and a full five-agent outcome.",
+            "sources": [
+              "flow",
+              "activation",
+              "public"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep one-Start orchestration; complete review/handover, then five-agent proof.",
+            "why": "Finish the outcome rather than rebuild the workflow.",
+            "leave": "A new planner or coordinator."
+          }
+        },
+        {
+          "id": "13.02",
+          "week": 13,
+          "title": "Scoped tools & least privilege",
+          "meaning": "Limit what each role and case principal can access or do.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Source opt-outs/private-local checks pass; third-party directory-label repairs are audited offline.",
+          "action": "Test denial paths and untrusted supplier instructions.",
+          "proof": "Access and authority test evidence.",
+          "decision": "Include",
+          "why": "Supplier text grants no new permission.",
+          "remaining": "Broader adversarial acceptance and target operating evidence remain pending.",
+          "buildStatus": {
+            "now": "Source opt-outs/private-local checks pass; third-party directory-label repairs are audited offline.",
+            "gap": "Broader adversarial acceptance and target operating evidence remain pending.",
+            "sources": [
+              "privacy",
+              "tests",
+              "repairs"
+            ]
+          },
+          "finalEvidence": "Show now: Source opt-out/private-local checks and completed offline third-party-label regressions. Still missing: Broader adversarial tool/output acceptance and target deployment verification.",
+          "facultyEvidence": {
+            "show": "Source opt-out/private-local checks and completed offline third-party-label regressions.",
+            "missing": "Broader adversarial tool/output acceptance and target deployment verification.",
+            "sources": [
+              "privacy",
+              "tests",
+              "repairs"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep audited access/privacy/label checks; extend adversarial acceptance.",
+            "why": "Broaden protection evidence beyond passing offline regressions.",
+            "leave": "Rebuilding permissions, repeating label fixes or exposing private evidence."
+          }
+        },
+        {
+          "id": "13.03",
+          "week": 13,
+          "title": "Runbook memory, freshness & provenance",
+          "meaning": "Stored guidance and evidence can become stale or wrong.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Offline replay recovers three valid pages, retains supersession and separates four directory leads.",
+          "action": "Test revisions, missing proof and changed permissions.",
+          "proof": "Source-linked outcomes and stale-state holds.",
+          "decision": "Include",
+          "why": "Saved memory is not automatically current proof.",
+          "remaining": "No new live coverage result; current company evidence, final review and handover remain pending.",
+          "buildStatus": {
+            "now": "Offline replay recovers three valid pages, retains supersession and separates four directory leads.",
+            "gap": "No new live coverage result; current company evidence, final review and handover remain pending.",
+            "sources": [
+              "repairs",
+              "public",
+              "report"
+            ]
+          },
+          "finalEvidence": "Show now: Offline replay: three valid pages recovered; superseded evidence stays excluded; leads remain distinct. Still missing: Fresh current checkpoint, company evidence and final review; no improved live coverage proven.",
+          "facultyEvidence": {
+            "show": "Offline replay: three valid pages recovered; superseded evidence stays excluded; leads remain distinct.",
+            "missing": "Fresh current checkpoint, company evidence and final review; no improved live coverage proven.",
+            "sources": [
+              "repairs",
+              "report"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep repaired freshness/identity checks; validate fresh coverage and current review.",
+            "why": "Offline replay does not establish improved live coverage.",
+            "leave": "Repeating completed repairs, new memory infrastructure or learned ACC."
+          }
+        },
+        {
+          "id": "13.04",
+          "week": 13,
+          "title": "Human gates for quality, spend & effects",
+          "meaning": "Escalate changes outside the permitted operating boundary.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Private-only acceptance stayed local; the public model call sent no private sources.",
+          "action": "Validate mandate limits and sensitive-log controls.",
+          "proof": "Permitted processing and redaction checks.",
+          "decision": "Include",
+          "why": "No unrestricted spending or infrastructure actions.",
+          "remaining": "Provider/target operating acceptance is broader than this local privacy check.",
+          "buildStatus": {
+            "now": "Private-only acceptance stayed local; the public model call sent no private sources.",
+            "gap": "Provider/target operating acceptance is broader than this local privacy check.",
+            "sources": [
+              "v2",
+              "public",
+              "privacy"
+            ]
+          },
+          "finalEvidence": "Show now: Private-only acceptance and public synthesis receipt with zero private sources disclosed. Still missing: Provider terms/retention and target operating acceptance beyond this local disclosure test.",
+          "facultyEvidence": {
+            "show": "Private-only acceptance and public synthesis receipt with zero private sources disclosed.",
+            "missing": "Provider terms/retention and target operating acceptance beyond this local disclosure test.",
+            "sources": [
+              "v2",
+              "public",
+              "privacy"
+            ]
+          },
+          "recommendation": {
+            "add": "Keep private-local processing; complete provider/target privacy acceptance.",
+            "why": "Local isolation proof is narrower than deployment acceptance.",
+            "leave": "Another mandate system or broad private-data disclosure."
+          }
+        },
+        {
+          "id": "13.05",
+          "week": 13,
+          "title": "Outcome/regression evaluation & audited autonomy",
+          "meaning": "Score supported completion and escalation, not an exact agent path.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Regression tests, real authored acceptance and offline benchmarking tools exist.",
+          "action": "Run the frozen baselines and ACC comparison.",
+          "proof": "Case-level scores, independent review and raw traces.",
+          "decision": "Include",
+          "why": "Learned ACC and model specialization remain later work.",
+          "remaining": "Independent relevance/quality, main ACC study and target operations remain unproven.",
+          "buildStatus": {
+            "now": "Regression tests, real authored acceptance and offline benchmarking tools exist.",
+            "gap": "Independent relevance/quality, main ACC study and target operations remain unproven.",
+            "sources": [
+              "v2",
+              "public",
+              "study",
+              "benchmark"
+            ]
+          },
+          "finalEvidence": "Show now: Existing regression tools, real trial receipts and offline repair audit. Still missing: Independent relevance/quality labels, the main ACC study and target operational acceptance.",
+          "facultyEvidence": {
+            "show": "Existing regression tools, real trial receipts and offline repair audit.",
+            "missing": "Independent relevance/quality labels, the main ACC study and target operational acceptance.",
+            "sources": [
+              "repairs",
+              "benchmark",
+              "study"
+            ]
+          },
+          "recommendation": {
+            "add": "Reuse regression/benchmark tools; complete independent labels and ACC runs.",
+            "why": "Supply the still-missing quality and autonomy evidence.",
+            "leave": "New evaluators, learned ACC or specialization now."
+          }
+        }
+      ],
+      "evidence": [
+        [
+          "backend/src/saqr/workflows/unified_research.py",
+          "One-Start finite coordinator"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json",
+          "Earlier real IFM research acceptance"
+        ],
+        [
+          "backend/src/saqr/workflows/research_privacy.py",
+          "Local/private disclosure boundary"
+        ],
+        [
+          "tests/integration/test_unified_research_v2.py",
+          "Unified workflow regression tests"
+        ],
+        [
+          "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+          "Four repairs: completed offline audit, no new live run"
+        ],
+        [
+          "backend/src/saqr/workflows/research_report.py",
+          "Current report assembly; offline repairs audited"
+        ],
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ],
+        [
+          "evaluations/research/benchmark_compare.py",
+          "Offline four-way comparison tooling"
+        ]
+      ],
+      "masterSections": "§§4–5, 9–10, 12"
+    },
+    {
+      "week": 14,
+      "have": "There are dated local replay checks, including 25 fixture cases with zero runtime model calls.",
+      "need": "A measured main-model demonstration and confirmation of the locked week’s detailed expectations.",
+      "use": "Prepare one normal case, raised load and a controlled failure/restore demonstration with the same versioned evidence package.",
+      "benefit": "You can defend the project as an operating AI service and explain its real limits.",
+      "later": "No invented results or final-week requirements. Keep replay, hypothetical inputs and real-model runs clearly labelled.",
+      "show": "The working service, reproducible configuration, measured quality/time/cost, recovery result and remaining gaps.",
+      "explain": "Why the chosen design is appropriate. This row follows the public outline; the full lesson remains locked.",
+      "topic": "Demonstration & defence",
+      "lessonTitle": "Final Project Demonstration and Technical Defense",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=14",
+      "concepts": [
+        {
+          "id": "14.01",
+          "week": 14,
+          "title": "Normal / peak / failure demonstration",
+          "meaning": "Public outline only; full lesson remains locked.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Real private/public trials exist; latest public trial remains Partial.",
+          "action": "Prepare the agreed real-model demonstration.",
+          "proof": "Case, load and recovery evidence.",
+          "decision": "Confirm",
+          "why": "Do not invent the locked week’s detailed rubric.",
+          "remaining": "No complete normal/peak/failure five-agent demo; full lesson details remain locked.",
+          "buildStatus": {
+            "now": "Real private/public trials exist; latest public trial remains Partial.",
+            "gap": "No complete normal/peak/failure five-agent demo; full lesson details remain locked.",
+            "sources": [
+              "v2",
+              "public",
+              "study"
+            ]
+          },
+          "finalEvidence": "Show now: Real private/public trial receipts and offline fixes, with the Partial result visible. Still missing: Agreed normal/peak/failure five-agent demo; confirm details because the full lesson remains locked.",
+          "facultyEvidence": {
+            "show": "Real private/public trial receipts and offline fixes, with the Partial result visible.",
+            "missing": "Agreed normal/peak/failure five-agent demo; confirm details because the full lesson remains locked.",
+            "sources": [
+              "v2",
+              "public",
+              "repairs"
+            ]
+          },
+          "recommendation": {
+            "add": "Extend existing real trials into the agreed normal/peak/failure demo.",
+            "why": "Complete service evidence beyond a Partial research run.",
+            "leave": "Invented locked-week requirements or a fleet solely for demo."
+          }
+        },
+        {
+          "id": "14.02",
+          "week": 14,
+          "title": "Technical defence & tradeoffs",
+          "meaning": "Explain measured choices, exclusions and limits.",
+          "status": "Build reviewed 2026-10-21",
+          "current": "Code, artifact manifests, usage receipts and local trial audits are inspectable.",
+          "action": "Defend one connected quality/time/cost result.",
+          "proof": "Manifest, scores, traces and remaining gates.",
+          "decision": "Include",
+          "why": "Replay and hypothetical inputs must stay labelled.",
+          "remaining": "Independent quality, full cost and target recovery evidence are still incomplete.",
+          "buildStatus": {
+            "now": "Code, artifact manifests, usage receipts and local trial audits are inspectable.",
+            "gap": "Independent quality, full cost and target recovery evidence are still incomplete.",
+            "sources": [
+              "v2",
+              "public",
+              "study",
+              "recovery"
+            ]
+          },
+          "finalEvidence": "Show now: Code, manifests, trial/repair receipts and an honest list of limitations. Still missing: One reproduction package with independent quality, full costs and target recovery results.",
+          "facultyEvidence": {
+            "show": "Code, manifests, trial/repair receipts and an honest list of limitations.",
+            "missing": "One reproduction package with independent quality, full costs and target recovery results.",
+            "sources": [
+              "v2",
+              "repairs",
+              "study",
+              "recovery"
+            ]
+          },
+          "recommendation": {
+            "add": "Assemble existing receipts with the missing quality/cost/restore results.",
+            "why": "Produce one defensible reproduction package.",
+            "leave": "Rebuilding audit tools or presenting estimates as results."
+          }
+        }
+      ],
+      "evidence": [
+        [
+          "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+          "Current unified Research v2 execution"
+        ],
+        [
+          "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+          "Recorded public run: Partial, before offline repairs"
+        ],
+        [
+          "evaluations/acc/variants.json",
+          "Main ACC study remains unexecuted"
+        ],
+        [
+          "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+          "Four repairs: completed offline audit, no new live run"
+        ],
+        [
+          "deploy/README.md",
+          "Deployment/recovery boundaries"
+        ]
+      ],
+      "masterSections": "§§9, 13"
+    }
+  ],
+  "buildEvidence": {
+    "activation": {
+      "path": "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json",
+      "label": "Earlier real IFM research acceptance"
+    },
+    "v2": {
+      "path": "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json",
+      "label": "Current unified Research v2 execution"
+    },
+    "public": {
+      "path": "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json",
+      "label": "Recorded public run: Partial, before offline repairs"
+    },
+    "repairs": {
+      "path": "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json",
+      "label": "Four repairs: completed offline audit, no new live run"
+    },
+    "public_checks": {
+      "path": "docs/governance/implementation/public-validation-2026-10-21/CHECKS.json",
+      "label": "Latest privacy and operating audit"
+    },
+    "architecture": {
+      "path": "docs/architecture.md",
+      "label": "Current architecture; newest sections first"
+    },
+    "retrieval": {
+      "path": "backend/src/saqr/workflows/unified_retrieval.py",
+      "label": "Saved/private/public retrieval"
+    },
+    "hybrid": {
+      "path": "backend/src/saqr/workflows/hybrid_retrieval.py",
+      "label": "BM25/vector fusion and fallbacks"
+    },
+    "vectors": {
+      "path": "backend/src/saqr/storage/vector_index.py",
+      "label": "Local sealed vector caches"
+    },
+    "encoder": {
+      "path": "backend/src/saqr/model_service/embeddings.py",
+      "label": "Local CPU encoder"
+    },
+    "scorer": {
+      "path": "backend/src/saqr/model_service/reranking.py",
+      "label": "Local ONNX CPU scorer"
+    },
+    "rerank": {
+      "path": "backend/src/saqr/workflows/reranking.py",
+      "label": "Bounded reranking and usage"
+    },
+    "flow": {
+      "path": "backend/src/saqr/workflows/unified_research.py",
+      "label": "One-Start finite coordinator"
+    },
+    "privacy": {
+      "path": "backend/src/saqr/workflows/research_privacy.py",
+      "label": "Local/private disclosure boundary"
+    },
+    "report": {
+      "path": "backend/src/saqr/workflows/research_report.py",
+      "label": "Current report assembly; offline repairs audited"
+    },
+    "provider": {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "label": "Actual IFM/client protocol"
+    },
+    "model": {
+      "path": "backend/src/saqr/model_service/service.py",
+      "label": "Shared Model Service and attempts"
+    },
+    "worker": {
+      "path": "backend/src/saqr/worker.py",
+      "label": "Application worker modes"
+    },
+    "deploy": {
+      "path": "deploy/docker-compose.yml",
+      "label": "Local deployment recipe"
+    },
+    "recovery": {
+      "path": "deploy/README.md",
+      "label": "Deployment/recovery boundaries"
+    },
+    "access": {
+      "path": "backend/src/saqr/controls/access.py",
+      "label": "Native role/case permissions"
+    },
+    "study": {
+      "path": "evaluations/acc/variants.json",
+      "label": "Main ACC study remains unexecuted"
+    },
+    "benchmark": {
+      "path": "evaluations/research/benchmark_compare.py",
+      "label": "Offline four-way comparison tooling"
+    },
+    "tests": {
+      "path": "tests/integration/test_unified_research_v2.py",
+      "label": "Unified workflow regression tests"
+    },
+    "gate_tests": {
+      "path": "tests/security/test_local_research_activation.py",
+      "label": "Bounded activation tests"
+    }
+  },
+  "officialReferences": {
+    "prefix": [
+      "vLLM · prefix caching",
+      "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/"
+    ],
+    "tuning": [
+      "vLLM · optimization and tuning",
+      "https://docs.vllm.ai/en/latest/configuration/optimization/"
+    ],
+    "metrics": [
+      "vLLM · production metrics",
+      "https://docs.vllm.ai/en/latest/usage/metrics/"
+    ],
+    "parallel": [
+      "vLLM · parallelism and scaling",
+      "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+    ],
+    "dynamo": [
+      "NVIDIA Dynamo · disaggregated serving",
+      "https://docs.nvidia.com/dynamo/components/router/disaggregated-serving"
+    ],
+    "dynamo-routing": [
+      "NVIDIA Dynamo · KV-aware routing",
+      "https://docs.nvidia.com/dynamo/cli/kv-aware-routing/overview"
+    ],
+    "probes": [
+      "Kubernetes · startup, readiness and liveness",
+      "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+    ],
+    "otel": [
+      "OpenTelemetry · Python instrumentation",
+      "https://opentelemetry.io/docs/languages/python/instrumentation/"
+    ],
+    "mlflow": [
+      "MLflow · experiment tracking",
+      "https://mlflow.org/docs/latest/ml/tracking/"
+    ],
+    "terraform": [
+      "Terraform · review an execution plan",
+      "https://developer.hashicorp.com/terraform/cli/commands/plan"
+    ],
+    "prometheus": [
+      "Prometheus · metrics and alerting",
+      "https://prometheus.io/docs/introduction/overview/"
+    ],
+    "grafana": [
+      "Grafana · dashboards",
+      "https://grafana.com/docs/grafana/latest/visualizations/dashboards/"
+    ],
+    "course": [
+      "AI Hub · public course overview",
+      "https://agent-as-a-service-five.vercel.app/ai-in-production-course.html"
+    ]
+  },
+  "expectationBasis": {
+    "explicit": "Student-supplied proposal brief: production architecture, lifecycle, monitoring, security/privacy and resources.",
+    "interpretation": "Recommended demonstrations and explanations; not a confirmed extra rubric or faculty acceptance.",
+    "confirm": "Required serving/distributed depth inside Saqr; assigned labs remain separate obligations."
+  },
+  "scope": "Separate review only; no adoption of product or research changes."
+}

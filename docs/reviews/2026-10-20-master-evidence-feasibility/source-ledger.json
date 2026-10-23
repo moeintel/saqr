@@ -1,0 +1,46 @@
+{
+  "retrieved": "2026-10-20",
+  "purpose": "Documentary candidate facts, not accounts, quotations or validation",
+  "sources": [
+    {
+      "url": "https://www.digitalocean.com/pricing/droplets",
+      "supports": "Basic Regular 2 vCPU, 4 GiB, 80 GiB; USD 24 monthly cap",
+      "does_not_establish": "region/account allocation or Saqr capacity"
+    },
+    {
+      "url": "https://docs.digitalocean.com/products/backups/details/pricing/",
+      "supports": "daily plan costs 30% of Droplet charge",
+      "does_not_establish": "consistent application backup or tested restore"
+    },
+    {
+      "url": "https://huggingface.co/IFM/K2-Horizon-7B",
+      "supports": "IFM checkpoint and described OpenAI-compatible serving path",
+      "does_not_establish": "turnkey endpoint, tested image, GPU memory fit or sourcing quality"
+    },
+    {
+      "url": "https://huggingface.co/docs/inference-endpoints/en/pricing",
+      "supports": "AWS A10G x1, 24 GB, USD 1/hour; billed by minute for deployed initializing/running time",
+      "does_not_establish": "quota, model compatibility or 120-hour study fit"
+    },
+    {
+      "url": "https://huggingface.co/docs/inference-endpoints/en/guides/custom_container",
+      "supports": "custom container route exists",
+      "does_not_establish": "a working IFM container for this project"
+    },
+    {
+      "url": "https://huggingface.co/docs/inference-endpoints/en/guides/autoscaling",
+      "supports": "scale-to-zero can cause readiness errors and cold starts",
+      "does_not_establish": "continuous availability or free initialization"
+    },
+    {
+      "url": "https://huggingface.co/docs/inference-endpoints/en/guides/security",
+      "supports": "vendor statements about payloads/tokens, 30-day logs and DPA via Enterprise Hub",
+      "does_not_establish": "account-specific acceptance, zero logs, no-training terms or included Enterprise fees"
+    },
+    {
+      "url": "https://www.core42.ai/compass/documentation/compass-changelog",
+      "supports": "2 October 2026 removal of K2 Horizon 375B from Compass",
+      "does_not_establish": "availability at all other providers"
+    }
+  ]
+}

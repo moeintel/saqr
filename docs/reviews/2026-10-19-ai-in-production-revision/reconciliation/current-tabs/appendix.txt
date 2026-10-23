@@ -1,0 +1,206 @@
+Supporting Appendix · Business methods and NLP foundations
+Supporting Appendix
+Supporting Appendix
+Business methods and NLP foundations
+Autonomous Supply Market Research and Commercial Sourcing
+Mohammad Abu Jafar
+The complete project aims to let sourcing professionals delegate purchasing requests to specialist AI agents: research supply markets, qualify suppliers, manage routine correspondence and bounded negotiation autonomously, compare offers and return evidence-backed purchasing options. Each case can enrich reusable supplier and pricing knowledge, subject to freshness, relevance and permission checks. Purchase commitments remain with the buyer.
+Business expertise defines commercially meaningful requirements, comparable terms, suitability, evidence and authority. Applied NLP and retrieval understand documents and changing conversations and construct reliable structured state. In AI in Production, context/state assessment produces missing, conflicting, stale, ambiguous or unsupported signals; the Adaptive Context Controller uses them as an inference-time agentic control component before workflow execution. It is not NLP, the inference engine or the agent runtime. The intended later individual capstone integrates the full system and studies accumulated knowledge and separate SFT/DPO post-training for model specialization, with inherited work attributed and reuse subject to faculty conditions.
+This appendix explains the business and language-processing concepts that support the sourcing project. The examples are illustrative. The references provide methodological background and do not establish personal certification or demonstrated project performance. The Applied NLP submission remains a separate two-page document.
+1. Business and procurement methods
+1. Business and procurement methods
+These methods structure the purchasing request, supplier qualification and commercial comparison.
+Concept
+Purpose, application and limitation
+Requirements decomposition
+Break a request into checkable conditions, separating mandatory requirements, preferences and missing information. A request becomes specification, quantity, delivery deadline, required evidence and preferred warranty. 
+A vague request still needs clarification; the system cannot invent the buyer’s requirements.
+Market mapping
+Identify relevant suppliers and their capabilities across the available market. Look beyond familiar suppliers and organize candidates by product, geography and capability. 
+Search coverage is incomplete; finding more names does not prove suitability or savings.
+Evidence triangulation
+Check an important claim against appropriate, independent sources. Compare a supplier’s certificate with the issuer’s record and resolve discrepancies. 
+Copied claims are not independent corroboration; source authority depends on the claim.
+Stage-gate qualification
+Check mandatory conditions before advancing to preference-based comparison. A supplier must satisfy required specifications before price and service preferences are scored. 
+Missing evidence needs clarification; it is different from evidence of failure.
+Risk-based due diligence
+Scale the depth of supplier checks to the significance and risk of the purchase. Investigate capability and supporting evidence more deeply for a critical purchase from an unfamiliar supplier. 
+Checks reduce uncertainty; they do not guarantee future performance.
+Total Cost of Ownership (TCO)
+Compare acquisition and relevant lifecycle costs over a declared period and cost scope. Consider purchase, delivery, installation, maintenance and operating costs where applicable and documented. 
+Missing costs remain unknown. A purchase-plus-delivery total must not be presented as complete lifecycle cost.
+Page 1 of 8
+Supporting Appendix · Business methods and NLP foundations
+Concept
+Purpose, application and limitation
+Multi-criteria Decision Analysis (MCDA)
+Compare alternatives against explicit criteria and preferences, making trade-offs inspectable. Compare qualified offers on delivery, quality and support alongside cost, and examine sensitivity to preferences. 
+Scores and weights need justification. Low price cannot offset a failed mandatory condition in this project.
+2. Process, evidence and risk
+2. Process, evidence and risk
+Process models, decision rules, evidence records and risk guidance serve distinct roles in the operating workflow.
+Concept
+Purpose, application and limitation
+Durable workflow
+Save execution state so a process can wait, resume and recover after interruptions. Resume a supplier thread after a restart and reconcile an uncertain email send before retrying. 
+Saving state alone does not prevent duplicate external actions; delivery reconciliation is also needed.
+BPMN — Business Process Model and Notation
+A standard graphical language for business activities, events and handoffs. Describe request → search → request quotation → wait for reply → compare offers, including exceptions. 
+The notation describes the process; a diagram alone does not implement reliable execution.
+DMN — Decision Model and Notation
+A standard for explicit decision logic, including decision tables. Express when a case may proceed, needs clarification or must be escalated to the buyer. 
+Correct rules still depend on correct, current inputs and appropriate authority.
+W3C PROV — provenance standards
+Represent the origins of information, the activities that transformed it and the responsible actors. Trace a recommended total to the quotation version, extracted fields and calculation that produced it. 
+Traceability shows where a claim came from; it does not make the claim true.
+NIST AI RMF — AI Risk Management Framework
+A voluntary framework for organizing AI risk management across development and use. Identify, test and monitor unsupported recommendations, disclosure and unauthorized actions. 
+Using the framework is not certification or proof that risks have been eliminated.
+World Bank rated-criteria guidance
+Procurement guidance for assessing non-price attributes alongside price and lifecycle costs. State the evidence, evaluation criteria and weighting behind an offer comparison. 
+A reference for this design, not a claim that World Bank procurement rules govern this project.
+Government Analysis Function MCDA guidance
+Practical guidance on defining criteria, eliciting preferences and testing decision sensitivity. Check whether a recommendation changes when defensible buyer preferences change. 
+This is guidance for applying MCDA, not an additional scoring method.
+3. Applied NLP methods and evaluation
+3. Applied NLP methods and evaluation
+NLP and retrieval understand evidence and construct current state. Their evaluation remains distinct from the inference-time Adaptive Context Controller study, the complete Production runtime and later SFT/DPO post-training.
+3.1 Finding relevant evidence
+3.1 Finding relevant evidence
+Concept
+Purpose, application and limitation
+Lexical retrieval
+Find evidence through the words and terms in the query and documents. Search for a model number, specification or exact delivery phrase. 
+Exact wording is useful for identifiers but can miss paraphrases.
+Page 2 of 8
+Supporting Appendix · Business methods and NLP foundations
+Concept
+Purpose, application and limitation
+Semantic retrieval
+Use learned representations to retrieve passages with related meaning. Retrieve a passage about freight charges for a query about delivery costs. 
+Meaning similarity does not establish that a supplier meets a requirement.
+Hybrid retrieval
+Combine lexical and semantic retrieval signals. Use exact product identifiers together with semantic matches for commercial conditions. 
+Combining methods can add complexity; its benefit must be compared with each simpler baseline.
+Reranking
+Reorder retrieved candidates using a more focused relevance assessment. Bring the passage containing the actual quantity qualification above a general product description. 
+A reranker cannot recover relevant evidence that the retrieval stage never included.
+3.2 Interpreting documents and conversations
+3.2 Interpreting documents and conversations
+Concept
+Purpose, application and limitation
+Information extraction and structured schema
+Turn language into named fields with a defined output structure. Extract price, currency, quantity, minimum order, delivery charges, lead time and validity from an offer. 
+A correctly shaped output can contain incorrect values; schema validation is not factual verification.
+Evidence-grounded extraction and source spans
+Attach extracted claims to the passages that support them and retain explicit unknowns. Link a delivery term to the sentence and quotation version that states its quantity condition. 
+A cited passage can be misinterpreted. Evaluate whether the evidence actually supports the extracted claim.
+Requirement–offer relation classification
+Label how an offer relates to a requirement, such as supported, incompatible or uncertain. Check whether a supplier’s conditional delivery promise supports the buyer’s requested quantity. 
+Prompted labels and a trained classifier are alternatives to evaluate; training depends on usable labels.
+Annotation and an evaluation corpus
+Create permitted examples with reviewed labels and supporting evidence. Label mandatory conditions, quoted fields, contradictions and the passages that justify each label. 
+Document disagreements and review limitations. Constructed cases remain distinguishable from authentic evidence.
+Conversation updates and superseded terms
+Track which message introduces, clarifies or replaces a particular condition. A later email qualifies delivery time without erasing an unchanged warranty term. 
+The newest message does not automatically replace every earlier term.
+3.3 Checking reliability and evaluating results
+3.3 Checking reliability and evaluating results
+Concept
+Purpose, application and limitation
+Deterministic normalization and rule checks
+Use explicit code for arithmetic, comparable units and mandatory conditions after language interpretation. Convert pack quantities to units and calculate documented totals on the same basis. 
+Code can calculate precisely from a wrongly extracted field; input evidence still needs checking.
+Held-out evaluation and leakage prevention
+Keep final evaluation cases separate from development decisions and preserve decision-time evidence. Keep a quotation revision chain together and exclude future replies from an earlier decision. 
+Supplier or template overlap can still make evaluation too easy; report remaining overlap.
+Precision and recall
+Precision is the proportion of extracted positives that are correct. Recall is the proportion of relevant positives that were found. Measure both incorrect condition extractions and important conditions that the pipeline missed. 
+Declare the matching rule and unit of evaluation; a broad average can conceal critical-condition errors.
+Page 3 of 8
+Supporting Appendix · Business methods and NLP foundations
+Concept
+Purpose, application and limitation
+Baselines and ablation studies
+Compare against simpler methods; remove one component at a time to assess its contribution. Compare direct with evidence-constrained extraction, then remove source-span constraints separately. 
+Match documents, model access and development budgets so another change does not explain the result.
+Abstention, uncertainty and error analysis
+Allow an unresolved outcome, examine error types and report uncertainty in measured differences. Return “delivery condition unresolved” instead of an unsupported suitability conclusion. 
+Count abstentions and failures, and report coverage as well as correctness.
+Latency and inference cost
+Measure response time and the model resources used to produce the result. Compare language pipelines on quality, time and cost for the same sourcing cases. 
+Lower cost is not useful if critical conditions are lost; model cost is only part of total operating cost.
+4. Illustrative sourcing case
+4. Illustrative sourcing case
+Illustrative case: the buyer needs 200 units within ten days. A supplier’s later email says that ten-day delivery requires an order of at least 500 units.
+Business requirement
+Keep 200 units and ten days as the buyer’s current requirement; do not silently increase the quantity.
+NLP interpretation
+Extract the 500-unit qualification, attach its source passage and link it to the affected delivery promise.
+Qualification decision
+Do not treat ten-day delivery as supported for the 200-unit request; preserve the unresolved condition.
+Next action
+Within the agreed mandate, seek clarification or an alternative offer. Purchase commitments remain with the buyer.
+Evaluation
+Check whether the pipeline retained the qualification and avoided an unsupported suitability conclusion, including its time and cost.
+5. References
+5. References
+Internal project definitions are distinguished from standards, official guidance and primary research. The sourcing examples are explanatory synthesis; additional reading introduces no new assessment requirement.
+1. 
+. Internal project source for the approved business-method mapping and workflow boundaries; not independent validation.
+2. 
+. Internal project source for the language methods, evaluation and course contribution explained here.
+3. 
+. General requirements-engineering reference. Its application to a purchasing request here is an explanatory adaptation.
+4. 
+. Supplier verification and use of multiple sources; jurisdiction-specific procedures are not adopted automatically.
+5. 
+. Cost-scope and lifecycle-cost background; not a project cost estimate.
+6. 
+. Guidance on non-price attributes, price and lifecycle costs in bid evaluation.
+7. 
+. Criteria, value assessment, preference elicitation and sensitivity. The project still needs a justified category-specific evaluation design.
+8. 
+. Process-modelling standard; the project cites specification version 2.0.2.
+9. 
+. Decision modelling and explicit rules; the project cites specification version 1.5.
+Page 4 of 8
+Supporting Appendix · Business methods and NLP foundations
+10. 
+. An introduction to entities, activities, responsibility and derivation in provenance records.
+11. 
+. Voluntary guidance on incorporating trustworthiness into AI design, development, use and evaluation.
+12. 
+. Foundations of term-based information retrieval; an educational reference, not a chosen implementation.
+13. 
+. Research precedent for learned dense retrieval. Its reported QA results do not establish procurement performance.
+14. 
+. Developer documentation explaining retrieval followed by reranking; no library or model selection is implied.
+15. 
+. Research background on evaluating evidence rationales. It does not prescribe this project’s extraction pipeline or dataset.
+16. 
+. General evaluation-hygiene guidance. Case grouping and decision-time restrictions come from the project’s NLP plan.
+17. 
+. Definitions of precision, recall and related evaluation measures; no library dependency is required.
+18. 
+. Market structure, suppliers, alternatives and evidence gathering. Examples here explain the project’s existing market-research role.
+Page 5 of 8
+Supporting Appendix · Business methods and NLP foundations
+6. Visual project summaries
+6. Visual project summaries
+These images are illustrative communication artifacts. The maintained project documents govern scope, terminology and claims.
+6.1 Concept storyboard
+6.1 Concept storyboard
+An updated project narrative connecting the sourcing problem, specialist agents, evidence-backed decisions, the MBZUAI Knowledge Center and the four-arm K2 capstone comparison.
+Page 6 of 8
+Supporting Appendix · Business methods and NLP foundations
+6.2 System and academic progression map
+6.2 System and academic progression map
+The eight responsibility layers and their feedback loop, followed by the distinct Applied NLP, AI in Production and later K2 capstone contributions.
+Page 7 of 8
+Supporting Appendix · Business methods and NLP foundations
+6.3 Illustrated project overview
+6.3 Illustrated project overview
+A detailed overview of the eight-layer system, its durable workflow and authority boundaries, the five logical roles and the later K2 model study.
+Page 8 of 8

@@ -1,0 +1,588 @@
+--- before/consistency-audit.json
++++ docs/reviews/2026-10-19-ai-in-production-revision/consistency-audit.json
+@@ -1,363 +1,230 @@
+ {
+-  "date": "2026-10-19",
+-  "reference": "Approved five-agent design and buyer-control table in §4",
+-  "status": "Applied and verified",
+-  "sections": [
+-    {
+-      "section": 1,
+-      "topic": "Identity and team",
+-      "result": "Checked · unchanged",
+-      "finding": "Identity, title and proposed team ownership do not conflict with the five-role design."
+-    },
+-    {
+-      "section": 2,
+-      "topic": "Problem and evidence",
+-      "result": "Revised · evidence bounded",
+-      "finding": "Full-case delegation, direct specialist entry and inspectable decisions; industry/vendor evidence is separated from the buyer-benefit hypothesis and outstanding baseline."
+-    },
+-    {
+-      "section": 3,
+-      "topic": "Objectives and product",
+-      "result": "Aligned",
+-      "finding": "The course question now names deployment, workload, failures, buyer authority and operating limits. All three buyer values remain; the formal ACC research question is unchanged."
+-    },
+-    {
+-      "section": 4,
+-      "topic": "Five-agent design table",
+-      "result": "Checked · unchanged",
+-      "finding": "Accepted table, buyer controls, full five-role worked example and exact complete After text remain byte-identical."
+-    },
+-    {
+-      "section": 5,
+-      "topic": "Layers and harnesses",
+-      "result": "Aligned",
+-      "finding": "Complete responsibility/output/control contract for every role, with one shared case, runtime and Model Service."
+-    },
+-    {
+-      "section": 6,
+-      "topic": "Deployment and owners",
+-      "result": "Aligned",
+-      "finding": "API/case-worker responsibilities and buyer controls cover all roles; current foundation and planned Outlook remain separate."
+-    },
+-    {
+-      "section": 7,
+-      "topic": "Architecture and handoffs",
+-      "result": "Aligned",
+-      "finding": "Shared five-role action cycle, saved outputs and return routes; email is one path within the full system."
+-    },
+-    {
+-      "section": 8,
+-      "topic": "LLMOps and release",
+-      "result": "Aligned",
+-      "finding": "Versioned role contracts and five-role regression/fault/recovery checks, preserving accounted calls and release gates."
+-    },
+-    {
+-      "section": 9,
+-      "topic": "Monitoring and evaluation",
+-      "result": "Aligned",
+-      "finding": "Role-level acceptance and buyer checks disaggregate existing outcomes; split, variants, 240 runs and budget unchanged."
+-    },
+-    {
+-      "section": 10,
+-      "topic": "Security and privacy",
+-      "result": "Aligned",
+-      "finding": "Brief/research fabrication, reuse, mandatory eligibility, cost/criteria corruption and communication/action controls all covered."
+-    },
+-    {
+-      "section": 11,
+-      "topic": "Resources and costs",
+-      "result": "Aligned",
+-      "finding": "Shared five-role model/tool/UI, planned mailbox and human-review costs are explicit; all numerical assumptions preserved."
++  "date": "2026-10-20",
++  "status": "Semantic review mapped to active Master v2.1; no wording fixes applied",
++  "reference": {
++    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md",
++    "version": "2.1",
++    "sha256": "e69f653524dbeb85089e29178c2b1554d2856ffc716eb367af6b1d864564ca91"
++  },
++  "comments": [
++    {
++      "number": "01",
++      "id": "comment-1",
++      "title": "Evidence, existing solutions and the remaining gap",
++      "quote": "I don't see the evidence of it still an exisitng problem? What is out there? What is still missing?",
++      "sections": [
++        2
++      ],
++      "status": "Evidence pending",
++      "tone": "open",
++      "provides": [
++        "Industry evidence and documented SAP / Keelvar capabilities, with substantial overlap acknowledged.",
++        "Three proposed properties to test: delegate the case, enter through any specialist and inspect the decision basis.",
++        "A baseline plan for three development cases and walkthroughs with two procurement buyers."
++      ],
++      "remaining": [
++        "The buyer observations and paired sessions have not been completed; the local problem and its size remain unestablished.",
++        "No demonstrated reason to replace SAP, missing SAP capability, buyer saving or competitive superiority is established."
++      ]
++    },
++    {
++      "number": "02",
++      "id": "comment-2",
++      "title": "Connect the question to AI in Production",
++      "quote": "Your text piece on \"AI IN PRODUCTION QUESTION\" does not seem to reflect the challenges of the course. You need a better connection between the problem and course relevant solution.",
++      "sections": [
++        3,
++        5,
++        9
++      ],
++      "status": "Scope confirmation needed",
++      "tone": "confirm",
++      "provides": [
++        "A service-reliability question covering workload, delayed replies, changing requirements and process failures.",
++        "A proposed semester deployment covering model serving through an API, persistent orchestration, monitoring, quality, latency, throughput and total cost.",
++        "ACC is one experiment within that production result; later training and live Outlook are separate stages."
++      ],
++      "remaining": [
++        "Confirm with Manzoor that external API-based serving, the engineering depth and the Master’s mapping to the eleven course areas meet his expectations.",
++        "Clarify which comparison supports an ACC-specific claim; see clarification 2 below."
++      ]
++    },
++    {
++      "number": "03",
++      "id": "comment-3",
++      "title": "Explain “Concurrent…” and the academic split",
++      "quote": "I coundn'f fully comprehend the \"Concurrent ....\" on page 3.",
++      "sections": [
++        3
++      ],
++      "status": "Explanation addressed",
++      "tone": "addressed",
++      "provides": [
++        "AI in Production and Applied NLP are explicitly concurrent Fall assessments with different assessed contributions.",
++        "Production studies runtime operation; NLP studies evidence-grounded retrieval, extraction and language errors.",
++        "Later individual capstone work includes separately resourced model specialization; the Fall assessments remain independently evaluable."
++      ],
++      "remaining": [
++        "Confirm actual assessment dates and the agreed delivery sequence.",
++        "This explanation resolves the scheduling ambiguity in the text; it does not claim faculty approval."
++      ]
++    },
++    {
++      "number": "04",
++      "id": "comment-4",
++      "title": "Explain the proposed method",
++      "quote": "Proposed method needs explanation.",
++      "sections": [
++        4,
++        9,
++        13
++      ],
++      "status": "Method clarifications remain",
++      "tone": "open",
++      "provides": [
++        "A worked sourcing sequence and acceptance criteria covering all five agents, buyer controls and supplier exchanges.",
++        "Forty episodes: 12 development, eight validation and 20 held out; four variants × three repeats produce 240 held-out runs.",
++        "Frozen case rubrics, failure reporting and independent second scoring of 80 existing outputs, with conditional milestones."
++      ],
++      "remaining": [
++        "Tighten ACC attribution, the three-case buyer metric and reviewer/system access to held-out material; see clarifications 2–4.",
++        "Secure case permissions and an independent reviewer. The planned study and targets are not completed results."
++      ]
++    },
++    {
++      "number": "05",
++      "id": "comment-5",
++      "title": "Specify the layers, harness and agent roles",
++      "quote": "Are we optimizing the northbound? the southbound? the AI infrastruction? suggesting harnesses? which harnesses? what agent personas and what relevant harnesses?",
++      "sections": [
++        5
++      ],
++      "status": "Design explained; terminology to confirm",
++      "tone": "confirm",
++      "provides": [
++        "Explicit application-facing, shared-harness and model-facing responsibilities, with measurements for each.",
++        "One shared runtime with five role-specific input/output contracts, permitted context, tools, budgets and recovery controls.",
++        "A clear division between language interpretation, deterministic calculations / authority gates, ACC intervention and buyer decisions."
++      ],
++      "remaining": [
++        "Confirm his intended northbound / southbound terminology and the adequacy of the serving scope.",
++        "The design description is not evidence that the proposed performance has been measured."
++      ]
++    },
++    {
++      "number": "06",
++      "id": "comment-6",
++      "title": "Make deployment and ownership specific",
++      "quote": "The deployment strategy is very generic and can be applied to any project. I wanted to see how to plan to deploy from AI in production topics perspective e.g.., will there be any orchestrator? where will it exist? who owns what?",
++      "sections": [
++        6,
++        11,
++        13
++      ],
++      "status": "Plan concrete; resources unconfirmed",
++      "tone": "confirm",
++      "provides": [
++        "A same-host API and durable case worker, shared storage, separate finite collection mode and external Model Service.",
++        "A proposed Linux VM, development / rehearsal / pilot gates, backup restoration and accounting-preserving rollback.",
++        "Explicit operator / release, buyer, data-owner and independent-review responsibilities; Outlook remains a gated extension."
++      ],
++      "remaining": [
++        "Choose the actual host and exact model endpoint; confirm account access, terms, prices, capacity and named participants.",
++        "Complete the target-host deployment and recovery rehearsal. Proposed resources and owner assignments are not confirmed arrangements."
++      ]
++    },
++    {
++      "number": "07",
++      "id": "comment-7",
++      "title": "Tailor the LLMOps / MLOps pipeline",
++      "quote": "I was expecting a more tailored version of the pipeline for your project. Let's discuss it.",
++      "sections": [
++        8,
++        9
++      ],
++      "status": "Pipeline tailored; validation pending",
++      "tone": "confirm",
++      "provides": [
++        "A Saqr-specific lifecycle linking evidence, prompts / contracts, model identifiers, run manifests and measured costs.",
++        "Concrete review triggers for role errors, changing evidence, provider changes, critical-control failures and missed operating gates.",
++        "A permitted feedback-to-change route, validation / promotion decisions and rollback; SFT / DPO remain later capstone work."
++      ],
++      "remaining": [
++        "Run the pipeline and retain its operating evidence, including real model-facing quality, latency and cost.",
++        "The new review and promotion policy is proposed operating work; adding it to Master did not implement or validate it."
++      ]
++    },
++    {
++      "number": "08",
++      "id": "comment-8",
++      "title": "Tailor security and privacy to Saqr",
++      "quote": "Your security section is generic as well.",
++      "sections": [
++        10
++      ],
++      "status": "Policy tailored; verification pending",
++      "tone": "confirm",
++      "provides": [
++        "Procurement-specific risks around confidential quotations, supplier content, cross-case access and unauthorized actions.",
++        "Minimum permitted model payloads, provider admission checks, restricted storage / credentials and backup protection.",
++        "Proposed retention periods and a deletion / restoration procedure requiring data-owner acceptance."
++      ],
++      "remaining": [
++        "Approve the actual provider terms, permitted data classes and retention arrangements.",
++        "Verify payload handling, access controls, storage / backups and deletion. Policy text is not proof that these controls are operating."
++      ]
+     }
+   ],
+-  "comments": [
+-    {
+-      "comment": 1,
+-      "result": "Response and complete exact After synchronized to revised section 2",
+-      "sourceSections": [
+-        2
+-      ],
+-      "beforePreserved": true
+-    },
+-    {
+-      "comment": 2,
+-      "result": "After excerpts synchronized",
+-      "sourceSections": [
+-        3
+-      ],
+-      "beforePreserved": true
+-    },
+-    {
+-      "comment": 3,
+-      "result": "Checked; current After preserved",
+-      "sourceSections": [
+-        3
+-      ],
+-      "beforePreserved": true
+-    },
+-    {
+-      "comment": 4,
+-      "result": "Checked; current After preserved",
+-      "sourceSections": [
+-        4
+-      ],
+-      "beforePreserved": true
+-    },
+-    {
+-      "comment": 5,
+-      "result": "After excerpts synchronized",
+-      "sourceSections": [
+-        5
+-      ],
+-      "beforePreserved": true
+-    },
+-    {
+-      "comment": 6,
+-      "result": "After excerpts synchronized",
+-      "sourceSections": [
+-        6,
++  "pendingClarifications": [
++    {
++      "number": "01",
++      "id": "clarification-reranking",
++      "title": "Reranking approval status",
++      "sections": [
+         7
+       ],
+-      "beforePreserved": true
+-    },
+-    {
+-      "comment": 7,
+-      "result": "After excerpts synchronized",
+-      "sourceSections": [
+-        8,
+-        9
+-      ],
+-      "beforePreserved": true
+-    },
+-    {
+-      "comment": 8,
+-      "result": "After excerpts synchronized",
+-      "sourceSections": [
+-        10
+-      ],
+-      "beforePreserved": true
++      "current": "As of this draft, the plan is awaiting implementation approval.",
++      "needed": "Keep reranking planned in the approved Master, but distinguish that document status from the separately approved implementation work. “Awaiting implementation approval” is stale.",
++      "boundary": "Update neither the implementation nor its promotion status through this review."
++    },
++    {
++      "number": "02",
++      "id": "clarification-acc",
++      "title": "What the ACC comparison can establish",
++      "sections": [
++        9
++      ],
++      "current": "For the primary ACC contrast, select the strongest non-ACC variant on the eight validation cases by usable-package completion, then lower full variable operating cost to break a tie; freeze that reference before opening held-out tests.",
++      "needed": "Distinguish overall performance against the strongest baseline from the existing matched same-agent comparison with and without ACC. Use the matched comparison to isolate ACC’s contribution.",
++      "boundary": "No extra episodes or model runs are proposed by this clarification."
++    },
++    {
++      "number": "03",
++      "id": "clarification-buyer-metric",
++      "title": "Precision of the three-case buyer metric",
++      "sections": [
++        2,
++        9
++      ],
++      "current": "Explore a 20% reduction in median paired active buyer minutes, with no completion reduction over five percentage points, on the three development usability cases in §2. Include correction work and assisted steps.",
++      "needed": "Describe the completion check as exploratory and report observed case outcomes. With three cases, one completed case is about 33 percentage points, so a five-point margin implies more precision than this subset supports.",
++      "boundary": "No representative saving or formal non-inferiority conclusion is established."
++    },
++    {
++      "number": "04",
++      "id": "clarification-heldout",
++      "title": "Who may see held-out rubrics and when",
++      "sections": [
++        9,
++        13
++      ],
++      "current": "A feasible versioned acceptance protocol approved before held-out labels/results are opened.",
++      "needed": "Specify role-based access: the independent reviewer must inspect the held-out rubrics; the evaluated system must not receive hidden answers or future replies. Freeze the protocol before test results are inspected for tuning.",
++      "boundary": "Preserve the existing reviewer plan, split integrity and 240-run study."
+     }
+   ],
+-  "masterUnchanged": true,
+-  "section4Unchanged": true,
+-  "changedProposalSections": [
+-    3,
+-    5,
+-    6,
+-    7,
+-    8,
+-    9,
+-    10,
+-    11
+-  ],
+-  "record": "docs/governance/implementation/five-agent-draft-consistency-2026-10-19/APPROVED_SCOPE.json",
+-  "verification": {
+-    "sectionsChecked": 11,
+-    "commentsChecked": 8,
+-    "sectionsChanged": [
+-      3,
+-      5,
+-      6,
+-      7,
+-      8,
+-      9,
+-      10,
+-      11
+-    ],
+-    "sectionsPreserved": [
+-      1,
+-      2,
+-      4
+-    ],
+-    "currentAfterFragmentsExact": true,
+-    "allBeforeExcerptsPreserved": 8,
+-    "completeSection4AndItsAfterUnchanged": true,
+-    "protectedSourcesUnchanged": 18,
+-    "formalQuestionsAcademicBoundarySplitRunsBudgetPreserved": true,
+-    "htmlUniqueIds": "passed",
+-    "inlineJavaScriptSyntax": "passed",
+-    "focusedDocumentationTests": "7 passed",
+-    "gitDiffCheck": "passed",
+-    "browser": "All eight professor-comment panels, full draft role markers, Before/after, Sources/status and eleven-section consistency report verified.",
+-    "scopeLimit": "Documentation/design consistency; no new implementation, live evaluation or faculty approval is established.",
+-    "applicationSuites": "Not rerun: no application code or behavior changed."
+-  },
+-  "previews": [
+-    "full-five-agent-consistency-preview.png",
+-    "full-five-agent-comments-preview.png"
+-  ],
+-  "sourcingDelegationPositioning": {
+-    "date": "2026-10-19",
+-    "record": "docs/governance/implementation/sourcing-delegation-positioning-2026-10-19/APPROVED_SCOPE.json",
+-    "approvedPositioning": "Full sourcing delegation supported by direct specialist entry and inspectable commercial decisions.",
+-    "draftSection": 2,
+-    "professorComment": 1,
+-    "evidenceBoundary": "Industry and vendor sources do not establish local unmet need, buyer savings or superiority over SAP; permitted buyer-case baseline remains pending.",
+-    "preserved": "Other ten sections, seven other comment pairs, every original Before excerpt, accepted section 4, study protocol, budget, current build limits and always-visible comparisons.",
+-    "verification": {
+-      "proposalSectionsChanged": [
+-        2
+-      ],
+-      "proposalSectionsPreserved": 10,
+-      "commentPairsChanged": [
+-        1
+-      ],
+-      "otherCommentPairsPreserved": 7,
+-      "originalBeforeExcerptsPreserved": 8,
+-      "completeSection2AfterExact": true,
+-      "protectedSourcesUnchanged": 8,
+-      "htmlIdsLocalLinksAndInlineJavaScript": "passed",
+-      "alwaysVisibleComparisonsPreserved": true,
+-      "focusedDocumentationTests": "7 passed",
+-      "gitDiffCheck": "passed",
+-      "browser": "Revised first-comment response, unchanged original Before, complete current After and proposal section 2 visibly verified; §2 left open.",
+-      "applicationSuites": "Not run: separate draft/review prose only; no product code changed.",
+-      "evidenceLimits": "No local buyer baseline, comparative SAP trial, realized buyer savings or live supplier loop claimed.",
+-      "screenshots": {
+-        "sourcing-delegation-professor-response-preview.png": "5f86f458d4cb1b17c1e5fc287b29ba0124ec7fac7b666cb7922a11a35ed69132",
+-        "sourcing-delegation-section2-evidence-preview.png": "09cf1b2445c1e104e63c44471e1a2aa1aafd1334db81e5a3a3928467a04efd75",
+-        "sourcing-delegation-section2-value-preview.png": "8c8a9fb5d03586f4cbc3eb72b5c9b6e2ee31c401e935f4518d051a78b183c272"
+-      }
+-    }
+-  },
+-  "fullPositioningConsistency": {
+-    "date": "2026-10-19",
+-    "record": "docs/governance/implementation/five-agent-positioning-consistency-2026-10-19/APPROVED_SCOPE.json",
+-    "audit": "positioning-audit.json",
+-    "positioning": "Full-case sourcing delegation, direct specialist entry and inspectable decision basis.",
+-    "sectionsChecked": 11,
+-    "sectionsChanged": [
+-      3,
+-      5,
+-      6,
+-      8,
+-      9,
+-      10,
+-      11
+-    ],
+-    "sectionsPreserved": [
+-      1,
+-      2,
+-      4,
+-      7
+-    ],
+-    "commentsChecked": 8,
+-    "beforeExcerptsPreserved": 8,
+-    "acceptedSection2AndResponse1Unchanged": true,
+-    "acceptedSection4TableAndCompleteAfterUnchanged": true,
+-    "studyQuestionsCountsBudgetAndBuildLimitsPreserved": true,
+-    "verification": {
+-      "sectionsChecked": 11,
+-      "sectionsChanged": [
+-        3,
+-        5,
+-        6,
+-        8,
+-        9,
+-        10,
+-        11
+-      ],
+-      "sectionsPreserved": [
+-        1,
+-        2,
+-        4,
+-        7
+-      ],
+-      "commentsChecked": 8,
+-      "originalBeforeExcerptsPreserved": 8,
+-      "acceptedSection2AndResponse1Unchanged": true,
+-      "acceptedSection4TableMethodAndCompleteAfterUnchanged": true,
+-      "allCurrentAfterFragmentsExact": true,
+-      "formalQuestionsAcademicBoundaryStudyCountsTargetsBudgetAndTokenFormula": "preserved verbatim",
+-      "sourcePermissionsBuyerAuthorityAndBuildLimits": "preserved",
+-      "cssAndJavaScript": "unchanged; inline syntax passed",
+-      "htmlUniqueIdsAndLocalLinks": "passed",
+-      "protectedSourcesUnchanged": 9,
+-      "focusedDocumentationTests": "7 passed",
+-      "gitDiffCheck": "passed",
+-      "browser": "All 8 comparisons show Before and After; revised draft markers, three buyer-value checks, current audit, Before/after and Sources/status visibly verified. Build alignment left open.",
+-      "applicationSuites": "Not run: separate documentation/review wording only; no product code changed.",
+-      "scopeLimit": "Wording consistency only. Local buyer baseline, real buyer value and live operation remain to establish; no SAP trial or superiority claim added.",
+-      "screenshots": {
+-        "full-positioning-audit-preview.png": "d798e38fa13742cb8d024d6654f7cefaa31a994bd48af8af5d780c497852257f",
+-        "full-positioning-buyer-value-preview.png": "1576d4905fd8f57f1f09b796173c085704bfecf88f4e786e1004f868099c1767"
+-      }
+-    }
+-  },
+-  "courseQuestionAndFiveTabReconciliation": {
+-    "date": "2026-10-19",
+-    "record": "docs/governance/implementation/course-question-five-tab-reconciliation-2026-10-19/APPROVED_SCOPE.json",
+-    "courseQuestion": "Can Saqr’s five-agent sourcing service be deployed and operated reliably under increasing workload, delayed supplier replies, changing requirements and process failures, while preserving buyer authority and meeting defined quality, latency, throughput and total cost limits?",
+-    "courseQuestionCopiesSynchronized": [
+-      "Draft §3",
+-      "Professor comment 2 exact After",
+-      "Before / after course-question row"
+-    ],
+-    "reconciliation": "five-tab-reconciliation.json",
+-    "originalProjectTabs": 5,
+-    "allOriginalTabsAndMasterUnchanged": true,
+-    "view": "Existing Sources view renamed 5-tab reconciliation; source/status material retained.",
+-    "verification": {
+-      "status": "passed",
+-      "sourceGuards": "All 11 sections inspected; only section 3 changed in this pass. Three question copies match. All 8 exact After excerpts match their draft sections; all original Before excerpts and 7 other comment panels preserved.",
+-      "reconciliation": "Five current on-screen project documents captured with hashes and exact source excerpts; matching scope and unapplied differences displayed.",
+-      "browser": "Verified draft section 3, professor response 2 and exact After, before/after course-question summary, all 5 reconciliation rows and version-label flag in the rendered review.",
+-      "focusedTests": "7 focused documentation tests passed: discovery-documentation.test.js and research-final-audit.test.js.",
+-      "javascript": "Inline script passed node --check.",
+-      "protectedSources": "Nine protected files unchanged, including locked master, locks and original project tabs/data/renderer.",
+-      "previewFiles": [
+-        "course-question-draft-preview.png",
+-        "course-question-professor-response-preview.png",
+-        "five-tab-reconciliation-preview.png"
+-      ],
+-      "fullApplicationTests": "Not run; changes are confined to separate review HTML, supporting records and snapshots."
+-    }
+-  },
+-  "reconciliationBulletExpansion": {
+-    "date": "2026-10-19",
+-    "record": "docs/governance/implementation/five-tab-reconciliation-bullets-2026-10-19/APPROVED_SCOPE.json",
+-    "scope": "Expanded five-row reconciliation into labelled bullets across four columns; clarified scope compatibility versus identical wording or implemented capability.",
+-    "originalTabsAndMasterUnchanged": true,
+-    "draftAndProfessorComparisonsUnchanged": true,
+-    "verification": {
+-      "status": "passed",
+-      "content": "Five rows, four columns and 51 labelled bullet points; source captures unchanged.",
+-      "scope": "All eleven proposal sections, eight exact comparisons, inline JavaScript, original five tabs and master remain unchanged.",
+-      "browser": "Rendered all five rows verified in the accessibility tree; spacing, labels and four-column layout visually checked at desktop width.",
+-      "checks": "Unique IDs, valid local links, preserved source hashes and git diff --check.",
+-      "preview": "five-tab-bullets-preview.png",
+-      "tests": "No application tests needed for this review-only HTML/text and scoped-CSS change; no JavaScript or product behavior changed."
+-    }
+-  },
+-  "activeTabApplication": {
+-    "date": "2026-10-19",
+-    "record": "docs/governance/implementation/academic-production-tab-sync-2026-10-19/APPROVED_SCOPE.json",
+-    "updatedTabs": [
+-      "Academic plan",
+-      "AI in Production"
+-    ],
+-    "protectedTabs": [
+-      "Master Proposal",
+-      "Applied NLP",
+-      "Supporting Appendix"
+-    ],
+-    "sourceArticleUnchanged": true,
+-    "verification": {
+-      "status": "passed",
+-      "production": "All 11 original-tab sections and references use the revised draft wording; full content is visible without the prior compact replacement.",
+-      "academic": "Production question, overview, journey and Section 3 synchronized; NLP and capstone sections and journey entries preserved.",
+-      "protectedRenderedDocuments": "Master Proposal, Applied NLP and Supporting Appendix match their pre-change on-screen text exactly.",
+-      "protectedFiles": "35 protected files, including locked master, source locks, appendix/presentation renderer and every prior PDF/PPT export, retain their hashes.",
+-      "research": "Formal ACC question, four variants, 40-episode split, 240 main runs, buyer authority and budget assumptions preserved.",
+-      "coursePackage": "Current proposal/checklist synchronized; original methods/results bytes retained as prefix with an appended planned-evaluation note.",
+-      "webChecks": "npm run check passed; 496 web tests passed; final focused source/preservation checks passed 11/11; npm run build passed.",
+-      "browser": "Both original tabs and their question navigation verified; reconciled current status verified in review HTML.",
+-      "backendTests": "Not applicable: no backend or runtime behavior changed.",
+-      "previewFiles": [
+-        "production-tab-updated.png",
+-        "academic-tab-updated.png"
+-      ],
+-      "exclusions": "No deployment, external actions, mailbox connection, runtime model validation, spending, export regeneration or faculty approval."
+-    }
+-  }
++  "courseArticleUnchanged": true,
++  "originalBeforeExcerptsUnchanged": true,
++  "historicalBuildEvidence": "build-alignment.json (dated 19 October; retained without rerun)",
++  "record": "docs/governance/implementation/comprehensive-manzoor-review-2026-10-20/REVIEW_UPDATE.json"
+ }

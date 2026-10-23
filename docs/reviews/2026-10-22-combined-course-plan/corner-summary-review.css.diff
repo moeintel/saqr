@@ -1,0 +1,50 @@
+--- before/review.css
++++ after/review.css
+@@ -51,19 +51,19 @@
+ .topic-row:target>td{box-shadow:inset 0 2px var(--burgundy)}
+ .topic-row:focus-within>td{background:#f5f2e9}
+ .topic-row:hover>td{background:#f8f5ed}
+-.topic-row>.course-cell{padding:16px 16px 14px;border-right:1px solid #e5e4dc}
+-.concept-top{margin-bottom:10px}
++.topic-row>.course-cell{position:relative;padding:16px 16px 14px;border-right:1px solid #e5e4dc}
++.concept-top{margin-bottom:10px;padding-right:68px}
+ .point-reference{display:flex;align-items:baseline;flex-wrap:wrap;flex:1;gap:3px 9px;min-width:0;margin:1px 0 0;font:11px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+ .point-reference>a{color:var(--navy);text-decoration:none;font-weight:750}
+ .relation-label{font:11px/1.3 SaqrCourse,Arial,sans-serif;letter-spacing:.01em;color:var(--muted)}
+-.coverage-badge{display:flex;flex-direction:column;align-items:center;gap:2px;width:78px;margin:0;padding:0;border:0;background:transparent;color:var(--muted);text-align:center;text-decoration:none;white-space:nowrap;line-height:1.2}
++.coverage-badge{position:absolute;top:8px;right:8px;display:flex;flex-direction:column;align-items:center;gap:1px;width:68px;margin:0;padding:0;border:0;background:transparent;color:var(--muted);text-align:center;text-decoration:none;white-space:nowrap;line-height:1.2}
+ .coverage-badge strong{font:650 12px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--navy)}
+ .coverage-badge span{font:9px/1.2 SaqrCourse,Arial,sans-serif;color:var(--muted)}
+ .coverage-badge:hover{text-decoration:underline;text-underline-offset:2px}
+-.coverage-badge::after{content:"";display:block;width:52px;height:3px;margin-top:3px;background:linear-gradient(to right,var(--navy) 0 var(--coverage),var(--rule) var(--coverage) 100%)}
++.coverage-badge::after{content:"";display:block;width:52px;height:3px;margin-top:2px;background:linear-gradient(to right,var(--navy) 0 var(--coverage),var(--rule) var(--coverage) 100%)}
+ .concept-body{display:flex;align-items:flex-start;gap:8px;min-width:0;padding-top:1px}
+ .concept-text{flex:1;min-width:0;padding-top:0}
+-.concept-heading{display:grid;grid-template-columns:minmax(0,1fr) 78px;align-items:start;gap:8px;margin:0 0 10px;line-height:1.3}
++.concept-heading{display:block;margin:0 0 8px;line-height:1.3}
+ .cell-lead{display:block;flex:0 1 auto;min-width:0;margin:0;padding-right:0;color:var(--navy);font-size:var(--cell-heading-size);line-height:1.2;letter-spacing:-.02em;font-weight:750}
+ .cell-lead::before{display:none}
+ .concept-explanation{margin-bottom:10px}
+@@ -76,10 +76,7 @@
+ .course-focus .scan-term{font-weight:650}
+ .course-focus .professor-artem{color:var(--navy)}
+ .course-focus .professor-manzoor{color:var(--burgundy)}
+-.concept-copy{margin:0;padding-left:17px;list-style:disc}
+-.concept-copy>li{padding-left:1px;margin:0 0 5px;font-size:13px;line-height:1.45}
+-.concept-copy>li::marker{color:var(--navy);font-size:8px}
+-.concept-copy>.connection{color:var(--ink)}
++.course-meaning{margin:0;font-size:13px;line-height:1.45}
+ .cross-reference{margin:4px 0 0;font-size:11px;line-height:1.35;color:var(--muted)}
+ .topic-links{margin:12px 0 0;font-size:10px;line-height:1.25;color:var(--muted);white-space:nowrap}
+ .topic-links a{color:var(--muted);text-decoration-color:#b6b7af;text-underline-offset:2px}
+@@ -166,8 +163,8 @@
+   .week-cell{padding:10px 12px 12px 0}.week-course{font-size:11px}.week-topic{font-size:14px}.week-label>a>span{font-size:11px}.week-label>a>strong{font-size:30px}.week-count{font-size:10px}
+   .concept-body{gap:7px}.topic-icon{width:32px;height:32px;margin-top:2px}
+   .point-reference{margin-left:1px;font-size:9px;gap:3px 6px}.relation-label{font-size:9px}
+-  .coverage-badge{margin-left:0}.coverage-badge strong{font-size:10px}.coverage-badge span{font-size:9px}
+-  .cell-lead{font-size:12px;line-height:1.25}.concept-copy>li{font-size:12px;line-height:1.45}.cross-reference{font-size:9px}.topic-links{font-size:9px}
++  .coverage-badge{top:4px;right:6px}.coverage-badge strong{font-size:10px}.coverage-badge span{font-size:9px}
++  .cell-lead{font-size:12px;line-height:1.25}.course-meaning{font-size:12px;line-height:1.45}.cross-reference{font-size:9px}.topic-links{font-size:9px}
+   .cell-lead::before{width:48px;height:13px}
+   .cell-notes{font-size:12px;line-height:1.45}.cell-label,.decision-title{font-size:var(--cell-heading-size)}.decision-title{padding:0}
+ }

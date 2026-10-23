@@ -1,0 +1,194 @@
+{
+  "date": "2026-10-21",
+  "implementation": "Audited unified Market Research v2, all five waves implemented; bounded public validation remains Partial.",
+  "checks": {
+    "backend": {
+      "passed": 1098,
+      "warnings": 3,
+      "seconds": 250.83
+    },
+    "web_tests": {
+      "passed": 584
+    },
+    "syntax": "passed",
+    "build": "passed",
+    "private_final_review_canary": "blocked before dispatch",
+    "focused_v2": {
+      "passed": 29,
+      "includes": "Old real model and queued HTTP dispatch fences, every-purpose source exclusions, private context, full saved-case inventory, finite children, deterministic report and bounded reranking"
+    },
+    "logs_sha256": {
+      "backend-complete-v4.log": "609cc478e1f4713d266531e89f6852d4d21d856b6ba12ab12efa5035ae9099ed",
+      "web-check-v4.log": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+      "web-tests-v4.log": "c6d1156d271872339475f09d96f9750f23cc227189ee27db37f4a60e4339fada",
+      "web-build-v4.log": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "focused-final-v6.log": "60f3e1c9abf76247cb1cd78141c6583a9bc9ecb7bea4064736bb2770fe137e66"
+    },
+    "frozen_source_drift": false,
+    "git_diff_check": "passed",
+    "runtime_data_git_tracking": "No .env/database/runtime crawl cache tracked; precise ignore rules verified"
+  },
+  "private_acceptance": {
+    "source_mode": "private",
+    "supplier_rows": 2,
+    "eligible_records": 6,
+    "returned_records": 4,
+    "elapsed_seconds": 2.768,
+    "last_query_ms": 301.166,
+    "hybrid": "applied",
+    "tinybert": "applied",
+    "public_requests": 0,
+    "model_units": 0,
+    "unknown_service_area_preserved": true,
+    "initial_noisy_private_result": "Preserved as superseded; meaningful saved service-clue admission and canonical first query fixed the regression."
+  },
+  "public_pilot": {
+    "jobs": 2,
+    "http_attempts": 116,
+    "bytes": 4468691,
+    "reserved_uncertain_bytes": 7486000,
+    "new_current_linked_supplier_domains": 3,
+    "current_supplier_documents": 5,
+    "new_structured_supplier_identities": 1,
+    "target_15_to_20_leads_met": false,
+    "complete_five_supplier_handover_proven": false,
+    "public_trial_status": "Partial"
+  },
+  "remaining": [
+    "No further crawling is authorized; the public window remains 370/370.",
+    "One live saved-source correction passed. Repeated reliability, independent relevance and benefit remain unproven.",
+    "Current supplier facts, all-condition source coverage, every required question link and complete fresh quote/interpretation review govern buyer-selected Qualification handover.",
+    "All 616 private ERP suppliers remain Needs review; unknown service area, date availability, capacity, prices and rights stay unknown.",
+    "Target-host/full-cost and operational acceptance remain release gates."
+  ],
+  "preservation": {
+    "erp_suppliers": 616,
+    "owner_read_verified": 616,
+    "other_account_denied": 616,
+    "all_needs_review": true,
+    "original_records_versions_contacts_source_links_and_grants_unchanged": true,
+    "credentials_roles_messages_outbox_quotes_unchanged": true,
+    "master_sha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0",
+    "other_concept_views_preserved": 8,
+    "env_unchanged": true,
+    "database_integrity": "ok",
+    "foreign_key_errors": 0
+  },
+  "runtime": {
+    "hybrid": "active",
+    "tinybert": "active",
+    "supplier_messages": "disabled",
+    "purchases": "disabled",
+    "no_recurring_jobs": true,
+    "mailbox_worker_started": false
+  },
+  "evidence_location": "Raw runtime/ERP/request receipts and backups remain in OS-owner private storage outside Git. This receipt contains no private supplier identities or contacts.",
+  "scope": "No proposal, role, branding, academic assessment, private supplier record or unrelated shared-workspace change was introduced. No commit/push/merge was requested in this implementation turn.",
+  "privacy_followup": "All new real purposes use the private boundary; older real model or queued HTTP work stops before any dispatch reservation. Native source choices filter before excluded inventory reads.",
+  "runtime_verification": {
+    "health_http": 200,
+    "health_status": "ok",
+    "anonymous_directory_http": 401,
+    "personal_ui": "Moe signed-in result verified: two photography leads, five report sections, unknown service areas/dates, private-only excludes saved/public pools, legacy candidate controls closed",
+    "private_screenshot": "Saved outside Git in OS-owner private audit storage"
+  },
+  "fresh_public_validation_2026_10_21": {
+    "result": "Partial \u2014 output defects remain",
+    "seconds": 244.718,
+    "http_attempts": 84,
+    "remaining_window_http_attempts": 0,
+    "published_pages": 19,
+    "supplier_site_pages": 8,
+    "supplier_domains": 4,
+    "new_supplier_domains": 1,
+    "directory_candidate_names": 4,
+    "comparison_rows": 1,
+    "model_completed": true,
+    "handover_available": false,
+    "findings": [
+      "V01",
+      "V02",
+      "V03",
+      "V04"
+    ],
+    "receipt": "../public-validation-2026-10-21/RESULTS.json"
+  },
+  "public_findings_repair": {
+    "date": "2026-10-21",
+    "scope": [
+      "V01",
+      "V02",
+      "V03",
+      "V04"
+    ],
+    "offline_only": true,
+    "source_flags_recovered": 3,
+    "superseded_retained": 1,
+    "directory_rows": 4,
+    "separate_website_leads": 1,
+    "handover_available": false,
+    "new_http_attempts": 0,
+    "new_external_model_calls": 0,
+    "receipt": "../public-findings-fix-2026-10-21/EXECUTION.json",
+    "checks": {
+      "backend": 1129,
+      "web": 586,
+      "focused_offline_regressions": 31,
+      "privacy_native_audit": "passed",
+      "no_new_crawling": true
+    }
+  },
+  "evidence_correction": {
+    "date": "2026-10-21",
+    "native_rule_projection": true,
+    "new_start_policy": "public-evidence-correction-v1",
+    "maximum_counted_corrections": 1,
+    "offline_saved_response": "original rejected, authored correction accepted as Partial in private native copy",
+    "new_http_or_external_model_calls": 0,
+    "handover_available": false,
+    "receipt": "../evidence-correction-2026-10-21/EXECUTION.json",
+    "checks": {
+      "backend": {
+        "command": "cd backend && uv run pytest",
+        "passed": 1153,
+        "warnings": 3,
+        "seconds": 286.24
+      },
+      "web": {
+        "command": "cd web && npm test",
+        "passed": 587,
+        "failed": 0
+      },
+      "syntax": "npm run check passed",
+      "build": "npm run build passed",
+      "focused_native_correction_regressions": 24,
+      "frozen_saved_response_replay": "passed; sockets disabled",
+      "native_database_privacy_audit": "all native tables unchanged; owner access and other-account denial verified for all 616 ERP suppliers"
+    }
+  },
+  "report_issues_fix": {
+    "issues": [
+      "A1",
+      "A2",
+      "A3",
+      "A4"
+    ],
+    "prior_real_correction": "one call passed in 23.615 seconds; earlier raw evidence stays private and unchanged",
+    "proof": "../report-issues-fix-2026-10-21/EXECUTION.json",
+    "new_external_model_calls": 0,
+    "new_crawling_messages_purchases": 0,
+    "checks": {
+      "backend": 1180,
+      "backend_warnings": 3,
+      "backend_seconds": 273.35,
+      "new_native_report_regressions": 27,
+      "targeted_report_order_question_tests": 67,
+      "web": 592,
+      "syntax": "passed",
+      "build": "passed",
+      "saved_real_answer_offline_replay": "passed",
+      "native_database_privacy": "all tables unchanged before runtime restart; all 616 owner-only Needs review, other account denied 616",
+      "diff_check": "passed"
+    }
+  }
+}

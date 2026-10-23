@@ -1,0 +1,32 @@
+--- before/review.css
++++ after/review.css
+@@ -31,11 +31,13 @@
+ thead th{position:sticky;top:var(--sticky-stack);z-index:6;height:var(--head-height);padding:7px 14px;text-align:left;vertical-align:middle;background:var(--navy);color:var(--ivory);font-size:12px;line-height:1.4;border-right:1px solid #ffffff26;box-shadow:0 -1px var(--cream)}
+ thead th:nth-child(3){background:var(--burgundy)}thead th:last-child{border-right:0}.week-header{padding-left:9px;padding-right:9px}
+ thead th>span:not(.column-resizer){display:block;margin-top:2px;font-size:10px;font-weight:400;opacity:.82}
+-.week-cell{background:#e9e9e1;padding:10px 8px;vertical-align:top;text-align:left;border-right:1px solid var(--rule);border-bottom:7px solid var(--cream);font-weight:500;overflow-wrap:anywhere}
+-.week-cell>a{display:block;text-decoration:none;color:var(--navy)}.week-cell>a>span{display:block;font:9px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.06em}.week-cell>a>strong{font-size:22px;line-height:1.3;letter-spacing:-.03em}
+-.week-topic{display:block;margin-top:7px;font-size:10px;line-height:1.4;color:var(--navy)}.week-count{display:block;margin-top:7px;color:var(--muted);font:9px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}
++.week-cell{background:#e9e9e1;padding:12px 9px;vertical-align:top;text-align:left;border-right:1px solid var(--rule);border-bottom:7px solid var(--cream);font-weight:400;overflow-wrap:normal}
++.week-label{position:sticky;top:calc(var(--sticky-stack) + var(--head-height) + 12px)}
++.week-course{margin:0 0 10px;font-size:10.5px;font-weight:600;line-height:1.4;color:var(--navy)}
++.week-label>a{display:flex;align-items:baseline;gap:4px;flex-wrap:wrap;text-decoration:none;color:var(--navy)}.week-label>a>span{font-size:10.5px;line-height:1.4}.week-label>a>strong{font-size:24px;font-weight:600;line-height:1.15;letter-spacing:-.03em}
++.week-topic{margin:10px 0 0;font-size:10.5px;line-height:1.5;color:var(--navy);overflow-wrap:break-word}.week-count{margin:10px 0 0;color:var(--muted);font-size:10px;line-height:1.4}
+ tbody[data-course="production"] .week-cell{background:#eee4df}
+-tbody[data-week-start] .week-cell,tbody[data-week-start] .topic-heading>td{border-top:2px solid var(--navy)}
++tbody[data-week-start] .week-cell,tbody[data-week-start]>.topic-heading:first-child>td{border-top:2px solid var(--navy)}
+ .topic-heading>td{padding:11px 14px 10px;background:#f5f2eb;border:1px solid var(--rule);border-bottom:0;border-left:3px solid var(--navy);vertical-align:top}
+ .topic-heading-grid{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:start}
+ .topic-introduction{min-width:0}.point-reference{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 4px;font:10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+@@ -71,9 +73,9 @@
+ .topic-sources details[open]>summary{color:var(--navy);margin-bottom:10px}
+ .topic-sources p{font-size:12px;line-height:1.6;margin:9px 0;max-width:120ch;overflow-wrap:anywhere}
+ summary{cursor:pointer;color:var(--navy);font-weight:600;line-height:1.5}
+-tbody:has(.topic-heading:target) .topic-heading>td,tbody:has(.topic-heading:target) .topic-body>td:first-child,tbody:has(.topic-heading:target) .topic-detail>td{border-left-color:var(--burgundy)}
++.topic-heading:target>td,.topic-heading:target+.topic-body>td:first-child,.topic-heading:target+.topic-body+.topic-detail>td{border-left-color:var(--burgundy)}
+ .topic-heading:target>td{background:#f7f2e9}
+-tbody[data-choice="later"] .topic-heading>td{border-left-color:var(--gold)}
++.topic-heading[data-choice="later"]>td{border-left-color:var(--gold)}
+ .column-resizer{position:absolute;right:0;top:0;bottom:0;width:12px;z-index:1;cursor:col-resize;touch-action:none}
+ .column-resizer::after{content:"";position:absolute;right:3px;top:13px;bottom:13px;width:2px;background:#ffffff66}
+ .column-resizer:hover::after,.column-resizer:focus-visible::after{background:var(--ivory);width:3px}.column-resizer:focus-visible{outline:2px solid var(--ivory);outline-offset:-3px}
