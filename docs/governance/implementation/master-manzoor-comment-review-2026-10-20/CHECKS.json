@@ -1,0 +1,43 @@
+{
+  "status": "HTML preservation, local link and browser navigation/layout checks passed; historical workspace preservation test has one unrelated mismatch",
+  "commentCount": 8,
+  "clarificationCount": 4,
+  "exactBeforeAfterPairs": 14,
+  "exactExcerptBlocksPreserved": true,
+  "fullReadingBodyPreserved": true,
+  "protectedFilesUnchanged": true,
+  "reviewFiles": {
+    "index.html": "ce311c44baa61e7eb21b86ececa27b4f74f19adf7fbd01f7878142efd178b097",
+    "full-proposed.html": "4e3a5296cca062f55a956fe63562a44bf746af94b382486bf3651a2de3b667e8",
+    "review.css": "17ccd38cb0b5c80170c03bf81ac6cfe6c071eda049bd37594bf2cfd427906372"
+  },
+  "localReviewLinksValid": true,
+  "uniqueHtmlIds": true,
+  "masterSectionsLinked": 13,
+  "browser": {
+    "comparisonRows": 8,
+    "clarifications": 4,
+    "beforeColumns": 14,
+    "afterColumns": 14,
+    "fullSectionAnchors": 13,
+    "desktopViewport": 1280,
+    "documentWidth": 1265,
+    "horizontalOverflow": false,
+    "sectionSevenLinkWorks": true,
+    "desktopColumnsVisible": true
+  },
+  "focusedAdoptionTests": {
+    "command": "node --test tests/master-v2.1-adoption.test.js",
+    "passed": 6,
+    "failed": 1,
+    "failure": "Historical whole-workspace hash preservation assertion: backend/src/saqr/contracts/retrieval.py differs from 19 October adoption snapshot. Outside this HTML update; file and baseline left untouched.",
+    "passingCoverage": [
+      "Exact fourteen source replacements",
+      "Active reader markup synchronization",
+      "Archived v2.0 bytes",
+      "Unchanged course bodies",
+      "Settings reference scope",
+      "Reranking planned wording"
+    ]
+  }
+}

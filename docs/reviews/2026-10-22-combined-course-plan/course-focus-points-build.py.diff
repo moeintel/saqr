@@ -1,0 +1,29 @@
+--- before/build.py
++++ after/build.py
+@@ -64,7 +64,7 @@
+     return '<'+tag+' data-field="'+key+'"'+(' class="'+cls+'"' if cls else '')+'>'+escape(value)+'</'+tag+'>'
+ 
+ 
+-SCAN_TERMS = re.compile(r'(?<!\w)(BM25(?: word search)?|word/meaning(?:/combined-search| search)|hybrid search|protected vector data|vector(?:-build checks| search)|meaning-search model|real-model comparison scripts|TinyBERT|ONNX Runtime|Model Service|full-source review|quotation checks|Outlook|CPU/RAM|GPU|K2|SFT/DPO)(?!\w)',re.IGNORECASE)
++SCAN_TERMS = re.compile(r'(?<!\w)(Artem(?:[’\']s)?|Manzoor(?:[’\']s)?|BM25(?: word search)?|word/meaning(?:/combined-search| search)|hybrid search|protected vector data|vector(?:-build checks| search)|meaning-search model|real-model comparison scripts|TinyBERT|ONNX Runtime|Model Service|full-source review|quotation checks|Outlook|CPU/RAM|GPU|K2|SFT/DPO)(?!\w)',re.IGNORECASE)
+ 
+ 
+ def scan_text(text):
+@@ -129,7 +129,7 @@
+     if row['choice']=='class':assert shares['class'] and not shares['add_check'] and not shares['later']
+     if row['choice']=='later':assert shares['later']==100
+     row['rowCoverage']={'parts':parts,'percentages':shares,'basis':'Four named parts, 25% each; component coverage, not readiness or effort'}
+-    badge='<a class="coverage-badge" href="#coverage-'+row['anchor']+'" aria-label="'+escape(row['id']+': '+str(shares['exists'])+'% present; four-part coverage below.',quote=True)+'"><strong data-row-percentage="exists">'+str(shares['exists'])+'%</strong><span>present</span></a>'
++    badge='<a class="coverage-badge" href="#coverage-'+row['anchor']+'" aria-label="'+escape(row['id']+': '+str(shares['exists'])+'% present; four-part coverage below.',quote=True)+'"><strong data-row-percentage="exists">'+str(shares['exists'])+'%</strong><span>present</span><small class="coverage-context">of 4 parts mapped to Saqr</small></a>'
+     result='<section class="row-coverage row-parts" id="coverage-'+row['anchor']+'"><p class="coverage-explanation">Four listed parts, 25% each. This counts the named parts present, not product completion or readiness.</p>'
+     for key in ('add_check','class','later'):
+         if shares[key]:result+='<p class="row-percent-rest" data-row-percentage="'+key+'">'+str(shares[key])+'% '+escape(ROW_LABELS[key].lower())+'</p>'
+@@ -153,7 +153,7 @@
+         meta='<p class="point-reference">'+link('#'+row['anchor'],cid)+'<span class="relation-label">'+escape(RELATIONS[row['relation']])+'</span></p>'
+         badge,coverage_notes=row_percentages(row)
+         courses='<div class="concept-top">'+meta+badge+'</div><div class="concept-body">'+artwork(row)+'<div class="concept-text">'+field('course-title',values['course-title'],'h3','cell-lead')
+-        courses+='<ul class="concept-copy">'+field('course-meaning',values['course-meaning'],'li','course-meaning')+field('connection',values['connection'],'li','connection')+'</ul>'
++        courses+='<section class="concept-explanation"><strong class="concept-label">Concept</strong><ul class="concept-copy">'+field('course-meaning',values['course-meaning'],'li','course-meaning')+'</ul></section><div class="course-focus">'+point_field('connection',values['connection'])+'</div>'
+         source=''
+         if row['course']=='nlp':
+             refs=' · '.join(link('/ai-production-course-plan.html#concept-'+ref.replace('.','-'),'W'+ref,True) for ref in row['ai'])

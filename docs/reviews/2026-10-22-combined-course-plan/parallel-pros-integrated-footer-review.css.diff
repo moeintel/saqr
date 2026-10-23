@@ -1,0 +1,46 @@
+--- before/review.css
++++ review.css
+@@ -57,13 +57,15 @@
+ .topic-row:focus-within>td{background:#f5f2e9}
+ .topic-row:hover>td{background:#f8f5ed}
+ .topic-row>.course-cell{position:relative;padding:12px 14px 44px}
+-.concept-footer{--footer-font:9px;--footer-gap:5px;--footer-number:14px;position:absolute;left:14px;right:14px;bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:var(--footer-gap);padding-top:6px;border-top:1px solid #e3e1d9;white-space:nowrap}
++.concept-footer{--footer-font:9px;--footer-gap:4px;--footer-number:14px;position:absolute;left:14px;right:14px;bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:var(--footer-gap);padding:3px 4px;border:1px solid #dedfd7;border-radius:2px;background:#f0eee7;white-space:nowrap}
+ .concept-footer .point-reference{flex:0 0 auto;font-size:var(--footer-font);line-height:1.2}
+ .concept-footer .topic-links{display:inline-flex;align-items:center;gap:var(--footer-gap);flex:0 0 auto;margin:0;padding:0;font-size:var(--footer-font);line-height:1.2}
+ .course-point-links{display:inline-flex;align-items:center;gap:1px}
+ .concept-footer .topic-links a{flex:none}
+-.footer-multiple-refs{--footer-font:8px;--footer-gap:3px;--footer-number:12px}
+-.footer-many-refs{--footer-font:7.5px;--footer-gap:2px;--footer-number:12px}
++.concept-footer .topic-links a{text-decoration:none}
++.concept-footer .topic-links a:hover,.concept-footer .topic-links a:focus-visible{text-decoration:underline}
++.footer-multiple-refs{--footer-font:8px;--footer-gap:2px;--footer-number:12px}
++.footer-many-refs{--footer-font:7.5px;--footer-gap:1px;--footer-number:12px;padding-inline:2px}
+ .topic-note-context{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.4}
+ .point-reference{display:flex;align-items:baseline;flex-wrap:wrap;flex:1;gap:3px 6px;min-width:0;margin:0;font:10px/14px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+ .point-reference>a{color:var(--navy);text-decoration:none;font-weight:750}
+@@ -72,6 +74,8 @@
+ .coverage-badge strong{font:750 var(--footer-number)/1.1 SaqrCourse,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--navy)}
+ .coverage-badge:hover{background:#e8ebe5;text-decoration:underline;text-underline-offset:2px}
+ .coverage-badge::after{content:"";position:absolute;left:3px;right:3px;bottom:0;width:auto;height:1px;margin:0;background:linear-gradient(to right,var(--navy) 0 var(--coverage),var(--rule) var(--coverage) 100%)}
++.concept-footer .coverage-badge{min-height:21px;margin-left:auto;padding:1px 2px 1px 4px;border:0;border-left:1px solid #d6d8d0;border-radius:0;background:transparent}
++.concept-footer .coverage-badge::after{left:4px;right:2px}
+ .concept-body{display:flex;align-items:flex-start;gap:8px;min-width:0;padding-top:0}
+ .concept-text{flex:1;min-width:0;padding-top:0}
+ .concept-heading{display:block;margin:0 0 var(--label-gap);line-height:var(--heading-line)}
+@@ -148,11 +152,11 @@
+ .topic-subrow .sub-bullets>li+li{margin-top:2px}
+ .band-heading{display:block;margin:0 0 var(--label-gap);color:var(--class);font-size:var(--subheading-size);line-height:var(--heading-line);font-weight:750}
+ .value-cell .band-heading,.excluded-concept{color:var(--action)}
+-.pros-cons{margin:0;padding-left:12px;list-style:disc}
+-.pros-cons>li{margin:0;padding:0;line-height:1.35;overflow-wrap:break-word}
+-.pros-cons>li+li{margin-top:5px}
++.pros-cons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0;padding:0;list-style:none}
++.pros-cons>li{min-width:0;margin:0;padding:0;line-height:1.35;overflow-wrap:break-word}
++.pros-cons>li+li{margin:0;padding-left:8px;border-left:1px solid #e3e1d9}
+ .pros-cons>li::marker{font-size:8px;color:var(--muted)}
+-.tradeoff-pro,.tradeoff-con{font-size:inherit;font-weight:750}
++.tradeoff-pro,.tradeoff-con{display:block;margin-bottom:2px;font-size:inherit;font-weight:750}
+ .tradeoff-pro{color:var(--works)}.tradeoff-con{color:var(--pending)}
+ .topic-row>.merged-course-cell{border-bottom:1px solid var(--rule)}
+ .merged-plan-cell>.tradeoff-notes,.merged-exclusion-cell>.cell-notes{margin-top:8px}

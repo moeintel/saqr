@@ -1,0 +1,120 @@
+# Saqr working rules
+
+## Product authority
+
+This repository is the active source for **Saqr — Autonomous Sourcing Intelligence**.
+
+The formal research title remains **Autonomous Supply Market Research and Commercial Sourcing**. Saqr is the whole product. The five specialist roles remain. Their current names are Sourcing Brief Agent, Market Research Agent, Qualification Agent, Outreach & Negotiation Agent and Commercial Intelligence Agent.
+
+The current locked proposal is `docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md`. Its SHA-256 is recorded in `docs/governance/reference-v1.10/SOURCE_LOCK.json`. The brand authority is `brand/BRAND_LOCK.json`.
+
+## Explicit approval before change
+
+Obtain the user's explicit approval before changing the Saqr idea, proposal, scope, research questions, methods, assessments, product behavior, architecture, code, design, branding, navigation, exports or governance.
+
+Before applying a change:
+
+1. Show the conceptual before/after and a concrete wording, design, behavior or code diff.
+2. List every affected representation and distinguish required synchronization from optional work.
+3. Preserve the previous version and wait for explicit approval of that bounded change.
+4. Apply only the approved change. Report any newly discovered change instead of silently bundling it.
+5. Verify the final diff against the approval and record the approved scope and exclusions.
+
+Read-only inspection and separate review artifacts may proceed without changing the product.
+
+## Coding behavior
+
+Keep implementation lean, explicit and boring.
+
+1. Solve only the approved current requirement and reuse existing code first.
+2. Make the smallest safe change. Do not add layers, services, routers, factories or frameworks unless required, baring in mind to keep it scalable without naive hardcoding.
+3. Keep business logic deterministic where possible. Use a model only for language or reasoning work.
+4. Keep K2 behind `model_service`; do not spread provider-specific logic through the application.
+5. Do not build future-phase features. Leave a clean interface instead of unused infrastructure.
+6. Add focused tests for changed behavior. Do not refactor unrelated working code.
+7. Keep code and labels readable for a non-specialist without weakening the implementation.
+8. List future improvements separately and do not implement them without approval.
+9. Save important context wisely
+
+Before coding, inspect the relevant files and state what exists and the smallest planned change.
+
+## Interface copy
+
+Put routine explanations in subtle contextual help available on hover and keyboard focus. Keep the main screen concise. Errors, required decisions and current state remain visible.
+
+## Product boundaries
+
+- Preserve one durable sourcing case, evidence and current state, five specialist roles, the shared Model Service, ACC interventions when needed, deterministic commercial controls, controlled actions and buyer authority.
+- K2 is the preferred candidate model family behind the replaceable Model Service. One validated runtime model is the initial implementation. More complex model routing is future work only when measured need justifies it.
+- SFT, DPO, LoRA, model specialization and learned ACC remain later capstone work.
+- Phone and tablet layout work is deferred until the user explicitly reopens it. The current product target is desktop.
+- Never commit `.env`, API keys, SQLite databases, mailbox contents or other runtime data.
+
+## Required verification
+
+Run the focused changed tests plus these repository checks when applicable:
+
+```bash
+cd backend && uv run pytest
+cd ../web && npm run check && npm test && npm run build
+```
+
+Passing checks do not establish production readiness, research results, live supplier authority or faculty approval.
+
+## Market Research implementation invariants · final audit, 18 October 2026
+
+1. Keep collection and case research separate. Collection runs an explicit finite job, never a model or mailbox. Fixture collection and page reads require injected offline loaders; retired discovery clients and credentials cannot activate network search.
+2. A collection job is complete only when every admitted item is inspected. Check that before reporting exhausted allowances. Failed, discarded, interrupted or late work remains explained and partial; usage and deadlines never reset implicitly.
+3. Indexed pages must still have a current check under their reviewed source profile before readiness or handoff. Treat a fresh page read as new case evidence, keep its exact source permission/version, and reuse a canonical company ID only when the fresh structured identity matches.
+4. Preserve unknown source observation dates. Evidence creation time is not a source date. Undated/stale replies cannot close current questions; historical answers remain inspectable and show that review is needed. Combined regulated purposes must satisfy every applicable source-role rule and keep the short freshness limit. Pending work under an old source-policy version stops before execution and needs a newly reviewed investigation.
+5. Synchronize current behavior in `docs/architecture.md`, the affected research/team views of `five-agents-concepts.html`, the Settings explanation and the current implementation review. Preserve locked reference bytes, the other eight concept views, buyer authority and the five existing roles. Final audit evidence is in `docs/governance/implementation/market-research-final-audit-2026-10-18/`.
+
+## Automatic discovery invariants · 18 October 2026
+
+1. Automatic jobs accept recipe/limits, never operator-selected archive files. Preserve legacy fixture/history records; no live manual archive fallback, retired discovery client or hidden provider.
+2. Keep every metadata, robots, archive and current-site attempt inside the finite job/window ledger. Known usage survives cancellation; uncertain reservations, frozen releases and sampled coverage survive restart.
+3. Bind each snapshot to its actual reviewed source profile and current admission. Archive dates remain historical; suffixes and configured scope are hints, never service-area proof or supplier authority.
+4. Keep source-policy v5, complete final review, case access and atomic specialist handoffs. Collection opens no model, private case or mailbox; queue mode creates no recurring jobs.
+5. Keep checked-in and runtime live controls disabled during this implementation. Independent live acquisition, labels, full costs, model validation and target deployment rehearsal remain release gates. Evidence: `docs/governance/implementation/automatic-wider-web-discovery-2026-10-18/`.
+
+## Automatic discovery cleanup invariants
+
+- Fence saved live manual-archive jobs at resume and execution; retaining their history does not authorize running them.
+- Respect the narrower of explicit job and recipe domain/page limits. Queue workers skip future-due work; retries retain status, headers, charges and the original deadline.
+- Keep generated selection and usage inspectable. Disposable caches may self-recover under current quota; canonical evidence and receipts must remain intact.
+- Current architecture/release checklist: `docs/reviews/2026-10-18-automatic-wider-web-discovery-implementation/index.html`. Earlier plans and review pages are dated history. Verified precursor-preview backup is recorded in `docs/governance/implementation/automatic-discovery-cleanup-2026-10-18/RESIDUAL_FILES.json`.
+
+Search `backend/src`, `web/src`, active configuration and the current architecture first. Treat `docs/governance/**/before`, old source locks, dated prior reviews and legacy evaluation fixtures as historical evidence, never active implementation instructions.
+
+## Internal supplier directory · approved 19 October 2026
+
+- All 157 preparation fields live in eight explicit contracts and `config/internal-directory-template.json`; migration 024 is additive. Keep original case evidence/quotes and private directory data separate from public collection.
+- Resolve preparation references and current real principal/case grants. Human owner/group/approval labels grant no authority. Supporting source-case access and every current destination-case viewer must permit reuse. Check permissions and scope before BM25 limits.
+- Preserve unknown dates, exact decimal strings, immutable record identity, optimistic versions and archived history. Directory content is historical starting material; explicit case identity links leave qualification unknown. Changed dependencies/access stop research reuse and late output.
+- The existing Suppliers and Evidence & knowledge screens host all eight sections. No spreadsheet upload wizard, vector retrieval or new role was approved by the directory scope. The subsequent index-first approval below governs current research order. Keep all live controls disabled. Current architecture/field guide: `docs/reviews/2026-10-19-internal-supplier-directory/index.html`; evidence: `docs/governance/implementation/internal-supplier-directory-2026-10-19/`.
+
+
+## Internal directory audit invariants · 19 October 2026
+
+- Case-only directory scope cannot cross its bound case, including through a supporting record. Template Case Reference and access metadata must agree. Original native source links cannot be stripped; native text, dates, company identity and fixture class are rechecked on reuse.
+- Activated supersession survives replacement edits/archival through version history. Do not resurrect old knowledge. Replacements retain supplier binding and cannot cycle. Keep historical records inspectable.
+- Use reviewed research scope for internal retrieval and source rechecks. Apply original source-case access before historical retrieval limits. A returned record/document count is not a distinct-supplier count. No matches means the permitted collection did not answer the request.
+- Fence stale directory UI replies and serialize writes. Preserve errors/drafts, canonical cross-owner references and existing case qualification/freshness on reviewed identity links.
+- Mandatory index-first order and coverage receipts were subsequently approved; apply the current index-first invariants below. Vectors and reranking remain excluded. Live operations remain disabled. Evidence: `docs/governance/implementation/internal-directory-audit-2026-10-19/`.
+
+
+## Index-first research invariants · approved 19 October 2026
+
+1. Supplier discovery confirms the scope, then executes the local saved/private/public checkpoint before discovery planning. Durable receipts live in `research_actions`; a model cannot supply execution authority. Unconfirmed manual queries are exploratory. Old order-less investigations retain evidence/usage but cannot dispatch or hand over as current.
+2. Keep results/zero distinct from disabled/denied/failed/out-of-scope. Preserve bounded pool hits, BM25 ranks/query terms, original dates, context cutoffs and conservative supplier counts. Permission/scope rules run before limits. Case and collection data remain separate; no matches never proves no suppliers exist.
+3. Bind every condition assessment and final review to confirmed scope, settled receipt, current sources/access and actual corpus revisions. Recheck before reservation/dispatch/settlement/handoff. Derived serial/FTS/profile-display writes are not source changes; native evidence edits and access changes are. Preserve cumulative usage and final-review allowance.
+4. Buyer gaps need clarification; supplier-only facts need existing controlled questions; public coverage gaps need separately reviewed finite collection. Only a case-authorized Operator may use the collection endpoint. Job/private-link creation is atomic/idempotent. No private text enters shared collection. Explicit return re-queries; job completion never grants readiness, mail or qualification.
+5. Keep all live controls disabled, keyword BM25 only, five roles, buyer authority and source-policy v5. Current review: `docs/reviews/2026-10-19-index-first-research-implementation/index.html`; evidence: `docs/governance/implementation/index-first-research-2026-10-19/`. Preserve locked bytes and the other eight concept views. Real retrieval labels/acquisition costs, model and target deployment validation remain release gates.
+
+
+## Index-first follow-up audit invariants · 19 October 2026
+
+- Recheck every supported condition under its own purpose/date policy as time passes; current evidence elsewhere cannot mask expired support.
+- Before readiness or handoff, every candidate retains a saved question for every supplier-only condition, linked by exact stable `requirement_key` (or the brief key without `req:`). No automatic message is authorized.
+- Reused Start keys preserve the complete confirmed scope, operator and brief/version; different named canonical purchases are outside the public pilot, never searched-zero. Case/whitespace normalization does not widen scope.
+- Keep live controls disabled, no vectors/reranking, and preserve unrelated local work when committing the approved directory/index-first prerequisites and audit fixes. Evidence: `docs/governance/implementation/index-first-audit-2026-10-19/`.

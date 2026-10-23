@@ -1,0 +1,14 @@
+--- before/review.css
++++ after/review.css
+@@ -99,11 +99,6 @@
+ .sub-bullets{margin:0;padding-left:15px;list-style:disc}
+ .sub-bullets>li{margin:0;padding-left:2px;line-height:1.35;overflow-wrap:break-word}
+ .sub-bullets>li+li{margin-top:4px}
+-.detail-points{margin:4px 0 0;padding-left:15px;list-style:circle}
+-.detail-points>li{padding-left:1px;line-height:1.35}
+-.detail-points>li+li{margin-top:3px}
+-.detail-points>li::marker{font-size:8px;color:var(--muted)}
+-.list-context{display:block;margin-top:4px}
+ .scan-term{color:var(--ink);font-weight:700}
+ .sub-bullets>li::marker{font-size:9px;color:var(--muted)}
+ [data-field="gap"]>.sub-bullets>li::marker{color:var(--gold)}

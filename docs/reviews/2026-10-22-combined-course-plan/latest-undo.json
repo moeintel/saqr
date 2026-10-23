@@ -1,0 +1,35 @@
+{
+  "archive": "docs/reviews/2026-10-22-combined-course-plan/history/undo-grouping-20261022T195922Z",
+  "request": "Undo grouping and restore original 98-row table; keep Week, choices, percentages, widths and Master unchanged.",
+  "restoredFrom": "docs/reviews/2026-10-22-combined-course-plan/history/before-decision-groups-2026-10-22",
+  "restoredExactly": [
+    "build.py",
+    "review.css",
+    "view.js",
+    "index.html",
+    "scope.json",
+    "verification.json"
+  ],
+  "retainedRows": 98,
+  "retainedFields": 1176,
+  "weekColumn": true,
+  "weekCells": 26,
+  "physicalColumns": 5,
+  "groupedRows": 0,
+  "percentages": "Byte-identical original HTML and unchanged canonical coverage records",
+  "masterExact": true,
+  "masterSha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0",
+  "unchangedInputs": [
+    "column-resize.js",
+    "combined-map.json",
+    "coverage.json",
+    "plain_copy.py",
+    "row_parts.py",
+    "topics.py",
+    "nlp-syllabus.json"
+  ],
+  "savedChoicesAndFilters": "No storage changes; original course tables untouched",
+  "columnWidths": "Exact saved widths preserved",
+  "browserChecks": "Passed: 98 separate rows, 98 original percentages, Week column, original saved widths and no horizontal overflow",
+  "preview": "docs/reviews/2026-10-22-combined-course-plan/history/undo-grouping-20261022T195922Z/restored-98-row-preview.png"
+}

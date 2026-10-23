@@ -1,0 +1,106 @@
+{
+  "date": "2026-10-22",
+  "weeks": 14,
+  "concepts": 80,
+  "columns": 6,
+  "renderedCopyFields": 818,
+  "unchangedCopyFields": 738,
+  "workTypeCounts": {
+    "need": 19,
+    "check": 23,
+    "class": 29,
+    "defer": 9
+  },
+  "nonclassificationDataUnchanged": true,
+  "concreteActionsConditionsBuildAndTradeoffsUnchanged": true,
+  "stylesheetAndResizeScriptUnchanged": true,
+  "legacyChoiceIntentRetained": true,
+  "legacyRecommendationFilterMembershipRetained": true,
+  "noAutomaticChoiceOrPreferenceWrite": true,
+  "oldStorageKeysReadOnly": true,
+  "masterMatchesLock": true,
+  "protectedSourceFilesUnchanged": 20,
+  "previousViewPreserved": true,
+  "filesOutsideReviewWrittenByThisTask": [],
+  "concurrentExternalChangesObserved": [],
+  "browserCheck": {
+    "result": "Passed",
+    "savedChoicesBeforeAndAfter": [
+      [
+        "decision-concept-01-01",
+        "use"
+      ],
+      [
+        "decision-concept-01-02",
+        "later"
+      ],
+      [
+        "decision-concept-01-03",
+        "use"
+      ],
+      [
+        "decision-concept-01-04",
+        "later"
+      ],
+      [
+        "decision-concept-01-05",
+        "test"
+      ],
+      [
+        "decision-concept-01-06",
+        "use"
+      ],
+      [
+        "decision-concept-01-07",
+        "use"
+      ],
+      [
+        "decision-concept-02-02",
+        "use"
+      ],
+      [
+        "decision-concept-02-03",
+        "use"
+      ]
+    ],
+    "savedChoiceCount": 9,
+    "testFirstPreserved": {
+      "value": "test",
+      "label": "Test first",
+      "notConvertedToClass": true
+    },
+    "newChoice": "Try in class; value class",
+    "builtDeferredDefault": "Not required; value remains empty; 31 unassigned built/deferred rows",
+    "initialAndFinalFilters": {
+      "recommendations": [],
+      "personal": []
+    },
+    "multiSelect": "Built/check + Optional class showed 52 rows, retained on refresh; restored initial All afterward.",
+    "weekRowSpansAligned": true,
+    "savedWidthsBeforeAndAfter": [
+      "9.78993%",
+      "14.8433%",
+      "19.0036%",
+      "19.7528%",
+      "25.6097%",
+      "11.0006%"
+    ],
+    "renderedFields": 818,
+    "resizeHandles": 5,
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "screenshot": "preview.png",
+    "visualCheck": "Class experiment, existing RAG/cache checks and product need displayed together; decision labels fit the unchanged widths."
+  },
+  "focusedTests": {
+    "command": "node --test decision-controls.test.cjs",
+    "passed": 6,
+    "covers": [
+      "Raw saved-intent preservation, including Test first and Learn only",
+      "Exact old recommendation-filter membership across new groups",
+      "Multi-select persistence and intersection of headers",
+      "No automatic choices or initialization writes",
+      "Version precedence and malformed-data recovery"
+    ]
+  }
+}

@@ -226,9 +226,9 @@ class SettingsService:
         if index.public_read or index.collection:
             warnings.append('Live source access is a separate recorded release decision. Supplier truth, coverage and qualification are not established by activation.')
         if config.retrieval.mode != 'bm25':
-            warnings.append('Hybrid is not promoted. Recorded-data output stays BM25; hybrid output is restricted to offline fixture experiments. Missing vectors fall back per pool. Reranking has its own off-by-default control; no new source access is enabled.')
+            warnings.append('Hybrid is activated for recorded data under the saved user approval; independent quality improvement is unproven. Missing vectors fall back per pool. No new source access is enabled.' if config.retrieval.recorded_data_approval else 'Hybrid is not promoted. Recorded-data output stays BM25; hybrid output is restricted to offline fixture experiments. Missing vectors fall back per pool. Reranking has its own off-by-default control; no new source access is enabled.')
         if config.retrieval.reranking.mode!='off':
-            warnings.append('Local reranking is not promoted. Shadow preserves base results; experiment output is limited to offline fixtures. Scores are not supplier authority or probabilities. No live operation is enabled.')
+            warnings.append('Local reranking is activated for recorded data under the saved user approval; independent quality improvement is unproven. Scores are not supplier authority or probabilities. No new source access is enabled.' if config.retrieval.reranking.recorded_data_approval else 'Local reranking is not promoted. Shadow preserves base results; experiment output is limited to offline fixtures. Scores are not supplier authority or probabilities. No live operation is enabled.')
         if config.retrieval.manifest:
             warnings.append('Encoder files are provisioned and hash-verified locally during explicit work only. Activation does not build a cache, download weights or prove retrieval quality.')
         expected_scope = self._default_config()["operating_scope"]
@@ -244,12 +244,21 @@ class SettingsService:
         )
         return self.configuration(config_id)
 
-    def activate(self, config_id: str, principal_id: str) -> dict[str, Any]:
+    def activate(self, config_id: str, principal_id: str, *, expected_active_id: str | None = None, local_owner: bool = False) -> dict[str, Any]:
         current = self.configuration(config_id)
         if current["status"] != "validated" or not current["validation"]["valid"]:
             raise ValueError("Validate this configuration successfully before activation")
         now = utc_now()
         with self.database.transaction() as connection:
+            if expected_active_id is not None:
+                active=connection.execute("SELECT id FROM operating_config_versions WHERE status='active' ORDER BY rowid DESC LIMIT 1").fetchone()
+                if not active or active['id']!=expected_active_id:
+                    raise ValueError('Active configuration changed; review a fresh activation')
+            if local_owner:
+                from saqr.controls.local_accounts import LOCAL_ISSUER,require_current_schema
+                require_current_schema(self.database,connection=connection)
+                if not connection.execute("SELECT 1 FROM principals p JOIN local_credentials l ON l.principal_id=p.id WHERE p.id=? AND p.issuer=? AND p.status='active'",(principal_id,LOCAL_ISSUER)).fetchone():
+                    raise ValueError('Local account changed before activation')
             from saqr.storage.supplier_index import SupplierIndex
             index_config = OperatingConfigInput.model_validate(current['config']).integrations.supplier_index
             # An activated source list replaces the prior access set atomically.
@@ -267,4 +276,7 @@ class SettingsService:
                    activated_by=?,activated_at=? WHERE id=?""",
                 (principal_id, now, config_id),
             )
+            if local_owner:
+                from saqr.controls.local_accounts import LocalAccounts
+                LocalAccounts._audit(connection,principal_id,'local_research_activated',f'Local OS owner; previous={expected_active_id}; configuration={config_id}; no role, case or directory grants')
         return self.configuration(config_id)

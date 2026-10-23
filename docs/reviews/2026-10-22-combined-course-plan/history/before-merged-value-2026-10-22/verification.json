@@ -1,0 +1,57 @@
+{
+  "status": "Passed current-source/record audit, static checks and browser verification",
+  "nlpWeeks": 14,
+  "nlpConcepts": 47,
+  "aiProductionPointsCovered": 80,
+  "renderedRows": 98,
+  "renderedFields": 1176,
+  "relationships": {
+    "shared": 13,
+    "related": 23,
+    "nlp": 11,
+    "production": 51
+  },
+  "masterExact": true,
+  "protectedFilesExact": 798,
+  "concurrentChangesNotWrittenByThisTask": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/providers/transport.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/unified_research.py",
+    "docs/architecture.md",
+    "five-agents-concepts.html",
+    "web/src/settings-center.js"
+  ],
+  "filesWrittenOutsideNewReview": [],
+  "noRuntimeModelOrCollectionAction": true,
+  "noSavedChoicesChanged": true,
+  "audit": "latest-build-audit.json",
+  "rowsAudited": 98,
+  "namedPartsAudited": 392,
+  "wordingRowsCorrected": 14,
+  "percentageChanges": {
+    "03.06": {
+      "present": 25,
+      "classTest": 75
+    }
+  },
+  "protectedFilesVerifiedExact": 1178,
+  "activeEvidenceFilesUnchangedDuringAudit": 57,
+  "rawNlpCourseDisclosuresExact": 47,
+  "courseTitlesReferencesRecommendationsExact": true,
+  "physicalColumns": 5,
+  "tableGridValid": true,
+  "all98RowsVisible": true,
+  "weekGroups": 26,
+  "noHorizontalOverflowAtCheckedViewport": true,
+  "resizingPersists": true,
+  "previousFourColumnWidthsRetained": true,
+  "savedOriginalAndSeparatePreferencesExact": true,
+  "otherChat": "Three isolated controls completed; repair being prepared; no full current research pass established",
+  "writesOutsideThisReview": []
+}

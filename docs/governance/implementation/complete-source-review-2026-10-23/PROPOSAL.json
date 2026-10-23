@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-10-23T06:11:44.151788+00:00",
+  "status": "PROPOSED_NOT_APPLIED",
+  "title": "Complete-source review before scanning",
+  "observed_failure": "227-byte final scan answer contains one extra trailing brace; HTTP 200/stop. It remains rejected and unchanged. Prior test settled 21/26 items and 7/24 source sections.",
+  "design_findings": [
+    "The 25,000-byte direct-review limit splits a 30,072-byte retained public page repeatedly, inflating the 26-item review to 33 calls.",
+    "Current scan prompt asks for item_id as an item field while the keyed schema forbids it. This is a confirmed mismatch, not proof that it caused the extra brace.",
+    "37 case actions remain. The old 33-call review shape cannot safely assume room for a complete substantive correction/re-review."
+  ],
+  "change": "Under fresh policy v16, current unified IFM direct review receives full original contexts inside a hard 64,000-byte prompt cap. All other input bounds remain 25,000. Complete-context limit and exact scan prompt hash are frozen into the native review plan and checked before each request. Keyed fallback scan instructions match the unchanged strict schema; errors name the failed source-scan stage.",
+  "proven_offline": {
+    "status": "pass",
+    "checks": 113,
+    "real_model_calls": 0,
+    "network_calls": 0,
+    "live_db_mutations": 0,
+    "product_source_changes": 0,
+    "authored_policy_adaptation_only": true,
+    "independent_quality_proof": false,
+    "source_contexts_complete": true,
+    "material_items_retained": 26,
+    "exact_source_bindings_checked": 13,
+    "old_review_requests": 33,
+    "candidate_review_requests": 5,
+    "candidate_scan_requests": 0,
+    "direct_prompt_bytes": [
+      18360,
+      52889,
+      46485,
+      46685,
+      5252
+    ],
+    "largest_prompt_bytes": 52889,
+    "review_prompt_limit_bytes": 64000,
+    "all_other_prompt_limits": 25000,
+    "first_pass_worst_case_seconds": 900,
+    "first_pass_reserved_model_units": 354612,
+    "same_shape_two_pass_models_plus_draft_and_existing_corrections": 14,
+    "existing_remaining_actions": 37,
+    "new_allowance_required_for_this_shape": false,
+    "fallback_scan_sections": 6,
+    "fallback_complete_coverage_validated": true,
+    "previous_failed_response_sha256": "2bc40631d1441758d8971d736628eb88b4e756bb37e1fef5b27d6b4a82f1edbd"
+  },
+  "limits": "This is not a JSON syntax guarantee or a model-quality result. Complete current real-model review and any existing affordable correction/re-review still must pass. No model verdict, scan overflow or unresolved evidence is auto-upgraded.",
+  "gates": [
+    "Apply only approved exact four-source diff and named test successors.",
+    "Focused controls plus full backend pytest and web syntax/tests/build; verify source scope, locks, other eight concepts and snapshots.",
+    "Preserve baseline history/usage and 616 private suppliers/2,414 import records. Verify source rights/freshness and native receipts without constructing Model Service through a read-only adapter.",
+    "Synchronize API/research/retrieval; one fresh bounded Saved-only test under TEST_BOUNDS.json.",
+    "Audit full actual output and cleanup. A fully reviewed honest Partial can finish this functional test; incomplete/rejected review stays blocked. Independent ranking quality, acquisition and deployment remain separate."
+  ],
+  "candidate_focused_tests": 68,
+  "candidate_test_failures": 0,
+  "larger_prompt_risk": "Application input envelope only; IFM acceptance, latency and semantic performance remain unproven. Full native test measures them; no unsupported reliability guarantee."
+}

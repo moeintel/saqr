@@ -1,0 +1,186 @@
+:root{--cream:#f3f0e8;--ivory:#fbf9f4;--navy:#173b57;--burgundy:#742d3e;--ink:#2b2d2f;--muted:#6d6b67;--rule:#d6d8d5;--gold:#89651f;--header-height:86px;--head-height:80px}*{box-sizing:border-box}html{scroll-padding-top:184px}body{margin:0;background:var(--cream);color:var(--ink);font:14px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{height:var(--header-height);padding:14px 26px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:24px;background:var(--cream);border-bottom:1px solid var(--rule)}header p{margin:0}.eyebrow{color:var(--navy);font-size:10px;letter-spacing:.12em;font-weight:750}h1{color:var(--navy);font-size:25px;line-height:1.2;letter-spacing:-.035em;margin:5px 0 0}.meta,.week-number{font:10px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}.meta{color:var(--muted);text-align:right;white-space:nowrap}main{max-width:1840px;margin:auto;padding:20px 26px 30px}.orientation{max-width:1160px}.orientation p{margin:8px 0;font-size:13px;line-height:1.65}.orientation .main-point{font-size:18px;line-height:1.5;color:var(--navy);max-width:100ch;margin-top:0}.interpretation{font-size:11px!important;color:var(--muted)}.week-jumps{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:17px 0 22px}.week-jumps>span{color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.08em;margin-right:5px}.week-jumps a{display:grid;place-items:center;min-width:32px;height:29px;background:var(--ivory);border:1px solid var(--rule);border-radius:2px;color:var(--navy);font:11px ui-monospace,SFMono-Regular,Consolas,monospace;text-decoration:none}.week-jumps a:hover{background:var(--navy);color:var(--ivory)}table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0;font-size:13px;line-height:1.6}.week-col{width:11%}.concept-col{width:25%}.current-col{width:21%}.recommend-col{width:26%}.show-col{width:17%}thead th{position:sticky;top:var(--header-height);height:var(--head-height);z-index:4;background:var(--navy);color:var(--ivory);padding:12px 14px;text-align:left;vertical-align:middle;font-size:12px;line-height:1.4;border-right:1px solid rgba(251,249,244,.16);box-shadow:0 -13px 0 var(--cream)}thead th span{display:block;font-size:10px;font-weight:400;opacity:.8;margin-top:5px}thead th:nth-child(4){background:var(--burgundy)}thead th:last-child{background:var(--ink);border-right:0}tbody th,tbody td{padding:19px 14px;vertical-align:top;text-align:left;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--ivory)}tbody th{font-weight:400;background:#eeece4;border-left:3px solid var(--navy);color:var(--navy)}tbody tr:target>th{border-left-color:var(--burgundy)}tbody td{border-left:1px solid #e5e3dc}tbody td:last-child{border-right:1px solid var(--rule)}.week-number{display:inline-block;border:1px solid #b9c1c3;padding:2px 5px;border-radius:2px;color:var(--navy)}tbody th>strong{display:block;font-size:15px;line-height:1.35;letter-spacing:-.025em;margin:13px 0}tbody th>a{font-size:10.5px;color:var(--muted)}.row-sources{border-top:1px solid #d3d0c7;margin-top:18px;padding-top:12px;font-size:10px}.row-sources summary{font-size:10px}.row-sources p{margin:8px 0}.row-sources a{color:var(--muted)}.concepts{padding-left:15px;margin:0;font-size:12px;line-height:1.55;color:var(--navy)}.concepts li{margin:0 0 10px;padding-left:2px}.concepts li:last-child{margin-bottom:0}.concepts li::marker{color:#a6a39b;font-size:.85em}.block{margin-bottom:20px}.block:last-child{margin-bottom:0}.block p{margin:0}.block .label,.faculty-question .label{font-size:9.5px;font-weight:750;line-height:1.5;letter-spacing:.07em;text-transform:uppercase;color:var(--navy);margin:0 0 7px}.need{border-top:1px solid var(--rule);padding-top:14px}.need .label{color:var(--gold)}.recommend-cell{background:#faf5ef}.do .label{color:var(--burgundy)}.do>p:last-child{font-weight:600;color:var(--ink)}.benefit{padding-left:10px;border-left:2px solid var(--navy)}.benefit .label{font-size:9px}.later{padding-top:13px;border-top:1px solid #e0d6ce;font-size:12px;color:var(--muted)}.later .label{color:var(--muted)}.bring{padding-top:15px;border-top:1px solid #c6c7c0}.bring .label{color:var(--burgundy)}.explain{font-size:12px}.explain .label{font-size:9px;color:var(--navy)}a{color:var(--burgundy);text-underline-offset:3px}a:hover{color:var(--navy)}a:focus-visible,summary:focus-visible{outline:2px solid var(--burgundy);outline-offset:3px}.faculty-question{margin-top:25px;padding:18px 21px;background:var(--ivory);border-left:3px solid var(--gold);max-width:1180px}.faculty-question .label{color:var(--gold)}.faculty-question p{margin:8px 0;max-width:110ch}.small{font-size:11px;line-height:1.7;color:var(--muted)}#sources{margin-top:24px;padding:15px 0;border-top:1px solid var(--rule);font-size:12px;color:var(--muted)}summary{cursor:pointer;width:fit-content;font-weight:650;color:var(--navy)}#sources p{max-width:115ch;line-height:1.8}#sources a{line-height:2.1}footer{border-top:1px solid var(--rule);padding:16px 26px;color:var(--muted);font-size:11px}@media(min-width:1600px){table{font-size:14px}.concepts,.later,.explain{font-size:13px}}@media(max-width:1100px){header,main{padding-left:18px;padding-right:18px}thead th,tbody th,tbody td{padding-left:11px;padding-right:11px}h1{font-size:22px}.concepts{font-size:11.5px}table{font-size:12.5px}}@media print{header,thead th{position:static;box-shadow:none}.week-jumps,#sources{display:none}tbody tr{break-inside:avoid}}
+
+/* Concepts are native subrows inside each week group. */
+tbody td{padding:6px 10px;vertical-align:top;border-top:0;font-size:12px;line-height:1.35}
+tbody:first-of-type tr:first-child td{border-top:1px solid var(--rule)}
+tbody+tbody tr:first-child>*{border-top:14px solid var(--cream)}
+.week-summary{position:sticky;top:184px}
+.week-summary>strong{display:block;font-size:15px;line-height:1.35;letter-spacing:-.025em;margin:13px 0}
+.week-summary>a{font-size:10.5px;color:var(--muted)}
+.course-cell{color:var(--navy)}
+.item-note{display:block;color:var(--muted);font-size:11px;line-height:1.55;margin-top:4px}
+tbody:target .week-cell{border-left-color:var(--burgundy)}
+@media(min-width:1600px){tbody td{font-size:13px}.item-note{font-size:12px}}
+@media(max-width:1100px){tbody td{padding-left:11px;padding-right:11px;font-size:11.5px}}
+@media print{.week-summary{position:static}}
+
+/* Compact subrows: only column two keeps bullet markers. */
+.concept-bullet{padding-left:14px;margin:0;font:inherit;color:inherit}
+.concept-bullet li{margin:0;padding:0}
+.concept-bullet li::marker{color:#a6a39b;font-size:.85em}
+.advice-line{margin:0;line-height:1.35}
+.advice-line+.advice-line{margin-top:1px}
+.advice-line strong{font-weight:650;color:var(--navy)}
+.advice-line.add strong{color:var(--burgundy)}
+.advice-line.leave{color:var(--muted)}
+.advice-line.leave strong{color:var(--muted)}
+
+/* Current build facts use the existing compact cell typography. */
+.build-line{margin:0}
+.build-line+.build-line{margin-top:2px}
+.build-line strong{font-weight:650;color:var(--navy)}
+.build-line.limit strong{color:var(--gold)}
+.orientation .build-summary{font-size:12px;color:var(--navy)}
+table th,table td{overflow-wrap:anywhere}
+
+/* Plain reading notes: one type scale, short paragraphs, no decoration. */
+.current-cell,.recommend-cell,.show-cell{padding-top:9px;padding-bottom:9px}
+.recommend-cell{background:var(--ivory)}
+.cell-notes{font:inherit;line-height:1.48;color:var(--ink)}
+.cell-notes p{margin:0;line-height:inherit}
+.cell-notes>p+p,.cell-notes>.cell-intro+p{margin-top:8px}
+.cell-intro p{margin-top:3px}
+.cell-lead,.decision-title{display:block;font-size:inherit;line-height:1.4;font-weight:650;letter-spacing:0;color:var(--navy)}
+.decision-title{color:var(--burgundy)}
+.decision-title+p{margin-top:5px}
+.cell-notes p>strong{font-weight:650;color:var(--navy)}
+
+/* Resize neighboring columns without changing the table or its content. */
+thead th:not(:last-child){padding-right:22px}
+.column-resizer{position:absolute;right:0;top:0;bottom:0;width:12px;z-index:1;cursor:col-resize;touch-action:none}
+.column-resizer::after{content:"";position:absolute;right:2px;top:13px;bottom:13px;width:2px;background:rgba(251,249,244,.5)}
+.column-resizer:hover::after,.column-resizer:focus-visible::after{background:var(--ivory);width:3px}
+.column-resizer:focus-visible{outline:2px solid var(--ivory);outline-offset:-3px}
+.resizing-columns,.resizing-columns *{cursor:col-resize!important;user-select:none!important}
+#reset-column-widths{margin-left:auto;padding:5px 9px;border:1px solid var(--rule);border-radius:2px;background:var(--ivory);color:var(--burgundy);font:11px/1.5 system-ui,sans-serif;cursor:pointer}
+#reset-column-widths:disabled{color:var(--muted);cursor:default}
+#reset-column-widths:not(:disabled):hover{border-color:var(--burgundy)}
+@media print{.column-resizer,#reset-column-widths{display:none}}
+
+/* Personal choices remain separate from the unchanged recommendation text. */
+:root{--head-height:90px}
+html{scroll-padding-top:194px}
+.week-summary{top:194px}
+.week-col{width:9.79%}.concept-col{width:22.25%}.current-col{width:18.69%}.recommend-col{width:23.14%}.show-col{width:15.13%}.personal-col{width:11%}
+.decision-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin:-7px 0 18px;font-size:12px}
+.decision-toolbar .filter-guide{margin:0;flex-basis:100%;color:var(--muted);font-size:11px}
+#decision-summary{color:var(--navy);font-size:11px}
+#decision-storage-note{flex-basis:100%;color:var(--muted);font-size:11px;margin:0}
+.header-filter{display:block;max-width:100%;width:100%;margin-top:7px;padding:4px 3px;border:1px solid #c7c9c5;border-radius:2px;background:var(--ivory);color:var(--navy);font:10px/1.3 system-ui,sans-serif;cursor:pointer}
+.header-filter:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
+.header-filter[hidden]{display:none}
+thead th:nth-child(5){background:var(--ink)}
+thead th:last-child{background:var(--navy)}
+.personal-cell{padding-top:9px;padding-bottom:9px}
+.decision-select{border:1px solid #c7c9c5;border-radius:2px;background:var(--ivory);color:var(--navy);font:11px/1.4 system-ui,sans-serif;width:100%;max-width:100%;padding:5px 4px;cursor:pointer}
+.decision-select:focus-visible,#show-all-decisions:focus-visible{outline:2px solid var(--burgundy);outline-offset:2px}
+.decision-empty{margin:12px 0;padding:14px 0;color:var(--muted)}
+#show-all-decisions{margin-left:10px;border:1px solid var(--rule);border-radius:2px;background:var(--ivory);color:var(--burgundy);font:inherit;padding:5px 8px;cursor:pointer}
+.decision-toolbar[hidden],.decision-empty[hidden],#course-map tbody[hidden],#course-map tr[hidden]{display:none!important}
+tbody tr.filtered-week-start>*{border-top:14px solid var(--cream)}
+@media print{.decision-toolbar,.decision-empty,.header-filter,.decision-select{display:none}}
+
+/* Multi-select menus keep the sticky headers compact. */
+.header-filter{position:relative;padding:0;text-align:left;font-weight:400}
+.header-filter>summary{display:block;position:relative;width:100%;padding:4px 16px 4px 5px;color:var(--navy);font:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;list-style:none}
+.header-filter>summary::-webkit-details-marker{display:none}
+.header-filter>summary::after{content:"";position:absolute;right:6px;top:8px;width:5px;height:5px;border-right:1px solid var(--navy);border-bottom:1px solid var(--navy);transform:rotate(45deg)}
+.header-filter>summary:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
+thead th:has(.header-filter[open]){z-index:6}
+.filter-options{position:absolute;top:calc(100% + 5px);left:-1px;min-width:195px;max-height:60vh;overflow:auto;padding:6px;background:var(--ivory);border:1px solid var(--rule);border-radius:2px;box-shadow:0 4px 12px #173b571c;color:var(--ink);font:12px/1.4 system-ui,sans-serif;z-index:1}
+#personal-filter .filter-options{left:auto;right:-1px}
+.filter-options label{display:flex;align-items:center;gap:8px;padding:5px;cursor:pointer;white-space:nowrap}
+.filter-options label:hover{background:var(--cream)}
+.filter-options input{margin:0;accent-color:var(--burgundy);cursor:pointer}
+.filter-options label>span{display:inline;margin:0;font:inherit;color:inherit;opacity:1}
+.filter-options button{display:block;width:100%;margin:0 0 4px;padding:5px;border:0;border-bottom:1px solid var(--rule);background:transparent;color:var(--burgundy);font:inherit;text-align:left;cursor:pointer}
+.filter-options input:focus-visible,.filter-options button:focus-visible{outline:2px solid var(--burgundy);outline-offset:2px}
+
+/* Clear cell labels; weekly table geometry and saved widths are unchanged. */
+.cell-purpose{font-size:11px;color:var(--muted);margin-top:3px!important}
+.cell-notes p>.cell-label{display:block;font-size:10px;line-height:1.2;letter-spacing:.035em;text-transform:uppercase;font-weight:650;color:var(--muted);margin-bottom:3px}
+.cell-notes>.cell-section{margin-top:8px}
+.cell-notes>.cell-section:first-child{margin-top:0}
+.work-next>.cell-label{color:var(--burgundy)!important}
+.work-next [data-field="build"]{font-weight:600}
+tbody tr:hover>.current-cell,tbody tr:hover>.recommend-cell,tbody tr:hover>.show-cell,
+tbody tr:focus-within>.current-cell,tbody tr:focus-within>.recommend-cell,tbody tr:focus-within>.show-cell{background:#f5f1e9}
+
+/* Plain explanations and optional technical detail inside the same weekly cells. */
+.course-cell .concept-bullet{font-weight:650}
+.plain-explanation{margin:8px 0 0;color:var(--ink);font:inherit;line-height:1.48}
+.work-next [data-field="plain-next"]{font-weight:600}
+.work-detail{margin-top:10px;padding-top:7px;border-top:1px solid var(--rule)}
+.work-detail>summary{font-size:11px;color:var(--burgundy);font-weight:550}
+.work-detail[open]>summary{margin-bottom:9px}
+.work-detail>p.cell-label{font-size:10px;color:var(--muted);margin:12px 0 6px}
+.work-detail .cell-notes{font-size:11px}
+
+/* This separate table owns its geometry; the course table is untouched. */
+.week-col{width:12%}.concept-col{width:19%}.current-col{width:18%}.recommend-col{width:22%}.show-col{width:15%}.personal-col{width:14%}
+.week-jumps a{display:inline-flex;min-width:unset;padding:0 10px;white-space:nowrap}
+.week-cell>strong{display:block;font-size:14px;line-height:1.4;margin:10px 0}
+.timing{margin:6px 0;color:var(--muted);font-size:11px;line-height:1.4}
+.course-cell .concept-bullet{font-weight:500}
+.course-cell .concept-bullet li+li{margin-top:9px}
+.course-reference{margin:10px 0;font-size:11px;line-height:1.5;scroll-margin-top:194px}
+.course-reference strong{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--navy)}
+.boundary-cell{padding-top:9px;padding-bottom:9px}
+.cell-notes>.cell-section+.cell-section{margin-top:12px}
+tbody[data-category="gpu"] th{border-left-color:var(--burgundy)}
+tbody[data-category="later"] th{border-left-color:var(--gold)}
+tbody:target th{background:#e9e4d8}
+
+/* The course leads each aligned subrow; priorities stay secondary. */
+.point-reference{margin:0 0 6px;font:10px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace}
+.point-reference a{color:var(--muted);text-decoration:none}
+.course-cell .concept-bullet{font-weight:650}
+.plan-package{margin-top:7px!important;color:var(--muted);font-size:10px;line-height:1.4!important}
+.work-packages{margin-top:22px;padding:12px 0;border-top:1px solid var(--rule);font-size:12px}
+.work-packages p{max-width:110ch;line-height:1.6;margin:12px 0}
+.work-packages strong{color:var(--navy)}
+tbody tr:target>.course-cell{box-shadow:inset 3px 0 var(--burgundy)}
+
+/* Exact saved course text stays visible; the optional gloss is secondary. */
+.exact-course{font-size:11px;line-height:1.45}
+.exact-course .concept-bullet{padding-left:14px;margin:0;color:var(--navy);font-size:11px;line-height:1.4}
+.exact-course>p{margin:6px 0 0!important;font-size:11px!important;line-height:1.45!important}
+.course-cell .point-reference{font-size:9px;line-height:1.4;color:var(--muted)}
+.course-links{font-size:10px!important;line-height:1.4!important;margin-top:9px!important}
+.plain-course{margin-top:8px;padding-top:6px}
+.plain-course strong,.plain-course p{font-size:11px;line-height:1.45}
+.build-evidence{margin-top:8px;padding-top:6px}
+.build-evidence p{font-size:10px!important;line-height:1.45!important;overflow-wrap:anywhere}
+.boundary-cell .cell-notes{font-size:11px;line-height:1.5}
+.boundary-cell .cell-section{margin:0}
+.boundary-cell .cell-section+.cell-section{margin-top:9px}
+.boundary-cell .cell-label{font-size:9px!important}
+.orientation .checkpoint{padding:9px 12px;border-left:3px solid var(--burgundy);background:var(--ivory);font-size:12px;line-height:1.5}
+.checkpoint strong{color:var(--burgundy)}
+
+/* One reading rhythm across cells, with evidence and checks kept secondary. */
+table{font-size:12px;line-height:1.48}
+tbody th,tbody td{padding:12px 12px}
+.current-cell,.recommend-cell,.show-cell,.boundary-cell{padding-top:12px;padding-bottom:12px}
+.cell-notes,.boundary-cell .cell-notes{font-size:12px;line-height:1.48}
+.cell-notes p>.cell-label,.boundary-cell .cell-label{display:inline;font-size:11px!important;line-height:inherit;text-transform:none;letter-spacing:0;font-weight:700;color:var(--navy);margin:0 4px 0 0}
+.cell-label::after{content:":"}
+.current-cell [data-field="missing"]{color:var(--muted)}
+.current-cell .cell-section:nth-child(2)>.cell-label{color:var(--gold)}
+.cell-notes>.cell-section+.cell-section,.boundary-cell .cell-section+.cell-section{margin-top:8px}
+.decision-title{font-size:11px;font-weight:750;line-height:1.35;margin-bottom:6px}
+.decision-title.choice-class{color:var(--navy)}
+.decision-title.choice-later{color:var(--gold)}
+.decision-title+p{margin-top:0}
+.work-detail,.plain-course,.build-evidence{margin-top:8px;padding-top:0;border-top:0}
+.work-detail>summary{font-size:10px;font-weight:500;color:var(--muted)}
+.work-detail>summary:hover,.work-detail>summary:focus-visible{color:var(--burgundy)}
+.work-detail[open]{padding-top:6px;border-top:1px solid var(--rule)}
+.course-links{margin-top:7px!important;font-size:9px!important}
+.point-reference{margin-bottom:5px}
+.exact-course .concept-bullet{line-height:1.4}
+.week-summary>strong{font-size:13px;margin:10px 0}
+.orientation .main-point{font-size:16px;line-height:1.45}
+.orientation .build-summary{font-size:11px;line-height:1.5;color:var(--muted)}
+.orientation .checkpoint{font-size:11px;line-height:1.5;padding:7px 10px}
+.week-jumps{margin:12px 0 18px}

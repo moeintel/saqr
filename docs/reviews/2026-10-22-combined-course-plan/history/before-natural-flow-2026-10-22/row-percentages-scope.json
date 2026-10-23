@@ -1,0 +1,23 @@
+{
+  "request": "Percentages by row, rather than overall shares of table rows",
+  "before": "Five overall topic-count percentages",
+  "after": "Every row lists four named parts and their status; each part counts 25%. Show the resulting existing/add-check/class/later split within the row.",
+  "method": "Equal count of the four explicitly listed parts; not effort weighting, measured quality or readiness. Existing means a component is recorded in the retained source snapshot; add/check and class/later are proposed work or scope choices.",
+  "required": [
+    "row_parts.py",
+    "build.py",
+    "index.html",
+    "review.css",
+    "combined-map.json",
+    "verification.json"
+  ],
+  "optional": [],
+  "preserved": [
+    "All 98 rows and all 1,176 wording fields",
+    "One continuous table, columns, navigation and resizing",
+    "Original course wording, references and recommendation categories",
+    "Saved choices, filters and widths",
+    "Master, course text and other chat work"
+  ],
+  "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-row-percentages-2026-10-22"
+}

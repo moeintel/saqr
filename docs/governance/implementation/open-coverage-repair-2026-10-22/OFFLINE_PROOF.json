@@ -1,0 +1,76 @@
+{
+  "status": "offline wording, identity and capacity checks only; no new semantic verdict",
+  "material_items": 33,
+  "unchanged_noncoverage_items": 32,
+  "changed_coverage_items": 1,
+  "status_unchanged": true,
+  "own_evidence_refs_unchanged": true,
+  "original_rejected_verdict_preserved": true,
+  "review_calls": 9,
+  "requests": [
+    {
+      "stage": "direct",
+      "items": 6,
+      "prompt_bytes": 17296,
+      "schema_bytes": 3494
+    },
+    {
+      "stage": "direct",
+      "items": 6,
+      "prompt_bytes": 17298,
+      "schema_bytes": 3523
+    },
+    {
+      "stage": "direct",
+      "items": 6,
+      "prompt_bytes": 15719,
+      "schema_bytes": 3419
+    },
+    {
+      "stage": "direct",
+      "items": 6,
+      "prompt_bytes": 9075,
+      "schema_bytes": 3413
+    },
+    {
+      "stage": "direct",
+      "items": 6,
+      "prompt_bytes": 5463,
+      "schema_bytes": 3153
+    },
+    {
+      "stage": "direct",
+      "items": 1,
+      "prompt_bytes": 3470,
+      "schema_bytes": 663
+    },
+    {
+      "stage": "scan",
+      "items": 2,
+      "prompt_bytes": 23430,
+      "schema_bytes": 2327
+    },
+    {
+      "stage": "scan",
+      "items": 2,
+      "prompt_bytes": 23921,
+      "schema_bytes": 2356
+    },
+    {
+      "stage": "adjudicate",
+      "items": 2,
+      "prompt_bytes": 24924,
+      "schema_bytes": 1265
+    }
+  ],
+  "largest_prompt_bytes": 24924,
+  "conservative_model_units": 477553,
+  "timeout_envelope_seconds": 540,
+  "sources_unchanged": true,
+  "original_deadline_unchanged": true,
+  "remaining_native_actions": 2,
+  "only_copy_policy_changed": true,
+  "no_model_calls": true,
+  "no_runtime_db_writes": true,
+  "no_network": true
+}

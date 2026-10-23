@@ -1,0 +1,73 @@
+{
+  "status": "offline engineering validation only",
+  "original_five_selections": "rejected by new wire contract; never clipped or accepted",
+  "authored_four_selection_control": "valid; overflow retained; cannot establish supported verdict",
+  "material_items": 33,
+  "review_calls": 9,
+  "requests": [
+    {
+      "stage": "direct",
+      "items": 6,
+      "prompt_bytes": 17046,
+      "schema_bytes": 3494
+    },
+    {
+      "stage": "direct",
+      "items": 6,
+      "prompt_bytes": 17048,
+      "schema_bytes": 3523
+    },
+    {
+      "stage": "direct",
+      "items": 6,
+      "prompt_bytes": 15320,
+      "schema_bytes": 3419
+    },
+    {
+      "stage": "direct",
+      "items": 6,
+      "prompt_bytes": 8825,
+      "schema_bytes": 3413
+    },
+    {
+      "stage": "direct",
+      "items": 6,
+      "prompt_bytes": 5213,
+      "schema_bytes": 3153
+    },
+    {
+      "stage": "direct",
+      "items": 1,
+      "prompt_bytes": 3220,
+      "schema_bytes": 663
+    },
+    {
+      "stage": "scan",
+      "items": 2,
+      "prompt_bytes": 23180,
+      "schema_bytes": 2327
+    },
+    {
+      "stage": "scan",
+      "items": 2,
+      "prompt_bytes": 23671,
+      "schema_bytes": 2356
+    },
+    {
+      "stage": "adjudicate",
+      "items": 2,
+      "prompt_bytes": 24674,
+      "schema_bytes": 1265
+    }
+  ],
+  "largest_prompt_bytes": 24674,
+  "conservative_model_units": 475154,
+  "timeout_envelope_seconds": 540,
+  "sources_unchanged": true,
+  "expired_original_deadline_unchanged": true,
+  "remaining_native_actions": 2,
+  "no_new_model_calls": true,
+  "no_runtime_writes": true,
+  "no_network": true,
+  "copy_only_policy_change": true
+}

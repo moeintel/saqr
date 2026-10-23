@@ -1,0 +1,48 @@
+--- before/review.css
++++ after/review.css
+@@ -1,6 +1,6 @@
+ /* Commercial Centre palette; compact topic icons and original text organization. */
+ @font-face{font-family:SaqrCourse;src:url('/web/src/assets/fonts/Introduction-Inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
+-:root{--cream:#f3f0e8;--ivory:#fbf9f4;--navy:#173b57;--burgundy:#742d3e;--ink:#2b2d2f;--muted:#6d6b67;--rule:#d6d8d5;--gold:#89651f;--heading-navy:#0e4c73;--heading-burgundy:#942d4c;--heading-gold:#926218;--cell-heading-size:14px;--header-height:62px;--sticky-stack:130px;--head-height:38px}
++:root{--cream:#f3f0e8;--ivory:#fbf9f4;--navy:#173b57;--burgundy:#742d3e;--ink:#2b2d2f;--muted:#6d6b67;--rule:#d6d8d5;--gold:#89651f;--cell-heading-size:14px;--header-height:62px;--sticky-stack:130px;--head-height:38px}
+ *{box-sizing:border-box}
+ html{scroll-padding-top:calc(var(--sticky-stack) + var(--head-height) + 8px)}
+ body{margin:0;background:var(--cream);color:var(--ink);font:13px/1.25 SaqrCourse,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+@@ -91,8 +91,8 @@
+ /* Primary status, missing work and recommendation share one clear header system. */
+ .structured-notes>.cell-section+.cell-section{margin-top:8px}
+ .structured-notes .cell-label{display:block;margin:0 0 4px}
+-.structured-notes .status-prefix,.structured-notes .label-gap,.decision-title,.value-body>.value-section>.cell-label,.value-body>.limit-section>.cell-label{display:block;width:auto;padding:0;margin:0 0 5px;border:0;background:transparent;color:var(--heading-navy);font-size:var(--cell-heading-size);line-height:1.2;font-weight:750}
+-.structured-notes .label-gap{color:var(--heading-gold)}
++.structured-notes .status-prefix,.structured-notes .label-gap,.decision-title,.value-body>.value-section>.cell-label,.value-body>.limit-section>.cell-label{display:block;width:auto;padding:0;margin:0 0 5px;border:0;background:transparent;color:var(--navy);font-size:var(--cell-heading-size);line-height:1.2;font-weight:750}
++.structured-notes .label-gap{color:var(--navy)}
+ 
+ .field-outline{margin:0}
+ .sub-bullets{margin:0;padding-left:15px;list-style:disc}
+@@ -107,19 +107,19 @@
+ .value-body .sub-bullets{padding-left:14px;list-style:circle}
+ .value-body [data-field="why"]>.sub-bullets>li::marker{color:var(--burgundy)}
+ .action-group{border-left:1px solid #c5aab2;background:transparent}
+-.action-group>.decision-title{padding:0 6px;margin:0 0 5px;color:var(--heading-burgundy)}
++.action-group>.decision-title{padding:0 6px;margin:0 0 5px;color:var(--navy)}
+ .action-group>.structured-notes{padding:0 6px 6px}
+ .action-group .cell-section+.cell-section{margin-top:7px;padding:6px 0 0 6px;border-top:1px solid var(--rule)}
+-.action-group .label-done{display:block;width:auto;margin:0 0 5px;padding:0;border:0;background:none;color:var(--heading-navy);font-size:var(--cell-heading-size);line-height:1.2;font-weight:750}
++.action-group .label-done{display:block;width:auto;margin:0 0 5px;padding:0;border:0;background:none;color:var(--navy);font-size:var(--cell-heading-size);line-height:1.2;font-weight:750}
+ .action-class{border-left-color:#8d9ca5;background:transparent}
+-.action-class>.decision-title{color:var(--heading-navy)}
+-.action-use .label-done{color:var(--heading-burgundy)}
++.action-class>.decision-title{color:var(--navy)}
++.action-use .label-done{color:var(--navy)}
+ .action-later{border-left-color:#b5a06b}
+-.action-later>.decision-title{color:var(--heading-gold)}
++.action-later>.decision-title{color:var(--navy)}
+ .value-body{display:block;min-width:0}
+-.value-body>.value-section>.label-value{color:var(--heading-navy)}
++.value-body>.value-section>.label-value{color:var(--navy)}
+ .value-body>.limit-section{margin-top:8px}
+-.value-body>.limit-section>.label-leave{color:var(--heading-burgundy)}
++.value-body>.limit-section>.label-leave{color:var(--navy)}
+ .value-body .cell-section{margin:0}
+ .limit-section .cell-bullets>li::marker{color:var(--burgundy)}
+ .topic-icon{display:block;flex:none;width:32px;height:32px;margin-top:2px;pointer-events:none;overflow:hidden}

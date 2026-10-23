@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1656" role="img" aria-labelledby="diagram-title diagram-description">
+<title id="diagram-title">Saqr Market Research proposed architecture</title>
+<desc id="diagram-description">A top-to-bottom sourcing request, confirmed mandatory screening, parallel BM25 and vector search, RRF, TinyBERT, permitted public discovery and crawling with index refresh and re-search, evidence review, and an honest supplier report. Detailed controls remain below the map.</desc>
+<rect x="0" y="0" width="1200" height="1656" rx="0" fill="#f3f0e8" stroke="none" stroke-width="1" />
+<text x="72" y="49" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" font-weight="400" fill="#173b57">SAQR / MARKET RESEARCH</text>
+<text x="1128" y="49" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#89651f">PROPOSED</text>
+<text x="72" y="103" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="38" font-weight="700" fill="#173b57">From request to supplier candidates</text>
+<text x="72" y="139" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="400" fill="#6d6b67">One main flow. Evidence and unknowns stay visible.</text>
+<rect x="48" y="180" width="1104" height="1424" rx="10" fill="#fbf9f4" stroke="#d6d8d5" stroke-width="1" />
+<text x="600" y="250" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="700" fill="#173b57">Your sourcing request</text>
+<text x="600" y="287" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="23" font-weight="400" fill="#6d6b67">Find event photographers in Dubai</text>
+<path d="M600 316L600 337" fill="none" stroke="#d6d8d5" stroke-width="2" />
+<path d="M594 331L600 337" fill="none" stroke="#6d6b67" stroke-width="2" />
+<path d="M606 331L600 337" fill="none" stroke="#6d6b67" stroke-width="2" />
+<rect x="96" y="354" width="1008" height="104" rx="6" fill="#fbf9f4" stroke="#b9aa8d" stroke-width="1" />
+<text x="600" y="389" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="29" font-weight="700" fill="#173b57">1. Confirm and screen</text>
+<text x="600" y="421" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="400" fill="#6d6b67">Must-haves · permissions · supported facts</text>
+<text x="600" y="445" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="400" fill="#6d6b67">Proven mismatches excluded; missing or conflicting facts stay Unknown.</text>
+<text x="600" y="306" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#6d6b67">SAVED CASES  /  PRIVATE DIRECTORY  /  PUBLIC INDEX</text>
+<rect x="96" y="512" width="492" height="112" rx="7" fill="#eef2f5" stroke="none" stroke-width="1" />
+<rect x="612" y="512" width="492" height="112" rx="7" fill="#f4edef" stroke="none" stroke-width="1" />
+<text x="342" y="557" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="700" fill="#173b57">2A. BM25</text>
+<text x="342" y="594" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="400" fill="#6d6b67">Matching words and identifiers</text>
+<text x="858" y="557" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="700" fill="#173b57">2B. Vector search</text>
+<text x="858" y="594" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="400" fill="#6d6b67">Related meanings</text>
+<path d="M600 644L600 665" fill="none" stroke="#d6d8d5" stroke-width="2" />
+<path d="M594 659L600 665" fill="none" stroke="#6d6b67" stroke-width="2" />
+<path d="M606 659L600 665" fill="none" stroke="#6d6b67" stroke-width="2" />
+<text x="600" y="717" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="700" fill="#173b57">3. RRF</text>
+<text x="600" y="755" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="400" fill="#6d6b67">Combine the two ranked result lists.</text>
+<path d="M600 790L600 811" fill="none" stroke="#d6d8d5" stroke-width="2" />
+<path d="M594 805L600 811" fill="none" stroke="#6d6b67" stroke-width="2" />
+<path d="M606 805L600 811" fill="none" stroke="#6d6b67" stroke-width="2" />
+<text x="600" y="861" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="700" fill="#173b57">4. TinyBERT reranker</text>
+<text x="600" y="899" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="400" fill="#6d6b67">Put the most relevant evidence first.</text>
+<path d="M600 934L600 955" fill="none" stroke="#d6d8d5" stroke-width="2" />
+<path d="M594 949L600 955" fill="none" stroke="#6d6b67" stroke-width="2" />
+<path d="M606 949L600 955" fill="none" stroke="#6d6b67" stroke-width="2" />
+<rect x="96" y="978" width="1008" height="148" rx="6" fill="#fbf9f4" stroke="#d6d8d5" stroke-width="1" />
+<text x="600" y="1017" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="29" font-weight="700" fill="#173b57">5. Public discovery and crawling</text>
+<text x="600" y="1052" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="400" fill="#6d6b67">Trusted hubs + wider web; read permitted pages</text>
+<text x="600" y="1082" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="400" fill="#6d6b67">Update the index, then repeat the same search</text>
+<text x="600" y="1110" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#89651f">WHEN INCLUDED, PERMITTED AND WITHIN THE REMAINING ALLOWANCE</text>
+<path d="M600 1144L600 1165" fill="none" stroke="#d6d8d5" stroke-width="2" />
+<path d="M594 1159L600 1165" fill="none" stroke="#6d6b67" stroke-width="2" />
+<path d="M606 1159L600 1165" fill="none" stroke="#6d6b67" stroke-width="2" />
+<text x="600" y="1221" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="30" font-weight="700" fill="#173b57">6. Explain and review</text>
+<text x="600" y="1257" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="22" font-weight="400" fill="#6d6b67">Model Service + source and requirement checks</text>
+<text x="600" y="1287" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="19" font-weight="400" fill="#6d6b67">Private supplier information stays local.</text>
+<path d="M600 1318L600 1339" fill="none" stroke="#d6d8d5" stroke-width="2" />
+<path d="M594 1333L600 1339" fill="none" stroke="#6d6b67" stroke-width="2" />
+<path d="M606 1333L600 1339" fill="none" stroke="#6d6b67" stroke-width="2" />
+<rect x="96" y="1362" width="1008" height="132" rx="6" fill="#fbf9f4" stroke="#173b57" stroke-width="1" />
+<text x="600" y="1403" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="29" font-weight="700" fill="#173b57">Supplier candidates with evidence and gaps</text>
+<text x="600" y="1440" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="21" font-weight="400" fill="#6d6b67">Comparison · requirement checks · gaps · draft questions</text>
+<text x="600" y="1475" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="18" font-weight="400" fill="#6d6b67">Ready / Partial / Blocked · You select the Qualification handover</text>
+<path d="M96 1522L1104 1522" fill="none" stroke="#d6d8d5" stroke-width="1" />
+<text x="600" y="1551" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="400" fill="#173b57">APPLIES THROUGHOUT</text>
+<text x="600" y="1578" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="17" font-weight="400" fill="#6d6b67">Access · source dates · saved progress · original limits · buyer authority</text>
+<text x="72" y="1632" text-anchor="start" font-family="-apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif" font-size="15" font-weight="400" fill="#6d6b67">Early mandatory screening is proposed. Relevance does not establish supplier qualification.</text>
+<path d="M600 474L600 495" fill="none" stroke="#6d6b67" stroke-width="2" /><path d="M594 489L600 495" fill="none" stroke="#6d6b67" stroke-width="2" /><path d="M606 489L600 495" fill="none" stroke="#6d6b67" stroke-width="2" /></svg>

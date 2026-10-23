@@ -1,0 +1,540 @@
+{
+  "choices": [
+    {
+      "concept": "My decision for Keeping a case moving",
+      "id": "01.01",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for How AI reads and writes",
+      "id": "01.02",
+      "label": "Later",
+      "value": "later"
+    },
+    {
+      "concept": "My decision for Why an answer takes time",
+      "id": "01.03",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Reusing unchanged instructions",
+      "id": "01.04",
+      "label": "Later",
+      "value": "later"
+    },
+    {
+      "concept": "My decision for Ways to share AI work",
+      "id": "01.05",
+      "label": "Test first",
+      "value": "test"
+    },
+    {
+      "concept": "My decision for Counting useful results",
+      "id": "01.06",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Knowing which version worked",
+      "id": "01.07",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for How much GPU memory is needed",
+      "id": "02.01",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Handling requests together",
+      "id": "02.02",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Using GPU memory efficiently",
+      "id": "02.03",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Reuse without old facts",
+      "id": "02.04",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Who runs each part",
+      "id": "02.05",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Managing many AI computers",
+      "id": "02.06",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Explaining waits and charges",
+      "id": "02.07",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Comparing AI setups fairly",
+      "id": "03.01",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for When memory runs short",
+      "id": "03.02",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Long and short requests together",
+      "id": "03.03",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Automatic instruction reuse",
+      "id": "03.04",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Making an AI model run efficiently",
+      "id": "03.05",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Testing real waiting times",
+      "id": "03.06",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Separating Saqr from its AI host",
+      "id": "04.01",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Choosing an AI copy",
+      "id": "04.02",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Separating reading and writing",
+      "id": "04.03",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Moving temporary AI memory",
+      "id": "04.04",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Adding or removing AI capacity",
+      "id": "04.05",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Surviving failures and busy periods",
+      "id": "04.06",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Understanding the class hardware",
+      "id": "05.01",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Running two AI copies",
+      "id": "05.02",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Splitting a model into stages",
+      "id": "05.03",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Choosing AI-running software",
+      "id": "05.04",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Deciding which job goes first",
+      "id": "05.05",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Adjusting request grouping automatically",
+      "id": "05.06",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Idle time between model stages",
+      "id": "06.01",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Sharing one calculation across GPUs",
+      "id": "06.02",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Experts inside an AI model",
+      "id": "06.03",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Combining model-splitting methods",
+      "id": "06.04",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Finding and fixing slow parts",
+      "id": "06.05",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Three different job queues",
+      "id": "07.01",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Sharing a GPU",
+      "id": "07.02",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Limits for each buyer",
+      "id": "07.03",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for What stopping really stops",
+      "id": "07.04",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Finding enough GPUs together",
+      "id": "07.05",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for The parts of AI hosting",
+      "id": "08.01",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Ready to start and safe to stop",
+      "id": "08.02",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Starting fresh or staying ready",
+      "id": "08.03",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Updating without losing work",
+      "id": "08.04",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Choosing different AI models",
+      "id": "08.05",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Reusing work safely",
+      "id": "08.06",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Finding the best evidence",
+      "id": "08.07",
+      "label": "Use in Saqr",
+      "value": "use"
+    },
+    {
+      "concept": "My decision for Useful answers at a sensible cost",
+      "id": "08.08",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Testing the whole chain",
+      "id": "08.09",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Extra training for a specific task",
+      "id": "08.10",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Taking turns in model memory",
+      "id": "08.11",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Pausing unused AI",
+      "id": "08.12",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for How many buyers can use Saqr",
+      "id": "08.13",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Choosing a model for a request",
+      "id": "09.01",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Choosing between copies",
+      "id": "09.02",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Preparing for busy periods",
+      "id": "09.03",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Automating updates and repairs",
+      "id": "09.04",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Targets and customer promises",
+      "id": "10.01",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Keeping failures under control",
+      "id": "10.02",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for A repeatable computer setup",
+      "id": "10.03",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Another setup tool",
+      "id": "10.04",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Spotting changes and restoring safely",
+      "id": "10.05",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for What an AI request costs",
+      "id": "11.01",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Online AI or your own GPUs",
+      "id": "11.02",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Extra work from several agents",
+      "id": "11.03",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for The price of a speed improvement",
+      "id": "11.04",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Keeping spending visible and limited",
+      "id": "11.05",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Who keeps the product running",
+      "id": "12.01",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Stopping out-of-date decisions",
+      "id": "12.02",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for When agents disagree",
+      "id": "12.03",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Routine work and buyer approval",
+      "id": "12.04",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Five agents, one sourcing case",
+      "id": "13.01",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Only the access each agent needs",
+      "id": "13.02",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Keeping the evidence and its dates",
+      "id": "13.03",
+      "label": "Not required",
+      "value": ""
+    },
+    {
+      "concept": "My decision for The buyer can step in",
+      "id": "13.04",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Checking whether Saqr helps buyers",
+      "id": "13.05",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Showing normal and difficult cases",
+      "id": "14.01",
+      "label": "Not decided",
+      "value": ""
+    },
+    {
+      "concept": "My decision for Explaining your product choices",
+      "id": "14.02",
+      "label": "Not decided",
+      "value": ""
+    }
+  ],
+  "filters": [
+    {
+      "checked": false,
+      "label": "Use in Saqr (42)",
+      "value": "use"
+    },
+    {
+      "checked": false,
+      "label": "Try in class (18)",
+      "value": "class"
+    },
+    {
+      "checked": true,
+      "label": "Later (20)",
+      "value": "later"
+    },
+    {
+      "checked": false,
+      "label": "No choice recorded (56)",
+      "value": "unset"
+    },
+    {
+      "checked": false,
+      "label": "Use in Saqr (21)",
+      "value": "use"
+    },
+    {
+      "checked": false,
+      "label": "Try in class (0)",
+      "value": "class"
+    },
+    {
+      "checked": false,
+      "label": "Later (2)",
+      "value": "later"
+    },
+    {
+      "checked": false,
+      "label": "Skip (0)",
+      "value": "skip"
+    },
+    {
+      "checked": false,
+      "label": "Saved: Test first (1)",
+      "value": "test"
+    }
+  ],
+  "summary": "20 of 80 concepts · 24 personal choices",
+  "widths": [
+    "width: 11.3712%;",
+    "width: 17.2244%;",
+    "width: 17.6629%;",
+    "width: 19.25%;",
+    "width: 19.8708%;",
+    "width: 14.6207%;"
+  ]
+}

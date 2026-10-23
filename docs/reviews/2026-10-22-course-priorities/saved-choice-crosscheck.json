@@ -1,0 +1,746 @@
+{
+  "source": "Current original-table DOM selections compared to the separate course-priorities table",
+  "savedChoices": 24,
+  "counts": {
+    "agree": 19,
+    "differ": 4,
+    "ambiguous": 1,
+    "no_recorded_choice": 56
+  },
+  "rows": {
+    "agree": [
+      {
+        "id": "01.01",
+        "course": "Production lifecycle & inference harness",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Finish the journey from the buyer’s request through supplier exchanges to a buyer-approved outcome."
+      },
+      {
+        "id": "01.03",
+        "course": "Prefill / decode & bottlenecks",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Separate search, queues, supplier waiting and model-call time in the existing case records."
+      },
+      {
+        "id": "01.06",
+        "course": "SLO, throughput & goodput",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Measure supported outcomes, waiting, unfinished cases and buyer effort together."
+      },
+      {
+        "id": "01.07",
+        "course": "MLflow, experiment tracking, registry & releases",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Keep code, model, instructions, source data and results linked to each release comparison."
+      },
+      {
+        "id": "02.05",
+        "course": "Engine vs runtime",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Name who operates and recovers the app, saved data, workers and model host."
+      },
+      {
+        "id": "02.07",
+        "course": "Failure, observability & prompt cost",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Extend Usage Analyst with joined case-stage waits and full cost, rather than rebuild its existing call history."
+      },
+      {
+        "id": "03.05",
+        "course": "TensorRT, compilation & ONNX",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Keep the existing scorer, check its results and locate any real bottleneck."
+      },
+      {
+        "id": "04.01",
+        "course": "Engine / Dynamo runtime boundary",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Keep case coordination separate from model hosting and name the owner of each."
+      },
+      {
+        "id": "04.06",
+        "course": "Fleet failures & agentic load",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Rehearse restarts, failed model calls and uncertain work using existing case recovery."
+      },
+      {
+        "id": "05.05",
+        "course": "FIFO, SJF, priority & EDF",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Measure short and long queue waits, adding simple priority only if a fairness problem appears."
+      },
+      {
+        "id": "06.05",
+        "course": "Profiling, precision & debugging",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Measure the present failure first; lower precision is only a class comparison if hardware constraints justify it."
+      },
+      {
+        "id": "07.01",
+        "course": "Cluster / request / engine schedulers",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Show where work waits and which case or model limit is holding it."
+      },
+      {
+        "id": "07.03",
+        "course": "Quotas, priorities & admission",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Complete buyer/team limits, fair concurrent work and clear waiting or refusal states."
+      },
+      {
+        "id": "07.04",
+        "course": "Preemption & cancellation",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Keep stop controls, show running or uncertain work, and reconcile it before retrying."
+      },
+      {
+        "id": "08.01",
+        "course": "Engine, model server, platform & replica",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Choose one hosting arrangement using the class and online comparison."
+      },
+      {
+        "id": "08.02",
+        "course": "Startup, liveness, readiness & draining",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Extend the checks to dependency readiness and safe shutdown on the pilot host."
+      },
+      {
+        "id": "08.04",
+        "course": "Rolling, blue-green, canary, shadow & rollback",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Rehearse one limited release and rollback while retaining newer case activity and usage."
+      },
+      {
+        "id": "08.06",
+        "course": "Cache mechanisms & semantic similarity thresholds",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Retain access/version checks and test changed facts and revoked permissions."
+      },
+      {
+        "id": "08.07",
+        "course": "RAG, top-K, reranking, adaptive retrieval & packing",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Test the existing retrieval stages against human-labelled queries; I will fix only demonstrated misses or regressions."
+      }
+    ],
+    "differ": [
+      {
+        "id": "01.02",
+        "course": "Transformer, tokens & attention",
+        "mine": "later",
+        "mineLabel": "Later",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Keep existing input/review guards and check long documents and outputs against human-labelled mandatory conditions."
+      },
+      {
+        "id": "01.04",
+        "course": "KV cache, prefix reuse & placement",
+        "mine": "later",
+        "mineLabel": "Later",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Compare built-in instruction reuse off and on, keeping current evidence and buyer data boundaries."
+      },
+      {
+        "id": "02.02",
+        "course": "Continuous batching",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Compare the server’s built-in grouping settings on the same mix of Saqr tasks."
+      },
+      {
+        "id": "02.03",
+        "course": "PagedAttention",
+        "mine": "use",
+        "mineLabel": "Use in Saqr",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Use the server’s supported memory management and measure fit and failures in the shared load test."
+      }
+    ],
+    "ambiguous": [
+      {
+        "id": "01.05",
+        "course": "Parallelism, MoE & disaggregation overview",
+        "mine": "test",
+        "mineLabel": "Test first",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Inspect the class GPUs and model, then test feasible full copies or a supported model split."
+      }
+    ],
+    "no_recorded_choice": [
+      {
+        "id": "02.01",
+        "course": "GPU memory & KV growth",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Measure model memory with realistic long quotations and overlapping requests."
+      },
+      {
+        "id": "02.04",
+        "course": "Prefix caching & long context",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Reuse the same cache test with long quotations and changed buyer requirements."
+      },
+      {
+        "id": "02.06",
+        "course": "Router, P/D, NIXL, KVBM & Planner",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Keep the existing coordinator and simple model connection for the initial product."
+      },
+      {
+        "id": "03.01",
+        "course": "Fair serving benchmark",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Compare both setups on matched sourcing tasks and disclose any model or hardware differences."
+      },
+      {
+        "id": "03.02",
+        "course": "PagedAttention & memory reuse",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Reuse the memory/load test and change one supported setting at a time."
+      },
+      {
+        "id": "03.03",
+        "course": "Continuous batching & chunked prefill",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Test built-in grouping and long-input handling with quick buyer actions beside long documents."
+      },
+      {
+        "id": "03.04",
+        "course": "Automatic prefix caching",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Use the same cache-off/on comparison with identical instructions and current evidence."
+      },
+      {
+        "id": "03.06",
+        "course": "Lab load matrix & streaming metrics",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Test short and long inputs with overlapping requests, including failed runs."
+      },
+      {
+        "id": "04.02",
+        "course": "KV-aware routing",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "If the class tests use full model copies, I plan to begin with simple request sharing."
+      },
+      {
+        "id": "04.03",
+        "course": "Prefill/decode disaggregation",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Establish a simpler serving baseline before separating input reading from answer generation."
+      },
+      {
+        "id": "04.04",
+        "course": "NIXL & KV block management",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Keep those two kinds of storage separate and add transfers only if a justified setup requires them."
+      },
+      {
+        "id": "04.05",
+        "course": "Planner, Grove/placement & elastic scaling",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Measure real demand and use simple fixed capacity limits first."
+      },
+      {
+        "id": "05.01",
+        "course": "GPU anatomy, tensors & collectives",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Record GPU memory, device connections and model fit before choosing the class layout."
+      },
+      {
+        "id": "05.02",
+        "course": "Data parallelism",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "If each copy fits, I plan to compare one copy with two independently serving copies."
+      },
+      {
+        "id": "05.03",
+        "course": "Pipeline parallelism",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Consider stages across GPUs only if the chosen model needs that supported layout."
+      },
+      {
+        "id": "05.04",
+        "course": "Lab 08 engine selection & KV routing",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Agree one supported engine or worker setting with you and hold the other factors fixed."
+      },
+      {
+        "id": "05.06",
+        "course": "Adaptive batching / SLO controller",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Choose simple fixed grouping settings from the class results first."
+      },
+      {
+        "id": "06.01",
+        "course": "Pipeline stages & bubbles",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Measure idle stages only within an already justified staged layout."
+      },
+      {
+        "id": "06.02",
+        "course": "Tensor parallelism",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Test a supported split for a genuine fit or memory need and compare one GPU where feasible."
+      },
+      {
+        "id": "06.03",
+        "course": "MoE, expert parallelism & all-to-all",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Identify whether the class model has internal experts and use its supported serving arrangement."
+      },
+      {
+        "id": "06.04",
+        "course": "Hybrid parallelism & topology",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Start with the simplest feasible layout and combine methods only for a proven need."
+      },
+      {
+        "id": "07.02",
+        "course": "Time slicing, MPS & MIG",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Use simple separate capacity until unrelated workloads genuinely need sharing."
+      },
+      {
+        "id": "07.05",
+        "course": "Gang placement, fragmentation & topology",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Assign class GPUs simply and revisit placement tools only for competing multi-device jobs."
+      },
+      {
+        "id": "08.03",
+        "course": "Cold starts, warm replicas & startup budget",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Measure cold and warm startup waits and paid idle capacity in the same class baseline."
+      },
+      {
+        "id": "08.05",
+        "course": "Model choice, classifiers, cascade & fallback",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Keep one generation model and compare a cheaper candidate offline before considering a selector."
+      },
+      {
+        "id": "08.08",
+        "course": "Cost minimization with quality/latency constraints",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Link scored outcomes to waiting and full cost, then run the approved comparison when ready."
+      },
+      {
+        "id": "08.09",
+        "course": "Worker policies, gateway telemetry & failure tests",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Diagnose the remaining output-limit failure, then validate an approved repair within finite allowances and rehearse operational failures."
+      },
+      {
+        "id": "08.10",
+        "course": "LoRA adapters",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Keep training for the later capstone and first improve evidence, instructions and workflow."
+      },
+      {
+        "id": "08.11",
+        "course": "Model multiplexing",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Keep one generation model rather than load and evict several models automatically."
+      },
+      {
+        "id": "08.12",
+        "course": "Scale to zero / paused sessions",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Choose the host first and test pause/restart only if its billing makes that useful."
+      },
+      {
+        "id": "08.13",
+        "course": "Capacity, target utilization & failure headroom",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Set those limits from useful completed work and leave room for failures."
+      },
+      {
+        "id": "09.01",
+        "course": "Switchyard / model routing",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Establish single-model quality and full-case cost before adding automatic selection."
+      },
+      {
+        "id": "09.02",
+        "course": "Dynamo / KV-aware worker routing",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "If the class tests use full model copies, I plan to start with simple sharing."
+      },
+      {
+        "id": "09.03",
+        "course": "P/D pools, Planner & proactive scaling",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Record demand and startup times before predicting rushes or scaling pools automatically."
+      },
+      {
+        "id": "09.04",
+        "course": "DevOps agent & guarded changes",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Finish reviewed deployment, backup and recovery scripts with named human owners."
+      },
+      {
+        "id": "10.01",
+        "course": "SLI, SLO, SLA, error budget & burn",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Set internal targets for useful completion and waiting, then record every miss."
+      },
+      {
+        "id": "10.02",
+        "course": "Timeout, retry, breaker & load shedding",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Test these controls and close any demonstrated failure or overload gaps."
+      },
+      {
+        "id": "10.03",
+        "course": "Terraform plan / apply / state",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Prove one repeatable pilot-host setup and recovery process, using Terraform if it helps."
+      },
+      {
+        "id": "10.04",
+        "course": "Pulumi",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "later",
+        "recommendationLabel": "Later",
+        "plan": "Keep one deployment method and consider Pulumi only for a concrete team advantage."
+      },
+      {
+        "id": "10.05",
+        "course": "Drift, human gates & recovery",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Rehearse changed configuration, revoked permissions and work completed after the backup."
+      },
+      {
+        "id": "11.01",
+        "course": "Input, output, cached tokens & cost",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Join model, search, storage, hosting and operating costs, marking estimates and unknowns."
+      },
+      {
+        "id": "11.02",
+        "course": "Utilization, idle capacity & API/GPU break-even",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Compare online and GPU costs, including demand, startup, idle time and operating work."
+      },
+      {
+        "id": "11.03",
+        "course": "Agent token amplification",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Extend the existing agent/task breakdown with repeated-work and complete-case cost explanations."
+      },
+      {
+        "id": "11.04",
+        "course": "Caching, batching, quantization & routing tradeoffs",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "class",
+        "recommendationLabel": "Try in class",
+        "plan": "Change one supported setting at a time and score quality and full case cost."
+      },
+      {
+        "id": "11.05",
+        "course": "Cost agent, allowance & budget decisions",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Keep deterministic case caps and add useful forecasts and spending alerts."
+      },
+      {
+        "id": "12.01",
+        "course": "One service, DevOps/Reliability/Cost roles",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Name human owners for deployment, incidents, reliability and cost using existing controls."
+      },
+      {
+        "id": "12.02",
+        "course": "Concurrent proposals & stale observations",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Test changing briefs, quotations and evidence while other agent work is running."
+      },
+      {
+        "id": "12.03",
+        "course": "Arbitration, floors/ceilings & priorities",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Check mandatory rules and current evidence before ranking eligible offers with buyer weights."
+      },
+      {
+        "id": "12.04",
+        "course": "Human quality gate & reversible plan",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Carry the existing mandates into Outlook and retain buyer approval for material changes."
+      },
+      {
+        "id": "13.01",
+        "course": "Planner / orchestrator & specialist execution",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Finish handoffs, Outlook monitoring and replies, bounded negotiation and the buyer communication dashboard."
+      },
+      {
+        "id": "13.02",
+        "course": "Scoped tools & least privilege",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Keep case permissions and test malicious supplier content at each new integration boundary."
+      },
+      {
+        "id": "13.03",
+        "course": "Runbook memory, freshness & provenance",
+        "mine": "",
+        "mineLabel": "Not required",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Close the remaining review failure and independently check conclusions against sources; existing source checks stay in place."
+      },
+      {
+        "id": "13.04",
+        "course": "Human gates for quality, spend & effects",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Finish pause/takeover, exception handling and final messages tied to current buyer approval."
+      },
+      {
+        "id": "13.05",
+        "course": "Outcome/regression evaluation & audited autonomy",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Compare supported outcomes, buyer effort, waiting and full cost against a credible simpler baseline."
+      },
+      {
+        "id": "14.01",
+        "course": "Normal / peak / failure demonstration",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Show normal, busy and failure/recovery cases, plus the two-GPU work we agree to run."
+      },
+      {
+        "id": "14.02",
+        "course": "Technical defence & tradeoffs",
+        "mine": "",
+        "mineLabel": "Not decided",
+        "recommendation": "use",
+        "recommendationLabel": "Use in Saqr",
+        "plan": "Explain each addition, its value, the simpler alternative and the evidence still missing."
+      }
+    ]
+  },
+  "limits": [
+    "Blank and Not required use the same empty value; neither is a saved skip or an approval.",
+    "Legacy Test first does not establish class-only intent.",
+    "Use in Saqr is product intent; Try in class can be its validation step rather than an incompatible product choice.",
+    "No choices or Master changes applied."
+  ]
+}

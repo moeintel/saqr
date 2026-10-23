@@ -1,0 +1,43 @@
+{
+  "status": "proposed only; no application code changed",
+  "cause_1": "Model returned human-authored finding slugs instead of omitting item_id for additions. Existing native validator correctly rejected them. Constrained response schema currently allows any string.",
+  "cause_2": "The known native validation error is retained, but public_state removes it and public_context sets previous_validation_error=None for privacy. The retry therefore lacked the specific correction feedback.",
+  "required_changes": [
+    {
+      "file": "backend/src/saqr/workflows/market_research.py",
+      "before": "ResearchFindingUpdate.item_id accepts any bounded string; prompt says use item_id to replace a saved finding.",
+      "after": "For the existing constrained supplier protocol, enum=['', *current permitted working_findings IDs]. Explain: item_id='' creates a finding; only exact supplied IDs replace findings. Keep native rejection, evidence references and limits intact."
+    },
+    {
+      "file": "backend/src/saqr/workflows/research_privacy.py",
+      "before": "All previous_validation_error data is withheld; no public-safe syntax replacement exists.",
+      "after": "Keep raw errors withheld. Reconstruct a fixed public_action_feedback code only for the exact recognized unknown-finding-ID failure from the current known received native action and matching current case/run/model binding. No raw rejected text, private IDs/names, error values, histories or generic exception forwarding. Timeout/uncertain/stale/mixed/unknown cases produce no packet."
+    },
+    {
+      "file": "tests/integration/test_market_finding_identity_feedback.py (new proposed file)",
+      "before": "No saved-response regression for this exact failure and public-safe retry context.",
+      "after": "Replay the preserved real response offline: reject invented IDs, accept authored correction with empty ID for new findings, allow only exact current public replacement IDs, reject stale/private IDs, prove private canary and raw errors absent, preserve usage/one-repair/final-review guards, and retain timeout uncertainty with no automatic retry."
+    }
+  ],
+  "required_sync": [
+    "Current Market Research validation guide",
+    "docs/architecture.md and repository authority",
+    "AGENTS.md invariant",
+    "Exactly four research/team concept views plus exact successor verification"
+  ],
+  "optional_excluded": [
+    "New architecture diagram",
+    "Reranker/model/provider replacement",
+    "Other eight concept views",
+    "Changing locked proposal or live source scope"
+  ],
+  "real_validation": "No further real call is included. Any new test must fit separately reviewed finite authorization; do not resume an expired run or replay uncertain transport work automatically.",
+  "unchanged": [
+    "616 private suppliers/2,414 directory records",
+    "Hybrid and TinyBERT active trial",
+    "Native source/access/freshness/evidence and handover checks",
+    "All previous failed attempts, usage and deadlines",
+    "60-second provider timeout",
+    "No crawling, supplier messages or purchases"
+  ]
+}

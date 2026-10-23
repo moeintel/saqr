@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User requested one well-formatted table because the weekly reading pages were too long.",
+  "change": "Condense existing recommendations into one table with short bullets; preserve prior detailed review.",
+  "affected": [
+    "index.html",
+    "review.css",
+    "review.js",
+    "build_review.py",
+    "table_recommendations.py",
+    "review.json",
+    "verification.json",
+    "preview.png"
+  ],
+  "exclusions": [
+    "Master and course text",
+    "Product code, design and navigation",
+    "Other-chat work including reranking",
+    "Deployment, models, paid operations, supplier actions and exports"
+  ]
+}

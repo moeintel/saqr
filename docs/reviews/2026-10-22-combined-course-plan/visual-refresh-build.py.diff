@@ -1,0 +1,26 @@
+--- before/build.py
++++ after/build.py
+@@ -60,7 +60,13 @@
+ 
+ 
+ def field(key,value,tag='span',cls=''):
+-    return '<'+tag+' data-field="'+key+'"'+(' class="'+cls+'"' if cls else '')+'>'+escape(value)+'</'+tag+'>'
++    content=escape(value)
++    if key=='now':
++        for prefix in ('Works locally:', 'Implemented:', 'Class test pending:', 'Deferred:', 'Planned, not complete:'):
++            if value.startswith(prefix):
++                content='<strong class="status-prefix">'+escape(prefix)+'</strong>'+escape(value[len(prefix):])
++                break
++    return '<'+tag+' data-field="'+key+'"'+(' class="'+cls+'"' if cls else '')+'>'+content+'</'+tag+'>'
+ 
+ 
+ def block(label,key,value):
+@@ -138,7 +144,7 @@
+         week_cell=''
+         if index==0:
+             week_cell='<th class="week-cell" rowspan="'+str(len(items))+'" scope="rowgroup"><div class="week-label"><p class="week-course">'+escape(course_name)+'</p>\n<a href="#'+group_id+'" aria-label="'+escape(course_name+' week '+str(row['week']),quote=True)+'"><span>Week </span><strong>'+str(row['week']).zfill(2)+'</strong></a>\n<p class="week-topic">'+escape(week_title)+'</p>\n<p class="week-count">'+str(len(items))+' topics</p></div></th>'
+-        body='<tr class="topic-row" id="'+row['anchor']+'" data-concept="'+cid+'" data-week-group="'+group_id+'" data-course="'+row['course']+'" data-relation="'+row['relation']+'" data-choice="'+row['choice']+'">'+week_cell+'<td class="course-cell">'+courses+'</td><td class="current-cell">'+current+'</td><td class="recommend-cell">'+plan+'</td><td class="value-cell">'+value+'</td></tr>'
++        body='<tr class="topic-row" id="'+row['anchor']+'" data-concept="'+cid+'" data-week-group="'+group_id+'" data-course="'+row['course']+'" data-relation="'+row['relation']+'" data-choice="'+row['choice']+'" data-build-status="'+row['buildStatus']+'">'+week_cell+'<td class="course-cell">'+courses+'</td><td class="current-cell">'+current+'</td><td class="recommend-cell">'+plan+'</td><td class="value-cell">'+value+'</td></tr>'
+         rendered.append(body)
+     return ''.join(rendered)+'</tbody>'
+ 

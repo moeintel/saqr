@@ -1,0 +1,107 @@
+{
+  "test": {
+    "status": "failed",
+    "vector_repair": "passed_current_policy_all_admitted_sources",
+    "http_status": 200,
+    "model_seconds": 19.305,
+    "failure": "output_limit",
+    "reported_reasoning_tokens": 32768,
+    "final_answer_bytes": 0,
+    "new_actions": 3,
+    "total_actions": 63,
+    "max_actions": 88,
+    "new_model_attempts": 1,
+    "review_reached": false,
+    "saved_source_e2e_pass": false,
+    "no_retry_or_topup": true
+  },
+  "builds": [
+    {
+      "pool": "saved_case",
+      "status": "completed",
+      "eligible_sources": 0,
+      "admitted_sources": 0,
+      "source_cursor": 0,
+      "published_sources": 0,
+      "reused_sources": 0,
+      "cutoff": false,
+      "usage": {
+        "cpu_seconds": 0.01326,
+        "encoded_windows": 0,
+        "reused_windows": 0,
+        "tokens": 0,
+        "uncertain_windows": 0,
+        "vector_bytes": 0,
+        "wall_seconds": 0.013472
+      }
+    },
+    {
+      "pool": "internal_directory",
+      "status": "completed",
+      "eligible_sources": 6,
+      "admitted_sources": 6,
+      "source_cursor": 6,
+      "published_sources": 6,
+      "reused_sources": 0,
+      "cutoff": false,
+      "usage": {
+        "cpu_seconds": 0.344945,
+        "encoded_windows": 0,
+        "reused_windows": 6,
+        "tokens": 0,
+        "uncertain_windows": 0,
+        "vector_bytes": 0,
+        "wall_seconds": 0.34469900000000003
+      }
+    },
+    {
+      "pool": "public_index",
+      "status": "completed",
+      "eligible_sources": 28,
+      "admitted_sources": 28,
+      "source_cursor": 28,
+      "published_sources": 28,
+      "reused_sources": 0,
+      "cutoff": false,
+      "usage": {
+        "cpu_seconds": 0.8717829999999998,
+        "encoded_windows": 0,
+        "reused_windows": 106,
+        "tokens": 0,
+        "uncertain_windows": 0,
+        "vector_bytes": 0,
+        "wall_seconds": 0.690272
+      }
+    }
+  ],
+  "privacy": {
+    "private_suppliers_unchanged": 616,
+    "directory_records_unchanged": 2414,
+    "owner_reads": 616,
+    "other_active_principals_tested": 1,
+    "other_principal_denials": 616,
+    "needs_review_preserved": true,
+    "private_name_matches": 0,
+    "private_sources_transmitted": 0
+  },
+  "allowance": {
+    "old_actions": 60,
+    "new_actions": 3,
+    "total_actions": 63,
+    "max_actions": 88,
+    "deadline": "2026-10-22T16:53:29.084293+00:00",
+    "unchanged_after_start": true,
+    "no_further_budget_increase": true,
+    "active_seconds_at_start": 1904.364402,
+    "stored_terminal_remaining_seconds": 1878.314642,
+    "native_usage": {
+      "requests": 63,
+      "model_units": 1004041,
+      "tool_credits": 0,
+      "cost_aed": "0.000000",
+      "estimated": true
+    },
+    "new_charged_units": 68732
+  },
+  "no_git_publishing": true
+}

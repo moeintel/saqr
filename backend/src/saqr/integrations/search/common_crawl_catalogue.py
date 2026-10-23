@@ -9,7 +9,7 @@ from urllib.parse import unquote, urlsplit, urlunsplit
 from tld import get_fld
 from saqr.integrations.search.public_web import public_url
 
-VERSION = 'cc-catalogue-v1'
+VERSION = 'cc-catalogue-v4'
 WINDOW = 65536
 LINE_LIMIT = 16384
 BLOCK_LIMIT = 1048576
@@ -86,7 +86,9 @@ def summary_lines(raw, offset=0, total=None):
         if not re.fullmatch(r'cdx-\d+\.gz', fields[1]):
             raise ValueError('Unsupported compressed catalogue part')
         begin, length = int(fields[2]), int(fields[3])
-        if begin < 0 or not 0 < length <= BLOCK_LIMIT or begin + length >= 2**63:
+        # Seeking inspects metadata for many blocks that are never admitted.
+        # Enforce the download bound only when a sampled block is admitted.
+        if begin < 0 or length <= 0 or begin + length >= 2**63:
             raise ValueError('Catalogue block is outside its bound')
         if rows and key < rows[-1]['key']:
             raise ValueError('Catalogue window is not sorted')
@@ -190,6 +192,9 @@ def captures(raw, crawl, recipe, *, limit=10000):
             continue
         url = normalized_address(row['url'])
         if len(url)>2000:continue
+        # The real CDX catalogue also indexes robots captures stored outside
+        # /warc/. They are access-policy inputs, never supplier-page leads.
+        if urlsplit(url).path.rstrip('/').casefold()=='/robots.txt':continue
         domain = company_key(url)
         if domain.rsplit('.', 1)[-1] not in recipe.suffixes:
             continue
@@ -203,7 +208,7 @@ def captures(raw, crawl, recipe, *, limit=10000):
         if begin < 0 or not 0 < length <= 8388608 or begin+length >= 2**63:
             continue
         name = re.sub(r'[-_+/]+',' ',unquote(url).casefold())
-        service = any(t.casefold() in name for t in recipe.service_terms)
+        service = any(t.casefold() in name for t in recipe.service_terms) or bool(recipe.strategy and any(t in name for t in ('photograph','photo studio','photo coverage')))
         location = any(t.casefold() in name for t in recipe.location_terms)
         home = urlsplit(url).path in {'', '/'}
         digest = row.get('digest', '')
@@ -212,7 +217,7 @@ def captures(raw, crawl, recipe, *, limit=10000):
         candidates.append({'target': url, 'company': domain, 'url': archive, 'offset': begin,
                            'length': length, 'captured_at': stamp.isoformat(), 'payload_sha1_base32': digest,
                            'crawl': crawl, 'score': 8*service + 4*location + 2*home,
-                           'hinted': bool(service or location), 'scope_hint': 'Dubai', 'language_hint': row.get('languages', '')})
+                           'hinted': bool(service or location), 'scope_hint': ', '.join(recipe.location_terms), 'language_hint': row.get('languages', '')})
     return candidates, count
 
 

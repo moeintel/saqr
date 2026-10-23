@@ -1,0 +1,53 @@
+{
+  "status": "Approved and applied; see current adoption verification",
+  "bodyReplacements": 7,
+  "semanticGroups": 4,
+  "metadataEdits": 2,
+  "exactBeforeSpansMatchedOnce": true,
+  "reversibleSourceDiff": true,
+  "all13SectionsPreserved": true,
+  "referencesUnchanged": true,
+  "localLinksValid": true,
+  "duplicateHtmlIds": false,
+  "activeSourceSha256": "e69f653524dbeb85089e29178c2b1554d2856ffc716eb367af6b1d864564ca91",
+  "activeLockSha256": "b5a572379ccd2bf89f0eaaa005caa6263e8c14539404502aacc1ad40cb59bc7b",
+  "activeSourceAndLockUnchanged": true,
+  "writesRestrictedTo": "docs/reviews/2026-10-20-master-clarifications",
+  "courseAndRuntimeFilesWritten": [],
+  "buyerEvidenceCollected": false,
+  "facultyAgreementObtained": false,
+  "baselineSheet": "Blank template only; six empty observation rows are not collected data.",
+  "rerankingApprovalEvidence": [
+    "docs/governance/implementation/reranking-performance-2026-10-20/APPROVED_SCOPE.json",
+    "docs/governance/implementation/reranking-tinybert-2026-10-20/APPROVED_SCOPE.json"
+  ],
+  "proposedSourceSha256": "808a7ada5c8131eff0a603ba6c869d31dbf897a13610d2be7e701ad9ad74335a",
+  "browser": {
+    "status": "Passed",
+    "exactBeforeColumns": 7,
+    "exactAfterColumns": 7,
+    "bothVisibleByDefault": true,
+    "fullMasterSections": 13,
+    "oldApprovalSentenceInProposedBody": false,
+    "oldFivePointMarginInProposedBody": false,
+    "primaryOverallComparisonNamed": true,
+    "permissionStillPending": true,
+    "horizontalOverflow": false,
+    "screenshot": "exact-before-after.png"
+  },
+  "protectedConsolidationFilesUnchanged": 83,
+  "exactRenderedExcerptChecks": 14,
+  "postApprovalSourceReversesExactlyToActive": true,
+  "reviewArtifactsSha256": {
+    "index.html": "6e0d4891c6f3328868afcc66a21a4b39f6157e47e8d1892d61db07d7d4422b60",
+    "full-proposed.html": "fa4e26b0808b2f045f945a8888b138d62d037961429d39fdba8d43ede21d3f23",
+    "changes.json": "0aad1a91c3dd67c971bd0d07b788eb5d8f8e15fe2ff3fbe569f8fe8411f94cfa",
+    "scope.json": "187093e5107d3ec096a50368e3d41654b114d783ee1779e9a1b11fc4fb1dadda",
+    "master-v2.1-to-v2.2.diff": "cdbe5eb250b05ac91fd490bda14151a3cb6cd482cae3f0acd39387dfbc90c45f",
+    "proposed-master-v2.2.txt": "808a7ada5c8131eff0a603ba6c869d31dbf897a13610d2be7e701ad9ad74335a",
+    "buyer-baseline-blank.csv": "79fe3a0484546d7678d8f25d0de97f985854e61bf405863ae083f44f684912c7"
+  },
+  "adoptionVerification": "../../governance/implementation/master-v2.2-clarifications-2026-10-20/CHECKS.json",
+  "activeVersion": "2.2",
+  "preservationMeaning": "v2.1 source and lock remain unchanged as archived history; v2.2 is the approved active successor."
+}

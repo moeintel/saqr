@@ -1,0 +1,53 @@
+{
+  "method": "Read-only consistent snapshot comparison against pre-task private SQLite backup; no private rows included.",
+  "tables": {
+    "directory_records": {
+      "unchanged": true,
+      "before_count": 2438,
+      "after_count": 2438
+    },
+    "directory_versions": {
+      "unchanged": true,
+      "before_count": 2438,
+      "after_count": 2438
+    },
+    "directory_grants": {
+      "unchanged": true,
+      "before_count": 0,
+      "after_count": 0
+    },
+    "directory_references": {
+      "unchanged": true,
+      "before_count": 1203,
+      "after_count": 1203
+    },
+    "operating_config_versions": {
+      "unchanged": true,
+      "before_count": 9,
+      "after_count": 9
+    },
+    "quotations": {
+      "unchanged": true,
+      "before_count": 6,
+      "after_count": 6
+    },
+    "messages": {
+      "unchanged": true,
+      "before_count": 0,
+      "after_count": 0
+    },
+    "actions": {
+      "unchanged": true,
+      "before_count": 0,
+      "after_count": 0
+    }
+  },
+  "all_compared_unchanged": true,
+  "active_retrieval": {
+    "mode": "hybrid",
+    "reranking_mode": "experiment",
+    "local_scorer": "Xenova/ms-marco-TinyBERT-L-2-v2"
+  },
+  "runtime_restart_performed": false,
+  "rechecked_after_final_code_native_probe": true
+}

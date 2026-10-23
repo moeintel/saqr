@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User requested a clearer, more creative organization of wording within the existing table cells.",
+  "before": "Inline label and prose runs for applicability, state, gap, decision, action, benefit and cost.",
+  "after": "A compact editorial stack: applicability badge and lead; distinct build and gap sections; prominent recommendation and action; paired benefit/cost sections.",
+  "affected": [
+    "index.html",
+    "review.css",
+    "build_review.py",
+    "scope.json",
+    "verification.json",
+    "cell-presentation-audit.json",
+    "preview.png",
+    "cell-hierarchy-baseline.json"
+  ],
+  "preserved": [
+    "Every concept, product-use explanation, build state/fact/gap, recommendation, action, trigger and tradeoff string",
+    "Original column-two wording/order/bullets/meanings",
+    "Five-column widths, fourteen weekly groups, eighty aligned subrows and fixed header",
+    "Master, course/assessment text, product code/configuration and other-chat implementation",
+    "Existing structured startup map and its decision/source audit"
+  ],
+  "previousView": "history/before-cell-hierarchy-2026-10-21/index.html",
+  "exclusions": [
+    "New recommendations, status updates or meaning changes",
+    "Product implementation or new runtime actions",
+    "Master/course changes, exports, publication or commits"
+  ]
+}

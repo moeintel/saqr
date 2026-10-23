@@ -1,0 +1,552 @@
+--- a/backend/src/saqr/contracts/research.py
++++ b/backend/src/saqr/contracts/research.py
+@@ -7,6 +7,7 @@
+ 
+ class ResearchStart(BaseModel):
+     model_config = ConfigDict(extra='forbid')
++    contract_version: Literal['request-candidate-v1'] = 'request-candidate-v1'
+     goal: str = Field(min_length=10, max_length=4000)
+     location: str = Field(default='', max_length=160)
+     mode: Literal['suppliers', 'overview', 'company'] = 'suppliers'
+@@ -34,6 +35,7 @@
+ 
+ class ResearchDetail(BaseModel):
+     model_config = ConfigDict(extra='forbid')
++    role: Literal['buyer_fact','buyer_unknown','research_instruction','supplier_requirement','unclassified'] = 'unclassified'
+     label: str = Field(min_length=2, max_length=80)
+     value: str = Field(min_length=1, max_length=240)
+     passage: str = Field(min_length=1, max_length=500)
+--- a/backend/src/saqr/workflows/research_intake.py
++++ b/backend/src/saqr/workflows/research_intake.py
+@@ -21,8 +21,17 @@
+               'For local supplier discovery ask at most two short material questions: what service/purpose and which city if missing. '
+               'Date and budget may remain unknown for discovery. General market overviews may proceed without a city; do not claim local coverage. '
+               'Choose a proposed category from the menu and a specific purchasing need, for buyer review. No search or brief amendment.\n' + json_text(context))
++    schema=ResearchIntake.model_json_schema()
++    detail=schema['$defs']['ResearchDetail'];detail['required']=[*detail['required'],'role']
++    detail['properties']['role']['enum']=['buyer_fact','buyer_unknown','research_instruction','supplier_requirement']
++    prompt=prompt.replace('known_details must quote exact buyer text in passage. ',
++        'known_details must quote exact buyer text in passage; value must be an exact substring of that passage. '
++        'Classify each role for review: supplier_requirement means the supplier must meet this condition '
++        '(including requested duration, attendees, crew, dates, deliverables or rights); buyer_fact records buyer context, '
++        'buyer_unknown preserves an expressly unconfirmed buyer value, and research_instruction records a requested research constraint. '
++        'Requested supplier count and purchasing context are buyer facts, never proof of supplier capability. ' )
+     request = ModelRequest(task='research_intake', case_id=case_id, prompt=prompt,
+-                        response_schema=ResearchIntake.model_json_schema(), prompt_version='research-intake-v1',
++                        response_schema=schema, prompt_version='research-intake-v2-fact-roles',
+                         max_output_tokens=1800, timeout_seconds=30, reasoning_effort='low')
+     request = with_conversation_title(request) if auto_title else request
+     if len(request.prompt.encode()) > 18000:
+@@ -30,10 +39,12 @@
+     return request
+ 
+ 
+-def apply_intake(state, result, *, categories):
++def apply_intake(state, result, *, categories, typed_facts=False):
+     text = '\n'.join(item['text'] for item in state['conversation'] if item['role'] == 'buyer')
+     if result.category_group and result.category_group not in categories:
+         raise ValueError('Unknown research category')
++    if typed_facts and any(detail.role=='unclassified' or detail.value not in detail.passage for detail in result.known_details):
++        raise ValueError('Buyer details need a reviewed role and an exact quoted value')
+     if any(detail.passage not in text for detail in result.known_details):
+         raise ValueError('Known details must quote the buyer')
+     if result.location and result.location.split(',')[0].strip().casefold() not in text.casefold() and result.location.casefold() != state.get('confirmed_case_area','').casefold():
+--- a/backend/src/saqr/workflows/research_methods.py
++++ b/backend/src/saqr/workflows/research_methods.py
+@@ -57,6 +57,11 @@
+     data = {key: state.get(key) for key in fields}
+     if state.get('report_retrieval',{}).get('requirement_screening'):
+         data['requirement_screening']=state['report_retrieval']['requirement_screening']
++    if state.get('request_facts_policy')=='request-candidate-v1':
++        data.update(request_facts_policy=state['request_facts_policy'],
++            confirmed_request_facts=state.get('confirmed_request_facts',[]),assessment_basis=state.get('assessment_basis'),
++            completion_proposal=state.get('completion_proposal'),
++            candidate_history=state.get('candidate_history',[]))
+     data['recorded_answers'] = [{key: item.get(key) for key in ('question', 'answer', 'answer_supported',
+         'answer_evidence_id', 'requirement_version')} for item in state.get('supplier_questions', []) if item.get('answer')]
+     data['sources'] = [{**{key: source.get(key) for key in ('id', 'url', 'title', 'type', 'retrieved_at',
+@@ -88,6 +93,15 @@
+         item['item_id'] = research_item_id('review', item)
+         if not any(old['item_id'] == item['item_id'] for old in items): items.append(item)
+ 
++    if state.get('request_facts_policy')=='request-candidate-v1':
++        if state.get('completion_proposal'):
++            rationale_refs=[packet(item['source_id'],item['passage']) for c in state.get('candidates',[]) for item in [c,*c.get('claims',[])]]
++            rationale_refs += [packet(f['source_id'],f['passage']) for f in state.get('findings',[])]
++            add('completion_rationale',state['completion_proposal']['rationale'],'',rationale_refs,
++                check='Review this proposed completion explanation too. Execution facts establish operations only. Saved-only mode does not attempt new collection; a cutoff never proves collection or market exhaustion. Supplier claims still require exact source evidence.')
++        for fact in state.get('confirmed_request_facts',[]):
++            add('request_fact','Buyer-provided '+fact['label']+': '+fact['value'],'',[],
++                request_fact=fact,check='Verify the quoted buyer request only. This is not supplier evidence; unknown values stay unknown.')
+     for finding in state.get('findings', []):
+         quoted=state.get('unified')
+         statement=finding['passage'] if quoted else finding['statement']
+--- a/backend/src/saqr/workflows/unified_research.py
++++ b/backend/src/saqr/workflows/unified_research.py
+@@ -41,7 +41,7 @@
+     from saqr.workflows.research_correction import POLICY as correction_policy
+     from saqr.workflows.research_requirements import POLICY as screening_policy
+     from saqr.workflows.research_methods import REPORT_REVIEW_POLICY
+-    authorization={'version':2,'evidence_correction':correction_policy,'requirement_screening':screening_policy,'report_review':REPORT_REVIEW_POLICY,'case_id':case_id,'actor_id':actor,'brief_version':state['requirement_version'],
++    authorization={**({'request_facts_policy':state['request_facts_policy']} if state.get('request_facts_policy') else {}),'version':2,'evidence_correction':correction_policy,'requirement_screening':screening_policy,'report_review':REPORT_REVIEW_POLICY,'case_id':case_id,'actor_id':actor,'brief_version':state['requirement_version'],
+         'request_key':payload['request_key'],'source_mode':mode,'automatic_public':automatic,'config_id':config_id,
+         'scope':[state['category_group'],state['specific_purchase'],state['location'],state['language']],
+         'profiles':[[p.id,p.version] for p in index.sources], 'recipe':index.automatic_discovery.model_dump(mode='json'),
+--- a/backend/src/saqr/workflows/research_order.py
++++ b/backend/src/saqr/workflows/research_order.py
+@@ -8,6 +8,25 @@
+ 
+ ORDER_VERSION = 'research-order-v2'
+ POOL_LIMIT = 8
++REQUEST_FACTS_POLICY = 'request-candidate-v1'
++
++
++def request_facts_enabled(state):
++    return state.get('request_facts_policy')==REQUEST_FACTS_POLICY
++
++
++def confirmed_request_facts(state):
++    intake=state.get('intake') or {}
++    if intake.get('goal')!=state['goal']:return []
++    text='\n'.join(m['text'] for m in state.get('conversation',[]) if m['role']=='buyer')
++    facts=[]
++    for detail in intake.get('known_details',[]):
++        if detail.get('role','unclassified')=='unclassified' or detail['passage'] not in text or detail['value'] not in detail['passage']:
++            raise ValueError('Review a fresh interpretation with quoted buyer facts and supplier requirements before Start')
++        if detail['role']!='supplier_requirement':
++            facts.append({**detail,'fact_ref':'fact_'+digest(detail)[:20],
++                'origin':'confirmed_buying_request','value_state':'unknown' if detail['role']=='buyer_unknown' else 'provided'})
++    return facts
+ 
+ 
+ class SourceAccessRequired(ValueError):
+@@ -43,6 +62,7 @@
+     # A direct goal edit must not inherit assertions from a different interpretation.
+     if intake.get('goal')==state['goal']:
+         for detail in intake.get('known_details',[]):
++            if request_facts_enabled(state) and detail['role']!='supplier_requirement':continue
+             items.append({'key':'detail:'+digest(detail)[:20],'text':detail['label']+': '+detail['value'],'buyer_passage':detail['passage']})
+     if len(items)>40:raise ValueError('Too many research conditions; narrow the goal before confirmation')
+     return items
+@@ -54,6 +74,7 @@
+         'actor':state.get('directory_actor_id'),'data_class':case['data_label'],
+         **{k:state.get(k) for k in ('goal','location','mode','category_group','specific_purchase','language','target_supplier_count')},
+         'conditions':state.get('research_conditions',[]),'order_version':ORDER_VERSION,
++        **({'request_facts_policy':state['request_facts_policy'],'confirmed_request_facts':state['confirmed_request_facts']} if request_facts_enabled(state) else {}),
+         **({'source_mode':state['source_mode'],'authorization':state['unified']['authorization']} if state.get('unified') else {})})
+ 
+ 
+@@ -190,6 +211,8 @@
+     if order.get('version')!=ORDER_VERSION:raise ValueError('Research order changed. Confirm a new investigation; earlier usage is retained.')
+     if order.get('confirmed_scope_hash')!=scope_hash(repository,case_id,state):raise ValueError('Confirmed research scope changed; start a newly reviewed investigation')
+     if state.get('unified'):
++        if repository.require_case(case_id)['data_label']!='development_fixture' and not request_facts_enabled(state):
++            raise ValueError('Confirm a fresh investigation under the supplier-correction and buyer-fact policy; earlier history and usage remain saved')
+         from saqr.workflows.research_requirements import enabled
+         if not enabled(state):raise ValueError('Confirm a fresh investigation under the current requirement-screening policy; earlier history and usage remain saved')
+         from saqr.workflows.research_methods import report_review_enabled
+@@ -340,6 +363,8 @@
+     for c in a.conditions:
+         if c.area not in state['plan'] or not set(c.source_refs)<=set(sources):raise ValueError('Coverage needs a current plan area and source references')
+         if state.get('unified') and c.request_key=='goal':continue
++        if request_facts_enabled(state) and c.request_key=='supplier_target' and (c.status=='needs_supplier' or c.gap_owner!=('none' if c.status=='supported' else 'public_source')):
++            raise ValueError('The supplier-count target is research coverage, not a supplier-only question; an unresolved target belongs to public_source')
+         purpose=claim_purpose(state,c.request_key.removeprefix('req:'),expected[c.request_key]['text'])
+         if c.status=='supported':
+             if c.gap_owner!='none' or not c.source_refs:raise ValueError('Supported coverage requires eligible current source evidence')
+@@ -361,6 +386,12 @@
+         goal=aggregate_goal(state,assessed['conditions'])
+         assessed['conditions']=[goal if c['request_key']=='goal' else c for c in assessed['conditions']]
+     state['retrieval_assessment']=assessed;state['assessment_source_hash']=source_fingerprint(state)
++    if request_facts_enabled(state):
++        from saqr.workflows.research_privacy import public_source
++        selected=[s for s in state['sources'] if s['id'] in state.get('selected_source_ids',[]) and public_source(s)]
++        state['assessment_basis']={'origin':'native_selected_public_source_eligibility',
++            'source_ids':[s['id'] for s in selected],'conditions':condition_evidence(state,selected),
++            'limitation':'Eligibility of exactly these selected public sources is not textual support or market coverage.'}
+     state['order']['coverage_hash']=digest([assessed,state['assessment_source_hash']])
+     state['coverage']=[]
+     for area in state['plan']:
+--- a/backend/src/saqr/workflows/research_correction.py
++++ b/backend/src/saqr/workflows/research_correction.py
+@@ -125,13 +125,14 @@
+     """One known received draft/review format failure, never an uncertain retry."""
+     from saqr.workflows.research_methods import report_review_enabled
+     reviewing=task=='research_review'
++    quantity_unknown_allowed=reviewing or order.request_facts_enabled(state)
+     if (task not in {'research_plan','research_review'} or not constrained or not report_review_enabled(state)
+             or state.get('phase')!=('review' if reviewing else 'research')
+             or state.get('draft_format_correction') or state.get('evidence_correction')
+             or attribution.get('provider_outcome')!='response' or attribution.get('http_status')!=200
+             or attribution.get('finish_reason')!='stop' or not attribution.get('attempt_id')
+             or attribution.get('not_sent') or not any(attribution.get(k) for k in ('response_json_failed','response_schema_failed'))
+-            or any((attribution.get(k) is None and not reviewing) or attribution.get(k) is not None and
++            or any((attribution.get(k) is None and not quantity_unknown_allowed) or attribution.get(k) is not None and
+                 (not isinstance(attribution[k],int) or isinstance(attribution[k],bool) or attribution[k]<0)
+                 for k in ('input_units','output_units'))):return False
+     if reviewing:
+@@ -148,6 +149,8 @@
+         'quote_map_digest':order.digest(state.get('evidence_refs',{})),
+         'context_binding':order.binding(database,state),'source_fingerprint':order.source_fingerprint(state),
+         'model_binding':model_binding,'deadline':state['deadline'],'authorization_hash':state['unified']['authorization_hash']}
++    if not reviewing and any(attribution.get(k) is None for k in ('input_units','output_units')):
++        state['draft_format_correction']['usage_policy']='current-draft-full-reservation-v1'
+     if reviewing:
+         state['draft_format_correction'].update(review_batch=batch,review_fingerprint=review['fingerprint'],
+             review_plan_digest=order.digest(review['plan']))
+@@ -162,6 +165,7 @@
+     record=state.get('draft_format_correction') or {}
+     if not record:return
+     task=record.get('task','research_plan');reviewing=task=='research_review'
++    quantity_unknown_allowed=reviewing or (order.request_facts_enabled(state) and record.get('usage_policy')=='current-draft-full-reservation-v1')
+     expected_policy=REVIEW_FORMAT_POLICY if reviewing else FORMAT_POLICY
+     if task not in {'research_plan','research_review'}:raise ValueError('Invalid format correction task')
+     if reviewing:
+@@ -204,7 +208,7 @@
+             or not call or call['operation_key']!=parent['id'] or call['case_id']!=case_id
+             or call['task']!=task or call['agent']!='research' or call['status']!='failed'
+             or call['requirement_version']!=current['requirement_version']
+-            or call['usage_state'] not in ({'reported','unknown'} if reviewing else {'reported'})
++            or call['usage_state'] not in ({'reported','unknown'} if quantity_unknown_allowed else {'reported'})
+             or call['usage_state']=='unknown' and (parent['usage_state']!='estimated'
+                 or parent['reserved_units']<=0 or parent['charged_units']<parent['reserved_units'])
+             or call['provider_outcome']!='response' or call['http_status']!=200 or call['finish_reason']!='stop'
+--- a/backend/src/saqr/workflows/market_research.py
++++ b/backend/src/saqr/workflows/market_research.py
+@@ -381,6 +381,10 @@
+                 status, reason = 'unavailable', 'The research model is not connected. You can still review saved suppliers and sources.'
+             if mode=='suppliers' and 'source_mode' in payload and getattr(self.search,'local',False):
+                 from saqr.workflows.unified_research import initialize
++                if payload.get('contract_version')=='request-candidate-v1' or case['data_label']!='development_fixture':
++                    state['request_facts_policy']=order_rules.REQUEST_FACTS_POLICY
++                    state['confirmed_request_facts']=order_rules.confirmed_request_facts(state)
++                    state['candidate_history']=[]
+                 initialize(self,case_id,state,payload,principal_id)
+             if mode=='suppliers':
+                 state['research_conditions']=order_rules.conditions(self.repository,case_id,state)
+@@ -446,15 +450,18 @@
+                 state['scope'] = 'internal_only' if isinstance(self.search,DisabledSearchAdapter) else state['scope']
+                 # Explicit resume may repair one exact known received review-format
+                 # failure; no inferred JSON, source changes or uncertain retry.
+-                if status=='failed' and state.get('phase')=='review' and not state.get('draft_format_correction'):
++                resume_format_task=('research_review' if state.get('phase')=='review' else
++                    'research_plan' if state.get('phase')=='research' and order_rules.request_facts_enabled(state) else None)
++                if status=='failed' and resume_format_task and not state.get('draft_format_correction'):
+                     parent=connection.execute("SELECT * FROM research_actions WHERE case_id=? AND request_key=? AND kind='model' ORDER BY rowid DESC LIMIT 1",(case_id,row['request_key'])).fetchone()
+                     saved=read_json(parent['result_json'],{}) if parent else {}
+-                    if saved.get('received_response') and saved.get('validation_stage') in {'invalid_json','response_schema'}:
++                    if (parent and read_json(parent['input_json'],{}).get('task')==resume_format_task and saved.get('received_response')
++                            and saved.get('validation_stage') in {'invalid_json','response_schema'}):
+                         attribution={**saved.get('model',{}),
+                             'response_json_failed':saved['validation_stage']=='invalid_json',
+                             'response_schema_failed':saved['validation_stage']=='response_schema'}
+                         correction.queue_format(self.database,state,parent['id'],attribution,self._model_binding(),
+-                            constrained=bool(self.model.research_protocol.get('constrained')),task='research_review')
++                            constrained=bool(self.model.research_protocol.get('constrained')),task=resume_format_task)
+                 status, reason = 'queued', 'Research will continue within the remaining allowance.'
+             if state.get('unified'):
+                 from saqr.workflows.research_authorization import control_children
+@@ -615,6 +622,7 @@
+                     if not isinstance(reviews,dict) or any(not isinstance(value,dict) or 'item_id' in value for value in reviews.values()):
+                         raise ValueError('Structured final review must be keyed by the requested item IDs')
+                     content['items']=[{**value,'item_id':key} for key,value in reviews.items()]
++                candidate_refs=None
+                 native_completion=request.prompt_version in {'market-research-structured-v6-flat-native','market-research-correction-v5-flat-native'}
+                 if native_completion and (not report_review_enabled(state) or not self.model.research_protocol.get('constrained') or 'outcome' in content):
+                     raise ValueError('Native completion requires its current protocol and no model-selected outcome')
+@@ -629,6 +637,9 @@
+                     if parameter:content[parameter]=action[parameter]
+                     content['candidates']=decode_candidate_quotes(content.get('candidates',[]),state,
+                         keyed=request.response_schema['properties']['candidates'].get('type')=='object',flat=native_completion)
++                    if native_completion and order_rules.request_facts_enabled(state):
++                        candidate_refs=[c.pop('candidate_ref',None) for c in content['candidates']]
++                        if any(not isinstance(ref,str) for ref in candidate_refs):raise ValueError('Every supplier needs an explicit candidate_ref')
+                 automatic_title = content.pop('conversation_title', None) if intake and 'conversation_title' in request.response_schema['properties'] else None
+                 scanning=reviewing and (state.get('review') or {}).get('plan',{}).get('steps',[{}])[state['pending']['batch']].get('stage')=='scan'
+                 decision = (complete_review.decode_scan(content) if scanning else
+@@ -636,7 +647,7 @@
+                 result = {'review' if reviewing else 'decision': decision.model_dump(), 'model': model_attribution(response)}
+                 if format_correcting:result['draft_format_correction_of']=state['draft_format_correction']['rejected_action_id']
+                 if intake:
+-                    apply_intake(state, decision, categories=Catalogue(self.database).names())
++                    apply_intake(state, decision, categories=Catalogue(self.database).names(), typed_facts=request.prompt_version in {'research-intake-v2-fact-roles','research-intake-v2-fact-roles-title-v1'})
+                     state['pending'] = None
+                     status = 'needs_detail' if decision.questions else 'prepared'
+                     reason = ' '.join(decision.questions) if decision.questions else 'Your research goal is ready for review. No search has started.'
+@@ -654,9 +665,10 @@
+                         if (format_correcting or correcting or state.get('phase')=='repair') and decision.action not in {'finish','clarify'}:
+                             raise ValueError('Evidence correction cannot start another search or page read')
+                         proposed = deepcopy(state)
+-                        self._apply_decision(case_id, proposed, decision, derive_outcome=native_completion)
++                        self._apply_decision(case_id, proposed, decision, derive_outcome=native_completion,candidate_refs=candidate_refs)
+                         if native_completion:
+                             result['decision']=decision.model_dump()
++                            if candidate_refs is not None:result['candidate_refs']=candidate_refs
+                             result['completion_authority']={'version':'native-supplier-completion-v1',
+                                 'model_outcome_absent':True,'outcome':decision.outcome,'complete_review_required':True}
+                         state = proposed
+@@ -1085,8 +1097,16 @@
+             'shared_remaining_aed': shared['remaining_aed'], 'closure_reserve': self._closure_allowance(state,case_id=case_id)}
+ 
+     def _review_base(self,case_id,state):
+-        from saqr.workflows.research_privacy import execution_facts
+-        return {'execution_facts':execution_facts(state),'as_of':(state.get('review') or {}).get('as_of') or utc_now(),
++        from saqr.workflows.research_privacy import execution_facts,public_source
++        by_id={source['id']:source for source in state['sources']}
++        public_refs=[c['candidate_ref'] for c in state['candidates'] if public_source(by_id[c['source_id']]) and c.get('candidate_ref')]
++        return {**({'public_candidate_selection':{'origin':'native_retained_public_proposals','candidate_refs':public_refs,'count':len(public_refs),
++                    'meaning':'Current retained public proposals only; not a count of eligible, qualified or all market suppliers.'},
++                'confirmed_request_facts':state.get('confirmed_request_facts',[]),
++                'public_selection_eligibility':state.get('assessment_basis',{}),
++                'request_fact_review_rule':'Buyer facts establish only what was requested/provided, not supplier truth. Native selection/eligibility describes research activity only; supplier assertions still need their own exact evidence.'}
++                if order_rules.request_facts_enabled(state) else {}),
++            'execution_facts':execution_facts(state),'as_of':(state.get('review') or {}).get('as_of') or utc_now(),
+             'goal':state['goal'],'delivery_area':state['location'],
+             'requirements':self.repository.requirement_versions(case_id)[-1]['requirements']}
+ 
+@@ -1107,6 +1127,17 @@
+                     'market-research-review-structured-v7-native-basis','market-research-review-structured-v8-complete-context'}):
+             schema=deepcopy(request.response_schema);schema['x-saqr-review-wire']='json-lines-v2'
+             request=replace(request,response_schema=schema)
++        if order_rules.request_facts_enabled(state):
++            prefix,payload=request.prompt.rsplit('\n',1)
++            guidance=(' Judge request_fact items only against the exact confirmed_request_facts buyer quotation; '
++                'provided means buyer-provided, not independently verified. buyer_unknown remains unknown. '
++                'public_selection_eligibility records only the native eligibility/selection of those exact public sources; '
++                'it may support an operational limitation, never supplier truth or exhaustive market coverage. '
++                'All supplier assertions still require their own exact source evidence. No automatic support.')
++            prompt=prefix+guidance+'\n'+payload
++            limit=self._direct_review_limit(state) if request.prompt_version=='market-research-review-structured-v8-complete-context' else 25000
++            if len(prompt.encode())>limit:raise ResearchContextLimit('Complete request-fact review exceeds its frozen input envelope')
++            request=replace(request,prompt=prompt)
+         if not correction.format_active(state) or state['draft_format_correction'].get('task')!='research_review':return request
+         packet=correction.review_format_feedback(self.database,case_id,state,self._model_binding(),batch,capacity=capacity)
+         if packet:
+@@ -1370,6 +1401,8 @@
+         failed = [item for item in review_items if issues.get(item['item_id'], {}).get('text_support', 'supported') != 'supported']
+         for item in failed:
+             pinned += [review_evidence[ref] for ref in item['evidence_refs']]
++        if order_rules.request_facts_enabled(state) and (state.get('phase')=='repair' or correction.active(state)):
++            pinned += [{'source_id':item['source_id'],'passage':item['passage']} for c in state['candidates'] for item in [c,*c.get('claims',[])]]
+         if state.get('phase')=='repair':
+             from saqr.workflows.research_privacy import correction_blocks
+             pinned += correction_blocks(review_state or state,state)
+@@ -1422,6 +1455,8 @@
+         context['evidence_correction_feedback']=state.get('evidence_correction_feedback')
+         context['retrieval_receipt']={'action_id':(state.get('order') or {}).get('retrieval_action_id'),
+             'receipt':compact_receipt(order_rules.receipt(self.database,case_id,state))} if order_rules.applies(state) else None
++        if order_rules.request_facts_enabled(state):
++            context['confirmed_request_facts']=state.get('confirmed_request_facts',[])
+         context['phase'] = state.get('phase', 'research')
+         context['review_issues'] = [{**issues[item['item_id']], 'final_item':item} for item in failed]
+ 
+@@ -1527,6 +1562,18 @@
+             else:
+                 prefix,separator,body=prompt.partition('\n')
+                 prompt=prefix+' '+structure_instruction+separator+body
++        if flat_draft and order_rules.request_facts_enabled(state):
++            from saqr.workflows.research_privacy import public_source
++            retained={x['id']:x for x in state['sources']};selected={x['id'] for x in context['sources']}
++            working=[c for c in state['candidates'] if c['source_id'] in selected and public_source(retained[c['source_id']])]
++            correcting=state.get('phase')=='repair' or bool(context.get('evidence_correction_feedback'))
++            if correcting and len(working)!=len(state['candidates']):
++                raise ResearchContextLimit('Every retained public supplier needs its original quotation for correction')
++            context['working_candidates']=[{'candidate_ref':c['candidate_ref'],'name':c['name'],'website':c['website'],
++                'source_id':c['source_id'],'summary':c['summary'],'quote_ref':evidence_reference(retained[c['source_id']],c['passage']),
++                'claims':[{**{k:x[k] for k in ('claim_key','statement','source_id')},'quote_ref':evidence_reference(retained[x['source_id']],x['passage'])} for x in c.get('claims',[])]} for c in working]
++            context['candidate_update_instruction']='Requested supplier count is research coverage, never needs_supplier; any shortfall belongs to public_source. Copy plan exactly from context.plan, without extra stages. Address every retained claim_key exactly once inside its supplier, correcting its wording with its own exact quote. Use every working candidate_ref exactly once for corrections, with the same name and source. Omission retains old wording and is not removal. An empty website preserves its established website. New suppliers use candidate_ref=empty string.'
++            prefix,separator,_=prompt.partition('\n');prompt=prefix+' Confirmed_request_facts describe only the buyer request, not supplier proof. Supplier requirements remain in research_conditions. '+separator+json_text(context)
+         if context.get('public_draft_format_feedback'):
+             prefix,separator,body=prompt.partition('\n')
+             prompt=prefix+' '+correction.FORMAT_INSTRUCTION+' '+separator+body
+@@ -1599,6 +1646,24 @@
+                 candidate_schema['properties']['questions']['maxItems']=0
+                 schema['properties']['candidates']={'type':'array','maxItems':8 if references else 0,
+                     'items':{'$ref':'#/$defs/ResearchCandidate'}}
++                if order_rules.request_facts_enabled(state):
++                    schema['properties']['plan']['const']=state['plan']
++                    schema['properties']['plan']['description']='Copy the exact confirmed native plan array; do not add, remove or rename stages.'
++                    schema['$defs']['RetrievalCondition']['allOf']=[{'if':{'properties':{'request_key':{'const':'supplier_target'}},'required':['request_key']},
++                        'then':{'properties':{'status':{'enum':['supported','missing','stale','conflict','outside_scope']}},
++                            'if':{'properties':{'status':{'const':'supported'}},'required':['status']},
++                            'then':{'properties':{'gap_owner':{'const':'none'}}},
++                            'else':{'properties':{'gap_owner':{'const':'public_source'}}}}}]
++                    refs=[c['candidate_ref'] for c in state['candidates']]
++                    candidate_schema['properties']['candidate_ref']={'type':'string','enum':['',*refs]}
++                    candidate_schema['required'].append('candidate_ref')
++                    claim_rules=[{'if':{'properties':{'candidate_ref':{'const':c['candidate_ref']}},'required':['candidate_ref']},
++                        'then':{'properties':{'claims':{'allOf':[{'contains':{'properties':{'claim_key':{'const':x['claim_key']}},'required':['claim_key']},'minContains':1,'maxContains':1} for x in c.get('claims',[])]}},'required':['claims']}}
++                        for c in state['candidates'] if c.get('claims')]
++                    if claim_rules:candidate_schema['allOf']=claim_rules
++
++                    if refs and (state.get('phase')=='repair' or context.get('evidence_correction_feedback')):
++                        schema['properties']['candidates']['allOf']=[{'contains':{'type':'object','properties':{'candidate_ref':{'const':ref}},'required':['candidate_ref']},'minContains':1,'maxContains':1} for ref in refs]
+                 schema['properties'].pop('outcome',None)
+                 schema['required']=[key for key in schema['required'] if key!='outcome']
+             if websites:schema['$defs']['ResearchCandidate']['properties']['website']['enum']=websites
+@@ -1713,9 +1778,23 @@
+         if isinstance(self.search,DisabledSearchAdapter):raise ValueError('Supplier discovery is disabled')
+         return self.search.execute(kind, query=pending.get('query', ''), url=pending.get('url', ''), case_id=case_id)
+ 
+-    def _apply_decision(self, case_id, state, decision, *, derive_outcome=False):
++    def _apply_decision(self, case_id, state, decision, *, derive_outcome=False,candidate_refs=None):
+         if derive_outcome and state.get('phase')=='repair' and (decision.findings or decision.open_points):
+             raise ValueError('Current native correction requires explicit finding and open-point updates')
++        explicit=bool(derive_outcome and order_rules.request_facts_enabled(state))
++        if explicit:
++            from saqr.workflows.research_privacy import public_source
++            sources={source['id']:source for source in state['sources']}
++            if any(not public_source(sources[c['source_id']]) or any(not public_source(sources[x['source_id']]) for x in c.get('claims',[])) for c in state['candidates']):
++                raise PermissionError('Private suppliers cannot enter external correction')
++        by_ref={c['candidate_ref']:c for c in state['candidates']} if explicit else {}
++        if explicit:
++            if candidate_refs is None or len(candidate_refs)!=len(decision.candidates) or any(not isinstance(r,str) for r in candidate_refs):
++                raise ValueError('Every supplier needs an explicit candidate_ref')
++            given=[r for r in candidate_refs if r]
++            if len(given)!=len(set(given)) or not set(given)<=set(by_ref):raise ValueError('Unknown or duplicated candidate_ref')
++            if (state.get('phase')=='repair' or correction.active(state)) and not set(by_ref)<=set(given):
++                raise ValueError('Correction must explicitly address every retained public supplier')
+         merge_research_updates(state, decision)
+         state['focus_area'], state['focus_question'] = decision.focus_area, decision.focus_question
+         plan = [area.strip()[:240] for area in decision.plan if area.strip()]
+@@ -1756,10 +1835,19 @@
+         if decision.action == 'finish' and decision.outcome in {'ready_for_qualification','answer_ready'}:
+             if any(point['owner'] == 'public_source' and point['material'] for point in state.get('open_points', [])):
+                 raise ValueError('Investigate material public-source gaps or finish with a partial outcome')
+-        for candidate in decision.candidates:
++        for index,candidate in enumerate(decision.candidates):
++            bound=by_ref.get(candidate_refs[index]) if explicit else None
++            if bound and (candidate.name!=bound['name'] or candidate.source_id!=bound['source_id']):
++                raise ValueError('Candidate correction cannot change its bound name or source')
++            keys=[x.claim_key for x in candidate.claims]
++            if explicit and len(keys)!=len(set(keys)):raise ValueError('Supplier claims need distinct claim_key values')
++            if explicit and bound and (state.get('phase')=='repair' or correction.active(state)) and not {x['claim_key'] for x in bound.get('claims',[])}<=set(keys):
++                raise ValueError('Correction must explicitly address every retained supplier claim_key')
+             source = sources.get(candidate.source_id)
+             if not source or candidate.passage not in source['text']: raise ValueError('Candidate excerpt is not in the saved source')
+-            website = company_website(source,candidate.website)
++            website = company_website(source,candidate.website or (bound['website'] if bound else ''))
++            if bound and bound['website'] and website!=bound['website']:
++                raise ValueError('Candidate correction cannot change its established website')
+             bound_record = bool(website and source.get('supplier_website') and public_url(source['supplier_website']) == website and source.get('supplier_name') == candidate.name)
+             if not bound_record and not identifies(source.get('title','') + ' ' + source['text'],candidate.name):
+                 raise ValueError('Supplier name is not stated in its retained source')
+@@ -1774,7 +1862,17 @@
+                     'evidence_state': 'directory_lead' if claim_source.get('source_family')=='directory' else 'supplier_stated' if same_site and claim_source['type'] == 'page' else 'unresolved',
+                     'source_relationship': 'supplier' if same_site else 'third_party_or_record', 'retrieved_at': claim_source.get('retrieved_at')})
+             entry = {**candidate.model_dump(), 'claims': claims, 'website': website, 'source_type': source['type'], 'evidence_state': source_state(source)}
+-            match = next((item for item in state['candidates'] if item['website'] == website and item['name'] == candidate.name), None)
++            if explicit:
++                same_name=lambda item: ' '.join(item['name'].casefold().split())==' '.join(candidate.name.casefold().split())
++                match=bound or next((item for item in state['candidates'] if
++                    (bool(website) and item['website']==website) or
++                    (same_name(item) and (not website or not item['website'] or item['source_id']==candidate.source_id))),None)
++            else:
++                match=next((item for item in state['candidates'] if item['website']==website and item['name']==candidate.name),None)
++            if explicit:
++                if match and not bound:raise ValueError('An existing supplier requires its exact candidate_ref; do not create a duplicate')
++                entry['candidate_ref']=bound['candidate_ref'] if bound else new_id('lead')
++                candidate_refs[index]=entry['candidate_ref']
+             if match:
+                 # A candidate update replaces stated values, but omitted claims/questions survive.
+                 old_claims = {claim['claim_key']: claim for claim in match.get('claims', [])}
+@@ -1788,6 +1886,9 @@
+                     old_claims[claim['claim_key']] = claim
+                 entry['claims'] = list(old_claims.values())
+                 entry['questions'] = match.get('questions', []) + [q for q in entry['questions'] if q not in match.get('questions', [])]
++                if explicit and match!=entry:
++                    state.setdefault('candidate_history',[]).append({'candidate_ref':entry['candidate_ref'],
++                        'previous':deepcopy(match),'replacement':deepcopy(entry),'reason':'Explicit reference-bound candidate update'})
+                 match.update(entry)
+             else: state['candidates'].append(entry)
+         if decision.action == 'search' and len(decision.query.strip()) < 3: raise ValueError('Provide a useful search query')
+--- a/backend/src/saqr/workflows/research_privacy.py
++++ b/backend/src/saqr/workflows/research_privacy.py
+@@ -60,6 +60,16 @@
+         'quote_ref':evidence_reference(by_id[f['source_id']], f['passage'])}
+         for f in state.get('findings', []) if any(x['item_id']==research_item_id('findings',f)
+             for x in context.get('working_findings', []))]
++    if state.get('request_facts_policy')=='request-candidate-v1':
++        allowed={s['id'] for s in result['sources']}
++        result['confirmed_request_facts']=deepcopy(state.get('confirmed_request_facts',[]))
++        result['working_candidates']=[{'candidate_ref':c['candidate_ref'],'name':c['name'],'website':c['website'],
++            'source_id':c['source_id'],'summary':c['summary'],'quote_ref':evidence_reference(by_id[c['source_id']],c['passage']),
++            'claims':[{**{k:x[k] for k in ('claim_key','statement','source_id')},'quote_ref':evidence_reference(by_id[x['source_id']],x['passage'])} for x in c.get('claims',[])]}
++            for c in state['candidates'] if c['source_id'] in allowed and public_source(by_id[c['source_id']])]
++        if len(result['working_candidates'])!=len(state['candidates']):
++            raise PrivateContextRequired('Every retained public supplier needs its original quotation in correction context')
++        result['candidate_update_instruction']='Address every retained claim_key exactly once using its own quote. Return every working candidate exactly once using its candidate_ref, same name and source. Correct rejected wording; omission is not removal. Preserve the current website or leave it empty to retain it. New suppliers use an empty candidate_ref.'
+     packet = result['public_review_feedback']
+     packet['instruction'] = 'Reassess every rejected item using exact public evidence; preserve unknowns. No automatic support.'
+     for item in packet['issues']:
+@@ -90,6 +100,7 @@
+     result['coverage']=[c for c in result.get('coverage',[]) if c.get('source_ids') and set(c['source_ids'])<=ids]
+     for key in ('historical_suppliers','supplier_questions','resolution_history','open_points','gaps','plan_history'):result[key]=[]
+     result['focus_question']=state['goal']
++    result.pop('candidate_history',None)
+     result.pop('last_validation_error',None)
+     from saqr.workflows.research_correction import feedback
+     result['evidence_correction_feedback']=feedback(state)
+@@ -124,6 +135,17 @@
+                'evidence_refs':item['evidence_refs'],
+                'source_ids':sorted({packets[ref]['source_id'] for ref in item['evidence_refs']}),
+                'reason':'Current text-support review rejected this item. Reassess it using exact public evidence; preserve unknowns.'}
++        if state.get('request_facts_policy')=='request-candidate-v1':
++            if item['kind']=='retrieval_condition':
++                key=item['conditions'].get('request_key')
++                if key not in {c['key'] for c in public.get('research_conditions',[])}:
++                    raise PrivateContextRequired('Rejected condition is outside the confirmed public request')
++                issue['request_key']=key
++            elif item['kind']=='request_fact':
++                fact=item['conditions'].get('request_fact',{}).get('fact_ref')
++                if fact not in {f['fact_ref'] for f in public.get('confirmed_request_facts',[])}:
++                    raise PrivateContextRequired('Rejected request fact changed')
++                issue['fact_ref']=fact
+         # Referenced items have the same public projection that passed the
+         # external-review source fence. Unsourced prose is never disclosed.
+         if item['evidence_refs']:
+--- a/backend/src/saqr/workflows/research_report.py
++++ b/backend/src/saqr/workflows/research_report.py
+@@ -145,7 +145,8 @@
+     return {'version':3,'status':status,'review':{'status':review_state,'reason':review_message,**review_progress},'request':{'goal':state['goal'],'service':state.get('specific_purchase'),
+         'area':state['location'],'target':target,'source_mode':state['source_mode'],'brief_version':row['requirement_version'],
+         'case_id':row['case_id'],'as_of':utc_now(),'allowance':u['authorization'],
+-        'public_collection':public_collection(row,database),'unknowns':(state.get('intake') or {}).get('unknowns',[])},
++        'public_collection':public_collection(row,database),'unknowns':(state.get('intake') or {}).get('unknowns',[]),
++        **({'confirmed_facts':state.get('confirmed_request_facts',[])} if state.get('request_facts_policy')=='request-candidate-v1' else {})},
+         'suppliers':suppliers,'requirements':requirements,
+         'requirement_screening':{'status':'current' if screen_current else 'incomplete' if screen and screen.get('status')=='incomplete' else 'needs_review',
+             'confirmed_rules':sum(c['key'].startswith('req:') for c in state.get('research_conditions',[])),
+--- a/web/src/settings-center.js
++++ b/web/src/settings-center.js
+@@ -187,7 +187,7 @@
+   } else if(kind==='configuration') {
+     title='Prepare a configuration draft';
+     const s=admin.runtime?.operating_scope||config.operating_scope||{},r=config.retention||{},v=data.draft||{...s,...r,session_minutes:config.session_minutes};
+-    content='<p>Review this change before creating a version. Scope is fixed by the current release. Session duration applies to new sign-ins after activation. Retention records policy; it does not delete data.</p>'+form(kind,field('Category','category',s.category).replace(' required',' readonly')+field('Jurisdiction','jurisdiction',s.jurisdiction).replace(' required',' readonly')+field('Session minutes','session_minutes',v.session_minutes,'number',15)+field('Case retention · days','case_days',v.case_days,'number',30)+field('Access audit · days','access_audit_days',v.access_audit_days,'number',90)+field('Research records · days','research_days',v.research_days,'number',90)+`<details><summary>Supplier research · sources and limits</summary><p>Review index mode, source permissions and finite collection limits. Live access requires separate release approval. Final evidence review checks every retained source section within the original allowance. Current unified IFM review first reads complete original source contexts inside a frozen 64,000-byte prompt envelope, with at most six material items. Draft/correction and other-provider limits remain 25,000 bytes. When a complete context cannot fit, the existing path remains: Long sources use bounded sections and a combined check, each within 25,000 bytes; one frozen shared list allows up to four distinct blocks, reduced before dispatch when necessary to fit the complete joint review; overflow or unresolved context still blocks support, and invalid replies show a validation error rather than a connection problem; unfinished review keeps findings provisional. Open means unresolved; supported gap wording does not confirm supplier fit. Needs supplier confirmation records an unknown, not a promise of fit. Corrections retain exact continuous source spans within five passages and 25,000 bytes; no-send failures settle remaining time and identify the capacity block. Saved-only result limits are not collection exhaustion. Named directory suppliers remain leads, and an office city is not service coverage. The local IFM trial allows 180 seconds for drafts, correction drafts and every direct, source-scan or joint review; intake keeps 60 seconds. Exact complete-review time is reserved before dispatch. The existing work lease covers an admitted long model request and settlement within the fixed investigation deadline. Buffered timeout messages distinguish unobserved headers from an observed response whose complete body did not arrive; no partial answer is accepted. IFM research uses buffered chat without a hosted JSON format constraint and an opaque routing ID per investigation. For unified supplier research, Saqr calculates the coverage summary from every receipt-linked detailed requirement check; the model does not supply a duplicate summary. Other research modes keep their existing coverage handling. Constrained supplier drafts group leads under an explicit saved quotation key; the exact key supplies native source and passage. Nested claims retain independent quotation references. Missing keys are rejected, never guessed. Saqr validates the complete frozen response schema locally before accepting an answer; external schema lookups are blocked. Exact source, quote, permission, date and coverage checks plus complete evidence review still apply. Draft/review limits are 180/180 seconds; intake remains 60 seconds, low effort and 32768 output tokens. A fully received malformed initial supplier draft can receive one separately counted format correction using the same saved public evidence under a fresh reviewed investigation. Specific JSON/schema errors preserve usage; timeouts, uncertain work, intake, review and later correction drafts receive no format retry. No malformed answer is accepted or repaired by guessing. The correction must fit complete review and cannot replay after dispatch or restart. Current unified IFM review returns only each judgment and reason; Saqr retains the exact unchanged evidence list for that item as its reviewed basis, including empty lists. Binding is not evidence of support. Every material statement and complete source section still needs current review; corrections need full review again. No model reference guessing or acceptance of rejected answers. IFM research uses streamed delivery within the original request deadline; Saqr accepts only a complete final answer after strict local schema and native evidence checks. Streaming does not authorize retries or prove reliable provider latency. Current IFM native review emits one strict JSON record per exact requested item, with the ID either as its explicit field or single row key; Model Service rejects missing/duplicate/unknown/malformed records and validates the assembled complete native review object. It never repairs JSON or infers judgments. One known complete malformed draft or review response may receive a separately counted format correction with the same full schema, evidence and original deadline. A review correction is bound to its exact item batch and frozen report. Missing usage counts retain the whole reserved allowance; uncertain requests cannot authorize correction. Current unified IFM supplier drafts use one flat quote-linked list, with no model-selected outcome or repeated requirement questions. Saqr validates exact evidence and coverage, prepares complete unsent requirement questions locally and calculates provisional completion; missing evidence or too few eligible suppliers stays Partial. Every accepted report still needs complete current review. The current keyed scan instructions match the strict response schema; source-scan JSON/schema errors name that stage. No brace guessing, new scan/review format retry, hidden retry or extra allowance.</p>${textarea('Supplier research configuration','supplier_index',v.supplier_index||JSON.stringify(config.integrations?.supplier_index||{enabled:false,public_read:false,collection:false,sources:[]},null,2))}</details><details><summary>Local retrieval · reviewed experiment</summary>${textarea('Retrieval configuration','retrieval',v.retrieval||JSON.stringify(config.retrieval||{mode:'bm25'},null,2))}</details>`+textarea('Reason for this version','reason',v.reason), 'Review draft');
++    content='<p>Review this change before creating a version. Scope is fixed by the current release. Session duration applies to new sign-ins after activation. Retention records policy; it does not delete data.</p>'+form(kind,field('Category','category',s.category).replace(' required',' readonly')+field('Jurisdiction','jurisdiction',s.jurisdiction).replace(' required',' readonly')+field('Session minutes','session_minutes',v.session_minutes,'number',15)+field('Case retention · days','case_days',v.case_days,'number',30)+field('Access audit · days','access_audit_days',v.access_audit_days,'number',90)+field('Research records · days','research_days',v.research_days,'number',90)+`<details><summary>Supplier research · sources and limits</summary><p>Review index mode, source permissions and finite collection limits. Live access requires separate release approval. Final evidence review checks every retained source section within the original allowance. Current unified IFM review first reads complete original source contexts inside a frozen 64,000-byte prompt envelope, with at most six material items. Draft/correction and other-provider limits remain 25,000 bytes. When a complete context cannot fit, the existing path remains: Long sources use bounded sections and a combined check, each within 25,000 bytes; one frozen shared list allows up to four distinct blocks, reduced before dispatch when necessary to fit the complete joint review; overflow or unresolved context still blocks support, and invalid replies show a validation error rather than a connection problem; unfinished review keeps findings provisional. Open means unresolved; supported gap wording does not confirm supplier fit. Needs supplier confirmation records an unknown, not a promise of fit. Corrections retain exact continuous source spans within five passages and 25,000 bytes; no-send failures settle remaining time and identify the capacity block. Saved-only result limits are not collection exhaustion. Named directory suppliers remain leads, and an office city is not service coverage. The local IFM trial allows 180 seconds for drafts, correction drafts and every direct, source-scan or joint review; intake keeps 60 seconds. Exact complete-review time is reserved before dispatch. The existing work lease covers an admitted long model request and settlement within the fixed investigation deadline. Buffered timeout messages distinguish unobserved headers from an observed response whose complete body did not arrive; no partial answer is accepted. IFM research uses buffered chat without a hosted JSON format constraint and an opaque routing ID per investigation. For unified supplier research, Saqr calculates the coverage summary from every receipt-linked detailed requirement check; the model does not supply a duplicate summary. Other research modes keep their existing coverage handling. Constrained supplier drafts group leads under an explicit saved quotation key; the exact key supplies native source and passage. Nested claims retain independent quotation references. Missing keys are rejected, never guessed. Saqr validates the complete frozen response schema locally before accepting an answer; external schema lookups are blocked. Exact source, quote, permission, date and coverage checks plus complete evidence review still apply. Draft/review limits are 180/180 seconds; intake remains 60 seconds, low effort and 32768 output tokens. A fully received malformed initial supplier draft can receive one separately counted format correction using the same saved public evidence under a fresh reviewed investigation. Specific JSON/schema errors preserve usage; timeouts, uncertain work, intake, review and later correction drafts receive no format retry. No malformed answer is accepted or repaired by guessing. The correction must fit complete review and cannot replay after dispatch or restart. Current unified IFM review returns only each judgment and reason; Saqr retains the exact unchanged evidence list for that item as its reviewed basis, including empty lists. Binding is not evidence of support. Every material statement and complete source section still needs current review; corrections need full review again. No model reference guessing or acceptance of rejected answers. A completed response with missing token counts keeps its full estimate charged; only the existing single, guarded format correction is allowed. Uncertain or incomplete requests are never replayed. The confirmed plan stays fixed, and final review includes the completion explanation. Fresh confirmed research separates quoted buyer context, unknowns and instructions from supplier conditions. Supplier corrections use stable references and address every retained public supplier; an empty website preserves the existing one. Every corrected report needs complete review again. IFM research uses streamed delivery within the original request deadline; Saqr accepts only a complete final answer after strict local schema and native evidence checks. Streaming does not authorize retries or prove reliable provider latency. Current IFM native review emits one strict JSON record per exact requested item, with the ID either as its explicit field or single row key; Model Service rejects missing/duplicate/unknown/malformed records and validates the assembled complete native review object. It never repairs JSON or infers judgments. One known complete malformed draft or review response may receive a separately counted format correction with the same full schema, evidence and original deadline. A review correction is bound to its exact item batch and frozen report. Missing usage counts retain the whole reserved allowance; uncertain requests cannot authorize correction. Current unified IFM supplier drafts use one flat quote-linked list, with no model-selected outcome or repeated requirement questions. Saqr validates exact evidence and coverage, prepares complete unsent requirement questions locally and calculates provisional completion; missing evidence or too few eligible suppliers stays Partial. Every accepted report still needs complete current review. The current keyed scan instructions match the strict response schema; source-scan JSON/schema errors name that stage. No brace guessing, new scan/review format retry, hidden retry or extra allowance.</p>${textarea('Supplier research configuration','supplier_index',v.supplier_index||JSON.stringify(config.integrations?.supplier_index||{enabled:false,public_read:false,collection:false,sources:[]},null,2))}</details><details><summary>Local retrieval · reviewed experiment</summary>${textarea('Retrieval configuration','retrieval',v.retrieval||JSON.stringify(config.retrieval||{mode:'bm25'},null,2))}</details>`+textarea('Reason for this version','reason',v.reason), 'Review draft');
+   } else if(kind==='retrieval-build') {
+     title='Review finite local cache build';
+     content=form(kind,select('Source pool','pool',[['public_index','Permitted public index'],['internal_directory','Permitted internal directory']])+select('Data class','fixture',[['true','Offline fixtures'],['false','Recorded saved data']])+field('Case ID · optional','case_id','').replace(' required','')+field('Maximum sources','max_sources',5000,'number',1)+field('Maximum processed windows','max_windows',10000,'number',1)+field('Deadline · seconds','seconds',300,'number',1),'Review local build')+note('Local work only','The reviewed local encoder must already be installed. A build reads permitted saved text; it does not collect websites, send messages or enable hybrid search. Deadlines and known usage survive pauses.');
+--- a/web/src/agents/research.js
++++ b/web/src/agents/research.js
+@@ -70,7 +70,7 @@
+   const activity=(research?.actions||[]).filter(a=>a.request_key===research.request_key).slice(-6);
+   const methods=renderResearchMethods(data);
+   const facts=state?.intake?.known_details?.length?state.intake.known_details:[{label:'Buyer request',value:goal}];
+-  const outline=`<section class="research-outline"><div class="research-section-top"><h3>Your request so far</h3><span>Saved details</span></div><dl class="research-request-facts">${facts.map(item=>`<div><dt>${e(item.label)}</dt><dd>${e(item.value)}</dd></div>`).join('')}</dl>${state?.intake?.questions?.length?`<div class="research-open-questions"><h4>Before the next step</h4>${state.intake.questions.map(q=>`<p>${e(typeof q==='string'?q:q.question)}</p>`).join('')}</div>`:''}${state?.intake?.unknowns?.length?`<p class="small-note">Still open: ${state.intake.unknowns.map(e).join(' · ')}</p>`:''}${!location&&health.regionSuggestion?`<p class="small-note">Command map suggestion: ${e(health.regionSuggestion)}. Include it in your reply if that is the area you mean.</p>`:''}</section>`;
++  const outline=`<section class="research-outline"><div class="research-section-top"><h3>Your request so far</h3><span>Saved details</span></div><dl class="research-request-facts">${facts.map(item=>`<div><dt>${e(item.label)}</dt><dd>${e(item.value)}${item.role&&item.role!=='unclassified'?` <small>${e({buyer_fact:'Buyer context',buyer_unknown:'Not confirmed by buyer',research_instruction:'Research instruction',supplier_requirement:'Supplier requirement'}[item.role])}</small>`:''}</dd></div>`).join('')}</dl>${state?.intake?.questions?.length?`<div class="research-open-questions"><h4>Before the next step</h4>${state.intake.questions.map(q=>`<p>${e(typeof q==='string'?q:q.question)}</p>`).join('')}</div>`:''}${state?.intake?.unknowns?.length?`<p class="small-note">Still open: ${state.intake.unknowns.map(e).join(' · ')}</p>`:''}${!location&&health.regionSuggestion?`<p class="small-note">Command map suggestion: ${e(health.regionSuggestion)}. Include it in your reply if that is the area you mean.</p>`:''}</section>`;
+   const plan=!research||research.status==='needs_detail'?`${outline}<details id="research-goal-setup" class="agent-setup"><summary>Know the details? Set the goal directly</summary>${setup}</details>`:research.status==='prepared'?`<section class="research-plan-review"><h3>Review, then start</h3>${setup}</section>`:!active?`<details id="research-goal-setup" class="agent-setup"><summary>Review goal or start a fresh plan</summary>${setup}</details>`:'';
+   const progress=activity.length?`<section class="research-progress"><div class="research-section-top"><h3>Research steps</h3><button type="button" class="text-button" data-research-detail="activity">Full record →</button></div><ol class="research-steps">${activity.map(researchStep).join('')}</ol><p class="small-note">Actual requests and saved decisions.</p></section>`:'';
+   const questions=state?.open_points?.length?`<section class="research-open-questions"><h3>What needs checking</h3>${state.open_points.map(point=>`<p><strong>${e(point.question)}</strong><small>${e({buyer:'You',supplier:'Supplier',public_source:'Further research'}[point.owner]||point.owner)} · ${e(point.next_action)}</small></p>`).join('')}</section>`:'';
+--- a/web/src/agents/research-report.js
++++ b/web/src/agents/research-report.js
+@@ -44,7 +44,7 @@
+  if(!report)return '';
+  const r=report.request;
+  return `<section class="unified-research-report" aria-label="Research result"><header><span class="eyebrow">MARKET RESEARCH / SAVED RESULT</span><h2>Research result <span class="agent-tag">${e(report.status)}</span></h2>${report.review?`<p class="small-note" role="status"><strong>${report.review.status==='reviewed'?'Text-support review complete':'Provisional report — review needed'}</strong><br>${e(report.review.reason)}</p>${reviewProgress(report.review)}`:''}<small>Brief v${r.brief_version} · ${e(date(r.as_of))}</small>${report.evidence_correction?`<p class="small-note" role="status"><strong>Evidence check · ${e(correctionLabels[report.evidence_correction.status]||'Review needed')}</strong><br>${e(report.evidence_correction.message)}</p>`:''}</header>
+- <section><h3>1. Request understood</h3><p>${e(r.goal)}</p><p class="small-note">${e(r.area)} · ${r.target} supplier options requested · ${e(modes[r.source_mode])}</p><details><summary>Confirmed allowance and assumptions</summary><p>${r.allowance.limits.max_requests} research actions within the original deadline. Earlier usage stays counted.</p><p>${e(collectionAllowance(r))}</p><p>${e(r.unknowns.join(' · ')||'Availability, capacity and commercial terms require appropriate confirmation.')}</p></details></section>
++ <section><h3>1. Request understood</h3><p>${e(r.goal)}</p><p class="small-note">${e(r.area)} · ${r.target} supplier options requested · ${e(modes[r.source_mode])}</p><details><summary>Confirmed allowance and assumptions</summary>${r.confirmed_facts?.length?`<dl>${r.confirmed_facts.map(f=>`<dt>${e(f.label)} · ${e({buyer_fact:'Buyer context',buyer_unknown:'Not confirmed by buyer',research_instruction:'Research instruction'}[f.role])}</dt><dd>${e(f.value)}<small>Buyer-provided; not supplier evidence</small></dd>`).join('')}</dl>`:''}<p>${r.allowance.limits.max_requests} research actions within the original deadline. Earlier usage stays counted.</p><p>${e(collectionAllowance(r))}</p><p>${e(r.unknowns.join(' · ')||'Availability, capacity and commercial terms require appropriate confirmation.')}</p></details></section>
+  <section><h3>2. Supplier comparison</h3>${report.suppliers.length?`<div class="table-wrap" role="region" tabindex="0" aria-label="Scrollable research table"><table><thead><tr><th>Reference</th><th>Supplier / source</th><th>Why relevant</th><th>Area</th><th>Review</th></tr></thead><tbody>${report.suppliers.map(s=>`<tr><td title="${e(s.reference)}">${e(s.reference)}</td><td>${e(s.name)}<small>${e(s.origin)} · source date ${e(date(s.observed_at))}</small><small>${s.website?`<a href="${e(s.website)}" target="_blank" rel="noopener noreferrer">Company website ↗</a>`:'Company website: Unknown'}</small></td><td>${e(s.reason)}${s.proposed_summary?`<details><summary>${s.summary_review_status==='reviewed'?'Reviewed interpretation':'Unreviewed model proposal'}</summary><p>${e(s.proposed_summary)}</p><p class="small-note">${s.summary_review_status==='reviewed'?'Text support is not independent supplier verification.':'This proposal has not passed complete current evidence review.'}</p></details>`:''}<details><summary>Exact supporting text</summary><blockquote>${e(s.service_evidence)}</blockquote>${(s.evidence_sources||[{source_id:s.source_id}]).map((source,i)=>`<button type="button" class="text-button" data-research-source="${e(source.source_id)}">Evidence source ${i+1} →</button>`).join('')}<p class="small-note">${e(s.ranking)}</p></details>${questionPack(s)}</td><td>${e(s.area)}</td><td>${e(s.status)}<small>${e(s.gaps.join(' · '))}</small>${requirementChecks(s,report.requirement_screening?.status==='current')}</td></tr>`).join('')}</tbody></table></div>`:'<p>No supported supplier rows yet. This does not mean no suppliers exist.</p>'}</section>
+  <section><h3>3. Requirement coverage</h3>${screeningSummary(report)}${report.question_pack?.status==='blocked'?`<p role="alert">${e(report.question_pack.reason)}</p>`:''}<div class="table-wrap" role="region" tabindex="0" aria-label="Scrollable research table"><table><thead><tr><th>Requirement</th><th>Finding</th><th>Next owner</th></tr></thead><tbody>${report.requirements.map(c=>`<tr><td>${e(c.requirement)}</td><td>${e(statusLabel(c.status))}<small>${e(c.reason)}</small>${c.review_status==='provisional'?`<details><summary>Unreviewed model proposal</summary><p>${e(statusLabel(c.proposed_status))} · ${e(c.proposed_reason)}</p></details>`:''}${c.sources.map(id=>`<button type="button" class="text-button" data-research-source="${e(id)}">Source →</button>`).join('')}</td><td>${e({public_source:'Further research',supplier:'Supplier confirmation',buyer:'You',none:'Evidence review'}[c.owner]||c.owner)}</td></tr>`).join('')}</tbody></table></div></section>
+  <section><h3>4. Evidence and search coverage</h3><div class="table-wrap" role="region" tabindex="0" aria-label="Scrollable research table"><table><thead><tr><th>Source lane</th><th>State</th><th>Records returned</th><th>Method / limitation</th></tr></thead><tbody>${Object.entries(report.coverage.checkpoint?.pools||{}).map(([key,p])=>`<tr><td>${e({saved_case:'Saved cases',internal_directory:'Private directory',public_index:'Public index'}[key]||key)}</td><td>${e(p.status)}</td><td>${p.records_returned}</td><td>${e(p.actual_method||'Not run')}<small>${e(p.fallback_reason||'Records and pages are not distinct suppliers.')}</small></td></tr>`).join('')}</tbody></table></div>${sourceFindings(report)}<details><summary>Collection, local indexing and limitations</summary>${report.coverage.activities.map(a=>`<p><strong>${e(a.build_pool||a.lane)}</strong> · ${e(a.status)}<br>${e(a.reason||'Saved finite-job receipt')}${a.usage?.requests!=null?` · ${a.usage.requests} HTTP attempts`:''}</p>`).join('')}<ul>${report.coverage.limitations.map(x=>`<li>${e(x)}</li>`).join('')}</ul><p>Evidence retains original dates, current checks and source references. Search order does not grant supplier qualification.</p></details></section>

@@ -1,0 +1,20 @@
+--- before/build.py
++++ build.py
+@@ -226,14 +226,14 @@
+         value='<section class="exclusion-body exclusion-'+row['exclusionType']+'"><p class="exclusion-kind">'+escape(APPLICATION_PLAN['labels'][row['exclusionType']])+'</p>'+field('leave',values['leave'],'strong','excluded-concept')+'</section>'
+         benefit='<div class="cell-notes tradeoff-notes"><ul class="pros-cons" aria-label="Pros and cons"><li><strong class="tradeoff-pro">Pros:</strong> '+field('gain',values['gain'])+'</li><li><strong class="tradeoff-con">Cons:</strong> '+field('cost',values['cost'])+'</li></ul></div>'
+         reason='<div class="cell-notes"><strong class="band-heading">Why</strong>'+point_field('why',values['why'])+'</div>'
+-        check_step='<div class="cell-notes"><strong class="band-heading">Done when</strong>'+point_field('done',values['done'])+'</div>'
++        check_step='<div class="cell-notes plan-completion"><strong class="band-heading">Done when</strong>'+point_field('done',values['done'])+'</div>'
+         revisit_label='Boundary' if row['exclusionType']=='keep' else 'Adopt only if' if row['exclusionType']=='class' else 'Revisit when'
+         revisit='<div class="cell-notes"><strong class="band-heading">'+revisit_label+'</strong>'+point_field('revisit',values['revisit'])+'</div>'
+         week_cell=''
+         if index==0:
+             week_cell='<th class="week-cell" rowspan="'+str(len(items)*2)+'" scope="rowgroup"><div class="week-label"><p class="week-course">'+escape(course_name)+'</p>\n<a href="#'+group_id+'" aria-label="'+escape(course_name+' week '+str(row['week']),quote=True)+'"><span>Week </span><strong>'+str(row['week']).zfill(2)+'</strong></a>\n<p class="week-topic">'+escape(week_title)+'</p>\n<p class="week-count">'+str(len(items))+' topics</p></div></th>'
+-        body='<tr class="topic-row" id="'+row['anchor']+'" data-concept="'+cid+'" data-week-group="'+group_id+'" data-course="'+row['course']+'" data-relation="'+row['relation']+'" data-choice="'+row['choice']+'" data-build-status="'+row['buildStatus']+'">'+week_cell+'<td class="course-cell merged-course-cell" rowspan="2">'+courses+focus+metadata_footer+'</td><td class="current-cell">'+current+'</td><td class="recommend-cell merged-plan-cell">'+plan+benefit+'</td><td class="value-cell merged-exclusion-cell">'+value+reason+'</td></tr>'
+-        footer='<tr class="topic-subrow topic-band-end" data-topic="'+cid+'"><td class="current-cell">'+pending+'</td><td class="recommend-cell">'+check_step+'</td><td class="value-cell">'+revisit+'</td></tr>'
++        body='<tr class="topic-row" id="'+row['anchor']+'" data-concept="'+cid+'" data-week-group="'+group_id+'" data-course="'+row['course']+'" data-relation="'+row['relation']+'" data-choice="'+row['choice']+'" data-build-status="'+row['buildStatus']+'">'+week_cell+'<td class="course-cell merged-course-cell" rowspan="2">'+courses+focus+metadata_footer+'</td><td class="current-cell">'+current+'</td><td class="recommend-cell merged-plan-cell unified-plan-cell" rowspan="2">'+plan+benefit+check_step+'</td><td class="value-cell merged-exclusion-cell">'+value+reason+'</td></tr>'
++        footer='<tr class="topic-subrow topic-band-end" data-topic="'+cid+'"><td class="current-cell">'+pending+'</td><td class="value-cell">'+revisit+'</td></tr>'
+         rendered.append(body+footer)
+     return ''.join(rendered)+'</tbody>'
+ 

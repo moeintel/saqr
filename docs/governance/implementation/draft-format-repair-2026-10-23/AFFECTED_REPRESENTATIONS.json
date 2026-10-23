@@ -1,0 +1,64 @@
+{
+  "product_sources": [
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_correction.py",
+    "backend/src/saqr/workflows/research_privacy.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/research_report.py"
+  ],
+  "test_changes": [
+    "Add focused provider invalid-JSON/schema/usage regressions",
+    "Add native format-correction state-machine, privacy, ledger, restart and capacity regressions",
+    "Add report status/count checks",
+    "Synchronize exact named prompt/policy expectations only; retain all original evidence/decoder/timeout/insufficient-time assertions"
+  ],
+  "representations": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "docs/architecture.md",
+    "docs/REPOSITORY_AUTHORITY.md",
+    "web/src/settings-center.js",
+    "five-agents-concepts.html",
+    "web/tests/helpers/local-login-successor.js",
+    "web/tests/completion-audit.test.js",
+    "web/tests/requirement-screening.test.js",
+    "docs/reviews/2026-10-23-ifm-review-deadline/index.html"
+  ],
+  "new_review": "docs/reviews/2026-10-23-draft-format-repair/index.html",
+  "new_governance": "docs/governance/implementation/draft-format-repair-2026-10-23/",
+  "only_concept_views": [
+    "research/explanation",
+    "research/map",
+    "team/explanation",
+    "team/map"
+  ],
+  "runtime": [
+    "Synchronize registered API/research/retrieval after tests; collection stays stopped",
+    "Use existing public-only final-answer observer with fresh finite test bounds; strip it and awake helper after test"
+  ],
+  "optional_work": [],
+  "excluded": [
+    "Other eight concept views",
+    "Locked Master/brand/style bytes",
+    "Private supplier records or permissions",
+    "Checked-in BM25/off examples",
+    "Crawling/current website reads",
+    "Supplier messages/purchases/sharing/executed handover/Git publishing",
+    "New model/provider, hosted decoder experiment or extra diagnostic controls"
+  ],
+  "existing_test_sync": [
+    "tests/integration/test_keyed_quote_candidates.py",
+    "tests/integration/test_research_completion_repair.py",
+    "tests/unit/test_ifm_answer_phase.py",
+    "tests/unit/test_ifm_draft_latency.py"
+  ],
+  "new_tests": [
+    "tests/unit/test_draft_format_errors.py",
+    "tests/integration/test_draft_format_correction.py",
+    "tests/integration/test_draft_format_report.py"
+  ],
+  "existing_test_scope": "Only exact named prompt/policy successors; original assertions and baselines remain. New behavioral tests go in the three named modules."
+}

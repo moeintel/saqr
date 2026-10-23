@@ -1,0 +1,65 @@
+--- before/build.py
++++ after/build.py
+@@ -23,6 +23,7 @@
+ NLP = json.loads((OUT / 'nlp-syllabus.json').read_text())
+ AI = json.loads((ORIGINAL / 'review.json').read_text())
+ AI_ROWS = {c['id']:c for w in AI['weeks'] for c in w['concepts']}
++ICONS = json.loads((OUT / 'topic-icons.json').read_text())
+ LATEST_PATH = 'docs/governance/implementation/keyed-quote-repair-2026-10-22/VERIFICATION.json'
+ CONTINUATION_PATH = 'docs/governance/implementation/keyed-quote-repair-2026-10-22/RECOVERY_VERIFICATION_2026-10-23.json'
+ LATEST = json.loads((ROOT / LATEST_PATH).read_text())
+@@ -73,20 +74,13 @@
+     return '<li class="cell-section"><strong class="cell-label label-'+key+'">'+escape(label)+'</strong> '+field(key,value)+'</li>'
+ 
+ 
+-def artwork(row,placement):
+-    # Decorative crops of the supplied visual reference; never content or evidence.
+-    title=row['fields']['course-title'].lower()
+-    if any(word in title for word in ('router','schedul','routing','priority','preempt','quota','admission','cancellation')):
+-        category='routing'
+-    elif any(word in title for word in ('memory','cache','paged','gpu','parallel','precision','quantiz','batching')):
+-        category='memory'
+-    elif any(word in title for word in ('engine','runtime','server','serving','container','platform','deploy','rollout','replica','health','drain')):
+-        category='engine'
+-    elif any(word in title for word in ('search','retrieval','rag','rank','vector','index','evaluat','observ','cost','profil','measure','label','data','failure','debug')):
+-        category='analysis'
+-    else:
+-        category='inference'
+-    return '<span class="reference-art '+placement+'-art art-'+category+'" aria-hidden="true"></span>'
++def artwork(row):
++    # Every course topic has an explicit semantic mapping, never a keyword fallback.
++    name=ICONS['topics'][row['id']]['icon']
++    symbol=ICONS['symbols'][name]
++    viewport=' '.join(str(n) for n in symbol['viewBox'])
++    width,height=ICONS['dimensions']
++    return '<svg class="topic-icon concept-art" data-topic-icon="'+name+'" viewBox="'+viewport+'" width="40" height="40" aria-hidden="true" focusable="false"><image href="'+ICONS['atlas']+'" width="'+str(width)+'" height="'+str(height)+'"/></svg>'
+ 
+ 
+ def evidence(codes):
+@@ -130,7 +124,7 @@
+         expected.update({(cid,key):value for key,value in values.items()})
+         meta='<p class="point-reference">'+link('#'+row['anchor'],cid)+'<span class="relation-label">'+escape(RELATIONS[row['relation']])+'</span></p>'
+         badge,coverage_notes=row_percentages(row)
+-        courses='<div class="concept-top">'+meta+badge+'</div><div class="concept-body">'+artwork(row,'concept')+'<div class="concept-text">'+field('course-title',values['course-title'],'h3','cell-lead')
++        courses='<div class="concept-top">'+meta+badge+'</div><div class="concept-body">'+artwork(row)+'<div class="concept-text">'+field('course-title',values['course-title'],'h3','cell-lead')
+         courses+='<ul class="concept-copy">'+field('course-meaning',values['course-meaning'],'li','course-meaning')+field('connection',values['connection'],'li','connection')+'</ul>'
+         source=''
+         if row['course']=='nlp':
+@@ -156,7 +150,7 @@
+         supporting_notes.append(note)
+         current='<ul class="cell-notes cell-bullets">'+field('now',values['now'],'li','cell-section')+block('Still missing:','gap',values['gap'])+'</ul>'
+         plan=field('choice',CHOICES[row['choice']],'strong','decision-title choice-'+row['choice'])+'<ul class="cell-notes cell-bullets">'+field('action',values['action'],'li','cell-section')+block('Check:','done',values['done'])+'</ul>'
+-        value='<div class="value-body">'+artwork(row,'value')+'<ul class="cell-notes cell-bullets decision-notes"><li class="cell-section">'+field('gain',values['gain'])+' '+field('cost',values['cost'])+'</li><li class="cell-section"><strong class="cell-label label-leave">Leave out:</strong> '+field('leave',values['leave'])+' '+field('why',values['why'])+'</li></ul></div>'
++        value='<div class="value-body"><ul class="cell-notes cell-bullets decision-notes"><li class="cell-section">'+field('gain',values['gain'])+' '+field('cost',values['cost'])+'</li><li class="cell-section"><strong class="cell-label label-leave">Leave out:</strong> '+field('leave',values['leave'])+' '+field('why',values['why'])+'</li></ul></div>'
+         week_cell=''
+         if index==0:
+             week_cell='<th class="week-cell" rowspan="'+str(len(items))+'" scope="rowgroup"><div class="week-label"><p class="week-course">'+escape(course_name)+'</p>\n<a href="#'+group_id+'" aria-label="'+escape(course_name+' week '+str(row['week']),quote=True)+'"><span>Week </span><strong>'+str(row['week']).zfill(2)+'</strong></a>\n<p class="week-topic">'+escape(week_title)+'</p>\n<p class="week-count">'+str(len(items))+' topics</p></div></th>'
+@@ -200,6 +194,8 @@
+ assert coverage==set(AI_ROWS) and len(coverage)==80
+ assert len({r['id'] for r in rows})==len(rows)
+ assert set(PLAIN)==set(PARTS)==set(BUILD_STATUS)=={r['id'] for r in rows}
++assert set(ICONS['topics'])=={r['id'] for r in rows}
++assert (OUT/ICONS['atlas']).is_file()
+ assert (EXISTING | PROPOSED) <= {r['id'] for r in rows if r['choice']=='use'}
+ assert not EXISTING & PROPOSED
+ counts=Counter(r['relation'] for r in rows)

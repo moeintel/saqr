@@ -1,0 +1,107 @@
+--- before/project-workspace.js
++++ project-workspace.js
+@@ -1002,55 +1002,10 @@
+     if(focus)tab?.focus({preventScroll:true});
+     if(selected==='blueprint'&&scroll)requestAnimationFrame(()=>{const heading=root.querySelector('#blueprint-section-1');heading?.focus({preventScroll:true});heading?.scrollIntoView({block:'start',behavior:'instant'});root._proposalReader?.refresh();});
+   }
+-  // Shape the illustration's alpha in broad visual regions, never around glyphs.
+-  // Explore's markup, position, paint and interaction are not modified here.
+-  function createArtworkTextMask(root) {
+-    const art=root.querySelector('.sourcing-header-abstract');
+-    const canvas=document.createElement('canvas'),mask=canvas.getContext('2d');
+-    let signature='';
+-    const update=()=>{
+-      if(!art||!mask||window.innerWidth<=960)return;
+-      const area=art.getBoundingClientRect();
+-      if(!area.width||!area.height)return;
+-      const width=Math.ceil(area.width),height=Math.ceil(area.height);
+-      const headerBottom=root.querySelector('.sourcing-header').getBoundingClientRect().bottom-area.top;
+-      const index=[...root.querySelectorAll('.proposal-contents')].find(node=>node.checkVisibility());
+-      const indexBox=index?.getBoundingClientRect();
+-      const indexHeight=indexBox?.height||0;
+-      const exploreTop=indexBox?indexBox.top-area.top:headerBottom+14;
+-      const wideReadingSurface=root.dataset.activePanel==='presentation';
+-      const exploreBottom=exploreTop+indexHeight;
+-      const readingStart=Math.max(0,root.getBoundingClientRect().top+window.scrollY-area.top);
+-      const availableScroll=Math.max(1,document.scrollingElement.scrollHeight-window.innerHeight-readingStart);
+-      const progress=Math.min(1,Math.max(0,(window.scrollY-readingStart)/Math.min(320,availableScroll)));
+-      const bodyAlpha=Math.round((1-progress*progress*(3-2*progress))*255)/255;
+-      const next=JSON.stringify([width,height,Math.round(headerBottom),Math.round(exploreTop),Math.round(exploreBottom),Math.round(indexHeight),wideReadingSurface,bodyAlpha]);
+-      if(next===signature)return;signature=next;
+-      canvas.width=width;canvas.height=height;
+-      const smooth=value=>{const t=Math.min(1,Math.max(0,value));return t*t*(3-2*t);};
+-      // One continuous vertical alpha field spans the entire image width.
+-      // Text and the spaces between links receive identical transparency:
+-      // there are no text-line cutouts, shadows, blur filters or painted panels.
+-      for(let y=0;y<height;y++){
+-        const edge=smooth(y/28)*smooth((height-y)/28);
+-        const bodyMix=smooth((y-(headerBottom-36))/48);
+-        const readingAlpha=1-bodyMix*(1-bodyAlpha);
+-        const entry=smooth((y-(exploreTop-90))/80);
+-        const exit=1-smooth((y-(exploreBottom+16))/110);
+-        const exploreAlpha=indexHeight?1-.95*entry*exit:1;
+-        const readingSurfaceAlpha=wideReadingSurface?1-.95*bodyMix:1;
+-        mask.fillStyle=`rgba(0,0,0,${edge*readingAlpha*exploreAlpha*readingSurfaceAlpha})`;
+-        mask.fillRect(0,y,width,1);
+-      }
+-      art.style.setProperty('--sourcing-artwork-text-mask',`url("${canvas.toDataURL()}")`);
+-    };
+-    return {update,invalidate(){signature='';}};
+-  }
+   function createReadingNavigation(root) {
+     const header=root.querySelector('.sourcing-header');
+     const appHeader=document.querySelector('.atlas-header');
+     const appDock=document.querySelector('.atlas-dock');
+-    const artwork=createArtworkTextMask(root);
+     let active=['academic','production-proposal'].includes(root.dataset.activePanel)?root.dataset.activePanel:'implementation',pending=0;
+     const update=()=>{
+       if(!root.isConnected)return;
+@@ -1058,7 +1013,7 @@
+       const appTop=appHeader?.getBoundingClientRect().bottom||0;
+       const dockHeight=appDock?.getBoundingClientRect().height||0;
+       // Match the same complete-header reading rule in every project view.
+-      const freeze=window.innerWidth>960&&window.innerHeight-appTop-dockHeight-headerHeight>=200;
++      const freeze=window.innerWidth>960;
+       root.dataset.freezeHeader=String(freeze);
+       root.style.setProperty('--sourcing-frozen-header-h',(freeze?headerHeight:0)+'px');
+       // Keep the active Explore rail aligned to the A4 body-grid column
+@@ -1084,10 +1039,9 @@
+       root.querySelectorAll('[data-proposal-jump],[data-academic-jump],[data-implementation-jump],[data-blueprint-jump],[data-production-proposal-jump],[data-nlp-proposal-jump],[data-appendix-jump]').forEach(link=>{
+         if(current&&link.getAttribute('href')==='#'+current.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');
+       });
+-      artwork.update();
+     };
+     const queue=()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(update);};
+-    const textChanges=new MutationObserver(()=>{artwork.invalidate();queue();});
++    const textChanges=new MutationObserver(queue);
+     textChanges.observe(root,{childList:true,characterData:true,subtree:true});
+     const implementationBreakpoint=window.matchMedia('(min-width:961px)');
+     const syncImplementationBreakpoint=()=>{updateNavigation(root,project(),active);syncImplementationNavigation(root);syncEditorialPagination(root,active);};
+--- before/sourcing-implementation.css
++++ sourcing-implementation.css
+@@ -1379,19 +1379,19 @@
+   }
+   .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-header-abstract {
+     display: block;
+-    position: fixed;
++    position: absolute;
+     z-index: 1;
+-    inset: var(--header-h,80px) 16px var(--dock-h,96px) auto;
++    inset: 0 0 0 auto;
+     float: none;
+-    width: 520px;
+-    height: auto;
++    width: min(520px,48%);
++    height: 100%;
+     margin: 0;
+     overflow: hidden;
+     opacity: .78;
+     filter: saturate(.92) contrast(.98);
+     mix-blend-mode: multiply;
+-    -webkit-mask-image: var(--sourcing-artwork-text-mask,linear-gradient(#000,#000));
+-    mask-image: var(--sourcing-artwork-text-mask,linear-gradient(#000,#000));
++    -webkit-mask-image: none;
++    mask-image: none;
+     mask-size: 100% 100%;
+     mask-repeat: no-repeat;
+     pointer-events: none;

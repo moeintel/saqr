@@ -1,0 +1,3237 @@
+{
+  "date": "2026-10-22",
+  "authorization": "Check all eighty rows across columns two through five and restore any important meaning lost in simplification.",
+  "concepts": 80,
+  "weeks": 14,
+  "columns": 6,
+  "rowsClarified": 29,
+  "copyFieldsChanged": 41,
+  "records": {
+    "01.01": {
+      "title": "Production lifecycle & inference harness",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete the buyer journey using the saved case and controls already built."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Keeping a case moving",
+        "meaning": "Prepare the information, run the AI, check its answer and save the work.",
+        "has": "Saves cases and actions. Earlier research reached Qualification; the latest research test failed.",
+        "missing": "The complete journey through supplier replies and the buyer’s decision."
+      },
+      "everydayDecision": {
+        "action": "Finish one case from the buyer’s request through supplier replies to the buyer’s final decision.",
+        "help": "Less chasing suppliers and repeating work.",
+        "downside": "Email and unusual replies take work to handle.",
+        "worth": "A buyer finishes the task with fewer manual steps and keeps control of commitments."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "01.02": {
+      "title": "Transformer, tokens & attention",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Apply context limits to real briefs and quotations; use existing models."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "How AI reads and writes",
+        "meaning": "The AI uses small pieces of text and their relationships to write an answer.",
+        "has": "Online AI for answers; search tools run on this computer.",
+        "missing": "Evidence from long briefs and quotes that important conditions are not missed."
+      },
+      "everydayDecision": {
+        "action": "Keep the existing AI; check that it does not miss important details in long documents.",
+        "help": "Fewer missed conditions in briefs and offers.",
+        "downside": "Someone must check realistic examples.",
+        "worth": "Important details survive, or Saqr clearly says what it could not read."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "01.03": {
+      "title": "Prefill / decode & bottlenecks",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Find the stage causing buyer delay before choosing an optimization."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Why an answer takes time",
+        "meaning": "The AI first reads your request, then writes its answer. Either can be slow.",
+        "has": "Records total AI-call and search time.",
+        "missing": "A clear breakdown of where the buyer is waiting."
+      },
+      "everydayDecision": {
+        "action": "Show which part of a case makes the buyer wait.",
+        "help": "Fix the delay that matters to the buyer.",
+        "downside": "Add timing records; some provider details stay hidden.",
+        "worth": "The measurements point to a delay you can actually fix."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "01.04": {
+      "title": "KV cache, prefix reuse & placement",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Retain unverified software support and buyer separation before optional input reuse.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "simple-missing",
+          "before": "A class comparison showing whether this kind of reuse helps.",
+          "after": "A check of class-software support and a comparison showing whether reuse helps."
+        },
+        {
+          "field": "easy-worth",
+          "before": "It saves time or money without old facts or worse answers.",
+          "after": "It saves time or money without old facts, worse answers or cross-buyer sharing."
+        }
+      ],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test repeated instructions with caching off/on; retain current evidence and isolation."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "Reusing unchanged instructions",
+        "meaning": "Keep earlier AI reading work so identical instructions need less processing.",
+        "has": "Uses repeated instructions and checks whether evidence is current.",
+        "missing": "A check of class-software support and a comparison showing whether reuse helps."
+      },
+      "everydayDecision": {
+        "action": "In class, test whether reusing unchanged instructions makes the AI faster.",
+        "help": "May reduce waiting or running costs.",
+        "downside": "Uses memory; buyer information must stay separate.",
+        "worth": "It saves time or money without old facts, worse answers or cross-buyer sharing."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "01.05": {
+      "title": "Parallelism, MoE & disaggregation overview",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Retain the overview of copies, split work and model-internal specialists.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "simple-topic",
+          "before": "Using two GPUs",
+          "after": "Ways to share AI work"
+        },
+        {
+          "field": "simple-meaning",
+          "before": "GPUs are AI processors. Two can run separate AI copies or share one model’s work.",
+          "after": "GPUs are AI processors. Models can run copies, split work, or use internal specialist sections."
+        }
+      ],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use the planned two-GPU comparison to establish fit and useful capacity."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "Ways to share AI work",
+        "meaning": "GPUs are AI processors. Models can run copies, split work, or use internal specialist sections.",
+        "has": "Uses online AI and search on this computer.",
+        "missing": "The planned two-GPU class setup and its results."
+      },
+      "everydayDecision": {
+        "action": "Use the two class GPUs to compare ways of running Saqr’s AI.",
+        "help": "Find a suitable way to run the product.",
+        "downside": "Setup takes time; two GPUs may not help.",
+        "worth": "The results show better answers, lower costs, or more buyers served."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "01.06": {
+      "title": "SLO, throughput & goodput",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Measure correct, timely case completion so speed alone cannot hide failure."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Counting useful results",
+        "meaning": "Count work finished correctly and on time, not just how many answers the AI produces.",
+        "has": "Records time, attempts, failures and unfinished work.",
+        "missing": "Human-checked scores for useful, timely case completion."
+      },
+      "everydayDecision": {
+        "action": "Count cases finished correctly, time taken, and how much the buyer had to help.",
+        "help": "See whether Saqr actually does useful work.",
+        "downside": "People must judge the finished cases.",
+        "worth": "The numbers include failures and help you improve the buyer’s experience."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "01.07": {
+      "title": "MLflow, experiment tracking, registry & releases",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Repeatable results depend on source data as well as AI, instructions and code.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "simple-meaning",
+          "before": "Record which AI, instructions and software produced a result so you can compare changes.",
+          "after": "Record the AI, instructions, source data and software behind each result."
+        },
+        {
+          "field": "easy-action",
+          "before": "Keep simple records of which AI, instructions and software produced each result.",
+          "after": "Keep simple records linking each result to its AI, instructions, source data and software."
+        }
+      ],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep versioned records; add MLflow only when files become inadequate."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Knowing which version worked",
+        "meaning": "Record the AI, instructions, source data and software behind each result.",
+        "has": "Saved versions, settings and test records.",
+        "missing": "Updated comparison records whenever the software changes."
+      },
+      "everydayDecision": {
+        "action": "Keep simple records linking each result to its AI, instructions, source data and software.",
+        "help": "Find and undo changes that made things worse.",
+        "downside": "Records need updating.",
+        "worth": "You can repeat a result; add tracking software only if simple files become difficult."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "02.01": {
+      "title": "GPU memory & KV growth",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Check realistic document lengths and concurrency before selecting the class model."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "How much GPU memory is needed",
+        "meaning": "Longer documents and more requests at once use more GPU memory.",
+        "has": "Online AI and search running on this computer.",
+        "missing": "Class GPU details and measurements of what fits."
+      },
+      "everydayDecision": {
+        "action": "In class, try long quotes and several requests together; see what fits.",
+        "help": "Avoid failures with real buyer documents.",
+        "downside": "Long documents and more users need more memory.",
+        "worth": "The setup handles the documents buyers need at acceptable cost and waiting."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "02.02": {
+      "title": "Continuous batching",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Local search grouping is not proof of grouping inside the main AI.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "simple-missing",
+          "before": "A measured test of this inside the main AI software.",
+          "after": "Main-AI request grouping and its waiting/capacity benefit are not yet checked."
+        }
+      ],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Compare engine batching settings for completed work versus buyer waiting."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "Handling requests together",
+        "meaning": "Let requests share the AI processor, adding new ones as others finish.",
+        "has": "Groups local search work and limits queued jobs.",
+        "missing": "Main-AI request grouping and its waiting/capacity benefit are not yet checked."
+      },
+      "everydayDecision": {
+        "action": "In class, test the AI software’s way of handling several requests together.",
+        "help": "May serve more buyers on the same equipment.",
+        "downside": "An individual buyer may wait longer.",
+        "worth": "More useful work finishes without making individual waits unacceptable."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "02.03": {
+      "title": "PagedAttention",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Inspect and measure supported engine paging; do not build an allocator."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "Using GPU memory efficiently",
+        "meaning": "Store the AI’s temporary reading work in small blocks to waste less memory.",
+        "has": "Working online AI calls and local search.",
+        "missing": "Check whether the class AI software supports this and how much it helps."
+      },
+      "everydayDecision": {
+        "action": "In class, check whether the AI software’s memory-saving feature helps.",
+        "help": "May fit more requests on one GPU.",
+        "downside": "It may not help your chosen AI or documents.",
+        "worth": "More real work fits without worse answers or excessive waiting."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "02.04": {
+      "title": "Prefix caching & long context",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Instruction reuse does not remove long-input memory costs or verify current facts.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-downside",
+          "before": "Old prices or conditions must never slip through.",
+          "after": "Long quotes still use memory; reused instructions do not check current facts."
+        }
+      ],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Reuse the prefix-cache test with long quotes and changing supplier terms."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "Reuse without old facts",
+        "meaning": "Reuse unchanged instructions while still giving the AI the latest quotation and requirements.",
+        "has": "Checks changed evidence, dates and access rights.",
+        "missing": "A reuse-on/off comparison, including changed facts and possible no benefit."
+      },
+      "everydayDecision": {
+        "action": "Repeat the instruction-reuse test with long quotes and changed supplier terms.",
+        "help": "May avoid paying to process unchanged text again.",
+        "downside": "Long quotes still use memory; reused instructions do not check current facts.",
+        "worth": "It saves time or money and still uses the latest facts."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "02.05": {
+      "title": "Engine vs runtime",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Name who operates and recovers each application and model-serving component."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Who runs each part",
+        "meaning": "One part writes AI answers; other software manages the requests and computers.",
+        "has": "Runs case work and calls an online AI service.",
+        "missing": "Named owners and recovery steps for Saqr and the AI service."
+      },
+      "everydayDecision": {
+        "action": "Decide who fixes Saqr, its saved data and the service running the AI.",
+        "help": "A stuck case has someone responsible for fixing it.",
+        "downside": "Running your own AI means more work to maintain it.",
+        "worth": "Each important failure has an owner and a tested recovery step."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "02.06": {
+      "title": "Router, P/D, NIXL, KVBM & Planner",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "The larger fleet stack adds operating work before Saqr has multiple serving pools."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Managing many AI computers",
+        "meaning": "Send requests between AI computers, move temporary memory and adjust available capacity.",
+        "has": "One case coordinator and a simple online AI connection.",
+        "missing": "The larger system is not built; no current need has been shown."
+      },
+      "everydayDecision": {
+        "action": "Leave this large AI-running setup for later; keep the simpler connection.",
+        "help": "Could manage many AI computers as Saqr grows.",
+        "downside": "Much more software to set up and repair.",
+        "worth": "Real demand creates a problem the simpler setup cannot handle."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "02.07": {
+      "title": "Failure, observability & prompt cost",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Explain uncertain as well as confirmed costs.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-worth",
+          "before": "You can tell what failed and what to do next.",
+          "after": "You can explain failures and charges, including costs you cannot yet confirm."
+        }
+      ],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Join existing records so slow, failed and costly cases are explainable."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Explaining waits and charges",
+        "meaning": "Keep a history showing what ran, how long it took, what failed and what it cost.",
+        "has": "Saved actions, search times and AI-use records.",
+        "missing": "One readable history; some provider timings and costs are still unknown."
+      },
+      "everydayDecision": {
+        "action": "Put a case’s waits, errors and charges into one readable history.",
+        "help": "Explain stuck work and unexpected costs.",
+        "downside": "Save records without exposing private buyer text.",
+        "worth": "You can explain failures and charges, including costs you cannot yet confirm."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "03.01": {
+      "title": "Fair serving benchmark",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Model differences and free class access must not distort the paid-cost comparison.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-downside",
+          "before": "Different AI models can make the comparison unfair.",
+          "after": "Different models or free class access can make the comparison misleading."
+        }
+      ],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use one matched-task benchmark for the API and feasible class endpoint."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "Comparing AI setups fairly",
+        "meaning": "Give each setup the same tasks and note any differences in models or conditions.",
+        "has": "Online AI calls work; the connection can be replaced.",
+        "missing": "A repeatable comparison with the class setup."
+      },
+      "everydayDecision": {
+        "action": "Compare the class setup with the online AI using the same sourcing tasks.",
+        "help": "Choose how to run Saqr using real results.",
+        "downside": "Different models or free class access can make the comparison misleading.",
+        "worth": "The choice has better answers, waiting or total cost for your buyers."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "03.02": {
+      "title": "PagedAttention & memory reuse",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Reuse the memory test to identify pressure, failed requests and repeated work."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "When memory runs short",
+        "meaning": "Watch memory use and what happens when more requests arrive than can fit.",
+        "has": "Limits on local search and online AI calls.",
+        "missing": "Measurements of class GPU memory pressure and failures."
+      },
+      "everydayDecision": {
+        "action": "Use the class memory test to find when requests fail or start waiting.",
+        "help": "Set sensible limits before buyers hit failures.",
+        "downside": "Testing takes time and needs readable measurements.",
+        "worth": "It explains a failure or gives you a useful request limit."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "03.03": {
+      "title": "Continuous batching & chunked prefill",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Shorter waiting must not come at the cost of worse answers or starved long work.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-worth",
+          "before": "Waiting improves without leaving long cases stuck.",
+          "after": "Waiting improves without worse answers or leaving long cases stuck."
+        }
+      ],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test mixed short/long tasks so throughput gains do not hide longer waits."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "Long and short requests together",
+        "meaning": "Read long documents in pieces while continuing to answer other requests.",
+        "has": "Limits on AI calls and grouped local search work.",
+        "missing": "A comparison of main-AI settings with short and long requests."
+      },
+      "everydayDecision": {
+        "action": "In class, mix quick questions with long quotes and compare the waiting.",
+        "help": "Quick buyer actions may stay responsive during research.",
+        "downside": "Helping short requests may slow long ones.",
+        "worth": "Waiting improves without worse answers or leaving long cases stuck."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "03.04": {
+      "title": "Automatic prefix caching",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "A reuse saving must retain buyer boundaries and current correct facts.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-worth",
+          "before": "The shared test shows enough time or cost saving to matter.",
+          "after": "It saves time or money without old facts, worse answers or cross-buyer sharing."
+        }
+      ],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Reuse the shared cache-off/on comparison; measure benefit rather than assume it."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "Automatic instruction reuse",
+        "meaning": "The AI software notices identical starting text and reuses its earlier processing.",
+        "has": "Shared instructions; each case’s evidence stays separate.",
+        "missing": "A test showing whether automatic reuse reduces waiting."
+      },
+      "everydayDecision": {
+        "action": "Use the same instruction-reuse experiment; do not build a second feature.",
+        "help": "May reduce repeated AI work.",
+        "downside": "Uses memory and adds information-separation checks.",
+        "worth": "It saves time or money without old facts, worse answers or cross-buyer sharing."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "03.05": {
+      "title": "TensorRT, compilation & ONNX",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep working ONNX scoring; defer main-model conversion until profiling justifies it."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Making an AI model run efficiently",
+        "meaning": "Prepare a model file for software that can run it efficiently.",
+        "has": "A working local tool that scores which evidence looks relevant.",
+        "missing": "Keep checking that tool; other model conversions are optional and untested."
+      },
+      "everydayDecision": {
+        "action": "Keep the tool that puts useful evidence first. Add speed tools only for a measured delay.",
+        "help": "Keep useful scoring without unnecessary new software.",
+        "downside": "More tools mean more compatibility checks.",
+        "worth": "A new tool saves time or money without worse buying advice."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "03.06": {
+      "title": "Lab load matrix & streaming metrics",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use the shared load matrix to measure waits, errors and unfinished work."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "Testing real waiting times",
+        "meaning": "Try different document sizes and several users; include slow and failed requests.",
+        "has": "Records search time and total AI-call time.",
+        "missing": "Busy-use tests and detailed timing of the main AI’s answer."
+      },
+      "everydayDecision": {
+        "action": "In class, measure waiting with short documents, long documents and several users.",
+        "help": "Know how many buyers Saqr can realistically support.",
+        "downside": "Tests use computing time and need answer checks.",
+        "worth": "The results show sensible limits, including slow and failed requests."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "04.01": {
+      "title": "Engine / Dynamo runtime boundary",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep case coordination separate from model hosting; Dynamo is not currently required."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Separating Saqr from its AI host",
+        "meaning": "Managing a buying case is different from managing the computers that run the AI.",
+        "has": "A case coordinator and a replaceable AI connection.",
+        "missing": "Clear ownership of Saqr and the chosen AI-running setup."
+      },
+      "everydayDecision": {
+        "action": "Keep Saqr’s buying workflow separate from the service running the AI.",
+        "help": "Change AI providers without rebuilding the buyer features.",
+        "downside": "The connection still needs testing when it changes.",
+        "worth": "AI changes or outages do not lose the sourcing case or its history."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "04.02": {
+      "title": "KV-aware routing",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Worker selection applies only when separate complete AI copies exist.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "simple-meaning",
+          "before": "Choose an AI copy with useful saved work, while checking how long its queue is.",
+          "after": "Choose between full AI copies using their earlier work and queue waits."
+        },
+        {
+          "field": "easy-action",
+          "before": "Leave smart selection between AI computers for later; start with simple request sharing.",
+          "after": "If class tests use separate full AI copies, start with simple request sharing."
+        }
+      ],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Start replica tests with simple routing; add cache-aware routing only for measured need."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Choosing an AI copy",
+        "meaning": "Choose between full AI copies using their earlier work and queue waits.",
+        "has": "One path to the main online AI.",
+        "missing": "No choice between several copies or measured benefit from doing so."
+      },
+      "everydayDecision": {
+        "action": "If class tests use separate full AI copies, start with simple request sharing.",
+        "help": "Could reduce waiting when several AI copies are running.",
+        "downside": "More routing rules can send requests to a busy computer.",
+        "worth": "Several copies exist and the smarter choice clearly beats the simple one."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "04.03": {
+      "title": "Prefill/decode disaggregation",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Separate prefill/decode pools add transfer work; first establish a simpler serving baseline."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Separating reading and writing",
+        "meaning": "Use different AI computers to read requests and to write answers.",
+        "has": "Online AI processes long research requests.",
+        "missing": "No split setup selected or measured reason to add one."
+      },
+      "everydayDecision": {
+        "action": "Leave separate computers for reading inputs and writing answers for later.",
+        "help": "Could stop long documents delaying other buyers.",
+        "downside": "More computers, transfers and failures to manage.",
+        "worth": "The whole service improves enough to justify the extra cost and work."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "04.04": {
+      "title": "NIXL & KV block management",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "No selected class design yet requires cross-worker KV transfers or NIXL."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Moving temporary AI memory",
+        "meaning": "Move earlier AI reading work between computers when a split setup requires it.",
+        "has": "Saved supplier evidence, which is different from temporary AI memory.",
+        "missing": "No selected setup needing these transfers."
+      },
+      "everydayDecision": {
+        "action": "Do not add AI-memory transfer software unless a chosen setup needs it.",
+        "help": "Could let different AI computers share processing work.",
+        "downside": "Extra setup, data protection and failure handling.",
+        "worth": "An already justified setup needs it and it works safely."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "04.05": {
+      "title": "Planner, Grove/placement & elastic scaling",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Two class GPUs do not justify operating fleet placement and scaling controllers."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Adding or removing AI capacity",
+        "meaning": "Decide how many AI workers run, which computers they use and when capacity changes.",
+        "has": "Workers have fixed limits, deadlines and saved case progress.",
+        "missing": "No automatic AI-computer management or demonstrated need for it."
+      },
+      "everydayDecision": {
+        "action": "Do not automate adding and removing AI computers yet.",
+        "help": "Could handle busy periods with less wasted capacity.",
+        "downside": "Wrong guesses can increase bills or leave buyers waiting.",
+        "worth": "Repeated demand cannot be handled simply and automation shows a worthwhile saving."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "04.06": {
+      "title": "Fleet failures & agentic load",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Rehearse existing recovery before live use; preserve progress and uncertain charges."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Surviving failures and busy periods",
+        "meaning": "Check what happens when the AI service fails or many requests arrive together.",
+        "has": "Saved progress, recovery checks and records of uncertain charges.",
+        "missing": "Repeated recovery tests on the chosen host."
+      },
+      "everydayDecision": {
+        "action": "Check that cases survive a failed AI request or a restart.",
+        "help": "Buyers can continue without starting again.",
+        "downside": "Unfinished calls and charges need careful checking.",
+        "worth": "Tests preserve progress and prevent blindly repeating external actions."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "05.01": {
+      "title": "GPU anatomy, tensors & collectives",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Profile hardware/model fit first so the remaining experiments are feasible."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "Understanding the class hardware",
+        "meaning": "Check GPU memory, calculation speed and the connection between GPUs.",
+        "has": "Local timing measurements and comparison tools.",
+        "missing": "The selected class model, GPU details and measurements."
+      },
+      "everydayDecision": {
+        "action": "Check the class GPUs and what the chosen AI can run on them.",
+        "help": "Avoid choosing equipment that cannot do the job.",
+        "downside": "Preparation time; no new buyer feature by itself.",
+        "worth": "The checks rule out bad choices or explain a useful tradeoff."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "05.02": {
+      "title": "Data parallelism",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test two independent copies only if the model fits each GPU."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "Running two AI copies",
+        "meaning": "For answering requests, each GPU can run a full model copy and handle separate requests.",
+        "has": "One main online AI and case limits.",
+        "missing": "A two-copy class comparison, if the model fits each GPU."
+      },
+      "everydayDecision": {
+        "action": "In class, compare one AI copy with two, if each fits on one GPU.",
+        "help": "May serve more buyers at once.",
+        "downside": "Two copies use more memory and need request sharing.",
+        "worth": "Extra completed work justifies the extra running cost and upkeep."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "05.03": {
+      "title": "Pipeline parallelism",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Add a pipeline split only when a justified model cannot use the simpler setup."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Splitting a model into stages",
+        "meaning": "Put successive parts of one AI model on different GPUs.",
+        "has": "Separate buying steps; the AI model itself is not split this way.",
+        "missing": "No staged model setup or reason to choose one yet."
+      },
+      "everydayDecision": {
+        "action": "Do not split the AI into stages across GPUs unless it needs that to run.",
+        "help": "Could fit an AI model too large for one device.",
+        "downside": "Moving work between stages can make answers slower.",
+        "worth": "You need that model’s answer quality or can show a clear overall gain."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "05.04": {
+      "title": "Lab 08 engine selection & KV routing",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Choose one engine-policy comparison with Manzoor; keep other factors fixed."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "Choosing AI-running software",
+        "meaning": "Compare one program or request-handling setting using the same tasks.",
+        "has": "An online AI starting point and comparison tools.",
+        "missing": "One focused class comparison agreed with Manzoor."
+      },
+      "everydayDecision": {
+        "action": "With Manzoor, compare one AI-running program or setting at a time.",
+        "help": "Find one useful improvement for Saqr.",
+        "downside": "Trying every tool takes time away from buyer features.",
+        "worth": "The change gives better answers, less waiting or lower total cost."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "05.05": {
+      "title": "FIFO, SJF, priority & EDF",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep queues; add priority only if measured waiting shows a fairness problem."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Deciding which job goes first",
+        "meaning": "Serve jobs by arrival, length, importance or deadline.",
+        "has": "Queued jobs and fixed work limits.",
+        "missing": "Tests of buyer waiting and fairness when busy."
+      },
+      "everydayDecision": {
+        "action": "Keep the job queue; add priority rules only if buyer waiting is a problem.",
+        "help": "Quick buyer actions need not wait behind long research.",
+        "downside": "Some long jobs could wait too long.",
+        "worth": "The change improves waiting without unfairly delaying other work."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "05.06": {
+      "title": "Adaptive batching / SLO controller",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Adaptive batching changes the number of grouped requests, not document/request size.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-action",
+          "before": "Leave automatic adjustment of request sizes for later.",
+          "after": "Leave automatic adjustment of how many requests run together for later."
+        }
+      ],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "A feedback controller adds tuning risk before fixed batching policies are evaluated."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Adjusting request grouping automatically",
+        "meaning": "Change how many requests share the AI processor as demand or waiting changes.",
+        "has": "A controller for case information, not GPU request grouping.",
+        "missing": "No automatic grouping control or measured need for it."
+      },
+      "everydayDecision": {
+        "action": "Leave automatic adjustment of how many requests run together for later.",
+        "help": "Could keep waiting reasonable as demand changes.",
+        "downside": "Another control to tune; bad changes can worsen waiting.",
+        "worth": "Simple fixed settings repeatedly fail and the automatic version clearly helps."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "06.01": {
+      "title": "Pipeline stages & bubbles",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Pipeline-idle analysis is unnecessary until pipeline serving is actually selected."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Idle time between model stages",
+        "meaning": "In a staged model, one GPU may wait while another finishes its part.",
+        "has": "Recoverable case steps; no model split into stages.",
+        "missing": "A chosen staged model to measure, if ever needed."
+      },
+      "everydayDecision": {
+        "action": "Only study idle stages if you already need to split the AI into stages.",
+        "help": "Could reduce wasted time in that setup.",
+        "downside": "Extra measuring and balancing work.",
+        "worth": "A necessary split has avoidable waiting that is worth fixing."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "06.02": {
+      "title": "Tensor parallelism",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Test a supported split only for a genuine model-fit or memory question."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "Sharing one calculation across GPUs",
+        "meaning": "Split calculations inside one part of a model; the GPUs keep exchanging results.",
+        "has": "Online AI and search running on this computer.",
+        "missing": "A supported two-GPU class test and its measurements."
+      },
+      "everydayDecision": {
+        "action": "In class, test splitting one model’s calculations across both GPUs when needed.",
+        "help": "May let a suitable AI model fit.",
+        "downside": "The GPUs spend time talking to each other.",
+        "worth": "Better answers or more useful work justify the extra cost and setup."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "06.03": {
+      "title": "MoE, expert parallelism & all-to-all",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Understand MoE now; defer expert distribution until the chosen setup requires it."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Experts inside an AI model",
+        "meaning": "Some AI models contain internal specialist sections and choose which ones to use.",
+        "has": "Five sourcing agents, which are different from specialist sections inside an AI model.",
+        "missing": "No setup selected for spreading those internal sections across devices."
+      },
+      "everydayDecision": {
+        "action": "Learn this, but do not spread the AI’s internal experts across devices now.",
+        "help": "Could help run a future expert-based AI model.",
+        "downside": "Specialized software and device communication.",
+        "worth": "A model you actually need requires it or clearly benefits from it."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "06.04": {
+      "title": "Hybrid parallelism & topology",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Combined parallel methods add complexity without a demonstrated model or demand requirement."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Combining model-splitting methods",
+        "meaning": "Use several ways of splitting a model to suit the available computers.",
+        "has": "A simple online AI connection and local search.",
+        "missing": "No demonstrated need for a combined setup."
+      },
+      "everydayDecision": {
+        "action": "Leave combinations of model-splitting methods for later.",
+        "help": "Could run a model simpler setups cannot handle.",
+        "downside": "More settings and harder fault-finding.",
+        "worth": "Simpler choices cannot meet a real need at acceptable cost."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "06.05": {
+      "title": "Profiling, precision & debugging",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Measure delays now; lighter numerical formats remain conditional on quality and savings.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-worth",
+          "before": "The saving is real and important facts and answer quality remain acceptable.",
+          "after": "Measure delays now; keep a smaller format only if savings preserve facts and acceptable answer quality."
+        }
+      ],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep profiling and quality checks; change precision only for measured benefit."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Finding and fixing slow parts",
+        "meaning": "Measure first, then check whether smaller number formats save work without worse answers.",
+        "has": "Fixed model files and checks on results and resource use.",
+        "missing": "Fair comparisons of model speed, cost and answer quality."
+      },
+      "everydayDecision": {
+        "action": "Find the slow part first; test smaller number formats only if they could help.",
+        "help": "May reduce waiting or computing cost.",
+        "downside": "Changing numbers can change facts and rankings.",
+        "worth": "Measure delays now; keep a smaller format only if savings preserve facts and acceptable answer quality."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "07.01": {
+      "title": "Cluster / request / engine schedulers",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep case queues distinct from model queues and make waiting visible."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Three different job queues",
+        "meaning": "Choose the computer, send the request, then decide what the AI processes next.",
+        "has": "Separate queues for research and other background work.",
+        "missing": "Clear buyer waiting and AI-capacity limits."
+      },
+      "everydayDecision": {
+        "action": "Show where a case is waiting and which service is holding it up.",
+        "help": "Buyers can distinguish waiting from stuck work.",
+        "downside": "Connect records from several work queues.",
+        "worth": "The status is accurate and shows what to do next."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "07.02": {
+      "title": "Time slicing, MPS & MIG",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Taking turns on a GPU does not by itself isolate memory.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-downside",
+          "before": "Jobs can slow each other; privacy needs checking.",
+          "after": "Taking turns does not separate memory; jobs can slow each other."
+        }
+      ],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "GPU sharing adds interference/isolation work before a shared-accelerator need is established."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Sharing a GPU",
+        "meaning": "Jobs can take turns, run together, or use supported separate parts of a GPU.",
+        "has": "Local search and online AI; no shared-GPU setup.",
+        "missing": "No established need or tested separation between GPU-sharing jobs."
+      },
+      "everydayDecision": {
+        "action": "Do not make unrelated jobs share a GPU without a real need.",
+        "help": "Could reduce paying for unused computing time.",
+        "downside": "Taking turns does not separate memory; jobs can slow each other.",
+        "worth": "The saving matters and sharing meets the required separation and waiting limits."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "07.03": {
+      "title": "Quotas, priorities & admission",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Shared-use validation must cover waiting/refusal and separate buyer budgets.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-worth",
+          "before": "Tests keep each buyer within their limits and explain any refusal.",
+          "after": "Busy-use tests enforce buyer limits, show waiting or refusal, and keep budgets separate."
+        }
+      ],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete fair buyer admission before several buyers share the service."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Limits for each buyer",
+        "meaning": "Decide whether a new request may start, must wait, or is refused.",
+        "has": "Case budgets, deadlines and checks before starting work.",
+        "missing": "Buyer/team limits and clear waiting messages for shared use."
+      },
+      "everydayDecision": {
+        "action": "Finish buyer and team limits, with clear messages when work must wait.",
+        "help": "One buyer cannot take everyone else’s capacity.",
+        "downside": "Some useful requests must wait or be refused.",
+        "worth": "Busy-use tests enforce buyer limits, show waiting or refusal, and keep budgets separate."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "07.04": {
+      "title": "Preemption & cancellation",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep cancellation/accounting; expose in-flight work and reconcile before any retry."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "What stopping really stops",
+        "meaning": "Stopping Saqr may not stop an outside AI request already accepted.",
+        "has": "Pause/cancel history and records of known or uncertain charges.",
+        "missing": "Clear running status and checked decisions before retrying."
+      },
+      "everydayDecision": {
+        "action": "Let buyers stop new work and see what is still running or chargeable.",
+        "help": "More control without losing case history.",
+        "downside": "Stopping Saqr may not stop an accepted outside request.",
+        "worth": "No new work starts and uncertain actions are checked before retrying."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "07.05": {
+      "title": "Gang placement, fragmentation & topology",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Simple GPU assignment is class work, not a claim of an existing product feature.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-action",
+          "before": "Use simple GPU allocation; leave special multi-device job placement for later.",
+          "after": "For class, assign GPUs simply; leave special placement tools for later."
+        }
+      ],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Simple device allocation is enough until real competing multi-GPU jobs require placement."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Finding enough GPUs together",
+        "meaning": "Some jobs need several suitable GPUs at once, not scattered free memory.",
+        "has": "Jobs with fixed limits and simple worker controls.",
+        "missing": "No demonstrated need for a special multi-GPU job-placement tool."
+      },
+      "everydayDecision": {
+        "action": "For class, assign GPUs simply; leave special placement tools for later.",
+        "help": "Could help large jobs find enough free devices.",
+        "downside": "Another scheduling tool to operate.",
+        "worth": "Real competing jobs cannot be handled well by simple allocation."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "08.01": {
+      "title": "Engine, model server, platform & replica",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Use class evidence to choose hosting; keep production ownership and costs explicit."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "The parts of AI hosting",
+        "meaning": "Separate the AI program, its request connection, the hosting service and each running copy.",
+        "has": "Working online AI calls and local search tools.",
+        "missing": "A checked class setup and a choice for running the product."
+      },
+      "everydayDecision": {
+        "action": "Choose one initial way to run Saqr’s AI after the class and online comparisons.",
+        "help": "A service buyers can afford and you can maintain.",
+        "downside": "Provider dependency, or the work of running it yourself.",
+        "worth": "It meets needed answer quality, waiting, privacy and realistic paid costs."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "08.02": {
+      "title": "Startup, liveness, readiness & draining",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Add target readiness and shutdown checks so deployment preserves ongoing cases."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Ready to start and safe to stop",
+        "meaning": "Check a service is alive, ready for work and safe to shut down.",
+        "has": "Service health checks and workers with fixed limits.",
+        "missing": "Readiness and safe-stop tests on the chosen host."
+      },
+      "everydayDecision": {
+        "action": "Check services are ready before accepting work; stop them without losing cases.",
+        "help": "Fewer abandoned cases during outages and updates.",
+        "downside": "Wrong checks can stop a service that could still work.",
+        "worth": "Start, stop and outage tests preserve cases and usage records."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "08.03": {
+      "title": "Cold starts, warm replicas & startup budget",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Measure cold/warm waits in the shared benchmark before paying for idle capacity."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "Starting fresh or staying ready",
+        "meaning": "Keeping AI ready can shorten the first wait, but may cost money while unused.",
+        "has": "Reuses local models and records call times.",
+        "missing": "Class startup/waiting measurements and clear paid idle-cost assumptions."
+      },
+      "everydayDecision": {
+        "action": "In class, compare starting the AI from cold with keeping it ready.",
+        "help": "May shorten the buyer’s first wait.",
+        "downside": "Keeping it ready can cost money while unused.",
+        "worth": "Faster first responses are useful enough to justify the idle cost."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "08.04": {
+      "title": "Rolling, blue-green, canary, shadow & rollback",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish a simple release/rollback path before exposing buyers to updates."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Updating without losing work",
+        "meaning": "Release a change carefully and return to the earlier version if it fails.",
+        "has": "Saved versions, controlled switching and local recovery.",
+        "missing": "An update-and-recovery rehearsal on the chosen host."
+      },
+      "everydayDecision": {
+        "action": "Choose one safe update method and practise returning to the previous version.",
+        "help": "A bad update need not stop every buyer.",
+        "downside": "Temporary extra resources and careful handling of saved work.",
+        "worth": "You can recover without losing cases or sending supplier messages twice."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "08.05": {
+      "title": "Model choice, classifiers, cascade & fallback",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "First establish single-model quality and costs; extra models add routing and fallback work."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Choosing different AI models",
+        "meaning": "Use different models for different tasks, or try a stronger one after a poor answer.",
+        "has": "One main answering model plus separate search tools.",
+        "missing": "No automatic model choice or proven reason to add it."
+      },
+      "everydayDecision": {
+        "action": "Keep one main AI model for now; add model choice only for a clear problem.",
+        "help": "Could use cheaper AI for simpler tasks.",
+        "downside": "Wrong model choices can cause extra attempts and worse answers.",
+        "worth": "Total case cost improves while answers and waiting remain acceptable."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "08.06": {
+      "title": "Cache mechanisms & semantic similarity thresholds",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Guarded evidence reuse already exists; whole-answer reuse is optional and limited to stable low-risk information.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "simple-meaning",
+          "before": "Reuse an answer only while its facts, access rights and request still match.",
+          "after": "Reuse earlier work only while its facts, access rights and request still match."
+        },
+        {
+          "field": "easy-action",
+          "before": "Keep safe reuse of saved evidence; be cautious about reusing whole answers.",
+          "after": "Keep evidence checks; try whole-answer reuse only for stable, low-risk information."
+        }
+      ],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep guarded evidence caches; defer semantic answers unless low-risk reuse proves useful."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Reusing work safely",
+        "meaning": "Reuse earlier work only while its facts, access rights and request still match.",
+        "has": "Checks on saved evidence, changed access and how current it is.",
+        "missing": "Whole-answer reuse is untested; existing safeguards still need checking."
+      },
+      "everydayDecision": {
+        "action": "Keep evidence checks; try whole-answer reuse only for stable, low-risk information.",
+        "help": "Avoid doing still-valid work again.",
+        "downside": "Similar questions may involve different prices or access rights.",
+        "worth": "It saves useful work without old facts or another buyer’s information."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "08.07": {
+      "title": "RAG, top-K, reranking, adaptive retrieval & packing",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep working retrieval; independent labels and comparisons should guide further tuning."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Finding the best evidence",
+        "meaning": "Search for useful evidence, put the best passages first and give them to the AI.",
+        "has": "Search, extra ranking and must-have checks ran; the overall research test still failed.",
+        "missing": "Human checks of evidence quality and a successful current transfer to Qualification."
+      },
+      "everydayDecision": {
+        "action": "Keep working search; compare whether the extra ranking step finds better evidence.",
+        "help": "May produce a better-supported supplier shortlist.",
+        "downside": "Extra processing, storage and waiting.",
+        "worth": "Better evidence or fewer missed conditions justify the added time and cost."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "08.08": {
+      "title": "Cost minimization with quality/latency constraints",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "A fair cost/quality comparison remains useful if it finds no improvement.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-worth",
+          "before": "The results support a worthwhile service and include unfinished or failed cases.",
+          "after": "The comparison shows what is affordable and useful, including failures and no improvement."
+        }
+      ],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Join quality, waiting and full cost; execute the planned study when ready."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Useful answers at a sensible cost",
+        "meaning": "Lower costs only while answers remain good enough and arrive in time.",
+        "has": "Usage records and a plan to compare four versions.",
+        "missing": "The planned 240 runs and full costs per outcome."
+      },
+      "everydayDecision": {
+        "action": "Compare the planned Saqr versions using complete cases, buyer effort and all running costs.",
+        "help": "See whether useful sourcing can be affordable to deliver.",
+        "downside": "People must check cases and account for missing costs.",
+        "worth": "The comparison shows what is affordable and useful, including failures and no improvement."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "08.09": {
+      "title": "Worker policies, gateway telemetry & failure tests",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "The work must still cover outages, restarts and busy periods, not only the latest repair.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-action",
+          "before": "Use existing records to explain failures; check the latest fixes in an authorized test.",
+          "after": "Keep failure records; retest fixes when authorized and practise outages, restarts and busy periods."
+        }
+      ],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep report-review repairs; verify failures and bursts before a shared pilot."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Testing the whole chain",
+        "meaning": "Watch each step and deliberately test slow services, heavy use and failures.",
+        "has": "Activity records. Latest real test failed on wrong reference numbers and then timed out.",
+        "missing": "A successful test of later fixes, recovery and busy use."
+      },
+      "everydayDecision": {
+        "action": "Keep failure records; retest fixes when authorized and practise outages, restarts and busy periods.",
+        "help": "Fewer unexplained stuck cases.",
+        "downside": "Tests and records need upkeep and private-data protection.",
+        "worth": "You can find a failure and recover safely; a software fix alone is not proof."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "08.10": {
+      "title": "LoRA adapters",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Training remains later capstone work and cannot refresh supplier facts.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-action",
+          "before": "Leave extra training for later; first improve the information and instructions.",
+          "after": "Keep training for the later capstone; first improve the information and instructions."
+        },
+        {
+          "field": "easy-downside",
+          "before": "Training examples, testing and future maintenance take work.",
+          "after": "Needs training examples and upkeep; training does not update supplier facts."
+        }
+      ],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Keep LoRA for later capstone work after evidence/prompt improvements leave persistent errors."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Extra training for a specific task",
+        "meaning": "Train a small add-on to change how an existing AI handles a task.",
+        "has": "The existing model with better information and instructions.",
+        "missing": "No extra training yet; later work needs persistent mistakes and separate test examples."
+      },
+      "everydayDecision": {
+        "action": "Keep training for the later capstone; first improve the information and instructions.",
+        "help": "Could fix a repeated, specific AI mistake.",
+        "downside": "Needs training examples and upkeep; training does not update supplier facts.",
+        "worth": "It fixes persistent mistakes better than simpler changes on unseen examples."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "08.11": {
+      "title": "Model multiplexing",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Dynamic model loading is premature while one runtime generation model remains the baseline."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Taking turns in model memory",
+        "meaning": "Load different AI models as needed instead of keeping them all in memory.",
+        "has": "Local search tools and one online answering model.",
+        "missing": "No automatic model swapping or demonstrated need for it."
+      },
+      "everydayDecision": {
+        "action": "Do not add automatic switching of loaded AI models now.",
+        "help": "Could save memory if several models become necessary.",
+        "downside": "Loading models again can make buyers wait.",
+        "worth": "Several needed models waste enough memory to justify the added waiting and upkeep."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "08.12": {
+      "title": "Scale to zero / paused sessions",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Select the host first; pausing is useful only when billing and waiting justify it."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Pausing unused AI",
+        "meaning": "Pause unused AI capacity and accept a wait when it starts again.",
+        "has": "Online AI calls and limits on local work.",
+        "missing": "A chosen host with useful pause and billing controls."
+      },
+      "everydayDecision": {
+        "action": "Wait until you choose a host before adding pause-and-restart controls.",
+        "help": "May reduce bills when nobody is using Saqr.",
+        "downside": "Restarting can make the next buyer wait.",
+        "worth": "The paid bill really falls enough to justify the wait and recovery work."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "08.13": {
+      "title": "Capacity, target utilization & failure headroom",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Set buyer-concurrency limits from useful completion, with headroom for failures."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "How many buyers can use Saqr",
+        "meaning": "Choose a safe user limit and keep spare capacity for busy periods and failures.",
+        "has": "Usage, failure and unfinished-case records.",
+        "missing": "Measured simultaneous-buyer limits and spare AI capacity."
+      },
+      "everydayDecision": {
+        "action": "Set realistic pilot limits and leave room for busy periods and failures.",
+        "help": "More believable buyer waiting times.",
+        "downside": "Spare computing capacity costs money.",
+        "worth": "The limits work in ordinary and busy use at a cost you can support."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "09.01": {
+      "title": "Switchyard / model routing",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Model routing must count extra attempts and preserve acceptable answers and waiting.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-downside",
+          "before": "More models, wrong choices and extra testing.",
+          "after": "More models and wrong choices can mean extra attempts, cost and testing."
+        },
+        {
+          "field": "easy-worth",
+          "before": "It beats one model on whole-case quality, waiting and total cost.",
+          "after": "It improves quality or full cost enough, without unacceptable waiting or errors."
+        }
+      ],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "First measure the single-model baseline; a router adds models, errors and upkeep."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Choosing a model for a request",
+        "meaning": "Decide which language model should answer each request.",
+        "has": "One main answering model behind a replaceable connection.",
+        "missing": "No automatic model selector or measured reason to add one."
+      },
+      "everydayDecision": {
+        "action": "Keep one main AI model; leave automatic model selection for later.",
+        "help": "Could improve specific answers or reduce their cost.",
+        "downside": "More models and wrong choices can mean extra attempts, cost and testing.",
+        "worth": "It improves quality or full cost enough, without unacceptable waiting or errors."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "09.02": {
+      "title": "Dynamo / KV-aware worker routing",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Choosing between complete copies is distinct from one model split across GPUs.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "simple-meaning",
+          "before": "Choose a copy of the same AI using its queue and useful earlier work.",
+          "after": "Choose between full copies of the same AI using their queues and earlier work."
+        },
+        {
+          "field": "simple-missing",
+          "before": "Tests comparing how requests are shared between several copies.",
+          "after": "No Saqr-controlled model copies or comparison between them."
+        },
+        {
+          "field": "easy-action",
+          "before": "Keep simple request sharing; add smarter AI-computer selection only when necessary.",
+          "after": "If class tests use separate full AI copies, start with simple request sharing."
+        }
+      ],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Reuse simple replica routing first; defer Dynamo/KV-aware selection until queues justify it."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Choosing between copies",
+        "meaning": "Choose between full copies of the same AI using their queues and earlier work.",
+        "has": "One main AI route and saved research tasks.",
+        "missing": "No Saqr-controlled model copies or comparison between them."
+      },
+      "everydayDecision": {
+        "action": "If class tests use separate full AI copies, start with simple request sharing.",
+        "help": "May avoid repeated work across several AI copies.",
+        "downside": "More rules can choose a computer with a long queue.",
+        "worth": "It clearly improves time or cost over simple sharing."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "09.03": {
+      "title": "P/D pools, Planner & proactive scaling",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Proactive scaling needs recurring demand evidence and startup costs that are not yet measured."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Preparing for busy periods",
+        "meaning": "Start extra AI capacity before a predicted rush, allowing for startup time.",
+        "has": "Fixed job limits and recorded AI-call times.",
+        "missing": "Measured recurring demand and a reason to automate capacity changes."
+      },
+      "everydayDecision": {
+        "action": "Measure real demand before predicting it and automatically adding AI capacity.",
+        "help": "Could reduce queues during regular busy periods.",
+        "downside": "Bad guesses can waste money or add capacity too late.",
+        "worth": "Repeated demand defeats the simple setup and the extra system handles it economically."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "09.04": {
+      "title": "DevOps agent & guarded changes",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish reviewed deployment/recovery scripts; an autonomous infrastructure agent can wait."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Automating updates and repairs",
+        "meaning": "Automate known setup and recovery steps; keep important changes under human approval.",
+        "has": "Saved operating steps and approval rules.",
+        "missing": "A rehearsed setup and recovery process on the chosen host."
+      },
+      "everydayDecision": {
+        "action": "Finish simple, approved steps for updating and repairing Saqr; no extra AI agent.",
+        "help": "Less repeated manual work when updating or repairing Saqr.",
+        "downside": "Scripts need maintenance; mistakes can cause outages.",
+        "worth": "They make the work more repeatable or less laborious without bypassing approval."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "10.01": {
+      "title": "SLI, SLO, SLA, error budget & burn",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Service targets require tracking misses, not merely making promises.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "simple-meaning",
+          "before": "Measure the service, set working targets and make only promises you can support.",
+          "after": "Measure reliability, set targets and track missed targets before making promises to customers."
+        }
+      ],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Set internal pilot targets now; promise contractual service levels only with evidence."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Targets and customer promises",
+        "meaning": "Measure reliability, set targets and track missed targets before making promises to customers.",
+        "has": "Records waits, failures and unfinished work.",
+        "missing": "Pilot targets, review dates and reports of missed targets."
+      },
+      "everydayDecision": {
+        "action": "Decide acceptable buyer waiting and failures before making promises to customers.",
+        "help": "Focus on delays and failures buyers care about.",
+        "downside": "Stronger promises need more support and spare capacity.",
+        "worth": "The promises match buyer needs and what you can reliably afford to deliver."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "10.02": {
+      "title": "Timeout, retry, breaker & load shedding",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep bounded failure controls; add breakers only where rehearsals expose a gap."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Keeping failures under control",
+        "meaning": "Limit waits and retries; stop using broken services and refuse work when overloaded.",
+        "has": "Wait/retry limits, fallback checks and checks on uncertain charges.",
+        "missing": "Failure and overload tests on the chosen host."
+      },
+      "everydayDecision": {
+        "action": "Keep limits on waits and retries; fix only missing failure controls.",
+        "help": "One failed service is less likely to stall everyone.",
+        "downside": "Strict limits may refuse useful work; retries add cost.",
+        "worth": "Failures stay contained and uncertain actions are not blindly repeated."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "10.03": {
+      "title": "Terraform plan / apply / state",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Repeatable setup is needed now; another setup tool remains optional.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-worth",
+          "before": "The tool makes setup or recovery easier than the host’s simpler method.",
+          "after": "Keep setup repeatable now; add a tool only if it simplifies setup or recovery."
+        }
+      ],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep one reproducible deployment path; adopt Terraform only if the target needs it."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "A repeatable computer setup",
+        "meaning": "Save reviewed setup instructions in files so the environment can be recreated.",
+        "has": "Saved local setup files.",
+        "missing": "A proven setup and restore process on the chosen host."
+      },
+      "everydayDecision": {
+        "action": "Keep one way to set up and restore Saqr; add a setup tool only if needed.",
+        "help": "Rebuild the service without relying on someone’s memory.",
+        "downside": "Setup files, secrets and saved settings need care.",
+        "worth": "Keep setup repeatable now; add a tool only if it simplifies setup or recovery."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "10.04": {
+      "title": "Pulumi",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "later",
+        "label": "Later",
+        "reason": "Choose one deployment approach; a second infrastructure tool is not a current product need."
+      },
+      "decisionConditionLabel": "Reconsider when",
+      "simpleConcept": {
+        "topic": "Another setup tool",
+        "meaning": "Pulumi describes computer setup using a programming language.",
+        "has": "One setup approach; it does not use Pulumi.",
+        "missing": "No current reason to add a second setup tool."
+      },
+      "everydayDecision": {
+        "action": "Keep one setup tool; do not add another doing the same job.",
+        "help": "Could suit a future team’s programming skills better.",
+        "downside": "Switching tools takes time and creates maintenance work.",
+        "worth": "A clear improvement is worth the cost of switching."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "10.05": {
+      "title": "Drift, human gates & recovery",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Rehearse target recovery without reviving revoked permissions or losing later usage."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Spotting changes and restoring safely",
+        "meaning": "Detect unexpected setup changes and recover without losing newer work or current permissions.",
+        "has": "Version checks, recovery controls and usage records.",
+        "missing": "Checks for unexpected changes and a restore rehearsal on the chosen host."
+      },
+      "everydayDecision": {
+        "action": "Practise recovery without losing newer work or restoring old access permissions.",
+        "help": "Safer recovery for buyer information and actions.",
+        "downside": "Old backups may miss later changes and charges.",
+        "worth": "Current access stays correct and later work is accounted for before reopening."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "11.01": {
+      "title": "Input, output, cached tokens & cost",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete case accounting; free API quota does not establish paid operating costs."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "What an AI request costs",
+        "meaning": "Reading, writing and reused text can have different charges; a full case includes more costs.",
+        "has": "Tracks usage, set-aside spending and uncertain charges.",
+        "missing": "Complete case costs, including computers and services without known prices yet."
+      },
+      "everydayDecision": {
+        "action": "Show the full cost of a sourcing case, including costs you still do not know.",
+        "help": "Price Saqr with a realistic view of costs.",
+        "downside": "Prices change; some costs need estimates.",
+        "worth": "Paid costs and unknowns are visible; free university access is shown separately."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "11.02": {
+      "title": "Utilization, idle capacity & API/GPU break-even",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Use class measurements to compare realistic API/GPU costs and demand assumptions."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "Online AI or your own GPUs",
+        "meaning": "Compare paying per request with running GPUs, including unused time and maintenance.",
+        "has": "Online AI and local computer-use records.",
+        "missing": "Class GPU costs, realistic demand assumptions and a fair comparison."
+      },
+      "everydayDecision": {
+        "action": "Use class measurements to compare paid online AI with paying for your own GPUs.",
+        "help": "Choose a way to run Saqr that fits expected usage.",
+        "downside": "Unused GPUs and operating work still cost money.",
+        "worth": "Realistic demand and full costs justify the chosen way of running it."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "11.03": {
+      "title": "Agent token amplification",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Measure repeated prompts and loops before reducing calls or context."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Extra work from several agents",
+        "meaning": "Several agents and repeated attempts can multiply text, waiting and cost.",
+        "has": "Records usage for each attempt and work stage.",
+        "missing": "Clear cost views for each agent and the complete case."
+      },
+      "everydayDecision": {
+        "action": "Keep the five roles; remove repeated instructions or calls only where they are wasteful.",
+        "help": "May reduce waiting and cost per case.",
+        "downside": "Cutting too much can cause mistakes or more questions.",
+        "worth": "The whole case costs less or finishes sooner without missing important facts."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "11.04": {
+      "title": "Caching, batching, quantization & routing tradeoffs",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "class",
+        "label": "Try in class",
+        "reason": "Compare one change at a time in the shared benchmark, including quality regressions."
+      },
+      "decisionConditionLabel": "Use in Saqr if",
+      "simpleConcept": {
+        "topic": "The price of a speed improvement",
+        "meaning": "Check whether faster or cheaper settings cause worse answers or more corrections.",
+        "has": "Comparison tools and starting-point checks.",
+        "missing": "A one-change comparison of answers, waiting and all costs, including worse results."
+      },
+      "everydayDecision": {
+        "action": "In class, compare one possible speed or cost improvement at a time.",
+        "help": "Avoid choosing cheaper but worse answers.",
+        "downside": "Fair comparisons and human checking take time.",
+        "worth": "Useful results, waiting and total cost justify keeping the change."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "11.05": {
+      "title": "Cost agent, allowance & budget decisions",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep deterministic caps; complete forecasts and alerts without adding a cost agent."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Keeping spending visible and limited",
+        "meaning": "Use spending rules, estimates and alerts; another AI agent is optional.",
+        "has": "Fixed case budgets and limits on AI and search work.",
+        "missing": "Buyer/team estimates, alerts and separate computer-running cost estimates."
+      },
+      "everydayDecision": {
+        "action": "Keep spending rules; add clear cost estimates and alerts, not another AI agent.",
+        "help": "Buyers can see likely spend and act before overspending.",
+        "downside": "Estimates need upkeep; case limits do not cap every bill.",
+        "worth": "The alert tells someone what action to take and shows uncertain costs honestly."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "12.01": {
+      "title": "One service, DevOps/Reliability/Cost roles",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Assign operating duties to people and controls while retaining five sourcing roles."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Who keeps the product running",
+        "meaning": "Assign responsibility for running Saqr, preventing failures and controlling costs.",
+        "has": "Five sourcing roles, a case workflow and spending rules.",
+        "missing": "Named operating owners and clear routes for asking for help."
+      },
+      "everydayDecision": {
+        "action": "Name people responsible for keeping Saqr running, reliable and affordable.",
+        "help": "Someone owns each important operating problem.",
+        "downside": "Those people need time and clear responsibilities.",
+        "worth": "Every serious problem has a named owner and approval route."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "12.02": {
+      "title": "Concurrent proposals & stale observations",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Concurrent proposals can use different case versions; changed facts must fence stale decisions.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "simple-meaning",
+          "before": "An agent’s earlier suggestion must stop when the brief, quote or evidence changes.",
+          "after": "Agents may use different case versions; changed facts must stop outdated decisions."
+        }
+      ],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep stale-state guards and verify changed briefs/quotes stop outdated decisions."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Stopping out-of-date decisions",
+        "meaning": "Agents may use different case versions; changed facts must stop outdated decisions.",
+        "has": "Checks versions, dates and whether a review is still current.",
+        "missing": "Scored tests with agents acting together, plus recovery on the chosen host."
+      },
+      "everydayDecision": {
+        "action": "Keep checks that stop an old decision when requirements, quotes or evidence change.",
+        "help": "Avoid buying decisions based on superseded facts.",
+        "downside": "Rechecking can delay work and raise more questions.",
+        "worth": "Old actions stop and the buyer can still inspect what changed."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "12.03": {
+      "title": "Arbitration, floors/ceilings & priorities",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Missing mandatory proof cannot become a pass because the price is low.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-worth",
+          "before": "Low prices cannot hide failed requirements, and scores can be reproduced.",
+          "after": "Low prices cannot override failed or unproven must-haves, and scores can be reproduced."
+        }
+      ],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep qualification and arithmetic ahead of price ranking; expose missing evidence."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "When agents disagree",
+        "meaning": "Use buyer requirements and priorities to settle conflicting recommendations before comparing scores.",
+        "has": "Must-have checks, checked calculations and early supplier screening.",
+        "missing": "A complete live run from offers to buyer decision; factual gaps remain."
+      },
+      "everydayDecision": {
+        "action": "Keep buyer rules and checked calculations ahead of an AI’s preferred offer.",
+        "help": "Explain why an offer qualifies and scores well.",
+        "downside": "Missing proof may leave no acceptable offer yet.",
+        "worth": "Low prices cannot override failed or unproven must-haves, and scores can be reproduced."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "12.04": {
+      "title": "Human quality gate & reversible plan",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish routine exchanges within limits and buyer approval for material changes and outcomes."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Routine work and buyer approval",
+        "meaning": "Agents handle routine work within limits; the buyer approves important changes and commitments.",
+        "has": "Buyer limits, approval rules and test-only email.",
+        "missing": "A successful current transfer of research to Qualification and real Outlook sending/reading."
+      },
+      "everydayDecision": {
+        "action": "Allow routine supplier messages within buyer limits; ask the buyer about important changes and commitments.",
+        "help": "Less repetitive correspondence while the buyer keeps authority.",
+        "downside": "Unusual replies can still require buyer help.",
+        "worth": "Routine exchanges work within limits and important decisions need current buyer approval."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "13.01": {
+      "title": "Planner / orchestrator & specialist execution",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Retain the buyer communication dashboard, controlled negotiation, approved notices, buyer effort and uncertain-send reconciliation.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-action",
+          "before": "Connect the five agents, Outlook replies, negotiation and buyer-approved award or rejection messages.",
+          "after": "Connect agents, Outlook, a buyer message dashboard, negotiation within limits and approved award/rejection notices."
+        },
+        {
+          "field": "easy-help",
+          "before": "The buyer can delegate the complete sourcing task.",
+          "after": "Delegate the whole sourcing task."
+        },
+        {
+          "field": "easy-downside",
+          "before": "Email delivery, understanding replies and exceptions take substantial work.",
+          "after": "Email, unusual replies and uncertain delivery take substantial work."
+        },
+        {
+          "field": "easy-worth",
+          "before": "A real permitted case finishes with traceable messages and acceptable buyer effort.",
+          "after": "A permitted case finishes with traceable buyer-approved messages, acceptable buyer effort and no blind duplicate sends."
+        }
+      ],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Complete handoffs and Outlook exchanges so buyers can delegate the whole sourcing case."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Five agents, one sourcing case",
+        "meaning": "One coordinator moves the case forward while specialist agents do their parts.",
+        "has": "Research, qualification and quote tools exist. Latest research case failed.",
+        "missing": "The full live journey, including supplier email."
+      },
+      "everydayDecision": {
+        "action": "Connect agents, Outlook, a buyer message dashboard, negotiation within limits and approved award/rejection notices.",
+        "help": "Delegate the whole sourcing task.",
+        "downside": "Email, unusual replies and uncertain delivery take substantial work.",
+        "worth": "A permitted case finishes with traceable buyer-approved messages, acceptable buyer effort and no blind duplicate sends."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "13.02": {
+      "title": "Scoped tools & least privilege",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Retain native permissions and private-local processing; test target integration boundaries."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Only the access each agent needs",
+        "meaning": "Give each agent only the information and actions allowed for its case and job.",
+        "has": "Access checks; private data stays local. Safe error-feedback changes passed software checks.",
+        "missing": "Wider malicious-document tests and checks at real external connections."
+      },
+      "everydayDecision": {
+        "action": "Keep access limits in code; test that documents cannot give agents extra permission.",
+        "help": "Protect private buyer information and block unauthorized actions.",
+        "downside": "Stricter checks can sometimes block legitimate work.",
+        "worth": "Wrong-case access and unauthorized actions are blocked; these protections are required."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "13.03": {
+      "title": "Runbook memory, freshness & provenance",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Stored support and AI review do not guarantee factual truth or supplier suitability.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-downside",
+          "before": "Fresh checks and saved history cost time and storage.",
+          "after": "Fresh checks use time and storage; AI review can still miss errors."
+        }
+      ],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep implemented full-report review; verify it on a fresh authorized case."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Keeping the evidence and its dates",
+        "meaning": "Keep original sources and history, then revisit advice when the facts change.",
+        "has": "Evidence history and report checks. The latest real AI test failed.",
+        "missing": "A successful real run through later fixes and independent checks of answer quality."
+      },
+      "everydayDecision": {
+        "action": "Keep original evidence and dates; check conclusions again when supplier terms change.",
+        "help": "Buyers can see what supports the recommendation.",
+        "downside": "Fresh checks use time and storage; AI review can still miss errors.",
+        "worth": "Advice has current supporting evidence, or clearly says what is still unknown."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "13.04": {
+      "title": "Human gates for quality, spend & effects",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Finish buyer takeover, exceptions and approved award/rejection controls before live communication."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "The buyer can step in",
+        "meaning": "The buyer sets spending and action limits, approves important decisions and takes over exceptions.",
+        "has": "Spending, buyer-authority and private-information controls.",
+        "missing": "Live buyer takeover and checks that final messages match approval."
+      },
+      "everydayDecision": {
+        "action": "Finish buyer pause, takeover and approval of final supplier messages.",
+        "help": "Delegate routine work while keeping commercial control.",
+        "downside": "Too many approval requests bring the work back to the buyer.",
+        "worth": "Buyers can intervene and old approvals cannot authorize new commitments."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "13.05": {
+      "title": "Outcome/regression evaluation & audited autonomy",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "Outcome evaluation must report failures and can support no claimed gain.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-worth",
+          "before": "Benefits beat the simpler approach; software tests alone do not prove buyer value.",
+          "after": "A fair comparison includes failures and buyer effort; only supported gains are claimed."
+        }
+      ],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Evaluate complete outcomes and buyer work before claiming product improvement."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Checking whether Saqr helps buyers",
+        "meaning": "Judge the finished sourcing result and buyer effort, not just passing software tests.",
+        "has": "Tests and comparison tools. An earlier AI correction passed; the latest research test failed.",
+        "missing": "Independent quality checks, buyer benefit and proof on the chosen host."
+      },
+      "everydayDecision": {
+        "action": "Compare complete cases with a simpler way of doing the work.",
+        "help": "Find whether Saqr saves worthwhile buyer effort.",
+        "downside": "Real examples and independent checking take time.",
+        "worth": "A fair comparison includes failures and buyer effort; only supported gains are claimed."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "14.01": {
+      "title": "Normal / peak / failure demonstration",
+      "reviewed": true,
+      "result": "Clarified",
+      "reason": "The two-GPU work is planned; detailed experiments and Week 14 expectations remain unconfirmed.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [
+        {
+          "field": "easy-action",
+          "before": "Practise ordinary, busy and failed cases, including the agreed two-GPU class work.",
+          "after": "Practise ordinary, busy and failed cases, including the planned two-GPU class work."
+        }
+      ],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Demonstrate normal, busy and failed cases; label simulated communication honestly."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Showing normal and difficult cases",
+        "meaning": "Demonstrate ordinary work, busy periods and failures, including the system’s limits.",
+        "has": "Saved trials and software fixes; the latest research result is blocked.",
+        "missing": "A full five-agent busy/failure test and confirmed Week 14 details."
+      },
+      "everydayDecision": {
+        "action": "Practise ordinary, busy and failed cases, including the planned two-GPU class work.",
+        "help": "Find problems before a buyer pilot.",
+        "downside": "Practice takes time; sample replies do not prove working email.",
+        "worth": "Problems are clear and actionable; confirm Week 14 requirements with Manzoor."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    },
+    "14.02": {
+      "title": "Technical defence & tradeoffs",
+      "reviewed": true,
+      "result": "Agrees; no wording change needed",
+      "reason": "Meaning, recorded capability, suggested action and benefit/cost condition agree with the fuller source.",
+      "checks": [
+        "Original course meaning retained",
+        "Built behavior separated from missing implementation or proof",
+        "Advice matches actual gap or deliberate deferral",
+        "Benefit and burden match the suggested work",
+        "Class learning distinct from product adoption",
+        "Important permissions, buyer authority, costs and quality limits retained"
+      ],
+      "changedFields": [],
+      "recommendation": {
+        "choice": "use",
+        "label": "Use in Saqr",
+        "reason": "Keep a concise claim/decision record linking selected work to evidence and limitations."
+      },
+      "decisionConditionLabel": "Worth it when",
+      "simpleConcept": {
+        "topic": "Explaining your product choices",
+        "meaning": "Explain why each addition belongs in Saqr, with its benefits, costs and supporting evidence.",
+        "has": "Code, saved versions, usage records, test reports and your choices.",
+        "missing": "Complete independent quality, cost and recovery evidence."
+      },
+      "everydayDecision": {
+        "action": "For each addition, record the buyer problem, benefit, downside and simpler alternative.",
+        "help": "Keep the product focused on useful work.",
+        "downside": "Update the record as you learn more.",
+        "worth": "Each addition solves a real need or provides a necessary protection."
+      },
+      "fullerSourceDataExact": true,
+      "technicalDetailExact": true
+    }
+  },
+  "choiceCounts": {
+    "use": 42,
+    "class": 18,
+    "later": 20
+  },
+  "reading": {
+    "averageVisibleWordsBefore": 86.8,
+    "averageVisibleWordsAfter": 87.4,
+    "layout": "Unchanged",
+    "conditionLabels": {
+      "use": "Worth it when",
+      "class": "Use in Saqr if",
+      "later": "Reconsider when"
+    }
+  },
+  "meaningChecks": [
+    "All eighty rows manually compared with full course/build/plan/tradeoff records",
+    "Corrections restore exact choices and important limitations without adding a new roadmap",
+    "Experiments may report no benefit; product adoption still needs evidence",
+    "No new build result, production readiness, supplier authority or customer-value gain claimed",
+    "Current engineering checks and latest failed real trial remain separate",
+    "Other chat implementation is read-only background, not an adopted proposal change"
+  ],
+  "preservation": {
+    "originalCourseNamesMeaningsOrderAndReferencesExact": true,
+    "fullerBuildWorkAndTradeoffDataExact": true,
+    "all80FullTechnicalDetailsExact": true,
+    "recommendationValuesUnchanged": true,
+    "filterDecisionStorageAndResizeCodeByteIdentical": true,
+    "weeklyGroupsSixColumnsAndStylesheetByteIdentical": true,
+    "masterMatchesLock": true,
+    "courseProductAndOtherChatUntouched": true
+  },
+  "browserCheck": {
+    "date": "2026-10-22",
+    "status": "pass",
+    "rendered": {
+      "columns": 6,
+      "conditionLabels": 80,
+      "detailsClosed": true,
+      "mismatches": [],
+      "originalCourseNames": 80,
+      "plainFields": 640,
+      "rows": 80,
+      "weeks": 14
+    },
+    "preferencesBefore": {
+      "choices": [
+        [
+          "decision-concept-01-01",
+          "use"
+        ],
+        [
+          "decision-concept-01-02",
+          "later"
+        ],
+        [
+          "decision-concept-01-03",
+          "use"
+        ],
+        [
+          "decision-concept-01-04",
+          "later"
+        ],
+        [
+          "decision-concept-01-05",
+          "test"
+        ],
+        [
+          "decision-concept-01-06",
+          "use"
+        ],
+        [
+          "decision-concept-01-07",
+          "use"
+        ],
+        [
+          "decision-concept-02-02",
+          "use"
+        ],
+        [
+          "decision-concept-02-03",
+          "use"
+        ],
+        [
+          "decision-concept-04-01",
+          "use"
+        ],
+        [
+          "decision-concept-04-06",
+          "use"
+        ]
+      ],
+      "filters": [
+        {
+          "id": "recommendation-filter",
+          "selected": [
+            "use"
+          ]
+        },
+        {
+          "id": "personal-filter",
+          "selected": []
+        }
+      ],
+      "summary": "42 of 80 concepts · 11 personal choices",
+      "widths": [
+        "11.3712%",
+        "17.2244%",
+        "17.6629%",
+        "19.25%",
+        "19.8708%",
+        "14.6207%"
+      ]
+    },
+    "preferencesAfter": {
+      "choices": [
+        [
+          "decision-concept-01-01",
+          "use"
+        ],
+        [
+          "decision-concept-01-02",
+          "later"
+        ],
+        [
+          "decision-concept-01-03",
+          "use"
+        ],
+        [
+          "decision-concept-01-04",
+          "later"
+        ],
+        [
+          "decision-concept-01-05",
+          "test"
+        ],
+        [
+          "decision-concept-01-06",
+          "use"
+        ],
+        [
+          "decision-concept-01-07",
+          "use"
+        ],
+        [
+          "decision-concept-02-02",
+          "use"
+        ],
+        [
+          "decision-concept-02-03",
+          "use"
+        ],
+        [
+          "decision-concept-04-01",
+          "use"
+        ],
+        [
+          "decision-concept-04-06",
+          "use"
+        ]
+      ],
+      "filters": [
+        {
+          "id": "recommendation-filter",
+          "selected": [
+            "use"
+          ]
+        },
+        {
+          "id": "personal-filter",
+          "selected": []
+        }
+      ],
+      "summary": "42 of 80 concepts · 11 personal choices",
+      "widths": [
+        "11.3712%",
+        "17.2244%",
+        "17.6629%",
+        "19.25%",
+        "19.8708%",
+        "14.6207%"
+      ]
+    },
+    "preferencesIdentical": true,
+    "preferenceActionsPerformed": [],
+    "visualCheck": "Current user widths and Use in Saqr filter retained. First rows inspected with plain labels, Has now/Not yet, unchanged weekly table and conditional column-five heading. Restored communication wording is present in verified DOM for row 13.01.",
+    "preferenceRegressionTests": {
+      "passed": 7,
+      "failed": 0
+    }
+  }
+}

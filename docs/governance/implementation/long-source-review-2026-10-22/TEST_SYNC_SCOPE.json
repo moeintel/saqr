@@ -1,0 +1,7 @@
+{
+  "authorization": "Approved repair and offline validation; necessary existing assertion synchronization, reported before edit.",
+  "path": "tests/integration/test_research_review.py",
+  "before": "Oversized retained source always raises ValueError.",
+  "after": "Oversized retained source plans full-coverage scans under the same 25,000-byte ceiling; incomplete review cannot authorize handover.",
+  "exclusions": "No other existing test behavior changed."
+}

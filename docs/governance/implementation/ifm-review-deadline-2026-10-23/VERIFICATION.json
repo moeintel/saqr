@@ -1,0 +1,82 @@
+{
+  "at": "2026-10-22T21:30:24.828225+00:00",
+  "status": "approved_repair_and_checks_pass_native_test_failed",
+  "source_scope": "exact_three_approved_files",
+  "source_files": [
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/model_service/providers/transport.py",
+    "backend/src/saqr/model_service/providers/openai_compatible.py"
+  ],
+  "other104_backend_sources_exact": true,
+  "effective_candidate_hashes_exact": 13,
+  "test_only_addendum": "exact_approved_three_test_files",
+  "backend": {
+    "tests": 1528,
+    "warnings": 3,
+    "exit": 0,
+    "log_sha256": "3160f3f9d875511f3a389843bb412dd623495c1478afea189ef36888538b7b6a"
+  },
+  "web": {
+    "tests": 609,
+    "failures": 0,
+    "syntax": "pass",
+    "build": "pass",
+    "exit": 0,
+    "log_sha256": "f0a928109a3446c0a6e90bc737ede3a87761a11081dd68db5eb6be5fd90f2099"
+  },
+  "concepts": {
+    "exactly_four_changed": [
+      "team/explanation",
+      "team/map",
+      "research/explanation",
+      "research/map"
+    ],
+    "other_eight_exact": true,
+    "original_sync_retained": true,
+    "final_sync_sha256": "008e5c8430b9f73fb57579e23eb953ea98cc90449df1097cb54f6592ab6554e2"
+  },
+  "locked_master_brand_style_and_assets_exact": true,
+  "all_preserved_predecessors_exact": true,
+  "final_document_successors_exact": 10,
+  "html_relative_links_and_heading_syntax": "pass",
+  "whitespace_check": "pass",
+  "native_result": "failed_before_review",
+  "review_controls": {
+    "calls": 2,
+    "times_seconds": [
+      8.376,
+      2.736
+    ],
+    "schema_and_native_checks": "pass",
+    "semantic_disagreement": true,
+    "quality_proof": false
+  },
+  "native_test": {
+    "model_calls": 1,
+    "new_actions": 3,
+    "cumulative_actions": 82,
+    "ceiling": 138,
+    "draft_seconds": 12.786,
+    "review_items_settled": 0,
+    "corrections": 0,
+    "no_retry_or_continuation": true
+  },
+  "privacy": {
+    "suppliers_unchanged": 616,
+    "imported_records_unchanged": 2414,
+    "owner_reads": 616,
+    "other_principal_denials": 616,
+    "private_data_sent": false
+  },
+  "runtime": {
+    "ordinary_services_restored": true,
+    "observer_removed": true,
+    "awake_guard_removed": true,
+    "hybrid": "on",
+    "tinybert": "applied",
+    "collection_stopped": true
+  },
+  "goal_complete": false,
+  "git_publishing": false,
+  "new_product_source_changes_after_failed_test": 0
+}

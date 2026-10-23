@@ -1,0 +1,87 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User requested selectors, then a separate choice column and recommendation header filter in column four.",
+  "weeks": 14,
+  "concepts": 80,
+  "categories": [
+    "Add",
+    "Test",
+    "Keep",
+    "Later",
+    "Skip",
+    "Use provider",
+    "Learn only",
+    "Undecided"
+  ],
+  "suggestedCounts": {
+    "keep": 30,
+    "learn": 1,
+    "add": 9,
+    "test": 29,
+    "later": 8,
+    "provider": 1,
+    "skip": 1,
+    "decide": 1
+  },
+  "semantics": {
+    "default": "No personal selection; original exact advice remains visible.",
+    "override": "Personal choice changes only column six and its filter; Not selected clears it.",
+    "storage": "Browser-local only, saqr.course-fit.decisions.v1; independent from saved column widths.",
+    "filter": "Independent recommendation and personal-choice header filters, combined with AND; each defaults to All on reload. Counts reflect the whole table.",
+    "weeks": "Move existing week heading to first matching subrow and hide empty weeks; week navigation clears the filter."
+  },
+  "renderedCopyFieldsUnchanged": 738,
+  "columnsTwoThreeFiveUnchanged": true,
+  "structuredMapUnchanged": true,
+  "columnResizingPreserved": true,
+  "originalWidthStoragePreserved": true,
+  "sixColumnWidthKey": "saqr.course-fit.column-widths.v2",
+  "previousViewPreserved": true,
+  "masterUnchanged": true,
+  "browserCheck": {
+    "status": "Passed",
+    "weekGroups": 14,
+    "conceptSubrows": 80,
+    "columns": 6,
+    "copyFields": 738,
+    "separateChoiceColumn": 6,
+    "recommendationHeaderFilter": 4,
+    "personalHeaderFilter": 6,
+    "rowSelectors": 80,
+    "categoryVisibleCounts": {
+      "add": 9,
+      "test": 29,
+      "keep": 30,
+      "later": 8,
+      "skip": 1,
+      "provider": 1,
+      "learn": 1,
+      "decide": 1
+    },
+    "allCategoriesHaveCorrectWeekHeadersAndNativeAlignment": true,
+    "editingPersonalChoiceDoesNotChangeAdviceFilterResults": true,
+    "combinedFiltersShowCorrectIntersection": true,
+    "personalChoiceSurvivesReload": true,
+    "testChoicesClearedViaUI": true,
+    "emptyResultRecovery": true,
+    "weekLinksRestoreAllRows": true,
+    "fiveResizeHandles": true,
+    "newColumnKeyboardResizeAndPersistence": true,
+    "originalFiveColumnProportionsRetained": true,
+    "sixColumnWidthsAfterRestoration": [
+      "9.78993%",
+      "14.8433%",
+      "24.0181%",
+      "14.9573%",
+      "25.3907%",
+      "11.0006%"
+    ],
+    "horizontalOverflow": false,
+    "viewport": [
+      1342,
+      1027
+    ],
+    "consoleErrors": [],
+    "preview": "preview.png"
+  }
+}

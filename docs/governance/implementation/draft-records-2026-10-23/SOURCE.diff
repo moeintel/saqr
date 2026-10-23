@@ -1,0 +1,494 @@
+--- before/backend/src/saqr/model_service/providers/openai_compatible.py
++++ backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ import json
++import hashlib
+ import re
+ import time
+ from jsonschema import Draft202012Validator, SchemaError, ValidationError as SchemaValidationError
+@@ -14,6 +15,7 @@
+ from saqr.model_service.providers.transport import bounded_urlopen, MAX_SUCCESS_BYTES
+ 
+ from saqr.model_service.service import ModelRequest, ModelResponse, ModelUnavailable
++from saqr.model_service.providers import draft_records
+ 
+ 
+ def _ifm_schema(value):
+@@ -69,6 +71,8 @@
+ 
+ REVIEW_LINES_KEY = 'x-saqr-review-wire'
+ REVIEW_LINES_VERSION = 'json-lines-v2'
++REVIEW_ALIAS_VERSION = 'json-lines-v3-alias'
++REVIEW_ALIAS_KEY = 'x-saqr-review-aliases'
+ 
+ 
+ def _review_line_properties(schema):
+@@ -102,6 +106,37 @@
+     return {'items':items}
+ 
+ 
++def _review_alias_wire(schema):
++    native=_review_line_properties(schema);aliases=schema.get(REVIEW_ALIAS_KEY)
++    if (not isinstance(aliases,dict) or list(aliases)!=[f'i{n+1}' for n in range(len(native))]
++            or any(not isinstance(v,str) for v in aliases.values())
++            or len(set(aliases.values()))!=len(native) or set(aliases.values())!=set(native)):
++        raise ValueError('Review aliases require one frozen exact label per native item')
++    short={'type':'object','properties':{'items':{'type':'object',
++        'properties':{label:native[key] for label,key in aliases.items()},
++        'required':list(aliases),'additionalProperties':False}},'required':['items'],'additionalProperties':False}
++    return aliases,short
++
++
++def _aliased_review_prompt(prompt,schema):
++    aliases,_=_review_alias_wire(schema);inverse={v:k for k,v in aliases.items()}
++    prefix,payload=prompt.rsplit('\n',1)
++    context=json.loads(payload,object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
++    items=context.get('items') if isinstance(context,dict) else None
++    if (not isinstance(items,list) or len(items)!=len(aliases) or any(not isinstance(i,dict) for i in items)
++            or {i.get('item_id') for i in items}!=set(inverse)):
++        raise ValueError('Review alias packet does not match its exact native schema')
++    # Change typed labels only. Never replace strings in statements or evidence.
++    for item in items:item['item_id']=inverse[item['item_id']]
++    return prefix+'\n'+json.dumps(context,ensure_ascii=False,separators=(',',':'))
++
++
++def _decode_review_aliases(text,schema):
++    aliases,short=_review_alias_wire(schema)
++    wire=_decode_review_lines(text,short)
++    return {'items':{aliases[label]:verdict for label,verdict in wire['items'].items()}}
++
++
+ class OpenAICompatibleProvider:
+     def __init__(
+         self, *, base_url: str, api_key: str, model_id: str, timeout_seconds: int = 60
+@@ -113,7 +148,7 @@
+         self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,'review_timeout_seconds':180,'direct_review_prompt_bytes':64000,
+             'units_per_request':48000,'reasoning_effort':'high','draft_reasoning_effort':'low',
+             'review_reasoning_effort':'low','streaming':True,'session_routing':True,
+-            'response_format':'none','schema_validation':'local','review_wire_format':REVIEW_LINES_VERSION,'constrained':True}
++            'response_format':'none','schema_validation':'local','draft_wire_format':draft_records.VERSION,'review_wire_format':REVIEW_ALIAS_VERSION,'constrained':True}
+             if model_id.casefold().startswith('ifm/k2-horizon') else {})
+ 
+     def complete(self, request: ModelRequest) -> ModelResponse:
+@@ -136,11 +171,16 @@
+         }
+         wire=request.response_schema.get(REVIEW_LINES_KEY)
+         if wire is not None:
+-            if (wire!=REVIEW_LINES_VERSION or request.task!='research_review'
++            if (wire not in {REVIEW_LINES_VERSION,REVIEW_ALIAS_VERSION} or request.task!='research_review'
+                     or not self.model_id.casefold().startswith('ifm/k2-horizon')):
+                 raise ModelUnavailable('Unsupported declared model response wire; no request was sent.',attribution={'not_sent':True})
+-            try:_review_line_properties(request.response_schema)
+-            except ValueError as exc:raise ModelUnavailable('Invalid native review wire; no request was sent.',attribution={'not_sent':True}) from exc
++            try:
++                _review_line_properties(request.response_schema)
++                review_schema=request.response_schema
++                if wire==REVIEW_ALIAS_VERSION:
++                    _,review_schema=_review_alias_wire(request.response_schema)
++                    body['messages'][1]['content']=_aliased_review_prompt(request.prompt,request.response_schema)
++            except (ValueError,KeyError,TypeError) as exc:raise ModelUnavailable('Invalid native review wire; no request was sent.',attribution={'not_sent':True}) from exc
+             body['messages'][0]['content']=(
+                 'Return exactly ONE compact JSON object PER LINE for each supplied native item_id. '
+                 'Each line is either a single exact requested item_id as the key mapping to text_support and reason, '
+@@ -151,7 +191,26 @@
+                 'Close each line object completely. Never escape the whole line as a JSON string. '
+                 'Saqr assembles the rows as {items:{item_id:{text_support,reason}}}; that canonical object MUST satisfy '
+                 'this complete schema. The canonical wrapper is for local validation only; NEVER emit it: '
+-                +json.dumps(request.response_schema))
++                +json.dumps(review_schema))
++            if wire==REVIEW_ALIAS_VERSION:
++                mapping=request.response_schema[REVIEW_ALIAS_KEY]
++                digest=hashlib.sha256(json.dumps(mapping,sort_keys=True,separators=(',',':')).encode()).hexdigest()
++                body['messages'][0]['content']=('Use only the supplied short item labels i1..i6 in your rows. '
++                    'They map exactly to native review items locally; do not generate internal hashes. '
++                    +body['messages'][0]['content']+' Packet binding metadata (never emit): '+digest)
++        draft_wire=request.response_schema.get(draft_records.KEY)
++        if draft_wire is not None:
++            if (draft_wire!=draft_records.VERSION or request.task!='research_plan'
++                    or not self.model_id.casefold().startswith('ifm/k2-horizon')
++                    or wire is not None):
++                raise ModelUnavailable('Unsupported declared draft wire; no request was sent.',attribution={'not_sent':True})
++            try:rows=draft_records.wire_schema(request.response_schema)
++            except (ValueError,KeyError,TypeError) as exc:
++                raise ModelUnavailable('Invalid native draft wire; no request was sent.',attribution={'not_sent':True}) from exc
++            instruction=draft_records.INSTRUCTION+json.dumps(rows,separators=(',',':'))
++            if len(instruction.encode())>len(json.dumps(request.response_schema,separators=(',',':')).encode())+1792:
++                raise ModelUnavailable('Draft wire exceeds its reserved input envelope; no request was sent.',attribution={'not_sent':True})
++            body['messages'][0]['content']=instruction
+         if request.reasoning_effort:
+             body["chat_template_kwargs"] = {
+                 "reasoning_effort": request.reasoning_effort
+@@ -301,10 +360,20 @@
+                     found = [tag for tag in ends for _ in range(raw.count(tag))]
+                     if len(found)>1 or require_boundary and len(found)!=1:
+                         raise ValueError('One explicit IFM final-answer boundary is required')
+-                    if found:raw = raw.partition(found[0])[2]
++                    if found:
++                        raw = raw.partition(found[0])[2]
++                        # Explicit records-v1 envelope observed at the IFM final
++                        # boundary. Strip no body prose, Markdown or JSON bytes.
++                        if request.response_schema.get(draft_records.KEY)==draft_records.VERSION and raw.startswith(' **\n\n'):
++                            raw=raw[len(' **\n\n'):]
+             if not isinstance(raw, str):
+                 raise TypeError('Response content must be text')
+-            if request.response_schema.get(REVIEW_LINES_KEY)==REVIEW_LINES_VERSION:
++            if request.response_schema.get(draft_records.KEY)==draft_records.VERSION:
++                content=draft_records.decode_records(raw,request.response_schema,
++                    loads=lambda line:json.loads(line,object_pairs_hook=_unique_object,parse_constant=_invalid_constant))
++            elif request.response_schema.get(REVIEW_LINES_KEY)==REVIEW_ALIAS_VERSION:
++                content=_decode_review_aliases(raw,request.response_schema)
++            elif request.response_schema.get(REVIEW_LINES_KEY)==REVIEW_LINES_VERSION:
+                 content=_decode_review_lines(raw,request.response_schema)
+             else:
+                 fenced = re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*', raw, re.S)
+--- before/backend/src/saqr/workflows/market_research.py
++++ backend/src/saqr/workflows/market_research.py
+@@ -462,7 +462,10 @@
+                             'response_schema_failed':saved['validation_stage']=='response_schema'}
+                         correction.queue_format(self.database,state,parent['id'],attribution,self._model_binding(),
+                             constrained=bool(self.model.research_protocol.get('constrained')),task=resume_format_task)
+-                status, reason = 'queued', 'Research will continue within the remaining allowance.'
++                recovered_unsent=correction.resume_unsent_format(self.database,case_id,state,self._model_binding(),connection) if status=='failed' else False
++                upgraded_wire=correction.upgrade_format_wire(self.database,case_id,state,self._model_binding(),connection,
++                    wire=self.model.research_protocol.get('draft_wire_format'),model_id=self.model.model_id) if status=='failed' and not recovered_unsent else False
++                status, reason = 'queued', ('The corrected draft format is queued once; previous failed corrections and charges remain saved.' if upgraded_wire else 'The proven-unsent format correction is queued once; its original failed action and all usage remain saved.' if recovered_unsent else 'Research will continue within the remaining allowance.')
+             if state.get('unified'):
+                 from saqr.workflows.research_authorization import control_children
+                 control_children(self.database,state,action,connection)
+@@ -623,7 +626,9 @@
+                         raise ValueError('Structured final review must be keyed by the requested item IDs')
+                     content['items']=[{**value,'item_id':key} for key,value in reviews.items()]
+                 candidate_refs=None
+-                native_completion=request.prompt_version in {'market-research-structured-v6-flat-native','market-research-correction-v5-flat-native'}
++                native_completion=request.prompt_version in {'market-research-structured-v6-flat-native','market-research-correction-v5-flat-native',
++                    'market-research-structured-v7-records-native','market-research-correction-v6-records-native',
++                    'market-research-structured-v8-records-native','market-research-correction-v7-records-native'}
+                 if native_completion and (not report_review_enabled(state) or not self.model.research_protocol.get('constrained') or 'outcome' in content):
+                     raise ValueError('Native completion requires its current protocol and no model-selected outcome')
+                 if not intake and not reviewing and request.response_schema.get('properties',{}).get('action',{}).get('anyOf'):
+@@ -1122,10 +1127,13 @@
+ 
+     def _review_request(self, case_id, state, batch, *, capacity=False):
+         request=self._review_request_native(case_id,state,batch,capacity=capacity)
+-        if (self.model.research_protocol.get('review_wire_format')=='json-lines-v2'
++        wire=self.model.research_protocol.get('review_wire_format')
++        if (wire in {'json-lines-v2','json-lines-v3-alias'}
+                 and request.prompt_version in {'market-research-review-structured-v6-native-basis',
+                     'market-research-review-structured-v7-native-basis','market-research-review-structured-v8-complete-context'}):
+-            schema=deepcopy(request.response_schema);schema['x-saqr-review-wire']='json-lines-v2'
++            schema=deepcopy(request.response_schema);schema['x-saqr-review-wire']=wire
++            if wire=='json-lines-v3-alias':
++                schema['x-saqr-review-aliases']={f'i{n+1}':key for n,key in enumerate(schema['properties']['items']['properties'])}
+             request=replace(request,response_schema=schema)
+         if order_rules.request_facts_enabled(state):
+             prefix,payload=request.prompt.rsplit('\n',1)
+@@ -1471,6 +1479,7 @@
+         keyed_quotes = bool(self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' and state.get('plan'))
+         derived_coverage = bool(state.get('unified') and order_rules.applies(state))
+         flat_draft = bool(keyed_quotes and derived_coverage and report_review_enabled(state))
++        draft_records = bool(flat_draft and order_rules.request_facts_enabled(state) and self.model.research_protocol.get('draft_wire_format')=='records-v2')
+         coverage_instruction = (
+             "Leave coverage and coverage_updates empty. The server derives the coverage summary from every receipt-linked retrieval_assessment condition; preserve every condition and its exact references. "
+             if derived_coverage else "")
+@@ -1705,9 +1714,26 @@
+                  'required':list(dict.fromkeys([*condition['required'],*branch['required']]))}
+                 for branch in condition['anyOf']]}
+         if keyed_quotes:schema['properties']['candidates']=schema['properties'].pop('candidates')
++        if draft_records:
++            # Only the explicitly declared current IFM wire changes. Assembly
++            # must pass the entire same canonical schema and native guards.
++            schema['x-saqr-draft-wire']='records-v2'
++            prefix,separator,body=prompt.partition('\n')
++            prefix=prefix.replace(structure_instruction,'Use the declared short records. Saqr derives completion locally only after full validation and review; do not emit outcome or qualification. ')
++            prefix=prefix.replace('Return candidates as one flat array.', 'The canonical candidates collection is a flat array.')
++            prefix=prefix.replace('Return one complete JSON object, without explanation or Markdown.', 'Emit the declared flat draft records, ending with the fixed end marker; no wrapper or nested draft.')
++            prefix=prefix.replace('Write retrieval_assessment at the root before candidates. Return candidates as a flat array, LAST.', 'Emit the declared assessment and condition records before supplier records; claims are separate supplier-keyed records.')
++            prefix=prefix.replace('When flat, use one candidates array, each supplier with its explicit quote_ref and empty questions; omit source_id, passage and outcome.', 'For the declared records wire use separate supplier records with explicit quote_ref and separate claim records; omit supplier source_id, passage, outcome and questions.')
++            prefix=prefix.replace('Each nested claim retains its own source_id and quote_ref.', 'Each separate claim record retains its own source_id and quote_ref.')
++            prefix=prefix.replace('Respond with JSON.', 'Respond with the declared JSON records wire.')
++            if context.get('draft_structure_instruction'):
++                context['draft_structure_instruction']='Use the declared header, assessment, condition, supplier, claim and update records, followed by the fixed end marker. No outer draft object. Preserve every retained public supplier/claim with its exact references. Every accepted correction requires complete re-review.'
++                body=json_text(context)
++            prompt=prefix+separator+body
++        if len(prompt.encode())>25000:raise ResearchContextLimit('Final research context exceeded its input limit before dispatch')
+         return ModelRequest(task='research_plan', case_id=case_id, prompt=prompt, response_schema=schema,
+-                            prompt_version=('market-research-correction-v5-flat-native' if flat_draft else 'market-research-correction-v4-draft-format' if keyed_quotes else 'market-research-correction-v2-exact-spans') if state.get('phase')=='repair' and context.get('public_review_feedback') else
+-                            'market-research-structured-v6-flat-native' if flat_draft else
++                            prompt_version=('market-research-correction-v7-records-native' if draft_records else 'market-research-correction-v5-flat-native' if flat_draft else 'market-research-correction-v4-draft-format' if keyed_quotes else 'market-research-correction-v2-exact-spans') if state.get('phase')=='repair' and context.get('public_review_feedback') else
++                            'market-research-structured-v8-records-native' if draft_records else 'market-research-structured-v6-flat-native' if flat_draft else
+                             'market-research-structured-v5-draft-format' if self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' else 'market-research-lean-v2', max_output_tokens=self.model_output_tokens, timeout_seconds=self.model_draft_timeout_seconds, reasoning_effort=self.model.research_protocol.get('draft_reasoning_effort',self.model_reasoning_effort))
+ 
+     def _tool(self, kind, pending, case_id, *, reranking_work=None):
+--- before/backend/src/saqr/workflows/research_correction.py
++++ backend/src/saqr/workflows/research_correction.py
+@@ -111,9 +111,9 @@
+ 
+ FORMAT_POLICY = 'public-draft-format-correction-v1'
+ FORMAT_INSTRUCTION = ('Regenerate the initial draft using only the same supplied saved public evidence. '
+-    'Return one complete JSON object matching the full schema. Write retrieval_assessment as a ROOT field '
+-    'before candidates; write candidates LAST using exactly the supplied array or object schema, then close '
+-    'the root object. Return finish or clarify only. This single counted correction grants no evidence '
++    'Follow exactly the currently declared response wire and full canonical schema. For draft records, emit one '
++    'complete object per line and the fixed end marker; otherwise return one complete JSON object. '
++    'Return finish or clarify only. This single counted correction grants no evidence '
+     'authority, collection, changed requirements or readiness. Every accepted draft still needs complete review.')
+ 
+ 
+@@ -158,7 +158,7 @@
+     return True
+ 
+ 
+-def format_guard(database, case_id, state, model_binding, connection=None, *, publication=False):
++def format_guard(database, case_id, state, model_binding, connection=None, *, publication=False, explicit_resume=False):
+     from saqr.storage.database import utc_now
+     from saqr.workflows.research_methods import report_review_enabled
+     from saqr.workflows.research_policy import source_check
+@@ -180,7 +180,7 @@
+     get=lambda sql,args:connection.execute(sql,args).fetchone() if connection else database.fetch_one(sql,args)
+     current=get('SELECT m.request_key,m.requirement_version,m.status,c.active_requirement_version,c.status case_status FROM market_research m JOIN cases c ON c.id=m.case_id WHERE m.case_id=?',(case_id,))
+     if (record.get('version')!=expected_policy or not report_review_enabled(state) or not current
+-            or current['status'] not in {'queued','running'} or current['case_status']=='stopped'
++            or (current['status'] not in {'queued','running'} and not (explicit_resume and current['status']=='failed' and (record.get('unsent_recovery_action_id') or record.get('wire_upgrade')))) or current['case_status']=='stopped'
+             or current['requirement_version']!=current['active_requirement_version']
+             or current['request_key']!=record.get('investigation_key')
+             or record.get('investigation_key')!=state.get('order',{}).get('investigation_key')
+@@ -218,9 +218,87 @@
+     if (not set(record['selected_source_ids'])<=set(public) or not order.receipt(database,case_id,state,connection)
+             or any(source_check(public[sid])['status']!='usable' for sid in record['selected_source_ids'])):
+         raise ValueError('Draft-format correction sources, freshness or receipt changed.')
+-    spent=get("SELECT COUNT(*) n FROM research_actions WHERE case_id=? AND request_key=? AND json_extract(input_json,'$.draft_format_correction_of') IS NOT NULL",(case_id,record['investigation_key']))['n']
+-    if spent!=(0 if record['status']=='pending' else 1):
++    if record.get('wire_upgrade'):
++        history=state.get('draft_format_history',[]);previous=history[0] if len(history)==1 else {}
++        if (record['wire_upgrade']!={'from':'records-v1','to':'records-v2','previous_model_binding':previous.get('model_binding')}
++                or previous.get('status')!='blocked' or inputs.get('draft_format_correction_of')!=previous.get('rejected_action_id')
++                or call['prompt_version']!='market-research-structured-v7-records-native'):
++            raise ValueError('The single declared draft-wire successor lost its exact failed parent history')
++    recovered=_proven_unsent_format(get,case_id,record) if record.get('unsent_recovery_action_id') else False
++    spent=get("SELECT COUNT(*) n FROM research_actions WHERE case_id=? AND request_key=? AND json_extract(input_json,'$.draft_format_correction_of')=?",(case_id,record['investigation_key'],record['rejected_action_id']))['n']
++    if spent!=(int(recovered)+(0 if record['status']=='pending' else 1)):
+         raise ValueError('The single draft-format correction is already used; no replay is allowed.')
++
++
++
++def _proven_unsent_format(get, case_id, record):
++    """A native unsent result is execution proof; unknown quantities stay unknown."""
++    action=get('SELECT * FROM research_actions WHERE id=? AND case_id=?',(record['unsent_recovery_action_id'],case_id))
++    inputs=read_json(action['input_json'],{}) if action else {};result=read_json(action['result_json'],{}) if action else {}
++    metadata=result.get('model') or {};call=get('SELECT * FROM model_calls WHERE id=?',(action['model_call_id'],)) if action and action['model_call_id'] else None
++    if (not action or action['kind']!='model' or action['status']!='failed' or action['request_key']!=record['investigation_key']
++            or action['usage_state']!='reported' or action['charged_units']!=0 or action['charged_credits']!=0
++            or inputs.get('draft_format_correction_of')!=record['rejected_action_id'] or inputs.get('task')!='research_plan'
++            or metadata.get('not_sent') is not True or metadata.get('attempt_id')!=action['model_call_id']
++            or result.get('received_response') or not call or call['case_id']!=case_id or call['operation_key']!=action['id']
++            or call['task']!='research_plan' or call['agent']!='research' or call['status']!='failed'
++            or call['prompt_version'] not in {'market-research-structured-v7-records-native','market-research-structured-v8-records-native'}
++            or not call['usage_receipt_sha256'] or call['interrupted_at'] is not None
++            or any(call[k] is not None for k in ('http_status','finish_reason','provider_outcome','provider_request_id','provider_response_id','input_units','output_units'))):
++        raise ValueError('Format correction recovery requires one exact zero-charge proven-unsent native action')
++    return True
++
++
++def resume_unsent_format(database, case_id, state, model_binding, connection):
++    """Only an explicit native Resume can recover one unsent format dispatch."""
++    record=state.get('draft_format_correction') or {}
++    if (not order.request_facts_enabled(state) or record.get('version')!=FORMAT_POLICY
++            or record.get('task')!='research_plan' or state.get('phase')!='research'
++            or record.get('status')!='blocked' or record.get('unsent_recovery_action_id')):return False
++    latest=connection.execute("SELECT * FROM research_actions WHERE case_id=? AND request_key=? ORDER BY rowid DESC LIMIT 1",(case_id,record['investigation_key'])).fetchone()
++    if not latest or read_json(latest['result_json'],{}).get('model',{}).get('not_sent') is not True:return False
++    candidate=deepcopy(state);candidate['draft_format_correction'].update(status='pending',unsent_recovery_action_id=latest['id'])
++    # Full original parent, source, quote, scope, access, model and deadline guards
++    # still run. Earlier actions/receipts are never edited or reclassified.
++    format_guard(database,case_id,candidate,model_binding,connection,explicit_resume=True)
++    state['draft_format_correction']=candidate['draft_format_correction'];state['pending']=None
++    return True
++
++
++
++def upgrade_format_wire(database, case_id, state, model_binding, connection, *, wire, model_id):
++    """One explicit v1→v2 wire successor; never a v2 retry or history reset."""
++    previous=state.get('draft_format_correction') or {}
++    if (wire!='records-v2' or not order.request_facts_enabled(state) or state.get('phase')!='research'
++            or previous.get('version')!=FORMAT_POLICY or previous.get('task')!='research_plan'
++            or previous.get('status')!='blocked' or previous.get('wire_upgrade') or state.get('draft_format_history')):return False
++    if (previous.get('model_binding')!=model_binding or previous.get('deadline')!=state.get('deadline')
++            or previous.get('authorization_hash')!=state.get('unified',{}).get('authorization_hash')
++            or previous.get('context_binding')!=order.binding(database,state,connection)
++            or previous.get('source_fingerprint')!=order.source_fingerprint(state)
++            or previous.get('quote_map_digest')!=order.digest(state.get('evidence_refs',{}))
++            or previous.get('selected_source_ids')!=state.get('selected_source_ids')):
++        raise ValueError('Draft-wire successor context changed; confirm a fresh investigation')
++    parent=connection.execute("SELECT * FROM research_actions WHERE case_id=? AND request_key=? ORDER BY rowid DESC LIMIT 1",(case_id,previous['investigation_key'])).fetchone()
++    result=read_json(parent['result_json'],{}) if parent else {};inputs=read_json(parent['input_json'],{}) if parent else {};meta=result.get('model') or {}
++    call=connection.execute('SELECT * FROM model_calls WHERE id=?',(parent['model_call_id'],)).fetchone() if parent and parent['model_call_id'] else None
++    if (not parent or parent['kind']!='model' or parent['status']!='failed'
++            or inputs.get('draft_format_correction_of')!=previous['rejected_action_id']
++            or inputs.get('task')!='research_plan' or inputs.get('source_ids')!=previous['selected_source_ids']
++            or not result.get('received_response') or result.get('validation_stage')!='response_schema'
++            or meta.get('not_sent') or meta.get('attempt_id')!=parent['model_call_id']
++            or not call or call['operation_key']!=parent['id'] or call['case_id']!=case_id
++            or call['model_id']!=model_id or call['agent']!='research' or call['task']!='research_plan'
++            or call['prompt_version']!='market-research-structured-v7-records-native'
++            or call['status']!='failed' or call['usage_state']!='reported' or not call['usage_receipt_sha256']
++            or call['http_status']!=200 or call['provider_outcome']!='response' or call['finish_reason']!='stop'
++            or call['error']!='response_schema' or call['interrupted_at'] is not None):return False
++    candidate=deepcopy(state);candidate['draft_format_history']=[deepcopy(previous)];candidate.pop('draft_format_correction')
++    if not queue_format(database,candidate,parent['id'],{**meta,'response_schema_failed':True},model_binding,constrained=True):return False
++    candidate['draft_format_correction']['wire_upgrade']={'from':'records-v1','to':'records-v2','previous_model_binding':previous['model_binding']}
++    format_guard(database,case_id,candidate,model_binding,connection,explicit_resume=True)
++    state['draft_format_history']=candidate['draft_format_history'];state['draft_format_correction']=candidate['draft_format_correction'];state['pending']=None
++    return True
+ 
+ 
+ def admit_format(database, case_id, state, latest, action_input, model_binding, connection):
+--- before/backend/src/saqr/workflows/research_privacy.py
++++ backend/src/saqr/workflows/research_privacy.py
+@@ -106,6 +106,7 @@
+     result['evidence_correction_feedback']=feedback(state)
+     result.pop('evidence_correction',None)
+     result.pop('draft_format_correction',None)
++    result.pop('draft_format_history',None)
+     return result
+ 
+ 
+--- /dev/null
++++ backend/src/saqr/model_service/providers/draft_records.py
+@@ -0,0 +1,135 @@
++"""Declared IFM draft records: lossless assembly, never malformed-JSON repair."""
++from copy import deepcopy
++from jsonschema import ValidationError
++
++KEY = 'x-saqr-draft-wire'
++VERSION = 'records-v2'
++# Every absent repeated record means an empty mutation list, not deleted saved work.
++LISTS = {'finding':'findings', 'finding_update':'finding_updates',
++         'open_point':'open_points', 'open_point_update':'open_point_updates',
++         'coverage':'coverage', 'coverage_update':'coverage_updates', 'removal':'removals'}
++
++
++def _shape(schema):
++    props = schema.get('properties', {})
++    if (schema.get(KEY) != VERSION or schema.get('type') != 'object'
++            or props.get('candidates', {}).get('type') != 'array'
++            or 'outcome' in props or 'candidate_ref' not in schema.get('$defs', {}).get('ResearchCandidate', {}).get('required', [])
++            or any(name not in props for name in (*LISTS.values(), 'retrieval_assessment'))):
++        raise ValueError('Draft records require the complete current flat native contract')
++    return props, schema['$defs']['ResearchCandidate']
++
++
++def wire_schema(schema):
++    """Describe each short record using the same frozen field definitions."""
++    props, candidate = _shape(schema)
++    header = {k:deepcopy(v) for k,v in props.items() if k not in {*LISTS.values(), 'candidates', 'retrieval_assessment'}}
++    def row(kind, fields, required):
++        return {'type':'object', 'properties':{'record':{'const':kind}, **fields},
++                'required':['record', *required], 'additionalProperties':False}
++    def object_schema(ref):
++        return deepcopy(schema['$defs'][ref.rsplit('/', 1)[-1]])
++    assessment = object_schema('#/$defs/RetrievalAssessment')
++    ap = {k:v for k,v in assessment['properties'].items() if k != 'conditions'}
++    supplier = {k:deepcopy(v) for k,v in candidate['properties'].items() if k not in {'claims', 'questions'}}
++    supplier['supplier_key'] = {'type':'string', 'pattern':r'^s[1-8]$'}
++    condition = object_schema('#/$defs/RetrievalCondition')
++    claim = object_schema('#/$defs/ResearchClaim')
++    rows = [row('header', header, ['action','rationale','plan']),
++            row('assessment', ap, [k for k in assessment['required'] if k != 'conditions']),
++            {'allOf':[row('condition', condition.get('properties', {}), condition.get('required', [])),
++                      {**condition, 'additionalProperties':True}]},
++            row('supplier', supplier, ['supplier_key', *[k for k in candidate['required'] if k not in {'claims','questions'}]]),
++            row('claim', {'supplier_key':{'type':'string','pattern':r'^s[1-8]$'}, **claim['properties']}, ['supplier_key', *claim['required']])]
++    # Conditional RetrievalCondition branches are kept intact; add the discriminator
++    # to each branch so strict additionalProperties rejects no legitimate row.
++    if 'anyOf' in condition:
++        rows[2] = {'anyOf':[row('condition', c['properties'], c['required']) for c in condition['anyOf']]}
++        # Conditions also carry native key-specific constraints at canonical validation.
++    for kind,name in LISTS.items():
++        item = props[name]['items']; item = object_schema(item['$ref']) if '$ref' in item else item
++        rows.append(row(kind, item['properties'], item['required']))
++    rows.append(row('end', {}, []))
++    # Include only referenced definitions, so the wire instruction does not
++    # duplicate the entire canonical contract inside every request.
++    result={'anyOf':rows};needed=set();pending=[rows]
++    while pending:
++        item=pending.pop()
++        if isinstance(item,list):pending.extend(item)
++        elif isinstance(item,dict):
++            ref=item.get('$ref')
++            if isinstance(ref,str) and ref.startswith('#/$defs/'):
++                name=ref.rsplit('/',1)[-1]
++                if name not in needed:
++                    needed.add(name);definition=deepcopy(schema['$defs'][name])
++                    result.setdefault('$defs',{})[name]=definition;pending.append(definition)
++            pending.extend(item.values())
++    return result
++
++
++INSTRUCTION = (
++    'Return JSON RECORDS, exactly one compact JSON object per line. No outer object/array, Markdown, blank lines or explanation. '
++    'First header: record=header plus action, rationale, exact native plan, and any non-list draft fields you need. '
++    'Second assessment: record=assessment plus retrieval_action_id, next_step and reason; do NOT nest conditions. '
++    'Then one record=condition per confirmed research_conditions key, with its exact request_key, area, status, source_refs, reason and gap_owner. '
++    'Use record=finding_update/open_point_update for explicit mutations; unchanged saved work is retained. '
++    'Use record=supplier with supplier_key=s1..s8 and the exact supplier fields, candidate_ref and quote_ref; NO claims/questions arrays. '
++    'For each claim emit a separate record=claim with the SAME supplier_key and that claim\'s own exact fields/source_id/quote_ref. '
++    'Place claims after their supplier. New suppliers have candidate_ref=""; updates copy an existing candidate_ref exactly. '
++    'Every retained public supplier and its retained claim keys must be explicitly addressed during correction. '
++    'Never emit derived outcome, coverage, questions or supplier qualification. '
++    'Last record MUST be exactly {"record":"end"}. Do not emit a row count; Saqr counts records and validates required native IDs itself. '
++    'Every line must independently match one row in the following wire schema. Saqr assembles the complete canonical decision '
++    'and validates its FULL original schema and exact native IDs/evidence before accepting ANY of it. '
++    'An absent repeated record means an empty mutation list; it does not remove saved material. '
++)
++
++
++def decode_records(text, schema, *, loads):
++    """Reject incomplete/ambiguous batches; construct only explicitly declared fields."""
++    props, candidate = _shape(schema)
++    lines = text.strip().split('\n')
++    if not 3 <= len(lines) <= 255:
++        raise ValidationError('Draft record batch is incomplete or exceeds its bound')
++    # No row is accepted on its own. The provider validates this complete wire
++    # schema and canonical object before producing a ModelResponse.
++    from jsonschema import Draft202012Validator
++    from referencing import Registry
++    validator = Draft202012Validator(wire_schema(schema), registry=Registry())
++    records = []
++    for line in lines:
++        value = loads(line)
++        validator.validate(value)
++        records.append(value)
++    if (records[0]['record'] != 'header' or records[1]['record'] != 'assessment'
++            or records[-1] != {'record':'end'}):
++        raise ValidationError('Draft records need one header, assessment and fixed final end marker')
++    result = {k:[] for k in LISTS.values()}
++    result.update(candidates=[])
++    result.update({k:v for k,v in records[0].items() if k != 'record'})
++    result['retrieval_assessment'] = {k:v for k,v in records[1].items() if k != 'record'}
++    result['retrieval_assessment']['conditions'] = []
++    suppliers = {}; conditions = set(); claim_keys = set()
++    for row in records[2:-1]:
++        kind = row['record']; value = {k:v for k,v in row.items() if k != 'record'}
++        if kind == 'condition':
++            if value['request_key'] in conditions:
++                raise ValidationError('Duplicate draft condition')
++            conditions.add(value['request_key'])
++            result['retrieval_assessment']['conditions'].append(value)
++        elif kind == 'supplier':
++            key = value.pop('supplier_key')
++            if key in suppliers:
++                raise ValidationError('Duplicate draft supplier key')
++            suppliers[key] = {**value, 'claims':[], 'questions':[]}
++            result['candidates'].append(suppliers[key])
++        elif kind == 'claim':
++            key = value.pop('supplier_key'); identity = (key, value['claim_key'])
++            if key not in suppliers or identity in claim_keys:
++                raise ValidationError('Orphan or duplicate draft claim')
++            claim_keys.add(identity); suppliers[key]['claims'].append(value)
++        elif kind in LISTS:
++            result[LISTS[kind]].append(value)
++        else:
++            raise ValidationError('Unexpected header, assessment or end inside a draft batch')
++    return result

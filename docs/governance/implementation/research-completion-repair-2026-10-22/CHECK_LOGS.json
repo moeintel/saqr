@@ -1,0 +1,38 @@
+[
+  {
+    "command": "cd backend && uv run pytest",
+    "exit_code": 0,
+    "private_log": "/Users/moe/.codex/private/saqr-completion-repair-2026-10-22/backend-full.log",
+    "sha256": "931e4cc546f52a5f79cae3477fa25c480e4468844de3245a5b9bcdb31423613d"
+  },
+  {
+    "command": "Focused correction, review, scan, IFM protocol and evidence-correction tests",
+    "exit_code": 0,
+    "private_log": "/Users/moe/.codex/private/saqr-completion-repair-2026-10-22/focused-final.log",
+    "sha256": "a7e91a7a3b17d6ddb755483eb44330bb40afb28e66d27ada131dd4e085394596"
+  },
+  {
+    "command": "All report issue tests after fixture synchronization",
+    "exit_code": 0,
+    "private_log": "/Users/moe/.codex/private/saqr-completion-repair-2026-10-22/report-regressions-repaired.log",
+    "sha256": "9dc3b6f249ba81f581c077b0503245490b7873e38580d7924525857fa678b7f1"
+  },
+  {
+    "command": "cd web && npm run check",
+    "exit_code": 0,
+    "private_log": "/Users/moe/.codex/private/saqr-completion-repair-2026-10-22/web-check.log",
+    "sha256": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771"
+  },
+  {
+    "command": "cd web && npm test",
+    "exit_code": 0,
+    "private_log": "/Users/moe/.codex/private/saqr-completion-repair-2026-10-22/web-tests.log",
+    "sha256": "9f1a4531bc7e462b6ff6ce1dbacb766ce97f28b1ca9ba7ea2e239aa57b2d071e"
+  },
+  {
+    "command": "cd web && npm run build",
+    "exit_code": 0,
+    "private_log": "/Users/moe/.codex/private/saqr-completion-repair-2026-10-22/web-build.log",
+    "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+  }
+]

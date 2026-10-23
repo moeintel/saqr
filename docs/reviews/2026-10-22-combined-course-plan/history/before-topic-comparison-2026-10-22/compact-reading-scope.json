@@ -1,0 +1,18 @@
+{
+  "request": "Make the new four-column reading layout more compact without losing readability",
+  "before": "Generous heading/cell spacing and a tall fixed header stack",
+  "after": "Tighter topic/week headings, smaller gaps and cell padding, compact header stack; all text remains visible and readable",
+  "required": [
+    "review.css",
+    "index.html: generated stylesheet fingerprint only"
+  ],
+  "optional": [],
+  "preserved": [
+    "All 98 topics, 1,176 wording fields and 392 percentage parts",
+    "One continuous four-column layout and visible done conditions",
+    "Saved choices, filters and current/previous column widths",
+    "Week/deep links, source disclosures and keyboard resizing",
+    "Master, original course text and other chat work"
+  ],
+  "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-compact-reading-2026-10-22"
+}

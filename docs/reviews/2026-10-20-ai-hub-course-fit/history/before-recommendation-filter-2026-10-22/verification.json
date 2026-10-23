@@ -1,0 +1,112 @@
+{
+  "date": "2026-10-22",
+  "weeks": 14,
+  "concepts": 80,
+  "columns": 6,
+  "renderedCopyFields": 1120,
+  "unchangedCopyFields": 960,
+  "newChoiceAndReasonFields": 160,
+  "choiceCounts": {
+    "use": 42,
+    "class": 18,
+    "later": 20
+  },
+  "workTypeCounts": {
+    "need": 19,
+    "check": 23,
+    "class": 29,
+    "defer": 9
+  },
+  "stylesheetControlsTestsAndResizeCodeUnchanged": true,
+  "allPriorConceptDataUnchanged": true,
+  "masterMatchesLock": true,
+  "protectedSourceFilesUnchanged": 20,
+  "previousViewPreserved": true,
+  "filesOutsideReviewWrittenByThisTask": [],
+  "concurrentExternalChangesObserved": [],
+  "browserCheck": {
+    "status": "Passed",
+    "all80ChoiceAndReasonPairsMatchStructuredReview": true,
+    "recommendationCounts": {
+      "Use in Saqr": 42,
+      "Try in class": 18,
+      "Later": 20
+    },
+    "savedChoicesPreserved": [
+      [
+        "decision-concept-01-01",
+        "use"
+      ],
+      [
+        "decision-concept-01-02",
+        "later"
+      ],
+      [
+        "decision-concept-01-03",
+        "use"
+      ],
+      [
+        "decision-concept-01-04",
+        "later"
+      ],
+      [
+        "decision-concept-01-05",
+        "test"
+      ],
+      [
+        "decision-concept-01-06",
+        "use"
+      ],
+      [
+        "decision-concept-01-07",
+        "use"
+      ],
+      [
+        "decision-concept-02-02",
+        "use"
+      ],
+      [
+        "decision-concept-02-03",
+        "use"
+      ]
+    ],
+    "filtersPreserved": {
+      "recommendation-filter": [
+        "need"
+      ],
+      "personal-filter": []
+    },
+    "columnWidthsPreserved": [
+      "9.78993%",
+      "14.8433%",
+      "19.0036%",
+      "19.7528%",
+      "21.9896%",
+      "14.6207%"
+    ],
+    "visibleSummary": "19 of 80 concepts · 9 personal choices",
+    "resizeHandles": 5,
+    "noPageHorizontalOverflow": true,
+    "consoleErrors": [],
+    "visualCheck": "Reviewer choice/reason at top of column four, with personal decisions retained in column six and previous work details below.",
+    "screenshot": {
+      "path": "preview.png",
+      "sha256": "6300ef3d1a380f17dd7385bda9cac3f85cc13f45fb96c2b70b1960ff39d81af0"
+    }
+  },
+  "focusedPreferenceTests": {
+    "command": "node --test docs/reviews/2026-10-20-ai-hub-course-fit/decision-controls.test.cjs",
+    "passed": 6,
+    "failed": 0
+  },
+  "archiveFilesVerified": 15,
+  "changedArchivedFiles": [
+    "index.html",
+    "build_review.py",
+    "review.json",
+    "scope.json",
+    "verification.json",
+    "preview.png"
+  ],
+  "masterSha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+}

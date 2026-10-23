@@ -1,0 +1,111 @@
+{
+  "date": "2026-10-22",
+  "weeks": 14,
+  "concepts": 80,
+  "columns": 6,
+  "renderedCopyFields": 960,
+  "allRowsReviewed": true,
+  "allOriginalCourseConceptsPreserved": true,
+  "originalRecommendationBasisAndConditionsPreserved": true,
+  "workTypeCounts": {
+    "need": 19,
+    "check": 23,
+    "class": 29,
+    "defer": 9
+  },
+  "decisionStorageFilterAndResizeCodeUnchanged": true,
+  "cellFormattingOnly": true,
+  "masterMatchesLock": true,
+  "protectedSourceFilesUnchanged": 20,
+  "previousViewPreserved": true,
+  "filesOutsideReviewWrittenByThisTask": [],
+  "concurrentExternalChangesObserved": [],
+  "browserCheck": {
+    "status": "Passed",
+    "all80RenderedBodiesMatchStructuredReview": true,
+    "rows": 80,
+    "visibleRows": 19,
+    "clearCellLabels": 640,
+    "savedChoicesPreserved": [
+      [
+        "decision-concept-01-01",
+        "use"
+      ],
+      [
+        "decision-concept-01-02",
+        "later"
+      ],
+      [
+        "decision-concept-01-03",
+        "use"
+      ],
+      [
+        "decision-concept-01-04",
+        "later"
+      ],
+      [
+        "decision-concept-01-05",
+        "test"
+      ],
+      [
+        "decision-concept-01-06",
+        "use"
+      ],
+      [
+        "decision-concept-01-07",
+        "use"
+      ],
+      [
+        "decision-concept-02-02",
+        "use"
+      ],
+      [
+        "decision-concept-02-03",
+        "use"
+      ]
+    ],
+    "filtersPreserved": {
+      "recommendation-filter": [
+        "need"
+      ],
+      "personal-filter": []
+    },
+    "columnWidthsPreserved": [
+      "9.78993%",
+      "14.8433%",
+      "19.0036%",
+      "19.7528%",
+      "21.9896%",
+      "14.6207%"
+    ],
+    "visibleSummary": "19 of 80 concepts · 9 personal choices",
+    "resizeHandles": 5,
+    "noPageHorizontalOverflow": true,
+    "consoleErrors": [],
+    "visualCheck": "Existing weekly table, short muted labels, visible current status, and emphasized build step; no extra columns, cards or controls.",
+    "screenshot": {
+      "path": "preview.png",
+      "sha256": "1ddd0136d7949621ef1374cdd20815fe8ae12195bea8e8e94d0532c01c4965d7"
+    }
+  },
+  "focusedPreferenceTests": {
+    "command": "node --test docs/reviews/2026-10-20-ai-hub-course-fit/decision-controls.test.cjs",
+    "passed": 6,
+    "failed": 0
+  },
+  "archiveFilesVerified": 15,
+  "changedArchivedFiles": [
+    "index.html",
+    "build_review.py",
+    "review.css",
+    "review.json",
+    "concrete_work.py",
+    "decision_tradeoffs.py",
+    "concise_copy.py",
+    "current_build_status.py",
+    "scope.json",
+    "verification.json",
+    "preview.png"
+  ],
+  "masterSha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+}

@@ -1,0 +1,74 @@
+{
+  "status": "Implemented native planner in a disposable in-memory saved-state copy; not a semantic verdict or live validation.",
+  "copy_changes": [
+    "Only this in-memory copy uses the approved current review-policy version; the expired original remains unchanged."
+  ],
+  "material_items": 34,
+  "requests": [
+    {
+      "stage": "direct",
+      "items": 6,
+      "prompt_bytes": 16676,
+      "schema_bytes": 3465
+    },
+    {
+      "stage": "direct",
+      "items": 6,
+      "prompt_bytes": 15351,
+      "schema_bytes": 3494
+    },
+    {
+      "stage": "direct",
+      "items": 6,
+      "prompt_bytes": 14566,
+      "schema_bytes": 3390
+    },
+    {
+      "stage": "direct",
+      "items": 6,
+      "prompt_bytes": 5192,
+      "schema_bytes": 3153
+    },
+    {
+      "stage": "direct",
+      "items": 6,
+      "prompt_bytes": 5010,
+      "schema_bytes": 3153
+    },
+    {
+      "stage": "direct",
+      "items": 2,
+      "prompt_bytes": 3613,
+      "schema_bytes": 1161
+    },
+    {
+      "stage": "scan",
+      "items": 2,
+      "prompt_bytes": 22958,
+      "schema_bytes": 3329
+    },
+    {
+      "stage": "scan",
+      "items": 2,
+      "prompt_bytes": 23449,
+      "schema_bytes": 3445
+    },
+    {
+      "stage": "adjudicate",
+      "items": 2,
+      "prompt_bytes": 24166,
+      "schema_bytes": 1265
+    }
+  ],
+  "review_calls": 9,
+  "largest_prompt_bytes": 24166,
+  "ceiling": 25000,
+  "conservative_model_units": 470180,
+  "review_timeout_envelope_seconds": 540,
+  "sources_unchanged": true,
+  "original_expired_deadline_preserved": true,
+  "model_calls": 0,
+  "http_calls": 0,
+  "runtime_db_writes": 0,
+  "private_data_changes": 0
+}

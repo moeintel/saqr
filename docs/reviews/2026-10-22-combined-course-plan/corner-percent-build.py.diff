@@ -1,0 +1,46 @@
+--- before/build.py
++++ after/build.py
+@@ -80,13 +80,13 @@
+     if row['choice']=='class':assert shares['class'] and not shares['add_check'] and not shares['later']
+     if row['choice']=='later':assert shares['later']==100
+     row['rowCoverage']={'parts':parts,'percentages':shares,'basis':'Four named parts, 25% each; component coverage, not readiness or effort'}
+-    result='<div class="row-coverage"><p class="row-percent-main"><strong data-row-percentage="exists">'+str(shares['exists'])+'% present</strong></p>'
++    result='<details class="row-coverage row-parts"><summary title="Show the four listed parts behind this percentage; this is not product completion or readiness." aria-label="'+escape(row['id']+': '+str(shares['exists'])+'% present. Show the four-part breakdown.',quote=True)+'"><strong data-row-percentage="exists">'+str(shares['exists'])+'%</strong><span>present</span></summary><div class="coverage-details"><p class="coverage-explanation">Four listed parts, 25% each. This counts the named parts present, not product completion or readiness.</p>'
+     for key in ('add_check','class','later'):
+         if shares[key]:result+='<p class="row-percent-rest" data-row-percentage="'+key+'">'+str(shares[key])+'% '+escape(ROW_LABELS[key].lower())+'</p>'
+-    result+='<details class="work-detail row-parts"><summary>See the 4 parts · 25% each</summary><ul>'
++    result+='<ul>'
+     for part in parts:
+         result+='<li data-part-status="'+part['status']+'"><strong>'+escape(ROW_LABELS[part['status']])+'</strong> · '+escape(part['label'])+'</li>'
+-    return result+'</ul></details></div>'
++    return result+'</ul></div></details>'
+ 
+ 
+ def render_body(group_id,items):
+@@ -100,7 +100,7 @@
+         row['coverage']=coverage_for(row)
+         expected.update({(cid,key):value for key,value in values.items()})
+         meta='<p class="point-reference">'+link('#'+row['anchor'],cid)+'<span class="relation-label">'+escape(RELATIONS[row['relation']])+'</span></p>'
+-        courses=meta+field('course-title',values['course-title'],'h3','cell-lead')
++        courses='<div class="concept-top">'+meta+row_percentages(row)+'</div>'+field('course-title',values['course-title'],'h3','cell-lead')
+         courses+=field('course-meaning',values['course-meaning'],'p','course-meaning')
+         source=''
+         if row['course']=='nlp':
+@@ -119,7 +119,7 @@
+         else:
+             a=AI_ROWS[cid]
+             source='<details class="work-detail course-source"><summary>Course link</summary>'+field('connection',values['connection'],'p','connection')+'<p>'+link('/ai-production-course-plan.html#'+a['anchor'],'Production source row ↗',True)+'</p></details>'
+-        courses+=row_percentages(row)+'<div class="topic-sources">'+source+evidence(row['evidence'])+'</div>'
++        courses+='<div class="topic-sources">'+source+evidence(row['evidence'])+'</div>'
+         current='<div class="cell-notes">'+field('now',values['now'],'p','cell-section')+block('Still missing:','gap',values['gap'])+'</div>'
+         plan='<div class="cell-notes">'+field('choice',CHOICES[row['choice']],'strong','decision-title choice-'+row['choice'])+field('action',values['action'],'p','cell-section')+block('Check:','done',values['done'])+'</div>'
+         value='<div class="cell-notes decision-notes"><p class="cell-section">'+field('gain',values['gain'])+' '+field('cost',values['cost'])+'</p><p class="cell-section"><strong class="cell-label label-leave">Leave out:</strong> '+field('leave',values['leave'])+' '+field('why',values['why'])+'</p></div>'
+@@ -177,7 +177,7 @@
+     return '<div class="index-row"><span class="index-label">'+label+'</span><div class="index-links">'+''.join(anchors)+'</div><span class="index-note">'+note+'</span></div>'
+ indexes=week_index('nlp','Applied NLP',NLP['weeks'],'47 topics · overlaps included')
+ indexes+=week_index('production','AI in Production',[w for w in AI['weeks'] if any(r['course']=='production' and r['week']==w['week'] for r in rows)],'51 additional topics')
+-summary='<details id="coverage-summary" class="coverage-summary row-percentage-guide"><summary>What the row percentages mean</summary><p>Each row lists <strong>4 named parts, worth 25% each</strong>. Its percentages show which listed parts are present, need adding/checking, belong to a class test, or are left out. Open “See the 4 parts” to check the basis.</p><p class="coverage-note">“Present” means the named code, document or test record exists; it does not mean the feature passed real-case tests. Counting these four items does not measure how complete, ready or difficult the product is. For Class/Later rows, the parts describe the proposed experiment or excluded feature, not everything Saqr already has. Your saved choices are unchanged.</p></details>'
++summary='<details id="coverage-summary" class="coverage-summary row-percentage-guide"><summary>What the row percentages mean</summary><p>Each row lists <strong>4 named parts, worth 25% each</strong>. Its percentages show which listed parts are present, need adding/checking, belong to a class test, or are left out. Select a concept’s percentage to see the four parts.</p><p class="coverage-note">“Present” means the named code, document or test record exists; it does not mean the feature passed real-case tests. Counting these four items does not measure how complete, ready or difficult the product is. For Class/Later rows, the parts describe the proposed experiment or excluded feature, not everything Saqr already has. Your saved choices are unchanged.</p></details>'
+ 
+ html=template.replace('COVERAGE_SUMMARY',summary).replace('INDEXES',indexes).replace('CSS',sha(OUT/'review.css')[:12]).replace('SECTIONS',''.join(sections))
+ (OUT/'index.html').write_text(html)

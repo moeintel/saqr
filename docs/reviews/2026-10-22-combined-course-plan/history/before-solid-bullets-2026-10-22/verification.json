@@ -1,0 +1,36 @@
+{
+  "status": "Static checks passed; browser checks pending",
+  "nlpWeeks": 14,
+  "nlpConcepts": 47,
+  "aiProductionPointsCovered": 80,
+  "decisionRows": 63,
+  "retainedConcepts": 98,
+  "renderedFields": 1176,
+  "relationships": {
+    "shared": 13,
+    "related": 23,
+    "nlp": 11,
+    "production": 51
+  },
+  "masterExact": true,
+  "protectedFilesExact": 796,
+  "concurrentChangesNotWrittenByThisTask": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/providers/transport.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/research_privacy.py",
+    "backend/src/saqr/workflows/research_review.py",
+    "backend/src/saqr/workflows/unified_research.py",
+    "docs/architecture.md",
+    "five-agents-concepts.html",
+    "web/src/settings-center.js"
+  ],
+  "filesWrittenOutsideNewReview": [],
+  "noRuntimeModelOrCollectionAction": true,
+  "noSavedChoicesChanged": true
+}

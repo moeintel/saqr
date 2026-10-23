@@ -1,0 +1,70 @@
+{
+  "status": "implementation_checks_passed_native_test_failed",
+  "focused_passed": 34,
+  "new_regressions": 12,
+  "candidate_schema_checks": 6,
+  "equivalence_cases": 1056,
+  "native_test": "failed_two_180_second_draft_timeouts",
+  "lease_regressions": 3,
+  "frontend": {
+    "tests_passed": 609,
+    "check": "pass",
+    "build": "pass"
+  },
+  "backend": {
+    "passed": 1418,
+    "failed": 0,
+    "warnings": 3,
+    "seconds": 411.14
+  },
+  "checked_at": "2026-10-22T15:10:13.194569+00:00",
+  "logs": {
+    "focused-final.log": {
+      "sha256": "bf8a0e3e2a4130dc01035527c95e1bcadc2651667f1331179a9341ac5519fb28",
+      "private_log_preserved": true
+    },
+    "backend-full-final.log": {
+      "sha256": "3904cddeddc2e406250f7c4d0e1416a3946ebf61ec13cd0cf68f4aa1edc97a59",
+      "private_log_preserved": true
+    },
+    "web-check-final.log": {
+      "sha256": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+      "private_log_preserved": true
+    },
+    "web-tests-final.log": {
+      "sha256": "906718fa184cb1aa46247a25b0a6216bfbe7fd64cbaed2ed70541388601d8063",
+      "private_log_preserved": true
+    },
+    "web-build-final.log": {
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "private_log_preserved": true
+    },
+    "lease-candidate.log": {
+      "sha256": "ffb23bb2abea2d5f26f9099bc8dee5b5866c51502730b7875c610dad0709b41e",
+      "private_log_preserved": true
+    },
+    "candidate-checks.log": {
+      "sha256": "4817b55735935ee506c92fab428fcf5f8ce2fc4f7d23e7d4f5aabb3e53205f40",
+      "private_log_preserved": true
+    },
+    "web-check-measured.log": {
+      "sha256": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+      "private_log_preserved": true
+    },
+    "web-tests-measured.log": {
+      "sha256": "081d74c202be6d02e0702de5ea5c18b515f106c540034b406985d0ba6807632d",
+      "private_log_preserved": true
+    },
+    "web-build-measured.log": {
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "private_log_preserved": true
+    }
+  },
+  "native_validation": "NATIVE_VALIDATION.json",
+  "full_output_private": true,
+  "frontend_measurement_sync": {
+    "check": "pass",
+    "tests_passed": 609,
+    "build": "pass"
+  }
+}

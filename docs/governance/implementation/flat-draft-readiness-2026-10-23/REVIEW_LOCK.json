@@ -1,0 +1,38 @@
+{
+  "status": "PROPOSED_NOT_APPLIED",
+  "files": {
+    "index.html": "0c32cd5170f6412dd87d833cd2eb4adf984faa290726ebb0a040b336e4cc81d0",
+    "architecture.svg": "76d563ad3252dc67ad86fafe207aea5fa4506b1cb18af1dd0378bc9ae2ffaf22",
+    "architecture.png": "1ff754c179d5f7feb07aeae7a3e2855f936358a29b110127b691d052b6ad562a",
+    "SOURCE.diff": "83ed72702e8621af0d0edb79cd4a4fcdd4340862c512d83fe019a20fac48fada",
+    "TESTS.diff": "1d4b1f80fe3ccd2b6638628b6c0f8529f09cb3b15188f3b8a6da73cd6b6d943a",
+    "NEW_TEST.py": "6d1c82a18e22683a3e7fa3f23c9a10a442caf073f9f9b07d0ca01ca7cff8fe8a",
+    "PROPOSAL.json": "bb587225450562532b229fc1eccadddb910888d50417f6d0cec1a947cb937ec3",
+    "TEST_BOUNDS.json": "b8291a328a5fe4fcfef748f878db8dba8b520ea5b23739422c1f63c31b3d2f01",
+    "AFFECTED_REPRESENTATIONS.json": "24bc24485f01efa89005fa133d04e09d87c02197880f7a6de7cdbf0bc7d115df",
+    "OFFLINE_PROBE.json": "86d2718f163cc59885225cfa6f91f31749b1e941a9e3a2280528f23caa90f046",
+    "VERIFICATION.json": "43af306c2c2874a8753db992acd081a6eb1eade13ac89f5b8a45a5f175ba86de",
+    "SOURCE_BEFORE.json": "5fc83a6c1712c9c284409456752daba71a1e8267044229e2d2e28fb152de75c1",
+    "SOURCE_CANDIDATE.json": "a35615b54fc396aaea787248875d62974a7bb9cc9974001336dd533596f24cab",
+    "TESTS_BEFORE.json": "e5fb625c5db1504c7c14542b316d22047b5dca311154f93836efbb6c364ef19d",
+    "TEST_CANDIDATE.json": "3b07ec88308fe2cb7deef8186de79c0973e04aab5b74f25c5c070a9852e3a7c6",
+    "REPRESENTATIONS_BEFORE.json": "cb101fb1822b7d040939f4ba37106fd734f542fe2504224b966dde9e84c51a0a",
+    "LOCKED_BEFORE.json": "584c761643ecb79fd21faf915f701506bb2b1aa93c1162639441ba872f668810",
+    "RUNTIME_SOURCE_BEFORE.json": "821a3e8fa2026a4ad13e566f11e2c1e96bc30c1483cf829f1113b0576ecc22a6",
+    "CONCEPT_BEFORE.json": "5b5f90279dcf1a5e74d3d9729ce338143a825bc1f50762cc97334d56e5c40ff4",
+    "NATIVE_BASELINE.json": "a7b356d9b790bf89bec59c5b4119f272c154c57d6f61654ca1b85c04d3b2edd8",
+    "focused.xml": "113b43f4874aee14823376defa11b32ca195cbf507ae2f8052919050c1153867"
+  },
+  "source_files": {
+    "backend/src/saqr/workflows/market_research.py": "ce34e04ee04817800aa6ff01eeff23e0028b7b9931ff958ee80f202d0f057da5",
+    "backend/src/saqr/workflows/research_methods.py": "b63207062e46bd563975f0bc51fd9dc2b1a762b71b3fdf62f1181930adcc2886",
+    "backend/src/saqr/workflows/research_correction.py": "8d7ac7d994806638d2a2347f69c96f49abbb2cc4e06d889ab471168d6290defe",
+    "backend/src/saqr/workflows/research_privacy.py": "ee7e7aa3f79fbdbec058700e5a33559a52ecca5276d0774264211c54781c109b"
+  },
+  "test_files": {
+    "tests/integration/test_draft_format_correction.py": "bae14709a7ead7a78a5f1f5df8f184ae6fafb05056a2d207f293f922088d39ea",
+    "tests/integration/test_flat_draft_completion.py": "6d1c82a18e22683a3e7fa3f23c9a10a442caf073f9f9b07d0ca01ca7cff8fe8a"
+  },
+  "execution_authority": false,
+  "next_action": "Explicit approval of this concrete bounded repair and one fresh Saved-only test."
+}

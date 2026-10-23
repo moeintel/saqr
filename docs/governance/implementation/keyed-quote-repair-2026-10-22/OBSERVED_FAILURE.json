@@ -1,0 +1,43 @@
+{
+  "quote_reference_repair": {
+    "fresh_draft_accepted": true,
+    "explicit_quote_groups": 2,
+    "supplier_records": 2,
+    "native_quotes_and_source_roles_accepted": true,
+    "original_old_answer_imported": false,
+    "duration_seconds": 120.416
+  },
+  "failure": {
+    "stage": "fourth_direct_material_review_response",
+    "http_status": 200,
+    "finish_reason": "stop",
+    "request_seconds": 4.071,
+    "complete_local_final_json_parse": "failed",
+    "not_a_timeout": true,
+    "not_an_output_limit": true,
+    "raw_reasoning_saved": false,
+    "malformed_final_text_saved": false,
+    "exact_parse_cause": "Not established: current safe observer records failure but does not retain malformed final text or distinguish syntax, duplicate-key or non-finite-value rejection. No speculative parser repair was applied.",
+    "accepted_review_batches": 3,
+    "settled_material_items": 18,
+    "total_material_items": 33,
+    "complete_plan_steps": 9,
+    "supported_so_far": 17,
+    "unsupported_so_far": 1,
+    "full_review_complete": false,
+    "correction_started": false,
+    "technical_stop_obeyed": true,
+    "retry_or_continuation": false
+  },
+  "privacy": {
+    "private_suppliers_unchanged": 616,
+    "directory_records_unchanged": 2414,
+    "owner_reads": 616,
+    "other_active_principals_tested": 1,
+    "other_principal_denials": 616,
+    "needs_review_preserved": true,
+    "private_name_matches": 0,
+    "private_sources_transmitted": 0
+  },
+  "no_new_run_authorized": true
+}

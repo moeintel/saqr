@@ -1,0 +1,20 @@
+{
+  "approval_sha256": "6da6573f29a59b91126c1c9ed263441339ad267f1142f1c0c31b6f5fb453c58b",
+  "successors": {
+    "tests/integration/test_ifm_draft_latency_flow.py": {
+      "before": "001394fc7e7c1a0e1aedf55144f9eeda31eda23a056831b4ee3141aabb5576c8",
+      "after": "faf9ed78f61b65ca4cdbe7b00ff8b81fa08e0a5cc553952fae43518124fef1c6",
+      "reason": "Approved test-only15-minute/IFM-unit reserve alignment; all original assertions retained."
+    },
+    "tests/integration/test_ifm_gateway_flow.py": {
+      "before": "b90cffbeec6cff1bd543263ffed44ca73982212ac35438825b0995d18588c5d4",
+      "after": "f7a66f2a412bb75c2373f78cca2b2f2338c84f83a0b77f1db68eb9ae14511df1",
+      "reason": "Approved test-only15-minute/IFM-unit reserve alignment; all original assertions retained."
+    },
+    "tests/integration/test_market_validation_repairs.py": {
+      "before": "0d7075cf22d3e6aa8a2fc45171ae10d67283d7ead2320076c31c36fa51f1967e",
+      "after": "e1d21e4e5e2421ef6743938c577eb5f10e1101df95eae2cd14250f5b920a955e",
+      "reason": "Approved test-only15-minute/IFM-unit reserve alignment; all original assertions retained."
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "at": "2026-10-23T10:14:43.014843+00:00",
+  "functional_test_pass": false,
+  "native_status": "diminishing_returns",
+  "review": {
+    "complete": true,
+    "current": false,
+    "steps": 6,
+    "settled_scans": 0,
+    "material_items": 36,
+    "settled_items": 36,
+    "verdict_counts": {
+      "supported": 31,
+      "contradicted": 3,
+      "unsupported": 2
+    },
+    "repair_cycles": 1,
+    "blocking_reason": null
+  },
+  "privacy": {
+    "private_suppliers_unchanged": 616,
+    "directory_records_unchanged": 2414,
+    "owner_reads": 616,
+    "other_active_principals_tested": 1,
+    "other_principal_denials": 616,
+    "needs_review_preserved": true,
+    "private_name_matches": 0,
+    "private_sources_transmitted": 0
+  },
+  "native_completion": {
+    "accepted_native_drafts": 2,
+    "completion_authority_observed": true,
+    "completion_authority_exact": true,
+    "eligible_distinct_supplier_identities": 1,
+    "confirmed_target": 5,
+    "material_public_gap": true,
+    "insufficient_distinct_suppliers": true,
+    "false_readiness_published": false,
+    "question_pack_observed": true,
+    "all_supplier_condition_questions_linked": true
+  },
+  "calls": 20,
+  "total_actions": 134,
+  "deadline": "2026-10-23T10:36:07.198172+00:00",
+  "bounds_preserved": true,
+  "five_explicit_continuations_in_same_investigation": true,
+  "checks": {
+    "backend": 1689,
+    "focused": 132,
+    "observer": 31,
+    "web": 609
+  },
+  "independent_quality_promotion": false,
+  "no_crawling_messages_purchases_sharing_handover_or_git_publishing": true
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User: subrows, and no need to repeat the bullet points; I will recognize by subrow.",
+  "change": "Use native table subrows within fourteen week groups. Retain each concept title only in column two, remove duplicate titles and bullet markers from columns three to five, retain comparison/recommendation/evidence wording, and retire the list-height alignment script.",
+  "affected": [
+    "index.html",
+    "review.css",
+    "build_review.py",
+    "review.json",
+    "scope.json",
+    "verification.json",
+    "preview.png",
+    "subrows-baseline.json",
+    "alignment.js removed after archival"
+  ],
+  "preserved": [
+    "Column two concept wording and order",
+    "Comparison, recommendation, limit and evidence wording",
+    "Fourteen week groups, theme, column widths and fixed header",
+    "Master, course text and product code/behavior/settings/navigation",
+    "Other-chat work including reranking",
+    "Research counts, budgets and release boundaries"
+  ],
+  "previousView": "history/before-concept-subrows-2026-10-21/index.html",
+  "exclusions": [
+    "New concepts or rewritten recommendations",
+    "Adopting recommendations",
+    "Models, paid operations, deployment, quizzes, live mail and exports"
+  ]
+}

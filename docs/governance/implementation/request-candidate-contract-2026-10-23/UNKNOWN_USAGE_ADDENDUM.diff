@@ -1,0 +1,68 @@
+--- a/backend/src/saqr/workflows/research_correction.py
++++ b/backend/src/saqr/workflows/research_correction.py
+@@ -125,13 +125,14 @@
+     """One known received draft/review format failure, never an uncertain retry."""
+     from saqr.workflows.research_methods import report_review_enabled
+     reviewing=task=='research_review'
++    quantity_unknown_allowed=reviewing or order.request_facts_enabled(state)
+     if (task not in {'research_plan','research_review'} or not constrained or not report_review_enabled(state)
+             or state.get('phase')!=('review' if reviewing else 'research')
+             or state.get('draft_format_correction') or state.get('evidence_correction')
+             or attribution.get('provider_outcome')!='response' or attribution.get('http_status')!=200
+             or attribution.get('finish_reason')!='stop' or not attribution.get('attempt_id')
+             or attribution.get('not_sent') or not any(attribution.get(k) for k in ('response_json_failed','response_schema_failed'))
+-            or any((attribution.get(k) is None and not reviewing) or attribution.get(k) is not None and
++            or any((attribution.get(k) is None and not quantity_unknown_allowed) or attribution.get(k) is not None and
+                 (not isinstance(attribution[k],int) or isinstance(attribution[k],bool) or attribution[k]<0)
+                 for k in ('input_units','output_units'))):return False
+     if reviewing:
+@@ -148,6 +149,8 @@
+         'quote_map_digest':order.digest(state.get('evidence_refs',{})),
+         'context_binding':order.binding(database,state),'source_fingerprint':order.source_fingerprint(state),
+         'model_binding':model_binding,'deadline':state['deadline'],'authorization_hash':state['unified']['authorization_hash']}
++    if not reviewing and any(attribution.get(k) is None for k in ('input_units','output_units')):
++        state['draft_format_correction']['usage_policy']='current-draft-full-reservation-v1'
+     if reviewing:
+         state['draft_format_correction'].update(review_batch=batch,review_fingerprint=review['fingerprint'],
+             review_plan_digest=order.digest(review['plan']))
+@@ -162,6 +165,7 @@
+     record=state.get('draft_format_correction') or {}
+     if not record:return
+     task=record.get('task','research_plan');reviewing=task=='research_review'
++    quantity_unknown_allowed=reviewing or (order.request_facts_enabled(state) and record.get('usage_policy')=='current-draft-full-reservation-v1')
+     expected_policy=REVIEW_FORMAT_POLICY if reviewing else FORMAT_POLICY
+     if task not in {'research_plan','research_review'}:raise ValueError('Invalid format correction task')
+     if reviewing:
+@@ -204,7 +208,7 @@
+             or not call or call['operation_key']!=parent['id'] or call['case_id']!=case_id
+             or call['task']!=task or call['agent']!='research' or call['status']!='failed'
+             or call['requirement_version']!=current['requirement_version']
+-            or call['usage_state'] not in ({'reported','unknown'} if reviewing else {'reported'})
++            or call['usage_state'] not in ({'reported','unknown'} if quantity_unknown_allowed else {'reported'})
+             or call['usage_state']=='unknown' and (parent['usage_state']!='estimated'
+                 or parent['reserved_units']<=0 or parent['charged_units']<parent['reserved_units'])
+             or call['provider_outcome']!='response' or call['http_status']!=200 or call['finish_reason']!='stop'
+--- a/backend/src/saqr/workflows/market_research.py
++++ b/backend/src/saqr/workflows/market_research.py
+@@ -450,15 +450,18 @@
+                 state['scope'] = 'internal_only' if isinstance(self.search,DisabledSearchAdapter) else state['scope']
+                 # Explicit resume may repair one exact known received review-format
+                 # failure; no inferred JSON, source changes or uncertain retry.
+-                if status=='failed' and state.get('phase')=='review' and not state.get('draft_format_correction'):
++                resume_format_task=('research_review' if state.get('phase')=='review' else
++                    'research_plan' if state.get('phase')=='research' and order_rules.request_facts_enabled(state) else None)
++                if status=='failed' and resume_format_task and not state.get('draft_format_correction'):
+                     parent=connection.execute("SELECT * FROM research_actions WHERE case_id=? AND request_key=? AND kind='model' ORDER BY rowid DESC LIMIT 1",(case_id,row['request_key'])).fetchone()
+                     saved=read_json(parent['result_json'],{}) if parent else {}
+-                    if saved.get('received_response') and saved.get('validation_stage') in {'invalid_json','response_schema'}:
++                    if (parent and read_json(parent['input_json'],{}).get('task')==resume_format_task and saved.get('received_response')
++                            and saved.get('validation_stage') in {'invalid_json','response_schema'}):
+                         attribution={**saved.get('model',{}),
+                             'response_json_failed':saved['validation_stage']=='invalid_json',
+                             'response_schema_failed':saved['validation_stage']=='response_schema'}
+                         correction.queue_format(self.database,state,parent['id'],attribution,self._model_binding(),
+-                            constrained=bool(self.model.research_protocol.get('constrained')),task='research_review')
++                            constrained=bool(self.model.research_protocol.get('constrained')),task=resume_format_task)
+                 status, reason = 'queued', 'Research will continue within the remaining allowance.'
+             if state.get('unified'):
+                 from saqr.workflows.research_authorization import control_children

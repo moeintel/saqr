@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-19",
+  "gitHead": "d8df81f",
+  "scope": "Read-only re-verification after user challenged the Outreach & Negotiation implementation description. No proposal or product edits.",
+  "runtimeObservation": {
+    "endpoint": "http://127.0.0.1:4310/api/runtime-status",
+    "status": "ok",
+    "mailbox": "sandbox",
+    "external_actions": "disabled",
+    "method": "Read-only GET; no credentials, messages or model/source calls"
+  },
+  "confirmedPresent": [
+    "API and worker explicitly construct SandboxMailbox; its send writes local JSON files.",
+    "Automatic coordinated RFQ/clarification templates, durable outbox, waits and bounded timed follow-ups.",
+    "Explicit request_revision message action with recipient, authority and negotiation-round checks at staging/dispatch.",
+    "Supplier-reply event intake, duplicate suppression, source-linked quotation revisions and workflow wake/resume.",
+    "Raw replies require review; reviewed evidence refreshes comparison.",
+    "Narrative drafting and advisory chat are distinct from coordinated template dispatch.",
+    "Restart, concurrent-worker and uncertain-send reconciliation controls."
+  ],
+  "notFoundInActiveImplementation": [
+    "Real email transport adapter or live mailbox poll/webhook and RFC email thread ingestion.",
+    "Autonomous model-driven supplier reply and counteroffer negotiation loop.",
+    "Buyer-decision-to-award/rejection notification and thread-closure workflow."
+  ],
+  "clarificationToPreviousAnswer": "A substantial automatic sandbox correspondence workflow already exists. The missing full live negotiation agent must not be described as either fully implemented but merely disabled, or as no correspondence workflow at all.",
+  "tests": {
+    "command": ".venv/bin/python -m pytest ../tests/recovery/test_restart_and_outbox.py ../tests/integration/test_case_api.py ../tests/integration/test_upgrade_workflow.py ../tests/integration/test_authority_evidence.py -q -p no:cacheprovider",
+    "cwd": "backend",
+    "result": "37 passed, 1 warning in 21.31 seconds",
+    "warning": "Existing Starlette/httpx TestClient deprecation",
+    "network": "Existing autouse offline_network_guard; no live providers/suppliers.",
+    "limit": "Tests verify exercised local behavior, not successful real email delivery or autonomous live negotiation."
+  },
+  "sources": {
+    "backend/src/saqr/api/app.py": "7944a487a17858c97ba7ae189e0a4fc4f0c40db6e6c67f9baaa7e493c844c8b7",
+    "backend/src/saqr/worker.py": "17cbdf57ffac6f547bda57562d1309cae94078acca295a5553bafb87cb2bd167",
+    "backend/src/saqr/integrations/mailbox/sandbox.py": "e502ac3b296a9e1da28eb83e89d191d63af3d18e359a51889c06c35894da9070",
+    "backend/src/saqr/workflows/case_flow.py": "5e258c2ce15dceba31961b0088f8420cef7aa2b487e6f7b3494d6dd96a312943",
+    "backend/src/saqr/workflows/outbox.py": "19c1e6bec0dafa5547b513fb04730be96b97883a7458c8a584b64d574fc44c8e",
+    "backend/src/saqr/workflows/recovery.py": "50e9daa29efbf598923d55f537b696b09dc2b6000b43a93674194694d3dd74dd",
+    "backend/src/saqr/agents/outreach_negotiation.py": "852b27db748abd8e1cc6c46a881d5eeb6596c0bdec8ecdccb01a35310f49c410",
+    "backend/src/saqr/controls/mandate.py": "147e7a7d54980dc8774b54a205e889724a46c6b0c6bade42c246dd9f207b5f8a",
+    "backend/src/saqr/contracts/schemas.py": "e30e78c38fa4c4032b75a6cf8ac50e365f3cc1ecc9dac0bd48d48fe5dd302f85",
+    "tests/recovery/test_restart_and_outbox.py": "1d68ade7cb9a568cf3f3855902942d6a93187ee851ae02b87102fe64a0ad1ec0",
+    "tests/integration/test_case_api.py": "40cff0ceefbdd9661b221af567c7399050ae74a7a8c603710377093df6c727a5",
+    "tests/integration/test_upgrade_workflow.py": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce",
+    "tests/integration/test_authority_evidence.py": "350fce0cc895c417d8b36f2274c1177b20e484229874cd4f8bb2309be6c36a9b",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab"
+  }
+}

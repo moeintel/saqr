@@ -1,0 +1,76 @@
+{
+  "approval_sha256": "6a1eaa279d646ea5f0ca20001430e7ace50b9115c24892715e4bfd6932194dbf",
+  "successors": {
+    "backend/src/saqr/workflows/market_research.py": {
+      "before": "d3ad50339ea23144493f998319849015ad929a1b44700d213fb2d209a125b1db",
+      "after": "f25e5d94dfba92975a1fd99a68cdb0bc28cda1cb1f3a4478a71f32f59cc1e0d0",
+      "reason": "Three approved validation repairs plus separately approved directory review-label consistency, exact synchronized representations and preserved unrelated work."
+    },
+    "backend/src/saqr/workflows/research_intake.py": {
+      "before": "fd75148e4e79a849d3745400dec36746a09d09c52368cedc41443c86dcc063de",
+      "after": "20b0263bc61a70c60b7d26ca236fea8bdddab1cc6c354e6e85a4d04fd7a77e08",
+      "reason": "Three approved validation repairs plus separately approved directory review-label consistency, exact synchronized representations and preserved unrelated work."
+    },
+    "web/src/agents/research.js": {
+      "before": "020e55625c75d08532c23bb89ac6055737c6c34ce43aabe507fb942924e01032",
+      "after": "4428b004e5b72e50cbb8811519a6659ab9c7996c482cc6812e17be2a1c96c2cc",
+      "reason": "Three approved validation repairs plus separately approved directory review-label consistency, exact synchronized representations and preserved unrelated work."
+    },
+    "tests/integration/test_research_conversation.py": {
+      "before": "2b90c294eee45818125dac5a530223acf0ba1cbf68d52630282492eba09c4709",
+      "after": "06085c5184f8542ebbd79afff6151e625357ff35da3180007c7813e78d3f67ad",
+      "reason": "Three approved validation repairs plus separately approved directory review-label consistency, exact synchronized representations and preserved unrelated work."
+    },
+    "web/tests/helpers/local-login-successor.js": {
+      "before": "b6eef623ca555d51cc4b8ee7750e3b145dca0e7bd903421f4f4ef9db65b2129a",
+      "after": "85356fd4a49ad61526eea9b0a4e68abb7591f8710bc6564c18536bec0f64dc14",
+      "reason": "Three approved validation repairs plus separately approved directory review-label consistency, exact synchronized representations and preserved unrelated work."
+    },
+    "web/tests/completion-audit.test.js": {
+      "before": "bf43387c97a76e8c188aba9199a23ec50317f9769fa0fb2c0b26ef196fb4d76f",
+      "after": "3d7cdffbafdf469bd8c35c46d908587a5d4928dbaaa8187f9303ca83f12b22d3",
+      "reason": "Three approved validation repairs plus separately approved directory review-label consistency, exact synchronized representations and preserved unrelated work."
+    },
+    "web/tests/requirement-screening.test.js": {
+      "before": "4adbb9ca6cbfaf13b4e115f829794d69a393dd3d8b82b3cf774d62ebe8731446",
+      "after": "4503cdead42b3d86edc55d321a1e34c4ca7c4238731c7482b10bb8840fa9187f",
+      "reason": "Three approved validation repairs plus separately approved directory review-label consistency, exact synchronized representations and preserved unrelated work."
+    },
+    "docs/architecture.md": {
+      "before": "c84854e06fa500bf31a77eef0816545787327caffe6e96d38391982506e607ef",
+      "after": "ee67ae563b09d808732311e7c36b2be8310655ee7ed4fdc490a452bcadc15e57",
+      "reason": "Three approved validation repairs plus separately approved directory review-label consistency, exact synchronized representations and preserved unrelated work."
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "f2a797939ef7bf90fcbe1b1cc9b638add4cf15b65730d5861ce01be73e9e4207",
+      "after": "3682337585baa6a2632d4a42f1749315950dbb9b932624cc28b288763daadd2f",
+      "reason": "Three approved validation repairs plus separately approved directory review-label consistency, exact synchronized representations and preserved unrelated work."
+    },
+    "five-agents-concepts.html": {
+      "before": "375b3ee4dfe705ac639b4fa964c6b139668e470f5ba19c754a205b63ecd47eaf",
+      "after": "4aa2807de79d0e9583ec041804c73a53aaa494c603c08ffac39cc4a812d99ac1",
+      "reason": "Three approved validation repairs plus separately approved directory review-label consistency, exact synchronized representations and preserved unrelated work."
+    },
+    "AGENTS.md": {
+      "before": "b1138921bb07fc7c12439918f1b59c548f56233a52d6082ae27fd24e7cbff8e8",
+      "after": "7351e49587493b326ef411ece7d510d37d23093631ac55bb737c8df087d89f6c",
+      "reason": "Three approved validation repairs plus separately approved directory review-label consistency, exact synchronized representations and preserved unrelated work."
+    },
+    "web/src/agents/market-research-explanation.js": {
+      "before": "c417ea41ca8b9c4ee6ea8f0e07c3e7f7ea79c95bcc2892d02bc5120031104ae6",
+      "after": "8f4266110bc1c1319d9e157e1027e5b18f1b150e8323f348300c3216e64e5915",
+      "reason": "Three approved validation repairs plus separately approved directory review-label consistency, exact synchronized representations and preserved unrelated work."
+    },
+    "docs/reviews/2026-10-22-report-consistency/index.html": {
+      "before": "23ea76f8cf205f6a8cd25ec462f2335b4c6338abc59cb2bebc6d23833bef3cc6",
+      "after": "6faa567473ce91ecfa687fb51acc9b050ae042158705465dfac4c08ba8ab8099",
+      "reason": "Three approved validation repairs plus separately approved directory review-label consistency, exact synchronized representations and preserved unrelated work."
+    },
+    "tests/integration/test_public_validation_fixes.py": {
+      "before": "086888d119629662c65d5a8cbbe2aba673224d576af82e31c33f6d7e94a77172",
+      "after": "0e3dc01904cd4e44688f44f33783eb1a5df619e76c3e788410c38cc2c9fbd266",
+      "reason": "Required synchronization of the older regression to the separately approved immediate directory_lead label; retain empty website, third-party relationship and all native evidence checks."
+    }
+  },
+  "additional_approval_sha256": "b690d988934f3a8b1ee217e87e4d3fbff0078aca87fa4c9c36be9eeb8b77b140"
+}

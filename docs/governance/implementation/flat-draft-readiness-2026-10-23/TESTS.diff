@@ -1,0 +1,11 @@
+--- before/tests/integration/test_draft_format_correction.py
++++ candidate/tests/integration/test_draft_format_correction.py
+@@ -36,6 +36,8 @@
+   else:
+    native=request.prompt_version in {'market-research-review-structured-v6-native-basis','market-research-review-structured-v7-native-basis','market-research-review-structured-v8-complete-context'}
+    body={'items':{i['item_id']:{'text_support':'supported',**({} if native else {'evidence_refs':i['evidence_refs']}),'reason':'Authored fixture verdict for engineering controls only.'} for i in context['items']}}
++  if request.task=='research_plan' and 'outcome' not in request.response_schema['properties']:
++   body.pop('outcome');body['candidates']=[]
+   if request.task=='research_plan' and behaviour=='tool':body['action']={'kind':'search','query':'unapproved further supplier search'}
+   else:_local_response_schema(request.response_schema).validate(body)
+   return ModelResponse(body,'openai_compatible',provider.model_id,'fixture',1,100,50)

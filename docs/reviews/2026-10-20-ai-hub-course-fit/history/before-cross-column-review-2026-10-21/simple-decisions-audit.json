@@ -1,0 +1,71 @@
+{
+  "date": "2026-10-21",
+  "authorization": "Simplify My decision and clarify its meanings.",
+  "before": [
+    "Add",
+    "Test",
+    "Keep",
+    "Later",
+    "Skip",
+    "Use provider",
+    "Learn only",
+    "Undecided"
+  ],
+  "after": {
+    "Use in Saqr": "Include in product plan; retain working capabilities or plan missing work.",
+    "Test first": "Evaluate before committing to adoption.",
+    "Later": "Defer from the current delivery.",
+    "Skip": "Leave out of the product plan."
+  },
+  "default": "Not decided",
+  "semanticBoundary": "Records planning intent only. It does not implement a technique, approve proposal wording or remove class obligations.",
+  "compatibility": {
+    "read": "Read new v2 key if present; otherwise read v1 without modifying it.",
+    "existingRawChoices": "Retain original saved values. Add/Keep/provider group under Use in Saqr for display/filtering; original distinctions remain stored until the user changes the row.",
+    "learningOnly": "Keep a previous Learn only option and filter explicitly when present, instead of mapping it to Skip.",
+    "undecided": "Earlier Undecided is displayed as Not decided; original raw data remains until the user clears or changes it.",
+    "filters": "Recommendation categories unchanged. Personal category aliases group under their matching new intent; raw v1 filters remain intact.",
+    "newChoiceKey": "saqr.course-fit.decisions.v2",
+    "newFilterKey": "saqr.course-fit.filters.v2",
+    "widths": "Unchanged code and keys."
+  },
+  "renderedCopyFieldsUnchanged": 818,
+  "allEightyRowsUnchanged": true,
+  "structuredReviewUnchanged": true,
+  "stylesheetAndResizingUnchanged": true,
+  "masterMatchesLock": true,
+  "browserCheck": {
+    "status": "Passed",
+    "rowSelectors": 80,
+    "standardOptions": [
+      "Use in Saqr",
+      "Test first",
+      "Later",
+      "Skip"
+    ],
+    "default": "Not decided",
+    "all80SelectorsHaveFiveOptions": true,
+    "personalHeaderMatchesChoices": true,
+    "definitionGuideVisibleAndDescribedByEverySelector": true,
+    "useChoiceSurvivesRefresh": true,
+    "personalUseFilterShowsOnlyMatchingRow": true,
+    "testChoiceClearedAndAllOriginalChoicesRestored": true,
+    "originalFiltersAndSavedWidthsRestored": true,
+    "copyFields": 818,
+    "resizeHandles": 5,
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "preview": "preview.png"
+  },
+  "focusedTests": {
+    "command": "node --test docs/reviews/2026-10-20-ai-hub-course-fit/decision-controls.test.cjs",
+    "passed": 3,
+    "failed": 0,
+    "covers": [
+      "Legacy Add/Keep/provider display as Use without rewriting original stored values.",
+      "Legacy Learn only remains explicit; not reinterpreted as Skip.",
+      "New keys preserve old decision/filter bytes and store new selections independently.",
+      "Multi-select compatibility, v2 precedence and malformed data without initialization writes."
+    ]
+  }
+}

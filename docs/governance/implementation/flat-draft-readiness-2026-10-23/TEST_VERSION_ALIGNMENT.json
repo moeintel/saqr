@@ -1,0 +1,45 @@
+{
+  "recorded_at": "2026-10-23T07:05:12.503411+00:00",
+  "authorization": "Direct user approval: approve repair and bounded full test always when i ask you to fix something dont re ask",
+  "scope": "Two stale policy-test pins and their immediate v16 predecessor refusal; record required synchronization, preserve all previous assertions. No product-source or execution-bound change.",
+  "first_full_run": {
+    "passed": 1627,
+    "failed": 2,
+    "reason": "Two expected v16 policy constants instead of approved v17"
+  },
+  "successors": {
+    "tests/unit/test_ifm_answer_phase.py": {
+      "before": "14e3c445b3fcfa5376758de3d2bb7af6ae5bfb0a4fd146d224d0a6caa5fe6895",
+      "after": "cdf0609ebff250901564c95e260662b345ccd7833d1bd936e45e577f02891612",
+      "reason": "Keep exact current v17 pin and explicitly refuse its v16 predecessor; preserve all existing assertions."
+    },
+    "tests/unit/test_ifm_draft_latency.py": {
+      "before": "fa52a51842d4bb40b821d4e95810f20327e8b5ffdf8bb9df8cc5f309e8dc9ff8",
+      "after": "9d65af6b07c5eb42868b029809ff319953547aa18121093b083becdd199a02b2",
+      "reason": "Keep exact current v17 pin and explicitly refuse its v16 predecessor; preserve all existing assertions."
+    },
+    "AGENTS.md": {
+      "before": "4c1aa43b9ab705d41d9f92c7dbee5e1770c8a9940c34ba1faa7aeb8947d6983a",
+      "after": "825ea086dec807654728eedaa3865191871e5af9b4815123e0f94d7ea44a2219",
+      "reason": "Record test-only alignment and preserve its exact prior representation."
+    },
+    "docs/architecture.md": {
+      "before": "c2b82bf9bdf3546fd4afd05c5950dd985a042e32c7a6fbac594c69cdaa7a6cfe",
+      "after": "0e864832f361f28fe6e9ae03e264a3f4a26f67e03c5fe3c93611594e350978e1",
+      "reason": "Record test-only alignment and preserve its exact prior representation."
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "ffb406f66f809fa32518742f9c919a6a35a222e739cc3fee5e8df266fb9a8075",
+      "after": "243692f404cdcd015754ae65cd7d6f6065bcc63b04fad2b9400018f2324825c3",
+      "reason": "Record test-only alignment and preserve its exact prior representation."
+    },
+    "docs/reviews/2026-10-23-flat-draft-readiness/index.html": {
+      "before": "303c3d0ca8571c60c10c77ff558f1d96362c5030221d293a7f6838d6a9ecac2a",
+      "after": "6c5b54cb48f9bca12c26a571878f8e2fa890f1d974ea5c7e92b7d5e910f729c0",
+      "reason": "Expose the necessary test-only current-version alignment."
+    }
+  },
+  "product_source_changes": 0,
+  "model_calls": 0,
+  "allowance_changes": false
+}

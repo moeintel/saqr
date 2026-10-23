@@ -1,0 +1,43 @@
+{
+  "status": "Static, exact-content, preservation and live browser navigation checks passed",
+  "nlpWeeks": 14,
+  "nlpConcepts": 47,
+  "aiProductionPointsCovered": 80,
+  "renderedRows": 98,
+  "renderedFields": 1176,
+  "relationships": {
+    "shared": 13,
+    "related": 23,
+    "nlp": 11,
+    "production": 51
+  },
+  "masterExact": true,
+  "protectedFilesExact": 801,
+  "concurrentChangesNotWrittenByThisTask": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "docs/architecture.md",
+    "five-agents-concepts.html",
+    "web/src/settings-center.js"
+  ],
+  "filesWrittenOutsideNewReview": [],
+  "noRuntimeModelOrCollectionAction": true,
+  "noSavedChoicesChanged": true,
+  "layoutRevision": "Course tabs and one week at a time; 22 October 2026",
+  "navigationProof": "navigation-browser-proof.json",
+  "previousVersion": "history/before-navigation-2026-10-22/",
+  "layoutProtectedFilesExact": 1178,
+  "contentSnapshotExact": [
+    "combined-map.json",
+    "coverage.json",
+    "topics.py",
+    "nlp-syllabus.json",
+    "column-resize.js"
+  ],
+  "allNavigationViewsChecked": true,
+  "existingReadingPreferencesExact": true
+}

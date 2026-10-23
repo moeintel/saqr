@@ -1,0 +1,9 @@
+{
+  "scope": "Required regression synchronization under the explicit approved regression/full-check scope. No additional runtime behavior or source-file change.",
+  "cause": "Two old protocol assertions/replay fixtures still required supplier-level quote_ref and array-shaped candidates.",
+  "file": "tests/integration/test_live_research_protocol.py",
+  "before": "ecf8cdadc7639bac8713a618805196d0b44fc1f2b955906d16f171f0ec41d82c",
+  "after": "e5b46e6868777d4be080a9ee5ca60e81d86869c7fbbd1fabaeebef764e165cd2",
+  "preserved_checks": "Exact saved quotation resolution, unknown reference rejection, complete native vocabulary, original limits and unsent-charge checks retained; new key allowlist/additional-properties/source-field checks added.",
+  "runtime_sources_exact": true
+}

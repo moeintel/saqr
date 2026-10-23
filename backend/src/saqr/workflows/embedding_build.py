@@ -17,12 +17,16 @@ class EmbeddingBuilds:
         self.database = database
         self.encoder = encoder
 
-    def _access(self, actor, payload):
+    def _access(self, actor, payload, *, dispatch=True):
+        if payload.parent_authorization and dispatch:
+            from saqr.workflows.research_authorization import guard
+            guard(self.database,payload.case_id,payload.parent_authorization,payload.expected_config_id,payload.pool)
         directory = InternalDirectory(self.database, actor)
         permissions = directory._permissions(actor)
-        required = {'retrieval:operate', 'index:read' if payload.pool == 'public_index' else 'directory:read'}
+        required = {'retrieval:operate', 'index:read' if payload.pool == 'public_index' else 'case:view' if payload.pool == 'saved_case' else 'directory:read'}
         if not required <= permissions:
             raise PermissionError('Local cache builds need an active Operator and underlying source read rights')
+        if payload.pool=='saved_case' and not payload.case_id:raise ValueError('Saved-case builds require a destination case')
         if payload.case_id:
             if payload.case_id not in directory._case_ids(actor, operate=True):
                 raise PermissionError('The saved build needs current case operator access')
@@ -36,9 +40,12 @@ class EmbeddingBuilds:
         _,scope=SupplierIndex(self.database).configuration()
         if (payload.category,payload.area,payload.language)!=(scope.category,scope.area,scope.language):
             raise ValueError('Build scope must match the reviewed English index pilot')
+        if payload.pool == 'saved_case':
+            from saqr.workflows.saved_case_retrieval import inventory
+            return inventory(self.database,actor,payload.case_id,category=payload.category,area=payload.area,ids=ids,this_case_only=payload.this_case_only)
         if payload.pool == 'internal_directory':
             return InternalDirectory(self.database, actor).research_inventory(case_id=payload.case_id,
-                fixture=payload.fixture, category=payload.category, area=payload.area, ids=ids)
+                fixture=payload.fixture, category=payload.category, area=payload.area, ids=ids,meaningful_leads=payload.meaningful_leads)
         from saqr.integrations.search.owned_index import SupplierIndexAdapter
         adapter = SupplierIndexAdapter(self.database, fixture=payload.fixture)
         _, control = adapter.index.configuration()
@@ -72,6 +79,11 @@ class EmbeddingBuilds:
             self._access(actor, payload)
             if configuration(self.database, connection)[0] != config_id or self._native_binding() != native:
                 raise ValueError('Configuration or source access changed during build review')
+            # API and recovery may request the same frozen child concurrently.
+            replay=connection.execute('SELECT id,input_json,config_id FROM embedding_builds WHERE actor_id=? AND request_key=?',(actor,payload.request_key)).fetchone()
+            if replay:
+                if read_json(replay['input_json'])!=payload.model_dump() or replay['config_id']!=config_id:raise ValueError('The build key belongs to different reviewed work')
+                return self.get(replay['id'],actor=actor)
             VectorIndex(self.database).register(connection, control.manifest)
             VectorIndex(self.database).reserve_storage(connection, control, 0)
             ident = new_id('embedding_build'); now = utc_now()
@@ -86,7 +98,7 @@ class EmbeddingBuilds:
         row = self.database.fetch_one('SELECT * FROM embedding_builds WHERE id=? AND actor_id=?', (ident, actor))
         if not row:
             raise PermissionError('This local cache job is not available to this operator')
-        self._access(actor, EmbeddingBuild.model_validate(read_json(row['input_json'])))
+        self._access(actor, EmbeddingBuild.model_validate(read_json(row['input_json'])),dispatch=False)
         state=read_json(row['state_json'])
         if state['native_binding']!=self._native_binding():
             state={k:v for k,v in state.items() if k not in {'selection','native_binding'}}
@@ -102,6 +114,7 @@ class EmbeddingBuilds:
             job = self.get(ident, actor=actor)
             if job['status'] in TERMINAL:
                 raise ValueError('A terminal build needs a new explicitly reviewed job; allowances never reset')
+            if action=='resume':self._access(actor,EmbeddingBuild.model_validate(job['input']))
             lease=connection.execute('SELECT lease_until FROM embedding_builds WHERE id=?',(ident,)).fetchone()[0]
             if lease and lease>utc_now():raise ValueError('Wait for the current finite batch before controlling this build')
             status = {'pause': 'paused', 'resume': 'queued', 'stop': 'stopped'}[action]
@@ -150,7 +163,8 @@ class EmbeddingBuilds:
                     if not source or source_binding(source) != selected['binding']:
                         raise ValueError('Selected native source is no longer current and permitted')
             if source:
-                encoder = self.encoder or LocalEncoder(control.manifest)
+                if self.encoder is None:self.encoder=LocalEncoder(control.manifest)
+                encoder = self.encoder
                 if encoder.manifest.digest != control.manifest.digest or encoder.manifest.fixture and not payload.fixture:
                     raise EncoderUnavailable('Encoder does not match the reviewed build/data class')
                 windows = encoder.windows(source['text'], limit=payload.max_windows)
@@ -276,5 +290,6 @@ def snapshot(database, actor):
                 jobs.append(job)
             except (ValueError, PermissionError): pass
     return {'mode': control.mode, 'manifest_id': control.manifest.id if control.manifest else None,
-            'offline_only': True, 'reranking': {'mode':control.reranking.mode,'manifest_id':control.reranking.manifest.id if control.reranking.manifest else None,'promoted':False}, 'can_build': allowed, 'jobs': jobs,
-            'notice': 'BM25 remains the default. Hybrid is an offline experiment; a missing or incomplete cache falls back to BM25.'}
+            'recorded_data_active':bool(control.recorded_data_approval),
+            'offline_only': True, 'reranking': {'mode':control.reranking.mode,'manifest_id':control.reranking.manifest.id if control.reranking.manifest else None,'recorded_data_active':bool(control.reranking.recorded_data_approval),'promoted':False}, 'can_build': allowed, 'jobs': jobs,
+            'notice': 'Hybrid is activated for recorded data by explicit user approval. Independent quality improvement remains unproven; a missing or incomplete cache falls back to BM25.' if control.recorded_data_approval else 'BM25 remains the default. Hybrid is an offline experiment; a missing or incomplete cache falls back to BM25.'}

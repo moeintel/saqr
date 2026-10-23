@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "actual_product_sources_changed": 0,
+  "candidate_sources_changed": [
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/providers/transport.py",
+    "backend/src/saqr/workflows/market_research.py"
+  ],
+  "other104_backend_sources_exact": 104,
+  "existing_tests_synchronized": [
+    "tests/integration/test_ifm_draft_latency_flow.py",
+    "tests/integration/test_ifm_answer_phase_flow.py",
+    "tests/unit/test_bounded_research_transport.py",
+    "tests/integration/test_long_source_review.py",
+    "tests/integration/test_live_research_protocol.py",
+    "tests/integration/test_agent_completion_repair.py"
+  ],
+  "new_tests": [
+    "tests/unit/test_buffered_model_progress.py",
+    "tests/integration/test_ifm_review_deadline.py"
+  ],
+  "new_model_calls": 0,
+  "no_live_authority_changes": true
+}

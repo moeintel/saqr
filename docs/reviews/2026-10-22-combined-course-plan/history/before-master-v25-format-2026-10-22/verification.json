@@ -1,0 +1,73 @@
+{
+  "status": "Passed: week column restored, five-column layout and exact content preservation verified",
+  "nlpWeeks": 14,
+  "nlpConcepts": 47,
+  "aiProductionPointsCovered": 80,
+  "renderedRows": 98,
+  "renderedFields": 1176,
+  "relationships": {
+    "shared": 13,
+    "related": 23,
+    "nlp": 11,
+    "production": 51
+  },
+  "masterExact": true,
+  "protectedFilesExact": 798,
+  "concurrentChangesNotWrittenByThisTask": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/providers/transport.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/unified_research.py",
+    "docs/architecture.md",
+    "five-agents-concepts.html",
+    "web/src/settings-center.js"
+  ],
+  "filesWrittenOutsideNewReview": [],
+  "noRuntimeModelOrCollectionAction": true,
+  "noSavedChoicesChanged": true,
+  "weekColumnReturnRevision": {
+    "topics": 98,
+    "groupedWeekCells": 26,
+    "headers": [
+      "Week",
+      "Course concept",
+      "Saqr today",
+      "Next step",
+      "Value and limits"
+    ],
+    "weekRowspansCorrect": true,
+    "allContentFieldsExact": 1176,
+    "allPercentagesExact": true,
+    "allTopicsVisible": true,
+    "valuePairsRetained": true,
+    "noHorizontalOverflow": true,
+    "resizeHandles": 4,
+    "keyboardResizePassed": true,
+    "courseNavigationPassed": true,
+    "savedDecisionsAndFiltersUnchanged": true,
+    "originalTablesWidthsUnchanged": true,
+    "oldWidthStorageKeysPreserved": true,
+    "masterExact": true,
+    "dataAndNavigationByteExact": [
+      "combined-map.json",
+      "plain_copy.py",
+      "row_parts.py",
+      "topics.py",
+      "coverage.json",
+      "nlp-syllabus.json",
+      "view.js"
+    ],
+    "protectedFilesChecked": 1178,
+    "concurrentChangesDuringEdit": [],
+    "filesWrittenOutsideReview": [],
+    "domProof": "week-column-dom-proof.json",
+    "preferencesProof": "week-column-preferences-proof.json",
+    "preview": "preview-week-column.png",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-week-column-return-2026-10-22"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "request": "undo",
+  "restoredFrom": "docs/reviews/2026-10-22-combined-course-plan/history/before-master-v25-format-2026-10-22",
+  "replacedStylePreservedAt": "docs/reviews/2026-10-22-combined-course-plan/history/before-undo-feedback-style-2026-10-22",
+  "restored": [
+    "review.css",
+    "index.html",
+    "preview.png"
+  ],
+  "scope": "Only the last Manzoor Before / After styling change was undone. Restore the prior five-column table with Week as the first persistent column.",
+  "dataAndScriptsUnchanged": {
+    "docs/reviews/2026-10-22-combined-course-plan/build.py": "800ecbe807413fbdc257e8303d7f601e377b7752abd18c0ab72519c8548c8e14",
+    "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": "c8b7abf5ffb5f67a844732f611cd733862caca4e33becc06ab85ab9cf714edaf",
+    "docs/reviews/2026-10-22-combined-course-plan/view.js": "7a443a4e0b2d570d9d9b2b4d97b21d4968ccc4f12e185d68cb834fda07837bf3",
+    "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": "fc2879632a9e9a96af4deebf70895bb14bff89374885963496738b745762cb2b",
+    "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": "34cec7b40b33995bc887a77320645cb8ae742e95dafb75caf60b06d34e444c77",
+    "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": "dd891a6c116c773c2712ca044cece34da9e11b7ea24660780eef7f34c95d7e75",
+    "docs/reviews/2026-10-22-combined-course-plan/topics.py": "b3fba88df12707efce7d6589d5f1a2caa51b29f3891f6671585517e3f3ff4908",
+    "docs/reviews/2026-10-22-combined-course-plan/coverage.json": "11aa43e476ea4509d0f09b8a4090eb2ed0d5ea5f6bffda48b43f9f6305492afc",
+    "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": "208840ba978493999466c6c1067cbdde4c5385d021beae75c720026a14a79c6c"
+  },
+  "status": "Passed: prior CSS/HTML restored exactly and visible in browser",
+  "domProof": "undo-feedback-style-dom-proof.json",
+  "preview": "preview-restored-table.png",
+  "widthsUnchanged": true,
+  "masterExact": true
+}

@@ -1,0 +1,108 @@
+{
+  "status": "approved",
+  "at": "2026-10-22T16:08:51.861269+00:00",
+  "user_answer": "Approve repair and one Saved-only test (Recommended)",
+  "proposal_sha256": "d45bce37f5754bc7bdca32a7bbece201ee70d275f5a367de8347c707e680b77e",
+  "code_diff_sha256": "cf9a27a0586540bc6b1d42e2b3dc16f0efae5f7a2da4b31b64739e524c6f9af9",
+  "question_item_id": "call_df5f57b410944f6db5f371c20ea37fc2",
+  "scope": {
+    "status": "awaiting_explicit_bounded_approval",
+    "created_at": "2026-10-22T16:06:53.023174+00:00",
+    "user_goal": "Fix IFM timeouts and vector-refresh policy; audit and finish one full Saved-only test; keep 616 private, hybrid/TinyBERT on, no crawling/messages/purchases.",
+    "evidence": {
+      "full_protocol_rejection": "The actual hosted gateway returned wrong_api_format for add_generation_prompt and continue_final_message.",
+      "small_probe_caveat": "One tiny request with those fields succeeded; tiny success is not full-protocol acceptance. Two full requests were rejected; retain all outcomes.",
+      "old_worker_guard": "The old report policy reproduces the exact refresh rejection; current policy passes the same frozen historical context. Fresh full build remains required.",
+      "timeout_cause": "No server-side timing was available for the old 180-second timeouts. High effort, missing affinity and opaque buffered transport are design risks; their exact contribution remains unproven."
+    },
+    "source_files": [
+      "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "backend/src/saqr/model_service/providers/transport.py",
+      "backend/src/saqr/model_service/service.py",
+      "backend/src/saqr/workflows/market_research.py",
+      "backend/src/saqr/workflows/research_methods.py",
+      "backend/src/saqr/workflows/unified_research.py"
+    ],
+    "code_diff": "CODE.diff",
+    "required_doc_sync": [
+      "AGENTS.md",
+      "README.md",
+      "backend/README.md",
+      "docs/architecture.md",
+      "docs/REPOSITORY_AUTHORITY.md",
+      "web/src/settings-center.js",
+      "five-agents-concepts.html",
+      "web/tests/helpers/local-login-successor.js",
+      "web/tests/completion-audit.test.js",
+      "web/tests/requirement-screening.test.js",
+      "docs/reviews/2026-10-22-ifm-draft-latency/index.html"
+    ],
+    "existing_test_sync": [
+      "tests/unit/test_ifm_answer_phase.py",
+      "tests/integration/test_ifm_answer_phase_flow.py",
+      "tests/unit/test_ifm_draft_latency.py",
+      "tests/integration/test_ifm_draft_latency_flow.py",
+      "tests/integration/test_live_research_protocol.py",
+      "tests/unit/test_bounded_research_transport.py"
+    ],
+    "new_tests": [
+      "tests/unit/test_ifm_gateway_protocol.py",
+      "tests/integration/test_ifm_gateway_flow.py"
+    ],
+    "new_guide": "docs/reviews/2026-10-22-ifm-gateway-repair/index.html",
+    "new_governance": "docs/governance/implementation/ifm-gateway-repair-2026-10-22/",
+    "implementation": [
+      "Replace unsupported empty-assistant continuation with normal supported JSON-schema streaming for research_plan/research_review. Intake and other providers retain their existing wire shape.",
+      "Use low draft/correction effort for this measured local trial; review remains low. Preserve strict native contracts, all evidence checks, 32768 output tokens, 180-second draft/60-second review/intake bounds and exact accounting.",
+      "Use a 64-hex opaque routing ID derived from the random per-investigation authorization hash. Bind it in the request fingerprint; never send case/account/supplier names as routing identifiers. No extra provider or model.",
+      "Require finish_reason plus DONE before accepting a stream. Preserve usage already received on failure; keep uncertainty where no usage was reported. Separate waiting/first-output/reasoning/answer phases with metadata-only receipts. Keep 2 MiB assembled response and a separate 16 MiB SSE-envelope cap under the same hard deadline.",
+      "Freeze v9 gateway policy/review v11. Align the coordinator with the existing long-draft lease, capped by the investigation deadline. Preserve pause/stop/access checks and all old investigation history."
+    ],
+    "runtime_repair": {
+      "preflight": "Verify no active case/collection/build work; verify exact known process commands, source versions, database and current configuration.",
+      "restart": "Restart API, research and retrieval workers together using the existing private dotenv configuration. Stop the collection worker for the test and leave it stopped under the no-crawling instruction. No mailbox worker starts.",
+      "verification": "Record matching v9 source/protocol hashes before native Start. Do not resume or rewrite the failed public build; a fresh confirmed run creates a fresh bounded child. Require every admitted public source inspected, with old partial receipts and charges preserved."
+    },
+    "validation": {
+      "same_case": true,
+      "retain_actions": 60,
+      "retain_model_units": 935309,
+      "native_total_action_ceiling": 88,
+      "maximum_new_native_actions": 28,
+      "maximum_new_model_requests": 26,
+      "active_seconds": 1904.364402,
+      "extra_active_minutes": 0,
+      "extra_action_allowance": 0,
+      "native_model_unit_ceiling": 4224000,
+      "native_tool_credit_ceiling": 176,
+      "fresh_start": "One confirmed v9 Saved-only Start. Freeze one new deadline using only the verified terminal active balance, through native controls, not SQL.",
+      "correction": "Only the existing one affordable substantive correction plus complete re-review. No automatic retry, explicit continuation, extra probe, new case or further top-up.",
+      "stop": "Stop on request failure, changed source/access/config/brief, exhausted bounds, incomplete vector build or incomplete final review. Preserve complete actual output. No handover execution.",
+      "pass": "Fresh vector maintenance complete for every admitted source; hybrid/TinyBERT receipts; one real draft and every material review item settled; correction fully re-reviewed if needed; honest reviewed Partial allowed; all privacy/history/usage/locks preserved.",
+      "checks": "Focused regressions, full backend pytest, frontend check/test/build, rendered result inspection, private full output and sanitized docs/four concept views."
+    },
+    "concept_views": [
+      "team/explanation",
+      "team/map",
+      "research/explanation",
+      "research/map"
+    ],
+    "exclusions": [
+      "616 owner-only Needs review suppliers and all 2414 records remain unchanged",
+      "No crawling/current-site reads",
+      "No private data sharing",
+      "No supplier messages/purchases/handover",
+      "No locked Master/brand/style changes",
+      "Other eight concept views and concurrent course work preserved",
+      "No Git publishing"
+    ],
+    "private_candidate_tests": {
+      "passed": 25,
+      "scope": "offline private candidate only; production checks and real E2E not yet run"
+    },
+    "product_changed": false,
+    "old_test_deadline_retained_in_history": true,
+    "previous_versions_preserved": true
+  },
+  "no_further_topup_or_hidden_retry": true
+}

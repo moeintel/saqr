@@ -1,0 +1,129 @@
+{
+  "status": "TEMPLATE_NOT_EXECUTED",
+  "purpose": "Illustrate fields, not a real run or approved schema migration",
+  "actual_run_id": null,
+  "actual_started_at": null,
+  "actual_ended_at": null,
+  "authority": {
+    "active_at_review": "Master v2.2",
+    "candidate_wording": "unapproved v2.3",
+    "approval_id": null
+  },
+  "people": {
+    "operator": "Mohammad (proposed)",
+    "release_owner_acceptance": null,
+    "buyer_ids": null,
+    "data_owner_approval_id": null,
+    "independent_reviewer_acceptance": null
+  },
+  "release_identity": {
+    "git_commit": null,
+    "application_image_digest": null,
+    "schema_version": null,
+    "source_policy_version": null,
+    "deterministic_controls_hash": null,
+    "acc_rules_hash": null,
+    "prompt_contract_hashes": {
+      "sourcing_brief": null,
+      "market_research": null,
+      "qualification": null,
+      "outreach_negotiation": null,
+      "commercial_intelligence": null
+    }
+  },
+  "model_candidate_not_validated": {
+    "provider": "Hugging Face Inference Endpoints",
+    "checkpoint": "IFM/K2-Horizon-7B",
+    "model_revision": null,
+    "licence_review_id": null,
+    "serving_image_digest": null,
+    "endpoint_base_url": null,
+    "processing_region": null,
+    "max_context_tokens": null,
+    "max_output_tokens": null,
+    "reasoning_response_configuration": null,
+    "interface_validation_report_hash": null
+  },
+  "data": {
+    "permission_records": null,
+    "input_manifest_hash": null,
+    "grouped_split_manifest_hash": null,
+    "event_schedule_hash": null,
+    "rubric_hash_restricted_to_reviewers": null,
+    "actual_episodes": null,
+    "planned_episodes": {
+      "development": 12,
+      "validation": 8,
+      "held_out": 20
+    },
+    "agent_access": "decision-time permitted evidence only; no hidden labels/reference answers/future replies"
+  },
+  "design": {
+    "planned_variants": [
+      "fixed_workflow",
+      "tool_agent_state_retrieval",
+      "same_agent_full_refresh",
+      "same_agent_ACC"
+    ],
+    "planned_held_out_runs": 240,
+    "actual_runs": null,
+    "primary_overall_reference_selected_on_validation": null,
+    "matched_ACC_contrast": [
+      "tool_agent_state_retrieval",
+      "same_agent_ACC"
+    ],
+    "common_settings_hash": null,
+    "selected_arrival_load": null,
+    "frozen_thresholds_hash": null
+  },
+  "runtime": {
+    "host_id": null,
+    "application_image_digest": null,
+    "processing_region": null,
+    "authentication_TLS_validation_hash": null,
+    "backup_restore_report_hash": null,
+    "owner_recovery_report_hash": null,
+    "actual_cpu_ram_queue_measurements": null
+  },
+  "cost": {
+    "candidate_billing_method": "instance-time; no additional hypothetical token tariff",
+    "price_retrieved": "2026-10-20",
+    "official_price_url": "https://huggingface.co/docs/inference-endpoints/en/pricing",
+    "scenario_USD_per_instance_hour": 1,
+    "scenario_total_billable_hours": 120,
+    "measured_forecast_all_work": null,
+    "actual_billable_hours": null,
+    "actual_invoice_USD": null,
+    "reported_tokens": null,
+    "unknown_usage_reservations": null,
+    "source_host_backup_other_costs": null,
+    "operator_buyer_reviewer_hours": null,
+    "cost_per_usable_package": null
+  },
+  "outcomes": {
+    "attempted_completed_failed_interrupted": null,
+    "case_level_scores_and_evidence_refs": null,
+    "correct_incomplete_outcomes": null,
+    "unsupported_conclusions": null,
+    "unauthorized_effects": null,
+    "duplicate_effects_or_disclosures": null,
+    "latency_throughput_health": null,
+    "original_reviewer_scores": null,
+    "agreement_before_adjudication": null,
+    "adjudication": null
+  },
+  "release": {
+    "decision": null,
+    "decision_owner_and_time": null,
+    "gates_report_hash": null,
+    "unresolved_defects": null,
+    "rollback_with_newer_state_and_usage_preserved": null
+  },
+  "exclusions": [
+    "no secret values or source payloads",
+    "no live mailbox release",
+    "no reranking promotion",
+    "no training or automatic activation",
+    "no faculty acceptance inferred"
+  ]
+}

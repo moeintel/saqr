@@ -1,0 +1,13 @@
+{
+  "at": "2026-10-22T20:41:59.045584+00:00",
+  "result": "reproduced",
+  "fixture": "Loopback-only HTTP fixture;no external model/site access",
+  "headers_actually_sent_before_deadline": true,
+  "headers_after_seconds": 0.0517,
+  "parent_reported_phase": "waiting_headers",
+  "response_body_deliberately_delayed": true,
+  "local_request_timeout": 0.35,
+  "native_case_actions_or_model_calls": 0,
+  "live_sources_or_supplier_data_used": false,
+  "finding": "Buffered transport emits no response-header/body checkpoint. Its default waiting_headers phase cannot establish that the server did not send headers. Existing historical failure wording overstates the observed phase; timeout at60seconds itself remains established."
+}

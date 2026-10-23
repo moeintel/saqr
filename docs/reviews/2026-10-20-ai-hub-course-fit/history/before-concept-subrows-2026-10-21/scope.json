@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User: align the matching bullets across columns 2, 3, 4 and 5; keep the weekly layout and column 2 text unchanged.",
+  "change": "Equalize each matching group of four bullet heights on load, font readiness and viewport resize. Keep fourteen weekly rows and all visible text, list markup, typography, widths and theme unchanged.",
+  "affected": [
+    "index.html",
+    "alignment.js",
+    "build_review.py",
+    "review.json",
+    "scope.json",
+    "verification.json",
+    "preview.png",
+    "bullet-alignment-baseline.json"
+  ],
+  "preserved": [
+    "All visible review text including column two",
+    "Fourteen weekly rows and four concept lists per week",
+    "Review stylesheet, typography, column widths and header",
+    "Master, course text and product code/behavior/settings/navigation",
+    "Other-chat work including reranking",
+    "Research counts, budgets and release boundaries"
+  ],
+  "previousView": "history/before-bullet-alignment-2026-10-21/index.html",
+  "exclusions": [
+    "New concept rows or rewritten recommendations",
+    "Adopting recommendations",
+    "Models, paid operations, deployment, quizzes, live mail and exports"
+  ]
+}

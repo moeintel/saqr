@@ -13,7 +13,7 @@ from typing import Any
 from saqr.storage.repository import CaseRepository
 
 
-def find_reusable_knowledge(repository: CaseRepository, case_id: str) -> list[dict[str, Any]]:
+def find_reusable_knowledge(repository: CaseRepository, case_id: str, *, category=None, jurisdiction=None) -> list[dict[str, Any]]:
     case = repository.require_case(case_id)
     rows = repository.database.fetch_all(
         """
@@ -21,7 +21,7 @@ def find_reusable_knowledge(repository: CaseRepository, case_id: str) -> list[di
                e.passage,e.scope,e.observed_at,e.valid_until,e.version,e.confidentiality,
                s.name AS supplier_name,s.identity_key,c.id AS source_case_id,c.category,c.jurisdiction
         FROM evidence e
-        JOIN suppliers s ON s.id=e.supplier_id
+        LEFT JOIN suppliers s ON s.id=e.supplier_id
         JOIN cases c ON c.id=e.case_id
         WHERE e.case_id<>?
           AND e.confidentiality='reusable'
@@ -29,10 +29,10 @@ def find_reusable_knowledge(repository: CaseRepository, case_id: str) -> list[di
           AND c.category=?
           AND c.jurisdiction=?
           AND (c.data_label='development_fixture')=?
-          AND (s.data_label<>'development_fixture' OR ?=1)
+          AND (s.id IS NULL OR s.data_label<>'development_fixture' OR ?=1)
         ORDER BY e.observed_at DESC
         """,
-        (case_id, case["category"], case["jurisdiction"],int(case["data_label"]=="development_fixture"),int(case["data_label"]=="development_fixture")),
+        (case_id, category or case["category"], jurisdiction or case["jurisdiction"],int(case["data_label"]=="development_fixture"),int(case["data_label"]=="development_fixture")),
     )
     candidates: list[dict[str, Any]] = []
     for row in rows:

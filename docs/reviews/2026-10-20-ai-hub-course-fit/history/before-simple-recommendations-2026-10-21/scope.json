@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-21",
+  "authorization": "Simplify My decision because the options are too many and vague.",
+  "change": "Offer Use in Saqr, Test first, Later and Skip with Not decided as the default, a short guide and focus/hover descriptions. Match the personal header filter to these choices. Preserve legacy raw values without forcing learning-only choices into a different intent.",
+  "affected": [
+    "index.html",
+    "decision-controls.js",
+    "decision-controls.test.cjs",
+    "build_review.py",
+    "scope.json",
+    "verification.json",
+    "simple-decisions-audit.json",
+    "simple-decisions-baseline.json",
+    "preview.png"
+  ],
+  "preserved": [
+    "All eighty course concepts, build facts, recommendations and tradeoffs; review.json byte-for-byte",
+    "Existing stored legacy choices/filter values via read-only fallback; new saves use separate v2 keys",
+    "Column-four recommendation categories and filtering",
+    "Stylesheet, column resizing and saved widths",
+    "Master v2.5, lock/reader, all course text, AGENTS.md, product and other-chat work"
+  ],
+  "previousView": "history/before-simple-decisions-2026-10-21/index.html",
+  "exclusions": [
+    "Making course choices for Moe or implementing them",
+    "Revising the Master before approval",
+    "Changing the layout, tradeoff content or class commitments",
+    "Conflating learning-only intent with adoption or exclusion",
+    "Remote storage, exports, publishing or live operations"
+  ]
+}

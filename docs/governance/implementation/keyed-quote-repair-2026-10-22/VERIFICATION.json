@@ -1,0 +1,82 @@
+{
+  "status": "audited",
+  "updated_at": "2026-10-22T20:01:27.414554+00:00",
+  "backend_tests_passed": 1516,
+  "focused_product_tests_passed": 207,
+  "web_tests_passed": 609,
+  "web_syntax_and_build": "pass, including post-result confirmation",
+  "four_runtime_sources_exact": true,
+  "other_eight_concept_views_exact": true,
+  "protocol_test_sync": "Required legacy fixture/assertion synchronization; no new runtime behavior.",
+  "native_saved_only_functional_pass": false,
+  "native_result": "failed",
+  "complete_current_review": false,
+  "review_counts": {
+    "steps": 9,
+    "settled_scans": 0,
+    "material_items": 33,
+    "settled_items": 18,
+    "verdict_counts": {
+      "supported": 17,
+      "unsupported": 1
+    },
+    "repair_cycles": 0
+  },
+  "public_candidates": 2,
+  "findings": 3,
+  "model_attempts": 5,
+  "private_suppliers_unchanged": 616,
+  "imported_directory_records_unchanged": 2414,
+  "owner_reads": 616,
+  "other_principal_denials": 616,
+  "native_new_actions": 7,
+  "all69_predecessor_actions_retained": true,
+  "cumulative_native_usage": {
+    "requests": 76,
+    "model_units": 1233983,
+    "tool_credits": 0,
+    "cost_aed": "0.000000",
+    "estimated": true
+  },
+  "ordinary_services_restored": true,
+  "temporary_observer_and_awake_support_removed": true,
+  "no_crawling_or_current_site_reads": true,
+  "no_messages_purchases_sharing_handover_git": true,
+  "independent_quality_or_production_promotion": false,
+  "full_output": "Private local only",
+  "quote_reference_repair_real_draft_pass": true,
+  "actual_failure": {
+    "stage": "fourth_direct_review_final_json_parse",
+    "http_status": 200,
+    "finish_reason": "stop",
+    "seconds": 4.071,
+    "not_timeout_or_output_limit": true,
+    "exact_formatting_cause": "Unknown; malformed final text was not retained.",
+    "reviewed_items": 18,
+    "total_items": 33,
+    "substantive_correction_started": false,
+    "retry_or_continuation": false
+  },
+  "exact_test_bounds_applied": {
+    "native_case_total_ceiling": 128,
+    "active_seconds": 3850.0255859999997,
+    "approved_additional_minutes": 34,
+    "native_entry_minutes": [
+      15,
+      15,
+      4
+    ],
+    "per_entry15_minute_limit_preserved": true,
+    "prior_actions_unchanged": 69,
+    "test_actions": 7,
+    "test_model_calls": 5,
+    "terminal_active_balance": 3680.780462,
+    "remaining_capacity_is_not_retry_authority": true
+  },
+  "web_post_result": {
+    "tests_passed": 609,
+    "syntax": "pass",
+    "build": "pass",
+    "log_sha256": "477e6c8a25168409aadc94198855c18b064ded64d4c7d43b2e0c70731dcf55cd"
+  }
+}

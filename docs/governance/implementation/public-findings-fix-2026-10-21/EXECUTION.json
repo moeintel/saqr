@@ -1,0 +1,109 @@
+{
+  "date": "2026-10-21",
+  "approval_scope": [
+    "V01",
+    "V02",
+    "V03",
+    "V04"
+  ],
+  "fixes": {
+    "V01": "Implemented; exact native validity recovery with stale/denied/superseded guards and unchanged dates",
+    "V02": "Implemented; supplier-based rows retain shared and repeated source references",
+    "V03": "Implemented; unknown company websites and directory/claim labels separated; company-specific condition guard and new receipt binding",
+    "V04": "Implemented and exercised offline; three charged robots redirect hops, safe admission/origin/TLS bounds, configured service/profile priorities"
+  },
+  "checks": {
+    "backend_passed": 1129,
+    "backend_warnings": 3,
+    "backend_seconds": 266.48,
+    "focused_new_regressions": 31,
+    "web_passed": 586,
+    "syntax": "passed",
+    "build": "passed",
+    "git_diff_check": "passed"
+  },
+  "preservation": {
+    "erp_suppliers": 616,
+    "owner_read_verified": 616,
+    "other_account_denied": 616,
+    "all_needs_review": true,
+    "recovered_current_pages": 3,
+    "superseded_retained": 1,
+    "directory_rows": 4,
+    "separate_site_rows": 1,
+    "directory_websites_unknown": true,
+    "coverage_reassessment_required": true,
+    "handover_available": false,
+    "new_crawl_requests": 0,
+    "new_external_model_calls": 0,
+    "new_messages_or_purchases": 0,
+    "hybrid_active": true,
+    "tinybert_active": true,
+    "env_config_master_unchanged": true,
+    "integrity": "ok",
+    "foreign_key_errors": 0
+  },
+  "offline_neural_smoke": {
+    "seconds": 3.017406249884516,
+    "status": "internal_only",
+    "searches": [
+      {
+        "method": "hybrid",
+        "stage": "applied",
+        "known_pairs": 28,
+        "total_ms": 533.514,
+        "scorer_ms": 123.22,
+        "fallback": ""
+      },
+      {
+        "method": "hybrid",
+        "stage": "applied",
+        "known_pairs": 28,
+        "total_ms": 130.705,
+        "scorer_ms": 81.444,
+        "fallback": ""
+      }
+    ],
+    "new_http_attempts": 0,
+    "new_model_calls": 0,
+    "new_messages": 0,
+    "disposable_native_copy": true,
+    "promotes_quality": false
+  },
+  "new_live_collection": false,
+  "new_public_window_authorized": false,
+  "current_public_window_requests": "310/310",
+  "runtime_collection_and_research_config": "unchanged; no active authorized run and no public request allowance",
+  "locked_master_and_other_eight_concepts": "preserved",
+  "no_new_role_provider_training_or_scope": true,
+  "independent_quality_promotion": false,
+  "remaining": [
+    "Current public coverage remains Partial. No fresh crawl was run; improved relevant-domain yield and the 15\u201320 target remain unproven.",
+    "Four directory leads plus one separate site lead are possible starting rows, not five verified suppliers. A current checkpoint, company/condition evidence, complete final review and buyer-selected Qualification handover remain required.",
+    "All 616 private suppliers remain Needs review; absent service areas, websites, dates, availability, capacity and prices remain unknown.",
+    "Independent ranking labels, target-host performance/full costs and operational acceptance remain separate gates."
+  ],
+  "raw_evidence": "OS-owner private storage outside Git; no private supplier identities, contacts, credentials or DB are included here.",
+  "logs_sha256": {
+    "backend-full.log": "5c72bfc2a1b2670d5d67fc3d0c6acb76e694d3a9b0f0701d54866efcbc546e64",
+    "regressions-v2.log": "83fa6066961033642a4892ea6a43e1df3c472d2b13c38b0490178b5bceacdace",
+    "web-check.log": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+    "web-tests.log": "32a66cedb503e63b99d157bf2e9e230580c1c87b8c78b475567d8bed84cfb98a",
+    "web-build.log": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+    "audit.log": "53fa8b7d1b23d304a55c97ec5eec71ee247751e1fa4d8e1d1091ea8b42ad183d",
+    "neural-smoke-v3.log": "1b0d2eada90dbbd3a870d92e85fdc3372527c51796d53d33240f646bc5160d2b"
+  },
+  "final_runtime_verification": {
+    "api_health_http": 200,
+    "anonymous_directory_http": 401,
+    "all_616_native_owner_reads": true,
+    "all_616_other_account_denials": true,
+    "all_original_job_action_request_tables_unchanged": true,
+    "new_crawling_messages_purchases": 0,
+    "hybrid_and_tinybert": "active unchanged",
+    "post_document_web_tests": 586,
+    "audit_log_sha256": "53fa8b7d1b23d304a55c97ec5eec71ee247751e1fa4d8e1d1091ea8b42ad183d",
+    "web_log_sha256": "408f88ce4a975cc4092bc200f92790f0aedd756d5067eb7372ef8b96a3f58512",
+    "diff_check": "passed"
+  }
+}

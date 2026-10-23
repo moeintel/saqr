@@ -1,0 +1,62 @@
+{
+  "engineering_result": "blocked: real synthesis validation failed; bounded final-review correction not reached",
+  "prior_steps_retained": 13,
+  "new_steps": 4,
+  "total_steps": 17,
+  "max_total_steps": 32,
+  "deadline": "2026-10-22T07:03:55.292978+00:00",
+  "deadline_not_extended_after_start": true,
+  "known_new_model_units": 21176,
+  "uncertain_new_reserved_model_units": 66420,
+  "native_usage": {
+    "requests": 17,
+    "model_units": 240442,
+    "tool_credits": 0,
+    "cost_aed": "0.000000",
+    "estimated": true
+  },
+  "private_directory_records_unchanged": 2414,
+  "private_suppliers_unchanged": 616,
+  "owner_reads_and_other_principal_denials": 616,
+  "needs_review_unchanged": true,
+  "fresh_collection_requests": 0,
+  "supplier_messages": 0,
+  "purchases": 0,
+  "hybrid": "on",
+  "tinybert": "on, applied to public and private pools",
+  "screening": "current",
+  "report": {
+    "status": "Blocked",
+    "review": {
+      "status": "incomplete",
+      "reason": "Complete current text-support and consistency review is unfinished. Proposed judgments remain unverified."
+    },
+    "rows": 3,
+    "accepted_public_candidates": 0,
+    "saved_findings": 0,
+    "substantive_repair_triggered": false
+  },
+  "continuation_feedback_finding": "The native validation error remained saved, but the public-only context intentionally cleared previous_validation_error; no safe structured replacement is implemented for this syntactic failure.",
+  "quality_promotion": false,
+  "active_actions": 0,
+  "model_observations": [
+    {
+      "task": "research_plan",
+      "public_source_count": 3,
+      "private_sources_transmitted": 0,
+      "prompt_bytes": 21470,
+      "privacy_check": "pass",
+      "outcome": "received",
+      "duration_seconds": 11.825
+    },
+    {
+      "task": "research_plan",
+      "public_source_count": 3,
+      "private_sources_transmitted": 0,
+      "prompt_bytes": 21470,
+      "privacy_check": "pass",
+      "outcome": "ModelUnavailable",
+      "duration_seconds": 60.011
+    }
+  ]
+}

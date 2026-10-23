@@ -56,3 +56,22 @@ def test_real_model_child_is_reaped_at_total_deadline(monkeypatch):
     started=monotonic()
     with pytest.raises(TimeoutError):bounded_urlopen(Request('https://example.com',data=b'{}'),timeout=.2)
     assert monotonic()-started<3 and children[0].poll() is not None
+
+
+def test_model_child_uses_requested_socket_deadline_without_hidden_five_second_cap(monkeypatch):
+    import io,runpy,sys
+    seen=[]
+    class Input:
+        buffer=io.BytesIO(json.dumps({'url':'https://fixture.example.com/v1/chat/completions','body':'{}','headers':{},'timeout':30}).encode())
+    class Reply:
+        status=200;headers={}
+        def read(self,n):return b'{}'
+        def close(self):pass
+    def opened(request,*,timeout):seen.append(timeout);return Reply()
+    monkeypatch.setattr('urllib.request.urlopen',opened)
+    monkeypatch.setattr(sys,'stdin',Input())
+    output=io.StringIO();monkeypatch.setattr(sys,'stdout',output)
+    runpy.run_module('saqr.model_service.providers.transport',run_name='__main__')
+    records=[json.loads(line) for line in output.getvalue().splitlines()]
+    assert seen==[30] and records[-1]['status']==200
+    assert records[0]=={'type':'progress','value':{'phase':'waiting_body','http_status':200,'provider_request_id':None}}

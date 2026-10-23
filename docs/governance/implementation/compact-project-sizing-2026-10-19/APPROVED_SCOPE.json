@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-19",
+  "authority": "User: reduce over all sizing",
+  "scope": [
+    "Compact the five AI Project document bodies and shared project header",
+    "Headings 25px to 22px; main body 13.5px to 12.5px; chapter padding 24px to 18px",
+    "Project title about 32px to 28px; header descriptions 17px to 15px; tab tiles 72px to 64px",
+    "Tighter paragraph, section and table spacing; proportionally smaller academic spot illustrations",
+    "Preserve the corrected reading width, fixed header/index behavior and full artwork rail"
+  ],
+  "representations": [
+    "Five HTML reader tabs",
+    "Shared AI Project header and tab controls",
+    "Additive stylesheet integrity manifest and focused guard test"
+  ],
+  "exclusions": [
+    "All proposal text, source order, research content and product behavior",
+    "Existing image and PDF/PPT bytes; no export generation",
+    "Global workspace shell/sidebar typography or sizing",
+    "Phone/tablet layout redesign"
+  ],
+  "status": "Applied and verified",
+  "previousVersion": "before/",
+  "verification": {
+    "fiveTabTextConservation": "passed",
+    "readingWidth": "unchanged at the same 1270px viewport",
+    "headerHeightBeforePx": 382.234375,
+    "headerHeightAfterPx": 273.359375,
+    "rail": "Original 520px geometry and image bytes retained; stationary after scrolling",
+    "protectedFilesUnchanged": 197,
+    "webCheck": "passed",
+    "webTests": "501 passed, 0 failed",
+    "webBuild": "passed",
+    "screenshot": "production-compact.png"
+  }
+}

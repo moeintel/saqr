@@ -143,10 +143,11 @@ class SupplierIndex:
             [(document_id,supplier_id,str(offset),text) for offset,text in passages(document.text)])
         return document_id
 
-    def search(self, query, *, category, area, language='en', fixture=False, limit=8):
+    def search(self, query, *, category, area, language='en', fixture=False, limit=8, ids=None):
         terms = list(dict.fromkeys(re.findall(r'[^\W_]{3,}',query.casefold())))[:32]
         if not terms: return []
         match = ' OR '.join('"'+word+'"' for word in terms)
+        restriction = ' AND d.id IN (SELECT value FROM json_each(?))' if ids is not None else ''
         with self.database.read_snapshot() as connection:
             rows = connection.execute('''WITH ranked AS MATERIALIZED (SELECT d.*,p.locator,p.text AS passage,bm25(index_passages) AS rank,
                 s.profile_json FROM index_passages p JOIN index_documents d ON d.id=p.document_id
@@ -155,11 +156,11 @@ class SupplierIndex:
                 AND json_extract(s.profile_json,'$.permission')='permitted'
                 AND json_extract(s.profile_json,'$.category')=?
                 AND lower(json_extract(s.profile_json,'$.area'))=lower(?)
-                AND json_extract(s.profile_json,'$.language')=?
+                AND json_extract(s.profile_json,'$.language')=?''' + restriction + '''
                 ), distinct_documents AS (
                     SELECT *, row_number() OVER (PARTITION BY id ORDER BY rank,locator) AS document_row FROM ranked
                 ) SELECT * FROM distinct_documents WHERE document_row=1 ORDER BY rank,id,locator LIMIT ?''',
-                (match,int(fixture),category,area,language,min(100,max(1,limit)))).fetchall()
+                (match,int(fixture),category,area,language,*([json_text(ids)] if ids is not None else []),min(100,max(1,limit)))).fetchall()
             hits, seen = [],set()
             for row in rows:
                 if row['id'] in seen: continue

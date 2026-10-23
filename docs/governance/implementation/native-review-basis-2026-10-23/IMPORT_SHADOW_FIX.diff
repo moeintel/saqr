@@ -1,0 +1,10 @@
+--- approved-candidate/backend/src/saqr/workflows/market_research.py
++++ backend/src/saqr/workflows/market_research.py
+@@ -639,7 +639,6 @@
+                             state['evidence_correction']['status']='corrected'
+                             result['evidence_correction_of']=state['evidence_correction']['rejected_action_id']
+                         if decision.action == 'finish':
+-                            from saqr.workflows.research_methods import report_review_enabled
+                             if decision.outcome in {'ready_for_qualification', 'answer_ready'} or report_review_enabled(state):
+                                 state['completion_proposal'] = {'outcome': decision.outcome, 'rationale': decision.rationale}
+                                 try:

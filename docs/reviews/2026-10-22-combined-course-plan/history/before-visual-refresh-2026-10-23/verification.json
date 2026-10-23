@@ -1,0 +1,42 @@
+{
+  "status": "Source and final browser checks passed",
+  "nlpWeeks": 14,
+  "nlpConcepts": 47,
+  "aiProductionPointsCovered": 80,
+  "renderedRows": 98,
+  "renderedFields": 1176,
+  "relationships": {
+    "shared": 13,
+    "related": 23,
+    "nlp": 11,
+    "production": 51
+  },
+  "masterExact": true,
+  "protectedFilesExact": 796,
+  "concurrentChangesNotWrittenByThisTask": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/providers/transport.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/research_privacy.py",
+    "backend/src/saqr/workflows/research_review.py",
+    "backend/src/saqr/workflows/unified_research.py",
+    "docs/architecture.md",
+    "five-agents-concepts.html",
+    "web/src/settings-center.js"
+  ],
+  "filesWrittenOutsideNewReview": [],
+  "noRuntimeModelOrCollectionAction": true,
+  "noSavedChoicesChanged": true,
+  "latestBuildAudit": "latest-build-2026-10-23-audit.json",
+  "currentSourceSnapshot": "build-snapshot-2026-10-23.json",
+  "allCourseWordingAndRecommendationsUnchanged": true,
+  "allPercentagesUnchanged": true,
+  "layoutAndWidthsPreserved": true,
+  "browserProof": "latest-build-2026-10-23-browser.json",
+  "preview": "preview-latest-build-2026-10-23.png"
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User: 3 4 5 should be mapped to 2.",
+  "change": "Give every existing course concept its own horizontal row with a matching Saqr comparison, specific recommendation/benefit/boundary, and proposal/final guidance. Preserve plain language and all fourteen weeks/eighty concept groups.",
+  "affected": [
+    "index.html",
+    "review.css",
+    "build_review.py",
+    "concept_guidance.py",
+    "review.json",
+    "scope.json",
+    "verification.json",
+    "preview.png",
+    "direct-map-baseline.json"
+  ],
+  "preserved": [
+    "Master and course source text",
+    "Product behavior/code/settings/navigation",
+    "Other-chat work including reranking",
+    "Current research counts, budgets and release boundaries",
+    "Original concept data and weekly takeaways"
+  ],
+  "previousView": "history/before-direct-column-map-2026-10-21/index.html",
+  "exclusions": [
+    "Adopting recommendations",
+    "Claiming faculty acceptance",
+    "Models, paid operations, deployment, quizzes, live mail and exports"
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "date": "2026-10-21",
+  "authorization": "Reconcile column four to column three without recommending working features again.",
+  "basis": {
+    "buildStatusSha256": "bb92ffda6fd5bd0db1f78909b98a09ef5328ee9e7b5a9f6f9b74f9f957821238",
+    "buildAuditSha256": "c287b3c1687d43bfd41d003b836d86f0744cdde26aee70dce6ddb4ffb6143164",
+    "recommendationSourceSha256": "731e71dbfcfdc68b541ce686e6a62875fe760651973643b9f856c586c4e2193f"
+  },
+  "conceptCoverage": 80,
+  "principles": [
+    "Keep implemented model access, retrieval, caches, guards, workers and ledgers.",
+    "Only extend evidence/validation into the documented open gap.",
+    "Treat owned-engine/GPU work as conditional, not mandatory for the current API route.",
+    "Validate ongoing repairs rather than duplicate their implementation.",
+    "No recommendation activates a runtime feature or changes the Master."
+  ],
+  "otherChatObserved": {
+    "threadId": "01a14dbd-18e5-7421-aaed-0be64dcb8a2d",
+    "title": "Discuss the five agents",
+    "state": "Active; repair work and focused regressions in progress; final validation pending."
+  },
+  "existingCapabilityChecks": {
+    "01.01": {
+      "working": "An earlier bounded IFM run reached gated handover; actions/usage are retained.",
+      "remaining": "Latest public v2 run is Partial; full five-agent completion is unproven.",
+      "next": "Keep the traces; validate a complete five-agent sourcing case."
+    },
+    "01.02": {
+      "working": "IFM K2 schema-constrained responses and native validation work.",
+      "remaining": "One acceptance needed rejection/resume; broad five-role output quality is unproven.",
+      "next": "Keep schema checks; extend real-output validation across roles."
+    },
+    "01.07": {
+      "working": "Artifact manifests, config versions and durable receipts exist.",
+      "remaining": "Benchmark freezes need renewal after code changes; main-model release comparison is pending.",
+      "next": "Reuse manifests; renew benchmark freezes after code stabilizes."
+    },
+    "02.02": {
+      "working": "Local embedding/scoring batches are implemented.",
+      "remaining": "Continuous batching inside the external LLM engine is not verified or benchmarked.",
+      "next": "Keep local batches; compare LLM batching only on a controlled engine."
+    },
+    "03.05": {
+      "working": "Pinned local retrieval models run on CPU; TinyBERT uses ONNX Runtime.",
+      "remaining": "This is not a compiled main-LLM engine; no TensorRT/LLM conversion is proven.",
+      "next": "Keep the working CPU/ONNX retrieval path; nothing new now."
+    },
+    "07.04": {
+      "working": "Pause/deadline guards and known/uncertain usage survive research interruption.",
+      "remaining": "Synchronous local inference can overrun; hard cancellation is not guaranteed.",
+      "next": "Keep cancellation/accounting guards; test target-host recovery later."
+    },
+    "08.01": {
+      "working": "Live IFM K2 research calls and pinned local retrieval artifacts work.",
+      "remaining": "The Master\u2019s conditional managed-endpoint/GPU candidate remains unvalidated.",
+      "next": "Keep working IFM/artifacts; validate GPU hosting only if selected."
+    },
+    "08.06": {
+      "working": "Sealed vector-cache/access checks and pool fallbacks are implemented.",
+      "remaining": "No semantic answer-cache proof; public source-freshness repair awaits validation.",
+      "next": "Keep cache guards; validate the other chat\u2019s freshness repair."
+    },
+    "08.07": {
+      "working": "Three-pool hybrid/TinyBERT code works; private and public trials executed.",
+      "remaining": "Independent ranking benefit is unproven; latest public output is Partial.",
+      "next": "Keep active hybrid/TinyBERT; run independent relevance evaluation."
+    },
+    "09.04": {
+      "working": "Owner-approved activation is versioned, narrowly validated and audited.",
+      "remaining": "No autonomous infrastructure agent; cloud apply/rollback evidence is pending.",
+      "next": "Keep audited activation; add target change/restore rehearsal."
+    },
+    "10.02": {
+      "working": "Timeouts, usage retention, pool fallback and deadline tests pass.",
+      "remaining": "Public acquisition has redirect/oversize failures; full overload behavior is unproven.",
+      "next": "Keep timeout/fallback guards; validate redirect repairs and overload."
+    },
+    "11.01": {
+      "working": "Real model units and HTTP/scorer usage, including uncertainty, are retained.",
+      "remaining": "Owner-confirmed API quota records zero API price; infrastructure is unpriced.",
+      "next": "Reuse usage records; price local CPU/storage and reconcile quota costs."
+    },
+    "12.02": {
+      "working": "Revision checks, coordinator leases and source-mode guards are tested.",
+      "remaining": "Scored multi-agent comparison is pending; source-flag repair awaits validation.",
+      "next": "Keep version guards; score stale-state cases after repair validation."
+    },
+    "13.01": {
+      "working": "One Start now coordinates permitted search, collection, builds and reporting.",
+      "remaining": "Latest public run does not complete final review or Qualification handover.",
+      "next": "Keep one-Start orchestration; complete review/handover, then five-agent proof."
+    },
+    "13.02": {
+      "working": "Source opt-outs, local-only private context and native access checks pass.",
+      "remaining": "The last verified public run mislabelled directory evidence; repair validation is pending.",
+      "next": "Keep access/privacy checks; validate source-label repairs and adversarial cases."
+    },
+    "13.03": {
+      "working": "Native evidence/access/cache checks and exact quote validation exist.",
+      "remaining": "Latest public run wrongly expired three valid sources; related repairs await validation.",
+      "next": "Keep native checks; validate ongoing freshness/identity repair regressions."
+    }
+  },
+  "freshBackendTests": "Not rerun: this turn changes review wording only. The earlier test audit remains separate from the concurrent repairs.",
+  "preservationVerification": {
+    "columnsTwoThreeFiveUnchanged": 240,
+    "stylesheetUnchanged": true,
+    "buildStatusSourceUnchanged": true,
+    "protectedSourceFilesUnchanged": 20,
+    "masterMatchesLock": true
+  },
+  "browserVerified": true
+}

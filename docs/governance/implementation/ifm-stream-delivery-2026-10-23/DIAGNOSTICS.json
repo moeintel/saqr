@@ -1,0 +1,44 @@
+{
+  "controls": [
+    {
+      "label": "diagnostic",
+      "status": "failed",
+      "seconds": 12.786,
+      "http_status": 200,
+      "local_preflight_only": false,
+      "schema_failed": true,
+      "public_only": true,
+      "native_tables_unchanged": true,
+      "receipt_sha256": "c093c5b2d7cdcfdf5c52b34bc4bfd944648417e8c1f9ecab1725ac7274476316"
+    },
+    {
+      "label": "diagnostic-captured",
+      "status": "failed",
+      "seconds": 0.126,
+      "http_status": null,
+      "local_preflight_only": true,
+      "schema_failed": false,
+      "public_only": true,
+      "native_tables_unchanged": true,
+      "receipt_sha256": "7687cef15ee876a6d06e8c8f494d3dc8bf9819b0a671bfc568018cfe348334f0"
+    },
+    {
+      "label": "diagnostic-captured-final",
+      "status": "pass",
+      "seconds": 9.245,
+      "http_status": 200,
+      "local_preflight_only": false,
+      "schema_failed": false,
+      "public_only": true,
+      "native_tables_unchanged": true,
+      "receipt_sha256": "86810a3c9dbe9dc6c19727bcf579b2a83d68126ccb5c357cad76a05c0173aa82"
+    }
+  ],
+  "actual_http_attempts": 2,
+  "private_preflight_failures": 1,
+  "separate_native_case_calls": 0,
+  "diagnostic_answers_imported": false,
+  "historic_timeout_root_cause_confirmed": false,
+  "saved_schema_and_native_evidence": "pass on the captured control",
+  "limits_not_raised": true
+}

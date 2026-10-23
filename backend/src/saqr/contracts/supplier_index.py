@@ -2,7 +2,7 @@
 from __future__ import annotations
 from typing import Literal
 from decimal import Decimal
-from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator, model_serializer
 from saqr.integrations.search.public_web import public_url
 
 
@@ -11,6 +11,14 @@ class Strict(BaseModel):
 
 
 class AutomaticDiscovery(Strict):
+    strategy: Literal['focused_hubs_v2'] | None = None
+
+    @model_serializer(mode='wrap')
+    def preserve_legacy(self,handler):
+        value=handler(self)
+        if self.strategy is None:value.pop('strategy',None)
+        return value
+
     enabled: bool = False
     version: int = Field(default=1, ge=1)
     recent_crawls: int = Field(default=2, ge=1, le=3)

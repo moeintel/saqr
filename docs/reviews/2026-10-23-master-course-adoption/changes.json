@@ -1,0 +1,262 @@
+{
+  "sourcePath": "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+  "sourceSha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0",
+  "proposedSha256": "0f5657067353a1bcd95d074945a45d388ca2e7e36a54137e46cbe222f312c3b1",
+  "changes": [
+    {
+      "id": "M1",
+      "group": "Version control",
+      "section": "Cover",
+      "title": "Preserve the approved version",
+      "before": "**Reference version:** 2.5 \u00b7 20 October 2026.",
+      "after": "**Reference version:** Proposed 2.6 \u00b7 23 October 2026. Based on approved Master v2.5.",
+      "concepts": []
+    },
+    {
+      "id": "M2",
+      "group": "Version control",
+      "section": "Cover",
+      "title": "Keep the draft separate from authority",
+      "before": "**Reference control:** Active Master approved by the user; v2.4, v2.3, v2.2, v2.1 and v2.0 archived with their original bytes. Master v1.10 remains archived.",
+      "after": "**Reference control:** Review draft only. Master v2.5 remains the active approved reference. On approval, preserve its source, reader and lock bytes in the v2.5 archive before activating this successor.",
+      "concepts": []
+    },
+    {
+      "id": "M3",
+      "group": "Version control",
+      "section": "Cover",
+      "title": "Describe implementation and promotion separately",
+      "before": "**Adoption status:** Product reference approved. Faculty approval, empirical outcomes and live release are separate. Reranking remains planned in this approved proposal.",
+      "after": "**Adoption status:** Awaiting Moe\u2019s approval. Faculty approval, empirical outcomes and live release are separate. Local hybrid retrieval and TinyBERT reranking are implemented and enabled for the separately approved local trial; independent quality promotion remains pending.",
+      "concepts": [
+        "03.05",
+        "08.07"
+      ]
+    },
+    {
+      "id": "G1",
+      "group": "Test on GPUs first",
+      "section": "3",
+      "title": "Add the confirmed class work without enlarging the main study",
+      "before": "The main course result is the measured deployment and operation of this service. ACC is one experiment within it. Later K2 training, broader category validation and retrieval promotion are separate work.",
+      "after": "The main course result is the measured deployment and operation of this service. ACC is one experiment within it. Later K2 training, broader category validation and retrieval promotion are separate work.\n\nThe planned two-GPU class exercise in \u00a76 will test model serving, request batching and memory handling before any corresponding product-hosting decision. Its runs and resources remain separate from the 240-run controller study.",
+      "concepts": [
+        "01.05",
+        "02.02",
+        "02.03",
+        "08.01"
+      ]
+    },
+    {
+      "id": "G2",
+      "group": "Test on GPUs first",
+      "section": "5",
+      "title": "Separate serving responsibility from ownership of a GPU fleet",
+      "before": "The conditional managed endpoint in \u00a76 adds responsibility for pinning and validating a model-serving container, checking its interface, controlling its running time and measuring cost. The provider supplies the infrastructure. This goes beyond consuming a ready-made API; its suitability for the course still needs faculty agreement. Running a GPU process on Saqr\u2019s CPU host, kernel optimization and multi-model routing remain outside scope. Technical note B retains the eight responsibility boundaries and detailed record contracts.",
+      "after": "The planned class exercise in \u00a76 adds responsibility for selecting, pinning and validating model-serving software, checking the Model Service interface, controlling running time and measuring useful capacity and full cost. A managed endpoint remains a conditional hosting alternative. The service comparison and its course suitability need faculty agreement. Running a GPU process on Saqr\u2019s CPU host, custom kernels and multi-model routing remain outside the initial product scope. Technical note B retains the eight responsibility boundaries and detailed record contracts.",
+      "concepts": [
+        "02.05",
+        "04.01",
+        "08.01"
+      ]
+    },
+    {
+      "id": "R1",
+      "group": "Recorded implementation status",
+      "section": "6",
+      "title": "Distinguish example defaults from the local trial",
+      "before": "Collection runs separately in finite `collection` mode before case/model/mail runtime construction. That mode exists, but deployment wiring and rehearsal remain work. The optional finite `retrieval` mode is likewise separate, opens no case/model/mailbox, creates no recurring work and needs its own resource/deployment check. BM25 remains default.",
+      "after": "Collection runs separately in finite `collection` mode before case/model/mail runtime construction. That mode exists, but deployment wiring and rehearsal remain work. The optional finite `retrieval` mode is likewise separate, opens no case/model/mailbox, creates no recurring work and needs its own resource/deployment check. Checked-in examples retain BM25 with reranking off; the separately approved local trial uses hybrid retrieval and applied TinyBERT as described in \u00a77.",
+      "concepts": [
+        "03.05",
+        "08.07"
+      ]
+    },
+    {
+      "id": "G3",
+      "group": "Test on GPUs first",
+      "section": "6",
+      "title": "Keep the existing hosting quote as an alternative",
+      "before": "The CPU candidate is a **DigitalOcean Basic Regular Linux Droplet: 2 vCPU, 4 GiB RAM and 80 GiB SSD**, with daily disk backups. The model candidate is **IFM/K2-Horizon-7B on one Hugging Face Inference Endpoint using one AWS A10G 24 GB instance**. It uses token-authenticated HTTPS over the public network; private-link access is not assumed. Official sources and the dated cost scenario are in \u00a711.",
+      "after": "The CPU candidate remains a **DigitalOcean Basic Regular Linux Droplet: 2 vCPU, 4 GiB RAM and 80 GiB SSD**, with daily disk backups. The current university IFM K2 API is the local reference connection. The earlier **IFM/K2-Horizon-7B on one Hugging Face Inference Endpoint using one AWS A10G 24 GB instance** remains an unvalidated alternative in the dated \u00a711 cost scenario. It uses token-authenticated HTTPS over the public network; private-link access is not assumed. The class results and the existing acceptance gates must justify any hosting change.",
+      "concepts": [
+        "01.05",
+        "02.02",
+        "02.03",
+        "08.01"
+      ]
+    },
+    {
+      "id": "G4",
+      "group": "Test on GPUs first",
+      "section": "6",
+      "title": "Require the same acceptance gates for a class or managed setup",
+      "before": "Both candidates are unvalidated. Before accepting them, confirm availability/quota, processing regions, memory/context fit, output format across the five roles, timeouts/accounting, quality, latency, CPU/RAM, storage growth, queue contention, recovery and full cost. Optional encoder work also has to fit the CPU host. Pin the model revision/licence, serving image and response/reasoning configuration. The model-card serving recipe and custom-container support do not prove that their combination works for Saqr.",
+      "after": "The target CPU host and managed endpoint remain unvalidated; a class setup must also pass the relevant acceptance checks. Before accepting them, confirm availability/quota, processing regions, memory/context fit, output format across the five roles, timeouts/accounting, quality, latency, CPU/RAM, storage growth, queue contention, recovery and full cost. Optional encoder work also has to fit the CPU host. Pin the model revision/licence, serving image and response/reasoning configuration. The model-card serving recipe and custom-container support do not prove that their combination works for Saqr.",
+      "concepts": [
+        "08.01"
+      ]
+    },
+    {
+      "id": "G5",
+      "group": "Test on GPUs first",
+      "section": "6",
+      "title": "Make the class test and adoption conditions concrete",
+      "before": "At Stage 1, record the host, application image, protected storage/backup arrangement, OIDC/TLS route, exact endpoint/configuration, regions, prices and accepted provider terms. If a gate fails, hold the study and obtain a reviewed candidate/resource revision; do not silently change provider, model size or quantization. No account, endpoint or deployment is created by this proposal. Interface and recovery details are in Technical note C.",
+      "after": "At Stage 1, record the host, application image, protected storage/backup arrangement, OIDC/TLS route, exact endpoint/configuration, regions, prices and accepted provider terms. If a gate fails, hold the study and obtain a reviewed candidate/resource revision; do not silently change provider, model size or quantization. No account, endpoint or deployment is created by this proposal. Interface and recovery details are in Technical note C.\n\n### Planned class serving comparison\n\nMoe and Manzoor plan to test Saqr on two GPUs. The GPU models and memory, connection between them, model, engine, schedule and experiment allowance are not selected. Confirm these with Manzoor before freezing the comparison. Keep one replaceable runtime model behind Model Service and use permitted development tasks; class access does not authorize confidential processing.\n\n| Class check | What to compare and record | Product decision |\n| --- | --- | --- |\n| Serving baseline | Connect one supported model through Model Service. Record exact model/engine versions, document fit, source-linked answer checks, cold/warm waiting, failures, memory and useful completions. | Keep the current API as the reference until a validated alternative justifies a change. |\n| Continuous batching | Compare the engine\u2019s supported request-grouping settings on the same mixture of short and long tasks. Record individual waits, correct completions and memory failures. | Adopt a measured useful setting only if quality, response and resource limits still pass; build no custom scheduler. |\n| PagedAttention and working memory | Check what the selected engine actually supports, then compare supported memory settings under long inputs and overlapping requests. Retain configurations that cannot run. If the memory mechanism cannot be varied independently, do not claim an isolated PagedAttention effect. | Use the engine\u2019s supported mechanism only after the memory and workload checks; build no custom memory allocator. |\n| Use of the second GPU | If a complete model fits on each GPU, compare separate copies; if it needs a supported split, measure that arrangement and its transfer cost. Otherwise report the limitation. | Two available GPUs do not establish a need for multi-GPU production hosting. |\n\nKeep task inputs, quality checks and model identity matched where feasible. A changed model, precision or engine is a changed configuration, so its results cannot be attributed solely to the second GPU. Freeze the class run count, time and full-cost allowance separately; do not add runs to the main controller comparison or use held-out labels for tuning. Production adoption still needs measured benefit, accepted processing terms, a feasible cost forecast and a recorded release decision.\n\nDeeper transformer work and a new prefix-caching experiment remain deferred under Moe\u2019s saved Later choices. Existing input limits, source checks and required class assignments remain in force.",
+      "concepts": [
+        "01.02",
+        "01.04",
+        "01.05",
+        "02.02",
+        "02.03",
+        "08.01"
+      ]
+    },
+    {
+      "id": "O1",
+      "group": "Shared service controls",
+      "section": "6",
+      "title": "Clarify capacity, readiness and stopping",
+      "before": "For later Outlook integration, reuse the case worker to synchronize permitted threads, save inbound events, wake Outreach and reconcile sends. The buyer/operator views will expose sync health, thread stage, next action, exceptions and stop controls. Collection remains separate. This is planned work, not current live-mail behavior.",
+      "after": "### Before shared use\n\nRetain the existing per-case budgets and saved worker queue. Before a shared pilot, record maximum pending jobs, active model requests and spend for each buyer/team, plus the shared service limit. Start with the oldest eligible due work within those limits and keep long jobs bounded, so one buyer cannot consume the whole allowance. Freeze the order and limits in the release manifest and test two permitted users with short and long jobs. These admission and fairness checks remain work to complete; a cluster scheduler or GPU-sharing service is not required.\n\nTreat readiness separately from a running process. Before admitting model work, verify the case store, current configuration, ownership, usage recording and required model connection. During shutdown or update, stop new dispatch, save pending work, settle or retain uncertain in-flight usage and verify that the previous owner exited. A local Stop prevents new authorized work; it does not prove that an accepted remote request has stopped or that its charge disappeared. Reuse the existing release and recovery path rather than adding a second queue or ledger.\n\nFor later Outlook integration, reuse the case worker to synchronize permitted threads, save inbound events, wake Outreach and reconcile sends. The buyer/operator views will expose sync health, thread stage, next action, exceptions and stop controls. Collection remains separate. This is planned work, not current live-mail behavior.",
+      "concepts": [
+        "04.06",
+        "05.05",
+        "07.01",
+        "07.03",
+        "07.04",
+        "08.02",
+        "08.04"
+      ]
+    },
+    {
+      "id": "R2",
+      "group": "Recorded implementation status",
+      "section": "7",
+      "title": "Record local retrieval without claiming proven benefit",
+      "before": "**Reranking remains planned in the Master.** Separately approved offline implementation and candidate work have their own dated records; implementation approval is not pending merely because the proposal says planned. This document neither promotes a reranker nor changes the BM25 default or disabled live controls. The [reranking plan](/docs/reviews/2026-10-19-reranking-plan/index.html) describes an optional local stage before the eight-record cutoff. Its score can reorder leads, but cannot verify a supplier, widen coverage or authorize contact. Technical note A retains its matching, permission and off/shadow boundaries; the other chat\u2019s candidate and timing limits remain owned by its records.",
+      "after": "**Local retrieval implementation:** the separately approved local Market Research trial has hybrid retrieval and applied TinyBERT reranking enabled. The scorer runs locally through ONNX on CPU behind Model Service. This records implementation and local activation, not independent sourcing-quality promotion or target-host acceptance. A score can reorder retrieved leads, but cannot verify a supplier, supply missing market coverage or authorize contact. Checked-in examples remain BM25 with reranking off. Source collection and live supplier communication have separate controls. Technical note A preserves retrieval, permission and fallback boundaries. The [local activation record](/docs/reviews/2026-10-21-market-research-activation/index.html) and the other chat\u2019s dated repair/evaluation records govern their implementation.",
+      "concepts": [
+        "03.05",
+        "08.06",
+        "08.07"
+      ]
+    },
+    {
+      "id": "R3",
+      "group": "Recorded implementation status",
+      "section": "9",
+      "title": "Retain the failed real test and pending repair outcome",
+      "before": "The 6 October replay processed **25 fixture cases with zero runtime model calls**, testing persistence, duplicates and recovery. The 18 October discovery tests used injected offline inputs. The 19 October build audit passed **90 focused offline integration tests** for specialist conversations, authority, research review/handoff and model accounting/lifecycle. These dated results do not establish live model quality, latency, source coverage, buyer savings or target-host acceptance. The 240-run study is still pending. [Methods/results record](/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_METHODS_AND_RESULTS_2026-10-19.md); [build audit](/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_BUILD_ALIGNMENT_2026-10-19.json).",
+      "after": "The 6 October replay processed **25 fixture cases with zero runtime model calls**, testing persistence, duplicates and recovery. The 18 October discovery tests used injected offline inputs. The 19 October build audit passed **90 focused offline integration tests** for specialist conversations, authority, research review/handoff and model accounting/lifecycle. These dated results do not establish live model quality, latency, source coverage, buyer savings or target-host acceptance. The 240-run study is still pending. [Methods/results record](/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_METHODS_AND_RESULTS_2026-10-19.md); [build audit](/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_BUILD_ALIGNMENT_2026-10-19.json).\n\nA recorded Saved-only request/candidate test on 23 October failed to establish a complete current research review; its [measured result](/docs/governance/implementation/request-candidate-contract-2026-10-23/MEASURED_RESULT.json) retains zero of four material review items settled and no handover. This is a different investigation from the earlier partial review, whose progress remains historical. The subsequent [declared-record draft repair](/docs/reviews/2026-10-23-draft-records/index.html) is implemented, with its real-model outcome still pending at this proposal cut-off. Engineering checks, one valid draft or a partly reviewed report do not establish a completed research task, independent relevance gains or production readiness.",
+      "concepts": [
+        "01.01",
+        "01.06",
+        "08.07"
+      ]
+    },
+    {
+      "id": "C1",
+      "group": "Cost and operating evidence",
+      "section": "11",
+      "title": "Separate free class access from sustainable product cost",
+      "before": "This uses the candidates in \u00a76 and assumes one month of CPU hosting plus **120 total billable model-instance hours**. The hours are an unmeasured resource envelope covering initialization, warm idle time, development/validation, usability, all 240 runs, repairs and failures.",
+      "after": "This uses the candidates in \u00a76 and assumes one month of CPU hosting plus **120 total billable model-instance hours**. The hours are an unmeasured resource envelope covering initialization, warm idle time, development/validation, usability, all 240 runs, repairs and failures.\n\nThe following figures preserve the 20 October managed-endpoint scenario; they are not a quote for the current university API or the class GPUs. Moe reports free university/API quota. Record its actual limits and duration separately from the priced production alternative. For class and later hosting comparisons, also record startup, idle/occupied GPU time, storage, energy or hosting charges where applicable, and human operating effort; missing prices remain unknown. Free class access is not evidence of a cheaper production service. Confirm a separate class allowance and retain the existing USD 400 ceiling, USD 200 model allocation and unchanged main-study counts.",
+      "concepts": [
+        "01.06",
+        "02.07",
+        "08.01"
+      ]
+    },
+    {
+      "id": "C2",
+      "group": "Cost and operating evidence",
+      "section": "11",
+      "title": "Make the dated hourly scenario conditional",
+      "before": "Pause the endpoint outside planned sessions and count cold starts, readiness errors and idle/initializing time. [Autoscaling documentation](https://huggingface.co/docs/inference-endpoints/en/guides/autoscaling). This is session-based research inference; continuous operation for 30 days at USD 1/hour would cost USD 720 before other items. The Operator must reconcile cloud instance-time bills separately from call receipts and record pause/stop decisions before the approved limit. Application call budgets do not cap cloud charges, and no automatic billing alarm/shutdown is implemented by this proposal.",
+      "after": "If the dedicated hourly endpoint is selected, pause it outside planned sessions and count cold starts, readiness errors and idle/initializing time. [Autoscaling documentation](https://huggingface.co/docs/inference-endpoints/en/guides/autoscaling). This is session-based research inference; continuous operation for 30 days at USD 1/hour would cost USD 720 before other items. The Operator must reconcile cloud instance-time bills separately from call receipts and record pause/stop decisions before the approved limit. Application call budgets do not cap cloud charges, and no automatic billing alarm/shutdown is implemented by this proposal.",
+      "concepts": [
+        "08.01"
+      ]
+    },
+    {
+      "id": "G6",
+      "group": "Test on GPUs first",
+      "section": "13",
+      "title": "Give the planned class work a separate deliverable",
+      "before": "| Initial system / concurrent Fall studies | Five-role workspace/workflow, evidence/commercial controls, NLP corpus/pipeline, controller evaluation and operating evidence. | Permitted cases/review, reproducible results, validated model, full accounting and target persistence/restore/authority checks. |",
+      "after": "| Initial system / concurrent Fall studies | Five-role workspace/workflow, evidence/commercial controls, NLP corpus/pipeline, controller evaluation and operating evidence. | Permitted cases/review, reproducible results, validated model, full accounting and target persistence/restore/authority checks. |\n| Two-GPU class comparison | Supported serving, batching and memory comparisons under \u00a76, with separately frozen runs and resources. | Confirmed hardware/model/engine, matched quality checks, retained failures and full-cost evidence; product adoption remains conditional. |",
+      "concepts": [
+        "01.05",
+        "02.02",
+        "02.03",
+        "08.01"
+      ]
+    },
+    {
+      "id": "R4",
+      "group": "Recorded implementation status",
+      "section": "13",
+      "title": "Keep independent promotion and live release pending",
+      "before": "Reranking\u2019s separately approved offline work remains planned in the Master and needs a separate evidence-based promotion decision. It is distinct from live communication and model training; BM25 stays default and live controls stay disabled.",
+      "after": "Hybrid retrieval and TinyBERT reranking are implemented and enabled for the approved local trial. Independent quality promotion, target deployment and full cost evidence remain pending. Checked-in examples remain BM25/off; class experiments, live communication and later training retain their separate resources and release gates.",
+      "concepts": [
+        "03.05",
+        "08.07"
+      ]
+    },
+    {
+      "id": "R5",
+      "group": "Recorded implementation status",
+      "section": "Technical note A",
+      "title": "Retain safe defaults while recording the approved local exception",
+      "before": "**Optional hybrid:** use one reviewed local encoder, separate public/private caches and explicit finite builds. No query/startup downloads, hosted vector service, new discovery provider or reranker is introduced by the hybrid baseline. Real recorded-data retrieval remains BM25 until independently supported quality/cost/deployment evidence and separate promotion approval. Offline vector-only, matched lexical and hybrid results are diagnostics.",
+      "after": "**Hybrid retrieval:** use one reviewed local encoder, separate public/private caches and explicit finite builds. No query/startup downloads, hosted vector service or new discovery provider is introduced by the hybrid baseline. Checked-in examples retain BM25/off. The separately approved local trial enables recorded-data hybrid retrieval and applied TinyBERT; that bounded activation does not establish independent quality promotion. Offline vector-only, matched lexical and hybrid comparisons remain diagnostics.",
+      "concepts": [
+        "08.06",
+        "08.07"
+      ]
+    },
+    {
+      "id": "R6",
+      "group": "Recorded implementation status",
+      "section": "Technical note A",
+      "title": "Name the implemented scorer and preserve its limits",
+      "before": "**Planned reranking:** the optional local scorer sits after permitted retrieval and before the eight-record cutoff. Retain exact lexical/semantic passages and the unchanged off path and shadow output. Recheck permission, scope, versions, lease and deadline before scoring/publishing. Keep Model Service, finite work/usage records, source dates and case authority. Candidate/token/timing/test limits belong to the separately approved implementation records, not product guarantees. This Master does not activate it.",
+      "after": "**Local reranking:** the implemented optional scorer sits after permitted retrieval and before the eight-record cutoff. Retain exact lexical/semantic passages and the unchanged off path and shadow output. Recheck permission, scope, versions, lease and deadline before scoring/publishing. Keep Model Service, finite work/usage records, source dates and case authority. Candidate/token/timing/test limits belong to the separately approved implementation records, not product guarantees. The existing local trial is separately authorized; this revision grants no wider activation.",
+      "concepts": [
+        "03.05",
+        "08.07"
+      ]
+    },
+    {
+      "id": "T1",
+      "group": "Cost and operating evidence",
+      "section": "Technical note C",
+      "title": "Measure the waiting phases that can actually be observed",
+      "before": "Usage Analyst exposes only authorized totals/attempts. Separate local, replay, live and not-sent work; preserve unknown usage and count reasoning/cache subsets only once. Supplier waiting is distinct from processing. Current completion calls support end-to-end timing; TTFT requires a real streamed interface.",
+      "after": "Usage Analyst exposes only authorized totals/attempts. Separate local, replay, live and not-sent work; preserve unknown usage and count reasoning/cache subsets only once. Join existing records by case and task to distinguish queueing, source handling, model calls and external buyer/supplier waiting. Record first delivered output only when real stream timestamps are available. Provider-internal reading/generation timing remains unknown unless the provider exposes it; elapsed call time or a progress indicator is not that measurement. Keep failures and incomplete work in the accounting and report cost per supported useful outcome.",
+      "concepts": [
+        "01.03",
+        "01.06",
+        "02.07",
+        "06.05"
+      ]
+    }
+  ],
+  "activationMetadata": [
+    {
+      "before": "**Reference version:** Proposed 2.6 \u00b7 23 October 2026. Based on approved Master v2.5.",
+      "after": "**Reference version:** 2.6 \u00b7 23 October 2026."
+    },
+    {
+      "before": "**Reference control:** Review draft only. Master v2.5 remains the active approved reference. On approval, preserve its source, reader and lock bytes in the v2.5 archive before activating this successor.",
+      "after": "**Reference control:** Active Master approved by Moe; v2.5 and all earlier archived references retain their original source, reader and lock bytes."
+    },
+    {
+      "before": "**Adoption status:** Awaiting Moe\u2019s approval. Faculty approval, empirical outcomes and live release are separate. Local hybrid retrieval and TinyBERT reranking are implemented and enabled for the separately approved local trial; independent quality promotion remains pending.",
+      "after": "**Adoption status:** Product reference approved by Moe. Faculty approval, empirical outcomes and live release are separate. Local hybrid retrieval and TinyBERT reranking are implemented and enabled for the separately approved local trial; independent quality promotion remains pending."
+    }
+  ]
+}

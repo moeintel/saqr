@@ -1,0 +1,55 @@
+{
+  "source_files": [
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_review.py",
+    "backend/src/saqr/workflows/research_methods.py"
+  ],
+  "existing_test_successors": [
+    "tests/unit/test_ifm_answer_phase.py",
+    "tests/unit/test_ifm_draft_latency.py",
+    "tests/integration/test_draft_format_correction.py",
+    "tests/integration/test_native_review_basis_flow.py"
+  ],
+  "new_tests": [
+    "tests/integration/test_complete_source_review.py"
+  ],
+  "required_representations": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "docs/architecture.md",
+    "docs/REPOSITORY_AUTHORITY.md",
+    "web/src/settings-center.js",
+    "five-agents-concepts.html",
+    "web/tests/helpers/local-login-successor.js",
+    "web/tests/completion-audit.test.js",
+    "web/tests/requirement-screening.test.js",
+    "docs/reviews/2026-10-23-native-review-basis/index.html"
+  ],
+  "new_review": "docs/reviews/2026-10-23-complete-source-review/index.html",
+  "new_governance": "docs/governance/implementation/complete-source-review-2026-10-23/",
+  "only_concept_views": [
+    "team/explanation",
+    "team/map",
+    "research/explanation",
+    "research/map"
+  ],
+  "required_synchronization": "Current facts in the listed docs and Settings help; exact named successor hashes in affected snapshots; new review with editable HTML/SVG and measured result; four concept views only. Prior review gets a successor link while its measured failure remains intact.",
+  "runtime": "After focused/full checks, synchronize API/research/retrieval to frozen candidates. Collection stays stopped. One fresh native Saved-only Start using only remaining case allowance. Existing public-only final-answer observer and finite awake support, removed afterward; no additional probe.",
+  "optional_changes": [],
+  "excluded": [
+    "Any ERP, directory, access/grant, account or catalogue change",
+    "Draft/correction, scan, joint-review or other-provider input-bound increase",
+    "Automatic JSON brace repair, relaxed schemas, missing source tails or selected challenges",
+    "New review-format retry or recovery authority",
+    "Any automatic support, qualification or handover",
+    "Other eight concepts",
+    "Locked Master, brand and style bytes",
+    "Checked-in BM25/off examples",
+    "Crawling, current-site inspection, supplier messages, purchases or private sharing",
+    "Provider/model change, training or deployment",
+    "Git publishing",
+    "Extra test, Continue, diagnostics, allowance/time increase, usage reset or hidden retry"
+  ]
+}

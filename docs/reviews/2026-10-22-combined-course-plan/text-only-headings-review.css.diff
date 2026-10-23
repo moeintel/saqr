@@ -1,0 +1,55 @@
+--- before/review.css
++++ after/review.css
+@@ -63,7 +63,6 @@
+ .concept-heading{display:grid;grid-template-columns:minmax(0,1fr) 78px;align-items:start;gap:8px;margin:0 0 5px;line-height:1.3}
+ .cell-lead{display:block;flex:0 1 auto;min-width:0;margin:0;padding-right:0;color:var(--navy);font-size:14px;line-height:1.2;letter-spacing:-.02em;font-weight:750}
+ .cell-lead::before{display:none}
+-.concept-label{display:block;margin:0 0 3px;font-size:10px;font-weight:600;line-height:1.25;color:var(--muted)}
+ .concept-explanation{margin-bottom:5px}
+ .course-focus{padding-top:5px;border-top:1px solid #e3e1d9;font-size:12px;line-height:1.3}
+ .course-points{margin:0;padding:0;list-style:none}
+@@ -92,8 +91,8 @@
+ /* Primary status, missing work and recommendation share one clear header system. */
+ .structured-notes>.cell-section+.cell-section{margin-top:8px}
+ .structured-notes .cell-label{display:block;margin:0 0 4px}
+-.structured-notes .status-prefix,.structured-notes .label-gap,.decision-title,.value-body>.value-section>.cell-label,.value-body>.limit-section>.cell-label{display:block;width:auto;padding:3px 6px;margin:0 0 5px;border-left:1px solid #8d9ca5;border-radius:0 2px 2px 0;background:#edf0ed;color:var(--navy);font-size:12px;line-height:1.25;font-weight:650}
+-.structured-notes .label-gap{border-left-color:#b5a06b;background:#f3eddf;color:#755d2d}
++.structured-notes .status-prefix,.structured-notes .label-gap,.decision-title,.value-body>.value-section>.cell-label,.value-body>.limit-section>.cell-label{display:block;width:auto;padding:0;margin:0 0 5px;border:0;background:transparent;color:var(--navy);font-size:12px;line-height:1.25;font-weight:750}
++.structured-notes .label-gap{color:var(--gold)}
+ 
+ .field-outline{margin:0}
+ .sub-bullets{margin:0;padding-left:15px;list-style:disc}
+@@ -108,19 +107,19 @@
+ .value-body .sub-bullets{padding-left:14px;list-style:circle}
+ .value-body [data-field="why"]>.sub-bullets>li::marker{color:var(--burgundy)}
+ .action-group{border-left:1px solid #c5aab2;background:transparent}
+-.action-group>.decision-title{border-left:0;margin:0 0 5px;background:#f3e9eb;color:var(--burgundy)}
++.action-group>.decision-title{padding:0 6px;margin:0 0 5px;color:var(--burgundy)}
+ .action-group>.structured-notes{padding:0 6px 6px}
+ .action-group .cell-section+.cell-section{margin-top:7px;padding:6px 0 0 6px;border-top:1px solid var(--rule)}
+-.action-group .label-done{display:block;width:auto;margin:0 0 3px;padding:0;border:0;background:none;color:var(--navy);font-size:11px;font-weight:700}
++.action-group .label-done{display:block;width:auto;margin:0 0 3px;padding:0;border:0;background:none;color:var(--navy);font-size:11px;font-weight:750}
+ .action-class{border-left-color:#8d9ca5;background:transparent}
+-.action-class>.decision-title{background:#edf0ed;color:var(--navy)}
++.action-class>.decision-title{color:var(--navy)}
+ .action-use .label-done{color:var(--burgundy)}
+ .action-later{border-left-color:#b5a06b}
+-.action-later>.decision-title{background:#f3eddf;color:#755d2d}
++.action-later>.decision-title{color:var(--gold)}
+ .value-body{display:block;min-width:0}
+-.value-body>.value-section>.label-value{background:#efefe6;border-left-color:#a0a38b;color:var(--navy)}
++.value-body>.value-section>.label-value{color:var(--navy)}
+ .value-body>.limit-section{margin-top:9px}
+-.value-body>.limit-section>.label-leave{border-left-color:#b38c96;background:#f3eaeb;color:var(--burgundy)}
++.value-body>.limit-section>.label-leave{color:var(--burgundy)}
+ .value-body .cell-section{margin:0}
+ .limit-section .cell-bullets>li::marker{color:var(--burgundy)}
+ .topic-icon{display:block;flex:none;width:32px;height:32px;margin-top:2px;pointer-events:none;overflow:hidden}
+@@ -166,6 +165,6 @@
+   .coverage-badge{margin-left:0}.coverage-badge strong{font-size:10px}.coverage-badge span{font-size:9px}
+   .cell-lead{font-size:12px;line-height:1.25}.concept-copy>li{font-size:11px;line-height:1.3}.cross-reference{font-size:9px}.topic-links{font-size:9px}
+   .cell-lead::before{width:48px;height:13px}
+-  .cell-notes{font-size:11.5px;line-height:1.3}.cell-label,.decision-title{font-size:11px}.decision-title{padding:3px 7px}
++  .cell-notes{font-size:11.5px;line-height:1.3}.cell-label,.decision-title{font-size:11px}.decision-title{padding:0 6px}
+ }
+ @media print{header,.reading-nav,thead th,.week-label{position:static}.column-resizer{display:none}table{min-width:0}.topic-row{break-inside:avoid}.reading-tools{display:flex}}

@@ -1,0 +1,25 @@
+--- before/tests/unit/test_ifm_answer_phase.py
++++ after/tests/unit/test_ifm_answer_phase.py
+@@ -53,9 +53,10 @@
+ 
+ 
+ def test_old_policy_cannot_be_reused_as_current_review_authority():
+-    assert REPORT_REVIEW_POLICY == 'complete-report-review-v16-complete-source-first'
++    assert REPORT_REVIEW_POLICY == 'complete-report-review-v17-native-completion'
+     assert not report_review_enabled({'unified':{'authorization':{'report_review':'complete-report-review-v7-answer-phase'}}})
+     assert not report_review_enabled({'unified':{'authorization':{'report_review':'complete-report-review-v6-evidence-roles'}}})
++    assert not report_review_enabled({'unified':{'authorization':{'report_review':'complete-report-review-v16-complete-source-first'}}})
+     assert report_review_enabled({'unified':{'authorization':{'report_review':REPORT_REVIEW_POLICY}}})
+ 
+ @pytest.mark.parametrize('kind', ['length','duplicate','nonfinite','valid'])
+--- before/tests/unit/test_ifm_draft_latency.py
++++ after/tests/unit/test_ifm_draft_latency.py
+@@ -35,6 +35,7 @@
+ 
+ 
+ def test_predecessor_authority_cannot_inherit_new_draft_protocol():
+-    assert REPORT_REVIEW_POLICY=='complete-report-review-v16-complete-source-first'
++    assert REPORT_REVIEW_POLICY=='complete-report-review-v17-native-completion'
+     assert not report_review_enabled({'unified':{'authorization':{'report_review':'complete-report-review-v7-answer-phase'}}})
++    assert not report_review_enabled({'unified':{'authorization':{'report_review':'complete-report-review-v16-complete-source-first'}}})
+     assert report_review_enabled({'unified':{'authorization':{'report_review':REPORT_REVIEW_POLICY}}})

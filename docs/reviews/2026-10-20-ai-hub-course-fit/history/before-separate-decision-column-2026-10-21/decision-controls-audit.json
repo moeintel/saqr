@@ -1,0 +1,40 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User requested per-row decision selection and filtering in column four.",
+  "weeks": 14,
+  "concepts": 80,
+  "categories": [
+    "Add",
+    "Test",
+    "Keep",
+    "Later",
+    "Skip",
+    "Use provider",
+    "Learn only",
+    "Undecided"
+  ],
+  "suggestedCounts": {
+    "keep": 30,
+    "learn": 1,
+    "add": 9,
+    "test": 29,
+    "later": 8,
+    "provider": 1,
+    "skip": 1,
+    "decide": 1
+  },
+  "semantics": {
+    "default": "Follow the mapped recommendation; original exact advice remains visible.",
+    "override": "Personal choice affects review filtering only; returning to Suggested removes the override.",
+    "storage": "Browser-local only, saqr.course-fit.decisions.v1; independent from saved column widths.",
+    "filter": "Effective personal choice, otherwise suggestion; all decisions on each reload.",
+    "weeks": "Move existing week heading to first matching subrow and hide empty weeks; week navigation clears the filter."
+  },
+  "renderedCopyFieldsUnchanged": 738,
+  "columnsTwoThreeFiveUnchanged": true,
+  "structuredMapUnchanged": true,
+  "resizeCodeUnchanged": true,
+  "previousViewPreserved": true,
+  "masterUnchanged": true,
+  "browserCheck": "Pending"
+}

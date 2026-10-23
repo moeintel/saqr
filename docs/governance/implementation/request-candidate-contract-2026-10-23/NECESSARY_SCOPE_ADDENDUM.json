@@ -1,0 +1,33 @@
+{
+  "at": "2026-10-23T11:03:01.745566+00:00",
+  "authority": "Latest direct request to fix supplier corrections, duplicates and buyer facts, plus standing instruction not to reask for necessary fixes.",
+  "required_within_same_scope": [
+    "Display typed fact roles in the existing request outline and confirmed-facts report disclosure.",
+    "Corrections must explicitly address retained supplier claim keys with their own exact public quotes; missing/duplicate claim keys reject.",
+    "Preserve exact fact validation when intake includes the existing conversation-title successor.",
+    "Rejected unsourced request facts/conditions receive only their exact native fact_ref/request_key and fixed public-safe feedback; no raw reviewer/private prose.",
+    "Old real investigations remain inspectable but cannot dispatch or hand over under the retired correction contract; fresh interpretation is allowed."
+  ],
+  "source_files": [
+    "backend/src/saqr/contracts/research.py",
+    "backend/src/saqr/workflows/research_intake.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/unified_research.py",
+    "backend/src/saqr/workflows/research_order.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_privacy.py",
+    "backend/src/saqr/workflows/research_report.py",
+    "web/src/agents/research.js",
+    "web/src/agents/research-report.js"
+  ],
+  "counts": {
+    "backend_sources": 8,
+    "web_product_files": 2,
+    "focused_tests": 75,
+    "new_contract_tests": 27,
+    "web_tests": 611
+  },
+  "exclusions_unchanged": true,
+  "no_new_model_calls_or_trial_allowance": true,
+  "previous_scope_and_source_bytes_preserved": true
+}

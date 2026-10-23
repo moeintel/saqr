@@ -21,8 +21,17 @@ def intake_request(case_id, state, case, *, categories, auto_title=False):
               'For local supplier discovery ask at most two short material questions: what service/purpose and which city if missing. '
               'Date and budget may remain unknown for discovery. General market overviews may proceed without a city; do not claim local coverage. '
               'Choose a proposed category from the menu and a specific purchasing need, for buyer review. No search or brief amendment.\n' + json_text(context))
+    schema=ResearchIntake.model_json_schema()
+    detail=schema['$defs']['ResearchDetail'];detail['required']=[*detail['required'],'role']
+    detail['properties']['role']['enum']=['buyer_fact','buyer_unknown','research_instruction','supplier_requirement']
+    prompt=prompt.replace('known_details must quote exact buyer text in passage. ',
+        'known_details must quote exact buyer text in passage; value must be an exact substring of that passage. '
+        'Classify each role for review: supplier_requirement means the supplier must meet this condition '
+        '(including requested duration, attendees, crew, dates, deliverables or rights); buyer_fact records buyer context, '
+        'buyer_unknown preserves an expressly unconfirmed buyer value, and research_instruction records a requested research constraint. '
+        'Requested supplier count and purchasing context are buyer facts, never proof of supplier capability. ' )
     request = ModelRequest(task='research_intake', case_id=case_id, prompt=prompt,
-                        response_schema=ResearchIntake.model_json_schema(), prompt_version='research-intake-v1',
+                        response_schema=schema, prompt_version='research-intake-v2-fact-roles',
                         max_output_tokens=1800, timeout_seconds=30, reasoning_effort='low')
     request = with_conversation_title(request) if auto_title else request
     if len(request.prompt.encode()) > 18000:
@@ -30,17 +39,23 @@ def intake_request(case_id, state, case, *, categories, auto_title=False):
     return request
 
 
-def apply_intake(state, result, *, categories):
+def apply_intake(state, result, *, categories, typed_facts=False):
     text = '\n'.join(item['text'] for item in state['conversation'] if item['role'] == 'buyer')
     if result.category_group and result.category_group not in categories:
         raise ValueError('Unknown research category')
+    if typed_facts and any(detail.role=='unclassified' or detail.value not in detail.passage for detail in result.known_details):
+        raise ValueError('Buyer details need a reviewed role and an exact quoted value')
     if any(detail.passage not in text for detail in result.known_details):
         raise ValueError('Known details must quote the buyer')
     if result.location and result.location.split(',')[0].strip().casefold() not in text.casefold() and result.location.casefold() != state.get('confirmed_case_area','').casefold():
         raise ValueError('Research area must come from the buyer or the confirmed case')
+    from saqr.workflows.unified_research import infer_mode
     state['intake'] = result.model_dump()
-    state.update(goal=result.goal, location=result.location, mode=result.mode,
-                 category_group=result.category_group, specific_purchase=result.specific_purchase)
+    # Proposed fields are not authority to reinterpret already saved evidence.
+    # Confirmed Start alone creates a new execution scope and native search receipt.
+    state['intake_proposal'] = {key:getattr(result,key) for key in
+        ('goal','location','mode','category_group','specific_purchase')}
+    state['intake_proposal']['source_mode']=infer_mode(text) or 'all'
     state['conversation'].append({'role': 'saqr', 'text': ' '.join(result.questions) if result.questions else 'Review the research goal and area below, then start when ready.'})
 
 

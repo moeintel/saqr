@@ -1,0 +1,25 @@
+{
+  "approvalRecord": "docs/governance/implementation/ifm-draft-latency-2026-10-22/APPROVAL.json",
+  "observed": [
+    {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "beforeSha256": "61edbf731977c8afb292a123c9502495a8af42cc09b11792586cfd6309053d3a",
+      "observedSha256": "dd7072b8e03b42e395fed5739223f86c02821080bdde4bf8ed067a9695d705f0",
+      "owner": "Other chat; observed only, not edited by this exercise"
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "beforeSha256": "4947e0e6f4618ac1e4388ee74b26e6c4e101dc319e5c0d4228cad263aa976067",
+      "observedSha256": "1aeaad913a1ef701b263fcb0e51f2f842af3c15c1ae3265a03d6752e2ffc6793",
+      "owner": "Other chat; observed only, not edited by this exercise"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_methods.py",
+      "beforeSha256": "e200c1c42527ad0839c77c952b8fa61eaacd721cd2665e4fd44f1c3f22bf50a9",
+      "observedSha256": "ab3e4c5355990cce98ae51a1ea12d4ef8f68276c2e16b680f91bc42d8d962540",
+      "owner": "Other chat; observed only, not edited by this exercise"
+    }
+  ],
+  "boundedMeaning": "Draft-latency repair is in progress. Its current code edits are not promoted to a completed full-run result. The page dates its last inspected completed full-test evidence.",
+  "noRuntimeActionByThisTask": true
+}

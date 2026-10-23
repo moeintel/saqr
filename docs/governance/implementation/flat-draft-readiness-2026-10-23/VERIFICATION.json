@@ -1,0 +1,44 @@
+{
+  "at": "2026-10-23T06:51:11.027546+00:00",
+  "offline_tests_passed": 93,
+  "saved_reply_assertions": 24,
+  "full_source_and_tests_hashes": {
+    "backend/src/saqr/workflows/market_research.py": "ce34e04ee04817800aa6ff01eeff23e0028b7b9931ff958ee80f202d0f057da5",
+    "backend/src/saqr/workflows/research_methods.py": "b63207062e46bd563975f0bc51fd9dc2b1a762b71b3fdf62f1181930adcc2886",
+    "backend/src/saqr/workflows/research_correction.py": "8d7ac7d994806638d2a2347f69c96f49abbb2cc4e06d889ab471168d6290defe",
+    "backend/src/saqr/workflows/research_privacy.py": "ee7e7aa3f79fbdbec058700e5a33559a52ecca5276d0774264211c54781c109b",
+    "tests/integration/test_draft_format_correction.py": "bae14709a7ead7a78a5f1f5df8f184ae6fafb05056a2d207f293f922088d39ea",
+    "tests/integration/test_flat_draft_completion.py": "6d1c82a18e22683a3e7fa3f23c9a10a442caf073f9f9b07d0ca01ca7cff8fe8a"
+  },
+  "real_model_calls": 0,
+  "product_changes": 0,
+  "checks_exit": 0,
+  "test_log_sha256": "43598f2a48243ea22ba318f48e94e9d43fa98659d79977456050ebf235ccc9a7",
+  "junit_sha256": "113b43f4874aee14823376defa11b32ca195cbf507ae2f8052919050c1153867",
+  "limits_frozen": {
+    "same_case": "case_faa6bc6fbff84454",
+    "retain_case_actions": 109,
+    "retain_global_model_rows": 158,
+    "retain_all_charges": true,
+    "total_case_actions_ceiling": 142,
+    "max_new_actions": 33,
+    "local_checkpoints": 2,
+    "max_new_model_requests": 31,
+    "saved_active_seconds": 10120.109427,
+    "add_active_minutes": 0,
+    "new_diagnostic_calls": 0,
+    "fresh_confirmed_start": 1,
+    "deadline": "One fixed deadline measured from Start using exactly the saved active balance. No allowance reset.",
+    "corrections": "Only the existing one eligible counted initial-format correction, one eligible source-role correction and one affordable substantive correction; every accepted report requires complete current review.",
+    "capacity": "Reserve actual complete review/correction work. Thirty material items in the authored saved-reply translation fit five complete direct-review calls (maximum prompt 48,749 bytes); recompute the real report. Stop if complete work cannot fit.",
+    "stop": "Technical/uncertain failure, access/source/configuration/brief change, deadline, accounting uncertainty or insufficient complete capacity. No Continue, probe, second test, hidden retry or top-up.",
+    "exclusions": [
+      "crawling/current-site reads",
+      "private supplier sharing or ERP edits",
+      "supplier messages",
+      "purchases",
+      "executed handover",
+      "Git publishing"
+    ]
+  }
+}

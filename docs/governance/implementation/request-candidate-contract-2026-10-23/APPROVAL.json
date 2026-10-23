@@ -1,0 +1,61 @@
+{
+  "at": "2026-10-23T10:33:11.120132+00:00",
+  "user_request": "fix supplier corrections, duplicates and buyer-fact handling radically, then finish a fresh bounded saved-source test with full review and correction. keep my 616 suppliers private, hybrid/TinyBERT on, no crawling, messages or purchases",
+  "standing_authorization": "When asked to fix, do not reask for routine required fixes.",
+  "before_after": [
+    "Stable native candidate references; corrections explicitly retain/address all current public suppliers. Omitted website preserves established identity; duplicates/unknown references reject. Prior candidate versions remain in local history.",
+    "Typed buyer facts, research instructions and unknowns keep exact buyer quotes, separately from supplier requirements and evidence eligibility. Supplier requirements remain full research conditions; no label matching or automatic supplier support.",
+    "Complete review receives native public selection/eligibility metadata and exact request facts, never private directory data. Native request/currentness bindings remain strict."
+  ],
+  "required_sync": [
+    "backend/src/saqr/contracts/research.py",
+    "backend/src/saqr/workflows/research_intake.py",
+    "backend/src/saqr/workflows/research_order.py",
+    "backend/src/saqr/workflows/research_privacy.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/unified_research.py",
+    "backend/src/saqr/workflows/research_report.py",
+    "web/src/agents/research.js",
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "docs/architecture.md",
+    "docs/REPOSITORY_AUTHORITY.md",
+    "web/src/settings-center.js",
+    "five-agents-concepts.html",
+    "current implementation review and named governance/test successors"
+  ],
+  "concept_scope": [
+    "team/explanation",
+    "team/map",
+    "research/explanation",
+    "research/map"
+  ],
+  "test_bounds": {
+    "same_case": "case_faa6bc6fbff84454",
+    "preserve_prior_actions": 134,
+    "preserve_prior_model_rows": 179,
+    "new_case_ceiling": 166,
+    "max_additional_actions": 32,
+    "max_additional_model_calls": 30,
+    "additional_active_minutes": 60,
+    "prior_saved_seconds": 1584.835282,
+    "max_start_seconds": 5184.835282,
+    "one_fresh_start": true,
+    "no_separate_probes": true,
+    "no_hidden_retry_or_budget_reset": true,
+    "existing_bounded_corrections_require_full_rereview": true
+  },
+  "exclusions": [
+    "private supplier changes/sharing",
+    "crawling/current-site reads",
+    "supplier messages",
+    "purchases",
+    "executed handover",
+    "Git publishing",
+    "locked proposals/brand/style",
+    "other eight concept views",
+    "unrelated local work"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-10-22T19:10:01.708660+00:00",
+  "stage": "draft_response_schema",
+  "finish_reason": "stop",
+  "request_seconds": 25.542,
+  "failure": "Both proposed candidates omitted the mandatory quote_ref field. Saqr did not choose or invent a quotation for them.",
+  "schema_paths": [
+    "/candidates/0",
+    "/candidates/1"
+  ],
+  "response_accepted": false,
+  "native_review_started": false,
+  "correction_started": false,
+  "coverage_duplicate_fields_empty": true,
+  "candidate_records_in_unaccepted_answer": 2,
+  "tracked_conditions_in_unaccepted_answer": 14,
+  "source_builds_complete": true,
+  "stop_rule_obeyed": true,
+  "retry_or_continuation": false,
+  "raw_reasoning_retained": false,
+  "root_cause_limit": "This establishes a required-field omission in this response; it does not identify the uncaptured earlier schema failure or prove a server-side cause."
+}

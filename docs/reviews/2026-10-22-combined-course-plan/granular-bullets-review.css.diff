@@ -1,0 +1,17 @@
+--- before/review.css
++++ after/review.css
+@@ -81,12 +81,13 @@
+ .structured-notes .cell-label{display:block;margin:0 0 5px}
+ /* A single navy treatment identifies headings; reading text stays charcoal. */
+ .structured-notes .status-prefix,.structured-notes .cell-label{padding:4px 7px;margin-bottom:6px;border-left:2px solid var(--navy);border-radius:0 2px 2px 0;background:#e9eceb;color:var(--navy);font-weight:750}
+-.value-cell .label-leave{display:inline-block;margin-bottom:3px;padding:2px 5px;border-radius:2px;background:#e9eceb;color:var(--navy);font-weight:750}
++.value-cell .label-leave{display:inline-block;margin-bottom:3px;padding:2px 5px;border-radius:2px;background:#f1e6e7;color:var(--burgundy);font-weight:750}
+ 
+ .field-outline{margin:0}
+ .sub-bullets{margin:0;padding-left:16px;list-style:circle}
+ .sub-bullets>li{margin:0;padding-left:2px;line-height:1.35;overflow-wrap:break-word}
+ .sub-bullets>li+li{margin-top:5px}
++.scan-term{color:var(--ink);font-weight:700}
+ .sub-bullets>li::marker{font-size:9px;color:var(--muted)}
+ [data-field="gap"]>.sub-bullets>li::marker{color:var(--gold)}
+ [data-field="done"]>.sub-bullets>li::marker{color:var(--navy)}

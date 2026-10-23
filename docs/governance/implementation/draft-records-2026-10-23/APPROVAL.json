@@ -1,0 +1,43 @@
+{
+  "user_request": "fix the IFM draft JSON blocker radically, audit it and finish one bounded saved-source test with full review and correction",
+  "standing_authorization": "When asked to fix, do not reask for routine required fixes.",
+  "before": "One deeply nested canonical draft, rejected on malformed closing brackets.",
+  "after": "Declared flat JSON records with exact header/assessment/condition/supplier/claim/update/end rows; count-checked complete assembly into the unchanged full canonical schema before unchanged native evidence guards. No JSON repair or partial acceptance.",
+  "code_scope": [
+    "backend/src/saqr/model_service/providers/draft_records.py",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/workflows/market_research.py"
+  ],
+  "required_sync": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "docs/architecture.md",
+    "docs/REPOSITORY_AUTHORITY.md",
+    "web/src/settings-center.js",
+    "five-agents-concepts.html",
+    "focused tests",
+    "implementation guide",
+    "governance receipts"
+  ],
+  "concept_scope": [
+    "team/explanation",
+    "team/map",
+    "research/explanation",
+    "research/map"
+  ],
+  "exclusions": [
+    "private data changes/sharing",
+    "crawling/current-site reads",
+    "supplier messages",
+    "purchases",
+    "executed handover",
+    "Git publishing",
+    "new model/provider",
+    "hosted format fallback",
+    "hidden retries",
+    "locked references",
+    "other eight concept views"
+  ],
+  "trial": "One fresh saved-only Start after checks. Preserve all 140 prior actions/183 model rows/charges. Exact finite allowance to be recorded before Start from native balance and closure estimates; no diagnostic calls."
+}

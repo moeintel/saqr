@@ -1,0 +1,47 @@
+{
+  "status": "Awaiting approval of exact changes and required synchronization",
+  "required": [
+    [
+      "New reference and preservation",
+      [
+        "Create docs/reference/SAQR_MASTER_PROPOSAL_V2_2_2026-10-20.md and matching reader .md/.json in web/src/ai-project/PROJECTS/REQUIREMENTS/.",
+        "Create docs/governance/reference-v2.2/SOURCE_LOCK.json and an approved-scope / verification record.",
+        "Archive exact v2.1 source, reader and lock bytes in docs/reference/archive/v2.1/. Keep all existing versioned sources and locks intact."
+      ]
+    ],
+    [
+      "Active Master reader and current labels",
+      [
+        "Synchronize only completeProposal in web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json and its projection in project-data.js.",
+        "Update Master version/source labels in project-workspace.js, archive links in project-presentation.js and cache binding in index.html. Preserve fixed header, elegant rail, layout, assets and three primary tabs.",
+        "Update active Master links in the idea Markdown and PROJECTS/REQUIREMENTS/project-context.json; do not rewrite academic plan or Applied NLP bodies."
+      ]
+    ],
+    [
+      "Authority links and metadata only",
+      [
+        "Update current Master pointers in AGENTS.md, README.md, docs/REPOSITORY_AUTHORITY.md, the proposal-authority line in docs/architecture.md and source/hash in web/src/settings-definition.js.",
+        "Update the leading current-submission reference in docs/assessments/ai_in_production/requirements-checklist.md.",
+        "Synchronize current Master reference metadata in sourcing-production-data.js and SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json; preserve all historical course sections, questions and protocols."
+      ]
+    ],
+    [
+      "Comparison review and verification",
+      [
+        "Preserve then update the comprehensive review at docs/reviews/2026-10-19-ai-in-production-revision/: current Master excerpts, professor responses, pending-status labels and associated JSON manifests.",
+        "Keep the original Before excerpts and fourteen dated v2.0→v2.1 pairs as history. Label this seven-replacement proposal as adopted only after approval.",
+        "Update focused reference/copy assertions and add exact approved-successor manifests owned by this change. Preserve old baselines and the other chat’s records; run relevant web checks/tests/build and browser verification."
+      ]
+    ]
+  ],
+  "excluded": [
+    "No change to Applied NLP, Academic plan, Supporting Appendix or archived course body wording; no new PDF/PPT.",
+    "No runtime, backend, model, reranking configuration, defaults, live controls, permissions or other chat’s code / governance edits.",
+    "No invented buyer observations, reviewer participation, faculty agreement, benchmark measurements, results or SAP limitations.",
+    "No new roles, episodes, controller variants, model runs, spending allowance or expanded scope."
+  ],
+  "optional": [
+    "Save completed buyer observations or confirmed faculty decisions only after they actually exist and their content is authorized."
+  ],
+  "versioning": "On approval only: publish v2.2 and archive v2.1; keep originals and prior locks immutable."
+}

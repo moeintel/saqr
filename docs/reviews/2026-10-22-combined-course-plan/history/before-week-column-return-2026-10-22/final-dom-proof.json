@@ -1,0 +1,1877 @@
+{
+  "count": "47 of 98 rows · 14 NLP weeks · all 80 Production points mapped",
+  "overflow": false,
+  "rows": [
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Treat brief understanding, evidence matching and offer extraction as features of the same five agents.",
+        "choice": "Use in Saqr",
+        "connection": "Artem studies language outputs; Manzoor studies the service carrying those outputs through a case.",
+        "cost": "Each feature needs its own test cases and error analysis.",
+        "course-meaning": "Turn source text into a useful, checked feature inside the product.",
+        "course-title": "NLP lifecycle and applications",
+        "done": "Each feature has a defined input, supported output, error test and owning agent.",
+        "gain": "Could improve the whole sourcing journey without creating a separate NLP product.",
+        "gap": "The complete live journey and independently measured language quality remain unproven.",
+        "leave": "A second case system or extra agent for every language task.",
+        "now": "Five-role workflow, structured language requests and durable case records exist.",
+        "why": "The existing roles can share the same language components and evidence."
+      },
+      "id": "N01.01",
+      "relation": "shared"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Inventory permitted examples, licences, versions and intended tasks before adding another library.",
+        "choice": "Use in Saqr",
+        "connection": "Dataset/tool choices belong to NLP; Manzoor adds version and release control.",
+        "cost": "Keeping versions and permissions current takes work.",
+        "course-meaning": "Choose reusable tools and examples that match the language task.",
+        "course-title": "NLP tools, libraries and datasets",
+        "done": "A new tool has a named task, reproducible version and acceptance examples.",
+        "gain": "Could prevent dependency growth and comparisons against unsuitable data.",
+        "gap": "The fixtures are not an independently labelled representative sourcing dataset.",
+        "leave": "Installing every lecture library in the product.",
+        "now": "Model manifests, saved sources and small authored NLP fixtures exist.",
+        "why": "Learning a tool in a lab does not establish a product need."
+      },
+      "id": "N01.02",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Test text preparation on prices, dates, units and phrases such as “not included”.",
+        "choice": "Use in Saqr",
+        "connection": "Tokens overlap; Artem adds text preparation, while Manzoor explains the model-processing implications.",
+        "cost": "Strict preservation can reduce matching across different wording.",
+        "course-meaning": "Split and clean text while preserving commercially important wording.",
+        "course-title": "Tokenization, normalization and subword segmentation",
+        "done": "Required facts and exact supporting text survive preparation, or the case shows an explicit gap.",
+        "gain": "Could avoid changing an exclusion or price while cleaning a quotation.",
+        "gap": "Robustness to varied units, punctuation, negatives and supplier wording needs broader tests.",
+        "leave": "A custom tokenizer or aggressive rewriting of source evidence.",
+        "now": "Tokenizers and bounded text windows already support local retrieval and model inputs.",
+        "why": "Existing tokenizers work; source wording must remain available for checking."
+      },
+      "id": "N02.01",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Compare actual lexical retrieval with the existing vector and hybrid paths on the same labelled queries.",
+        "choice": "Use in Saqr",
+        "connection": "Simple NLP baselines help justify the retrieval components used by the production system.",
+        "cost": "Independent relevance labels and fair comparisons take time.",
+        "course-meaning": "Use simple word-based methods as a fair comparison before adding a larger model.",
+        "course-title": "Bag-of-words, TF-IDF and traditional baselines",
+        "done": "Candidate limits, input text, permissions and judged examples are matched and results are reproducible.",
+        "gain": "Could show whether the extra model processing earns its cost.",
+        "gap": "The small runner is not a fair substitute for evaluating the actual product search.",
+        "leave": "Replacing working search simply because a method is newer.",
+        "now": "The product has lexical search. The older NLP runner also has a small word-overlap baseline.",
+        "why": "Simple lexical search may remain better for exact supplier names or mandatory terms."
+      },
+      "id": "N02.02",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Compare simple rules, a prompt and a small classifier on permitted replayed supplier messages.",
+        "choice": "Try in class",
+        "connection": "A reply classifier chooses a message category. Manzoor’s model selector chooses which AI should answer.",
+        "cost": "Labels and maintenance are needed; misclassification can hide an important reply.",
+        "course-meaning": "Assign a text to a useful category, such as quotation, clarification or rejection.",
+        "course-title": "Text classification and logistic regression",
+        "done": "Errors, missed material replies and review effort are measured on held-out messages.",
+        "gain": "Could direct replies to the right workflow step with less buyer sorting.",
+        "gap": "Representative labelled replies and a measured benefit over rules or prompts are missing.",
+        "leave": "Deploying a classifier or buying a routing service before the comparison.",
+        "now": "Messages and reviewed terms can be recorded; no dedicated trained supplier-reply classifier is established.",
+        "why": "A small class test can establish whether rules are already sufficient."
+      },
+      "id": "N02.03",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Build a labelled field-and-span test set and compare current extraction with a fair direct baseline.",
+        "choice": "Use in Saqr",
+        "connection": "This supplies structured facts to Brief and Commercial Intelligence; it is not a serving-infrastructure feature.",
+        "cost": "Annotation and condition handling take more effort than extracting isolated numbers.",
+        "course-meaning": "Identify spans such as dates, amounts, quantities and conditions in the original text.",
+        "course-title": "Sequence labeling",
+        "done": "Amounts, units, conditions and source spans are scored; missing values stay unknown.",
+        "gain": "Could reduce manual quotation entry and unsupported commercial conclusions.",
+        "gap": "Reliable extraction across authentic varied documents is not established.",
+        "leave": "A separate entity-tagging model by default.",
+        "now": "Structured brief/offer inputs, source references and small extraction baselines exist.",
+        "why": "A new model is worthwhile only if it improves the existing extraction workflow."
+      },
+      "id": "N02.04",
+      "relation": "nlp"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Evaluate the existing encoder against the lexical baseline; keep its current access and freshness checks.",
+        "choice": "Use in Saqr",
+        "connection": "The same retrieval component needs Artem’s relevance tests and Manzoor’s time/resource measurements.",
+        "cost": "Vectors require storage and rebuilds, and broad semantic matches can be wrong.",
+        "course-meaning": "Represent meaning so differently worded requests and evidence can match.",
+        "course-title": "Embeddings and linguistic representations",
+        "done": "Held-out results report missed suppliers/conditions, ranking quality, waiting and complete local cost.",
+        "gain": "Could find useful evidence that uses different wording from the brief.",
+        "gap": "Independent relevance gains and complete sourcing-quality results remain unproven.",
+        "leave": "Another embedding model or hosted vector database now.",
+        "now": "A local CPU encoder and sealed vector caches are active in the approved research trial.",
+        "why": "The existing local path already runs; measurement comes before duplication."
+      },
+      "id": "N02.05",
+      "relation": "shared"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Revisit clustering if buyers struggle to organize a large reviewed supplier collection.",
+        "choice": "Later",
+        "connection": "Grouping suppliers is optional product work, distinct from retrieving evidence for a current case.",
+        "cost": "Clusters need explanation and can group suppliers for commercially irrelevant reasons.",
+        "course-meaning": "Group similar documents or descriptions without assigning a predefined category.",
+        "course-title": "Text clusterization",
+        "done": "A later comparison shows useful groups and fewer manual organization steps.",
+        "gain": "Could make a large collection easier to explore.",
+        "gap": "There is no demonstrated buyer task that needs automatic clusters.",
+        "leave": "A new clustering feature for the initial sourcing journey.",
+        "now": "Search and typed supplier records exist; no evaluated supplier-document clustering feature is established.",
+        "why": "Reliable evidence retrieval and qualification are more immediate needs."
+      },
+      "id": "N02.06",
+      "relation": "nlp"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Use the assigned lab tools, then compare only the functions that could simplify a real Saqr task.",
+        "choice": "Try in class",
+        "connection": "These are possible implementation tools, not additional purchasing-agent roles.",
+        "cost": "Extra dependencies add updates, compatibility checks and deployment size.",
+        "course-meaning": "Use established language tools rather than writing every preparation step yourself.",
+        "course-title": "Preprocessing with spaCy and Hugging Face",
+        "done": "A proposed dependency improves a defined task without losing source spans, units or negatives.",
+        "gain": "Could save implementation effort when a standard component fits.",
+        "gap": "No product requirement has shown that an additional preprocessing framework is needed.",
+        "leave": "Adding both frameworks to production just to mirror the lab.",
+        "now": "Local tokenization and retrieval tools already exist.",
+        "why": "The useful function matters more than collecting tool names."
+      },
+      "id": "N02.07",
+      "relation": "nlp"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Use the existing models with correct token limits and evaluate their actual sourcing outputs.",
+        "choice": "Use in Saqr",
+        "connection": "Artem emphasizes language representations; Manzoor explains what the architecture costs to serve.",
+        "cost": "Understanding architecture does not remove the need for labelled task tests.",
+        "course-meaning": "Understand how a pretrained model represents text differently in context.",
+        "course-title": "Transformer architectures, pre-training and contextualized embeddings",
+        "done": "Tests distinguish representation errors, missing evidence and workflow errors.",
+        "gain": "Could make model limits easier to diagnose without rebuilding the model.",
+        "gap": "Task-level robustness and long-document condition preservation need independent checks.",
+        "leave": "Building a transformer from scratch for Saqr.",
+        "now": "Saqr already calls a generation model and uses pretrained local retrieval models.",
+        "why": "The product already uses pretrained models; the gap is reliable applied behaviour."
+      },
+      "id": "N03.01",
+      "relation": "shared"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "If the lab requires adaptation, compare one small task model with rules and prompts using grouped held-out examples.",
+        "choice": "Try in class",
+        "connection": "Both courses discuss adaptation. A small NLP lab model is separate from later K2 sourcing-model specialization.",
+        "cost": "Training data, versioning and later maintenance can outweigh the gain.",
+        "course-meaning": "Adapt a pretrained model to a specific language task using labelled examples.",
+        "course-title": "Transfer learning and fine-tuning for classification or labeling",
+        "done": "The comparison reports critical errors, labels, compute and improvement or no improvement.",
+        "gain": "Could improve one repeated extraction or classification error.",
+        "gap": "Suitable independent labels and an advantage over simpler baselines are missing.",
+        "leave": "Deploying the trained model or starting K2 SFT/DPO from this exercise.",
+        "now": "Prompts, structured outputs and retrieval exist; no Saqr task-specific trained classifier/tagger is established.",
+        "why": "Product adoption needs evidence; K2 specialization remains later capstone work."
+      },
+      "id": "N03.02",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Learn the model families and retain the current route while diagnosing the observed failures.",
+        "choice": "Later",
+        "connection": "This broadens the language-model background; it does not require a different serving model for every agent.",
+        "cost": "Supporting several model behaviours multiplies testing and operation work.",
+        "course-meaning": "Know which model family suits a language task before changing the product.",
+        "course-title": "Statistical, sequence-to-sequence and decoder-only language models",
+        "done": "A later replacement has a matched quality, waiting and complete-cost comparison.",
+        "gain": "Could avoid selecting an unsuitable model for a real task.",
+        "gap": "No evidence shows a need to replace it with several model families.",
+        "leave": "Adding separate generation models for each sourcing role.",
+        "now": "One replaceable generation-model route serves the application.",
+        "why": "Five business roles can share one model; a replacement needs a measured advantage."
+      },
+      "id": "N04.01",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Compare targeted prompt/example changes on development cases, then freeze and test on held-out cases.",
+        "choice": "Use in Saqr",
+        "connection": "Artem improves the language instruction; Manzoor tests the surrounding tool workflow, limits and recovery.",
+        "cost": "Examples consume context and repeated tuning can overfit the test set.",
+        "course-meaning": "Give clear instructions and examples without training new model weights.",
+        "course-title": "Prompting and in-context learning",
+        "done": "Material omissions, unsupported conclusions, completion, time and cost are recorded, including failures.",
+        "gain": "Could improve task behaviour before adding training or more models.",
+        "gap": "The completed 18:13 trial timed out before review. Full successful completion and independent quality remain unproven.",
+        "leave": "Unmeasured prompt growth or treating schema-valid output as true.",
+        "now": "Role instructions, strict response schemas and bounded repair/review prompts exist.",
+        "why": "Longer prompts cost more; correct formatting does not establish factual support."
+      },
+      "id": "N04.02",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Complete required small-model class work separately and record its data, compute and limits.",
+        "choice": "Try in class",
+        "connection": "NLP adaptation and Production LoRA serving are related, not identical procedures. A lab result is not a product release.",
+        "cost": "Training uses labels, compute and maintenance effort.",
+        "course-meaning": "Train model behaviour for an assigned language task.",
+        "course-title": "Instruction tuning and adapting a small language model",
+        "done": "A held-out report separates class learning from any proposed product deployment.",
+        "gain": "Could teach when training is useful compared with prompts and retrieval.",
+        "gap": "There is no approved, labelled product-training study with demonstrated need.",
+        "leave": "Moving K2 SFT/DPO or learned ACC into the current product scope.",
+        "now": "Saqr uses the existing generation model; no product adaptation result is established.",
+        "why": "Those remain separately resourced later capstone work."
+      },
+      "id": "N04.03",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Keep English scope now; revisit translation when permitted buyer cases demonstrate a real need.",
+        "choice": "Later",
+        "connection": "This is a possible future feature; the current study scope is English.",
+        "cost": "Each language adds review work and risks changing commercially binding meaning.",
+        "course-meaning": "Convert supplier language while preserving amounts, conditions and intent.",
+        "course-title": "Machine translation",
+        "done": "A later language-pair study checks amounts, exclusions, dates, conditions and human corrections.",
+        "gain": "Could serve buyers receiving multilingual offers.",
+        "gap": "Multilingual commercial-condition accuracy and reviewer capacity are unproven.",
+        "leave": "Automatic multilingual negotiation or accepting translated terms without checks.",
+        "now": "The bounded proposal scope uses English documents; no validated translation workflow exists.",
+        "why": "Translation errors can alter obligations; class exercises do not justify broadening the pilot."
+      },
+      "id": "N05.01",
+      "relation": "nlp"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Test concise buyer summaries against the originals, retaining prices, exclusions, changes and unresolved points.",
+        "choice": "Use in Saqr",
+        "connection": "NLP tests faithful summaries; production must keep current evidence and versions available after compaction.",
+        "cost": "A fluent short summary can hide a missing condition or stale offer.",
+        "course-meaning": "Shorten a long thread or offer while retaining important conditions and source links.",
+        "course-title": "Summarization",
+        "done": "Every material summary statement links to current evidence; omissions and misleading compression are scored.",
+        "gain": "Could reduce the buyer’s reading burden without replacing the evidence.",
+        "gap": "Summary faithfulness across revised offers and unresolved conditions needs a labelled test.",
+        "leave": "Using a summary as the sole evidence or authority for a commercial action.",
+        "now": "Source-linked reports and original evidence are retained; no independently validated thread-summary feature is established.",
+        "why": "The original current terms and buyer approval remain the basis for action."
+      },
+      "id": "N05.02",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Compare prompted reply labels and condition extraction with the simpler baselines on the same permitted replay set.",
+        "choice": "Use in Saqr",
+        "connection": "A model can supply structured language results; the production harness still validates and controls actions.",
+        "cost": "Calls can be slow or fail; schema checks do not verify meaning.",
+        "course-meaning": "Ask the existing model to label a reply or extract its fields in a defined format.",
+        "course-title": "Generative text classification and sequence tagging",
+        "done": "False labels, missed conditions, unsupported values and required review are measured separately.",
+        "gain": "Could reuse the existing model before maintaining a dedicated tagger.",
+        "gap": "Automatic raw-reply interpretation and a full live Outlook loop remain unfinished.",
+        "leave": "Treating a generated label as send authority or adding a second extraction system.",
+        "now": "Structured generation, native validation and reviewed commercial inputs exist.",
+        "why": "This is an alternative implementation of the same language feature, not another agent."
+      },
+      "id": "N05.03",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Use compatible class models for one controlled strategy comparison; retain the current provider configuration unless separately reviewed.",
+        "choice": "Try in class",
+        "connection": "Artem studies generation quality; Manzoor measures the time, resource and correction cost of the chosen setting.",
+        "cost": "Not every strategy is supported; extra outputs can consume more time and memory.",
+        "course-meaning": "Compare ways of choosing the next words and their effect on task answers.",
+        "course-title": "Beam search and core sampling",
+        "done": "Held-out conditions, unsupported answers, completion, time and cost are compared under recorded settings.",
+        "gain": "Could reveal whether a generation choice improves reliability for the same task.",
+        "gap": "No matched task-quality comparison of generation strategies has been completed.",
+        "leave": "Randomly changing production sampling or assuming one strategy is always better.",
+        "now": "The provider adapter pins its published IFM generation recipe and records failures.",
+        "why": "The useful choice depends on the actual model and sourcing task. “Core sampling” is the syllabus wording."
+      },
+      "id": "N06.01",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Use one feasible two-GPU class baseline; compare supported batching/memory settings while checking the same language outputs.",
+        "choice": "Try in class",
+        "connection": "Artem names vLLM; Manzoor details engine batching, memory and hosting. The syllabus does not establish identical lecture depth.",
+        "cost": "Server setup consumes time; the chosen model may not fit the available GPUs.",
+        "course-meaning": "Use a serving engine to run model requests efficiently.",
+        "course-title": "vLLM and efficient generation",
+        "done": "Report quality, waiting, memory, errors and paid-cost assumptions; disclose infeasible configurations.",
+        "gain": "Could improve capacity without degrading sourcing answers.",
+        "gap": "Hardware, compatible model, engine settings and useful capacity remain unmeasured.",
+        "leave": "Buying GPUs, installing every engine or assuming K2 fits two unspecified devices.",
+        "now": "Online generation works as an integration, with observed failures. No two-GPU class server is validated.",
+        "why": "Class access is confirmed; production hosting still needs a separate evidence-based decision."
+      },
+      "id": "N06.02",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Study it in an assigned lab; revisit product use only if the chosen engine supports it and decode time is a demonstrated bottleneck.",
+        "choice": "Later",
+        "connection": "This is an optional generation experiment, not a missing sourcing feature.",
+        "cost": "Additional model/support requirements can consume memory and remove the gain.",
+        "course-meaning": "Use a faster proposal process while checking what the main model accepts.",
+        "course-title": "Speculative decoding",
+        "done": "A later matched test records answer behaviour, waiting, memory and failed work.",
+        "gain": "Could reduce some generation waiting if the actual setup benefits.",
+        "gap": "Compatible support, memory use and a real waiting-time gain are unproven.",
+        "leave": "Adding a draft model or speculative-serving stack now.",
+        "now": "Saqr has one generation route; no speculative decoding setup is implemented.",
+        "why": "Current research completion and basic serving evidence are more immediate gaps."
+      },
+      "id": "N06.03",
+      "relation": "nlp"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Keep assigned experiments separate; propose a product model change only after a matched task comparison.",
+        "choice": "Later",
+        "connection": "These are model/architecture study topics; they do not create additional sourcing-agent roles.",
+        "cost": "Different architectures may require new tooling, data and deployment checks.",
+        "course-meaning": "Explore alternative ways models generate text or use internal computation.",
+        "course-title": "Diffusion-based LLMs, multi-token prediction and sparse LLMs",
+        "done": "A later candidate preserves material facts and demonstrates a worthwhile quality/cost/latency advantage.",
+        "gain": "Could inform a future model choice.",
+        "gap": "No sourcing-quality, compatibility or operating advantage from these alternatives is established.",
+        "leave": "Replacing the product model just to include emerging techniques.",
+        "now": "The product uses its configured pretrained model and ordinary serving interface.",
+        "why": "The startup needs reliable sourcing outcomes, not every new model architecture."
+      },
+      "id": "N06.04",
+      "relation": "nlp"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Keep lexical search as a strong matched baseline and judge the actual evidence reaching the model.",
+        "choice": "Use in Saqr",
+        "connection": "Artem checks relevance and missed evidence; Manzoor checks service latency, cost and safe operation.",
+        "cost": "Lexical search can miss different wording and cannot establish market completeness.",
+        "course-meaning": "Retrieve relevant words and passages from the permitted evidence collection.",
+        "course-title": "Inverted indexes, BM25, ranking and search pipelines",
+        "done": "The report includes missed required facts, ranking results and current-source checks.",
+        "gain": "Could preserve strong exact-term matching while making later comparisons credible.",
+        "gap": "Independent coverage and relevance evidence on realistic sourcing cases remains missing.",
+        "leave": "Rebuilding the search engine or treating no match as no supplier.",
+        "now": "Native lexical search and current source/access checks already run in the product.",
+        "why": "The current collection is bounded, and the existing search already supplies the baseline."
+      },
+      "id": "N07.01",
+      "relation": "shared"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Connect the independent NLP evaluation to the actual frozen encoder and matched permitted candidates.",
+        "choice": "Use in Saqr",
+        "connection": "This reuses the existing local vector feature; it needs both language-quality and operating evidence.",
+        "cost": "Labels and repeated cache-build measurements take time and storage.",
+        "course-meaning": "Match request and passage meanings using a pretrained encoder.",
+        "course-title": "Dual encoders, bi-encoders and vector search",
+        "done": "Results distinguish actual embeddings, the older proxy, missed conditions and full resource cost.",
+        "gain": "Could show whether semantic matching improves real evidence delivery.",
+        "gap": "The old NLP fixture runner still uses a concept proxy; it does not evaluate the real encoder.",
+        "leave": "Reporting proxy scores as the current encoder’s quality or buying another vector platform.",
+        "now": "The local CPU encoder, separate permitted caches and vector retrieval are active.",
+        "why": "The runtime component exists; the study must evaluate that component honestly."
+      },
+      "id": "N07.02",
+      "relation": "shared"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Compare matched lexical, semantic and hybrid retrieval, with and without the existing reranker where the protocol permits.",
+        "choice": "Use in Saqr",
+        "connection": "Build the retrieval path once; Artem measures relevance and Manzoor measures its service impact.",
+        "cost": "Additional ranking stages add CPU work, storage and possible relevance errors.",
+        "course-meaning": "Combine word-based and meaning-based search, then test whether the combination helps.",
+        "course-title": "Hybrid retrieval",
+        "done": "Held-out relevance, missed mandatory evidence, latency and correction-inclusive cost support a keep/tune/drop decision.",
+        "gain": "Could retain exact matches while finding useful differently worded evidence.",
+        "gap": "Independent superiority and full current-protocol research completion are unproven.",
+        "leave": "Another ranking stage or claiming hybrid wins before independent judging.",
+        "now": "Lexical/vector fusion and TinyBERT reranking are active under the approved local trial.",
+        "why": "The components already run; their value still needs evidence."
+      },
+      "id": "N07.03",
+      "relation": "shared"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Evaluate passage selection, retained conditions and supported answers separately, including cases that correctly remain unresolved.",
+        "choice": "Use in Saqr",
+        "connection": "NLP checks what evidence reaches the answer; production preserves sources, permissions, versions and bounded execution.",
+        "cost": "Long sources and repeated review consume context, time and model budget.",
+        "course-meaning": "Give the model relevant source text and require its answer to stay supported by it.",
+        "course-title": "RAG, grounding and document processing",
+        "done": "A reproducible report links answers to current permitted passages and retains failures and unknowns.",
+        "gain": "Could reduce unsupported conclusions and make a recommendation inspectable.",
+        "gap": "The 18:13 trial timed out in planning. Newer draft-latency work is in progress; full review success remains unproven.",
+        "leave": "Treating a citation or model review as independent truth or supplier qualification.",
+        "now": "Exact quotes, source permissions, bounded packing and full-source review code exist.",
+        "why": "Textual support and actual supplier facts are different questions."
+      },
+      "id": "N07.04",
+      "relation": "shared"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Judge ranking and missed evidence, then connect those errors to supported case outcomes without merging the metrics.",
+        "choice": "Use in Saqr",
+        "connection": "Artem’s ranking/field metrics explain language errors; Manzoor’s case metrics measure usable work, waiting and full cost.",
+        "cost": "Independent labels are expensive; an unjudged supplier cannot simply be called irrelevant.",
+        "course-meaning": "Measure whether the right evidence is found and whether it helps the final decision.",
+        "course-title": "Retrieval evaluation",
+        "done": "Reports state judged pools, splits, denominators, failures, ranking metrics and case-level consequences.",
+        "gain": "Could show whether better search actually improves a buying decision.",
+        "gap": "Independently judged authentic queries, supplier passages and held-out task outcomes are missing.",
+        "leave": "Using model self-scores or tiny fixture wins as evidence of buyer benefit.",
+        "now": "Research comparison/label tooling exists; small authored NLP results are explicitly fixture evidence.",
+        "why": "The evaluation must match the real task and include difficult or unfinished cases."
+      },
+      "id": "N07.05",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Complete the lab as assigned and compare only a demonstrated limitation of the existing search before proposing migration.",
+        "choice": "Try in class",
+        "connection": "The lab tool teaches retrieval; Saqr can test the same idea using its existing storage/search implementation.",
+        "cost": "A separate service adds deployment, synchronization and recovery responsibilities.",
+        "course-meaning": "Learn a standard search tool while building a small evidence-backed application.",
+        "course-title": "Elasticsearch and custom-corpus RAG labs",
+        "done": "A migration case identifies a needed capability and compares relevance, cost, permissions and recovery.",
+        "gain": "Could teach search-system design without forcing another service into Saqr.",
+        "gap": "No measured search or operations problem justifies a separate Elasticsearch service.",
+        "leave": "Buying hosted search or adding Elasticsearch to the product now.",
+        "now": "The product already has SQLite/FTS5 lexical search and local vector retrieval.",
+        "why": "The existing search works as an implementation; its independent quality is the open question."
+      },
+      "id": "N07.06",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Test long quotations and revised terms for missed conditions before changing context length or the serving model.",
+        "choice": "Use in Saqr",
+        "connection": "Artem studies language/context limits; Manzoor studies KV memory and prefix reuse. Reuse does not make old facts current.",
+        "cost": "Longer context and repeated scans can increase time and memory without fixing reasoning.",
+        "course-meaning": "Understand why long documents can be expensive and why important details can still be missed.",
+        "course-title": "Quadratic attention and long-context tradeoffs",
+        "done": "Every required condition is preserved or explicitly unresolved; waiting and resource use are recorded.",
+        "gain": "Could avoid silently losing a costly exclusion in a long offer.",
+        "gap": "Reliable current-protocol completion and independent long-document accuracy are unproven.",
+        "leave": "Assuming a longer context window or cached prefix solves factual completeness.",
+        "now": "Bounded input packing, exact evidence windows and complete-source scan/review code exist.",
+        "why": "Relevant evidence must be found, preserved and interpreted correctly."
+      },
+      "id": "N08.01",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Run the assigned SSM experiment separately; compare task errors and sequence behaviour before proposing product replacement.",
+        "choice": "Try in class",
+        "connection": "This is a model-family experiment, not another type of saved sourcing-case memory.",
+        "cost": "A new architecture brings different tooling, model behaviour and deployment constraints.",
+        "course-meaning": "Study alternatives to standard transformers for handling long sequences.",
+        "course-title": "Recurrent models, linear-time modeling, SSMs and Mamba",
+        "done": "The class report records what was tested and distinguishes model memory from case/evidence storage.",
+        "gain": "Could teach where a different architecture helps long sequences.",
+        "gap": "Compatibility and a sourcing-task advantage from a different architecture are unproven.",
+        "leave": "Replacing K2 or the case database with Mamba for the current product.",
+        "now": "Saqr has durable case memory and a configured generation model; no SSM/Mamba product path exists.",
+        "why": "The existing product needs reliable task completion before a model-family migration."
+      },
+      "id": "N08.02",
+      "relation": "nlp"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Use a common permitted case pack with separate language and service scorecards; agree assessment reuse with both professors.",
+        "choice": "Use in Saqr",
+        "connection": "A shared case can support separate reports: NLP relevance/field errors, and production quality-constrained time, throughput and cost.",
+        "cost": "Independent scoring and realistic operating measurements require time and access.",
+        "course-meaning": "Check both the language feature itself and its effect on the buyer’s task.",
+        "course-title": "Intrinsic and extrinsic evaluation",
+        "done": "A ranking improvement is not counted as buyer benefit unless supported case outcomes improve too.",
+        "gain": "Could explain which language improvements actually earn their operating cost.",
+        "gap": "Independent authentic labels, the planned study results and full paid cost per useful case are missing.",
+        "leave": "Merging two course reports into one score or claiming faculty approval.",
+        "now": "Comparison runners, usage records and a prepared four-variant controller study exist.",
+        "why": "The same implementation can answer different questions; assessment acceptance still needs agreement."
+      },
+      "id": "N09.01",
+      "relation": "shared"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Label support, omissions, contradictions, false certainty and correct holds; keep human judgments outside agent inputs.",
+        "choice": "Use in Saqr",
+        "connection": "Native/model checks help control execution; Artem’s independent evaluation tests whether those judgments are actually correct.",
+        "cost": "Human review is slow; labels can also disagree or be wrong.",
+        "course-meaning": "Check unsupported statements, missed conditions and wrong answers against independent judgments.",
+        "course-title": "Human evaluation, hallucinations and error analysis",
+        "done": "The report retains disagreements, unresolved items, attempted cases and final denominators.",
+        "gain": "Could reveal fluent mistakes that schema and arithmetic checks miss.",
+        "gap": "Model review is not independent ground truth, and successful latest-protocol completion is missing.",
+        "leave": "Letting the same model write the answer and certify its own quality.",
+        "now": "Exact source checks, provisional outcomes and failed real-model trials remain inspectable.",
+        "why": "That would hide correlated errors rather than supply independent evidence."
+      },
+      "id": "N09.02",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Test paraphrases, writing styles, missing details and injected instructions while preserving legitimate commercial criteria.",
+        "choice": "Use in Saqr",
+        "connection": "NLP language/data fairness differs from fair GPU queues. Privacy and scoped access connect directly to production controls.",
+        "cost": "Adversarial examples and legitimate edge cases need careful review.",
+        "course-meaning": "Check that language variation and malicious text do not cause unfair or unsafe decisions.",
+        "course-title": "Bias, fairness, privacy and robustness",
+        "done": "Equivalent evidence gets consistent treatment and denied text cannot grant tools, permissions or source access.",
+        "gain": "Could reduce wrong exclusions and protect confidential buyer information.",
+        "gap": "Broader language-variation, malicious-document and live-integration tests are incomplete.",
+        "leave": "Treating supplier prose as authority or claiming universal fairness/security from a finite test.",
+        "now": "Case/source permissions and private-local retrieval exist. The inspected full test found no private-source transmission.",
+        "why": "Correct sourcing decisions depend on permitted evidence and buyer criteria, not fluent writing."
+      },
+      "id": "N09.03",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Diagnose the present failure and test changed requirements and evidence through the existing workflow.",
+        "choice": "Use in Saqr",
+        "connection": "Artem studies planning/tool use; Manzoor studies orchestration, stale work, failure and controlled autonomy.",
+        "cost": "More steps multiply latency, failure opportunities and correction cost.",
+        "course-meaning": "Carry a language task through several steps while keeping the current goal and evidence.",
+        "course-title": "Reasoning, planning and multi-step execution",
+        "done": "Steps complete or stop honestly; stale outputs cannot drive handover and every attempt remains recorded.",
+        "gain": "Could turn separate language answers into a coherent delegated sourcing task.",
+        "gap": "The completed 18:13 trial timed out before review. A successful full investigation and live five-agent journey remain unproven.",
+        "leave": "Another agent framework or a new planner solely to mirror the lecture.",
+        "now": "Research planning, typed actions, durable state, leases and version guards are implemented.",
+        "why": "The existing workflow already supplies these boundaries; demonstrated gaps should drive changes."
+      },
+      "id": "N10.01",
+      "relation": "shared"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Keep native tool checks and test language proposals against current permissions and the buyer’s mandate.",
+        "choice": "Use in Saqr",
+        "connection": "Both courses connect agents to tools; Saqr keeps buyer authority and deterministic checks at execution.",
+        "cost": "External integrations need identity, delivery and exception handling beyond function-call formatting.",
+        "course-meaning": "Let a model request a defined action while code checks whether it is allowed.",
+        "course-title": "Tool use and function calling",
+        "done": "Routine permitted actions proceed; unsupported facts, changed authority and commitments return for the required decision.",
+        "gain": "Could automate routine supplier communication without giving away commercial authority.",
+        "gap": "Real Outlook monitoring/replies, bounded negotiation and final-notice controls remain unfinished.",
+        "leave": "Treating function-call syntax as permission or adding per-message approval for every routine exchange.",
+        "now": "Typed tool contracts, source checks, mandates, sandbox outbox and spend guards exist.",
+        "why": "The design delegates within limits and reserves material decisions for the buyer."
+      },
+      "id": "N10.02",
+      "relation": "shared"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Test whether permitted earlier knowledge helps current cases without leaking future or revoked information.",
+        "choice": "Use in Saqr",
+        "connection": "The same saved evidence supports the language task and production continuity; it is separate from KV caches or automatic model training.",
+        "cost": "Stale or incorrectly matched knowledge can make a current decision worse.",
+        "course-meaning": "Retain useful case information across steps while respecting source dates and permissions.",
+        "course-title": "External memory",
+        "done": "Changed dates/access invalidate reuse and a matched comparison reports useful outcomes and errors.",
+        "gain": "Could reduce repeated research while retaining an inspectable decision basis.",
+        "gap": "Independent benefit from chronological reuse and its full cost remain unproven.",
+        "leave": "Automatically treating saved cases as fresh facts, trained knowledge or approved answers.",
+        "now": "Cases, evidence, versions and controlled reuse exist; unknown dates remain unknown.",
+        "why": "Storage is not validation, freshness or permission to train."
+      },
+      "id": "N10.03",
+      "relation": "shared"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Evaluate support and uncertainty on supplier conditions; use company/supplier confirmation when public evidence cannot answer.",
+        "choice": "Use in Saqr",
+        "connection": "The fact-checking method is useful for supplier evidence; its domain and labels differ from media verification.",
+        "cost": "Confirming real facts may require permitted fresh evidence or supplier follow-up.",
+        "course-meaning": "Distinguish what a source actually supports from a plausible but unsupported claim.",
+        "course-title": "Media fact-checking and supported conclusions",
+        "done": "Directory leads, quoted claims, verified conditions and unresolved questions stay distinguishable.",
+        "gain": "Could reduce false supplier qualification and invented commercial facts.",
+        "gap": "Independent supplier truth, current availability and full review completion remain unproven.",
+        "leave": "A general media-monitoring product or calling website text verified supplier truth.",
+        "now": "Exact quotations, source-role rules, support-review code and visible unknowns exist.",
+        "why": "The useful transfer is evidence discipline inside sourcing, not a separate startup direction."
+      },
+      "id": "N11.01",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Finish and evaluate the existing researcher instead of adding another research agent.",
+        "choice": "Use in Saqr",
+        "connection": "Saqr’s Market Research is a direct application; production adds finite work, persistence, privacy and release evidence.",
+        "cost": "Research can be expensive and the available sources may not answer the question.",
+        "course-meaning": "Investigate a question, retain evidence and explain what remains unresolved.",
+        "course-title": "Deep research systems and intelligent assistants",
+        "done": "Permitted cases produce supported findings or an honest partial/blocked result within their original limits.",
+        "gain": "Could reduce manual supplier investigation while keeping gaps visible.",
+        "gap": "Independent coverage/quality, full current review completion and wider release evidence are missing.",
+        "leave": "Unrestricted browsing, automatic extra budgets or describing partial coverage as a complete market.",
+        "now": "Private/public retrieval, bounded collection and research workspaces are implemented. The completed 18:13 saved-only test remained blocked.",
+        "why": "A bounded evidence collection cannot prove exhaustive supplier discovery."
+      },
+      "id": "N11.02",
+      "relation": "shared"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "First report repeated labelled errors or gaps; add text analytics only for a specific recurring buyer question.",
+        "choice": "Later",
+        "connection": "Text analytics is a possible later buyer feature. Existing token/cost totals are structured usage analytics, not proof of it.",
+        "cost": "Aggregating cases adds permission, interpretation and misleading-pattern risks.",
+        "course-meaning": "Find useful patterns in language records, such as repeated missing quotation terms.",
+        "course-title": "Text analytics and domain-specific language systems",
+        "done": "The buyer can act on supported patterns and errors are measured against reviewed labels.",
+        "gain": "Could reveal recurring clarification or negotiation issues across cases.",
+        "gap": "A representative permitted corpus and a buyer decision needing this feature are missing.",
+        "leave": "Another analytics dashboard or cross-case text model now.",
+        "now": "Usage Analyst and typed case/offer records exist; no evaluated free-text analytics feature is established.",
+        "why": "Reliable case completion and labelled evidence should precede a new analytics product surface."
+      },
+      "id": "N11.03",
+      "relation": "nlp"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Create one governed source-linked corpus for requirements, offer conditions, supplier evidence and replayed replies.",
+        "choice": "Use in Saqr",
+        "connection": "NLP supplies the task labels and grouped splits; production needs versions and credible outcome evidence.",
+        "cost": "Access and annotation take real human time; an index is not automatically a labelled dataset.",
+        "course-meaning": "Choose representative examples and define exactly what should be labelled.",
+        "course-title": "Corpus design and annotation schemes",
+        "done": "Permissions, task labels, case/supplier groups and train/development/test separation are recorded before evaluation.",
+        "gain": "Could make both course studies reproducible and prevent repeated manual preparation.",
+        "gap": "Permitted authentic grouped cases and independently reviewed held-out labels are not established.",
+        "leave": "Treating the 616 private supplier entries as a ready-made gold dataset.",
+        "now": "A data-card/annotation protocol and tiny authored fixtures exist.",
+        "why": "They remain Needs review and do not establish relevance, availability or commercial labels."
+      },
+      "id": "N12.01",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Pilot the guide on a small permitted set, compare reviewers and fix unclear definitions before freezing held-out work.",
+        "choice": "Use in Saqr",
+        "connection": "Both need credible evaluation; agreement is evidence about labels, not automatic proof that the task is correct.",
+        "cost": "Reviewers need time; changing guidelines can invalidate earlier labels.",
+        "course-meaning": "Help reviewers interpret the task consistently and record where they disagree.",
+        "course-title": "Guidelines, label quality and inter-annotator agreement",
+        "done": "Original labels, disagreement, adjudication and resulting guideline versions stay inspectable.",
+        "gain": "Could reduce misleading scores caused by ambiguous “pass”, “unknown” or relevance labels.",
+        "gap": "Confirmed independent reviewers, agreement results and adjudicated authentic labels remain missing.",
+        "leave": "Inventing reviewer agreement or silently replacing disagreeing labels.",
+        "now": "Draft annotation guidance and independent-review requirements are documented.",
+        "why": "The study needs observable judgments, including uncertainty and unresolved cases."
+      },
+      "id": "N12.02",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Use a small permitted reviewer workflow first; consider external annotation only for justified volume and approved data.",
+        "choice": "Later",
+        "connection": "This is one way to obtain labels, not a requirement to outsource Saqr’s private records.",
+        "cost": "Worker access, confidentiality, label noise and quality control add expense and complexity.",
+        "course-meaning": "Organize multiple annotators while controlling label quality and permitted data exposure.",
+        "course-title": "Crowdsourcing: task design, quality control, aggregation and ethics",
+        "done": "A later plan specifies redaction, allowed tasks, worker quality checks, aggregation and cost.",
+        "gain": "Could scale annotation when a larger legitimate study needs it.",
+        "gap": "There is no approved external worker access, budget or representative labelled corpus.",
+        "leave": "Buying crowd labels or uploading private supplier data now.",
+        "now": "Local permission rules and a small-study annotation plan exist; no crowdsourcing service is connected.",
+        "why": "The present study has a small corpus and no approved external annotation release."
+      },
+      "id": "N12.03",
+      "relation": "nlp"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Use the assigned mock workflow on permitted examples and retain exports compatible with the evaluation files.",
+        "choice": "Try in class",
+        "connection": "A class annotation tool can help the label workflow without becoming another production service.",
+        "cost": "The tool needs setup and exports still need validation.",
+        "course-meaning": "Practice a structured annotation workflow with a small safe dataset.",
+        "course-title": "Label Studio and a mock crowdsourcing pipeline",
+        "done": "Examples, task definitions, reviewer labels and exports can be reproduced without disclosing private data.",
+        "gain": "Could reveal confusing annotation instructions before the larger study.",
+        "gap": "The practical lab and a real multi-reviewer annotation workflow are not evidenced.",
+        "leave": "Hosting or purchasing an annotation platform before simple files become inadequate.",
+        "now": "Versioned fixture labels and local evaluation files exist; no deployed Label Studio workflow is established.",
+        "why": "The product needs trustworthy labels, not a particular annotation service."
+      },
+      "id": "N12.04",
+      "relation": "nlp"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Read the actual candidate’s model information and record fit, context and support before the two-GPU exercise.",
+        "choice": "Try in class",
+        "connection": "Model-internal experts and sparsity connect to serving feasibility; they are different from Saqr’s five business roles.",
+        "cost": "Architecture details do not predict a sourcing-quality gain or guarantee a two-GPU fit.",
+        "course-meaning": "Understand the chosen model’s design and what it implies for language tasks and hardware.",
+        "course-title": "Architecture of a recently released LLM",
+        "done": "The experiment names the exact model/configuration and separates architecture facts from measured outcomes.",
+        "gain": "Could prevent choosing a model or device layout that cannot serve the task.",
+        "gap": "The actual class GPUs and a supported model layout remain unspecified and untested.",
+        "leave": "Trying every named model or treating five agents as five neural experts.",
+        "now": "The configured generation model and local retrieval models have explicit interfaces/manifests.",
+        "why": "The lab examples are candidates to study, not a product model roster."
+      },
+      "id": "N13.01",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Keep K2 SFT/DPO specialization for the later capstone and attribute inherited data/work.",
+        "choice": "Later",
+        "connection": "Artem studies training recipes; Manzoor’s LoRA point concerns serving adaptations. The syllabus does not name an identical recipe.",
+        "cost": "Data, compute and maintaining changed model behaviour are substantial commitments.",
+        "course-meaning": "Understand how models were trained and adapted before proposing new product training.",
+        "course-title": "Pre-training and post-training recipes",
+        "done": "A later study has permitted data, grouped held-out tests, matched baselines and full training/serving costs.",
+        "gain": "Could address a persistent domain-language error once the need is demonstrated.",
+        "gap": "A resourced adaptation protocol and independent evidence that simpler fixes are insufficient remain missing.",
+        "leave": "Pretraining, learned ACC or product fine-tuning in the current semester plan.",
+        "now": "The product uses pretrained models with workflow/prompt repairs; no K2 training result exists.",
+        "why": "They would broaden the agreed scope before current evidence and workflow issues are resolved."
+      },
+      "id": "N13.02",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Audit permitted document failures first; propose OCR or vision only if unreadable quotations cause a material gap.",
+        "choice": "Later",
+        "connection": "Scanned quotation handling could help the product; audio negotiation and general vision would be separate scope.",
+        "cost": "Recognition errors can change digits or terms; extra models/services add privacy and operating work.",
+        "course-meaning": "Interpret information that arrives as an image or another non-text format.",
+        "course-title": "Multi-modal processing: text, audio and images",
+        "done": "A later comparison checks amounts, tables, exclusions, source spans, review effort and total cost.",
+        "gain": "Could reduce manual entry when important offers arrive as scans.",
+        "gap": "Real scanned-document prevalence and field-level OCR/vision accuracy have not been measured.",
+        "leave": "Buying a general vision/audio service or automating voice negotiation now.",
+        "now": "Document ingestion/extraction and text-based model calls exist; validated image/audio interpretation is not established.",
+        "why": "The current scope is bounded English documents and controlled communication; the specific document gap must justify expansion."
+      },
+      "id": "N13.03",
+      "relation": "nlp"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Maintain a short problem-led backlog and justify any later technique against the simpler baseline.",
+        "choice": "Later",
+        "connection": "Both courses require explaining choices and evidence; Manzoor’s full Week 14 lesson was unavailable in the saved scan.",
+        "cost": "Reading and integrating new methods competes with completing the existing service.",
+        "course-meaning": "Use new research to answer a measured product problem rather than chase every technique.",
+        "course-title": "Current research trends and emerging directions",
+        "done": "Each proposed addition states the buyer problem, evidence, alternative, cost and adoption condition.",
+        "gain": "Could focus development on improvements that matter to buyers.",
+        "gap": "A new research method has not demonstrated a current product advantage merely by being taught.",
+        "leave": "Adding emerging models or agents for novelty alone.",
+        "now": "The product has explicit limits, evidence records and proposed future experiments.",
+        "why": "The product decision should follow measurable need, not a lecture-tool checklist."
+      },
+      "id": "N14.01",
+      "relation": "related"
+    },
+    {
+      "course": "nlp",
+      "fields": {
+        "action": "Prepare one demonstrable sourcing case with separate NLP and production explanations, including failure and uncertainty.",
+        "choice": "Use in Saqr",
+        "connection": "Use consistent artifacts, but distinguish NLP task evidence from production operation and obtain agreement on assessment reuse.",
+        "cost": "Shared artifacts still need separate assessment framing, attribution and faculty agreement.",
+        "course-meaning": "Show what the language system does, where it fails and what the evidence supports.",
+        "course-title": "Final presentations and demonstrations",
+        "done": "Artem sees language baselines/errors; Manzoor sees serving, recovery, quality, waiting and cost. No simulated mail is presented as live.",
+        "gain": "Could make the product and each course contribution easier to explain.",
+        "gap": "Independent final language results, a complete current-protocol research pass and the agreed production/GPU demonstration are missing.",
+        "leave": "Assuming the thirteen-section Master replaces Artem’s five-section proposal format.",
+        "now": "Code, small fixture studies, recorded real trials and honest blocked outcomes are available.",
+        "why": "The supplied Applied NLP brief requires its own format; the Master explains the product relationship."
+      },
+      "id": "N14.02",
+      "relation": "shared"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Separate search, queues, supplier waiting and model-call time in the existing case records.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Add timing records; some provider details stay hidden.",
+        "course-meaning": "Prompt processing and token generation stress different resources.",
+        "course-title": "Prefill / decode & bottlenecks",
+        "done": "A slow case can be traced to a stage; unavailable provider timings are labelled unavailable.",
+        "gain": "Could show me which delay is worth fixing.",
+        "gap": "Model reading/writing phase timings, streaming-token timings and a complete buyer-wait breakdown.",
+        "leave": "Not buying faster GPUs to fix an unexplained delay.",
+        "now": "Call/search time and token usage are recorded. Output-limit failures now have a distinct cause.",
+        "why": "Hardware may not fix long reasoning, queues or supplier waiting. I need to identify the cause first."
+      },
+      "id": "01.03",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Measure model memory with realistic long quotations and overlapping requests.",
+        "choice": "Try in class",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Long documents and more users need more memory.",
+        "course-meaning": "Weights, active sequences and context consume limited memory.",
+        "course-title": "GPU memory & KV growth",
+        "done": "A table shows memory use, failures and feasible concurrency; unsupported configurations are recorded rather than promised.",
+        "gain": "Could establish safe document and user limits before I choose hosting.",
+        "gap": "Not measured class GPU memory, long-input fit or feasible simultaneous requests.",
+        "leave": "Not purchasing hardware from a model-size estimate alone.",
+        "now": "Bounded online model calls and CPU retrieval. I do not operate the generation model’s GPU memory.",
+        "why": "Weights, temporary memory and concurrent requests must fit together on the actual hardware."
+      },
+      "id": "02.01",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Name who operates and recovers the app, saved data, workers and model host.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Running my own model would add operating and maintenance work.",
+        "course-meaning": "An engine generates; a runtime coordinates workers and resources.",
+        "course-title": "Engine vs runtime",
+        "done": "A worker/database/model outage has a named responsible role and a rehearsable recovery step; no GPU fleet is assumed.",
+        "gain": "Could give a stuck case a clear recovery owner.",
+        "gap": "The production host, dependency responsibilities and target recovery procedure are not yet validated.",
+        "leave": "Not taking on a GPU fleet to demonstrate this distinction.",
+        "now": "Saqr owns case orchestration and calls the replaceable Model Service; the online provider runs generation.",
+        "why": "I can show the app/model boundary without accepting the cost and operating duties of a fleet."
+      },
+      "id": "02.05",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Keep the existing coordinator and simple model connection for the initial product.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Much more software to set up and repair.",
+        "course-meaning": "Route requests, transfer/manage KV state and scale pools.",
+        "course-title": "Router, P/D, NIXL, KVBM & Planner",
+        "done": "The deferred decision has a measured trigger; any later component has a bounded comparison against the simple baseline.",
+        "gain": "Could avoid operating extra services before they solve a real problem.",
+        "gap": "I have no implemented split serving pools, memory-transfer layer or automatic GPU planner.",
+        "leave": "Defer Router, P/D pools, NIXL, KVBM and fleet planning.",
+        "now": "App workers and one generation endpoint, not Dynamo’s distributed inference services.",
+        "why": "There is no owned serving fleet or measured transfer/placement problem to justify operating these components yet."
+      },
+      "id": "02.06",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Extend Usage Analyst with joined case-stage waits and full cost, rather than rebuild its existing call history.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Save records without exposing private buyer text.",
+        "course-meaning": "Measure load, errors, repeated inputs and real timing.",
+        "course-title": "Failure, observability & prompt cost",
+        "done": "A failed or budget-stopped case can be explained from redacted records, including uncertain or unavailable costs.",
+        "gain": "Could help me explain stuck work and confirmed or uncertain charges without restarting the case.",
+        "gap": "A single view joining all case-stage waits, supplier delays and complete paid operating cost.",
+        "leave": "Not buying another dashboard stack for the same usage records.",
+        "now": "Usage Analyst already shows each attempt, failures and uncertain usage.",
+        "why": "I should extend the existing view rather than maintain duplicate totals and histories."
+      },
+      "id": "02.07",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Reuse the memory/load test and change one supported setting at a time.",
+        "choice": "Try in class",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Testing takes time and needs readable measurements.",
+        "course-meaning": "Reduce wasted allocation inside the worker.",
+        "course-title": "PagedAttention & memory reuse",
+        "done": "The report identifies whether memory pressure causes delays or repeated work, including configurations that fail.",
+        "gain": "Could show whether memory pressure causes failures or repeated work.",
+        "gap": "Measurements of generation-memory pressure, repeated processing and failures on the class GPUs.",
+        "leave": "Not building a Saqr-specific GPU memory controller.",
+        "now": "App input limits; I have not implemented or controlled generation-memory paging.",
+        "why": "The chosen engine should manage its own memory; I need to measure its limits before replacing that machinery."
+      },
+      "id": "03.02",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Use the same cache-off/on comparison with identical instructions and current evidence.",
+        "choice": "Try in class",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Uses memory and adds information-separation checks.",
+        "course-meaning": "Skip repeated computation for an identical prefix.",
+        "course-title": "Automatic prefix caching",
+        "done": "Repeat runs report waiting/resource changes and output checks, including no benefit; cross-case data remains isolated.",
+        "gain": "Could show whether reuse changes real case waiting or cost.",
+        "gap": "Not run the class cache-off/on comparison or proved a waiting-time benefit.",
+        "leave": "Not creating another cache or duplicate experiment.",
+        "now": "Shared instructions with case-specific evidence and access checks, but no measured prefix-reuse configuration.",
+        "why": "The same controlled comparison can answer the repeated caching concepts across these weeks."
+      },
+      "id": "03.04",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Keep the existing scorer, check its results and locate any real bottleneck.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "More tools mean more compatibility checks.",
+        "course-meaning": "Build and hand off optimized model execution artifacts.",
+        "course-title": "TensorRT, compilation & ONNX",
+        "done": "Existing scorer parity/bounds checks pass; any conversion has a repeatable quality/resource comparison before adoption.",
+        "gain": "Could preserve useful local scoring without unnecessary conversion work.",
+        "gap": "Independent sourcing-quality benefit remains unproven. Main-model compilation or TensorRT conversion has not been done.",
+        "leave": "Not converting the generation model to TensorRT yet.",
+        "now": "TinyBERT runs locally through ONNX Runtime on CPU; real research tests exercised it.",
+        "why": "The existing ONNX scorer works; conversion is only worth its compatibility work if a measured bottleneck justifies it."
+      },
+      "id": "03.05",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Test short and long inputs with overlapping requests, including failed runs.",
+        "choice": "Try in class",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Tests use computing time and need answer checks.",
+        "course-meaning": "Vary prompt/output lengths and actual concurrency.",
+        "course-title": "Lab load matrix & streaming metrics",
+        "done": "Normal/busy results include waiting distributions and unfinished work; unavailable first-token/token-gap metrics are labelled missing.",
+        "gain": "Could give me credible capacity limits and buyer waiting expectations.",
+        "gap": "A normal/busy load matrix, first-token timings and token-gap measurements.",
+        "leave": "Not building a separate benchmark platform or relying on one fast answer.",
+        "now": "I record overall call/search durations and failures. The generation endpoint returns whole responses rather than streaming timings.",
+        "why": "Extending the existing runner keeps comparisons consistent; isolated timings miss failures and busy-user delays."
+      },
+      "id": "03.06",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Keep case coordination separate from model hosting and name the owner of each.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "The connection still needs testing when it changes.",
+        "course-meaning": "Distinguish generation from fleet coordination.",
+        "course-title": "Engine / Dynamo runtime boundary",
+        "done": "Case recovery and model hosting have separate responsibilities; a five-agent business workflow does not require five model workers.",
+        "gain": "Could let me change the model host without rebuilding the sourcing workflow.",
+        "gap": "Not validated production-host ownership, dependency recovery or a class inference runtime.",
+        "leave": "Not adopting Dynamo just because Saqr coordinates agents.",
+        "now": "The case workflow and Model Service are separate. App recovery code exists; generation runs at the provider.",
+        "why": "Business-agent orchestration and GPU-fleet orchestration solve different problems; the current workflow does not require a fleet."
+      },
+      "id": "04.01",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "If the class tests use full model copies, I plan to begin with simple request sharing.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "More routing rules can send requests to a busy computer.",
+        "course-meaning": "Balance prefix reuse against worker queue delay.",
+        "course-title": "KV-aware routing",
+        "done": "The report compares queue waits and prefix reuse; a single model split over two GPUs is marked inapplicable.",
+        "gain": "Could establish whether smarter worker selection would solve a real queue problem.",
+        "gap": "No implemented queue/cache-aware replica router or measured need for one.",
+        "leave": "Defer KV-aware routing.",
+        "now": "One configured generation route, not several Saqr-controlled model replicas.",
+        "why": "It needs multiple replicas and a demonstrated reuse/waiting problem; one model split across two GPUs offers no replica choice."
+      },
+      "id": "04.02",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Establish a simpler serving baseline before separating input reading from answer generation.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "More computers, transfers and failures to manage.",
+        "course-meaning": "Run prompt processing and answer generation in different pools.",
+        "course-title": "Prefill/decode disaggregation",
+        "done": "Matched runs include transfer overhead, waiting and resources; unsupported or worse-performing splits are recorded without production adoption.",
+        "gain": "Could avoid transfers and idle resources without a demonstrated buyer benefit.",
+        "gap": "Not compared a split setup against a simpler feasible baseline.",
+        "leave": "Leave separate reading/answer pools out of the initial product.",
+        "now": "The online endpoint handles reading and generation internally. Saqr has no separate prefill/decode pools.",
+        "why": "They add transfer overhead and failure modes before demand shows that the simpler server is insufficient."
+      },
+      "id": "04.03",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Keep those two kinds of storage separate and add transfers only if a justified setup requires them.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Extra setup, data protection and failure handling.",
+        "course-meaning": "Transfer attention state and manage its memory lifecycle.",
+        "course-title": "NIXL & KV block management",
+        "done": "Transfers and failure behavior are demonstrated or marked unsupported; no separate NIXL service or supplier-memory system is built.",
+        "gain": "Could avoid a transfer service unrelated to normal case storage.",
+        "gap": "I have no implemented NIXL transfer path or selected serving layout that needs one.",
+        "leave": "Not adding NIXL or distributed KV storage now.",
+        "now": "I retain supplier sources and vectors; these are distinct from the generation model’s temporary KV memory.",
+        "why": "Without a justified split serving setup there is no model-memory transfer problem to solve."
+      },
+      "id": "04.04",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Measure real demand and use simple fixed capacity limits first.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Wrong guesses can increase bills or leave buyers waiting.",
+        "course-meaning": "Choose pool size and compatible hardware placement.",
+        "course-title": "Planner, Grove/placement & elastic scaling",
+        "done": "The deferral/trigger is recorded; a later comparison accounts for startup time, idle resources and queueing.",
+        "gain": "Could avoid unnecessary controllers and costly scaling guesses.",
+        "gap": "Not implemented a GPU Planner/Grove setup or measured recurring capacity demand.",
+        "leave": "Not installing automatic fleet placement or scaling for two class GPUs.",
+        "now": "App jobs have saved progress, quotas and deadlines. They do not automatically place or scale GPU workers.",
+        "why": "A fixed class allocation can be managed simply; extra services would consume time before improving buyer service."
+      },
+      "id": "04.05",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Rehearse restarts, failed model calls and uncertain work using existing case recovery.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Unfinished calls and charges need careful checking.",
+        "course-meaning": "Bursts and failed workers change useful capacity.",
+        "course-title": "Fleet failures & agentic load",
+        "done": "Interrupted work resumes or stops honestly; external actions are not duplicated and usage history is retained.",
+        "gain": "Could let a buyer continue without lost progress or blindly repeated actions.",
+        "gap": "Not proved target-host recovery, busy-load resilience or model-replica failover.",
+        "leave": "I will not label local app recovery as fleet failover.",
+        "now": "Local restart/accounting recovery checks retain uncertain usage. The newest real research run stopped visibly.",
+        "why": "A local database rehearsal does not test failed model replicas, remote deployment or live mail delivery."
+      },
+      "id": "04.06",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Record GPU memory, device connections and model fit before choosing the class layout.",
+        "choice": "Try in class",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Preparation time; no new buyer feature by itself.",
+        "course-meaning": "Memory, compute and communication constrain distribution.",
+        "course-title": "GPU anatomy, tensors & collectives",
+        "done": "The profile explains which two-GPU comparisons are feasible; hardware limits and missing measurements stay explicit.",
+        "gain": "Could rule out infeasible experiments and explain communication costs.",
+        "gap": "The class hardware, connections and model-memory fit remain unknown.",
+        "leave": "Not buying GPUs or choosing a complex split before profiling.",
+        "now": "CPU retrieval measurements and an online generation endpoint, not a measured generation GPU profile.",
+        "why": "Hardware compatibility and transfer costs determine what can run; extra devices alone do not establish value."
+      },
+      "id": "05.01",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "If each copy fits, I plan to compare one copy with two independently serving copies.",
+        "choice": "Try in class",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Two copies use more memory and need request sharing.",
+        "course-meaning": "Training replicas learn; serving replicas handle separate requests.",
+        "course-title": "Data parallelism",
+        "done": "Concurrent-case throughput, waits and resource use are compared; distributed training and single-answer speedup are not assumed.",
+        "gain": "Could show whether the second copy serves more buyers usefully.",
+        "gap": "Not tested two replicas, their fit or their concurrent-case throughput.",
+        "leave": "Not doing distributed training or assuming two replicas speed up one answer.",
+        "now": "I use one generation endpoint. App roles and CPU scorers are not full generation-model replicas.",
+        "why": "Replicas serve separate requests; they also need enough memory and only help when there is concurrent demand."
+      },
+      "id": "05.02",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Consider stages across GPUs only if the chosen model needs that supported layout.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Moving work between stages can make answers slower.",
+        "course-meaning": "Put model stages on different devices.",
+        "course-title": "Pipeline parallelism",
+        "done": "Fit, transfer time and idle stages are measured against a simpler feasible baseline; the report may recommend dropping the split.",
+        "gain": "Could enable necessary model quality when a simpler setup cannot fit it.",
+        "gap": "Not established a model-fit reason or tested a supported pipeline layout.",
+        "leave": "Not splitting the model into stages just to use both GPUs.",
+        "now": "Saqr has business workflow stages, but no model layers split into a GPU pipeline.",
+        "why": "Pipeline transfers and idle stages may add waiting without improving useful work."
+      },
+      "id": "05.03",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Measure short and long queue waits, adding simple priority only if a fairness problem appears.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Some long jobs could wait too long.",
+        "course-meaning": "Order work by arrival, length, importance or deadline.",
+        "course-title": "FIFO, SJF, priority & EDF",
+        "done": "Mixed short/long tasks show acceptable waits and no starvation; retain the simpler policy if no problem is found.",
+        "gain": "Could stop quick buyer actions from waiting indefinitely behind long research.",
+        "gap": "Mixed buyer-workload evidence of waiting, fairness or starvation.",
+        "leave": "Not adding complex scheduling rules or customer priority tiers now.",
+        "now": "Bounded queued jobs and due-time checks, not a measured FIFO/SJF/EDF comparison for inference.",
+        "why": "Simple limits should be checked first; elaborate priorities can leave long cases waiting indefinitely."
+      },
+      "id": "05.05",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Choose simple fixed grouping settings from the class results first.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Another control to tune; bad changes can worsen waiting.",
+        "course-meaning": "Adjust batch policy using measured service conditions.",
+        "course-title": "Adaptive batching / SLO controller",
+        "done": "The deferred trigger is documented; any later trial measures stability and target violations separately from ACC behavior.",
+        "gain": "Could avoid another control loop before fixed settings are shown to be inadequate.",
+        "gap": "No adaptive batching/SLO controller is implemented or shown necessary.",
+        "leave": "Defer a batching controller and keeping ACC’s role unchanged.",
+        "now": "The ACC controls case-information interventions. It does not tune generation batches or GPU capacity.",
+        "why": "An extra feedback loop needs stability evidence; fixed engine settings are simpler until measured load defeats them."
+      },
+      "id": "05.06",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Measure idle stages only within an already justified staged layout.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Extra measuring and balancing work.",
+        "course-meaning": "Slow stages and empty stages waste capacity.",
+        "course-title": "Pipeline stages & bubbles",
+        "done": "The report identifies stage imbalance and transfer delays, or records that pipeline serving was not selected.",
+        "gain": "Could reduce avoidable waiting if a model split becomes necessary.",
+        "gap": "There are no selected model pipeline stages whose idle time I can meaningfully measure yet.",
+        "leave": "Not creating a staged model merely to study bubbles.",
+        "now": "Recoverable business stages, not a pipeline-parallel generation model.",
+        "why": "That creates the problem it measures; it is useful only inside an otherwise justified pipeline experiment."
+      },
+      "id": "06.01",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Test a supported split for a genuine fit or memory need and compare one GPU where feasible.",
+        "choice": "Try in class",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "The GPUs spend time talking to each other.",
+        "course-meaning": "Split computation inside a layer across GPUs.",
+        "course-title": "Tensor parallelism",
+        "done": "Fit, correctness, waits and synchronization overhead are recorded; an infeasible one-GPU baseline is identified explicitly.",
+        "gain": "Could show whether the split enables needed quality or useful capacity.",
+        "gap": "The actual GPU/model compatibility and a supported two-device comparison.",
+        "leave": "Not assuming a tensor split makes answers faster.",
+        "now": "One online generation route and CPU search; no tensor-parallel class deployment has run.",
+        "why": "GPU communication may outweigh the gain; fitting the model and preserving answer quality come first."
+      },
+      "id": "06.02",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Start with the simplest feasible layout and combine methods only for a proven need.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "More settings and harder fault-finding.",
+        "course-meaning": "Combine splits according to devices and interconnects.",
+        "course-title": "Hybrid parallelism & topology",
+        "done": "The deferral and model/demand trigger are recorded; two available GPUs alone do not activate this work.",
+        "gain": "Could avoid unnecessary settings and hard-to-diagnose device communication.",
+        "gap": "I have no measured need or implemented topology for combining those methods.",
+        "leave": "Leave hybrid parallelism out of the initial product.",
+        "now": "I use one online generation connection and local CPU retrieval, without combined model-parallel layouts.",
+        "why": "Combining splits adds configuration and debugging costs before simpler layouts have been tested."
+      },
+      "id": "06.04",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Measure the present failure first; lower precision is only a class comparison if hardware constraints justify it.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Changing numbers can change facts and rankings.",
+        "course-meaning": "Find the limiting resource and validate proposed changes.",
+        "course-title": "Profiling, precision & debugging",
+        "done": "Required-condition accuracy is preserved and resource/waiting effects are recorded; a quality regression blocks adoption.",
+        "gain": "May reduce memory or cost while preserving prices, conditions and ranking quality.",
+        "gap": "Not profiled generation GPU kernels or compared lower numerical precision on held-out sourcing tasks.",
+        "leave": "Not adopting lower precision for a speed claim alone.",
+        "now": "Model-manifest checks, CPU retrieval timings and usage records. Review effort changed within the same online model.",
+        "why": "Numerical changes can alter facts and rankings; the class test must show acceptable quality as well as resource savings."
+      },
+      "id": "06.05",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Show where work waits and which case or model limit is holding it.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Connect records from several work queues.",
+        "course-meaning": "Placement, routing and token batching are different decisions.",
+        "course-title": "Cluster / request / engine schedulers",
+        "done": "An operator can identify where a case waits and which limit applies; no cluster scheduler is required.",
+        "gain": "Could help buyers and operators distinguish waiting from stuck work.",
+        "gap": "Unified buyer queue explanations and a measured shared-model capacity limit.",
+        "leave": "Not adding a cluster scheduler now.",
+        "now": "Bounded research/collection jobs, workers and saved waiting states. These app controls do not schedule a GPU cluster.",
+        "why": "Saqr has no owned GPU fleet; clearer app queues solve the immediate buyer problem with less operating work."
+      },
+      "id": "07.01",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Use simple separate capacity until unrelated workloads genuinely need sharing.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Taking turns does not separate memory; jobs can slow each other.",
+        "course-meaning": "GPU-sharing mechanisms provide different isolation properties.",
+        "course-title": "Time slicing, MPS & MIG",
+        "done": "The deferral is recorded; any later trial checks interference and isolation before shared buyer use.",
+        "gain": "Could avoid interference and unsupported claims about buyer isolation.",
+        "gap": "No measured GPU-sharing need or tested interference/isolation result.",
+        "leave": "Leave MPS, MIG and time slicing out of the product for now.",
+        "now": "The encoder/reranker are CPU-local; generation is online. No MPS, MIG or GPU time-sharing setup is implemented.",
+        "why": "Sharing can create interference and hardware constraints; separate class allocation is simpler until sharing has a proven purpose."
+      },
+      "id": "07.02",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Complete buyer/team limits, fair concurrent work and clear waiting or refusal states.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Some useful requests must wait or be refused.",
+        "course-meaning": "Protect capacity and fairness before accepting more work.",
+        "course-title": "Quotas, priorities & admission",
+        "done": "Concurrent cases respect buyer/team limits and show waiting or rejection; no buyer consumes another’s budget and admitted work remains bounded.",
+        "gain": "Could stop one buyer from consuming another buyer’s budget or all shared capacity.",
+        "gap": "Fair buyer/team-wide concurrency limits and busy-period messages still need shared-pilot validation.",
+        "leave": "Not adding complicated paid-priority tiers.",
+        "now": "Case budgets, action/time caps and pre-dispatch checks. The latest trial retained prior charges.",
+        "why": "Per-case caps do not prove fair shared service; basic buyer/team admission must work before premium scheduling."
+      },
+      "id": "07.03",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Keep stop controls, show running or uncertain work, and reconcile it before retrying.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Stopping Saqr may not stop an accepted outside request.",
+        "course-meaning": "Interrupting one layer may not cancel work already accepted elsewhere.",
+        "course-title": "Preemption & cancellation",
+        "done": "Stopping prevents new dispatch; running/uncertain calls remain visible and retries cannot erase or blindly duplicate charges.",
+        "gain": "Could let buyers stop new activity without losing progress or charge history.",
+        "gap": "Not proved every external cancellation outcome or a shared-pilot stop/retry experience.",
+        "leave": "I will not promise that stopping Saqr immediately cancels remote charges.",
+        "now": "Pause/cancel state, execution ownership and known/uncertain usage retention; the latest test did not reset its allowance.",
+        "why": "A provider may already be processing a request; I must reconcile its outcome before another dispatch."
+      },
+      "id": "07.04",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Assign class GPUs simply and revisit placement tools only for competing multi-device jobs.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Another scheduling tool to operate.",
+        "course-meaning": "A job may need several suitable devices together.",
+        "course-title": "Gang placement, fragmentation & topology",
+        "done": "The exclusion and revisit trigger are recorded; a later trial demonstrates placement/fairness on the actual constrained workload.",
+        "gain": "Could avoid another service before device allocation becomes a real problem.",
+        "gap": "No competing multi-device jobs or measured fragmentation problem justify a placement service yet.",
+        "leave": "Not installing gang scheduling or fragmentation management now.",
+        "now": "App work uses finite jobs and local worker controls, without a GPU gang-placement system.",
+        "why": "Two reserved class devices can be assigned directly; a placement service is useful only when jobs compete for suitable devices."
+      },
+      "id": "07.05",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Extend the checks to dependency readiness and safe shutdown on the pilot host.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Wrong checks can stop a service that could still work.",
+        "course-meaning": "Loading, process health, service readiness and graceful exit differ.",
+        "course-title": "Startup, liveness, readiness & draining",
+        "done": "Startup/outage/shutdown rehearsals keep unready dependencies from accepting new work and preserve case/usage records.",
+        "gain": "Could avoid accepting work the service cannot finish or abandoning cases during updates.",
+        "gap": "Full dependency readiness, graceful draining and target-host startup/shutdown rehearsals are missing.",
+        "leave": "Not buying a monitoring platform just for health checks.",
+        "now": "The API has a basic health/auth-readiness response; worker ownership and local recovery protections exist.",
+        "why": "I can extend the existing checks first; another dashboard would not itself make startup or shutdown safe."
+      },
+      "id": "08.02",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Measure cold and warm startup waits and paid idle capacity in the same class baseline.",
+        "choice": "Try in class",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Keeping it ready can cost money while unused.",
+        "course-meaning": "Loading and warmup trade first-request wait against idle cost.",
+        "course-title": "Cold starts, warm replicas & startup budget",
+        "done": "First-request waits and idle-resource assumptions are recorded; any warm-capacity choice follows declared response needs.",
+        "gain": "Could show whether a faster first response is worth keeping capacity ready.",
+        "gap": "Not measured generation cold/warm starts or the paid cost of keeping class/production GPUs idle.",
+        "leave": "Not committing to always-on GPUs.",
+        "now": "Local search models reuse verified files and the reranker session. Overall generation-call time is recorded.",
+        "why": "A short first-request wait may not justify idle bills; the decision needs actual demand and response requirements."
+      },
+      "id": "08.03",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Rehearse one limited release and rollback while retaining newer case activity and usage.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Temporary extra resources and careful handling of saved work.",
+        "course-meaning": "Release strategies differ in exposure, spare capacity and recovery.",
+        "course-title": "Rolling, blue-green, canary, shadow & rollback",
+        "done": "A bad staged release can be contained and recovered without losing current case/usage history or sending duplicate messages.",
+        "gain": "Could contain a bad update without losing work or repeating messages.",
+        "gap": "No target-host rolling/canary/shadow rollout or complete production rollback rehearsal is established.",
+        "leave": "Not implementing every release method or letting shadow runs send messages.",
+        "now": "I retain versions and have rehearsed local accounting rollback/recovery while preserving newer usage.",
+        "why": "One safe release path is enough initially; duplicated rollout machinery and side effects add risk without demonstrated benefit."
+      },
+      "id": "08.04",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Diagnose the remaining output-limit failure, then validate an approved repair within finite allowances and rehearse operational failures.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Tests and records need upkeep and private-data protection.",
+        "course-meaning": "Separate worker choice from model choice; test the complete request path.",
+        "course-title": "Worker policies, gateway telemetry & failure tests",
+        "done": "Injected dependency, overload and restart failures have inspectable outcomes without unsafe retries or private-text leakage.",
+        "gain": "Could expose interruptions before I offer a shared pilot.",
+        "gap": "The newest real run still failed. Full research completion, target-host outage/restart and busy-load evidence are missing.",
+        "leave": "I will not call passing code tests proof of a working full service.",
+        "now": "Distinct timeout, input, output-limit and validation failures. Accounting/history guards and newest offline regressions pass.",
+        "why": "The actual model test failed despite passing tests; operational completion needs its own evidence."
+      },
+      "id": "08.09",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Keep one generation model rather than load and evict several models automatically.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Loading models again can make buyers wait.",
+        "course-meaning": "Load or evict different models within shared serving capacity.",
+        "course-title": "Model multiplexing",
+        "done": "The trigger is measured; a later trial reports memory savings, cold waits and contention before an adoption decision.",
+        "gain": "Could avoid extra loading waits and serving failures.",
+        "gap": "No dynamic generation-model loading/eviction policy is implemented or shown necessary.",
+        "leave": "Not adding dynamic generation-model swapping.",
+        "now": "One generation model is configured; CPU search tools are loaded separately for their existing tasks.",
+        "why": "There are not several required generation models to multiplex; swapping would add cold waits and another failure path."
+      },
+      "id": "08.11",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Choose the host first and test pause/restart only if its billing makes that useful.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Restarting can make the next buyer wait.",
+        "course-meaning": "Release idle capacity and accept a later cold start.",
+        "course-title": "Scale to zero / paused sessions",
+        "done": "A timing/billing report records savings, no saving or unsupported controls; free class allocation is not evidence of lower operating cost.",
+        "gain": "Could reduce paid idle time when demand is intermittent.",
+        "gap": "The host and its pause/restart billing behaviour are not selected or measured.",
+        "leave": "Not adding scale-to-zero automation yet.",
+        "now": "Online generation calls and bounded local jobs, without an owned generation fleet to scale down.",
+        "why": "It only saves money if billing actually stops enough to outweigh restart delays and operational work."
+      },
+      "id": "08.12",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Set those limits from useful completed work and leave room for failures.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Spare computing capacity costs money.",
+        "course-meaning": "Size capacity from measured load while allowing bursts and failures.",
+        "course-title": "Capacity, target utilization & failure headroom",
+        "done": "Declared quality/waiting targets bound the chosen capacity; collection quotas are kept separate from inference capacity.",
+        "gain": "Could make busy-period promises consistent with actual capacity.",
+        "gap": "Simultaneous-buyer limits, quality-constrained capacity and needed failure headroom are unmeasured.",
+        "leave": "Not running at an assumed maximum or buying headroom from guesses.",
+        "now": "Usage, failures and incomplete work are recorded. Case quotas do not measure generation-server capacity.",
+        "why": "Overload can make all buyers wait; both spare capacity and its recurring bill need a measured target."
+      },
+      "id": "08.13",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Establish single-model quality and full-case cost before adding automatic selection.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "More models and wrong choices can mean extra attempts, cost and testing.",
+        "course-meaning": "Choose the model appropriate to a request.",
+        "course-title": "Switchyard / model routing",
+        "done": "Every routing/fallback decision is auditable and its quality, waiting and full correction-inclusive cost are compared with the baseline.",
+        "gain": "Could avoid extra calls and incorrect choices before a benefit is established.",
+        "gap": "No automatic model-choice classifier or demonstrated full-case saving is implemented.",
+        "leave": "Not adding Switchyard or another model selector now.",
+        "now": "Model Service isolates one generation route. High/low effort settings use the same model, not a Switchyard selector.",
+        "why": "I need a reliable single-model baseline; a wrong selection can add corrections and cost rather than save either."
+      },
+      "id": "09.01",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "If the class tests use full model copies, I plan to start with simple sharing.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "More rules can choose a computer with a long queue.",
+        "course-meaning": "Choose a worker using queue and cached context.",
+        "course-title": "Dynamo / KV-aware worker routing",
+        "done": "The trace identifies worker, queue and reuse outcomes; a single split replica is recorded as having no routing choice.",
+        "gain": "Could show whether smarter copy selection can improve real waiting or cost.",
+        "gap": "No KV-aware worker selection or queue/reuse comparison exists.",
+        "leave": "Not adding Dynamo replica routing yet.",
+        "now": "One generation endpoint and saved app jobs, without Saqr-controlled full model replicas.",
+        "why": "Without multiple replicas and a measured queue/reuse problem, routing has no demonstrated product benefit."
+      },
+      "id": "09.02",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Record demand and startup times before predicting rushes or scaling pools automatically.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Bad guesses can waste money or add capacity too late.",
+        "course-meaning": "Scale prompt/answer capacity while accounting for startup delay.",
+        "course-title": "P/D pools, Planner & proactive scaling",
+        "done": "The deferred trigger is recorded; a later trial includes startup delay, idle cost and late-capacity failures.",
+        "gain": "Could avoid idle bills or capacity arriving after buyers have waited.",
+        "gap": "Recurring demand, GPU startup delays and predictive scaling benefit are unmeasured.",
+        "leave": "Defer proactive fleet scaling.",
+        "now": "App limits and call timing exist; automatic prefill/decode pool scaling does not.",
+        "why": "Wrong demand predictions can buy idle capacity or start it too late; simple fixed limits should be measured first."
+      },
+      "id": "09.03",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Finish reviewed deployment, backup and recovery scripts with named human owners.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Scripts need maintenance; mistakes can cause outages.",
+        "course-meaning": "Automation proposes operational changes within explicit limits.",
+        "course-title": "DevOps agent & guarded changes",
+        "done": "A rehearsed change/rollback preserves database and usage receipts; unsafe or unapproved changes stop before application.",
+        "gain": "Could make operation repeatable rather than dependent on memory.",
+        "gap": "The selected production host and its setup/recovery rehearsal remain unfinished.",
+        "leave": "Not giving an autonomous agent infrastructure-change authority.",
+        "now": "Local deployment/rollback instructions and approval rules, but no infrastructure-changing DevOps agent.",
+        "why": "Reviewed scripts and a named human owner are simpler to inspect and recover during the pilot."
+      },
+      "id": "09.04",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Test these controls and close any demonstrated failure or overload gaps.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Strict limits may refuse useful work; retries add cost.",
+        "course-meaning": "Bound waiting and contain failing dependencies.",
+        "course-title": "Timeout, retry, breaker & load shedding",
+        "done": "Calls stay bounded, progress and uncertain charges survive, and rejected work has an explicit reason without duplicate external actions.",
+        "gain": "Could keep a broken dependency from stalling every buyer or multiplying charges.",
+        "gap": "A general circuit breaker/load-shedding policy and target-host overload tests are not established.",
+        "leave": "Not adding blind retries or another control layer for its own sake.",
+        "now": "Timeouts, bounded explicit continuation, retrieval fallback and uncertain-usage guards exist. Invalid or truncated answers are rejected.",
+        "why": "Existing controls already preserve limits; retries can duplicate charges. I should add only protections that a failure test shows are missing."
+      },
+      "id": "10.02",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Prove one repeatable pilot-host setup and recovery process, using Terraform if it helps.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Setup files, secrets and saved settings need care.",
+        "course-meaning": "Preview infrastructure changes from versioned configuration.",
+        "course-title": "Terraform plan / apply / state",
+        "done": "A reviewed plan recreates a test environment and a restore rehearsal preserves permissions and usage; simpler host deployment remains acceptable.",
+        "gain": "Could let me recreate or recover Saqr without relying on memory.",
+        "gap": "A chosen pilot host, repeatable setup and a safe recovery rehearsal there.",
+        "leave": "Not requiring Terraform or buying an IaC platform by default.",
+        "now": "Docker/Compose setup instructions and local restore checks. There is no Terraform deployment in the active setup.",
+        "why": "One repeatable host setup may be enough; IaC is worthwhile if it makes review and recreation simpler."
+      },
+      "id": "10.03",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Keep one deployment method and consider Pulumi only for a concrete team advantage.",
+        "choice": "Later",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Switching tools takes time and creates maintenance work.",
+        "course-meaning": "Use a programming language for infrastructure definitions.",
+        "course-title": "Pulumi",
+        "done": "The comparison selects one approach or keeps the platform default; two parallel infrastructure stacks are not maintained.",
+        "gain": "Could avoid migration and duplicate maintenance during the pilot.",
+        "gap": "No demonstrated team advantage from introducing a second deployment approach.",
+        "leave": "Not adding Pulumi alongside another working method.",
+        "now": "The local setup uses Docker/Compose instructions, not Pulumi; no production IaC tool has been selected.",
+        "why": "Maintaining two definitions creates drift and migration work without helping the buyer; I should choose one approach when needed."
+      },
+      "id": "10.04",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Rehearse changed configuration, revoked permissions and work completed after the backup.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Old backups may miss later changes and charges.",
+        "course-meaning": "Detect configuration changes and preserve a safe rollback path.",
+        "course-title": "Drift, human gates & recovery",
+        "done": "Unexpected drift is visible; recovery neither revives revoked permissions nor silently loses later work/usage history.",
+        "gain": "Could prevent recovery from losing newer work or restoring outdated access.",
+        "gap": "Production-host drift detection and recovery of the complete future document/mail state are unproven.",
+        "leave": "I will not restore an old database over later actions and charges.",
+        "now": "Current version/access checks and local database/accounting recovery procedures exist.",
+        "why": "That would erase newer work or revive outdated permissions; recovery must preserve both business state and usage history."
+      },
+      "id": "10.05",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Join model, search, storage, hosting and operating costs, marking estimates and unknowns.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Prices change; some costs need estimates.",
+        "course-meaning": "Different work and charge categories have different rates.",
+        "course-title": "Input, output, cached tokens & cost",
+        "done": "Known charges reconcile to evidence; free quota and unpriced resources are separated from realistic paid operating costs.",
+        "gain": "Could let me price Saqr using the cost of delivering a case.",
+        "gap": "Storage, hosting, operating effort and full paid case cost still need pricing and reconciliation.",
+        "leave": "I will not treat a free API quota as zero commercial delivery cost.",
+        "now": "Reported tokens, nullable cache/reasoning counts, reservations and unknown usage are retained. Free quota does not fill missing costs.",
+        "why": "The eventual paid service still incurs inference, hosting and operating work, including failed attempts."
+      },
+      "id": "11.01",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Compare online and GPU costs, including demand, startup, idle time and operating work.",
+        "choice": "Try in class",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Unused GPUs and operating work still cost money.",
+        "course-meaning": "Paid capacity includes time without useful requests.",
+        "course-title": "Utilization, idle capacity & API/GPU break-even",
+        "done": "Break-even conclusions identify their assumptions or remain unresolved; university access is never presented as commercial margin.",
+        "gain": "Could help me choose hosting that fits plausible customer usage and pricing.",
+        "gap": "Actual class hardware plus realistic paid GPU/API, demand, idle-time and operating-cost assumptions.",
+        "leave": "Not buying GPUs on the assumption they must be cheaper.",
+        "now": "Online-model usage and local CPU search measurements; no commercial GPU break-even result exists.",
+        "why": "Free class access and busy-device timings exclude idle capacity, support and lower-demand economics."
+      },
+      "id": "11.02",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Extend the existing agent/task breakdown with repeated-work and complete-case cost explanations.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Cutting too much can cause mistakes or more questions.",
+        "course-meaning": "Multiple roles, histories, repair and retries multiply spending.",
+        "course-title": "Agent token amplification",
+        "done": "The report traces amplification to stages; reduced context or calls do not silently remove mandatory conditions or hide incomplete outcomes.",
+        "gain": "Could locate costly loops before I reduce evidence or agent work.",
+        "gap": "A complete case view joining repeated prompts, repairs, supplier delays and all operating costs.",
+        "leave": "Not adding another per-agent token ledger.",
+        "now": "Usage Analyst already groups attempts by agent, task and case, including failures and retry lineage.",
+        "why": "That breakdown already exists; the missing value is explaining total case cost and avoidable repeated work."
+      },
+      "id": "11.03",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Keep deterministic case caps and add useful forecasts and spending alerts.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Estimates need upkeep; case limits do not cap every bill.",
+        "course-meaning": "Programs may monitor spending; tradeoffs still need authority.",
+        "course-title": "Cost agent, allowance & budget decisions",
+        "done": "Limits and uncertain reservations survive interruption; estimated, free, known and unpriced spending are clearly distinguished.",
+        "gain": "Could give buyers and operators a clear action before excessive spending.",
+        "gap": "Buyer/team spending forecasts, alerts and complete hosting bills are not covered by those case caps.",
+        "leave": "Not adding an autonomous cost agent or claiming case caps stop every bill.",
+        "now": "Deterministic case budgets, reservations and interruption-safe accounting already exist.",
+        "why": "Simple caps already protect dispatch; a new agent cannot substitute for accurate hosting costs and explicit spending ownership."
+      },
+      "id": "11.05",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Name human owners for deployment, incidents, reliability and cost using existing controls.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Those people need time and clear responsibilities.",
+        "course-meaning": "The lecture uses three roles to expose competing objectives.",
+        "course-title": "One service, DevOps/Reliability/Cost roles",
+        "done": "Each duty has a responsible role and escalation/approval boundary; no extra sourcing agent is introduced.",
+        "gain": "Could give conflicting operating priorities accountable owners and approval limits.",
+        "gap": "Named deployment, incident, reliability and cost owners for a production pilot remain to be assigned.",
+        "leave": "Not adding DevOps, Reliability and Cost personas as three more sourcing agents.",
+        "now": "Five sourcing roles, shared case controls and spending rules; the lecture’s operations trio is not implemented as extra agents.",
+        "why": "They are operating responsibilities, not missing purchasing roles; people and reviewed scripts can own them initially."
+      },
+      "id": "12.01",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Check mandatory rules and current evidence before ranking eligible offers with buyer weights.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Missing proof may leave no acceptable offer yet.",
+        "course-meaning": "Reject inadmissible choices before ranking preferences.",
+        "course-title": "Arbitration, floors/ceilings & priorities",
+        "done": "Low price cannot bypass failed/unknown must-haves; eligible rankings reproduce from current offers and declared buyer weights.",
+        "gain": "Could explain why an offer is eligible and preferred while keeping missing proof unknown.",
+        "gap": "A complete live offers-to-decision pilot and current proof of supplier facts are still missing.",
+        "leave": "I will not let low price override failed or unknown mandatory conditions.",
+        "now": "Qualification gates, checked commercial calculations, buyer-weighted rankings and early research screening are implemented.",
+        "why": "A cheap ineligible offer is not a valid choice; unknown evidence must stay unknown until resolved."
+      },
+      "id": "12.03",
+      "relation": "production"
+    },
+    {
+      "course": "production",
+      "fields": {
+        "action": "Carry the existing mandates into Outlook and retain buyer approval for material changes.",
+        "choice": "Use in Saqr",
+        "connection": "This Production topic has no direct named counterpart in the stored Applied NLP syllabus. It may still matter to the product.",
+        "cost": "Unusual replies can still require buyer help.",
+        "course-meaning": "Review boundary changes before effects are executed.",
+        "course-title": "Human quality gate & reversible plan",
+        "done": "Within-mandate routine messages proceed; boundary changes/commitments require buyer authority and stale approvals cannot authorize new actions.",
+        "gain": "Could reduce repetitive correspondence without surrendering commercial authority.",
+        "gap": "Live Outlook monitoring, autonomous bounded negotiation and approved final notices are not implemented as a complete flow.",
+        "leave": "I will not add approval for every routine exchange or allow independent commitments.",
+        "now": "Mandates, sandbox templates, durable outbox and uncertain-send reconciliation. Raw inbound replies still need review.",
+        "why": "The design should delegate within the buyer’s mandate; exceptions and binding decisions still need buyer authority."
+      },
+      "id": "12.04",
+      "relation": "production"
+    }
+  ],
+  "view": "nlp",
+  "widths": [
+    "width: 10%;",
+    "width: 22.9994%;",
+    "width: 17.9997%;",
+    "width: 20%;",
+    "width: 14.9997%;",
+    "width: 14.0012%;"
+  ]
+}

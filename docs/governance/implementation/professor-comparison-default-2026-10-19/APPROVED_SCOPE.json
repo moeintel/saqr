@@ -1,0 +1,53 @@
+{
+  "date": "2026-10-19",
+  "status": "Applied and verified; all eight comparisons always visible; master unchanged",
+  "userApprovalExact": "make before and after visible by default for all professor comments so i dont have to keep switching it. keep the master proposal unchanged",
+  "before": "Updated only could hide every original; comment 4 original wording was collapsed.",
+  "after": "Before and After always render for the selected comment; comment 4 original wording is directly visible; no comparison mode switch remains.",
+  "requiredSynchronizations": [
+    "Separate review index.html scoped styles, toolbar, original-text wrapper and mode handler",
+    "Review manifest and layout revision pointer",
+    "Preserved before version and verification record"
+  ],
+  "optionalWork": "None included",
+  "exclusions": [
+    "All proposal wording and professor quotes/excerpts",
+    "Master, original course tabs, concept and product code",
+    "Other review panes, theme and navigation",
+    "PDF/PPT generation, live services and supplier communication"
+  ],
+  "preservedPriorVersion": "docs/governance/implementation/professor-comparison-default-2026-10-19/before",
+  "preservedHashes": {
+    "index.html": "2eb5ffe58d44356dd31076921998d218c10500e12d2f0c6114c02388f4f1fb59",
+    "review-manifest.json": "184ceb2103efeca56e8d46cbe5614617dd9cb20a5cf46dfd5f56df4e11ffdb04",
+    "feedback-layout.json": "fc17b69d06cf6573eef94fd75eb52a36c54d6b00e968b0c9de3d4d6c005c888c"
+  },
+  "protectedFiles": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "docs/governance/reference-v1.10/SOURCE_LOCK.json": "14e856cb7a5ebe515b606fa08c016a8365ba7ed494a5dbb0cbc2fcd8dffb5d2c",
+    "five-agents-concepts.html": "7fb1fe9b1dc8fde04fd28db67fbc3b18547d50a2bdd447cb3043c8d46ba3936b",
+    "web/src/ai-project/project-data.js": "6e011286ceeca85302ed40ae11be487704e2df41c602b855224669262dab8f5b",
+    "web/src/ai-project/project-workspace.js": "a08837945777ea43a2d90586c7eb2bdabc3e2136b1db3c16b24f8680c2f865d5",
+    "web/src/ai-project/sourcing-production-data.js": "01d98bf686f28c938fc4920f19c1927bac5049fcb1d7650008174c72a344eaab",
+    "docs/reviews/2026-10-19-ai-in-production-revision/exact-feedback-comparison.json": "f287083ce20c7ee87ce5e456dbb9fc1afd2c53e9965d9912bfde32d8641f601c"
+  },
+  "verification": {
+    "exactCommentBodiesPreserved": 8,
+    "completeDraftArticleUnchanged": true,
+    "protectedSourcesUnchanged": 7,
+    "htmlUniqueIds": "passed",
+    "inlineJavaScriptSyntax": "passed",
+    "browser": "All eight comments show Before and After without switching; comment 4 original wording visible after refresh; first comment left open.",
+    "gitDiffCheck": "passed",
+    "applicationSuites": "Not run: separate HTML review presentation only; no application code changed.",
+    "screenshots": {
+      "professor-comments-always-visible.png": "c4c013c18fcd968d21053e7fd001d40762058788f72701d9e3f1d255a1b9a0fb",
+      "professor-method-always-visible.png": "77f773e7c3bb8016210c065bc3b137f13b3b619dd0bbaaeb0f94fd18bba0f448"
+    }
+  },
+  "currentHashes": {
+    "index.html": "7f567e4c200a4e5ddee89befd91d755dc7a488c53b1a1bc7114ee6f1213e4a34",
+    "review-manifest.json": "92d10469c6a987fe2175471a048280cb5f2976092bbeaf4aa4546f90e5c103a0",
+    "feedback-layout.json": "ea834824e3d1581eb045cc41e5f1e65518d02fc2ee1e55514fc793d842718808"
+  }
+}

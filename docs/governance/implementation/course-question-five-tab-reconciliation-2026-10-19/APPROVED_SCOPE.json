@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-19",
+  "status": "Applied and verified",
+  "userApprovalExact": "no just make sure that the full html is updated. and give me also recocliation table with the 5 tabs i have in AI project",
+  "before": "Course question refinement existed only in chat; no current on-screen five-tab reconciliation was visible in this review.",
+  "after": "Clarified course question synchronized across the draft, response 2 and exact After/summary; five-row reconciliation reads current on-screen project tabs and marks unapplied differences.",
+  "requiredSynchronizations": [
+    "Draft §3 question, professor response 2 and exact After",
+    "Before/after course-question row and current section-3 audit finding",
+    "Existing Sources review pane relabelled 5-tab reconciliation with a five-row table, exact source passages and current captured text",
+    "Current excerpt/manifests and reconciliation provenance"
+  ],
+  "optionalWork": "Original-tab replacement, Academic plan synchronization and shared version-label repair are flagged only; none applied.",
+  "preservedPriorVersion": "docs/governance/implementation/course-question-five-tab-reconciliation-2026-10-19/before",
+  "preservedHashes": {
+    "index.html": "6a801d576810773eb02aa6ceabbf6c0ec35613524e8c70203350263eb3a0f638",
+    "review-manifest.json": "0bd7a27d8383702ff61fdd276565466f5afe491e009c91a0cbe1261fcc0f4400",
+    "exact-feedback-comparison.json": "e30ab4c5dc760d83e71911a8de80a01a9416069fefb3d00106a03b77b73c121a",
+    "feedback-layout.json": "7b7bf654a416fcbc037e955961a2b082d7066ebd27b27a5d59fbc62995a70d46",
+    "consistency-audit.json": "0283a8c9dd1cfbfeb9830133fe83455327da564c0452076368661662c687312e",
+    "positioning-audit.json": "d5f961524785e69d56a3784ca5c79d62e8d7d56235204733cd6542b7214c9151"
+  },
+  "protectedFiles": {
+    "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "docs/governance/reference-v1.10/SOURCE_LOCK.json": "14e856cb7a5ebe515b606fa08c016a8365ba7ed494a5dbb0cbc2fcd8dffb5d2c",
+    "brand/BRAND_LOCK.json": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+    "web/src/ai-project/project-data.js": "6e011286ceeca85302ed40ae11be487704e2df41c602b855224669262dab8f5b",
+    "web/src/ai-project/project-workspace.js": "a08837945777ea43a2d90586c7eb2bdabc3e2136b1db3c16b24f8680c2f865d5",
+    "web/src/ai-project/sourcing-production-data.js": "01d98bf686f28c938fc4920f19c1927bac5049fcb1d7650008174c72a344eaab",
+    "web/src/ai-project/sourcing-reference-appendix.js": "bc4dd4e92e69ed8213c4c1721ae97a3a54223f804177d0c45d65005dfb86e5e1",
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json": "e252670586c8149b43762d1d4bf601e731af6f376d0064f91934a29b007fce75"
+  },
+  "exclusions": [
+    "Locked master and all five original tab files/renderers",
+    "Other ten proposal sections, seven professor panels and all original Before passages",
+    "Formal ACC and NLP/capstone questions, study counts, budget and buyer authority",
+    "Application/code/configuration, live actions, exports and spending"
+  ],
+  "verification": {
+    "status": "passed",
+    "sourceGuards": "All 11 sections inspected; only section 3 changed in this pass. Three question copies match. All 8 exact After excerpts match their draft sections; all original Before excerpts and 7 other comment panels preserved.",
+    "reconciliation": "Five current on-screen project documents captured with hashes and exact source excerpts; matching scope and unapplied differences displayed.",
+    "browser": "Verified draft section 3, professor response 2 and exact After, before/after course-question summary, all 5 reconciliation rows and version-label flag in the rendered review.",
+    "focusedTests": "7 focused documentation tests passed: discovery-documentation.test.js and research-final-audit.test.js.",
+    "javascript": "Inline script passed node --check.",
+    "protectedSources": "Nine protected files unchanged, including locked master, locks and original project tabs/data/renderer.",
+    "previewFiles": [
+      "course-question-draft-preview.png",
+      "course-question-professor-response-preview.png",
+      "five-tab-reconciliation-preview.png"
+    ],
+    "fullApplicationTests": "Not run; changes are confined to separate review HTML, supporting records and snapshots."
+  },
+  "currentHashes": {
+    "index.html": "88dff465503b1d781ca3659410200c646dfa5878bd517fb1031a20cbc294be13",
+    "review-manifest.json": "af79d1d72c89a978921160a7d06b35576c8bef9480c41514b53c0b7a4267638a",
+    "exact-feedback-comparison.json": "1ef9aa2a8432e1877f17fc8fa13abb4817e10f42e76d5fa2c0d90a586a684dd1",
+    "feedback-layout.json": "ef86ef2ce011cfe84ced4f13ccae0eb8c409e0e40ee1fe1e482fee02e220fadf",
+    "consistency-audit.json": "faa8fcc0b270c87b6498fc3be8d6cda5558df8875fcfa4aad7135f08a77ade0b",
+    "positioning-audit.json": "83179ebf620bed6cb6e1fb54feb954c7bbbbe867a28dfe81f5502a149568318f",
+    "five-tab-reconciliation.json": "041eaf41d134680bdfb623692ed5b21efc84fbc8cf2513437c5b2be35f24fc7b"
+  },
+  "previewHashes": {
+    "course-question-draft-preview.png": "22336040de0787d4824bf36e9bc59dbeaa1812bfec048c896d451aadd7cf197d",
+    "course-question-professor-response-preview.png": "85f97572a58ca6d2ebcec9c64e52398a3feffdb75849a2513c2779c1ceab4c42",
+    "five-tab-reconciliation-preview.png": "21506c3b72776336a262ee45b31a37a113ffe41b6e5af3792722895406d3a1fd"
+  }
+}

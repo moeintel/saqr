@@ -1,0 +1,24 @@
+--- before/build.py
++++ after/build.py
+@@ -217,7 +217,7 @@
+         pending='<div class="cell-notes structured-notes pending-block">'+point_group('Pending or unproven:','gap',values['gap'])+'</div>'
+         plan='<section class="action-group action-'+row['choice']+'">'+field('choice',CHOICES[row['choice']],'strong','decision-title choice-'+row['choice'])+'<div class="cell-notes">'+point_field('action',values['action'])+'</div></section>'
+         value='<section class="exclusion-body exclusion-'+row['exclusionType']+'"><p class="exclusion-kind">'+escape(APPLICATION_PLAN['labels'][row['exclusionType']])+'</p>'+field('leave',values['leave'],'strong','excluded-concept')+'</section>'
+-        benefit='<div class="cell-notes"><strong class="band-heading">Value &amp; effort</strong><p class="compact-value">'+field('gain',values['gain'])+' '+field('cost',values['cost'])+'</p></div>'
++        benefit='<div class="cell-notes tradeoff-notes"><ul class="pros-cons" aria-label="Pros and cons"><li><strong class="tradeoff-pro">Pros:</strong> '+field('gain',values['gain'])+'</li><li><strong class="tradeoff-con">Cons:</strong> '+field('cost',values['cost'])+'</li></ul></div>'
+         reason='<div class="cell-notes"><strong class="band-heading">Why</strong>'+point_field('why',values['why'])+'</div>'
+         check_step='<div class="cell-notes"><strong class="band-heading">Done when</strong>'+point_field('done',values['done'])+'</div>'
+         revisit_label='Boundary' if row['exclusionType']=='keep' else 'Adopt only if' if row['exclusionType']=='class' else 'Revisit when'
+@@ -225,9 +225,9 @@
+         week_cell=''
+         if index==0:
+             week_cell='<th class="week-cell" rowspan="'+str(len(items)*3)+'" scope="rowgroup"><div class="week-label"><p class="week-course">'+escape(course_name)+'</p>\n<a href="#'+group_id+'" aria-label="'+escape(course_name+' week '+str(row['week']),quote=True)+'"><span>Week </span><strong>'+str(row['week']).zfill(2)+'</strong></a>\n<p class="week-topic">'+escape(week_title)+'</p>\n<p class="week-count">'+str(len(items))+' topics</p></div></th>'
+-        body='<tr class="topic-row" id="'+row['anchor']+'" data-concept="'+cid+'" data-week-group="'+group_id+'" data-course="'+row['course']+'" data-relation="'+row['relation']+'" data-choice="'+row['choice']+'" data-build-status="'+row['buildStatus']+'">'+week_cell+'<td class="course-cell">'+courses+'</td><td class="current-cell">'+current+'</td><td class="recommend-cell">'+plan+'</td><td class="value-cell">'+value+'</td></tr>'
+-        second='<tr class="topic-subrow topic-band-two" data-topic="'+cid+'"><td class="course-cell">'+focus+'</td><td class="current-cell" rowspan="2">'+pending+'</td><td class="recommend-cell">'+benefit+'</td><td class="value-cell">'+reason+'</td></tr>'
+-        third='<tr class="topic-subrow topic-band-three" data-topic="'+cid+'"><td class="course-cell">'+course_links+'</td><td class="recommend-cell">'+check_step+'</td><td class="value-cell">'+revisit+'</td></tr>'
++        body='<tr class="topic-row" id="'+row['anchor']+'" data-concept="'+cid+'" data-week-group="'+group_id+'" data-course="'+row['course']+'" data-relation="'+row['relation']+'" data-choice="'+row['choice']+'" data-build-status="'+row['buildStatus']+'">'+week_cell+'<td class="course-cell merged-course-cell" rowspan="3">'+courses+focus+course_links+'</td><td class="current-cell">'+current+'</td><td class="recommend-cell">'+plan+'</td><td class="value-cell">'+value+'</td></tr>'
++        second='<tr class="topic-subrow topic-band-two" data-topic="'+cid+'"><td class="current-cell" rowspan="2">'+pending+'</td><td class="recommend-cell">'+benefit+'</td><td class="value-cell">'+reason+'</td></tr>'
++        third='<tr class="topic-subrow topic-band-three" data-topic="'+cid+'"><td class="recommend-cell">'+check_step+'</td><td class="value-cell">'+revisit+'</td></tr>'
+         rendered.append(body+second+third)
+     return ''.join(rendered)+'</tbody>'
+ 

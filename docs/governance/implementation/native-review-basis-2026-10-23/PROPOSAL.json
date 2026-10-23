@@ -1,0 +1,22 @@
+{
+  "created_at": "2026-10-22T22:49:50.380686+00:00",
+  "status": "PROPOSED_NOT_APPLIED",
+  "name": "Native ownership of reviewer evidence references",
+  "before": "IFM repeats evidence_refs in every item verdict; the failed reply added one foreign reference to a zero-reference uncertainty item. Strict schema correctly stopped review.",
+  "after": "Only current unified IFM direct/joint verdicts return exact item keys with text_support and reason. Saqr binds each accepted verdict to that exact native item\u2019s entire unchanged evidence list, including []. This list is the reviewed input basis, not model-selected citations or proof of truth. Never auto-accept a verdict.",
+  "native_semantics": "The model reviews the entire supplied evidence packet, source context and selected challenges jointly. Evidence IDs, quotes, dates, permissions and source hashes remain native. All material wording and factual judgments still require complete current review. An unsupported/contradicted/unclear verdict stays so; unknowns cannot become positive fit.",
+  "rejects": "Any model evidence_refs/item_id/extra field, unknown/missing item, bad reason/verdict, changed fingerprint/policy/access/source/configuration or incomplete scan stops. Do not strip fields from an old rejected answer or import authored controls.",
+  "planning": "Plan joint-review byte capacity with the exact new final prompt; use the existing complete reserve, all scan windows, overflow/unclear safeguards and 25,000-byte cap. No omitted evidence or truncation.",
+  "policy": "complete-report-review-v15-native-review-basis",
+  "prompt_versions": [
+    "market-research-review-structured-v6-native-basis",
+    "market-research-review-structured-v7-native-basis"
+  ],
+  "legacy": "Keep legacy/generic non-unified wire decoder and schema and all scan protocols unchanged. Fresh v15 Start required; old v14 output/history stays provisional and cannot be upgraded by Continue.",
+  "checks": "190 private offline proposal checks passed with network disabled; original three received review replies preserved, candidate replies authored and explicitly not real-model proof. Full focused/backend/web tests required after approval before execution.",
+  "execution": "Exactly one new Saved-only native test in same case, complete review and existing affordable corrections with full re-review. No separate controls or probes; stop on any technical/uncertain failure. Ordinary runtime restored afterward.",
+  "bounds": "TEST_BOUNDS.json",
+  "source_diff": "SOURCE.diff",
+  "scope": "AFFECTED_REPRESENTATIONS.json",
+  "no_changes_applied": true
+}

@@ -11,7 +11,7 @@ import { personaDialog, avatarContent } from './agents/personas.js?v=20261017-co
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261017-command-final';
 import { api, setAuthenticationHandler, invalidateAuthentication } from "./api.js?v=20261020-local-login";
 import { mountAuthGate, signOut, removePrivateOverlays } from './auth.js?v=20261020-local-login';
-import { researchSource, researchActivity, researchAllowance, researchPending } from "./agents/research.js?v=20261011-icon-placement";
+import { researchSource, researchActivity, researchAllowance, researchPending, syncResearchPlan } from "./agents/research.js?v=20261011-icon-placement";
 import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentNewConversation, renderSavedJob } from "./agents/workspace.js?v=20261017-command-final";
 import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
 import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261017-command-final";
@@ -2355,7 +2355,7 @@ async function contentSubmit(event) {
       await api.controlResearch(id,payload);
     } else if(form.id==='research-start-form') {
       const requestKey=form.dataset.requestKey||crypto.randomUUID();form.dataset.requestKey=requestKey;
-      await api.startResearch(id,{target_supplier_count:data.get('target_supplier_count')?Number(data.get('target_supplier_count')):null,goal:data.get('goal').trim(),location:data.get('location').trim(),depth:data.get('depth'),mode:data.get('mode')||'suppliers',category_group:data.get('category_group')||'',specific_purchase:data.get('specific_purchase')||'',area_override_confirmed:data.get('area_override_confirmed')==='on',max_requests:Number(data.get('max_requests')),minutes:Number(data.get('minutes')),request_key:requestKey});
+      await api.startResearch(id,{source_mode:data.get('source_mode')||'all',automatic_public:true,target_supplier_count:data.get('target_supplier_count')?Number(data.get('target_supplier_count')):null,goal:data.get('goal').trim(),location:data.get('location').trim(),depth:data.get('depth'),mode:data.get('mode')||'suppliers',category_group:data.get('category_group')||'',specific_purchase:data.get('specific_purchase')||'',area_override_confirmed:data.get('area_override_confirmed')==='on',max_requests:Number(data.get('max_requests')),minutes:Number(data.get('minutes')),request_key:requestKey});
       delete form.dataset.requestKey;
     } else if (form.id === "agent-research-form") {
       await api.researchSearch(id, data.get("query"));
@@ -2598,6 +2598,7 @@ function bindEvents() {
     refreshPortfolio({ preserve: false }).catch(() => {});
   });
   bindAgentPersonas();
+  for(const eventName of ['input','change'])$('desk-workspace').addEventListener(eventName,event=>syncResearchPlan(event.target.closest('#research-start-form')));
   $('desk-workspace').addEventListener('input',event=>{if(['agent-conversation-search','agent-existing-case-search'].includes(event.target.id))filterAgentConversations(event.target);});
   $("desk-workspace").addEventListener("input", handleSavedSearchInput);
   $("desk-workspace").addEventListener("click", async (event) => {

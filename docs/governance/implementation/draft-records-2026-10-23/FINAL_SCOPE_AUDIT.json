@@ -1,0 +1,40 @@
+{
+  "status": "pass",
+  "at": "2026-10-23T16:18:13.027536+00:00",
+  "changed_existing_backend_sources": [
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_correction.py",
+    "backend/src/saqr/workflows/research_privacy.py"
+  ],
+  "new_backend_modules": [
+    "backend/src/saqr/model_service/providers/draft_records.py"
+  ],
+  "other_backend_sources_exact": 103,
+  "full_test_source_and_test_files_exact": 232,
+  "locked_original_bytes_exact": 10,
+  "parallel_master_v2_6_bytes_exact": 2,
+  "concepts_changed": [
+    "team/explanation",
+    "team/map",
+    "research/explanation",
+    "research/map"
+  ],
+  "other_eight_concepts_exact": true,
+  "all_successors_named_and_previous_versions_preserved": true,
+  "architecture_render_inspected": true,
+  "no_clipping_or_connector_failure": true,
+  "native_saved_source_functional_result": "pass; reviewed Partial",
+  "reviewed_final_items": 26,
+  "substantive_correction_cycles": 0,
+  "full_backend_tests": 1808,
+  "web_tests_after_final_documentation": 618,
+  "focused_tests": 87,
+  "private_observer_checks": 31,
+  "all_616_supplier_access_and_immutability_checks": "pass",
+  "runtime_cleanup": "pass",
+  "private_report_permissions": "owner-only",
+  "no_git_publishing": true,
+  "no_new_crawling_messages_purchases_handover": true,
+  "no_independent_quality_or_production_claim": true
+}

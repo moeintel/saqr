@@ -1,0 +1,691 @@
+{
+  "purpose": "Compact next action, value/effort and check; explicit exclusion boundary or revisit trigger. Review plan only, not a personal adoption decision.",
+  "rows": {
+    "N01.01": {
+      "action": "Test the existing language features together in one sourcing case.",
+      "gain": "Could improve the complete case;",
+      "cost": "each feature still needs its own error checks.",
+      "done": "Cover all five roles with clear inputs, supported outputs and error checks. Assess live readiness separately.",
+      "revisit": "Keep the language features inside the five sourcing roles; do not create separate products for each text task."
+    },
+    "N01.02": {
+      "action": "Record each tool’s task, version, licence and permitted examples.",
+      "gain": "Could avoid unnecessary tools;",
+      "cost": "versions and data permissions still need upkeep.",
+      "done": "Every added tool has a fixed version, a defined task and examples it must handle.",
+      "revisit": "Add a library only when it solves a specific task better than the current approach."
+    },
+    "N02.01": {
+      "action": "Test that text preparation preserves commercial facts and exact source wording.",
+      "gain": "Could protect prices and exclusions;",
+      "cost": "exact wording can make paraphrases harder to match.",
+      "done": "Prices, dates, units and negatives survive. Missing facts remain unknown.",
+      "revisit": "Change the tokenizer or cleaning only when tests expose a concrete failure."
+    },
+    "N02.02": {
+      "action": "Compare existing search methods on the same independently judged requests.",
+      "gain": "Could show when meaning search earns its cost;",
+      "cost": "human relevance labels take time.",
+      "done": "Keep allowed text and candidate limits equal; results repeat on the same judged examples.",
+      "revisit": "Replace BM25 only if a fair test shows a useful improvement; keep simple methods as baselines."
+    },
+    "N02.03": {
+      "action": "In class, compare rules, prompts and a small model for sorting saved replies.",
+      "gain": "Could reduce manual sorting;",
+      "cost": "wrong labels can hide important replies and need upkeep.",
+      "done": "Measure wrong labels, missed replies and buyer review time on unseen messages.",
+      "revisit": "Adopt a classifier only if it beats the simpler method on important replies and review effort."
+    },
+    "N02.04": {
+      "action": "Label offer fields and source locations; compare current extraction with a simple alternative.",
+      "gain": "Could reduce manual entry;",
+      "cost": "conditions are harder to label than isolated numbers.",
+      "done": "Check amounts, units, conditions and source locations. Missing values remain unknown.",
+      "revisit": "Add a trained labeler only if it improves real offer extraction enough to justify labels and upkeep."
+    },
+    "N02.05": {
+      "action": "Compare the current meaning-search model with word search on unseen cases.",
+      "gain": "Could find differently worded evidence;",
+      "cost": "wrong matches, storage and rebuild work remain.",
+      "done": "Retain access/freshness checks; measure missed suppliers, conditions, ranking, waiting and full local cost.",
+      "revisit": "Add another model or vector platform only if the present component has a demonstrated quality or capacity limit."
+    },
+    "N02.06": {
+      "action": "Keep manual organization; revisit automatic grouping only for a buyer problem.",
+      "gain": "Could simplify browsing;",
+      "cost": "similar-looking groups can be misleading.",
+      "done": "A later test must produce useful groups and less manual organizing.",
+      "revisit": "Revisit when buyers struggle to organize a large, reviewed supplier collection."
+    },
+    "N02.07": {
+      "action": "Complete the assigned preprocessing lab; consider only functions useful to Saqr.",
+      "gain": "Could save coding work;",
+      "cost": "dependencies add updates and compatibility work.",
+      "done": "Record no improvement too. Preserve source locations, units and negatives before adopting a tool.",
+      "revisit": "Adopt only the functions that simplify a real task; do not add both frameworks by default."
+    },
+    "N03.01": {
+      "action": "Test current models within their input limits on sourcing tasks.",
+      "gain": "Could explain failures and limits;",
+      "cost": "architecture knowledge alone does not prove answer quality.",
+      "done": "Distinguish misunderstanding, missing evidence and workflow failures.",
+      "revisit": "Consider a different architecture only for a measured task or hosting limit; do not pre-train a transformer."
+    },
+    "N03.02": {
+      "action": "In the assigned lab, compare one small trained model with rules and prompts.",
+      "gain": "Could fix repeated task errors;",
+      "cost": "labeling, computing and upkeep may exceed the gain.",
+      "done": "Keep related cases together in data splits; report unseen-case errors, labeling work, compute and no gain.",
+      "revisit": "Deploy only if it improves the task enough to cover its upkeep. K2 specialization stays later capstone work."
+    },
+    "N04.01": {
+      "action": "Learn model alternatives while diagnosing the current model connection.",
+      "gain": "Could guide a later model choice;",
+      "cost": "every extra model needs testing and operation.",
+      "done": "Any replacement must fairly compare quality, waiting and full cost.",
+      "revisit": "Add another model family only for a measured task gap; five roles can share one model."
+    },
+    "N04.02": {
+      "action": "Improve prompts on practice cases, then freeze them before unseen tests.",
+      "gain": "Could improve answers before training;",
+      "cost": "examples use input space and test-case tuning misleads.",
+      "done": "Report omissions, unsupported claims, completion, time and cost—including failures.",
+      "revisit": "Add prompt length or examples only when practice-case results justify them; keep final tests untouched."
+    },
+    "N04.03": {
+      "action": "Complete small-model instruction-tuning class work separately from product deployment.",
+      "gain": "Could reveal when training beats prompts or search;",
+      "cost": "labels, computing and upkeep still cost time.",
+      "done": "Record data, computing, limits and unseen-example results. Do not present class training as product deployment.",
+      "revisit": "K2 product training and learned ACC remain separate later capstone work."
+    },
+    "N05.01": {
+      "action": "Keep English now; record genuine needs for another language.",
+      "gain": "Could help read foreign-language offers;",
+      "cost": "mistranslation can change obligations and require review.",
+      "done": "A later test checks prices, exclusions, dates, conditions and human corrections per language pair.",
+      "revisit": "Revisit translation when permitted buyer cases require a specific language pair."
+    },
+    "N05.02": {
+      "action": "Add brief buyer summaries linked to current offers and messages.",
+      "gain": "Could reduce reading;",
+      "cost": "fluent summaries can hide conditions or repeat old terms.",
+      "done": "Check prices, exclusions, revisions and open questions; measure omissions and misleading shortening.",
+      "revisit": "A summary may guide reading; original current terms and buyer authority still govern commercial action."
+    },
+    "N05.03": {
+      "action": "Compare reply labels and extracted facts on the same permitted saved messages.",
+      "gain": "Could reuse the current model;",
+      "cost": "calls may fail and correct format does not prove meaning.",
+      "done": "Check wrong labels, missed conditions, invented values and review effort before the planned Outlook use.",
+      "revisit": "Use the checked method inside the existing workflow; a label or extracted fact never authorizes an action."
+    },
+    "N06.01": {
+      "action": "In class, compare supported generation settings on a compatible model.",
+      "gain": "Could improve reliability;",
+      "cost": "some settings are unsupported and extra answers cost resources.",
+      "done": "Keep provider settings unless reviewed; compare conditions, unsupported answers, completion, time and cost on unseen cases.",
+      "revisit": "Adopt a setting only when task results justify it; no decoding method always wins."
+    },
+    "N06.02": {
+      "action": "On the two class GPUs, test a feasible server and supported batching/memory settings.",
+      "gain": "Could serve more useful requests;",
+      "cost": "setup takes time and the model may not fit.",
+      "done": "Record quality, waiting, memory, errors, paid-cost assumptions and setups that cannot run.",
+      "revisit": "Product hosting follows measured fit, quality and full cost; class access alone does not justify buying GPUs."
+    },
+    "N06.03": {
+      "action": "Do assigned labs; revisit draft-and-check generation only if answer writing causes the delay.",
+      "gain": "Could shorten answer writing;",
+      "cost": "a draft model adds memory and support work.",
+      "done": "A later fair test must record quality, waiting, memory and failed work.",
+      "revisit": "Revisit only if supported and answer writing is the measured delay after simpler serving tests."
+    },
+    "N06.04": {
+      "action": "Keep new-model experiments separate from a product model change.",
+      "gain": "Could inform a future choice;",
+      "cost": "each method may need different tools and deployment checks.",
+      "done": "Preserve important facts and show a useful quality, cost or waiting improvement.",
+      "revisit": "Propose a replacement only when real task results beat the simpler current option."
+    },
+    "N07.01": {
+      "action": "Keep BM25 as the baseline; inspect the evidence delivered to the model.",
+      "gain": "Could preserve exact matches;",
+      "cost": "paraphrases and suppliers outside the index may be missed.",
+      "done": "Check required facts, ranking and source freshness.",
+      "revisit": "An empty result does not prove no supplier exists; keep the limits of the permitted index visible."
+    },
+    "N07.02": {
+      "action": "Test the real matching model with independent labels and fixed, equal candidates.",
+      "gain": "Could establish better relevance;",
+      "cost": "labels, storage and rebuilding take work.",
+      "done": "Separate real-model and proxy scores; report missed conditions and full resource cost.",
+      "revisit": "Add a platform only for a demonstrated limit; substitute scores cannot establish the real model’s quality."
+    },
+    "N07.03": {
+      "action": "Compare word, meaning and combined search, with and without the current scorer.",
+      "gain": "Could retain exact and paraphrased matches;",
+      "cost": "extra ranking uses resources and can lower good evidence.",
+      "done": "On unseen cases, compare relevance, missed must-haves, waiting and cost including corrections.",
+      "revisit": "Add another stage only when the existing comparisons show a specific problem it can fix."
+    },
+    "N07.04": {
+      "action": "Under separately approved limits, finish full-source review and required correction/re-review.",
+      "gain": "Could make answers easier to verify;",
+      "cost": "long documents and repeated review use time and budget.",
+      "done": "Keep quote checks; independently judge support and omissions against current allowed passages, including failures and unknowns.",
+      "revisit": "A quoted claim is not a confirmed current supplier fact. Complete current review remains required."
+    },
+    "N07.05": {
+      "action": "Run existing search comparisons with independent real-case labels.",
+      "gain": "Could connect search gains to better cases;",
+      "cost": "judging takes time and unjudged evidence stays unknown.",
+      "done": "Report splits, judged totals, failures, ranking scores and separate case consequences.",
+      "revisit": "Synthetic wins or model self-scores cannot establish buyer benefit; retain difficult and unfinished cases."
+    },
+    "N07.06": {
+      "action": "Complete the Elasticsearch lab without adding a production search service.",
+      "gain": "Could teach search design;",
+      "cost": "a second service adds synchronization and recovery work.",
+      "done": "Use permitted text; product adoption needs a real limit plus quality, cost, access and recovery checks.",
+      "revisit": "Revisit a switch only when the current search has a demonstrated limit the alternative resolves."
+    },
+    "N08.01": {
+      "action": "Test long offers and revised terms before enlarging inputs or changing models.",
+      "gain": "Could catch lost conditions;",
+      "cost": "longer inputs and repeated scans cost time and memory.",
+      "done": "Every required condition is retained or unresolved; record waiting and resource use.",
+      "revisit": "Increase context only when tests show it helps; a longer input does not guarantee complete, current facts."
+    },
+    "N08.02": {
+      "action": "Complete the assigned SSM experiment separately from the product.",
+      "gain": "Could reveal better long-text handling;",
+      "cost": "another model brings new tools and operating limits.",
+      "done": "Record setup, errors, reading time and resources; keep model memory distinct from saved cases.",
+      "revisit": "Replace the model only after a fair task comparison; Mamba does not replace durable case storage."
+    },
+    "N09.01": {
+      "action": "Prepare permitted cases, separate course scorecards and faculty-agreed reuse.",
+      "gain": "Could show whether language gains justify service cost;",
+      "cost": "independent scoring and service tests take time.",
+      "done": "Report feature and service results separately, including no gain; claim buyer benefit only from case outcomes.",
+      "revisit": "Keep course scores and required formats separate; obtain faculty agreement for reused assessment work."
+    },
+    "N09.02": {
+      "action": "Have reviewers label support, omissions, contradictions, false certainty and correct stops.",
+      "gain": "Could catch convincing mistakes;",
+      "cost": "reviewers take time and can disagree.",
+      "done": "Retain disagreements, unresolved items, every attempted case and score totals.",
+      "revisit": "Reviewer labels stay outside agent inputs; the answering model is not its own sole quality judge."
+    },
+    "N09.03": {
+      "action": "Test paraphrases, styles, missing facts and hostile text against fixed buyer criteria.",
+      "gain": "Could reduce unfair exclusions and protect data;",
+      "cost": "realistic robustness tests take work.",
+      "done": "Equivalent evidence gets consistent treatment; document text cannot grant actions, permissions or access.",
+      "revisit": "Report only the tested scope; do not claim universal fairness or security."
+    },
+    "N10.01": {
+      "action": "Keep the workflow; plan separately authorized complete tests with changed requirements and evidence.",
+      "gain": "Could finish a delegated case;",
+      "cost": "extra steps add delay, failures and correction cost.",
+      "done": "Finish or stop honestly; retain attempts, reject stale handoffs and keep review checks intact.",
+      "revisit": "Add a planner or framework only for an established gap in the current workflow."
+    },
+    "N10.02": {
+      "action": "Complete the planned Outlook flow within current buyer, permission and budget limits.",
+      "gain": "Could automate routine communication;",
+      "cost": "identity, delivery and exceptions still need checks.",
+      "done": "Routine messages stay within mandate; unsupported facts, changed limits and commitments return to the buyer.",
+      "revisit": "No general-purpose tool authority: model requests cannot widen access or authorize binding decisions."
+    },
+    "N10.03": {
+      "action": "Compare cases with and without permitted earlier knowledge.",
+      "gain": "Could reduce repeat research;",
+      "cost": "old or mismatched facts can worsen decisions.",
+      "done": "Exclude future/revoked information; changed dates or access block invalid reuse. Compare outcomes and errors fairly.",
+      "revisit": "Stored information is not automatically current, verified or permitted for model training."
+    },
+    "N11.01": {
+      "action": "Check supplier conditions against suitable sources; seek current confirmation where needed.",
+      "gain": "Could reduce false qualification;",
+      "cost": "confirmation may need new evidence or supplier follow-up.",
+      "done": "Distinguish leads, quoted claims, confirmed conditions and unanswered questions.",
+      "revisit": "Add media monitoring only for a separate justified product need; sourcing evidence remains the current focus."
+    },
+    "N11.02": {
+      "action": "Finish and evaluate the current research agent.",
+      "gain": "Could reduce manual investigation;",
+      "cost": "finite sources may still fail to answer the need.",
+      "done": "Produce supported findings or honest partial/blocked outcomes within original case limits.",
+      "revisit": "Do not expand browsing or budgets automatically; finite research cannot prove complete market coverage."
+    },
+    "N11.03": {
+      "action": "Record recurring errors manually; defer cross-case text analysis.",
+      "gain": "Could reveal repeated buyer problems;",
+      "cost": "combining cases adds access checks and misleading-pattern risk.",
+      "done": "Later analysis must answer a recurring buyer question and remain checkable against permitted sources.",
+      "revisit": "Revisit when reviewed, permitted cases show a repeated question manual review cannot handle well."
+    },
+    "N12.01": {
+      "action": "Build a permitted, source-linked set of needs, offers, evidence and replies.",
+      "gain": "Could support repeatable studies;",
+      "cost": "permissions and labels still need human work.",
+      "done": "Record rights and labels; group related cases/suppliers and separate training, practice and final tests.",
+      "revisit": "Imported Needs review records are not trusted labels or automatically a representative test set."
+    },
+    "N12.02": {
+      "action": "Confirm reviewers and pilot clear labeling rules before final tests.",
+      "gain": "Could prevent misleading scores;",
+      "cost": "changed rules may require relabeling.",
+      "done": "Keep original judgments, disagreements, resolutions and guide versions.",
+      "revisit": "Report actual agreement; never invent it or silently replace judgments to remove disagreement."
+    },
+    "N12.03": {
+      "action": "Start with a small permitted reviewer process.",
+      "gain": "Could scale to more labels later;",
+      "cost": "outside access and wrong labels add cost and supervision.",
+      "done": "Any outsourcing plan covers redaction, task permissions, reviewer checks, combined labels and cost.",
+      "revisit": "Outsource only for justified volume and separately approved data release."
+    },
+    "N12.04": {
+      "action": "Complete the mock-labeling lab on permitted examples with usable exports.",
+      "gain": "Could expose unclear instructions;",
+      "cost": "tool setup does not guarantee good labels.",
+      "done": "Reproduce tasks, labels and exports without exposing private data.",
+      "revisit": "Host a labeling platform only when volume or coordination makes simple files inadequate."
+    },
+    "N13.01": {
+      "action": "Check candidate memory, input limits and support before the two-GPU class test.",
+      "gain": "Could rule out an impossible setup;",
+      "cost": "architecture alone proves neither fit nor sourcing quality.",
+      "done": "Record exact model/settings; distinguish documented facts from measured results.",
+      "revisit": "Test another model only for a specific task or hosting need, not to cover every model name."
+    },
+    "N13.02": {
+      "action": "Keep K2 SFT/DPO and learned ACC for the later capstone; credit reused work.",
+      "gain": "Could address persistent domain errors later;",
+      "cost": "training requires data, computing and upkeep.",
+      "done": "Any later study needs permitted data, grouped unseen tests, fair baselines and full training/running costs.",
+      "revisit": "Revisit after the existing workflow and evidence gaps are closed and a persistent error is demonstrated."
+    },
+    "N13.03": {
+      "action": "Investigate unreadable offers before proposing scan reading.",
+      "gain": "Could reduce manual entry;",
+      "cost": "recognition errors, privacy and service upkeep add risk.",
+      "done": "Later tests check prices, tables, exclusions, source locations, review effort and full cost.",
+      "revisit": "Add OCR or multimodal scope only for important documents the current workflow cannot read reliably."
+    },
+    "N14.01": {
+      "action": "Keep a short buyer-problem list and compare new techniques with simpler options.",
+      "gain": "Could guide useful future work;",
+      "cost": "exploration competes with completing the current service.",
+      "done": "Each proposal names the problem, evidence, alternative, cost and adoption condition.",
+      "revisit": "Revisit a technique only for a demonstrated buyer or operating problem."
+    },
+    "N14.02": {
+      "action": "Demonstrate one case with separate NLP and production explanations, including failures.",
+      "gain": "Could explain each course’s contribution;",
+      "cost": "shared work still needs credit and faculty agreement.",
+      "done": "Show language errors/comparisons plus serving, recovery, quality, waits and cost; label simulated mail.",
+      "revisit": "Retain Artem’s required five-section proposal; the Master is not a substitute for that format."
+    },
+    "01.03": {
+      "action": "Join existing timings with queue and supplier waits; add only missing measures.",
+      "gain": "Could locate the delay worth fixing;",
+      "cost": "some provider timings remain hidden.",
+      "done": "Trace delays to a stage and label unavailable provider timings as missing.",
+      "revisit": "Tune hardware or prefill/decode only after measurements locate the bottleneck."
+    },
+    "02.01": {
+      "action": "In class, measure GPU memory with long offers and overlapping requests.",
+      "gain": "Could set document/user limits;",
+      "cost": "longer inputs and concurrency need more memory.",
+      "done": "Record memory, failures, supported concurrency and setups that cannot run.",
+      "revisit": "Choose production hosting or GPUs only after measured fit, quality, useful capacity and full cost."
+    },
+    "02.05": {
+      "action": "Name who runs and recovers the app, data, workers and model host.",
+      "gain": "Could give every failure an owner;",
+      "cost": "self-hosting generation adds operating work.",
+      "done": "Rehearse recovery ownership for each outage; no owned GPU fleet is assumed.",
+      "revisit": "Operate a GPU runtime or fleet only when a justified hosting choice requires it."
+    },
+    "02.06": {
+      "action": "Keep the case coordinator and simple model connection.",
+      "gain": "Could avoid needless infrastructure;",
+      "cost": "distributed serving adds installation and repair work.",
+      "done": "Name the measured problem needed before a later comparison with the simpler setup.",
+      "revisit": "Revisit Router, P/D, NIXL, KVBM or Planner only for an actual replica, transfer or placement need."
+    },
+    "02.07": {
+      "action": "Extend Usage Analyst to explain case waits and full cost.",
+      "gain": "Could explain failures and charges without restarting;",
+      "cost": "records must protect private buyer text.",
+      "done": "Redacted records explain failed/budget-stopped work and unknown or uncertain charges.",
+      "revisit": "Keep one usage history; do not add a duplicate dashboard or expose private prompts."
+    },
+    "03.02": {
+      "action": "In class, compare one supported GPU-memory setting at a time.",
+      "gain": "Could explain memory-related failures and repeated work;",
+      "cost": "usable measurements take computing time.",
+      "done": "Record delays and repeated work caused by memory pressure, including failed setups.",
+      "revisit": "Consider custom memory control only after the engine’s supported settings fail a measured need."
+    },
+    "03.04": {
+      "action": "In class, compare prefix reuse off/on with unchanged current evidence.",
+      "gain": "Could reduce repeated processing;",
+      "cost": "caching uses memory and needs case-isolation checks.",
+      "done": "Repeat quality, waiting and resource measurements, including no benefit; keep cases isolated.",
+      "revisit": "Adopt reuse only for measured savings without stale evidence or cross-case leakage; avoid a second cache."
+    },
+    "03.05": {
+      "action": "Keep TinyBERT; check ranking against human judgments and measure slowdowns.",
+      "gain": "Could avoid conversion work;",
+      "cost": "extra tools add compatibility checks.",
+      "done": "Retain ranking/limit checks; any conversion needs repeatable quality and resource comparisons.",
+      "revisit": "Convert the text model to TensorRT only for a measured bottleneck and acceptable quality."
+    },
+    "03.06": {
+      "action": "Extend class load tests across short, long and overlapping requests.",
+      "gain": "Could set realistic capacity and waits;",
+      "cost": "tests consume compute and need quality checks.",
+      "done": "Report useful answers, failures, first-answer delays, pauses and resources; label unsupported metrics missing.",
+      "revisit": "Add a test platform only when existing scripts cannot measure the required load reliably."
+    },
+    "04.01": {
+      "action": "Keep sourcing coordination separate from model hosting, with named owners.",
+      "gain": "Could allow host changes without rebuilding workflows;",
+      "cost": "changed connections still need testing.",
+      "done": "Recovery ownership is clear; five sourcing roles do not imply five model workers.",
+      "revisit": "Use Dynamo only for a justified serving-runtime need, not because Saqr coordinates sourcing roles."
+    },
+    "04.02": {
+      "action": "Use simple sharing if full copies fit; defer KV-aware product routing.",
+      "gain": "Could reduce waiting later;",
+      "cost": "extra routing rules may still pick a busy worker.",
+      "done": "Later tests compare queues, reuse and waiting; a split model offers no choice of full replica.",
+      "revisit": "Revisit only with several full replicas and a measured queue or reuse problem."
+    },
+    "04.03": {
+      "action": "Start with a simple feasible model server.",
+      "gain": "Could avoid idle pools and transfers;",
+      "cost": "disaggregation adds transfers and failure points.",
+      "done": "Any later split test includes waiting, transfers, resources and worse or unsupported outcomes.",
+      "revisit": "Revisit separate prefill/decode pools only when a simpler server cannot meet measured demand."
+    },
+    "04.04": {
+      "action": "Keep case storage distinct from temporary model memory.",
+      "gain": "Could avoid an unnecessary transfer service;",
+      "cost": "transfers add protection and failure handling.",
+      "done": "Record why transfers are unnecessary; any later test includes failure handling without duplicate supplier storage.",
+      "revisit": "Revisit NIXL/KV transfers only inside a justified distributed model-serving setup."
+    },
+    "04.05": {
+      "action": "Measure demand and begin with fixed capacity.",
+      "gain": "Could avoid premature scaling controls;",
+      "cost": "wrong capacity still raises bills or waits.",
+      "done": "Later tests include startup, idle resources and queues against a stated trigger.",
+      "revisit": "Revisit automatic placement/scaling when measured demand cannot be managed with fixed allocation."
+    },
+    "04.06": {
+      "action": "Rehearse host, model-dependency and busy-load failures using the verified accounting recovery.",
+      "gain": "Could preserve progress and avoid repeat work;",
+      "cost": "uncertain calls and charges still need reconciliation.",
+      "done": "Resume or stop clearly, preserving usage and avoiding duplicate external actions.",
+      "revisit": "Add fleet failover only for a real multi-worker deployment and measured recovery need."
+    },
+    "05.01": {
+      "action": "Profile GPU memory, interconnect and model fit before choosing the class layout.",
+      "gain": "Could rule out impossible tests;",
+      "cost": "profiling adds preparation, not a buyer feature.",
+      "done": "State which two-GPU tests fit and which hardware facts remain unknown.",
+      "revisit": "Build custom kernels or collectives only for a measured engine limitation; use supported operations first."
+    },
+    "05.02": {
+      "action": "If each full copy fits, compare one serving copy with two in class.",
+      "gain": "Could serve more overlapping requests;",
+      "cost": "each copy needs memory and request sharing.",
+      "done": "Compare completed cases, waits and resources; do not infer training or faster single answers.",
+      "revisit": "Distributed training remains outside this inference test; adopt replicas only for useful concurrent demand."
+    },
+    "05.03": {
+      "action": "Consider pipeline serving only for a needed, supported model-fit problem.",
+      "gain": "Could enable a model that otherwise does not fit;",
+      "cost": "stage transfers may slow answers.",
+      "done": "Any later test compares fit, transfers and idle stages against a simpler feasible setup.",
+      "revisit": "Revisit only when the required model cannot use a simpler supported layout."
+    },
+    "05.05": {
+      "action": "Measure short/long waits before adding simple priority.",
+      "gain": "Could protect quick actions;",
+      "cost": "favoring short tasks can starve long cases.",
+      "done": "Both task sizes receive acceptable waits; retain the simpler rule if no fairness gap appears.",
+      "revisit": "Add complex scheduling or tiers only for a measured fairness/service need."
+    },
+    "05.06": {
+      "action": "Choose fixed batching settings from class results first.",
+      "gain": "Could avoid an unnecessary controller;",
+      "cost": "adaptive control needs tuning and may worsen waits.",
+      "done": "Any later controller test checks stability and missed targets separately from ACC.",
+      "revisit": "Revisit adaptive batching only when fixed settings miss measured service targets under changing demand."
+    },
+    "06.01": {
+      "action": "Study stage idle time only in an already justified pipeline setup.",
+      "gain": "Could reduce pipeline waiting;",
+      "cost": "measurement and balancing add work.",
+      "done": "Report stage imbalance/transfers, or state that pipeline serving was not selected.",
+      "revisit": "Do not create a pipeline merely to optimize its idle stages."
+    },
+    "06.02": {
+      "action": "Test a supported two-GPU split for fit; compare one GPU when feasible.",
+      "gain": "Could fit a needed model;",
+      "cost": "GPU communication adds delay.",
+      "done": "Record correctness, fit, waits and communication; identify an impossible one-GPU baseline.",
+      "revisit": "Adopt tensor parallelism only when fit or useful measured capacity justifies it, not to use both GPUs."
+    },
+    "06.04": {
+      "action": "Start with the simplest feasible GPU layout.",
+      "gain": "Could reduce device/configuration problems;",
+      "cost": "combined methods make failures harder to diagnose.",
+      "done": "Name the model or demand trigger; two available GPUs alone do not justify hybrid layouts.",
+      "revisit": "Combine parallelism methods only after simpler layouts fail a demonstrated requirement."
+    },
+    "06.05": {
+      "action": "Diagnose model failures separately; test lower precision only for a hardware need.",
+      "gain": "Could reduce memory or cost;",
+      "cost": "changed precision can alter answers and rankings.",
+      "done": "Preserve required-condition accuracy; record resources/waits and reject quality regressions.",
+      "revisit": "Adopt lower precision only for measured savings with acceptable sourcing quality."
+    },
+    "07.01": {
+      "action": "Show which queue and app/model limit holds a case.",
+      "gain": "Could distinguish waiting from stuck work;",
+      "cost": "queue records need joining.",
+      "done": "An operator can identify the queue and limit without a cluster scheduler.",
+      "revisit": "Add cluster scheduling only if Saqr operates a fleet with a real allocation problem."
+    },
+    "07.02": {
+      "action": "Keep fixed allocations until workloads genuinely need to share GPUs.",
+      "gain": "Could avoid interference;",
+      "cost": "time sharing does not itself isolate memory.",
+      "done": "Any later sharing test measures interference and isolation on actual hardware.",
+      "revisit": "Revisit MPS/MIG/time slicing for competing workloads and compatible hardware, not two reserved class GPUs alone."
+    },
+    "07.03": {
+      "action": "Define buyer/team limits and clear wait/refusal messages.",
+      "gain": "Could protect budgets and fair access;",
+      "cost": "some useful requests must wait or be refused.",
+      "done": "Concurrent cases retain separate budgets/limits and accepted work remains bounded.",
+      "revisit": "Add paid-priority tiers only after shared-service fairness and limits are understood."
+    },
+    "07.04": {
+      "action": "Keep Stop controls, expose ongoing calls and reconcile outcomes before retrying.",
+      "gain": "Could stop new activity without losing history;",
+      "cost": "accepted remote calls may still run or charge.",
+      "done": "Stop prevents new calls; uncertain outcomes stay visible and cannot be blindly repeated.",
+      "revisit": "Promise hard cancellation only if the provider proves it; retain charge reconciliation regardless."
+    },
+    "07.05": {
+      "action": "Assign the two class GPUs directly.",
+      "gain": "Could avoid another scheduling service;",
+      "cost": "a scheduler adds operating work.",
+      "done": "Record the competition trigger; later tests measure placement and fairness on actual hardware.",
+      "revisit": "Revisit gang placement/fragmentation tools when competing jobs create a real device-allocation problem."
+    },
+    "08.02": {
+      "action": "Extend health/readiness and safe-shutdown checks on the chosen host.",
+      "gain": "Could avoid lost cases and impossible work;",
+      "cost": "strict checks can also stop partly usable service.",
+      "done": "Startup, outage and shutdown preserve cases/usage and reject work for unready dependencies.",
+      "revisit": "Keep these checks in the existing system; another monitoring platform alone does not make them safe."
+    },
+    "08.03": {
+      "action": "Compare cold/warm startup waits and paid idle capacity in class.",
+      "gain": "Could justify a faster first response;",
+      "cost": "warm unused GPUs still cost money.",
+      "done": "Record first-request waits and idle-cost assumptions against stated response needs.",
+      "revisit": "Keep replicas warm only when the response need justifies their idle bill."
+    },
+    "08.04": {
+      "action": "Rehearse one limited release and rollback preserving newer case activity.",
+      "gain": "Could contain a bad update;",
+      "cost": "some methods need spare capacity and all must preserve recent work.",
+      "done": "Reverse a staged bad update without losing current records or repeating simulated messages.",
+      "revisit": "Add other release methods only for a deployment need; test copies must never send duplicate real actions."
+    },
+    "08.09": {
+      "action": "Diagnose timeouts; finish separately approved review and host/load tests without weakening checks.",
+      "gain": "Could expose failures before a shared pilot;",
+      "cost": "tests and protected records need upkeep.",
+      "done": "Complete one saved-source review; failure/load/restart tests retain clear outcomes without unsafe retries or private-text exposure.",
+      "revisit": "Passing code checks is not proof of a complete real-model case or production readiness."
+    },
+    "08.11": {
+      "action": "Keep one text model; defer automatic loading and swapping.",
+      "gain": "Could avoid loading failures and delay;",
+      "cost": "switching models makes buyers wait.",
+      "done": "A later test compares memory savings, loading waits and competing work against a measured trigger.",
+      "revisit": "Revisit multiplexing only when several text models are needed and measured savings justify switching."
+    },
+    "08.12": {
+      "action": "Choose a host, then test pause/restart only if billing makes it useful.",
+      "gain": "Could reduce idle bills;",
+      "cost": "the next buyer may wait for restart.",
+      "done": "Record waits and savings, including no gain or unsupported controls; free class access is not savings evidence.",
+      "revisit": "Adopt scale-to-zero only when actual paid savings exceed restart delay and operating work."
+    },
+    "08.13": {
+      "action": "Set quality/wait targets; measure concurrent useful completions and failure headroom.",
+      "gain": "Could support realistic busy-period promises;",
+      "cost": "spare capacity still costs money.",
+      "done": "Capacity meets stated quality/wait targets; collection quotas stay distinct from model capacity.",
+      "revisit": "Buy headroom only from measured demand, failure needs and an explicit cost tradeoff."
+    },
+    "09.01": {
+      "action": "Establish single-model quality and full-case cost before model routing.",
+      "gain": "Could avoid wrong model choices and extra calls;",
+      "cost": "each additional model needs testing.",
+      "done": "Any later router explains choices and compares quality, waits and full cost including corrections.",
+      "revisit": "Revisit Switchyard/model routing when several suitable models show measured task/cost differences."
+    },
+    "09.02": {
+      "action": "Use simple sharing for fitting full copies; defer KV-aware worker routing.",
+      "gain": "Could improve waits or cost later;",
+      "cost": "more rules can still choose a long queue.",
+      "done": "Later tests show worker choice, queues and reuse; one split model is not multiple full replicas.",
+      "revisit": "Revisit Dynamo routing only with full replicas and a demonstrated wait/reuse problem."
+    },
+    "09.03": {
+      "action": "Measure demand and startup times before predictive scaling.",
+      "gain": "Could reduce idle bills and late capacity;",
+      "cost": "wrong predictions waste money or react too slowly.",
+      "done": "Later tests include startup delay, idle cost and capacity arriving too late.",
+      "revisit": "Revisit automatic P/D scaling only after fixed capacity and measured demand establish the need."
+    },
+    "09.04": {
+      "action": "Finish reviewed deployment, backup and recovery scripts with named owners.",
+      "gain": "Could make operation repeatable;",
+      "cost": "scripts need upkeep and mistakes cause outages.",
+      "done": "Rehearse changes preserving cases/usage; unsafe or unapproved changes stop before execution.",
+      "revisit": "Delegate infrastructure changes to an agent only under separately approved authority and proven operating controls."
+    },
+    "10.02": {
+      "action": "Test current failure/overload controls; add only demonstrated missing protections.",
+      "gain": "Could prevent stalled buyers and repeat charges;",
+      "cost": "strict limits refuse work and retries cost money.",
+      "done": "Keep work bounded, progress/charges retained and refusals explained; do not duplicate external actions.",
+      "revisit": "Add breakers or load shedding only where tests expose a gap; never use blind retries for uncertain work."
+    },
+    "10.03": {
+      "action": "Prove repeatable host setup/recovery; use Terraform only if it helps.",
+      "gain": "Could make recreation easier;",
+      "cost": "secrets and saved setup state need careful handling.",
+      "done": "Recreate a test host through review; preserve permissions/usage on recovery. A simpler method is acceptable.",
+      "revisit": "Adopt Terraform when it simplifies reviewing or recreating the chosen host, not as a course checkbox."
+    },
+    "10.04": {
+      "action": "Keep one deployment method; defer Pulumi without a concrete team advantage.",
+      "gain": "Could avoid duplicate upkeep;",
+      "cost": "migration and tool switching take time.",
+      "done": "Keep one approach or the host default; do not maintain duplicate definitions.",
+      "revisit": "Revisit Pulumi only for a clear advantage over the chosen maintainable deployment path."
+    },
+    "10.05": {
+      "action": "Rehearse drift, revoked access and recovery with work newer than a backup.",
+      "gain": "Could prevent lost work or old permissions returning;",
+      "cost": "backups may miss later actions and charges.",
+      "done": "Expose unexpected changes; do not restore revoked access or erase newer work/usage.",
+      "revisit": "Recovery must preserve current business records and charge history; an old database cannot overwrite them."
+    },
+    "11.01": {
+      "action": "Join model, search, storage, host and operating costs; label estimates/unknowns.",
+      "gain": "Could support case-based pricing;",
+      "cost": "prices change and some costs remain estimates.",
+      "done": "Reconcile known charges; distinguish free allowances and unpriced resources from realistic paid costs.",
+      "revisit": "Free university API access does not make commercial delivery or failures free."
+    },
+    "11.02": {
+      "action": "In class, compare API/GPU costs including demand, startup, idle time and operations.",
+      "gain": "Could guide hosting and pricing;",
+      "cost": "idle GPUs and support still cost money.",
+      "done": "State break-even assumptions or leave it unresolved; university access is not commercial margin.",
+      "revisit": "Buy GPUs only when realistic paid demand and complete costs support the choice."
+    },
+    "11.03": {
+      "action": "Explain repeat work and complete-case cost in the existing usage breakdown.",
+      "gain": "Could locate expensive loops;",
+      "cost": "cutting useful evidence can cause errors and follow-up.",
+      "done": "Trace extra spend to stages; savings must not hide missed conditions or incomplete work.",
+      "revisit": "Keep one accounting history; optimize repetition without sacrificing required evidence."
+    },
+    "11.05": {
+      "action": "Keep rule-based limits; add useful spend forecasts and alerts.",
+      "gain": "Could warn before overspending;",
+      "cost": "forecasts need upkeep and case limits exclude some hosting bills.",
+      "done": "Check forecast explanations and agreed alerts; retain budgets/uncertain charges through interruption and separate host bills.",
+      "revisit": "Consider a cost agent only after costs are trustworthy and a named owner’s authority is explicitly defined."
+    },
+    "12.01": {
+      "action": "Assign DevOps, reliability and cost duties to named people using existing controls.",
+      "gain": "Could make operating decisions accountable;",
+      "cost": "owners need time and clear responsibilities.",
+      "done": "Each duty has an owner and escalation/approval limits; add no sourcing role.",
+      "revisit": "Add operating agents only for demonstrated repetitive work under separately approved authority."
+    },
+    "12.03": {
+      "action": "Check must-haves and current evidence before buyer-weighted ranking.",
+      "gain": "Could explain valid offer preferences;",
+      "cost": "missing proof can leave no eligible offer.",
+      "done": "Cheap offers cannot bypass failed/unknown requirements; repeat rankings from current offers and declared weights.",
+      "revisit": "Low price cannot replace evidence for mandatory conditions or the buyer’s purchasing decision."
+    },
+    "12.04": {
+      "action": "Finish Outlook: routine exchanges within mandate, buyer-approved exceptions and final notices.",
+      "gain": "Could reduce routine buyer work;",
+      "cost": "unusual replies still need help.",
+      "done": "Test routine messages, exceptions and approved award/rejection notices; changed actions cannot reuse old approval.",
+      "revisit": "Saqr may communicate approved outcomes; final decisions and material commitments remain with the buyer."
+    }
+  }
+}

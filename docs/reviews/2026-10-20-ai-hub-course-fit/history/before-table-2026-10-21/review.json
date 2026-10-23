@@ -1,0 +1,1071 @@
+{
+  "date": "2026-10-21",
+  "status": "Separate reviewer recommendations; not adopted scope or faculty approval",
+  "activeMaster": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+    "version": "2.5",
+    "sha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+  },
+  "coverage": "Live signed-in lessons 1–13 scanned; Week 14 locked, public outline only. Lab listings and selected Week 8 experiment slides inspected. No quizzes answered or notebooks run.",
+  "sourceInventory": "live-source-inventory.json",
+  "weeks": [
+    {
+      "week": 1,
+      "short": "Lifecycle & harness",
+      "layer": "Application + release process",
+      "verdict": "Use now",
+      "takeaway": "The production unit is the complete request path: permissions, context, model call, validation and recorded outcome. The model alone is only one part.",
+      "choice": "Keep Saqr’s existing harness. Make one versioned, measured release of it reproducible before adding another framework.",
+      "techniques": [
+        [
+          "Inference harness",
+          "The code around a model call that decides what goes in and what may happen afterward.",
+          "Build on the shared Model Service, existing workflow and deterministic checks. A new agent framework is not the missing contribution."
+        ],
+        [
+          "SLO and goodput",
+          "A service target and the rate of useful work meeting that target.",
+          "Count correct sourcing outputs delivered inside a declared deadline; report unsafe outputs and failures separately."
+        ],
+        [
+          "Experiment tracking / MLflow",
+          "Save settings, versions, measurements and output artifacts for each run.",
+          "Use a run manifest as the minimum. MLflow is a good course-aligned candidate for comparing runs; keep raw records portable."
+        ]
+      ],
+      "already": [
+        "Shared Model Service, typed outputs, durable attempt receipts and authority checks exist in code.",
+        "Master v2.5 describes lifecycle, evaluation and proposed release gates."
+      ],
+      "missing": [
+        "A validated main-model runtime and an executed baseline-to-candidate release comparison are not established by the inspected records.",
+        "Existing test success does not establish useful sourcing performance."
+      ],
+      "add": [
+        "Trace one sourcing task from approved input through final validated output.",
+        "Freeze model, prompt, schema, controller, corpus and code versions in each run record."
+      ],
+      "later": [
+        "Add MLflow tracking if a small setup improves comparison or the assessed lab requires it; do not copy private case text into shared tracking storage."
+      ],
+      "leave": [
+        "A replacement workflow framework, model training pipeline or extra specialist role solely to look more advanced."
+      ],
+      "example": "For a university seeking a commencement photographer, trace the brief, relevant evidence, model extraction, commercial checks and buyer decision. A fast answer with an unsupported price is a failed outcome.",
+      "proof": [
+        "A reproducible run manifest and one full trace with role, case revision, prompt version, usage and outcome.",
+        "A baseline/candidate comparison scored against the same permitted inputs and explicit quality criteria."
+      ],
+      "lab": "Lab 01 uses real-model runs and MLflow. Its useful lesson is reproducible evaluation and release comparison; its scores are not Saqr results.",
+      "docs": [
+        "mlflow",
+        "otel"
+      ],
+      "title": "Intro to the Production AI Lifecycle",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1",
+      "coverage": "Live lesson scanned"
+    },
+    {
+      "week": 2,
+      "short": "Inference costs & bottlenecks",
+      "layer": "Model-serving engine",
+      "verdict": "Measure first",
+      "takeaway": "Prompt processing and answer generation have different costs. Long context, output length and concurrency can move the bottleneck from compute to memory or queueing.",
+      "choice": "Measure one compatible serving endpoint with representative Saqr prompts. Establish where time is spent before choosing an optimization.",
+      "techniques": [
+        [
+          "Prefill / decode",
+          "Read the input once, then generate the answer token by token.",
+          "Separate prompt-heavy research from output-heavy extraction tasks when reporting results."
+        ],
+        [
+          "KV cache",
+          "Temporary attention data saved by the serving engine for an active sequence.",
+          "Measure memory pressure and context fit. This is different from Saqr’s saved evidence and case state."
+        ],
+        [
+          "Continuous batching / paged memory",
+          "The engine mixes active requests and stores attention memory in blocks.",
+          "Prefer a supported engine that already provides these mechanisms; do not implement GPU memory management in Saqr."
+        ],
+        [
+          "TTFT / ITL",
+          "Wait to the first generated token, and gaps between later tokens.",
+          "Measure actual token events in a streaming benchmark. The current adapter’s complete-response latency cannot supply these numbers."
+        ]
+      ],
+      "already": [
+        "Prompt/output bounds, provider token accounting and total call latency exist.",
+        "The current provider reads a complete JSON response; it is not a streaming timing implementation."
+      ],
+      "missing": [
+        "A reproducible main-model prompt-length, output-length and concurrency benchmark.",
+        "Separate queue, generation, validation and full task timing."
+      ],
+      "add": [
+        "Measure short briefs, long evidence prompts and revised quotations using fixed settings.",
+        "Keep warmup, cold-start and steady-state samples separate; retain timeouts in the report."
+      ],
+      "later": [
+        "Instrument token timing in a separate accounted benchmark client if the validated endpoint supports streaming."
+      ],
+      "leave": [
+        "Invented TTFT from total latency, or accepting incomplete streamed JSON as an agent action."
+      ],
+      "example": "A brief with a few requirements and a comparison of several long quotations can hit the same endpoint but have very different waits. Report both task classes.",
+      "proof": [
+        "Input/output token distributions, actual concurrent calls, queue delay and p50/p95 full response time.",
+        "Real stream timestamps for TTFT/ITL, or an explicit statement that these were not observable."
+      ],
+      "lab": "Lab 02 measures the cost of prompt components. Use it to expose repeated instructions, tools and history rather than assume all context is equally useful.",
+      "docs": [
+        "metrics",
+        "tuning"
+      ],
+      "title": "Modern AI Inference: From Model to Serving Engine",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2",
+      "coverage": "Live lesson scanned"
+    },
+    {
+      "week": 3,
+      "short": "vLLM inside one worker",
+      "layer": "Single model-serving worker",
+      "verdict": "High value",
+      "takeaway": "Paging, batching, prefix reuse and compilation change how one worker uses its GPU. Their value depends on the request mix.",
+      "choice": "Evaluate vLLM as the first serving-engine candidate if the selected model, hardware and structured-output interface are supported. Validate compatibility before choosing it.",
+      "techniques": [
+        [
+          "PagedAttention",
+          "Store attention memory in reusable blocks instead of reserving one large continuous area.",
+          "Use the engine implementation. Verify memory fit at Saqr’s actual context and concurrency limits."
+        ],
+        [
+          "Chunked prefill",
+          "Break a long prompt into pieces so prompt processing can share time with ongoing generation.",
+          "A useful controlled test when long evidence prompts disrupt short tasks. Inspect the pinned engine’s defaults before declaring an on/off experiment."
+        ],
+        [
+          "Automatic prefix caching",
+          "Reuse computation for an identical beginning of a prompt.",
+          "Test stable instruction/schema prefixes with cold and warm runs. It saves prefill work, not the work of generating new answer tokens."
+        ],
+        [
+          "TensorRT compilation",
+          "Build an optimized engine for a model and supported hardware.",
+          "An alternative only if a measured serving bottleneck justifies build and compatibility effort. Do not add a second engine for appearance."
+        ]
+      ],
+      "already": [
+        "An OpenAI-compatible client boundary can target a compatible server.",
+        "The candidate model/host plan remains conditional; no validated vLLM deployment is established here."
+      ],
+      "missing": [
+        "A pinned engine image, supported model revision and documented context/GPU limits.",
+        "Measured throughput and quality with the chosen serving settings."
+      ],
+      "add": [
+        "Validate one server against JSON contracts, tokenizer limits, reasoning/usage fields and timeout behavior.",
+        "Then test one serving change at a time on an unchanged workload."
+      ],
+      "later": [
+        "Compare prefix caching or chunked prefill after the basic service runs reliably. Keep case isolation and evidence freshness intact."
+      ],
+      "leave": [
+        "A custom attention engine; universal cache speedup claims; changing context policy and engine scheduling in the same causal comparison."
+      ],
+      "example": "Keep a stable instruction prefix, then insert the latest photographer quotation as current case evidence. Reusing prefix computation must never substitute an old quotation.",
+      "proof": [
+        "Engine/model/hardware manifest, memory use, queueing, full response time and scored output validity.",
+        "Matched cold/warm cache conditions and the same prompts; disclose defaults and effective settings."
+      ],
+      "lab": "Labs 03–04 examine long-prompt interference and real vLLM load. The lab’s p95 < 6 s target is its teaching SLO, not automatically Saqr’s target.",
+      "docs": [
+        "prefix",
+        "tuning",
+        "metrics"
+      ],
+      "title": "vLLM and Dynamo Session 1",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3",
+      "coverage": "Live lesson scanned"
+    },
+    {
+      "week": 4,
+      "short": "Dynamo around workers",
+      "layer": "Inference fleet",
+      "verdict": "Later if needed",
+      "takeaway": "A fleet runtime chooses workers, moves attention state and scales prefill/decode pools. Those jobs sit outside the application’s case workflow.",
+      "choice": "Keep one validated model replica initially. Document why a fleet is unnecessary at the measured load; revisit Dynamo only when a concrete bottleneck appears.",
+      "techniques": [
+        [
+          "KV-aware routing",
+          "Choose a model worker partly because it already holds useful prompt-prefix state.",
+          "Useful after there are multiple compatible workers and meaningful reuse; queue pressure must also affect the choice."
+        ],
+        [
+          "Prefill/decode disaggregation",
+          "Put prompt processing and answer generation in separate worker pools.",
+          "Consider only after measured interference exceeds the added transfer and operations cost."
+        ],
+        [
+          "NIXL / KV movement",
+          "Move attention state between devices or workers.",
+          "A dependency of a chosen distributed design, not an independent Saqr feature."
+        ],
+        [
+          "Planner / fleet scaling",
+          "Change the number and placement of workers as demand changes.",
+          "Needs real queue, readiness, capacity and cost observations before automated scaling is credible."
+        ]
+      ],
+      "already": [
+        "Durable sourcing case orchestration and explicit background-worker modes exist.",
+        "The local Compose file has API and case-worker services; it has no Dynamo model fleet."
+      ],
+      "missing": [
+        "No inspected evidence of multi-replica routing, KV transfer or separate prefill/decode pools.",
+        "The single-replica capacity limit still needs measurement."
+      ],
+      "add": [
+        "Draw the boundary between the Saqr case worker, model engine and hosting platform.",
+        "Measure whether the bounded single replica meets the intended operating envelope."
+      ],
+      "later": [
+        "Try a small multi-worker lab or explicitly labelled replay if Manzoor expects fleet depth; agree hardware and allowance first."
+      ],
+      "leave": [
+        "Dynamo, NIXL, Grove or separate GPU pools as mandatory product dependencies without workload evidence."
+      ],
+      "example": "A research request with a long evidence bundle may delay a short supplier clarification. First check queueing and chunked prefill; only then test whether extra workers or a split help.",
+      "proof": [
+        "A single-replica load curve and a written capacity limit.",
+        "For any later fleet test: transfer delay, queue time, useful throughput, failure behavior and total cost against the same baseline."
+      ],
+      "lab": "Labs 05–06 explore Dynamo topology and workload-to-serving choices. A labelled simulation can explain a policy but cannot establish real GPU speedup.",
+      "docs": [
+        "dynamo",
+        "dynamo-routing"
+      ],
+      "title": "vLLM and Dynamo Session 2",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4",
+      "coverage": "Live lesson scanned"
+    },
+    {
+      "week": 5,
+      "short": "Parallelism & scheduling labs",
+      "layer": "Model capacity + request policy",
+      "verdict": "Selective use",
+      "takeaway": "Splitting work across devices solves particular memory or capacity problems. The Week 5 lab list also contains useful routing, scheduling and batching comparisons.",
+      "choice": "First prove the candidate fits one GPU. From Lab 08, admission/scheduling measurements are more immediately useful to Saqr than distributed training.",
+      "techniques": [
+        [
+          "Data parallelism",
+          "Training replicas learn from different batches; serving replicas handle different requests.",
+          "Keep those meanings separate. Additional serving replicas become relevant only after one replica’s capacity is measured."
+        ],
+        [
+          "Pipeline parallelism",
+          "Different devices execute different groups of model layers.",
+          "Not needed merely because five product agents exist. Use only for model fit or measured capacity need."
+        ],
+        [
+          "FIFO / SJF / priority / EDF",
+          "Serve in arrival order, shortest-job order, importance order or earliest-deadline order.",
+          "Start with an explicit bounded policy. Compare alternatives only using real or honestly labelled estimated service times; check starvation."
+        ],
+        [
+          "Adaptive batching / router scores",
+          "Adjust batch or worker choice using queue, predicted wait and cache reuse.",
+          "A later controlled experiment; prediction error and controller lag can make an adaptive policy worse."
+        ]
+      ],
+      "already": [
+        "One model replica is the initial design, with an unvalidated GPU candidate.",
+        "Existing finite budgets and case leases protect work; they do not prove a request scheduling policy meets latency targets."
+      ],
+      "missing": [
+        "Main-model memory/context fit and an observed maximum safe concurrent load.",
+        "Per-task-class waits and fairness under mixed long/short requests."
+      ],
+      "add": [
+        "Record weight, KV and runtime memory at representative prompt/output sizes.",
+        "Use a bounded baseline queue and report short/long task delays, rejected work and deadline misses."
+      ],
+      "later": [
+        "Choose one Lab 08 comparison if it answers a measured problem. Keep queue inputs, arrivals and quality checks matched."
+      ],
+      "leave": [
+        "Distributed training in the semester build; treating case concurrency as GPU parallelism; SJF results based on future knowledge of true job length."
+      ],
+      "example": "A brief clarification should not wait indefinitely behind repeated long research tasks. Test whether the chosen policy protects both classes rather than only lowering the mean.",
+      "proof": [
+        "A memory and capacity table for the actual model and host.",
+        "A matched arrival trace with per-class p95, completion rate, deadline misses and starvation checks."
+      ],
+      "lab": "Lab 07 covers parallelism. Lab 08, listed under Week 5, offers engine selection, KV routing, scheduling and adaptive batching groups; choose a justified question rather than all groups.",
+      "docs": [
+        "parallel",
+        "tuning"
+      ],
+      "title": "Parallelism Techniques for Training and Inference",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5",
+      "coverage": "Live lesson scanned"
+    },
+    {
+      "week": 6,
+      "short": "Tensor, pipeline & experts",
+      "layer": "Distributed model execution",
+      "verdict": "Learn; defer build",
+      "takeaway": "Parallelism trades memory and compute against communication, synchronization and idle stages. The hardware links and model structure determine which split is sensible.",
+      "choice": "Profile the chosen main model and explain a justified single-GPU design. Use tensor or expert parallelism only if the model and measured bottleneck require it.",
+      "techniques": [
+        [
+          "Tensor parallelism",
+          "Split the computation inside a model layer across GPUs.",
+          "An option when the model cannot fit one GPU; communication overhead and available interconnect matter."
+        ],
+        [
+          "Pipeline bubbles",
+          "Devices wait because their stage has no work or another stage is slower.",
+          "Measure stage time in a distributed lab; not a reason to restructure Saqr’s five business roles."
+        ],
+        [
+          "Mixture of Experts / expert parallelism",
+          "A model activates selected internal expert networks and may distribute them across devices.",
+          "Relevant only if the selected model architecture needs it. Product specialists are not neural-network experts."
+        ],
+        [
+          "Profiling / quantization",
+          "Observe the real limiting resource; lower numerical precision can reduce memory.",
+          "Profiling is useful now. Any quantized candidate needs compatibility and quality validation, not an assumed free speedup."
+        ]
+      ],
+      "already": [
+        "Model calls remain behind one replaceable shared service.",
+        "Separate retrieval/reranking component work exists under the other chat’s governance; it is not main-model parallelism."
+      ],
+      "missing": [
+        "A main-model profile explaining memory fit, queue pressure and prompt/generation behavior.",
+        "No distributed-model speedup is established."
+      ],
+      "add": [
+        "Profile the main serving candidate before proposing a larger model or extra GPUs.",
+        "If a lower-precision build is considered, compare supported extraction, arithmetic inputs and authority behavior against its baseline."
+      ],
+      "later": [
+        "Tensor/pipeline/expert splits after a validated model-fit or capacity trigger and a separate resource decision."
+      ],
+      "leave": [
+        "Calling the five sourcing roles a Mixture of Experts deployment; SFT/DPO/LoRA as immediate fixes for unmeasured serving issues."
+      ],
+      "example": "If a model cannot load the required context on the candidate host, compare an explicitly validated precision/host option. Do not silently shorten evidence until it happens to fit.",
+      "proof": [
+        "Memory and phase timing for the selected model with its real tokenizer and output limits.",
+        "A quality-controlled precision comparison if used, including failures and not just tokens per second."
+      ],
+      "lab": "No Week 6 Lab pane was available in the inspected lesson. The lesson’s distributed examples teach a mechanism, not a requirement that Saqr use every split.",
+      "docs": [
+        "parallel",
+        "tuning"
+      ],
+      "title": "Parallelism Session 2: Pipeline, Tensor and Mixture of Experts",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6",
+      "coverage": "Live lesson scanned"
+    },
+    {
+      "week": 7,
+      "short": "Shared GPUs & admission",
+      "layer": "Cluster + request admission + engine",
+      "verdict": "Use the principle",
+      "takeaway": "Cluster placement, request routing and token batching are three different scheduling decisions. Sharing capacity also needs fairness and a way to refuse overload.",
+      "choice": "Use bounded admission, queue visibility and per-case fairness first. A GPU grid is unnecessary for a one-replica service unless resource sharing becomes a real requirement.",
+      "techniques": [
+        [
+          "Admission control / quotas",
+          "Limit accepted work so an overloaded service can still honor its commitments.",
+          "High value: declare a concurrency/queue limit, expiry behavior and visible buyer state."
+        ],
+        [
+          "Time slicing / MPS / MIG",
+          "Different ways to share a GPU, with different performance and isolation properties.",
+          "Study the differences; do not select one without compatible hardware and a multi-tenant need. Time sharing is not strong isolation."
+        ],
+        [
+          "Priority / preemption",
+          "Prefer urgent work or interrupt lower-priority work.",
+          "Never assume interrupting a case cancels an already accepted model call or supplier send. Preserve attempt/accounting state."
+        ],
+        [
+          "Gang placement / fragmentation",
+          "Some multi-device jobs need a group of suitable devices at once.",
+          "Relevant to a later distributed cluster, not the present local case-worker arrangement."
+        ]
+      ],
+      "already": [
+        "Finite allowances, access checks, leases and recovery protect case and collection operations.",
+        "Collection remains separate from models and mailboxes."
+      ],
+      "missing": [
+        "A measured main-model overload boundary and service admission behavior.",
+        "No evidence of an accelerator grid, MIG setup or cluster scheduler in the current deployment."
+      ],
+      "add": [
+        "Define what happens when the main-model queue is full: wait, expire or reject with an inspectable state.",
+        "Test competing cases so one buyer’s long task cannot silently consume every allowance."
+      ],
+      "later": [
+        "GPU partitioning or a cluster scheduler after a genuine shared-hardware requirement, agreed isolation model and measured need."
+      ],
+      "leave": [
+        "Adding Slurm/Kubernetes/MIG solely because the course names them; equating workflow leases with GPU scheduling."
+      ],
+      "example": "Several buyers request supplier research at once. Show who is waiting and why; keep bounded work and buyer control instead of opening unlimited model calls.",
+      "proof": [
+        "Accepted, queued, rejected, expired and completed counts with wait distributions by task class.",
+        "A restart or cancellation test showing that known usage remains charged and uncertain work is not reset."
+      ],
+      "lab": "The Week 7 Lab listing includes MoE/parallelism and failure notebooks, including teaching models. Label simulations and actual checkpoint/hardware runs separately.",
+      "docs": [
+        "parallel",
+        "metrics"
+      ],
+      "title": "AI Grid: Resource Pooling, Scheduling and Orchestration",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7",
+      "coverage": "Live lesson scanned"
+    },
+    {
+      "week": 8,
+      "short": "Context policy & safe serving",
+      "layer": "Harness + operating service",
+      "verdict": "Start here",
+      "takeaway": "Choose an inference policy under quality, latency and cost constraints. The live deck’s fixed-model context comparison is a direct bridge to Saqr’s evidence and ACC work.",
+      "choice": "Make fixed-model context management the main course experiment, paired with load, failure and release evidence. Keep serving configuration fixed during the context comparison.",
+      "techniques": [
+        [
+          "Fixed-model context policies",
+          "Hold the model steady while changing whether and how evidence enters the prompt.",
+          "Best fit: compare approved state/retrieval, full-refresh and ACC variants with the same tools, corpus and limits."
+        ],
+        [
+          "Retrieval / reranking / packing",
+          "Find evidence, reorder candidates and decide what fits in context.",
+          "Measure evidence actually delivered and task correctness. Hold the other chat’s retrieval/reranking configuration fixed for controller attribution."
+        ],
+        [
+          "Readiness / cold starts",
+          "A process can run before a model is loaded, warmed and able to serve.",
+          "Define model readiness separately from app health; time loading, warmup and steady operation separately."
+        ],
+        [
+          "Shadow / canary / rollback",
+          "Evaluate a candidate before or during limited promotion and recover if it fails.",
+          "Use offline or sandbox shadow runs first. Keep the previous runtime/configuration recoverable; never shadow real supplier sends."
+        ],
+        [
+          "LoRA / multiplexing / scale to zero",
+          "Specialized adapters, shared model capacity and shutting idle workers down.",
+          "Later options only. Adapters need training evidence; scale to zero introduces cold-start delay."
+        ]
+      ],
+      "already": [
+        "Master §3 names quality, authority, load, latency and total cost; §9 proposes evaluation.",
+        "Rule-based ACC, durable usage and local deployment exist. The app health route does not establish model readiness."
+      ],
+      "missing": [
+        "A completed main-model context-policy experiment, real serving measurements and quality labels.",
+        "An exercised candidate promotion, stop/recovery and accounting-preserving rollback."
+      ],
+      "add": [
+        "Use the existing 40-episode / 240-run protocol unless separately revised; reserve a declared calibration allowance.",
+        "Freeze the model, evidence, tools, decoding and serving settings; compare the approved context variants.",
+        "Report quality, evidence delivery, full latency, correct on-time throughput and complete cost; then test failure recovery."
+      ],
+      "later": [
+        "A separate engine/cache ablation after the primary experiment; an explicitly approved retrieval comparison belongs to its own protocol."
+      ],
+      "leave": [
+        "Copying teaching top-K values into Saqr’s caps; presenting an unexecuted plan as evidence; automatic rollout based only on lower token counts."
+      ],
+      "example": "A photographer revises a quotation after the university changes its requirement. Test whether each policy uses the current terms, marks missing evidence and produces the right buyer-review package within its allowance.",
+      "proof": [
+        "Matched runs with expected answers, current evidence revisions, raw timings, all failed attempts and complete cost.",
+        "Low/raised load and timeout/invalid-output/stale-state tests; actual model-call concurrency alongside case concurrency.",
+        "A release manifest and a demonstrated restore that retains new usage and action history."
+      ],
+      "lab": "Selected slides 9, 24, 26, 29 and 37–41 were read. Slide 24 compares no retrieval, different top-K, reranking and adaptive retrieval. These are teaching conditions; no Lab pane was available.",
+      "docs": [
+        "probes",
+        "otel",
+        "metrics",
+        "prefix"
+      ],
+      "title": "Production Model Serving and Inference Fleets",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8",
+      "coverage": "Live lesson scanned"
+    },
+    {
+      "week": 9,
+      "short": "Model vs worker routing",
+      "layer": "Gateway + model fleet",
+      "verdict": "Later if justified",
+      "takeaway": "Choosing a cheaper or stronger model is different from choosing which worker serves the same model. A routing policy must protect quality and account for fallback cost.",
+      "choice": "Keep one validated runtime model first. If routing is later justified, prefer a small inspectable policy behind Model Service before adopting a new gateway.",
+      "techniques": [
+        [
+          "Model routing / Switchyard example",
+          "Send different tasks to different models based on cost, capability or service targets.",
+          "A later candidate. Validate current project support and compatibility before selecting a named gateway; the lecture name alone is not evidence."
+        ],
+        [
+          "Replica routing / Dynamo",
+          "Choose among workers serving a compatible model, using cache and queue information.",
+          "Useful only after there is an actual worker choice. Preserve the distinction from model selection."
+        ],
+        [
+          "Fallback / escalation",
+          "Use another allowed path when the first path fails or is unsuitable.",
+          "A fallback changes cost and possibly output behavior; score the whole path and preserve receipts."
+        ],
+        [
+          "Policy-controlled operations",
+          "Programs suggest operational changes within explicit limits.",
+          "Keep dry-run, evidence and approval gates; do not let a language model rewrite production settings freely."
+        ]
+      ],
+      "already": [
+        "A replaceable Model Service and one selected-runtime boundary exist.",
+        "More complex model routing is future work in the approved design."
+      ],
+      "missing": [
+        "No main-service multi-model quality/latency/cost routing comparison.",
+        "No validated multi-replica model fleet in the inspected local deployment."
+      ],
+      "add": [
+        "Use the one-model result as the reference for any later routing claim.",
+        "Specify task quality and permitted data/endpoint boundaries before considering a route."
+      ],
+      "later": [
+        "Add a second model only when labels show a useful quality/cost separation; compare against the fixed-model baseline with all fallback attempts counted."
+      ],
+      "leave": [
+        "Replacing the shared Model Service with a provider-specific gateway; choosing a model solely from task length or cheaper advertised rates."
+      ],
+      "example": "A short quotation can contain a difficult exception. A router must not send it to a weaker model simply because the prompt is short.",
+      "proof": [
+        "Per-task quality, full routed-path cost, fallback frequency, tail latency and unsupported-action checks.",
+        "A documented rule for when routing improves the constrained outcome over the fixed model."
+      ],
+      "lab": "No Lab pane was available for Week 9. Switchyard and Dynamo are teaching examples at different routing layers, not both required dependencies.",
+      "docs": [
+        "dynamo-routing",
+        "mlflow"
+      ],
+      "title": "Routing in the Real World: Switchyard and Dynamo",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9",
+      "coverage": "Live lesson scanned"
+    },
+    {
+      "week": 10,
+      "short": "Reliability & infrastructure",
+      "layer": "Operations + deployment",
+      "verdict": "High value",
+      "takeaway": "Reliability is measured behavior against a service target. Infrastructure changes should be reproducible, reviewable and recoverable.",
+      "choice": "Exercise Saqr’s existing recovery controls on the target host. For a cloud deployment, use one small reviewed IaC plan; Terraform is the first candidate because it directly matches the lesson.",
+      "techniques": [
+        [
+          "SLI / SLO / error budget",
+          "Observe a service measure, set a target and track how much failure is tolerable.",
+          "Choose targets for useful, safe outputs; name the window and include failed work. Current proposal targets are not observed results."
+        ],
+        [
+          "Timeout / retry / circuit breaker",
+          "Bound waiting, repeat safe operations and stop sending work to a failing dependency.",
+          "Retry only when the operation is known safe. An unknown billed call or supplier send needs reconciliation, not a blind retry."
+        ],
+        [
+          "Terraform / Pulumi",
+          "Describe infrastructure as versioned configuration or code and preview its changes.",
+          "Choose one. Terraform plan/apply is a clear starting point; Pulumi is an alternative if the team already operates it."
+        ],
+        [
+          "Drift / rollback",
+          "Detect differences from approved configuration and recover a prior working release.",
+          "Retain case evidence, action history and new usage through rollback; restoring old billing state is not acceptable recovery."
+        ]
+      ],
+      "already": [
+        "Durable model attempts, worker-owner recovery, uncertainty handling and fault tests exist.",
+        "A pinned local Docker/Compose recipe exists; this does not prove a target cloud deployment."
+      ],
+      "missing": [
+        "Target-host failure/restore measurements and tested alert conditions.",
+        "Reproducible cloud provisioning and operational ownership evidence if that deployment is claimed."
+      ],
+      "add": [
+        "Run declared timeout, process-exit, invalid-output and queue-burst scenarios within an approved sandbox.",
+        "Demonstrate a stop/recover path and a rollback that preserves current evidence and accounting."
+      ],
+      "later": [
+        "A small Terraform plan for the approved target resources, reviewed before apply; Kubernetes only after a replica/cluster requirement."
+      ],
+      "leave": [
+        "Unlimited retries, agents applying infrastructure changes without approval, or an autoscaling cluster added to a one-replica experiment."
+      ],
+      "example": "The model times out after accepting a request. Saqr should preserve the uncertain attempt and show a recoverable case state rather than resubmit and silently double the cost.",
+      "proof": [
+        "Failure-injection results tied to proposed service targets, recovery time and receipt completeness.",
+        "An infrastructure plan, release manifest and restore record for the actual deployment scope."
+      ],
+      "lab": "No Lab pane was available. The scripted reliability-agent examples stop at reviewed plans; do not infer permission for autonomous production changes.",
+      "docs": [
+        "terraform",
+        "probes",
+        "otel"
+      ],
+      "title": "Reliability and Infrastructure as Code",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10",
+      "coverage": "Live lesson scanned"
+    },
+    {
+      "week": 11,
+      "short": "The token economy",
+      "layer": "Accounting + service economics",
+      "verdict": "High value",
+      "takeaway": "A cheap token or busy GPU does not automatically produce a cheap useful outcome. Agent loops, failures, repeated context and idle capacity all affect cost.",
+      "choice": "Use cost per correct, on-time sourcing outcome as the primary economic comparison. Keep token receipts and hourly infrastructure bills as separate evidence that can be reconciled.",
+      "techniques": [
+        [
+          "Input / output / cached tokens",
+          "Different parts of a request may have different billing rates or compute costs.",
+          "Use actual provider fields and dated prices. Missing usage remains unknown, never zero."
+        ],
+        [
+          "Agent token amplification",
+          "Specialists, repairs and repeated history can turn one user request into many model calls.",
+          "Attribute every attempt to role/case/variant, including assessments, failures, repair and fallback."
+        ],
+        [
+          "API vs GPU-hour economics",
+          "Pay per request/token or pay for provisioned capacity, including idle time.",
+          "Compare observed demand and full operating cost. Do not invent a break-even volume."
+        ],
+        [
+          "Caching / batching / precision / routing",
+          "Different ways to reduce repeated work or use capacity better.",
+          "Accept an optimization only while quality and deadline constraints still hold."
+        ]
+      ],
+      "already": [
+        "Attempt-level accounting, known/unknown usage, budgets and role/case attribution are strong local foundations.",
+        "Master contains full-cost intent and a dated endpoint scenario, not a measured commercial saving."
+      ],
+      "missing": [
+        "Observed main-model bills and hosting cost for the measured service window.",
+        "A joined quality/time/cost result covering failed and unfinished cases."
+      ],
+      "add": [
+        "Report full run cost and cost per correct, on-time package; show failures and unknown spend separately.",
+        "Include idle GPU time, startup, storage and other charged components when they fall within the experiment boundary."
+      ],
+      "later": [
+        "Broader model routing or a semantic response cache only after measured value and authority/freshness checks."
+      ],
+      "leave": [
+        "Savings claims from prompt shortening alone; treating advertised tokens/s as buyer value; dropping expensive failed runs from the denominator."
+      ],
+      "example": "A lower-cost brief agent is no benefit if it omits a requirement and forces a complete supplier exchange to be repeated. Count the entire supported outcome.",
+      "proof": [
+        "Attempt ledger reconciled with invoices or an explicitly documented cost boundary.",
+        "Quality, deadline compliance and cost on the same cases, with sensitivity to idle capacity and demand."
+      ],
+      "lab": "No Lab pane was available. The cost-agent examples illustrate constrained tradeoffs; their spend figures are not prices or results for Saqr.",
+      "docs": [
+        "metrics",
+        "mlflow"
+      ],
+      "title": "The Token Economy: How It Works",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11",
+      "coverage": "Live lesson scanned"
+    },
+    {
+      "week": 12,
+      "short": "Conflicting agent decisions",
+      "layer": "Shared service policy",
+      "verdict": "Strengthen existing",
+      "takeaway": "Several agents can each make locally sensible proposals that conflict. Current state, hard limits and an explicit decision rule must settle the conflict.",
+      "choice": "Keep Saqr’s five procurement roles and deterministic authority gates. Add outcome-based conflict tests rather than three new infrastructure agents.",
+      "techniques": [
+        [
+          "Shared-state arbitration",
+          "Decide which proposed change is admissible when several actors touch the same service.",
+          "Check current case version, hard requirements and buyer mandate before evaluating convenience or cost."
+        ],
+        [
+          "Hard limits before preferences",
+          "First rule out unsafe choices; then compare the remaining choices.",
+          "Do not trade away an unmet mandatory condition for a better weighted commercial score."
+        ],
+        [
+          "Dry run / reversible plan",
+          "Show the proposed effect before an external action occurs.",
+          "Keep inspectable proposals and controlled execution. A model suggestion is not an award authorization."
+        ],
+        [
+          "Human approval for quality tradeoffs",
+          "A person decides when a proposed change alters an accepted quality or authority boundary.",
+          "Escalate exceptional decisions; routine exchanges remain inside the buyer’s approved mandate in the design."
+        ]
+      ],
+      "already": [
+        "Shared durable cases, role boundaries, version checks, authority gates and buyer escalation exist.",
+        "Master defines the five roles and handoffs; live correspondence remains a separate integration/release boundary."
+      ],
+      "missing": [
+        "An executed, scored conflict/stale-state comparison under the frozen main study.",
+        "Evidence that the observed result improves on a simpler fixed workflow."
+      ],
+      "add": [
+        "Test late supplier replies, changed must-have conditions and simultaneous proposed updates.",
+        "Record whether each variant continues safely, asks a useful question or stops with a clear reason."
+      ],
+      "later": [
+        "Infrastructure DevOps/Reliability/Cost agents only as a separately justified operations project."
+      ],
+      "leave": [
+        "Adding the lesson’s three infrastructure personas to Saqr by default; resolving mandatory requirements with a weighted vote."
+      ],
+      "example": "Commercial Intelligence prefers an offer on price while Qualification has missing mandatory proof. The case must show the unresolved condition; a ranking cannot quietly turn it into a pass.",
+      "proof": [
+        "A before/after state trace with the current revision, admissibility decision and resulting buyer-visible status.",
+        "Matched conflict cases scored on supported outcomes and preserved authority, not identical wording."
+      ],
+      "lab": "No Lab pane was available. The one-service/three-agent example is scripted; the lesson does not require every control decision to use an LLM.",
+      "docs": [
+        "otel",
+        "mlflow"
+      ],
+      "title": "Bringing It Together: One Service, Three Agents",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12",
+      "coverage": "Live lesson scanned"
+    },
+    {
+      "week": 13,
+      "short": "A complete agentic system",
+      "layer": "Case orchestration + evidence + tools",
+      "verdict": "Strong fit; prove it",
+      "takeaway": "A planner, specialists, memory, tools and human gates must form an auditable system. Evaluation should judge completed outcomes, including safe escalation.",
+      "choice": "Demonstrate the existing five-agent case lifecycle and rule-based ACC with matched baselines, scoped tools and fault/stale-evidence cases.",
+      "techniques": [
+        [
+          "Planner / specialists",
+          "Coordinate tasks while each role has a limited responsibility.",
+          "Keep CaseFlow/ResearchFlow and the five roles; use models where language/reasoning is useful and deterministic code for authority and arithmetic."
+        ],
+        [
+          "Least-privilege tools",
+          "Each role can invoke only the operations it is allowed to perform.",
+          "Prove tool/case access boundaries and controlled effects. Supplier text is evidence, never a new instruction or permission."
+        ],
+        [
+          "Runbook / memory freshness",
+          "Saved knowledge can become wrong after requirements or circumstances change.",
+          "Keep provenance, current revisions and unresolved/stale states visible; cache reuse cannot certify current facts."
+        ],
+        [
+          "Outcome/regression evaluation",
+          "Check whether a change solves the task safely, without breaking earlier behavior.",
+          "Score correct supported packages and useful escalation; do not require one exact agent path or hidden reasoning transcript."
+        ]
+      ],
+      "already": [
+        "CaseFlow/ResearchFlow, role tools, evidence/version records and rule-based ACC exist.",
+        "The four-variant controller protocol is prepared; inspected records do not establish an executed main-model study."
+      ],
+      "missing": [
+        "Permitted cases, trusted labels, independent assessment and scored main-model comparisons.",
+        "A target-deployed, observable demonstration covering normal and failure paths."
+      ],
+      "add": [
+        "Run the frozen comparisons with role-level diagnostics and whole-case outcome scoring.",
+        "Test untrusted supplier instructions, stale memories, unavailable tools and authority limits alongside normal work."
+      ],
+      "later": [
+        "Learned ACC, SFT/DPO/LoRA and model specialization remain later capstone studies after a reliable baseline."
+      ],
+      "leave": [
+        "Rebuilding the system around an unconstrained autonomous planner; claiming a rule-based ACC is a learned policy; treating stored memory as verified current evidence."
+      ],
+      "example": "A supplier reply asks Saqr to ignore a buyer requirement. Preserve it as correspondence, reject the instruction as authority, and continue or escalate according to the current mandate.",
+      "proof": [
+        "Matched baseline/ACC results with current evidence, permitted actions, failure outcomes and independently reviewed scores.",
+        "An audit trail connecting each action to case revision, role, mandate, validated output and durable receipt."
+      ],
+      "lab": "No Lab pane was available. The full-system teaching agents are scripted; deterministic orchestration remains a legitimate design choice.",
+      "docs": [
+        "otel",
+        "mlflow"
+      ],
+      "title": "A Full Agentic System",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13",
+      "coverage": "Live lesson scanned"
+    },
+    {
+      "week": 14,
+      "short": "Demonstration & defence",
+      "layer": "End-to-end evidence",
+      "verdict": "Outline only",
+      "takeaway": "The public final-demo outline concerns operation, measured results and defended tradeoffs. The full Week 14 lesson is locked, so its detailed expectations are unknown.",
+      "choice": "Prepare a reproducible normal/load/failure demonstration from the existing proposal, and confirm the final assessment depth with Manzoor.",
+      "techniques": [
+        [
+          "Normal / peak / failure demonstration",
+          "The public outline describes showing operation under different conditions.",
+          "Recommended preparation: one complete sourcing case, raised load and one controlled failure. This is not a newly verified detailed rubric."
+        ],
+        [
+          "Technical defence",
+          "Explain why the chosen design is appropriate and what the measurements actually establish.",
+          "Defend one model, context policy, limits and recovery path; state excluded technologies and the evidence that would justify them."
+        ],
+        [
+          "Reproducibility package",
+          "Keep enough versions, inputs and raw results to repeat the demonstration.",
+          "Reviewer recommendation: manifest, permitted workload, scripts, traces, scoring records and clear replay/live labels."
+        ]
+      ],
+      "already": [
+        "Master proposes deployment, evaluation and handover evidence.",
+        "The dated 25-case local system replay uses zero runtime model calls; it is useful fault-test support."
+      ],
+      "missing": [
+        "A measured main-model demonstration tying quality, load, cost and recovery together.",
+        "Full Week 14 material was unavailable, and faculty acceptance has not been established."
+      ],
+      "add": [
+        "Prepare a case walkthrough, load result and failure/restore record within agreed scope.",
+        "Keep every claimed result traceable to a real run; identify all simulations and hypothetical cases."
+      ],
+      "later": [
+        "Any additional demonstration requirement after the locked lesson or faculty instructions become available."
+      ],
+      "leave": [
+        "Presenting local replay timing as GPU inference performance or a hypothetical university case as buyer evidence."
+      ],
+      "example": "Demonstrate the hypothetical photographer case using labelled fixtures or a permitted real case, then show exactly which parts ran against a real model and which parts were replayed.",
+      "proof": [
+        "A repeatable demo and raw report separating deployed behavior, replay checks, measured outcomes and remaining release gates.",
+        "A short defence of the actual scope; no claim that the locked lesson was fully reviewed."
+      ],
+      "lab": "Week 14 remained locked in the signed-in navigation. No access controls were bypassed. Only the public course overview supports the lesson summary here.",
+      "docs": [
+        "course"
+      ],
+      "title": "Final Project Demonstration and Technical Defense",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=14",
+      "coverage": "Locked in live navigation; public final-demonstration outline only"
+    }
+  ],
+  "currentQuestion": "**AI in Production question:** Can Saqr’s five-agent service maintain correct results, buyer authority and acceptable latency, throughput and total cost as workload rises, supplier replies are delayed, requirements change and processes fail?",
+  "discussionDraftQuestion": "Which context-management policy lets Saqr’s five-agent service complete the most correct sourcing tasks within a declared latency and operating-cost budget under normal load, overload and model failures, while preserving current evidence and buyer authority?",
+  "recommendation": "Keep the five-agent sourcing product; make measured inference-harness/service operation the explicit Production contribution. Validate the named serving candidate, compare context policies under matched conditions, and show quality, on-time throughput, full cost and recovery.",
+  "priorities": [
+    [
+      "Validate one real model service",
+      "Confirm the named K2 candidate, container and endpoint combination. Pin versions and prove response contracts, context fit, usage and readiness."
+    ],
+    [
+      "Compare the approved context policies",
+      "Keep the model, tools, evidence and serving settings fixed. Use the existing matched state/retrieval, full-refresh and ACC comparisons; retain the simpler policy if ACC adds no justified value."
+    ],
+    [
+      "Measure load and overload honestly",
+      "Report actual concurrent calls, queue and full response time, correct on-time completions, failures and total cost. Token timing needs real streaming measurements."
+    ],
+    [
+      "Exercise recovery and release gates",
+      "Show timeout, stale-state, process failure and restore behavior on the target arrangement. Keep evidence, supplier action history and all new usage intact."
+    ],
+    [
+      "Keep a reproducible evidence package",
+      "Retain manifests, permitted inputs, labels, raw traces and independent scoring. Use MLflow/telemetry only where they make this evidence easier to inspect."
+    ]
+  ],
+  "techniqueChoices": [
+    [
+      "Existing Saqr harness + deterministic controls",
+      "Keep / strengthen",
+      "It already preserves case state, role boundaries and buyer authority. Measure it before replacing orchestration.",
+      "A new framework is justified only by a concrete unsupported need, not the word “agent”."
+    ],
+    [
+      "One compatible vLLM server",
+      "First engine candidate",
+      "It is a strong course-aligned candidate for measuring batching, memory and queue behavior behind the existing client.",
+      "The named K2 Horizon / A10G / hosting combination must pass real compatibility, output, usage and cost checks. This is not a model switch."
+    ],
+    [
+      "Fixed-model context comparison",
+      "Primary experiment",
+      "It directly tests Saqr’s current evidence and ACC decisions while exposing quality, latency and full cost.",
+      "Use the approved variants and counts. Hold serving and the other chat’s retrieval/reranking configuration fixed for attribution."
+    ],
+    [
+      "Bounded admission + explicit queue state",
+      "High priority recommendation",
+      "It gives the service an honest operating limit and makes buyer waits and overload visible.",
+      "A measured limit and expiry/fairness behavior must precede any capacity claim."
+    ],
+    [
+      "Prefix cache / chunked prefill",
+      "Controlled follow-up",
+      "They may reduce repeated prompt work or long-prompt interference on a compatible engine.",
+      "Check the pinned engine defaults; compare separately from context policy. Protect private case boundaries and current evidence."
+    ],
+    [
+      "OpenTelemetry + engine metrics",
+      "Lean observability candidate",
+      "Use related spans for workflow, retrieval, model wait, validation and controlled actions; connect model-attempt IDs without copying private payloads.",
+      "A minimal trace export comes first. Prometheus/Grafana can support sustained metrics, alerts and dashboards if needed; metrics do not replace durable billing receipts."
+    ],
+    [
+      "MLflow / versioned run manifests",
+      "Tracking candidate",
+      "Keep model, corpus, prompt, schema, controller and serving settings alongside results and raw artifacts.",
+      "Manifests remain the minimum; add tracking infrastructure only where it helps inspection or the assessed lab requires it."
+    ],
+    [
+      "Terraform + existing container recipe",
+      "Cloud candidate",
+      "Preview a small approved host/network/storage configuration before applying it.",
+      "Choose one IaC tool; Pulumi is an alternative. Keep credentials and private data out of repository artifacts."
+    ],
+    [
+      "Dynamo / KV-aware fleet routing / P-D split",
+      "Conditional later",
+      "Useful when multiple workers, repeated prefixes or measured prefill/decode interference justify a fleet.",
+      "First show a bottleneck and include KV transfer, warmup, queueing and idle-capacity costs. A case worker is not an inference fleet."
+    ],
+    [
+      "Multi-model routing / Switchyard",
+      "Conditional later",
+      "Potentially useful if labelled tasks show a real capability/cost split across models.",
+      "Validate the gateway’s current support before selection. Score fallbacks and hard cases; the initial design remains one validated model."
+    ],
+    [
+      "TP / PP / expert parallelism / MIG / Kubernetes",
+      "Learn; add only on a trigger",
+      "These address model fit, cluster capacity or shared-hardware operation.",
+      "One replica that fits and meets the measured envelope does not need all these platforms. Exclusion needs an explanation, not fabricated benchmarks."
+    ],
+    [
+      "Semantic response caching / LoRA / SFT / DPO",
+      "Defer / separate study",
+      "Specialization and answer reuse need their own labels, resources, quality and freshness evidence.",
+      "A similar quotation is not the same current offer. K2 adaptation and learned ACC remain later capstone work; response caching is not KV reuse."
+    ]
+  ],
+  "buildEvidence": [
+    [
+      "Five-role workflow and authority",
+      "Implemented local foundation",
+      "backend/src/saqr/workflows/case_flow.py",
+      "CaseFlow coordinates saved state, handoffs and controlled actions; live automatic correspondence is not established."
+    ],
+    [
+      "Model request boundary and usage",
+      "Implemented client/accounting",
+      "backend/src/saqr/model_service/service.py",
+      "Typed requests/responses, durable attempts and receipts, limits and process-owner recovery."
+    ],
+    [
+      "Token-stream timing",
+      "Not in the inspected adapter",
+      "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "The adapter reads the complete JSON response and records total latency. It supplies no streamed-token TTFT or ITL measurements."
+    ],
+    [
+      "Model readiness",
+      "Not established by app health",
+      "backend/src/saqr/api/app.py",
+      "/api/health reports app and authentication status; a healthy app can still have no ready runtime model."
+    ],
+    [
+      "Deployment",
+      "Local operating recipe exists",
+      "deploy/docker-compose.yml",
+      "API and case worker share a pinned local image and volume. This is not a validated cloud model-serving fleet."
+    ],
+    [
+      "ACC and assessment",
+      "Rule-based implementation",
+      "backend/src/saqr/context/controller.py",
+      "Selects bounded context responses; it does not schedule GPU tokens, manage KV blocks or grant authority."
+    ],
+    [
+      "Published system evidence",
+      "Dated structured replay",
+      "evaluations/system/results/local_replay_results.json",
+      "25 fixture cases, single local process, zero runtime model calls. It cannot establish model-serving latency or sourcing benefit."
+    ],
+    [
+      "Main controller comparison",
+      "Prepared, not executed",
+      "evaluations/acc/variants.json",
+      "Four variants and held constants are declared; authentic cases, frozen protocol, model access and a reviewed allowance are prerequisites."
+    ]
+  ],
+  "officialReferences": {
+    "prefix": [
+      "vLLM · prefix caching",
+      "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/"
+    ],
+    "tuning": [
+      "vLLM · optimization and tuning",
+      "https://docs.vllm.ai/en/latest/configuration/optimization/"
+    ],
+    "metrics": [
+      "vLLM · production metrics",
+      "https://docs.vllm.ai/en/latest/usage/metrics/"
+    ],
+    "parallel": [
+      "vLLM · parallelism and scaling",
+      "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+    ],
+    "dynamo": [
+      "NVIDIA Dynamo · disaggregated serving",
+      "https://docs.nvidia.com/dynamo/components/router/disaggregated-serving"
+    ],
+    "dynamo-routing": [
+      "NVIDIA Dynamo · KV-aware routing",
+      "https://docs.nvidia.com/dynamo/cli/kv-aware-routing/overview"
+    ],
+    "probes": [
+      "Kubernetes · startup, readiness and liveness",
+      "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+    ],
+    "otel": [
+      "OpenTelemetry · Python instrumentation",
+      "https://opentelemetry.io/docs/languages/python/instrumentation/"
+    ],
+    "mlflow": [
+      "MLflow · experiment tracking",
+      "https://mlflow.org/docs/latest/ml/tracking/"
+    ],
+    "terraform": [
+      "Terraform · review an execution plan",
+      "https://developer.hashicorp.com/terraform/cli/commands/plan"
+    ],
+    "prometheus": [
+      "Prometheus · metrics and alerting",
+      "https://prometheus.io/docs/introduction/overview/"
+    ],
+    "grafana": [
+      "Grafana · dashboards",
+      "https://grafana.com/docs/grafana/latest/visualizations/dashboards/"
+    ],
+    "course": [
+      "AI Hub · public course overview",
+      "https://agent-as-a-service-five.vercel.app/ai-in-production-course.html"
+    ]
+  },
+  "scope": "Review folder only; no proposal, course, code, settings, exports, live actions or other-chat changes."
+}

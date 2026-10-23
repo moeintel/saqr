@@ -1,0 +1,458 @@
+{
+  "date": "2026-10-21",
+  "format": "One table; all fourteen rows visible",
+  "activeMaster": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+    "version": "2.5",
+    "sha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+  },
+  "coverage": "Live signed-in lessons 1–13 scanned; Week 14 locked, public outline only. Lab listings and selected Week 8 experiment slides inspected. No quizzes answered or notebooks run.",
+  "weeks": [
+    {
+      "week": 1,
+      "topic": "Lifecycle & harness",
+      "techniques": [
+        [
+          "Harness",
+          "code around the model call"
+        ],
+        [
+          "MLflow",
+          "save and compare experiment runs"
+        ],
+        [
+          "Goodput",
+          "useful work meeting the target"
+        ]
+      ],
+      "built": "Shared Model Service, validated output contracts, authority checks and attempt receipts.",
+      "missing": "A measured main-model release comparison.",
+      "recommendation": [
+        "Keep the existing harness; trace one full sourcing task.",
+        "Save versions, settings, quality, latency and cost for each run."
+      ],
+      "laterOrExclude": [
+        "No new agent framework just to replace working orchestration."
+      ],
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1"
+    },
+    {
+      "week": 2,
+      "topic": "Inference costs & bottlenecks",
+      "techniques": [
+        [
+          "Prefill / decode",
+          "read the prompt / generate the answer"
+        ],
+        [
+          "KV cache",
+          "temporary attention memory"
+        ],
+        [
+          "TTFT / ITL",
+          "first-token wait / later-token gaps"
+        ]
+      ],
+      "built": "Prompt/output limits, token accounting and total call timing.",
+      "missing": "Real serving benchmarks; the adapter does not measure token-stream timing.",
+      "recommendation": [
+        "Benchmark short and long prompts under increasing load.",
+        "Separate queue time, full response time and actual token timing."
+      ],
+      "laterOrExclude": [
+        "Do not estimate TTFT from complete-response latency."
+      ],
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2"
+    },
+    {
+      "week": 3,
+      "topic": "vLLM inside one worker",
+      "techniques": [
+        [
+          "vLLM",
+          "model-serving engine"
+        ],
+        [
+          "Chunked prefill",
+          "split long prompts into smaller scheduling chunks"
+        ],
+        [
+          "Prefix caching",
+          "reuse identical prompt-prefix computation"
+        ]
+      ],
+      "built": "An OpenAI-compatible model client.",
+      "missing": "A validated engine/model/host combination and measured capacity.",
+      "recommendation": [
+        "Evaluate vLLM first if the named K2 candidate is compatible.",
+        "Then test one cache or scheduling change with quality held constant."
+      ],
+      "laterOrExclude": [
+        "TensorRT only for a measured need.",
+        "No custom GPU engine; no assumed cache speedup."
+      ],
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3"
+    },
+    {
+      "week": 4,
+      "topic": "Dynamo around workers",
+      "techniques": [
+        [
+          "Dynamo",
+          "runtime around model workers"
+        ],
+        [
+          "KV-aware routing",
+          "choose a worker with reusable cache"
+        ],
+        [
+          "P/D split + NIXL",
+          "separate prompt/answer workers and transfer cache"
+        ]
+      ],
+      "built": "Sourcing case workers and durable orchestration.",
+      "missing": "A model-serving fleet; case workers are a different layer.",
+      "recommendation": [
+        "Start with one validated model replica.",
+        "Measure its capacity and explain the limit."
+      ],
+      "laterOrExclude": [
+        "Dynamo or a P/D split only after measured interference or fleet demand justifies transfer and operating costs."
+      ],
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4"
+    },
+    {
+      "week": 5,
+      "topic": "Parallelism & scheduling labs",
+      "techniques": [
+        [
+          "Data / pipeline parallelism",
+          "replicate work / split model stages"
+        ],
+        [
+          "FIFO / SJF / EDF",
+          "arrival / shortest-job / earliest-deadline scheduling"
+        ]
+      ],
+      "built": "Finite work budgets and case leases.",
+      "missing": "GPU memory fit, queue fairness and safe concurrency measurements.",
+      "recommendation": [
+        "Prove the candidate fits one GPU.",
+        "From Lab 08, test one queue policy if long tasks delay short ones."
+      ],
+      "laterOrExclude": [
+        "No distributed training for the current build.",
+        "Do not treat five agents as five GPU shards."
+      ],
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5"
+    },
+    {
+      "week": 6,
+      "topic": "Tensor, pipeline & experts",
+      "techniques": [
+        [
+          "Tensor parallelism",
+          "split computation inside a layer"
+        ],
+        [
+          "Expert parallelism",
+          "spread a model’s internal expert networks"
+        ],
+        [
+          "Profiling",
+          "find the actual bottleneck"
+        ]
+      ],
+      "built": "One replaceable main-model boundary.",
+      "missing": "A profile of the main model on its candidate host.",
+      "recommendation": [
+        "Profile memory and prompt/generation timing first.",
+        "Validate quality if considering lower precision."
+      ],
+      "laterOrExclude": [
+        "TP/PP/expert splits only for a demonstrated model-fit or capacity need.",
+        "SFT/DPO/LoRA remain later work."
+      ],
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6"
+    },
+    {
+      "week": 7,
+      "topic": "Shared GPUs & admission",
+      "techniques": [
+        [
+          "Admission / quotas",
+          "limit accepted work"
+        ],
+        [
+          "MPS / MIG / time slicing",
+          "different ways to share a GPU"
+        ],
+        [
+          "Placement",
+          "choose where jobs run"
+        ]
+      ],
+      "built": "Budgets, permissions, leases and recovery.",
+      "missing": "Measured model-queue overload and fairness behavior.",
+      "recommendation": [
+        "Set an explicit queue/concurrency limit.",
+        "Show waiting, expiry and rejection; test competing cases."
+      ],
+      "laterOrExclude": [
+        "No GPU grid, MIG or cluster scheduler without a real shared-hardware need."
+      ],
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7"
+    },
+    {
+      "week": 8,
+      "topic": "Context policy & safe serving",
+      "techniques": [
+        [
+          "Context policy",
+          "choose current evidence for the prompt"
+        ],
+        [
+          "Readiness",
+          "model can actually serve"
+        ],
+        [
+          "Shadow / rollback",
+          "test a candidate safely / restore a working release"
+        ]
+      ],
+      "built": "Rule-based ACC, evidence state, receipts and local deployment.",
+      "missing": "Executed main-model comparisons, model readiness and target recovery evidence.",
+      "recommendation": [
+        "Best starting point: compare approved context variants on one fixed model.",
+        "Measure quality, load, full cost and recovery; keep serving and retrieval settings fixed."
+      ],
+      "laterOrExclude": [
+        "No copied teaching top-K limits.",
+        "Do not change the other chat’s reranking work or the approved study counts."
+      ],
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8"
+    },
+    {
+      "week": 9,
+      "topic": "Model vs worker routing",
+      "techniques": [
+        [
+          "Model routing / Switchyard",
+          "choose which model"
+        ],
+        [
+          "Replica routing / Dynamo",
+          "choose which worker serves a model"
+        ]
+      ],
+      "built": "A replaceable client boundary for one runtime model.",
+      "missing": "Evidence that multiple models or replicas improve the outcome.",
+      "recommendation": [
+        "Keep one validated model first.",
+        "Add routing only if labelled tasks show a quality/cost benefit; count every fallback."
+      ],
+      "laterOrExclude": [
+        "No gateway just because the lesson names it.",
+        "Verify current support before selecting Switchyard."
+      ],
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9"
+    },
+    {
+      "week": 10,
+      "topic": "Reliability & infrastructure",
+      "techniques": [
+        [
+          "SLO / error budget",
+          "service target / tolerated failure"
+        ],
+        [
+          "Terraform / Pulumi",
+          "versioned infrastructure changes"
+        ],
+        [
+          "Recovery controls",
+          "timeouts, safe retries and rollback"
+        ]
+      ],
+      "built": "Durable attempts, uncertainty handling, fault tests and local Compose.",
+      "missing": "Target-host recovery, alerts and cloud provisioning evidence.",
+      "recommendation": [
+        "Demonstrate failure and recovery with receipts intact.",
+        "For the agreed cloud scope, prefer one small reviewed Terraform plan."
+      ],
+      "laterOrExclude": [
+        "No blind retry of an uncertain billed call or supplier send.",
+        "No Kubernetes cluster without a need."
+      ],
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10"
+    },
+    {
+      "week": 11,
+      "topic": "The token economy",
+      "techniques": [
+        [
+          "Token amplification",
+          "agent loops multiply calls and context"
+        ],
+        [
+          "API vs GPU hours",
+          "usage billing vs provisioned capacity"
+        ],
+        [
+          "Cost per useful outcome",
+          "cost including failures and idle time"
+        ]
+      ],
+      "built": "Attempt-level usage, budgets and case/role attribution.",
+      "missing": "Observed full costs joined to scored sourcing outcomes.",
+      "recommendation": [
+        "Compare cost per correct, on-time package.",
+        "Count repairs, failed calls, idle hosting and unknown charges."
+      ],
+      "laterOrExclude": [
+        "No savings claim from fewer prompt tokens alone.",
+        "Semantic answer caching is a poor default for changing supplier terms."
+      ],
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11"
+    },
+    {
+      "week": 12,
+      "topic": "Conflicting agent decisions",
+      "techniques": [
+        [
+          "Arbitration",
+          "resolve conflicting agent proposals"
+        ],
+        [
+          "Hard gates",
+          "check mandatory limits before preferences"
+        ],
+        [
+          "Dry run",
+          "inspect a proposal before execution"
+        ]
+      ],
+      "built": "Shared case state, version checks, authority gates and buyer escalation.",
+      "missing": "Scored conflict and stale-state comparisons.",
+      "recommendation": [
+        "Test changed requirements, late replies and conflicting proposals.",
+        "Keep mandatory conditions above commercial ranking."
+      ],
+      "laterOrExclude": [
+        "No extra DevOps/Reliability/Cost product agents by default.",
+        "No weighted vote that waives a must-have."
+      ],
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12"
+    },
+    {
+      "week": 13,
+      "topic": "A complete agentic system",
+      "techniques": [
+        [
+          "Planner + specialists",
+          "coordinate bounded roles"
+        ],
+        [
+          "Scoped tools",
+          "restrict permitted actions"
+        ],
+        [
+          "Outcome evaluation",
+          "score completed work and safe escalation"
+        ]
+      ],
+      "built": "Five roles, workflows, evidence versions and rule-based ACC.",
+      "missing": "Permitted labels, independent scores and the executed main study.",
+      "recommendation": [
+        "Run the approved matched baselines and ACC study.",
+        "Test stale evidence, untrusted supplier instructions and authority limits."
+      ],
+      "laterOrExclude": [
+        "No unconstrained planner or learned-ACC claim.",
+        "Model specialization stays a separate later study."
+      ],
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13"
+    },
+    {
+      "week": 14,
+      "topic": "Demonstration & defence",
+      "techniques": [
+        [
+          "Normal / peak / failure demo",
+          "public outline only"
+        ],
+        [
+          "Technical defence",
+          "justify design and measurements"
+        ]
+      ],
+      "built": "Dated local replay checks for persistence and recovery.",
+      "missing": "A measured main-model demonstration; the full lesson is locked.",
+      "recommendation": [
+        "Prepare a reproducible case, load test and failure/restore demonstration.",
+        "Clearly label real model runs, replay and hypothetical cases."
+      ],
+      "laterOrExclude": [
+        "Do not present replay timing as GPU performance.",
+        "Confirm detailed requirements when Week 14 opens."
+      ],
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=14"
+    }
+  ],
+  "officialReferences": {
+    "prefix": [
+      "vLLM · prefix caching",
+      "https://docs.vllm.ai/en/latest/features/automatic_prefix_caching/"
+    ],
+    "tuning": [
+      "vLLM · optimization and tuning",
+      "https://docs.vllm.ai/en/latest/configuration/optimization/"
+    ],
+    "metrics": [
+      "vLLM · production metrics",
+      "https://docs.vllm.ai/en/latest/usage/metrics/"
+    ],
+    "parallel": [
+      "vLLM · parallelism and scaling",
+      "https://docs.vllm.ai/en/latest/serving/parallelism_scaling/"
+    ],
+    "dynamo": [
+      "NVIDIA Dynamo · disaggregated serving",
+      "https://docs.nvidia.com/dynamo/components/router/disaggregated-serving"
+    ],
+    "dynamo-routing": [
+      "NVIDIA Dynamo · KV-aware routing",
+      "https://docs.nvidia.com/dynamo/cli/kv-aware-routing/overview"
+    ],
+    "probes": [
+      "Kubernetes · startup, readiness and liveness",
+      "https://kubernetes.io/docs/concepts/workloads/pods/probes/"
+    ],
+    "otel": [
+      "OpenTelemetry · Python instrumentation",
+      "https://opentelemetry.io/docs/languages/python/instrumentation/"
+    ],
+    "mlflow": [
+      "MLflow · experiment tracking",
+      "https://mlflow.org/docs/latest/ml/tracking/"
+    ],
+    "terraform": [
+      "Terraform · review an execution plan",
+      "https://developer.hashicorp.com/terraform/cli/commands/plan"
+    ],
+    "prometheus": [
+      "Prometheus · metrics and alerting",
+      "https://prometheus.io/docs/introduction/overview/"
+    ],
+    "grafana": [
+      "Grafana · dashboards",
+      "https://grafana.com/docs/grafana/latest/visualizations/dashboards/"
+    ],
+    "course": [
+      "AI Hub · public course overview",
+      "https://agent-as-a-service-five.vercel.app/ai-in-production-course.html"
+    ]
+  },
+  "scope": "Condensed existing separate review only; no new product scope or results.",
+  "previousDetailedReview": "history/before-table-2026-10-21/index.html"
+}

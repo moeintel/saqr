@@ -1,0 +1,50 @@
+{
+  "date": "2026-10-21",
+  "authorization": "Multi-select header filters; preserve saved choices, resizable columns and Master.",
+  "before": "One category per header.",
+  "after": "Checkbox menus in headers four and six. Add + Test shows either category; the headers still intersect.",
+  "semantics": {
+    "withinHeader": "OR",
+    "betweenHeaders": "AND",
+    "emptySelection": "All",
+    "reset": "Show all in either menu; week links and the empty-result button clear both filters.",
+    "persistence": "Filters are temporary. Existing decisions and width preferences are unchanged."
+  },
+  "copyFieldsUnchanged": 738,
+  "weeks": 14,
+  "concepts": 80,
+  "columns": 6,
+  "resizeScriptUnchanged": true,
+  "structuredReviewUnchanged": true,
+  "masterMatchesLock": true,
+  "browserCheck": {
+    "status": "Passed",
+    "headerFilters": [
+      4,
+      6
+    ],
+    "checkboxOptions": 17,
+    "addPlusTestVisibleRows": 38,
+    "addPlusTestPlusKeepVisibleRows": 68,
+    "testAfterRemovingAddVisibleRows": 29,
+    "emptyHeaderSelectionShowsAll80": true,
+    "personalHeaderMultipleSelections": true,
+    "withinHeaderUsesAnySelectedCategory": true,
+    "betweenHeadersRequiresBoth": true,
+    "clearingPersonalHeaderPreservesRecommendationSelections": true,
+    "emptyResultShowAllClearsBoth": true,
+    "escapeDismissesMenu": true,
+    "openingOneMenuClosesOther": true,
+    "weekNavigationClearsFilters": true,
+    "allWeekHeadingsAndRowspansCorrect": true,
+    "columnAlignmentPreserved": true,
+    "all80PersonalDecisionsUnchangedAfterReload": true,
+    "noPersonalDecisionsModifiedDuringTests": true,
+    "savedWidthsUnchangedAfterReload": true,
+    "resizeHandles": 5,
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "preview": "preview.png",
+    "previewState": "Column four: Add + Test selected; 38 concepts. Column six: all personal choices."
+  }
+}

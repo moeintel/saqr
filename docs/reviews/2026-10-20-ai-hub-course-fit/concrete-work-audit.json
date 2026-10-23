@@ -1,0 +1,1161 @@
+{
+  "date": "2026-10-22",
+  "authorization": "Explain Keep, Build / change if included, and Done when for all eighty concepts while preserving preferences, layout and Master.",
+  "weeks": 14,
+  "concepts": 80,
+  "columns": 6,
+  "records": {
+    "01.01": {
+      "title": "Production lifecycle & inference harness",
+      "workType": "need",
+      "previousAction": "Finish research → RFQs/replies → comparison → buyer-approved outcome. Keep the harness.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "The durable case, coordinator, specialist tools and action receipts.",
+        "build": "Complete the five-agent journey using one shared Outlook integration and buyer-approval flow.",
+        "done": "A supported pilot completes the journey; interruption/gap cases resume or block honestly, with every action traceable."
+      },
+      "wordCount": 37,
+      "priorStructuredDataUnchanged": true
+    },
+    "01.02": {
+      "title": "Transformer, tokens & attention",
+      "workType": "need",
+      "previousAction": "Apply tokenizer/context limits to briefs and quote extraction; use existing models.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing generation and retrieval models; keep their internals with their providers/libraries.",
+        "build": "Document model context limits; verify existing brief/quote preparation handles oversized documents and fix exposed gaps.",
+        "done": "Long-document checks preserve mandatory conditions or show what cannot fit; oversized input never disappears silently."
+      },
+      "wordCount": 41,
+      "priorStructuredDataUnchanged": true
+    },
+    "01.03": {
+      "title": "Prefill / decode & bottlenecks",
+      "workType": "need",
+      "previousAction": "Measure retrieval, queues and model calls; compare long inputs versus outputs.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing total model-call, retrieval and usage records.",
+        "build": "Complete one per-case timing breakdown for queueing, retrieval and model calls; add engine-stage timings where exposed.",
+        "done": "A slow case can be traced to a stage; unavailable provider timings are labelled unavailable."
+      },
+      "wordCount": 38,
+      "priorStructuredDataUnchanged": true
+    },
+    "01.04": {
+      "title": "KV cache, prefix reuse & placement",
+      "workType": "class",
+      "previousAction": "Test isolated prefix reuse if exposed; keep changing evidence current.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "The API baseline and current evidence/freshness checks.",
+        "build": "Use one shared prefix-cache comparison with repeated role instructions and changing case evidence.",
+        "done": "A cache-off/on report records answer checks, waiting and resource use; private case boundaries remain intact."
+      },
+      "wordCount": 35,
+      "priorStructuredDataUnchanged": true
+    },
+    "01.05": {
+      "title": "Parallelism, MoE & disaggregation overview",
+      "workType": "class",
+      "previousAction": "Test with Manzoor. Compare one GPU if the model fits; choose production hosting afterward.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "The current API path and local CPU retrieval.",
+        "build": "Prepare one shared two-GPU serving comparison with Manzoor through the existing Model Service.",
+        "done": "Hardware/model feasibility and results are recorded; compare one GPU where feasible and make production hosting a separate decision."
+      },
+      "wordCount": 39,
+      "priorStructuredDataUnchanged": true
+    },
+    "01.06": {
+      "title": "SLO, throughput & goodput",
+      "workType": "need",
+      "previousAction": "Track supported case completion, waiting, failures and full cost.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing durations, attempts, failures and incomplete-case records.",
+        "build": "Define useful completion and acceptable waiting, then add an outcome summary per sourcing case.",
+        "done": "A scored report distinguishes correct/on-time, late, failed and incomplete cases against declared targets."
+      },
+      "wordCount": 34,
+      "priorStructuredDataUnchanged": true
+    },
+    "01.07": {
+      "title": "MLflow, experiment tracking, registry & releases",
+      "workType": "check",
+      "previousAction": "Keep versioned comparisons and rollback records; add MLflow only if useful.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Pinned manifests, config versions, receipts and existing comparison records.",
+        "build": "Complete a run/release manifest linking model, prompt, code, data and results; add MLflow only if files become inadequate.",
+        "done": "A comparison is repeatable and a changed result is traceable to its inputs; rollback retains usage history."
+      },
+      "wordCount": 44,
+      "priorStructuredDataUnchanged": true
+    },
+    "02.01": {
+      "title": "GPU memory & KV growth",
+      "workType": "class",
+      "previousAction": "Measure class GPU memory at realistic context/concurrency; confirm hardware/model first.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "The current API baseline and saved sourcing workloads.",
+        "build": "Add a memory sweep to the shared class benchmark: realistic document lengths/concurrency after confirming hardware/model fit.",
+        "done": "A table shows memory use, failures and feasible concurrency; unsupported configurations are recorded rather than promised."
+      },
+      "wordCount": 40,
+      "priorStructuredDataUnchanged": true
+    },
+    "02.02": {
+      "title": "Continuous batching",
+      "workType": "class",
+      "previousAction": "Try supported engine batching in class; measure throughput and buyer waits.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Current application queues and the API baseline.",
+        "build": "Configure supported continuous batching in the class engine; compare a few batch/concurrency settings.",
+        "done": "The report shows completed work, buyer waiting and memory/errors for each setting; no custom batching engine is required."
+      },
+      "wordCount": 38,
+      "priorStructuredDataUnchanged": true
+    },
+    "02.03": {
+      "title": "PagedAttention",
+      "workType": "class",
+      "previousAction": "Inspect the class engine’s paging support; measure capacity. Do not build an allocator.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "The current API path and bounded local retrieval.",
+        "build": "Check selected-engine paging support; compare its memory settings through the shared memory sweep, using its allocator.",
+        "done": "Support is confirmed and a capacity/memory comparison is recorded, or the technique is explicitly marked unavailable."
+      },
+      "wordCount": 40,
+      "priorStructuredDataUnchanged": true
+    },
+    "02.04": {
+      "title": "Prefix caching & long context",
+      "workType": "class",
+      "previousAction": "Separate stable instructions from current evidence; test supported cache reuse.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Native evidence dates/access checks and current role instructions.",
+        "build": "Extend the shared prefix-cache comparison with long quotations: stable instructions first, current evidence supplied separately.",
+        "done": "Changed prices/requirements reach the model correctly; the report measures long-context waits and memory without treating reuse as freshness proof."
+      },
+      "wordCount": 42,
+      "priorStructuredDataUnchanged": true
+    },
+    "02.05": {
+      "title": "Engine vs runtime",
+      "workType": "need",
+      "previousAction": "Assign owners for the app, data, queues, model host, updates and outages. Keep existing workers.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing API, collection, research and retrieval workers.",
+        "build": "Write the target ownership/runbook map: who operates the app, database, queues, model host, updates and incidents.",
+        "done": "A worker/database/model outage has a named responsible role and a rehearsable recovery step; no GPU fleet is assumed."
+      },
+      "wordCount": 41,
+      "priorStructuredDataUnchanged": true
+    },
+    "02.06": {
+      "title": "Router, P/D, NIXL, KVBM & Planner",
+      "workType": "defer",
+      "previousAction": "Learn the chain; use components only if the chosen class/production setup needs them.",
+      "previousCondition": "Multiple owned pools with a measured need.",
+      "implementationPlan": {
+        "keep": "The finite case coordinator and simple serving baseline.",
+        "build": "No fleet stack now. If multiple serving pools become necessary, configure only their required routing/transfer component.",
+        "done": "The deferred decision has a measured trigger; any later component has a bounded comparison against the simple baseline."
+      },
+      "wordCount": 42,
+      "priorStructuredDataUnchanged": true
+    },
+    "02.07": {
+      "title": "Failure, observability & prompt cost",
+      "workType": "check",
+      "previousAction": "Join existing records per case; alert on repeated failure and exhausted budgets.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Saved checkpoint timings, action IDs and model/HTTP usage.",
+        "build": "Join those records into one case timeline; fill missing queue/error/cost fields and actionable alerts.",
+        "done": "A failed or budget-stopped case can be explained from redacted records, including uncertain or unavailable costs."
+      },
+      "wordCount": 38,
+      "priorStructuredDataUnchanged": true
+    },
+    "03.01": {
+      "title": "Fair serving benchmark",
+      "workType": "class",
+      "previousAction": "Benchmark the two-GPU class setup and API on matched sourcing tasks; compare feasible baselines.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "The existing Model Service interface and API baseline.",
+        "build": "Configure a feasible class endpoint behind Model Service; freeze matched sourcing tasks, scoring and run settings.",
+        "done": "A repeatable API/class comparison records quality, waiting, errors and paid-cost assumptions; hardware/model differences are explicit."
+      },
+      "wordCount": 39,
+      "priorStructuredDataUnchanged": true
+    },
+    "03.02": {
+      "title": "PagedAttention & memory reuse",
+      "workType": "class",
+      "previousAction": "Inspect class-engine memory/preemption; tune only demonstrated pressure.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Model Service and existing local retrieval bounds.",
+        "build": "Record allocation/preemption/recomputation counters where supported; vary one memory/concurrency setting at a time.",
+        "done": "The report identifies whether memory pressure causes delays or repeated work, including configurations that fail."
+      },
+      "wordCount": 34,
+      "priorStructuredDataUnchanged": true
+    },
+    "03.03": {
+      "title": "Continuous batching & chunked prefill",
+      "workType": "class",
+      "previousAction": "Compare supported batching/prefill settings on mixed class workloads.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "The API baseline, scorer batches and call deadlines.",
+        "build": "Extend the shared batching comparison with mixed short/long tasks and supported chunked-prefill settings.",
+        "done": "The report shows who benefits or slows down; retain only settings meeting declared quality/waiting targets."
+      },
+      "wordCount": 36,
+      "priorStructuredDataUnchanged": true
+    },
+    "03.04": {
+      "title": "Automatic prefix caching",
+      "workType": "class",
+      "previousAction": "Compare supported cache off/on using matched documents and output checks.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Current role instructions and case evidence isolation.",
+        "build": "Add a supported prefix-cache off/on configuration and a repeatable prompt set; keep current evidence distinct.",
+        "done": "Repeat runs report waiting/resource changes and output checks, including no benefit; cross-case data remains isolated."
+      },
+      "wordCount": 37,
+      "priorStructuredDataUnchanged": true
+    },
+    "03.05": {
+      "title": "TensorRT, compilation & ONNX",
+      "workType": "check",
+      "previousAction": "Keep CPU/ONNX; consider LLM conversion only after profiling.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "The pinned local CPU/ONNX scorer and its existing checks.",
+        "build": "Run existing scorer checks. Consider main-LLM conversion only after profiling identifies a bottleneck and a supported conversion path.",
+        "done": "Existing scoring remains correct; any conversion has a repeatable quality/resource comparison before adoption."
+      },
+      "wordCount": 40,
+      "priorStructuredDataUnchanged": true
+    },
+    "03.06": {
+      "title": "Lab load matrix & streaming metrics",
+      "workType": "class",
+      "previousAction": "Run short/long sourcing tasks at rising concurrency on the class setup. Save timings/errors.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing call/retrieval timings and comparison tools.",
+        "build": "Add a short/long-input and concurrency matrix with per-request timings, errors and supported token-stream measurements.",
+        "done": "Normal/busy results include waiting distributions and unfinished work; unavailable first-token/token-gap metrics are labelled missing."
+      },
+      "wordCount": 34,
+      "priorStructuredDataUnchanged": true
+    },
+    "04.01": {
+      "title": "Engine / Dynamo runtime boundary",
+      "workType": "check",
+      "previousAction": "Keep Saqr’s coordinator; define host ownership. Dynamo remains optional for owned serving.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Saqr’s case coordinator and replaceable Model Service.",
+        "build": "Complete the app-to-model deployment/ownership boundary; add Dynamo only if a measured owned-serving requirement justifies it.",
+        "done": "Case recovery and model hosting have separate responsibilities; a five-agent business workflow does not require five model workers."
+      },
+      "wordCount": 40,
+      "priorStructuredDataUnchanged": true
+    },
+    "04.02": {
+      "title": "KV-aware routing",
+      "workType": "class",
+      "previousAction": "Try KV routing only with separate class replicas; defer production adoption.",
+      "previousCondition": "Separate replicas and repeated prefixes.",
+      "implementationPlan": {
+        "keep": "The single model route and repeated role instructions.",
+        "build": "Only if separate replicas fit, configure supported KV-aware routing and compare it with simple worker routing.",
+        "done": "The report compares queue waits and prefix reuse; a single model split over two GPUs is marked inapplicable."
+      },
+      "wordCount": 42,
+      "priorStructuredDataUnchanged": true
+    },
+    "04.03": {
+      "title": "Prefill/decode disaggregation",
+      "workType": "class",
+      "previousAction": "Consider a class P/D split only if model fit/transfer support allow; keep a simple baseline.",
+      "previousCondition": "Supported setup with measurable prompt interference.",
+      "implementationPlan": {
+        "keep": "The API baseline and prompt-heavy research inputs.",
+        "build": "If model fit, transfer support and observed prompt interference justify it, configure one prefill/decode split experiment.",
+        "done": "Matched runs include transfer overhead, waiting and resources; unsupported or worse-performing splits are recorded without production adoption."
+      },
+      "wordCount": 40,
+      "priorStructuredDataUnchanged": true
+    },
+    "04.04": {
+      "title": "NIXL & KV block management",
+      "workType": "class",
+      "previousAction": "Use supported KV transfer only if the chosen class design needs it.",
+      "previousCondition": "A selected design needs cross-worker KV.",
+      "implementationPlan": {
+        "keep": "Application evidence stores and Model Service.",
+        "build": "Only if a selected class design needs cross-worker attention state, configure its supported KV-transfer mechanism.",
+        "done": "Transfers and failure behavior are demonstrated or marked unsupported; no separate NIXL service or supplier-memory system is built."
+      },
+      "wordCount": 39,
+      "priorStructuredDataUnchanged": true
+    },
+    "04.05": {
+      "title": "Planner, Grove/placement & elastic scaling",
+      "workType": "defer",
+      "previousAction": "Keep the class setup simple; consider managed scaling before Planner/Grove.",
+      "previousCondition": "Variable fleet demand exceeds manual management.",
+      "implementationPlan": {
+        "keep": "Finite workers, deadlines and current capacity limits.",
+        "build": "No fleet planner now. If variable owned-fleet demand exceeds simple management, compare managed scaling with a minimal placement setup.",
+        "done": "The deferral/trigger is recorded; a later comparison accounts for startup time, idle resources and queueing."
+      },
+      "wordCount": 41,
+      "priorStructuredDataUnchanged": true
+    },
+    "04.06": {
+      "title": "Fleet failures & agentic load",
+      "workType": "check",
+      "previousAction": "Rehearse failure/restart without duplicate external actions; keep saved state/accounting.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Saved case state, leases, action IDs and known/uncertain usage.",
+        "build": "Complete target restart/failover rehearsals using existing recovery controls; fill only failures those rehearsals expose.",
+        "done": "Interrupted work resumes or stops honestly; external actions are not duplicated and usage history is retained."
+      },
+      "wordCount": 39,
+      "priorStructuredDataUnchanged": true
+    },
+    "05.01": {
+      "title": "GPU anatomy, tensors & collectives",
+      "workType": "class",
+      "previousAction": "Profile class GPU fit and bottlenecks before tuning or buying capacity.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Current CPU measurements and existing comparison tools.",
+        "build": "Create a hardware/model profile recording GPU memory, supported links, model fit and compute/communication bottlenecks.",
+        "done": "The profile explains which two-GPU comparisons are feasible; hardware limits and missing measurements stay explicit."
+      },
+      "wordCount": 36,
+      "priorStructuredDataUnchanged": true
+    },
+    "05.02": {
+      "title": "Data parallelism",
+      "workType": "class",
+      "previousAction": "If replicas fit, compare parallel case serving in class. No distributed training now.",
+      "previousCondition": "Class model fits independent replicas.",
+      "implementationPlan": {
+        "keep": "The API baseline and finite case limits.",
+        "build": "If the model fits each GPU, configure two independent serving replicas and a simple request distributor.",
+        "done": "Concurrent-case throughput, waits and resource use are compared; distributed training and single-answer speedup are not assumed."
+      },
+      "wordCount": 39,
+      "priorStructuredDataUnchanged": true
+    },
+    "05.03": {
+      "title": "Pipeline parallelism",
+      "workType": "class",
+      "previousAction": "Consider class pipeline parallelism if model fit requires it; keep business roles separate.",
+      "previousCondition": "The justified model needs a device split.",
+      "implementationPlan": {
+        "keep": "The API baseline and business-role boundaries.",
+        "build": "Only for a justified model needing a device split, configure supported layer/pipeline placement across class GPUs.",
+        "done": "Fit, transfer time and idle stages are measured against a simpler feasible baseline; the report may recommend dropping the split."
+      },
+      "wordCount": 42,
+      "priorStructuredDataUnchanged": true
+    },
+    "05.04": {
+      "title": "Lab 08 engine selection & KV routing",
+      "workType": "class",
+      "previousAction": "Choose one relevant class comparison with Manzoor; do not adopt every policy.",
+      "previousCondition": "A selectable engine/worker policy solves a measured issue.",
+      "implementationPlan": {
+        "keep": "The API baseline, Model Service and comparison tools.",
+        "build": "With Manzoor, add one engine or worker-policy configuration targeting a measured issue; change one factor.",
+        "done": "A repeatable comparison attributes quality, waiting and resource differences to that choice rather than several simultaneous changes."
+      },
+      "wordCount": 40,
+      "priorStructuredDataUnchanged": true
+    },
+    "05.05": {
+      "title": "FIFO, SJF, priority & EDF",
+      "workType": "check",
+      "previousAction": "Measure waits; add simple priority/aging only if long jobs block short tasks.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing queues, leases and finite job limits.",
+        "build": "Measure queue waits first; add simple priority with aging only where long work demonstrably blocks buyer interactions.",
+        "done": "Mixed short/long tasks show acceptable waits and no starvation; retain the simpler policy if no problem is found."
+      },
+      "wordCount": 42,
+      "priorStructuredDataUnchanged": true
+    },
+    "05.06": {
+      "title": "Adaptive batching / SLO controller",
+      "workType": "defer",
+      "previousAction": "Measure fixed class-engine policies before considering adaptation.",
+      "previousCondition": "Controlled engine with a repeatable fixed-policy limitation.",
+      "implementationPlan": {
+        "keep": "The ACC, case coordinator and fixed engine policies.",
+        "build": "No adaptive batching controller now. If fixed policies repeatedly miss an agreed serving target, prototype one bounded feedback policy.",
+        "done": "The deferred trigger is documented; any later trial measures stability and target violations separately from ACC behavior."
+      },
+      "wordCount": 44,
+      "priorStructuredDataUnchanged": true
+    },
+    "06.01": {
+      "title": "Pipeline stages & bubbles",
+      "workType": "class",
+      "previousAction": "If class uses pipeline parallelism, measure stage waits; business roles are not model stages.",
+      "previousCondition": "Pipeline serving is selected for class.",
+      "implementationPlan": {
+        "keep": "Application stages and the separate business roles.",
+        "build": "Only for selected pipeline serving, add stage/transfer timing and GPU-idle measurements to that experiment.",
+        "done": "The report identifies stage imbalance and transfer delays, or records that pipeline serving was not selected."
+      },
+      "wordCount": 37,
+      "priorStructuredDataUnchanged": true
+    },
+    "06.02": {
+      "title": "Tensor parallelism",
+      "workType": "class",
+      "previousAction": "Try supported tensor parallelism in class; use one GPU as baseline if it fits.",
+      "previousCondition": "Compatible model, engine and GPU link.",
+      "implementationPlan": {
+        "keep": "Model Service and the API baseline.",
+        "build": "With a compatible model, engine and GPU link, configure supported two-GPU tensor parallelism; compare one GPU if feasible.",
+        "done": "Fit, correctness, waits and synchronization overhead are recorded; an infeasible one-GPU baseline is identified explicitly."
+      },
+      "wordCount": 39,
+      "priorStructuredDataUnchanged": true
+    },
+    "06.03": {
+      "title": "MoE, expert parallelism & all-to-all",
+      "workType": "class",
+      "previousAction": "Apply the expert-versus-agent distinction; test expert distribution only with a supported class model/engine.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "The five sourcing roles and replaceable generation model.",
+        "build": "Document whether the chosen class model uses MoE; test supported expert distribution only if that model/setup requires it.",
+        "done": "The record distinguishes neural experts from sourcing agents and reports feasibility/overhead, or marks the distribution test inapplicable."
+      },
+      "wordCount": 43,
+      "priorStructuredDataUnchanged": true
+    },
+    "06.04": {
+      "title": "Hybrid parallelism & topology",
+      "workType": "defer",
+      "previousAction": "Do not assume two GPUs need hybrid parallelism; use a supported topology only when justified.",
+      "previousCondition": "Measured model/demand needs justify distributed ownership.",
+      "implementationPlan": {
+        "keep": "The current API path and local retrieval.",
+        "build": "No hybrid-parallel stack now. Revisit one supported combined layout only if model fit or measured demand requires it.",
+        "done": "The deferral and model/demand trigger are recorded; two available GPUs alone do not activate this work."
+      },
+      "wordCount": 41,
+      "priorStructuredDataUnchanged": true
+    },
+    "06.05": {
+      "title": "Profiling, precision & debugging",
+      "workType": "check",
+      "previousAction": "Profile class serving and retrieval; check quality before precision/model changes.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Pinned model artifacts and existing parity/bounds checks.",
+        "build": "Profile the slow stage; if justified, add one precision/model-representation comparison using the existing evaluation tools.",
+        "done": "Required-condition accuracy is preserved and resource/waiting effects are recorded; a quality regression blocks adoption."
+      },
+      "wordCount": 36,
+      "priorStructuredDataUnchanged": true
+    },
+    "07.01": {
+      "title": "Cluster / request / engine schedulers",
+      "workType": "check",
+      "previousAction": "Define buyer queues/concurrency; map class-engine limits separately. Keep existing leases.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Case leases, worker modes and existing application queues.",
+        "build": "Document case-versus-engine queue limits; expose waiting/concurrency state through the shared buyer-admission controls.",
+        "done": "An operator can identify where a case waits and which limit applies; no cluster scheduler is required."
+      },
+      "wordCount": 37,
+      "priorStructuredDataUnchanged": true
+    },
+    "07.02": {
+      "title": "Time slicing, MPS & MIG",
+      "workType": "defer",
+      "previousAction": "Two GPUs do not require sharing; test MPS/MIG only for a compatible sharing question.",
+      "previousCondition": "Owned GPU sharing is actually needed.",
+      "implementationPlan": {
+        "keep": "Current CPU retrieval and external generation.",
+        "build": "No GPU-sharing layer now. If shared accelerators become necessary, evaluate one hardware-supported sharing mode.",
+        "done": "The deferral is recorded; any later trial checks interference and isolation before shared buyer use."
+      },
+      "wordCount": 35,
+      "priorStructuredDataUnchanged": true
+    },
+    "07.03": {
+      "title": "Quotas, priorities & admission",
+      "workType": "need",
+      "previousAction": "Extend existing caps into visible waiting and fair buyer concurrency.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing case budgets, allowances, leases and deadline guards.",
+        "build": "Complete per-buyer/team admission limits with visible queue/overload states and a fair concurrency policy.",
+        "done": "Concurrent pilot cases cannot consume another buyer’s budget; waiting/rejection is explicit and admitted work respects limits."
+      },
+      "wordCount": 37,
+      "priorStructuredDataUnchanged": true
+    },
+    "07.04": {
+      "title": "Preemption & cancellation",
+      "workType": "check",
+      "previousAction": "Keep pause/cancel receipts; show in-flight work and reconcile uncertain calls before retry.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Pause/cancel receipts and known/uncertain charge records.",
+        "build": "Complete in-flight status and reconcile-before-retry behavior around existing interruption controls.",
+        "done": "Stopping prevents new dispatch; running/uncertain calls remain visible and retries cannot erase or blindly duplicate charges."
+      },
+      "wordCount": 32,
+      "priorStructuredDataUnchanged": true
+    },
+    "07.05": {
+      "title": "Gang placement, fragmentation & topology",
+      "workType": "defer",
+      "previousAction": "Allocate class devices simply; no gang scheduler for launch.",
+      "previousCondition": "Real multi-GPU placement complexity appears.",
+      "implementationPlan": {
+        "keep": "Finite application jobs and current worker controls.",
+        "build": "No gang scheduler for launch. If real multi-device jobs compete, evaluate an existing placement tool before adding infrastructure.",
+        "done": "The exclusion and revisit trigger are recorded; a later trial demonstrates placement/fairness on the actual constrained workload."
+      },
+      "wordCount": 42,
+      "priorStructuredDataUnchanged": true
+    },
+    "08.01": {
+      "title": "Engine, model server, platform & replica",
+      "workType": "need",
+      "previousAction": "Keep Model Service; test two-GPU serving in class. Choose production hosting from privacy/support/cost results.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Model Service, the API path and pinned retrieval artifacts.",
+        "build": "Complete the shared class endpoint comparison and a hosting decision record covering privacy, quality, support and full cost.",
+        "done": "A feasible host has named operating responsibility and evidence for its limits; class access is not treated as a production commitment."
+      },
+      "wordCount": 48,
+      "priorStructuredDataUnchanged": true
+    },
+    "08.02": {
+      "title": "Startup, liveness, readiness & draining",
+      "workType": "need",
+      "previousAction": "Add dependency readiness and graceful shutdown to the chosen deployment; Kubernetes optional.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing application/auth health checks and finite workers.",
+        "build": "Add target dependency-readiness checks and graceful shutdown: stop new work, settle or retain in-flight state, then exit.",
+        "done": "Startup/outage/shutdown rehearsals keep unready dependencies from accepting new work and preserve case/usage records."
+      },
+      "wordCount": 37,
+      "priorStructuredDataUnchanged": true
+    },
+    "08.03": {
+      "title": "Cold starts, warm replicas & startup budget",
+      "workType": "class",
+      "previousAction": "Measure class cold/warm serving; keep idle workers warm only if latency warrants it.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Current local model reuse and call timings.",
+        "build": "Add controlled cold/warm startup runs and a warm-capacity cost comparison to the class benchmark.",
+        "done": "First-request waits and idle-resource assumptions are recorded; any warm-capacity choice follows declared response needs."
+      },
+      "wordCount": 35,
+      "priorStructuredDataUnchanged": true
+    },
+    "08.04": {
+      "title": "Rolling, blue-green, canary, shadow & rollback",
+      "workType": "need",
+      "previousAction": "Stage releases; preserve case compatibility and rollback. Suppress external actions in shadow tests.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Versioned manifests, local recovery and existing compatibility guards.",
+        "build": "Complete one staged target release/rollback procedure; use the simplest suitable rollout method and suppress shadow external actions.",
+        "done": "A bad staged release can be contained and recovered without losing current case/usage history or sending duplicate messages."
+      },
+      "wordCount": 43,
+      "priorStructuredDataUnchanged": true
+    },
+    "08.05": {
+      "title": "Model choice, classifiers, cascade & fallback",
+      "workType": "class",
+      "previousAction": "Keep one-model baseline; try a cheaper model only for a proven adequate task.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "One runtime generation model plus the working retrieval models.",
+        "build": "Add one offline/class task comparison between the baseline and a cheaper candidate through Model Service; keep routing experimental.",
+        "done": "The comparison includes condition errors, fallback effort, waiting and full cost; a failed quality check prevents promotion."
+      },
+      "wordCount": 44,
+      "priorStructuredDataUnchanged": true
+    },
+    "08.06": {
+      "title": "Cache mechanisms & semantic similarity thresholds",
+      "workType": "check",
+      "previousAction": "Keep guarded caches. Avoid semantic reuse for prices/availability/approvals; trial stable, low-risk text only.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing permission/version-bound evidence caches and freshness controls.",
+        "build": "Verify invalidation for changed evidence/access. Only trial semantic answer reuse on separately identified stable, low-risk text.",
+        "done": "Changed prices, permissions or requirements cannot reuse an old answer; any optional reuse reports false matches and benefit."
+      },
+      "wordCount": 41,
+      "priorStructuredDataUnchanged": true
+    },
+    "08.07": {
+      "title": "RAG, top-K, reranking, adaptive retrieval & packing",
+      "workType": "check",
+      "previousAction": "Keep working local hybrid/TinyBERT. Test labelled relevance, condition coverage, waiting and cost before production adoption.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Working hybrid/vector retrieval, TinyBERT and existing comparison tools.",
+        "build": "Complete independent query/condition labels; run the existing lexical, vector/hybrid and reranking comparisons before tuning stages.",
+        "done": "A reproducible report shows relevance, missed conditions, waiting and cost; it supports keep/tune/drop choices without inventing gains."
+      },
+      "wordCount": 40,
+      "priorStructuredDataUnchanged": true
+    },
+    "08.08": {
+      "title": "Cost minimization with quality/latency constraints",
+      "workType": "need",
+      "previousAction": "Join scored outcomes to existing usage; compare approved context policies.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing model/retrieval usage and the approved ACC study design.",
+        "build": "Join independently scored outcomes to full case cost; execute the four-variant, 240-run study when data/endpoint are ready.",
+        "done": "The report compares condition errors, interventions, waiting and full cost across variants; unexecuted runs remain unreported."
+      },
+      "wordCount": 42,
+      "priorStructuredDataUnchanged": true
+    },
+    "08.09": {
+      "title": "Worker policies, gateway telemetry & failure tests",
+      "workType": "check",
+      "previousAction": "Keep traces and repairs; add queue times, dependency errors and burst/failure tests.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Current traces, bounded correction and recorded offline report repairs.",
+        "build": "Fill queue/dependency visibility gaps and add target failure/burst rehearsals to the existing regression work.",
+        "done": "Injected dependency, overload and restart failures have inspectable outcomes without unsafe retries or private-text leakage."
+      },
+      "wordCount": 38,
+      "priorStructuredDataUnchanged": true
+    },
+    "08.10": {
+      "title": "LoRA adapters",
+      "workType": "defer",
+      "previousAction": "Keep later scope; consider LoRA after labelled failures survive simpler fixes.",
+      "previousCondition": "Enough data for a repeatable task-specific failure.",
+      "implementationPlan": {
+        "keep": "The base model and evidence/prompt/control improvements.",
+        "build": "No training now. In later capstone work, prepare permitted labels and one adapter trial only for persistent task-specific errors.",
+        "done": "Deferral is recorded; any later held-out comparison checks quality/cost and never treats training as refreshed supplier evidence."
+      },
+      "wordCount": 42,
+      "priorStructuredDataUnchanged": true
+    },
+    "08.11": {
+      "title": "Model multiplexing",
+      "workType": "defer",
+      "previousAction": "Keep current separation; defer a multiplexing layer.",
+      "previousCondition": "Several owned models show measured idle waste.",
+      "implementationPlan": {
+        "keep": "Current retrieval/generation separation and simple hosting.",
+        "build": "No multiplexing layer now. If several justified owned models waste idle memory, evaluate supported model loading/eviction.",
+        "done": "The trigger is measured; a later trial reports memory savings, cold waits and contention before an adoption decision."
+      },
+      "wordCount": 40,
+      "priorStructuredDataUnchanged": true
+    },
+    "08.12": {
+      "title": "Scale to zero / paused sessions",
+      "workType": "class",
+      "previousAction": "Test only on a provisioned endpoint; class GPUs are not automatically pauseable hosting.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "The current API and finite application-work controls.",
+        "build": "Only on a provisioned host that supports pausing, add an isolated pause/resume timing and billing comparison.",
+        "done": "Recorded host billing actually changes and restart waits are measured; unsupported/free-class allocation is marked inapplicable."
+      },
+      "wordCount": 38,
+      "priorStructuredDataUnchanged": true
+    },
+    "08.13": {
+      "title": "Capacity, target utilization & failure headroom",
+      "workType": "need",
+      "previousAction": "Measure class concurrent cases and useful work; separate collection quotas from inference capacity.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing usage, errors and incomplete-case records.",
+        "build": "Produce a pilot-capacity sheet with concurrency limits, useful completion and reserved failure headroom.",
+        "done": "Declared quality/waiting targets bound the chosen capacity; collection quotas are kept separate from inference capacity."
+      },
+      "wordCount": 34,
+      "priorStructuredDataUnchanged": true
+    },
+    "09.01": {
+      "title": "Switchyard / model routing",
+      "workType": "class",
+      "previousAction": "Keep the one-model baseline; test one task split in class/offline before considering Switchyard.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "The single-model baseline and existing Model Service.",
+        "build": "Reuse the shared task/model comparison for one experimental routing rule; consider Switchyard only if the simpler prototype proves inadequate.",
+        "done": "Every routing/fallback decision is auditable and its quality, waiting and full correction-inclusive cost are compared with the baseline."
+      },
+      "wordCount": 44,
+      "priorStructuredDataUnchanged": true
+    },
+    "09.02": {
+      "title": "Dynamo / KV-aware worker routing",
+      "workType": "class",
+      "previousAction": "Try worker routing only with separate replicas; a model split across GPUs offers no replica choice.",
+      "previousCondition": "Class setup uses multiple independent replicas.",
+      "implementationPlan": {
+        "keep": "Model Service and saved research workloads.",
+        "build": "Use the shared replica-routing experiment to compare simple versus KV-aware worker selection, only with separate independent replicas.",
+        "done": "The trace identifies worker, queue and reuse outcomes; a single split replica is recorded as having no routing choice."
+      },
+      "wordCount": 42,
+      "priorStructuredDataUnchanged": true
+    },
+    "09.03": {
+      "title": "P/D pools, Planner & proactive scaling",
+      "workType": "defer",
+      "previousAction": "Keep class setup simple; consider pool scaling after demand/startup measurements.",
+      "previousCondition": "Recurring bursts justify owned pool scaling.",
+      "implementationPlan": {
+        "keep": "Finite jobs, the current API path and recorded call timings.",
+        "build": "No proactive pool scaler now. If recurring bursts justify owned pools, compare a simple scaling rule against fixed capacity.",
+        "done": "The deferred trigger is recorded; a later trial includes startup delay, idle cost and late-capacity failures."
+      },
+      "wordCount": 45,
+      "priorStructuredDataUnchanged": true
+    },
+    "09.04": {
+      "title": "DevOps agent & guarded changes",
+      "workType": "check",
+      "previousAction": "Keep reviewed deploy/restore steps and approval for consequential changes. No operations agent is needed now.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing versioned deploy/recovery steps and approval boundaries.",
+        "build": "Complete dry-run, backup, deploy and restore instructions with an approval checkpoint; fill missing steps without adding an infrastructure agent.",
+        "done": "A rehearsed change/rollback preserves database and usage receipts; unsafe or unapproved changes stop before application."
+      },
+      "wordCount": 41,
+      "priorStructuredDataUnchanged": true
+    },
+    "10.01": {
+      "title": "SLI, SLO, SLA, error budget & burn",
+      "workType": "need",
+      "previousAction": "Set a few pilot-based targets/error budgets before contractual guarantees.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Recorded durations, failures and incomplete outcomes.",
+        "build": "Define internal pilot indicators, targets, review windows and an error-budget summary; keep contractual SLAs separate.",
+        "done": "A report computes target misses/budget use from scored outcomes; external guarantees stay bounded by measured evidence."
+      },
+      "wordCount": 37,
+      "priorStructuredDataUnchanged": true
+    },
+    "10.02": {
+      "title": "Timeout, retry, breaker & load shedding",
+      "workType": "check",
+      "previousAction": "Keep bounded retries/reconciliation; add circuit breaking/overload protection only for remaining gaps.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing bounded timeouts, retries, fallbacks and reconciliation.",
+        "build": "Rehearse dependency failures/overload; add a breaker or admission guard only where existing behavior leaves a demonstrated gap.",
+        "done": "Calls stay bounded, progress and uncertain charges survive, and rejected work has an explicit reason without duplicate external actions."
+      },
+      "wordCount": 43,
+      "priorStructuredDataUnchanged": true
+    },
+    "10.03": {
+      "title": "Terraform plan / apply / state",
+      "workType": "check",
+      "previousAction": "Keep versioned deploy recipes; choose one target provisioning path. Terraform only if it improves the host’s simpler path.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Current versioned local API/worker deployment recipes.",
+        "build": "Complete one target deployment definition with secret references, state handling and recovery steps; Terraform is conditional on need.",
+        "done": "A reviewed plan recreates a test environment and a restore rehearsal preserves permissions and usage; simpler host deployment remains acceptable."
+      },
+      "wordCount": 44,
+      "priorStructuredDataUnchanged": true
+    },
+    "10.04": {
+      "title": "Pulumi",
+      "workType": "class",
+      "previousAction": "Compare team/host fit with a simpler alternative; select one infrastructure stack.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing local API/worker deployment recipes.",
+        "build": "Create one Pulumi class example for that scope and compare team/host fit with the simpler alternative.",
+        "done": "The comparison selects one approach or keeps the platform default; two parallel infrastructure stacks are not maintained."
+      },
+      "wordCount": 38,
+      "priorStructuredDataUnchanged": true
+    },
+    "10.05": {
+      "title": "Drift, human gates & recovery",
+      "workType": "check",
+      "previousAction": "Rehearse target restore preserving current permissions and accumulated usage.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing version checks, recovery controls and usage receipts.",
+        "build": "Complete target drift detection and a restore drill covering current access, case versions and changes made after backup.",
+        "done": "Unexpected drift is visible; recovery neither revives revoked permissions nor silently loses later work/usage history."
+      },
+      "wordCount": 41,
+      "priorStructuredDataUnchanged": true
+    },
+    "11.01": {
+      "title": "Input, output, cached tokens & cost",
+      "workType": "need",
+      "previousAction": "Price input/output tokens, caching, CPU, storage and uncertain calls; free quota is not a pricing basis.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Actual usage receipts, reservations and uncertain-charge records.",
+        "build": "Complete a case-cost report for model tokens, retrieval, CPU/storage and infrastructure; missing rates remain unknown.",
+        "done": "Known charges reconcile to evidence; free quota and unpriced resources are separated from realistic paid operating costs."
+      },
+      "wordCount": 39,
+      "priorStructuredDataUnchanged": true
+    },
+    "11.02": {
+      "title": "Utilization, idle capacity & API/GPU break-even",
+      "workType": "class",
+      "previousAction": "Use class timings/utilization, then price real hosting including idle time and operations.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing IFM/CPU usage records and cost evidence.",
+        "build": "Build an API-versus-GPU comparison sheet using measured utilization plus explicit paid rates, idle time, operations and demand assumptions.",
+        "done": "Break-even conclusions identify their assumptions or remain unresolved; university access is never presented as commercial margin."
+      },
+      "wordCount": 41,
+      "priorStructuredDataUnchanged": true
+    },
+    "11.03": {
+      "title": "Agent token amplification",
+      "workType": "check",
+      "previousAction": "Show stage costs; cap loops, pass only relevant evidence and keep deterministic work outside LLMs.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Per-attempt/stage accounting and deterministic limits.",
+        "build": "Complete per-role/case cost visibility; remove repeated prompts/loops only where current condition-coverage checks remain satisfied.",
+        "done": "The report traces amplification to stages; reduced context or calls do not silently remove mandatory conditions or hide incomplete outcomes."
+      },
+      "wordCount": 39,
+      "priorStructuredDataUnchanged": true
+    },
+    "11.04": {
+      "title": "Caching, batching, quantization & routing tradeoffs",
+      "workType": "class",
+      "previousAction": "Change one optimization at a time: caching, batching, precision or routing. Compare condition accuracy, waits and full cost.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing comparison tools and baseline checks.",
+        "build": "Add one caching, batching, precision or routing configuration to the shared benchmark; freeze all other factors.",
+        "done": "The report isolates quality, waiting and correction-inclusive cost effects, including regressions; no combined-change saving is invented."
+      },
+      "wordCount": 38,
+      "priorStructuredDataUnchanged": true
+    },
+    "11.05": {
+      "title": "Cost agent, allowance & budget decisions",
+      "workType": "check",
+      "previousAction": "Keep deterministic caps; add buyer/team forecasts and alerts, not another LLM cost agent.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Deterministic case budgets and model/HTTP/scorer caps.",
+        "build": "Complete buyer/team forecasts and alerts around those caps; show infrastructure estimates separately and defer a separate LLM cost agent.",
+        "done": "Limits and uncertain reservations survive interruption; estimated, free, known and unpriced spending are clearly distinguished."
+      },
+      "wordCount": 40,
+      "priorStructuredDataUnchanged": true
+    },
+    "12.01": {
+      "title": "One service, DevOps/Reliability/Cost roles",
+      "workType": "need",
+      "previousAction": "Assign responsibilities to team/controls; keep five sourcing agents.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "The five sourcing roles, workflow, Model Service and budget controls.",
+        "build": "Create one operating-responsibility matrix linking deployment, incident, reliability and cost tasks to owners and runbook steps.",
+        "done": "Each duty has a responsible role and escalation/approval boundary; no extra sourcing agent is introduced."
+      },
+      "wordCount": 41,
+      "priorStructuredDataUnchanged": true
+    },
+    "12.02": {
+      "title": "Concurrent proposals & stale observations",
+      "workType": "check",
+      "previousAction": "Reject stale proposals; show which brief/quote change invalidated them.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing revisions, leases, evidence bindings and stale-output guards.",
+        "build": "Complete visible stale-proposal reasons and run brief/quote/evidence-change scenarios through the current guards.",
+        "done": "A changed input blocks stale publication/handover, identifies what changed and preserves prior evidence and usage history."
+      },
+      "wordCount": 36,
+      "priorStructuredDataUnchanged": true
+    },
+    "12.03": {
+      "title": "Arbitration, floors/ceilings & priorities",
+      "workType": "check",
+      "previousAction": "Keep deterministic eligibility/authority gates; rank admissible offers and expose unknowns.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Native qualification gates, commercial arithmetic and weighted scoring.",
+        "build": "Validate the existing offer-comparison view with current evidence; complete missing proof, buyer-weight and scoring explanations where needed.",
+        "done": "Low price cannot bypass failed/unknown must-haves; eligible rankings reproduce from current offers and declared buyer weights."
+      },
+      "wordCount": 41,
+      "priorStructuredDataUnchanged": true
+    },
+    "12.04": {
+      "title": "Human quality gate & reversible plan",
+      "workType": "check",
+      "previousAction": "Keep mandate/buyer gates; complete live routine exchanges within limits. Buyer retains boundary changes and commercial decisions.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing mandate checks, buyer gates and sandbox correspondence.",
+        "build": "Use one shared buyer-approval flow for live routine exchanges, material changes and approved commercial-outcome notices.",
+        "done": "Within-mandate routine messages proceed; boundary changes/commitments require buyer authority and stale approvals cannot authorize new actions."
+      },
+      "wordCount": 39,
+      "priorStructuredDataUnchanged": true
+    },
+    "13.01": {
+      "title": "Planner / orchestrator & specialist execution",
+      "workType": "need",
+      "previousAction": "Keep case/coordinator and quote tools. Validate five-agent handoffs; connect Outlook send/monitor/reply and approved award/rejection notices.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "The case coordinator and existing research, qualification and quotation tools.",
+        "build": "Connect Outlook send/monitor/reply, mandate-bound negotiation, case-thread dashboard and buyer-approved award/rejection notices.",
+        "done": "An authorized pilot completes RFQ→revisions→buyer decision→final notice; messages are traceable and uncertain sends reconcile without duplicates."
+      },
+      "wordCount": 37,
+      "priorStructuredDataUnchanged": true
+    },
+    "13.02": {
+      "title": "Scoped tools & least privilege",
+      "workType": "check",
+      "previousAction": "Keep native role/case permissions; test malicious documents and wrong-case tools; expose only needed actions.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Native role/case/tool permissions and private-local processing.",
+        "build": "Extend existing adversarial checks for hostile documents, wrong-case tools and target integration boundaries; expose only permitted actions.",
+        "done": "Denied access discloses nothing and malicious content cannot grant authority; target tests retain the same case/source boundaries."
+      },
+      "wordCount": 40,
+      "priorStructuredDataUnchanged": true
+    },
+    "13.03": {
+      "title": "Runbook memory, freshness & provenance",
+      "workType": "check",
+      "previousAction": "Keep dates, passages, versions and unreviewed interpretations. Fill gaps through reviewed sources/replies.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Source passages, dates, versions and separate unreviewed interpretations.",
+        "build": "Complete the current evidence/interpretation review and visible gap handling; obtain missing facts only through permitted sources or replies.",
+        "done": "Changed, expired or unsupported claims remain unresolved; recommendations link current permitted support or disclose the exact gap."
+      },
+      "wordCount": 43,
+      "priorStructuredDataUnchanged": true
+    },
+    "13.04": {
+      "title": "Human gates for quality, spend & effects",
+      "workType": "need",
+      "previousAction": "Keep private-local processing; finish exception/spend and approved award/rejection controls before live use.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Mandate, spend, case-version and private-context controls.",
+        "build": "Complete buyer exception/spend/takeover controls and live escalation; bind each final notice to the buyer’s approved decision.",
+        "done": "Stale or changed approvals cannot send; the buyer can pause/take over, and award/rejection notices match the approved outcome."
+      },
+      "wordCount": 40,
+      "priorStructuredDataUnchanged": true
+    },
+    "13.05": {
+      "title": "Outcome/regression evaluation & audited autonomy",
+      "workType": "need",
+      "previousAction": "Score full cases: condition errors, interventions, time and cost. Reuse evaluation tools.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing regression, benchmark and recorded trial tools.",
+        "build": "Extend evaluations to complete case outcomes and buyer interventions, with permitted independent scoring and the shared full-cost comparison.",
+        "done": "A report separates replays, class runs and buyer evidence; claimed improvements have baseline comparisons and unresolved limits stay visible."
+      },
+      "wordCount": 44,
+      "priorStructuredDataUnchanged": true
+    },
+    "14.01": {
+      "title": "Normal / peak / failure demonstration",
+      "workType": "need",
+      "previousAction": "Include planned two-GPU tests, realistic cases and recovery; label delayed-reply replays clearly and confirm Week 14 requirements.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Existing trials, repair evidence and honest Partial states.",
+        "build": "Prepare a normal/busy/failure demo using planned two-GPU runs; label delayed-reply replays and confirm Week 14 requirements with Manzoor.",
+        "done": "The agreed scenarios show recovery/limits, while replayed mail and incomplete live capability are explicitly distinguished."
+      },
+      "wordCount": 41,
+      "priorStructuredDataUnchanged": true
+    },
+    "14.02": {
+      "title": "Technical defence & tradeoffs",
+      "workType": "need",
+      "previousAction": "Record benefit, build, cost, risks and revisit triggers; distinguish class results from production choices.",
+      "previousCondition": "",
+      "implementationPlan": {
+        "keep": "Code, manifests, usage records, trial audits and your saved choices.",
+        "build": "Create a concise decision/claim register linking selected concepts to deliverables, evidence, cost, tradeoffs and revisit conditions.",
+        "done": "Each claim distinguishes proposed, implemented and validated work; pending evidence stays visible and proposal edits await separate approval."
+      },
+      "wordCount": 44,
+      "priorStructuredDataUnchanged": true
+    }
+  },
+  "workTypeCounts": {
+    "need": 19,
+    "check": 23,
+    "class": 29,
+    "defer": 9
+  },
+  "words": {
+    "average": 39.6,
+    "maximum": 48
+  },
+  "meaningChecks": {
+    "existingWorkKeptRatherThanRebuilt": true,
+    "sharedBenchmarkApprovalAndMailWorkReused": true,
+    "engineFeaturesConfiguredRatherThanReimplemented": true,
+    "completionIsNotEvidenceOfBenefit": true,
+    "classAndProductionDecisionsSeparated": true,
+    "hardwareModelOwnershipAndWorkloadConditionsRetained": true,
+    "trainingRemainsLaterCapstone": true,
+    "existingRetrievalComparedBeforeFurtherTuning": true,
+    "liveMailAndBuyerAuthorityStillConditional": true,
+    "noInventedResultsCostsOrTargets": true
+  },
+  "preservation": {
+    "unchangedCopyFields": 720,
+    "newPlanFields": 240,
+    "columnTwoThreeFiveAndPersonalCellsByteIdentical": true,
+    "allPriorConceptDataAndTriggersPreserved": true,
+    "workTypesAndMembershipUnchanged": true,
+    "stylesheetResizeControlsAndTestsByteIdentical": true,
+    "previousViewAndAuditsPreserved": true,
+    "masterMatchesLock": true,
+    "buildAuditNotRefreshed": true
+  },
+  "browserCheck": {
+    "status": "Passed",
+    "concepts": 80,
+    "keepFields": 80,
+    "buildChangeFields": 80,
+    "doneWhenFields": 80,
+    "allConceptsHaveTriplets": true,
+    "savedChoicesPreserved": [
+      [
+        "decision-concept-01-01",
+        "use"
+      ],
+      [
+        "decision-concept-01-02",
+        "later"
+      ],
+      [
+        "decision-concept-01-03",
+        "use"
+      ],
+      [
+        "decision-concept-01-04",
+        "later"
+      ],
+      [
+        "decision-concept-01-05",
+        "test"
+      ],
+      [
+        "decision-concept-01-06",
+        "use"
+      ],
+      [
+        "decision-concept-01-07",
+        "use"
+      ],
+      [
+        "decision-concept-02-02",
+        "use"
+      ],
+      [
+        "decision-concept-02-03",
+        "use"
+      ]
+    ],
+    "filtersPreserved": {
+      "recommendation-filter": [
+        "need"
+      ],
+      "personal-filter": []
+    },
+    "columnWidthsPreserved": [
+      "9.78993%",
+      "14.8433%",
+      "19.0036%",
+      "19.7528%",
+      "21.9896%",
+      "14.6207%"
+    ],
+    "visibleSummary": "19 of 80 concepts · 9 personal choices",
+    "resizeHandles": 5,
+    "noPageHorizontalOverflow": true,
+    "consoleErrors": [],
+    "visualCheck": "First concept shows three labelled work lines in the existing six-column weekly table; no style or control change.",
+    "screenshot": {
+      "path": "preview.png",
+      "sha256": "0cc2c4becc135a078618a30ab4c3540e1f6fc1c5de292f6f8f7c161bc5b9a913"
+    }
+  },
+  "previousArchiveFilesVerified": 15,
+  "changedArchivedFiles": [
+    "index.html",
+    "build_review.py",
+    "review.json",
+    "scope.json",
+    "verification.json",
+    "preview.png"
+  ],
+  "masterSha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+}

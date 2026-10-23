@@ -1,0 +1,24 @@
+{
+  "approved": "2026-10-19",
+  "userInstruction": "ok approved, make this the active Master Proposal and archive v1.10. update the references, keep the course text unchanged, and keep the other chat’s reranking work marked as planned.",
+  "canonicalSource": "docs/reference/SAQR_MASTER_PROPOSAL_V2_0_2026-10-19.md",
+  "canonicalSha256": "994e1704d5fe3eac6ba640c7af1e2f9d805c9aa2ce31e1bbb764e80d07115e19",
+  "approvedBody": "docs/reviews/2026-10-19-master-proposal-v2/master-proposal.json",
+  "scope": [
+    "Activate the exact approved thirteen-section body and references as Master v2.0.",
+    "Archive v1.10, retaining original source/lock bytes and historical provenance.",
+    "Update active authority references and preserve the academic learning-map dependency.",
+    "Preserve course prose/questions/protocols, current header/rail/assets and export bytes.",
+    "Keep reranking planned in the approved Master; do not touch parallel implementation or runtime/defaults."
+  ],
+  "excluded": [
+    "Course rewrites, tab removal, new PDF/PPT exports.",
+    "Reranking, mailbox, collection, model, purchase or training implementation/activation.",
+    "Changes to buyer authority, brand or approved body wording."
+  ],
+  "conceptSourceAnchorsUpdated": 6,
+  "additionalRequiredReferenceSynchronization": [
+    "README.md: current Master citations only",
+    "docs/REPOSITORY_AUTHORITY.md: active source/lock and archive pointers only"
+  ]
+}

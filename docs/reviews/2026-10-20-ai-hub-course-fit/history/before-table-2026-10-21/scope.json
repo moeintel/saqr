@@ -1,0 +1,23 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User requested full recommendations for each week, the most suitable techniques, worthwhile additions, exclusions and an easier read.",
+  "approvedChange": "Expand the separate AI Hub course-fit review; preserve the previous review.",
+  "requiredSynchronization": [
+    "index.html",
+    "review.css",
+    "review.js",
+    "week_recommendations.py",
+    "build_review.py",
+    "review.json",
+    "verification.json"
+  ],
+  "exclusions": [
+    "Master and all proposal wording",
+    "Course text and source documents",
+    "Application code, dependencies and settings",
+    "The other chat’s retrieval/reranking work",
+    "Deployment, model calls, notebooks, quizzes, email and paid operations",
+    "PDF/PPT exports"
+  ],
+  "optionalWorkImplemented": []
+}

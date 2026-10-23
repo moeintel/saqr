@@ -113,6 +113,9 @@ class Database:
                             statement = ""
                     if statement.strip():
                         connection.execute(statement)
+                if version=='029_saved_case_retrieval':
+                    from saqr.storage.directory import InternalDirectory
+                    InternalDirectory(self,None).rebuild_search_projection(connection=connection)
                 connection.execute("INSERT INTO schema_migrations(version,applied_at) VALUES (?,?)", (version, utc_now()))
 
     def execute(self, sql: str, parameters: Sequence[Any] = ()) -> None:

@@ -1,0 +1,41 @@
+{
+  "at": "2026-10-22T18:55:09.831670+00:00",
+  "question_id": "call_a2613d3776cd446e8f71a8d4f7961b23",
+  "answer": "Approve boundary fix and continue (Recommended)",
+  "proposal_sha256": "2beb931e0ff2b822c7d2f4c25d9766ff3c024c96a6b8805fdbf4ee01079a556c",
+  "diff_sha256": "bfba443cba5b64ab8cb18b778e6e99dc41b4171a6654a004646e9a8928688b2d",
+  "scope": {
+    "status": "proposed_not_applied",
+    "created_at": "2026-10-22T18:53:42.487612+00:00",
+    "source_file": "backend/src/saqr/workflows/market_research.py",
+    "before_sha256": "a1260751d2e2d0af19a88fabbdc3491ef2fdf477781354829b7f220d48d968c5",
+    "after_sha256": "4343ed4a8c75aba7fba7926cfda0b60492ae8726db03ee8c81b701a2f50b17e9",
+    "diff_sha256": "bfba443cba5b64ab8cb18b778e6e99dc41b4171a6654a004646e9a8928688b2d",
+    "before": "prompt=CORRECTION_PROMPT+coverage_instruction+json_text(context)",
+    "after": "prompt=CORRECTION_PROMPT+json_text(context)",
+    "cause": "The existing correction prefix ends with the one newline before the JSON context. Appending the new instruction after that delimiter makes the supposed JSON line start with prose. Existing correction parsers and test observer reject it before any real model dispatch.",
+    "effect": "Restore the original exact correction-prefix/context boundary. The complete new schema still requires empty duplicate coverage fields. The normal draft still includes the new coverage instruction. No evidence check, schema, model, provider, allowance or product scope is weakened or expanded.",
+    "tests": "151 relevant isolated checks pass with this one-line candidate, including original correction-flow/report regressions and the new correction JSON-boundary assertion. Preserve the initial failures. Rerun full backend/web verification after application.",
+    "required_synchronization": [
+      "approved one-line source fix",
+      "strengthen existing approved new test_derived_coverage correction test to parse the JSON context",
+      "append exact addendum approval/diff/source hashes and verification to current saved-research-completion governance/review",
+      "refresh current source hashes and successor manifests; retain all predecessor hashes",
+      "continue the same approved one native test only after all checks pass"
+    ],
+    "unchanged_test_bounds": {
+      "preserved_actions": 66,
+      "ceiling": 92,
+      "maximum_new_actions": 26,
+      "maximum_new_model_requests": 24,
+      "active_seconds": 1842.999419,
+      "extra_minutes": 0,
+      "extra_probes": 0,
+      "retry_or_continuation": false,
+      "correction": "Existing one affordable correction with complete re-review; original stop conditions remain"
+    },
+    "exclusions": "616 private suppliers and2414 imported records unchanged; hybrid/TinyBERT on. No crawling, sharing, messages, purchases, handover, Git publishing or extra allowance.",
+    "product_change_applied": false,
+    "new_model_calls": 0
+  }
+}

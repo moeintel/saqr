@@ -1,0 +1,1329 @@
+{
+  "date": "2026-10-22",
+  "authorization": "Simplify concepts and current build without changing saved choices, filters, widths or Master.",
+  "concepts": 80,
+  "weeks": 14,
+  "columns": 6,
+  "records": {
+    "01.01": {
+      "originalCourseName": "Production lifecycle & inference harness",
+      "simpleConcept": {
+        "topic": "Keeping a case moving",
+        "meaning": "Prepare the information, run the AI, check its answer and save the work.",
+        "has": "Saves cases and actions. Earlier research reached Qualification; the latest research test failed.",
+        "missing": "The complete journey through supplier replies and the buyer’s decision."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 52,
+      "visibleWordsAfter": 44
+    },
+    "01.02": {
+      "originalCourseName": "Transformer, tokens & attention",
+      "simpleConcept": {
+        "topic": "How AI reads and writes",
+        "meaning": "The AI uses small pieces of text and their relationships to write an answer.",
+        "has": "Online AI for answers; search tools run on this computer.",
+        "missing": "Evidence from long briefs and quotes that important conditions are not missed."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 42,
+      "visibleWordsAfter": 45
+    },
+    "01.03": {
+      "originalCourseName": "Prefill / decode & bottlenecks",
+      "simpleConcept": {
+        "topic": "Why an answer takes time",
+        "meaning": "The AI first reads your request, then writes its answer. Either can be slow.",
+        "has": "Records total AI-call and search time.",
+        "missing": "A clear breakdown of where the buyer is waiting."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 38,
+      "visibleWordsAfter": 38
+    },
+    "01.04": {
+      "originalCourseName": "KV cache, prefix reuse & placement",
+      "simpleConcept": {
+        "topic": "Reusing unchanged instructions",
+        "meaning": "Keep earlier AI reading work so identical instructions need less processing.",
+        "has": "Uses repeated instructions and checks whether evidence is current.",
+        "missing": "A class comparison showing whether this kind of reuse helps."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 46,
+      "visibleWordsAfter": 37
+    },
+    "01.05": {
+      "originalCourseName": "Parallelism, MoE & disaggregation overview",
+      "simpleConcept": {
+        "topic": "Using two GPUs",
+        "meaning": "GPUs are AI processors. Two can run separate AI copies or share one model’s work.",
+        "has": "Uses online AI and search on this computer.",
+        "missing": "The planned two-GPU class setup and its results."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 40,
+      "visibleWordsAfter": 38
+    },
+    "01.06": {
+      "originalCourseName": "SLO, throughput & goodput",
+      "simpleConcept": {
+        "topic": "Counting useful results",
+        "meaning": "Count work finished correctly and on time, not just how many answers the AI produces.",
+        "has": "Records time, attempts, failures and unfinished work.",
+        "missing": "Human-checked scores for useful, timely case completion."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 39,
+      "visibleWordsAfter": 36
+    },
+    "01.07": {
+      "originalCourseName": "MLflow, experiment tracking, registry & releases",
+      "simpleConcept": {
+        "topic": "Knowing which version worked",
+        "meaning": "Record which AI, instructions and software produced a result so you can compare changes.",
+        "has": "Saved versions, settings and test records.",
+        "missing": "Updated comparison records whenever the software changes."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 37,
+      "visibleWordsAfter": 35
+    },
+    "02.01": {
+      "originalCourseName": "GPU memory & KV growth",
+      "simpleConcept": {
+        "topic": "How much GPU memory is needed",
+        "meaning": "Longer documents and more requests at once use more GPU memory.",
+        "has": "Online AI and search running on this computer.",
+        "missing": "Class GPU details and measurements of what fits."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 35,
+      "visibleWordsAfter": 37
+    },
+    "02.02": {
+      "originalCourseName": "Continuous batching",
+      "simpleConcept": {
+        "topic": "Handling requests together",
+        "meaning": "Let requests share the AI processor, adding new ones as others finish.",
+        "has": "Groups local search work and limits queued jobs.",
+        "missing": "A measured test of this inside the main AI software."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 34,
+      "visibleWordsAfter": 37
+    },
+    "02.03": {
+      "originalCourseName": "PagedAttention",
+      "simpleConcept": {
+        "topic": "Using GPU memory efficiently",
+        "meaning": "Store the AI’s temporary reading work in small blocks to waste less memory.",
+        "has": "Working online AI calls and local search.",
+        "missing": "Check whether the class AI software supports this and how much it helps."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 33,
+      "visibleWordsAfter": 41
+    },
+    "02.04": {
+      "originalCourseName": "Prefix caching & long context",
+      "simpleConcept": {
+        "topic": "Reuse without old facts",
+        "meaning": "Reuse unchanged instructions while still giving the AI the latest quotation and requirements.",
+        "has": "Checks changed evidence, dates and access rights.",
+        "missing": "A reuse-on/off comparison, including changed facts and possible no benefit."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 46,
+      "visibleWordsAfter": 38
+    },
+    "02.05": {
+      "originalCourseName": "Engine vs runtime",
+      "simpleConcept": {
+        "topic": "Who runs each part",
+        "meaning": "One part writes AI answers; other software manages the requests and computers.",
+        "has": "Runs case work and calls an online AI service.",
+        "missing": "Named owners and recovery steps for Saqr and the AI service."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 46,
+      "visibleWordsAfter": 40
+    },
+    "02.06": {
+      "originalCourseName": "Router, P/D, NIXL, KVBM & Planner",
+      "simpleConcept": {
+        "topic": "Managing many AI computers",
+        "meaning": "Send requests between AI computers, move temporary memory and adjust available capacity.",
+        "has": "One case coordinator and a simple online AI connection.",
+        "missing": "The larger system is not built; no current need has been shown."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 42,
+      "visibleWordsAfter": 41
+    },
+    "02.07": {
+      "originalCourseName": "Failure, observability & prompt cost",
+      "simpleConcept": {
+        "topic": "Explaining waits and charges",
+        "meaning": "Keep a history showing what ran, how long it took, what failed and what it cost.",
+        "has": "Saved actions, search times and AI-use records.",
+        "missing": "One readable history; some provider timings and costs are still unknown."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 41,
+      "visibleWordsAfter": 42
+    },
+    "03.01": {
+      "originalCourseName": "Fair serving benchmark",
+      "simpleConcept": {
+        "topic": "Comparing AI setups fairly",
+        "meaning": "Give each setup the same tasks and note any differences in models or conditions.",
+        "has": "Online AI calls work; the connection can be replaced.",
+        "missing": "A repeatable comparison with the class setup."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 33,
+      "visibleWordsAfter": 38
+    },
+    "03.02": {
+      "originalCourseName": "PagedAttention & memory reuse",
+      "simpleConcept": {
+        "topic": "When memory runs short",
+        "meaning": "Watch memory use and what happens when more requests arrive than can fit.",
+        "has": "Limits on local search and online AI calls.",
+        "missing": "Measurements of class GPU memory pressure and failures."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 31,
+      "visibleWordsAfter": 37
+    },
+    "03.03": {
+      "originalCourseName": "Continuous batching & chunked prefill",
+      "simpleConcept": {
+        "topic": "Long and short requests together",
+        "meaning": "Read long documents in pieces while continuing to answer other requests.",
+        "has": "Limits on AI calls and grouped local search work.",
+        "missing": "A comparison of main-AI settings with short and long requests."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 34,
+      "visibleWordsAfter": 39
+    },
+    "03.04": {
+      "originalCourseName": "Automatic prefix caching",
+      "simpleConcept": {
+        "topic": "Automatic instruction reuse",
+        "meaning": "The AI software notices identical starting text and reuses its earlier processing.",
+        "has": "Shared instructions; each case’s evidence stays separate.",
+        "missing": "A test showing whether automatic reuse reduces waiting."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 38,
+      "visibleWordsAfter": 34
+    },
+    "03.05": {
+      "originalCourseName": "TensorRT, compilation & ONNX",
+      "simpleConcept": {
+        "topic": "Making an AI model run efficiently",
+        "meaning": "Prepare a model file for software that can run it efficiently.",
+        "has": "A working local tool that scores which evidence looks relevant.",
+        "missing": "Keep checking that tool; other model conversions are optional and untested."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 42,
+      "visibleWordsAfter": 42
+    },
+    "03.06": {
+      "originalCourseName": "Lab load matrix & streaming metrics",
+      "simpleConcept": {
+        "topic": "Testing real waiting times",
+        "meaning": "Try different document sizes and several users; include slow and failed requests.",
+        "has": "Records search time and total AI-call time.",
+        "missing": "Busy-use tests and detailed timing of the main AI’s answer."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 39,
+      "visibleWordsAfter": 37
+    },
+    "04.01": {
+      "originalCourseName": "Engine / Dynamo runtime boundary",
+      "simpleConcept": {
+        "topic": "Separating Saqr from its AI host",
+        "meaning": "Managing a buying case is different from managing the computers that run the AI.",
+        "has": "A case coordinator and a replaceable AI connection.",
+        "missing": "Clear ownership of Saqr and the chosen AI-running setup."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 41,
+      "visibleWordsAfter": 41
+    },
+    "04.02": {
+      "originalCourseName": "KV-aware routing",
+      "simpleConcept": {
+        "topic": "Choosing an AI copy",
+        "meaning": "Choose an AI copy with useful saved work, while checking how long its queue is.",
+        "has": "One path to the main online AI.",
+        "missing": "No choice between several copies or measured benefit from doing so."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 32,
+      "visibleWordsAfter": 41
+    },
+    "04.03": {
+      "originalCourseName": "Prefill/decode disaggregation",
+      "simpleConcept": {
+        "topic": "Separating reading and writing",
+        "meaning": "Use different AI computers to read requests and to write answers.",
+        "has": "Online AI processes long research requests.",
+        "missing": "No split setup selected or measured reason to add one."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 32,
+      "visibleWordsAfter": 35
+    },
+    "04.04": {
+      "originalCourseName": "NIXL & KV block management",
+      "simpleConcept": {
+        "topic": "Moving temporary AI memory",
+        "meaning": "Move earlier AI reading work between computers when a split setup requires it.",
+        "has": "Saved supplier evidence, which is different from temporary AI memory.",
+        "missing": "No selected setup needing these transfers."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 40,
+      "visibleWordsAfter": 37
+    },
+    "04.05": {
+      "originalCourseName": "Planner, Grove/placement & elastic scaling",
+      "simpleConcept": {
+        "topic": "Adding or removing AI capacity",
+        "meaning": "Decide how many AI workers run, which computers they use and when capacity changes.",
+        "has": "Workers have fixed limits, deadlines and saved case progress.",
+        "missing": "No automatic AI-computer management or demonstrated need for it."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 43,
+      "visibleWordsAfter": 41
+    },
+    "04.06": {
+      "originalCourseName": "Fleet failures & agentic load",
+      "simpleConcept": {
+        "topic": "Surviving failures and busy periods",
+        "meaning": "Check what happens when the AI service fails or many requests arrive together.",
+        "has": "Saved progress, recovery checks and records of uncertain charges.",
+        "missing": "Repeated recovery tests on the chosen host."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 39,
+      "visibleWordsAfter": 38
+    },
+    "05.01": {
+      "originalCourseName": "GPU anatomy, tensors & collectives",
+      "simpleConcept": {
+        "topic": "Understanding the class hardware",
+        "meaning": "Check GPU memory, calculation speed and the connection between GPUs.",
+        "has": "Local timing measurements and comparison tools.",
+        "missing": "The selected class model, GPU details and measurements."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 38,
+      "visibleWordsAfter": 32
+    },
+    "05.02": {
+      "originalCourseName": "Data parallelism",
+      "simpleConcept": {
+        "topic": "Running two AI copies",
+        "meaning": "For answering requests, each GPU can run a full model copy and handle separate requests.",
+        "has": "One main online AI and case limits.",
+        "missing": "A two-copy class comparison, if the model fits each GPU."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 44,
+      "visibleWordsAfter": 40
+    },
+    "05.03": {
+      "originalCourseName": "Pipeline parallelism",
+      "simpleConcept": {
+        "topic": "Splitting a model into stages",
+        "meaning": "Put successive parts of one AI model on different GPUs.",
+        "has": "Separate buying steps; the AI model itself is not split this way.",
+        "missing": "No staged model setup or reason to choose one yet."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 35,
+      "visibleWordsAfter": 41
+    },
+    "05.04": {
+      "originalCourseName": "Lab 08 engine selection & KV routing",
+      "simpleConcept": {
+        "topic": "Choosing AI-running software",
+        "meaning": "Compare one program or request-handling setting using the same tasks.",
+        "has": "An online AI starting point and comparison tools.",
+        "missing": "One focused class comparison agreed with Manzoor."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 41,
+      "visibleWordsAfter": 32
+    },
+    "05.05": {
+      "originalCourseName": "FIFO, SJF, priority & EDF",
+      "simpleConcept": {
+        "topic": "Deciding which job goes first",
+        "meaning": "Serve jobs by arrival, length, importance or deadline.",
+        "has": "Queued jobs and fixed work limits.",
+        "missing": "Tests of buyer waiting and fairness when busy."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 39,
+      "visibleWordsAfter": 31
+    },
+    "05.06": {
+      "originalCourseName": "Adaptive batching / SLO controller",
+      "simpleConcept": {
+        "topic": "Adjusting request grouping automatically",
+        "meaning": "Change how many requests share the AI processor as demand or waiting changes.",
+        "has": "A controller for case information, not GPU request grouping.",
+        "missing": "No automatic grouping control or measured need for it."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 39,
+      "visibleWordsAfter": 39
+    },
+    "06.01": {
+      "originalCourseName": "Pipeline stages & bubbles",
+      "simpleConcept": {
+        "topic": "Idle time between model stages",
+        "meaning": "In a staged model, one GPU may wait while another finishes its part.",
+        "has": "Recoverable case steps; no model split into stages.",
+        "missing": "A chosen staged model to measure, if ever needed."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 37,
+      "visibleWordsAfter": 39
+    },
+    "06.02": {
+      "originalCourseName": "Tensor parallelism",
+      "simpleConcept": {
+        "topic": "Sharing one calculation across GPUs",
+        "meaning": "Split calculations inside one part of a model; the GPUs keep exchanging results.",
+        "has": "Online AI and search running on this computer.",
+        "missing": "A supported two-GPU class test and its measurements."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 32,
+      "visibleWordsAfter": 38
+    },
+    "06.03": {
+      "originalCourseName": "MoE, expert parallelism & all-to-all",
+      "simpleConcept": {
+        "topic": "Experts inside an AI model",
+        "meaning": "Some AI models contain internal specialist sections and choose which ones to use.",
+        "has": "Five sourcing agents, which are different from specialist sections inside an AI model.",
+        "missing": "No setup selected for spreading those internal sections across devices."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 40,
+      "visibleWordsAfter": 45
+    },
+    "06.04": {
+      "originalCourseName": "Hybrid parallelism & topology",
+      "simpleConcept": {
+        "topic": "Combining model-splitting methods",
+        "meaning": "Use several ways of splitting a model to suit the available computers.",
+        "has": "A simple online AI connection and local search.",
+        "missing": "No demonstrated need for a combined setup."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 37,
+      "visibleWordsAfter": 34
+    },
+    "06.05": {
+      "originalCourseName": "Profiling, precision & debugging",
+      "simpleConcept": {
+        "topic": "Finding and fixing slow parts",
+        "meaning": "Measure first, then check whether smaller number formats save work without worse answers.",
+        "has": "Fixed model files and checks on results and resource use.",
+        "missing": "Fair comparisons of model speed, cost and answer quality."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 37,
+      "visibleWordsAfter": 41
+    },
+    "07.01": {
+      "originalCourseName": "Cluster / request / engine schedulers",
+      "simpleConcept": {
+        "topic": "Three different job queues",
+        "meaning": "Choose the computer, send the request, then decide what the AI processes next.",
+        "has": "Separate queues for research and other background work.",
+        "missing": "Clear buyer waiting and AI-capacity limits."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 38,
+      "visibleWordsAfter": 35
+    },
+    "07.02": {
+      "originalCourseName": "Time slicing, MPS & MIG",
+      "simpleConcept": {
+        "topic": "Sharing a GPU",
+        "meaning": "Jobs can take turns, run together, or use supported separate parts of a GPU.",
+        "has": "Local search and online AI; no shared-GPU setup.",
+        "missing": "No established need or tested separation between GPU-sharing jobs."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 36,
+      "visibleWordsAfter": 38
+    },
+    "07.03": {
+      "originalCourseName": "Quotas, priorities & admission",
+      "simpleConcept": {
+        "topic": "Limits for each buyer",
+        "meaning": "Decide whether a new request may start, must wait, or is refused.",
+        "has": "Case budgets, deadlines and checks before starting work.",
+        "missing": "Buyer/team limits and clear waiting messages for shared use."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 37,
+      "visibleWordsAfter": 37
+    },
+    "07.04": {
+      "originalCourseName": "Preemption & cancellation",
+      "simpleConcept": {
+        "topic": "What stopping really stops",
+        "meaning": "Stopping Saqr may not stop an outside AI request already accepted.",
+        "has": "Pause/cancel history and records of known or uncertain charges.",
+        "missing": "Clear running status and checked decisions before retrying."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 35,
+      "visibleWordsAfter": 36
+    },
+    "07.05": {
+      "originalCourseName": "Gang placement, fragmentation & topology",
+      "simpleConcept": {
+        "topic": "Finding enough GPUs together",
+        "meaning": "Some jobs need several suitable GPUs at once, not scattered free memory.",
+        "has": "Jobs with fixed limits and simple worker controls.",
+        "missing": "No demonstrated need for a special multi-GPU job-placement tool."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 45,
+      "visibleWordsAfter": 37
+    },
+    "08.01": {
+      "originalCourseName": "Engine, model server, platform & replica",
+      "simpleConcept": {
+        "topic": "The parts of AI hosting",
+        "meaning": "Separate the AI program, its request connection, the hosting service and each running copy.",
+        "has": "Working online AI calls and local search tools.",
+        "missing": "A checked class setup and a choice for running the product."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 42,
+      "visibleWordsAfter": 42
+    },
+    "08.02": {
+      "originalCourseName": "Startup, liveness, readiness & draining",
+      "simpleConcept": {
+        "topic": "Ready to start and safe to stop",
+        "meaning": "Check a service is alive, ready for work and safe to shut down.",
+        "has": "Service health checks and workers with fixed limits.",
+        "missing": "Readiness and safe-stop tests on the chosen host."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 41,
+      "visibleWordsAfter": 40
+    },
+    "08.03": {
+      "originalCourseName": "Cold starts, warm replicas & startup budget",
+      "simpleConcept": {
+        "topic": "Starting fresh or staying ready",
+        "meaning": "Keeping AI ready can shorten the first wait, but may cost money while unused.",
+        "has": "Reuses local models and records call times.",
+        "missing": "Class startup/waiting measurements and clear paid idle-cost assumptions."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 41,
+      "visibleWordsAfter": 38
+    },
+    "08.04": {
+      "originalCourseName": "Rolling, blue-green, canary, shadow & rollback",
+      "simpleConcept": {
+        "topic": "Updating without losing work",
+        "meaning": "Release a change carefully and return to the earlier version if it fails.",
+        "has": "Saved versions, controlled switching and local recovery.",
+        "missing": "An update-and-recovery rehearsal on the chosen host."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 41,
+      "visibleWordsAfter": 35
+    },
+    "08.05": {
+      "originalCourseName": "Model choice, classifiers, cascade & fallback",
+      "simpleConcept": {
+        "topic": "Choosing different AI models",
+        "meaning": "Use different models for different tasks, or try a stronger one after a poor answer.",
+        "has": "One main answering model plus separate search tools.",
+        "missing": "No automatic model choice or proven reason to add it."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 48,
+      "visibleWordsAfter": 41
+    },
+    "08.06": {
+      "originalCourseName": "Cache mechanisms & semantic similarity thresholds",
+      "simpleConcept": {
+        "topic": "Reusing work safely",
+        "meaning": "Reuse an answer only while its facts, access rights and request still match.",
+        "has": "Checks on saved evidence, changed access and how current it is.",
+        "missing": "Whole-answer reuse is untested; existing safeguards still need checking."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 42,
+      "visibleWordsAfter": 40
+    },
+    "08.07": {
+      "originalCourseName": "RAG, top-K, reranking, adaptive retrieval & packing",
+      "simpleConcept": {
+        "topic": "Finding the best evidence",
+        "meaning": "Search for useful evidence, put the best passages first and give them to the AI.",
+        "has": "Search, extra ranking and must-have checks ran; the overall research test still failed.",
+        "missing": "Human checks of evidence quality and a successful current transfer to Qualification."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 55,
+      "visibleWordsAfter": 48
+    },
+    "08.08": {
+      "originalCourseName": "Cost minimization with quality/latency constraints",
+      "simpleConcept": {
+        "topic": "Useful answers at a sensible cost",
+        "meaning": "Lower costs only while answers remain good enough and arrive in time.",
+        "has": "Usage records and a plan to compare four versions.",
+        "missing": "The planned 240 runs and full costs per outcome."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 42,
+      "visibleWordsAfter": 40
+    },
+    "08.09": {
+      "originalCourseName": "Worker policies, gateway telemetry & failure tests",
+      "simpleConcept": {
+        "topic": "Testing the whole chain",
+        "meaning": "Watch each step and deliberately test slow services, heavy use and failures.",
+        "has": "Activity records. Latest real test failed on wrong reference numbers and then timed out.",
+        "missing": "A successful test of later fixes, recovery and busy use."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 52,
+      "visibleWordsAfter": 44
+    },
+    "08.10": {
+      "originalCourseName": "LoRA adapters",
+      "simpleConcept": {
+        "topic": "Extra training for a specific task",
+        "meaning": "Train a small add-on to change how an existing AI handles a task.",
+        "has": "The existing model with better information and instructions.",
+        "missing": "No extra training yet; later work needs persistent mistakes and separate test examples."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 40,
+      "visibleWordsAfter": 44
+    },
+    "08.11": {
+      "originalCourseName": "Model multiplexing",
+      "simpleConcept": {
+        "topic": "Taking turns in model memory",
+        "meaning": "Load different AI models as needed instead of keeping them all in memory.",
+        "has": "Local search tools and one online answering model.",
+        "missing": "No automatic model swapping or demonstrated need for it."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 38,
+      "visibleWordsAfter": 39
+    },
+    "08.12": {
+      "originalCourseName": "Scale to zero / paused sessions",
+      "simpleConcept": {
+        "topic": "Pausing unused AI",
+        "meaning": "Pause unused AI capacity and accept a wait when it starts again.",
+        "has": "Online AI calls and limits on local work.",
+        "missing": "A chosen host with useful pause and billing controls."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 39,
+      "visibleWordsAfter": 36
+    },
+    "08.13": {
+      "originalCourseName": "Capacity, target utilization & failure headroom",
+      "simpleConcept": {
+        "topic": "How many buyers can use Saqr",
+        "meaning": "Choose a safe user limit and keep spare capacity for busy periods and failures.",
+        "has": "Usage, failure and unfinished-case records.",
+        "missing": "Measured simultaneous-buyer limits and spare AI capacity."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 38,
+      "visibleWordsAfter": 36
+    },
+    "09.01": {
+      "originalCourseName": "Switchyard / model routing",
+      "simpleConcept": {
+        "topic": "Choosing a model for a request",
+        "meaning": "Decide which language model should answer each request.",
+        "has": "One main answering model behind a replaceable connection.",
+        "missing": "No automatic model selector or measured reason to add one."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 36,
+      "visibleWordsAfter": 36
+    },
+    "09.02": {
+      "originalCourseName": "Dynamo / KV-aware worker routing",
+      "simpleConcept": {
+        "topic": "Choosing between copies",
+        "meaning": "Choose a copy of the same AI using its queue and useful earlier work.",
+        "has": "One main AI route and saved research tasks.",
+        "missing": "Tests comparing how requests are shared between several copies."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 36,
+      "visibleWordsAfter": 38
+    },
+    "09.03": {
+      "originalCourseName": "P/D pools, Planner & proactive scaling",
+      "simpleConcept": {
+        "topic": "Preparing for busy periods",
+        "meaning": "Start extra AI capacity before a predicted rush, allowing for startup time.",
+        "has": "Fixed job limits and recorded AI-call times.",
+        "missing": "Measured recurring demand and a reason to automate capacity changes."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 43,
+      "visibleWordsAfter": 37
+    },
+    "09.04": {
+      "originalCourseName": "DevOps agent & guarded changes",
+      "simpleConcept": {
+        "topic": "Automating updates and repairs",
+        "meaning": "Automate known setup and recovery steps; keep important changes under human approval.",
+        "has": "Saved operating steps and approval rules.",
+        "missing": "A rehearsed setup and recovery process on the chosen host."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 34,
+      "visibleWordsAfter": 36
+    },
+    "10.01": {
+      "originalCourseName": "SLI, SLO, SLA, error budget & burn",
+      "simpleConcept": {
+        "topic": "Targets and customer promises",
+        "meaning": "Measure the service, set working targets and make only promises you can support.",
+        "has": "Records waits, failures and unfinished work.",
+        "missing": "Pilot targets, review dates and reports of missed targets."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 41,
+      "visibleWordsAfter": 36
+    },
+    "10.02": {
+      "originalCourseName": "Timeout, retry, breaker & load shedding",
+      "simpleConcept": {
+        "topic": "Keeping failures under control",
+        "meaning": "Limit waits and retries; stop using broken services and refuse work when overloaded.",
+        "has": "Wait/retry limits, fallback checks and checks on uncertain charges.",
+        "missing": "Failure and overload tests on the chosen host."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 37,
+      "visibleWordsAfter": 38
+    },
+    "10.03": {
+      "originalCourseName": "Terraform plan / apply / state",
+      "simpleConcept": {
+        "topic": "A repeatable computer setup",
+        "meaning": "Save reviewed setup instructions in files so the environment can be recreated.",
+        "has": "Saved local setup files.",
+        "missing": "A proven setup and restore process on the chosen host."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 34,
+      "visibleWordsAfter": 34
+    },
+    "10.04": {
+      "originalCourseName": "Pulumi",
+      "simpleConcept": {
+        "topic": "Another setup tool",
+        "meaning": "Pulumi describes computer setup using a programming language.",
+        "has": "One setup approach; it does not use Pulumi.",
+        "missing": "No current reason to add a second setup tool."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 36,
+      "visibleWordsAfter": 32
+    },
+    "10.05": {
+      "originalCourseName": "Drift, human gates & recovery",
+      "simpleConcept": {
+        "topic": "Spotting changes and restoring safely",
+        "meaning": "Detect unexpected setup changes and recover without losing newer work or current permissions.",
+        "has": "Version checks, recovery controls and usage records.",
+        "missing": "Checks for unexpected changes and a restore rehearsal on the chosen host."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 39,
+      "visibleWordsAfter": 41
+    },
+    "11.01": {
+      "originalCourseName": "Input, output, cached tokens & cost",
+      "simpleConcept": {
+        "topic": "What an AI request costs",
+        "meaning": "Reading, writing and reused text can have different charges; a full case includes more costs.",
+        "has": "Tracks usage, set-aside spending and uncertain charges.",
+        "missing": "Complete case costs, including computers and services without known prices yet."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 40,
+      "visibleWordsAfter": 42
+    },
+    "11.02": {
+      "originalCourseName": "Utilization, idle capacity & API/GPU break-even",
+      "simpleConcept": {
+        "topic": "Online AI or your own GPUs",
+        "meaning": "Compare paying per request with running GPUs, including unused time and maintenance.",
+        "has": "Online AI and local computer-use records.",
+        "missing": "Class GPU costs, realistic demand assumptions and a fair comparison."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 40,
+      "visibleWordsAfter": 38
+    },
+    "11.03": {
+      "originalCourseName": "Agent token amplification",
+      "simpleConcept": {
+        "topic": "Extra work from several agents",
+        "meaning": "Several agents and repeated attempts can multiply text, waiting and cost.",
+        "has": "Records usage for each attempt and work stage.",
+        "missing": "Clear cost views for each agent and the complete case."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 31,
+      "visibleWordsAfter": 38
+    },
+    "11.04": {
+      "originalCourseName": "Caching, batching, quantization & routing tradeoffs",
+      "simpleConcept": {
+        "topic": "The price of a speed improvement",
+        "meaning": "Check whether faster or cheaper settings cause worse answers or more corrections.",
+        "has": "Comparison tools and starting-point checks.",
+        "missing": "A one-change comparison of answers, waiting and all costs, including worse results."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 42,
+      "visibleWordsAfter": 39
+    },
+    "11.05": {
+      "originalCourseName": "Cost agent, allowance & budget decisions",
+      "simpleConcept": {
+        "topic": "Keeping spending visible and limited",
+        "meaning": "Use spending rules, estimates and alerts; another AI agent is optional.",
+        "has": "Fixed case budgets and limits on AI and search work.",
+        "missing": "Buyer/team estimates, alerts and separate computer-running cost estimates."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 41,
+      "visibleWordsAfter": 38
+    },
+    "12.01": {
+      "originalCourseName": "One service, DevOps/Reliability/Cost roles",
+      "simpleConcept": {
+        "topic": "Who keeps the product running",
+        "meaning": "Assign responsibility for running Saqr, preventing failures and controlling costs.",
+        "has": "Five sourcing roles, a case workflow and spending rules.",
+        "missing": "Named operating owners and clear routes for asking for help."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 36,
+      "visibleWordsAfter": 38
+    },
+    "12.02": {
+      "originalCourseName": "Concurrent proposals & stale observations",
+      "simpleConcept": {
+        "topic": "Stopping out-of-date decisions",
+        "meaning": "An agent’s earlier suggestion must stop when the brief, quote or evidence changes.",
+        "has": "Checks versions, dates and whether a review is still current.",
+        "missing": "Scored tests with agents acting together, plus recovery on the chosen host."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 40,
+      "visibleWordsAfter": 42
+    },
+    "12.03": {
+      "originalCourseName": "Arbitration, floors/ceilings & priorities",
+      "simpleConcept": {
+        "topic": "When agents disagree",
+        "meaning": "Use buyer requirements and priorities to settle conflicting recommendations before comparing scores.",
+        "has": "Must-have checks, checked calculations and early supplier screening.",
+        "missing": "A complete live run from offers to buyer decision; factual gaps remain."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 37,
+      "visibleWordsAfter": 39
+    },
+    "12.04": {
+      "originalCourseName": "Human quality gate & reversible plan",
+      "simpleConcept": {
+        "topic": "Routine work and buyer approval",
+        "meaning": "Agents handle routine work within limits; the buyer approves important changes and commitments.",
+        "has": "Buyer limits, approval rules and test-only email.",
+        "missing": "A successful current transfer of research to Qualification and real Outlook sending/reading."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 41,
+      "visibleWordsAfter": 41
+    },
+    "13.01": {
+      "originalCourseName": "Planner / orchestrator & specialist execution",
+      "simpleConcept": {
+        "topic": "Five agents, one sourcing case",
+        "meaning": "One coordinator moves the case forward while specialist agents do their parts.",
+        "has": "Research, qualification and quote tools exist. Latest research case failed.",
+        "missing": "The full live journey, including supplier email."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 42,
+      "visibleWordsAfter": 38
+    },
+    "13.02": {
+      "originalCourseName": "Scoped tools & least privilege",
+      "simpleConcept": {
+        "topic": "Only the access each agent needs",
+        "meaning": "Give each agent only the information and actions allowed for its case and job.",
+        "has": "Access checks; private data stays local. Safe error-feedback changes passed software checks.",
+        "missing": "Wider malicious-document tests and checks at real external connections."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 41,
+      "visibleWordsAfter": 45
+    },
+    "13.03": {
+      "originalCourseName": "Runbook memory, freshness & provenance",
+      "simpleConcept": {
+        "topic": "Keeping the evidence and its dates",
+        "meaning": "Keep original sources and history, then revisit advice when the facts change.",
+        "has": "Evidence history and report checks. The latest real AI test failed.",
+        "missing": "A successful real run through later fixes and independent checks of answer quality."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 54,
+      "visibleWordsAfter": 46
+    },
+    "13.04": {
+      "originalCourseName": "Human gates for quality, spend & effects",
+      "simpleConcept": {
+        "topic": "The buyer can step in",
+        "meaning": "The buyer sets spending and action limits, approves important decisions and takes over exceptions.",
+        "has": "Spending, buyer-authority and private-information controls.",
+        "missing": "Live buyer takeover and checks that final messages match approval."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 38,
+      "visibleWordsAfter": 38
+    },
+    "13.05": {
+      "originalCourseName": "Outcome/regression evaluation & audited autonomy",
+      "simpleConcept": {
+        "topic": "Checking whether Saqr helps buyers",
+        "meaning": "Judge the finished sourcing result and buyer effort, not just passing software tests.",
+        "has": "Tests and comparison tools. An earlier AI correction passed; the latest research test failed.",
+        "missing": "Independent quality checks, buyer benefit and proof on the chosen host."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 49,
+      "visibleWordsAfter": 47
+    },
+    "14.01": {
+      "originalCourseName": "Normal / peak / failure demonstration",
+      "simpleConcept": {
+        "topic": "Showing normal and difficult cases",
+        "meaning": "Demonstrate ordinary work, busy periods and failures, including the system’s limits.",
+        "has": "Saved trials and software fixes; the latest research result is blocked.",
+        "missing": "A full five-agent busy/failure test and confirmed Week 14 details."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 49,
+      "visibleWordsAfter": 41
+    },
+    "14.02": {
+      "originalCourseName": "Technical defence & tradeoffs",
+      "simpleConcept": {
+        "topic": "Explaining your product choices",
+        "meaning": "Explain why each addition belongs in Saqr, with its benefits, costs and supporting evidence.",
+        "has": "Code, saved versions, usage records, test reports and your choices.",
+        "missing": "Complete independent quality, cost and recovery evidence."
+      },
+      "allOriginalConceptDataPreserved": true,
+      "decisionCellsExact": true,
+      "technicalDetailExact": true,
+      "visibleWordsBefore": 41,
+      "visibleWordsAfter": 39
+    }
+  },
+  "choiceCounts": {
+    "use": 42,
+    "class": 18,
+    "later": 20
+  },
+  "reading": {
+    "columnTwo": [
+      "Simple label",
+      "Short meaning",
+      "Original wording under Course name"
+    ],
+    "columnThree": [
+      "Has now",
+      "Not yet"
+    ],
+    "averageVisibleWordsBefore": 39.8,
+    "averageVisibleWordsAfter": 38.8,
+    "wordReductionPercent": 2.5,
+    "layout": "Same weekly six-column table and existing styles"
+  },
+  "meaningChecks": [
+    "No current build fact promoted, new test claimed or product capability added",
+    "Earlier successful research transfer kept distinct from latest failed trial",
+    "Local search/ranking kept distinct from online generation and class GPU work",
+    "Existing engineering checks kept distinct from independent quality or target-host proof",
+    "Test-only mail kept distinct from live Outlook sending and reading",
+    "Not yet includes deliberate omissions and untested ideas, not eighty mandatory additions",
+    "Original course terms remain accessible without crowding the main reading view"
+  ],
+  "preservation": {
+    "allOriginalCourseNamesExactAndAvailable": true,
+    "allPriorStructuredConceptDataExact": true,
+    "all80FullTechnicalDetailsExact": true,
+    "columnsFourFiveAndSixByteIdentical": true,
+    "recommendationValuesUnchanged": true,
+    "filterDecisionStorageAndResizeCodeByteIdentical": true,
+    "weeklyGroupsSixColumnsAndStylesheetByteIdentical": true,
+    "masterMatchesLock": true,
+    "courseProductAndOtherChatUntouched": true
+  },
+  "browserCheck": {
+    "date": "2026-10-22",
+    "status": "pass",
+    "rendered": {
+      "columns": 6,
+      "detailsClosed": true,
+      "mismatches": [],
+      "originalCourseNames": 80,
+      "rows": 80,
+      "simpleFields": 320,
+      "unchangedDecisionFields": 320,
+      "weeks": 14
+    },
+    "preferencesBefore": {
+      "choices": [
+        [
+          "decision-concept-01-01",
+          "use"
+        ],
+        [
+          "decision-concept-01-02",
+          "later"
+        ],
+        [
+          "decision-concept-01-03",
+          "use"
+        ],
+        [
+          "decision-concept-01-04",
+          "later"
+        ],
+        [
+          "decision-concept-01-05",
+          "test"
+        ],
+        [
+          "decision-concept-01-06",
+          "use"
+        ],
+        [
+          "decision-concept-01-07",
+          "use"
+        ],
+        [
+          "decision-concept-02-02",
+          "use"
+        ],
+        [
+          "decision-concept-02-03",
+          "use"
+        ],
+        [
+          "decision-concept-04-01",
+          "use"
+        ],
+        [
+          "decision-concept-04-06",
+          "use"
+        ]
+      ],
+      "filters": [
+        {
+          "id": "recommendation-filter",
+          "selected": [
+            "use"
+          ]
+        },
+        {
+          "id": "personal-filter",
+          "selected": []
+        }
+      ],
+      "summary": "42 of 80 concepts · 11 personal choices",
+      "widths": [
+        "9.78993%",
+        "14.8433%",
+        "19.0036%",
+        "19.7528%",
+        "21.9896%",
+        "14.6207%"
+      ]
+    },
+    "preferencesAfter": {
+      "choices": [
+        [
+          "decision-concept-01-01",
+          "use"
+        ],
+        [
+          "decision-concept-01-02",
+          "later"
+        ],
+        [
+          "decision-concept-01-03",
+          "use"
+        ],
+        [
+          "decision-concept-01-04",
+          "later"
+        ],
+        [
+          "decision-concept-01-05",
+          "test"
+        ],
+        [
+          "decision-concept-01-06",
+          "use"
+        ],
+        [
+          "decision-concept-01-07",
+          "use"
+        ],
+        [
+          "decision-concept-02-02",
+          "use"
+        ],
+        [
+          "decision-concept-02-03",
+          "use"
+        ],
+        [
+          "decision-concept-04-01",
+          "use"
+        ],
+        [
+          "decision-concept-04-06",
+          "use"
+        ]
+      ],
+      "filters": [
+        {
+          "id": "recommendation-filter",
+          "selected": [
+            "use"
+          ]
+        },
+        {
+          "id": "personal-filter",
+          "selected": []
+        }
+      ],
+      "summary": "42 of 80 concepts · 11 personal choices",
+      "widths": [
+        "9.78993%",
+        "14.8433%",
+        "19.0036%",
+        "19.7528%",
+        "21.9896%",
+        "14.6207%"
+      ]
+    },
+    "preferencesIdentical": true,
+    "preferenceActionsPerformed": [],
+    "courseNameControl": "Opened first row: Production lifecycle & inference harness is visible under Course name; reload restored collapsed view.",
+    "visualCheck": "Week one inspected: plain topic bullets, short meanings and Has now/Not yet align across rows; columns four/five unchanged; no clipping or width changes.",
+    "preferenceRegressionTests": {
+      "passed": 7,
+      "failed": 0
+    }
+  }
+}

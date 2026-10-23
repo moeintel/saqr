@@ -1,0 +1,33 @@
+--- before/column-resize.js
++++ after/column-resize.js
+@@ -8,17 +8,28 @@
+   if (columns.length < 2 || columns.length !== headers.length) return;
+ 
+   // This layout has different columns; retain all earlier width keys unchanged.
+-  const key = 'saqr.combined-course-plan.topic-comparison-widths.v1';
++  const key = 'saqr.combined-course-plan.week-topic-widths.v1';
+   const measured = columns.map(col => col.getBoundingClientRect().width);
+   const total = measured.reduce((a, b) => a + b, 0);
+   if (!total) return;
+   const defaults = measured.map(width => width / total * 100);
+-  const minimum = [18, 18, 20, 20];
++  const minimum = [6, 16, 17, 17, 22];
+   let widths = [...defaults];
+   let drag = null;
+   const handles = [];
+   try {
+     let saved = JSON.parse(localStorage.getItem(key));
++    if (saved === null) {
++      const previous = JSON.parse(localStorage.getItem('saqr.combined-course-plan.value-limits-widths.v1'));
++      if (Array.isArray(previous) && previous.length === 4 &&
++          previous.every(n => Number.isFinite(n) && n > 0) &&
++          Math.abs(previous.reduce((a, b) => a + b, 0) - 100) < 0.01) {
++        // Restore the user's week width; share the remaining space with the concept column.
++        const concept = 20;
++        const scale = (100 - previous[0] - concept) / (100 - previous[0]);
++        saved = [previous[0], concept, ...previous.slice(1).map(n => n * scale)];
++      }
++    }
+     if (Array.isArray(saved) && saved.length === columns.length &&
+         saved.every((n, i) => Number.isFinite(n) && n >= minimum[i] - 0.001) &&
+         Math.abs(saved.reduce((a, b) => a + b, 0) - 100) < 0.01) widths = saved;

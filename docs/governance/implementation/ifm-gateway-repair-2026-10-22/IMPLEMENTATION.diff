@@ -1,0 +1,663 @@
+--- before/backend/src/saqr/model_service/providers/openai_compatible.py
++++ backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -57,7 +57,8 @@
+         self.model_id = model_id
+         self.timeout_seconds = timeout_seconds
+         self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,
+-            'units_per_request':48000,'reasoning_effort':'high','review_reasoning_effort':'low','constrained':True}
++            'units_per_request':48000,'reasoning_effort':'high','draft_reasoning_effort':'low',
++            'review_reasoning_effort':'low','streaming':True,'session_routing':True,'constrained':True}
+             if model_id.casefold().startswith('ifm/k2-horizon') else {})
+ 
+     def complete(self, request: ModelRequest) -> ModelResponse:
+@@ -86,11 +87,9 @@
+             # Publisher's inference recipe. Greedy sampling at zero repeatedly
+             # exhausted the live reasoning budget without a final answer.
+             body.update(temperature=1.0,top_p=.95)
+-            if request.task == 'research_review':
+-                # Continue after IFM's closed thinking section. Low effort alone
+-                # still opens reasoning and can spend the whole answer budget.
+-                body['messages'].append({'role':'assistant','content':'','reasoning_content':''})
+-                body.update(add_generation_prompt=False,continue_final_message=True)
++            if request.task in {'research_plan','research_review'}:body['stream']=True
++            if request.session_id is not None and not re.fullmatch(r'[a-f0-9]{64}',request.session_id):
++                raise ModelUnavailable('Invalid model routing identity',attribution={'not_sent':True})
+             schema=_ifm_schema(request.response_schema)
+             if _schema_vocabulary(schema)>5000:
+                 raise ModelUnavailable('The structured response exceeds the IFM schema vocabulary allowance; narrow the request before dispatch.',attribution={'not_sent':True})
+@@ -149,6 +148,7 @@
+             headers={
+                 "Authorization": f"Bearer {self.api_key}",
+                 "Content-Type": "application/json",
++                **({"X-Session-ID":request.session_id} if request.session_id and self.research_protocol else {}),
+             },
+             method="POST",
+         )
+@@ -175,6 +175,8 @@
+                 except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                     pass
+                 finally:
++                    if isinstance(payload,dict) and isinstance(payload.get('error'),dict) and payload['error'].get('code')=='wrong_api_format':
++                        provider_outcome='request_format_rejected'
+                     capture_observation(failed=True)
+             finally:
+                 try:
+@@ -189,6 +191,12 @@
+                 if exc is accounting_error:
+                     raise
+                 raise accounting_error from exc
++            progress=getattr(exc,'progress',{})
++            if progress:
++                payload=progress.get('partial_response');http_status=progress.get('http_status')
++                provider_request_id=progress.get('provider_request_id')
++                phase=progress.get('phase')
++                provider_outcome=('timeout_'+phase if isinstance(exc,TimeoutError) and phase in {'waiting_headers','waiting_tokens','generating_reasoning','generating_answer'} else 'stream_incomplete')
+             error = failure(f'Configured model request failed: {type(exc).__name__}')
+             capture_observation(failed=True)
+             raise error from exc
+--- before/backend/src/saqr/model_service/providers/transport.py
++++ backend/src/saqr/model_service/providers/transport.py
+@@ -3,9 +3,23 @@
+ import json
+ import subprocess
+ import sys
++from time import monotonic
+ from urllib.error import HTTPError
+ 
+ MAX_SUCCESS_BYTES=2097152
++MAX_STREAM_BYTES=16777216  # SSE envelopes; assembled content + reasoning stay at 2 MiB.
++
++
++class ModelTransportError(OSError):
++    def __init__(self,message,progress=None):
++        super().__init__(message)
++        self.progress=progress or {'phase':'waiting_headers'}
++
++
++class ModelTransportTimeout(TimeoutError):
++    def __init__(self,progress=None):
++        super().__init__('Model total request deadline exceeded')
++        self.progress=progress or {'phase':'waiting_headers'}
+ 
+ 
+ class Response(BytesIO):
+@@ -18,18 +32,104 @@
+         if self.cleanup_error:raise OSError('Model HTTP cleanup failed after response')
+ 
+ 
++def _progress(out):
++    progress={'phase':'waiting_headers'}
++    for line in out.splitlines():
++        try:record=json.loads(line)
++        except (ValueError,UnicodeDecodeError):continue
++        if isinstance(record,dict) and record.get('type')=='progress':progress=record['value']
++    return progress
++
++
+ def bounded_urlopen(request,*,timeout):
+     process=subprocess.Popen([sys.executable,'-m','saqr.model_service.providers.transport'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+     data={'url':request.full_url,'headers':dict(request.header_items()),'body':request.data.decode(),'timeout':timeout}
+     try:
+         out,_=process.communicate(json.dumps(data).encode(),timeout=timeout)
+     except subprocess.TimeoutExpired:
+-        process.kill();process.communicate();raise TimeoutError('Model total request deadline exceeded') from None
+-    result=json.loads(out)
+-    if result.get('error'):raise OSError(result['error'])
++        process.kill();out,_=process.communicate()
++        raise ModelTransportTimeout(_progress(out)) from None
++    try:result=json.loads(out.splitlines()[-1])
++    except (ValueError,IndexError,UnicodeDecodeError):raise ModelTransportError('Invalid model transport response',_progress(out)) from None
++    if result.get('error'):raise ModelTransportError(result['error'],result.get('progress') or _progress(out))
+     if result['status']>=400:
+         raise HTTPError(request.full_url,result['status'],'Model HTTP error',result['headers'],BytesIO(result['body'].encode()))
+     return Response(result)
++
++
++def _unique(pairs):
++    result={}
++    for key,value in pairs:
++        if key in result:raise ValueError('Duplicate model stream key')
++        result[key]=value
++    return result
++
++
++def _nonfinite(value):raise ValueError('Non-finite model stream value')
++
++
++def read_stream(response,emit):
++    """Buffer a single complete IFM choice; never publish a partial answer."""
++    started=monotonic();wire_bytes=0;text_bytes=0;content=[];reasoning=[];data=[]
++    payload={'choices':[{'message':{},'finish_reason':None}]};progress={'phase':'waiting_tokens','http_status':response.status,
++        'provider_request_id':response.headers.get('x-request-id')};seen=set();done=False
++    def checkpoint(phase):
++        progress.update(phase=phase,response_seconds=round(monotonic()-started,3),wire_bytes=wire_bytes,text_bytes=text_bytes)
++        progress['partial_response']={k:v for k,v in payload.items() if k!='choices'}
++        progress['partial_response']['choices']=[{'message':{},'finish_reason':payload['choices'][0]['finish_reason']}]
++        emit(dict(progress))
++    checkpoint('waiting_tokens')
++    try:
++        while True:
++            line=response.readline(MAX_SUCCESS_BYTES+1)
++            if not line:break
++            wire_bytes+=len(line)
++            if wire_bytes>MAX_STREAM_BYTES or len(line)>MAX_SUCCESS_BYTES:raise ValueError('Model stream exceeds byte limit')
++            line=line.decode('utf-8').rstrip('\r\n')
++            if line.startswith('data:'):
++                data.append(line[5:].lstrip(' '))
++                if sum(len(part.encode()) for part in data)>MAX_SUCCESS_BYTES:raise ValueError('Model stream event exceeds byte limit')
++                continue
++            if line or not data:continue
++            event='\n'.join(data);data=[]
++            if event=='[DONE]':done=True;break
++            chunk=json.loads(event,object_pairs_hook=_unique,parse_constant=_nonfinite)
++            if not isinstance(chunk,dict) or chunk.get('error'):raise ValueError('Invalid model stream event')
++            for key in ('id','model'):
++                if key in chunk:
++                    if key in payload and payload[key]!=chunk[key]:raise ValueError('Model stream identity changed')
++                    payload[key]=chunk[key]
++            if chunk.get('usage') is not None:
++                if not isinstance(chunk['usage'],dict):raise ValueError('Invalid stream usage')
++                payload['usage']=chunk['usage'];checkpoint(progress['phase'])
++            choices=chunk.get('choices',[])
++            if not isinstance(choices,list) or len(choices)>1:raise ValueError('One model stream choice is required')
++            if not choices:continue
++            choice=choices[0]
++            if not isinstance(choice,dict) or choice.get('index',0)!=0:raise ValueError('Invalid stream choice identity')
++            delta=choice.get('delta') or {}
++            if not isinstance(delta,dict) or delta.get('tool_calls') or delta.get('function_call'):raise ValueError('Unexpected model stream action')
++            first=delta.get('reasoning_content');alias=delta.get('reasoning')
++            if first and alias and first!=alias:raise ValueError('Ambiguous model reasoning channels')
++            for field,value,target in [('reasoning',first or alias,reasoning),('answer',delta.get('content'),content)]:
++                if value is None:continue
++                if not isinstance(value,str):raise ValueError('Model stream content must be text')
++                if value and payload['choices'][0]['finish_reason'] is not None:raise ValueError('Model stream continued after finish')
++                text_bytes+=len(value.encode())
++                if text_bytes>MAX_SUCCESS_BYTES:raise ValueError('Assembled model response exceeds byte limit')
++                target.append(value)
++                if value and field not in seen:
++                    seen.add(field);checkpoint('generating_'+field)
++            finish=choice.get('finish_reason')
++            if finish is not None:
++                if payload['choices'][0]['finish_reason'] is not None:raise ValueError('Duplicate stream finish')
++                payload['choices'][0]['finish_reason']=finish;checkpoint(progress['phase'])
++        finish=payload['choices'][0]['finish_reason']
++        if not done or finish not in {'stop','length'}:raise ValueError('Model stream did not complete')
++        payload['choices'][0]['message']={'content':''.join(content),'reasoning_content':''.join(reasoning)}
++        return payload
++    except Exception as exc:
++        raise ModelTransportError(type(exc).__name__,progress) from exc
+ 
+ 
+ if __name__=='__main__':
+@@ -38,16 +138,20 @@
+     try:
+         data=json.loads(sys.stdin.buffer.read(1000000))
+         request=Request(data['url'],data=data['body'].encode(),headers=data['headers'],method='POST')
+-        # The parent enforces the original total deadline and reaps late work.
+-        # A hidden five-second socket limit rejects normal model generations.
+         try:response=urlopen(request,timeout=data['timeout'])
+         except HTTPError as exc:response=exc
+         try:
+-            raw=response.read((65536 if response.status>=400 else MAX_SUCCESS_BYTES)+1)
+-            if len(raw)>(65536 if response.status>=400 else MAX_SUCCESS_BYTES):raise ValueError('Model response exceeds byte limit')
++            if response.status<400 and json.loads(data['body']).get('stream'):
++                def emit(value):
++                    sys.stdout.write(json.dumps({'type':'progress','value':value})+'\n');sys.stdout.flush()
++                raw=json.dumps(read_stream(response,emit)).encode()
++                if len(raw)>MAX_SUCCESS_BYTES:raise ValueError('Model response exceeds byte limit')
++            else:
++                raw=response.read((65536 if response.status>=400 else MAX_SUCCESS_BYTES)+1)
++                if len(raw)>(65536 if response.status>=400 else MAX_SUCCESS_BYTES):raise ValueError('Model response exceeds byte limit')
+             result={'status':response.status,'headers':{'x-request-id':response.headers.get('x-request-id')},'body':raw.decode()}
+         finally:
+             try:response.close()
+             except Exception:result['cleanup_error']=True
+-    except Exception as exc:result={'error':type(exc).__name__}
++    except Exception as exc:result={'error':type(exc).__name__,'progress':getattr(exc,'progress',None)}
+     sys.stdout.write(json.dumps(result))
+--- before/backend/src/saqr/model_service/service.py
++++ backend/src/saqr/model_service/service.py
+@@ -24,6 +24,7 @@
+     operation_key: str | None = None
+     requested_by: str | None = None
+     retry_of: str | None = None
++    session_id: str | None = None
+ 
+ 
+ @dataclass(frozen=True)
+@@ -209,7 +210,9 @@
+             body = self._provider.request_body(request) if type(self._provider).complete is OpenAICompatibleProvider.complete else dict(
+                 task=request.task, prompt=request.prompt, schema=request.response_schema,
+                 max_output_tokens=request.max_output_tokens, reasoning_effort=request.reasoning_effort)
+-            fingerprint = hashlib.sha256(json_text([self.binding_id, body]).encode()).hexdigest()
++            identity=[self.binding_id,body]
++            if request.session_id is not None:identity.append(request.session_id)
++            fingerprint = hashlib.sha256(json_text(identity).encode()).hexdigest()
+             attempt_id = begin_attempt(self.repository, request, self, operation_key, origin=origin, reservation=reservation, fingerprint=fingerprint)
+         except Exception as exc:
+             # No provider transport has started; preserve duplicate-operation provenance.
+--- before/backend/src/saqr/workflows/market_research.py
++++ backend/src/saqr/workflows/market_research.py
+@@ -489,6 +489,9 @@
+             return self._stop_before_dispatch(case_id,token,'needs_review',str(exc))
+         try:
+             request = self._model_request(case_id, state) if kind == 'model' else None
++            if request and request.task in {'research_plan','research_review'} and self.model.research_protocol.get('session_routing') and state.get('unified'):
++                authorization=state['unified']['authorization_hash']
++                request=replace(request,session_id=hashlib.sha256(('saqr-ifm-run:'+authorization).encode()).hexdigest())
+         except (ValueError, PermissionError) as exc:
+             from saqr.workflows.research_privacy import PrivateContextRequired
+             status='failed' if isinstance(exc,ResearchContextLimit) else 'needs_review'
+@@ -731,6 +734,15 @@
+                         ('the evidence review' if reviewing else 'the answer')+
+                         '. Saved findings remain provisional and usage stays counted. No automatic retry ran.')
+                     result.update(notice=reason, operational_block='model_output_limit')
++                phase=attribution.get('provider_outcome','')
++                timeout_phases={'timeout_waiting_headers':'before the server returned headers','timeout_waiting_tokens':'while waiting for model output',
++                    'timeout_generating_reasoning':'while the model was reasoning','timeout_generating_answer':'before the answer was complete'}
++                if phase in timeout_phases:
++                    reason='The IFM request reached its original deadline '+timeout_phases[phase]+'. No complete answer was accepted. Known and uncertain usage remain counted; no automatic retry ran.'
++                    result.update(notice=reason,operational_block='model_timeout')
++                elif phase=='request_format_rejected':
++                    reason='The IFM gateway rejected the request format. No answer was accepted. Usage remains recorded; review the connection protocol before continuing.'
++                    result.update(notice=reason,operational_block='model_protocol')
+                 if attribution.get('attempt_id'):
+                     state['_retry_model'] = attribution['attempt_id']
+                 # Reported tokens remain in the shared call record. Existing
+@@ -1404,7 +1416,7 @@
+                 for branch in condition['anyOf']]}
+         return ModelRequest(task='research_plan', case_id=case_id, prompt=prompt, response_schema=schema,
+                             prompt_version='market-research-correction-v2-exact-spans' if state.get('phase')=='repair' and context.get('public_review_feedback') else
+-                            'market-research-structured-v3' if self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' else 'market-research-lean-v2', max_output_tokens=self.model_output_tokens, timeout_seconds=self.model_draft_timeout_seconds, reasoning_effort=self.model_reasoning_effort)
++                            'market-research-structured-v3' if self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' else 'market-research-lean-v2', max_output_tokens=self.model_output_tokens, timeout_seconds=self.model_draft_timeout_seconds, reasoning_effort=self.model.research_protocol.get('draft_reasoning_effort',self.model_reasoning_effort))
+ 
+     def _tool(self, kind, pending, case_id, *, reranking_work=None):
+         if kind=='search' and order_rules.applies(research_view(self.repository,case_id)['state']):
+--- before/backend/src/saqr/workflows/research_methods.py
++++ backend/src/saqr/workflows/research_methods.py
+@@ -10,8 +10,8 @@
+ from saqr.evidence.reuse import find_reusable_knowledge
+ from saqr.storage.database import json_text, read_json, utc_now
+ 
+-REVIEW_PROMPT_VERSION = 'market-research-review-v10-answer-phase'
+-REPORT_REVIEW_POLICY = 'complete-report-review-v8-draft-latency'
++REVIEW_PROMPT_VERSION = 'market-research-review-v11-ifm-gateway'
++REPORT_REVIEW_POLICY = 'complete-report-review-v9-ifm-gateway'
+ 
+ 
+ def report_review_enabled(state):
+--- before/backend/src/saqr/workflows/unified_research.py
++++ backend/src/saqr/workflows/unified_research.py
+@@ -171,7 +171,7 @@
+             if token and previous.get('token')!=token:return None
+             if not token and previous.get('until','')>utc_now():return None
+             token=token or new_id('research_coordinator')
+-            until=min(state['deadline'],(datetime.now(UTC)+timedelta(seconds=120)).isoformat())
++            until=min(state['deadline'],(datetime.now(UTC)+timedelta(seconds=max(120,getattr(flow,'model_draft_timeout_seconds',0)+30))).isoformat())
+             state['_unified_coordinator']={'token':token,'until':until}
+         c.execute('UPDATE market_research SET state_json=? WHERE case_id=?',(json_text(state),case_id))
+         return token
+--- before/AGENTS.md
++++ AGENTS.md
+@@ -407,3 +407,29 @@
+ All 616 private Needs review suppliers and all 2,414 directory records are unchanged. The owner can read all 616; all 616 access attempts by the other active principal were denied. Both external requests passed public-only prompt checks: no private supplier names or source references were transmitted. No crawling/current-site reads, supplier messages, purchases, private sharing or handover occurred. Ordinary API/research services are restored, no research is active, and temporary observation/awake instrumentation is removed. Independent ranking quality and production readiness remain unproven.
+ 
+ Final implementation checks: 34 focused passes including 12 new regressions and all three lease cases; 1,418 backend tests passed with three existing warnings; 609 frontend tests, syntax check and build passed. Documentation and exactly four research/team concept views record the failed native result; the other eight views, locked Master/brand/style bytes and concurrent unrelated work remain preserved. Current measured guide and sanitized verification are the paths above; full output, both failed requests and native receipts remain private local artifacts. No Git publishing was performed.
++
++
++## Hosted IFM gateway and synchronized vector workers · approved 22 October 2026
++
++This is the current successor to v8 draft latency. The hosted gateway rejected two full diagnostic requests with wrong_api_format for add_generation_prompt and continue_final_message. One tiny request succeeded; it does not prove acceptance of full requests. Generic vLLM template compatibility is not hosted API authority. All three diagnostic attempts and their native-copy usage remain private and retained, with no answer imported or runtime case action added. Old 180-second calls have no server timing trace; their exact queue/processing/generation cause remains unproven.
++
++- Only IFM research_plan/research_review use the supported hosted streaming contract: normal system/user messages, strict JSON schema, no synthetic empty assistant or unsupported continuation flags. Drafts/corrections use low effort for this measured local experiment; review stays low. Intake/other providers retain their wire and effort. The 32,768-token output ceiling, 180-second draft and 60-second review/intake deadlines remain. Lower effort is not independent quality promotion; strict native content/evidence checks and complete final review are unchanged.
++- Resolve an opaque 64-hex routing ID from the per-investigation authorization hash, which contains its random Start key. Keep it stable only within that run; bind it into request fingerprints without changing legacy None fingerprints. Never send raw case/account/supplier names as routing IDs. Session affinity is best-effort, not a latency guarantee. No new provider/model, routing between models, hosted vector service or training is added.
++- Streaming requires one complete choice, a finish reason and DONE before JSON acceptance. Keep content/reasoning separate, reject duplicate/non-finite/ambiguous/truncated events and unexpected tool calls, and retain exact UTF-8 text. Limit assembled response to the existing 2 MiB; separately bound SSE envelopes at 16 MiB. The same killable child and total request deadline remain; partial/late output never publishes. Preserve reported usage already received on failure and retain uncertainty otherwise. Metadata-only failure phases distinguish waiting for headers/tokens, reasoning, answer generation and protocol rejection; raw error/reasoning/source text never enters accounting receipts. No automatic retry.
++- Fresh confirmed Start freezes complete-report-review-v9-ifm-gateway and review v11. Prior v8/v7 investigations, action IDs, quotes, verdicts and charges remain history; they cannot resume into new authority. The coordinator covers the same 180-second request plus 30 seconds settlement slack, capped by the investigation deadline. Pause/stop, native access, source policy, schema, all-condition coverage, exact quotes, one affordable correction and complete re-review remain authoritative.
++- Synchronize API/research/retrieval workers before the test; the collection worker remains stopped under the no-crawling instruction. An older report policy reproduces the exact public-vector refresh rejection in a read-only historical guard, while current policy passes. Retain the partial old job; a fresh confirmed run creates a fresh finite build. Every admitted public source must be inspected for the vector repair to pass. Do not weaken guards, replay old work, reset usage or re-date evidence.
++
++One fresh Saved-only native test is approved in the same case: retain all 60 actions and 935,309 model units; keep total ceiling 88, at most 28 new actions/26 model requests, and only the verified terminal 1,904.364402 active seconds. Native ceilings remain 4,224,000 model units/176 tool credits. Use native Start to freeze one new deadline; no SQL authority edits, extra minutes, probes, retries, explicit continuation or further top-up. Only the existing one affordable substantive correction and complete re-review are permitted. Stop on a request failure, changed source/access/config/brief, unfinished build or exhausted limits. A current fully reviewed Partial report can complete this research test while retaining gaps; it never qualifies suppliers or proves independent sourcing quality.
++
++Keep all 616 private owner-only Needs review suppliers and all 2,414 directory records unchanged, hybrid and applied TinyBERT on, and checked-in BM25/off examples intact. No crawling/current-site read, private sharing, supplier message, purchase, executed handover, locked Master/brand/style revision, other eight concept-view change, unrelated concurrent work or Git publishing. Current guide and actual measured outcome: `docs/reviews/2026-10-22-ifm-gateway-repair/index.html`; exact approval, predecessors, scope and verification: `docs/governance/implementation/ifm-gateway-repair-2026-10-22/`.
++
++
++Measured outcome of the one approved v9 Saved-only test: synchronized API/research/retrieval workers passed matching source/policy checks. All three fresh finite vector jobs completed: 0/0 saved-case sources, 6/6 directory sources and 28/28 public-index sources inspected. Existing exact cached windows were checked/reused (6 private and 106 public); this was not a new neural-encoding timing benchmark. The older partial job and its usage remain unchanged. Hybrid and applied TinyBERT executed in the private directory and public-index lanes, returning four directory records and eight public pages; zero saved-case matches. These are records/pages, not distinct suppliers. The vector-policy repair passed this native trial.
++
++The one real draft used the supported streaming contract, low effort, opaque run routing, a 22,358-byte public-only prompt, 32,768 output tokens and the unchanged 180-second deadline. IFM returned HTTP 200 in 19.305 seconds with finish_reason=length: all 32,768 output tokens were reported as reasoning, content was empty and no complete closing boundary was present. Native parsing rejected the incomplete answer as output_limit. This attempt did not time out and did not hit the rejected-format error, but it did not complete drafting. No review, correction, continuation, retry or further probe ran. Complete current review and the Market Research end-to-end test remain blocked; hosted review completion is still unproven. Do not claim the historical timeout cause or reliable latency from one response.
++
++Two local searches and one failed model request add three actions, preserving all 60 predecessors exactly: cumulative 63/88. All previous model calls and charges remain unchanged. New native charged units are 68,732, cumulative 1,004,041; provider-reported tokens remain separately recorded (13,167 input, 32,768 output/reasoning, 45,935 total). The original fresh deadline stayed fixed; verified terminal active balance is 1,878.314642 seconds. The one test authorization is used; remaining capacity alone authorizes no further run.
++
++Privacy and preservation passed: all 616 owner-only Needs review suppliers and all 2,414 directory records are unchanged; 616 owner reads and 616 denials to the other active principal passed. No private supplier source/name reached the actual model request. Three report rows remain provisional leads (two private, one public-source lead), with no synthesized findings or qualified shortlist. No crawling/current-site reads, supplier messages, purchases, private sharing or handover occurred. Ordinary API/research workers are restored, current retrieval retained, collection remains stopped, and temporary model observation/awake instrumentation is removed.
++
++Final implementation checks passed: 67 focused tests including 29 new regressions; all 1,446 backend tests (three existing warnings), 609 frontend tests, syntax check and build. Exactly four research/team concept views are synchronized; the other eight, locked Master/brand/style bytes and unrelated concurrent work remain preserved. Passing checks establishes engineering controls, not a completed real-model agent or independent sourcing quality. Full actual output and failure receipts remain in the private local report; sanitized scope/check evidence is in the current guide. No Git publishing was performed.
+--- before/README.md
++++ README.md
+@@ -1,6 +1,6 @@
+ <!-- unified-research-v2-2026-10-21:start -->
+ 
+-> Current Market Research status, 22 October: implementation checks pass, but the native Saved-only test remains Blocked after two 180-second IFM draft timeouts. No complete review or handover. [Measured result and remaining blockers](docs/reviews/2026-10-22-ifm-draft-latency/index.html#validation). All 616 suppliers stay private; hybrid/TinyBERT remain on; no crawling, messages or purchases.
++> Current Market Research repair, 22 October: supported IFM gateway streaming, opaque run routing and synchronized vector workers. [Implementation and actual test](docs/reviews/2026-10-22-ifm-gateway-repair/index.html). All 616 suppliers stay private; hybrid/TinyBERT on; no crawling, messages or purchases. Full native review remains required.
+ ## Current local Market Research · audited v2, 21 October 2026
+ 
+ The current approved local flow is one Confirm/Start → permitted saved-case, private-directory and public-index checkpoint → finite focused public collection → native local cache builds → automatic re-query → BM25/vector fusion and local TinyBERT → privacy-safe five-part report → buyer-selected Qualification handover. Source opt-outs are enforced natively; unsupported public scope is unavailable, never searched-zero. Private ERP and saved-case text, including derived names/history/questions, stay local. The external model receives the typed request and permitted public evidence only.
+@@ -381,3 +381,14 @@
+ Sign in personally before running the finite approved owner-only ERP import. The actual import is complete: 616 suppliers remain Needs review; no employee/bank data, shared grants, inferred service area or qualification is added. [Current setup/import state, architecture and verification](docs/reviews/2026-10-20-local-username-login-implementation/index.html). Login is loopback-only and does not encrypt the database. BM25 stays default, reranking off and live operations disabled. Development and OIDC remain separate explicit modes.
+ 
+ Local-login/import follow-up audit: private CLI paths cannot collide or enter Git; both reviewed source/bundle hashes and full counts are required. The exact existing session/version is rechecked inside the atomic import, including final expiry. Replay validates native supporting links and recovers failed receipts without duplicates. The actual 616 remain private/Needs review. [Findings and checks](docs/reviews/2026-10-20-local-username-login-implementation/index.html#follow-up-audit). BM25/off/live-disabled unchanged.
++
++
++Measured outcome of the one approved v9 Saved-only test: synchronized API/research/retrieval workers passed matching source/policy checks. All three fresh finite vector jobs completed: 0/0 saved-case sources, 6/6 directory sources and 28/28 public-index sources inspected. Existing exact cached windows were checked/reused (6 private and 106 public); this was not a new neural-encoding timing benchmark. The older partial job and its usage remain unchanged. Hybrid and applied TinyBERT executed in the private directory and public-index lanes, returning four directory records and eight public pages; zero saved-case matches. These are records/pages, not distinct suppliers. The vector-policy repair passed this native trial.
++
++The one real draft used the supported streaming contract, low effort, opaque run routing, a 22,358-byte public-only prompt, 32,768 output tokens and the unchanged 180-second deadline. IFM returned HTTP 200 in 19.305 seconds with finish_reason=length: all 32,768 output tokens were reported as reasoning, content was empty and no complete closing boundary was present. Native parsing rejected the incomplete answer as output_limit. This attempt did not time out and did not hit the rejected-format error, but it did not complete drafting. No review, correction, continuation, retry or further probe ran. Complete current review and the Market Research end-to-end test remain blocked; hosted review completion is still unproven. Do not claim the historical timeout cause or reliable latency from one response.
++
++Two local searches and one failed model request add three actions, preserving all 60 predecessors exactly: cumulative 63/88. All previous model calls and charges remain unchanged. New native charged units are 68,732, cumulative 1,004,041; provider-reported tokens remain separately recorded (13,167 input, 32,768 output/reasoning, 45,935 total). The original fresh deadline stayed fixed; verified terminal active balance is 1,878.314642 seconds. The one test authorization is used; remaining capacity alone authorizes no further run.
++
++Privacy and preservation passed: all 616 owner-only Needs review suppliers and all 2,414 directory records are unchanged; 616 owner reads and 616 denials to the other active principal passed. No private supplier source/name reached the actual model request. Three report rows remain provisional leads (two private, one public-source lead), with no synthesized findings or qualified shortlist. No crawling/current-site reads, supplier messages, purchases, private sharing or handover occurred. Ordinary API/research workers are restored, current retrieval retained, collection remains stopped, and temporary model observation/awake instrumentation is removed.
++
++Final implementation checks passed: 67 focused tests including 29 new regressions; all 1,446 backend tests (three existing warnings), 609 frontend tests, syntax check and build. Exactly four research/team concept views are synchronized; the other eight, locked Master/brand/style bytes and unrelated concurrent work remain preserved. Passing checks establishes engineering controls, not a completed real-model agent or independent sourcing quality. Full actual output and failure receipts remain in the private local report; sanitized scope/check evidence is in the current guide. No Git publishing was performed.
+--- before/backend/README.md
++++ backend/README.md
+@@ -1,6 +1,6 @@
+ <!-- unified-research-v2-2026-10-21:start -->
+ 
+-> Current Market Research status, 22 October: implementation checks pass, but the native Saved-only test remains Blocked after two 180-second IFM draft timeouts. No complete review or handover. [Measured result and remaining blockers](../docs/reviews/2026-10-22-ifm-draft-latency/index.html#validation). All 616 suppliers stay private; hybrid/TinyBERT remain on; no crawling, messages or purchases.
++> Current Market Research repair, 22 October: supported IFM gateway streaming, opaque run routing and synchronized vector workers. [Implementation and actual test](../docs/reviews/2026-10-22-ifm-gateway-repair/index.html). All 616 suppliers stay private; hybrid/TinyBERT on; no crawling, messages or purchases. Full native review remains required.
+ ## Current local Market Research · audited v2, 21 October 2026
+ 
+ The current approved local flow is one Confirm/Start → permitted saved-case, private-directory and public-index checkpoint → finite focused public collection → native local cache builds → automatic re-query → BM25/vector fusion and local TinyBERT → privacy-safe five-part report → buyer-selected Qualification handover. Source opt-outs are enforced natively; unsupported public scope is unavailable, never searched-zero. Private ERP and saved-case text, including derived names/history/questions, stay local. The external model receives the typed request and permitted public evidence only.
+@@ -254,3 +254,14 @@
+ The local trial uses the pinned encoder and TinyBERT roots from private `SAQR_EMBEDDING_ROOT` and `SAQR_RERANKER_ROOT`. Provisioning and finite builds are explicit; startup/query never download models. IFM K2 alone uses its measured structured response protocol (32,768 combined reasoning/answer tokens, 60 seconds); other providers/replay retain their original bounds. Typed actions, exact saved quote references and keyed complete final review decode into the unchanged native research contracts. Wrong evidence, unresolved coverage and stale permissions still block handover.
+ 
+ Load the ignored root `.env` before direct API/worker entrypoints. Use existing workers with `--mode collection --queued` and `--mode retrieval --queued` for explicitly approved jobs only. They create no recurring jobs and never construct CaseFlow or a mailbox. The API handles interactive research; no default cases/mail worker is needed for this trial. Runtime processes must be restarted after source changes.
++
++
++Measured outcome of the one approved v9 Saved-only test: synchronized API/research/retrieval workers passed matching source/policy checks. All three fresh finite vector jobs completed: 0/0 saved-case sources, 6/6 directory sources and 28/28 public-index sources inspected. Existing exact cached windows were checked/reused (6 private and 106 public); this was not a new neural-encoding timing benchmark. The older partial job and its usage remain unchanged. Hybrid and applied TinyBERT executed in the private directory and public-index lanes, returning four directory records and eight public pages; zero saved-case matches. These are records/pages, not distinct suppliers. The vector-policy repair passed this native trial.
++
++The one real draft used the supported streaming contract, low effort, opaque run routing, a 22,358-byte public-only prompt, 32,768 output tokens and the unchanged 180-second deadline. IFM returned HTTP 200 in 19.305 seconds with finish_reason=length: all 32,768 output tokens were reported as reasoning, content was empty and no complete closing boundary was present. Native parsing rejected the incomplete answer as output_limit. This attempt did not time out and did not hit the rejected-format error, but it did not complete drafting. No review, correction, continuation, retry or further probe ran. Complete current review and the Market Research end-to-end test remain blocked; hosted review completion is still unproven. Do not claim the historical timeout cause or reliable latency from one response.
++
++Two local searches and one failed model request add three actions, preserving all 60 predecessors exactly: cumulative 63/88. All previous model calls and charges remain unchanged. New native charged units are 68,732, cumulative 1,004,041; provider-reported tokens remain separately recorded (13,167 input, 32,768 output/reasoning, 45,935 total). The original fresh deadline stayed fixed; verified terminal active balance is 1,878.314642 seconds. The one test authorization is used; remaining capacity alone authorizes no further run.
++
++Privacy and preservation passed: all 616 owner-only Needs review suppliers and all 2,414 directory records are unchanged; 616 owner reads and 616 denials to the other active principal passed. No private supplier source/name reached the actual model request. Three report rows remain provisional leads (two private, one public-source lead), with no synthesized findings or qualified shortlist. No crawling/current-site reads, supplier messages, purchases, private sharing or handover occurred. Ordinary API/research workers are restored, current retrieval retained, collection remains stopped, and temporary model observation/awake instrumentation is removed.
++
++Final implementation checks passed: 67 focused tests including 29 new regressions; all 1,446 backend tests (three existing warnings), 609 frontend tests, syntax check and build. Exactly four research/team concept views are synchronized; the other eight, locked Master/brand/style bytes and unrelated concurrent work remain preserved. Passing checks establishes engineering controls, not a completed real-model agent or independent sourcing quality. Full actual output and failure receipts remain in the private local report; sanitized scope/check evidence is in the current guide. No Git publishing was performed.
+--- before/docs/architecture.md
++++ docs/architecture.md
+@@ -1,6 +1,6 @@
+ ## Requirement-screened Market Research · approved 21 October 2026
+ 
+-Current implementation: [IFM draft deadline and complete schema](reviews/2026-10-22-ifm-draft-latency/index.html). Implementation checks pass; the native test remains Blocked after two 180-second draft timeouts. Full review is not validated.
++Current implementation: [Hosted IFM gateway and synchronized vector workers](reviews/2026-10-22-ifm-gateway-repair/index.html). Full native validation is recorded in that guide; implementation checks alone do not establish completion.
+ 
+ A fresh confirmed supplier investigation now freezes `requirement-screen-v1` alongside the complete native comparison rule: stable key, value, operator/type, unit/tolerance, mandatory status, validity and brief version. One action-local deterministic screen reuses the existing Qualification comparator after native source/identity/context/date checks. Current permitted native facts can exclude only the exact subject they contradict. Unknown, stale, unbound, incomparable or conflicting facts remain Unknown; preferences never exclude. A failing item/offer does not reject its whole supplier.
+ 
+@@ -913,3 +913,29 @@
+ All 616 private Needs review suppliers and all 2,414 directory records are unchanged. The owner can read all 616; all 616 access attempts by the other active principal were denied. Both external requests passed public-only prompt checks: no private supplier names or source references were transmitted. No crawling/current-site reads, supplier messages, purchases, private sharing or handover occurred. Ordinary API/research services are restored, no research is active, and temporary observation/awake instrumentation is removed. Independent ranking quality and production readiness remain unproven.
+ 
+ Final implementation checks: 34 focused passes including 12 new regressions and all three lease cases; 1,418 backend tests passed with three existing warnings; 609 frontend tests, syntax check and build passed. Documentation and exactly four research/team concept views record the failed native result; the other eight views, locked Master/brand/style bytes and concurrent unrelated work remain preserved. Current measured guide and sanitized verification are the paths above; full output, both failed requests and native receipts remain private local artifacts. No Git publishing was performed.
++
++
++## Hosted IFM gateway and synchronized vector workers · approved 22 October 2026
++
++This is the current successor to v8 draft latency. The hosted gateway rejected two full diagnostic requests with wrong_api_format for add_generation_prompt and continue_final_message. One tiny request succeeded; it does not prove acceptance of full requests. Generic vLLM template compatibility is not hosted API authority. All three diagnostic attempts and their native-copy usage remain private and retained, with no answer imported or runtime case action added. Old 180-second calls have no server timing trace; their exact queue/processing/generation cause remains unproven.
++
++- Only IFM research_plan/research_review use the supported hosted streaming contract: normal system/user messages, strict JSON schema, no synthetic empty assistant or unsupported continuation flags. Drafts/corrections use low effort for this measured local experiment; review stays low. Intake/other providers retain their wire and effort. The 32,768-token output ceiling, 180-second draft and 60-second review/intake deadlines remain. Lower effort is not independent quality promotion; strict native content/evidence checks and complete final review are unchanged.
++- Resolve an opaque 64-hex routing ID from the per-investigation authorization hash, which contains its random Start key. Keep it stable only within that run; bind it into request fingerprints without changing legacy None fingerprints. Never send raw case/account/supplier names as routing IDs. Session affinity is best-effort, not a latency guarantee. No new provider/model, routing between models, hosted vector service or training is added.
++- Streaming requires one complete choice, a finish reason and DONE before JSON acceptance. Keep content/reasoning separate, reject duplicate/non-finite/ambiguous/truncated events and unexpected tool calls, and retain exact UTF-8 text. Limit assembled response to the existing 2 MiB; separately bound SSE envelopes at 16 MiB. The same killable child and total request deadline remain; partial/late output never publishes. Preserve reported usage already received on failure and retain uncertainty otherwise. Metadata-only failure phases distinguish waiting for headers/tokens, reasoning, answer generation and protocol rejection; raw error/reasoning/source text never enters accounting receipts. No automatic retry.
++- Fresh confirmed Start freezes complete-report-review-v9-ifm-gateway and review v11. Prior v8/v7 investigations, action IDs, quotes, verdicts and charges remain history; they cannot resume into new authority. The coordinator covers the same 180-second request plus 30 seconds settlement slack, capped by the investigation deadline. Pause/stop, native access, source policy, schema, all-condition coverage, exact quotes, one affordable correction and complete re-review remain authoritative.
++- Synchronize API/research/retrieval workers before the test; the collection worker remains stopped under the no-crawling instruction. An older report policy reproduces the exact public-vector refresh rejection in a read-only historical guard, while current policy passes. Retain the partial old job; a fresh confirmed run creates a fresh finite build. Every admitted public source must be inspected for the vector repair to pass. Do not weaken guards, replay old work, reset usage or re-date evidence.
++
++One fresh Saved-only native test is approved in the same case: retain all 60 actions and 935,309 model units; keep total ceiling 88, at most 28 new actions/26 model requests, and only the verified terminal 1,904.364402 active seconds. Native ceilings remain 4,224,000 model units/176 tool credits. Use native Start to freeze one new deadline; no SQL authority edits, extra minutes, probes, retries, explicit continuation or further top-up. Only the existing one affordable substantive correction and complete re-review are permitted. Stop on a request failure, changed source/access/config/brief, unfinished build or exhausted limits. A current fully reviewed Partial report can complete this research test while retaining gaps; it never qualifies suppliers or proves independent sourcing quality.
++
++Keep all 616 private owner-only Needs review suppliers and all 2,414 directory records unchanged, hybrid and applied TinyBERT on, and checked-in BM25/off examples intact. No crawling/current-site read, private sharing, supplier message, purchase, executed handover, locked Master/brand/style revision, other eight concept-view change, unrelated concurrent work or Git publishing. Current guide and actual measured outcome: `docs/reviews/2026-10-22-ifm-gateway-repair/index.html`; exact approval, predecessors, scope and verification: `docs/governance/implementation/ifm-gateway-repair-2026-10-22/`.
++
++
++Measured outcome of the one approved v9 Saved-only test: synchronized API/research/retrieval workers passed matching source/policy checks. All three fresh finite vector jobs completed: 0/0 saved-case sources, 6/6 directory sources and 28/28 public-index sources inspected. Existing exact cached windows were checked/reused (6 private and 106 public); this was not a new neural-encoding timing benchmark. The older partial job and its usage remain unchanged. Hybrid and applied TinyBERT executed in the private directory and public-index lanes, returning four directory records and eight public pages; zero saved-case matches. These are records/pages, not distinct suppliers. The vector-policy repair passed this native trial.
++
++The one real draft used the supported streaming contract, low effort, opaque run routing, a 22,358-byte public-only prompt, 32,768 output tokens and the unchanged 180-second deadline. IFM returned HTTP 200 in 19.305 seconds with finish_reason=length: all 32,768 output tokens were reported as reasoning, content was empty and no complete closing boundary was present. Native parsing rejected the incomplete answer as output_limit. This attempt did not time out and did not hit the rejected-format error, but it did not complete drafting. No review, correction, continuation, retry or further probe ran. Complete current review and the Market Research end-to-end test remain blocked; hosted review completion is still unproven. Do not claim the historical timeout cause or reliable latency from one response.
++
++Two local searches and one failed model request add three actions, preserving all 60 predecessors exactly: cumulative 63/88. All previous model calls and charges remain unchanged. New native charged units are 68,732, cumulative 1,004,041; provider-reported tokens remain separately recorded (13,167 input, 32,768 output/reasoning, 45,935 total). The original fresh deadline stayed fixed; verified terminal active balance is 1,878.314642 seconds. The one test authorization is used; remaining capacity alone authorizes no further run.
++
++Privacy and preservation passed: all 616 owner-only Needs review suppliers and all 2,414 directory records are unchanged; 616 owner reads and 616 denials to the other active principal passed. No private supplier source/name reached the actual model request. Three report rows remain provisional leads (two private, one public-source lead), with no synthesized findings or qualified shortlist. No crawling/current-site reads, supplier messages, purchases, private sharing or handover occurred. Ordinary API/research workers are restored, current retrieval retained, collection remains stopped, and temporary model observation/awake instrumentation is removed.
++
++Final implementation checks passed: 67 focused tests including 29 new regressions; all 1,446 backend tests (three existing warnings), 609 frontend tests, syntax check and build. Exactly four research/team concept views are synchronized; the other eight, locked Master/brand/style bytes and unrelated concurrent work remain preserved. Passing checks establishes engineering controls, not a completed real-model agent or independent sourcing quality. Full actual output and failure receipts remain in the private local report; sanitized scope/check evidence is in the current guide. No Git publishing was performed.
+--- before/docs/REPOSITORY_AUTHORITY.md
++++ docs/REPOSITORY_AUTHORITY.md
+@@ -1,6 +1,6 @@
+ # Repository authority
+ 
+-Current implementation: [IFM draft deadline and complete schema](reviews/2026-10-22-ifm-draft-latency/index.html). Implementation checks pass; the native test remains Blocked after two 180-second draft timeouts. Full review is not validated.
++Current implementation: [Hosted IFM gateway and synchronized vector workers](reviews/2026-10-22-ifm-gateway-repair/index.html). Full native validation is recorded in that guide; implementation checks alone do not establish completion.
+ 
+ ## Architecture presentation standard · locked 21 October 2026
+ 
+@@ -228,3 +228,29 @@
+ All 616 private Needs review suppliers and all 2,414 directory records are unchanged. The owner can read all 616; all 616 access attempts by the other active principal were denied. Both external requests passed public-only prompt checks: no private supplier names or source references were transmitted. No crawling/current-site reads, supplier messages, purchases, private sharing or handover occurred. Ordinary API/research services are restored, no research is active, and temporary observation/awake instrumentation is removed. Independent ranking quality and production readiness remain unproven.
+ 
+ Final implementation checks: 34 focused passes including 12 new regressions and all three lease cases; 1,418 backend tests passed with three existing warnings; 609 frontend tests, syntax check and build passed. Documentation and exactly four research/team concept views record the failed native result; the other eight views, locked Master/brand/style bytes and concurrent unrelated work remain preserved. Current measured guide and sanitized verification are the paths above; full output, both failed requests and native receipts remain private local artifacts. No Git publishing was performed.
++
++
++## Hosted IFM gateway and synchronized vector workers · approved 22 October 2026
++
++This is the current successor to v8 draft latency. The hosted gateway rejected two full diagnostic requests with wrong_api_format for add_generation_prompt and continue_final_message. One tiny request succeeded; it does not prove acceptance of full requests. Generic vLLM template compatibility is not hosted API authority. All three diagnostic attempts and their native-copy usage remain private and retained, with no answer imported or runtime case action added. Old 180-second calls have no server timing trace; their exact queue/processing/generation cause remains unproven.
++
++- Only IFM research_plan/research_review use the supported hosted streaming contract: normal system/user messages, strict JSON schema, no synthetic empty assistant or unsupported continuation flags. Drafts/corrections use low effort for this measured local experiment; review stays low. Intake/other providers retain their wire and effort. The 32,768-token output ceiling, 180-second draft and 60-second review/intake deadlines remain. Lower effort is not independent quality promotion; strict native content/evidence checks and complete final review are unchanged.
++- Resolve an opaque 64-hex routing ID from the per-investigation authorization hash, which contains its random Start key. Keep it stable only within that run; bind it into request fingerprints without changing legacy None fingerprints. Never send raw case/account/supplier names as routing IDs. Session affinity is best-effort, not a latency guarantee. No new provider/model, routing between models, hosted vector service or training is added.
++- Streaming requires one complete choice, a finish reason and DONE before JSON acceptance. Keep content/reasoning separate, reject duplicate/non-finite/ambiguous/truncated events and unexpected tool calls, and retain exact UTF-8 text. Limit assembled response to the existing 2 MiB; separately bound SSE envelopes at 16 MiB. The same killable child and total request deadline remain; partial/late output never publishes. Preserve reported usage already received on failure and retain uncertainty otherwise. Metadata-only failure phases distinguish waiting for headers/tokens, reasoning, answer generation and protocol rejection; raw error/reasoning/source text never enters accounting receipts. No automatic retry.
++- Fresh confirmed Start freezes complete-report-review-v9-ifm-gateway and review v11. Prior v8/v7 investigations, action IDs, quotes, verdicts and charges remain history; they cannot resume into new authority. The coordinator covers the same 180-second request plus 30 seconds settlement slack, capped by the investigation deadline. Pause/stop, native access, source policy, schema, all-condition coverage, exact quotes, one affordable correction and complete re-review remain authoritative.
++- Synchronize API/research/retrieval workers before the test; the collection worker remains stopped under the no-crawling instruction. An older report policy reproduces the exact public-vector refresh rejection in a read-only historical guard, while current policy passes. Retain the partial old job; a fresh confirmed run creates a fresh finite build. Every admitted public source must be inspected for the vector repair to pass. Do not weaken guards, replay old work, reset usage or re-date evidence.
++
++One fresh Saved-only native test is approved in the same case: retain all 60 actions and 935,309 model units; keep total ceiling 88, at most 28 new actions/26 model requests, and only the verified terminal 1,904.364402 active seconds. Native ceilings remain 4,224,000 model units/176 tool credits. Use native Start to freeze one new deadline; no SQL authority edits, extra minutes, probes, retries, explicit continuation or further top-up. Only the existing one affordable substantive correction and complete re-review are permitted. Stop on a request failure, changed source/access/config/brief, unfinished build or exhausted limits. A current fully reviewed Partial report can complete this research test while retaining gaps; it never qualifies suppliers or proves independent sourcing quality.
++
++Keep all 616 private owner-only Needs review suppliers and all 2,414 directory records unchanged, hybrid and applied TinyBERT on, and checked-in BM25/off examples intact. No crawling/current-site read, private sharing, supplier message, purchase, executed handover, locked Master/brand/style revision, other eight concept-view change, unrelated concurrent work or Git publishing. Current guide and actual measured outcome: `docs/reviews/2026-10-22-ifm-gateway-repair/index.html`; exact approval, predecessors, scope and verification: `docs/governance/implementation/ifm-gateway-repair-2026-10-22/`.
++
++
++Measured outcome of the one approved v9 Saved-only test: synchronized API/research/retrieval workers passed matching source/policy checks. All three fresh finite vector jobs completed: 0/0 saved-case sources, 6/6 directory sources and 28/28 public-index sources inspected. Existing exact cached windows were checked/reused (6 private and 106 public); this was not a new neural-encoding timing benchmark. The older partial job and its usage remain unchanged. Hybrid and applied TinyBERT executed in the private directory and public-index lanes, returning four directory records and eight public pages; zero saved-case matches. These are records/pages, not distinct suppliers. The vector-policy repair passed this native trial.
++
++The one real draft used the supported streaming contract, low effort, opaque run routing, a 22,358-byte public-only prompt, 32,768 output tokens and the unchanged 180-second deadline. IFM returned HTTP 200 in 19.305 seconds with finish_reason=length: all 32,768 output tokens were reported as reasoning, content was empty and no complete closing boundary was present. Native parsing rejected the incomplete answer as output_limit. This attempt did not time out and did not hit the rejected-format error, but it did not complete drafting. No review, correction, continuation, retry or further probe ran. Complete current review and the Market Research end-to-end test remain blocked; hosted review completion is still unproven. Do not claim the historical timeout cause or reliable latency from one response.
++
++Two local searches and one failed model request add three actions, preserving all 60 predecessors exactly: cumulative 63/88. All previous model calls and charges remain unchanged. New native charged units are 68,732, cumulative 1,004,041; provider-reported tokens remain separately recorded (13,167 input, 32,768 output/reasoning, 45,935 total). The original fresh deadline stayed fixed; verified terminal active balance is 1,878.314642 seconds. The one test authorization is used; remaining capacity alone authorizes no further run.
++
++Privacy and preservation passed: all 616 owner-only Needs review suppliers and all 2,414 directory records are unchanged; 616 owner reads and 616 denials to the other active principal passed. No private supplier source/name reached the actual model request. Three report rows remain provisional leads (two private, one public-source lead), with no synthesized findings or qualified shortlist. No crawling/current-site reads, supplier messages, purchases, private sharing or handover occurred. Ordinary API/research workers are restored, current retrieval retained, collection remains stopped, and temporary model observation/awake instrumentation is removed.
++
++Final implementation checks passed: 67 focused tests including 29 new regressions; all 1,446 backend tests (three existing warnings), 609 frontend tests, syntax check and build. Exactly four research/team concept views are synchronized; the other eight, locked Master/brand/style bytes and unrelated concurrent work remain preserved. Passing checks establishes engineering controls, not a completed real-model agent or independent sourcing quality. Full actual output and failure receipts remain in the private local report; sanitized scope/check evidence is in the current guide. No Git publishing was performed.
+--- before/web/src/settings-center.js
++++ web/src/settings-center.js
+@@ -187,7 +187,7 @@
+   } else if(kind==='configuration') {
+     title='Prepare a configuration draft';
+     const s=admin.runtime?.operating_scope||config.operating_scope||{},r=config.retention||{},v=data.draft||{...s,...r,session_minutes:config.session_minutes};
+-    content='<p>Review this change before creating a version. Scope is fixed by the current release. Session duration applies to new sign-ins after activation. Retention records policy; it does not delete data.</p>'+form(kind,field('Category','category',s.category).replace(' required',' readonly')+field('Jurisdiction','jurisdiction',s.jurisdiction).replace(' required',' readonly')+field('Session minutes','session_minutes',v.session_minutes,'number',15)+field('Case retention · days','case_days',v.case_days,'number',30)+field('Access audit · days','access_audit_days',v.access_audit_days,'number',90)+field('Research records · days','research_days',v.research_days,'number',90)+`<details><summary>Supplier research · sources and limits</summary><p>Review index mode, source permissions and finite collection limits. Live access requires separate release approval. Final evidence review checks every retained source section within the original allowance. Long sources use bounded sections and a combined check; one shared list allows four distinct blocks, and invalid replies show a validation error rather than a connection problem; unfinished review keeps findings provisional. Open means unresolved; supported gap wording does not confirm supplier fit. Needs supplier confirmation records an unknown, not a promise of fit. Corrections retain exact continuous source spans within five passages and 25,000 bytes; no-send failures settle remaining time and identify the capacity block. Saved-only result limits are not collection exhaustion. Named directory suppliers remain leads, and an office city is not service coverage. The local IFM trial allows 180 seconds for drafts and correction drafts, with exact time reservations; review and intake keep 60 seconds. Evidence review starts after a closed empty thinking section, with the same strict schema and evidence checks; output-limit failures are shown distinctly. No automatic retry or extra allowance.</p>${textarea('Supplier research configuration','supplier_index',v.supplier_index||JSON.stringify(config.integrations?.supplier_index||{enabled:false,public_read:false,collection:false,sources:[]},null,2))}</details><details><summary>Local retrieval · reviewed experiment</summary>${textarea('Retrieval configuration','retrieval',v.retrieval||JSON.stringify(config.retrieval||{mode:'bm25'},null,2))}</details>`+textarea('Reason for this version','reason',v.reason), 'Review draft');
++    content='<p>Review this change before creating a version. Scope is fixed by the current release. Session duration applies to new sign-ins after activation. Retention records policy; it does not delete data.</p>'+form(kind,field('Category','category',s.category).replace(' required',' readonly')+field('Jurisdiction','jurisdiction',s.jurisdiction).replace(' required',' readonly')+field('Session minutes','session_minutes',v.session_minutes,'number',15)+field('Case retention · days','case_days',v.case_days,'number',30)+field('Access audit · days','access_audit_days',v.access_audit_days,'number',90)+field('Research records · days','research_days',v.research_days,'number',90)+`<details><summary>Supplier research · sources and limits</summary><p>Review index mode, source permissions and finite collection limits. Live access requires separate release approval. Final evidence review checks every retained source section within the original allowance. Long sources use bounded sections and a combined check; one shared list allows four distinct blocks, and invalid replies show a validation error rather than a connection problem; unfinished review keeps findings provisional. Open means unresolved; supported gap wording does not confirm supplier fit. Needs supplier confirmation records an unknown, not a promise of fit. Corrections retain exact continuous source spans within five passages and 25,000 bytes; no-send failures settle remaining time and identify the capacity block. Saved-only result limits are not collection exhaustion. Named directory suppliers remain leads, and an office city is not service coverage. The local IFM trial allows 180 seconds for drafts and correction drafts, with exact time reservations; review and intake keep 60 seconds. The hosted IFM trial uses supported complete streaming and an opaque routing ID per investigation; drafts and reviews use low effort under the same strict schema and evidence checks. Incomplete streams never become answers; timeout phases and output limits are shown distinctly. No automatic retry or extra allowance.</p>${textarea('Supplier research configuration','supplier_index',v.supplier_index||JSON.stringify(config.integrations?.supplier_index||{enabled:false,public_read:false,collection:false,sources:[]},null,2))}</details><details><summary>Local retrieval · reviewed experiment</summary>${textarea('Retrieval configuration','retrieval',v.retrieval||JSON.stringify(config.retrieval||{mode:'bm25'},null,2))}</details>`+textarea('Reason for this version','reason',v.reason), 'Review draft');
+   } else if(kind==='retrieval-build') {
+     title='Review finite local cache build';
+     content=form(kind,select('Source pool','pool',[['public_index','Permitted public index'],['internal_directory','Permitted internal directory']])+select('Data class','fixture',[['true','Offline fixtures'],['false','Recorded saved data']])+field('Case ID · optional','case_id','').replace(' required','')+field('Maximum sources','max_sources',5000,'number',1)+field('Maximum processed windows','max_windows',10000,'number',1)+field('Deadline · seconds','seconds',300,'number',1),'Review local build')+note('Local work only','The reviewed local encoder must already be installed. A build reads permitted saved text; it does not collect websites, send messages or enable hybrid search. Deadlines and known usage survive pauses.');
+--- before/web/tests/helpers/local-login-successor.js
++++ web/tests/helpers/local-login-successor.js
+@@ -86,6 +86,9 @@
+ const draftLatencyGov=new URL('../../../docs/governance/implementation/ifm-draft-latency-2026-10-22/',import.meta.url);
+ const draftLatency=JSON.parse(readFileSync(new URL('APPROVED_SUCCESSORS.json',draftLatencyGov),'utf8'));
+ assert.equal(createHash('sha256').update(readFileSync(new URL('APPROVAL.json',draftLatencyGov))).digest('hex'),draftLatency.approval_sha256);
++const ifmGatewayGov=new URL('../../../docs/governance/implementation/ifm-gateway-repair-2026-10-22/',import.meta.url);
++const ifmGateway=JSON.parse(readFileSync(new URL('APPROVED_SUCCESSORS.json',ifmGatewayGov),'utf8'));
++assert.equal(createHash('sha256').update(readFileSync(new URL('APPROVAL.json',ifmGatewayGov))).digest('hex'),ifmGateway.approval_sha256);
+ export function localLoginExpected(path, previous) {
+   const entry=manifest.successors[path];
+   let expected=previous;
+@@ -120,7 +123,7 @@
+   if(corrected){assert.equal(corrected.before,expected,path+' evidence correction predecessor');assert.match(corrected.after,/^[a-f0-9]{64}$/);assert.ok(corrected.reason?.trim());expected=corrected.after;}
+   const reported=reportRepair.successors[path];
+   if(reported){assert.equal(reported.before,expected,path+' four report issue predecessor');assert.match(reported.after,/^[a-f0-9]{64}$/);assert.ok(reported.reason?.trim());expected=reported.after;}
+-  for(const [name,manifest] of [['pre-existing user-confirmed context',preexisting],['architecture style lock',style],['requirement-screening implementation',screening],['complete report review',consistency],['market validation repairs',validationRepair],['bounded public review correction',correctionPacking],['fresh saved-only validation results',freshSaved],['finding identity and public-safe syntax feedback',findingIdentity],['complete long-source review',longSource],['scan response repair',scanRepair],['open coverage wording',coverageRepair],['three completion repairs',completionRepair],['evidence-role completion repair',agentRepair],['IFM final-answer review phase',answerPhase],['IFM draft deadline and schema',draftLatency]]){
++  for(const [name,manifest] of [['pre-existing user-confirmed context',preexisting],['architecture style lock',style],['requirement-screening implementation',screening],['complete report review',consistency],['market validation repairs',validationRepair],['bounded public review correction',correctionPacking],['fresh saved-only validation results',freshSaved],['finding identity and public-safe syntax feedback',findingIdentity],['complete long-source review',longSource],['scan response repair',scanRepair],['open coverage wording',coverageRepair],['three completion repairs',completionRepair],['evidence-role completion repair',agentRepair],['IFM final-answer review phase',answerPhase],['IFM draft deadline and schema',draftLatency],['Hosted IFM gateway and vector workers',ifmGateway]]){
+     const entry=manifest.successors[path];
+     if(entry){assert.equal(entry.before,expected,path+' '+name+' predecessor');assert.match(entry.after,/^[a-f0-9]{64}$/);assert.ok(entry.reason?.trim());expected=entry.after;}
+   }
+--- before/web/tests/completion-audit.test.js
++++ web/tests/completion-audit.test.js
+@@ -23,6 +23,7 @@
+ const agentRepair=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/agent-completion-repair-2026-10-22/CONCEPT_SYNC.json',import.meta.url),'utf8'));
+ const answerPhase=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/ifm-answer-phase-2026-10-22/CONCEPT_SYNC.json',import.meta.url),'utf8'));
+ const draftLatency=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/ifm-draft-latency-2026-10-22/CONCEPT_SYNC.json',import.meta.url),'utf8'));
++const ifmGateway=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/ifm-gateway-repair-2026-10-22/CONCEPT_SYNC.json',import.meta.url),'utf8'));
+ test('completion audit updates only research/team references and preserves the other eight pages',()=>{
+  assert.deepEqual(new Set(receipt.changed_views),new Set(['research/explanation','research/map','team/explanation','team/map']));
+  assert.equal(Object.keys(payload.pages).length,12);
+@@ -46,7 +47,8 @@
+    assert.equal(agentRepair.before[key],completionRepair.after[key],key+' exact completion predecessor');
+    assert.equal(answerPhase.before[key],agentRepair.after[key],key+' exact evidence-role predecessor');
+    assert.equal(draftLatency.before[key],answerPhase.after[key],key+' exact answer-phase predecessor');
+-   assert.equal(digest,draftLatency.after[key],key+' IFM draft deadline successor');
++   assert.equal(ifmGateway.before[key],draftLatency.after[key],key+' exact draft-latency predecessor');
++   assert.equal(digest,ifmGateway.after[key],key+' hosted IFM gateway successor');
+   if(receipt.changed_views.includes(key)){
+    assert.match(page.html,/id="completion-audit-2026-10-21"/);assert.match(page.html,/616 suppliers remain private and Needs review/);
+    assert.match(page.html,/Ten invented requests and twenty fictional suppliers/);
+--- before/web/tests/requirement-screening.test.js
++++ web/tests/requirement-screening.test.js
+@@ -48,6 +48,7 @@
+  const agentRepair=JSON.parse(read('docs/governance/implementation/agent-completion-repair-2026-10-22/CONCEPT_SYNC.json'));
+  const answerPhase=JSON.parse(read('docs/governance/implementation/ifm-answer-phase-2026-10-22/CONCEPT_SYNC.json'));
+  const draftLatency=JSON.parse(read('docs/governance/implementation/ifm-draft-latency-2026-10-22/CONCEPT_SYNC.json'));
++ const ifmGateway=JSON.parse(read('docs/governance/implementation/ifm-gateway-repair-2026-10-22/CONCEPT_SYNC.json'));
+  const concepts=JSON.parse(read('five-agents-concepts.html').match(/<script[^>]*id="concept-pages"[^>]*>([\s\S]*?)<\/script>/)[1]);
+  assert.equal(data.other_eight_exact,true);assert.equal(data.changed.length,4);
+  for(const [name,page] of Object.entries(concepts.pages)){
+@@ -64,7 +65,8 @@
+   assert.equal(agentRepair.before[name],completionRepair.after[name],name+' exact completion predecessor');
+   assert.equal(answerPhase.before[name],agentRepair.after[name],name+' exact evidence-role predecessor');
+   assert.equal(draftLatency.before[name],answerPhase.after[name],name+' exact answer-phase predecessor');
+-  assert.equal(hash,draftLatency.after[name],name);
++  assert.equal(ifmGateway.before[name],draftLatency.after[name],name+' exact draft-latency predecessor');
++  assert.equal(hash,ifmGateway.after[name],name);
+   if(data.changed.includes(name))assert.match(page.html,/id="requirement-screening"/);
+   else assert.equal(hash,data.before[name],name+' preserved exactly');
+  }
+--- before/docs/reviews/2026-10-22-ifm-draft-latency/index.html
++++ docs/reviews/2026-10-22-ifm-draft-latency/index.html
+@@ -1 +1 @@
+-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saqr · IFM draft deadline and complete schema</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f0e8;color:#2b2d2f;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1080px;margin:auto;padding:36px}h1,h2,strong{color:#173b57}h1{font-size:32px;line-height:1.2}h2{font-size:22px;margin-top:30px}.meta,small{font:11px/1.6 ui-monospace,monospace;color:#6d6b67}a{color:#742d3e}.notice{padding:16px 20px;background:#fbf9f4;border:1px solid #d6d8d5;border-left:3px solid #742d3e}table{border-collapse:collapse;width:100%;background:#fbf9f4;font-size:13px}th,td{border:1px solid #d6d8d5;padding:12px;text-align:left;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;background:#fbf9f4;padding:16px;border:1px solid #d6d8d5}details{margin:18px 0}summary{cursor:pointer;color:#173b57;font-weight:600}</style></head><body><main><div class="meta">SAQR · CURRENT IMPLEMENTATION · 22 OCTOBER 2026</div><h1>Give the draft enough time.<br>Keep every evidence check.</h1><p class="notice">IFM drafts and correction drafts allow a bounded 180 seconds; review/intake retain 60 seconds. Every condition schema branch declares the complete native object. The actual fresh-test result is recorded below; a request-construction proof is not full agent validation.</p><h2 id="architecture">The complete research path</h2><div class="rs-figure" style="max-width:720px;margin:22px auto"><div style="border:1px solid #d6d8d5;background:#fbf9f4;padding:18px 22px"><strong>1. Confirm the request and allowance</strong><p>Confirm the whole buying need and Saved-only source mode. A fresh current-policy Start freezes its deadline. Earlier usage stays counted.</p></div><p style="text-align:center;color:#6d6b67" aria-hidden="true">↓</p><div style="border:1px solid #d6d8d5;background:#fbf9f4;padding:18px 22px"><strong>2. Search and rank permitted material</strong><p>Saved cases + private directory + public index → BM25 + vectors → combined ranking → TinyBERT. Private material stays local. Separately authorized finite public collection can update the index and return to search; Saved-only runs perform no crawling.</p></div><p style="text-align:center;color:#6d6b67" aria-hidden="true">↓</p><div style="border:1px solid #d6d8d5;background:#fbf9f4;padding:18px 22px"><strong>3. Build a source-bound draft</strong><p>IFM drafts and correction drafts get up to 180 seconds, reserved before dispatch. Complete condition branches retain every required key and exact source constraint. Only the buying need and permitted saved public passages reach IFM.</p></div><p style="text-align:center;color:#6d6b67" aria-hidden="true">↓</p><div style="border:1px solid #d6d8d5;background:#fbf9f4;padding:18px 22px"><strong>4. Review the complete report</strong><p>Each direct review, complete source scan and joint check keeps 60 seconds and the answer-phase protocol. Review every material item. One affordable correction returns to complete review. The whole request and closure must fit the same allowance.</p></div><p style="text-align:center;color:#6d6b67" aria-hidden="true">↓</p><div style="border:1px solid #d6d8d5;background:#fbf9f4;padding:18px 22px"><strong>5. Return the actual result</strong><p>A fully reviewed Partial keeps missing suppliers and unknown facts visible. Failed or incomplete review stays Blocked. Qualification, buyer-selected handover, supplier messages and purchases remain separate.</p></div></div><h2>Measured diagnosis</h2><table><tr><th>Control</th><th>Observed result</th></tr><tr><td>Tiny connection check</td><td>Returned in 1.265 seconds.</td></tr><tr><td>Exact high-effort draft</td><td>Returned after 125.844 seconds, beyond the former 60-second cutoff. Native checks rejected missing required condition fields.</td></tr><tr><td>Same draft at low effort</td><td>Returned after 95.968 seconds; lower effort alone did not fit 60 seconds. Native checks rejected a readiness claim with fewer suppliers.</td></tr><tr><td>Complete-branch candidate</td><td>Returned in 21.314 seconds. Its exact answer passed native application offline: two public candidates, four findings, 36 review items. Complete review plans 12 requests; largest full prompt 24,313 bytes.</td></tr></table><p>These are single observations, not latency percentiles or proof of the remote queue/throughput cause. Diagnostic calls used preserved private native-copy ledgers and public-only prompts. No answer or review verdict was imported into the case.</p><h2 id="validation">Full native validation</h2><!-- MEASURED_START --><p class="notice"><strong>Actual native result: Blocked.</strong> Both IFM draft requests timed out at 180.015 and 180.013 seconds without a usable answer. No evidence-review request ran. The one approved continuation is used; no further request, top-up or hidden retry followed. The agent has not passed end to end.</p><table><tr><th>Stage</th><th>Observed result</th></tr><tr><td>Saved-material search</td><td>Four private directory records, eight public pages and zero saved-case matches. Hybrid and applied TinyBERT executed in both nonempty lanes. Records/pages are not distinct suppliers.</td></tr><tr><td>Draft and lease</td><td>Two 180-second timeouts. The admitted draft lease stayed valid for the request plus settlement slack. The old 60-second request cutoff and 90-second lease did not cause these failures.</td></tr><tr><td>Complete review</td><td>Not reached. No draft response, material-review verdict, correction or handover.</td></tr><tr><td>Limits and history</td><td>56 previous actions exact; four new actions; cumulative 60/88. 137,464 uncertain model units retained, 935,309 cumulative. Original fresh-test deadline unchanged; terminal active balance 1,904.364402 seconds. Unused capacity grants no new run.</td></tr><tr><td>Privacy</td><td>All 616 suppliers and 2,414 directory records unchanged and owner-only. 616 owner reads and 616 denials to the other active principal passed. No imported private names or private source references entered either model prompt. No crawling, messages, purchases or handover.</td></tr><tr><td>Services</td><td>Ordinary API/research services restored; zero active research; temporary observation and awake guard removed.</td></tr><tr><td>Implementation checks</td><td>34 focused passes, 12 new regressions including three lease cases. Backend: 1,418 passes, three existing warnings. Frontend: 609 passes; syntax check/build passed.</td></tr></table><h3>What remains before a trustworthy final test</h3><ol><li><strong>Resolve IFM draft latency with evidence.</strong> Request fingerprints match the current Model Service binding, and no usable HTTP response returned within 180 seconds. Remote queue, prompt processing, schema compilation and generation timings are unavailable. The isolated 21.314-second accepted answer does not prove reliable native completion. Inspect the failed request path before proposing another timeout or model change.</li><li><strong>Verify the vector-maintenance worker policy.</strong> Two maintenance jobs completed; the public build stopped at a report-policy guard after 11 of 28 sources, reusing 35 existing windows. The retrieval worker predates the v8 change. Stale in-memory policy is plausible, not established. This is a separate finding; query receipts still show hybrid and applied TinyBERT from permitted sealed caches. Preserve the partial job and verify a synchronized worker before a later trial.</li><li><strong>Complete one newly authorized full saved-source run.</strong> A successful draft must still receive every material review verdict, one affordable correction and complete re-review if needed. The approved test and continuation are exhausted. No further execution is implied by the remaining budget.</li></ol><p>A fully reviewed Partial report can be a valid research result. This run is Blocked, not a reviewed Partial or verified shortlist. Independent supplier-quality review remains separate.</p><!-- MEASURED_END --><h2>Implementation and invariants</h2><ol><li>Use the exact 180-second draft timeout in predispatch admission and retain the complete request/closure time reserve. Review/intake stay at 60 seconds. High draft effort, low review effort, the answer-phase review protocol, 32,768 tokens and strict parsing remain.</li><li>Complete equivalent condition objects retain six mandatory fields, source enums, at most eight references and status/owner rules. Schema-equivalence controls matched across 1,056 valid/adversarial records. Missing fields and false readiness still fail natively.</li><li>Fresh Start freezes v8-draft-latency. Preserve older investigations, unknown usage, exact quotes/dates/permissions and all history. No old failed answer becomes a valid report.</li></ol><p><strong>Approved lease addendum:</strong> only an admitted long draft’s own lease covers the request plus 30 seconds settlement slack, capped by the investigation deadline. Review/intake leases and buyer pause/stop fences remain. Three additional regressions check these boundaries. <a href="../../governance/implementation/ifm-draft-latency-2026-10-22/LEASE_APPROVAL.json">Exact addendum approval</a>.</p><h2>Approved one-test bounds</h2><p>Keep all 56 used actions/charges. Native ceiling 80→88, at most 32 new actions and 30 model requests. Add exactly 15 active minutes: verified 1,409.333732 seconds become 2,309.333732 seconds. Tied ceilings become 4,224,000 model units/176 tool credits. One fresh Saved-only Start sets a fixed deadline. At most one explicit native Continue after a model timeout or received response-validation failure stays within that deadline and remaining allowance. The existing one substantive correction needs complete re-review. No further top-up or hidden retry.</p><h2>Privacy and exclusions</h2><p>All 616 owner-only Needs review suppliers and 2,414 private directory records remain unchanged. Hybrid and TinyBERT stay on. Only the typed buying need and permitted saved public passages reach IFM. No crawling/current-site reads, supplier messages, purchases, private sharing, executed handover, new model, locked Master/brand/style change or Git publishing. Four research/team concept views change; the other eight and unrelated work remain preserved.</p><h2>Evidence</h2><p><a href="../../governance/implementation/ifm-draft-latency-2026-10-22/APPROVAL.json">Approval and exact scope</a> · <a href="../../governance/implementation/ifm-draft-latency-2026-10-22/VERIFICATION.json">Checks and measured status</a> · <a href="../../governance/implementation/ifm-draft-latency-2026-10-22/CONCEPT_SYNC.json">Four-view preservation</a> · <a href="../../../five-agents-concepts.html#research/map">Five agents concepts</a></p><p><a href="https://recipes.vllm.ai/IFM/K2-Horizon-375B-A23B">Official IFM serving recipe</a> documents thinking modes; <a href="https://docs.vllm.ai/en/latest/features/structured_outputs/">vLLM structured-output guidance</a> describes schema and reasoning interactions. These do not establish the university server build or independent sourcing quality.</p><details><summary>Earlier answer-phase repair and actual failed result · preserved history</summary><p><a href="../2026-10-22-ifm-answer-phase/index.html">Previous implementation and two 60-second draft timeouts</a></p></details></main></body></html>+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Saqr · IFM draft deadline and complete schema</title><style>*{box-sizing:border-box}body{margin:0;background:#f3f0e8;color:#2b2d2f;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1080px;margin:auto;padding:36px}h1,h2,strong{color:#173b57}h1{font-size:32px;line-height:1.2}h2{font-size:22px;margin-top:30px}.meta,small{font:11px/1.6 ui-monospace,monospace;color:#6d6b67}a{color:#742d3e}.notice{padding:16px 20px;background:#fbf9f4;border:1px solid #d6d8d5;border-left:3px solid #742d3e}table{border-collapse:collapse;width:100%;background:#fbf9f4;font-size:13px}th,td{border:1px solid #d6d8d5;padding:12px;text-align:left;vertical-align:top}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;background:#fbf9f4;padding:16px;border:1px solid #d6d8d5}details{margin:18px 0}summary{cursor:pointer;color:#173b57;font-weight:600}</style></head><body><main><p class="notice"><strong>Historical v8 checkpoint.</strong> The <a href="../2026-10-22-ifm-gateway-repair/index.html">hosted IFM gateway and synchronized worker repair</a> is the current implementation. All v8 failures and usage below remain preserved.</p><div class="meta">SAQR · CURRENT IMPLEMENTATION · 22 OCTOBER 2026</div><h1>Give the draft enough time.<br>Keep every evidence check.</h1><p class="notice">IFM drafts and correction drafts allow a bounded 180 seconds; review/intake retain 60 seconds. Every condition schema branch declares the complete native object. The actual fresh-test result is recorded below; a request-construction proof is not full agent validation.</p><h2 id="architecture">The complete research path</h2><div class="rs-figure" style="max-width:720px;margin:22px auto"><div style="border:1px solid #d6d8d5;background:#fbf9f4;padding:18px 22px"><strong>1. Confirm the request and allowance</strong><p>Confirm the whole buying need and Saved-only source mode. A fresh current-policy Start freezes its deadline. Earlier usage stays counted.</p></div><p style="text-align:center;color:#6d6b67" aria-hidden="true">↓</p><div style="border:1px solid #d6d8d5;background:#fbf9f4;padding:18px 22px"><strong>2. Search and rank permitted material</strong><p>Saved cases + private directory + public index → BM25 + vectors → combined ranking → TinyBERT. Private material stays local. Separately authorized finite public collection can update the index and return to search; Saved-only runs perform no crawling.</p></div><p style="text-align:center;color:#6d6b67" aria-hidden="true">↓</p><div style="border:1px solid #d6d8d5;background:#fbf9f4;padding:18px 22px"><strong>3. Build a source-bound draft</strong><p>IFM drafts and correction drafts get up to 180 seconds, reserved before dispatch. Complete condition branches retain every required key and exact source constraint. Only the buying need and permitted saved public passages reach IFM.</p></div><p style="text-align:center;color:#6d6b67" aria-hidden="true">↓</p><div style="border:1px solid #d6d8d5;background:#fbf9f4;padding:18px 22px"><strong>4. Review the complete report</strong><p>Each direct review, complete source scan and joint check keeps 60 seconds and the answer-phase protocol. Review every material item. One affordable correction returns to complete review. The whole request and closure must fit the same allowance.</p></div><p style="text-align:center;color:#6d6b67" aria-hidden="true">↓</p><div style="border:1px solid #d6d8d5;background:#fbf9f4;padding:18px 22px"><strong>5. Return the actual result</strong><p>A fully reviewed Partial keeps missing suppliers and unknown facts visible. Failed or incomplete review stays Blocked. Qualification, buyer-selected handover, supplier messages and purchases remain separate.</p></div></div><h2>Measured diagnosis</h2><table><tr><th>Control</th><th>Observed result</th></tr><tr><td>Tiny connection check</td><td>Returned in 1.265 seconds.</td></tr><tr><td>Exact high-effort draft</td><td>Returned after 125.844 seconds, beyond the former 60-second cutoff. Native checks rejected missing required condition fields.</td></tr><tr><td>Same draft at low effort</td><td>Returned after 95.968 seconds; lower effort alone did not fit 60 seconds. Native checks rejected a readiness claim with fewer suppliers.</td></tr><tr><td>Complete-branch candidate</td><td>Returned in 21.314 seconds. Its exact answer passed native application offline: two public candidates, four findings, 36 review items. Complete review plans 12 requests; largest full prompt 24,313 bytes.</td></tr></table><p>These are single observations, not latency percentiles or proof of the remote queue/throughput cause. Diagnostic calls used preserved private native-copy ledgers and public-only prompts. No answer or review verdict was imported into the case.</p><h2 id="validation">Full native validation</h2><!-- MEASURED_START --><p class="notice"><strong>Actual native result: Blocked.</strong> Both IFM draft requests timed out at 180.015 and 180.013 seconds without a usable answer. No evidence-review request ran. The one approved continuation is used; no further request, top-up or hidden retry followed. The agent has not passed end to end.</p><table><tr><th>Stage</th><th>Observed result</th></tr><tr><td>Saved-material search</td><td>Four private directory records, eight public pages and zero saved-case matches. Hybrid and applied TinyBERT executed in both nonempty lanes. Records/pages are not distinct suppliers.</td></tr><tr><td>Draft and lease</td><td>Two 180-second timeouts. The admitted draft lease stayed valid for the request plus settlement slack. The old 60-second request cutoff and 90-second lease did not cause these failures.</td></tr><tr><td>Complete review</td><td>Not reached. No draft response, material-review verdict, correction or handover.</td></tr><tr><td>Limits and history</td><td>56 previous actions exact; four new actions; cumulative 60/88. 137,464 uncertain model units retained, 935,309 cumulative. Original fresh-test deadline unchanged; terminal active balance 1,904.364402 seconds. Unused capacity grants no new run.</td></tr><tr><td>Privacy</td><td>All 616 suppliers and 2,414 directory records unchanged and owner-only. 616 owner reads and 616 denials to the other active principal passed. No imported private names or private source references entered either model prompt. No crawling, messages, purchases or handover.</td></tr><tr><td>Services</td><td>Ordinary API/research services restored; zero active research; temporary observation and awake guard removed.</td></tr><tr><td>Implementation checks</td><td>34 focused passes, 12 new regressions including three lease cases. Backend: 1,418 passes, three existing warnings. Frontend: 609 passes; syntax check/build passed.</td></tr></table><h3>What remains before a trustworthy final test</h3><ol><li><strong>Resolve IFM draft latency with evidence.</strong> Request fingerprints match the current Model Service binding, and no usable HTTP response returned within 180 seconds. Remote queue, prompt processing, schema compilation and generation timings are unavailable. The isolated 21.314-second accepted answer does not prove reliable native completion. Inspect the failed request path before proposing another timeout or model change.</li><li><strong>Verify the vector-maintenance worker policy.</strong> Two maintenance jobs completed; the public build stopped at a report-policy guard after 11 of 28 sources, reusing 35 existing windows. The retrieval worker predates the v8 change. Stale in-memory policy is plausible, not established. This is a separate finding; query receipts still show hybrid and applied TinyBERT from permitted sealed caches. Preserve the partial job and verify a synchronized worker before a later trial.</li><li><strong>Complete one newly authorized full saved-source run.</strong> A successful draft must still receive every material review verdict, one affordable correction and complete re-review if needed. The approved test and continuation are exhausted. No further execution is implied by the remaining budget.</li></ol><p>A fully reviewed Partial report can be a valid research result. This run is Blocked, not a reviewed Partial or verified shortlist. Independent supplier-quality review remains separate.</p><!-- MEASURED_END --><h2>Implementation and invariants</h2><ol><li>Use the exact 180-second draft timeout in predispatch admission and retain the complete request/closure time reserve. Review/intake stay at 60 seconds. High draft effort, low review effort, the answer-phase review protocol, 32,768 tokens and strict parsing remain.</li><li>Complete equivalent condition objects retain six mandatory fields, source enums, at most eight references and status/owner rules. Schema-equivalence controls matched across 1,056 valid/adversarial records. Missing fields and false readiness still fail natively.</li><li>Fresh Start freezes v8-draft-latency. Preserve older investigations, unknown usage, exact quotes/dates/permissions and all history. No old failed answer becomes a valid report.</li></ol><p><strong>Approved lease addendum:</strong> only an admitted long draft’s own lease covers the request plus 30 seconds settlement slack, capped by the investigation deadline. Review/intake leases and buyer pause/stop fences remain. Three additional regressions check these boundaries. <a href="../../governance/implementation/ifm-draft-latency-2026-10-22/LEASE_APPROVAL.json">Exact addendum approval</a>.</p><h2>Approved one-test bounds</h2><p>Keep all 56 used actions/charges. Native ceiling 80→88, at most 32 new actions and 30 model requests. Add exactly 15 active minutes: verified 1,409.333732 seconds become 2,309.333732 seconds. Tied ceilings become 4,224,000 model units/176 tool credits. One fresh Saved-only Start sets a fixed deadline. At most one explicit native Continue after a model timeout or received response-validation failure stays within that deadline and remaining allowance. The existing one substantive correction needs complete re-review. No further top-up or hidden retry.</p><h2>Privacy and exclusions</h2><p>All 616 owner-only Needs review suppliers and 2,414 private directory records remain unchanged. Hybrid and TinyBERT stay on. Only the typed buying need and permitted saved public passages reach IFM. No crawling/current-site reads, supplier messages, purchases, private sharing, executed handover, new model, locked Master/brand/style change or Git publishing. Four research/team concept views change; the other eight and unrelated work remain preserved.</p><h2>Evidence</h2><p><a href="../../governance/implementation/ifm-draft-latency-2026-10-22/APPROVAL.json">Approval and exact scope</a> · <a href="../../governance/implementation/ifm-draft-latency-2026-10-22/VERIFICATION.json">Checks and measured status</a> · <a href="../../governance/implementation/ifm-draft-latency-2026-10-22/CONCEPT_SYNC.json">Four-view preservation</a> · <a href="../../../five-agents-concepts.html#research/map">Five agents concepts</a></p><p><a href="https://recipes.vllm.ai/IFM/K2-Horizon-375B-A23B">Official IFM serving recipe</a> documents thinking modes; <a href="https://docs.vllm.ai/en/latest/features/structured_outputs/">vLLM structured-output guidance</a> describes schema and reasoning interactions. These do not establish the university server build or independent sourcing quality.</p><details><summary>Earlier answer-phase repair and actual failed result · preserved history</summary><p><a href="../2026-10-22-ifm-answer-phase/index.html">Previous implementation and two 60-second draft timeouts</a></p></details></main></body></html>--- before/tests/unit/test_ifm_answer_phase.py
++++ tests/unit/test_ifm_answer_phase.py
+@@ -26,21 +26,19 @@
+     spec.loader.exec_module(value)
+     return value.OpenAICompatibleProvider(base_url='https://fixture.invalid', api_key='fixture', model_id='IFM/K2-Horizon-375B-A23B')
+ 
+-def test_review_prefill_changes_only_generation_start_not_the_request_or_schema():
++def test_review_gateway_stream_changes_only_supported_wire_not_request_or_schema():
+     req = request()
+     schema = deepcopy(req.response_schema)
+     old = predecessor().request_body(req)
+     new = provider().request_body(req)
+-    assert new['messages'][:2] == old['messages']
+-    assert new['messages'][2:] == [{'role':'assistant','content':'','reasoning_content':''}]
+-    assert new.pop('add_generation_prompt') is False
+-    assert new.pop('continue_final_message') is True
+-    new['messages'] = new['messages'][:2]
++    assert new['messages'] == old['messages']
++    assert 'add_generation_prompt' not in new and 'continue_final_message' not in new
++    assert new.pop('stream') is True
+     assert new == old
+     assert req.response_schema == schema
+     assert req.max_output_tokens == 32768 and req.timeout_seconds == 60
+ 
+-@pytest.mark.parametrize('task', ['research_plan','research_intake','commercial_analysis','case_assistance'])
++@pytest.mark.parametrize('task', ['research_intake','commercial_analysis','case_assistance'])
+ def test_other_tasks_remain_byte_equivalent_to_the_predecessor(task):
+     req = request(task)
+     assert provider().request_body(req) == predecessor().request_body(req)
+@@ -53,13 +51,13 @@
+ 
+ 
+ def test_old_policy_cannot_be_reused_as_current_review_authority():
+-    assert REPORT_REVIEW_POLICY == 'complete-report-review-v8-draft-latency'
++    assert REPORT_REVIEW_POLICY == 'complete-report-review-v9-ifm-gateway'
+     assert not report_review_enabled({'unified':{'authorization':{'report_review':'complete-report-review-v7-answer-phase'}}})
+     assert not report_review_enabled({'unified':{'authorization':{'report_review':'complete-report-review-v6-evidence-roles'}}})
+     assert report_review_enabled({'unified':{'authorization':{'report_review':REPORT_REVIEW_POLICY}}})
+ 
+ @pytest.mark.parametrize('kind', ['length','duplicate','nonfinite','valid'])
+-def test_real_transport_uses_prefill_and_keeps_strict_final_answer_rejection(monkeypatch,kind):
++def test_real_transport_uses_gateway_stream_and_keeps_strict_final_answer_rejection(monkeypatch,kind):
+     calls, usage = [], []
+     text = '{"ok":true}' if kind in ('valid','length') else '{"ok":true,"ok":false}' if kind=='duplicate' else '{"ok":NaN}'
+     class Response:
+@@ -79,9 +77,10 @@
+         with pytest.raises(ModelUnavailable):
+             provider()._complete(request(),capture_usage=lambda x,**kw:usage.append(x))
+     assert len(calls)==len(usage)==1
+-    assert calls[0]['continue_final_message'] is True and calls[0]['add_generation_prompt'] is False
++    assert calls[0]['stream'] is True
++    assert 'continue_final_message' not in calls[0] and 'add_generation_prompt' not in calls[0]
+ 
+-def test_endpoint_rejection_never_retries_or_removes_the_prefill(monkeypatch):
++def test_endpoint_rejection_never_retries_or_weakens_the_gateway_request(monkeypatch):
+     calls, usage = [], []
+     def reject(req,**kwargs):
+         calls.append(json.loads(req.data))
+@@ -90,4 +89,5 @@
+     with pytest.raises(ModelUnavailable):
+         provider()._complete(request(),capture_usage=lambda x,**kw:usage.append(x))
+     assert len(calls)==len(usage)==1
+-    assert calls[0]['continue_final_message'] is True
++    assert calls[0]['stream'] is True
++    assert 'continue_final_message' not in calls[0]
+--- before/tests/integration/test_ifm_answer_phase_flow.py
++++ tests/integration/test_ifm_answer_phase_flow.py
+@@ -12,7 +12,7 @@
+ from test_hybrid_retrieval import hybrid
+ 
+ 
+-def test_direct_scan_and_joint_review_use_the_same_answer_phase_without_evidence_loss(repository):
++def test_direct_scan_and_joint_review_use_gateway_streaming_without_evidence_loss(repository):
+     case, flow, _, _, state = long_draft(repository)
+     source_before = deepcopy(state['sources'])
+     items_before = final_review_items(state)[0]
+@@ -26,8 +26,9 @@
+         request = flow._review_request(case, deepcopy(state), index, capacity=True)
+         body = provider.request_body(request)
+         stages.add(step['stage'])
+-        assert body['messages'][-1] == {'role':'assistant','content':'','reasoning_content':''}
+-        assert body['add_generation_prompt'] is False and body['continue_final_message'] is True
++        assert [m['role'] for m in body['messages']]==['system','user']
++        assert body['stream'] is True
++        assert 'add_generation_prompt' not in body and 'continue_final_message' not in body
+         assert body['messages'][1]['content'] == request.prompt
+         assert body['response_format']['json_schema']['strict'] is True
+         assert request.max_output_tokens == 32768 and request.timeout_seconds == 60
+--- before/tests/unit/test_ifm_draft_latency.py
++++ tests/unit/test_ifm_draft_latency.py
+@@ -30,11 +30,11 @@
+     assert len(calls)==len(captured)==1 and calls[0][1]==seconds
+     assert calls[0][0]['max_tokens']==32768
+     assert captured[0]['input_units'] is None and captured[0]['output_units'] is None
+-    if task=='research_review':assert calls[0][0]['continue_final_message'] is True
+-    else:assert 'continue_final_message' not in calls[0][0]
++    assert 'continue_final_message' not in calls[0][0]
++    assert bool(calls[0][0].get('stream'))==(task in {'research_plan','research_review'})
+ 
+ 
+ def test_predecessor_authority_cannot_inherit_new_draft_protocol():
+-    assert REPORT_REVIEW_POLICY=='complete-report-review-v8-draft-latency'
++    assert REPORT_REVIEW_POLICY=='complete-report-review-v9-ifm-gateway'
+     assert not report_review_enabled({'unified':{'authorization':{'report_review':'complete-report-review-v7-answer-phase'}}})
+     assert report_review_enabled({'unified':{'authorization':{'report_review':REPORT_REVIEW_POLICY}}})
+--- before/tests/integration/test_ifm_draft_latency_flow.py
++++ tests/integration/test_ifm_draft_latency_flow.py
+@@ -24,7 +24,7 @@
+     state['pending']=None;state['phase']='research'
+     draft=flow._model_request(case,state)
+     assert draft.task=='research_plan' and draft.timeout_seconds==180
+-    assert draft.reasoning_effort=='high' and draft.max_output_tokens==32768
++    assert draft.reasoning_effort=='low' and draft.max_output_tokens==32768
+     assert state['sources']==before['sources'] and state['limits']==before['limits'] and state['deadline']==before['deadline']
+     assert final_review_items(state)[0]==final_review_items(before)[0]
+ 
+--- before/tests/integration/test_live_research_protocol.py
++++ tests/integration/test_live_research_protocol.py
+@@ -14,7 +14,7 @@
+     request=flow._model_request(case,state);schema=request.response_schema
+     assert state['plan']==['Supplier discovery · Abu Dhabi']
+     assert state['limits']==old_limits  # Existing allowances never change implicitly.
+-    assert request.max_output_tokens==32768 and request.timeout_seconds==180 and request.reasoning_effort=='high'
++    assert request.max_output_tokens==32768 and request.timeout_seconds==180 and request.reasoning_effort=='low'
+     assert {'candidates','outcome','finding_updates','retrieval_assessment'}<=set(schema['required'])
+     condition=schema['$defs']['RetrievalCondition']
+     supported,supplier,unresolved=condition['anyOf']

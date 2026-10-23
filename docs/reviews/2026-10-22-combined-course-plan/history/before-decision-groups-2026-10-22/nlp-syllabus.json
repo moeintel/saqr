@@ -1,0 +1,134 @@
+{
+  "source": "web/src/ai-project/COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf",
+  "sha256": "c0721473b4d9f6802408e274a01a9a2413f98d5a5c5d56e213f8510770525b1d",
+  "version": "1.1",
+  "published": "2026-08-17",
+  "status": "Official stored syllabus; not a fresh scan of Artem’s LMS lectures or a confirmation that teaching followed this order.",
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Introduction to NLP",
+      "lecture": "Overview of natural language processing, its major tasks, the lifecycle of NLP systems, and the progression from raw text data to deployed applications. The lecture also highlights why NLP extends far beyond large language models.",
+      "lab": "Introduction to NLP tools, libraries, and datasets.",
+      "pdfPage": 5,
+      "assessmentLab": "Introduction to NLP tools, libraries, and datasets.",
+      "assessmentLabPage": 10
+    },
+    {
+      "week": 2,
+      "title": "Classical NLP tools, text processing methods, and linguistic representations",
+      "lecture": "Tokenization, normalization, subword segmentation, embeddings, and linguistic representations for text, text clusterization, together with classical NLP methods such as bag-of-words, TF-IDF, logistic regression, sequence labeling, and other traditional baselines.",
+      "lab": "Building basic preprocessing pipelines with spaCy and Hugging Face, as well as text classification and sequence labeling models.",
+      "pdfPage": 5,
+      "assessmentLab": "Building basic preprocessing pipelines with spaCy and Hugging Face, as well as text classification and sequence labeling models.",
+      "assessmentLabPage": 10
+    },
+    {
+      "week": 3,
+      "title": "Neural NLP with Transformers",
+      "lecture": "Transformer architectures, pre-training objectives, contextualized embeddings, and transfer learning techniques for NLP.",
+      "lab": "Transformer architectures, pre-training objectives, contextualized embeddings, and transfer learning techniques for NLP.",
+      "pdfPage": 5,
+      "assessmentLab": "Fine-tuning transformer-based models for text classification or sequence labeling using different architectures.",
+      "assessmentLabPage": 10
+    },
+    {
+      "week": 4,
+      "title": "Large language models",
+      "lecture": "Statistical language models, sequence-to-sequence language models, and decoder- only large language models; instruction tuning, prompting, in-context learning, and fine-tuning.",
+      "lab": "Training and adapting a small language model.",
+      "pdfPage": 6,
+      "assessmentLab": "Training and adapting a small language model.",
+      "assessmentLabPage": 10
+    },
+    {
+      "week": 5,
+      "title": "Applications of LLMs: machine translation, summarization, generative text classification and sequence tagging",
+      "lecture": "Neural text generation tasks in NLP, including machine translation, summarization, generative text classification, and sequence labeling.",
+      "lab": "Training and evaluating language models for machine translation, sequence labeling, and text classification.",
+      "pdfPage": 6,
+      "assessmentLab": "Training and evaluating language models for machine translation, sequence labeling, and text classification.",
+      "assessmentLabPage": 10
+    },
+    {
+      "week": 6,
+      "title": "Generation strategies, efficient token generation",
+      "lecture": "Beam search, core sampling, vLLM, diffusion-based LLMs, multi-token prediction, sparse LLMs, speculative decoding.",
+      "lab": "Comparing various generation strategies and LLM variants",
+      "pdfPage": 6,
+      "assessmentLab": "Comparing various generation strategies and LLM variants.",
+      "assessmentLabPage": 11
+    },
+    {
+      "week": 7,
+      "title": "Dealing with long context, RAG",
+      "lecture": "Foundations of information retrieval, including inverted indexes, BM25, ranking, and search pipelines, as well as neural retrieval methods such as dual encoders, bi- encoders, vector search, hybrid retrieval, and retrieval evaluation. Retrieval- augmented generation, grounding, and document processing pipelines for knowledge-intensive NLP systems.",
+      "lab": "Building a basic text search engine with Elasticsearch, and developing a semantic search system using embeddings. Building a simple question-answering or RAG pipeline over a custom corpus.",
+      "pdfPage": 7,
+      "assessmentLab": "Building a basic text search engine with Elasticsearch, and developing a semantic search system using embeddings. Building a simple question- answering or RAG pipeline over a custom corpus.",
+      "assessmentLabPage": 11
+    },
+    {
+      "week": 8,
+      "title": "Dealing with long context: memory, and efficient sequence architectures",
+      "lecture": "Limitations of quadratic attention and the motivation for alternatives to standard transformers, including recurrent models, linear-time sequence modeling, state space models, Mamba, and the trade-offs involved in long-context processing.",
+      "lab": "Running experiments with an SSM-based model and analyzing its behavior on sequence modeling tasks.",
+      "pdfPage": 7,
+      "assessmentLab": "Running experiments with an SSM-based model and analyzing its behavior on sequence modeling tasks.",
+      "assessmentLabPage": 11
+    },
+    {
+      "week": 9,
+      "title": "Evaluation, robustness, and responsible NLP",
+      "lecture": "Intrinsic and extrinsic evaluation of NLP systems, including retrieval metrics, human evaluation, hallucinations, bias, fairness, privacy, and robustness.",
+      "lab": "Error analysis and systematic evaluation of student NLP systems.",
+      "pdfPage": 7,
+      "assessmentLab": "Error analysis and systematic evaluation of student NLP systems.",
+      "assessmentLabPage": 11
+    },
+    {
+      "week": 10,
+      "title": "Reasoning LLMs and Agentic NLP: tool use",
+      "lecture": "Reasoning in large language models and agentic NLP, including planning, tool use, function calling, external memory, and multi-step task execution.",
+      "lab": "Building and evaluating a simple LLM-based agent with tool use.",
+      "pdfPage": 8,
+      "assessmentLab": "Building and evaluating a simple LLM-based agent with tool use.",
+      "assessmentLabPage": 11
+    },
+    {
+      "week": 11,
+      "title": "Other NLP tasks and industry applications",
+      "lecture": "Real-world applications of NLP, including media fact-checking, deep research systems, intelligent assistants, text analytics, and domain-specific language systems.",
+      "lab": "Real-world applications of NLP, including media fact-checking, deep research systems, intelligent assistants, text analytics, and domain-specific language systems.",
+      "pdfPage": 8,
+      "assessmentLab": "Developing a small, applied NLP project, such as a fact-checking pipeline, research assistant, analytics dashboard, or domain-specific language application.",
+      "assessmentLabPage": 11
+    },
+    {
+      "week": 12,
+      "title": "Corpora creation and annotation",
+      "lecture": "Principles of corpus design, annotation schemes, guideline development, label quality, inter-annotator agreement, and common annotation pitfalls, together with the use of crowdsourcing platforms for NLP data collection and labeling, including task design, quality control, worker management, aggregation, and ethics.",
+      "lab": "Principles of corpus design, annotation schemes, guideline development, label quality, inter-annotator agreement, and common annotation pitfalls, together with the use of crowdsourcing platforms for NLP data collection and labeling, including task design, quality control, worker management, aggregation, and ethics.",
+      "pdfPage": 8,
+      "assessmentLab": "Designing an annotation task, developing annotation guidelines, and building a small-scale annotation workflow using Label Studio and a mock crowdsourcing pipeline.",
+      "assessmentLabPage": 11
+    },
+    {
+      "week": 13,
+      "title": "What is inside of the state-of-the-art LLM?",
+      "lecture": "Hacks and tricks of the architecture of the recently released LLM (e.g. Gemma, Kimi K, DeepSeek, K2 Think series); pre-training and post-training recipes; mult-modal processing: text, audio, images.",
+      "lab": "Processing of multi-modal data",
+      "pdfPage": 9,
+      "assessmentLab": "Processing of multi-modal data",
+      "assessmentLabPage": 11
+    },
+    {
+      "week": 14,
+      "title": "Current NLP research. Final Presentations",
+      "lecture": "Current research trends and emerging directions in NLP; the future of the field.",
+      "lab": "Final project presentations and demonstrations.",
+      "pdfPage": 9
+    }
+  ],
+  "pointIdMeaning": "Nxx.yy identifiers are review subdivisions of the syllabus, not official lecture/slide numbers."
+}

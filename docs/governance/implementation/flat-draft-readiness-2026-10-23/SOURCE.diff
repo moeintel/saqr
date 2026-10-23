@@ -1,0 +1,208 @@
+--- before/backend/src/saqr/workflows/market_research.py
++++ candidate/backend/src/saqr/workflows/market_research.py
+@@ -46,7 +46,7 @@
+     return state['remaining_seconds']
+ 
+ 
+-def decode_candidate_quotes(candidates, state, *, keyed=False):
++def decode_candidate_quotes(candidates, state, *, keyed=False, flat=False):
+     """Decode explicit quote selections; never infer a missing citation."""
+     sources={source['id']:source for source in state['sources']}
+     def quote(ref, source_id=None):
+@@ -58,7 +58,15 @@
+             raise ValueError('Quote reference is missing, changed or belongs to a different source')
+         return saved
+     decoded=[]
+-    if keyed:
++    if flat:
++        if keyed or not isinstance(candidates,list) or len(candidates)>8:
++            raise ValueError('A flat draft may propose at most eight explicit quote-linked suppliers')
++        for candidate in candidates:
++            if not isinstance(candidate,dict) or any(k in candidate for k in ('passage','source_id')):
++                raise ValueError('A flat supplier must select its own explicit quote reference')
++            value=deepcopy(candidate);lead=quote(value.pop('quote_ref',None))
++            decoded.append({**value,'source_id':lead['source_id'],'passage':lead['passage']})
++    elif keyed:
+         if not isinstance(candidates,dict) or any(not isinstance(group,list) or not group for group in candidates.values()):
+             raise ValueError('Suppliers must be grouped under explicit retained quote references')
+         if sum(len(group) for group in candidates.values())>8:
+@@ -74,7 +82,7 @@
+             raise ValueError('A draft may propose at most eight suppliers')
+         decoded=deepcopy(candidates)
+     for candidate in decoded:
+-        records=candidate.get('claims',[]) if keyed else [candidate,*candidate.get('claims',[])]
++        records=candidate.get('claims',[]) if keyed or flat else [candidate,*candidate.get('claims',[])]
+         for record in records:
+             if 'passage' in record:raise ValueError('Structured claims must select a retained quote reference')
+             if not isinstance(record.get('source_id'),str):raise ValueError('A claim must declare its own source ID')
+@@ -596,6 +604,9 @@
+                     if not isinstance(reviews,dict) or any(not isinstance(value,dict) or 'item_id' in value for value in reviews.values()):
+                         raise ValueError('Structured final review must be keyed by the requested item IDs')
+                     content['items']=[{**value,'item_id':key} for key,value in reviews.items()]
++                native_completion=request.prompt_version in {'market-research-structured-v6-flat-native','market-research-correction-v5-flat-native'}
++                if native_completion and (not report_review_enabled(state) or not self.model.research_protocol.get('constrained') or 'outcome' in content):
++                    raise ValueError('Native completion requires its current protocol and no model-selected outcome')
+                 if not intake and not reviewing and request.response_schema.get('properties',{}).get('action',{}).get('anyOf'):
+                     action=content.get('action')
+                     if not isinstance(action,dict):raise ValueError('Structured research action must include its declared kind and parameters')
+@@ -606,7 +617,7 @@
+                     content['action']=kind_name
+                     if parameter:content[parameter]=action[parameter]
+                     content['candidates']=decode_candidate_quotes(content.get('candidates',[]),state,
+-                        keyed=request.response_schema['properties']['candidates'].get('type')=='object')
++                        keyed=request.response_schema['properties']['candidates'].get('type')=='object',flat=native_completion)
+                 automatic_title = content.pop('conversation_title', None) if intake and 'conversation_title' in request.response_schema['properties'] else None
+                 scanning=reviewing and (state.get('review') or {}).get('plan',{}).get('steps',[{}])[state['pending']['batch']].get('stage')=='scan'
+                 decision = (complete_review.decode_scan(content) if scanning else
+@@ -632,7 +643,11 @@
+                         if (format_correcting or correcting or state.get('phase')=='repair') and decision.action not in {'finish','clarify'}:
+                             raise ValueError('Evidence correction cannot start another search or page read')
+                         proposed = deepcopy(state)
+-                        self._apply_decision(case_id, proposed, decision)
++                        self._apply_decision(case_id, proposed, decision, derive_outcome=native_completion)
++                        if native_completion:
++                            result['decision']=decision.model_dump()
++                            result['completion_authority']={'version':'native-supplier-completion-v1',
++                                'model_outcome_absent':True,'outcome':decision.outcome,'complete_review_required':True}
+                         state = proposed
+                         state.pop('last_validation_error',None)
+                         if correcting:
+@@ -1390,6 +1405,7 @@
+                        purchasing_guidance=GUIDANCE.get(state.get('category_group'), 'Identify supplier types and the source best suited to each material question. Keep assumptions and unknowns visible.'))
+         keyed_quotes = bool(self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' and state.get('plan'))
+         derived_coverage = bool(state.get('unified') and order_rules.applies(state))
++        flat_draft = bool(keyed_quotes and derived_coverage and report_review_enabled(state))
+         coverage_instruction = (
+             "Leave coverage and coverage_updates empty. The server derives the coverage summary from every receipt-linked retrieval_assessment condition; preserve every condition and its exact references. "
+             if derived_coverage else "")
+@@ -1400,7 +1416,7 @@
+             "Use the same plan area labels; statuses are supported, needs_supplier, stale, missing, conflict, outside_scope. "
+             "Supported conditions need current source_refs and gap_owner none; unknown availability stays needs_supplier with supplier owner. "
+             "Return goal as missing/public_source with empty refs; the server replaces it with aggregate coverage of the individual conditions. "
+-            "Every candidate needs a draft question for each needs_supplier condition except aggregate goal; exact condition keys are required. Missing drafts are prepared locally from the confirmed brief, never sent. "
++            + ("Leave candidate questions empty; Saqr prepares every needs_supplier question locally with its exact confirmed condition key; none are sent. " if flat_draft else "Every candidate needs a draft question for each needs_supplier condition except aggregate goal; exact condition keys are required. Missing drafts are prepared locally from the confirmed brief, never sent. ") +
+             "Choose next_step search_more, inspect_current, clarify_buyer, supplier_questions, collection_gap, review_findings or partial to match the action. "
+             "Disabled/failed/out-of-scope public search is an operational block, never a completed market search or a reason to auto-collect. "
+             "Use short plan labels (at most 80 characters). Every coverage area must copy a plan label exactly, including punctuation; do not paraphrase it. " +
+@@ -1413,7 +1429,8 @@
+             "Search discovers leads; inspect pages for stated capability. Configured scope, website suffix and language are discovery hints, never evidence of service area. Read/map only observed URLs. Keep private names, prices and document text out of searches. "
+             "Use exact supplied passages and source IDs. A quotation must be ONE contiguous substring of a supplied source text: never join separated headings or sentences. "
+             "For finding_updates, omit passage and use evidence_ref alone when its supplied text is at most 1600 characters; code will retain that exact text. "
+-            + ("Group candidates under an exact supplied quote_refs.ref key, with a nonempty supplier list. Do not repeat source_id, quote_ref or passage inside the supplier. Multiple suppliers may share a quote key. Each nested claim still needs its own source_id and quote_ref. Never infer a missing reference or generate passage text. " if keyed_quotes else
++            + ("Return candidates as one flat array. Each supplier selects exactly one supplied quote_refs.ref in quote_ref; omit source_id and passage. Each nested claim retains its own source_id and quote_ref. Never infer a reference or generate quoted text. Leave candidate questions empty; Saqr prepares every condition-linked question locally from the confirmed request. " if flat_draft else
++               "Group candidates under an exact supplied quote_refs.ref key, with a nonempty supplier list. Do not repeat source_id, quote_ref or passage inside the supplier. Multiple suppliers may share a quote key. Each nested claim still needs its own source_id and quote_ref. Never infer a missing reference or generate passage text. " if keyed_quotes else
+                "For candidates and claims choose quote_ref from that source's quote_refs. Its start/end identify the exact excerpt in the supplied text; code resolves the saved quotation. Do not generate passage text. ") +
+             "coverage.requirement_keys uses ONLY coverage_requirement_keys, which may be empty. Do not put goal, area, purchase or other research-condition keys there. "
+             "retrieval_assessment.conditions.request_key uses the separate research_conditions keys. Correct previous_validation_error before proposing another action. "
+@@ -1452,7 +1469,19 @@
+             from saqr.workflows.research_privacy import correction_context, CORRECTION_PROMPT
+             context=correction_context(context,state)
+             prompt=CORRECTION_PROMPT+json_text(context)
+-        structure_instruction=('Write retrieval_assessment as a ROOT field before candidates. Write candidates LAST. '
++        if flat_draft and not (state.get('phase')=='repair' and context.get('public_review_feedback')):
++            for instruction in (
++                'Use ready_for_qualification only for supplier discovery with current inspected evidence and supported candidates; use answer_ready only in overview/company mode. ',
++                'Choose outcome explicitly. ready_for_qualification means the lead is ready to be checked by Qualification; it does not mean the supplier is qualified, available or awarded. ',
++                'Before choosing ready_for_qualification, include at least one evidence-linked finding_updates entry and the candidate records; neither a rationale nor a coverage assessment replaces those saved outputs. '):
++                prompt=prompt.replace(instruction,'')
++        structure_instruction=(
++            'Write retrieval_assessment at the root before candidates. Return candidates as a flat array, LAST. '
++            'Each supplier has one explicit quote_ref and questions=[]. No quotation-keyed candidate objects. '
++            'Do not emit outcome: Saqr derives provisional completion from validated evidence, current coverage, '
++            'distinct suppliers and remaining material gaps. Every result still needs complete current review. '
++            'Return one complete JSON object, without explanation or Markdown. ' if flat_draft else
++            'Write retrieval_assessment as a ROOT field before candidates. Write candidates LAST. '
+             'Every quotation-keyed supplier list belongs inside candidates; close its arrays and candidates object, '
+             'then the root object. Never put retrieval_assessment or other root fields inside candidates. '
+             'Return one complete JSON object, without explanation or Markdown. ') if keyed_quotes else ''
+@@ -1525,6 +1554,16 @@
+                 record['properties'].pop('passage',None)
+                 record['properties']['quote_ref']={'type':'string','enum':references}
+                 record['required']=[key for key in record['required'] if key!='passage']+['quote_ref']
++            if flat_draft:
++                # One explicit lead reference replaces the nested quote-key map.
++                # Native decoding retains the exact same source and span checks.
++                candidate_schema['properties']['quote_ref']={'type':'string','enum':references}
++                candidate_schema['required']=list(dict.fromkeys([*candidate_schema['required'],'quote_ref']))
++                candidate_schema['properties']['questions']['maxItems']=0
++                schema['properties']['candidates']={'type':'array','maxItems':8 if references else 0,
++                    'items':{'$ref':'#/$defs/ResearchCandidate'}}
++                schema['properties'].pop('outcome',None)
++                schema['required']=[key for key in schema['required'] if key!='outcome']
+             if websites:schema['$defs']['ResearchCandidate']['properties']['website']['enum']=websites
+             observed=[]
+             for value in [*context.get('available_links',[]),*(item.get('url','') for item in schema_sources)]:
+@@ -1565,7 +1604,8 @@
+                 for branch in condition['anyOf']]}
+         if keyed_quotes:schema['properties']['candidates']=schema['properties'].pop('candidates')
+         return ModelRequest(task='research_plan', case_id=case_id, prompt=prompt, response_schema=schema,
+-                            prompt_version=('market-research-correction-v4-draft-format' if keyed_quotes else 'market-research-correction-v2-exact-spans') if state.get('phase')=='repair' and context.get('public_review_feedback') else
++                            prompt_version=('market-research-correction-v5-flat-native' if flat_draft else 'market-research-correction-v4-draft-format' if keyed_quotes else 'market-research-correction-v2-exact-spans') if state.get('phase')=='repair' and context.get('public_review_feedback') else
++                            'market-research-structured-v6-flat-native' if flat_draft else
+                             'market-research-structured-v5-draft-format' if self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' else 'market-research-lean-v2', max_output_tokens=self.model_output_tokens, timeout_seconds=self.model_draft_timeout_seconds, reasoning_effort=self.model.research_protocol.get('draft_reasoning_effort',self.model_reasoning_effort))
+ 
+     def _tool(self, kind, pending, case_id, *, reranking_work=None):
+@@ -1636,7 +1676,7 @@
+         if isinstance(self.search,DisabledSearchAdapter):raise ValueError('Supplier discovery is disabled')
+         return self.search.execute(kind, query=pending.get('query', ''), url=pending.get('url', ''), case_id=case_id)
+ 
+-    def _apply_decision(self, case_id, state, decision):
++    def _apply_decision(self, case_id, state, decision, *, derive_outcome=False):
+         merge_research_updates(state, decision)
+         state['focus_area'], state['focus_question'] = decision.focus_area, decision.focus_question
+         plan = [area.strip()[:240] for area in decision.plan if area.strip()]
+@@ -1714,6 +1754,21 @@
+         if decision.action == 'search' and len(decision.query.strip()) < 3: raise ValueError('Provide a useful search query')
+         if decision.action in {'read', 'map'}: public_url(decision.url)
+         order_rules.apply_assessment(self.repository,case_id,state,decision)
++        if derive_outcome:
++            if not report_review_enabled(state) or not order_rules.applies(state) or state.get('mode','suppliers')!='suppliers':
++                raise ValueError('Native supplier completion requires its current reviewed investigation')
++            # The model supplies interpretations, never the completion label.
++            # A valid incomplete draft can reach complete review as Partial.
++            decision.outcome='diminishing_returns'
++            from saqr.workflows.research_requirements import handover_allowed
++            eligible=[c for c in state['candidates'] if handover_allowed(state,sources[c['source_id']],c)]
++            identified=order_rules.company_keys([{'supplier_name':c['name'],'supplier_website':c['website']} for c in eligible])
++            enough=state.get('target_supplier_count') is None or len(identified-{None})>=state['target_supplier_count']
++            public_gap=any(p['owner']=='public_source' and p['material'] for p in state.get('open_points',[]))
++            if (decision.action=='finish' and decision.retrieval_assessment.next_step not in {'partial','collection_gap'}
++                    and enough and not public_gap and state.get('findings')
++                    and (not state.get('gaps') or state.get('open_points')) and ready_supported(state)):
++                decision.outcome='ready_for_qualification'
+         if decision.action == 'finish' and decision.outcome in {'ready_for_qualification','answer_ready'}:
+             for_answer = decision.outcome == 'answer_ready'
+             if for_answer != (state.get('mode','suppliers') != 'suppliers'): raise ValueError('A focused market answer and supplier qualification need distinct outcomes')
+--- before/backend/src/saqr/workflows/research_methods.py
++++ candidate/backend/src/saqr/workflows/research_methods.py
+@@ -11,7 +11,7 @@
+ from saqr.storage.database import json_text, read_json, utc_now
+ 
+ REVIEW_PROMPT_VERSION = 'market-research-review-v11-ifm-gateway'
+-REPORT_REVIEW_POLICY = 'complete-report-review-v16-complete-source-first'
++REPORT_REVIEW_POLICY = 'complete-report-review-v17-native-completion'
+ 
+ 
+ def report_review_enabled(state):
+--- before/backend/src/saqr/workflows/research_correction.py
++++ candidate/backend/src/saqr/workflows/research_correction.py
+@@ -105,7 +105,7 @@
+ FORMAT_POLICY = 'public-draft-format-correction-v1'
+ FORMAT_INSTRUCTION = ('Regenerate the initial draft using only the same supplied saved public evidence. '
+     'Return one complete JSON object matching the full schema. Write retrieval_assessment as a ROOT field '
+-    'before candidates; write candidates LAST, close its supplier arrays and quotation-keyed object, then '
++    'before candidates; write candidates LAST using exactly the supplied array or object schema, then close '
+     'the root object. Return finish or clarify only. This single counted correction grants no evidence '
+     'authority, collection, changed requirements or readiness. Every accepted draft still needs complete review.')
+ 
+--- before/backend/src/saqr/workflows/research_privacy.py
++++ candidate/backend/src/saqr/workflows/research_privacy.py
+@@ -27,7 +27,7 @@
+     "source_metadata supplies identity/dates for sources sharing an id. Every source text is one exact continuous native span; gaps were not stitched out. "
+     "Use supplied quote_refs/evidence_refs and source IDs; if the schema requires passage, copy its exact referenced text. working_findings maps item_id to quote_ref; statement_ref resolves an identical quote. "
+     "New finding_updates use item_id ''; replacements copy a working_findings.item_id. Keep interpretations faithful to their own quotation. "
+-    "Empty updates retain unchanged work; do not duplicate findings. Save each evidenced supplier using the schema's lead evidence selection: when quote-keyed, use a supplied quote_refs.ref key with a nonempty supplier list, without inner source_id, quote_ref or passage. Each nested claim retains its own source_id and quote_ref. Listing URLs are not company websites. "
++    "Empty updates retain unchanged work; do not duplicate findings. Save each evidenced supplier using the schema's lead evidence selection: when quote-keyed, use a supplied quote_refs.ref key with a nonempty supplier list, without inner source_id, quote_ref or passage. When flat, use one candidates array, each supplier with its explicit quote_ref and empty questions; omit source_id, passage and outcome. Saqr prepares condition-linked questions and derives completion locally. Each nested claim retains its own source_id and quote_ref. Listing URLs are not company websites. "
+     "Preserve conditions, negations and exceptions, including ALL supplied scan challenges. No matches or omitted candidates never proves supplier absence. "
+     "Review feedback is not new evidence. Do not invent proof to remove uncertainty. Finish partial when support is insufficient. "
+     "The entire corrected report must pass a fresh complete review within the unchanged remaining allowance. JSON only.\n")

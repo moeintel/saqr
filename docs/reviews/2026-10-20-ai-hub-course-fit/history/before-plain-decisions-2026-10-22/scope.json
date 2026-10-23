@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-22",
+  "authorization": "Make column four filter by the reviewer choices Use in Saqr, Try in class and Later with multi-select. Preserve personal choices, column widths and Master.",
+  "change": "Use the existing recommendation choice as row membership for the existing checkbox menu. Persist new filters separately in v5. Older filter keys remain untouched; only personal filters restore from older versions because old recommendation categories have different meanings.",
+  "affected": [
+    "index.html",
+    "review.json",
+    "build_review.py",
+    "decision-controls.js",
+    "decision-controls.test.cjs",
+    "scope.json",
+    "verification.json",
+    "recommendation-filter-audit.json",
+    "recommendation-filter-baseline.json",
+    "preview.png"
+  ],
+  "preserved": [
+    "All eighty recommended choices/reasons and every prior course/status/work/tradeoff field",
+    "All personal decisions and legacy raw intent; no automatic choice writes",
+    "Stylesheet, fourteen weekly groups, six columns, resize script and saved widths",
+    "Personal filter meaning, OR-within/AND-between behavior and refresh persistence",
+    "Master v2.5, lock/reader, course text, product code and other-chat work"
+  ],
+  "previousView": "history/before-recommendation-filter-2026-10-22/index.html",
+  "exclusions": [
+    "Changing any personal choice or column width",
+    "Reinterpreting old work-type categories as new recommendation choices",
+    "Changing recommendations, proposal wording, product/runtime, theme or table layout",
+    "New controls/columns, external services or remote preference storage"
+  ]
+}

@@ -1,0 +1,1497 @@
+{
+  "date": "2026-10-21",
+  "authorization": "Reconcile columns three, four and five for every concept without changing layout, decisions or Master.",
+  "weeks": 14,
+  "conceptsReviewed": 80,
+  "reviewCriteria": [
+    "Same concept and application/model-serving layer across the row",
+    "Build evidence separated from target behavior and unmeasured benefit",
+    "Keep existing controls; test benefit without recommending reimplementation",
+    "Class experiment conditional on hardware/model support; production adoption separate",
+    "Recommendation has matching burden and worthwhile condition",
+    "Buyer authority, live-mail limits and missing independent evidence retained"
+  ],
+  "clarifiedConcepts": [
+    "01.01",
+    "01.02",
+    "01.04",
+    "02.05",
+    "02.07",
+    "03.05",
+    "03.06",
+    "04.02",
+    "05.02",
+    "05.03",
+    "06.03",
+    "06.05",
+    "07.01",
+    "08.07",
+    "08.09",
+    "08.10",
+    "09.01",
+    "09.02",
+    "09.04",
+    "10.03",
+    "10.04",
+    "11.02",
+    "11.05",
+    "12.01",
+    "12.03",
+    "12.04",
+    "13.01",
+    "13.03",
+    "13.04",
+    "14.01"
+  ],
+  "unchangedConcepts": 50,
+  "copyFieldsChanged": 50,
+  "recommendationCategoriesUnchanged": {
+    "Use in Saqr": 41,
+    "Test first": 30,
+    "Later": 8,
+    "Skip": 1
+  },
+  "records": {
+    "01.01": {
+      "status": "Clarified",
+      "note": "Resumable case coordination is the product purpose; the current Partial run does not establish full five-agent completion.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {
+        "productUse": {
+          "before": "Runs the full sourcing case.",
+          "after": "Coordinates a resumable sourcing case."
+        },
+        "buildStatus": {
+          "before": {
+            "now": "Earlier IFM trial reached gated handover; actions/usage saved.",
+            "gap": "Current public case is Partial; full five-agent completion unproven.",
+            "sources": [
+              "activation",
+              "public",
+              "model"
+            ]
+          },
+          "after": {
+            "now": "Earlier IFM trial reached gated handover; actions/usage saved.",
+            "gap": "Current public case is Partial; full five-agent completion unproven.",
+            "sources": [
+              "activation",
+              "public",
+              "model",
+              "case_flow"
+            ]
+          }
+        }
+      }
+    },
+    "01.02": {
+      "status": "Clarified",
+      "note": "External generation and local retrieval models are existing implementation; token/context knowledge does not call for a custom transformer.",
+      "recommendation": "Use in Saqr",
+      "buildState": "External model",
+      "changes": {
+        "buildStatus": {
+          "before": {
+            "now": "External IFM: schema/evidence checks and one successful correction.",
+            "gap": "Five-role quality and repeat correction reliability unproven.",
+            "sources": [
+              "provider",
+              "correction",
+              "current_guide"
+            ]
+          },
+          "after": {
+            "now": "External IFM performs generation; retrieval models run locally.",
+            "gap": "Main-model token/context behavior on Saqr workloads is not benchmarked.",
+            "sources": [
+              "provider",
+              "correction",
+              "current_guide",
+              "encoder",
+              "scorer"
+            ]
+          }
+        }
+      }
+    },
+    "01.03": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "01.04": {
+      "status": "Clarified",
+      "note": "Local vector caches are not LLM KV/prefix caches. Prefix support and benefit remain unverified.",
+      "recommendation": "Test first",
+      "buildState": "Not verified",
+      "changes": {
+        "productUse": {
+          "before": "Reuses repeated agent instructions.",
+          "after": "Could reuse repeated agent instructions."
+        },
+        "buildState": {
+          "before": "Partial",
+          "after": "Not verified"
+        },
+        "buildStatus": {
+          "before": {
+            "now": "Local vector caches/model reuse work.",
+            "gap": "LLM KV/prefix caching and benefit unverified.",
+            "sources": [
+              "vectors",
+              "encoder",
+              "scorer"
+            ]
+          },
+          "after": {
+            "now": "Local vector caches work; LLM prefix-cache support is unverified.",
+            "gap": "LLM KV/prefix caching and benefit unverified.",
+            "sources": [
+              "vectors",
+              "encoder",
+              "scorer"
+            ]
+          }
+        }
+      }
+    },
+    "01.05": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Class test planned",
+      "changes": {}
+    },
+    "01.06": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "01.07": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "02.01": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Class test planned",
+      "changes": {}
+    },
+    "02.02": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Not verified",
+      "changes": {}
+    },
+    "02.03": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Not verified",
+      "changes": {}
+    },
+    "02.04": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Not verified",
+      "changes": {}
+    },
+    "02.05": {
+      "status": "Clarified",
+      "note": "Existing application workers are retained. Target ownership/recovery validation is relevant; a GPU fleet is not a prerequisite.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {
+        "buildStatus": {
+          "before": {
+            "now": "API, collection, retrieval and research workers verified.",
+            "gap": "Application workers are not a GPU fleet.",
+            "sources": [
+              "public_checks",
+              "worker"
+            ]
+          },
+          "after": {
+            "now": "API, collection, retrieval and research workers verified.",
+            "gap": "Target app/engine responsibilities and recovery still need validation.",
+            "sources": [
+              "public_checks",
+              "worker",
+              "deploy",
+              "recovery"
+            ]
+          }
+        }
+      }
+    },
+    "02.06": {
+      "status": "Aligned; no wording change",
+      "note": "No current implementation is requested; the stated workload/model/demand trigger explains when to revisit.",
+      "recommendation": "Later",
+      "buildState": "Not built",
+      "changes": {}
+    },
+    "02.07": {
+      "status": "Clarified",
+      "note": "Join existing records now; add instrumentation for unanswered questions rather than rebuilding logs.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {
+        "worthWhen": {
+          "before": "An operational or cost question cannot be answered by joining existing safe records.",
+          "after": "Join existing records now; extend telemetry only for unanswered failure, waiting or cost questions."
+        }
+      }
+    },
+    "03.01": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Baseline only",
+      "changes": {}
+    },
+    "03.02": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Not verified",
+      "changes": {}
+    },
+    "03.03": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Not verified",
+      "changes": {}
+    },
+    "03.04": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Not verified",
+      "changes": {}
+    },
+    "03.05": {
+      "status": "Clarified",
+      "note": "ONNX scorer stays in use; main-LLM compilation remains optional and untested.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {
+        "buildStatus": {
+          "before": {
+            "now": "Pinned CPU models; TinyBERT uses ONNX.",
+            "gap": "No compiled main LLM or TensorRT conversion.",
+            "sources": [
+              "encoder",
+              "scorer"
+            ]
+          },
+          "after": {
+            "now": "Pinned CPU models; TinyBERT uses ONNX.",
+            "gap": "Main-LLM conversion is optional; its benefit and quality remain untested.",
+            "sources": [
+              "encoder",
+              "scorer"
+            ]
+          }
+        }
+      }
+    },
+    "03.06": {
+      "status": "Clarified",
+      "note": "Two retrieval observations are a baseline, not proof of the complete load matrix or p95/capacity.",
+      "recommendation": "Test first",
+      "buildState": "Baseline only",
+      "changes": {
+        "buildState": {
+          "before": "Partial",
+          "after": "Baseline only"
+        }
+      }
+    },
+    "04.01": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "04.02": {
+      "status": "Clarified",
+      "note": "Replica routing is conditional on separate class replicas; no such GPU configuration is established.",
+      "recommendation": "Test first",
+      "buildState": "Not built",
+      "changes": {
+        "worthWhen": {
+          "before": "The class setup has separate replicas and repeated prompts. One split replica offers no routing choice.",
+          "after": "If class GPUs host separate replicas with repeated prompts. One split replica offers no routing choice."
+        }
+      }
+    },
+    "04.03": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Not built",
+      "changes": {}
+    },
+    "04.04": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Not built",
+      "changes": {}
+    },
+    "04.05": {
+      "status": "Aligned; no wording change",
+      "note": "No current implementation is requested; the stated workload/model/demand trigger explains when to revisit.",
+      "recommendation": "Later",
+      "buildState": "Not built",
+      "changes": {}
+    },
+    "04.06": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "05.01": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Class test planned",
+      "changes": {}
+    },
+    "05.02": {
+      "status": "Clarified",
+      "note": "Serving replicas are a conditional class test; absent distributed training is not a defect to fix here.",
+      "recommendation": "Test first",
+      "buildState": "Not built",
+      "changes": {
+        "buildStatus": {
+          "before": {
+            "now": "One external runtime model today.",
+            "gap": "No measured replicas or distributed training.",
+            "sources": [
+              "provider",
+              "deploy"
+            ]
+          },
+          "after": {
+            "now": "One external runtime model today.",
+            "gap": "Separate serving replicas/concurrency untested; distributed training is outside this test.",
+            "sources": [
+              "provider",
+              "deploy"
+            ]
+          }
+        }
+      }
+    },
+    "05.03": {
+      "status": "Clarified",
+      "note": "Application stages and sourcing roles do not establish neural pipeline parallelism.",
+      "recommendation": "Test first",
+      "buildState": "Not built",
+      "changes": {
+        "buildStatus": {
+          "before": {
+            "now": "Five roles coordinate application tasks.",
+            "gap": "No neural-layer pipeline serving.",
+            "sources": [
+              "flow",
+              "model"
+            ]
+          },
+          "after": {
+            "now": "Research uses staged application work; no neural-layer split.",
+            "gap": "No neural-layer pipeline serving.",
+            "sources": [
+              "flow",
+              "model"
+            ]
+          }
+        }
+      }
+    },
+    "05.04": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Not built",
+      "changes": {}
+    },
+    "05.05": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "05.06": {
+      "status": "Aligned; no wording change",
+      "note": "No current implementation is requested; the stated workload/model/demand trigger explains when to revisit.",
+      "recommendation": "Later",
+      "buildState": "Not built",
+      "changes": {}
+    },
+    "06.01": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Not built",
+      "changes": {}
+    },
+    "06.02": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Not built",
+      "changes": {}
+    },
+    "06.03": {
+      "status": "Clarified",
+      "note": "Apply knowledge of experts now; expert distribution needs an appropriate MoE model/engine, not five business agents.",
+      "recommendation": "Use in Saqr",
+      "buildState": "External model",
+      "changes": {
+        "buildStatus": {
+          "before": {
+            "now": "Five business roles; external IFM model.",
+            "gap": "No expert-parallel/all-to-all deployment.",
+            "sources": [
+              "model",
+              "provider"
+            ]
+          },
+          "after": {
+            "now": "Five business roles; external IFM model.",
+            "gap": "Expert-parallel deployment unverified; applicability depends on the chosen model/engine.",
+            "sources": [
+              "model",
+              "provider"
+            ]
+          }
+        },
+        "action": {
+          "before": "Check the class model’s architecture; expert parallelism requires model/engine support.",
+          "after": "Apply the expert-versus-agent distinction; test expert distribution only with a supported class model/engine."
+        },
+        "worthWhen": {
+          "before": "The chosen model uses it. Use host support; keep expert routing separate from sourcing roles.",
+          "after": "Apply the distinction now; test distribution only for a supported MoE class model. Use host support."
+        }
+      }
+    },
+    "06.04": {
+      "status": "Aligned; no wording change",
+      "note": "No current implementation is requested; the stated workload/model/demand trigger explains when to revisit.",
+      "recommendation": "Later",
+      "buildState": "Not built",
+      "changes": {}
+    },
+    "06.05": {
+      "status": "Clarified",
+      "note": "Profiling is useful now; precision changes require preserved condition accuracy and a useful resource/waiting improvement.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {
+        "worthWhen": {
+          "before": "Resource use or waiting improves while required-condition accuracy is preserved.",
+          "after": "Profile now; adopt precision changes only when required-condition accuracy is preserved and resources/waiting improve."
+        }
+      }
+    },
+    "07.01": {
+      "status": "Clarified",
+      "note": "Existing case leases stay. Buyer-load and engine limits need measurement; an unused cluster scheduler is not missing product work.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {
+        "buildStatus": {
+          "before": {
+            "now": "Coordinator, leases and worker modes are separate.",
+            "gap": "No cluster/request/engine scheduler measurements.",
+            "sources": [
+              "flow",
+              "worker",
+              "tests"
+            ]
+          },
+          "after": {
+            "now": "Coordinator, leases and worker modes are separate.",
+            "gap": "Buyer-load queue/engine limits unmeasured; a cluster scheduler is not required yet.",
+            "sources": [
+              "flow",
+              "worker",
+              "tests"
+            ]
+          }
+        }
+      }
+    },
+    "07.02": {
+      "status": "Aligned; no wording change",
+      "note": "No current implementation is requested; the stated workload/model/demand trigger explains when to revisit.",
+      "recommendation": "Later",
+      "buildState": "Not built",
+      "changes": {}
+    },
+    "07.03": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "07.04": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "07.05": {
+      "status": "Aligned; no wording change",
+      "note": "Skip means skip gang scheduling for launch. Future placement complexity is only a revisit trigger, not permission to add it.",
+      "recommendation": "Skip",
+      "buildState": "Not built",
+      "changes": {}
+    },
+    "08.01": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "08.02": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "08.03": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "08.04": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "08.05": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Single model",
+      "changes": {}
+    },
+    "08.06": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "08.07": {
+      "status": "Clarified",
+      "note": "Hybrid/TinyBERT already works locally. Test first refers to relevance/economics and production selection, not reimplementation or undoing local activation.",
+      "recommendation": "Test first",
+      "buildState": "Built locally",
+      "changes": {
+        "action": {
+          "before": "Keep active hybrid/TinyBERT; tune with labelled queries. Retain stages that earn their cost.",
+          "after": "Keep working local hybrid/TinyBERT. Test labelled relevance, condition coverage, waiting and cost before production adoption."
+        },
+        "worthWhen": {
+          "before": "Keep working stages under evaluation. Retain/tune them using labelled queries, condition coverage, waiting and cost.",
+          "after": "Keep working stages locally. Choose/tune production retrieval only with labelled quality, condition coverage, waiting and cost evidence."
+        }
+      }
+    },
+    "08.08": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "08.09": {
+      "status": "Clarified",
+      "note": "Keep traces and repairs; fill known visibility gaps and test failure/burst behavior before shared use.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {
+        "worthWhen": {
+          "before": "Existing traces miss a real failure cause. Test queues, dependencies and recovery before adding dashboards.",
+          "after": "Keep existing traces now; fill known visibility gaps and rehearse failures/bursts before a shared pilot."
+        }
+      }
+    },
+    "08.10": {
+      "status": "Clarified",
+      "note": "Adapter gains remain hypothetical and later capstone work; no training or fresh-fact benefit is claimed.",
+      "recommendation": "Later",
+      "buildState": "Not built",
+      "changes": {
+        "expectedBenefit": {
+          "before": "Improve a stable task the base model repeatedly gets wrong.",
+          "after": "A later adapter could improve a stable task the base model repeatedly gets wrong."
+        }
+      }
+    },
+    "08.11": {
+      "status": "Aligned; no wording change",
+      "note": "No current implementation is requested; the stated workload/model/demand trigger explains when to revisit.",
+      "recommendation": "Later",
+      "buildState": "Not built",
+      "changes": {}
+    },
+    "08.12": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Not built",
+      "changes": {}
+    },
+    "08.13": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Not measured",
+      "changes": {}
+    },
+    "09.01": {
+      "status": "Clarified",
+      "note": "Applicability is an optional comparison, consistent with Test first. The one-model baseline stays; no routing platform is adopted.",
+      "recommendation": "Test first",
+      "buildState": "Not built",
+      "changes": {
+        "applicability": {
+          "before": "Later",
+          "after": "Alternative"
+        },
+        "productUse": {
+          "before": "May route tasks to different models.",
+          "after": "Optional test of task-specific model selection."
+        },
+        "action": {
+          "before": "Keep Model Service; test one cheap/strong task split before adding Switchyard.",
+          "after": "Keep the one-model baseline; test one task split in class/offline before considering Switchyard."
+        },
+        "worthWhen": {
+          "before": "One task split through Model Service proves useful. Add a routing platform only if that test reveals a need.",
+          "after": "A bounded task comparison shows value; adopt routing only after quality, waiting and total-cost checks."
+        }
+      }
+    },
+    "09.02": {
+      "status": "Clarified",
+      "note": "Worker routing requires separate replicas; splitting one model over two GPUs provides no replica choice.",
+      "recommendation": "Test first",
+      "buildState": "Not built",
+      "changes": {
+        "worthWhen": {
+          "before": "The class setup has separate replicas. A single model split across both GPUs offers no replica choice.",
+          "after": "If class GPUs host separate replicas. A single model split across both GPUs offers no replica choice."
+        }
+      }
+    },
+    "09.03": {
+      "status": "Aligned; no wording change",
+      "note": "No current implementation is requested; the stated workload/model/demand trigger explains when to revisit.",
+      "recommendation": "Later",
+      "buildState": "Not built",
+      "changes": {}
+    },
+    "09.04": {
+      "status": "Clarified",
+      "note": "Reviewed deploy/restore steps and approval are the current recommendation. An infrastructure agent remains optional.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {
+        "buildStatus": {
+          "before": {
+            "now": "Versioned activation is bounded and audited.",
+            "gap": "No infra agent; target apply/rollback proof pending.",
+            "sources": [
+              "gate_tests",
+              "v2",
+              "recovery"
+            ]
+          },
+          "after": {
+            "now": "Versioned activation is bounded and audited.",
+            "gap": "Target apply/rollback rehearsal pending; an infrastructure agent is optional.",
+            "sources": [
+              "gate_tests",
+              "v2",
+              "recovery"
+            ]
+          }
+        },
+        "action": {
+          "before": "Keep reviewed deploy/restore scripts; allow proposals before autonomous production changes.",
+          "after": "Keep reviewed deploy/restore steps and approval for consequential changes. No operations agent is needed now."
+        }
+      }
+    },
+    "10.01": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "10.02": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "10.03": {
+      "status": "Clarified",
+      "note": "Versioned local recipes exist. Use in Saqr applies to reproducible deployment, not mandatory Terraform adoption.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Local recipes only",
+      "changes": {
+        "productUse": {
+          "before": "Reproduces hosted infrastructure.",
+          "after": "Reproduces deployment through versioned definitions."
+        },
+        "buildState": {
+          "before": "Not built",
+          "after": "Local recipes only"
+        },
+        "buildStatus": {
+          "before": {
+            "now": "Local deploy/worker recipes exist.",
+            "gap": "No reviewed Terraform plan/apply/state proof.",
+            "sources": [
+              "deploy",
+              "recovery"
+            ]
+          },
+          "after": {
+            "now": "Local deploy/worker recipes exist.",
+            "gap": "Target provisioning/state/restore unvalidated; Terraform is optional.",
+            "sources": [
+              "deploy",
+              "recovery"
+            ]
+          }
+        },
+        "action": {
+          "before": "Choose one versioned provisioning approach when hosting; Terraform is optional.",
+          "after": "Keep versioned deploy recipes; choose one target provisioning path. Terraform only if it improves the host’s simpler path."
+        },
+        "worthWhen": {
+          "before": "Hosting is chosen and Terraform improves on its simpler deployment path. Maintain one reproducible approach.",
+          "after": "Keep reproducible deploys now; add Terraform when the chosen host needs more than its simpler path."
+        }
+      }
+    },
+    "10.04": {
+      "status": "Clarified",
+      "note": "Test first means compare one alternative for team/host fit; do not maintain two infrastructure stacks.",
+      "recommendation": "Test first",
+      "buildState": "Not built",
+      "changes": {
+        "action": {
+          "before": "Choose Pulumi if its language workflow suits; avoid two stacks for one environment.",
+          "after": "Compare team/host fit with a simpler alternative; select one infrastructure stack."
+        }
+      }
+    },
+    "10.05": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "11.01": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "11.02": {
+      "status": "Clarified",
+      "note": "Class measurements are pending, not available results. Paid costs and demand are still needed for break-even.",
+      "recommendation": "Test first",
+      "buildState": "Not measured",
+      "changes": {
+        "worthWhen": {
+          "before": "Class measurements, realistic paid costs and expected demand are available. University access alone cannot establish break-even.",
+          "after": "After class measurements: compare realistic paid costs at expected demand. University access alone cannot establish break-even."
+        }
+      }
+    },
+    "11.03": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "11.04": {
+      "status": "Aligned; no wording change",
+      "note": "Run the bounded/conditional comparison before adoption; current implementation and missing evidence are distinguished.",
+      "recommendation": "Test first",
+      "buildState": "Not measured",
+      "changes": {}
+    },
+    "11.05": {
+      "status": "Clarified",
+      "note": "Existing deterministic caps are retained and extended. A separate LLM cost agent stays deferred.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {
+        "worthWhen": {
+          "before": "Extend existing caps with deterministic forecasts/alerts. Add a cost agent only if these controls become insufficient.",
+          "after": "Before shared use: add deterministic forecasts/alerts around existing caps. A separate LLM cost agent stays deferred."
+        }
+      }
+    },
+    "12.01": {
+      "status": "Clarified",
+      "note": "Workflow, Model Service and budget controls exist; teaching personas are responsibilities, not extra sourcing agents.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {
+        "buildStatus": {
+          "before": {
+            "now": "Five roles share one case.",
+            "gap": "Teaching personas are not missing product roles.",
+            "sources": [
+              "architecture",
+              "model"
+            ]
+          },
+          "after": {
+            "now": "Case workflow, Model Service and deterministic budget controls exist.",
+            "gap": "Target operating responsibilities/rehearsal pending; no extra sourcing role required.",
+            "sources": [
+              "architecture",
+              "model",
+              "case_flow",
+              "budget"
+            ]
+          }
+        }
+      }
+    },
+    "12.02": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Built locally",
+      "changes": {}
+    },
+    "12.03": {
+      "status": "Clarified",
+      "note": "Native qualification and commercial scoring code exist; current complete research review and live offer-to-decision evidence are missing.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Built locally",
+      "changes": {
+        "buildStatus": {
+          "before": {
+            "now": "Gates work; offline fixes separate supplier rows and retain third-party labels and unknown websites.",
+            "gap": "Leads lack full verification, review and selected handover.",
+            "sources": [
+              "repairs",
+              "public",
+              "report"
+            ]
+          },
+          "after": {
+            "now": "Local qualification gates and deterministic commercial scoring exist.",
+            "gap": "Current research review/handover incomplete; full live offer-to-decision path unproven.",
+            "sources": [
+              "repairs",
+              "public",
+              "report",
+              "qualification",
+              "commercial",
+              "report_repairs"
+            ]
+          }
+        }
+      }
+    },
+    "12.04": {
+      "status": "Clarified",
+      "note": "Mandate/buyer gates exist. Routine live exchanges are unfinished; commercial commitments remain buyer decisions.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {
+        "buildStatus": {
+          "before": {
+            "now": "Earlier gated handover and buyer controls exist.",
+            "gap": "Current handover blocked; live mail/purchases disabled.",
+            "sources": [
+              "activation",
+              "public"
+            ]
+          },
+          "after": {
+            "now": "Earlier gated handover and buyer controls exist.",
+            "gap": "Current handover blocked; live mail/purchases disabled.",
+            "sources": [
+              "activation",
+              "public",
+              "mandate",
+              "mailbox"
+            ]
+          }
+        },
+        "action": {
+          "before": "Automate routine exchanges within mandate; buyer decides boundary changes and commercial outcomes.",
+          "after": "Keep mandate/buyer gates; complete live routine exchanges within limits. Buyer retains boundary changes and commercial decisions."
+        },
+        "expectedBenefit": {
+          "before": "Run routine correspondence without buyer approval for every message.",
+          "after": "Routine correspondence could proceed without approval for every message."
+        }
+      }
+    },
+    "13.01": {
+      "status": "Clarified",
+      "note": "Keep existing case and quote/qualification tools. Validate the journey and connect Outlook; full live communication is not working yet.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {
+        "buildStatus": {
+          "before": {
+            "now": "One Start runs search, collection, builds, report and bounded correction.",
+            "gap": "Current report Partial; full journey/live supplier email unavailable.",
+            "sources": [
+              "flow",
+              "current_guide",
+              "architecture"
+            ]
+          },
+          "after": {
+            "now": "One Start runs research; case workflow and qualification/quote tools exist.",
+            "gap": "Full live journey unproven; live supplier email unavailable.",
+            "sources": [
+              "flow",
+              "current_guide",
+              "architecture",
+              "case_flow",
+              "qualification",
+              "commercial",
+              "mailbox"
+            ]
+          }
+        },
+        "action": {
+          "before": "Keep one case and coordinator. Finish Outlook replies, quote handling and buyer-approved award or rejection.",
+          "after": "Keep case/coordinator and quote tools. Validate five-agent handoffs; connect Outlook send/monitor/reply and approved award/rejection notices."
+        }
+      }
+    },
+    "13.02": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Built locally",
+      "changes": {}
+    },
+    "13.03": {
+      "status": "Clarified",
+      "note": "Added the current report-repair proof; exact quotations stay separate from unreviewed interpretations and complete review is still required.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Built locally",
+      "changes": {
+        "buildStatus": {
+          "before": {
+            "now": "Quotes and interpretations are separate; gap questions and coverage repaired offline.",
+            "gap": "Coverage/review incomplete; quotes do not validate interpretations.",
+            "sources": [
+              "current_guide",
+              "report",
+              "repairs"
+            ]
+          },
+          "after": {
+            "now": "Quotes and interpretations are separate; gap questions and coverage repaired offline.",
+            "gap": "Coverage/review incomplete; quotes do not validate interpretations.",
+            "sources": [
+              "current_guide",
+              "report",
+              "repairs",
+              "report_repairs"
+            ]
+          }
+        }
+      }
+    },
+    "13.04": {
+      "status": "Clarified",
+      "note": "Spend/mandate and privacy controls exist; live escalation and approved outcome notices remain unvalidated.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {
+        "buildStatus": {
+          "before": {
+            "now": "Private-only processing stayed local; public call disclosed no private sources.",
+            "gap": "Provider/target acceptance exceeds local privacy checks.",
+            "sources": [
+              "v2",
+              "public",
+              "privacy"
+            ]
+          },
+          "after": {
+            "now": "Case spend/mandate gates exist; private-only research stays local.",
+            "gap": "Live exceptions, escalations and approved award/rejection notices still unvalidated.",
+            "sources": [
+              "v2",
+              "public",
+              "privacy",
+              "mandate",
+              "budget",
+              "mailbox"
+            ]
+          }
+        },
+        "expectedBenefit": {
+          "before": "Keep buyer commercial authority while permitted routine exchanges run automatically.",
+          "after": "With live integration, routine exchanges could run while the buyer retains commercial authority."
+        }
+      }
+    },
+    "13.05": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    },
+    "14.01": {
+      "status": "Clarified",
+      "note": "Planned GPU tests and clearly labelled replayed supplier replies do not establish a live mailbox or completed five-agent pilot.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {
+        "action": {
+          "before": "Include the planned two-GPU test plus realistic cases, interruptions and delayed replies; confirm detailed expectations.",
+          "after": "Include planned two-GPU tests, realistic cases and recovery; label delayed-reply replays clearly and confirm Week 14 requirements."
+        }
+      }
+    },
+    "14.02": {
+      "status": "Aligned; no wording change",
+      "note": "Keep/apply the existing capability or principle and address the stated gap; expected benefit is not a measured result.",
+      "recommendation": "Use in Saqr",
+      "buildState": "Partial",
+      "changes": {}
+    }
+  },
+  "copyChanges": [
+    {
+      "concept": "01.01",
+      "field": "product-use",
+      "before": "Runs the full sourcing case.",
+      "after": "Coordinates a resumable sourcing case."
+    },
+    {
+      "concept": "01.02",
+      "field": "built",
+      "before": "External IFM: schema/evidence checks and one successful correction.",
+      "after": "External IFM performs generation; retrieval models run locally."
+    },
+    {
+      "concept": "01.02",
+      "field": "gap",
+      "before": "Five-role quality and repeat correction reliability unproven.",
+      "after": "Main-model token/context behavior on Saqr workloads is not benchmarked."
+    },
+    {
+      "concept": "01.04",
+      "field": "product-use",
+      "before": "Reuses repeated agent instructions.",
+      "after": "Could reuse repeated agent instructions."
+    },
+    {
+      "concept": "01.04",
+      "field": "build-state",
+      "before": "Partial",
+      "after": "Not verified"
+    },
+    {
+      "concept": "01.04",
+      "field": "built",
+      "before": "Local vector caches/model reuse work.",
+      "after": "Local vector caches work; LLM prefix-cache support is unverified."
+    },
+    {
+      "concept": "02.05",
+      "field": "gap",
+      "before": "Application workers are not a GPU fleet.",
+      "after": "Target app/engine responsibilities and recovery still need validation."
+    },
+    {
+      "concept": "02.07",
+      "field": "worth",
+      "before": "An operational or cost question cannot be answered by joining existing safe records.",
+      "after": "Join existing records now; extend telemetry only for unanswered failure, waiting or cost questions."
+    },
+    {
+      "concept": "03.05",
+      "field": "gap",
+      "before": "No compiled main LLM or TensorRT conversion.",
+      "after": "Main-LLM conversion is optional; its benefit and quality remain untested."
+    },
+    {
+      "concept": "03.06",
+      "field": "build-state",
+      "before": "Partial",
+      "after": "Baseline only"
+    },
+    {
+      "concept": "04.02",
+      "field": "worth",
+      "before": "The class setup has separate replicas and repeated prompts. One split replica offers no routing choice.",
+      "after": "If class GPUs host separate replicas with repeated prompts. One split replica offers no routing choice."
+    },
+    {
+      "concept": "05.02",
+      "field": "gap",
+      "before": "No measured replicas or distributed training.",
+      "after": "Separate serving replicas/concurrency untested; distributed training is outside this test."
+    },
+    {
+      "concept": "05.03",
+      "field": "built",
+      "before": "Five roles coordinate application tasks.",
+      "after": "Research uses staged application work; no neural-layer split."
+    },
+    {
+      "concept": "06.03",
+      "field": "gap",
+      "before": "No expert-parallel/all-to-all deployment.",
+      "after": "Expert-parallel deployment unverified; applicability depends on the chosen model/engine."
+    },
+    {
+      "concept": "06.03",
+      "field": "action",
+      "before": "Check the class model’s architecture; expert parallelism requires model/engine support.",
+      "after": "Apply the expert-versus-agent distinction; test expert distribution only with a supported class model/engine."
+    },
+    {
+      "concept": "06.03",
+      "field": "worth",
+      "before": "The chosen model uses it. Use host support; keep expert routing separate from sourcing roles.",
+      "after": "Apply the distinction now; test distribution only for a supported MoE class model. Use host support."
+    },
+    {
+      "concept": "06.05",
+      "field": "worth",
+      "before": "Resource use or waiting improves while required-condition accuracy is preserved.",
+      "after": "Profile now; adopt precision changes only when required-condition accuracy is preserved and resources/waiting improve."
+    },
+    {
+      "concept": "07.01",
+      "field": "gap",
+      "before": "No cluster/request/engine scheduler measurements.",
+      "after": "Buyer-load queue/engine limits unmeasured; a cluster scheduler is not required yet."
+    },
+    {
+      "concept": "08.07",
+      "field": "action",
+      "before": "Keep active hybrid/TinyBERT; tune with labelled queries. Retain stages that earn their cost.",
+      "after": "Keep working local hybrid/TinyBERT. Test labelled relevance, condition coverage, waiting and cost before production adoption."
+    },
+    {
+      "concept": "08.07",
+      "field": "worth",
+      "before": "Keep working stages under evaluation. Retain/tune them using labelled queries, condition coverage, waiting and cost.",
+      "after": "Keep working stages locally. Choose/tune production retrieval only with labelled quality, condition coverage, waiting and cost evidence."
+    },
+    {
+      "concept": "08.09",
+      "field": "worth",
+      "before": "Existing traces miss a real failure cause. Test queues, dependencies and recovery before adding dashboards.",
+      "after": "Keep existing traces now; fill known visibility gaps and rehearse failures/bursts before a shared pilot."
+    },
+    {
+      "concept": "08.10",
+      "field": "gain",
+      "before": "Improve a stable task the base model repeatedly gets wrong.",
+      "after": "A later adapter could improve a stable task the base model repeatedly gets wrong."
+    },
+    {
+      "concept": "09.01",
+      "field": "fit-label",
+      "before": "Not needed now",
+      "after": "Optional alternative"
+    },
+    {
+      "concept": "09.01",
+      "field": "product-use",
+      "before": "May route tasks to different models.",
+      "after": "Optional test of task-specific model selection."
+    },
+    {
+      "concept": "09.01",
+      "field": "action",
+      "before": "Keep Model Service; test one cheap/strong task split before adding Switchyard.",
+      "after": "Keep the one-model baseline; test one task split in class/offline before considering Switchyard."
+    },
+    {
+      "concept": "09.01",
+      "field": "worth",
+      "before": "One task split through Model Service proves useful. Add a routing platform only if that test reveals a need.",
+      "after": "A bounded task comparison shows value; adopt routing only after quality, waiting and total-cost checks."
+    },
+    {
+      "concept": "09.02",
+      "field": "worth",
+      "before": "The class setup has separate replicas. A single model split across both GPUs offers no replica choice.",
+      "after": "If class GPUs host separate replicas. A single model split across both GPUs offers no replica choice."
+    },
+    {
+      "concept": "09.04",
+      "field": "gap",
+      "before": "No infra agent; target apply/rollback proof pending.",
+      "after": "Target apply/rollback rehearsal pending; an infrastructure agent is optional."
+    },
+    {
+      "concept": "09.04",
+      "field": "action",
+      "before": "Keep reviewed deploy/restore scripts; allow proposals before autonomous production changes.",
+      "after": "Keep reviewed deploy/restore steps and approval for consequential changes. No operations agent is needed now."
+    },
+    {
+      "concept": "10.03",
+      "field": "product-use",
+      "before": "Reproduces hosted infrastructure.",
+      "after": "Reproduces deployment through versioned definitions."
+    },
+    {
+      "concept": "10.03",
+      "field": "build-state",
+      "before": "Not built",
+      "after": "Local recipes only"
+    },
+    {
+      "concept": "10.03",
+      "field": "gap",
+      "before": "No reviewed Terraform plan/apply/state proof.",
+      "after": "Target provisioning/state/restore unvalidated; Terraform is optional."
+    },
+    {
+      "concept": "10.03",
+      "field": "action",
+      "before": "Choose one versioned provisioning approach when hosting; Terraform is optional.",
+      "after": "Keep versioned deploy recipes; choose one target provisioning path. Terraform only if it improves the host’s simpler path."
+    },
+    {
+      "concept": "10.03",
+      "field": "worth",
+      "before": "Hosting is chosen and Terraform improves on its simpler deployment path. Maintain one reproducible approach.",
+      "after": "Keep reproducible deploys now; add Terraform when the chosen host needs more than its simpler path."
+    },
+    {
+      "concept": "10.04",
+      "field": "action",
+      "before": "Choose Pulumi if its language workflow suits; avoid two stacks for one environment.",
+      "after": "Compare team/host fit with a simpler alternative; select one infrastructure stack."
+    },
+    {
+      "concept": "11.02",
+      "field": "worth",
+      "before": "Class measurements, realistic paid costs and expected demand are available. University access alone cannot establish break-even.",
+      "after": "After class measurements: compare realistic paid costs at expected demand. University access alone cannot establish break-even."
+    },
+    {
+      "concept": "11.05",
+      "field": "worth",
+      "before": "Extend existing caps with deterministic forecasts/alerts. Add a cost agent only if these controls become insufficient.",
+      "after": "Before shared use: add deterministic forecasts/alerts around existing caps. A separate LLM cost agent stays deferred."
+    },
+    {
+      "concept": "12.01",
+      "field": "built",
+      "before": "Five roles share one case.",
+      "after": "Case workflow, Model Service and deterministic budget controls exist."
+    },
+    {
+      "concept": "12.01",
+      "field": "gap",
+      "before": "Teaching personas are not missing product roles.",
+      "after": "Target operating responsibilities/rehearsal pending; no extra sourcing role required."
+    },
+    {
+      "concept": "12.03",
+      "field": "built",
+      "before": "Gates work; offline fixes separate supplier rows and retain third-party labels and unknown websites.",
+      "after": "Local qualification gates and deterministic commercial scoring exist."
+    },
+    {
+      "concept": "12.03",
+      "field": "gap",
+      "before": "Leads lack full verification, review and selected handover.",
+      "after": "Current research review/handover incomplete; full live offer-to-decision path unproven."
+    },
+    {
+      "concept": "12.04",
+      "field": "action",
+      "before": "Automate routine exchanges within mandate; buyer decides boundary changes and commercial outcomes.",
+      "after": "Keep mandate/buyer gates; complete live routine exchanges within limits. Buyer retains boundary changes and commercial decisions."
+    },
+    {
+      "concept": "12.04",
+      "field": "gain",
+      "before": "Run routine correspondence without buyer approval for every message.",
+      "after": "Routine correspondence could proceed without approval for every message."
+    },
+    {
+      "concept": "13.01",
+      "field": "built",
+      "before": "One Start runs search, collection, builds, report and bounded correction.",
+      "after": "One Start runs research; case workflow and qualification/quote tools exist."
+    },
+    {
+      "concept": "13.01",
+      "field": "gap",
+      "before": "Current report Partial; full journey/live supplier email unavailable.",
+      "after": "Full live journey unproven; live supplier email unavailable."
+    },
+    {
+      "concept": "13.01",
+      "field": "action",
+      "before": "Keep one case and coordinator. Finish Outlook replies, quote handling and buyer-approved award or rejection.",
+      "after": "Keep case/coordinator and quote tools. Validate five-agent handoffs; connect Outlook send/monitor/reply and approved award/rejection notices."
+    },
+    {
+      "concept": "13.04",
+      "field": "built",
+      "before": "Private-only processing stayed local; public call disclosed no private sources.",
+      "after": "Case spend/mandate gates exist; private-only research stays local."
+    },
+    {
+      "concept": "13.04",
+      "field": "gap",
+      "before": "Provider/target acceptance exceeds local privacy checks.",
+      "after": "Live exceptions, escalations and approved award/rejection notices still unvalidated."
+    },
+    {
+      "concept": "13.04",
+      "field": "gain",
+      "before": "Keep buyer commercial authority while permitted routine exchanges run automatically.",
+      "after": "With live integration, routine exchanges could run while the buyer retains commercial authority."
+    },
+    {
+      "concept": "14.01",
+      "field": "action",
+      "before": "Include the planned two-GPU test plus realistic cases, interruptions and delayed replies; confirm detailed expectations.",
+      "after": "Include planned two-GPU tests, realistic cases and recovery; label delayed-reply replays clearly and confirm Week 14 requirements."
+    }
+  ],
+  "sourceReview": "Current architecture, deployment boundary, native case/qualification/commercial/mandate/budget/sandbox code, and recorded local research/report audits inspected read-only. No fresh runtime experiment or independent quality evaluation was run.",
+  "remainingEvidence": [
+    "Independent retrieval/sourcing-quality and buyer-value evaluation",
+    "Two-GPU hardware/configuration, experiments and results",
+    "Full live mailbox/negotiation and approved final-notice path",
+    "Complete current research review/handover, target deployment and full operating costs"
+  ],
+  "preservation": {
+    "columnTwoAndPersonalCellsByteIdentical": true,
+    "allRecommendationCategoriesUnchanged": true,
+    "classPlanUnchanged": true,
+    "stylesheetAndControlScriptsByteIdentical": true,
+    "masterMatchesLock": true,
+    "previousViewPreserved": true
+  },
+  "browserCheck": {
+    "result": "Passed",
+    "rows": 80,
+    "weeks": 14,
+    "renderedFields": 818,
+    "preferences": "Both filters remain All, all 80 personal choices remain Not decided, and all six saved widths match the pre-edit snapshot.",
+    "resizeHandles": 5,
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "examplesVerified": [
+      "01.04 LLM prefixes versus existing vector caches",
+      "08.07 built retrieval versus unproven benefit",
+      "09.01 optional class routing test",
+      "12.03 local qualification/commercial rules versus incomplete live journey",
+      "13.01 unfinished live email and existing case/quote tools"
+    ],
+    "visualProof": "Week-eight retrieval row displayed across columns 3–5 in the original layout.",
+    "screenshot": "preview.png"
+  },
+  "concurrentExternalChangesObserved": [
+    "backend/src/saqr/contracts/research.py",
+    "backend/src/saqr/workflows/research_authorization.py",
+    "backend/src/saqr/workflows/research_order.py",
+    "backend/src/saqr/workflows/research_policy.py",
+    "backend/src/saqr/workflows/research_report.py",
+    "backend/src/saqr/workflows/research_requirements.py",
+    "docs/governance/implementation/requirement-screening-2026-10-21/BEFORE.json",
+    "web/src/agents/research-report.js"
+  ],
+  "concurrentWorkTreatment": "Detected requirement-screening edits in the other chat. No completed validation record in that work folder at review time; not counted as validated functionality and not modified here.",
+  "buildEvidenceSnapshot": {
+    "docs/governance/implementation/report-issues-fix-2026-10-21/EXECUTION.json": "263280e795158e186997e618c1ad5c572d9476cb53cb900882132529317efc8a",
+    "backend/src/saqr/workflows/case_flow.py": "5e258c2ce15dceba31961b0088f8420cef7aa2b487e6f7b3494d6dd96a312943",
+    "backend/src/saqr/controls/mandate.py": "147e7a7d54980dc8774b54a205e889724a46c6b0c6bade42c246dd9f207b5f8a",
+    "backend/src/saqr/controls/budget.py": "f8bb65344859c2248deafce032395d766a4f251d8de639d1b5bb67446d0b7b5b",
+    "backend/src/saqr/agents/qualification.py": "360bdd63dd24289205917cd2fbb0ad72cce7c713926a96c7f1f24b5fe5f5711b",
+    "backend/src/saqr/agents/commercial_ranking.py": "fa2dc144da33d98ce5a0813932883d25d6ac52818a1584ff3577d12a3905c1f9",
+    "backend/src/saqr/integrations/mailbox/sandbox.py": "e502ac3b296a9e1da28eb83e89d191d63af3d18e359a51889c06c35894da9070",
+    "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json": "63611dce2667ccfd1db28a218d0f56bd30c07c6f8351523611387e4be2e1d275",
+    "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json": "a5c2457745ce8330e92967181007ba686ca6557956f86024b5ee119382e749db",
+    "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json": "fd14349bd47235bdb801de571eb089deef966f5a87136012d40e90d869fe75bb",
+    "docs/governance/implementation/public-findings-fix-2026-10-21/EXECUTION.json": "1ecc2f9b3050e8bca2646ff8507a4f9a91d4ed573b65b6c08a918ac32c67dc66",
+    "docs/governance/implementation/evidence-correction-2026-10-21/EXECUTION.json": "1eed4825a8886d8140a92875ab995db5905f5cf19d8933e127e08d164ccaf9c9",
+    "docs/reviews/2026-10-21-unified-market-research-v2/index.html": "167638f71f94646fb2f3cf242ec9e493b3c5f941e5d9b21e6127c8f2eb74da46",
+    "docs/governance/implementation/public-validation-2026-10-21/CHECKS.json": "928077f9414ccd33dd2099c3b78f95e86f407c4f4c950088161e51d6b2c87648",
+    "docs/architecture.md": "fb6336f40f689dc0b607212bcb6e34adea1efe36b02735beed2fff80967e1396",
+    "backend/src/saqr/workflows/unified_retrieval.py": "e1a31dd37a8c20fe9ec8efa24567169a02fcf6e09aae0fa829a3d89ceade9638",
+    "backend/src/saqr/workflows/hybrid_retrieval.py": "f0cd54f454ee6386c581950bd140d3fbdde888edde68c89be078953062625296",
+    "backend/src/saqr/storage/vector_index.py": "32e0b32013373220d0ddceda7caae4d3840427ce611f97ed36aa9b08cc6b944e",
+    "backend/src/saqr/model_service/embeddings.py": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f",
+    "backend/src/saqr/model_service/reranking.py": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f",
+    "backend/src/saqr/workflows/reranking.py": "9721d0e4ed88aa70f9bb3615dcdf63a7026fb8d718d28793628197fae7a4cba9",
+    "backend/src/saqr/workflows/unified_research.py": "3ea37073b7a01240592e49f0c8f928b3f80b8da214f86ec21807aada1774709f",
+    "backend/src/saqr/workflows/research_privacy.py": "0f1c636bd7c66df8af37caf55c605c8e6b79de8293b351fe04c6ac24820cc9ba",
+    "backend/src/saqr/workflows/research_report.py": "7cf2f34209d8d9ede71ee03523188b55ac76043942fd0cda7240f9f0777ce552",
+    "backend/src/saqr/model_service/providers/openai_compatible.py": "545874716ba2d7e375fce8455f9042f6e28b849d750e9b706132b05dd5ad8b47",
+    "backend/src/saqr/model_service/service.py": "c8ceb9a5975c54b4e8cd5623fc164609f050071af245cad0e49f0d7f641aa664",
+    "backend/src/saqr/worker.py": "84f0ef1cc0d0a0fe453f79fbbf4cd2beea0ae3338ed8bee194ce727836117f1d",
+    "deploy/docker-compose.yml": "6ee3233035837073aa3880ac9d7e7eb125017425d436b9cf9b56988273fedb61",
+    "deploy/README.md": "bd5f3fd52b19bd767621d6512520e52990af0bb5cd7ca7baffb13edceee64a68",
+    "backend/src/saqr/controls/access.py": "855649b53c627b15b937f96d50dd347f20e060a0045ab8aa511848f1734491cc",
+    "evaluations/acc/variants.json": "d0afd82160c97e63344392fb721c55fb234a29ed9762ffbeb5700828036f5a79",
+    "evaluations/research/benchmark_compare.py": "d3e93f249b6a4a505dd455e2805ae0269e38e59fcb8eb4030f6f94340ab6ff27",
+    "tests/integration/test_unified_research_v2.py": "6a0071f5dc10c674777e73402f33b2d2e6909e90d6e1df187de186ec4061076a",
+    "tests/security/test_local_research_activation.py": "3d324411ef4709774bda87ce2ab2556e623b26ee13b8500b87e9ddd000bf03d2"
+  }
+}

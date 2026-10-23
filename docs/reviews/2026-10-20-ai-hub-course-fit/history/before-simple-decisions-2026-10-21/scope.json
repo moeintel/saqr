@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-21",
+  "authorization": "Lock the goal: let Moe choose course concepts, then finalize Master v2.5 and update the proposal after approved before/after. First clarify the tradeoff column so he can decide what is worthwhile.",
+  "change": "Rewrite only column-five decision copy for all eighty concepts as expected benefit, cost/downside and worth-it condition. Keep class learning distinct from production adoption. Synchronize the structured tradeoff fields and review explanation.",
+  "affected": [
+    "index.html",
+    "decision_tradeoffs.py",
+    "build_review.py",
+    "review.json",
+    "scope.json",
+    "verification.json",
+    "tradeoff-audit.json",
+    "tradeoff-baseline.json",
+    "preview.png"
+  ],
+  "preserved": [
+    "Weekly layout, all column-two concepts/bullets/meanings and columns three/four/six",
+    "Existing personal decisions, multi-select filters and all preference keys/data",
+    "Stylesheet and both interaction scripts byte-for-byte",
+    "Underlying course/build/decision sources and previous interaction/copy audits",
+    "Master v2.5, its lock/reader, course text, AGENTS.md, product and other-chat work"
+  ],
+  "previousView": "history/before-decision-tradeoffs-2026-10-21/index.html",
+  "goalSequence": [
+    "Clarify tradeoffs and collect Moe’s decisions",
+    "Prepare exact proposal before/after from those decisions, preserving meaning and context",
+    "Apply an approved proposal successor with version preservation and required synchronization"
+  ],
+  "exclusions": [
+    "Choosing or implementing a technique for Moe",
+    "Changing the Master before his proposal approval",
+    "Claiming experiments, measured gains, faculty approval or new working features",
+    "Selecting class hardware/model/protocol, changing live controls, exporting or publishing"
+  ]
+}

@@ -11,7 +11,7 @@ class SupplierIndexAdapter:
         self.index=SupplierIndex(database)
         self.fixture=fixture
 
-    def execute(self, kind, *, query='', case_id='', limit=8, full_text=False, **_):
+    def execute(self, kind, *, query='', case_id='', limit=8, full_text=False, ids=None, **_):
         if kind != 'search': raise ValueError('Use the controlled reader for public page inspection')
         _,config=self.index.configuration()
         if not config.enabled and not self.fixture: raise ValueError('Owned discovery is disabled')
@@ -28,7 +28,7 @@ class SupplierIndexAdapter:
         if latest:
             coverage['recent_collection']={'job_id':latest['id'],'status':latest['status'],'updated_at':latest['updated_at'],
                 'usage':latest['usage'],'coverage':latest['state'].get('coverage',{}),'reason':latest['reason']}
-        hits=self.index.search(query,category=config.category,area=config.area,language=config.language,fixture=self.fixture,limit=limit)
+        hits=self.index.search(query,category=config.category,area=config.area,language=config.language,fixture=self.fixture,limit=limit,ids=ids)
         sources=self.sources(hits,full_text=full_text)
         return {'sources':sources,'links':[h['url'] for h in hits],'credits':0,
                 'coverage':coverage,

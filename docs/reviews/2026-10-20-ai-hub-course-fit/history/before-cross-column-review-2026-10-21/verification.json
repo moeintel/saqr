@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-21",
+  "weeks": 14,
+  "concepts": 80,
+  "columns": 6,
+  "renderedCopyFields": 818,
+  "tradeoffFields": 240,
+  "unchangedCopyFields": 578,
+  "allConceptsHaveGainCostAndWorthCondition": true,
+  "tradeoffWords": {
+    "before": 3431,
+    "after": 2822
+  },
+  "columnsTwoThreeFourSixUnchanged": true,
+  "nontradeoffStructuredDataUnchanged": true,
+  "allRecommendationsActionsAndConditionsUnchanged": true,
+  "stylesheetFilterDecisionAndResizeScriptsUnchanged": true,
+  "masterMatchesLock": true,
+  "protectedSourceFilesUnchanged": 20,
+  "previousViewPreserved": true,
+  "filesOutsideReviewWrittenByThisTask": [],
+  "concurrentExternalChangesObserved": [
+    "backend/src/saqr/contracts/research.py"
+  ],
+  "browserCheck": {
+    "result": "Passed",
+    "weeklyGroups": 14,
+    "conceptRows": 80,
+    "threeLabelledLinesPerTradeoff": true,
+    "labels": [
+      "What you gain",
+      "Cost / complexity",
+      "Worth it when"
+    ],
+    "savedPreferences": "Same as before reload: both filters All, zero personal choices and six exact saved column widths.",
+    "resizeHandles": 5,
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "visualCheck": "Checked week-one foundations, cache and two-GPU class tradeoffs in the existing six-column table.",
+    "screenshot": "preview.png"
+  }
+}

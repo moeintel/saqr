@@ -1,0 +1,32 @@
+--- before/review.css
++++ after/review.css
+@@ -75,15 +75,24 @@
+ .cell-bullets>li{position:relative;margin:0;padding-left:1px;overflow-wrap:break-word}
+ .cell-bullets>li::marker{font-size:8px;color:var(--navy)}
+ .cell-bullets>.cell-section+.cell-section{margin-top:9px}
+-.status-prefix{font-weight:650;color:var(--navy)}
++.status-prefix{display:block;margin-bottom:5px;font-weight:700;color:var(--navy)}
+ [data-build-status="class"] .status-prefix,[data-build-status="planned"] .status-prefix{color:var(--gold)}
+ [data-build-status="later"] .status-prefix{color:var(--muted)}
+ .cell-label{display:inline;margin-right:3px;font-size:12px;line-height:1.25;font-weight:700;color:var(--navy)}
+ .label-gap{color:var(--gold)}.label-leave{color:var(--burgundy)}
+-.current-cell .cell-section:has(.label-gap),.recommend-cell .cell-section:has([data-field="done"]),.value-cell .cell-section:has(.label-leave){list-style:none}
+-.current-cell .cell-section:has(.label-gap)::before,.recommend-cell .cell-section:has([data-field="done"])::before,.value-cell .cell-section:has(.label-leave)::before{content:"";position:absolute;left:-15px;top:4px;width:7px;height:7px;border-radius:50%}
+-.current-cell .cell-section:has(.label-gap)::before{background:var(--gold);border:1px solid var(--gold)}
+-.recommend-cell .cell-section:has([data-field="done"])::before{background:var(--navy)}
++.value-cell .cell-section:has(.label-leave){list-style:none}
++.value-cell .cell-section:has(.label-leave)::before{content:"";position:absolute;left:-15px;top:4px;width:7px;height:7px;border-radius:50%}
++.structured-notes>.cell-section+.cell-section{margin-top:12px}
++.structured-notes .cell-label{display:block;margin:0 0 5px}
++.field-outline{margin:0}
++.sub-bullets{margin:0;padding-left:16px;list-style:circle}
++.sub-bullets>li{margin:0;padding-left:2px;line-height:1.35;overflow-wrap:break-word}
++.sub-bullets>li+li{margin-top:5px}
++.sub-bullets>li::marker{font-size:9px;color:var(--muted)}
++[data-field="gap"]>.sub-bullets>li::marker{color:var(--gold)}
++[data-field="done"]>.sub-bullets>li::marker{color:var(--navy)}
++.value-body .field-outline{margin-top:6px;margin-left:2px;color:var(--muted)}
++.value-body [data-field="why"]>.sub-bullets>li::marker{color:var(--burgundy)}
+ .decision-title{display:table;margin:-2px 0 8px;padding:4px 11px;border-left:2px solid var(--burgundy);border-radius:0 2px 2px 0;background:#f1e6e7;color:var(--burgundy);font-size:12px;line-height:1.25;font-weight:650}
+ .choice-class{border-left-color:var(--navy);background:#e8ecec;color:var(--navy)}
+ .choice-later{border-left-color:var(--gold);background:#f2ecde;color:var(--gold)}

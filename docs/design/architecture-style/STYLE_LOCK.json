@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "status": "locked",
+  "approved_on": "2026-10-21",
+  "timezone": "Asia/Dubai",
+  "name": "Saqr architecture diagram presentation standard",
+  "approval": {
+    "source": "Direct user instruction in this conversation",
+    "verbatim": "lock this style for all atchicitireues in Saqr",
+    "scope": "Presentation style for all new and revised Saqr architecture explanations and diagrams; no behavior or retrospective redraw approval."
+  },
+  "approved_reference": {
+    "source_review": "docs/reviews/2026-10-21-requirement-aware-research-plan/index.html",
+    "source_revision": 4,
+    "content_authority": "Visual composition only; the illustrated research changes remain proposed.",
+    "assets": {
+      "reference.svg": {
+        "path": "docs/design/architecture-style/reference.svg",
+        "sha256": "f8b7d9678cb059f1f66fab830f77ebfbe2b757bf547f242a8f7b4c50fba3be51"
+      },
+      "reference.png": {
+        "path": "docs/design/architecture-style/reference.png",
+        "sha256": "f75e3c797f6d1e9bd29d3ed0eddf840609aac34561294ef53a400daa9ba1b6c3"
+      }
+    }
+  },
+  "applies_to": [
+    "Architecture explanations in this Saqr chat/workspace",
+    "Architecture images and editable HTML/SVG previews",
+    "Technical architecture sections in docs and review pages",
+    "Architecture views in five-agents-concepts.html when separately authorized for revision"
+  ],
+  "composition": {
+    "primary_flow": "One centered top-to-bottom sequence with short numbered stages and a clear result.",
+    "parallel_branches": "Use aligned parallel boxes only where they help explain real alternatives or retrieval channels; do not imply unimplemented execution concurrency.",
+    "feedback": "Explain bounded refresh/re-search inside its stage or in linked detail; retain an explicit return route when omission would change the meaning.",
+    "detail": "Keep module names, quotas, recovery and other technical controls below the main map. Keep current state, required decisions and material blocks visible.",
+    "truth": "Use the visual grammar, not the sample Market Research content. Adapt non-flow architecture types faithfully instead of forcing false causal arrows."
+  },
+  "typography": {
+    "body": "System sans-serif: -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif",
+    "metadata": "System monospace: SFMono-Regular, Menlo, Consolas, monospace",
+    "hierarchy": "Navy bold headings; regular charcoal/muted descriptions; small monospace metadata.",
+    "reference_canvas_px": [
+      1200,
+      1656
+    ],
+    "reference_stage_heading_px": "29–30",
+    "reference_description_px": "21–23",
+    "reference_metadata_px": "12–15",
+    "scaling": "Scale proportionally for the destination; keep text readable and do not enforce the sample height or number of stages."
+  },
+  "palette": {
+    "canvas": "#f3f0e8",
+    "surface": "#fbf9f4",
+    "heading": "#173b57",
+    "action_focus": "#742d3e",
+    "text": "#2b2d2f",
+    "muted": "#6d6b67",
+    "rule": "#d6d8d5",
+    "attention": "#89651f",
+    "optional_channel_tints": [
+      "#eef2f5",
+      "#f4edef"
+    ]
+  },
+  "geometry": {
+    "layout": "Aligned card widths, stable text baselines, even connector rhythm, generous consistent padding.",
+    "reference_content_width_px": 1008,
+    "reference_canvas_width_px": 1200,
+    "reference_parallel_gap_px": 24,
+    "reference_card_corner_px": "6–7",
+    "decoration": "Flat ivory surfaces, fine grey rules and restrained accents. No decorative gradients, heavy shadows or sprawling connector webs."
+  },
+  "verification": [
+    "Preserve the editable HTML/SVG and prior versions.",
+    "Inspect the rendered preview; repair clipping, glyphs, arrows and contrast.",
+    "Retain readable source/status labels and architecture meaning.",
+    "Verify the locked reference hashes before reusing the reference assets."
+  ],
+  "exclusions": [
+    "No automatic redraw of existing diagrams or historical artifacts.",
+    "No application-wide palette, navigation or branding change.",
+    "No approval of the proposed requirement-screening implementation or five waves.",
+    "No locked proposal revision, private data change, runtime activation, crawling, messages or purchases.",
+    "The standing PDF workflow remains: approve each design before PDF export."
+  ]
+}

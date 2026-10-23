@@ -1,0 +1,23 @@
+{
+  "status": "approved_and_applied",
+  "date": "2026-10-21",
+  "timezone": "Asia/Dubai",
+  "user_instruction": "lock this style for all atchicitireues in Saqr",
+  "approved_scope": "Lock the approved architecture presentation style and make it discoverable for future Saqr work.",
+  "updated_existing": [
+    "AGENTS.md",
+    "docs/REPOSITORY_AUTHORITY.md"
+  ],
+  "new_standard": "docs/design/architecture-style/",
+  "preserved_before": {
+    "AGENTS.md": "cfddbe299226bf9a4053e73d7b0c016c76ea771b90b6f3cef71cd12a362bbc5b",
+    "docs/REPOSITORY_AUTHORITY.md": "03174103b768dd3f35f7fa89bc3851de24b93e72de1ca1bd4c83f01ac7111788"
+  },
+  "excluded": [
+    "Retrospective diagram redraw",
+    "Product code or behavior change",
+    "Research plan implementation approval",
+    "Brand/proposal byte changes",
+    "Runtime/private data/collection/message/purchase activity"
+  ]
+}

@@ -1,0 +1,36 @@
+--- before/review.css
++++ review.css
+@@ -180,19 +180,20 @@
+ .unified-plan-cell .plan-brief [data-field="done"]>.sub-bullets>li{position:relative;padding-left:14px}
+ .unified-plan-cell .plan-brief [data-field="done"]>.sub-bullets>li+li{margin-top:5px}
+ .unified-plan-cell .plan-brief [data-field="done"]>.sub-bullets>li::before{content:"";position:absolute;left:0;top:3px;width:8px;height:8px;border:1px solid #91a7b8;border-radius:1px;background:transparent}
+-.decision-brief>.plan-scope{margin-top:10px;padding-top:8px;border-top:1px solid #e3e1d9}
+-.decision-brief .plan-scope>.exclusion-body{flex-direction:row;align-items:baseline;gap:10px}
+-.decision-brief .plan-scope .excluded-concept{flex:1;font-size:var(--subheading-size);line-height:var(--heading-line);color:var(--action)}
+-.decision-brief .plan-scope .exclusion-kind{flex:none;margin:0;font-size:9px}
+-.decision-brief .plan-scope>.cell-notes{display:flex;align-items:baseline;gap:5px;margin-top:5px}
+-.decision-brief .plan-scope>.cell-notes>.field-outline{flex:1;min-width:0}
+-.decision-brief .plan-scope .band-heading{margin-bottom:3px;color:var(--action);font-size:10px;line-height:1.35}
+-.unified-plan-cell .decision-brief [data-field="why"]>.sub-bullets{padding:0;list-style:none}
+-.decision-brief>.plan-checks{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;padding-top:8px;border-top:1px solid #e3e1d9}
+-.unified-plan-cell .decision-brief .plan-checks>.plan-completion{margin:0;padding:0;border:0}
+-.decision-brief .plan-boundary>.band-heading{color:var(--action);margin-bottom:5px}
+-.unified-plan-cell .decision-brief .plan-boundary .sub-bullets{padding-left:12px}
+-.decision-brief .plan-checks>.plan-boundary{padding-left:12px;border-left:1px solid #e3e1d9}
++/* Two decisions share one cell; neither is pushed into a separate table band. */
++.decision-brief{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:12px}
++.decision-brief>.addition-decision,.decision-brief>.omission-decision{min-width:0}
++.decision-brief>.omission-decision{padding-left:11px;border-left:1px solid #e3e1d9}
++.omission-decision .omission-heading{display:block;margin:0 0 5px;color:var(--action);font-size:var(--subheading-size);line-height:var(--heading-line);font-weight:750}
++.unified-plan-cell .decision-brief .omission-decision .excluded-concept{margin:0;color:var(--navy);font-size:10px;line-height:1.4;font-weight:650}
++.omission-decision>.cell-notes{margin-top:7px}
++.omission-decision>.cell-notes>.band-heading{margin-bottom:3px;color:var(--action);font-size:10px;line-height:1.35}
++.unified-plan-cell .omission-decision [data-field="why"]>.sub-bullets{padding:0;list-style:none}
++.omission-decision>.plan-boundary{padding-top:7px;border-top:1px solid #e3e1d9}
++.unified-plan-cell .addition-decision>.tradeoff-notes{margin-top:8px}
++.unified-plan-cell .addition-decision .pros-cons>li{padding:4px 5px}
++.unified-plan-cell .addition-decision .tradeoff-pro,.unified-plan-cell .addition-decision .tradeoff-con{font-size:9px;line-height:1.25}
++.unified-plan-cell .addition-decision>.plan-completion{margin-top:8px}
+ .merged-course-cell .course-focus{margin:8px 0 0 32px;padding:6px 0 0;border-top:1px solid #e3e1d9;font-size:var(--body-size);line-height:1.35}
+ .merged-course-cell .course-point+.course-point{margin-top:5px}
+ .merged-course-cell .cross-reference{font-size:var(--body-size);line-height:1.35}

@@ -1,0 +1,180 @@
+--- a/backend/src/saqr/workflows/research_correction.py
++++ b/backend/src/saqr/workflows/research_correction.py
+@@ -102,6 +102,12 @@
+         'Correct the cited evidence roles or mark unsupported conditions unresolved. Use only the current eligible sources. Return finish or clarify; no new tools. This is the single correction, not permission to change the request or claim readiness.'}
+ 
+ 
++REVIEW_FORMAT_POLICY = 'public-review-format-correction-v1'
++REVIEW_FORMAT_INSTRUCTION = ('Regenerate this one review response using the same complete supplied saved public evidence and exact requested item IDs. '
++    'Return one COMPLETE JSON object matching the unchanged full schema, with every required item and all closing braces. '
++    'Do not add, omit or change item IDs or evidence references. Judge the evidence anew; do not assume support. '
++    'This is the single counted response-format correction, not authority to search, change requirements or declare readiness.')
++
+ FORMAT_POLICY = 'public-draft-format-correction-v1'
+ FORMAT_INSTRUCTION = ('Regenerate the initial draft using only the same supplied saved public evidence. '
+     'Return one complete JSON object matching the full schema. Write retrieval_assessment as a ROOT field '
+@@ -114,25 +120,37 @@
+     return (state.get('draft_format_correction') or {}).get('status') in {'pending','dispatched'}
+ 
+ 
+-def queue_format(database, state, action_id, attribution, model_binding, *, constrained=False):
+-    """One known received initial-draft failure, not a transport retry."""
++def queue_format(database, state, action_id, attribution, model_binding, *, constrained=False, task='research_plan'):
++    """One known received draft/review format failure, never an uncertain retry."""
+     from saqr.workflows.research_methods import report_review_enabled
+-    if (not constrained or not report_review_enabled(state) or state.get('phase')!='research'
++    reviewing=task=='research_review'
++    if (task not in {'research_plan','research_review'} or not constrained or not report_review_enabled(state)
++            or state.get('phase')!=('review' if reviewing else 'research')
+             or state.get('draft_format_correction') or state.get('evidence_correction')
+             or attribution.get('provider_outcome')!='response' or attribution.get('http_status')!=200
+             or attribution.get('finish_reason')!='stop' or not attribution.get('attempt_id')
+             or attribution.get('not_sent') or not any(attribution.get(k) for k in ('response_json_failed','response_schema_failed'))
+-            or any(not isinstance(attribution.get(k),int) or isinstance(attribution[k],bool) or attribution[k]<0
++            or any((attribution.get(k) is None and not reviewing) or attribution.get(k) is not None and
++                (not isinstance(attribution[k],int) or isinstance(attribution[k],bool) or attribution[k]<0)
+                 for k in ('input_units','output_units'))):return False
++    if reviewing:
++        from saqr.workflows.research_methods import review_fingerprint
++        review=state.get('review') or {};pending=state.get('pending') or {};batch=pending.get('batch')
++        if (pending.get('action')!='review' or type(batch) is not int or review.get('complete')
++                or review.get('fingerprint')!=review_fingerprint(state)
++                or not 0<=batch<len(review.get('plan',{}).get('steps',[]))):return False
+     selected=list(state.get('selected_source_ids',[]));public={s['id'] for s in state['sources'] if public_source(s)}
+-    if not selected or not set(selected)<=public:return False
+-    state['draft_format_correction']={'version':FORMAT_POLICY,'status':'pending','rejected_action_id':action_id,
++    if (not selected and not reviewing) or not set(selected)<=public:return False
++    state['draft_format_correction']={'version':REVIEW_FORMAT_POLICY if reviewing else FORMAT_POLICY,'task':task,'status':'pending','rejected_action_id':action_id,
+         'attempt_id':attribution['attempt_id'],'failure_code':'invalid_json' if attribution.get('response_json_failed') else 'response_schema',
+         'investigation_key':state['order']['investigation_key'],'selected_source_ids':selected,
+         'quote_map_digest':order.digest(state.get('evidence_refs',{})),
+         'context_binding':order.binding(database,state),'source_fingerprint':order.source_fingerprint(state),
+         'model_binding':model_binding,'deadline':state['deadline'],'authorization_hash':state['unified']['authorization_hash']}
+-    state['pending']=None
++    if reviewing:
++        state['draft_format_correction'].update(review_batch=batch,review_fingerprint=review['fingerprint'],
++            review_plan_digest=order.digest(review['plan']))
++    else:state['pending']=None
+     return True
+ 
+ 
+@@ -142,9 +160,21 @@
+     from saqr.workflows.research_policy import source_check
+     record=state.get('draft_format_correction') or {}
+     if not record:return
++    task=record.get('task','research_plan');reviewing=task=='research_review'
++    expected_policy=REVIEW_FORMAT_POLICY if reviewing else FORMAT_POLICY
++    if task not in {'research_plan','research_review'}:raise ValueError('Invalid format correction task')
++    if reviewing:
++        from saqr.workflows.research_methods import review_fingerprint
++        review=state.get('review') or {};pending=state.get('pending') or {}
++        if (record.get('review_fingerprint')!=review.get('fingerprint')
++                or record.get('review_fingerprint')!=review_fingerprint(state)
++                or record.get('review_plan_digest')!=order.digest(review.get('plan'))
++                or record.get('status')!='validated' and (state.get('phase')!='review'
++                    or pending.get('action')!='review' or pending.get('batch')!=record.get('review_batch'))):
++            raise ValueError('Review-format correction items, plan or batch changed')
+     get=lambda sql,args:connection.execute(sql,args).fetchone() if connection else database.fetch_one(sql,args)
+     current=get('SELECT m.request_key,m.requirement_version,m.status,c.active_requirement_version,c.status case_status FROM market_research m JOIN cases c ON c.id=m.case_id WHERE m.case_id=?',(case_id,))
+-    if (record.get('version')!=FORMAT_POLICY or not report_review_enabled(state) or not current
++    if (record.get('version')!=expected_policy or not report_review_enabled(state) or not current
+             or current['status'] not in {'queued','running'} or current['case_status']=='stopped'
+             or current['requirement_version']!=current['active_requirement_version']
+             or current['request_key']!=record.get('investigation_key')
+@@ -163,7 +193,7 @@
+     result=read_json(parent['result_json'],{}) if parent else {};inputs=read_json(parent['input_json'],{}) if parent else {}
+     call=get('SELECT * FROM model_calls WHERE id=?',(record['attempt_id'],))
+     if (not parent or parent['request_key']!=record['investigation_key'] or parent['status']!='failed'
+-            or parent['kind']!='model' or inputs.get('task')!='research_plan'
++            or parent['kind']!='model' or inputs.get('task')!=task
+             or inputs.get('source_ids')!=record['selected_source_ids']
+             or inputs.get('requirement_version')!=current['requirement_version']
+             or inputs.get('scope_hash')!=state['order'].get('confirmed_scope_hash')
+@@ -171,8 +201,11 @@
+             or result.get('validation_stage')!=record['failure_code']
+             or (result.get('model') or {}).get('attempt_id')!=record['attempt_id']
+             or not call or call['operation_key']!=parent['id'] or call['case_id']!=case_id
+-            or call['task']!='research_plan' or call['agent']!='research' or call['status']!='failed'
+-            or call['requirement_version']!=current['requirement_version'] or call['usage_state']!='reported'
++            or call['task']!=task or call['agent']!='research' or call['status']!='failed'
++            or call['requirement_version']!=current['requirement_version']
++            or call['usage_state'] not in ({'reported','unknown'} if reviewing else {'reported'})
++            or call['usage_state']=='unknown' and (parent['usage_state']!='estimated'
++                or parent['reserved_units']<=0 or parent['charged_units']<parent['reserved_units'])
+             or call['provider_outcome']!='response' or call['http_status']!=200 or call['finish_reason']!='stop'
+             or call['error']!=record['failure_code']):
+         raise ValueError('Draft-format correction requires its exact known received failed action and model receipt.')
+@@ -193,7 +226,15 @@
+ 
+ 
+ def format_feedback(database, case_id, state, model_binding):
+-    if not format_active(state):return None
++    if not format_active(state) or state['draft_format_correction'].get('task','research_plan')!='research_plan':return None
+     format_guard(database,case_id,state,model_binding)
+     return {'version':FORMAT_POLICY,'code':state['draft_format_correction']['failure_code'],
+         'instruction':FORMAT_INSTRUCTION}
++
++
++def review_format_feedback(database,case_id,state,model_binding,batch,*,capacity=False):
++    record=state.get('draft_format_correction') or {}
++    if (not format_active(state) or record.get('task')!='research_review'
++            or type(batch) is not int or record.get('review_batch')!=batch):return None
++    if not capacity:format_guard(database,case_id,state,model_binding)
++    return {'version':REVIEW_FORMAT_POLICY,'code':record['failure_code'],'instruction':REVIEW_FORMAT_INSTRUCTION}
+--- a/backend/src/saqr/workflows/market_research.py
++++ b/backend/src/saqr/workflows/market_research.py
+@@ -444,6 +444,17 @@
+                 elif (isinstance(self.search, DisabledSearchAdapter) and not state.get('directory_actor_id')) or self.model.kind=='unavailable':raise ValueError('Connect search and the research model before continuing')
+                 if not state.get('unified'):state['deadline'] = (datetime.now(UTC) + timedelta(seconds=state['remaining_seconds'])).isoformat()
+                 state['scope'] = 'internal_only' if isinstance(self.search,DisabledSearchAdapter) else state['scope']
++                # Explicit resume may repair one exact known received review-format
++                # failure; no inferred JSON, source changes or uncertain retry.
++                if status=='failed' and state.get('phase')=='review' and not state.get('draft_format_correction'):
++                    parent=connection.execute("SELECT * FROM research_actions WHERE case_id=? AND request_key=? AND kind='model' ORDER BY rowid DESC LIMIT 1",(case_id,row['request_key'])).fetchone()
++                    saved=read_json(parent['result_json'],{}) if parent else {}
++                    if saved.get('received_response') and saved.get('validation_stage') in {'invalid_json','response_schema'}:
++                        attribution={**saved.get('model',{}),
++                            'response_json_failed':saved['validation_stage']=='invalid_json',
++                            'response_schema_failed':saved['validation_stage']=='response_schema'}
++                        correction.queue_format(self.database,state,parent['id'],attribution,self._model_binding(),
++                            constrained=bool(self.model.research_protocol.get('constrained')),task='research_review')
+                 status, reason = 'queued', 'Research will continue within the remaining allowance.'
+             if state.get('unified'):
+                 from saqr.workflows.research_authorization import control_children
+@@ -819,12 +830,13 @@
+                 elif phase=='request_format_rejected':
+                     reason='The IFM gateway rejected the request format. No answer was accepted. Usage remains recorded; review the connection protocol before continuing.'
+                     result.update(notice=reason,operational_block='model_protocol')
+-                if not intake and not reviewing and response is None:
++                if not intake and response is None:
+                     queued_format_correction=correction.queue_format(self.database,state,action_id,attribution,self._model_binding(),
+-                        constrained=bool(self.model.research_protocol.get('constrained')))
++                        constrained=bool(self.model.research_protocol.get('constrained')),task='research_review' if reviewing else 'research_plan')
+                     if queued_format_correction:
+                         status='running'
+-                        reason+=' One separately counted draft correction is queued using the same saved public sources. Complete evidence review is still required.'
++                        reason+=(' One separately counted review-format correction is queued for the same exact items and saved public evidence.' if reviewing else
++                            ' One separately counted draft correction is queued using the same saved public sources. Complete evidence review is still required.')
+                         result.update(notice=reason,draft_format_correction_queued=True)
+                 if format_correcting and not queued_correction:
+                     state['draft_format_correction']['status']='blocked'
+@@ -1089,6 +1101,19 @@
+         return limit
+ 
+     def _review_request(self, case_id, state, batch, *, capacity=False):
++        request=self._review_request_native(case_id,state,batch,capacity=capacity)
++        if not correction.format_active(state) or state['draft_format_correction'].get('task')!='research_review':return request
++        packet=correction.review_format_feedback(self.database,case_id,state,self._model_binding(),batch,capacity=capacity)
++        if packet:
++            prefix,payload=request.prompt.rsplit('\n',1);context=read_json(payload,{})
++            context['public_review_format_feedback']=packet
++            prompt=prefix+'\n'+json_text(context)
++            limit=self._direct_review_limit(state) if request.prompt_version=='market-research-review-structured-v8-complete-context' else 25000
++            if len(prompt.encode())>limit:raise ResearchContextLimit('Complete review-format correction exceeds its original input envelope')
++            request=replace(request,prompt=prompt)
++        return request
++
++    def _review_request_native(self, case_id, state, batch, *, capacity=False):
+         if not isinstance(batch,int):return self._direct_review_request(case_id,state,batch)
+         review=state['review']
+         if review['fingerprint']!=review_fingerprint(state) or not capacity and state.get('model_binding')!=self._model_binding():

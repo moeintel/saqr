@@ -1,0 +1,834 @@
+{
+  "request": "Do the same AI in Production course-plan exercise while adding or identifying overlap with Applied NLP.",
+  "change": "New separate two-course decision table; 47 NLP syllabus subdivisions, explicit same-topic/related distinctions and links to all 80 Production points. Unmatched Production topics remain available.",
+  "files": [
+    "topics.py",
+    "build.py",
+    "nlp-syllabus.json",
+    "index.html",
+    "review.css",
+    "column-resize.js",
+    "view.js",
+    "combined-map.json",
+    "coverage.json",
+    "baseline.json",
+    "verification.json",
+    "scope.json",
+    "browser-proof.json",
+    "preferences-before.json",
+    "preferences-check.json",
+    "preview.png",
+    "98-row-format-baseline.json",
+    "98-row-format-verification.json",
+    "98-row-format-browser.json",
+    "preview-98-row-format.png",
+    "98-row-format-support.png",
+    "build_status_2026_10_23.py",
+    "build-snapshot-2026-10-23.json",
+    "latest-build-2026-10-23-baseline.json",
+    "latest-build-2026-10-23-audit.json",
+    "latest-build-2026-10-23-browser.json",
+    "preview-latest-build-2026-10-23.png"
+  ],
+  "preserved": [
+    "Liked repository course-plan page and all its sources",
+    "Original 80-point course table",
+    "Saved choices, filters and original column widths",
+    "Master v2.5 and course text",
+    "Five Agent Concept and other-chat code/runtime"
+  ],
+  "sourceLimits": [
+    "Applied NLP: stored official syllabus including lab assessment details; full current LMS lesson bodies were not scanned.",
+    "AI in Production: saved signed-in 20 October review; Week 14 public outline only.",
+    "Course relationships are reasoned mappings, not faculty approval or identical assessment requirements."
+  ],
+  "proposedOnly": [
+    "Task-level language additions and independent evaluation",
+    "Class experiments and conditional adoption",
+    "Any later model, OCR, translation, training or infrastructure work"
+  ],
+  "noExecution": [
+    "No model, retrieval, crawl, mailbox, external message, purchase or training run",
+    "No proposal revision or preference update"
+  ],
+  "version": "New review; no prior version replaced",
+  "layoutRevision": {
+    "scope": "reading-redesign-scope.json",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-reading-redesign-2026-10-22",
+    "allContentAndPercentagesUnchanged": true,
+    "layout": "Full-width topic introductions and week headings; four aligned, resizable reading columns; one continuous view"
+  },
+  "wordingRevision": {
+    "scope": "plain-wording-scope.json",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-plain-wording-2026-10-22",
+    "all98RowsSimplified": true,
+    "recommendationsAndCourseReferencesUnchanged": true,
+    "percentageOverview": "Computed shares of 98 rows; not product completion"
+  },
+  "rowPercentageRevision": {
+    "scope": "row-percentages-scope.json",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-row-percentages-2026-10-22",
+    "everyRow": true,
+    "wordingReferencesAndRecommendationsUnchanged": true,
+    "method": "Four listed parts, 25% each; not a readiness or effort measure"
+  },
+  "compactRevision": {
+    "scope": "compact-reading-scope.json",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-compact-reading-2026-10-22",
+    "cssOnly": true,
+    "contentPercentagesAndPreferencesUnchanged": true,
+    "averageTopicHeightReductionPercent": 27.7
+  },
+  "latestBuildRevision": {
+    "request": "Audit all 98 topics against latest build and other-chat work; dedicated Week column and label backgrounds; preserve compact view, saved choices and Master",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-latest-build-audit-2026-10-22",
+    "audit": "latest-build-audit.json",
+    "rowsChecked": 98,
+    "wordingRowsCorrected": 14,
+    "percentageRowsChanged": [
+      "03.06"
+    ],
+    "layout": "Five physical columns: Week + four compact reading columns; shaded cell labels; one continuous view",
+    "preserved": "1178 protected files exact; original decisions/filters/widths unchanged; prior four-column preference retained",
+    "newWidthNamespace": "saqr.combined-course-plan.week-reading-widths.v1",
+    "runtimeActions": 0,
+    "outsideReviewWrites": []
+  },
+  "mergedValueRevision": {
+    "approval": "Merge value/cost and leave-out into one column; clarify content, header at discretion",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-merged-value-2026-10-22",
+    "physicalColumns": 4,
+    "header": "Value & limits",
+    "cellLabels": [
+      "Benefit",
+      "Cost or effort",
+      "Leave out",
+      "Why leave it out"
+    ],
+    "content": "Four fields clarified in all 98 rows; all other fields, recommendations, percentages and source snapshot unchanged",
+    "requiredSynchronization": [
+      "plain_copy.py",
+      "merged-value-copy.json",
+      "build.py",
+      "index.html",
+      "review.css",
+      "column-resize.js",
+      "combined-map.json",
+      "scope.json",
+      "verification.json",
+      "preview.png"
+    ],
+    "exclusions": [
+      "Master",
+      "Original course tables and saved choices/filters",
+      "Other-chat code/runtime",
+      "Course titles/source text",
+      "Build status, recommendations and row percentages"
+    ],
+    "verification": "merged-value-verification.json"
+  },
+  "consistencyRevision": {
+    "request": "Audit consistency and retained meaning for all 98 rows; simplify wording and unify formatting within the existing four-column layout. Preserve personal choices, filters, widths, all row percentages, exact course titles/source text, recommendations and Master. No product, runtime or other-chat writes.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-row-consistency-2026-10-22",
+    "audit": "consistency-audit.json",
+    "rowsChecked": 98,
+    "rowsClarified": 57,
+    "preserved": [
+      "Four-column layout, continuous view and saved widths",
+      "All saved choices and filters",
+      "Every recommendation and full row-percentage basis",
+      "Exact course titles and source wording",
+      "Master, original tables and other-chat implementation"
+    ],
+    "formattingOnlyWithinExistingLayout": true,
+    "sourceRefresh": "Current recorded buffered-response repair and failed real test; no independent quality promotion"
+  },
+  "pairedBlocksRevision": {
+    "request": "Pair benefit with cost and avoid with reason into two continuous text blocks; preserve all field wording, data, percentages, choices, widths, source text and Master.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-paired-blocks-2026-10-22",
+    "labels": [
+      "Benefit & cost",
+      "Avoid & why"
+    ],
+    "structure": "Two full-width paragraphs within the existing Value & limits cell",
+    "allWordingDataPercentagesAndPreferencesExact": true,
+    "verification": "paired-verification.json"
+  },
+  "naturalFlowRevision": {
+    "request": "Check all 98 paired passages, make benefit/cost and avoid/reason read naturally, and reduce visual fragmentation inside the same four-column/two-block layout. Preserve build/next-step text, exact source text, saved choices/filters/widths, all percentages and Master. No product or other-chat changes.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-natural-flow-2026-10-22",
+    "audit": "flow-audit.json",
+    "verification": "flow-verification.json",
+    "formatting": [
+      "Consistent label palette; amber retained for Missing",
+      "Unified ivory reading surface",
+      "Main clause gently emphasized; cost/reason continues in the same paragraph",
+      "Removed short internal dividers; retained full row boundaries"
+    ],
+    "preserved": [
+      "Column structure and widths",
+      "Two merged value blocks",
+      "Build status, next-step wording and completion checks",
+      "Course titles/source text, saved choices and percentages",
+      "Master and other-chat implementation"
+    ]
+  },
+  "typographyRevision": {
+    "request": "FORMATTING OF TEXT IS AWFUL",
+    "change": [
+      "Regular body weight throughout the cells",
+      "Plain section labels instead of tiny chips",
+      "Consistent text size, line spacing and paragraph spacing",
+      "Softer topic headings separate topics from body text"
+    ],
+    "implementation": [
+      "review.css",
+      "index.html"
+    ],
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-text-typography-2026-10-22",
+    "preserved": [
+      "All 1176 field texts",
+      "All 98 rows and row percentages",
+      "Four columns and two merged value paragraphs",
+      "Saved choices, filters and column widths",
+      "Master and original tables",
+      "Other chat implementation"
+    ],
+    "noProductOrRuntimeChanges": true
+  },
+  "weekAndLanguageRevision": {
+    "request": "Clarification: header, week column and flow of language",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-week-language-flow-2026-10-22",
+    "conceptualBefore": "Repeated abbreviated week cells; generic headers and short labels make the reading order unclear.",
+    "conceptualAfter": "One persistent full course/week label for each week; read across Saqr today, proposed work and value for Saqr.",
+    "headerBefore": [
+      "Week / Course",
+      "Saqr now",
+      "Next step",
+      "Value & limits"
+    ],
+    "headerAfter": [
+      "Course and week",
+      "Saqr today",
+      "Proposed work",
+      "Value for Saqr"
+    ],
+    "labelsAfter": [
+      "Already there",
+      "Missing or unproven",
+      "Proposed action",
+      "How to check it",
+      "Benefit and effort",
+      "Leave out for now"
+    ],
+    "requiredSynchronization": [
+      "build.py",
+      "review.css",
+      "index.html",
+      "scope.json",
+      "verification.json"
+    ],
+    "optionalWorkApplied": [],
+    "preserved": [
+      "All 1176 content fields in 98 topics",
+      "All 26 weeks and exact course titles/source wording",
+      "Row percentages and recommendations",
+      "Four column widths, saved choices and filters",
+      "Master, original course tables, other-chat implementation"
+    ],
+    "noProductOrRuntimeChange": true
+  },
+  "topicComparisonRevision": {
+    "request": "Think radically: rebuild the comparison presentation",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-topic-comparison-2026-10-22",
+    "before": "Narrow week rail plus a topic banner and several stacked content rows for every topic.",
+    "after": "Full-width weekly headings and one topic per row with four aligned reading columns.",
+    "headers": [
+      "Course concept",
+      "Saqr today",
+      "Proposed change",
+      "Value and limits"
+    ],
+    "requiredSynchronization": [
+      "build.py",
+      "review.css",
+      "view.js",
+      "column-resize.js",
+      "index.html",
+      "scope.json",
+      "verification.json"
+    ],
+    "optionalWorkApplied": [],
+    "contentPolicy": "No content rewrite: all 1176 fields, exact titles, source excerpts, recommendations and row percentages preserved. Repetitive Production-only course connection remains available in Course link.",
+    "preferences": "Saved choices and filters unchanged. New column meanings use a new width namespace; earlier width preferences are retained unchanged.",
+    "exclusions": [
+      "Master and course submissions",
+      "Original course tables and their saved decisions",
+      "Product/runtime and other-chat work",
+      "Models, data collection, mail, purchases, training and PDFs"
+    ]
+  },
+  "weekColumnReturnRevision": {
+    "request": "Undo the redesign; make it easier to read and keep Week in a column.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-week-column-return-2026-10-22",
+    "before": "Week shown as a horizontal full-width band.",
+    "after": "Week restored as the persistent grouped first column, followed by Course concept, Saqr today, Next step, and Value and limits. One aligned topic row; light alternating rows; single-line headers; four resize handles.",
+    "requiredSynchronization": [
+      "build.py",
+      "review.css",
+      "column-resize.js",
+      "index.html",
+      "scope.json",
+      "verification.json"
+    ],
+    "contentChange": "No topic wording change; all 1176 fields retained exactly.",
+    "savedWidths": "Reads the former week width without modifying its key. Five-column proportions use a separate key; all earlier widths remain recoverable.",
+    "exclusions": [
+      "Master",
+      "Course source wording and source maps",
+      "Saved personal decisions and filters",
+      "Original course tables",
+      "Other chat implementation/runtime",
+      "Model calls, collection, mail, training and PDF generation"
+    ]
+  },
+  "professorComparisonStyleRevision": {
+    "request": "Match the Manzoor comments / proposal Before and After review page. User clarified that the Master document reader was not the intended visual reference.",
+    "reference": "feedback-format-reference.json",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-master-v25-format-2026-10-22",
+    "changes": [
+      "Ivory comparison panels with grey current-state and navy proposed-work rules",
+      "Small source metadata separated from paragraph text",
+      "Cream header labels, consistent paragraph rhythm and panel spacing",
+      "Week retained in its own persistent column; five columns and saved proportions retained"
+    ],
+    "requiredSynchronization": [
+      "review.css",
+      "index.html",
+      "scope.json",
+      "verification.json"
+    ],
+    "contentChange": "None: 98 topics, all 1176 field texts, source excerpts, recommendations, percentages and saved personal decisions preserved.",
+    "exclusions": [
+      "Master and course submissions",
+      "Original course tables and saved choices/filters",
+      "Column resizing and navigation scripts",
+      "Other chat code, configuration, tests and runtime",
+      "Models, source collection, mailbox actions, spending, training and PDFs"
+    ]
+  },
+  "undoFeedbackStyle": {
+    "request": "undo",
+    "restoredFrom": "docs/reviews/2026-10-22-combined-course-plan/history/before-master-v25-format-2026-10-22",
+    "replacedStylePreservedAt": "docs/reviews/2026-10-22-combined-course-plan/history/before-undo-feedback-style-2026-10-22",
+    "restored": [
+      "review.css",
+      "index.html",
+      "preview.png"
+    ],
+    "scope": "Only the last Manzoor Before / After styling change was undone. Restore the prior five-column table with Week as the first persistent column.",
+    "dataAndScriptsUnchanged": {
+      "docs/reviews/2026-10-22-combined-course-plan/build.py": "800ecbe807413fbdc257e8303d7f601e377b7752abd18c0ab72519c8548c8e14",
+      "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": "c8b7abf5ffb5f67a844732f611cd733862caca4e33becc06ab85ab9cf714edaf",
+      "docs/reviews/2026-10-22-combined-course-plan/view.js": "7a443a4e0b2d570d9d9b2b4d97b21d4968ccc4f12e185d68cb834fda07837bf3",
+      "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": "fc2879632a9e9a96af4deebf70895bb14bff89374885963496738b745762cb2b",
+      "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": "34cec7b40b33995bc887a77320645cb8ae742e95dafb75caf60b06d34e444c77",
+      "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": "dd891a6c116c773c2712ca044cece34da9e11b7ea24660780eef7f34c95d7e75",
+      "docs/reviews/2026-10-22-combined-course-plan/topics.py": "b3fba88df12707efce7d6589d5f1a2caa51b29f3891f6671585517e3f3ff4908",
+      "docs/reviews/2026-10-22-combined-course-plan/coverage.json": "11aa43e476ea4509d0f09b8a4090eb2ed0d5ea5f6bffda48b43f9f6305492afc",
+      "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": "208840ba978493999466c6c1067cbdde4c5385d021beae75c720026a14a79c6c"
+    },
+    "status": "Passed: prior CSS/HTML restored exactly and visible in browser",
+    "domProof": "undo-feedback-style-dom-proof.json",
+    "preview": "preview-restored-table.png",
+    "widthsUnchanged": true,
+    "masterExact": true
+  },
+  "cornerPercentageRevision": {
+    "request": "Move the percentage to the top-right corner of each concept cell. Discuss smarter grouping without merging rows yet.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-corner-percentages-2026-10-22",
+    "change": "Existing present percentage becomes a compact clickable badge. Its four named parts and remaining shares stay in the expandable breakdown.",
+    "requiredSynchronization": [
+      "build.py",
+      "review.css",
+      "index.html",
+      "scope.json",
+      "verification.json"
+    ],
+    "preserved": [
+      "All 98 topic rows and their complete wording",
+      "All per-concept percentages and their four-part bases",
+      "Week column, saved column widths, decisions and filters",
+      "Master and original course tables",
+      "Other-chat work"
+    ],
+    "grouping": "Not applied; propose grouping related topics with the same Saqr action, retaining exact course points and individual percentages."
+  },
+  "original98RowFormatting": {
+    "date": "23 October 2026",
+    "approval": "Improve formatting of the original 98-row table with clear bullets and Week labels; do not group or hide content; preserve wording, percentages, saved choices, column widths and Master.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-98-row-format-20261022T200255Z",
+    "before": "98 separate rows with paragraph cells, small Week labels and collapsed supporting notes.",
+    "after": "The same 98 rows and order, with solid bullets, stronger course/Week labels and the original percentage badges. All supporting text is fully visible below the comparison on this same page, linked from each row; no disclosures or separate reference page.",
+    "requiredSynchronization": [
+      "build.py",
+      "review.css",
+      "view.js",
+      "index.html",
+      "scope.json",
+      "verification.json"
+    ],
+    "copyPreservation": "1176 original fields exact; all original words, links, percentages and named coverage parts retained.",
+    "savedState": "No saved decision/filter writes; same column-width namespace and unchanged resize script. Browser confirmed exact saved widths.",
+    "master": "Master v2.5 unchanged",
+    "otherChat": "No product/runtime or other-chat files changed.",
+    "optionalWorkNotDone": [
+      "Content rewriting",
+      "Grouping concepts",
+      "Changing recommendations or personal choices",
+      "Fresh build-status audit or runtime test",
+      "Proposal revision",
+      "PDF export"
+    ],
+    "verification": "98-row-format-verification.json",
+    "browserProof": "98-row-format-browser.json",
+    "preview": "preview-98-row-format.png"
+  },
+  "latestBuildStatusAudit20261023": {
+    "request": "Check all 98 rows against the latest Saqr build including the other chat; clarify what works, is planned and remains unproven; preserve layout, saved choices, widths and Master.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-latest-build-status-20261022T202305Z",
+    "before": "The table still used an older 28.988-second draft/output-limit failure and missed the later quotation, accounting-recovery and partial-review results.",
+    "after": "All 98 rows distinguish exercised local components, implemented code, proposed work, pending class experiments and deferral. The latest audited native result has drafting/quotation and accounting-recovery passes, 24/33 reviewed material items and a 60.016-second review timeout. Full review, independent quality and production readiness remain unproven.",
+    "requiredSynchronization": [
+      "build_status_2026_10_23.py",
+      "build.py",
+      "combined-map.json",
+      "index.html",
+      "build-snapshot-2026-10-23.json",
+      "scope.json",
+      "verification.json"
+    ],
+    "preserved": [
+      "All 98 course concepts, explanations and course links",
+      "Recommendation categories and saved personal decisions/filters",
+      "All original four-part percentages",
+      "CSS, navigation script, resize script and saved widths",
+      "Master v2.5 and course/proposal text",
+      "Saqr application/runtime and other-chat implementation"
+    ],
+    "optionalNotDone": [
+      "New model, collection, mailbox or GPU tests",
+      "New product features or deployment",
+      "Changing adoption choices or recommendations",
+      "Proposal edits",
+      "PDF export"
+    ],
+    "evidence": "latest-build-2026-10-23-audit.json",
+    "sourceCutoff": "2026-10-22T20:27:01.354916+00:00",
+    "noProductReadinessOrIndependentQualityPromotion": true
+  },
+  "visualRefresh20261023": {
+    "request": "Improve typography, spacing, hierarchy and scanning, using image as visual inspiration only. Preserve five columns, week navigation, original wording, links, percentages, data and functionality.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-visual-refresh-2026-10-23",
+    "before": "Similar text density in all cells, low distinction between current state, missing parts, actions and limits; minimum table width clipped the fifth column in the current panel.",
+    "after": "The same five-column, 98-row comparison with stronger week rails and headings, compact navigation, top-right percentage badges, bold existing status labels, gold missing blocks, separated checks and burgundy limits. All five columns fit the current desktop panel.",
+    "requiredSynchronization": [
+      "review.css",
+      "build.py",
+      "index.html",
+      "scope.json",
+      "verification.json"
+    ],
+    "preserved": [
+      "Master and course copy",
+      "Canonical topic data and percentages",
+      "Saved choices/filters/widths",
+      "Product code and other chat work",
+      "New illustrations or new content",
+      "Grouping or hiding rows",
+      "PDF/export"
+    ],
+    "verification": "visual-refresh-verification-2026-10-23.json",
+    "noNewCopyOrIllustrations": true
+  },
+  "referenceMatch20261023": {
+    "request": "Match the provided dashboard closely, including fine visual details, with the non-negotiable preservation requirements saved in DESIGN_GOAL.json.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-reference-match-2026-10-23",
+    "before": "Cream flat table with small status blocks; no reference illustrations.",
+    "after": "Reference typography and compact rows, blue Week rail, navy header, top-right percentage badges, the supplied illustrations, inline gold/blue/burgundy bullets and source links. The same reading tools are visible below the comparison.",
+    "required": [
+      "review.css",
+      "build.py",
+      "index.html",
+      "assets/dashboard-visual-reference.png",
+      "scope.json",
+      "verification.json",
+      "DESIGN_GOAL.json"
+    ],
+    "unchanged": [
+      "Five columns and all 98 separate topics",
+      "Week navigation and topic hierarchy",
+      "Original text, links, percentages and data mappings",
+      "Functionality, saved choices, filters and widths",
+      "Master unchanged; other chat implementation untouched",
+      "Reference is visual inspiration, never a replacement source of content"
+    ],
+    "verification": "reference-match-verification-2026-10-23.json",
+    "referenceContentNeverUsedAsData": true
+  },
+  "smallTopicIcons20261023": {
+    "request": "Smaller pictures; generate relevant icons; improve Week and main backgrounds to previous Commercial Centre theme; retain current text organization.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-small-topic-icons-2026-10-23",
+    "before": "100px cropped dashboard pictures, repeated warning illustrations in the value column and a cool blue/white dashboard palette.",
+    "after": "40px generated icons explicitly mapped to every course topic, text-only Value and limits, warm cream canvas and ivory cells, navy NLP and burgundy Production rails. Existing text organization and every original word retained.",
+    "requiredSynchronization": [
+      "review.css",
+      "build.py",
+      "index.html",
+      "topic-icons.json",
+      "assets/course-topic-icons-v1.png",
+      "assets/COURSE_ICON_GENERATION_PROMPT.txt",
+      "assets/COURSE_ICON_PROVENANCE.json",
+      "scope.json",
+      "verification.json",
+      "DESIGN_GOAL.json"
+    ],
+    "preserved": [
+      "All original wording and text organization",
+      "98 rows, five columns, navigation, links and percentages",
+      "Canonical data, saved choices/filters/widths, Master and other-chat work"
+    ],
+    "verification": "small-topic-icons-verification-2026-10-23.json"
+  },
+  "structuredSubBullets20261023": {
+    "request": "Clearer main/sub-bullet structure for Saqr today, Next step and Value and limits. Preserve all wording, data, controls, palette and icons.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-structured-sub-bullets-2026-10-23",
+    "before": "Inline status/details and paired value/reason paragraphs in columns 3, 4 and 5.",
+    "after": "Today uses status and missing headings with sentence bullets; Next step uses action bullets and check bullets; Value and limits nests cost under benefit and reason under exclusion. All original text and spaces retained.",
+    "requiredSynchronization": [
+      "build.py",
+      "review.css",
+      "index.html",
+      "scope.json",
+      "verification.json",
+      "DESIGN_GOAL.json"
+    ],
+    "preserved": [
+      "Wording changes or new claims",
+      "Changes to columns 1 and 2, palette, icons or navigation",
+      "Grouping/hiding topics",
+      "Saved choice/filter/width writes",
+      "Master or runtime changes"
+    ],
+    "verification": "structured-sub-bullets-verification-2026-10-23.json"
+  },
+  "simpleTextColors20261023": {
+    "request": "Simplify confusing text colours. Use navy headings, charcoal content and one grey for metadata; keep colours in small accents/backgrounds.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-simple-text-colors-2026-10-23",
+    "before": "Status, recommendation, exclusion and course text varied between navy, burgundy, gold and grey.",
+    "after": "All reading text and status labels use charcoal; headings and links use navy; only metadata uses grey. Colour accents remain in backgrounds, small markers and icons.",
+    "requiredSynchronization": [
+      "review.css",
+      "index.html",
+      "scope.json",
+      "verification.json",
+      "DESIGN_GOAL.json"
+    ],
+    "preserved": [
+      "All wording and sub-bullet structure",
+      "Theme backgrounds, icons and layout",
+      "98 rows, percentages, links and controls",
+      "Saved choices, filters and column widths",
+      "Master and other-chat implementation"
+    ],
+    "verification": "simple-text-colors-verification-2026-10-23.json"
+  },
+  "vividHeaders20261023": {
+    "request": "Make headers more vivid while preserving calm body text.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-vivid-headers-2026-10-23",
+    "before": "Section labels used the same charcoal as body text, with weight alone distinguishing them.",
+    "after": "Stronger column headings and one navy section-header treatment with quiet shaded strips. Body text stays charcoal.",
+    "requiredSynchronization": [
+      "review.css",
+      "index.html",
+      "scope.json",
+      "verification.json",
+      "DESIGN_GOAL.json"
+    ],
+    "preserved": [
+      "All content, nested bullets and data",
+      "Body text colour, icons and course backgrounds",
+      "Navigation, saved choices, filters, widths and Master"
+    ],
+    "verification": "vivid-headers-verification-2026-10-23.json"
+  },
+  "granularBullets20261023": {
+    "request": "Match Leave out text to its bullet colour; show more granular capability/detail bullets, such as BM25/vector capabilities followed by details.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-granular-bullets-2026-10-23",
+    "before": "Longer semicolon-separated statements share one bullet; Leave out label navy above a burgundy marker.",
+    "after": "Complete statements in separate bullets, existing technology names bold, and Leave out label matching its burgundy marker.",
+    "requiredSynchronization": [
+      "build.py",
+      "review.css",
+      "index.html",
+      "scope.json",
+      "verification.json",
+      "DESIGN_GOAL.json"
+    ],
+    "preserved": [
+      "All wording, spaces, facts and canonical fields",
+      "98 rows, five columns, hierarchy and links",
+      "Palette, icons and saved choices/filters/widths",
+      "Master, course text, runtime and other-chat work"
+    ],
+    "verification": "granular-bullets-verification-2026-10-23.json"
+  },
+  "compactAsymmetric20261023": {
+    "request": "Make rows neater, more compact and asymmetric.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-compact-asymmetric-2026-10-23",
+    "before": "Equal full-width section labels, 40px icons, 10px cell padding and generous gaps between secondary points.",
+    "after": "Prominent concept and action, compact status strips, quieter secondary labels, 32px icons and tighter row/bullet spacing.",
+    "required": [
+      "review.css",
+      "scope.json",
+      "verification.json",
+      "DESIGN_GOAL.json"
+    ],
+    "excluded": [
+      "Text or claim changes",
+      "Grouping or hiding topics",
+      "Changes to five columns, mappings, percentages or links",
+      "Saved choice/filter/width changes",
+      "Master, runtime or other-chat edits"
+    ],
+    "verification": "compact-asymmetric-verification-2026-10-23.json"
+  },
+  "unifiedActionHeaders20261023": {
+    "request": "Give Still missing a clearer coloured header, Use in Saqr a header like Works locally, make Check part of the action, and improve Value and limits.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-unified-action-headers-2026-10-23",
+    "before": "Missing and Check are standalone small labels; recommendation is a badge; value and limits lack a clear benefit heading.",
+    "after": "Amber Missing header, grouped recommendation/action/check, Benefit & cost heading and burgundy Leave out section.",
+    "addedPresentationCopy": [
+      "Benefit & cost"
+    ],
+    "required": [
+      "build.py",
+      "review.css",
+      "index.html",
+      "scope.json",
+      "verification.json",
+      "DESIGN_GOAL.json"
+    ],
+    "excluded": [
+      "Changes to original course/status/recommendation/tradeoff text",
+      "Grouping or hiding topics",
+      "Changes to five columns, mappings, percentages or links",
+      "Saved choice/filter/width changes",
+      "Master, runtime or other-chat edits"
+    ],
+    "verification": "unified-action-headers-verification-2026-10-23.json"
+  },
+  "courseFocusPoints20261023": {
+    "request": "Separate concept and Artem/Manzoor points; keep page header; subtle percentage context; better section header colours.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-course-focus-points-2026-10-23",
+    "before": "Meaning and combined course connection share one list; percentage says present without nearby basis; action and status headers use similar grey.",
+    "after": "Concept label and separate sentence/semicolon course-focus bullets, named professors bold, percentage note beside existing score, distinct status/amber/action/value headers.",
+    "addedPresentationCopy": [
+      "Concept",
+      "of 4 parts mapped to Saqr"
+    ],
+    "preserved": [
+      "All 98 topics and five columns",
+      "Original wording, fields, links and percentages",
+      "Week navigation, hierarchy and saved choices/filters/widths",
+      "Main page header, week navigation and table heading bar",
+      "Master, runtime and other-chat work"
+    ],
+    "verification": "course-focus-points-verification-2026-10-23.json"
+  },
+  "subtleAccents20261023": {
+    "request": "Make the visual treatment more subtle.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-subtle-accents-2026-10-23",
+    "before": "Boxed percentage, saturated header strips and full-height coloured action rail.",
+    "after": "Unboxed percentage, lighter tints/rails and calmer label weights. Main page/table header, structure and content unchanged.",
+    "preserved": [
+      "Original wording, fields, percentages and links",
+      "98 rows, five columns, week navigation, all content visible",
+      "Saved choices, filters, widths and Master",
+      "Main page and table heading bars, icons and other-chat work"
+    ],
+    "verification": "subtle-accents-verification-2026-10-23.json"
+  },
+  "titlePercentage20261023": {
+    "request": "Place percentage beside the concept title instead of its own row; simply say 50% applied in Saqr.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-title-percentage-2026-10-23",
+    "before": "Percentage and four-part note occupy a reserved top metadata row.",
+    "after": "Compact inline percentage after the concept title, labelled applied in Saqr; same numeric score and linked four-part explanation.",
+    "approvedLabelReplacement": {
+      "before": "present \u00b7 of 4 parts mapped to Saqr",
+      "after": "applied in Saqr"
+    },
+    "preserved": [
+      "All 98 topics and five columns",
+      "Original concept/status/recommendation/tradeoff fields, percentages and links",
+      "Page/table header, week navigation, icons and subtle colours",
+      "Saved choices, filters, widths and Master",
+      "Runtime and other-chat work"
+    ],
+    "verification": "title-percentage-verification-2026-10-23.json"
+  },
+  "alignedCourseRows20261023": {
+    "request": "Align percentages consistently with subtle applied in Saqr beneath; improve bullets in columns 3\u20135; enlarge week topic titles; separate named professor statements below concept summary and colour-code them.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-aligned-course-rows-2026-10-23",
+    "before": "Inline percentage follows title width; professor names can share one point; week topic titles small; secondary bullets use mixed indenting.",
+    "after": "Fixed-width top-right percentage stack; navy Artem / burgundy Manzoor on separate course-focus lines; larger week titles; consistent primary and subordinate bullets.",
+    "preserved": [
+      "All original wording and numeric percentages",
+      "98 topics, five columns, all content visible",
+      "Main header, navigation, links, hierarchy and data mappings",
+      "Saved choices, filters, column widths, Master and other-chat work"
+    ],
+    "verification": "aligned-course-rows-verification-2026-10-23.json"
+  },
+  "logicalSubpoints20261023": {
+    "request": "Break content logically into sub-points in columns 3\u20135, and streamline concept links onto one subtle row.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-logical-subpoints-2026-10-23",
+    "before": "Most fields split only at sentences/semicolons; list content remains dense. Course references and source/evidence links take separate lines.",
+    "after": "Reviewed verbatim lists become nested sub-points; common conditions stay attached. Compact Wxx.xx \u00b7 Course \u00b7 Evidence link line; destinations unchanged.",
+    "preserved": [
+      "98 topics, five columns, all original content fields and percentages",
+      "Percentage alignment, professor rows/colours and larger week titles",
+      "Main header and subtle section colours",
+      "Saved choices, filters, column widths, Master and other-chat work"
+    ],
+    "navigationCopyChanges": [
+      "Course wording & links / Course link shortened to Course",
+      "Production links: prefix removed where references are shown together",
+      "Point labels compacted (for example W08.07 \u2192 W8.7); full original point IDs retained in titles/accessible labels and exact destinations."
+    ],
+    "requiredSynchronization": [
+      "build.py",
+      "review.css",
+      "reading-points.json",
+      "index.html",
+      "scope.json",
+      "verification.json",
+      "DESIGN_GOAL.json"
+    ],
+    "verification": "logical-subpoints-verification-2026-10-23.json"
+  },
+  "completeBullets20261023": {
+    "request": "Fix the over-split bullets highlighted in the screenshot (user selected option 1).",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-complete-bullets-2026-10-23",
+    "before": "Short instructions are split into a hanging verb, tiny noun bullets and a detached qualifier.",
+    "after": "Complete sentences and meaningful clauses remain intact; costs, reasons and action checks retain their existing hierarchy. Word-level list rules retired.",
+    "exampleBefore": [
+      "List",
+      "allowed examples,",
+      "licences,",
+      "versions",
+      "and tasks",
+      "before adding another tool."
+    ],
+    "exampleAfter": "List allowed examples, licences, versions and tasks before adding another tool.",
+    "preserved": [
+      "All original wording, punctuation and numeric percentages",
+      "98 topics, five columns, all content visible",
+      "Aligned percentages, professor rows/colours and week titles",
+      "Single-line link footers and all link destinations",
+      "Saved choices, filters, column widths, Master and other-chat work"
+    ],
+    "verification": "complete-bullets-verification-2026-10-23.json"
+  },
+  "textOnlyHeadings20261023": {
+    "request": "Browser comments: remove the Concept label row; remove section-heading background colours and use more vivid text.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-text-only-headings-2026-10-23",
+    "before": "Repeated Concept label above summaries; tinted strips behind status, missing, recommendation and value/limit headings.",
+    "after": "Summary directly below title; text-only section headings in stronger navy, burgundy and gold. Main page/table header unchanged.",
+    "removedPresentationCopy": [
+      "Concept"
+    ],
+    "preserved": [
+      "All 98 summaries and remaining original content fields",
+      "Five columns, percentages, hierarchy, professor rows/colours and single-line links",
+      "Saved choices, filters, widths and Master",
+      "Runtime and other-chat work"
+    ],
+    "verification": "text-only-headings-verification-2026-10-23.json"
+  },
+  "headingConsistency20261023": {
+    "request": "Audit all 98 rows for consistent headings, bullets and spacing; preserve everything; make heading colours more vivid and size them like Course concept headings.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-heading-consistency-2026-10-23",
+    "before": "Concept titles 14px, section headings 12px, Check 11px; minor differences in bullet line height and secondary-section spacing.",
+    "after": "One shared heading size (14px, existing compact breakpoint 12px), vivid navy/burgundy/gold text-only headings, consistent bullet rhythm and secondary-section spacing.",
+    "preserved": [
+      "All 98 topics, five columns, complete content and supporting notes",
+      "Every percentage, data mapping, ID and link destination",
+      "Saved choices, filters and column widths",
+      "Main page/navigation/table heading design, professor coding, week labels and icons",
+      "Master, runtime and other-chat work"
+    ],
+    "verification": "heading-consistency-verification-2026-10-23.json"
+  },
+  "unifiedReadingColours20261023": {
+    "request": "Correct the bad/competing text colours shown in the screenshot.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-unified-reading-colours-2026-10-23",
+    "before": "Saturated blue, burgundy and gold section headings compete across each row.",
+    "after": "All row headings use the same Commercial Centre navy as concept titles; body charcoal and metadata grey. Explicit Artem/Manzoor name coding retained.",
+    "preserved": [
+      "All typography sizes, spacing and layout",
+      "All 98 rows, original text, scores, links and data",
+      "Saved choices, filters and current widths",
+      "Master, runtime and other-chat work"
+    ],
+    "verification": "unified-reading-colours-verification-2026-10-23.json"
+  },
+  "editorialLedger20261023": {
+    "request": "Radically improve the UI/UX and graphic design of the course comparison.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-editorial-ledger-2026-10-23",
+    "before": "Dense, continuous grid with shaded week blocks, uniform text weight, boxed week navigation and thin content gutters.",
+    "after": "Editorial topic bands, open reading columns, sticky typographic week anchors, calmer week navigation, more readable body rhythm, clearer state/action/tradeoff grouping, and tiny coverage bars derived from the existing percentages.",
+    "requiredSynchronization": [
+      "build.py",
+      "review.css",
+      "index.html",
+      "scope.json",
+      "verification.json",
+      "DESIGN_GOAL.json"
+    ],
+    "preserved": [
+      "Five columns and all 98 rows, original text and hierarchy",
+      "All links, IDs, percentages and mappings",
+      "Week navigation, resizing, saved choices/filters/widths",
+      "Commercial Centre palette, fixed main header and existing icons",
+      "No grouping, hiding, expanders or PDFs",
+      "Master, runtime and other-chat work"
+    ],
+    "verification": "editorial-ledger-verification-2026-10-23.json",
+    "optionalWorkApplied": []
+  },
+  "cornerSummary20261023": {
+    "request": "Comment 1: show the explanation directly under the title without a bullet. Comment 2: move percentage farther into the cell corner without giving it its own row.",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-corner-summary-2026-10-23",
+    "before": "Concept explanation uses a single bullet; percentage is in the title grid.",
+    "after": "Concept explanation is a plain paragraph; percentage is anchored to the cell top-right, outside normal flow.",
+    "requiredSynchronization": [
+      "build.py",
+      "review.css",
+      "index.html",
+      "scope.json",
+      "verification.json",
+      "DESIGN_GOAL.json"
+    ],
+    "preserved": [
+      "Five columns and all 98 rows, original text and hierarchy",
+      "All links, IDs, percentages and mappings",
+      "Week navigation, resizing, saved choices/filters/widths",
+      "Commercial Centre palette, fixed main header and existing icons",
+      "No grouping, hiding, expanders or PDFs",
+      "Master, runtime and other-chat work"
+    ],
+    "optionalWorkApplied": [],
+    "verification": "corner-summary-verification-2026-10-23.json"
+  }
+}

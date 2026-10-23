@@ -1,0 +1,350 @@
+{
+  "created": "2026-10-19",
+  "status": "All eleven sections and eight professor-comment panels checked against the approved five-agent design; separate draft synchronized; master and original course tabs unchanged",
+  "userRequest": "Use the Master Proposal and all other tabs, especially AI in Production, to provide a new tab version responding to Professor Manzoor’s feedback.",
+  "artifact": "index.html",
+  "artifactSha256": "2eb5ffe58d44356dd31076921998d218c10500e12d2f0c6114c02388f4f1fb59",
+  "baseline": "baseline/five-tab-source-snapshot.json",
+  "sourceManifest": "baseline/source-manifest.json",
+  "masterAuthority": "docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md",
+  "coverage": [
+    {
+      "comment": 1,
+      "topic": "Problem evidence, existing solutions and remaining gap",
+      "sections": [
+        2
+      ]
+    },
+    {
+      "comment": 2,
+      "topic": "Course-relevant engineering question",
+      "sections": [
+        3
+      ]
+    },
+    {
+      "comment": 3,
+      "topic": "Concurrent assessment boundary",
+      "sections": [
+        3
+      ]
+    },
+    {
+      "comment": 4,
+      "topic": "Method explanation",
+      "sections": [
+        4,
+        9
+      ]
+    },
+    {
+      "comment": 5,
+      "topic": "AI layer, roles and harnesses",
+      "sections": [
+        5,
+        7
+      ]
+    },
+    {
+      "comment": 6,
+      "topic": "Deployment, orchestrator and ownership",
+      "sections": [
+        6,
+        7
+      ]
+    },
+    {
+      "comment": 7,
+      "topic": "Saqr-specific LLMOps/MLOps pipeline",
+      "sections": [
+        8,
+        9
+      ]
+    },
+    {
+      "comment": 8,
+      "topic": "Sourcing-specific security",
+      "sections": [
+        10
+      ]
+    }
+  ],
+  "newProposalsForReview": [
+    "Course-facing orchestration/serving/operation question",
+    "2 vCPU / 4 GB RAM / 20 GB target-host sizing hypothesis",
+    "Development arrival-load sweep at 1, 2, 4 and 8 cases, separately resourced",
+    "Student lead as proposed implementation/operator/release owner"
+  ],
+  "preserved": [
+    "Formal ACC research question",
+    "Five existing specialist roles",
+    "One durable case and shared replaceable Model Service",
+    "Four baseline/controller variants and 20 × 4 × 3 = 240 main runs",
+    "40-case planning split: 12 development, 8 validation, 20 held out",
+    "Existing illustrative 90% / 95% / 20% / five-point targets",
+    "USD 400 non-labour planning ceiling and its 200/100/60/40 allocation",
+    "Buyer commercial authority and all existing live-release boundaries"
+  ],
+  "notApplied": [
+    "Active Saqr tab text, renderer, navigation or product behavior",
+    "Master/reference lock or brand authority changes",
+    "Other assessment tabs",
+    "Model training or multi-model routing",
+    "Live model/source acquisition, mailbox activation, supplier messages or spending",
+    "PDF or PowerPoint generation"
+  ],
+  "remainingInputs": [
+    "Permitted local buyer-case baseline and independent labels",
+    "Professor’s referenced in-class discussion and precise interface terminology",
+    "Validated runtime model, full costs and target deployment evidence"
+  ],
+  "referenceTheme": "/Users/moe/.codex/themes/commercial-centre/reference.css",
+  "externalReferencesReviewed": "2026-10-19",
+  "verification": {
+    "sections": 11,
+    "feedbackPoints": 8,
+    "sourceFilesPreserved": 17,
+    "formalQuestionExact": true,
+    "javascriptSyntax": "passed",
+    "localSourceLinks": "passed",
+    "browserNavigation": "Updated proposal, sections 4/6/8 and applied alignment status verified",
+    "reviewViews": 5
+  },
+  "buildAlignment": {
+    "date": "2026-10-19",
+    "evidence": "build-alignment.json",
+    "findings": 5,
+    "requiredCorrections": 2,
+    "focusedTests": "90 passed; 1 unrelated deprecation warning",
+    "proposalArticleUnchanged": false,
+    "preservedPreview": "history/before-build-alignment/index.html",
+    "status": "All five fixes applied to the new draft and review summaries with explicit user approval",
+    "verification": {
+      "proposalSections": 11,
+      "feedbackPoints": 8,
+      "reviewViews": 5,
+      "changedSections": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "unchangedSections": [
+        1,
+        2,
+        3
+      ],
+      "protectedBaselineFilesUnchanged": 17,
+      "auditedImplementationFilesUnchanged": 33,
+      "masterSha256": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+      "formalQuestionAndProtocol": "unchanged",
+      "localLinks": "passed",
+      "htmlIdsAndAria": "passed",
+      "javascriptSyntax": "passed; navigation code unchanged",
+      "browser": "Updated proposal, section 4/6/8 navigation and all-five-applied status verified; updated proposal left open",
+      "screenshots": {
+        "preview.png": "d5f978c8f22c960ddd271a11e3f8af0d355d72d6d20d42c92dcbf66daf66c9ed",
+        "updated-method-preview.png": "ba280776fdd6d49d936454b89185f70f5cc1a3b4620c1a96dc0bd07d88af4c49",
+        "build-alignment-preview.png": "47542dd599d5b480870059f37f8413aed5dacd59877e8cc8437bdbe08d14ae07"
+      },
+      "tests": "No product code changed; prior 90 focused offline tests remain the build evidence and were not rerun for this prose revision."
+    },
+    "approvalRecord": "approved-five-fixes.json",
+    "preservedPreviewBeforeApplication": "history/before-five-fixes/index.html"
+  },
+  "exactProfessorComparisons": {
+    "date": "2026-10-19",
+    "count": 8,
+    "record": "exact-feedback-comparison.json",
+    "status": "Added and verified; exact before/after passages visible for all eight comments",
+    "proposalArticleUnchanged": true,
+    "preservedPriorVersion": "history/before-exact-feedback/",
+    "verification": {
+      "exactBeforeSegments": "Extracted without paraphrase from preserved original source fields and compact renderer literals",
+      "exactAfterSegments": "Each HTML fragment verified as a verbatim substring of its current proposal section before duplicate IDs were removed",
+      "ellipsisIntroduced": false,
+      "comparisonCount": 8,
+      "proposalArticleUnchanged": true,
+      "otherFourPanelsUnchanged": true,
+      "protectedBaselineFilesUnchanged": 17,
+      "uniqueIdsAndAria": "passed",
+      "localLinks": "passed",
+      "javascriptSyntax": "passed; script unchanged",
+      "browser": "All eight original/current section labels rendered; first exact comparison inspected visually; Professor’s comments left open",
+      "screenshot": "exact-feedback-preview.png",
+      "screenshotSha256": "8de0be627df8b8427982d8a3958a3b7738703b22565601edc3202ede5ca544c1"
+    }
+  },
+  "feedbackLayout": {
+    "date": "2026-10-19",
+    "status": "Applied and verified",
+    "record": "feedback-layout.json",
+    "commentCount": 8,
+    "proposalArticleUnchanged": true,
+    "exactWordingUnchanged": true,
+    "preservedPriorVersion": "history/before-feedback-layout/",
+    "verification": {
+      "exactCommentAndComparisonContentUnchanged": 8,
+      "proposalArticleUnchanged": true,
+      "otherFourPanelsUnchanged": true,
+      "protectedBaselineFilesUnchanged": 17,
+      "uniqueIdsAndAria": "passed",
+      "localLinks": "passed",
+      "javascriptSyntax": "passed",
+      "browser": [
+        "One selected comment shown with numbered navigator",
+        "Next-comment navigation and last-comment boundary",
+        "Updated only hides the original and retains revised wording",
+        "Keyboard End selects final comment",
+        "Direct feedback-8 URL restores selection after refresh",
+        "Section button opens revised proposal section 10",
+        "Returned to comment 1 in Compare mode"
+      ],
+      "screenshot": "feedback-layout-preview.png",
+      "screenshotSha256": "f70f9b04895af396b49c8cf96e20bfadb6048ee0aede8f2456633595f7dff109",
+      "scope": "Desktop feedback review structure only; no product changes or backend tests needed."
+    }
+  },
+  "designClarification": {
+    "date": "2026-10-19",
+    "approvedUserRequest": "ok so lets update the concept and the prohjct new draft /professor comemnts",
+    "record": "docs/governance/implementation/outreach-design-clarification-2026-10-19/APPROVED_SCOPE.json",
+    "scope": "Concept text/design clarification and separate course draft/comments only; no application behavior or locked-reference change.",
+    "conceptViewsChanged": [
+      "team/explanation",
+      "team/map",
+      "outreach/explanation",
+      "outreach/map"
+    ],
+    "draftSectionsChanged": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "formalQuestionStudyBudgetUnchanged": true,
+    "implementationStatusPreserved": true,
+    "verification": {
+      "protectedFilesUnchanged": 17,
+      "otherEightConceptViewsExact": true,
+      "originalProfessorQuotesAndBeforeExcerptsUnchanged": true,
+      "exactAfterPairsSynchronized": 8,
+      "inlineJavaScriptSyntax": 38,
+      "htmlUniqueIdsAndNavigationAnchors": "passed",
+      "focusedDocumentationTests": "7 passed",
+      "gitDiffCheck": "passed",
+      "browser": "All four changed concept views, revised draft section 4, and professor comments 4–8 visibly verified; concept and review tabs left open.",
+      "masterSha256": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+      "formalQuestion40CaseSplit240RunsAndBudget": "unchanged",
+      "notRun": "Full backend/web suites and live email tests; documentation-only scope, no application code or runtime change."
+    },
+    "previews": [
+      "autonomous-communication-draft-preview.png",
+      "autonomous-communication-feedback-preview.png",
+      "buyer-dashboard-concept-preview.png"
+    ]
+  },
+  "fiveAgentDesignTable": {
+    "record": "docs/governance/implementation/five-agent-design-table-2026-10-19/APPROVED_SCOPE.json",
+    "conceptViews": [
+      "team/explanation",
+      "team/map"
+    ],
+    "draftSection": 4,
+    "comment": 4,
+    "fullSection4After": true,
+    "tableHtmlSha256": "8c30e9bf4e73743ba8c77a755227589b2c3b40d3f53b20e78d2799a14f5336f7",
+    "masterUnchanged": true,
+    "verification": {
+      "fiveAgentRows": 5,
+      "identicalTableCopies": 4,
+      "completeSection4AfterExact": true,
+      "originalBeforeExcerptsPreserved": 8,
+      "otherAfterPanelsUnchanged": 7,
+      "otherProposalSectionsUnchanged": 10,
+      "otherConceptViewsUnchanged": 10,
+      "protectedFilesUnchanged": 17,
+      "htmlIdsAndChapterLinks": "passed",
+      "inlineJavaScriptSyntax": "38 scripts passed",
+      "focusedDocumentationTests": "7 passed",
+      "gitDiffCheck": "passed",
+      "browser": "Concept explanation/map, draft section 4 and professor comment 4 visually verified; complete After view and concept table tabs kept open.",
+      "masterSha256": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+      "fullApplicationSuites": "Not run: this change updates documentation and preview layout only."
+    },
+    "previews": [
+      "five-agent-design-concept-preview.png",
+      "five-agent-design-draft-preview.png",
+      "five-agent-design-feedback-preview.png"
+    ]
+  },
+  "fullFiveAgentConsistency": {
+    "record": "docs/governance/implementation/five-agent-draft-consistency-2026-10-19/APPROVED_SCOPE.json",
+    "audit": "consistency-audit.json",
+    "sectionsChecked": 11,
+    "sectionsChanged": [
+      3,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "sectionsPreserved": [
+      1,
+      2,
+      4
+    ],
+    "commentsChecked": 8,
+    "afterCommentsChanged": [
+      2,
+      5,
+      6,
+      7,
+      8
+    ],
+    "allBeforeExcerptsPreserved": true,
+    "masterAndStudyBudgetUnchanged": true,
+    "verification": {
+      "sectionsChecked": 11,
+      "commentsChecked": 8,
+      "sectionsChanged": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "sectionsPreserved": [
+        1,
+        2,
+        4
+      ],
+      "currentAfterFragmentsExact": true,
+      "allBeforeExcerptsPreserved": 8,
+      "completeSection4AndItsAfterUnchanged": true,
+      "protectedSourcesUnchanged": 18,
+      "formalQuestionsAcademicBoundarySplitRunsBudgetPreserved": true,
+      "htmlUniqueIds": "passed",
+      "inlineJavaScriptSyntax": "passed",
+      "focusedDocumentationTests": "7 passed",
+      "gitDiffCheck": "passed",
+      "browser": "All eight professor-comment panels, full draft role markers, Before/after, Sources/status and eleven-section consistency report verified.",
+      "scopeLimit": "Documentation/design consistency; no new implementation, live evaluation or faculty approval is established.",
+      "applicationSuites": "Not rerun: no application code or behavior changed."
+    }
+  }
+}

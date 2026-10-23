@@ -1,0 +1,33 @@
+{
+  "case_actions_used": 82,
+  "all_model_rows_preserved": 137,
+  "prior_ceiling": 138,
+  "proposed_total_ceiling": 142,
+  "max_new_actions": 60,
+  "max_new_model_requests": 58,
+  "local_checkpoints": 2,
+  "review_plan_reference_requests": 27,
+  "complete_reviews_reserved": 2,
+  "drafts_reserved": 4,
+  "draft_kinds": [
+    "initial synthesis",
+    "at most one counted format correction",
+    "existing one evidence-role correction",
+    "existing one substantive correction"
+  ],
+  "stored_active_seconds": 10775.842845,
+  "additional_active_minutes": 1,
+  "fresh_start_seconds_max": 10835.842845,
+  "model_request_seconds_reserved": 10440,
+  "local_checkpoint_seconds_reserved": 60,
+  "planning_settlement_margin_seconds": 335.842845,
+  "tied_model_unit_ceiling": 6816000,
+  "tied_tool_credit_ceiling": 284,
+  "diagnostic_model_calls": 0,
+  "fresh_start_once": true,
+  "automatic_public": false,
+  "source_mode": "saved",
+  "continuations": 0,
+  "extra_top_ups": 0,
+  "stop_rule": "One explicitly approved format-correction branch only; stop on any other technical/uncertain failure, a second malformed draft, changed authority or inadequate complete-review capacity."
+}

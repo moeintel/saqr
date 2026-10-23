@@ -1,0 +1,38 @@
+--- before/build.py
++++ after/build.py
+@@ -64,8 +64,19 @@
+     return '<'+tag+' data-field="'+key+'"'+(' class="'+cls+'"' if cls else '')+'>'+escape(value)+'</'+tag+'>'
+ 
+ 
++SCAN_TERMS = re.compile(r'(?<!\w)(BM25(?: word search)?|word/meaning(?:/combined-search| search)|hybrid search|protected vector data|vector(?:-build checks| search)|meaning-search model|real-model comparison scripts|TinyBERT|ONNX Runtime|Model Service|full-source review|quotation checks|Outlook|CPU/RAM|GPU|K2|SFT/DPO)(?!\w)',re.IGNORECASE)
++
++
++def scan_text(text):
++    result='';start=0
++    for match in SCAN_TERMS.finditer(text):
++        result+=escape(text[start:match.start()])+'<strong class="scan-term">'+escape(match.group())+'</strong>'
++        start=match.end()
++    return result+escape(text[start:])
++
++
+ def point_field(key,value,status=False):
+-    # Preserve every character; only complete sentences become separate bullets.
++    # Preserve every character; split sentences and semicolon-separated statements.
+     prefix=''
+     text=value
+     if status:
+@@ -77,10 +88,12 @@
+                 prefix+=escape(leading)
+                 text=text[len(leading):]
+                 break
+-    parts=re.split(r'(?<=[.!?])(\s+)(?=[A-Z])',text)
++    parts=re.split(r'(?<=[.!?])(\s+)(?=[A-Z])|(?<=;)(\s+)',text)
++    # Alternating regex branches can yield None separators; keep the exact spaces.
++    parts=[part for part in parts if part is not None]
+     items=''
+     for i in range(0,len(parts),2):
+-        items+='<li>'+escape(parts[i])+'</li>'
++        items+='<li>'+scan_text(parts[i])+'</li>'
+         if i+1<len(parts):items+=escape(parts[i+1])
+     return '<div data-field="'+key+'" class="field-outline">'+prefix+'<ul class="sub-bullets">'+items+'</ul></div>'
+ 

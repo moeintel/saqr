@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-21",
+  "authorization": "Save header filter selections across refresh/reopen; keep decisions, resizing and Master unchanged.",
+  "before": "Header multi-selects were reset by page load.",
+  "after": "Restore both checked sets from a separate local key. User changes and explicit clears save only that key.",
+  "storage": {
+    "key": "saqr.course-fit.filters.v1",
+    "shape": {
+      "recommendations": "Allowed category array",
+      "personal": "Allowed category array including unset"
+    },
+    "read": "Ignore malformed JSON, wrong shapes and unknown values. No stored filter means All.",
+    "write": "Only checkbox changes, menu Show all, global Show all and week navigation. Initialization does not rewrite any preference.",
+    "errors": "Continue filtering for the current visit and report unavailable filter storage visibly."
+  },
+  "savedDecisionsReadWriteCodeUnchanged": true,
+  "resizeScriptAndStylesheetUnchanged": true,
+  "structuredReviewUnchanged": true,
+  "copyFieldsUnchanged": 738,
+  "masterMatchesLock": true,
+  "previousViewPreserved": true,
+  "browserCheck": {
+    "status": "Passed",
+    "recommendationFiltersRestoredAfterRefresh": [
+      "add",
+      "test"
+    ],
+    "visibleConcepts": 38,
+    "bothHeaderSetsPersistAfterRefresh": true,
+    "reopeningInSeparateBrowserTabRestoresSameSelections": true,
+    "independentHeaderClearSurvivesRefresh": true,
+    "clearedAllStateSurvivesRefresh": true,
+    "originalFilterSelectionsRestoredAtEnd": true,
+    "original80PersonalDecisionsUnchanged": true,
+    "personalDecisionsNotModifiedDuringTesting": true,
+    "savedColumnWidthsUnchanged": true,
+    "resizeHandles": 5,
+    "copyFields": 738,
+    "weekHeadersAndRowAlignmentCorrect": true,
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "temporaryReopenTabClosed": true,
+    "preview": "preview.png"
+  }
+}

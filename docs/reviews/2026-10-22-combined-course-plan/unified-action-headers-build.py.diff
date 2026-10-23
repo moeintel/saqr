@@ -1,0 +1,13 @@
+--- before/build.py
++++ after/build.py
+@@ -177,8 +177,8 @@
+         note='<article class="topic-note" id="'+note_id+'" data-note-for="'+cid+'" data-week-group="'+group_id+'"><h3>'+link('#'+row['anchor'],cid+' · '+values['course-title'])+'</h3><div class="note-columns">'+coverage_notes+'<div class="topic-sources">'+source+'</div>'+evidence(row['evidence']).replace('<section class=', '<section id="'+evidence_id+'" class=',1)+'</div></article>'
+         supporting_notes.append(note)
+         current='<div class="cell-notes structured-notes"><section class="cell-section">'+point_field('now',values['now'],status=True)+'</section>'+point_group('Still missing:','gap',values['gap'])+'</div>'
+-        plan=field('choice',CHOICES[row['choice']],'strong','decision-title choice-'+row['choice'])+'<div class="cell-notes structured-notes"><section class="cell-section">'+point_field('action',values['action'])+'</section>'+point_group('Check:','done',values['done'])+'</div>'
+-        value='<div class="value-body"><ul class="cell-notes cell-bullets decision-notes"><li class="cell-section">'+field('gain',values['gain'])+' '+point_field('cost',values['cost'])+'</li><li class="cell-section"><strong class="cell-label label-leave">Leave out:</strong> '+field('leave',values['leave'])+' '+point_field('why',values['why'])+'</li></ul></div>'
++        plan='<section class="action-group action-'+row['choice']+'">'+field('choice',CHOICES[row['choice']],'strong','decision-title choice-'+row['choice'])+'<div class="cell-notes structured-notes"><section class="cell-section">'+point_field('action',values['action'])+'</section>'+point_group('Check:','done',values['done'])+'</div></section>'
++        value='<div class="value-body"><section class="value-section"><strong class="cell-label label-value">Benefit &amp; cost</strong><ul class="cell-notes cell-bullets decision-notes"><li class="cell-section">'+field('gain',values['gain'])+' '+point_field('cost',values['cost'])+'</li></ul></section><section class="limit-section"><strong class="cell-label label-leave">Leave out:</strong> <ul class="cell-notes cell-bullets decision-notes"><li class="cell-section">'+field('leave',values['leave'])+' '+point_field('why',values['why'])+'</li></ul></section></div>'
+         week_cell=''
+         if index==0:
+             week_cell='<th class="week-cell" rowspan="'+str(len(items))+'" scope="rowgroup"><div class="week-label"><p class="week-course">'+escape(course_name)+'</p>\n<a href="#'+group_id+'" aria-label="'+escape(course_name+' week '+str(row['week']),quote=True)+'"><span>Week </span><strong>'+str(row['week']).zfill(2)+'</strong></a>\n<p class="week-topic">'+escape(week_title)+'</p>\n<p class="week-count">'+str(len(items))+' topics</p></div></th>'

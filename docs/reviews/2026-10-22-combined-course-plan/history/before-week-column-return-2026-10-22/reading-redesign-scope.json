@@ -1,0 +1,24 @@
+{
+  "request": "Radically improve formatting of the combined review HTML",
+  "before": "Six narrow columns, repeated tall week gutter, dense inline labels and small type",
+  "after": "One continuous editorial comparison: full-width week banners and topic headings; four wider aligned reading columns; clear Has/Missing and Value/Cost blocks; visible done condition; source details beneath each topic",
+  "required": [
+    "build.py",
+    "index.html",
+    "review.css",
+    "view.js",
+    "column-resize.js"
+  ],
+  "optional": [],
+  "preserved": [
+    "All 98 topics and all 1,176 wording fields",
+    "392 percentage parts and every per-row percentage",
+    "All source wording, references, recommendation categories and source snapshot",
+    "One continuous view, week links, deep links and keyboard resizing",
+    "Original course tables, saved choices and filters",
+    "Master and other-chat code/runtime"
+  ],
+  "columnWidths": "The previous six-column widths stay in their existing storage key. The redesigned four-column view uses a separate reading-widths key; it never resets or migrates the old saved values.",
+  "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-reading-redesign-2026-10-22",
+  "authorization": "Direct user request to redesign this separate review page; no product/proposal changes"
+}

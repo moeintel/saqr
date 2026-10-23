@@ -3,14 +3,138 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import re
 import time
+from jsonschema import Draft202012Validator, SchemaError, ValidationError as SchemaValidationError
+from referencing import Registry
+from referencing.exceptions import Unresolvable
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 _DEFAULT_URLOPEN = urlopen
 from saqr.model_service.providers.transport import bounded_urlopen, MAX_SUCCESS_BYTES
 
 from saqr.model_service.service import ModelRequest, ModelResponse, ModelUnavailable
+from saqr.model_service.providers import draft_records
+
+
+def _ifm_schema(value):
+    """Equivalent JSON-schema dialect accepted by the configured IFM endpoint."""
+    if isinstance(value,list):return [_ifm_schema(item) for item in value]
+    if not isinstance(value,dict):return value
+    result={key:_ifm_schema(item) for key,item in value.items()}
+    if 'const' in result:
+        literal=result.pop('const');result['enum']=[literal]
+        kind=('null' if literal is None else 'boolean' if isinstance(literal,bool) else
+              'string' if isinstance(literal,str) else 'integer' if isinstance(literal,int) else
+              'number' if isinstance(literal,float) else 'array' if isinstance(literal,list) else 'object')
+        result.setdefault('type',kind)
+    return result
+
+
+def _schema_vocabulary(value):
+    if isinstance(value,list):return sum(_schema_vocabulary(item) for item in value)
+    if not isinstance(value,dict):return 0
+    return (sum(len(key) for key in value.get('properties',{}))+
+            sum(len(key) for key in value.get('$defs',{}))+
+            sum(len(item) for item in value.get('enum',[]) if isinstance(item,str))+
+            sum(_schema_vocabulary(item) for item in value.values()))
+
+
+def _local_response_schema(schema):
+    """Check the frozen response contract without resolving external resources."""
+    pending=[schema]
+    while pending:
+        value=pending.pop()
+        if isinstance(value,list):pending.extend(value)
+        elif isinstance(value,dict):
+            for key in ('$ref','$dynamicRef','$recursiveRef'):
+                ref=value.get(key)
+                if isinstance(ref,str) and not ref.startswith('#'):
+                    raise ValueError('Only local schema references are supported')
+            pending.extend(value.values())
+    Draft202012Validator.check_schema(schema)
+    return Draft202012Validator(schema,registry=Registry())
+
+
+def _unique_object(pairs):
+    result={}
+    for key,value in pairs:
+        if key in result:raise ValueError('Duplicate structured-output key')
+        result[key]=value
+    return result
+
+
+def _invalid_constant(value):
+    raise ValueError('Non-finite JSON constant')
+
+
+REVIEW_LINES_KEY = 'x-saqr-review-wire'
+REVIEW_LINES_VERSION = 'json-lines-v2'
+REVIEW_ALIAS_VERSION = 'json-lines-v3-alias'
+REVIEW_ALIAS_KEY = 'x-saqr-review-aliases'
+
+
+def _review_line_properties(schema):
+    items=schema.get('properties',{}).get('items',{})
+    properties=items.get('properties',{})
+    if (not isinstance(properties,dict) or not 1<=len(properties)<=6
+            or items.get('additionalProperties') is not False
+            or set(items.get('required',[]))!=set(properties)
+            or any(set(value.get('properties',{}))!={'text_support','reason'} for value in properties.values())):
+        raise ValueError('JSON Lines review requires its exact bounded native item schema')
+    return properties
+
+
+def _decode_review_lines(text,schema):
+    """Decode an explicitly declared wire; never repair, omit or infer a row."""
+    expected=_review_line_properties(schema);lines=text.strip().split('\n')
+    if len(lines)!=len(expected):raise SchemaValidationError('Review row count differs from requested native items')
+    items={}
+    for line in lines:
+        row=json.loads(line,object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
+        if isinstance(row,dict) and set(row)=={'item_id','text_support','reason'}:
+            key=row['item_id'];verdict={'text_support':row['text_support'],'reason':row['reason']}
+        elif isinstance(row,dict) and len(row)==1:
+            key,verdict=next(iter(row.items()))
+            if not isinstance(verdict,dict) or set(verdict)!={'text_support','reason'}:
+                raise SchemaValidationError('Keyed review row fields differ from the declared wire')
+        else:raise SchemaValidationError('Review row fields differ from the declared wire')
+        if not isinstance(key,str) or key not in expected or key in items:
+            raise SchemaValidationError('Review row has an unknown or duplicate native item ID')
+        items[key]=verdict
+    return {'items':items}
+
+
+def _review_alias_wire(schema):
+    native=_review_line_properties(schema);aliases=schema.get(REVIEW_ALIAS_KEY)
+    if (not isinstance(aliases,dict) or list(aliases)!=[f'i{n+1}' for n in range(len(native))]
+            or any(not isinstance(v,str) for v in aliases.values())
+            or len(set(aliases.values()))!=len(native) or set(aliases.values())!=set(native)):
+        raise ValueError('Review aliases require one frozen exact label per native item')
+    short={'type':'object','properties':{'items':{'type':'object',
+        'properties':{label:native[key] for label,key in aliases.items()},
+        'required':list(aliases),'additionalProperties':False}},'required':['items'],'additionalProperties':False}
+    return aliases,short
+
+
+def _aliased_review_prompt(prompt,schema):
+    aliases,_=_review_alias_wire(schema);inverse={v:k for k,v in aliases.items()}
+    prefix,payload=prompt.rsplit('\n',1)
+    context=json.loads(payload,object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
+    items=context.get('items') if isinstance(context,dict) else None
+    if (not isinstance(items,list) or len(items)!=len(aliases) or any(not isinstance(i,dict) for i in items)
+            or {i.get('item_id') for i in items}!=set(inverse)):
+        raise ValueError('Review alias packet does not match its exact native schema')
+    # Change typed labels only. Never replace strings in statements or evidence.
+    for item in items:item['item_id']=inverse[item['item_id']]
+    return prefix+'\n'+json.dumps(context,ensure_ascii=False,separators=(',',':'))
+
+
+def _decode_review_aliases(text,schema):
+    aliases,short=_review_alias_wire(schema)
+    wire=_decode_review_lines(text,short)
+    return {'items':{aliases[label]:verdict for label,verdict in wire['items'].items()}}
 
 
 class OpenAICompatibleProvider:
@@ -21,6 +145,11 @@ class OpenAICompatibleProvider:
         self.api_key = api_key
         self.model_id = model_id
         self.timeout_seconds = timeout_seconds
+        self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,'review_timeout_seconds':180,'direct_review_prompt_bytes':64000,
+            'units_per_request':48000,'reasoning_effort':'high','draft_reasoning_effort':'low',
+            'review_reasoning_effort':'low','streaming':True,'session_routing':True,
+            'response_format':'none','schema_validation':'local','draft_wire_format':draft_records.VERSION,'review_wire_format':REVIEW_ALIAS_VERSION,'constrained':True}
+            if model_id.casefold().startswith('ifm/k2-horizon') else {})
 
     def complete(self, request: ModelRequest) -> ModelResponse:
         raise ModelUnavailable('Provider transport requires the accounted Model Service')
@@ -40,10 +169,72 @@ class OpenAICompatibleProvider:
             "response_format": {"type": "json_object"},
             "max_tokens": request.max_output_tokens,
         }
+        wire=request.response_schema.get(REVIEW_LINES_KEY)
+        if wire is not None:
+            if (wire not in {REVIEW_LINES_VERSION,REVIEW_ALIAS_VERSION} or request.task!='research_review'
+                    or not self.model_id.casefold().startswith('ifm/k2-horizon')):
+                raise ModelUnavailable('Unsupported declared model response wire; no request was sent.',attribution={'not_sent':True})
+            try:
+                _review_line_properties(request.response_schema)
+                review_schema=request.response_schema
+                if wire==REVIEW_ALIAS_VERSION:
+                    _,review_schema=_review_alias_wire(request.response_schema)
+                    body['messages'][1]['content']=_aliased_review_prompt(request.prompt,request.response_schema)
+            except (ValueError,KeyError,TypeError) as exc:raise ModelUnavailable('Invalid native review wire; no request was sent.',attribution={'not_sent':True}) from exc
+            body['messages'][0]['content']=(
+                'Return exactly ONE compact JSON object PER LINE for each supplied native item_id. '
+                'Each line is either a single exact requested item_id as the key mapping to text_support and reason, '
+                'or an object with exactly item_id, text_support and reason. Both are declared row forms; no other fields. '
+                'Judge every requested item; do not assume support. '
+                'Use supported, unsupported, contradicted or unclear for text_support, with a concise reason. '
+                'Do not emit an outer object or array, an items wrapper, Markdown or explanation. '
+                'Close each line object completely. Never escape the whole line as a JSON string. '
+                'Saqr assembles the rows as {items:{item_id:{text_support,reason}}}; that canonical object MUST satisfy '
+                'this complete schema. The canonical wrapper is for local validation only; NEVER emit it: '
+                +json.dumps(review_schema))
+            if wire==REVIEW_ALIAS_VERSION:
+                mapping=request.response_schema[REVIEW_ALIAS_KEY]
+                digest=hashlib.sha256(json.dumps(mapping,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+                body['messages'][0]['content']=('Use only the supplied short item labels i1..i6 in your rows. '
+                    'They map exactly to native review items locally; do not generate internal hashes. '
+                    +body['messages'][0]['content']+' Packet binding metadata (never emit): '+digest)
+        draft_wire=request.response_schema.get(draft_records.KEY)
+        if draft_wire is not None:
+            if (draft_wire!=draft_records.VERSION or request.task!='research_plan'
+                    or not self.model_id.casefold().startswith('ifm/k2-horizon')
+                    or wire is not None):
+                raise ModelUnavailable('Unsupported declared draft wire; no request was sent.',attribution={'not_sent':True})
+            try:rows=draft_records.wire_schema(request.response_schema)
+            except (ValueError,KeyError,TypeError) as exc:
+                raise ModelUnavailable('Invalid native draft wire; no request was sent.',attribution={'not_sent':True}) from exc
+            instruction=draft_records.INSTRUCTION+json.dumps(rows,separators=(',',':'))
+            if len(instruction.encode())>len(json.dumps(request.response_schema,separators=(',',':')).encode())+1792:
+                raise ModelUnavailable('Draft wire exceeds its reserved input envelope; no request was sent.',attribution={'not_sent':True})
+            body['messages'][0]['content']=instruction
         if request.reasoning_effort:
             body["chat_template_kwargs"] = {
                 "reasoning_effort": request.reasoning_effort
             }
+        if self.model_id.casefold().startswith('ifm/k2-horizon'):
+            # Publisher's inference recipe. Greedy sampling at zero repeatedly
+            # exhausted the live reasoning budget without a final answer.
+            body.update(temperature=1.0,top_p=.95)
+            if request.session_id is not None and not re.fullmatch(r'[a-f0-9]{64}',request.session_id):
+                raise ModelUnavailable('Invalid model routing identity',attribution={'not_sent':True})
+            schema=_ifm_schema(request.response_schema)
+            if _schema_vocabulary(schema)>5000:
+                raise ModelUnavailable('The structured response exceeds the IFM schema vocabulary allowance; narrow the request before dispatch.',attribution={'not_sent':True})
+            if request.task in {'research_plan','research_review'}:
+                try:_local_response_schema(request.response_schema)
+                except (SchemaError,ValueError) as exc:
+                    raise ModelUnavailable('The local response contract is invalid; no model request was sent.',attribution={'not_sent':True}) from exc
+                body['stream']=True
+                # Keep the full schema local; do not constrain the hosted
+                # reasoning/answer decoder with either JSON format mode.
+                body.pop('response_format')
+            else:
+                body['response_format']={'type':'json_schema','json_schema':{
+                    'name':'saqr_response','strict':True,'schema':schema}}
         return body
 
     def _complete(self, request: ModelRequest, *, capture_usage) -> ModelResponse:
@@ -97,6 +288,7 @@ class OpenAICompatibleProvider:
             headers={
                 "Authorization": f"Bearer {self.api_key}",
                 "Content-Type": "application/json",
+                **({"X-Session-ID":request.session_id} if request.session_id and self.research_protocol else {}),
             },
             method="POST",
         )
@@ -110,7 +302,7 @@ class OpenAICompatibleProvider:
                 raw = response.read(MAX_SUCCESS_BYTES + 1)
                 if len(raw) > MAX_SUCCESS_BYTES:
                     raise ValueError("Model response exceeds byte limit")
-                payload = json.loads(raw.decode("utf-8"))
+                payload = json.loads(raw.decode("utf-8"),object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
                 capture_observation()  # Persist before response cleanup can fail.
         except HTTPError as exc:
             http_status, provider_outcome = exc.code, 'http_error'
@@ -123,6 +315,8 @@ class OpenAICompatibleProvider:
                 except (OSError, UnicodeDecodeError, json.JSONDecodeError):
                     pass
                 finally:
+                    if isinstance(payload,dict) and isinstance(payload.get('error'),dict) and payload['error'].get('code')=='wrong_api_format':
+                        provider_outcome='request_format_rejected'
                     capture_observation(failed=True)
             finally:
                 try:
@@ -137,6 +331,12 @@ class OpenAICompatibleProvider:
                 if exc is accounting_error:
                     raise
                 raise accounting_error from exc
+            progress=getattr(exc,'progress',{})
+            if progress:
+                payload=progress.get('partial_response');http_status=progress.get('http_status')
+                provider_request_id=progress.get('provider_request_id')
+                phase=progress.get('phase')
+                provider_outcome=('timeout_'+phase if isinstance(exc,TimeoutError) and phase in {'waiting_headers','waiting_body','waiting_tokens','generating_reasoning','generating_answer'} else 'stream_incomplete')
             error = failure(f'Configured model request failed: {type(exc).__name__}')
             capture_observation(failed=True)
             raise error from exc
@@ -145,20 +345,54 @@ class OpenAICompatibleProvider:
             choice = payload["choices"][0]
             if choice.get('finish_reason') == 'length':
                 raise failure('Configured model output exceeded its response budget')
-            raw = choice["message"]["content"]
+            message = choice["message"]
+            raw = message.get("content")
+            if self.model_id.casefold().startswith('ifm/k2-horizon'):
+                # Accept a final answer only after one explicit IFM closing tag.
+                # Never search reasoning for JSON or accept a length-truncated answer.
+                if raw in (None, ''):
+                    raw = message.get('reasoning_content') or message.get('reasoning')
+                    require_boundary = True
+                else:
+                    require_boundary = False
+                if isinstance(raw, str) and (require_boundary or not raw.lstrip().startswith('{')):
+                    ends = ('</ifm|think>', '</ifm|think_fast>', '</ifm|think_faster>')
+                    found = [tag for tag in ends for _ in range(raw.count(tag))]
+                    if len(found)>1 or require_boundary and len(found)!=1:
+                        raise ValueError('One explicit IFM final-answer boundary is required')
+                    if found:
+                        raw = raw.partition(found[0])[2]
+                        # Explicit records-v1 envelope observed at the IFM final
+                        # boundary. Strip no body prose, Markdown or JSON bytes.
+                        if request.response_schema.get(draft_records.KEY)==draft_records.VERSION and raw.startswith(' **\n\n'):
+                            raw=raw[len(' **\n\n'):]
             if not isinstance(raw, str):
                 raise TypeError('Response content must be text')
-            # This K2 endpoint can return reasoning and the final answer in one
-            # content field. Keep only the explicitly delimited final answer.
-            # Never search arbitrary prose for a plausible JSON fragment.
-            if (self.model_id.casefold().startswith('ifm/k2-horizon')
-                    and not raw.lstrip().startswith('{') and raw.count('</ifm|think>') == 1):
-                raw = raw.partition('</ifm|think>')[2]
-            fenced = re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*', raw, re.S)
-            content = json.loads(fenced[1] if fenced else raw)
+            if request.response_schema.get(draft_records.KEY)==draft_records.VERSION:
+                content=draft_records.decode_records(raw,request.response_schema,
+                    loads=lambda line:json.loads(line,object_pairs_hook=_unique_object,parse_constant=_invalid_constant))
+            elif request.response_schema.get(REVIEW_LINES_KEY)==REVIEW_ALIAS_VERSION:
+                content=_decode_review_aliases(raw,request.response_schema)
+            elif request.response_schema.get(REVIEW_LINES_KEY)==REVIEW_LINES_VERSION:
+                content=_decode_review_lines(raw,request.response_schema)
+            else:
+                fenced = re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*', raw, re.S)
+                content = json.loads(fenced[1] if fenced else raw,object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
             if not isinstance(content, dict):
                 raise TypeError('Structured response must be an object')
-        except (KeyError, IndexError, TypeError, AttributeError, json.JSONDecodeError) as exc:
+            if self.research_protocol and request.task in {'research_plan','research_review'}:
+                _local_response_schema(request.response_schema).validate(content)
+        except json.JSONDecodeError as exc:
+            if self.research_protocol and request.task in {'research_plan','research_review'}:
+                error=failure('Configured model returned invalid JSON in its final answer')
+                error.attribution['response_json_failed']=True
+                raise error from exc
+            raise failure('Configured model returned malformed structured output') from exc
+        except (SchemaValidationError,Unresolvable) as exc:
+            error=failure('Configured model returned JSON that failed its complete local response schema')
+            error.attribution['response_schema_failed']=True
+            raise error from exc
+        except (KeyError, IndexError, TypeError, AttributeError, ValueError) as exc:
             raise failure("Configured model returned malformed structured output") from exc
         return ModelResponse(
             content=content,

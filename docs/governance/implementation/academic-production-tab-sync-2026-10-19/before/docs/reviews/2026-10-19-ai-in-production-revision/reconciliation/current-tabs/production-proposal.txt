@@ -1,0 +1,201 @@
+01 Project Title and Team Information
+01
+Project Title and Team Information
+Broaden supplier choice and support better purchasing decisions
+Broaden supplier choice and support better purchasing decisions
+Autonomous supplier discovery, conversations, bounded negotiation and commercial comparison—with governed supplier/pricing knowledge for future requests and buyer-controlled commitments.
+The proposal in 60 seconds
+The proposal in 60 seconds
+01
+Problem
+Fragmented discovery, uneven evidence and non-equivalent offers.
+02
+Why it matters
+Risk of missed suppliers, repeated follow-up and delayed decisions.
+→ →
+03
+Proposal
+Autonomous discovery, supplier engagement and supported comparison.
+04
+How it works
+NLP/retrieval build state; assessment emits signals; inference-time ACC selects a response; workflow validates execution.
+→ →
+05
+What changes
+Manual coordination → autonomous sourcing within the buyer mandate.
+06
+Intended impact · to be tested
+Broader market access, meaningful competition and better purchasing preparation; measure time and cost benefits.
+02 Problem Definition
+02
+Problem Definition
+Buyers need credible suppliers and comparable commercial offers
+Buyers need credible suppliers and comparable commercial offers
+Procurement and sourcing professionals currently assemble supplier options and quotations across requests, catalogs, websites, supplier records, attachments and email threads. They verify suitability, clarify replies and reconstruct which evidence and commercial terms are current, supported and comparable.
+01 Discovery gaps
+Familiar lists may miss alternatives; fragmented evidence adds repeated research and follow-up.
+02 Moving requirements
+A request revision or qualified supplier promise can invalidate an earlier comparison.
+03 Non-equivalent offers
+Quantities, delivery charges, substitutions and expired prices can make headline prices misleading.
+Evidence boundary:  these business and operating risks require validation through interviews, permitted requests and quotation histories. Their frequency, buyer time, correction burden and commercial impact have not been measured; no organization-specific inefficiency or saving is claimed.
+“ PROBLEM STATEMENT sourcing professionals need credible supplier options beyond familiar lists, comparable evidence-backed offers and less repeated research and coordination, while preserving current requirements, safe communication, traceability and bounded operating cost.
+Project identity · Proposed ownership
+ASSESSMENT STUDY
+Reliable Autonomous Sourcing with Persistent Agent State
+TEAM AND WORK PACKAGES
+Additional team members and role allocation remain unconfirmed. Work packages: language interface, runtime integration and evaluation.
+AI IN PRODUCTION PAGE 
+01
+ /  09
+03 Objectives and Expected Outcomes
+03
+Objectives and Expected Outcomes
+Broader supplier choice, less sourcing effort, reusable knowledge
+Broader supplier choice, less sourcing effort, reusable knowledge
+“ AI IN PRODUCTION QUESTION Can a persistent sourcing service complete evidence-backed quotation packages reliably across delayed replies, retries and changing requests?
+“ WORKING RESEARCH QUESTION Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?
+01 · THIS PROJECT
+Applied NLP
+Evidence-grounded extraction, condition tracking and explicit uncertainty handling.
+02 · CONCURRENT
+AI in Production + ACC
+Durable sourcing workflow, agent state, context management, ACC, evaluation and monitoring.
+03 · LATER
+Individual capstone
+Full-system integration, accumulated knowledge and later SFT/DPO on fresh cases.
+04 Target Users and Use Case
+04
+Target Users and Use Case
+Routine supplier exchanges are autonomous; commercial commitments stay with the buyer
+Routine supplier exchanges are autonomous; commercial commitments stay with the buyer
+01 Define Versioned requirements
+02 Discover Evidence-backed candidates
+03 Converse RFQs, replies and bounded negotiation
+04 Recheck Current supported terms
+05 Return + retain Buyer decision; permitted fresh reuse
+RESPONSIBILITY · PROPOSED METHOD
+01
+Interpret and propose
+Interpret and propose
+Use the language model for request, quotation and message interpretation, evidence matching and proposed sourcing actions.
+02
+Calculate and enforce
+Calculate and enforce
+Use deterministic code for arithmetic, identifiers, schemas, versions, permissions and budget limits. The model does not set its own authority.
+03
+Coordinate over time
+Coordinate over time
+Persist conversations, planned sends and case state. Reconcile uncertain outcomes before retrying and recheck comparisons when evidence changes.
+AI IN PRODUCTION PAGE 
+02
+ /  09
+05 Why AI in production solution?
+05
+Why AI in production solution?
+AI handles language variation; deterministic services enforce the rules
+AI handles language variation; deterministic services enforce the rules
+Requests, supplier descriptions and commercial conditions arrive in different formats. Language models can propose interpretations and actions with structured records, supporting passages and explicit unknowns; persistent workflow state carries the work across calls, delayed replies and interruptions.
+01 Interpret and propose Use the language model for request, quotation and message interpretation, evidence matching and proposed sourcing actions.
+02 Calculate and enforce Use deterministic code for arithmetic, identifiers, schemas, versions, permissions and budget limits. The model does not set its own authority.
+03 Coordinate over time Persist conversations, planned sends and case state. Reconcile uncertain outcomes before retrying and recheck comparisons when evidence changes.
+The ACC must demonstrate an advantage beyond strong existing approaches
+The ACC must demonstrate an advantage beyond strong existing approaches
+The complete application discovers suppliers beyond the database, researches permitted evidence, manages RFQs and attachments within mandate, compares supported terms and retains dated observations. ACC uses assessment signals before workflow execution; it is not NLP, the inference engine or the runtime. SFT and DPO remain separate later model-specialization work. No certification, originality or measured commercial benefit is claimed.
+06 Deployment Strategy
+06
+Deployment Strategy
+Expand deployment only within an authorized, measured operating envelope
+Expand deployment only within an authorized, measured operating envelope
+01 Development API, durable worker and fixed language component
+02 Replay Sandbox cases; no external effects
+03 Shadow Observe permitted inputs; no sends
+04 Bounded pilot Authorized users, actions and budget
+Recovery rule
+Stop uncertain actions → reconcile the external effect before retrying → revalidate current evidence → resume or return an explicit incomplete result.
+Buyer Mandate, commitments and exceptions
+Operator Incidents, uncertain sends and recovery
+Release owner Tested canary and rollback
+Data owner Access, retention and training use
+AI IN PRODUCTION PAGE 
+03
+ /  09
+07 Production Architecture
+07
+Production Architecture
+Five logical roles share one durable workflow. Current case state → NLP and retrieval → specialist proposes action → context and state assessment → Adaptive Context Controller → workflow validation → tools execute → observations return to case state. The Model Service is replaceable and K2 is a candidate. The workflow owns execution; the buyer owns commitments and retains purchase, award and payment authority.
+AI IN PRODUCTION PAGE 
+04
+ /  09
+07
+Adaptive Context Controller
+Adaptive Context Controller
+Assess state quality, intervene selectively, validate the action and measure the cost
+Assess state quality, intervene selectively, validate the action and measure the cost
+01 Position: Inside the AI/context core, after assessment and before workflow validation. 02 Observe: Reassess at relevant events and before actions. 03 Compare: Reconcile current case, requirement and evidence versions. 04 Intervene: Continue or trigger the minimum justified recovery. 05 Measure: Report errors, interventions, latency, tokens and full cost. Five assessment checks: 01 · Missing information; 02 · Conflicting information; 03 · Stale information; 04 · Ambiguous interpretation; 05 · Unsupported proposed action.
+Proposed Phase 1 design, not an implemented or validated algorithm. ACC sits inside the AI and context core after assessment and before workflow validation and execution.
+ NLP/retrieval construct current state. Assessment emits source-linked signals for missing, conflicting, stale, ambiguous or unsupported information. ACC selects continue, retrieve/re-ground, reconstruct context, revise the action, clarify, escalate or stop; the workflow validates any resulting action.
+TECHNICAL POSITION
+“ACC is not another orchestration framework. It is an adaptive control policy over agent state, using context-quality and uncertainty signals to determine when state intervention is warranted and which recovery mechanism to trigger.”
+RESEARCH QUESTION
+“Can uncertainty and state-quality signals support selective context intervention that preserves long-horizon agent reliability while reducing unnecessary re-grounding and inference cost?”
+Research boundary
+ · ACC is evaluated as an inference-time control policy. NLP and retrieval construct state; the workflow validates execution; SFT/DPO remain later model-specialization work with ACC fixed.
+AI IN PRODUCTION PAGE 
+05
+ /  09
+07 · PRODUCTION ARCHITECTURE · RECOVERY, AUTHORITY AND BUILD BOUNDARY
+Repair the state, then validate the action
+Repair the state, then validate the action
+The controller selects a bounded recovery; it never creates evidence or bypasses execution authority
+The controller selects a bounded recovery; it never creates evidence or bypasses execution authority
+Bounded recovery choices: Continue: State and action are adequate.: Send to workflow validation; execute only if current gates pass. Retrieve / re-ground: Permitted evidence exists outside current state.: Retrieve, rebuild the affected state, reconsider and reassess. Reconstruct context: State is stale, conflicting or incomplete.: Preserve versions and contradictions, reconstruct, reconsider and reassess. Revise action: Evidence is sufficient but the action is unsupported.: Revise with that evidence and reassess; validation still follows. Clarify: A needed fact can be requested within mandate.: Propose a targeted question through workflow validation; store the reply as evidence. Escalate: A fact, exception or authority decision cannot be resolved.: Return the unresolved condition and evidence to the authorized path. Stop / incomplete: Uncertainty persists or limits are exhausted.: Stop with an explicit incomplete outcome, unknowns and reason. Evidence and authority contract: case_version / context_version: Exact case and working state assessed. proposed_action / evidence_refs: Action plus sources for its required conditions. findings[]: Type, affected condition, source/version, observed reason and action effect; findings can coexist. evidence_status / model_uncertainty: Separate source support from interpretation/action uncertainty and calibration status. context_sufficiency / action_support: Established, unresolved or inadequate for this action, with reasons and sources. limits / assessment_version: Retry/time/cost state and diagnostic configuration. intervention / next_step: Chosen response, reason, return point and unresolved conditions; not execution permission. gate_result / execution_outcome: Workflow checks, action/failure and observations returned to the durable audit record. Before execution: Reassess changed proposals: Bind a new assessment after context repair or action revision; retain unresolved findings. Validate at execution: Recheck current version, rules, authority, recipients and budgets immediately before any external action. Bound the loop: Apply retry, time and cost limits to assessment, repair and reconsideration; reconstruction cannot create a missing fact. For evaluation: Preserve the audit trail: Keep sources, versions, findings, intervention, gate result, outcome and cost; reconcile uncertain sends before retry. Evaluate ACC separately: Match starting evidence, model, tools and budget; hide evaluation truth and count missed errors, unnecessary interventions and recovery cost. Match the comparison: Hold starting evidence, model, tools and budget constant across variants. Lock before held-out testing: Checker implementation and failure handling for each signal. Exact schema, reason codes and assessment versioning. Action-specific sufficiency rules and score meaning/calibration. Measured retry/time/cost limits and evaluation thresholds.
+AI IN PRODUCTION PAGE 
+06
+ /  09
+08 MLOps / LLMOps / Lifecycle Management
+08
+MLOps / LLMOps / Lifecycle Management
+Every release must be reproducible, comparable and reversible
+Every release must be reproducible, comparable and reversible
+09 Monitoring and Evaluation
+09
+Monitoring and Evaluation
+Judge the service by usable outcomes, safe recovery and full operating cost
+Judge the service by usable outcomes, safe recovery and full operating cost
+Lifecycle: Versioned candidate — Code, data, prompt/model and configuration. Baseline and fault tests — quality, safety, latency and cost gates. Staged release — limited canary, monitored operation and reversible rollback. Gate failure stops affected actions and restores the evaluated baseline. Monitoring: Primary outcome — usable decision-ready packages, condition coverage, buyer minutes and cost per successful package. Evidence — accuracy, unsupported conclusions and provenance. Runtime — latency, throughput, availability and errors. State and fairness — stale evidence, uncertain sends and reviewed errors. Evaluation path: Authentic cases — permitted requests, quotations and correspondence; annotate support and final state. Replay — delayed replies, revisions and failures in a sandbox. Conditional pilot — only authorized live evidence can support realized-benefit claims.
+AI IN PRODUCTION PAGE 
+07
+ /  09
+10 Security, Privacy and Responsible AI
+10
+Security, Privacy and Responsible AI
+Authority, evidence and confidentiality constrain every sourcing action
+Authority, evidence and confidentiality constrain every sourcing action
+A decision package advances only after evidence, authority, confidentiality and operating limits are checked.
+Protect access and data: Case authorization, scoped credentials, untrusted-source isolation, confidential-data protection and governed retention. Make comparisons supportable: Mandatory qualification, cited evidence, buyer-defined criteria and documented cost categories; unknown costs stay unknown. Bound external actions: Recipient and follow-up limits; the buyer retains commitments and exceptions; operators retain incident control.
+TECHNICAL SUCCESS DOES NOT AUTHORIZE LIVE USE Live use still requires the relevant permissions and governance decisions. The controller may cost as much as rebuilding, and some cases may contain little interference.
+AI IN PRODUCTION PAGE 
+08
+ /  09
+11 Cost and Resource Estimation
+11
+Cost and Resource Estimation
+The initial resource envelope is provisional—and smaller than the full research programme
+The initial resource envelope is provisional—and smaller than the full research programme
+110–155 initial technical hours
+USD 400 provisional initial ceiling
+12 screening episodes · at most 240 calls
+240 main evaluation runs · different unit
+Screening sensitivity:  4,000 input + 500 output tokens per illustrative call gives 960,000 input and 120,000 output tokens at 240 calls. Hypothetical USD 1 / USD 4 per million gives USD 1.44; triple rates give USD 4.32. These are not vendor prices or total operating cost.
+Models + tools  Tokens, search, mailbox and APIs Hosting  CPU environment, workers and optional GPU People + data  Review, annotation, permissions and retention Later studies  Separate compute, tuning and evaluation
+Next milestone  Inspect one authentic, shareable request and its quotations or correspondence; confirm the category and source/mailbox access before reproducing the sandbox workflow.
+References and requirement provenance
+References and requirement provenance
+Research boundaries use the cited primary methods and the saved faculty brief. Dataset and code reuse still require licence review.
+Requirement source ai-production-project-proposal-deliverable-lms.md · Saved faculty/LMS brief
+AI IN PRODUCTION PAGE 
+09
+ /  09
+SUPPLEMENTARY OPERATING DETAIL
+Open complete methods, controls and evidence notes

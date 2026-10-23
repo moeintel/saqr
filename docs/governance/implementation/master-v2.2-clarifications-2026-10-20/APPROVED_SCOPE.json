@@ -1,0 +1,71 @@
+{
+  "approved": "2026-10-20",
+  "userInstruction": "ok approved, apply the four fixes and make v2.2 the active Master. archive v2.1, update the professor comments, keep course text unchanged and don’t touch the other chat’s reranking work.",
+  "approvedChanges": "docs/reviews/2026-10-20-master-clarifications/changes.json",
+  "approvedChangesSha256": "0aad1a91c3dd67c971bd0d07b788eb5d8f8e15fe2ff3fbe569f8fe8411f94cfa",
+  "priorSource": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md",
+    "sha256": "e69f653524dbeb85089e29178c2b1554d2856ffc716eb367af6b1d864564ca91"
+  },
+  "activeSource": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_2_2026-10-20.md",
+    "sha256": "808a7ada5c8131eff0a603ba6c869d31dbf897a13610d2be7e701ad9ad74335a",
+    "version": "2.2"
+  },
+  "groups": [
+    "reranking",
+    "acc",
+    "buyer",
+    "heldout"
+  ],
+  "changeIds": [
+    "reranking-status",
+    "reranking-roadmap",
+    "acc-attribution",
+    "buyer-metric",
+    "heldout-inputs",
+    "heldout-reviewers",
+    "heldout-milestone"
+  ],
+  "requiredSynchronization": [
+    [
+      "New reference and preservation",
+      [
+        "Create docs/reference/SAQR_MASTER_PROPOSAL_V2_2_2026-10-20.md and matching reader .md/.json in web/src/ai-project/PROJECTS/REQUIREMENTS/.",
+        "Create docs/governance/reference-v2.2/SOURCE_LOCK.json and an approved-scope / verification record.",
+        "Archive exact v2.1 source, reader and lock bytes in docs/reference/archive/v2.1/. Keep all existing versioned sources and locks intact."
+      ]
+    ],
+    [
+      "Active Master reader and current labels",
+      [
+        "Synchronize only completeProposal in web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json and its projection in project-data.js.",
+        "Update Master version/source labels in project-workspace.js, archive links in project-presentation.js and cache binding in index.html. Preserve fixed header, elegant rail, layout, assets and three primary tabs.",
+        "Update active Master links in the idea Markdown and PROJECTS/REQUIREMENTS/project-context.json; do not rewrite academic plan or Applied NLP bodies."
+      ]
+    ],
+    [
+      "Authority links and metadata only",
+      [
+        "Update current Master pointers in AGENTS.md, README.md, docs/REPOSITORY_AUTHORITY.md, the proposal-authority line in docs/architecture.md and source/hash in web/src/settings-definition.js.",
+        "Update the leading current-submission reference in docs/assessments/ai_in_production/requirements-checklist.md.",
+        "Synchronize current Master reference metadata in sourcing-production-data.js and SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json; preserve all historical course sections, questions and protocols."
+      ]
+    ],
+    [
+      "Comparison review and verification",
+      [
+        "Preserve then update the comprehensive review at docs/reviews/2026-10-19-ai-in-production-revision/: current Master excerpts, professor responses, pending-status labels and associated JSON manifests.",
+        "Keep the original Before excerpts and fourteen dated v2.0→v2.1 pairs as history. Label this seven-replacement proposal as adopted only after approval.",
+        "Update focused reference/copy assertions and add exact approved-successor manifests owned by this change. Preserve old baselines and the other chat’s records; run relevant web checks/tests/build and browser verification."
+      ]
+    ]
+  ],
+  "exclusions": [
+    "No change to Applied NLP, Academic plan, Supporting Appendix or archived course body wording; no new PDF/PPT.",
+    "No runtime, backend, model, reranking configuration, defaults, live controls, permissions or other chat’s code / governance edits.",
+    "No invented buyer observations, reviewer participation, faculty agreement, benchmark measurements, results or SAP limitations.",
+    "No new roles, episodes, controller variants, model runs, spending allowance or expanded scope."
+  ],
+  "necessaryBinding": "Change the existing visual workflow selector from Master 2.1 to 2.2. No layout or proposal wording beyond the approved edits."
+}

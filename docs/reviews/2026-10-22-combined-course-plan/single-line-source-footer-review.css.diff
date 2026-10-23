@@ -1,0 +1,54 @@
+--- before/review.css
++++ review.css
+@@ -56,17 +56,22 @@
+ .topic-row:target>td{box-shadow:inset 0 2px var(--burgundy)}
+ .topic-row:focus-within>td{background:#f5f2e9}
+ .topic-row:hover>td{background:#f8f5ed}
+-.topic-row>.course-cell{position:relative;padding:12px 14px 60px}
+-.concept-footer{position:absolute;left:14px;right:14px;bottom:8px;display:flex;align-items:center;gap:8px;padding-top:6px;border-top:1px solid #e3e1d9}
+-.concept-footer .point-reference{overflow-wrap:anywhere}
++.topic-row>.course-cell{position:relative;padding:12px 14px 44px}
++.concept-footer{--footer-font:9px;--footer-gap:5px;--footer-number:14px;position:absolute;left:14px;right:14px;bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:var(--footer-gap);padding-top:6px;border-top:1px solid #e3e1d9;white-space:nowrap}
++.concept-footer .point-reference{flex:0 0 auto;font-size:var(--footer-font);line-height:1.2}
++.concept-footer .topic-links{display:inline-flex;align-items:center;gap:var(--footer-gap);flex:0 0 auto;margin:0;padding:0;font-size:var(--footer-font);line-height:1.2}
++.course-point-links{display:inline-flex;align-items:center;gap:1px}
++.concept-footer .topic-links a{flex:none}
++.footer-multiple-refs{--footer-font:8px;--footer-gap:3px;--footer-number:12px}
++.footer-many-refs{--footer-font:7.5px;--footer-gap:2px;--footer-number:12px}
++.topic-note-context{margin:0 0 12px;color:var(--muted);font-size:11px;line-height:1.4}
+ .point-reference{display:flex;align-items:baseline;flex-wrap:wrap;flex:1;gap:3px 6px;min-width:0;margin:0;font:10px/14px ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+ .point-reference>a{color:var(--navy);text-decoration:none;font-weight:750}
+ .relation-label{font:10px/14px SaqrCourse,Arial,sans-serif;letter-spacing:.01em;color:var(--muted)}
+-.coverage-badge{position:relative;top:auto;right:auto;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:0;width:76px;margin:0;padding:3px 4px 2px;border:1px solid #d9ddd6;border-radius:2px;background:#eeeee7;color:var(--muted);text-align:center;text-decoration:none;white-space:nowrap;line-height:1.1}
+-.coverage-badge strong{font:750 14px/1.1 SaqrCourse,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--navy)}
+-.coverage-badge span{font:450 8.5px/1.1 SaqrCourse,Arial,sans-serif;color:var(--muted)}
++.coverage-badge{position:relative;top:auto;right:auto;flex:0 0 auto;display:flex;align-items:center;justify-content:center;min-height:21px;width:auto;margin:0;padding:1px 3px;border:1px solid #d9ddd6;border-radius:2px;background:#eeeee7;color:var(--muted);text-align:center;text-decoration:none;white-space:nowrap;line-height:1.1}
++.coverage-badge strong{font:750 var(--footer-number)/1.1 SaqrCourse,Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:var(--navy)}
+ .coverage-badge:hover{background:#e8ebe5;text-decoration:underline;text-underline-offset:2px}
+-.coverage-badge::after{content:"";display:block;width:52px;height:2px;margin-top:2px;background:linear-gradient(to right,var(--navy) 0 var(--coverage),var(--rule) var(--coverage) 100%)}
++.coverage-badge::after{content:"";position:absolute;left:3px;right:3px;bottom:0;width:auto;height:1px;margin:0;background:linear-gradient(to right,var(--navy) 0 var(--coverage),var(--rule) var(--coverage) 100%)}
+ .concept-body{display:flex;align-items:flex-start;gap:8px;min-width:0;padding-top:0}
+ .concept-text{flex:1;min-width:0;padding-top:0}
+ .concept-heading{display:block;margin:0 0 var(--label-gap);line-height:var(--heading-line)}
+@@ -153,7 +158,6 @@
+ .merged-plan-cell>.tradeoff-notes,.merged-exclusion-cell>.cell-notes{margin-top:8px}
+ .merged-course-cell .course-focus{margin:8px 0 0 32px;padding:6px 0 0;border-top:1px solid #e3e1d9;font-size:var(--body-size);line-height:1.35}
+ .merged-course-cell .course-point+.course-point{margin-top:5px}
+-.merged-course-cell .topic-links{margin:8px 0 0;padding-left:32px;line-height:1.35}
+ .merged-course-cell .cross-reference{font-size:var(--body-size);line-height:1.35}
+ /* One compact text rhythm in the three application columns. */
+ :is(.topic-row,.topic-subrow)>:is(.current-cell,.recommend-cell,.value-cell){--body-size:10px}
+@@ -214,11 +218,11 @@
+   header{padding-inline:18px}.reading-nav{padding-inline:18px}main{padding-inline:16px}
+   .eyebrow{font-size:9px}h1{font-size:23px}.meta{font-size:9px}
+   .index-label{flex-basis:102px;font-size:11px}.week-index-link{min-width:26px;font-size:10px}.index-note{font-size:9px;margin-left:0}
+-  thead th{padding:9px 11px;font-size:12px}.topic-row>td{padding:12px}.topic-row>.course-cell{padding:10px 12px 60px}
++  thead th{padding:9px 11px;font-size:12px}.topic-row>td{padding:12px}.topic-row>.course-cell{padding:10px 12px 44px}
+   .week-cell{padding:10px 12px 12px 0}.week-course{font-size:11px}.week-topic{font-size:14px}.week-label>a>span{font-size:11px}.week-label>a>strong{font-size:30px}.week-count{font-size:10px}
+   .concept-body{gap:8px}.topic-icon{width:24px;height:24px;margin-top:2px}
+   .point-reference{margin-left:0;font-size:9px;line-height:13px;gap:3px 6px}.relation-label{font-size:9px;line-height:13px}
+-  .concept-footer{left:12px;right:12px}.coverage-badge strong{font-size:12px}.coverage-badge span{font-size:9px}
++  .concept-footer{left:12px;right:12px}
+   .cell-lead{font-size:12px;line-height:var(--heading-line)}.course-meaning{font-size:var(--body-size);line-height:1.45}.cross-reference{font-size:var(--body-size)}.topic-links{font-size:9px}
+   .cell-lead::before{width:48px;height:13px}
+   .cell-notes,.exclusion-body{font-size:var(--body-size);line-height:1.45}.cell-label,.decision-title{font-size:var(--cell-heading-size)}.decision-title{padding:0}

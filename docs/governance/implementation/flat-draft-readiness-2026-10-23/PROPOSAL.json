@@ -1,0 +1,109 @@
+{
+  "prepared_at": "2026-10-23T06:51:10.963779+00:00",
+  "status": "PROPOSED_NOT_APPLIED",
+  "conceptual_before": "Nested quote-key supplier groups, repeated model-written questions and a model-selected completion label.",
+  "conceptual_after": "One flat supplier array with explicit native quote selection, locally generated condition-linked questions and a completion label calculated from validated native facts; complete current model review still mandatory.",
+  "source_files": {
+    "backend/src/saqr/workflows/market_research.py": "ce34e04ee04817800aa6ff01eeff23e0028b7b9931ff958ee80f202d0f057da5",
+    "backend/src/saqr/workflows/research_methods.py": "b63207062e46bd563975f0bc51fd9dc2b1a762b71b3fdf62f1181930adcc2886",
+    "backend/src/saqr/workflows/research_correction.py": "8d7ac7d994806638d2a2347f69c96f49abbb2cc4e06d889ab471168d6290defe",
+    "backend/src/saqr/workflows/research_privacy.py": "ee7e7aa3f79fbdbec058700e5a33559a52ecca5276d0774264211c54781c109b"
+  },
+  "test_files": {
+    "tests/integration/test_draft_format_correction.py": "bae14709a7ead7a78a5f1f5df8f184ae6fafb05056a2d207f293f922088d39ea",
+    "tests/integration/test_flat_draft_completion.py": "6d1c82a18e22683a3e7fa3f23c9a10a442caf073f9f9b07d0ca01ca7cff8fe8a"
+  },
+  "required_synchronization": {
+    "backend_source": [
+      "backend/src/saqr/workflows/market_research.py",
+      "backend/src/saqr/workflows/research_methods.py",
+      "backend/src/saqr/workflows/research_correction.py",
+      "backend/src/saqr/workflows/research_privacy.py"
+    ],
+    "tests": [
+      "tests/integration/test_draft_format_correction.py",
+      "tests/integration/test_flat_draft_completion.py"
+    ],
+    "current_docs": [
+      "AGENTS.md",
+      "README.md",
+      "backend/README.md",
+      "docs/architecture.md",
+      "docs/REPOSITORY_AUTHORITY.md",
+      "web/src/settings-center.js"
+    ],
+    "concepts": {
+      "file": "five-agents-concepts.html",
+      "exactly": [
+        "team/explanation",
+        "team/map",
+        "research/explanation",
+        "research/map"
+      ],
+      "other_eight": "preserve exact"
+    },
+    "snapshot_chain_helpers": [
+      "web/tests/helpers/local-login-successor.js",
+      "web/tests/completion-audit.test.js",
+      "web/tests/requirement-screening.test.js"
+    ],
+    "current_review": "docs/reviews/2026-10-23-flat-draft-readiness/index.html",
+    "current_governance": "docs/governance/implementation/flat-draft-readiness-2026-10-23/",
+    "predecessor_notice_only": "docs/reviews/2026-10-23-complete-source-review/index.html",
+    "local_services": "Synchronize API/research/retrieval after all checks, same private config. Collection stays stopped. Temporary final-answer-only observer/finite awake support removed after the one test."
+  },
+  "optional_work": "None included.",
+  "verification": {
+    "offline_tests": 93,
+    "saved_reply_assertions": 24,
+    "authored_translation_only": true,
+    "product_changes": 0,
+    "real_model_calls": 0,
+    "full_backend_and_web_checks": "Run after approved application; no passing-product claim from this preview."
+  },
+  "bounds": {
+    "same_case": "case_faa6bc6fbff84454",
+    "retain_case_actions": 109,
+    "retain_global_model_rows": 158,
+    "retain_all_charges": true,
+    "total_case_actions_ceiling": 142,
+    "max_new_actions": 33,
+    "local_checkpoints": 2,
+    "max_new_model_requests": 31,
+    "saved_active_seconds": 10120.109427,
+    "add_active_minutes": 0,
+    "new_diagnostic_calls": 0,
+    "fresh_confirmed_start": 1,
+    "deadline": "One fixed deadline measured from Start using exactly the saved active balance. No allowance reset.",
+    "corrections": "Only the existing one eligible counted initial-format correction, one eligible source-role correction and one affordable substantive correction; every accepted report requires complete current review.",
+    "capacity": "Reserve actual complete review/correction work. Thirty material items in the authored saved-reply translation fit five complete direct-review calls (maximum prompt 48,749 bytes); recompute the real report. Stop if complete work cannot fit.",
+    "stop": "Technical/uncertain failure, access/source/configuration/brief change, deadline, accounting uncertainty or insufficient complete capacity. No Continue, probe, second test, hidden retry or top-up.",
+    "exclusions": [
+      "crawling/current-site reads",
+      "private supplier sharing or ERP edits",
+      "supplier messages",
+      "purchases",
+      "executed handover",
+      "Git publishing"
+    ]
+  },
+  "exclusions": [
+    "crawling/current-site reads",
+    "private supplier sharing or ERP edits",
+    "supplier messages",
+    "purchases",
+    "executed handover",
+    "Git publishing",
+    "locked Master/brand/style changes",
+    "other eight concept views",
+    "default/example retrieval controls",
+    "other agents, new providers, training or unrelated refactors"
+  ],
+  "factual_limits": [
+    "A simpler wire reduces the observed nesting/repetition failure opportunity; it cannot guarantee an IFM answer is valid JSON. Strict rejection and only the existing bounded format correction remain.",
+    "Both original rejected answers remain invalid/unapplied; the new-shape replay is an authored transformation, never a new real-model answer or native published report.",
+    "Native provisional completion is not qualification or handover; every material statement still needs complete current review.",
+    "Current saved evidence does not establish five suppliers. A completely reviewed honest Partial passes this functional test; an incomplete review does not.",
+    "Independent sourcing quality and deployment remain separate from one functional case."
+  ]
+}

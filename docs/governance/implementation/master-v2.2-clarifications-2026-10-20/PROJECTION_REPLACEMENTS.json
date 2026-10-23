@@ -1,0 +1,44 @@
+[
+  {
+    "id": "reranking-status",
+    "section": 7,
+    "before": "<p>As of this draft, the plan is awaiting implementation approval. No active reranker, new default or live release is claimed. The existing Model Service boundary, finite work/usage records, source dates and case authority remain in place. The detailed plan owns its proposed candidate, token, timing and test limits; those values are not measured product guarantees.</p>",
+    "after": "<p>Reranking remains planned in this approved Master. Separately approved offline implementation and candidate-evaluation work is tracked in its own dated records; this proposal status does not mean that implementation approval is still pending. This Master does not promote a reranker, change the default or authorize a live release. The existing Model Service boundary, finite work/usage records, source dates and case authority remain in place. The detailed plan and implementation records own their candidate, token, timing and test limits; those values are not measured product guarantees.</p>"
+  },
+  {
+    "id": "reranking-roadmap",
+    "section": 13,
+    "before": "<p>The parallel reranking plan is the next proposed retrieval engineering stage. Its five offline implementation waves and matched evaluation require approval before implementation; they preserve BM25 default and disabled live controls. This is distinct from the later live-communication and model-training stages below.</p>",
+    "after": "<p>Reranking remains a planned retrieval stage in this Master. Its separately approved offline implementation and candidate-evaluation work is tracked outside this proposal; promotion to the active retrieval path requires a separate decision supported by its release evidence. BM25 stays default and live controls stay disabled. This is distinct from the later live-communication and model-training stages below.</p>"
+  },
+  {
+    "id": "acc-attribution",
+    "section": 9,
+    "before": "<p>For the primary ACC contrast, select the strongest non-ACC variant on the eight validation cases by usable-package completion, then lower full variable operating cost to break a tie; freeze that reference before opening held-out tests. Report all four variants, mandatory-condition errors and material unsupported conclusions even if ACC is not better. No result or superiority claim is implied by choosing this comparison.</p>",
+    "after": "<p>For the primary overall service comparison, select the strongest non-ACC variant on the eight validation cases by usable-package completion, then lower full variable operating cost to break a tie; freeze that reference before held-out execution. To assess ACC’s contribution, use the existing matched comparison between the general tool agent with state/retrieval and the same agent with ACC, holding the model, tools, starting evidence, assessment interface, action-revision capability, role allocation, execution gates, total allowance and communication opportunities common. The comparison against full refresh tests ACC against that alternative context strategy. Report all four variants, paired case-level differences, mandatory-condition errors and material unsupported conclusions even if ACC is not better. These comparisons use the existing 240 runs; choosing them implies no result or superiority claim.</p>"
+  },
+  {
+    "id": "buyer-metric",
+    "section": 9,
+    "before": "<tr><td>Buyer effort</td><td>Explore a 20% reduction in median paired active buyer minutes, with no completion reduction over five percentage points, on the three development usability cases in §2. Include correction work and assisted steps.</td><td>Treat this small, order-sensitive comparison as exploratory; it cannot establish representative savings or formal non-inferiority.</td></tr>",
+    "after": "<tr><td>Buyer effort</td><td>Explore a 20% reduction in median paired active buyer minutes on the three development usability cases in §2. Report paired minutes, completed/attempted counts and outcomes for each buyer and case in both workflows. Include correction work and assisted steps; reduced time is not a successful effort reduction if Saqr loses a usable package or adds a material error on the matched task.</td><td>Treat this small, order-sensitive comparison as exploratory. Inspect and report each completion loss or material error alongside time differences; it cannot establish representative savings or formal non-inferiority.</td></tr>"
+  },
+  {
+    "id": "heldout-inputs",
+    "section": 9,
+    "before": "<p>The 40 episodes provisionally span about 120–200 documents/messages and 20–30 supplier entities; these are acquisition targets, not collected samples or a power calculation. A participating organization, authentic case permission and independent reviewer are not yet confirmed. Keep test labels and future replies hidden. Group related requests, supplier identities where practicable, templates, conversations, revisions, near duplicates and alternate branches into one split. Report remaining overlap and unknowable public-model pretraining exposure. The 40 system-evaluation episodes are not an assumed model-training set.</p>",
+    "after": "<p>The 40 episodes provisionally span about 120–200 documents/messages and 20–30 supplier entities; these are acquisition targets, not collected samples or a power calculation. A participating organization, authentic case permission and independent reviewer are not yet confirmed. Keep scoring labels, reference answers and future replies hidden from the evaluated agents; expose only the evidence permitted at each point in the frozen case event schedule. Group related requests, supplier identities where practicable, templates, conversations, revisions, near duplicates and alternate branches into one split. Report remaining overlap and unknowable public-model pretraining exposure. The 40 system-evaluation episodes are not an assumed model-training set.</p>"
+  },
+  {
+    "id": "heldout-reviewers",
+    "section": 9,
+    "before": "<p>The author is the proposed domain/rubric lead and scores all 240 run outcomes against the frozen case rubrics. Before held-out execution, a second experienced procurement reviewer independently checks all 20 held-out case rubrics, including valid alternatives, missing evidence, calculations and expected holds. The proposed second-scored output subset is repeat 1 for every held-out case and variant: 20 cases × 4 variants = 80 existing outcomes, with variant identity hidden where feasible. This adds review work, not model runs or sourcing episodes.</p>",
+    "after": "<p>The author is the proposed domain/rubric lead and scores all 240 run outcomes against the frozen case rubrics. The rubric lead and second experienced procurement reviewer may inspect held-out labels and reference answers to prepare, check and apply those rubrics; that access does not permit using held-out material to develop or tune the evaluated components. Before held-out execution, the second reviewer independently checks all 20 held-out case rubrics, including valid alternatives, missing evidence, calculations and expected holds. Freeze the evaluation protocol and evaluated configuration before held-out execution; do not tune prompts, retrieval, ACC, thresholds or variant selection using held-out labels or results. Disclose the author’s overlapping development, rubric and scoring roles; independent review does not make the study fully blinded. The proposed second-scored output subset is repeat 1 for every held-out case and variant: 20 cases × 4 variants = 80 existing outcomes, with variant identity hidden where feasible. This adds review work, not model runs or sourcing episodes.</p>"
+  },
+  {
+    "id": "heldout-milestone",
+    "section": 13,
+    "before": "<tr><td>Week 3 · Validate and freeze</td><td>Measure the declared arrival loads, provider failures, health/recovery and all-in cost; review validation cases and confirm independent held-out rubrics. Freeze versions, splits, controller reference, thresholds and budget.</td><td>A feasible versioned acceptance protocol approved before held-out labels/results are opened.</td></tr>",
+    "after": "<tr><td>Week 3 · Validate and freeze</td><td>Measure the declared arrival loads, provider failures, health/recovery and all-in cost; review validation cases and confirm independent held-out rubrics. Freeze versions, splits, both comparison definitions in §9, thresholds and budget.</td><td>A feasible versioned acceptance protocol and evaluated configuration approved and frozen before held-out execution. Rubric access is limited to preparation/review and scoring as specified in §9; hidden answers and future replies remain excluded from evaluated-agent inputs, and held-out labels/results are not used for tuning.</td></tr>"
+  }
+]

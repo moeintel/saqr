@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: v2.6 is exactly the approved patch plus the three disclosed activation labels
+ok 1 - v2.6 is exactly the approved patch plus the three disclosed activation labels
+  ---
+  duration_ms: 2.663958
+  type: 'test'
+  ...
+# Subtest: v2.5 source, reader and lock retain their exact approved bytes
+ok 2 - v2.5 source, reader and lock retain their exact approved bytes
+  ---
+  duration_ms: 1.111584
+  type: 'test'
+  ...
+# Subtest: the active reader contains all thirteen sections, all six notes and the approved complete source
+ok 3 - the active reader contains all thirteen sections, all six notes and the approved complete source
+  ---
+  duration_ms: 21.432875
+  type: 'test'
+  ...
+# Subtest: the research questions, study counts and separate course bodies retain their meaning
+ok 4 - the research questions, study counts and separate course bodies retain their meaning
+  ---
+  duration_ms: 21.983792
+  type: 'test'
+  ...
+# Subtest: eight professor After projections use the exact new reader while Before, feedback and history stay exact
+ok 5 - eight professor After projections use the exact new reader while Before, feedback and history stay exact
+  ---
+  duration_ms: 3.440708
+  type: 'test'
+  ...
+# Subtest: readiness excerpts remain verbatim with the original judgments and Before evidence
+ok 6 - readiness excerpts remain verbatim with the original judgments and Before evidence
+  ---
+  duration_ms: 1.56
+  type: 'test'
+  ...
+# Subtest: saved decisions and the accepted table remain exact; concurrent work matches its separate authority
+ok 7 - saved decisions and the accepted table remain exact; concurrent work matches its separate authority
+  ---
+  duration_ms: 13.689833
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 105.997792

@@ -1,0 +1,22 @@
+--- before/review.css
++++ after/review.css
+@@ -143,8 +143,17 @@
+ .topic-subrow .sub-bullets>li+li{margin-top:2px}
+ .band-heading{display:block;margin:0 0 var(--label-gap);color:var(--class);font-size:var(--subheading-size);line-height:var(--heading-line);font-weight:750}
+ .value-cell .band-heading,.excluded-concept{color:var(--action)}
+-.compact-value{display:list-item;list-style:disc;margin:0 0 0 12px;padding:0;font-size:inherit;line-height:1.35}
+-.compact-value::marker{font-size:8px;color:var(--muted)}
++.pros-cons{margin:0;padding-left:12px;list-style:disc}
++.pros-cons>li{margin:0;padding:0;line-height:1.35;overflow-wrap:break-word}
++.pros-cons>li+li{margin-top:5px}
++.pros-cons>li::marker{font-size:8px;color:var(--muted)}
++.tradeoff-pro,.tradeoff-con{font-size:inherit;font-weight:750}
++.tradeoff-pro{color:var(--works)}.tradeoff-con{color:var(--pending)}
++.topic-row>.merged-course-cell{border-bottom:1px solid var(--rule)}
++.merged-course-cell .course-focus{margin:8px 0 0 32px;padding:6px 0 0;border-top:1px solid #e3e1d9;font-size:11px;line-height:1.35}
++.merged-course-cell .course-point+.course-point{margin-top:5px}
++.merged-course-cell .topic-links{margin:8px 0 0;padding-left:32px;line-height:1.35}
++.merged-course-cell .cross-reference{font-size:10px;line-height:1.35}
+ /* One compact text rhythm in the three application columns. */
+ :is(.topic-row,.topic-subrow)>:is(.current-cell,.recommend-cell,.value-cell) .sub-bullets{padding-left:12px}
+ :is(.topic-row,.topic-subrow)>:is(.current-cell,.recommend-cell,.value-cell) .sub-bullets>li{padding-left:0;line-height:1.35}

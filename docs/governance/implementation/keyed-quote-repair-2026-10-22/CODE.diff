@@ -1,0 +1,553 @@
+--- a/backend/src/saqr/workflows/market_research.py
++++ b/backend/src/saqr/workflows/market_research.py
+@@ -44,6 +44,43 @@
+     if row['status']=='failed' and row['reason']==LEGACY_CONTEXT_LIMIT_REASON:
+         return 0
+     return state['remaining_seconds']
++
++
++def decode_candidate_quotes(candidates, state, *, keyed=False):
++    """Decode explicit quote selections; never infer a missing citation."""
++    sources={source['id']:source for source in state['sources']}
++    def quote(ref, source_id=None):
++        saved=state.get('evidence_refs',{}).get(ref) if isinstance(ref,str) else None
++        source=sources.get(saved['source_id']) if saved else None
++        if not saved or not source or (source_id is not None and source_id!=source['id']) or not (
++                10<=len(saved['passage'])<=1600 and saved['passage'] in source['text'] and
++                evidence_reference(source,saved['passage'])==ref):
++            raise ValueError('Quote reference is missing, changed or belongs to a different source')
++        return saved
++    decoded=[]
++    if keyed:
++        if not isinstance(candidates,dict) or any(not isinstance(group,list) or not group for group in candidates.values()):
++            raise ValueError('Suppliers must be grouped under explicit retained quote references')
++        if sum(len(group) for group in candidates.values())>8:
++            raise ValueError('A draft may propose at most eight suppliers')
++        for ref,group in candidates.items():
++            lead=quote(ref)
++            for candidate in group:
++                if not isinstance(candidate,dict) or any(k in candidate for k in ('passage','source_id','quote_ref')):
++                    raise ValueError('Supplier lead evidence must come only from its selected quote key')
++                decoded.append({**deepcopy(candidate),'source_id':lead['source_id'],'passage':lead['passage']})
++    else:
++        if not isinstance(candidates,list) or len(candidates)>8:
++            raise ValueError('A draft may propose at most eight suppliers')
++        decoded=deepcopy(candidates)
++    for candidate in decoded:
++        records=candidate.get('claims',[]) if keyed else [candidate,*candidate.get('claims',[])]
++        for record in records:
++            if 'passage' in record:raise ValueError('Structured claims must select a retained quote reference')
++            if not isinstance(record.get('source_id'),str):raise ValueError('A claim must declare its own source ID')
++            selected=quote(record.pop('quote_ref',None),record['source_id'])
++            record['passage']=selected['passage']
++    return decoded
+ 
+ 
+ def rates():
+@@ -548,14 +585,8 @@
+                         raise ValueError('Structured research action contains missing or unexpected parameters')
+                     content['action']=kind_name
+                     if parameter:content[parameter]=action[parameter]
+-                    for candidate in content.get('candidates',[]):
+-                        for record in [candidate,*candidate.get('claims',[])]:
+-                            if 'passage' in record:raise ValueError('Structured claims must select a retained quote reference')
+-                            ref=record.pop('quote_ref',None);quoted=state.get('evidence_refs',{}).get(ref)
+-                            source=next((item for item in state['sources'] if item['id']==record.get('source_id')),None)
+-                            if not quoted or not source or quoted['source_id']!=source['id'] or len(quoted['passage'])>1600 or evidence_reference(source,quoted['passage'])!=ref or quoted['passage'] not in source['text']:
+-                                raise ValueError('Quote reference is missing, changed or belongs to a different source')
+-                            record['passage']=quoted['passage']
++                    content['candidates']=decode_candidate_quotes(content.get('candidates',[]),state,
++                        keyed=request.response_schema['properties']['candidates'].get('type')=='object')
+                 automatic_title = content.pop('conversation_title', None) if intake and 'conversation_title' in request.response_schema['properties'] else None
+                 scanning=reviewing and (state.get('review') or {}).get('plan',{}).get('steps',[{}])[state['pending']['batch']].get('stage')=='scan'
+                 decision = (complete_review.decode_scan(content) if scanning else
+@@ -1002,9 +1033,9 @@
+         state['selected_source_ids']=sorted(source_ids)
+         constrained=self.model.research_protocol.get('constrained')
+         if step['stage']=='scan':
+-            payload=complete_review.scan_payload(self._review_base(case_id,state),selected,evidence,sources[step['source_id']],step['blocks'])
++            payload=complete_review.scan_payload(self._review_base(case_id,state),selected,evidence,sources[step['source_id']],step['blocks'],step['selection_limit'])
+             prompt=complete_review.bounded_prompt(complete_review.SCAN_PROMPT,payload)
+-            schema=complete_review.scan_schema(selected,step['blocks'],constrained)
++            schema=complete_review.scan_schema(selected,step['blocks'],constrained,step['selection_limit'])
+             version='market-research-scan-structured-v2' if constrained else 'market-research-scan-v2'
+         else:
+             scans=[review['plan']['steps'][n] for n in step['scan_indices']]
+@@ -1278,6 +1309,7 @@
+         context['condition_evidence']=order_rules.condition_evidence(state,context['sources'])
+         context.update(mode=state.get('mode', 'suppliers'), category_group=state.get('category_group',''),
+                        purchasing_guidance=GUIDANCE.get(state.get('category_group'), 'Identify supplier types and the source best suited to each material question. Keep assumptions and unknowns visible.'))
++        keyed_quotes = bool(self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' and state.get('plan'))
+         derived_coverage = bool(state.get('unified') and order_rules.applies(state))
+         coverage_instruction = (
+             "Leave coverage and coverage_updates empty. The server derives the coverage summary from every receipt-linked retrieval_assessment condition; preserve every condition and its exact references. "
+@@ -1302,7 +1334,8 @@
+             "Search discovers leads; inspect pages for stated capability. Configured scope, website suffix and language are discovery hints, never evidence of service area. Read/map only observed URLs. Keep private names, prices and document text out of searches. "
+             "Use exact supplied passages and source IDs. A quotation must be ONE contiguous substring of a supplied source text: never join separated headings or sentences. "
+             "For finding_updates, omit passage and use evidence_ref alone when its supplied text is at most 1600 characters; code will retain that exact text. "
+-            "For candidates and claims choose quote_ref from that source's quote_refs. Its start/end identify the exact excerpt in the supplied text; code resolves the saved quotation. Do not generate passage text. "
++            + ("Group candidates under an exact supplied quote_refs.ref key, with a nonempty supplier list. Do not repeat source_id, quote_ref or passage inside the supplier. Multiple suppliers may share a quote key. Each nested claim still needs its own source_id and quote_ref. Never infer a missing reference or generate passage text. " if keyed_quotes else
++               "For candidates and claims choose quote_ref from that source's quote_refs. Its start/end identify the exact excerpt in the supplied text; code resolves the saved quotation. Do not generate passage text. ") +
+             "coverage.requirement_keys uses ONLY coverage_requirement_keys, which may be empty. Do not put goal, area, purchase or other research-condition keys there. "
+             "retrieval_assessment.conditions.request_key uses the separate research_conditions keys. Correct previous_validation_error before proposing another action. "
+             "Every coverage.area and retrieval_assessment.conditions.area must exactly equal an area string in the current plan (or in the new plan supplied in this response), and must reference current source IDs. "
+@@ -1321,7 +1354,8 @@
+              if derived_coverage else "Map every plan area and mandatory key to coverage. Unknown availability/capacity stays needs_supplier, never established fit. ") +
+             "Finish using accumulated findings; code assembles the result and separately reviews all final statements. No separate writing call is needed. "
+             "Use ready_for_qualification only for supplier discovery with current inspected evidence and supported candidates; use answer_ready only in overview/company mode. "
+-            "For supplier discovery, save each evidenced potential supplier in candidates with its exact name, website, source ID and a contiguous source passage. Mentioning a supplier only in rationale/findings does not create a candidate. "
++            + ("For supplier discovery, save each evidenced potential supplier in candidates with its exact name, website and explicit lead evidence selection required by the schema. Mentioning a supplier only in rationale/findings does not create a candidate. " if keyed_quotes else
++               "For supplier discovery, save each evidenced potential supplier in candidates with its exact name, website, source ID and a contiguous source passage. Mentioning a supplier only in rationale/findings does not create a candidate. ") +
+             "Choose outcome explicitly. ready_for_qualification means the lead is ready to be checked by Qualification; it does not mean the supplier is qualified, available or awarded. "
+             "Before choosing ready_for_qualification, include at least one evidence-linked finding_updates entry and the candidate records; neither a rationale nor a coverage assessment replaces those saved outputs. "
+             "A directory is third-party starting evidence. Leave a company website empty unless its own source establishes it; never use a listing URL as the company website. Directory categories and addresses cannot support individual purchase, service-area, requirement or supplier-only facts. "
+@@ -1384,12 +1418,20 @@
+                     try:url=public_url(value)
+                     except (ValueError,TypeError):continue
+                     if url not in websites:websites.append(url)
+-            if state.get('evidence_refs'):
+-                for name in ('ResearchCandidate','ResearchClaim'):
+-                    record=schema['$defs'][name]
+-                    record['properties'].pop('passage',None)
+-                    record['properties']['quote_ref']={'type':'string','enum':list(state['evidence_refs'])}
+-                    record['required']=[key for key in record['required'] if key!='passage']+['quote_ref']
++            references=list(state.get('evidence_refs',{}))
++            for key in ('source_id','passage'):
++                candidate_schema['properties'].pop(key,None)
++                candidate_schema['required']=[name for name in candidate_schema['required'] if name!=key]
++            schema['properties']['candidates']={
++                'type':'object','description':'Select lead evidence explicitly: each key is a supplied quote_refs.ref; its value is a nonempty list of suppliers supported by that exact quotation. At most eight suppliers in total. Do not emit an array or duplicate lead evidence fields inside a supplier.',
++                'properties':{ref:{'type':'array','minItems':1,'maxItems':8,
++                    'items':{'$ref':'#/$defs/ResearchCandidate'}} for ref in references},
++                'additionalProperties':False,'maxProperties':min(8,len(references))}
++            if references:
++                record=schema['$defs']['ResearchClaim']
++                record['properties'].pop('passage',None)
++                record['properties']['quote_ref']={'type':'string','enum':references}
++                record['required']=[key for key in record['required'] if key!='passage']+['quote_ref']
+             if websites:schema['$defs']['ResearchCandidate']['properties']['website']['enum']=websites
+             observed=[]
+             for value in [*context.get('available_links',[]),*(item.get('url','') for item in schema_sources)]:
+@@ -1429,8 +1471,8 @@
+                  'required':list(dict.fromkeys([*condition['required'],*branch['required']]))}
+                 for branch in condition['anyOf']]}
+         return ModelRequest(task='research_plan', case_id=case_id, prompt=prompt, response_schema=schema,
+-                            prompt_version='market-research-correction-v2-exact-spans' if state.get('phase')=='repair' and context.get('public_review_feedback') else
+-                            'market-research-structured-v3' if self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' else 'market-research-lean-v2', max_output_tokens=self.model_output_tokens, timeout_seconds=self.model_draft_timeout_seconds, reasoning_effort=self.model.research_protocol.get('draft_reasoning_effort',self.model_reasoning_effort))
++                            prompt_version=('market-research-correction-v3-keyed-quotes' if keyed_quotes else 'market-research-correction-v2-exact-spans') if state.get('phase')=='repair' and context.get('public_review_feedback') else
++                            'market-research-structured-v4-keyed-quotes' if self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' else 'market-research-lean-v2', max_output_tokens=self.model_output_tokens, timeout_seconds=self.model_draft_timeout_seconds, reasoning_effort=self.model.research_protocol.get('draft_reasoning_effort',self.model_reasoning_effort))
+ 
+     def _tool(self, kind, pending, case_id, *, reranking_work=None):
+         if kind=='search' and order_rules.applies(research_view(self.repository,case_id)['state']):
+--- a/backend/src/saqr/workflows/research_methods.py
++++ b/backend/src/saqr/workflows/research_methods.py
+@@ -11,7 +11,7 @@
+ from saqr.storage.database import json_text, read_json, utc_now
+ 
+ REVIEW_PROMPT_VERSION = 'market-research-review-v11-ifm-gateway'
+-REPORT_REVIEW_POLICY = 'complete-report-review-v12-derived-coverage'
++REPORT_REVIEW_POLICY = 'complete-report-review-v13-keyed-quotes'
+ 
+ 
+ def report_review_enabled(state):
+--- a/backend/src/saqr/workflows/research_privacy.py
++++ b/backend/src/saqr/workflows/research_privacy.py
+@@ -27,7 +27,7 @@
+     "source_metadata supplies identity/dates for sources sharing an id. Every source text is one exact continuous native span; gaps were not stitched out. "
+     "Use supplied quote_refs/evidence_refs and source IDs; if the schema requires passage, copy its exact referenced text. working_findings maps item_id to quote_ref; statement_ref resolves an identical quote. "
+     "New finding_updates use item_id ''; replacements copy a working_findings.item_id. Keep interpretations faithful to their own quotation. "
+-    "Empty updates retain unchanged work; do not duplicate findings. Save each evidenced supplier as a candidate, with exact name and own quote_ref; listing URLs are not company websites. "
++    "Empty updates retain unchanged work; do not duplicate findings. Save each evidenced supplier using the schema's lead evidence selection: when quote-keyed, use a supplied quote_refs.ref key with a nonempty supplier list, without inner source_id, quote_ref or passage. Each nested claim retains its own source_id and quote_ref. Listing URLs are not company websites. "
+     "Preserve conditions, negations and exceptions, including ALL supplied scan challenges. No matches or omitted candidates never proves supplier absence. "
+     "Review feedback is not new evidence. Do not invent proof to remove uncertainty. Finish partial when support is insufficient. "
+     "The entire corrected report must pass a fresh complete review within the unchanged remaining allowance. JSON only.\n")
+--- a/backend/src/saqr/workflows/research_review.py
++++ b/backend/src/saqr/workflows/research_review.py
+@@ -10,7 +10,7 @@
+ from saqr.storage.database import json_text
+ from saqr.workflows.research_retrieval import ResearchContextLimit
+ 
+-PLAN_VERSION = 'full-source-review-plan-v2-selections'
++PLAN_VERSION = 'full-source-review-plan-v3-bounded-selection'
+ PROMPT_LIMIT = 25000
+ BLOCK_BYTES = 1000
+ WINDOW_BYTES = 16000
+@@ -87,8 +87,8 @@
+     return packets
+ 
+ 
+-def scan_payload(base, items, evidence, source, blocks):
+-    return {**base, 'stage':'source_scan', 'items':items, 'evidence':evidence_metadata(items,evidence),
++def scan_payload(base, items, evidence, source, blocks, selection_limit=MAX_SELECTIONS):
++    return {**base, 'stage':'source_scan', 'scan_selection_limit':selection_limit, 'items':items, 'evidence':evidence_metadata(items,evidence),
+         'source':{k:source.get(k) for k in ('id','url','title','type','retrieved_at','valid_until','source_family','checked_at')},
+         'source_hash':hashlib.sha256(source['text'].encode()).hexdigest(),
+         'window':{'start':blocks[0]['start'],'end':blocks[-1]['end'],'source_characters':len(source['text'])},
+@@ -99,7 +99,7 @@
+     + COVERAGE_REVIEW_GUIDANCE +
+     "This is a PARTIAL SOURCE scan, not a final verdict. Select supplied block IDs containing support, contradictions, qualifications, "
+     "supplier attribution or cross-references. Each ID refers to its entire exact text. Return exactly the supplied item IDs. "
+-    "For each item return one selections list of at most four DISTINCT supplied block IDs. Each selection has block_id and relation: support, challenge or both. "
++    "For each item return one selections list of at most scan_selection_limit DISTINCT supplied block IDs (never more than four). Each selection has block_id and relation: support, challenge or both. "
+     "Use both when the same exact block supports and qualifies or challenges the statement; never repeat a block ID. "
+     "If more relevant text is required, set overflow true; never silently omit it. "
+     "If meaning requires unavailable context, set unresolved_context true. Empty selections in this window do not prove absence in the whole source. "
+@@ -125,10 +125,12 @@
+     return prompt
+ 
+ 
+-def scan_schema(items, blocks, constrained):
++def scan_schema(items, blocks, constrained, selection_limit=MAX_SELECTIONS):
+     schema = ResearchScanWire.model_json_schema()
++    if type(selection_limit) is not int or not 1<=selection_limit<=MAX_SELECTIONS:raise ValueError('Invalid source scan selection limit')
+     ids = [b['block_id'] for b in blocks]
+     definition = schema['$defs']['ResearchScanWireItem']
++    definition['properties']['selections']['maxItems']=selection_limit
+     schema['$defs']['ResearchScanSelection']['properties']['block_id']['enum'] = ids
+     if not constrained: return schema
+     definition['properties'].pop('item_id')
+@@ -159,15 +161,16 @@
+     observations, selected, coverage = [], [], []
+     for scan in scans:
+         coverage.append({k:scan[k] for k in ('source_id','source_hash','start','end')})
++        selection_limit=scan.get('selection_limit',MAX_SELECTIONS)
+         if results is None:
+             # Different items may choose disjoint blocks. Keep duplicated window
+             # overlap in this upper bound; actual delivery can only be smaller.
+             largest = sorted(scan['blocks'],key=lambda b:len(json_text(wire_block(b,sources)).encode()),reverse=True)
+-            selected.extend(largest[:MAX_SELECTIONS*len(scan['item_ids'])])
++            selected.extend(largest[:selection_limit*len(scan['item_ids'])])
+             for item_id in scan['item_ids']:
+                 # Explicit "both" can retain every selected ID in BOTH native
+                 # relations. Budget the full observation, not just the union.
+-                values=largest[:MAX_SELECTIONS]
++                values=largest[:selection_limit]
+                 observations.append({'item_id':item_id,'source_id':scan['source_id'],
+                     'support':[b['block_id'] for b in values],'challenge':[b['block_id'] for b in values],
+                     'overflow':False,'unresolved_context':False})
+@@ -200,7 +203,7 @@
+             except ResearchContextLimit: batch = batch[:-1]
+         append({'stage':'direct','item_ids':[i['item_id'] for i in batch]}); short = short[len(batch):]
+     while long:
+-        group = long[:6]
++        group = long[:6];selection_limit=MAX_SELECTIONS
+         while True:
+             scans = []
+             try:
+@@ -213,20 +216,21 @@
+                         while end < len(blocks) and size+len(source['text'][blocks[end]['start']:blocks[end]['end']].encode()) <= WINDOW_BYTES:
+                             size += len(source['text'][blocks[end]['start']:blocks[end]['end']].encode()); end += 1
+                         while end > cursor:
+-                            try: bounded_prompt(SCAN_PROMPT,scan_payload(base,own,evidence,source,blocks[cursor:end])); break
++                            try: bounded_prompt(SCAN_PROMPT,scan_payload(base,own,evidence,source,blocks[cursor:end],selection_limit)); break
+                             except ReviewCapacity: end -= 1
+                         if end <= cursor: raise ReviewCapacity('Essential review metadata cannot fit with a complete source block')
+                         scans.append({'stage':'scan','item_ids':[i['item_id'] for i in own], 'source_id':sid,
+                             'source_hash':hashlib.sha256(source['text'].encode()).hexdigest(),
+                             'start':blocks[cursor]['start'],'end':blocks[end-1]['end'],'blocks':blocks[cursor:end],
+-                            'index':len(steps)+len(scans)})
++                            'index':len(steps)+len(scans),'selection_limit':selection_limit})
+                         if len(steps)+len(scans)+1 > max_steps: raise ReviewCapacity('Complete review exceeds the finite case action limit')
+                         cursor = end-1 if end < len(blocks) and end-cursor > 1 else end
+                 bounded_prompt(FINAL_PROMPT,adjudication_payload(base,group,evidence,scans,sources))
+                 break
+             except ReviewCapacity:
+-                if len(group)==1: raise
+-                group = group[:-1]
++                if selection_limit>1:selection_limit-=1
++                elif len(group)>1:group=group[:-1];selection_limit=MAX_SELECTIONS
++                else:raise
+         for scan in scans: append(scan)
+         append({'stage':'adjudicate','item_ids':[i['item_id'] for i in group], 'scan_indices':[s['index'] for s in scans]})
+         long = long[len(group):]
+@@ -236,6 +240,8 @@
+ 
+ 
+ def validate_scan(step, decision):
++    selection_limit=step.get('selection_limit',MAX_SELECTIONS)
++    if type(selection_limit) is not int or not 1<=selection_limit<=MAX_SELECTIONS:raise ValueError('Invalid source scan selection limit')
+     ids = [i.item_id for i in decision.items]
+     if len(ids)!=len(set(ids)) or set(ids)!=set(step['item_ids']):
+         raise ValueError('Every source scan requires exactly its original item IDs')
+@@ -243,8 +249,8 @@
+     for item in decision.items:
+         picks = item.support + item.challenge
+         if (len(item.support)!=len(set(item.support)) or len(item.challenge)!=len(set(item.challenge))
+-                or len(set(picks))>MAX_SELECTIONS or not set(picks)<=allowed):
+-            raise ValueError('Source scan must select at most four distinct supplied blocks per item')
++                or len(set(picks))>selection_limit or not set(picks)<=allowed):
++            raise ValueError('Source scan exceeds its frozen distinct block selection limit')
+     return [i.model_dump() for i in decision.items]
+ 
+ 
+@@ -259,6 +265,8 @@
+         if not step['item_ids'] or len(step['item_ids'])>6 or len(set(step['item_ids']))!=len(step['item_ids']) or not set(step['item_ids'])<=set(by_id):
+             raise ValueError('Final review plan has an invalid item set')
+         if step['stage']=='scan':
++            selection_limit=step.get('selection_limit')
++            if type(selection_limit) is not int or not 1<=selection_limit<=MAX_SELECTIONS:raise ValueError('Invalid source scan selection limit')
+             if step['index']!=index or not step['blocks']: raise ValueError('Final review scan order changed')
+             source=sources[step['source_id']]
+             if hashlib.sha256(source['text'].encode()).hexdigest()!=step['source_hash']: raise ValueError('Review source changed')
+--- a/tests/unit/test_ifm_answer_phase.py
++++ b/tests/unit/test_ifm_answer_phase.py
+@@ -53,7 +53,7 @@
+ 
+ 
+ def test_old_policy_cannot_be_reused_as_current_review_authority():
+-    assert REPORT_REVIEW_POLICY == 'complete-report-review-v12-derived-coverage'
++    assert REPORT_REVIEW_POLICY == 'complete-report-review-v13-keyed-quotes'
+     assert not report_review_enabled({'unified':{'authorization':{'report_review':'complete-report-review-v7-answer-phase'}}})
+     assert not report_review_enabled({'unified':{'authorization':{'report_review':'complete-report-review-v6-evidence-roles'}}})
+     assert report_review_enabled({'unified':{'authorization':{'report_review':REPORT_REVIEW_POLICY}}})
+--- a/tests/unit/test_ifm_draft_latency.py
++++ b/tests/unit/test_ifm_draft_latency.py
+@@ -35,6 +35,6 @@
+ 
+ 
+ def test_predecessor_authority_cannot_inherit_new_draft_protocol():
+-    assert REPORT_REVIEW_POLICY=='complete-report-review-v12-derived-coverage'
++    assert REPORT_REVIEW_POLICY=='complete-report-review-v13-keyed-quotes'
+     assert not report_review_enabled({'unified':{'authorization':{'report_review':'complete-report-review-v7-answer-phase'}}})
+     assert report_review_enabled({'unified':{'authorization':{'report_review':REPORT_REVIEW_POLICY}}})
+--- a/tests/integration/test_research_completion_repair.py
++++ b/tests/integration/test_research_completion_repair.py
+@@ -190,12 +190,12 @@
+         calls=[]
+         def complete(self,request):
+             self.calls.append(request);ctx=json.loads(request.prompt.rsplit('\n',1)[-1]);source=ctx['sources'][0];meta={x['id']:x for x in ctx['source_metadata']}
+-            assert request.prompt_version=='market-research-correction-v2-exact-spans'
++            assert request.prompt_version=='market-research-correction-v3-keyed-quotes'
+             assert request.response_schema['properties']['action']['anyOf'][0]['properties']['kind']['enum']==['finish','clarify']
+             return ModelResponse({'action':{'kind':'finish'},'outcome':'diminishing_returns','plan':ctx['plan'],
+                 'rationale':'Authored protocol replay, not real quality evidence.',
+-                'candidates':[{'name':'Example Studio','website':meta[source['id']]['url'],'source_id':source['id'],
+-                    'quote_ref':source['quote_refs'][0]['ref'],'summary':'Possible supplier; no confirmed event availability.','questions':[]}],
++                'candidates':{source['quote_refs'][0]['ref']:[{'name':'Example Studio','website':meta[source['id']]['url'],
++                    'summary':'Possible supplier; no confirmed event availability.','questions':[]}]},
+                 'finding_updates':[],'retrieval_assessment':{'retrieval_action_id':ctx['retrieval_receipt']['action_id'],
+                         'conditions':[{'request_key':c['key'],'area':ctx['plan'][0],'status':'missing','source_refs':[],
+                             'gap_owner':'public_source','reason':'Authored unresolved condition.'} for c in ctx['research_conditions']],
+--- a/tests/integration/test_scan_response_repair.py
++++ b/tests/integration/test_scan_response_repair.py
+@@ -10,7 +10,8 @@
+ from test_long_source_review import long_draft,native_replay
+ 
+ 
+-def wire(step,relation='both',count=4):
++def wire(step,relation='both',count=None):
++    if count is None:count=step['selection_limit']
+     return {'items':[{'item_id':key,'selections':[{'block_id':b['block_id'],'relation':relation} for b in step['blocks'][:count]],
+         'overflow':True,'unresolved_context':False} for key in step['item_ids']]}
+ 
+@@ -45,11 +46,11 @@
+     with pytest.raises((ValueError,ValidationError)):review.validate_scan(step,review.decode_scan(body))
+ 
+ 
+-def test_four_explicit_both_selections_retain_every_relation_and_overflow(repository):
++def test_frozen_explicit_both_selections_retain_every_relation_and_overflow(repository):
+     _,_,_,_,state=long_draft(repository);step=next(s for s in state['review']['plan']['steps'] if s['stage']=='scan')
+     decision=review.decode_scan(wire(step));saved=review.validate_scan(step,decision)
+     for item in saved:
+-        assert item['support']==item['challenge']==[b['block_id'] for b in step['blocks'][:4]]
++        assert item['support']==item['challenge']==[b['block_id'] for b in step['blocks'][:step['selection_limit']]]
+         assert item['overflow'] is True and item['unresolved_context'] is False
+     state['review']['scan_results']={str(step['index']):saved}
+     assert review.forced_unclear(state['review'],{'scan_indices':[step['index']]})==set(step['item_ids'])
+--- /dev/null
++++ b/tests/integration/test_keyed_quote_candidates.py
+@@ -0,0 +1,118 @@
++"""Authored exact-quote protocol challenges. No endpoint, private data or promotion."""
++from copy import deepcopy
++import json
++import pytest
++from saqr.model_service.providers.openai_compatible import _local_response_schema
++from saqr.workflows.market_research import decode_candidate_quotes
++from saqr.workflows.research_methods import evidence_reference, REPORT_REVIEW_POLICY
++from test_ifm_draft_latency_flow import configured
++
++
++def native():
++ s={'id':'source_fixture','text':'Example Studio offers event photography. Exact limitations remain unknown.'}
++ t={'id':'source_other','text':'Other Studio offers event photography. Exact limitations remain unknown.'}
++ a=evidence_reference(s,s['text']);b=evidence_reference(t,t['text'])
++ state={'sources':[s,t],'evidence_refs':{a:{'source_id':s['id'],'passage':s['text']},b:{'source_id':t['id'],'passage':t['text']}}}
++ return state,a,b
++
++
++def supplier(**kw):
++ return {'name':'Example Studio','website':'','summary':'Possible lead, availability unknown.',**kw}
++
++
++def contract(repository,mode='suppliers',empty=False):
++ case,flow,state,provider=configured(repository)
++ state.update(phase='research',pending=None,review=None,mode=mode)
++ if empty:state.update(sources=[],findings=[],candidates=[],coverage=[],open_points=[],resolution_history=[])
++ request=flow._model_request(case,state)
++ schema={'type':'object','properties':{'candidates':request.response_schema['properties']['candidates']},
++  'required':['candidates'],'additionalProperties':False,'$defs':request.response_schema['$defs']}
++ return flow,state,request,_local_response_schema(schema)
++
++
++def test_explicit_key_resolves_exact_native_source_without_mutating_answer_or_state():
++ state,ref,_=native();body={ref:[supplier(claims=[{'claim_key':'event_photo','statement':'Event photography is stated.','source_id':'source_fixture','quote_ref':ref}])]}
++ original=deepcopy((body,state));out=decode_candidate_quotes(body,state,keyed=True)
++ assert (body,state)==original and len(out)==1
++ assert out[0]['source_id']=='source_fixture' and out[0]['passage']==state['sources'][0]['text']
++ assert out[0]['claims'][0]['passage']==out[0]['passage'] and 'quote_ref' not in out[0]['claims'][0]
++
++
++def test_multiple_suppliers_may_share_one_quote_and_own_claim_may_use_another_source():
++ state,ref,other=native();body={ref:[supplier(),supplier(name='Another Example',claims=[{'claim_key':'another','statement':'Own cited evidence.','source_id':'source_other','quote_ref':other}])]}
++ out=decode_candidate_quotes(body,state,keyed=True)
++ assert len(out)==2 and out[0]['passage']==out[1]['passage']
++ assert out[1]['claims'][0]['source_id']=='source_other' and out[1]['claims'][0]['passage']==state['sources'][1]['text']
++
++
++@pytest.mark.parametrize('body',[[],[supplier()],{'invented':[supplier()]},{'invented':[]},{'invented':'wrong'}])
++def test_array_missing_unknown_or_empty_reference_group_is_rejected(body):
++ state,_,_=native()
++ with pytest.raises(ValueError):decode_candidate_quotes(body,state,keyed=True)
++
++
++@pytest.mark.parametrize('field',['source_id','quote_ref','passage'])
++def test_duplicate_lead_fields_cannot_override_selected_key(field):
++ state,ref,_=native()
++ with pytest.raises(ValueError):decode_candidate_quotes({ref:[supplier(**{field:'invented'})]},state,keyed=True)
++
++
++@pytest.mark.parametrize('bad',['missing','wrong_source','tampered_source','tampered_quote','too_long','too_short','missing_source'])
++def test_nested_claim_keeps_full_original_quote_and_source_checks(bad):
++ state,ref,other=native();claim={'claim_key':'event','statement':'Possible service.','source_id':'source_fixture','quote_ref':ref}
++ if bad=='missing':claim.pop('quote_ref')
++ if bad=='wrong_source':claim['source_id']='source_other'
++ if bad=='tampered_source':state['sources'][0]['text']+=' CHANGED'
++ if bad=='tampered_quote':state['evidence_refs'][ref]['passage']='Fabricated source quotation.'
++ if bad=='too_long':state['evidence_refs'][ref]['passage']='x'*1601
++ if bad=='too_short':state['evidence_refs'][ref]['passage']='short'
++ if bad=='missing_source':claim.pop('source_id')
++ with pytest.raises(ValueError):decode_candidate_quotes({ref:[supplier(claims=[claim])]},state,keyed=True)
++
++
++def test_eight_total_across_multiple_quote_groups_is_enforced_before_application():
++ state,ref,other=native();assert len(decode_candidate_quotes({ref:[supplier()]*4,other:[supplier()]*4},state,keyed=True))==8
++ with pytest.raises(ValueError,match='eight'):decode_candidate_quotes({ref:[supplier()]*5,other:[supplier()]*4},state,keyed=True)
++
++
++def test_no_quote_no_supplier_and_no_legacy_inference():
++ assert decode_candidate_quotes({}, {'sources':[],'evidence_refs':{}},keyed=True)==[]
++ state,ref,_=native();old=[supplier(source_id='source_fixture',claims=[{'claim_key':'event','statement':'Saved service.','source_id':'source_fixture','quote_ref':ref}])]
++ with pytest.raises(ValueError):decode_candidate_quotes(old,state,keyed=True)
++ with pytest.raises(ValueError):decode_candidate_quotes(old,state,keyed=False)
++ old[0]['quote_ref']=ref
++ assert decode_candidate_quotes(old,state,keyed=False)[0]['passage']==state['sources'][0]['text']
++
++
++def test_keyed_schema_requires_actual_ref_and_forbids_duplicate_inner_fields(repository):
++ flow,state,request,validator=contract(repository)
++ assert request.prompt_version=='market-research-structured-v4-keyed-quotes'
++ refs=list(state['evidence_refs']);assert refs
++ value=supplier(questions=[]);validator.validate({'candidates':{refs[0]:[value]}})
++ for wrong in ([value], {'unknown':[value]}, {refs[0]:[]}, {refs[0]:[{**value,'source_id':state['sources'][0]['id']}]}):
++  assert list(validator.iter_errors({'candidates':wrong}))
++ assert request.response_schema['properties']['candidates']['maxProperties']<=8
++ assert 'source_id' not in request.response_schema['$defs']['ResearchCandidate']['properties']
++ assert 'quote_ref' in request.response_schema['$defs']['ResearchClaim']['required']
++ assert request.timeout_seconds==180 and request.max_output_tokens==32768
++ assert len(request.prompt.encode())<=25000
++
++
++def test_empty_source_contract_allows_only_empty_object(repository):
++ flow,state,request,validator=contract(repository,empty=True)
++ validator.validate({'candidates':{}})
++ assert request.response_schema['properties']['candidates']['maxProperties']==0
++ assert list(validator.iter_errors({'candidates':{'invented':[supplier()]}}))
++
++
++@pytest.mark.parametrize('mode',['overview','company'])
++def test_other_modes_keep_native_array_contract(repository,mode):
++ _,_,request,_=contract(repository,mode)
++ assert request.response_schema['properties']['candidates']['type']=='array'
++ assert 'passage' in request.response_schema['$defs']['ResearchCandidate']['required']
++
++
++def test_full_schema_still_requires_nested_claim_quote_reference(repository):
++ _,state,request,validator=contract(repository);ref=next(iter(state['evidence_refs']));source=state['evidence_refs'][ref]['source_id']
++ value=supplier(questions=[],claims=[{'claim_key':'event','statement':'Saved service.','source_id':source}])
++ errors=list(validator.iter_errors({'candidates':{ref:[value]}}));assert any(e.validator=='required' and 'quote_ref' in e.message for e in errors)
+--- /dev/null
++++ b/tests/integration/test_bounded_review_selection.py
+@@ -0,0 +1,73 @@
++"""Adversarial complete-source fan-in controls; authored data, no model labels."""
++from copy import deepcopy
++import pytest
++from saqr.workflows import research_review as review
++from saqr.workflows.research_methods import evidence_packet
++from saqr.workflows.research_retrieval import ResearchContextLimit
++from saqr.contracts.research import ResearchReviewScan
++from saqr.model_service.providers.openai_compatible import _local_response_schema
++
++
++def plan_case(length=30000,metadata=9000,max_steps=200):
++ source={'id':'public-authored-source','text':'Example Studio. '+('Exact authored public text, no authority. '*1000)[:length],
++  'url':'https://example.com/','type':'page'}
++ packet=evidence_packet(source,source['text'][:1200]);evidence={packet['evidence_ref']:packet};sources={source['id']:source}
++ item={'item_id':'review_authored','statement':'Authored composite item. '+'x'*metadata,
++  'evidence_refs':[packet['evidence_ref']],'kind':'report_consistency','entity':{}}
++ def direct(*a):raise ResearchContextLimit('Authored direct overflow')
++ plan=review.build_plan([item],evidence,sources,direct,{},max_steps=max_steps)
++ return plan,[item],evidence,sources
++
++
++def test_oversized_four_selection_fan_in_gets_a_finite_plan_without_omitting_source_tail():
++ plan,items,evidence,sources=plan_case();scans=[s for s in plan['steps'] if s['stage']=='scan']
++ assert any(s['selection_limit']<4 for s in scans)
++ review.validate_plan(plan,items,evidence,sources)
++ assert scans[0]['start']==0 and scans[-1]['end']==len(sources[scans[0]['source_id']]['text'])
++ for a,b in zip(scans,scans[1:]):assert b['start']<=a['end']
++ final=plan['steps'][-1];assert final['item_ids']==['review_authored'] and final['scan_indices']==[s['index'] for s in scans]
++ payload=review.adjudication_payload({},items,evidence,scans,sources)
++ assert len(review.bounded_prompt(review.FINAL_PROMPT,payload).encode())<=25000
++
++
++def test_existing_four_selection_capacity_remains_available_when_it_fits():
++ plan,items,evidence,sources=plan_case(length=18000,metadata=3000)
++ assert all(s['selection_limit']==4 for s in plan['steps'] if s['stage']=='scan')
++ review.validate_plan(plan,items,evidence,sources)
++
++
++@pytest.mark.parametrize('limit',[1,2,3,4])
++def test_wire_and_native_share_the_frozen_distinct_selection_limit_with_both_relations(limit):
++ plan,items,evidence,sources=plan_case();step=deepcopy(next(s for s in plan['steps'] if s['stage']=='scan'));step['selection_limit']=limit
++ body={'items':[{'item_id':items[0]['item_id'],'selections':[{'block_id':b['block_id'],'relation':'both'} for b in step['blocks'][:limit]],'overflow':True,'unresolved_context':False}]}
++ original=deepcopy(body);schema=review.scan_schema(items,step['blocks'],False,limit)
++ _local_response_schema(schema).validate(body)
++ result=review.validate_scan(step,review.decode_scan(body));assert body==original
++ assert result[0]['support']==result[0]['challenge']==[b['block_id'] for b in step['blocks'][:limit]]
++ assert result[0]['overflow'] is True
++ if limit<4:
++  excess=deepcopy(body);excess['items'][0]['selections'].append({'block_id':step['blocks'][limit]['block_id'],'relation':'challenge'})
++  assert list(_local_response_schema(schema).iter_errors(excess))
++  with pytest.raises(ValueError):review.validate_scan(step,review.decode_scan(excess))
++
++
++@pytest.mark.parametrize('limit',[True,0,-1,5,None])
++def test_invalid_limits_cannot_be_smuggled_into_schema_native_validation_or_resealed_plan(limit):
++ plan,items,evidence,sources=plan_case();step=next(s for s in plan['steps'] if s['stage']=='scan');step['selection_limit']=limit
++ with pytest.raises(ValueError):review.scan_schema(items,step['blocks'],True,limit)
++ with pytest.raises(ValueError):review.validate_scan(step,ResearchReviewScan(items=[{'item_id':items[0]['item_id'],'support':[],'challenge':[],'overflow':False,'unresolved_context':False}]))
++ plan['digest']=review.digest({k:v for k,v in plan.items() if k!='digest'})
++ with pytest.raises(ValueError):review.validate_plan(plan,items,evidence,sources)
++
++
++@pytest.mark.parametrize('flag',['overflow','unresolved_context'])
++def test_a_smaller_limit_never_hides_overflow_or_unresolved_context(flag):
++ plan,items,evidence,sources=plan_case();step=next(s for s in plan['steps'] if s['stage']=='scan')
++ value={'item_id':items[0]['item_id'],'support':[],'challenge':[],'overflow':False,'unresolved_context':False,flag:True}
++ result=review.validate_scan(step,ResearchReviewScan(items=[value]))
++ assert review.forced_unclear({'scan_results':{str(step['index']):result}}, {'scan_indices':[step['index']]})=={items[0]['item_id']}
++
++
++@pytest.mark.parametrize('fault',['action_bound','irreducible_metadata'])
++def test_unrepresentable_complete_review_still_stops_without_omissions(fault):
++ with pytest.raises(review.ReviewCapacity):plan_case(max_steps=1) if fault=='action_bound' else plan_case(metadata=30000)

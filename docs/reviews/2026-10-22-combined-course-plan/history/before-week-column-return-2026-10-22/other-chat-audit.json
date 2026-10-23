@@ -1,0 +1,104 @@
+{
+  "observedAtUtc": "2026-10-22T17:36:19.396114+00:00",
+  "threadTitle": "Discuss the five agents",
+  "threadId": "01a14dbd-18e5-7421-aaed-0be64dcb8a2d",
+  "status": "Buffered-response repair implemented; recorded real saved-source trial still failed. Full review did not run.",
+  "controls": [
+    {
+      "label": "json_stream",
+      "format": "json_object",
+      "stream": true,
+      "state": "received",
+      "seconds": 75.024,
+      "schema_check": "pass",
+      "error_type": null,
+      "finished_at": "2026-10-22T16:55:24.954088+00:00"
+    },
+    {
+      "label": "json_buffered",
+      "format": "json_object",
+      "stream": false,
+      "state": "received",
+      "seconds": 82.836,
+      "schema_check": "pass",
+      "error_type": null,
+      "finished_at": "2026-10-22T16:56:47.902918+00:00"
+    },
+    {
+      "label": "schema_buffered",
+      "format": "json_schema",
+      "stream": false,
+      "state": "failed",
+      "seconds": 22.613,
+      "schema_check": null,
+      "error_type": "ModelUnavailable",
+      "finished_at": "2026-10-22T16:57:10.631931+00:00"
+    }
+  ],
+  "sourceChecksums": {
+    "RESULTS.json": "ec67cec4e28251ec80b5ae884479bc8d6dc68f9782e268015d4b82c865d30311",
+    "JOB_RESULT.json": "71d16fe0dcacd03e8cb170035811d0ced92365dcb7be23a14bbd88870bbd3184"
+  },
+  "boundaries": {
+    "controls_completed": 3,
+    "requests_dispatched": 3,
+    "runtime_database_unchanged": true,
+    "product_source_unchanged": true,
+    "no_retry": true,
+    "private_sources_transmitted": 0,
+    "raw_reasoning_saved": false,
+    "output_imported": false
+  },
+  "limitation": "These isolated public-source request controls are not a full sourcing run, independent quality study or two-GPU class load test. No raw prompts, answers, reasoning, credentials, request IDs or private supplier records are copied here.",
+  "currentRepair": {
+    "verification": "docs/governance/implementation/ifm-local-json-schema-2026-10-22/VERIFICATION.json",
+    "guide": "docs/reviews/2026-10-22-ifm-local-json-schema/index.html",
+    "recorded": {
+      "status": "repair_checks_pass_native_e2e_failed",
+      "private_candidate_checks": 82,
+      "new_regressions": 19,
+      "native_test": "failed_output_limit_no_continuation",
+      "source_files": 5,
+      "other_eight_concept_views_preserved": true,
+      "focused_passed": 82,
+      "backend_passed": 1465,
+      "backend_warnings": 3,
+      "backend_seconds": 368.63,
+      "web_tests_passed": 609,
+      "web_check": "pass",
+      "web_build": "pass",
+      "native_e2e_pass": false,
+      "total_actions": 66,
+      "new_actions": 3,
+      "new_model_requests": 1,
+      "model_seconds": 28.988,
+      "review_calls": 0,
+      "current_review_complete": false,
+      "private_suppliers_unchanged": 616,
+      "directory_records_unchanged": 2414,
+      "private_sources_transmitted": 0,
+      "vector_build_admitted_inspected": {
+        "saved_case": [
+          0,
+          0
+        ],
+        "internal_directory": [
+          6,
+          6
+        ],
+        "public_index": [
+          28,
+          28
+        ]
+      },
+      "hybrid": "on",
+      "tinybert": "applied",
+      "collection": "stopped",
+      "ordinary_services_restored": true,
+      "temporary_observer_removed": true,
+      "scope_note": "Full private output stays outside repository. No complete-agent, sourcing-quality or production-readiness claim."
+    },
+    "verificationSha256": "707079c98038bba0e2c603d26ab3b665eea28f225349329fd6cd77995f89199a"
+  },
+  "diagnosticBoundary": "The earlier isolated controls passed under their own request conditions. They did not establish that the repaired full investigation would pass; its real draft failed."
+}

@@ -1,0 +1,83 @@
+{
+  "status": "proposed_not_applied",
+  "at": "2026-10-22T21:37:25.986596+00:00",
+  "purpose": "Repair malformed IFM synthesis and inaccurate connection wording, then complete one current full Saved-only test.",
+  "confirmed_root_defect": "The final answer missed the close of candidates before retrieval_assessment. The received answer is malformed; appending a brace still fails schema. IFM internal cause is unobserved.",
+  "solid_take": "An unconstrained remote model can still emit malformed JSON. Clear structure plus one visible accounted regeneration is a bounded recovery strategy; no prompt or deadline can guarantee valid output. Strict rejection and complete review stay mandatory.",
+  "behavior_diff": "BEHAVIOR.diff",
+  "source_files": [
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_correction.py",
+    "backend/src/saqr/workflows/research_privacy.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/research_report.py"
+  ],
+  "required_sync": "AFFECTED_REPRESENTATIONS.json",
+  "tests": [
+    "Replay the exact saved rejected final answer offline: reject unchanged; no guessed closure accepted, no duplicate/nonfinite/length/ambiguous boundary acceptance.",
+    "Typed parse vs schema vs timeout/output-limit/transport/accounting/unsent errors; preserve one dispatch/receipt and all known/uncertain usage.",
+    "Once-only native branch: admitted initial malformed draft \u2192 counted format action \u2192 native evidence validation \u2192 complete review \u2192 existing substantive correction if needed \u2192 complete re-review. Include honest fully reviewed Partial.",
+    "Second invalid response, changed access/corpus/brief/config/model, stale source, Pause/Stop, restart/uncertain dispatch and insufficient complete-review capacity all stop without replay.",
+    "Verify no private names/references/raw errors/rejected text in outbound prompts; all 616 owner reads and other-principal denials, all 2,414 imports and previous 82 actions/137 model rows exact.",
+    "Run focused tests plus full backend pytest and web check/test/build. Verify seven-source-only diff, named snapshot successors, exactly four concepts and all locks/other eight exact.",
+    "One fresh Saved-only real-model test, no separate probes: fixed original deadline, \u226460 new actions/58 calls, full scans/every material item, each admitted correction followed by complete re-review. Stop on any other technical failure."
+  ],
+  "bounds": {
+    "case_actions_used": 82,
+    "all_model_rows_preserved": 137,
+    "prior_ceiling": 138,
+    "proposed_total_ceiling": 142,
+    "max_new_actions": 60,
+    "max_new_model_requests": 58,
+    "local_checkpoints": 2,
+    "review_plan_reference_requests": 27,
+    "complete_reviews_reserved": 2,
+    "drafts_reserved": 4,
+    "draft_kinds": [
+      "initial synthesis",
+      "at most one counted format correction",
+      "existing one evidence-role correction",
+      "existing one substantive correction"
+    ],
+    "stored_active_seconds": 10775.842845,
+    "additional_active_minutes": 1,
+    "fresh_start_seconds_max": 10835.842845,
+    "model_request_seconds_reserved": 10440,
+    "local_checkpoint_seconds_reserved": 60,
+    "planning_settlement_margin_seconds": 335.842845,
+    "tied_model_unit_ceiling": 6816000,
+    "tied_tool_credit_ceiling": 284,
+    "diagnostic_model_calls": 0,
+    "fresh_start_once": true,
+    "automatic_public": false,
+    "source_mode": "saved",
+    "continuations": 0,
+    "extra_top_ups": 0,
+    "stop_rule": "One explicitly approved format-correction branch only; stop on any other technical/uncertain failure, a second malformed draft, changed authority or inadequate complete-review capacity."
+  },
+  "established_offline": "SAVED_RESPONSE_DIAGNOSIS.json only; the full proposed controller is not yet implemented or tested.",
+  "implementation_sequence": [
+    "Preserve predecessors; implement only these seven source files and focused tests",
+    "Audit format admission/privacy/once-only settlement and run full checks; stop before remote work if any fail",
+    "Synchronize docs/four concept views/workers and verify native data/config/accounting",
+    "Apply one exact native allowance adjustment and fresh Saved-only Start; complete full review/corrections within the fixed bounds",
+    "Audit full output, privacy/usage/access, cleanup and final docs; complete goal only if actual current full review finishes"
+  ],
+  "new_product_changes": false,
+  "new_model_calls": 0,
+  "native_db_writes": 0,
+  "previous_versions_preserved": true,
+  "existing_test_sync": [
+    "tests/integration/test_keyed_quote_candidates.py",
+    "tests/integration/test_research_completion_repair.py",
+    "tests/unit/test_ifm_answer_phase.py",
+    "tests/unit/test_ifm_draft_latency.py"
+  ],
+  "new_tests": [
+    "tests/unit/test_draft_format_errors.py",
+    "tests/integration/test_draft_format_correction.py",
+    "tests/integration/test_draft_format_report.py"
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "date": "2026-10-19",
+  "status": "Read-only reconciliation of all five current on-screen AI Project documents",
+  "comparisonTarget": "Separate revised AI in Production HTML; not the PDF downloads.",
+  "currentDraftCourseQuestion": "Can Saqr’s five-agent sourcing service be deployed and operated reliably under increasing workload, delayed supplier replies, changing requirements and process failures, while preserving buyer authority and meeting defined quality, latency, throughput and total cost limits?",
+  "rows": [
+    {
+      "key": "implementation",
+      "title": "Master Proposal",
+      "status": "Aligned · scope boundary retained",
+      "matches": "Five specialist roles, autonomous routine work, one durable case, evidence and buyer commercial authority.",
+      "difference": "Quotation readiness remains the semester endpoint. Buyer-approved award/rejection notices in the draft remain a separate planned extension. Keep the master locked.",
+      "action": "No master edit. Preserve quotation-readiness and buyer-authority boundaries.",
+      "url": "http://127.0.0.1:4310/src/ai-project/index.html#view=projects&project=implementation",
+      "capturedText": "reconciliation/current-tabs/implementation.txt",
+      "capturedTextSha256": "5474c7276285ce620df99fd63ad8709cf9a5afe68876aa766b5618339ca6202d",
+      "evidenceExcerpts": [
+        "The first implementation includes public external discovery, claim verification, supplier records, RFQs (requests for quotation), email replies/follow-ups, attached quotation extraction, comparison, and historical price observations. It delivers decision support through quotation readiness. Autonomous contract signing, purchase awards, payments, broad ERP integration and unrestricted negotiation are outside this semester build. Within an agreed mandate, the system autonomously progresses the sourcing case and manages routine supplier communication without requiring the requester to direct each step. Commercial commitments remain separate decisions.",
+        "The first implementation includes public external discovery, claim verification, supplier records, RFQs (requests for quotation), email replies/follow-ups, attached quotation extraction, comparison, and historical price observations. It delivers decision support through quotation readiness. Autonomous contract signing, purchase awards, payments, broad ERP integration and unrestricted negotiation are outside this semester build. Within an agreed mandate, the system autonomously progresses the sourcing case and manages routine supplier communication without requiring the requester to direct each step. Commercial commitments remain separate decisions."
+      ],
+      "noOriginalEdits": true
+    },
+    {
+      "key": "academic",
+      "title": "Academic plan",
+      "status": "Core aligned · framing update pending",
+      "matches": "Independent Applied NLP and Production assessments; matched ACC evaluation; later individual capstone and separate K2 SFT/DPO work.",
+      "difference": "Its Production section still uses the older question and fixed-language framing. If this replacement is approved, sync only that course description; distinguish isolated runtime tests from real-model serving measurements.",
+      "action": "Later bounded synchronization of the Production question/description only. Preserve other study questions and attribution.",
+      "url": "http://127.0.0.1:4310/src/ai-project/index.html#view=projects&project=academic",
+      "capturedText": "reconciliation/current-tabs/academic.txt",
+      "capturedTextSha256": "cd166bcb7c69a3a7add7f3cd02c913b3e1d180c2f4c5d2156b5a93acf8f0dc7d",
+      "evidenceExcerpts": [
+        "Can a persistent sourcing service complete evidence-backed quotation packages reliably across delayed replies, retries and changing requests?",
+        "The two Fall projects run concurrently and remain independently evaluable. Applied NLP uses fixed documents and replayed messages; AI in Production uses structured updates and a fixed language component. Neither assessment depends on successful results from the other."
+      ],
+      "noOriginalEdits": true
+    },
+    {
+      "key": "production-proposal",
+      "title": "AI in Production",
+      "status": "Separate replacement · not applied",
+      "matches": "Same project, eleven required sections, five roles, buyer mandate, durable workflow and operating-cost evaluation.",
+      "difference": "The active tab still has the older question, ambiguous “This project / Concurrent” labels and earlier lifecycle/security wording. This HTML contains the proposed replacement; its source/data, renderer and working package would need a separate approved synchronization.",
+      "action": "Review this draft first. Do not treat the active tab as already updated.",
+      "url": "http://127.0.0.1:4310/src/ai-project/index.html#view=projects&project=production-proposal",
+      "capturedText": "reconciliation/current-tabs/production-proposal.txt",
+      "capturedTextSha256": "d91fcda383f31b5d4a69635fee2ff5b11111db65b285b355e90824437049daa1",
+      "evidenceExcerpts": [
+        "“ AI IN PRODUCTION QUESTION Can a persistent sourcing service complete evidence-backed quotation packages reliably across delayed replies, retries and changing requests?",
+        "01 · THIS PROJECT",
+        "02 · CONCURRENT"
+      ],
+      "noOriginalEdits": true
+    },
+    {
+      "key": "nlp-proposal",
+      "title": "Applied NLP",
+      "status": "Aligned · separate assessment",
+      "matches": "Language understanding supports all five roles: evidence-grounded requirements, supplier facts, quotation conditions and changing correspondence.",
+      "difference": "No wording change is needed for this Production revision. Keep NLP retrieval/extraction baselines, corpus decisions and metrics distinct; a live mailbox is not a prerequisite for that assessment.",
+      "action": "Preserve the NLP submission and evaluation boundary. Any shared data must retain permissions and appropriate splits.",
+      "url": "http://127.0.0.1:4310/src/ai-project/index.html#view=projects&project=nlp-proposal",
+      "capturedText": "reconciliation/current-tabs/nlp-proposal.txt",
+      "capturedTextSha256": "695851fca4c3f9c61ffd03de17e595784b585ba790f9b9401eba69f592295903",
+      "evidenceExcerpts": [
+        "The Applied NLP research question is:  Can evidence-grounded extraction and retrieval preserve requirements and quotation conditions better than direct extraction and lexical matching?  The objective is to build and evaluate a pipeline that helps distinguish supported, incompatible and uncertain supplier offers, including when conditions change across messages.",
+        "For example, when a supplier later says that ten-day delivery requires 500 units, the pipeline should not retain ten-day delivery as confirmed for a 200-unit request. It should link the qualification to the affected offer and expose the unresolved condition to the correspondence agent. Evaluation uses fixed documents and replayed messages; a live mailbox is not a prerequisite for this NLP contribution. Existing extraction, retrieval and classification methods are baselines, not claims of methodological novelty."
+      ],
+      "noOriginalEdits": true
+    },
+    {
+      "key": "appendix",
+      "title": "Supporting Appendix",
+      "status": "Aligned · supporting methods",
+      "matches": "Requirements, evidence triangulation, qualification, TCO/MCDA, provenance, workflow and language-method background support the same sourcing design.",
+      "difference": "No wording change is needed. Keep explanatory methods distinct from implemented features or proven results. Missing lifecycle costs stay unknown; low price cannot waive a mandatory failure.",
+      "action": "Keep methods as supporting background, with their stated caveats.",
+      "url": "http://127.0.0.1:4310/src/ai-project/index.html#view=projects&project=appendix",
+      "capturedText": "reconciliation/current-tabs/appendix.txt",
+      "capturedTextSha256": "3c8041f41c9c7bdbbff99f573fb7bc6175142e6907e7a5f9a6d21fbf214ce09e",
+      "evidenceExcerpts": [
+        "Missing costs remain unknown. A purchase-plus-delivery total must not be presented as complete lifecycle cost.",
+        "Scores and weights need justification. Low price cannot offset a failed mandatory condition in this project."
+      ],
+      "noOriginalEdits": true
+    }
+  ],
+  "sharedVersionNotice": "The shared project notice still says “Active editable design: Master v1.6”, while the workspace header and locked master identify v1.10. This is display-version drift, not a change to the master authority; it is flagged here and not repaired in the original application.",
+  "originalTabsUnchanged": true,
+  "masterSha256": "16eacc789f7547433620938ef48d20e6fd747cbe28d9cbe8e0909812161128ab",
+  "record": "docs/governance/implementation/course-question-five-tab-reconciliation-2026-10-19/APPROVED_SCOPE.json",
+  "verification": {
+    "status": "passed",
+    "sourceGuards": "All 11 sections inspected; only section 3 changed in this pass. Three question copies match. All 8 exact After excerpts match their draft sections; all original Before excerpts and 7 other comment panels preserved.",
+    "reconciliation": "Five current on-screen project documents captured with hashes and exact source excerpts; matching scope and unapplied differences displayed.",
+    "browser": "Verified draft section 3, professor response 2 and exact After, before/after course-question summary, all 5 reconciliation rows and version-label flag in the rendered review.",
+    "focusedTests": "7 focused documentation tests passed: discovery-documentation.test.js and research-final-audit.test.js.",
+    "javascript": "Inline script passed node --check.",
+    "protectedSources": "Nine protected files unchanged, including locked master, locks and original project tabs/data/renderer.",
+    "previewFiles": [
+      "course-question-draft-preview.png",
+      "course-question-professor-response-preview.png",
+      "five-tab-reconciliation-preview.png"
+    ],
+    "fullApplicationTests": "Not run; changes are confined to separate review HTML, supporting records and snapshots."
+  }
+}

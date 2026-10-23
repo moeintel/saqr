@@ -19,7 +19,12 @@ test('main concepts and agent instructions reflect final current controls',()=>{
   assert.match(pages['research/map'].html,/known source observation date/);
   assert.match(pages['research/explanation'].html,/does not inherit an old company ID/);
   const preserved=JSON.parse(readFileSync(new URL('docs/governance/implementation/market-research-final-audit-2026-10-18/CONCEPT_VIEWS_PRESERVED.json',root)));
-  for(const [key,hash] of Object.entries(preserved))assert.equal(createHash('sha256').update(pages[key].html).digest('hex'),hash,key);
+  const clarification=JSON.parse(readFileSync(new URL('docs/governance/implementation/outreach-design-clarification-2026-10-19/APPROVED_SCOPE.json',root)));
+  const adopted=JSON.parse(readFileSync(new URL('docs/governance/implementation/master-v2-adoption-2026-10-19/CONCEPT_SOURCE_REFERENCES.json',root)));
+  for(const [key,hash] of Object.entries(preserved)){
+    const expected=adopted[key]||(key.startsWith('outreach/')?clarification.conceptViewsAfter[key]:hash);
+    assert.equal(createHash('sha256').update(pages[key].html).digest('hex'),expected,key);
+  }
   const instructions=readFileSync(new URL('AGENTS.md',root),'utf8');
   assert.match(instructions,/Evidence creation time is not a source date/);
   assert.match(instructions,/every admitted item is inspected/);

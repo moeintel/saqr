@@ -86,7 +86,7 @@ export function workspaceHeading(state,commandHeading={}) {
   }
   if (state.page==='usage') return {eyebrow:'Saqr / AI usage',title:'Usage Analyst',description:'See where your AI work goes. Recorded tokens, calls and gaps across your accessible cases.'};
   if (state.page==='about') return {eyebrow:'Saqr / About',title:'About Saqr',description:'Autonomous Sourcing Intelligence'};
-  if (state.page==='project') return {eyebrow:'Saqr / AI project',title:'Your AI project',description:'Master Proposal · Academic plan · Course proposals · Supporting Appendix'};
+  if (state.page==='project') return {eyebrow:'Saqr / AI project',title:'Your AI project',description:'Master Proposal / AI in Production · Applied NLP · Supporting'};
   if (portfolioHeadings[state.page]) return {eyebrow:`Saqr / ${workspaceLinks.find(([id])=>id===state.page+'-nav')?.[1]||'Evidence & knowledge'}`,title:portfolioHeadings[state.page][1],description:portfolioHeadings[state.page][2]};
   return {eyebrow:'Saqr / Command',title:commandHeading.title||'Your sourcing work, in focus.',description:commandHeading.description||'Your cases, the next useful step and five specialists ready to help.'};
 }

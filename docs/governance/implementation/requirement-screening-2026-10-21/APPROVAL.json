@@ -1,0 +1,14 @@
+{
+  "approved_on": "2026-10-21",
+  "user_instruction": "ok approved, implement all five waves of the requirement-screening plan. audit yourself, update docs and five agents concepts, run all checks.",
+  "plan": "docs/reviews/2026-10-21-requirement-aware-research-plan/index.html",
+  "plan_sha256": "cbfed56e792289d87b6fece28a453f02a02a90bdd62b67272d320803e341d594",
+  "scope": "Five waves, evidence-bound screening and versioned receipts, identical pre-top-k eligibility, report/UI/architecture synchronization and offline acceptance/latency/full checks.",
+  "exclusions": [
+    "No new directory columns or schema migration",
+    "No runtime/private-source mutation",
+    "No external model call, crawling, supplier messages or purchases",
+    "No new provider/model, promotion, quota reset or locked proposal change",
+    "Preserve eight unrelated concept views and other work"
+  ]
+}

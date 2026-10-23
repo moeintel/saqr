@@ -1,0 +1,32 @@
+{
+  "runtime_validation": "Blocked; not a pass. Synthesis validation failure plus subsequent timeout; final-review correction untested in this fresh run.",
+  "focused_backend": {
+    "passed": 24,
+    "warnings": 1,
+    "seconds": 7.23
+  },
+  "web": {
+    "passed": 605,
+    "failures": 0,
+    "syntax": "pass",
+    "build": "pass"
+  },
+  "full_backend_previous_check": {
+    "passed": 1266,
+    "note": "Previous approved correction-implementation verification; not rerun for this runtime/documentation-only validation. All backend source/test files unchanged in this test scope."
+  },
+  "scope_verification": "pass: 8 exact documentation/test-successor files, other eight concept views exact, all pre-existing files outside scope preserved",
+  "git_diff_check": "pass",
+  "privacy_and_native_audit": "pass; canonical private files remain outside Git",
+  "active_runtime": "health ready; ordinary API/research commands restored; no active research actions",
+  "new_product_code_changes": 0,
+  "private_evidence_digests": {
+    "APPROVAL.json": "16e9e6355cf62f24ad61e552a02356aa934fa6a5e42a17b282cc84908d27b9da",
+    "RESULT_AUDIT.json": "b26ca07f2b6c7ce4aa8ec1f64cbd601a094e50d72180983ee6e65b068f11bcf2",
+    "FULL_OUTPUT.json": "994e7c456ea8b38d12472441f0939d731561e224c89f10670ae81bb2c148d3f4",
+    "FINAL_ACTIONS.json": "715db29f3dfc309d0f5729adfc1493c2c274ed8eff2287b093ac5d8d43c8703c",
+    "RUNTIME_AUDIT.json": "c1f80a19012a68052e4959fd2fd6aed1e9f0e9978a6a0e4be90ff7be88c09e65",
+    "NEXT_REPAIR_PROPOSAL.json": "d2dddf251de40197796e10cf26fde626110a2cf26483e4e26fe3b41ce13ee543",
+    "saqr-result.png": "108d73cf6fe49a896177e119f495265db97da84166e0814a1bd5756bc50a2500"
+  }
+}

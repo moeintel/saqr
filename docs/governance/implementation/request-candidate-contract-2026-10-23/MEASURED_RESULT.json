@@ -1,0 +1,68 @@
+{
+  "audit_status": "pass",
+  "test_result": "failed",
+  "phase": "research",
+  "review": {
+    "complete": false,
+    "current": false,
+    "steps": 0,
+    "settled_scans": 0,
+    "material_items": 4,
+    "settled_items": 0,
+    "verdict_counts": {},
+    "repair_cycles": 0,
+    "blocking_reason": null
+  },
+  "public_candidates": 0,
+  "findings": 0,
+  "report_rows": 3,
+  "handover_available": false,
+  "privacy": {
+    "private_suppliers_unchanged": 616,
+    "directory_records_unchanged": 2414,
+    "owner_reads": 616,
+    "other_active_principals_tested": 1,
+    "other_principal_denials": 616,
+    "needs_review_preserved": true,
+    "private_name_matches": 0,
+    "private_sources_transmitted": 0
+  },
+  "activity": {
+    "new_collection_requests": 0,
+    "supplier_messages": 0,
+    "purchases": 0,
+    "code_changes": 4
+  },
+  "allowance": {
+    "old_actions": 134,
+    "new_actions": 6,
+    "total_actions": 140,
+    "max_actions": 166,
+    "deadline": "2026-10-23T12:35:45.911758+00:00",
+    "unchanged_after_start": true,
+    "no_further_budget_increase": true,
+    "approved_start_active_seconds": 5184.835282,
+    "observed_start_remaining_seconds": 5159.413159,
+    "stored_terminal_remaining_seconds": 2560.766607,
+    "native_usage": {
+      "requests": 140,
+      "model_units": 2679166,
+      "tool_credits": 0,
+      "cost_aed": "0.000000",
+      "estimated": true
+    },
+    "new_charged_units": 161951
+  },
+  "configuration": {
+    "hybrid": "on",
+    "tinybert": "applied experiment under existing recorded-data approval"
+  },
+  "saved_source_e2e_pass": false,
+  "validation_scope": "One bounded Saved-only functional test; independent sourcing quality, acquisition and deployment remain separate.",
+  "runtime_cleanup": {
+    "ordinary_services_restored": true,
+    "temporary_observer_removed": true,
+    "finite_awake_guard_removed": true,
+    "active_research": 0
+  }
+}

@@ -101,6 +101,15 @@ class SearchRerankingWork:
         # A fresh writer connection deliberately does not reuse the candidate read snapshot.
         with self._transaction(deadline) as c:
             self._guard(c)
+            saved=[s for s in candidates if s.get('case_evidence_id')]
+            if saved:
+                from saqr.workflows.saved_case_retrieval import inventory
+                from saqr.workflows.research_methods import directory_scope
+                with self.database.read_snapshot(fresh=True,timeout=0):
+                    scope=directory_scope(self.database.fetch_one('SELECT * FROM cases WHERE id=?',(self.case_id,)),self.state)
+                    native={s['id']:s for s in inventory(self.database,self.state['directory_actor_id'],self.case_id,**scope)}
+                    if any(s['case_evidence_id'] not in native or native[s['case_evidence_id']]['case_evidence_binding']!=s['case_evidence_binding'] for s in saved):
+                        raise PermissionError('Saved-case candidate access or eligibility expired during reranking')
             private=[s for s in candidates if s.get('directory_record_id')]
             if private:
                 from saqr.storage.directory import InternalDirectory
@@ -147,7 +156,7 @@ class RerankingSession:
             'reason':blocked_reason,'original':[source_id(s) for s in candidates[:20]],'ranked':[]}
         if blocked_reason:return original,receipt
         if not scope_supported:receipt['reason']='Outside the reviewed English supplier pilot';return original,receipt
-        if c.mode=='experiment' and not fixture:receipt.update(actual_stage='blocked',reason='Reranked recorded-data output is not approved');return original,receipt
+        if c.mode=='experiment' and not fixture and not c.recorded_data_approval:receipt.update(actual_stage='blocked',reason='Reranked recorded-data output is not approved');return original,receipt
         if not candidates:receipt['reason']='No permitted candidates to score';return original,receipt
         try:
             if self.work is None:raise RerankerUnavailable('A bounded authorized search-action reservation is required')

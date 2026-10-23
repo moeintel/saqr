@@ -1,0 +1,40 @@
+{
+  "request": "Revamp and merge both My next step & value cells into one.",
+  "before": "Column 4 has one upper cell for action/Pros/Cons and one lower cell for Done when.",
+  "after": "One native rowspan=2 cell contains action, side-by-side Pros/Cons and a compact completion section. Existing column 3 and 5 bands remain.",
+  "concreteStructureChange": "<td class=\"recommend-cell merged-plan-cell unified-plan-cell\" rowspan=\"2\">action + benefit + check_step</td>; remove lower recommendation td.",
+  "requiredSynchronization": [
+    "build.py renderer",
+    "review.css unified cell and completion spacing",
+    "index.html generated table",
+    "verification.json"
+  ],
+  "optionalWorkApplied": [],
+  "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-unified-next-step-cell-2026-10-23",
+  "protectedHashes": {
+    "docs/reviews/2026-10-22-combined-course-plan/topics.py": "b3fba88df12707efce7d6589d5f1a2caa51b29f3891f6671585517e3f3ff4908",
+    "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": "34cec7b40b33995bc887a77320645cb8ae742e95dafb75caf60b06d34e444c77",
+    "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": "dd891a6c116c773c2712ca044cece34da9e11b7ea24660780eef7f34c95d7e75",
+    "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": "7f6fcf3930430f7ff62af764fa3c1f51b71a155f4f24ea687a99d78df5a41aba",
+    "docs/reviews/2026-10-22-combined-course-plan/coverage.json": "11aa43e476ea4509d0f09b8a4090eb2ed0d5ea5f6bffda48b43f9f6305492afc",
+    "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": "208840ba978493999466c6c1067cbdde4c5385d021beae75c720026a14a79c6c",
+    "docs/reviews/2026-10-22-combined-course-plan/view.js": "74ce65cad3730eeae60278b24f845fb8936d08a96b8171c66cd918034f89d573",
+    "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": "c8b7abf5ffb5f67a844732f611cd733862caca4e33becc06ab85ab9cf714edaf",
+    "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": "5c183a2e841e7e431ec0880a38378973c8e07f0c0104a3a18cd13cee87482b26",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0",
+    "ai-production-course-plan.html": "467d63ea76b2bc333ed3630e4e7ff10802173d89f58c3a1d868af731d79bf8d6",
+    "docs/reviews/2026-10-22-combined-course-plan/topic-icons.json": "b24a4e770f209606dfa8145779b8c79ae2ebde1eb6093f63059eac89554d637a",
+    "docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png": "5dc904182f933cfe21c25365346bd3ee63c2f81362cf39e97985bac6a792ef01",
+    "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_GENERATION_PROMPT.txt": "19780b935d8a802eb1e0bd5603d4e92e927671da0333273aae820c047867d32e",
+    "docs/reviews/2026-10-22-combined-course-plan/assets/COURSE_ICON_PROVENANCE.json": "c974cb390264a60167c5fad5db221b5f045feec96b3071dbb1ec01fea9d1d017",
+    "docs/reviews/2026-10-22-combined-course-plan/course-application-copy.json": "024e59b42c9c722c9b4af275f5d850b9f589b7cef3f7fda7d10600a348c0ed57",
+    "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": "2c0530b340394e72f5b8f61c964e6a91fb9eeb2475d7ac39f91672d3831977f4",
+    "docs/reviews/2026-10-22-combined-course-plan/three-band-copy.json": "f1f65a68664e3246dcf6419850af459658b5ec8ed964a204ee0f145c5c892813"
+  },
+  "preserved": [
+    "All 98 separate topics and original wording",
+    "Five columns, 26 week links, all links/data fields/status mappings",
+    "Saved widths, choices, percentages and Master",
+    "Existing side-by-side Pros/Cons and integrated concept footer"
+  ]
+}

@@ -1,0 +1,80 @@
+--- before/build.py
++++ after/build.py
+@@ -24,6 +24,9 @@
+ AI = json.loads((ORIGINAL / 'review.json').read_text())
+ AI_ROWS = {c['id']:c for w in AI['weeks'] for c in w['concepts']}
+ ICONS = json.loads((OUT / 'topic-icons.json').read_text())
++READING_GROUPS = sorted(json.loads((OUT/'reading-points.json').read_text())['groups'],key=lambda g:len(g['text']),reverse=True)
++assert all(''.join(g['items'])==g['text'] for g in READING_GROUPS)
++used_reading_groups=set()
+ LATEST_PATH = 'docs/governance/implementation/keyed-quote-repair-2026-10-22/VERIFICATION.json'
+ CONTINUATION_PATH = 'docs/governance/implementation/keyed-quote-repair-2026-10-22/RECOVERY_VERIFICATION_2026-10-23.json'
+ LATEST = json.loads((ROOT / LATEST_PATH).read_text())
+@@ -76,6 +79,28 @@
+     return result+escape(text[start:])
+ 
+ 
++
++def logical_points(text):
++    # Reviewed lists only; keep all original words, punctuation and qualifiers.
++    group=next((g for g in READING_GROUPS if g['text'] in text),None)
++    if group is None:return '<li>'+scan_text(text)+'</li>'
++    used_reading_groups.add(group['text'])
++    start=text.index(group['text'])
++    lead=text[:start];tail=text[start+len(group['text']):]
++    items=list(group['items'])
++    if not lead.strip() or lead.strip().lower() in {'the','a','an'}:
++        items[0]=lead+items[0];items[-1]+=tail
++        return ''.join('<li>'+scan_text(item)+'</li>' for item in items)
++    if re.fullmatch(r'[\s.,;:!?]*',tail):items[-1]+=tail;tail=''
++    punctuation=re.match(r'^([,;:.!?]+)(.*)$',tail,re.S)
++    if punctuation:items[-1]+=punctuation.group(1);tail=punctuation.group(2)
++    if tail and len(tail.strip().split())<=3 and not re.match(r'\s*(?:before|after|on|for|with|while|without|including)\b',tail,re.I):
++        items[-1]+=tail;tail=''
++    children='<ul class="detail-points">'+''.join('<li>'+scan_text(item)+'</li>' for item in items)+'</ul>'
++    context='<span class="list-context">'+scan_text(tail)+'</span>' if tail else ''
++    return '<li>'+scan_text(lead)+children+context+'</li>'
++
++
+ def point_field(key,value,status=False):
+     # Preserve every character; split sentences and semicolon-separated statements.
+     prefix=''
+@@ -94,7 +119,7 @@
+     parts=[part for part in parts if part is not None]
+     items=''
+     for i in range(0,len(parts),2):
+-        items+='<li>'+scan_text(parts[i])+'</li>'
++        items+=logical_points(parts[i])
+         if i+1<len(parts):items+=escape(parts[i+1])
+     return '<div data-field="'+key+'" class="field-outline">'+prefix+'<ul class="sub-bullets">'+items+'</ul></div>'
+ 
+@@ -180,9 +205,10 @@
+         courses='<div class="concept-top">'+meta+'</div><div class="concept-body">'+artwork(row)+'<div class="concept-text"><div class="concept-heading">'+field('course-title',values['course-title'],'h3','cell-lead')+' '+badge+'</div>'
+         courses+='<section class="concept-explanation"><strong class="concept-label">Concept</strong><ul class="concept-copy">'+field('course-meaning',values['course-meaning'],'li','course-meaning')+'</ul></section><div class="course-focus">'+course_connection(values['connection'])+'</div>'
+         source=''
++        refs=''
+         if row['course']=='nlp':
+-            refs=' · '.join(link('/ai-production-course-plan.html#concept-'+ref.replace('.','-'),'W'+ref,True) for ref in row['ai'])
+-            courses+='<p class="cross-reference">'+('Production links: '+refs if refs else 'No direct Production counterpart in this map.')+'</p>'
++            refs=' · '.join(link('/ai-production-course-plan.html#concept-'+ref.replace('.','-'),('W' if index==0 else '')+'.'.join(str(int(n)) for n in ref.split('.')),True).replace('<a ', '<a title="AI in Production · W'+ref+'" aria-label="AI in Production point W'+ref+'" ',1) for index,ref in enumerate(row['ai']))
++            if not refs:courses+='<p class="cross-reference">No direct Production counterpart in this map.</p>'
+             week=NLP['weeks'][row['week']-1]
+             source='<section class="work-detail course-source"><h4>Course wording &amp; links</h4><p><strong>Applied NLP · Week '+str(row['week'])+'</strong></p><p>'+escape(week['title'])+'</p><p>'+escape(week['lecture'])+'</p><p><strong>Lab</strong> '+escape(week['lab'])+'</p>'
+             source+='<p>'+link('/'+NLP['source']+'#page='+str(week['pdfPage']),'Official syllabus · page '+str(week['pdfPage']),True)+'</p>'
+@@ -198,7 +224,7 @@
+         source_label='Course wording & links' if row['course']=='nlp' else 'Course link'
+         note_id='notes-'+row['anchor']
+         evidence_id='evidence-'+row['anchor']
+-        courses+='<p class="topic-source-links">'+link('#'+note_id,source_label)+' · '+link('#'+evidence_id,'Evidence')+'</p></div></div>'
++        courses+='</div></div><p class="topic-links">'+(refs+' · ' if refs else '')+link('#'+note_id,'Course').replace('<a ', '<a title="'+escape(source_label,quote=True)+'" ',1)+' · '+link('#'+evidence_id,'Evidence')+'</p>'
+         note='<article class="topic-note" id="'+note_id+'" data-note-for="'+cid+'" data-week-group="'+group_id+'"><h3>'+link('#'+row['anchor'],cid+' · '+values['course-title'])+'</h3><div class="note-columns">'+coverage_notes+'<div class="topic-sources">'+source+'</div>'+evidence(row['evidence']).replace('<section class=', '<section id="'+evidence_id+'" class=',1)+'</div></article>'
+         supporting_notes.append(note)
+         current='<div class="cell-notes structured-notes"><section class="cell-section">'+point_field('now',values['now'],status=True)+'</section>'+point_group('Still missing:','gap',values['gap'])+'</div>'
+@@ -295,6 +321,7 @@
+         if tag==self.tag:self.field=None;self.tag=None
+ 
+ 
++dump('reading-points-usage.json',{'reviewedLists':len(READING_GROUPS),'usedLists':len(used_reading_groups),'unused':[g['text'] for g in READING_GROUPS if g['text'] not in used_reading_groups]})
+ check=Check();check.feed(html)
+ assert check.values==expected and len(check.rows)==len(rows)
+ assert len(check.ids)==len(set(check.ids))

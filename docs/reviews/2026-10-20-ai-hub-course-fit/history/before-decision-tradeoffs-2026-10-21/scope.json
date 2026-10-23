@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-21",
+  "authorization": "Save both header filter selections across refresh/reopen while keeping saved decisions, resizable columns and Master unchanged.",
+  "change": "Read and save both multi-select sets under the new browser-local saqr.course-fit.filters.v1 key. Restore allowed values on load; persist explicit clears. Preserve the existing decision and width keys and data.",
+  "affected": [
+    "index.html",
+    "decision-controls.js",
+    "build_review.py",
+    "scope.json",
+    "verification.json",
+    "decision-controls-audit.json",
+    "multiselect-audit.json",
+    "filter-persistence-audit.json",
+    "filter-persistence-baseline.json",
+    "preview.png"
+  ],
+  "preserved": [
+    "All eighty concepts, copy fields, recommendations, tradeoffs and weekly layout",
+    "Existing personal decisions and their browser storage key/schema/read/write code",
+    "Stylesheet, column-resize JavaScript and both width storage keys/data",
+    "Structured review.json, copy sources and previous copy/resize audits",
+    "Master, lock, reader, course text, AGENTS.md, product and other-chat work"
+  ],
+  "previousView": "history/before-persistent-filters-2026-10-21/index.html",
+  "exclusions": [
+    "Changing any saved personal decision or column width",
+    "Changing proposal, course text, product behavior or roadmap",
+    "Remote storage, new live operations, results, exports or publishing"
+  ]
+}

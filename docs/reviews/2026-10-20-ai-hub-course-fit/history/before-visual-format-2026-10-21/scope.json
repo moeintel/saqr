@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User requested linked details reconciling course topics with what we did, did not do, and recommendations to include or exclude.",
+  "change": "Keep one table; connect concepts to Saqr, distinguish local code/plans/unproven results, add cross-week and source links, reasons and closing evidence.",
+  "affected": [
+    "index.html",
+    "review.css",
+    "build_review.py",
+    "table_recommendations.py",
+    "review.json",
+    "verification.json",
+    "preview.png"
+  ],
+  "exclusions": [
+    "Master and all proposal text",
+    "Course material",
+    "Product code, navigation and settings",
+    "Other-chat retrieval/reranking work",
+    "Model calls, deployment, quizzes, live supplier actions and exports"
+  ]
+}

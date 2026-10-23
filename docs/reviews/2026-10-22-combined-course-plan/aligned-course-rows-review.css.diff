@@ -1,0 +1,75 @@
+--- before/review.css
++++ after/review.css
+@@ -39,7 +39,7 @@
+ .week-label>a{display:flex;align-items:baseline;gap:7px;text-decoration:none;color:var(--navy)}
+ .week-label>a>span{font-size:13px;font-weight:600}
+ .week-label>a>strong{font:750 38px/1.05 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.06em}
+-.week-topic{margin:8px 0 0;padding-top:8px;border-top:1px solid #173b5726;color:var(--navy);font-size:13px;line-height:1.25;font-weight:650;overflow-wrap:break-word}
++.week-topic{margin:8px 0 0;padding-top:8px;border-top:1px solid #173b5726;color:var(--navy);font-size:16px;line-height:1.25;font-weight:650;overflow-wrap:break-word}
+ .week-count{margin:10px 0 0;color:var(--muted);font:11px/1.35 ui-monospace,SFMono-Regular,Consolas,monospace}
+ .topic-row>td{padding:8px 11px;vertical-align:top;text-align:left;background:var(--ivory);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+ .topic-row:first-child>td{border-top:1px solid var(--rule)}
+@@ -54,21 +54,26 @@
+ .point-reference{display:flex;align-items:baseline;flex-wrap:wrap;flex:1;gap:3px 9px;min-width:0;margin:1px 0 0;font:12px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted)}
+ .point-reference>a{color:var(--navy);text-decoration:none;font-weight:750}
+ .relation-label{font:12px/1.3 SaqrCourse,Arial,sans-serif;letter-spacing:.01em;color:var(--muted)}
+-.coverage-badge{display:inline-flex;flex:0 0 auto;align-items:baseline;gap:4px;margin-left:0;padding:0;border:0;background:transparent;color:var(--muted);text-decoration:none;white-space:nowrap;vertical-align:baseline;line-height:1.2}
+-.coverage-badge strong{font:600 11px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--navy)}
+-.coverage-badge span{font:10px/1.2 SaqrCourse,Arial,sans-serif;color:var(--muted)}
++.coverage-badge{display:flex;flex-direction:column;align-items:center;gap:2px;width:78px;margin:0;padding:0;border:0;background:transparent;color:var(--muted);text-align:center;text-decoration:none;white-space:nowrap;line-height:1.2}
++.coverage-badge strong{font:650 12px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--navy)}
++.coverage-badge span{font:9px/1.2 SaqrCourse,Arial,sans-serif;color:var(--muted)}
+ .coverage-badge:hover{text-decoration:underline;text-underline-offset:2px}
+ .concept-body{display:flex;align-items:flex-start;gap:8px;min-width:0;padding-top:1px}
+ .concept-text{flex:1;min-width:0;padding-top:0}
+-.concept-heading{display:flex;align-items:baseline;gap:6px;margin:0 0 5px;line-height:1.3}
++.concept-heading{display:grid;grid-template-columns:minmax(0,1fr) 78px;align-items:start;gap:8px;margin:0 0 5px;line-height:1.3}
+ .cell-lead{display:block;flex:0 1 auto;min-width:0;margin:0;padding-right:0;color:var(--navy);font-size:14px;line-height:1.2;letter-spacing:-.02em;font-weight:750}
+ .cell-lead::before{display:none}
+ .concept-label{display:block;margin:0 0 3px;font-size:10px;font-weight:600;line-height:1.25;color:var(--muted)}
+ .concept-explanation{margin-bottom:5px}
+ .course-focus{padding-top:5px;border-top:1px solid #e3e1d9;font-size:12px;line-height:1.3}
+-.course-focus .sub-bullets{padding-left:16px;list-style:disc}
+-.course-focus .sub-bullets>li+li{margin-top:4px}
+-.course-focus .scan-term{color:var(--navy);font-weight:650}
++.course-points{margin:0;padding:0;list-style:none}
++.course-point{margin:0;padding:2px 0 2px 7px;border-left:2px solid #d6d8d5;overflow-wrap:break-word}
++.course-point+.course-point{margin-top:5px}
++.professor-row-artem{border-left-color:#91a7b8}
++.professor-row-manzoor{border-left-color:#bb8b98}
++.course-focus .scan-term{font-weight:650}
++.course-focus .professor-artem{color:var(--navy)}
++.course-focus .professor-manzoor{color:var(--burgundy)}
+ .concept-copy{margin:0;padding-left:17px;list-style:disc}
+ .concept-copy>li{padding-left:1px;margin:0 0 4px;font-size:12px;line-height:1.25}
+ .concept-copy>li::marker{color:var(--navy);font-size:8px}
+@@ -89,14 +94,16 @@
+ .structured-notes .label-gap{border-left-color:#b5a06b;background:#f3eddf;color:#755d2d}
+ 
+ .field-outline{margin:0}
+-.sub-bullets{margin:0;padding-left:14px;list-style:circle}
+-.sub-bullets>li{margin:0;padding-left:1px;line-height:1.3;overflow-wrap:break-word}
+-.sub-bullets>li+li{margin-top:3px}
++.sub-bullets{margin:0;padding-left:15px;list-style:disc}
++.sub-bullets>li{margin:0;padding-left:2px;line-height:1.35;overflow-wrap:break-word}
++.sub-bullets>li+li{margin-top:4px}
+ .scan-term{color:var(--ink);font-weight:700}
+ .sub-bullets>li::marker{font-size:9px;color:var(--muted)}
+ [data-field="gap"]>.sub-bullets>li::marker{color:var(--gold)}
+ [data-field="done"]>.sub-bullets>li::marker{color:var(--navy)}
+-.value-body .field-outline{margin-top:4px;margin-left:2px;color:var(--ink)}
++.value-body .cell-bullets{padding-left:15px}
++.value-body .field-outline{margin-top:5px;margin-left:0;color:var(--ink)}
++.value-body .sub-bullets{padding-left:14px;list-style:circle}
+ .value-body [data-field="why"]>.sub-bullets>li::marker{color:var(--burgundy)}
+ .action-group{border-left:1px solid #c5aab2;background:transparent}
+ .action-group>.decision-title{border-left:0;margin:0 0 5px;background:#f3e9eb;color:var(--burgundy)}
+@@ -151,7 +158,7 @@
+   .eyebrow{font-size:9px}h1{font-size:23px}.meta{font-size:9px}
+   .index-label{flex-basis:102px;font-size:11px}.week-index-link{min-width:26px;font-size:10px}.index-note{font-size:9px;margin-left:0}
+   thead th{padding:9px 11px;font-size:12px}.topic-row>td{padding:9px}.topic-row>.course-cell{padding:8px}
+-  .week-cell{padding:14px 10px}.week-course,.week-topic{font-size:11px}.week-label>a>span{font-size:11px}.week-label>a>strong{font-size:30px}.week-count{font-size:10px}
++  .week-cell{padding:14px 10px}.week-course{font-size:11px}.week-topic{font-size:14px}.week-label>a>span{font-size:11px}.week-label>a>strong{font-size:30px}.week-count{font-size:10px}
+   .concept-body{gap:7px}.topic-icon{width:32px;height:32px;margin-top:2px}
+   .point-reference{margin-left:1px;font-size:9px;gap:3px 6px}.relation-label{font-size:9px}
+   .coverage-badge{margin-left:0}.coverage-badge strong{font-size:10px}.coverage-badge span{font-size:9px}

@@ -1,0 +1,101 @@
+{
+  "approval_sha256": "554f399e4358826f8a940d1ab3beb5a90bcb4944b7285bb3f3a471c016d452da",
+  "scope": "Approved complete-source review, aligned scan instructions, frozen envelopes and accurate scan errors; named regression/docs/Settings/four-concept synchronization only.",
+  "successors": {
+    "backend/src/saqr/model_service/providers/openai_compatible.py": {
+      "before": "c5afd18123706453b62c60d568d1b1e9c6387fe12cd5982bd6a497e7df6012a6",
+      "after": "e1665675a0f29c8ff9b547904ba2a6998f70fecfc2a0a6965b1a893cbf916fba",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "backend/src/saqr/workflows/market_research.py": {
+      "before": "093981a249265a7f79f919be792533e548667bf100295f0fb19293c6c3d71a45",
+      "after": "82b53204b4bcebc94f39f8498d94f0cd938f8a6a9dd75a04f5f1c20760fde05a",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "backend/src/saqr/workflows/research_review.py": {
+      "before": "4cc56663ac55593c248ff3af12f3ba595be17dff937fcc08ae06913aa04bfd41",
+      "after": "9c565f1102f6be0f79622fd724b4da5ef9f7fa8f1cc0ca173c782435530c1580",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "backend/src/saqr/workflows/research_methods.py": {
+      "before": "e8bfea4add9ce0a181d6ccc5314dbd956e5c644c028299a9ab08484cab75a246",
+      "after": "ca9141f61ede135a25ce2fd74aabb61b7c3b69cfffa52503ebf5085a19158b23",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "tests/unit/test_ifm_answer_phase.py": {
+      "before": "fbe4165146fbf8c8f96db0ef109ff388a8c1e0c56089abb5357d13f542d20337",
+      "after": "14e3c445b3fcfa5376758de3d2bb7af6ae5bfb0a4fd146d224d0a6caa5fe6895",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "tests/unit/test_ifm_draft_latency.py": {
+      "before": "54f82c4e46fc78783e35cb3dad16e87225cbc2dd300ef1064e86a477fbb4759b",
+      "after": "fa52a51842d4bb40b821d4e95810f20327e8b5ffdf8bb9df8cc5f309e8dc9ff8",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "tests/integration/test_draft_format_correction.py": {
+      "before": "b65796cba4edfbc1da617f1111aed2c23a2183658f9a0b8ff6f940072c4c83ef",
+      "after": "c9934796c33bb4c705b7826c124c73e5ba9517fa6c1848ba725fba994f4ce6d1",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "tests/integration/test_native_review_basis_flow.py": {
+      "before": "57f5faf57cde18a6eee10650f25003db173acb1c6245e2cd11b97454c7014720",
+      "after": "125702db79d9db3c787ed5795e7373624c551ec0a93fa16b4c360396c7e378ab",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "AGENTS.md": {
+      "before": "fd4f438a55fab4d7a2c4430b5d0333e363fbebf8ca514a55742ee63122a43582",
+      "after": "0d718ec4810cab4eefb8e140f363955fc0de27079ac3dc5dd4cadb20983e3d3d",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "README.md": {
+      "before": "f7970fc5df7ab7ba693972b579f864f2c5b4cdef082c3a0634e0d17461e00152",
+      "after": "0f0802f689dd957190da99c2a6a3905c7051fddc50c4421ac8c5f97e5d77c84e",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "backend/README.md": {
+      "before": "265582d34fa895c5282844a45bebe48a83c30f7d703b9ebf69452e46af3fbee5",
+      "after": "56f47ad30676c501e804447070d81338b327424baa03e3edc695b8b8c54b950c",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "docs/architecture.md": {
+      "before": "8cfb64b5cd6a2aa5be800022e09b561e53ca1257579dfa58ec9e8c475af77504",
+      "after": "d36ef8e50cbf4247dc2c8e9a514f25526b4214110a586687aeca211a95da25d8",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "7429c7ef2faf682718d5676bfeba1d3a1fb7d4139eb0806a8708f612591c3869",
+      "after": "33e62c41d34276ba639b7b893101d876b1578198963178252acf91259313fb0b",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "web/src/settings-center.js": {
+      "before": "52705408468ed121826bfcfdf49d1628ec1ed763c50256396077f50188a2a1e5",
+      "after": "2cc83df13ec2ff023c57ae2041bffb5a0f60433e67d521c1d93faca1d26d5afc",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "five-agents-concepts.html": {
+      "before": "1ce77760974836c9c8c0e9b200790a3413594190dc1eaf030cd032721d1bb4d2",
+      "after": "d116e55974b04e439983128d72f4190d5732338ae185e5deb9da2c45daf69063",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "web/tests/helpers/local-login-successor.js": {
+      "before": "483cded14ed823bb58d808d705a4835539ffc9f535b013ae8e5c9830cb324d7a",
+      "after": "0f42a2f98111840bf9496e99115ab3569c5f86bb8a9dfed08d39b5031e5858d4",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "web/tests/completion-audit.test.js": {
+      "before": "8f9323013e1f08d2be206e4c024fce3e3418e4c54ebda31ee156c6fd1636feec",
+      "after": "34cc464b097edf8ef81949276d4744b0274a9d83ffb64b676e2dfad0274b4d8e",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "web/tests/requirement-screening.test.js": {
+      "before": "49cd98a4d823cba9b380435f84506ba32def0f932c7b8608896a8fc4f8ac357e",
+      "after": "da4e2d1979878318c9bef9a09e698d10daa5577bd55efd3075b3e37379fa30e3",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    },
+    "docs/reviews/2026-10-23-native-review-basis/index.html": {
+      "before": "04742e6813e6fce15afcd39d9821ef22f91486519602cf79d20f2ba753939403",
+      "after": "423f19b3264e82447a78891a9955f95d52ed4f9b5107b2a648858deae006a91e",
+      "reason": "Explicitly approved complete-source review and required synchronization; original checkpoints retained."
+    }
+  }
+}

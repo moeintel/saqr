@@ -1,0 +1,174 @@
+{
+  "created": "2026-10-19",
+  "updated": "2026-10-20",
+  "status": "Comprehensive Master v2.4 / professor / five-document comparison; editorial rewrite applied",
+  "artifact": "index.html",
+  "artifactSha256": "17c045369cabad54e5aa0521ff303c7fe312c52d56fbfca17cfd6dd9d35da8d6",
+  "masterAuthority": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_4_2026-10-20.md",
+    "version": "2.4",
+    "sha256": "95776f27a1c65ac9d70fe2498bcc42876b36680888484dc29267aa1b805c95db"
+  },
+  "coverage": [
+    {
+      "comment": "01",
+      "topic": "Evidence, existing solutions and the remaining gap",
+      "sections": [
+        2
+      ],
+      "status": "Buyer evidence pending",
+      "technicalNotes": []
+    },
+    {
+      "comment": "02",
+      "topic": "Connect the question to AI in Production",
+      "sections": [
+        3
+      ],
+      "status": "Course connection explained; scope to confirm",
+      "technicalNotes": [
+        "F"
+      ]
+    },
+    {
+      "comment": "03",
+      "topic": "Explain “Concurrent…” and the academic split",
+      "sections": [
+        3
+      ],
+      "status": "Academic split explained",
+      "technicalNotes": [
+        "F"
+      ]
+    },
+    {
+      "comment": "04",
+      "topic": "Explain the proposed method",
+      "sections": [
+        4,
+        9
+      ],
+      "status": "Method and scoring explained; execution pending",
+      "technicalNotes": [
+        "A",
+        "D"
+      ]
+    },
+    {
+      "comment": "05",
+      "topic": "Specify the layers, harness and agent roles",
+      "sections": [
+        5
+      ],
+      "status": "Harness explained; serving depth to confirm",
+      "technicalNotes": [
+        "B"
+      ]
+    },
+    {
+      "comment": "06",
+      "topic": "Make deployment and ownership specific",
+      "sections": [
+        6,
+        11
+      ],
+      "status": "Conditional deployment plan; validation pending",
+      "technicalNotes": [
+        "C"
+      ]
+    },
+    {
+      "comment": "07",
+      "topic": "Tailor the LLMOps / MLOps pipeline",
+      "sections": [
+        8,
+        9
+      ],
+      "status": "Lifecycle explained; operating evidence pending",
+      "technicalNotes": [
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "comment": "08",
+      "topic": "Tailor security and privacy to Saqr",
+      "sections": [
+        10
+      ],
+      "status": "Tailored controls; provider admission pending",
+      "technicalNotes": []
+    }
+  ],
+  "courseArticlePreserved": {
+    "sha256": "5bd47e46b2cf98f7cc3606ffc2c70200fa8274a5c20e37f69777fc8c06292f4e",
+    "status": "Exact eleven-section article unchanged; independent course body"
+  },
+  "preservedPriorVersion": "history/before-master-v2.1-reconciliation-2026-10-20",
+  "notApplied": [
+    "No course bodies, runtime behavior, other-chat work, paid deployment, live controls or exports changed."
+  ],
+  "pendingClarifications": [],
+  "adoptedChanges": 34,
+  "referenceTheme": "/Users/moe/.codex/themes/commercial-centre/reference.css",
+  "record": "docs/governance/implementation/master-v2.4-editorial-adoption-2026-10-20/APPROVED_SCOPE.json",
+  "documentNavigation": {
+    "primaryTabs": [
+      "Master Proposal · AI in Production",
+      "Applied NLP",
+      "Supporting"
+    ],
+    "retainedDocuments": 5,
+    "academicPlan": "Supporting",
+    "previousCourseDraft": "Archived under Supporting",
+    "approvalRecord": "docs/governance/implementation/ai-project-consolidation-2026-10-20/APPROVED_SCOPE.json"
+  },
+  "appliedClarifications": [
+    {
+      "group": "reranking",
+      "title": "Separate proposal status from implementation approval",
+      "status": "Applied in Master v2.2",
+      "changeIds": [
+        "reranking-status",
+        "reranking-roadmap"
+      ]
+    },
+    {
+      "group": "acc",
+      "title": "Name the comparison that tests ACC’s contribution",
+      "status": "Applied in Master v2.2",
+      "changeIds": [
+        "acc-attribution"
+      ]
+    },
+    {
+      "group": "buyer",
+      "title": "Make the three-case buyer check interpretable",
+      "status": "Applied in Master v2.2",
+      "changeIds": [
+        "buyer-metric"
+      ]
+    },
+    {
+      "group": "heldout",
+      "title": "Distinguish reviewer access from system access",
+      "status": "Applied in Master v2.2",
+      "changeIds": [
+        "heldout-inputs",
+        "heldout-reviewers",
+        "heldout-milestone"
+      ]
+    }
+  ],
+  "adoptedChangeGroups": {
+    "priorV2_1BodyReplacements": 14,
+    "priorV2_2BodyReplacements": 7,
+    "currentV2_3BodyReplacements": 13
+  },
+  "editorialRewrite": {
+    "numberedSections": 13,
+    "technicalNotes": 6,
+    "sourceSha256": "95776f27a1c65ac9d70fe2498bcc42876b36680888484dc29267aa1b805c95db"
+  }
+}

@@ -114,7 +114,7 @@ def test_research_first_intake_titles_once_and_keeps_the_original_request(client
     assert saved['research']['state']['conversation'][0]['text'] == MESSAGE
     assert saved['requirements'] == created.json()['requirements']
     assert len(model.calls) == 1
-    assert model.calls[0].prompt_version == 'research-intake-v1-title-v1'
+    assert model.calls[0].prompt_version == 'research-intake-v2-fact-roles-title-v1'
     duplicate = client.post(base+'/agents/research/prepare', json={'message': MESSAGE, 'request_key': 'research-title'})
     assert duplicate.status_code == 200
     assert len(model.calls) == 1

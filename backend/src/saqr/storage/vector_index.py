@@ -16,7 +16,8 @@ _CACHE_LOCK=Lock()
 _MAX_CACHE_BYTES=256*1024*1024
 
 TABLES = {'public_index': ('public_passage_vectors', 'document_id'),
-          'internal_directory': ('directory_passage_vectors', 'record_id')}
+          'internal_directory': ('directory_passage_vectors', 'record_id'),
+          'saved_case': ('case_evidence_vectors', 'evidence_id')}
 
 
 def digest(value):
@@ -51,7 +52,7 @@ def source_id(source):
 def source_binding(source):
     return digest({k: source.get(k) for k in ('directory_record_id', 'index_document_id', 'directory_binding',
         'index_content_hash', 'source_profile_id', 'source_profile_version', 'discovery', 'type', 'retrieved_at',
-        'checked_at', 'fixture', 'directory_scope')} | {'text': digest(source['text'])})
+        'checked_at', 'fixture', 'directory_scope', 'case_evidence_id', 'case_evidence_binding', 'source_case_id')} | {'text': digest(source['text'])})
 
 
 def generation(manifest, source):
@@ -159,7 +160,7 @@ class VectorIndex:
             if not registered or registered['digest']!=manifest.digest:raise EncoderUnavailable('The reviewed manifest has no matching local cache')
             revisions=tuple((r['pool'],r['revision']) for r in connection.execute('SELECT * FROM research_corpus_revisions ORDER BY pool'))
             # Native content/dependency bindings and corpus/access revisions prevent stale reuse.
-            native=digest(sorted((source_id(s),s.get('index_content_hash'),s.get('content_hash'),s.get('directory_binding'),s.get('fixture')) for s in sources))
+            native=digest(sorted((source_id(s),s.get('index_content_hash'),s.get('content_hash'),s.get('directory_binding'),s.get('case_evidence_binding'),s.get('fixture')) for s in sources))
             stat=self.database.path.stat()
             cache_key=(pool,manifest.digest,registered['published_revision'],revisions,native,stat.st_dev,stat.st_ino)
             remaining=max(0,deadline-time.monotonic())

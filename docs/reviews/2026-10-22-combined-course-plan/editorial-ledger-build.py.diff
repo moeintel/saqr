@@ -1,0 +1,11 @@
+--- before/build.py
++++ after/build.py
+@@ -155,7 +155,7 @@
+     if row['choice']=='class':assert shares['class'] and not shares['add_check'] and not shares['later']
+     if row['choice']=='later':assert shares['later']==100
+     row['rowCoverage']={'parts':parts,'percentages':shares,'basis':'Four named parts, 25% each; component coverage, not readiness or effort'}
+-    badge='<a class="coverage-badge" href="#coverage-'+row['anchor']+'" aria-label="'+escape(row['id']+': '+str(shares['exists'])+'% present; four-part coverage below.',quote=True)+'" title="Four mapped parts, 25% each; component coverage, not production readiness."><strong data-row-percentage="exists">'+str(shares['exists'])+'%</strong> <span>applied in Saqr</span></a>'
++    badge='<a class="coverage-badge" style="--coverage:'+str(shares['exists'])+'%" href="#coverage-'+row['anchor']+'" aria-label="'+escape(row['id']+': '+str(shares['exists'])+'% present; four-part coverage below.',quote=True)+'" title="Four mapped parts, 25% each; component coverage, not production readiness."><strong data-row-percentage="exists">'+str(shares['exists'])+'%</strong> <span>applied in Saqr</span></a>'
+     result='<section class="row-coverage row-parts" id="coverage-'+row['anchor']+'"><p class="coverage-explanation">Four listed parts, 25% each. This counts the named parts present, not product completion or readiness.</p>'
+     for key in ('add_check','class','later'):
+         if shares[key]:result+='<p class="row-percent-rest" data-row-percentage="'+key+'">'+str(shares[key])+'% '+escape(ROW_LABELS[key].lower())+'</p>'

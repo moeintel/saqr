@@ -1,0 +1,28 @@
+{
+  "scope": "Actual saved response in a private native copy; the empty-ID correction and review fixtures are authored engineering input, not a fresh model result.",
+  "model_calls": 0,
+  "http_calls": 0,
+  "new_request_bytes": 21500,
+  "allowed_finding_ids": [
+    ""
+  ],
+  "all_original_invented_ids_rejected_by_response_constraint": true,
+  "original_native_deadline_preserved": true,
+  "saved_response_native_rejection": "Update references an unknown saved finding",
+  "authored_empty_id_correction": "native decision validation accepted; final review still required",
+  "authored_finding_count": 2,
+  "authored_candidate_count": 2,
+  "no_real_model_success_claim": true,
+  "correction_request_bytes": 24971,
+  "historical_received_feedback_check": {
+    "scope": "Historical as-of received-failure reconstruction in a rolled-back private native copy; not a live authorization or result.",
+    "model_calls": 0,
+    "http_calls": 0,
+    "actual_received_native_guard_branch": "pass",
+    "native_response_had_http_200": true,
+    "raw_errors_and_caller_canary_absent": true,
+    "all_17_private_copy_actions_restored": true,
+    "original_deadline_unchanged": true,
+    "production_modified": false
+  }
+}

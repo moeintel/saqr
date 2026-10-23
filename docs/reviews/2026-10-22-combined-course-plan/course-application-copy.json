@@ -1,0 +1,600 @@
+{
+  "purpose": "First-person course application and named product exclusions; existing recommendations and personal choices unchanged.",
+  "statusBasis": "Existing recorded 23 October build snapshot. This is a presentation change, not a new implementation audit.",
+  "labels": {
+    "keep": "Core kept",
+    "select": "Partly used",
+    "class": "Class test only",
+    "defer": "Deferred from Saqr"
+  },
+  "rows": {
+    "N01.01": {
+      "application": "I apply the NLP lifecycle through five sourcing roles, structured model requests and saved cases. These components exist locally.",
+      "exclusionType": "keep",
+      "excludedConcept": "NLP lifecycle and applications",
+      "exclusionReason": "I am keeping this core concept: language features need a defined task, evidence and checks inside the sourcing case."
+    },
+    "N01.02": {
+      "application": "I keep model/version records, source references and small test examples to support the language features.",
+      "exclusionType": "select",
+      "excludedConcept": "Unneeded NLP libraries and datasets",
+      "exclusionReason": "I will choose tools and permitted data for a specific Saqr task, rather than install every library or reuse a dataset merely because it appears in class."
+    },
+    "N02.01": {
+      "application": "I split text and enforce input limits before search and model calls.",
+      "exclusionType": "select",
+      "excludedConcept": "Heavy normalization and a custom tokenizer",
+      "exclusionReason": "Prices, units, dates, negatives and source wording must survive. I will keep original evidence and use the existing preparation unless tests expose a gap."
+    },
+    "N02.02": {
+      "application": "I have word search and real-model comparison scripts. The older NLP runner still uses a small word-overlap example.",
+      "exclusionType": "select",
+      "excludedConcept": "A new TF-IDF production search system",
+      "exclusionReason": "I will use simple lexical methods as comparison baselines. Existing BM25 already handles word search; replacing it needs evidence of a useful improvement."
+    },
+    "N02.03": {
+      "application": "I can save messages and reviewed terms. I have not established a trained reply classifier or completed the class comparison.",
+      "exclusionType": "class",
+      "excludedConcept": "Deploying logistic regression as a reply classifier",
+      "exclusionReason": "I will compare rules, model instructions and a small classifier first. A wrong label could hide an important supplier reply."
+    },
+    "N02.04": {
+      "application": "I use structured brief/offer fields, source links and basic extraction. I have not established a trained sequence-labeling model.",
+      "exclusionType": "select",
+      "excludedConcept": "Another sequence-labeling model by default",
+      "exclusionReason": "I will test the existing extraction first. A new model must improve real fields and their source locations enough to justify labeling and upkeep."
+    },
+    "N02.05": {
+      "application": "I use a local meaning-search model with permission-separated search data. It ran in the approved local trial.",
+      "exclusionType": "select",
+      "excludedConcept": "Another embedding model or hosted vector database",
+      "exclusionReason": "The local component already runs. I need independent relevance and cost checks before adding another model or platform."
+    },
+    "N02.06": {
+      "application": "I use search and structured supplier records. Automatic supplier clustering is not built.",
+      "exclusionType": "defer",
+      "excludedConcept": "Text clustering for supplier organization",
+      "exclusionReason": "No demonstrated buyer problem currently needs automatic groups. Reliable search and qualification take priority."
+    },
+    "N02.07": {
+      "application": "I already prepare text locally and run search. I have no completed spaCy/Hugging Face preprocessing comparison.",
+      "exclusionType": "class",
+      "excludedConcept": "Adding both preprocessing frameworks to Saqr",
+      "exclusionReason": "I will use the assigned lab tools, then retain only functions that simplify a real task while preserving source locations, units and negatives."
+    },
+    "N03.01": {
+      "application": "I use a configured text model and trained local search models. I do not build or pre-train their transformer architectures.",
+      "exclusionType": "select",
+      "excludedConcept": "Building or pre-training a transformer",
+      "exclusionReason": "Saqr needs reliable sourcing results from trained models. Building the underlying architecture adds scope without an established buyer benefit."
+    },
+    "N03.02": {
+      "application": "I have instructions, structured responses and search. No trained Saqr classification or labeling result is recorded.",
+      "exclusionType": "class",
+      "excludedConcept": "Deploying a newly fine-tuned classifier or labeler",
+      "exclusionReason": "A small class comparison can establish whether training helps. Product adoption needs independent results; K2 specialization remains later capstone work."
+    },
+    "N04.01": {
+      "application": "I use one replaceable text-model connection. I have not added several generation-model families.",
+      "exclusionType": "defer",
+      "excludedConcept": "Separate statistical or sequence-to-sequence models for each agent",
+      "exclusionReason": "Five roles can share a model. Another model must solve a measured task problem rather than reproduce the syllabus roster."
+    },
+    "N04.02": {
+      "application": "I use role instructions, local schema checks, quote-keyed drafts and bounded review/correction prompts.",
+      "exclusionType": "select",
+      "excludedConcept": "Longer prompts and more examples by default",
+      "exclusionReason": "I will change prompts only when practice cases show an improvement, then freeze them for unseen tests. Extra text increases work and does not prove truth."
+    },
+    "N04.03": {
+      "application": "I use the configured trained model. No completed small-model instruction-tuning result is recorded.",
+      "exclusionType": "class",
+      "excludedConcept": "K2 product instruction tuning and a learned context controller",
+      "exclusionReason": "Required small-model class work stays separate. K2 specialization and learned ACC remain later capstone work."
+    },
+    "N05.01": {
+      "application": "My current document study is English-language. I have not built a translation workflow.",
+      "exclusionType": "defer",
+      "excludedConcept": "Automatic translation and multilingual negotiation",
+      "exclusionReason": "Translation expands the current document scope and may alter commercial terms. I will revisit it when permitted buyer cases show a real need."
+    },
+    "N05.02": {
+      "application": "I retain source-linked reports and original documents. Reliable buyer thread/offer summaries are still planned.",
+      "exclusionType": "select",
+      "excludedConcept": "Unreviewed automatic summaries as final commercial evidence",
+      "exclusionReason": "I will use short summaries to orient the buyer, while original prices, exclusions and revisions remain the basis for actions and decisions."
+    },
+    "N05.03": {
+      "application": "I have structured model responses and reviewed commercial inputs. Raw-reply interpretation and the live Outlook loop are unfinished.",
+      "exclusionType": "select",
+      "excludedConcept": "A separate generative classification/extraction pipeline",
+      "exclusionReason": "I will compare methods within the existing workflow and use the checked one. A message label or extracted fact helps interpretation but does not authorize a supplier commitment."
+    },
+    "N06.01": {
+      "application": "I record provider generation settings and failures. A fair class comparison of decoding strategies has not been completed.",
+      "exclusionType": "class",
+      "excludedConcept": "Adopting beam search or a sampling setting without task evidence",
+      "exclusionReason": "I will compare only supported strategies on a compatible model. The useful setting depends on answer quality and the sourcing task."
+    },
+    "N06.02": {
+      "application": "I have the Model Service connection and local response checks. The two-GPU class server and vLLM results are not yet validated.",
+      "exclusionType": "class",
+      "excludedConcept": "Buying GPUs or adopting every serving engine",
+      "exclusionReason": "The two class GPUs are for learning and measurement. Model fit, useful completion, cost and operating work must guide product hosting."
+    },
+    "N06.03": {
+      "application": "I use the existing text-model connection. Speculative decoding is not integrated.",
+      "exclusionType": "defer",
+      "excludedConcept": "Speculative decoding and its additional draft model",
+      "exclusionReason": "It adds a model and serving work. I will revisit it only if supported and answer generation is the measured bottleneck; assigned lab work remains separate."
+    },
+    "N06.04": {
+      "application": "I use the configured model. No diffusion-model replacement or new generation method has been added.",
+      "exclusionType": "defer",
+      "excludedConcept": "Diffusion-based generation, multi-token prediction and new sparse-model replacements",
+      "exclusionReason": "I will study required experiments separately. A product model change needs better real task results, not novelty alone."
+    },
+    "N07.01": {
+      "application": "I use BM25 word search with source/access checks. Hybrid search is also enabled in the local trial.",
+      "exclusionType": "keep",
+      "excludedConcept": "Inverted indexes, BM25 and search pipelines",
+      "exclusionReason": "I am keeping the search foundation. I will improve it through evidence selection tests rather than rebuild a working index."
+    },
+    "N07.02": {
+      "application": "I have a local matching model, protected vector data and real-model comparison scripts. The older NLP runner still uses a proxy.",
+      "exclusionType": "select",
+      "excludedConcept": "Another vector-search platform or a proxy as final evidence",
+      "exclusionReason": "The real component exists. I need independently judged tests of it, not another platform or substitute scores presented as model results."
+    },
+    "N07.03": {
+      "application": "I ran word/meaning search and applied TinyBERT in the approved local trial. Permitted vector-build checks completed.",
+      "exclusionType": "select",
+      "excludedConcept": "Another retrieval or reranking stage",
+      "exclusionReason": "Existing hybrid components need independent value checks first. Adding stages could increase delay or push useful evidence lower."
+    },
+    "N07.04": {
+      "application": "I have exact quotes, quotation keys and full-source review code. A real draft passed, but only 24 of 33 material review items settled in this snapshot.",
+      "exclusionType": "keep",
+      "excludedConcept": "RAG grounding and source review",
+      "exclusionReason": "I am keeping the core. Citations support traceability; they do not themselves verify a supplier fact or replace complete current review."
+    },
+    "N07.05": {
+      "application": "I have real search-comparison scripts, label formats and labeling guides. Older NLP scores use hand-made examples.",
+      "exclusionType": "keep",
+      "excludedConcept": "Retrieval evaluation",
+      "exclusionReason": "I am keeping both search-quality checks and case-level effects. Small synthetic wins or model self-scores cannot replace independent real-case judgments."
+    },
+    "N07.06": {
+      "application": "I already run SQLite/FTS5 and local meaning search. The Elasticsearch/custom-corpus lab is not completed.",
+      "exclusionType": "class",
+      "excludedConcept": "Elasticsearch or hosted search in the product",
+      "exclusionReason": "I will complete the lab, but a product switch needs a demonstrated limit in current search. Another service adds operation and migration work."
+    },
+    "N08.01": {
+      "application": "I enforce input limits and preserve exact passages, with bounded plans for full-source scans. Current end-to-end review remains incomplete.",
+      "exclusionType": "select",
+      "excludedConcept": "Increasing context length as the default fix",
+      "exclusionReason": "Longer inputs cost more and do not guarantee that changed terms or missing conditions are understood. I will test those failures before expanding inputs."
+    },
+    "N08.02": {
+      "application": "I retain cases in product storage. I have no SSM/Mamba product connection or completed class result.",
+      "exclusionType": "class",
+      "excludedConcept": "Replacing K2 or the case database with SSM/Mamba",
+      "exclusionReason": "Model memory and durable case records solve different problems. I will do the assigned experiment separately before proposing a model change."
+    },
+    "N09.01": {
+      "application": "I have comparison tools, usage records and a prepared four-version controller study.",
+      "exclusionType": "keep",
+      "excludedConcept": "Intrinsic and extrinsic evaluation",
+      "exclusionReason": "I am keeping both feature scores and useful case outcomes. Shared data or tools do not merge the separate course assessments; reuse needs faculty agreement."
+    },
+    "N09.02": {
+      "application": "I can inspect source checks, provisional results, accepted draft steps and failed review/continuation receipts.",
+      "exclusionType": "keep",
+      "excludedConcept": "Human evaluation and error analysis",
+      "exclusionReason": "I am keeping independent human checks for unsupported claims, omissions and false certainty. The answering model cannot be the sole judge of its quality."
+    },
+    "N09.03": {
+      "application": "I apply native case/source permissions and private-search controls. Recorded checks retained 616 owner reads and 616 other-principal denials.",
+      "exclusionType": "keep",
+      "excludedConcept": "Fairness, privacy and robustness checks",
+      "exclusionReason": "I am keeping these checks against buyer criteria and allowed evidence. I will report the tested scope rather than claim universal fairness or security."
+    },
+    "N10.01": {
+      "application": "I use planning, checked actions, saved state and version checks. A native draft passed; the overall research case remains blocked.",
+      "exclusionType": "select",
+      "excludedConcept": "A second planner or agent framework",
+      "exclusionReason": "Existing workflow controls already handle planning and state. I will extend them only for a demonstrated gap, without weakening review or authorization."
+    },
+    "N10.02": {
+      "application": "I use checked tools, buyer limits and sandbox message controls locally. The live Outlook loop is unfinished.",
+      "exclusionType": "select",
+      "excludedConcept": "General-purpose tools beyond the sourcing mandate",
+      "exclusionReason": "Routine exchanges must use checked tools within buyer-approved limits. A model request grants no additional access or authority; exceptions and binding decisions stay with the buyer."
+    },
+    "N10.03": {
+      "application": "I save cases, evidence and versions, with controlled reuse. Unknown source dates remain unknown.",
+      "exclusionType": "select",
+      "excludedConcept": "Unrestricted cross-case memory or training reuse",
+      "exclusionReason": "Stored information does not become current, verified or authorized for training. Reuse must respect current access, source dates and case scope."
+    },
+    "N11.01": {
+      "application": "I use exact quotes, source-suitability rules, support-review code and visible unknowns for supplier evidence.",
+      "exclusionType": "select",
+      "excludedConcept": "A general media fact-checking product",
+      "exclusionReason": "I am transferring the evidence-checking method to sourcing. Media monitoring is a separate product, and website claims still need appropriate supplier confirmation."
+    },
+    "N11.02": {
+      "application": "I have private/public search, bounded collection code and research screens. Local hybrid/TinyBERT ran; the current report remains provisional.",
+      "exclusionType": "select",
+      "excludedConcept": "Open-ended deep research with automatic budget expansion",
+      "exclusionReason": "I need a finite, inspectable sourcing investigation. Wider browsing does not prove complete market coverage or authorize extra work."
+    },
+    "N11.03": {
+      "application": "I have Usage Analyst and structured case/offer records. Cross-case free-text analytics is not built.",
+      "exclusionType": "defer",
+      "excludedConcept": "A cross-case text-analytics model or dashboard",
+      "exclusionReason": "I will record recurring errors manually first. A repeated buyer question must justify the additional model, permissions and maintenance."
+    },
+    "N12.01": {
+      "application": "I have annotation guidance and source-linked records. A representative, independently labeled final corpus is unfinished.",
+      "exclusionType": "keep",
+      "excludedConcept": "Corpus design and task labels",
+      "exclusionReason": "I am keeping this core. Imported supplier records remain Needs review; their presence does not make them trusted labels or a representative test set."
+    },
+    "N12.02": {
+      "application": "I have reviewer guidance and a named trial reviewer. An independent NLP reviewer set is not established.",
+      "exclusionType": "keep",
+      "excludedConcept": "Label-quality checks and inter-annotator agreement",
+      "exclusionReason": "I am keeping the method and will report actual disagreements. Agreement cannot be assumed or manufactured by silently replacing judgments."
+    },
+    "N12.03": {
+      "application": "I have permission rules and a small-study reviewer plan. No crowd-labeling service is connected.",
+      "exclusionType": "defer",
+      "excludedConcept": "Paid crowdsourcing and external release of private supplier data",
+      "exclusionReason": "A small permitted reviewer process fits the current study. Outsourcing needs justified volume and separately approved data release."
+    },
+    "N12.04": {
+      "application": "I have example labels and local evaluation files. The Label Studio/mock-reviewer class workflow is not completed.",
+      "exclusionType": "class",
+      "excludedConcept": "Hosting or buying Label Studio for the product",
+      "exclusionReason": "I will learn the workflow on allowed examples. Simple files remain sufficient until label volume or coordination makes a platform worthwhile."
+    },
+    "N13.01": {
+      "application": "I keep model/configuration records. The exact class GPUs and a supported one- or two-GPU layout are not validated.",
+      "exclusionType": "class",
+      "excludedConcept": "A product roster of every recently released model",
+      "exclusionReason": "I need a feasible class candidate and a justified product model. Five sourcing roles do not require five neural models or experts."
+    },
+    "N13.02": {
+      "application": "I have no Saqr K2 SFT/DPO or learned-ACC result. Those remain later capstone work.",
+      "exclusionType": "defer",
+      "excludedConcept": "Pre-training, K2 SFT/DPO and a learned context controller this semester",
+      "exclusionReason": "These expand the work before current evidence and workflow gaps are closed. Later specialization remains separate from the present product test."
+    },
+    "N13.03": {
+      "application": "I have text-document reading and extraction. Checked image, audio and scan-reading extensions are not established.",
+      "exclusionType": "defer",
+      "excludedConcept": "General audio/image services and voice negotiation",
+      "exclusionReason": "I will first identify offers that cannot be read reliably. A specific document problem must justify OCR or broader multimodal scope."
+    },
+    "N14.01": {
+      "application": "I keep the current evidence and operating limits as the starting point. New techniques have no automatic place in the product.",
+      "exclusionType": "defer",
+      "excludedConcept": "Emerging model techniques without a demonstrated Saqr need",
+      "exclusionReason": "I will compare a technique with the simpler option only when it addresses a real buyer or service problem."
+    },
+    "N14.02": {
+      "application": "I have code, fixture studies and real trial/failure records. The complete course/GPU demonstration is unfinished.",
+      "exclusionType": "keep",
+      "excludedConcept": "Final demonstration and honest reporting",
+      "exclusionReason": "I am keeping the demonstration, including failures and unknowns. The Master does not replace Artem’s separately specified five-section proposal."
+    },
+    "01.03": {
+      "application": "I record search/call duration, usage and failure stages. One native draft took 120.416 seconds; separate diagnostics measured streaming progress.",
+      "exclusionType": "select",
+      "excludedConcept": "Low-level prefill/decode tuning before locating the delay",
+      "exclusionReason": "Provider internals are partly hidden. I will first separate queue, generation and supplier waiting; faster hardware may not address the actual bottleneck."
+    },
+    "02.01": {
+      "application": "I limit online model calls and CPU searches. I do not control the online provider’s GPU memory.",
+      "exclusionType": "class",
+      "excludedConcept": "Owning and sizing a production GPU service now",
+      "exclusionReason": "I will measure long-input fit, memory and simultaneous requests on the class GPUs before any hosting or purchase decision."
+    },
+    "02.05": {
+      "application": "I separate case orchestration from Model Service and external text generation. Accounting recovery passed; complete research review did not.",
+      "exclusionType": "select",
+      "excludedConcept": "Operating a GPU runtime or fleet inside Saqr now",
+      "exclusionReason": "I need clear responsibility for the app, workers, data and model host. A runtime boundary can be applied without taking on fleet operations."
+    },
+    "02.06": {
+      "application": "I have app workers and one text-model connection. I do not run Dynamo’s distributed serving system.",
+      "exclusionType": "defer",
+      "excludedConcept": "Dynamo Router, P/D pools, NIXL, KVBM and Planner",
+      "exclusionReason": "No owned serving fleet or measured placement/transfer problem currently justifies these components. A simpler model connection fits the initial product."
+    },
+    "02.07": {
+      "application": "I use Usage Analyst and receipts to retain attempts, failures, uncertain charges and known not-sent work. Full operating cost is not established.",
+      "exclusionType": "keep",
+      "excludedConcept": "Failure records, observability and prompt-cost analysis",
+      "exclusionReason": "I am keeping these concepts in the existing usage view. I will extend that view instead of creating a second history and accounting system."
+    },
+    "03.02": {
+      "application": "I limit input size; the online provider manages the model’s working memory. Class GPU memory limits are unmeasured.",
+      "exclusionType": "class",
+      "excludedConcept": "A custom PagedAttention or GPU-memory controller",
+      "exclusionReason": "I will first test the serving engine’s supported memory settings. Replacing its memory management adds work without an established product need."
+    },
+    "03.04": {
+      "application": "I reuse shared instructions while keeping case evidence and permissions separate. Model-work reuse has not been measured.",
+      "exclusionType": "class",
+      "excludedConcept": "A separate custom prefix-cache system",
+      "exclusionReason": "One controlled on/off comparison can cover the repeated course topics. Reuse must preserve current evidence and case isolation before product adoption."
+    },
+    "03.05": {
+      "application": "I run TinyBERT through ONNX Runtime on CPU. It was exercised in real research tests.",
+      "exclusionType": "select",
+      "excludedConcept": "TensorRT conversion of the text model",
+      "exclusionReason": "I already use ONNX where it fits. Another conversion must solve a measured delay and preserve quality enough to justify compatibility and upkeep."
+    },
+    "03.06": {
+      "application": "I have call/search timers and a streaming reader. IFM research uses complete buffered replies; the two-GPU load test has not run.",
+      "exclusionType": "class",
+      "excludedConcept": "A separate load-test platform or a speed claim from one request",
+      "exclusionReason": "I will extend existing scripts across short, long and concurrent requests. A single fast response misses failures and busy-period delays."
+    },
+    "04.01": {
+      "application": "I separate workflow, Model Service and recovery. Audited accounting recovery preserved prior model and usage records.",
+      "exclusionType": "select",
+      "excludedConcept": "NVIDIA Dynamo as the sourcing orchestrator",
+      "exclusionReason": "GPU-runtime management and sourcing coordination are different jobs. I will retain the current coordinator and clarify ownership of each boundary."
+    },
+    "04.02": {
+      "application": "I use one text-model connection. I do not control several independently serving copies of the text model.",
+      "exclusionType": "defer",
+      "excludedConcept": "KV-aware routing between model replicas",
+      "exclusionReason": "It needs several full copies and a measured queue or reuse problem. Splitting one model across two GPUs does not create a choice of full replica."
+    },
+    "04.03": {
+      "application": "I use an endpoint that handles input reading and answer generation internally. I have no separate serving pools.",
+      "exclusionType": "defer",
+      "excludedConcept": "Prefill/decode disaggregation",
+      "exclusionReason": "Separate pools add transfers and operating work. I will revisit them only if measured demand exceeds a simpler feasible server."
+    },
+    "04.04": {
+      "application": "I store supplier sources and search vectors. These are distinct from temporary generation memory.",
+      "exclusionType": "defer",
+      "excludedConcept": "NIXL transfers and distributed KV-block management",
+      "exclusionReason": "No justified split serving setup needs those transfers. Search vectors and durable case storage do not create that requirement."
+    },
+    "04.05": {
+      "application": "I use app jobs with saved progress, limits and deadlines. They do not place or scale GPU workers.",
+      "exclusionType": "defer",
+      "excludedConcept": "Planner, Grove placement and elastic GPU-fleet scaling",
+      "exclusionReason": "Two reserved class GPUs can use a fixed allocation. Product demand must justify automated placement and scaling."
+    },
+    "04.06": {
+      "application": "I retain accounted work through local recovery. The subsequent model timeout stopped research without a hidden retry.",
+      "exclusionType": "select",
+      "excludedConcept": "Model-fleet failover as a current product capability",
+      "exclusionReason": "I have not demonstrated remote-worker or host failover. Local recovery checks do not justify building or claiming fleet-level recovery."
+    },
+    "05.01": {
+      "application": "I have CPU search measurements and online text generation. Generation GPU use has not been profiled.",
+      "exclusionType": "class",
+      "excludedConcept": "Custom GPU kernels and collective operations",
+      "exclusionReason": "I need memory, interconnect and model-fit measurements for the class setup first. I will use supported engine operations rather than build low-level kernels."
+    },
+    "05.02": {
+      "application": "I use one text-model connection. Agent roles and CPU scorers are not separate copies of the text model.",
+      "exclusionType": "class",
+      "excludedConcept": "Distributed data-parallel training",
+      "exclusionReason": "The proposed class comparison is inference with full model copies, if each fits. It tests separate-request capacity, not faster completion of one answer."
+    },
+    "05.03": {
+      "application": "I have workflow stages, not a text model split into a GPU pipeline.",
+      "exclusionType": "defer",
+      "excludedConcept": "Pipeline-parallel text serving",
+      "exclusionReason": "I will consider it only for an actual model-fit need and supported layout. Transfers and idle stages can add waiting without buyer value."
+    },
+    "05.05": {
+      "application": "I have bounded queued jobs and due-time checks. Alternative inference scheduling rules have not been compared.",
+      "exclusionType": "select",
+      "excludedConcept": "SJF/EDF scheduling and paid-priority tiers now",
+      "exclusionReason": "I will measure short and long waits first. Simple limits and fairness checks should precede more scheduling rules or customer tiers."
+    },
+    "05.06": {
+      "application": "My context controller responds to case-information problems. It does not change generation batches or GPU capacity.",
+      "exclusionType": "defer",
+      "excludedConcept": "An adaptive batching or SLO controller",
+      "exclusionReason": "Fixed settings from the class tests are simpler initially. I will add automatic control only for measured load and a clear service target, keeping ACC’s role separate."
+    },
+    "06.01": {
+      "application": "I use recoverable sourcing stages. I do not run a pipeline-split text model.",
+      "exclusionType": "defer",
+      "excludedConcept": "Pipeline stages and bubble optimization in the product",
+      "exclusionReason": "Optimizing pipeline idle time only helps an already justified split model. I will not create a pipeline merely to optimize its bubbles."
+    },
+    "06.02": {
+      "application": "I have online generation and CPU search. A two-GPU tensor split is not yet deployed for class.",
+      "exclusionType": "class",
+      "excludedConcept": "Unconditional tensor-parallel production serving",
+      "exclusionReason": "I will test a supported split for a real memory/fit need. Communication can outweigh speed gains, so a split is not automatically a better service."
+    },
+    "06.04": {
+      "application": "I use one online model connection with local CPU search. Combined GPU layouts are not implemented.",
+      "exclusionType": "defer",
+      "excludedConcept": "Hybrid data, tensor and pipeline parallelism",
+      "exclusionReason": "Simpler layouts should be tested first. Combining them adds communication and operating work that current demand has not justified."
+    },
+    "06.05": {
+      "application": "I have provider controls, CPU timings and diagnostics. Drafting and a review batch passed; the next review request timed out before response headers.",
+      "exclusionType": "select",
+      "excludedConcept": "Lower precision chosen on speed alone",
+      "exclusionReason": "I will profile the actual failure separately and test precision only for a hardware constraint. Any saving must preserve acceptable sourcing answers."
+    },
+    "07.01": {
+      "application": "I use research/collection jobs, workers and saved waits. These schedule app work, not a GPU cluster.",
+      "exclusionType": "select",
+      "excludedConcept": "A GPU-cluster scheduler",
+      "exclusionReason": "The immediate need is to show where a case waits and which limit holds it. I do not own a GPU fleet requiring cluster scheduling."
+    },
+    "07.02": {
+      "application": "I run search/ranking models on CPU and use online generation. GPU-sharing tools are not implemented.",
+      "exclusionType": "defer",
+      "excludedConcept": "MPS, MIG and GPU time slicing",
+      "exclusionReason": "A fixed class allocation is simpler. These tools become useful only when competing workloads genuinely need to share compatible hardware."
+    },
+    "07.03": {
+      "application": "I apply case budgets and time/action admission checks locally. A not-sent action charged zero; prior work remained counted.",
+      "exclusionType": "select",
+      "excludedConcept": "Paid-priority tiers before shared-service limits are proven",
+      "exclusionReason": "I will first define buyer/team limits and clear wait/refusal behavior. Per-case budgets alone do not establish fair service under shared demand."
+    },
+    "07.04": {
+      "application": "I use Pause/Stop controls, worker ownership and known/uncertain usage records. Recorded allowances were not reset.",
+      "exclusionType": "select",
+      "excludedConcept": "Hard GPU preemption and guaranteed remote cancellation",
+      "exclusionReason": "Saqr can stop its workflow, but an accepted remote call may still finish or charge. I will reconcile its outcome before any new attempt."
+    },
+    "07.05": {
+      "application": "I have app jobs and local worker controls. Multi-GPU placement is not implemented.",
+      "exclusionType": "defer",
+      "excludedConcept": "Gang placement and automatic GPU-fragmentation management",
+      "exclusionReason": "Two reserved class GPUs can be assigned directly. A placement system needs competing jobs and a demonstrated allocation problem."
+    },
+    "08.02": {
+      "application": "I have app-health/login checks and worker safeguards. A healthy app does not establish model or research-review readiness.",
+      "exclusionType": "keep",
+      "excludedConcept": "Startup, liveness, readiness and draining checks",
+      "exclusionReason": "I am keeping the concept and extending existing checks for the chosen host. Buying a monitoring platform would not itself make shutdown or dependencies safe."
+    },
+    "08.03": {
+      "application": "I reuse checked local search-model files and the ranking session. Overall generation-call timing is recorded.",
+      "exclusionType": "class",
+      "excludedConcept": "Always-on warm production GPU replicas",
+      "exclusionReason": "I will compare cold/warm waits and paid idle time in class. Shorter startup waits must justify the idle bill before product adoption."
+    },
+    "08.04": {
+      "application": "I have versions and usage-preserving recovery procedures. Native accounting recovery succeeded without rewriting old usage.",
+      "exclusionType": "select",
+      "excludedConcept": "Implementing rolling, blue-green, canary and shadow release together",
+      "exclusionReason": "I need one rehearsed release/rollback path initially. Additional methods add operating work; test copies must never duplicate real supplier actions."
+    },
+    "08.09": {
+      "application": "I use buffered requests, schema/quotation checks and failure accounting. A draft and four review batches passed before a later timeout.",
+      "exclusionType": "keep",
+      "excludedConcept": "Worker policies, gateway telemetry and failure testing",
+      "exclusionReason": "I am keeping these methods. Passing code tests does not replace a complete real-model case and target-host/load evidence."
+    },
+    "08.11": {
+      "application": "I configure one text model. Existing CPU search models serve their distinct tasks.",
+      "exclusionType": "defer",
+      "excludedConcept": "Automatic text-model multiplexing",
+      "exclusionReason": "No current requirement for several text models justifies repeated loading, eviction and model-selection complexity."
+    },
+    "08.12": {
+      "application": "I use online generation. I have no owned generation fleet to shut down.",
+      "exclusionType": "defer",
+      "excludedConcept": "Automatic scale-to-zero and paused serving sessions",
+      "exclusionReason": "I must choose a host first. Its actual idle billing, restart delay and recovery behavior must support a useful saving."
+    },
+    "08.13": {
+      "application": "I record usage, failures and incomplete work. Case quotas do not measure model-server capacity.",
+      "exclusionType": "select",
+      "excludedConcept": "Buying spare GPU capacity before measuring demand",
+      "exclusionReason": "I will set useful-completion and waiting targets, measure load, then justify headroom. Guesses cannot establish capacity or its bill."
+    },
+    "09.01": {
+      "application": "I use one generation model behind Model Service. Automatic generation-model selection is not implemented.",
+      "exclusionType": "defer",
+      "excludedConcept": "Switchyard or another automatic model router",
+      "exclusionReason": "Reliable single-model quality and full-case cost come first. A router needs measured differences between suitable model choices."
+    },
+    "09.02": {
+      "application": "I use one text-model connection with saved app jobs. I do not control several full model replicas.",
+      "exclusionType": "defer",
+      "excludedConcept": "Dynamo KV-aware worker routing",
+      "exclusionReason": "It needs several replicas and a measured waiting or reuse problem. Simple sharing is the initial class option if full copies fit."
+    },
+    "09.03": {
+      "application": "I have app limits and call timing. Automatic prefill/decode pool scaling is not implemented.",
+      "exclusionType": "defer",
+      "excludedConcept": "Predictive P/D-pool scaling and proactive Planner control",
+      "exclusionReason": "I need measured demand, startup times and fixed capacity first. Prediction and automatic scaling add failure modes before their benefit is known."
+    },
+    "09.04": {
+      "application": "I have local deployment/rollback guidance and approval rules. An infrastructure-changing DevOps agent is not built.",
+      "exclusionType": "select",
+      "excludedConcept": "An autonomous DevOps agent changing infrastructure",
+      "exclusionReason": "Reviewed scripts and named people can own the initial deployment and recovery. Autonomous changes would expand authority and make incidents harder to inspect."
+    },
+    "10.02": {
+      "application": "I use timeouts, bounded continuation, strict output checks and accounting stops. A timeout retained uncertain charges with no hidden retry.",
+      "exclusionType": "select",
+      "excludedConcept": "Additional breaker and load-shedding layers without a measured gap",
+      "exclusionReason": "I will first test the controls already present. New layers must fix a demonstrated failure; blind retries can duplicate work or charges."
+    },
+    "10.03": {
+      "application": "I have Docker/Compose guidance and local restore checks. Chosen-host Terraform deployment is not validated.",
+      "exclusionType": "select",
+      "excludedConcept": "Terraform as a mandatory product dependency",
+      "exclusionReason": "I will use it if it makes the chosen host easier to review and recreate. A repeatable deployment matters more than the tool name."
+    },
+    "10.04": {
+      "application": "I use a local Docker/Compose setup. Pulumi and a production infrastructure tool are not selected.",
+      "exclusionType": "defer",
+      "excludedConcept": "Pulumi alongside another deployment definition",
+      "exclusionReason": "I need one maintainable deployment path. Duplicate definitions can drift without adding buyer value."
+    },
+    "10.05": {
+      "application": "I use version/access checks and recovery procedures. Accounting recovery verified 100 receipts and preserved 134 earlier model records.",
+      "exclusionType": "keep",
+      "excludedConcept": "Drift checks, human gates and recovery",
+      "exclusionReason": "I am keeping these concepts. A recovery must preserve newer business activity and usage, rather than replace them with an old database state."
+    },
+    "11.01": {
+      "application": "I retain reported/uncertain usage, reservations and not-sent work. Zero recorded AED is an estimate, not proof of free delivery.",
+      "exclusionType": "keep",
+      "excludedConcept": "Input, output, cached-token and complete-case cost accounting",
+      "exclusionReason": "I am keeping cost accounting. The free university API allowance does not remove hosting, operating work, storage or failure costs."
+    },
+    "11.02": {
+      "application": "I have online usage and local CPU search measurements. A commercial GPU break-even result is not established.",
+      "exclusionType": "class",
+      "excludedConcept": "Buying GPUs on assumed API/GPU savings",
+      "exclusionReason": "The class comparison must include demand, startup, idle capacity and operating work. Free class access and busy-GPU timings cannot establish commercial savings."
+    },
+    "11.03": {
+      "application": "I group attempts by agent, task and case in Usage Analyst, including failures and linked retries.",
+      "exclusionType": "keep",
+      "excludedConcept": "Agent token-amplification analysis",
+      "exclusionReason": "I am keeping this in the existing usage view. The next value is explaining repeated work and full-case cost, not a second accounting system."
+    },
+    "11.05": {
+      "application": "I apply case budgets, reservations and retained charges. Recovery passed; a later timeout reservation remained uncertain usage.",
+      "exclusionType": "select",
+      "excludedConcept": "An autonomous cost agent controlling the whole bill",
+      "exclusionReason": "I need accurate costs, useful forecasts, alerts and a named spending owner first. Current case limits do not cap every infrastructure bill."
+    },
+    "12.01": {
+      "application": "I have five sourcing roles and shared case/budget controls. The lecture’s operating roles are not extra sourcing agents.",
+      "exclusionType": "select",
+      "excludedConcept": "Three autonomous DevOps, Reliability and Cost agents",
+      "exclusionReason": "I will assign these operating duties to named people and reviewed scripts initially. They are responsibilities to cover, not three more sourcing roles."
+    },
+    "12.03": {
+      "application": "I use qualification checks, deterministic commercial calculations, buyer-weighted rankings and early research screening.",
+      "exclusionType": "keep",
+      "excludedConcept": "Arbitration, mandatory floors and buyer priorities",
+      "exclusionReason": "I am keeping the principle: check must-haves before ranking eligible offers. A low price cannot compensate for failed or unknown mandatory conditions."
+    },
+    "12.04": {
+      "application": "I use buyer limits, sandbox messages and uncertain-send reconciliation locally. Live Outlook communication remains incomplete.",
+      "exclusionType": "select",
+      "excludedConcept": "Autonomous final award, rejection or other binding decisions",
+      "exclusionReason": "Routine exchanges are planned within an approved mandate. Material exceptions, commitments and final decisions stay with the buyer; Saqr communicates an approved outcome."
+    }
+  }
+}

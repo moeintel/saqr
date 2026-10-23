@@ -1,0 +1,414 @@
+{
+  "date": "2026-10-21",
+  "courseScan": "live-source-inventory.json",
+  "courseScanSha256": "30179a9541c16009c037945a27dd80c1588041c565bd94f7d84b360cc94ed5c3",
+  "basis": "Lessons 1–13 scanned; available lab lists; selected Week 8 slides. Week 8 body/deck titles and Week 14 locked link rechecked 21 October.",
+  "week14": "Locked; public outline only",
+  "conceptGroups": 80,
+  "weeks": [
+    {
+      "week": 1,
+      "title": "Intro to the Production AI Lifecycle",
+      "concepts": [
+        {
+          "id": "01.01",
+          "title": "Production lifecycle & inference harness"
+        },
+        {
+          "id": "01.02",
+          "title": "Transformer, tokens & attention"
+        },
+        {
+          "id": "01.03",
+          "title": "Prefill / decode & bottlenecks"
+        },
+        {
+          "id": "01.04",
+          "title": "KV cache, prefix reuse & placement"
+        },
+        {
+          "id": "01.05",
+          "title": "Parallelism, MoE & disaggregation overview"
+        },
+        {
+          "id": "01.06",
+          "title": "SLO, throughput & goodput"
+        },
+        {
+          "id": "01.07",
+          "title": "MLflow, experiment tracking, registry & releases"
+        }
+      ]
+    },
+    {
+      "week": 2,
+      "title": "Modern AI Inference: From Model to Serving Engine",
+      "concepts": [
+        {
+          "id": "02.01",
+          "title": "GPU memory & KV growth"
+        },
+        {
+          "id": "02.02",
+          "title": "Continuous batching"
+        },
+        {
+          "id": "02.03",
+          "title": "PagedAttention"
+        },
+        {
+          "id": "02.04",
+          "title": "Prefix caching & long context"
+        },
+        {
+          "id": "02.05",
+          "title": "Engine vs runtime"
+        },
+        {
+          "id": "02.06",
+          "title": "Router, P/D, NIXL, KVBM & Planner"
+        },
+        {
+          "id": "02.07",
+          "title": "Failure, observability & prompt cost"
+        }
+      ]
+    },
+    {
+      "week": 3,
+      "title": "vLLM and Dynamo Session 1",
+      "concepts": [
+        {
+          "id": "03.01",
+          "title": "Fair serving benchmark"
+        },
+        {
+          "id": "03.02",
+          "title": "PagedAttention & memory reuse"
+        },
+        {
+          "id": "03.03",
+          "title": "Continuous batching & chunked prefill"
+        },
+        {
+          "id": "03.04",
+          "title": "Automatic prefix caching"
+        },
+        {
+          "id": "03.05",
+          "title": "TensorRT, compilation & ONNX"
+        },
+        {
+          "id": "03.06",
+          "title": "Lab load matrix & streaming metrics"
+        }
+      ]
+    },
+    {
+      "week": 4,
+      "title": "vLLM and Dynamo Session 2",
+      "concepts": [
+        {
+          "id": "04.01",
+          "title": "Engine / Dynamo runtime boundary"
+        },
+        {
+          "id": "04.02",
+          "title": "KV-aware routing"
+        },
+        {
+          "id": "04.03",
+          "title": "Prefill/decode disaggregation"
+        },
+        {
+          "id": "04.04",
+          "title": "NIXL & KV block management"
+        },
+        {
+          "id": "04.05",
+          "title": "Planner, Grove/placement & elastic scaling"
+        },
+        {
+          "id": "04.06",
+          "title": "Fleet failures & agentic load"
+        }
+      ]
+    },
+    {
+      "week": 5,
+      "title": "Parallelism Techniques for Training and Inference",
+      "concepts": [
+        {
+          "id": "05.01",
+          "title": "GPU anatomy, tensors & collectives"
+        },
+        {
+          "id": "05.02",
+          "title": "Data parallelism"
+        },
+        {
+          "id": "05.03",
+          "title": "Pipeline parallelism"
+        },
+        {
+          "id": "05.04",
+          "title": "Lab 08 engine selection & KV routing"
+        },
+        {
+          "id": "05.05",
+          "title": "FIFO, SJF, priority & EDF"
+        },
+        {
+          "id": "05.06",
+          "title": "Adaptive batching / SLO controller"
+        }
+      ]
+    },
+    {
+      "week": 6,
+      "title": "Parallelism Session 2: Pipeline, Tensor and Mixture of Experts",
+      "concepts": [
+        {
+          "id": "06.01",
+          "title": "Pipeline stages & bubbles"
+        },
+        {
+          "id": "06.02",
+          "title": "Tensor parallelism"
+        },
+        {
+          "id": "06.03",
+          "title": "MoE, expert parallelism & all-to-all"
+        },
+        {
+          "id": "06.04",
+          "title": "Hybrid parallelism & topology"
+        },
+        {
+          "id": "06.05",
+          "title": "Profiling, precision & debugging"
+        }
+      ]
+    },
+    {
+      "week": 7,
+      "title": "AI Grid: Resource Pooling, Scheduling and Orchestration",
+      "concepts": [
+        {
+          "id": "07.01",
+          "title": "Cluster / request / engine schedulers"
+        },
+        {
+          "id": "07.02",
+          "title": "Time slicing, MPS & MIG"
+        },
+        {
+          "id": "07.03",
+          "title": "Quotas, priorities & admission"
+        },
+        {
+          "id": "07.04",
+          "title": "Preemption & cancellation"
+        },
+        {
+          "id": "07.05",
+          "title": "Gang placement, fragmentation & topology"
+        }
+      ]
+    },
+    {
+      "week": 8,
+      "title": "Production Model Serving and Inference Fleets",
+      "concepts": [
+        {
+          "id": "08.01",
+          "title": "Engine, model server, platform & replica"
+        },
+        {
+          "id": "08.02",
+          "title": "Startup, liveness, readiness & draining"
+        },
+        {
+          "id": "08.03",
+          "title": "Cold starts, warm replicas & startup budget"
+        },
+        {
+          "id": "08.04",
+          "title": "Rolling, blue-green, canary, shadow & rollback"
+        },
+        {
+          "id": "08.05",
+          "title": "Model choice, classifiers, cascade & fallback"
+        },
+        {
+          "id": "08.06",
+          "title": "Cache mechanisms & semantic similarity thresholds"
+        },
+        {
+          "id": "08.07",
+          "title": "RAG, top-K, reranking, adaptive retrieval & packing"
+        },
+        {
+          "id": "08.08",
+          "title": "Cost minimization with quality/latency constraints"
+        },
+        {
+          "id": "08.09",
+          "title": "Worker policies, gateway telemetry & failure tests"
+        },
+        {
+          "id": "08.10",
+          "title": "LoRA adapters"
+        },
+        {
+          "id": "08.11",
+          "title": "Model multiplexing"
+        },
+        {
+          "id": "08.12",
+          "title": "Scale to zero / paused sessions"
+        },
+        {
+          "id": "08.13",
+          "title": "Capacity, target utilization & failure headroom"
+        }
+      ]
+    },
+    {
+      "week": 9,
+      "title": "Routing in the Real World: Switchyard and Dynamo",
+      "concepts": [
+        {
+          "id": "09.01",
+          "title": "Switchyard / model routing"
+        },
+        {
+          "id": "09.02",
+          "title": "Dynamo / KV-aware worker routing"
+        },
+        {
+          "id": "09.03",
+          "title": "P/D pools, Planner & proactive scaling"
+        },
+        {
+          "id": "09.04",
+          "title": "DevOps agent & guarded changes"
+        }
+      ]
+    },
+    {
+      "week": 10,
+      "title": "Reliability and Infrastructure as Code",
+      "concepts": [
+        {
+          "id": "10.01",
+          "title": "SLI, SLO, SLA, error budget & burn"
+        },
+        {
+          "id": "10.02",
+          "title": "Timeout, retry, breaker & load shedding"
+        },
+        {
+          "id": "10.03",
+          "title": "Terraform plan / apply / state"
+        },
+        {
+          "id": "10.04",
+          "title": "Pulumi"
+        },
+        {
+          "id": "10.05",
+          "title": "Drift, human gates & recovery"
+        }
+      ]
+    },
+    {
+      "week": 11,
+      "title": "The Token Economy: How It Works",
+      "concepts": [
+        {
+          "id": "11.01",
+          "title": "Input, output, cached tokens & cost"
+        },
+        {
+          "id": "11.02",
+          "title": "Utilization, idle capacity & API/GPU break-even"
+        },
+        {
+          "id": "11.03",
+          "title": "Agent token amplification"
+        },
+        {
+          "id": "11.04",
+          "title": "Caching, batching, quantization & routing tradeoffs"
+        },
+        {
+          "id": "11.05",
+          "title": "Cost agent, allowance & budget decisions"
+        }
+      ]
+    },
+    {
+      "week": 12,
+      "title": "Bringing It Together: One Service, Three Agents",
+      "concepts": [
+        {
+          "id": "12.01",
+          "title": "One service, DevOps/Reliability/Cost roles"
+        },
+        {
+          "id": "12.02",
+          "title": "Concurrent proposals & stale observations"
+        },
+        {
+          "id": "12.03",
+          "title": "Arbitration, floors/ceilings & priorities"
+        },
+        {
+          "id": "12.04",
+          "title": "Human quality gate & reversible plan"
+        }
+      ]
+    },
+    {
+      "week": 13,
+      "title": "A Full Agentic System",
+      "concepts": [
+        {
+          "id": "13.01",
+          "title": "Planner / orchestrator & specialist execution"
+        },
+        {
+          "id": "13.02",
+          "title": "Scoped tools & least privilege"
+        },
+        {
+          "id": "13.03",
+          "title": "Runbook memory, freshness & provenance"
+        },
+        {
+          "id": "13.04",
+          "title": "Human gates for quality, spend & effects"
+        },
+        {
+          "id": "13.05",
+          "title": "Outcome/regression evaluation & audited autonomy"
+        }
+      ]
+    },
+    {
+      "week": 14,
+      "title": "Final Project Demonstration and Technical Defense",
+      "concepts": [
+        {
+          "id": "14.01",
+          "title": "Normal / peak / failure demonstration"
+        },
+        {
+          "id": "14.02",
+          "title": "Technical defence & tradeoffs"
+        }
+      ]
+    }
+  ]
+}

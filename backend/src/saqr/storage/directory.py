@@ -394,11 +394,32 @@ class InternalDirectory:
 
     @staticmethod
     def _search_text(kind,fields):
-        keys={'Suppliers':['Supplier Name','Legal Name','Primary Category','Products or Services','Areas Served','Confirmation Basis'],
+        keys={'Suppliers':['Supplier Name','Legal Name','Primary Category','Products or Services','Areas Served'],
               'Evidence':['Source Title','Exact Passage or Observation'],
               'Capabilities':['Statement','Service or Product','Area or Location','Conditions or Exclusions'],
               'Knowledge':['Title','Category','Service or Product','Area or Location','Reusable Content','Applies When','Exceptions or Limits']}
-        return '\n'.join(str(fields[k]) for k in keys.get(kind,[]) if fields.get(k))
+        values=[]
+        if kind=='Suppliers':
+            try:number=read_json(fields.get('Notes'),{}).get('erp_supplier_number')
+            except (ValueError,TypeError,AttributeError):number=None
+            if number:values.append('Supplier number: '+str(number))
+        for key in keys.get(kind,[]):
+            value=str(fields.get(key) or '').strip()
+            if value and value.casefold()!='not provided in the erp export.':values.append(value)
+        # City is retained as address provenance, never an Areas Served claim.
+        if kind=='Suppliers' and fields.get('City'):values.append('Office address city: '+fields['City'])
+        return '\n'.join(values)
+
+    def rebuild_search_projection(self,connection=None):
+        """Explicit disposable maintenance; never edits native fields, versions or source dates."""
+        from saqr.workflows.research_retrieval import passages
+        with (nullcontext(connection) if connection is not None else self.database.transaction()) as c:
+            rows=c.execute('SELECT id,kind,payload_json FROM directory_records WHERE archived=0').fetchall()
+            c.execute('DELETE FROM directory_passages')
+            for row in rows:
+                text=self._search_text(row['kind'],read_json(row['payload_json']))
+                c.executemany('INSERT INTO directory_passages VALUES (?,?,?)',[(row['id'],str(a),p) for a,p in passages(text)])
+        return len(rows)
 
     def archive(self,record_id,expected_version):
         with self.database.transaction() as c:
@@ -540,22 +561,27 @@ class InternalDirectory:
         children=([row['supplier_id']] if row['supplier_id'] else [])+[r['target_id'] for r in refs.get(record_id,[]) if not r['relation'].startswith('Replaces ')]
         return all(self._eligible(child,records,refs,seen|{record_id},retired) for child in children)
 
-    def _research_inventory(self,*,case_id=None,data_class='recorded',category=None,area=None):
+    def _research_inventory(self,*,case_id=None,data_class='recorded',category=None,area=None,ids=None,meaningful_leads=False):
         records,grants,refs=self._all();allowed=[];retired=self._superseded_ids()
+        hints=self._service_hints(category,area) if meaningful_leads else None
         for row in records.values():
+            if ids is not None and row['id'] not in ids:continue
             if row['kind'] not in SEARCH_KINDS or (row['data_label']=='development_fixture')!=(data_class=='fixture'):continue
             if not self._readable(row['id'],self.principal_id,records,grants,refs) or not self._eligible(row['id'],records,refs,retired=retired):continue
             if case_id and (case_id not in self._case_ids(self.principal_id) or not self._shareable(row['id'],case_id,records,grants,refs)):continue
             if not self._scope_matches(row,records,category,area):continue
+            if hints and not self._has_service_clue(row,records,hints):continue
             allowed.append(row['id'])
         return records,refs,allowed
 
-    def search(self,query,*,case_id=None,data_class='recorded',category=None,area=None,limit=8):
+    def search(self,query,*,case_id=None,data_class='recorded',category=None,area=None,limit=8,meaningful_leads=False,ids=None):
         if not 1<=limit<=100:raise ValueError('Use a bounded search limit')
         terms=list(dict.fromkeys(re.findall(r'[^\W_]{3,}',query.casefold())))[:32]
+        scope_terms=set(re.findall(r'[^\W_]{3,}',(area or '').casefold()))
+        terms=[t for t in terms if t not in scope_terms and t not in {'supplier','suppliers','find','need','looking','provide','provided','export','not'}]
         if not terms:return []
         with self.database.read_snapshot() as c:
-            records,refs,allowed=self._research_inventory(case_id=case_id,data_class=data_class,category=category,area=area)
+            records,refs,allowed=self._research_inventory(case_id=case_id,data_class=data_class,category=category,area=area,meaningful_leads=meaningful_leads,ids=ids)
             if not allowed:return []
             # Permission/scope eligibility is applied before ranking and limiting.
             match=' OR '.join('"'+t+'"' for t in terms)
@@ -571,27 +597,55 @@ class InternalDirectory:
                 hits.append(view)
             return hits
 
+    def _service_hints(self,category,area):
+        from saqr.storage.supplier_index import SupplierIndex
+        _,config=SupplierIndex(self.database).configuration()
+        if (category,area)!=(config.category,config.area):return None
+        generic={'event','events','corporate','conference','coverage','service','services','supplier','suppliers','find','hire'}
+        words=set(re.findall(r'[^\W_]{4,}',(' '.join([config.purchase,*config.automatic_discovery.service_terms])).casefold()))-generic
+        # Reviewed vocabulary and ordinary suffix variants, never an inferred supplier fact.
+        return {word[:-1] if word.endswith('y') and len(word)>5 else word.rstrip('s') for word in words}
+
+    @staticmethod
+    def _has_service_clue(row,records,hints):
+        fields=read_json(row['payload_json']);parent=read_json(records[row['supplier_id']]['payload_json']) if row['supplier_id'] else fields
+        description=parent.get('Products or Services') or ''
+        substantive=bool(description.strip() and description.strip().casefold() not in {'not provided in the erp export.','unknown','unconfirmed','not provided'})
+        # Real descriptions remain eligible for semantic matches without requiring identical keywords.
+        if substantive:return True
+        keys={'Suppliers':['Supplier Name','Legal Name','Primary Category'],
+            'Evidence':['Exact Passage or Observation'],
+            'Capabilities':['Statement','Service or Product'],
+            'Knowledge':['Title','Service or Product','Reusable Content']}
+        text=' '.join(str(fields.get(k) or '') for k in keys.get(row['kind'],[]))+' '+str(parent.get('Supplier Name') or '')
+        words=re.findall(r'[^\W_]+',text.casefold())
+        return any((word.startswith(hint) if len(hint)>4 else word==hint) for word in words for hint in hints)
+
     @staticmethod
     def _scope_matches(row,records,category,area):
         fields=read_json(row['payload_json']);parent=read_json(records[row['supplier_id']]['payload_json']) if row['supplier_id'] else fields
         cat=fields.get('Category') or fields.get('Primary Category') or parent.get('Primary Category')
+        labels={' '.join(v.casefold().split()) for v in re.split(r'[;\n]+',cat or '') if v.strip()}
+        requested=' '.join((category or '').casefold().split())
+        if requested and labels and requested not in labels:return False
+        # Unknown category/area stays a possible lead; actual retrieval must find a meaningful clue.
+        # An explicitly different saved service area remains excluded. Office City is not used here.
         location=fields.get('Area or Location') or parent.get('Areas Served')
-        if category and (not cat or cat.casefold()!=category.casefold()):return False
-        if area and (not location or not re.search(r'(?<!\w)'+re.escape(area.casefold())+r'(?!\w)',location.casefold())):return False
+        if area and location and not re.search(r'(?<!\w)'+re.escape(area.casefold())+r'(?!\w)',location.casefold()):return False
         return True
 
-    def research_sources(self,case_id,query,*,category=None,area=None,limit=8):
+    def research_sources(self,case_id,query,*,category=None,area=None,limit=8,meaningful_leads=False,ids=None):
         with self.database.read_snapshot():
-            return self._research_sources(case_id,query,category=category,area=area,limit=limit)
+            return self._research_sources(case_id,query,category=category,area=area,limit=limit,meaningful_leads=meaningful_leads,ids=ids)
 
-    def _research_sources(self,case_id,query,*,category=None,area=None,limit=8):
+    def _research_sources(self,case_id,query,*,category=None,area=None,limit=8,meaningful_leads=False,ids=None):
         case=self.database.fetch_one('SELECT * FROM cases WHERE id=?',(case_id,))
         if not case or case_id not in self._case_ids(self.principal_id):return []
         scope={'category':case['category'] if category is None else category,'area':case['jurisdiction'] if area is None else area}
-        hits=self.search(query,case_id=case_id,data_class='fixture' if case['data_label']=='development_fixture' else 'recorded',category=scope['category'],area=scope['area'],limit=limit)
-        return self._sources(hits,case_id,scope)
+        hits=self.search(query,case_id=case_id,data_class='fixture' if case['data_label']=='development_fixture' else 'recorded',category=scope['category'],area=scope['area'],limit=limit,meaningful_leads=meaningful_leads,ids=ids)
+        return self._sources(hits,case_id,scope,meaningful_leads=meaningful_leads)
 
-    def _sources(self,hits,case_id,scope):
+    def _sources(self,hits,case_id,scope,*,meaningful_leads=False):
         records,_,_=self._all();sources=[]
         for hit in hits:
             fields=hit['fields'];parent=read_json(records[hit['supplier_id']]['payload_json']) if hit['supplier_id'] else fields if hit['kind']=='Suppliers' else {}
@@ -603,25 +657,30 @@ class InternalDirectory:
                 if original['valid_until']:expiry=min(filter(None,[expiry,original['valid_until']]))
             text=self._search_text(hit['kind'],fields)
             sources.append({'id':hit['id'],'directory_record_id':hit['id'],'directory_binding':hit['binding'],'directory_actor_id':self.principal_id,
-                'directory_case_id':case_id,'directory_kind':hit['kind'],'bm25_rank':hit.get('bm25_rank'),'directory_scope':scope,'url':'','title':fields.get('Source Title') or fields.get('Title') or parent.get('Supplier Name') or hit['reference'],
+                'directory_case_id':case_id,'directory_kind':hit['kind'],**({'directory_meaningful_lead':True} if meaningful_leads else {}),'bm25_rank':hit.get('bm25_rank'),'directory_scope':scope,'url':'','title':fields.get('Source Title') or fields.get('Title') or parent.get('Supplier Name') or hit['reference'],
                 'text':text,'type':'historical_record','extractor':'internal-directory-v1','retrieved_at':observed,'valid_until':expiry,
                 'evidence_status':'unresolved','expired':False,'request_conditions_match':False,
+                **({'lead_basis':'Saved identity/evidence contains a service clue, or a substantive saved service description; current capability remains unconfirmed.'} if meaningful_leads else {}),
                 'supplier_name':parent.get('Supplier Name'),'supplier_website':parent.get('Website'),
+                'scope_status':'possible_lead_coverage_unknown' if not (fields.get('Area or Location') or parent.get('Areas Served')) else 'saved_area_requires_review',
+                'directory_supplier_id':hit['supplier_id'] or hit['id'],
+                'supplier_reference':supplier_browse_values(parent,hit['reference']).get('supplier_number') if parent else None,
+                'areas_served':fields.get('Area or Location') or parent.get('Areas Served'),
                 'source_family':'supplier','fixture':hit['data_label']=='development_fixture',
                 'content_hash':hashlib.sha256(text.encode()).hexdigest(),
                 'retrieval_passage':{'text':hit['passage'],'start':int(hit['locator']),'end':int(hit['locator'])+len(hit['passage'])} if hit.get('passage') else None})
         return sources
 
-    def research_inventory(self,*,case_id=None,fixture=False,category=None,area=None,ids=None):
+    def research_inventory(self,*,case_id=None,fixture=False,category=None,area=None,ids=None,meaningful_leads=False):
         from saqr.model_service.embeddings import EncoderUnavailable
         with self.database.read_snapshot():
-            records,refs,allowed=self._research_inventory(case_id=case_id,data_class='fixture' if fixture else 'recorded',category=category,area=area)
+            records,refs,allowed=self._research_inventory(case_id=case_id,data_class='fixture' if fixture else 'recorded',category=category,area=area,ids=ids,meaningful_leads=meaningful_leads)
             if len(allowed)>5000:raise EncoderUnavailable('Permitted directory inventory exceeds the finite vector source allowance')
             if ids is not None:allowed = set(allowed) & set(ids)
             hits=[]
             for ident in sorted(allowed):
                 view=self._view(records[ident],refs.get(ident));view['binding']=hashlib.sha256(json_text(self._binding(ident,records,refs)).encode()).hexdigest();hits.append(view)
-            sources=self._sources(hits,case_id or '',{'category':category,'area':area})
+            sources=self._sources(hits,case_id or '',{'category':category,'area':area},meaningful_leads=meaningful_leads)
             if sum(len(s['text'].encode()) for s in sources)>67108864:
                 raise EncoderUnavailable('Permitted directory text exceeds finite vector input allowance')
             return sources
@@ -638,6 +697,7 @@ class InternalDirectory:
                     and bool(source.get('fixture'))==(row['data_label']=='development_fixture')
                     and source.get('directory_scope',{'category':case['category'],'area':case['jurisdiction']})==scope
                     and self._scope_matches(row,records,scope['category'],scope['area'])
+                    and (not source.get('directory_meaningful_lead') or not self._service_hints(scope['category'],scope['area']) or self._has_service_clue(row,records,self._service_hints(scope['category'],scope['area'])))
                     and source.get('text')==self._search_text(row['kind'],read_json(row['payload_json']))
                     and self._readable(ident,self.principal_id,records,grants,refs) and self._eligible(ident,records,refs)
                     and source['directory_case_id'] in self._case_ids(self.principal_id)

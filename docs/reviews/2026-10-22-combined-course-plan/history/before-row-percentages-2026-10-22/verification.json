@@ -1,0 +1,50 @@
+{
+  "status": "Passed: all 98 plain-copy rows, source wording, percentages, single-view navigation and preservation checks",
+  "nlpWeeks": 14,
+  "nlpConcepts": 47,
+  "aiProductionPointsCovered": 80,
+  "renderedRows": 98,
+  "renderedFields": 1176,
+  "relationships": {
+    "shared": 13,
+    "related": 23,
+    "nlp": 11,
+    "production": 51
+  },
+  "masterExact": true,
+  "protectedFilesExact": 798,
+  "concurrentChangesNotWrittenByThisTask": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/providers/transport.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "backend/src/saqr/workflows/unified_research.py",
+    "docs/architecture.md",
+    "five-agents-concepts.html",
+    "web/src/settings-center.js"
+  ],
+  "filesWrittenOutsideNewReview": [],
+  "noRuntimeModelOrCollectionAction": true,
+  "noSavedChoicesChanged": true,
+  "browserProof": "plain-browser-proof.json",
+  "editorialReview": "plain-wording-review.json",
+  "percentageMethod": "Shares of 98 review rows; not readiness, effort or feature completion",
+  "coverageCounts": {
+    "partial": 29,
+    "exists": 19,
+    "class": 19,
+    "later": 27,
+    "add": 4
+  },
+  "sourceSnapshotRetained": true,
+  "sourceDetailsExact": true,
+  "savedChoicesFiltersAndWidthsExact": true,
+  "protectedFilesForThisRevision": 1178,
+  "protectedChangesForThisRevision": [],
+  "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-plain-wording-2026-10-22",
+  "noProductOrProposalChanges": true
+}

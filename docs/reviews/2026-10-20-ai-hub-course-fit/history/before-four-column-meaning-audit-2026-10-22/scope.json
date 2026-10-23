@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-22",
+  "authorization": "Make columns two and three as simple as four and five; preserve saved choices, filters, column widths and Master.",
+  "change": "Give every concept a plain label and short explanation. Keep its original lecture name under Course name. Replace technical build summaries with Has now and Not yet, without claiming new results or changing the recorded build checkpoint.",
+  "affected": [
+    "index.html",
+    "review.json",
+    "build_review.py",
+    "simple_concepts_build.py",
+    "scope.json",
+    "verification.json",
+    "simple-concepts-build-audit.json",
+    "simple-concepts-build-baseline.json",
+    "preview.png"
+  ],
+  "preserved": [
+    "All eighty original course names/meanings and weekly order",
+    "Columns four, five and six byte-for-byte before controls initialize",
+    "All existing structured concept data and expanded technical details",
+    "Recommendation categories, choices, filters, widths, stylesheet and scripts",
+    "Master v2.5, course files, product and other-chat work"
+  ],
+  "previousView": "history/before-simple-concepts-build-2026-10-22/index.html",
+  "exclusions": [
+    "New build-status promotion or refreshed trial results",
+    "Changing recommendations or personal decisions",
+    "Master, course text, product, architecture or other-chat edits",
+    "New columns, width changes, live calls, supplier contact or exports"
+  ]
+}

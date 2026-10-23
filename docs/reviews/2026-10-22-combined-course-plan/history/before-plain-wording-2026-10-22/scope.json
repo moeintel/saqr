@@ -1,0 +1,50 @@
+{
+  "request": "Do the same AI in Production course-plan exercise while adding or identifying overlap with Applied NLP.",
+  "change": "New separate two-course decision table; 47 NLP syllabus subdivisions, explicit same-topic/related distinctions and links to all 80 Production points. Unmatched Production topics remain available.",
+  "files": [
+    "topics.py",
+    "build.py",
+    "nlp-syllabus.json",
+    "index.html",
+    "review.css",
+    "column-resize.js",
+    "view.js",
+    "combined-map.json",
+    "coverage.json",
+    "baseline.json",
+    "verification.json",
+    "scope.json",
+    "browser-proof.json",
+    "preferences-before.json",
+    "preferences-check.json",
+    "preview.png"
+  ],
+  "preserved": [
+    "Liked repository course-plan page and all its sources",
+    "Original 80-point course table",
+    "Saved choices, filters and original column widths",
+    "Master v2.5 and course text",
+    "Five Agent Concept and other-chat code/runtime"
+  ],
+  "sourceLimits": [
+    "Applied NLP: stored official syllabus including lab assessment details; full current LMS lesson bodies were not scanned.",
+    "AI in Production: saved signed-in 20 October review; Week 14 public outline only.",
+    "Course relationships are reasoned mappings, not faculty approval or identical assessment requirements."
+  ],
+  "proposedOnly": [
+    "Task-level language additions and independent evaluation",
+    "Class experiments and conditional adoption",
+    "Any later model, OCR, translation, training or infrastructure work"
+  ],
+  "noExecution": [
+    "No model, retrieval, crawl, mailbox, external message, purchase or training run",
+    "No proposal revision or preference update"
+  ],
+  "version": "New review; no prior version replaced",
+  "layoutRevision": {
+    "scope": "single-view-scope.json",
+    "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-single-view-2026-10-22",
+    "contentAndRecommendationsUnchanged": true,
+    "layout": "One continuous comparison; week links only scroll"
+  }
+}

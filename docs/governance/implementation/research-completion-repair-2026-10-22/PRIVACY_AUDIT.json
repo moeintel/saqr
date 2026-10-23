@@ -1,0 +1,38 @@
+{
+  "status": "pass",
+  "native_tables_compared": 90,
+  "all_native_tables_unchanged": true,
+  "owner_directory_records_unchanged": 2414,
+  "owner_suppliers_unchanged": 616,
+  "owner_reads": 616,
+  "other_principal_denials": 616,
+  "other_active_principals_tested": 1,
+  "total_other_principal_denials": 616,
+  "needs_review_preserved": true,
+  "hybrid": "on",
+  "tinybert": "on under existing recorded-data trial",
+  "historical_case_status": "failed",
+  "historical_actions_unchanged": 41,
+  "historical_raw_remaining_unchanged": 844.762362,
+  "legacy_unverified_time_reusable_seconds": 0,
+  "source_dates_deadline_allowances_and_charges_unchanged": true,
+  "new_model_calls": 0,
+  "new_http_acquisition": 0,
+  "supplier_messages": 0,
+  "purchases": 0,
+  "grants_changed": 0,
+  "active_research": 0,
+  "health": {
+    "status": "ok",
+    "product": "Saqr",
+    "authentication": {
+      "mode": "local",
+      "ready": true
+    }
+  },
+  "locked_master_sha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0",
+  "locked_architecture_assets_verified": [
+    "docs/design/architecture-style/reference.svg",
+    "docs/design/architecture-style/reference.png"
+  ]
+}

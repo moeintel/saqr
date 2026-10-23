@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-21",
+  "authorization": "Multi-select header filters; preserve saved choices, resizable columns and Master.",
+  "before": "One category per header.",
+  "after": "Checkbox menus in headers four and six. Add + Test shows either category; the headers still intersect.",
+  "semantics": {
+    "withinHeader": "OR",
+    "betweenHeaders": "AND",
+    "emptySelection": "All",
+    "reset": "Show all in either menu; week links and the empty-result button clear both filters.",
+    "persistence": "Both filter sets are stored independently in saqr.course-fit.filters.v1 and restored on refresh/reopen. Existing decisions and width preferences are unchanged."
+  },
+  "copyFieldsUnchanged": 738,
+  "weeks": 14,
+  "concepts": 80,
+  "columns": 6,
+  "resizeScriptUnchanged": true,
+  "structuredReviewUnchanged": true,
+  "masterMatchesLock": true,
+  "browserCheck": {
+    "status": "Passed",
+    "recommendationFiltersRestoredAfterRefresh": [
+      "add",
+      "test"
+    ],
+    "visibleConcepts": 38,
+    "bothHeaderSetsPersistAfterRefresh": true,
+    "reopeningInSeparateBrowserTabRestoresSameSelections": true,
+    "independentHeaderClearSurvivesRefresh": true,
+    "clearedAllStateSurvivesRefresh": true,
+    "originalFilterSelectionsRestoredAtEnd": true,
+    "original80PersonalDecisionsUnchanged": true,
+    "personalDecisionsNotModifiedDuringTesting": true,
+    "savedColumnWidthsUnchanged": true,
+    "resizeHandles": 5,
+    "copyFields": 738,
+    "weekHeadersAndRowAlignmentCorrect": true,
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "temporaryReopenTabClosed": true,
+    "preview": "preview.png"
+  }
+}

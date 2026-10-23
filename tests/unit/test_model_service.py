@@ -76,7 +76,37 @@ def test_request_timeout_overrides_provider_default(monkeypatch) -> None:
     assert seen["body"]["chat_template_kwargs"] == {"reasoning_effort": "low"}
 
 
-@pytest.mark.parametrize('content,finish_reason', [('not json','stop'), ('{}','length'), ([], 'stop')])
+def test_ifm_sampling_follows_publisher_recipe_without_changing_other_providers():
+    from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
+    request=ModelRequest('research_plan','Return valid JSON',{},reasoning_effort='high')
+    for name in ['IFM/K2-Horizon-375B-A23B','fixture-model']:
+        body=OpenAICompatibleProvider(base_url='https://fixture.invalid',api_key='fixture',model_id=name).request_body(request)
+        if name.startswith('IFM/'):
+            assert body['temperature']==1 and body['top_p']==.95
+            assert body.get('response_format') is None
+        else:assert body['temperature']==0 and 'top_p' not in body
+        assert body['chat_template_kwargs']['reasoning_effort']=='high'
+
+
+def test_ifm_schema_dialect_preserves_constant_meaning_without_mutating_request():
+    from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
+    schema={'type':'object','properties':{'kind':{'const':'read'},'enabled':{'const':True}}}
+    request=ModelRequest('research_intake','Return valid JSON',schema)
+    body=OpenAICompatibleProvider(base_url='https://fixture.invalid',api_key='fixture',model_id='IFM/K2-Horizon-375B-A23B').request_body(request)
+    properties=body['response_format']['json_schema']['schema']['properties']
+    assert properties=={'kind':{'type':'string','enum':['read']},'enabled':{'type':'boolean','enum':[True]}}
+    assert schema['properties']['kind']=={'const':'read'}
+
+
+def test_ifm_schema_capacity_is_checked_before_transport():
+    from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
+    request=ModelRequest('research_plan','Return JSON',{'type':'object','properties':{'value':{'type':'string','enum':['x'*5001]}}})
+    provider=OpenAICompatibleProvider(base_url='https://fixture.invalid',api_key='fixture',model_id='IFM/K2-Horizon-375B-A23B')
+    with pytest.raises(ModelUnavailable,match='vocabulary allowance') as caught:provider.request_body(request)
+    assert caught.value.attribution['not_sent']
+
+
+@pytest.mark.parametrize('content,finish_reason', [('not json','stop'), ('{}','length'), ([], 'stop'), ('{"ok":true,"ok":false}','stop'), ('{"value":NaN}','stop')])
 def test_failed_response_retains_configured_identity_and_observed_usage(monkeypatch, content, finish_reason):
     class Response:
         def __enter__(self): return self

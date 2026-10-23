@@ -1,0 +1,32 @@
+--- a/web/src/ai-project/project-body.css
++++ b/web/src/ai-project/project-body.css
+@@ -1,7 +1,18 @@
+ /* Approved desktop body layout. Header, stationary artwork rail, tabs and shell retain their existing styles. */
+ @media screen and (min-width:961px) {
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace {
++    --project-index-width:clamp(180px,16vw,240px);
++    --project-frame-gap:20px;
++  }
+   .global-view:has([data-semantic-body="true"]) .sourcing-workspace .sourcing-panels {
+     background:transparent!important;box-shadow:none!important;border:0!important;
++    margin:10px -24px 0!important;padding:0 0 72px!important;
++  }
++  .global-view:has([data-semantic-body="true"]) .sourcing-workspace[data-freeze-header="true"] :is(.implementation-navigation,.production-navigation,.sourcing-panels > .sourcing-navigation) {
++    position:fixed!important;top:var(--sourcing-index-top)!important;left:var(--sourcing-index-left)!important;
++    width:var(--sourcing-index-width)!important;margin:0!important;z-index:100!important;
++    max-height:calc(100dvh - var(--header-h,0px) - var(--sourcing-frozen-header-h,0px) - var(--dock-h,0px) - 20px)!important;
++    overflow:auto!important;
+   }
+   .global-view:has([data-semantic-body="true"]) .sourcing-workspace .sourcing-panel {
+     position:relative;z-index:1;container-type:inline-size;
+--- a/web/tests/project-body-layout.test.js
++++ b/web/tests/project-body-layout.test.js
+@@ -14,6 +14,8 @@
+ 
+ test('the approved shared body resources remain complete and load before the workspace mounts',()=>{
+   const manifest=JSON.parse(readFileSync(new URL('ACTIVE_COPY_MANIFEST.json',record)));
++  const widthCorrection=JSON.parse(readFileSync(new URL('docs/governance/implementation/project-reading-width-correction-2026-10-19/ACTIVE_COPY_MANIFEST.json',root)));
++  Object.assign(manifest.files,widthCorrection.files);
+   const app=new URL('web/src/ai-project/',root);
+   for(const [path,file] of Object.entries(manifest.files))assert.equal(hash(readFileSync(new URL(path,app))),file.sha256,path);
+   const html=readFileSync(new URL('index.html',app),'utf8');

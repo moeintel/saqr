@@ -1,0 +1,92 @@
+{
+  "status": "approved repair implemented and repository checks passed; real-model revalidation not run",
+  "direct_regressions": 24,
+  "web_tests": 605,
+  "web_syntax": "pass",
+  "web_build": "pass",
+  "saved_response_probe": {
+    "original_real_failure_bytes": 29306,
+    "repaired_complete_prompt_bytes": 24932,
+    "required_quotes_retained": true,
+    "public_failed_items": 1,
+    "public_passages": 3,
+    "private_sources_transmitted": 0,
+    "raw_reviewer_prose_transmitted": 0,
+    "preserved_before_code_reproduces_overflow": true,
+    "model_calls": 0,
+    "database": "private disposable native copy"
+  },
+  "original_native_run": {
+    "status": "pass",
+    "original_research_state_unchanged": true,
+    "counted_actions_unchanged": 13,
+    "original_deadline_unchanged": true,
+    "expired_test_not_resumed": true,
+    "env_unchanged": true
+  },
+  "privacy": {
+    "status": "pass",
+    "private_directory_records_unchanged": 2414,
+    "private_supplier_count": 616,
+    "owner_only_access": "pass",
+    "other_principal_denied": 616,
+    "needs_review_preserved": true,
+    "outbox_and_commercial_records_unchanged": true,
+    "hybrid": "on",
+    "tinybert": "on, explicit local experiment",
+    "model_calls_observed": 14,
+    "private_sources_transmitted": 0,
+    "privacy_proofs": "pass",
+    "private_source_class_dates_and_grants_unchanged": true
+  },
+  "retrieval_configuration": "Existing approved local hybrid and applied TinyBERT remain on; examples unchanged",
+  "scope": "Three workflow files plus tests, current docs and four research/team concept views. Other eight and locked references unchanged.",
+  "live_test": "Original deadline expired at 10:32 Dubai, 22 October; no reset/continuation/model call. A fresh bounded saved-only test needs explicit authorization.",
+  "excluded": [
+    "No crawling",
+    "No ERP edits or sharing",
+    "No supplier messages or purchases",
+    "No new provider, retrieval promotion, role, UI redesign or proposal revision"
+  ],
+  "backend": {
+    "passed": 1266,
+    "warnings": 3,
+    "seconds": 333.38
+  },
+  "envelope_audit": {
+    "status": "pass",
+    "required_quote_occurrences_represented": 4,
+    "failed_public_items_complete": 1,
+    "all_required_update_quote_refs_retained": true,
+    "selected_passages_original_substrings_only": true,
+    "private_native_ids_and_supplier_names_absent": true,
+    "no_source_merging_or_stitching": true,
+    "model_calls": 0,
+    "production_writes": 0
+  },
+  "runtime": {
+    "status": "pass",
+    "health": "ok; local authentication ready",
+    "roles": {
+      "api": "normal module command, no temporary observer",
+      "collection": "normal module command, no temporary observer",
+      "retrieval": "normal module command, no temporary observer",
+      "research": "normal module command, no temporary observer"
+    },
+    "new_model_calls": 0,
+    "new_public_http_attempts": 0,
+    "research_not_resumed": true,
+    "active_research_actions": 0
+  },
+  "scope_audit": {
+    "status": "pass",
+    "preexisting_files": 6562,
+    "unrelated_files_unchanged": 6545,
+    "approved_existing_successors": 11,
+    "other_eight_concepts_exact": true,
+    "explicit_new_files": 1,
+    "concurrent_external_new_files": 37,
+    "concurrent_external_changed_files": 6
+  },
+  "concurrent_work": "Separate course-guide files were observed and left untouched; their exact observation is recorded separately, not approved as part of this repair."
+}

@@ -1,0 +1,956 @@
+{
+  "date": "2026-10-22",
+  "authorization": "Separate product needs, built checks and optional class experiments; simplify decisions and preserve all saved intent.",
+  "weeks": 14,
+  "concepts": 80,
+  "workTypes": {
+    "need": {
+      "label": "Saqr needs this",
+      "count": 19
+    },
+    "check": {
+      "label": "Built—check / finish",
+      "count": 23
+    },
+    "class": {
+      "label": "Optional class test",
+      "count": 29
+    },
+    "defer": {
+      "label": "Not needed now",
+      "count": 9
+    }
+  },
+  "records": {
+    "01.01": {
+      "title": "Production lifecycle & inference harness",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "01.02": {
+      "title": "Transformer, tokens & attention",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "01.03": {
+      "title": "Prefill / decode & bottlenecks",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "01.04": {
+      "title": "KV cache, prefix reuse & placement",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "01.05": {
+      "title": "Parallelism, MoE & disaggregation overview",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "01.06": {
+      "title": "SLO, throughput & goodput",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "01.07": {
+      "title": "MLflow, experiment tracking, registry & releases",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "02.01": {
+      "title": "GPU memory & KV growth",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "02.02": {
+      "title": "Continuous batching",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "02.03": {
+      "title": "PagedAttention",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "02.04": {
+      "title": "Prefix caching & long context",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "02.05": {
+      "title": "Engine vs runtime",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "02.06": {
+      "title": "Router, P/D, NIXL, KVBM & Planner",
+      "previousRecommendation": "Later",
+      "previousCategory": "later",
+      "workType": "defer",
+      "workLabel": "Not needed now",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "02.07": {
+      "title": "Failure, observability & prompt cost",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "03.01": {
+      "title": "Fair serving benchmark",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "03.02": {
+      "title": "PagedAttention & memory reuse",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "03.03": {
+      "title": "Continuous batching & chunked prefill",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "03.04": {
+      "title": "Automatic prefix caching",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "03.05": {
+      "title": "TensorRT, compilation & ONNX",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "03.06": {
+      "title": "Lab load matrix & streaming metrics",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "04.01": {
+      "title": "Engine / Dynamo runtime boundary",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "04.02": {
+      "title": "KV-aware routing",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "04.03": {
+      "title": "Prefill/decode disaggregation",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "04.04": {
+      "title": "NIXL & KV block management",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "04.05": {
+      "title": "Planner, Grove/placement & elastic scaling",
+      "previousRecommendation": "Later",
+      "previousCategory": "later",
+      "workType": "defer",
+      "workLabel": "Not needed now",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "04.06": {
+      "title": "Fleet failures & agentic load",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "05.01": {
+      "title": "GPU anatomy, tensors & collectives",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "05.02": {
+      "title": "Data parallelism",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "05.03": {
+      "title": "Pipeline parallelism",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "05.04": {
+      "title": "Lab 08 engine selection & KV routing",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "05.05": {
+      "title": "FIFO, SJF, priority & EDF",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "05.06": {
+      "title": "Adaptive batching / SLO controller",
+      "previousRecommendation": "Later",
+      "previousCategory": "later",
+      "workType": "defer",
+      "workLabel": "Not needed now",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "06.01": {
+      "title": "Pipeline stages & bubbles",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "06.02": {
+      "title": "Tensor parallelism",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "06.03": {
+      "title": "MoE, expert parallelism & all-to-all",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "06.04": {
+      "title": "Hybrid parallelism & topology",
+      "previousRecommendation": "Later",
+      "previousCategory": "later",
+      "workType": "defer",
+      "workLabel": "Not needed now",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "06.05": {
+      "title": "Profiling, precision & debugging",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "07.01": {
+      "title": "Cluster / request / engine schedulers",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "07.02": {
+      "title": "Time slicing, MPS & MIG",
+      "previousRecommendation": "Later",
+      "previousCategory": "later",
+      "workType": "defer",
+      "workLabel": "Not needed now",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "07.03": {
+      "title": "Quotas, priorities & admission",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "07.04": {
+      "title": "Preemption & cancellation",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "07.05": {
+      "title": "Gang placement, fragmentation & topology",
+      "previousRecommendation": "Skip",
+      "previousCategory": "skip",
+      "workType": "defer",
+      "workLabel": "Not needed now",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "08.01": {
+      "title": "Engine, model server, platform & replica",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "08.02": {
+      "title": "Startup, liveness, readiness & draining",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "08.03": {
+      "title": "Cold starts, warm replicas & startup budget",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "08.04": {
+      "title": "Rolling, blue-green, canary, shadow & rollback",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "08.05": {
+      "title": "Model choice, classifiers, cascade & fallback",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "08.06": {
+      "title": "Cache mechanisms & semantic similarity thresholds",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "08.07": {
+      "title": "RAG, top-K, reranking, adaptive retrieval & packing",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "08.08": {
+      "title": "Cost minimization with quality/latency constraints",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "08.09": {
+      "title": "Worker policies, gateway telemetry & failure tests",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "08.10": {
+      "title": "LoRA adapters",
+      "previousRecommendation": "Later",
+      "previousCategory": "later",
+      "workType": "defer",
+      "workLabel": "Not needed now",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "08.11": {
+      "title": "Model multiplexing",
+      "previousRecommendation": "Later",
+      "previousCategory": "later",
+      "workType": "defer",
+      "workLabel": "Not needed now",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "08.12": {
+      "title": "Scale to zero / paused sessions",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "08.13": {
+      "title": "Capacity, target utilization & failure headroom",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "09.01": {
+      "title": "Switchyard / model routing",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "09.02": {
+      "title": "Dynamo / KV-aware worker routing",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "09.03": {
+      "title": "P/D pools, Planner & proactive scaling",
+      "previousRecommendation": "Later",
+      "previousCategory": "later",
+      "workType": "defer",
+      "workLabel": "Not needed now",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "09.04": {
+      "title": "DevOps agent & guarded changes",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "10.01": {
+      "title": "SLI, SLO, SLA, error budget & burn",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "10.02": {
+      "title": "Timeout, retry, breaker & load shedding",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "10.03": {
+      "title": "Terraform plan / apply / state",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "10.04": {
+      "title": "Pulumi",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "10.05": {
+      "title": "Drift, human gates & recovery",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "11.01": {
+      "title": "Input, output, cached tokens & cost",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "11.02": {
+      "title": "Utilization, idle capacity & API/GPU break-even",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "11.03": {
+      "title": "Agent token amplification",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "11.04": {
+      "title": "Caching, batching, quantization & routing tradeoffs",
+      "previousRecommendation": "Test first",
+      "previousCategory": "test",
+      "workType": "class",
+      "workLabel": "Optional class test",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "11.05": {
+      "title": "Cost agent, allowance & budget decisions",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "12.01": {
+      "title": "One service, DevOps/Reliability/Cost roles",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "12.02": {
+      "title": "Concurrent proposals & stale observations",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "12.03": {
+      "title": "Arbitration, floors/ceilings & priorities",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "12.04": {
+      "title": "Human quality gate & reversible plan",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "13.01": {
+      "title": "Planner / orchestrator & specialist execution",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "13.02": {
+      "title": "Scoped tools & least privilege",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "13.03": {
+      "title": "Runbook memory, freshness & provenance",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "check",
+      "workLabel": "Built—check / finish",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "13.04": {
+      "title": "Human gates for quality, spend & effects",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "13.05": {
+      "title": "Outcome/regression evaluation & audited autonomy",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "14.01": {
+      "title": "Normal / peak / failure demonstration",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    },
+    "14.02": {
+      "title": "Technical defence & tradeoffs",
+      "previousRecommendation": "Use in Saqr",
+      "previousCategory": "use",
+      "workType": "need",
+      "workLabel": "Saqr needs this",
+      "actionUnchanged": true,
+      "buildStatusUnchanged": true,
+      "tradeoffUnchanged": true
+    }
+  },
+  "definitions": {
+    "need": "A product capability, operational responsibility or measurement still needs work; existing foundations may already be partial.",
+    "check": "Existing local capability to retain and verify/complete. Related advanced tools are not all implemented. No new feature choice is required.",
+    "classExperiment": "Optional technique or comparison within the already planned class work, conditional on hardware/model/host. Does not adopt production infrastructure.",
+    "defer": "No current implementation recommended, including launch-excluded infrastructure and later capstone work."
+  },
+  "choices": {
+    "standard": [
+      "Use in Saqr",
+      "Try in class",
+      "Later",
+      "Skip"
+    ],
+    "emptyBuiltDeferred": "Not required; value remains empty and initialization saves nothing.",
+    "previousTest": "Keep raw test and original Test first wording until the user replaces it; never convert it to class or use automatically.",
+    "previousLearning": "Keep raw learn and original Learn only wording.",
+    "priorRawAliases": "Retain add/keep/provider data, with the established Use display. No forced migration.",
+    "writeKey": "saqr.course-fit.decisions.v3",
+    "fallbackReadKeys": [
+      "saqr.course-fit.decisions.v2",
+      "saqr.course-fit.decisions.v1"
+    ]
+  },
+  "filters": {
+    "writeKey": "saqr.course-fit.filters.v4",
+    "fallbackReadKeys": [
+      "saqr.course-fit.filters.v3",
+      "saqr.course-fit.filters.v2",
+      "saqr.course-fit.filters.v1"
+    ],
+    "legacyMembership": "Saved old recommendation filters match data-previous-recommendation, so visible rows are preserved exactly. They appear as Saved filter until cleared.",
+    "previousCategoryCounts": {
+      "use": 41,
+      "test": 30,
+      "later": 8,
+      "skip": 1
+    },
+    "multiSelect": "OR within a header; AND between headers; selected personal test/learn retains explicit legacy categories."
+  },
+  "preservation": {
+    "unchangedCopyFields": 738,
+    "columnTwoThreeFiveAndPersonalCellsByteIdentical": true,
+    "allConcreteActionsAndConditionsUnchanged": true,
+    "nonclassificationConceptDataUnchanged": true,
+    "stylesheetAndResizeScriptByteIdentical": true,
+    "priorViewsAndAuditsPreserved": true,
+    "masterMatchesLock": true,
+    "buildAuditNotRefreshed": true
+  },
+  "browserCheck": {
+    "result": "Passed",
+    "savedChoicesBeforeAndAfter": [
+      [
+        "decision-concept-01-01",
+        "use"
+      ],
+      [
+        "decision-concept-01-02",
+        "later"
+      ],
+      [
+        "decision-concept-01-03",
+        "use"
+      ],
+      [
+        "decision-concept-01-04",
+        "later"
+      ],
+      [
+        "decision-concept-01-05",
+        "test"
+      ],
+      [
+        "decision-concept-01-06",
+        "use"
+      ],
+      [
+        "decision-concept-01-07",
+        "use"
+      ],
+      [
+        "decision-concept-02-02",
+        "use"
+      ],
+      [
+        "decision-concept-02-03",
+        "use"
+      ]
+    ],
+    "savedChoiceCount": 9,
+    "testFirstPreserved": {
+      "value": "test",
+      "label": "Test first",
+      "notConvertedToClass": true
+    },
+    "newChoice": "Try in class; value class",
+    "builtDeferredDefault": "Not required; value remains empty; 31 unassigned built/deferred rows",
+    "initialAndFinalFilters": {
+      "recommendations": [],
+      "personal": []
+    },
+    "multiSelect": "Built/check + Optional class showed 52 rows, retained on refresh; restored initial All afterward.",
+    "weekRowSpansAligned": true,
+    "savedWidthsBeforeAndAfter": [
+      "9.78993%",
+      "14.8433%",
+      "19.0036%",
+      "19.7528%",
+      "25.6097%",
+      "11.0006%"
+    ],
+    "renderedFields": 818,
+    "resizeHandles": 5,
+    "horizontalOverflow": false,
+    "consoleErrors": [],
+    "screenshot": "preview.png",
+    "visualCheck": "Class experiment, existing RAG/cache checks and product need displayed together; decision labels fit the unchanged widths."
+  },
+  "focusedTests": {
+    "command": "node --test decision-controls.test.cjs",
+    "passed": 6,
+    "covers": [
+      "Raw saved-intent preservation, including Test first and Learn only",
+      "Exact old recommendation-filter membership across new groups",
+      "Multi-select persistence and intersection of headers",
+      "No automatic choices or initialization writes",
+      "Version precedence and malformed-data recovery"
+    ]
+  },
+  "concurrentExternalChangesObserved": []
+}

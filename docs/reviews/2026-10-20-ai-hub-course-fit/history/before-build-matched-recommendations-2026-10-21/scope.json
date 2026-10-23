@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-21",
+  "authorization": "User requested checking/updating column three against the latest Saqr build including the other chat’s Market Research, vectors and reranking, keeping layout and Master unchanged.",
+  "change": "Refresh all eighty build-status entries with current-code/recorded-trial facts and remaining gaps; update relevant source links and the build summary. Preserve column two, four and five content, compact subrows and existing layout.",
+  "affected": [
+    "index.html",
+    "review.css: column-three text styles and long-term wrapping",
+    "build_review.py",
+    "current_build_status.py",
+    "review.json",
+    "build-audit.json",
+    "focused-current-build-tests.log",
+    "scope.json",
+    "verification.json",
+    "preview.png",
+    "current-build-baseline.json"
+  ],
+  "preserved": [
+    "Column two wording, order and bullet markers",
+    "Column four recommendations and column five evidence wording",
+    "Fourteen week groups, eighty subrows, theme, widths, density and fixed header",
+    "Master, course text and product code/behavior/settings/navigation",
+    "Other-chat implementation including runtime activation, vectors and reranking",
+    "Current research counts, budgets and release boundaries"
+  ],
+  "previousView": "history/before-current-build-column-three-2026-10-21/index.html",
+  "exclusions": [
+    "Runtime changes or defect fixes",
+    "New model/HTTP calls, acquisition, mail or purchases",
+    "Proposal changes or retrieval-quality promotion",
+    "Publishing/commits/exports"
+  ]
+}

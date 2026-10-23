@@ -1,0 +1,42 @@
+{
+  "status": "PROPOSED_NOT_APPLIED",
+  "files": {
+    "index.html": "64b71837e153b9a1fb0ddd1ff1ab4d3aa8c5ec41d31874d74e60606e30652a42",
+    "architecture.svg": "c750377bb8cb14d1890857e64eebb4d7811c3948bd310d101c8e9db892401105",
+    "architecture.png": "e2eab99be9d616eaf07100dade78bfa66cb352d8044cda2b95d722de5e55fea8",
+    "SOURCE.diff": "3fe73130191aea0b0097c21fab67146d4d9c058447efba9baa03321ba314d3f8",
+    "TESTS.diff": "979bfab508025a2b3db907fa69b4c419d93370dcd80d494fd9c1bac597267f80",
+    "NEW_TEST.py": "eb5c51de37c57862193105608df14ac36cbf7a94d18ce1240ca6f31a7f4d5684",
+    "PROPOSAL.json": "37e0a06929cc5d9f727b97df24e26644ab7236a1bf0997ddb43c938c99c52406",
+    "TEST_BOUNDS.json": "1bfbfafdb67b2c45ff98657975010aeaeaca5f644479fe7c40245699dea6490d",
+    "AFFECTED_REPRESENTATIONS.json": "c23ce482d753ebe260c08d2d21e069dfac1f3b28c7a243b294cbd07bf6278b6f",
+    "OFFLINE_PROBE.json": "10a98b31a2998338c5d45c31dd6184903041c3d22ec3a234acb3471078e3bc93",
+    "VERIFICATION.json": "1f72ee332ac905441fa26898ca535ec9b2d7f305420d2673b2778363aaf9ca4c",
+    "SOURCE_BEFORE.json": "644aa59b503b441d5a2b539e96c51759bbf4474197f06bfe5a38288f19b2bf48",
+    "SOURCE_CANDIDATE.json": "8b28d3b403369d530cbc71875703f031f49dd35410e1757d080e7ae362a321d0",
+    "TESTS_BEFORE.json": "90988d39cd1c97618e2e5739cb0335beb244e63386b4904fa60294d00ffe9cbb",
+    "TEST_CANDIDATE.json": "f18779ef4a35f57db55defd5869f31b390cd4493ae62e8089c5228285f6596a2",
+    "REPRESENTATIONS_BEFORE.json": "76bb72a4725200752d5bb28d9aa87b9e479550209b7ba1561909185ff09c4c4f",
+    "RUNTIME_SOURCE_BEFORE.json": "4ec337c44599bfeeb6071389843c002a117e00cde79fb1b8a2c226a4d609f3f2",
+    "LOCKED_BEFORE.json": "584c761643ecb79fd21faf915f701506bb2b1aa93c1162639441ba872f668810",
+    "CONCEPT_BEFORE.json": "01f2cc65402b098a24504aedeffc949f4d6df1206d3bddd91ec1083b108308af",
+    "NATIVE_BASELINE.json": "dfe48b5b03f2d2f1f24ff8c1c10e66da83c43033d3f8a5364619d51c27a3af2a",
+    "focused-final.xml": "b570f539e9167f2940ffbc0b5d78ea6eb18f73955cf99dc225801d3f22428525"
+  },
+  "source_files": {
+    "backend/src/saqr/model_service/providers/openai_compatible.py": "e1665675a0f29c8ff9b547904ba2a6998f70fecfc2a0a6965b1a893cbf916fba",
+    "backend/src/saqr/workflows/market_research.py": "82b53204b4bcebc94f39f8498d94f0cd938f8a6a9dd75a04f5f1c20760fde05a",
+    "backend/src/saqr/workflows/research_review.py": "9c565f1102f6be0f79622fd724b4da5ef9f7fa8f1cc0ca173c782435530c1580",
+    "backend/src/saqr/workflows/research_methods.py": "ca9141f61ede135a25ce2fd74aabb61b7c3b69cfffa52503ebf5085a19158b23"
+  },
+  "test_files": {
+    "tests/unit/test_ifm_answer_phase.py": "14e3c445b3fcfa5376758de3d2bb7af6ae5bfb0a4fd146d224d0a6caa5fe6895",
+    "tests/unit/test_ifm_draft_latency.py": "fa52a51842d4bb40b821d4e95810f20327e8b5ffdf8bb9df8cc5f309e8dc9ff8",
+    "tests/integration/test_draft_format_correction.py": "c9934796c33bb4c705b7826c124c73e5ba9517fa6c1848ba725fba994f4ce6d1",
+    "tests/integration/test_native_review_basis_flow.py": "125702db79d9db3c787ed5795e7373624c551ec0a93fa16b4c360396c7e378ab",
+    "tests/integration/test_complete_source_review.py": "eb5c51de37c57862193105608df14ac36cbf7a94d18ce1240ca6f31a7f4d5684"
+  },
+  "product_unchanged": true,
+  "execution_authority": false,
+  "next_action": "Explicit approval of the concrete repair plus exactly one fresh bounded Saved-only test; no added allowance."
+}

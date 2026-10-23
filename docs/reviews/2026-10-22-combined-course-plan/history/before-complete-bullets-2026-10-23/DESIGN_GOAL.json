@@ -1,0 +1,66 @@
+{
+  "status": "Active design brief; app goal creation blocked by paused, unfinished proposal goal",
+  "created": "2026-10-23",
+  "objective": "Match the supplied dashboard reference closely in fine visual details while improving scanning and preserving all original course content and function.",
+  "nonNegotiable": [
+    "Five columns and all 98 separate topics",
+    "Week navigation and topic hierarchy",
+    "Original text, links, percentages and data mappings",
+    "Functionality, saved choices, filters and widths",
+    "Master unchanged; other chat implementation untouched",
+    "Reference is visual inspiration, never a replacement source of content"
+  ],
+  "acceptanceChecks": [
+    "All 1176 fields exact",
+    "All original links and IDs exact",
+    "All row percentages and named parts exact",
+    "All 98 rows visible in original order",
+    "26 week groups and nav links retained",
+    "Unchanged navigation and resize scripts",
+    "Visual inspection against reference"
+  ],
+  "reference": "/Users/moe/Downloads/From Courses to Saqr Dashboard.png",
+  "referenceSha256": "e9903e013b0af7e0de350e570e698609776b416596ca36a2dd5fdc52f2d3ae45",
+  "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-reference-match-2026-10-23",
+  "protectedHashes": {
+    "docs/reviews/2026-10-22-combined-course-plan/topics.py": "b3fba88df12707efce7d6589d5f1a2caa51b29f3891f6671585517e3f3ff4908",
+    "docs/reviews/2026-10-22-combined-course-plan/plain_copy.py": "34cec7b40b33995bc887a77320645cb8ae742e95dafb75caf60b06d34e444c77",
+    "docs/reviews/2026-10-22-combined-course-plan/row_parts.py": "dd891a6c116c773c2712ca044cece34da9e11b7ea24660780eef7f34c95d7e75",
+    "docs/reviews/2026-10-22-combined-course-plan/build_status_2026_10_23.py": "7f6fcf3930430f7ff62af764fa3c1f51b71a155f4f24ea687a99d78df5a41aba",
+    "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": "8c176003f7d9ed1f5d9ed1e1dcb4fdef9727ef543fd592658ab9f63f285b9346",
+    "docs/reviews/2026-10-22-combined-course-plan/coverage.json": "11aa43e476ea4509d0f09b8a4090eb2ed0d5ea5f6bffda48b43f9f6305492afc",
+    "docs/reviews/2026-10-22-combined-course-plan/nlp-syllabus.json": "208840ba978493999466c6c1067cbdde4c5385d021beae75c720026a14a79c6c",
+    "docs/reviews/2026-10-22-combined-course-plan/view.js": "74ce65cad3730eeae60278b24f845fb8936d08a96b8171c66cd918034f89d573",
+    "docs/reviews/2026-10-22-combined-course-plan/column-resize.js": "c8b7abf5ffb5f67a844732f611cd733862caca4e33becc06ab85ab9cf714edaf",
+    "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json": "5c183a2e841e7e431ec0880a38378973c8e07f0c0104a3a18cd13cee87482b26",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0",
+    "ai-production-course-plan.html": "467d63ea76b2bc333ed3630e4e7ff10802173d89f58c3a1d868af731d79bf8d6"
+  },
+  "allowed": [
+    "Typography, colors, layout spacing, decorative illustrations and visual hierarchy",
+    "Review renderer and generated HTML",
+    "Review documentation and verification"
+  ],
+  "excluded": [
+    "Content rewrite",
+    "Grouped or hidden rows",
+    "Changing recommendations or personal choices",
+    "Proposal/runtime edits",
+    "PDF export"
+  ],
+  "designPass": "Logical content sub-points and one-line concept links verified",
+  "verification": "logical-subpoints-verification-2026-10-23.json",
+  "appGoal": "Not created: the app rejected a second goal because the previous proposal goal is paused and unfinished. That proposal goal was not changed.",
+  "currentVisualDirection": {
+    "requestDate": "2026-10-23",
+    "palette": "Commercial Centre cream, ivory, navy, burgundy and restrained gold",
+    "icons": "32px generated icons; explicit topic mapping unchanged",
+    "textOrganization": "Reviewed verbatim capability/test/measurement lists form main and nested points. Conditions/prohibitions stay attached; all original content fields exact.",
+    "verification": "small-topic-icons-verification-2026-10-23.json",
+    "textColors": "Charcoal body, navy primary headings, amber Missing header, burgundy Leave out; grey metadata.",
+    "headingEmphasis": "Pale semantic tints, fine muted rails and medium-weight labels. Main page and table headers unchanged.",
+    "density": "Compact cells and bullet spacing retained; 32px icons; unchanged body font size and saved column widths.",
+    "courseCell": "Fixed-width top-right percentage beside title with subtle applied in Saqr beneath; concept summary above separate named professor lines. Artem navy, Manzoor burgundy; exact source wording retained.",
+    "courseLinks": "One muted footer line for point references, Course and Evidence; all destinations unchanged; full point IDs available on hover/focus labels."
+  }
+}

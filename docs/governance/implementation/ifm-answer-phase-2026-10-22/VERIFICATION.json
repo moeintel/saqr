@@ -1,0 +1,88 @@
+{
+  "status": "checks_passed_real_model_validation_blocked",
+  "real_model_test": "failed_before_review_two_planning_timeouts",
+  "focused_active_passes": 40,
+  "new_regressions": 16,
+  "all_33_saved_items_exact": true,
+  "no_historical_verdict_upgrade": true,
+  "backend": {
+    "passed": 1406,
+    "failed": 0,
+    "warnings": 3,
+    "seconds": 391.29
+  },
+  "frontend": {
+    "check": "pass",
+    "tests_passed": 609,
+    "build": "pass",
+    "final_measured_documentation_check": "pass"
+  },
+  "checked_at": "2026-10-22T14:13:48.370451+00:00",
+  "private_source_data_preserved": true,
+  "no_crawling_messages_or_purchases": true,
+  "logs": {
+    "focused-candidate.log": {
+      "sha256": "b7eb8f11ad513df160bed9bb2795d219df90c9e776edffe99c146b1c6952d4d4",
+      "private_log_preserved": true
+    },
+    "focused-active.log": {
+      "sha256": "90c6196748c3c7979ca496c4dcfbca3f625390847d09403eb65b684d74dd0f03",
+      "private_log_preserved": true
+    },
+    "backend-full.log": {
+      "sha256": "3d8d2a11eb9cb14274bb8b719d1877e7bfedf7f01815736005fee2af40daa07f",
+      "private_log_preserved": true
+    },
+    "web-check.log": {
+      "sha256": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+      "private_log_preserved": true
+    },
+    "web-tests.log": {
+      "sha256": "bc124f2957194f887938d7b672acc6f4487dcba762723a3e7706e87ab27e2bbc",
+      "private_log_preserved": true
+    },
+    "web-build.log": {
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "private_log_preserved": true
+    },
+    "web-check-final.log": {
+      "sha256": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+      "private_log_preserved": true
+    },
+    "web-tests-final.log": {
+      "sha256": "e75f04b5cb93b4dc8637b52d3fa0df6f2176d7ddbcb78ef9d6e181cedd4f8e08",
+      "private_log_preserved": true
+    },
+    "web-build-final.log": {
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "private_log_preserved": true
+    }
+  },
+  "real_test": {
+    "fresh_test": 1,
+    "explicit_continuations": 1,
+    "further_continuations_authorized": false,
+    "new_actions": 4,
+    "retained_actions": 56,
+    "ceiling": 80,
+    "new_model_attempts": 2,
+    "usable_responses": 0,
+    "review_attempts": 0,
+    "review_endpoint_compatibility": "unproven",
+    "complete_current_review": false,
+    "timeout_seconds": [
+      60.014,
+      60.013
+    ],
+    "new_uncertain_charged_units": 134612,
+    "cumulative_model_units": 797845,
+    "original_deadline_unchanged": true,
+    "no_further_top_up": true,
+    "private_suppliers_unchanged": 616,
+    "directory_records_unchanged": 2414,
+    "owner_reads": 616,
+    "other_principal_denials": 616,
+    "ordinary_services_restored": true,
+    "temporary_instrumentation_removed": true
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "at": "2026-10-23T15:27:32.015741+00:00",
+  "cause": "The model returned 18 valid records but wrote 19 in the arithmetic footer. The external single format correction is now used; every old action/receipt remains immutable.",
+  "before_after": [
+    "records-v1 asks the model to count rows. records-v2 uses only a fixed exact end marker; Saqr enforces complete rows, required native IDs/claims, source references, full canonical schema and native condition coverage. No old answer is imported or bracket/count repaired.",
+    "One explicit native Resume can upgrade exactly a completed known-received IFM records-v1 format/schema failure to records-v2, retaining the complete old format ledger in private history. The successor has its own exact parent and one counted generation; no v2-to-v2 upgrade or general retry."
+  ],
+  "required_scope": [
+    "existing draft-record module/provider",
+    "existing Market Research/correction/privacy workflows",
+    "focused regressions",
+    "full backend/web checks",
+    "docs/Settings/four concepts",
+    "matching workers"
+  ],
+  "trial": {
+    "same_case": true,
+    "preserved_actions": 145,
+    "preserved_model_rows": 186,
+    "ceiling": 180,
+    "max_further_actions_or_model_rows": 35,
+    "deadline": "2026-10-23T16:44:10.924851+00:00",
+    "new_start": false,
+    "extra_time_or_allowance": false,
+    "diagnostic_calls": 0,
+    "exactly_one_explicit_v1_to_v2_resume": true,
+    "full_review_and_existing_affordable_substantive_correction_with_full_rereview": true,
+    "stop_on_further_technical_or_uncertain_failure": true
+  },
+  "authority": "Latest requested root fix/full bounded test plus standing do-not-reask instruction; necessary explicit successor to self-imposed technical-stop.",
+  "exclusions": [
+    "private data changes/sharing",
+    "crawling",
+    "messages",
+    "purchases",
+    "handover",
+    "Git publishing",
+    "old action/receipt changes",
+    "imported rejected answers",
+    "hidden retry",
+    "new Start or top-up"
+  ]
+}

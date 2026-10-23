@@ -11,6 +11,19 @@ const approved = JSON.parse(readFileSync(new URL('../../docs/governance/referenc
 Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.7/SOURCE_LOCK.json', import.meta.url))).activeCopies.files);
 Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.8/SOURCE_LOCK.json', import.meta.url))).activeCopies.files);
 Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.10/SOURCE_LOCK.json', import.meta.url))).activeCopies.files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/academic-production-tab-sync-2026-10-19/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/fixed-project-header-2026-10-19/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/fixed-header-full-rail-2026-10-19/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/rail-legibility-desktop-fit-2026-10-19/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/semantic-project-body-2026-10-19/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2-adoption-2026-10-19/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.1-manzoor-adoption-2026-10-19/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/ai-project-consolidation-2026-10-20/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.2-clarifications-2026-10-20/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.3-evidence-feasibility-2026-10-20/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.4-editorial-adoption-2026-10-20/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.5-simple-example-2026-10-20/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.6-course-adoption-2026-10-23/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
 const snapshot = JSON.parse(readFileSync(new URL('../../docs/governance/implementation/ai-project-copy-2026-10-08/SNAPSHOT.json', import.meta.url)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
@@ -27,21 +40,25 @@ test('the independent bundle contains every controlled source, style, asset and 
   }
 });
 
-test('copied data retains the complete approved Master Proposal, five tabs and independent courses', () => {
+test('copied data retains the approved Master, all five documents and independent course bodies', () => {
   const context = {window:{}};vm.createContext(context);
   vm.runInContext(readFileSync(new URL('project-data.js', bundle), 'utf8'), context);
   const catalog = context.window.MAAI_PROJECTS;
   const project = catalog.ideas.find(idea => idea.slug===catalog.projectFocus.id && idea.collection==='current');
-  const originalMaster = readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md', import.meta.url));
+  const originalMaster = readFileSync(new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md', import.meta.url));
   assert.equal(project.completeProposal.sourceMarkdown, originalMaster.toString());
-  assert.ok(project.completeProposal.blocks.some(block=>block.kind==='heading'&&block.text==='Market Research: approved component core and implementation boundary'));
-  assert.ok(project.completeProposal.blocks.some(block=>block.kind==='table'&&block.headers.includes('How it works technically')&&block.rows.length===5));
+  assert.equal(project.completeProposal.referenceVersion,'2.6');
+  assert.equal(project.completeProposal.sections.length,13);
+  const roles=project.completeProposal.sections.find(section=>section.number===4).html;
+  for(const role of ['Sourcing Brief Agent','Market Research Agent','Qualification Agent','Outreach &amp; Negotiation Agent','Commercial Intelligence Agent'])assert.ok(roles.includes(role),role);
+  assert.equal(project.completeProposal.technicalNotes.length,6);
+  assert.equal(project.academicReference.learningMap.rows.length,14);
   assert.match(project.completeProposal.exportStatus,/prior approved versions/);
-  assert.equal(project.completeProposal.blocks.filter(block=>block.kind==='heading'&&block.level===2).length, 12);
+  assert.equal(project.completeProposal.blocks.filter(block=>block.kind==='heading'&&block.level===2).length, 15);
   assert.equal(snapshot.tabs.length, 5);
   for (const [,number,title] of snapshot.tabs) assert.ok(readFileSync(new URL('project-workspace.js', bundle),'utf8').includes(title), number);
   assert.deepEqual(Array.from(catalog.workstreams, stream=>stream.id), ['nlp','production','capstone']);
-  const source=readFileSync(new URL('PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_10_2026-10-18.md',bundle));
+  const source=readFileSync(new URL('PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md',bundle));
   assert.equal(hash(source),hash(originalMaster));
 });
 
@@ -67,7 +84,7 @@ test('project entry and return preserve the originating case or Settings page', 
   for (const unsafe of [null, '//example.com', 'https://example.com', '/src/private', '/\\example.com', 'javascript:alert(1)']) assert.equal(projectReturnPath(unsafe), '/?view=desk');
 });
 
-test('entry loads only local project modules and the five active PDF targets are real exports', () => {
+test('entry loads only local project modules and the five preserved PDF targets are real exports', () => {
   const html=readFileSync(new URL('index.html',bundle),'utf8');
   assert.doesNotMatch(html,/4173|4326|AIBrain_2026_Fall|experience\.js|learning-engine\.js/);
   for(const [,path] of html.matchAll(/(?:src|href)="([^"#][^"]+)"/g)) {
@@ -84,14 +101,14 @@ test('AI project frame has the same workspace destinations and current reference
   for(const view of ['desk','cases','suppliers','quotations','knowledge','settings']) assert.ok(renderWorkspaceNavigation({project:true}).includes('/?view='+view),view);
   assert.match(html,/aria-label="Saqr navigation"/);
   assert.match(renderWorkspaceNavigation({project:true}),/data-sidebar-toggle/);
-  assert.match(html,/Reference 1.10/);
+  assert.match(html,/Reference 2.6/);
   assert.doesNotMatch(html,/reference-v14|Reference 1.4/);
   const shell=readFileSync(new URL('../components/workspace-shell.css',bundle),'utf8');
   assert.match(shell,/@media print\{#workspace-header,#workspace-navigation,\.project-contextbar\{display:none!important/);
 });
 
 test('current methods metadata matches the current master and component lock',()=>{
-  const lock=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.10/SOURCE_LOCK.json',import.meta.url)));
+  const lock=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v2.6/SOURCE_LOCK.json',import.meta.url)));
   const context=vm.createContext({window:{}});
   vm.runInContext(readFileSync(new URL('sourcing-production-data.js',bundle),'utf8'),context);
   const reference=context.window.MAAI_PRODUCTION_PROPOSAL.methodsReference;

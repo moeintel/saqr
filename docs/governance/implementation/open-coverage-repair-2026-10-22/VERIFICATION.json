@@ -1,0 +1,22 @@
+{
+  "backend": {
+    "command": "cd backend && uv run pytest",
+    "passed": 1345,
+    "warnings": 3,
+    "seconds": 347.54
+  },
+  "focused": {
+    "passed": 82,
+    "command": "pytest open-coverage, research-review, long-source and scan-response regressions"
+  },
+  "web": {
+    "command": "cd web && npm run check && npm test && npm run build",
+    "passed": 609,
+    "failed": 0,
+    "syntax": "pass",
+    "build": "pass"
+  },
+  "earlier_test_passes": "Two interrupted passes were retained while Unicode and investigated-status wording were tightened; neither is counted as a successful full run.",
+  "external_model_calls": 0,
+  "semantic_quality_promotion": false
+}

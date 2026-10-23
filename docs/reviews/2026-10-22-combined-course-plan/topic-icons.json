@@ -1,0 +1,1118 @@
+{
+  "status": "Explicitly reviewed topic-to-icon mapping; decorative only",
+  "atlas": "assets/course-topic-icons-v1.png",
+  "columns": 6,
+  "rows": 6,
+  "symbols": {
+    "tokens": {
+      "column": 0,
+      "row": 0,
+      "meaning": "Text split into model tokens",
+      "viewBox": [
+        35.3,
+        49.8,
+        179.4,
+        179.4
+      ],
+      "artBounds": [
+        47,
+        81,
+        203,
+        198
+      ]
+    },
+    "labels": {
+      "column": 1,
+      "row": 0,
+      "meaning": "Sorting texts into categories",
+      "viewBox": [
+        240.6,
+        53.6,
+        174.8,
+        174.8
+      ],
+      "artBounds": [
+        254,
+        65,
+        402,
+        217
+      ]
+    },
+    "vectors": {
+      "column": 2,
+      "row": 0,
+      "meaning": "Representing texts as points in a learned space",
+      "viewBox": [
+        450.27,
+        61.28,
+        164.45,
+        164.45
+      ],
+      "artBounds": [
+        470,
+        72,
+        595,
+        215
+      ]
+    },
+    "attention": {
+      "column": 3,
+      "row": 0,
+      "meaning": "Connecting a word or token to its context",
+      "viewBox": [
+        642.75,
+        52.75,
+        172.5,
+        172.5
+      ],
+      "artBounds": [
+        655,
+        64,
+        803,
+        214
+      ]
+    },
+    "tuning": {
+      "column": 4,
+      "row": 0,
+      "meaning": "Adjusting a model for a specific task",
+      "viewBox": [
+        853.45,
+        45.95,
+        177.1,
+        177.1
+      ],
+      "artBounds": [
+        865,
+        63,
+        1019,
+        206
+      ]
+    },
+    "prompt": {
+      "column": 5,
+      "row": 0,
+      "meaning": "Instructions and examples given to a model",
+      "viewBox": [
+        1061.95,
+        66.45,
+        154.1,
+        154.1
+      ],
+      "artBounds": [
+        1072,
+        81,
+        1206,
+        206
+      ]
+    },
+    "translation": {
+      "column": 0,
+      "row": 1,
+      "meaning": "Moving meaning between languages",
+      "viewBox": [
+        26.25,
+        245.25,
+        195.5,
+        195.5
+      ],
+      "artBounds": [
+        39,
+        276,
+        209,
+        410
+      ]
+    },
+    "summary": {
+      "column": 1,
+      "row": 1,
+      "meaning": "Condensing a longer text",
+      "viewBox": [
+        229.03,
+        240.53,
+        198.95,
+        198.95
+      ],
+      "artBounds": [
+        242,
+        281,
+        415,
+        399
+      ]
+    },
+    "decoding": {
+      "column": 2,
+      "row": 1,
+      "meaning": "Choosing or comparing generation paths",
+      "viewBox": [
+        445.15,
+        246.65,
+        181.7,
+        181.7
+      ],
+      "artBounds": [
+        457,
+        273,
+        615,
+        402
+      ]
+    },
+    "search": {
+      "column": 3,
+      "row": 1,
+      "meaning": "Finding words or documents",
+      "viewBox": [
+        655.12,
+        256.62,
+        166.75,
+        166.75
+      ],
+      "artBounds": [
+        666,
+        274,
+        811,
+        406
+      ]
+    },
+    "hybrid": {
+      "column": 4,
+      "row": 1,
+      "meaning": "Combining two retrieval paths",
+      "viewBox": [
+        844.98,
+        245.48,
+        192.05,
+        192.05
+      ],
+      "artBounds": [
+        861,
+        258,
+        1021,
+        425
+      ]
+    },
+    "grounding": {
+      "column": 5,
+      "row": 1,
+      "meaning": "Linking an answer to source evidence",
+      "viewBox": [
+        1050.08,
+        241.07,
+        182.85,
+        182.85
+      ],
+      "artBounds": [
+        1062,
+        284,
+        1221,
+        381
+      ]
+    },
+    "evaluation": {
+      "column": 0,
+      "row": 2,
+      "meaning": "Checking output quality",
+      "viewBox": [
+        38.88,
+        442.38,
+        178.25,
+        178.25
+      ],
+      "artBounds": [
+        67,
+        454,
+        189,
+        609
+      ]
+    },
+    "annotation": {
+      "column": 1,
+      "row": 2,
+      "meaning": "Marking examples and source text",
+      "viewBox": [
+        244.28,
+        454.27,
+        164.45,
+        164.45
+      ],
+      "artBounds": [
+        255,
+        465,
+        398,
+        608
+      ]
+    },
+    "privacy": {
+      "column": 2,
+      "row": 2,
+      "meaning": "Protecting data and controlled access",
+      "viewBox": [
+        444.05,
+        450.05,
+        167.9,
+        167.9
+      ],
+      "artBounds": [
+        468,
+        461,
+        588,
+        607
+      ]
+    },
+    "planning": {
+      "column": 3,
+      "row": 2,
+      "meaning": "Sequencing work and decisions",
+      "viewBox": [
+        627.98,
+        429.48,
+        215.05,
+        215.05
+      ],
+      "artBounds": [
+        642,
+        510,
+        829,
+        564
+      ]
+    },
+    "tools": {
+      "column": 4,
+      "row": 2,
+      "meaning": "Calling a software tool",
+      "viewBox": [
+        850.88,
+        434.88,
+        201.25,
+        201.25
+      ],
+      "artBounds": [
+        864,
+        478,
+        1039,
+        593
+      ]
+    },
+    "memory": {
+      "column": 5,
+      "row": 2,
+      "meaning": "Storing and reusing working information",
+      "viewBox": [
+        1061.2,
+        451.2,
+        165.6,
+        165.6
+      ],
+      "artBounds": [
+        1075,
+        462,
+        1213,
+        606
+      ]
+    },
+    "gpu": {
+      "column": 0,
+      "row": 3,
+      "meaning": "GPU hardware and resource sharing",
+      "viewBox": [
+        35.65,
+        643.15,
+        181.7,
+        181.7
+      ],
+      "artBounds": [
+        48,
+        655,
+        205,
+        813
+      ]
+    },
+    "routing": {
+      "column": 1,
+      "row": 3,
+      "meaning": "Directing requests to the right worker",
+      "viewBox": [
+        244.12,
+        653.12,
+        166.75,
+        166.75
+      ],
+      "artBounds": [
+        255,
+        666,
+        400,
+        807
+      ]
+    },
+    "deployment": {
+      "column": 2,
+      "row": 3,
+      "meaning": "Starting, placing or releasing a service",
+      "viewBox": [
+        447.35,
+        651.35,
+        163.3,
+        163.3
+      ],
+      "artBounds": [
+        458,
+        666,
+        600,
+        800
+      ]
+    },
+    "monitoring": {
+      "column": 3,
+      "row": 3,
+      "meaning": "Recording service behavior and measurements",
+      "viewBox": [
+        644.92,
+        645.92,
+        185.15,
+        185.15
+      ],
+      "artBounds": [
+        657,
+        674,
+        818,
+        803
+      ]
+    },
+    "cost": {
+      "column": 4,
+      "row": 3,
+      "meaning": "Tracking consumption, cost and allowances",
+      "viewBox": [
+        862.45,
+        646.45,
+        177.1,
+        177.1
+      ],
+      "artBounds": [
+        874,
+        663,
+        1028,
+        807
+      ]
+    },
+    "infrastructure": {
+      "column": 5,
+      "row": 3,
+      "meaning": "Managing infrastructure resources and state",
+      "viewBox": [
+        1055.17,
+        646.67,
+        173.65,
+        173.65
+      ],
+      "artBounds": [
+        1083,
+        658,
+        1201,
+        809
+      ]
+    },
+    "parallel": {
+      "column": 0,
+      "row": 4,
+      "meaning": "Splitting or overlapping work across lanes",
+      "viewBox": [
+        42.8,
+        848.8,
+        156.4,
+        156.4
+      ],
+      "artBounds": [
+        53,
+        861,
+        189,
+        993
+      ]
+    },
+    "queue": {
+      "column": 1,
+      "row": 4,
+      "meaning": "Ordering, admitting or stopping waiting work",
+      "viewBox": [
+        235.38,
+        841.38,
+        178.25,
+        178.25
+      ],
+      "artBounds": [
+        247,
+        872,
+        402,
+        989
+      ]
+    },
+    "reliability": {
+      "column": 2,
+      "row": 4,
+      "meaning": "Checking health, failures and recovery",
+      "viewBox": [
+        444.38,
+        837.88,
+        178.25,
+        178.25
+      ],
+      "artBounds": [
+        456,
+        872,
+        611,
+        982
+      ]
+    },
+    "time": {
+      "column": 3,
+      "row": 4,
+      "meaning": "Finding or measuring processing delay",
+      "viewBox": [
+        654.38,
+        847.88,
+        155.25,
+        155.25
+      ],
+      "artBounds": [
+        666,
+        858,
+        798,
+        993
+      ]
+    },
+    "human-review": {
+      "column": 4,
+      "row": 4,
+      "meaning": "People checking labels or decisions",
+      "viewBox": [
+        844.73,
+        821.73,
+        203.55,
+        203.55
+      ],
+      "artBounds": [
+        858,
+        853,
+        1035,
+        994
+      ]
+    },
+    "multimodal": {
+      "column": 5,
+      "row": 4,
+      "meaning": "Combining text, images and audio",
+      "viewBox": [
+        1059.12,
+        842.12,
+        166.75,
+        166.75
+      ],
+      "artBounds": [
+        1070,
+        853,
+        1215,
+        998
+      ]
+    },
+    "research": {
+      "column": 0,
+      "row": 5,
+      "meaning": "Investigating and following evidence",
+      "viewBox": [
+        25.63,
+        1015.62,
+        189.75,
+        189.75
+      ],
+      "artBounds": [
+        38,
+        1040,
+        203,
+        1181
+      ]
+    },
+    "architecture": {
+      "column": 1,
+      "row": 5,
+      "meaning": "Understanding system components and boundaries",
+      "viewBox": [
+        231.95,
+        1012.45,
+        200.1,
+        200.1
+      ],
+      "artBounds": [
+        245,
+        1043,
+        419,
+        1182
+      ]
+    },
+    "presentation": {
+      "column": 2,
+      "row": 5,
+      "meaning": "Showing and explaining project results",
+      "viewBox": [
+        449.98,
+        1025.97,
+        169.05,
+        169.05
+      ],
+      "artBounds": [
+        461,
+        1037,
+        608,
+        1184
+      ]
+    },
+    "training": {
+      "column": 3,
+      "row": 5,
+      "meaning": "Learning or adapting model weights",
+      "viewBox": [
+        646.85,
+        1022.85,
+        186.3,
+        186.3
+      ],
+      "artBounds": [
+        659,
+        1044,
+        821,
+        1188
+      ]
+    },
+    "code": {
+      "column": 4,
+      "row": 5,
+      "meaning": "Compilation and model execution code",
+      "viewBox": [
+        854.17,
+        1032.67,
+        196.65,
+        196.65
+      ],
+      "artBounds": [
+        867,
+        1062,
+        1038,
+        1200
+      ]
+    },
+    "power": {
+      "column": 5,
+      "row": 5,
+      "meaning": "Turning capacity on, off or down",
+      "viewBox": [
+        1055.67,
+        1028.67,
+        173.65,
+        173.65
+      ],
+      "artBounds": [
+        1067,
+        1044,
+        1218,
+        1187
+      ]
+    }
+  },
+  "topics": {
+    "N01.01": {
+      "icon": "planning",
+      "title": "NLP lifecycle and applications",
+      "reason": "Sequencing work and decisions"
+    },
+    "N01.02": {
+      "icon": "tools",
+      "title": "NLP tools, libraries and datasets",
+      "reason": "Calling a software tool"
+    },
+    "N02.01": {
+      "icon": "tokens",
+      "title": "Tokenization, normalization and subword segmentation",
+      "reason": "Text split into model tokens"
+    },
+    "N02.02": {
+      "icon": "search",
+      "title": "Bag-of-words, TF-IDF and traditional baselines",
+      "reason": "Finding words or documents"
+    },
+    "N02.03": {
+      "icon": "labels",
+      "title": "Text classification and logistic regression",
+      "reason": "Sorting texts into categories"
+    },
+    "N02.04": {
+      "icon": "annotation",
+      "title": "Sequence labeling",
+      "reason": "Marking examples and source text"
+    },
+    "N02.05": {
+      "icon": "vectors",
+      "title": "Embeddings and linguistic representations",
+      "reason": "Representing texts as points in a learned space"
+    },
+    "N02.06": {
+      "icon": "vectors",
+      "title": "Text clusterization",
+      "reason": "Related texts form groups in a representation space; this is a clustering cue, not a claim that a clustering model is built."
+    },
+    "N02.07": {
+      "icon": "tools",
+      "title": "Preprocessing with spaCy and Hugging Face",
+      "reason": "Calling a software tool"
+    },
+    "N03.01": {
+      "icon": "attention",
+      "title": "Transformer architectures, pre-training and contextualized embeddings",
+      "reason": "Connecting a word or token to its context"
+    },
+    "N03.02": {
+      "icon": "tuning",
+      "title": "Transfer learning and fine-tuning for classification or labeling",
+      "reason": "Adjusting a model for a specific task"
+    },
+    "N04.01": {
+      "icon": "architecture",
+      "title": "Statistical, sequence-to-sequence and decoder-only language models",
+      "reason": "Understanding system components and boundaries"
+    },
+    "N04.02": {
+      "icon": "prompt",
+      "title": "Prompting and in-context learning",
+      "reason": "Instructions and examples given to a model"
+    },
+    "N04.03": {
+      "icon": "tuning",
+      "title": "Instruction tuning and adapting a small language model",
+      "reason": "Adjusting a model for a specific task"
+    },
+    "N05.01": {
+      "icon": "translation",
+      "title": "Machine translation",
+      "reason": "Moving meaning between languages"
+    },
+    "N05.02": {
+      "icon": "summary",
+      "title": "Summarization",
+      "reason": "Condensing a longer text"
+    },
+    "N05.03": {
+      "icon": "labels",
+      "title": "Generative text classification and sequence tagging",
+      "reason": "Sorting texts into categories"
+    },
+    "N06.01": {
+      "icon": "decoding",
+      "title": "Beam search and core sampling",
+      "reason": "Choosing or comparing generation paths"
+    },
+    "N06.02": {
+      "icon": "deployment",
+      "title": "vLLM and efficient generation",
+      "reason": "Starting, placing or releasing a service"
+    },
+    "N06.03": {
+      "icon": "decoding",
+      "title": "Speculative decoding",
+      "reason": "Choosing or comparing generation paths"
+    },
+    "N06.04": {
+      "icon": "decoding",
+      "title": "Diffusion-based LLMs, multi-token prediction and sparse LLMs",
+      "reason": "Choosing or comparing generation paths"
+    },
+    "N07.01": {
+      "icon": "search",
+      "title": "Inverted indexes, BM25, ranking and search pipelines",
+      "reason": "Finding words or documents"
+    },
+    "N07.02": {
+      "icon": "vectors",
+      "title": "Dual encoders, bi-encoders and vector search",
+      "reason": "Representing texts as points in a learned space"
+    },
+    "N07.03": {
+      "icon": "hybrid",
+      "title": "Hybrid retrieval",
+      "reason": "Combining two retrieval paths"
+    },
+    "N07.04": {
+      "icon": "grounding",
+      "title": "RAG, grounding and document processing",
+      "reason": "Linking an answer to source evidence"
+    },
+    "N07.05": {
+      "icon": "evaluation",
+      "title": "Retrieval evaluation",
+      "reason": "Checking output quality"
+    },
+    "N07.06": {
+      "icon": "search",
+      "title": "Elasticsearch and custom-corpus RAG labs",
+      "reason": "Finding words or documents"
+    },
+    "N08.01": {
+      "icon": "attention",
+      "title": "Quadratic attention and long-context tradeoffs",
+      "reason": "Connecting a word or token to its context"
+    },
+    "N08.02": {
+      "icon": "architecture",
+      "title": "Recurrent models, linear-time modeling, SSMs and Mamba",
+      "reason": "Understanding system components and boundaries"
+    },
+    "N09.01": {
+      "icon": "evaluation",
+      "title": "Intrinsic and extrinsic evaluation",
+      "reason": "Checking output quality"
+    },
+    "N09.02": {
+      "icon": "human-review",
+      "title": "Human evaluation, hallucinations and error analysis",
+      "reason": "People checking labels or decisions"
+    },
+    "N09.03": {
+      "icon": "privacy",
+      "title": "Bias, fairness, privacy and robustness",
+      "reason": "Protecting data and controlled access"
+    },
+    "N10.01": {
+      "icon": "planning",
+      "title": "Reasoning, planning and multi-step execution",
+      "reason": "Sequencing work and decisions"
+    },
+    "N10.02": {
+      "icon": "tools",
+      "title": "Tool use and function calling",
+      "reason": "Calling a software tool"
+    },
+    "N10.03": {
+      "icon": "memory",
+      "title": "External memory",
+      "reason": "Storing and reusing working information"
+    },
+    "N11.01": {
+      "icon": "grounding",
+      "title": "Media fact-checking and supported conclusions",
+      "reason": "Linking an answer to source evidence"
+    },
+    "N11.02": {
+      "icon": "research",
+      "title": "Deep research systems and intelligent assistants",
+      "reason": "Investigating and following evidence"
+    },
+    "N11.03": {
+      "icon": "labels",
+      "title": "Text analytics and domain-specific language systems",
+      "reason": "Sorting texts into categories"
+    },
+    "N12.01": {
+      "icon": "annotation",
+      "title": "Corpus design and annotation schemes",
+      "reason": "Marking examples and source text"
+    },
+    "N12.02": {
+      "icon": "human-review",
+      "title": "Guidelines, label quality and inter-annotator agreement",
+      "reason": "People checking labels or decisions"
+    },
+    "N12.03": {
+      "icon": "human-review",
+      "title": "Crowdsourcing: task design, quality control, aggregation and ethics",
+      "reason": "People checking labels or decisions"
+    },
+    "N12.04": {
+      "icon": "annotation",
+      "title": "Label Studio and a mock crowdsourcing pipeline",
+      "reason": "Marking examples and source text"
+    },
+    "N13.01": {
+      "icon": "architecture",
+      "title": "Architecture of a recently released LLM",
+      "reason": "Understanding system components and boundaries"
+    },
+    "N13.02": {
+      "icon": "training",
+      "title": "Pre-training and post-training recipes",
+      "reason": "Learning or adapting model weights"
+    },
+    "N13.03": {
+      "icon": "multimodal",
+      "title": "Multi-modal processing: text, audio and images",
+      "reason": "Combining text, images and audio"
+    },
+    "N14.01": {
+      "icon": "research",
+      "title": "Current research trends and emerging directions",
+      "reason": "Investigating and following evidence"
+    },
+    "N14.02": {
+      "icon": "presentation",
+      "title": "Final presentations and demonstrations",
+      "reason": "Showing and explaining project results"
+    },
+    "01.03": {
+      "icon": "time",
+      "title": "Prefill / decode & bottlenecks",
+      "reason": "Finding or measuring processing delay"
+    },
+    "02.01": {
+      "icon": "gpu",
+      "title": "GPU memory & KV growth",
+      "reason": "Physical GPU working-memory capacity and growth, rather than persistent case memory."
+    },
+    "02.05": {
+      "icon": "architecture",
+      "title": "Engine vs runtime",
+      "reason": "Understanding system components and boundaries"
+    },
+    "02.06": {
+      "icon": "routing",
+      "title": "Router, P/D, NIXL, KVBM & Planner",
+      "reason": "Directing requests to the right worker"
+    },
+    "02.07": {
+      "icon": "monitoring",
+      "title": "Failure, observability & prompt cost",
+      "reason": "Recording service behavior and measurements"
+    },
+    "03.02": {
+      "icon": "memory",
+      "title": "PagedAttention & memory reuse",
+      "reason": "Storing and reusing working information"
+    },
+    "03.04": {
+      "icon": "memory",
+      "title": "Automatic prefix caching",
+      "reason": "Storing and reusing working information"
+    },
+    "03.05": {
+      "icon": "code",
+      "title": "TensorRT, compilation & ONNX",
+      "reason": "Compilation and model execution code"
+    },
+    "03.06": {
+      "icon": "monitoring",
+      "title": "Lab load matrix & streaming metrics",
+      "reason": "Recording service behavior and measurements"
+    },
+    "04.01": {
+      "icon": "architecture",
+      "title": "Engine / Dynamo runtime boundary",
+      "reason": "Understanding system components and boundaries"
+    },
+    "04.02": {
+      "icon": "routing",
+      "title": "KV-aware routing",
+      "reason": "Directing requests to the right worker"
+    },
+    "04.03": {
+      "icon": "parallel",
+      "title": "Prefill/decode disaggregation",
+      "reason": "Splitting or overlapping work across lanes"
+    },
+    "04.04": {
+      "icon": "memory",
+      "title": "NIXL & KV block management",
+      "reason": "Storing and reusing working information"
+    },
+    "04.05": {
+      "icon": "deployment",
+      "title": "Planner, Grove/placement & elastic scaling",
+      "reason": "Starting, placing or releasing a service"
+    },
+    "04.06": {
+      "icon": "reliability",
+      "title": "Fleet failures & agentic load",
+      "reason": "Checking health, failures and recovery"
+    },
+    "05.01": {
+      "icon": "gpu",
+      "title": "GPU anatomy, tensors & collectives",
+      "reason": "GPU hardware and resource sharing"
+    },
+    "05.02": {
+      "icon": "parallel",
+      "title": "Data parallelism",
+      "reason": "Splitting or overlapping work across lanes"
+    },
+    "05.03": {
+      "icon": "parallel",
+      "title": "Pipeline parallelism",
+      "reason": "Splitting or overlapping work across lanes"
+    },
+    "05.05": {
+      "icon": "queue",
+      "title": "FIFO, SJF, priority & EDF",
+      "reason": "Ordering, admitting or stopping waiting work"
+    },
+    "05.06": {
+      "icon": "queue",
+      "title": "Adaptive batching / SLO controller",
+      "reason": "Ordering, admitting or stopping waiting work"
+    },
+    "06.01": {
+      "icon": "parallel",
+      "title": "Pipeline stages & bubbles",
+      "reason": "Splitting or overlapping work across lanes"
+    },
+    "06.02": {
+      "icon": "parallel",
+      "title": "Tensor parallelism",
+      "reason": "Splitting or overlapping work across lanes"
+    },
+    "06.04": {
+      "icon": "parallel",
+      "title": "Hybrid parallelism & topology",
+      "reason": "Splitting or overlapping work across lanes"
+    },
+    "06.05": {
+      "icon": "monitoring",
+      "title": "Profiling, precision & debugging",
+      "reason": "Recording service behavior and measurements"
+    },
+    "07.01": {
+      "icon": "queue",
+      "title": "Cluster / request / engine schedulers",
+      "reason": "Ordering, admitting or stopping waiting work"
+    },
+    "07.02": {
+      "icon": "gpu",
+      "title": "Time slicing, MPS & MIG",
+      "reason": "GPU hardware and resource sharing"
+    },
+    "07.03": {
+      "icon": "queue",
+      "title": "Quotas, priorities & admission",
+      "reason": "Ordering, admitting or stopping waiting work"
+    },
+    "07.04": {
+      "icon": "queue",
+      "title": "Preemption & cancellation",
+      "reason": "Ordering, admitting or stopping waiting work"
+    },
+    "07.05": {
+      "icon": "deployment",
+      "title": "Gang placement, fragmentation & topology",
+      "reason": "Starting, placing or releasing a service"
+    },
+    "08.02": {
+      "icon": "reliability",
+      "title": "Startup, liveness, readiness & draining",
+      "reason": "Checking health, failures and recovery"
+    },
+    "08.03": {
+      "icon": "deployment",
+      "title": "Cold starts, warm replicas & startup budget",
+      "reason": "Starting, placing or releasing a service"
+    },
+    "08.04": {
+      "icon": "deployment",
+      "title": "Rolling, blue-green, canary, shadow & rollback",
+      "reason": "Starting, placing or releasing a service"
+    },
+    "08.09": {
+      "icon": "monitoring",
+      "title": "Worker policies, gateway telemetry & failure tests",
+      "reason": "Recording service behavior and measurements"
+    },
+    "08.11": {
+      "icon": "routing",
+      "title": "Model multiplexing",
+      "reason": "Directing requests to the right worker"
+    },
+    "08.12": {
+      "icon": "power",
+      "title": "Scale to zero / paused sessions",
+      "reason": "Turning capacity on, off or down"
+    },
+    "08.13": {
+      "icon": "power",
+      "title": "Capacity, target utilization & failure headroom",
+      "reason": "Turning capacity on, off or down"
+    },
+    "09.01": {
+      "icon": "routing",
+      "title": "Switchyard / model routing",
+      "reason": "Directing requests to the right worker"
+    },
+    "09.02": {
+      "icon": "routing",
+      "title": "Dynamo / KV-aware worker routing",
+      "reason": "Directing requests to the right worker"
+    },
+    "09.03": {
+      "icon": "deployment",
+      "title": "P/D pools, Planner & proactive scaling",
+      "reason": "Starting, placing or releasing a service"
+    },
+    "09.04": {
+      "icon": "tools",
+      "title": "DevOps agent & guarded changes",
+      "reason": "Calling a software tool"
+    },
+    "10.02": {
+      "icon": "reliability",
+      "title": "Timeout, retry, breaker & load shedding",
+      "reason": "Checking health, failures and recovery"
+    },
+    "10.03": {
+      "icon": "infrastructure",
+      "title": "Terraform plan / apply / state",
+      "reason": "Managing infrastructure resources and state"
+    },
+    "10.04": {
+      "icon": "infrastructure",
+      "title": "Pulumi",
+      "reason": "Managing infrastructure resources and state"
+    },
+    "10.05": {
+      "icon": "reliability",
+      "title": "Drift, human gates & recovery",
+      "reason": "Checking health, failures and recovery"
+    },
+    "11.01": {
+      "icon": "cost",
+      "title": "Input, output, cached tokens & cost",
+      "reason": "Tracking consumption, cost and allowances"
+    },
+    "11.02": {
+      "icon": "cost",
+      "title": "Utilization, idle capacity & API/GPU break-even",
+      "reason": "Tracking consumption, cost and allowances"
+    },
+    "11.03": {
+      "icon": "cost",
+      "title": "Agent token amplification",
+      "reason": "Tracking consumption, cost and allowances"
+    },
+    "11.05": {
+      "icon": "cost",
+      "title": "Cost agent, allowance & budget decisions",
+      "reason": "Tracking consumption, cost and allowances"
+    },
+    "12.01": {
+      "icon": "architecture",
+      "title": "One service, DevOps/Reliability/Cost roles",
+      "reason": "Understanding system components and boundaries"
+    },
+    "12.03": {
+      "icon": "queue",
+      "title": "Arbitration, floors/ceilings & priorities",
+      "reason": "Ordering, admitting or stopping waiting work"
+    },
+    "12.04": {
+      "icon": "human-review",
+      "title": "Human quality gate & reversible plan",
+      "reason": "People checking labels or decisions"
+    }
+  },
+  "notAStatusSignal": "Icons describe the course concept, never whether it is built, approved, safe or validated.",
+  "dimensions": [
+    1254,
+    1254
+  ],
+  "viewports": "Content-aware display viewports, inspected against original alpha bounds. The generated PNG is unchanged."
+}

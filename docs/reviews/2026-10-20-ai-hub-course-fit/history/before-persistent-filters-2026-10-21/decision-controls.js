@@ -1,0 +1,212 @@
+/* Personal review choices only. No product setting or recommendation is changed. */
+(() => {
+  const table = document.querySelector('#course-map table');
+  const toolbar = document.querySelector('#decision-toolbar');
+  const recommendationFilter = document.querySelector('#recommendation-filter');
+  const personalFilter = document.querySelector('#personal-filter');
+  const summary = document.querySelector('#decision-summary');
+  const storageNote = document.querySelector('#decision-storage-note');
+  const empty = document.querySelector('#decision-empty');
+  if (!table || !toolbar || !recommendationFilter || !personalFilter || !summary || !storageNote || !empty) return;
+
+  const labels = new Map([
+    ['add', 'Add'], ['test', 'Test'], ['keep', 'Keep'], ['later', 'Later'],
+    ['skip', 'Skip'], ['provider', 'Use provider'], ['learn', 'Learn only'],
+    ['decide', 'Undecided'],
+  ]);
+  const storageKey = 'saqr.course-fit.decisions.v1';
+  const groups = [...table.tBodies].map(body => ({
+    body,
+    rows: [...body.querySelectorAll('tr[data-concept]')],
+    heading: body.querySelector('.week-cell'),
+  }));
+  const rows = groups.flatMap(group => group.rows);
+  const ids = new Set(rows.map(row => row.dataset.concept));
+  let choices = {};
+  let storageAvailable = true;
+  let stored = '{}';
+  try {
+    stored = localStorage.getItem(storageKey) || '{}';
+  } catch {
+    storageAvailable = false;
+  }
+  try {
+    const saved = JSON.parse(stored);
+    if (saved && typeof saved === 'object' && !Array.isArray(saved)) {
+      choices = Object.fromEntries(Object.entries(saved).filter(([id, value]) =>
+        ids.has(id) && labels.has(value)));
+    }
+  } catch { /* Invalid saved data must not prevent using the table. */ }
+
+  function showStorageState() {
+    storageNote.textContent = storageAvailable
+      ? 'Your choices are saved in this browser only; Saqr and the Master stay unchanged.'
+      : 'Choices work for this visit, but browser storage is unavailable.';
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(choices));
+      storageAvailable = true;
+    } catch {
+      storageAvailable = false;
+    }
+    showStorageState();
+  }
+
+  const option = (value, text) => {
+    const node = document.createElement('option');
+    node.value = value;
+    node.textContent = text;
+    return node;
+  };
+  function makeFilter(element, allLabel, entries) {
+    const selected = new Set();
+    const trigger = element.querySelector('summary');
+    const panel = document.createElement('div');
+    panel.className = 'filter-options';
+    const clear = document.createElement('button');
+    clear.type = 'button';
+    clear.textContent = 'Show all';
+    clear.addEventListener('click', () => {
+      reset();
+      applyFilters();
+    });
+    panel.append(clear);
+    const inputs = entries.map(([value, text]) => {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      const caption = document.createElement('span');
+      input.type = 'checkbox';
+      input.value = value;
+      input.setAttribute('aria-label', text);
+      label.append(input, caption);
+      panel.append(label);
+      input.addEventListener('change', () => {
+        if (input.checked) selected.add(value);
+        else selected.delete(value);
+        applyFilters();
+      });
+      return { input, caption, text };
+    });
+    element.append(panel);
+    element.addEventListener('toggle', () => {
+      if (element.open) {
+        for (const other of [recommendationFilter, personalFilter]) {
+          if (other !== element) other.open = false;
+        }
+      }
+    });
+    function reset() {
+      selected.clear();
+      for (const { input } of inputs) input.checked = false;
+    }
+    return {
+      selected, reset, trigger,
+      update(counts) {
+        for (const { input, caption, text } of inputs) {
+          caption.textContent = `${text} (${counts[input.value]})`;
+        }
+        const names = inputs.filter(({ input }) => selected.has(input.value)).map(({ text }) => text);
+        trigger.textContent = names.length ? (names.length < 3 ? names.join(' + ') : `${names.length} selected`) : allLabel;
+        trigger.title = names.length ? names.join(', ') : 'All categories. Tick more than one to combine them.';
+      },
+    };
+  }
+  const recommendations = makeFilter(recommendationFilter, 'All recommendations', [...labels]);
+  const personal = makeFilter(personalFilter, 'All my decisions', [['unset', 'Not selected'], ...labels]);
+
+  for (const row of rows) {
+    const cell = row.querySelector('.personal-cell');
+    const select = document.createElement('select');
+    select.id = `decision-${row.id}`;
+    select.className = 'decision-select';
+    select.setAttribute('aria-label', `My decision for ${row.querySelector('.concept-bullet').textContent.trim()}`);
+    select.title = 'Personal review choice only. Not selected clears your choice; no implementation is approved.';
+    select.append(option('', 'Not selected'));
+    for (const [value, text] of labels) select.append(option(value, text));
+    select.value = choices[row.dataset.concept] || '';
+    cell.append(select);
+    select.addEventListener('change', () => {
+      if (select.value) choices[row.dataset.concept] = select.value;
+      else delete choices[row.dataset.concept];
+      save();
+      applyFilters();
+      // The edited row may have left the personal-decision filter.
+      if (row.hidden) personal.trigger.focus({ preventScroll: true });
+    });
+  }
+
+  function applyFilters() {
+    const counts = Object.fromEntries([...labels.keys()].map(key => [key, 0]));
+    const personalCounts = { unset: 0, ...counts };
+    let visible = 0;
+    let visibleGroups = 0;
+    for (const group of groups) {
+      const matching = [];
+      for (const row of group.rows) {
+        const advice = row.querySelector('.recommend-cell').dataset.suggestedDecision;
+        const mine = choices[row.dataset.concept] || 'unset';
+        counts[advice] += 1;
+        personalCounts[mine] += 1;
+        row.hidden = Boolean(
+          (recommendations.selected.size && !recommendations.selected.has(advice))
+          || (personal.selected.size && !personal.selected.has(mine))
+        );
+        row.classList.remove('filtered-week-start');
+        if (!row.hidden) matching.push(row);
+      }
+      group.body.hidden = matching.length === 0;
+      // Move the one existing week heading to the first visible concept.
+      const first = matching[0] || group.rows[0];
+      first.prepend(group.heading);
+      group.heading.rowSpan = matching.length || group.rows.length;
+      if (matching.length) {
+        if (visibleGroups) first.classList.add('filtered-week-start');
+        visibleGroups += 1;
+        visible += matching.length;
+      }
+    }
+    recommendations.update(counts);
+    personal.update(personalCounts);
+    const mine = Object.keys(choices).length;
+    summary.textContent = `${visible} of ${rows.length} concepts · ${mine} personal ${mine === 1 ? 'choice' : 'choices'}`;
+    empty.hidden = visible !== 0;
+  }
+
+  function showAll() {
+    recommendations.reset();
+    personal.reset();
+    recommendationFilter.open = false;
+    personalFilter.open = false;
+    applyFilters();
+  }
+  document.querySelector('#show-all-decisions').addEventListener('click', () => {
+    showAll();
+    recommendations.trigger.focus({ preventScroll: true });
+  });
+  document.addEventListener('pointerdown', event => {
+    for (const element of [recommendationFilter, personalFilter]) {
+      if (!element.contains(event.target)) element.open = false;
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return;
+    for (const element of [recommendationFilter, personalFilter]) {
+      if (element.open) {
+        element.open = false;
+        element.querySelector('summary').focus({ preventScroll: true });
+        event.preventDefault();
+      }
+    }
+  });
+  // Week navigation remains useful when its target was hidden by a filter.
+  for (const link of document.querySelectorAll('.week-jumps a, header a[href="#course-map"]')) {
+    link.addEventListener('click', showAll);
+  }
+  toolbar.hidden = false;
+  recommendationFilter.hidden = false;
+  personalFilter.hidden = false;
+  showStorageState();
+  applyFilters();
+})();

@@ -1,0 +1,36 @@
+{
+  "status": "pass",
+  "findings_and_resolutions": [
+    {
+      "finding": "Full-source review could not fit a single 25,000-byte prompt.",
+      "repair": "Exact full-source scans followed by original-item joint review, with strict coverage and capacity checks.",
+      "proof": "Saved 34-item case plans nine calls; entire 30,024-character source preserved."
+    },
+    {
+      "finding": "Repeated per-block source metadata made an initial native packing attempt unnecessarily expensive.",
+      "repair": "Send repeated source hash/date/class metadata once while retaining native block identity, exact text/offsets and every challenge.",
+      "proof": "Native plan reduced from the preserved 13-call engineering attempt to nine; no clipping."
+    },
+    {
+      "finding": "A convenient deduplicated block selection can undercount the maximum final union and observation/list overhead.",
+      "repair": "Budget disjoint per-item picks, conservative overlap, repeated IDs per item and the maximum relation-list separator overhead.",
+      "proof": "Native capacity and shared-ID regression tests."
+    },
+    {
+      "finding": "The first full run exposed four blocked permitted refresh tests.",
+      "repair": "Rebuild a current closing plan for a new pending tool. Unsettled stale evidence gets a numeric conservative estimate only; expiry/permission and actual final-review guards remain intact.",
+      "proof": "All four original source/identity tests pass unchanged; final full suite passes."
+    },
+    {
+      "finding": "Late model/source/brief/deadline changes must not publish scan/final results.",
+      "repair": "Fresh native comparisons at settlement, preserving late action history and original usage.",
+      "proof": "Native changed-state, interruption, timeout and retained-usage regressions."
+    },
+    {
+      "finding": "A rejection could cite another material item\u2019s valid reference in the same batch.",
+      "repair": "Every verdict, including rejection, is constrained to its own exact native evidence set.",
+      "proof": "New cross-item rejection-citation regression."
+    }
+  ],
+  "qualification_and_quality": "Unchanged native gates; no semantic accuracy, supplier qualification or independent ranking benefit is established by authored replay."
+}

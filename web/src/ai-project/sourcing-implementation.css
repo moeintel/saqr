@@ -1371,7 +1371,7 @@
     top: calc(var(--header-h,0px) + var(--sourcing-frozen-header-h,0px) + 10px);
   }
   .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-title-block {
-    padding-right: 248px;
+    padding-right: 280px;
     isolation: isolate;
   }
   .sourcing-workspace[data-header-design="proposal-locked"][data-document-context] .sourcing-title-block::after {
@@ -1390,8 +1390,8 @@
     opacity: .78;
     filter: saturate(.92) contrast(.98);
     mix-blend-mode: multiply;
-    -webkit-mask-image: var(--sourcing-artwork-text-mask,linear-gradient(#000,#000));
-    mask-image: var(--sourcing-artwork-text-mask,linear-gradient(#000,#000));
+    -webkit-mask-image: linear-gradient(to bottom,#000 var(--rail-fade-start,100%),rgba(0,0,0,.06) var(--rail-nav-top,100%),rgba(0,0,0,.06) var(--rail-nav-bottom,100%),#000 var(--rail-fade-end,100%));
+    mask-image: linear-gradient(to bottom,#000 var(--rail-fade-start,100%),rgba(0,0,0,.06) var(--rail-nav-top,100%),rgba(0,0,0,.06) var(--rail-nav-bottom,100%),#000 var(--rail-fade-end,100%));
     mask-size: 100% 100%;
     mask-repeat: no-repeat;
     pointer-events: none;

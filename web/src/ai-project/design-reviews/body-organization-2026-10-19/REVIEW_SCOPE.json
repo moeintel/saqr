@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-19",
+  "status": "Separate design preview; not applied to the active AI Project",
+  "request": "Check the whole design inside the AI Project body; retain assets and organize a semantic visual view.",
+  "before": "Paper-sized screens, split source sections, fixed-position appendix items and compressed visuals.",
+  "after": "Flowing source sections; explicit visual stages; assets paired with their explanation; wide tables use labelled records in a narrow column.",
+  "representationsReviewed": [
+    "Master Proposal HTML reader",
+    "Academic plan HTML reader",
+    "AI in Production HTML reader",
+    "Applied NLP HTML reader",
+    "Supporting Appendix HTML reader"
+  ],
+  "requiredSynchronizationIfApproved": [
+    "project-workspace.js: screen-pagination bypass and correct shared-header jump offset",
+    "index.html: load the shared body stylesheet and presentation script",
+    "New project-body.css and project-body.js; port only reviewed presentation logic",
+    "Focused conservation/layout checks and a new approved active-copy manifest"
+  ],
+  "optionalExcluded": [
+    "New/edited artwork",
+    "Proposal or architecture rewriting",
+    "Header/rail redesign",
+    "Mobile layouts",
+    "PDF/PPT generation",
+    "Backend/runtime or supplier communication behavior"
+  ],
+  "protectedFilesVerified": 199,
+  "protectedFilesChanged": [],
+  "verification": [
+    "All five rendered tabs passed exact normalized proposal-text conservation before presentation-only additions.",
+    "All body assets loaded; no table, figure or code block crossed the body at 1280px viewport.",
+    "Header remains sticky; full art rail remains fixed.",
+    "Both preview scripts passed node --check.",
+    "All four course-tab-revision tests passed."
+  ],
+  "approvalRule": "AGENTS.md: Preserve the previous version and wait for explicit approval of that bounded change.",
+  "proposedDiff": "PROPOSED_INTEGRATION.diff"
+}

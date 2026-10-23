@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: Master v2.1 applies exactly fourteen approved source replacements plus version metadata
+ok 1 - Master v2.1 applies exactly fourteen approved source replacements plus version metadata
+  ---
+  duration_ms: 2.756958
+  type: 'test'
+  ...
+# Subtest: every approved HTML replacement reaches the active reader without rewriting other section markup
+ok 2 - every approved HTML replacement reaches the active reader without rewriting other section markup
+  ---
+  duration_ms: 24.50175
+  type: 'test'
+  ...
+# Subtest: the v2.0 source, projection and lock are archived with original bytes
+ok 3 - the v2.0 source, projection and lock are archived with original bytes
+  ---
+  duration_ms: 0.557833
+  type: 'test'
+  ...
+# Subtest: all course bodies, independent questions and academic learning content remain unchanged
+ok 4 - all course bodies, independent questions and academic learning content remain unchanged
+  ---
+  duration_ms: 21.966375
+  type: 'test'
+  ...
+# Subtest: Settings changes only the approved current-reference path and source hash
+ok 5 - Settings changes only the approved current-reference path and source hash
+  ---
+  duration_ms: 0.25225
+  type: 'test'
+  ...
+# Subtest: assets, layout, old exports, concepts and locked historical sources retain exact bytes
+ok 6 - assets, layout, old exports, concepts and locked historical sources retain exact bytes
+  ---
+  duration_ms: 89.636625
+  type: 'test'
+  ...
+# Subtest: reranking remains planned and its approved Master passages remain unchanged
+ok 7 - reranking remains planned and its approved Master passages remain unchanged
+  ---
+  duration_ms: 7.084417
+  type: 'test'
+  ...
+# Subtest: desktop chapter wrapping preserves every whitespace and content node in order
+ok 8 - desktop chapter wrapping preserves every whitespace and content node in order
+  ---
+  duration_ms: 1.034667
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 191.249041

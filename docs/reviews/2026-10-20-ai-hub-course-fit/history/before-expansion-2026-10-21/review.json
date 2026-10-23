@@ -1,0 +1,299 @@
+{
+  "date": "2026-10-20",
+  "status": "Read-only interpretation and recommendation; not an adopted proposal change or faculty approval",
+  "activeMaster": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_5_2026-10-20.md",
+    "version": "2.5",
+    "sha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+  },
+  "coverage": "Live signed-in lessons 1–13 scanned; Week 14 locked, public outline only. Lab listings and selected Week 8 experiment slides inspected. No quizzes answered or notebooks run.",
+  "sourceInventory": "live-source-inventory.json",
+  "weeks": [
+    {
+      "week": 1,
+      "focus": "Lifecycle and request harness",
+      "teaching": "A served model, measurable objectives, versioned changes and an accountable request path.",
+      "current": [
+        "Code: shared Model Service, typed outputs, permissions, durable attempts/receipts and local deployment files.",
+        "Master: §§3, 5, 8 and 11 describe the lifecycle and intended operation."
+      ],
+      "missing": [
+        "Missing evidence: a validated generative-model deployment and a reproducible release comparison.",
+        "Use existing controls as the service baseline; show the actual request path and its costs."
+      ],
+      "status": "Partly implemented",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=1"
+    },
+    {
+      "week": 2,
+      "focus": "Inference engine and runtime",
+      "teaching": "Connect prompt/output lengths, batching and context memory to latency and useful capacity.",
+      "current": [
+        "Code: bounded prompt/output contracts, total-call latency and provider token accounting.",
+        "Master: §9 plans loads, p50/p95, throughput and CPU/RAM measurement."
+      ],
+      "missing": [
+        "Missing: a repeatable main-LLM serving benchmark; no token-stream TTFT/ITL path in the current adapter.",
+        "Separate queue delay, full response time and token timing; measure rather than infer token timing."
+      ],
+      "status": "Serving evidence missing",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=2"
+    },
+    {
+      "week": 3,
+      "focus": "vLLM / Dynamo session 1",
+      "teaching": "Understand paging, continuous batching and prefix reuse inside a serving worker.",
+      "current": [
+        "Code: an OpenAI-compatible client can address a compatible model server.",
+        "Master: a model/container candidate is conditional, not validated."
+      ],
+      "missing": [
+        "Missing: documented engine configuration, real GPU/context capacity and cache/batching measurements for Saqr.",
+        "Measure one controlled serving change on the same prompts and hardware before adding complexity."
+      ],
+      "status": "Serving evidence missing",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=3"
+    },
+    {
+      "week": 4,
+      "focus": "vLLM / Dynamo session 2",
+      "teaching": "Distinguish model execution from routing, KV transfer, scaling and fleet operation.",
+      "current": [
+        "Code: durable case orchestration and explicit background-worker modes.",
+        "These are application workers; the inspected deployment has no Dynamo inference fleet."
+      ],
+      "missing": [
+        "Missing: replica/KV-aware routing and prefill/decode pool experiments.",
+        "For Saqr, justify the bounded single-replica design. Any advanced replay must stay labelled replay; additional GPU work needs agreed scope/resources."
+      ],
+      "status": "Outside current bounded build",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=4"
+    },
+    {
+      "week": 5,
+      "focus": "Parallelism session 1",
+      "teaching": "Relate memory fit and communication costs to data and pipeline parallelism.",
+      "current": [
+        "Master: one model replica on a candidate 24 GB GPU; training is later work.",
+        "The current application does not split its language model across GPUs."
+      ],
+      "missing": [
+        "Missing: measured memory/context fit of the named candidate.",
+        "Explain why one GPU is sufficient if measurements support it. These course labs do not automatically require Saqr to become a distributed-training project."
+      ],
+      "status": "Scope justification needed",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=5"
+    },
+    {
+      "week": 6,
+      "focus": "Parallelism session 2",
+      "teaching": "Profile pipeline/tensor/expert arrangements and their actual bottlenecks.",
+      "current": [
+        "Code: separate offline retrieval/reranking models and timing work exist under the other chat’s governance.",
+        "Those measurements do not establish generative-LLM serving behavior or tensor/expert parallelism."
+      ],
+      "missing": [
+        "Missing: main-model profiling and evidence about its limiting resource.",
+        "Keep advanced parallelism as an explicitly justified inclusion or exclusion; preserve the other chat’s work."
+      ],
+      "status": "Scope justification needed",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=6"
+    },
+    {
+      "week": 7,
+      "focus": "AI grid and scheduling",
+      "teaching": "Separate cluster placement, request routing and engine scheduling; reason about shared capacity.",
+      "current": [
+        "Code: finite allowances, case leases, role/access checks and explicit case/collection/retrieval modes.",
+        "These protect workflow work; they do not constitute a GPU scheduler or measured request-admission policy."
+      ],
+      "missing": [
+        "Missing: measured queue/capacity behavior and overload handling for the main model service.",
+        "Start with one declared operating limit and test admission/queue behavior. A shared accelerator grid is not established."
+      ],
+      "status": "Partly implemented",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=7"
+    },
+    {
+      "week": 8,
+      "focus": "Serving fleets and inference optimization",
+      "teaching": "Relate the serving layers, readiness, cold starts and safe updates to a controlled quality/latency/cost experiment.",
+      "current": [
+        "Code: local Compose, process recovery, durable usage and an API health route.",
+        "Master: target rehearsal, quality gates and proposed operating targets. The current health route reports app/auth status; it does not validate model readiness."
+      ],
+      "missing": [
+        "Missing: real model readiness/cold-start evidence, a serving-policy comparison and an exercised update/rollback.",
+        "The live deck’s fixed-model context experiment is a direct connection to Saqr’s context work. Pair task correctness with timing and total cost."
+      ],
+      "status": "Highest priority",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=8"
+    },
+    {
+      "week": 9,
+      "focus": "Model routing and worker routing",
+      "teaching": "Keep model choice separate from replica choice and account for changes in quality and cost.",
+      "current": [
+        "Code: replaceable Model Service with one selected runtime model.",
+        "Master: multi-model routing is future work; no routing or live-promotion change is approved here."
+      ],
+      "missing": [
+        "Missing: model/replica policy comparisons in the main LLM service.",
+        "Use the fixed-model context policy as the first experimental lever. Add model routing only if measured need and separate approval justify it."
+      ],
+      "status": "Optional later extension",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=9"
+    },
+    {
+      "week": 10,
+      "focus": "Reliability and infrastructure as code",
+      "teaching": "Tie service targets, failures and reviewed infrastructure changes to operational decisions.",
+      "current": [
+        "Code: interruption/ownership recovery, uncertain-send reconciliation, budgets, local container recipe and extensive fault tests.",
+        "Master: named proposed owners, recovery targets and conditional cloud deployment."
+      ],
+      "missing": [
+        "Missing: the candidate cloud deployment in reproducible infrastructure code, automatic alert evidence and target-host failure/restore results.",
+        "A recovery unit test is useful support; a deployed failure demonstration is a separate artifact."
+      ],
+      "status": "Partly implemented",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=10"
+    },
+    {
+      "week": 11,
+      "focus": "Token economics",
+      "teaching": "Judge a policy by complete cost and useful outcomes, including repeated agent calls and idle capacity.",
+      "current": [
+        "Code: per-attempt tokens, failures/unknown usage, role/case attribution and budget controls.",
+        "Master: full-cost accounting and a dated hourly-endpoint scenario."
+      ],
+      "missing": [
+        "Missing: observed main-model bills, latency/capacity results and cost per correct, on-time sourcing output.",
+        "Count assessment, repair, retries, waiting GPU capacity and failed work. Lower prompt tokens alone do not establish improvement."
+      ],
+      "status": "Strong foundation; results missing",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=11"
+    },
+    {
+      "week": 12,
+      "focus": "One service, multiple agents",
+      "teaching": "Handle conflicting proposals, stale observations and policy limits with an explainable arbiter.",
+      "current": [
+        "Code: shared case, deterministic workflow, current-version checks, authority gates and buyer escalation.",
+        "Master: the five roles and their handoffs/control boundaries are explicit."
+      ],
+      "missing": [
+        "Missing: a scored comparison of conflict/stale-state handling under the frozen study.",
+        "Keep the five sourcing roles. The lesson’s DevOps/Reliability/Cost agents are a teaching example, not evidence that Saqr needs three extra product agents."
+      ],
+      "status": "Strong conceptual fit",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=12"
+    },
+    {
+      "week": 13,
+      "focus": "Full agentic system",
+      "teaching": "Combine orchestration, scoped tools, current memory, human gates and outcome-based replay evaluation.",
+      "current": [
+        "Code: CaseFlow/ResearchFlow, role tools, evidence/version records, rule-based ACC and controlled effects.",
+        "Master: matched baselines, scoring and independent review. The comparison protocol is prepared; its main study is not executed."
+      ],
+      "missing": [
+        "Missing: permitted labelled cases, independent assessment and a complete measured comparison.",
+        "A deterministic controller is consistent with these scripted lessons. Show where it succeeds, escalates or loses against a simpler policy."
+      ],
+      "status": "Strong fit; study pending",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=13"
+    },
+    {
+      "week": 14,
+      "focus": "Final demonstration and defence",
+      "teaching": "The public outline asks for operation under normal load, peak load and failure, with defended measurements.",
+      "current": [
+        "Code/evidence: the saved 25-case system replay tests local behavior with zero runtime model calls.",
+        "Master: §13 proposes deployment, evaluation and handover evidence."
+      ],
+      "missing": [
+        "Week 14 is locked in the live navigation; its full lesson was not reviewed or unlocked.",
+        "Missing: a reproducible main-model demo and raw results tying quality, workload, failure recovery and cost together."
+      ],
+      "status": "Public outline only",
+      "source": "https://agent-as-a-service-five.vercel.app/lesson.html?week=14"
+    }
+  ],
+  "currentQuestion": "**AI in Production question:** Can Saqr’s five-agent service maintain correct results, buyer authority and acceptable latency, throughput and total cost as workload rises, supplier replies are delayed, requirements change and processes fail?",
+  "discussionDraftQuestion": "Which context-management policy lets Saqr’s five-agent service complete the most correct sourcing tasks within a declared latency and operating-cost budget under normal load, overload and model failures, while preserving current evidence and buyer authority?",
+  "recommendation": "Keep the five-agent sourcing product; make measured inference-harness/service operation the explicit Production contribution. Validate the named serving candidate, compare context policies under matched conditions, and show quality, on-time throughput, full cost and recovery.",
+  "steps": [
+    [
+      "Establish one real serving baseline",
+      "Validate the approved model/container candidate and its interface. Pin model revision, engine/image, hardware, context/output limits and generation settings. Use permitted sourcing inputs. Record cold start, warmup and steady state separately. No endpoint or spending is authorized by this review."
+    ],
+    [
+      "Make a fixed, labelled Saqr workload",
+      "Use the five role tasks and full-case outcomes: short brief, long evidence, revised quotation and clarification. Freeze evidence and expected supported conditions. Preserve the existing 40-episode / 240-run protocol unless a separate revision is approved; serving calibration needs its declared development allowance."
+    ],
+    [
+      "Compare one context intervention at a time",
+      "Use the approved state/retrieval, full-refresh and ACC comparisons with the same model, tools, sources, output settings and matched inputs. Explain exactly what the policy changes. Keep retrieval/reranking fixed for this attribution; the other chat’s separate benchmark remains separate."
+    ],
+    [
+      "Measure service operation under load and failure",
+      "Measure the planned 1/2/4/8-case load levels and actual concurrent model calls. Report queue and processing time, full response p50/p95, errors, supported outcomes and correct on-time completions per unit time. Obtain TTFT/ITL from real streaming only; a separate benchmark client can measure it without exposing partial JSON as an accepted agent output. Inject timeouts, invalid output, stale versions, worker exit and queue bursts."
+    ],
+    [
+      "Show an operating release, not only a result table",
+      "Keep raw traces and a real manifest, review a candidate against quality/cost/latency gates, and demonstrate stop/recovery and accounting-preserving rollback. Reproduce the bounded host/model arrangement and explain model readiness, alert conditions and who approves changes. Match cloud provisioning/automation depth with Manzoor before adding platforms."
+    ]
+  ],
+  "buildEvidence": [
+    [
+      "Five-role workflow and authority",
+      "Implemented local foundation",
+      "backend/src/saqr/workflows/case_flow.py",
+      "CaseFlow coordinates saved state, handoffs and controlled actions; live automatic correspondence is not established."
+    ],
+    [
+      "Model request boundary and usage",
+      "Implemented client/accounting",
+      "backend/src/saqr/model_service/service.py",
+      "Typed requests/responses, durable attempts and receipts, limits and process-owner recovery."
+    ],
+    [
+      "Token-stream timing",
+      "Not in the inspected adapter",
+      "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "The adapter reads the complete JSON response and records total latency. It supplies no streamed-token TTFT or ITL measurements."
+    ],
+    [
+      "Model readiness",
+      "Not established by app health",
+      "backend/src/saqr/api/app.py",
+      "/api/health reports app and authentication status; a healthy app can still have no ready runtime model."
+    ],
+    [
+      "Deployment",
+      "Local operating recipe exists",
+      "deploy/docker-compose.yml",
+      "API and case worker share a pinned local image and volume. This is not a validated cloud model-serving fleet."
+    ],
+    [
+      "ACC and assessment",
+      "Rule-based implementation",
+      "backend/src/saqr/context/controller.py",
+      "Selects bounded context responses; it does not schedule GPU tokens, manage KV blocks or grant authority."
+    ],
+    [
+      "Published system evidence",
+      "Dated structured replay",
+      "evaluations/system/results/local_replay_results.json",
+      "25 fixture cases, single local process, zero runtime model calls. It cannot establish model-serving latency or sourcing benefit."
+    ],
+    [
+      "Main controller comparison",
+      "Prepared, not executed",
+      "evaluations/acc/variants.json",
+      "Four variants and held constants are declared; authentic cases, frozen protocol, model access and a reviewed allowance are prerequisites."
+    ]
+  ],
+  "scope": "No active text, code, settings, course material, exports, mailbox, deployment or other-chat work changed. All proposed work needs the existing bounded approval process."
+}

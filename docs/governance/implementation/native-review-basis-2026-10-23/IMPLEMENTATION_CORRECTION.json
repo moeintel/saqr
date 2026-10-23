@@ -1,0 +1,10 @@
+{
+  "at": "2026-10-22T23:26:10.263341+00:00",
+  "cause": "The approved top-level shared policy import was shadowed by a pre-existing function-local import in step, making the new review branch read an unbound local. Native workflow tests caught the defect before live dispatch.",
+  "diff": "IMPORT_SHADOW_FIX.diff",
+  "change": "Remove only the redundant function-local import; retain the already approved shared import.",
+  "authorization": "Necessary implementation correction within the user-approved reviewer repair, same three backend sources and external behavior; no scope, method, limits or retry expansion.",
+  "before_sha256": "c8246be78ea62787786db91be1e2e82ffc1ae61376d6b709f2c41f282ad663bb",
+  "after_sha256": "093981a249265a7f79f919be792533e548667bf100295f0fb19293c6c3d71a45",
+  "new_runtime_calls": 0
+}

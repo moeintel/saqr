@@ -1,0 +1,134 @@
+{
+  "date": "2026-10-22",
+  "weeks": 14,
+  "concepts": 80,
+  "columns": 6,
+  "renderedCopyFields": 1120,
+  "allContentFieldsUnchanged": true,
+  "allStructuredWeeksUnchanged": true,
+  "choiceCounts": {
+    "use": 42,
+    "class": 18,
+    "later": 20
+  },
+  "stylesheetResizeAndRecommendationDataUnchanged": true,
+  "personalDecisionsAndWidthBehaviorUnchanged": true,
+  "multiSelectOrWithinAndBetween": true,
+  "masterMatchesLock": true,
+  "protectedSourceFilesUnchanged": 20,
+  "previousViewPreserved": true,
+  "filesOutsideReviewWrittenByThisTask": [],
+  "concurrentExternalChangesObserved": [
+    "docs/governance/implementation/market-correction-packing-2026-10-22/APPROVED_SUCCESSORS.json",
+    "docs/governance/implementation/market-correction-packing-2026-10-22/VERIFICATION.json",
+    "docs/governance/implementation/market-correction-packing-2026-10-22/verify_scope.py",
+    "docs/reviews/2026-10-22-market-validation/index.html"
+  ],
+  "browserCheck": {
+    "status": "Passed",
+    "menu": [
+      {
+        "value": "use",
+        "label": "Use in Saqr",
+        "count": 42
+      },
+      {
+        "value": "class",
+        "label": "Try in class",
+        "count": 18
+      },
+      {
+        "value": "later",
+        "label": "Later",
+        "count": 20
+      }
+    ],
+    "multiSelect": {
+      "selected": [
+        "use",
+        "class"
+      ],
+      "visibleConcepts": 60,
+      "visibleMembership": [
+        "use",
+        "class"
+      ],
+      "refreshRestoresSelections": true
+    },
+    "finalState": {
+      "recommendations": [],
+      "personal": [],
+      "summary": "80 of 80 concepts · 9 personal choices"
+    },
+    "savedChoicesPreserved": [
+      [
+        "decision-concept-01-01",
+        "use"
+      ],
+      [
+        "decision-concept-01-02",
+        "later"
+      ],
+      [
+        "decision-concept-01-03",
+        "use"
+      ],
+      [
+        "decision-concept-01-04",
+        "later"
+      ],
+      [
+        "decision-concept-01-05",
+        "test"
+      ],
+      [
+        "decision-concept-01-06",
+        "use"
+      ],
+      [
+        "decision-concept-01-07",
+        "use"
+      ],
+      [
+        "decision-concept-02-02",
+        "use"
+      ],
+      [
+        "decision-concept-02-03",
+        "use"
+      ]
+    ],
+    "columnWidthsPreserved": [
+      "9.78993%",
+      "14.8433%",
+      "19.0036%",
+      "19.7528%",
+      "21.9896%",
+      "14.6207%"
+    ],
+    "resizeHandles": 5,
+    "noPageHorizontalOverflow": true,
+    "consoleErrors": [],
+    "screenshot": {
+      "path": "preview.png",
+      "sha256": "88a08597fbd66cf715570f6375d0880a6c2c34f60a73dbd1afb196a207deb964"
+    }
+  },
+  "focusedPreferenceTests": {
+    "command": "node --test docs/reviews/2026-10-20-ai-hub-course-fit/decision-controls.test.cjs",
+    "passed": 7,
+    "failed": 0
+  },
+  "archiveFilesVerified": 16,
+  "changedArchivedFiles": [
+    "index.html",
+    "build_review.py",
+    "review.json",
+    "decision-controls.js",
+    "decision-controls.test.cjs",
+    "scope.json",
+    "verification.json",
+    "preview.png"
+  ],
+  "masterSha256": "a8ccf2469690c60206814d897312b0a284d5a856f06ebda7863d8ddad77332e0"
+}

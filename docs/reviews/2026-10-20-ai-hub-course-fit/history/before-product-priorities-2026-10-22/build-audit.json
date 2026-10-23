@@ -1,0 +1,194 @@
+{
+  "date": "2026-10-21",
+  "scope": "Read current source and recorded execution; update column three only. No runtime mutation or new live/provider work.",
+  "otherChat": {
+    "title": "Discuss the five agents",
+    "threadId": "01a14dbd-18e5-7421-aaed-0be64dcb8a2d",
+    "statusWhenInspected": "idle",
+    "latestResult": "Partial; three unfixed output defects and acquisition-efficiency limits",
+    "statusAtFinalInspection": "active; repair edits observed"
+  },
+  "runtimeEvidenceAsOf": "2026-10-21T10:14:25.392009+00:00",
+  "latestPublicTrial": {
+    "result": "Partial \u2014 not ready for Qualification",
+    "elapsedSeconds": 244.718,
+    "newHttpAttempts": 84,
+    "remainingHttpAttempts": 0,
+    "retainedPages": 19,
+    "supplierDomains": 4,
+    "modelCompleted": true,
+    "hybridAndTinybertExecuted": true,
+    "independentQualityPromotion": false,
+    "defectsStillUnfixed": [
+      {
+        "id": "V01",
+        "problem": "Fresh source pages remain marked expired in the case"
+      },
+      {
+        "id": "V02",
+        "problem": "Four candidate names collapse into one comparison row"
+      },
+      {
+        "id": "V03",
+        "problem": "Directory evidence is presented as supplier-stated and reused as the company website"
+      },
+      {
+        "id": "V04",
+        "problem": "Collection spent much of its remaining quota without sufficient relevant supplier evidence"
+      }
+    ],
+    "privateRecordsUnchanged": 616,
+    "supplierMessagesDisabled": true,
+    "purchasesDisabled": true
+  },
+  "freshTests": {
+    "command": "uv run --offline pytest (eight specified unified/hybrid/reranking/activation/protocol/transport test modules)",
+    "passed": 135,
+    "warnings": 2,
+    "elapsedSeconds": 12.94,
+    "network": "Blocked by autouse offline_network_guard; temporary fixture databases",
+    "log": "focused-current-build-tests.log",
+    "logSha256": "319f9cacd7ce35e05bb10e35e56b2e781116a573965d0b986cc443b51cea7ab7",
+    "scopeLimit": "Isolated regression checks do not prove real acquisition yield, independent relevance or target deployment.",
+    "modules": [
+      "tests/integration/test_unified_research_v2.py",
+      "tests/integration/test_hybrid_retrieval.py",
+      "tests/integration/test_reranking.py",
+      "tests/security/test_hybrid_access.py",
+      "tests/security/test_reranking_access.py",
+      "tests/security/test_local_research_activation.py",
+      "tests/integration/test_live_research_protocol.py",
+      "tests/unit/test_bounded_research_transport.py"
+    ],
+    "testedSnapshot": "Current-build baseline captured before the other chat began the new repair edits.",
+    "concurrentRepairFilesChangedAfterTests": [
+      "backend/src/saqr/workflows/focused_discovery.py",
+      "backend/src/saqr/workflows/research_report.py",
+      "tests/integration/test_unified_research_v2.py",
+      "web/src/agents/research-report.js",
+      "backend/src/saqr/contracts/research.py",
+      "backend/src/saqr/integrations/search/common_crawl_catalogue.py",
+      "backend/src/saqr/workflows/market_research.py",
+      "backend/src/saqr/workflows/research_methods.py",
+      "backend/src/saqr/workflows/supplier_collection.py"
+    ],
+    "notClaimed": "135 passing isolated tests do not certify the concurrently edited repair code."
+  },
+  "sourceHashes": {
+    "docs/governance/implementation/market-research-activation-2026-10-21/EXECUTION.json": {
+      "label": "Earlier real IFM research acceptance",
+      "sha256": "63611dce2667ccfd1db28a218d0f56bd30c07c6f8351523611387e4be2e1d275"
+    },
+    "docs/governance/implementation/unified-research-v2-2026-10-21/EXECUTION.json": {
+      "label": "Current unified Research v2 execution",
+      "sha256": "ea6ad605ca191dd68a2f14919e5e50567b06364ba800af8f868af51775b25076"
+    },
+    "docs/governance/implementation/public-validation-2026-10-21/RESULTS.json": {
+      "label": "Latest public run and open defects",
+      "sha256": "fd14349bd47235bdb801de571eb089deef966f5a87136012d40e90d869fe75bb"
+    },
+    "docs/governance/implementation/public-validation-2026-10-21/CHECKS.json": {
+      "label": "Latest privacy and operating audit",
+      "sha256": "928077f9414ccd33dd2099c3b78f95e86f407c4f4c950088161e51d6b2c87648"
+    },
+    "docs/architecture.md": {
+      "label": "Current architecture; newest sections first",
+      "sha256": "1d9c011bb7534d83146405f73a5ee8123bc9a94cbb51f464378354046429c973"
+    },
+    "backend/src/saqr/workflows/unified_retrieval.py": {
+      "label": "Saved/private/public retrieval",
+      "sha256": "bccc04dec6bbe148ff619e1db28391750b3187350311a7513ced6a0f70e80a27"
+    },
+    "backend/src/saqr/workflows/hybrid_retrieval.py": {
+      "label": "BM25/vector fusion and fallbacks",
+      "sha256": "49a229207bcb3b0f6796462ed7ff0618123d3bcdbb2f0619a4198b14ce466631"
+    },
+    "backend/src/saqr/storage/vector_index.py": {
+      "label": "Local sealed vector caches",
+      "sha256": "32e0b32013373220d0ddceda7caae4d3840427ce611f97ed36aa9b08cc6b944e"
+    },
+    "backend/src/saqr/model_service/embeddings.py": {
+      "label": "Local CPU encoder",
+      "sha256": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f"
+    },
+    "backend/src/saqr/model_service/reranking.py": {
+      "label": "Local ONNX CPU scorer",
+      "sha256": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f"
+    },
+    "backend/src/saqr/workflows/reranking.py": {
+      "label": "Bounded reranking and usage",
+      "sha256": "9721d0e4ed88aa70f9bb3615dcdf63a7026fb8d718d28793628197fae7a4cba9"
+    },
+    "backend/src/saqr/workflows/unified_research.py": {
+      "label": "One-Start finite coordinator",
+      "sha256": "37993256794e77c643247ed5252d0296e2b243b4eeba55328408c50a7df28a04"
+    },
+    "backend/src/saqr/workflows/research_privacy.py": {
+      "label": "Local/private disclosure boundary",
+      "sha256": "780cf53136300d4a7512c26d5d9b5827312b828a767ce5a79463b3b7c1069058"
+    },
+    "backend/src/saqr/workflows/research_report.py": {
+      "label": "Report assembly; repair validation pending",
+      "sha256": "85922c1340546257a0593d7c2e1f83419300c77db361e9aad57b832d4cd30b02"
+    },
+    "backend/src/saqr/model_service/providers/openai_compatible.py": {
+      "label": "Actual IFM/client protocol",
+      "sha256": "545874716ba2d7e375fce8455f9042f6e28b849d750e9b706132b05dd5ad8b47"
+    },
+    "backend/src/saqr/model_service/service.py": {
+      "label": "Shared Model Service and attempts",
+      "sha256": "c8ceb9a5975c54b4e8cd5623fc164609f050071af245cad0e49f0d7f641aa664"
+    },
+    "backend/src/saqr/worker.py": {
+      "label": "Application worker modes",
+      "sha256": "84f0ef1cc0d0a0fe453f79fbbf4cd2beea0ae3338ed8bee194ce727836117f1d"
+    },
+    "deploy/docker-compose.yml": {
+      "label": "Local deployment recipe",
+      "sha256": "6ee3233035837073aa3880ac9d7e7eb125017425d436b9cf9b56988273fedb61"
+    },
+    "deploy/README.md": {
+      "label": "Deployment/recovery boundaries",
+      "sha256": "bd5f3fd52b19bd767621d6512520e52990af0bb5cd7ca7baffb13edceee64a68"
+    },
+    "backend/src/saqr/controls/access.py": {
+      "label": "Native role/case permissions",
+      "sha256": "855649b53c627b15b937f96d50dd347f20e060a0045ab8aa511848f1734491cc"
+    },
+    "evaluations/acc/variants.json": {
+      "label": "Main ACC study remains unexecuted",
+      "sha256": "d0afd82160c97e63344392fb721c55fb234a29ed9762ffbeb5700828036f5a79"
+    },
+    "evaluations/research/benchmark_compare.py": {
+      "label": "Offline four-way comparison tooling",
+      "sha256": "d3e93f249b6a4a505dd455e2805ae0269e38e59fcb8eb4030f6f94340ab6ff27"
+    },
+    "tests/integration/test_unified_research_v2.py": {
+      "label": "Unified workflow regression tests",
+      "sha256": "6a0071f5dc10c674777e73402f33b2d2e6909e90d6e1df187de186ec4061076a"
+    },
+    "tests/security/test_local_research_activation.py": {
+      "label": "Bounded activation tests",
+      "sha256": "3d324411ef4709774bda87ce2ab2556e623b26ee13b8500b87e9ddd000bf03d2"
+    },
+    "AGENTS.md": {
+      "label": "Current project approvals",
+      "sha256": "d75c8393d51ed05c25df5c2c76d95b6940b0e62a9f4dad95eed01742c3436970"
+    }
+  },
+  "masterUnchanged": true,
+  "columnsTwoFourFiveUnchanged": true,
+  "layout": "Existing compact five-column weekly subrows retained",
+  "currentCodeObservedAt": "2026-10-21T10:41:21.760659+00:00",
+  "repairStatus": {
+    "state": "In progress; validation pending",
+    "areas": [
+      "source freshness flags",
+      "candidate row grouping",
+      "directory/website labels",
+      "bounded robots redirects and acquisition priorities"
+    ],
+    "notClaimed": "No repair counted as a verified runtime success; latest verified public outcome remains Partial."
+  },
+  "browserVerified": true
+}

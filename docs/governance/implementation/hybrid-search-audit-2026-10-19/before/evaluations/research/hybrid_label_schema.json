@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Frozen permitted hybrid-search evaluation snapshot",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "reuse_basis",
+    "label_provenance",
+    "documents",
+    "directory_records",
+    "queries"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "supplier-hybrid-v1"
+    },
+    "reuse_basis": {
+      "type": "string",
+      "minLength": 10
+    },
+    "label_provenance": {
+      "type": "object",
+      "required": [
+        "independent",
+        "reviewer",
+        "blinded"
+      ],
+      "properties": {
+        "independent": {
+          "type": "boolean"
+        },
+        "reviewer": {
+          "type": "string"
+        },
+        "blinded": {
+          "type": "boolean"
+        }
+      }
+    },
+    "documents": {
+      "type": "array",
+      "description": "Reviewed exact public source copies; native PublicDocument validation also applies",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "supplier_id",
+          "supplier_name",
+          "supplier_website",
+          "url",
+          "title",
+          "text",
+          "captured_at"
+        ]
+      }
+    },
+    "directory_records": {
+      "type": "array",
+      "description": "Native Suppliers/Evidence/Capabilities/Knowledge template fields; references use preparation IDs",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "supplier_id",
+          "kind",
+          "fields"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "Suppliers",
+              "Evidence",
+              "Capabilities",
+              "Knowledge"
+            ]
+          },
+          "fields": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "queries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "family_id",
+          "near_duplicate_group",
+          "split",
+          "text",
+          "judgments"
+        ],
+        "properties": {
+          "split": {
+            "enum": [
+              "dev",
+              "test"
+            ]
+          },
+          "judgments": {
+            "type": "object",
+            "required": [
+              "public_index",
+              "internal_directory"
+            ],
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 3
+              }
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "source_id",
+                "passage"
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

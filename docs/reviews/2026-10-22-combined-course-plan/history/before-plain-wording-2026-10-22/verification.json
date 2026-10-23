@@ -1,0 +1,43 @@
+{
+  "status": "Passed: one continuous view, exact wording, preservation and live week-jump checks",
+  "nlpWeeks": 14,
+  "nlpConcepts": 47,
+  "aiProductionPointsCovered": 80,
+  "renderedRows": 98,
+  "renderedFields": 1176,
+  "relationships": {
+    "shared": 13,
+    "related": 23,
+    "nlp": 11,
+    "production": 51
+  },
+  "masterExact": true,
+  "protectedFilesExact": 801,
+  "concurrentChangesNotWrittenByThisTask": [
+    "AGENTS.md",
+    "README.md",
+    "backend/README.md",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/workflows/market_research.py",
+    "backend/src/saqr/workflows/research_methods.py",
+    "docs/architecture.md",
+    "five-agents-concepts.html",
+    "web/src/settings-center.js"
+  ],
+  "filesWrittenOutsideNewReview": [],
+  "noRuntimeModelOrCollectionAction": true,
+  "noSavedChoicesChanged": true,
+  "layout": "Fixed Commercial Centre design; all 98 rows visible in one table",
+  "browserProof": "single-view-browser-proof.json",
+  "protectedFilesForThisRevision": 1178,
+  "protectedChangesForThisRevision": [],
+  "exactContentFiles": [
+    "combined-map.json",
+    "coverage.json",
+    "topics.py",
+    "nlp-syllabus.json",
+    "column-resize.js"
+  ],
+  "archive": "docs/reviews/2026-10-22-combined-course-plan/history/before-single-view-2026-10-22",
+  "savedPreferencesUnchanged": true
+}

@@ -1,0 +1,35 @@
+--- before/review.css
++++ after/review.css
+@@ -23,7 +23,7 @@
+ main{max-width:1920px;margin:auto;padding:0 19px 26px}
+ table{width:100%;min-width:800px;table-layout:fixed;border-collapse:separate;border-spacing:0;font:inherit}
+ .week-col{width:14%}.course-col{width:28%}.current-col{width:17%}.recommend-col{width:18.7%}.value-col{width:22.3%}
+-thead th{position:sticky;top:var(--sticky-stack);z-index:6;height:38px;padding:9px 18px;text-align:left;vertical-align:middle;background:var(--navy);color:var(--ivory);border-bottom:1px solid var(--navy);font-size:14px;line-height:1.25;font-weight:650}
++thead th{position:sticky;top:var(--sticky-stack);z-index:6;height:38px;padding:9px 18px;text-align:left;vertical-align:middle;background:var(--navy);color:#fff;border-bottom:2px solid var(--burgundy);font-size:14px;line-height:1.25;font-weight:750}
+ thead th:first-child{border-radius:2px 0 0 2px}thead th:last-child{border-radius:0 2px 2px 0}
+ .column-resizer{position:absolute;right:0;top:0;bottom:0;width:12px;z-index:1;cursor:col-resize;touch-action:none}
+ .column-resizer::after{content:"";position:absolute;right:3px;top:11px;bottom:11px;width:2px;background:#ffffff66}
+@@ -79,6 +79,10 @@
+ .value-cell .cell-section:has(.label-leave)::before{content:"";position:absolute;left:-15px;top:4px;width:7px;height:7px;border-radius:50%}
+ .structured-notes>.cell-section+.cell-section{margin-top:12px}
+ .structured-notes .cell-label{display:block;margin:0 0 5px}
++/* A single navy treatment identifies headings; reading text stays charcoal. */
++.structured-notes .status-prefix,.structured-notes .cell-label{padding:4px 7px;margin-bottom:6px;border-left:2px solid var(--navy);border-radius:0 2px 2px 0;background:#e9eceb;color:var(--navy);font-weight:750}
++.value-cell .label-leave{display:inline-block;margin-bottom:3px;padding:2px 5px;border-radius:2px;background:#e9eceb;color:var(--navy);font-weight:750}
++
+ .field-outline{margin:0}
+ .sub-bullets{margin:0;padding-left:16px;list-style:circle}
+ .sub-bullets>li{margin:0;padding-left:2px;line-height:1.35;overflow-wrap:break-word}
+@@ -88,9 +92,9 @@
+ [data-field="done"]>.sub-bullets>li::marker{color:var(--navy)}
+ .value-body .field-outline{margin-top:6px;margin-left:2px;color:var(--ink)}
+ .value-body [data-field="why"]>.sub-bullets>li::marker{color:var(--burgundy)}
+-.decision-title{display:table;margin:-2px 0 8px;padding:4px 11px;border-left:2px solid var(--burgundy);border-radius:0 2px 2px 0;background:#f1e6e7;color:var(--ink);font-size:12px;line-height:1.25;font-weight:650}
+-.choice-class{border-left-color:var(--navy);background:#e8ecec;color:var(--ink)}
+-.choice-later{border-left-color:var(--gold);background:#f2ecde;color:var(--ink)}
++.decision-title{display:table;margin:-2px 0 8px;padding:4px 11px;border-left:2px solid var(--burgundy);border-radius:0 2px 2px 0;background:#f1e6e7;color:var(--navy);font-size:12px;line-height:1.25;font-weight:750}
++.choice-class{border-left-color:var(--navy);background:#e8ecec;color:var(--navy)}
++.choice-later{border-left-color:var(--gold);background:#f2ecde;color:var(--navy)}
+ .value-body{display:block;min-width:0}
+ .value-body>.cell-notes{flex:1;min-width:0}
+ .value-body .cell-section+.cell-section{margin-top:15px}

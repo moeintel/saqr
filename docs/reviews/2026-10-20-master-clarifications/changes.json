@@ -1,0 +1,115 @@
+{
+  "status": "Review only; not applied",
+  "source": "docs/reference/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md",
+  "sourceSha256": "e69f653524dbeb85089e29178c2b1554d2856ffc716eb367af6b1d864564ca91",
+  "groups": [
+    {
+      "id": "reranking",
+      "number": "01",
+      "title": "Separate proposal status from implementation approval",
+      "conceptBefore": "Two passages still say implementation approval is outstanding.",
+      "conceptAfter": "Keep reranking planned in the Master while acknowledging separately approved offline work. This wording does not promote it.",
+      "boundary": "BM25 default, disabled live controls, runtime configuration and the other chat’s code and evidence are untouched."
+    },
+    {
+      "id": "acc",
+      "number": "02",
+      "title": "Name the comparison that tests ACC’s contribution",
+      "conceptBefore": "The strongest non-ACC baseline is called the primary ACC contrast, although it may differ in more than ACC.",
+      "conceptAfter": "Keep the validation-selected overall reference. Use the existing same-agent comparison with and without ACC for ACC attribution.",
+      "boundary": "Keep all four variants, 40 episodes, 240 held-out runs, the same limits and all failed attempts."
+    },
+    {
+      "id": "buyer",
+      "number": "03",
+      "title": "Make the three-case buyer check interpretable",
+      "conceptBefore": "A five-percentage-point completion margin implies precision this small subset cannot support.",
+      "conceptAfter": "Keep 20% as an exploratory time target. Report each matched outcome and actual completed/attempted counts; inspect any lost usable package or material error.",
+      "boundary": "Keep three development cases and two proposed buyers. No population saving, statistical non-inferiority or completed result is claimed."
+    },
+    {
+      "id": "heldout",
+      "number": "04",
+      "title": "Distinguish reviewer access from system access",
+      "conceptBefore": "The reviewer must check the held-out rubrics, while the milestone broadly says labels cannot be opened.",
+      "conceptAfter": "Allow rubric preparation/review and scoring; exclude hidden labels and future replies from the evaluated agents. Freeze the protocol before held-out execution and forbid test-driven tuning.",
+      "boundary": "Disclose the author’s overlapping roles. Preserve the independent review plan and 80 second-scored outcomes; no extra runs."
+    }
+  ],
+  "changes": [
+    {
+      "group": "reranking",
+      "id": "reranking-status",
+      "section": 7,
+      "title": "Current status paragraph",
+      "sourceLine": 359,
+      "before": "As of this draft, the plan is awaiting implementation approval. No active reranker, new default or live release is claimed. The existing Model Service boundary, finite work/usage records, source dates and case authority remain in place. The detailed plan owns its proposed candidate, token, timing and test limits; those values are not measured product guarantees.",
+      "after": "Reranking remains planned in this approved Master. Separately approved offline implementation and candidate-evaluation work is tracked in its own dated records; this proposal status does not mean that implementation approval is still pending. This Master does not promote a reranker, change the default or authorize a live release. The existing Model Service boundary, finite work/usage records, source dates and case authority remain in place. The detailed plan and implementation records own their candidate, token, timing and test limits; those values are not measured product guarantees."
+    },
+    {
+      "group": "reranking",
+      "id": "reranking-roadmap",
+      "section": 13,
+      "title": "Matching roadmap paragraph",
+      "sourceLine": 603,
+      "before": "The parallel reranking plan is the next proposed retrieval engineering stage. Its five offline implementation waves and matched evaluation require approval before implementation; they preserve BM25 default and disabled live controls. This is distinct from the later live-communication and model-training stages below.",
+      "after": "Reranking remains a planned retrieval stage in this Master. Its separately approved offline implementation and candidate-evaluation work is tracked outside this proposal; promotion to the active retrieval path requires a separate decision supported by its release evidence. BM25 stays default and live controls stay disabled. This is distinct from the later live-communication and model-training stages below."
+    },
+    {
+      "group": "acc",
+      "id": "acc-attribution",
+      "section": 9,
+      "title": "Overall reference and ACC-specific comparison",
+      "sourceLine": 463,
+      "before": "For the primary ACC contrast, select the strongest non-ACC variant on the eight validation cases by usable-package completion, then lower full variable operating cost to break a tie; freeze that reference before opening held-out tests. Report all four variants, mandatory-condition errors and material unsupported conclusions even if ACC is not better. No result or superiority claim is implied by choosing this comparison.",
+      "after": "For the primary overall service comparison, select the strongest non-ACC variant on the eight validation cases by usable-package completion, then lower full variable operating cost to break a tie; freeze that reference before held-out execution. To assess ACC’s contribution, use the existing matched comparison between the general tool agent with state/retrieval and the same agent with ACC, holding the model, tools, starting evidence, assessment interface, action-revision capability, role allocation, execution gates, total allowance and communication opportunities common. The comparison against full refresh tests ACC against that alternative context strategy. Report all four variants, paired case-level differences, mandatory-condition errors and material unsupported conclusions even if ACC is not better. These comparisons use the existing 240 runs; choosing them implies no result or superiority claim."
+    },
+    {
+      "group": "buyer",
+      "id": "buyer-metric",
+      "section": 9,
+      "title": "Replace the full buyer-effort table row",
+      "sourceLine": 470,
+      "before": "| Buyer effort | Explore a 20% reduction in median paired active buyer minutes, with no completion reduction over five percentage points, on the three development usability cases in §2. Include correction work and assisted steps. | Treat this small, order-sensitive comparison as exploratory; it cannot establish representative savings or formal non-inferiority. |",
+      "after": "| Buyer effort | Explore a 20% reduction in median paired active buyer minutes on the three development usability cases in §2. Report paired minutes, completed/attempted counts and outcomes for each buyer and case in both workflows. Include correction work and assisted steps; reduced time is not a successful effort reduction if Saqr loses a usable package or adds a material error on the matched task. | Treat this small, order-sensitive comparison as exploratory. Inspect and report each completion loss or material error alongside time differences; it cannot establish representative savings or formal non-inferiority. |"
+    },
+    {
+      "group": "heldout",
+      "id": "heldout-inputs",
+      "section": 9,
+      "title": "Data access and split integrity",
+      "sourceLine": 491,
+      "before": "The 40 episodes provisionally span about 120–200 documents/messages and 20–30 supplier entities; these are acquisition targets, not collected samples or a power calculation. A participating organization, authentic case permission and independent reviewer are not yet confirmed. Keep test labels and future replies hidden. Group related requests, supplier identities where practicable, templates, conversations, revisions, near duplicates and alternate branches into one split. Report remaining overlap and unknowable public-model pretraining exposure. The 40 system-evaluation episodes are not an assumed model-training set.",
+      "after": "The 40 episodes provisionally span about 120–200 documents/messages and 20–30 supplier entities; these are acquisition targets, not collected samples or a power calculation. A participating organization, authentic case permission and independent reviewer are not yet confirmed. Keep scoring labels, reference answers and future replies hidden from the evaluated agents; expose only the evidence permitted at each point in the frozen case event schedule. Group related requests, supplier identities where practicable, templates, conversations, revisions, near duplicates and alternate branches into one split. Report remaining overlap and unknowable public-model pretraining exposure. The 40 system-evaluation episodes are not an assumed model-training set."
+    },
+    {
+      "group": "heldout",
+      "id": "heldout-reviewers",
+      "section": 9,
+      "title": "Human review, blinding and frozen configuration",
+      "sourceLine": 493,
+      "before": "The author is the proposed domain/rubric lead and scores all 240 run outcomes against the frozen case rubrics. Before held-out execution, a second experienced procurement reviewer independently checks all 20 held-out case rubrics, including valid alternatives, missing evidence, calculations and expected holds. The proposed second-scored output subset is repeat 1 for every held-out case and variant: 20 cases × 4 variants = 80 existing outcomes, with variant identity hidden where feasible. This adds review work, not model runs or sourcing episodes.",
+      "after": "The author is the proposed domain/rubric lead and scores all 240 run outcomes against the frozen case rubrics. The rubric lead and second experienced procurement reviewer may inspect held-out labels and reference answers to prepare, check and apply those rubrics; that access does not permit using held-out material to develop or tune the evaluated components. Before held-out execution, the second reviewer independently checks all 20 held-out case rubrics, including valid alternatives, missing evidence, calculations and expected holds. Freeze the evaluation protocol and evaluated configuration before held-out execution; do not tune prompts, retrieval, ACC, thresholds or variant selection using held-out labels or results. Disclose the author’s overlapping development, rubric and scoring roles; independent review does not make the study fully blinded. The proposed second-scored output subset is repeat 1 for every held-out case and variant: 20 cases × 4 variants = 80 existing outcomes, with variant identity hidden where feasible. This adds review work, not model runs or sourcing episodes."
+    },
+    {
+      "group": "heldout",
+      "id": "heldout-milestone",
+      "section": 13,
+      "title": "Matching Week 3 exit condition",
+      "sourceLine": 621,
+      "before": "| Week 3 · Validate and freeze | Measure the declared arrival loads, provider failures, health/recovery and all-in cost; review validation cases and confirm independent held-out rubrics. Freeze versions, splits, controller reference, thresholds and budget. | A feasible versioned acceptance protocol approved before held-out labels/results are opened. |",
+      "after": "| Week 3 · Validate and freeze | Measure the declared arrival loads, provider failures, health/recovery and all-in cost; review validation cases and confirm independent held-out rubrics. Freeze versions, splits, both comparison definitions in §9, thresholds and budget. | A feasible versioned acceptance protocol and evaluated configuration approved and frozen before held-out execution. Rubric access is limited to preparation/review and scoring as specified in §9; hidden answers and future replies remain excluded from evaluated-agent inputs, and held-out labels/results are not used for tuning. |"
+    }
+  ],
+  "administrativeMetadata": [
+    {
+      "before": "**Reference version:** 2.1 · 19 October 2026.",
+      "after": "**Reference version:** 2.2 · 20 October 2026."
+    },
+    {
+      "before": "**Reference control:** Active Master approved by the user; v2.0 archived with its original bytes. Master v1.10 remains archived.",
+      "after": "**Reference control:** Active Master approved by the user; v2.1 and v2.0 archived with their original bytes. Master v1.10 remains archived."
+    }
+  ],
+  "proposedPostApprovalSha256": "808a7ada5c8131eff0a603ba6c869d31dbf897a13610d2be7e701ad9ad74335a"
+}

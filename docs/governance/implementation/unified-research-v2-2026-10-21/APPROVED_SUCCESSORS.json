@@ -1,0 +1,189 @@
+{
+  "approval_sha256": "47164475e9a506922fb3d92d0a9f90c46c45fbcca1956093555b9da74f5feec0",
+  "context": "Exact successors of the inspected shared workspace. Historical baselines are not rewritten. Private runtime data, credentials, ERP text and unrelated work are excluded.",
+  "successors": {
+    ".gitignore": {
+      "before": "1c1a5714b7665488d92dca3af83ea47e3c8859968d1312bd1499da4107eef46c",
+      "after": "f7e5be422bc80898322748a7923e09b5860a1321a6d8844132f8bdfd72a59d37",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/worker.py": {
+      "before": "b8ca71613df3e20784527281aff91ea98b583b60b48efc242fc59d01889b0150",
+      "after": "84f0ef1cc0d0a0fe453f79fbbf4cd2beea0ae3338ed8bee194ce727836117f1d",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/evidence/reuse.py": {
+      "before": "bbe4de0376e4c546affb3694b689267715b47fcb361016f43cee9da2ff7bea60",
+      "after": "276643d171448caefd3d9fb7e3cd41137184b3b206bfb68d6183ffadaaa99824",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/contracts/research.py": {
+      "before": "0c68cf6fecbe4db26366fb2d36f081bac72e6452a89348f0bc07445150b91283",
+      "after": "f7b71456c2f67da1a08e25acd3437caded1592550dfaaa14d39674da21bfd0fa",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/contracts/retrieval.py": {
+      "before": "c8f68499a7f0c1bf7ff7811387954f426558160bc2b3392924c3c8bfbab06c4d",
+      "after": "1847c348b510c4bc8a11a98721a4cf2d424ec1f4e1f6ada9c02eac6cf9fffcad",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/contracts/supplier_index.py": {
+      "before": "9d3aa30ad5504cbd7d5bf1a15396b3b580ac12bbdea10b9e763d5c2ba6fe07fa",
+      "after": "a3e4e35902e733ff24cee8907f5d500211b1661e8d661e1b8b521e432635b10d",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/workflows/research_intake.py": {
+      "before": "79218e7deeffa7ccf15784efea05fea60bb392ef4db9ce14fb2dbfdb87710d45",
+      "after": "fd75148e4e79a849d3745400dec36746a09d09c52368cedc41443c86dcc063de",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/workflows/research_methods.py": {
+      "before": "316b79172e7795d527894f5ee14a82416abecfd9b2d0dba903c90f406fa0e49a",
+      "after": "a5bc6cc5633cd98ab37b6d38bf443ee73821ab7eff9b969da549e4e45cb9ddd5",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/workflows/supplier_collection.py": {
+      "before": "c5dbe2b462ce20fbdc8903d703c785b88b6c5bcfd2659dd6e0c85d5926c64b48",
+      "after": "0df3960f9cad2ccb1a3d49a99d4ab841b2fb692ca2f4692922760ef9db88fe24",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/workflows/research_order.py": {
+      "before": "fd52de7861a0d337f8f09abe3b0f2430aa4c2104f3d1bd9ec56bf51f31bc7901",
+      "after": "11e3d57a89e6c7f022e3470536317a1d389b434d02142737f4e7e9bd808f607c",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/workflows/hybrid_retrieval.py": {
+      "before": "209bad3e32a11301b8e13f0b724ffd9431b96669fc9ff66d67a28ce841458cd7",
+      "after": "49a229207bcb3b0f6796462ed7ff0618123d3bcdbb2f0619a4198b14ce466631",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/workflows/reranking.py": {
+      "before": "51a3c705cb81bd717270c259c615f65dcd4d20ee036c72d558793985f12d6340",
+      "after": "9721d0e4ed88aa70f9bb3615dcdf63a7026fb8d718d28793628197fae7a4cba9",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/workflows/embedding_build.py": {
+      "before": "c2c5e47d6a6e34b1062b9f270dc5883ee6fa21d75ddf8d230b62a578d668c3ac",
+      "after": "f8c6de1f4835f0cce1b7655e5f56bf36e66719462a2731059bff0fcaa99df8c4",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/workflows/collection_requests.py": {
+      "before": "e8b393d0c837d18c3639e889c9bfd1901c9acf268457f2c6deef3637804e0b86",
+      "after": "cd88b091ee4100e85061a2a603b91a4caee0ba926961e00ae5c32fa0723064f1",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/workflows/market_research.py": {
+      "before": "fee48782fa06b85bd5fffc991859443477736d97f6baec76b1ebdb79cd411a44",
+      "after": "bd2242c6aa3374eebcd0206572558ce23bc981f6f4a52c634f40f744240552e2",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/storage/vector_index.py": {
+      "before": "9649a8e6c564f20427a999f6d9a8d8aa0c3c419055c7feee640778b164d4eca6",
+      "after": "32e0b32013373220d0ddceda7caae4d3840427ce611f97ed36aa9b08cc6b944e",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/storage/database.py": {
+      "before": "d7c8f9d107b83b139d1aec5094332896b9eea0ef287f4d75ff7000d607c426e8",
+      "after": "50e0cf86f446bbf4aaecb3fddaa3d83619570e64a008d3700a0332eccdd9d089",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/storage/directory.py": {
+      "before": "3ed5e3039c26a63e6e675daeb23fe49916bd441db18e5f66405f8e356496c680",
+      "after": "fc907d928f0af7c384eb798c50396d155e91caf086e1cc766d369fb6d085c959",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/integrations/search/common_crawl.py": {
+      "before": "592815f106a3780790f99b1280749f3f39a5b5c6aa73fed615449f35270003b7",
+      "after": "119326df6aea905ab9edf4f24cb80040ad6a46e012eae223a1b9edf2d8e3a229",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/integrations/search/common_crawl_catalogue.py": {
+      "before": "aeee2a93b8e1871ac959f15fd50ffaa557e6061dcee2e2ea49bbf627f10306dc",
+      "after": "d7c238f5350e68808585bbc98f690b62ac561e8ecf9921852ee745a66f1f8d96",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/src/saqr/integrations/search/reader.py": {
+      "before": "e256c49bbc9238cb7bda1fafc024ff68db436667f5378c5572c0cd1c6a88879a",
+      "after": "988883bc9ee2d153061b04d116a9b94775b475c2bcbc3b88cd8e4277c2ad9768",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "web/src/agents/market-research-explanation.js": {
+      "before": "701a2b8ca5dd797f83071e41a98d67dda26420499d338a831000de1992048514",
+      "after": "43875c63ff632b3b58b263facb69660f6ba15b8f71a0f828f0d387e4d67df4dd",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "web/src/agents/research.js": {
+      "before": "339d690026b059bf65b313c012bb59b8d3d9b9885ad8be17b1c434c16cf9f076",
+      "after": "301781606d3c832775a8c2ef48f9d1ede03ac8abf25d03d90e0ec32c76d0c24c",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "web/src/app.js": {
+      "before": "41dac3b0b634d5584de478fbd4528e632f99764cbccf592761c09c86d4e5cfec",
+      "after": "a1247189d219f254fff5e8ee8b6d87eb06b538c8a913f1bfc619e53afaa5943b",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "web/src/styles.css": {
+      "before": "9e06f5a293290c7ee52bc758763d5ea85ae899f3b783cc779996f352ff1a37df",
+      "after": "1f16f7f5115a8153b99061ae2fabfb9ce171049327bf6fbfa2a7f4a64f3b38f5",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "web/tests/completion-audit.test.js": {
+      "before": "a08629da429ce2f1c6b5ec8a3b7626336151c5eab01cacb5c31478a4159c3efe",
+      "after": "9cbaad04adcd007818ee2d7838d674324feee0ed6ad9b5f48cf2188364a8cd72",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "web/tests/helpers/local-login-successor.js": {
+      "before": "908a973834a1f5d7e7e9a14bc52bfe56f744657e142129e8b62cb623ae856e21",
+      "after": "191e4fe08dfb597c0c285e37e6941d024b62ddb9aa81fb64ee2e535816bc57c6",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "five-agents-concepts.html": {
+      "before": "71d12effc79e4a8487a31985f50e997440bcecca5b2626b2c80b3dbc971afdf1",
+      "after": "265f3295477bc8e428cde3f8d99fcd68a4883caeb3d6c492ac96137dda01b3f4",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "AGENTS.md": {
+      "before": "efba8db243e401a702e8002e3c7323e503e151d5e08cb073626ff313f40028c0",
+      "after": "d75c8393d51ed05c25df5c2c76d95b6940b0e62a9f4dad95eed01742c3436970",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "README.md": {
+      "before": "bda40c3b6cde5dc714ae37cf3fa208abf8356317b48c57f89df667ddd3fb587c",
+      "after": "a59ad96b071fcd665013c1214ea057211413ea9f687166c888c21fa655b807a3",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "backend/README.md": {
+      "before": "f515fc66a04a5ebe1390f97064b6958907229bf7360344eddb194fa306358423",
+      "after": "f9582fbc278c962d90dc573f4bc4248966fc7beb301fe73d6754e0fa116f71ea",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "docs/architecture.md": {
+      "before": "6d63141932673007758151019e039c42c1205e07bad8181f49fc13eb7bf5fae8",
+      "after": "a1c80eb7c0d31abac54d9e39837dfa24bf04bef50c8dae132e7ffec769489d9b",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "docs/reviews/2026-10-21-market-research-activation/index.html": {
+      "before": "d01731c330855fe05632b99e2d1d91c9dd4e15a656798405cd95ea5890d16a0e",
+      "after": "10e4005a5dfce5e6ba401768783c71a2ed86faf09bf6be4044be58d2b3bd479b",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    },
+    "docs/reviews/2026-10-20-saqr-completion-plan/RUNBOOK.html": {
+      "before": "a194d58830bf361a59544bdc54aa336f04a79ecc58b348fbecc7d490241f9007",
+      "after": "98e0f22ecd846756f2f25b875461955f84458ce4a9169116b5ea5903728b51eb",
+      "reason": "User-approved audited unified research v2: native three-pool retrieval, privacy-safe one-start orchestration/report, finite focused collection and focused checks/documentation."
+    }
+  },
+  "added_files": {
+    "backend/src/saqr/workflows/unified_research.py": "37993256794e77c643247ed5252d0296e2b243b4eeba55328408c50a7df28a04",
+    "backend/src/saqr/workflows/focused_discovery.py": "99f3fa975c0e1d08a41a31be03036f0db7f1c10a2ca5e6ee7d6acd0599d2af79",
+    "backend/src/saqr/workflows/unified_retrieval.py": "bccc04dec6bbe148ff619e1db28391750b3187350311a7513ced6a0f70e80a27",
+    "backend/src/saqr/workflows/research_authorization.py": "40f94cf668f6122aab1c7bf14ef65d3f20fc340114dda030d0ec2e63d0f25654",
+    "backend/src/saqr/workflows/saved_case_retrieval.py": "a9bd91a82eb300063afc270eae3a692741d91e91486784b463fd5969bc84d36d",
+    "backend/src/saqr/workflows/research_privacy.py": "780cf53136300d4a7512c26d5d9b5827312b828a767ce5a79463b3b7c1069058",
+    "backend/src/saqr/workflows/research_report.py": "814dfeba3a051a3cc991c2f0da7e26624f2de56899d453bd35a53d76b1645fb8",
+    "backend/migrations/029_saved_case_retrieval.sql": "7a69b65dacc2fd25cc110cf8da156c140f2ccd0f49347736778f15bc664aecc1",
+    "web/src/agents/research-report.js": "081babd7f33d189c816ebf99a140938346d02a75392eb39d2a737717f62cdf8a",
+    "web/tests/unified-research-v2.test.js": "5b4f7236188270e59106b992e773d2f995cc2953fde2aafe216cf9c0c937dee5",
+    "tests/integration/test_unified_research_v2.py": "9318b6cc3df0d38254f385d8326c9a1c9ef5a7d3ec9e3a049b6bb1c526fc9e16"
+  }
+}
