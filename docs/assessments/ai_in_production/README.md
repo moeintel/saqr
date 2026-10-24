@@ -12,6 +12,6 @@
 
 ## Current evidence and missing work
 
-The Saved-only functional test reviewed 26/26 material statements and returned Partial, with no available handover. Local IFM, hybrid retrieval and TinyBERT execution are established within their approved trial scope. Independent sourcing/language quality, five suitable suppliers, target-host reliability, full time/cost evidence, buyer benefit and the runnable four-arm study remain unproven or unfinished.
+The Saved-only functional test reviewed 26/26 material statements and returned Partial, with no available handover. Local IFM, hybrid retrieval and TinyBERT execution are established within their approved trial scope. Shared admission/readiness/drain, future case timing and the four-policy runner are implemented and locally checked. Independent sourcing/language quality, five suitable suppliers, the actual 240 main runs, full costs, target-host reliability and buyer benefit remain unproven.
 
 Use the [audited course plan](../../reviews/2026-10-23-course-plan-self-audit/plan.html) for the concrete additions. Earlier PDF/PPT files keep prior approved content. This package is not a completed study or production-readiness certificate.

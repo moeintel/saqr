@@ -1,0 +1,19 @@
+{
+  "scope": "Required current assertions and exact, fail-closed predecessor handling for historical approval tests. No product behavior or original lock changes.",
+  "existing_files": [
+    "web/tests/helpers/before-summary-sync.js",
+    "web/tests/source-authority-current.test.js",
+    "web/tests/settings-experience.test.js",
+    "web/tests/course-map-main.test.js"
+  ],
+  "new_files": [
+    "web/tests/helpers/before-source-truth-reconciliation.js",
+    "web/tests/source-truth-reconciliation.test.js"
+  ],
+  "purpose": [
+    "Keep dated approval tests checking their original exact bytes after this approved successor.",
+    "Check current source links against canonical context and preserve locked Master content.",
+    "Verify all protected hashes, new links, exact reviewed diffs and exclusion of optional navigation."
+  ],
+  "initial_web_failure": "One whole-page equality assertion compared a current wrapper status string to the dated course-map publication. It now reads the exact verified pre-reconciliation snapshot; current optional map/PDF destinations and complete Master content retain separate direct checks."
+}

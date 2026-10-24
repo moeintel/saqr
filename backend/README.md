@@ -19,7 +19,7 @@ Do not start these commands against a real instance merely to follow a documenta
 
 See the [architecture](../docs/architecture.md), [current status](../docs/implementation-status.md) and [operating runbook](../docs/runbook.md). The latest Saved-only real-model test reviewed 26/26 material statements and returned Partial; it did not qualify suppliers or enable handover. Hybrid/TinyBERT are enabled only under the separate local trial approval. Example defaults stay BM25/off.
 
-Market Research keeps private case/directory context local. Generic AI writing and specialist chat can include broader case material. A shared check of what may be sent to each provider is still required before confidential use. Use permitted constructed/redacted inputs until the data owner approves the data, use and receiving service. Model Service is the only provider/model boundary. Commercial arithmetic, permissions, budgets, source validity and buyer authority stay in native code. Missing facts remain unknown and uncertain effects cannot be retried blindly.
+Market Research keeps private case/directory context local. Generic AI writing and specialist chat can include broader case material. The shared Model Service provider-data guard is implemented: recorded-data requests require current native Data Owner approval for the exact case-source digest, receiving service, task and finite expiry, with processing terms confirmed. Redaction alone does not replace that permission; constructed fixtures retain their explicit exception. See the current operating runbook. Model Service remains the only provider/model boundary; commercial arithmetic, permissions, budgets, source validity and buyer authority remain in native code.
 
 ## Tests
 

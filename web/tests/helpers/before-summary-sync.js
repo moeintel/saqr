@@ -1,6 +1,6 @@
 // Dated approvals retain exact predecessors; current summaries have direct checks.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeSourceTruthReconciliation as readFileSync} from './before-source-truth-reconciliation.js';
 import {createHash} from 'node:crypto';
 import {relative,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';

@@ -1,0 +1,172 @@
+--- a/web/tests/helpers/before-summary-sync.js
++++ b/web/tests/helpers/before-summary-sync.js
+@@ -1,6 +1,6 @@
+ // Dated approvals retain exact predecessors; current summaries have direct checks.
+ import assert from 'node:assert/strict';
+-import {readFileSync} from 'node:fs';
++import {readBeforeSourceTruthReconciliation as readFileSync} from './before-source-truth-reconciliation.js';
+ import {createHash} from 'node:crypto';
+ import {relative,resolve} from 'node:path';
+ import {fileURLToPath,pathToFileURL} from 'node:url';
+--- a/web/tests/source-authority-current.test.js
++++ b/web/tests/source-authority-current.test.js
+@@ -1,10 +1,12 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import {readFileSync} from 'node:fs';
++import {readBeforeSourceTruthReconciliation} from './helpers/before-source-truth-reconciliation.js';
+ import {createHash} from 'node:crypto';
+ const root=new URL('../../',import.meta.url);
+ const prefix='docs/governance/implementation/summary-guide-publication-2026-10-24/';
+ const read=name=>readFileSync(new URL(name,root));
++const readSnapshot=name=>readBeforeSourceTruthReconciliation(new URL(name,root));
+ const text=name=>read(name).toString();
+ const json=name=>JSON.parse(read(name));
+ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+@@ -46,14 +48,14 @@
+   assert.doesNotMatch(authority,/Until the data owner approves what can be sent and a shared code check/);
+ });
+ 
+-test('summary synchronization preserves locked authorities, approved guide code and every predecessor',()=>{
++test('historical summary publication preserves locked authorities, approved guide code and every predecessor',()=>{
+   const scope=json(prefix+'SCOPE.json');
+   for(const [name,entry] of Object.entries(scope.files)){
+-    assert.equal(hash(read(name)),entry.after,name);
++    assert.equal(hash(readSnapshot(name)),entry.after,name);
+     assert.equal(hash(read(prefix+'before/'+name)),entry.before,name+' predecessor');
+   }
+-  for(const [name,digest] of Object.entries(scope.new_files))assert.equal(hash(read(name)),digest,name);
+-  for(const [name,digest] of Object.entries(json(prefix+'BASELINE.json').protected))assert.equal(hash(read(name)),digest,name+' locked source');
++  for(const [name,digest] of Object.entries(scope.new_files))assert.equal(hash(readSnapshot(name)),digest,name);
++  for(const [name,digest] of Object.entries(json(prefix+'BASELINE.json').protected))assert.equal(hash(readSnapshot(name)),digest,name+' locked source');
+   const guide=json('docs/governance/implementation/native-five-agent-guide-2026-10-24/SCOPE.json');
+   for(const [name,digest] of Object.entries(guide.new_files))if(name.startsWith('web/src/agents/'))assert.equal(hash(read(name)),digest,name+' approved guide code');
+   const lock=json('docs/governance/reference-v2.6/SOURCE_LOCK.json');
+--- a/web/tests/settings-experience.test.js
++++ b/web/tests/settings-experience.test.js
+@@ -60,7 +60,9 @@
+   assert.doesNotMatch(render('integrations'),/<input(?! id="settings-search")|Connect provider|type="password"/);
+   assert.match(render('runs'),/Concept proxy did not beat lexical/);
+   assert.match(render('runs'),new RegExp('b'.repeat(64)));
+-  assert.match(render('results'),/not executed/);
++  assert.match(render('results'),/Four executable policies/);
++  assert.match(render('results'),/independent comparison not run/);
++  assert.doesNotMatch(render('results'),/Prepared protocol · not executed/);
+   assert.match(render('sources'),/href="\/api\/research-evidence\/artifacts\/nlp-result"/);
+   assert.doesNotMatch(render('sources'),/href="[^"]*SAQR_MASTER/);
+ });
+--- a/web/tests/course-map-main.test.js
++++ b/web/tests/course-map-main.test.js
+@@ -1,6 +1,7 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+ import {existsSync,readFileSync} from 'node:fs';
++import {readBeforeSourceTruthReconciliation} from './helpers/before-source-truth-reconciliation.js';
+ import {createHash} from 'node:crypto';
+ import vm from 'node:vm';
+ const root=new URL('../../',import.meta.url);
+@@ -27,14 +28,14 @@
+   }
+ });
+ 
+-test('all five project routes use the root map and preserve proposal content',()=>{
++test('historical map publication changed all five routes while preserving proposal content',()=>{
+   assert.match(text('README.md'),/\[Course map\]\(course-map\.html\)/);
+   assert.match(text('docs/REPOSITORY_AUTHORITY.md'),/\[Course map\]\(\.\.\/course-map\.html\)/);
+   function render(before,section){
+     const context=vm.createContext({window:{matchMedia:()=>({matches:true})},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
+     for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js']){
+       const path='web/src/ai-project/'+name;
+-      vm.runInContext(text(before&&name==='project-workspace.js'?record+'before/'+path:path),context);
++      vm.runInContext(readBeforeSourceTruthReconciliation(new URL(before&&name==='project-workspace.js'?record+'before/'+path:path,root)).toString(),context);
+     }
+     return context.window.MAAI_PROJECT_WORKSPACE.render({section});
+   }
+--- /dev/null
++++ b/web/tests/helpers/before-source-truth-reconciliation.js
+@@ -0,0 +1,23 @@
++// Exact approved predecessors for chronological tests; current sources have direct checks.
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {createHash} from 'node:crypto';
++import {relative,resolve} from 'node:path';
++import {fileURLToPath,pathToFileURL} from 'node:url';
++const root=new URL('../../../',import.meta.url);
++const record=new URL('docs/governance/implementation/source-truth-reconciliation-2026-10-24/',root);
++const scope=JSON.parse(readFileSync(new URL('SCOPE.json',record),'utf8'));
++const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
++
++export function readBeforeSourceTruthReconciliation(path,...options){
++  if(typeof path==='number'||Buffer.isBuffer(path))return readFileSync(path,...options);
++  const url=path instanceof URL?path:pathToFileURL(resolve(path));
++  if(url.protocol!=='file:')return readFileSync(path,...options);
++  const name=relative(fileURLToPath(root),fileURLToPath(url)).split('\\').join('/');
++  const entry=scope.files[name];
++  if(!entry)return readFileSync(path,...options);
++  assert.equal(hash(readFileSync(url)),entry.after,name+' exact approved reconciliation successor');
++  const before=new URL('before/'+name,record);
++  assert.equal(hash(readFileSync(before)),entry.before,name+' exact preserved reconciliation predecessor');
++  return readFileSync(before,...options);
++}
+--- /dev/null
++++ b/web/tests/source-truth-reconciliation.test.js
+@@ -0,0 +1,59 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync,existsSync} from 'node:fs';
++import {createHash} from 'node:crypto';
++import vm from 'node:vm';
++const root=new URL('../../',import.meta.url);
++const gov='docs/governance/implementation/source-truth-reconciliation-2026-10-24/';
++const app='web/src/ai-project/';
++const read=name=>readFileSync(new URL(name,root));
++const json=name=>JSON.parse(read(name));
++const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
++
++test('approved reconciliation keeps exact predecessors, reviewed patches and every protected source',()=>{
++  const scope=json(gov+'SCOPE.json'),approval=json(gov+'APPROVAL.json');
++  for(const [name,digest] of Object.entries(approval.approved_patches))assert.equal(hash(read(gov+name)),digest,name);
++  for(const [name,entry] of Object.entries(scope.files)){
++    assert.equal(hash(read(name)),entry.after,name+' approved successor');
++    assert.equal(hash(read(gov+'before/'+name)),entry.before,name+' exact predecessor');
++  }
++  for(const [name,digest] of Object.entries(scope.new_files))assert.equal(hash(read(name)),digest,name+' new verification source');
++  for(const [name,digest] of Object.entries(json(gov+'BASELINE.json').protected))assert.equal(hash(read(name)),digest,name+' protected bytes');
++  const approved=json(gov+'APPROVED_FILES.json');
++  assert.equal(Object.keys(approved).length,22);
++  for(const [name,entry] of Object.entries(approved))assert.equal(hash(read(name)),entry.proposed_sha256,name+' exact reviewed diff');
++});
++
++test('browser reference links follow the canonical context while the complete Master remains exact',()=>{
++  const context=vm.createContext({window:{}});
++  vm.runInContext(read(app+'project-data.js').toString(),context);
++  const catalogue=JSON.parse(JSON.stringify(context.window.MAAI_PROJECTS));
++  const canonical=json(app+'PROJECTS/REQUIREMENTS/project-context.json');
++  const normalize=value=>JSON.parse(JSON.stringify(value).replaceAll('/src/ai-project/','/'));
++  assert.deepEqual(normalize(catalogue.links),canonical.links);
++  const lock=json('docs/governance/reference-v2.6/SOURCE_LOCK.json');
++  const reader=json(lock.readerProjection.path);
++  const active=catalogue.ideas.find(idea=>idea.slug===catalogue.projectFocus.id&&idea.collection==='current');
++  assert.equal(active.completeProposal.sourceMarkdown,read(lock.canonicalPath).toString());
++  assert.deepEqual(active.completeProposal.sections,reader.sections);
++  assert.deepEqual(active.completeProposal.technicalNotes,reader.technicalNotes);
++});
++
++test('new documentation links resolve and the optional download and map routes remain exact',()=>{
++  const scope=json(gov+'SCOPE.json');
++  for(const [name,entry] of Object.entries(scope.files)){
++    if(entry.category!=='documentation')continue;
++    const before=new Set(read(gov+'before/'+name).toString().split('\n'));
++    for(const line of read(name).toString().split('\n')){
++      if(before.has(line))continue;
++      for(const [,target] of line.matchAll(/\[[^\]\n]*\]\(([^)\n]+)\)/g)){
++        const url=new URL(target,new URL(name,root));
++        if(url.protocol==='file:')assert.ok(existsSync(url),name+' new link '+target);
++      }
++    }
++  }
++  const name=app+'project-workspace.js';
++  const before=read(gov+'before/'+name).toString(),after=read(name).toString();
++  assert.equal(after.match(/const implementationPdf=.*;/)[0],before.match(/const implementationPdf=.*;/)[0]);
++  assert.equal(after.match(/href="http:\/\/127\.0\.0\.1:51283\/course-map[^"\s]*"/)[0],before.match(/href="http:\/\/127\.0\.0\.1:51283\/course-map[^"\s]*"/)[0]);
++});

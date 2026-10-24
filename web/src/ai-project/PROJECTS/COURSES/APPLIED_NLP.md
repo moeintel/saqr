@@ -1,12 +1,15 @@
 # MAAI7601 Applied NLP — Working Project Plan
 
+> Current source · 24 October 2026: use the [adopted assessment package](../../../../../docs/assessments/applied_nlp/README.md) for the current proposal, protocol and measured-status boundaries. Initial contribution notes below retain their historical purpose and do not override the current package.
+
+
 **Priority:** Urgent<br>
 **Confirmed deliverable:** One PDF with 1–2 pages of proposal text; references may use one additional page.<br>
-**Deadline:** 26 September 2026, 23:59 UAE (extended from 17 September).<br>
+**Latest supplied proposal deadline:** 30 September 2026, 15:59 LMS time; the supplied announcement does not restate its timezone. See the [29 September official announcement](../REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md). This is preserved source evidence, not live LMS or submission verification.
 **Working project:** Autonomous Supply Market Research and Commercial Sourcing. Faculty approval remains unconfirmed.
 
 <!-- project-comparison:start -->
-## Current contribution to the sourcing project
+## Preserved initial contribution · historical
 
 Autonomous Supply Market Research and Commercial Sourcing
 
@@ -28,7 +31,7 @@ Autonomous Supply Market Research and Commercial Sourcing
 
 **When to retain the simpler method:** Keep the simpler baseline if grounding or adaptation does not improve held-out condition accuracy and source support enough to justify its cost.
 
-[Download this assessment document](/proposal-pdfs/harness-executive-control-nlp.pdf)
+[Download this assessment document](../../proposal-pdfs/harness-executive-control-nlp.pdf)
 
 The student chose this application as the working project. Faculty approval, supervision, team membership, data access and submission remain separate. The two Fall courses run concurrently; the full integrated project, including model specialization, is the intended later individual capstone. Shared work must follow applicable faculty conditions.
 
@@ -48,13 +51,13 @@ The student chose this application as the working project. Faculty approval, sup
 
 | Field | Current state |
 |---|---|
-| Authors and roles | Not recorded |
+| Authors and roles | Mohammad Abu Jafar; additional collaborators and independent reviewer remain unconfirmed |
 | Working project | Autonomous Supply Market Research and Commercial Sourcing; chosen by the student, faculty approval unconfirmed |
 | Primary dataset | Permitted sourcing requests, supplier evidence and quotations; exact dataset and access not confirmed |
 | Baselines | Defined in the NLP study plan above; final experimental subset not confirmed |
 | Evaluation set | Must include a human-reviewed or objective held-out set |
 | Compute budget | Not recorded |
-| Instructor feedback | Not recorded |
+| Instructor feedback | Artem’s feedback was incorporated in the adopted 24 October proposal; see the current assessment package |
 
 ## Definition of ready to draft
 
@@ -62,4 +65,4 @@ For the proposal, explain the working NLP contribution in four sentences: the pr
 
 ## Linked assignment
 
-[Updated proposal requirements](../REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-20.md). Open Assignments in the StudyBook to draft the required sections and track your own submission status.
+[Current adopted NLP package](../../../../../docs/assessments/applied_nlp/README.md) and [latest supplied proposal requirements](../REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md). Earlier preparation notes above describe their original plan and do not override the adopted study.

@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {readBeforeSourceTruthReconciliation} from './helpers/before-source-truth-reconciliation.js';
 import {createHash} from 'node:crypto';
 const root=new URL('../../',import.meta.url);
 const prefix='docs/governance/implementation/summary-guide-publication-2026-10-24/';
 const read=name=>readFileSync(new URL(name,root));
+const readSnapshot=name=>readBeforeSourceTruthReconciliation(new URL(name,root));
 const text=name=>read(name).toString();
 const json=name=>JSON.parse(read(name));
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
@@ -46,14 +48,14 @@ test('current local-upgrade and privacy statements cite the measured snapshot wi
   assert.doesNotMatch(authority,/Until the data owner approves what can be sent and a shared code check/);
 });
 
-test('summary synchronization preserves locked authorities, approved guide code and every predecessor',()=>{
+test('historical summary publication preserves locked authorities, approved guide code and every predecessor',()=>{
   const scope=json(prefix+'SCOPE.json');
   for(const [name,entry] of Object.entries(scope.files)){
-    assert.equal(hash(read(name)),entry.after,name);
+    assert.equal(hash(readSnapshot(name)),entry.after,name);
     assert.equal(hash(read(prefix+'before/'+name)),entry.before,name+' predecessor');
   }
-  for(const [name,digest] of Object.entries(scope.new_files))assert.equal(hash(read(name)),digest,name);
-  for(const [name,digest] of Object.entries(json(prefix+'BASELINE.json').protected))assert.equal(hash(read(name)),digest,name+' locked source');
+  for(const [name,digest] of Object.entries(scope.new_files))assert.equal(hash(readSnapshot(name)),digest,name);
+  for(const [name,digest] of Object.entries(json(prefix+'BASELINE.json').protected))assert.equal(hash(readSnapshot(name)),digest,name+' locked source');
   const guide=json('docs/governance/implementation/native-five-agent-guide-2026-10-24/SCOPE.json');
   for(const [name,digest] of Object.entries(guide.new_files))if(name.startsWith('web/src/agents/'))assert.equal(hash(read(name)),digest,name+' approved guide code');
   const lock=json('docs/governance/reference-v2.6/SOURCE_LOCK.json');

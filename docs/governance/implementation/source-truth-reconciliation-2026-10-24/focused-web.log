@@ -1,0 +1,394 @@
+TAP version 13
+# Subtest: historical approval snapshot: the independent bundle contains every controlled source, style, asset and export
+ok 1 - historical approval snapshot: the independent bundle contains every controlled source, style, asset and export
+  ---
+  duration_ms: 119.817833
+  type: 'test'
+  ...
+# Subtest: historical approval snapshot: copied data retains the approved Master, all five documents and independent course bodies
+ok 2 - historical approval snapshot: copied data retains the approved Master, all five documents and independent course bodies
+  ---
+  duration_ms: 21.302125
+  type: 'test'
+  ...
+# Subtest: historical approval snapshot: active source lock includes the component core while preserving prior approved bytes
+ok 3 - historical approval snapshot: active source lock includes the component core while preserving prior approved bytes
+  ---
+  duration_ms: 0.529083
+  type: 'test'
+  ...
+# Subtest: historical approval snapshot: project entry and return preserve the originating case or Settings page
+ok 4 - historical approval snapshot: project entry and return preserve the originating case or Settings page
+  ---
+  duration_ms: 0.280875
+  type: 'test'
+  ...
+# Subtest: historical approval snapshot: entry loads only local project modules and the five preserved PDF targets are real exports
+ok 5 - historical approval snapshot: entry loads only local project modules and the five preserved PDF targets are real exports
+  ---
+  duration_ms: 10.423458
+  type: 'test'
+  ...
+# Subtest: historical approval snapshot: AI project frame has the same workspace destinations and current reference without changing documents
+ok 6 - historical approval snapshot: AI project frame has the same workspace destinations and current reference without changing documents
+  ---
+  duration_ms: 1.736166
+  type: 'test'
+  ...
+# Subtest: historical approval snapshot: current methods metadata matches the current master and component lock
+ok 7 - historical approval snapshot: current methods metadata matches the current master and component lock
+  ---
+  duration_ms: 1.282959
+  type: 'test'
+  ...
+# Subtest: intake confirmation turns answers into requirements and preserves unknowns
+ok 8 - intake confirmation turns answers into requirements and preserves unknowns
+  ---
+  duration_ms: 0.663333
+  type: 'test'
+  ...
+# Subtest: case authority shows effective limits, version and sandbox recipient boundary
+ok 9 - case authority shows effective limits, version and sandbox recipient boundary
+  ---
+  duration_ms: 0.332625
+  type: 'test'
+  ...
+# Subtest: technical and academic pages distinguish recorded data from unrun studies
+ok 10 - technical and academic pages distinguish recorded data from unrun studies
+  ---
+  duration_ms: 0.236792
+  type: 'test'
+  ...
+# Subtest: buyer queue gives unresolved questions priority
+ok 11 - buyer queue gives unresolved questions priority
+  ---
+  duration_ms: 0.232042
+  type: 'test'
+  ...
+# Subtest: work and decision state stay separate
+ok 12 - work and decision state stay separate
+  ---
+  duration_ms: 0.060958
+  type: 'test'
+  ...
+# Subtest: stale decision is historical and never presented as comparable
+ok 13 - stale decision is historical and never presented as comparable
+  ---
+  duration_ms: 8.59425
+  type: 'test'
+  ...
+# Subtest: queue ordering is deterministic by buyer need then recency
+ok 14 - queue ordering is deterministic by buyer need then recency
+  ---
+  duration_ms: 0.248917
+  type: 'test'
+  ...
+# Subtest: regional command presents recorded cases and the next real action
+ok 15 - regional command presents recorded cases and the next real action
+  ---
+  duration_ms: 2.828916
+  type: 'test'
+  ...
+# Subtest: recorded command does not turn a processing case into a live specialist claim
+ok 16 - recorded command does not turn a processing case into a live specialist claim
+  ---
+  duration_ms: 1.873167
+  type: 'test'
+  ...
+# Subtest: portfolio workspaces preserve source context and controlled empty states
+ok 17 - portfolio workspaces preserve source context and controlled empty states
+  ---
+  duration_ms: 2.970875
+  type: 'test'
+  ...
+# Subtest: portfolio polling ignores timestamp-only snapshots and detects business changes
+ok 18 - portfolio polling ignores timestamp-only snapshots and detects business changes
+  ---
+  duration_ms: 0.194041
+  type: 'test'
+  ...
+# Subtest: activity pagination timestamps do not restart Command but changed records do
+ok 19 - activity pagination timestamps do not restart Command but changed records do
+  ---
+  duration_ms: 0.128584
+  type: 'test'
+  ...
+# Subtest: regional command scenario exposes ten labelled illustrative cases
+ok 20 - regional command scenario exposes ten labelled illustrative cases
+  ---
+  duration_ms: 1.623625
+  type: 'test'
+  ...
+# Subtest: recorded cases remain the truthful default, including a load failure
+ok 21 - recorded cases remain the truthful default, including a load failure
+  ---
+  duration_ms: 0.791459
+  type: 'test'
+  ...
+# Subtest: regional command does not infer an emirate from a UAE-wide case
+ok 22 - regional command does not infer an emirate from a UAE-wide case
+  ---
+  duration_ms: 0.060917
+  type: 'test'
+  ...
+# Subtest: agent field derives assignments but does not infer live engagement
+ok 23 - agent field derives assignments but does not infer live engagement
+  ---
+  duration_ms: 0.072084
+  type: 'test'
+  ...
+# Subtest: requirement presentation prioritizes commercial facts without changing them
+ok 24 - requirement presentation prioritizes commercial facts without changing them
+  ---
+  duration_ms: 0.132458
+  type: 'test'
+  ...
+# Subtest: supplier focus uses current gates and does not invent an assessment
+ok 25 - supplier focus uses current gates and does not invent an assessment
+  ---
+  duration_ms: 0.090958
+  type: 'test'
+  ...
+# Subtest: evidence register separates attention, current and historical records
+ok 26 - evidence register separates attention, current and historical records
+  ---
+  duration_ms: 0.062416
+  type: 'test'
+  ...
+# Subtest: comparison presents recorded offer economics without market claims
+ok 27 - comparison presents recorded offer economics without market claims
+  ---
+  duration_ms: 0.188
+  type: 'test'
+  ...
+# Subtest: journey records only stages supported by saved case artifacts
+ok 28 - journey records only stages supported by saved case artifacts
+  ---
+  duration_ms: 0.348125
+  type: 'test'
+  ...
+# Subtest: a current decision package activates the recorded Decide stage
+ok 29 - a current decision package activates the recorded Decide stage
+  ---
+  duration_ms: 0.193208
+  type: 'test'
+  ...
+# Subtest: a manually uploaded offer does not complete other agents
+ok 30 - a manually uploaded offer does not complete other agents
+  ---
+  duration_ms: 0.362917
+  type: 'test'
+  ...
+# Subtest: completion requires actual search, resolved checks and communication
+ok 31 - completion requires actual search, resolved checks and communication
+  ---
+  duration_ms: 0.137542
+  type: 'test'
+  ...
+# Subtest: case motion connects buyer outcome, supplier field and commercial outcome
+ok 32 - case motion connects buyer outcome, supplier field and commercial outcome
+  ---
+  duration_ms: 0.110041
+  type: 'test'
+  ...
+# Subtest: case desk presents one next step beside the current brief
+ok 33 - case desk presents one next step beside the current brief
+  ---
+  duration_ms: 1.4385
+  type: 'test'
+  ...
+# Subtest: case records expose direct paths to ACC, activity, agents and permitted knowledge
+ok 34 - case records expose direct paths to ACC, activity, agents and permitted knowledge
+  ---
+  duration_ms: 0.432708
+  type: 'test'
+  ...
+# Subtest: case counts use latest offers per supplier, not quotation revisions
+ok 35 - case counts use latest offers per supplier, not quotation revisions
+  ---
+  duration_ms: 0.10625
+  type: 'test'
+  ...
+# Subtest: case animation requires confirmed role, processing and a fresh execution lease
+ok 36 - case animation requires confirmed role, processing and a fresh execution lease
+  ---
+  duration_ms: 0.12425
+  type: 'test'
+  ...
+# Subtest: case journey respects the chosen portraits and role-symbol preference
+ok 37 - case journey respects the chosen portraits and role-symbol preference
+  ---
+  duration_ms: 0.067625
+  type: 'test'
+  ...
+# Subtest: case overview retains editable brief, limits, writing and history controls
+ok 38 - case overview retains editable brief, limits, writing and history controls
+  ---
+  duration_ms: 0.316209
+  type: 'test'
+  ...
+# Subtest: all eleven Production sections preserve the approved review wording and source provenance
+ok 39 - all eleven Production sections preserve the approved review wording and source provenance
+  ---
+  duration_ms: 21.475958
+  type: 'test'
+  ...
+# Subtest: the actual Production renderer exposes every revised section without compact replacement
+ok 40 - the actual Production renderer exposes every revised section without compact replacement
+  ---
+  duration_ms: 11.495417
+  type: 'test'
+  ...
+# Subtest: Academic plan adopts the course question while preserving its NLP and capstone content
+ok 41 - Academic plan adopts the course question while preserving its NLP and capstone content
+  ---
+  duration_ms: 21.962583
+  type: 'test'
+  ...
+# Subtest: archived master, NLP, appendix, research boundaries and export bytes remain unchanged
+ok 42 - archived master, NLP, appendix, research boundaries and export bytes remain unchanged
+  ---
+  duration_ms: 72.7205
+  type: 'test'
+  ...
+# Subtest: the previous eleven-section course draft remains tied to its exact original review
+ok 43 - the previous eleven-section course draft remains tied to its exact original review
+  ---
+  duration_ms: 1.787417
+  type: 'test'
+  ...
+# Subtest: all 18 pages resolve uniquely; legacy URLs and anchors retain their destination
+ok 44 - all 18 pages resolve uniquely; legacy URLs and anchors retain their destination
+  ---
+  duration_ms: 1.148625
+  type: 'test'
+  ...
+# Subtest: Settings reads respect independent responsibilities; admin has no trace/research authority
+ok 45 - Settings reads respect independent responsibilities; admin has no trace/research authority
+  ---
+  duration_ms: 1.046209
+  type: 'test'
+  ...
+# Subtest: configuration payload changes only approved editable fields and preserves external gates
+ok 46 - configuration payload changes only approved editable fields and preserves external gates
+  ---
+  duration_ms: 0.11925
+  type: 'test'
+  ...
+# Subtest: run payload uses server allowlist, seed zero and optional exact IDs
+ok 47 - run payload uses server allowlist, seed zero and optional exact IDs
+  ---
+  duration_ms: 0.17975
+  type: 'test'
+  ...
+# Subtest: task pages show saved preferences, complete evidence and no simulated connection controls
+ok 48 - task pages show saved preferences, complete evidence and no simulated connection controls
+  ---
+  duration_ms: 2.484875
+  type: 'test'
+  ...
+# Subtest: each page renders separately without long hidden forms; dialogs perform one reviewed operation
+ok 49 - each page renders separately without long hidden forms; dialogs perform one reviewed operation
+  ---
+  duration_ms: 3.014333
+  type: 'test'
+  ...
+# Subtest: trace retains recorded zeros, missing measurements and protected recovery role
+ok 50 - trace retains recorded zeros, missing measurements and protected recovery role
+  ---
+  duration_ms: 0.414125
+  type: 'test'
+  ...
+# Subtest: academic denial omits approval and execution controls; error text is escaped
+ok 51 - academic denial omits approval and execution controls; error text is escaped
+  ---
+  duration_ms: 0.265625
+  type: 'test'
+  ...
+# Subtest: source definition matches protected Master bytes, responsibilities, exact question and protocol
+ok 52 - source definition matches protected Master bytes, responsibilities, exact question and protocol
+  ---
+  duration_ms: 0.602167
+  type: 'test'
+  ...
+# Subtest: Settings uses the shared native guide while retaining its research access boundary
+ok 53 - Settings uses the shared native guide while retaining its research access boundary
+  ---
+  duration_ms: 0.569583
+  type: 'test'
+  ...
+# Subtest: expanding Market Research preserves navigation and unsaved state without calling the API
+ok 54 - expanding Market Research preserves navigation and unsaved state without calling the API
+  ---
+  duration_ms: 2.510792
+  type: 'test'
+  ...
+# Subtest: standalone research explains the locked design with reviewed location and conversation-led entry
+ok 55 - standalone research explains the locked design with reviewed location and conversation-led entry
+  ---
+  duration_ms: 2.091458
+  type: 'test'
+  ...
+# Subtest: Branding is available as a personal page and preserves the selected concept with a portable HTML copy
+ok 56 - Branding is available as a personal page and preserves the selected concept with a portable HTML copy
+  ---
+  duration_ms: 25.071791
+  type: 'test'
+  ...
+# Subtest: owned supplier controls show usage and review increases without resetting allowance
+ok 57 - owned supplier controls show usage and review increases without resetting allowance
+  ---
+  duration_ms: 0.437541
+  type: 'test'
+  ...
+# Subtest: invalid source configuration JSON stays in the form with a visible error and no write
+ok 58 - invalid source configuration JSON stays in the form with a visible error and no write
+  ---
+  duration_ms: 2.233458
+  type: 'test'
+  ...
+# Subtest: current summaries distinguish implemented course software from unfinished independent evidence
+ok 59 - current summaries distinguish implemented course software from unfinished independent evidence
+  ---
+  duration_ms: 1.246
+  type: 'test'
+  ...
+# Subtest: current local-upgrade and privacy statements cite the measured snapshot without granting new authority
+ok 60 - current local-upgrade and privacy statements cite the measured snapshot without granting new authority
+  ---
+  duration_ms: 0.951125
+  type: 'test'
+  ...
+# Subtest: historical summary publication preserves locked authorities, approved guide code and every predecessor
+ok 61 - historical summary publication preserves locked authorities, approved guide code and every predecessor
+  ---
+  duration_ms: 3.474833
+  type: 'test'
+  ...
+# Subtest: approved reconciliation keeps exact predecessors, reviewed patches and every protected source
+ok 62 - approved reconciliation keeps exact predecessors, reviewed patches and every protected source
+  ---
+  duration_ms: 107.551708
+  type: 'test'
+  ...
+# Subtest: browser reference links follow the canonical context while the complete Master remains exact
+ok 63 - browser reference links follow the canonical context while the complete Master remains exact
+  ---
+  duration_ms: 19.35925
+  type: 'test'
+  ...
+# Subtest: new documentation links resolve and the optional download and map routes remain exact
+ok 64 - new documentation links resolve and the optional download and map routes remain exact
+  ---
+  duration_ms: 1.822
+  type: 'test'
+  ...
+1..64
+# tests 64
+# suites 0
+# pass 64
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 205.5605

@@ -1,6 +1,6 @@
 # Adaptive Context Controller: data and access
 
-Generated from project.json. Edit the maintained record, then run npm run sync:projects from STUDYBOOK/APP. Keep supporting files beside this index; regeneration does not delete them.
+Preserved generated index from the original StudyBook workflow. That generator is not installed in this Saqr checkout. Follow [Repository Authority](../../../../../../../docs/REPOSITORY_AUTHORITY.md) and root AGENTS.md for current sources, approval and verification. Supporting content below retains its original scope; do not regenerate proposals or PDFs as a routine sync step.
 
 **2 datasets registered; inspect access, licence and split conditions.** Consult each data card before treating access or labels as ready.
 

@@ -1,0 +1,623 @@
+{
+  "date": "2026-10-24",
+  "timezone": "Asia/Dubai",
+  "source_commit": "a21f00fd956fb8ae6845fff589dd59a09fc1060f",
+  "scope": "Repository-wide static inventory and targeted human/source review of active authority, implementation-facing documentation, runtime/configuration semantics, app copy, course plans, local links and export manifests. Historical evidence was classified separately.",
+  "coverage": {
+    "tracked_files": 10191,
+    "text_files_scanned": 8275,
+    "text_bytes_scanned": 551419960,
+    "text_categories": {
+      "current-or-supporting": 119,
+      "application": 239,
+      "preserved-history": 169,
+      "dated-governance": 3771,
+      "versioned-reference": 101,
+      "dated-review": 3653,
+      "tests": 223
+    }
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "priority": "High",
+      "title": "The active catalogue and guides name three different Masters",
+      "problem": "The canonical context points to v2.6, but its browser catalogue still calls v1.5 the locked semantic source. The AI Project README and maintained management guide name v1.1. The rendered Master itself correctly contains v2.6.",
+      "before": "Browser links[0]: Master v1.5, eleven sections. README/management: Master v1.1 is authoritative.",
+      "after": "Synchronize browser links[0] with the existing canonical v2.6 context, using the normal /src/ai-project URL prefix. Make the two maintained guides point to Repository Authority and v2.6; label inherited decision material as dated history at its entry points.",
+      "required_files": [
+        "web/src/ai-project/project-data.js",
+        "web/src/ai-project/README.md",
+        "web/src/ai-project/PROJECTS/MANAGEMENT.md"
+      ],
+      "evidence": [
+        {
+          "file": "web/src/ai-project/project-data.js",
+          "line": 93,
+          "excerpt": "\"note\": \"Locked semantic source of truth for the complete project, with all eleven sections and explicit change control.\""
+        },
+        {
+          "file": "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json",
+          "line": 92,
+          "excerpt": "\"note\": \"Approved active Master v2.6: course adoption, GPU-first comparison and dated local implementation; v2.5 and earlier references preserved.\""
+        },
+        {
+          "file": "web/src/ai-project/README.md",
+          "line": 11,
+          "excerpt": "The controlled semantic authority remains `docs/reference/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md` and its source lock. This workspace is a versioned snapshot, not an automatic mirror. Future approved revisions must synchronize the a"
+        },
+        {
+          "file": "web/src/ai-project/PROJECTS/MANAGEMENT.md",
+          "line": 15,
+          "excerpt": "ormal research title: **Autonomous Supply Market Research and Commercial Sourcing**), the locked [Master Proposal v1.1](REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md) governs the business purpose, full scope, architecture, research questions and method. Its `IDE"
+        }
+      ],
+      "scope": "documentation + two browser metadata strings",
+      "verification": [
+        "Assert browser context links match the canonical context after URL normalization. Keep exact Master/projection hashes and old source locks unchanged. Recheck current reader and copy tests."
+      ]
+    },
+    {
+      "id": "F02",
+      "priority": "High",
+      "title": "The backend guide predates the provider-data permission guard",
+      "problem": "The backend README describes the shared check as still required and suggests permitted constructed/redacted inputs until approval. Current code already requires a finite native Data Owner approval for recorded-data requests; redaction alone is insufficient.",
+      "before": "A shared check ... is still required. Use permitted constructed/redacted inputs until the data owner approves...",
+      "after": "The shared Model Service guard is implemented. Recorded-data calls require current native Data Owner approval for the exact case-source digest, receiving service, task and expiry, with processing terms confirmed. Redaction does not replace that approval; constructed fixtures retain their explicit exception.",
+      "required_files": [
+        "backend/README.md"
+      ],
+      "evidence": [
+        {
+          "file": "backend/README.md",
+          "line": 22,
+          "excerpt": "context local. Generic AI writing and specialist chat can include broader case material. A shared check of what may be sent to each provider is still required before confidential use. Use permitted constructed/redacted inputs until the data owner approv"
+        },
+        {
+          "file": "backend/src/saqr/controls/provider_data.py",
+          "line": 65,
+          "excerpt": "def require(self, request, binding):"
+        },
+        {
+          "file": "backend/src/saqr/model_service/service.py",
+          "line": 176,
+          "excerpt": "ProviderDataPermissions(self.repository).require(request,self.binding_id)"
+        },
+        {
+          "file": "docs/REPOSITORY_AUTHORITY.md",
+          "line": 27,
+          "excerpt": "vals remain separate gates. Constructed fixtures retain their explicit fixture exception. Redaction alone does not approve sending recorded case data. See Master §10."
+        }
+      ],
+      "scope": "documentation",
+      "verification": [
+        "Check exact approved diff and source links; preserve the predecessor and record approved successor identities."
+      ]
+    },
+    {
+      "id": "F03",
+      "priority": "Medium",
+      "title": "System Record falsely says authenticated operational roles do not exist",
+      "problem": "The renderer always asserts that no authenticated Operator or Release Owner accounts exist. Those roles and authentication are implemented, while the renderer receives no account inventory that could establish whether they are assigned. Replace the unsupported account-state claim with the actual permission boundary.",
+      "before": "Saqr has no authenticated operator or release-owner accounts yet.",
+      "after": "Access to this read-only view follows the signed-in account and current case permissions. Recovery and release actions require their native role checks.",
+      "required_files": [
+        "web/src/secondary-views.js",
+        "web/tests/buyer-workspace.test.js"
+      ],
+      "evidence": [
+        {
+          "file": "web/src/secondary-views.js",
+          "line": 16,
+          "excerpt": "h1><p>Saved actions, limits, failures and recovery. This is a read-only local owner view; Saqr has no authenticated operator or release-owner accounts yet.</p><button class=\"text-button\" type=\"button\" data-action=\"refresh-system\">Refresh recorded state →</button></header>"
+        },
+        {
+          "file": "web/tests/buyer-workspace.test.js",
+          "line": 123,
+          "excerpt": "assert.match(system, /no authenticated operator/i);"
+        },
+        {
+          "file": "backend/src/saqr/controls/access.py",
+          "line": 27,
+          "excerpt": "ROLE_PERMISSIONS: dict[str, frozenset[str]] = {"
+        }
+      ],
+      "scope": "UI wording + its current test",
+      "verification": [
+        "Replace the obsolete positive assertion with checks for native role/case permission wording and absence of the universal account claim. No role grants or runtime changes."
+      ]
+    },
+    {
+      "id": "F04",
+      "priority": "Medium",
+      "title": "The linked course working plans retain superseded deadlines and preparation status",
+      "problem": "The NLP plan says 26 September and no recorded instructor feedback; its latest supplied official announcement says 30 September at 15:59 LMS time, and the 24 October adoption records feedback. The Production plan says 27 September and unconfirmed later milestones, while the supplied calendar records 30 September and four later milestones. These are source-synchronization defects, not claims about the live LMS or submission.",
+      "before": "NLP: 26 September / feedback not recorded / links to 20 September requirements. Production: 27 September / later milestone dates unconfirmed / older course question.",
+      "after": "Use the latest supplied source register and official snapshots, preserve unspecified timezones, link the adopted NLP proposal and current Production companion, and keep original course plans as dated predecessors. Retain genuine unknowns: reviewer/data/model revision, submission and faculty acceptance.",
+      "required_files": [
+        "web/src/ai-project/PROJECTS/COURSES/APPLIED_NLP.md",
+        "web/src/ai-project/PROJECTS/COURSES/AI_IN_PRODUCTION.md"
+      ],
+      "evidence": [
+        {
+          "file": "web/src/ai-project/PROJECTS/COURSES/APPLIED_NLP.md",
+          "line": 5,
+          "excerpt": "**Deadline:** 26 September 2026, 23:59 UAE (extended from 17 September).<br>"
+        },
+        {
+          "file": "web/src/ai-project/PROJECTS/COURSES/APPLIED_NLP.md",
+          "line": 57,
+          "excerpt": "| Instructor feedback | Not recorded |"
+        },
+        {
+          "file": "web/src/ai-project/PROJECTS/COURSES/AI_IN_PRODUCTION.md",
+          "line": 5,
+          "excerpt": "**Proposal:** 11 sections and published rubric; due 27 September 2026 at 00:00 as displayed (timezone unspecified). File format, page limit and team size remain unconfirmed."
+        },
+        {
+          "file": "web/src/ai-project/PROJECTS/COURSES/AI_IN_PRODUCTION.md",
+          "line": 50,
+          "excerpt": "- [x] Proposal deadline recorded; later milestone dates remain unconfirmed"
+        },
+        {
+          "file": "web/src/ai-project/PROJECTS/REQUIREMENTS/SOURCE_REGISTER.md",
+          "line": 8,
+          "excerpt": "ulty/LMS announcement and attachment supplied by the student; saved 30 September 2026** | Current deadline: 30 September 2026 at 15:59 LMS time; exact five-section order; Times New Roman; justified body; one PDF with 1–2 main pages and an optional references page. Super"
+        },
+        {
+          "file": "web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-assignment-calendar-2026-10-03.md",
+          "line": 17,
+          "excerpt": "calendar is the latest supplied schedule evidence for these five MAAI7501 assignments. It supersedes the earlier displayed proposal deadline of 27 September 2026 and records four later milestones that were not present in the maintained assignment catalog."
+        }
+      ],
+      "scope": "documentation",
+      "verification": [
+        "Compare course wrappers against the supplied official snapshots and adopted proposals. Do not infer a timezone, live deadline change, submission, reviewer commitment or faculty approval."
+      ]
+    },
+    {
+      "id": "F05",
+      "priority": "Medium",
+      "title": "Production subguides mix delivered software with unfinished evidence",
+      "problem": "The methods introduction correctly says the software exists, but a later work-still-to-deliver section lists the same admission/readiness and runner work. The package README also groups the runnable study with unfinished items. Clarify implemented software versus independent study and target-host evidence.",
+      "before": "... buyer benefit and the runnable four-arm study remain unproven or unfinished. Evaluation work still to deliver: shared admission, readiness/drain, executable matched runner.",
+      "after": "The four-policy runner, admission/readiness/drain and future timing paths are implemented and locally checked. Independent data/labels, actual 240 main runs, full costs and target-host/GPU validation remain open. The Academic registry attaches artifacts; the separate runner executes policies.",
+      "required_files": [
+        "docs/assessments/ai_in_production/README.md",
+        "docs/assessments/ai_in_production/methods-and-results.md"
+      ],
+      "evidence": [
+        {
+          "file": "docs/assessments/ai_in_production/README.md",
+          "line": 15,
+          "excerpt": "itable suppliers, target-host reliability, full time/cost evidence, buyer benefit and the runnable four-arm study remain unproven or unfinished."
+        },
+        {
+          "file": "docs/assessments/ai_in_production/methods-and-results.md",
+          "line": 43,
+          "excerpt": "## Evaluation work still to deliver"
+        },
+        {
+          "file": "docs/implementation-status.md",
+          "line": 7,
+          "excerpt": "rable drain and local readiness, current-source summaries, future case timing/accounting, four executable study policies and an isolated migration/restore rehearsal. The same 30-slice plan now records 15 bounded software/baseline slices complete, four partial, nine requ"
+        },
+        {
+          "file": "evaluations/acc/runner.py",
+          "line": 90,
+          "excerpt": "def run_episode(flow,case_id,arm,*,study_id,expected_input_digest,actor=None,repetition=0,"
+        }
+      ],
+      "scope": "documentation",
+      "verification": [
+        "Check exact approved diff and source links; preserve the predecessor and record approved successor identities."
+      ]
+    },
+    {
+      "id": "F07",
+      "priority": "Medium",
+      "title": "Global export notes wrongly imply that every export is old",
+      "problem": "The authority page and shared AI Project note say existing PDFs/PPT retain previous versions. A verified versioned Master v2.6 PDF exists, and both NLP PDFs were synchronized on 24 October. Older unversioned Master/Production/PPT labels should remain explicit.",
+      "before": "PDF/PPT exports keep their previous approved content. Existing PDFs and PPT retain their prior approved versions.",
+      "after": "The versioned Master v2.6 PDF and adopted NLP PDFs have their own verified current records. Older unversioned Master/Production exports and PPT remain previous approved editions. Future export generation still requires settled-design approval.",
+      "required_files": [
+        "docs/REPOSITORY_AUTHORITY.md",
+        "web/src/ai-project/project-workspace.js"
+      ],
+      "evidence": [
+        {
+          "file": "docs/REPOSITORY_AUTHORITY.md",
+          "line": 21,
+          "excerpt": "PDF/PPT exports keep their previous approved content. Their labels must make that age clear. Export generation requires settled-design approval. No submission or faculty"
+        },
+        {
+          "file": "web/src/ai-project/project-workspace.js",
+          "line": 586,
+          "excerpt": "ent quality promotion remains pending. Live communication retains separate release gates. Existing PDFs and PPT retain their prior approved versions.</p></details><div class=\"sourcing-panels\">${productionActive?`<div class=\"production-navigation\" data-production-navigation>${productionNavigationMar"
+        },
+        {
+          "file": "docs/exports/README.md",
+          "line": 3,
+          "excerpt": "es below retain earlier approved content, except the Applied NLP revision recorded below. The exact Master v2.6 export is separately stored under `reference-v2.6/`; the older Production companion exports have not been regenerated. Do not label an older export as the c"
+        },
+        {
+          "file": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/PDF_VERIFICATION.json",
+          "line": 13,
+          "excerpt": "\"matching_copies\": true,"
+        }
+      ],
+      "scope": "documentation + shared reader status text",
+      "verification": [
+        "Check existing versioned PDF/NLP hashes and old export bytes. Update only status text and its exact successor evidence; generate no PDF/PPT.",
+        "Keep the original 23 October adoption exportStatus metadata in locked/dated reference objects unchanged; correct present-day wrapper statements rather than rewriting historical source bytes."
+      ]
+    },
+    {
+      "id": "F08",
+      "priority": "Medium",
+      "title": "The NLP data card conflates academic/default scope with local runtime scope",
+      "problem": "The adopted data card says runtime scope remains Abu Dhabi. Repository Authority explicitly separates the static academic/default scope from the separately approved Dubai local research pilot. The two-pool benchmark and three-pool runtime distinction is otherwise correct.",
+      "before": "Runtime scope remains Abu Dhabi and also includes saved-case retrieval.",
+      "after": "The declared academic/default scope is Abu Dhabi; the separately approved local research trial serves Dubai. Runtime research also includes saved-case retrieval. The two-pool benchmark does not validate that third pool.",
+      "required_files": [
+        "docs/assessments/applied_nlp/data-card-and-annotation.md"
+      ],
+      "evidence": [
+        {
+          "file": "docs/assessments/applied_nlp/data-card-and-annotation.md",
+          "line": 9,
+          "excerpt": "benchmark covers English Dubai event photography and two native pools (directory/public). Runtime scope remains Abu Dhabi and also includes saved-case retrieval. The older benchmark cannot validate that third pool. Historical quotations outside the declared study stratum"
+        },
+        {
+          "file": "docs/REPOSITORY_AUTHORITY.md",
+          "line": 33,
+          "excerpt": "The static Abu Dhabi scope is distinct from the approved local Dubai research pilot and private runtime configuration. Read native runtime status for a current operating instance; do not i"
+        },
+        {
+          "file": "evaluations/nlp/protocol.json",
+          "line": 27,
+          "excerpt": "\"existing_runtime_scope\": \"config/current-scope.json declares event photography in Abu Dhabi, UAE.\","
+        }
+      ],
+      "scope": "documentation",
+      "verification": [
+        "Check exact approved diff and source links; preserve the predecessor and record approved successor identities."
+      ]
+    },
+    {
+      "id": "F09",
+      "priority": "Medium",
+      "title": "Inherited guidance points to unavailable generators and unresolved source paths",
+      "problem": "The maintained management guide instructs npm sync/check:projects in a StudyBook package absent from this checkout, including automatic PDF generation. Its AGENTS link resolves to a missing file. The three course-plan PDF links use an old origin. The maintained source register links a curriculum file absent here. A wider imported-guide scan found 51 unresolved paths; many are historical records and must not be silently repaired or recreated.",
+      "before": "Run npm run sync:projects in STUDYBOOK/APP; it generates PDFs. ../AGENTS.md. /proposal-pdfs/... . Curriculum link with no local target.",
+      "after": "Mark the inherited generator/PDF recipe as historical, route active instructions to root AGENTS/runbook and installed local verification commands, and require approved design before any export. Correct the three current course PDF paths relative to their actual copies. Mark unavailable source material honestly. Preserve historical logs and their original link bytes.",
+      "required_files": [
+        "web/src/ai-project/PROJECTS/MANAGEMENT.md",
+        "web/src/ai-project/PROJECTS/COURSES/APPLIED_NLP.md",
+        "web/src/ai-project/PROJECTS/COURSES/AI_IN_PRODUCTION.md",
+        "web/src/ai-project/PROJECTS/COURSES/FINAL_CAPSTONE.md",
+        "web/src/ai-project/PROJECTS/REQUIREMENTS/SOURCE_REGISTER.md",
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/README.md",
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/data/README.md",
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/decisions/README.md",
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/evidence/README.md",
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/experiments/README.md"
+      ],
+      "evidence": [
+        {
+          "file": "web/src/ai-project/PROJECTS/MANAGEMENT.md",
+          "line": 40,
+          "excerpt": "3. Run `npm run sync:projects` from `STUDYBOOK/APP`. This rebuilds the app bundle, full briefs, workspace indexes, comparison and decision record. The generator derives priorities"
+        },
+        {
+          "file": "web/src/ai-project/PROJECTS/MANAGEMENT.md",
+          "line": 5,
+          "excerpt": "The user's explicit-approval rule in [AGENTS.md](../AGENTS.md) controls every AI-project change, including wording, scope, assessment versions, records, UI/code, PDFs and governance instructions. Older workflow s"
+        },
+        {
+          "file": "web/src/ai-project/PROJECTS/COURSES/APPLIED_NLP.md",
+          "line": 31,
+          "excerpt": "[Download this assessment document](/proposal-pdfs/harness-executive-control-nlp.pdf)"
+        },
+        {
+          "file": "web/src/ai-project/PROJECTS/REQUIREMENTS/SOURCE_REGISTER.md",
+          "line": 20,
+          "excerpt": "| [Applied AI Hub enrichment map](../../COURSES/AI_IN_PRODUCTION/LECTURES/PROFESSOR_CURRICULUM/CURRICULUM.md) | AI in Production course | **Public Spring 2026 enrichment / technical context** | Topic planning and study guidance only; it does not establish Fa"
+        },
+        {
+          "file": "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/README.md",
+          "line": 3,
+          "excerpt": "Generated from project.json. Edit the maintained record, then run npm run sync:projects from STUDYBOOK/APP. Keep supporting files beside this index; regeneration does not delete them."
+        }
+      ],
+      "scope": "documentation",
+      "verification": [
+        "Re-resolve active Markdown links and compare documented commands to existing package scripts. Classify the 51 imported historical unresolved paths before any further repair. Do not run generators or rewrite dated/locked sources."
+      ]
+    },
+    {
+      "id": "F10",
+      "priority": "Medium",
+      "title": "Research Evidence presents historical fixtures without a current-evidence entry point",
+      "problem": "The API/UI foregrounds the original concept-proxy and 25-case replay; the linked methods now describe the adopted studies and later functional result. The Settings results panel still calls the four variants a prepared protocol. The old fixture values are valid historical evidence and should remain intact, but the view should say what period they describe and point clearly to the current methods.",
+      "before": "Historical fixture metrics shown under Research Evidence; Four-variant ACC comparison: Prepared protocol · not executed.",
+      "after": "Label the displayed metrics Historical engineering fixtures. Point to the existing linked current methods for adopted studies and functional status. Use Four executable policies · independent comparison not run. Do not present 26/26 model review as independent labels or fill new result tables.",
+      "required_files": [
+        "web/src/secondary-views.js",
+        "web/src/settings-center.js",
+        "web/tests/buyer-workspace.test.js",
+        "web/tests/settings-experience.test.js"
+      ],
+      "evidence": [
+        {
+          "file": "backend/src/saqr/api/app.py",
+          "line": 1146,
+          "excerpt": "\"status\": \"measured_development_fixture\" if nlp else \"unavailable\","
+        },
+        {
+          "file": "backend/src/saqr/api/app.py",
+          "line": 1162,
+          "excerpt": "\"finding\": \"Single-process structured replay of 25 local cases.\" if system else \"Local replay result unavailable.\","
+        },
+        {
+          "file": "web/src/settings-center.js",
+          "line": 144,
+          "excerpt": "academic,k)).join('')}</div></article>`).join(''))+section('Four-variant ACC comparison','Prepared protocol · not executed.',body(`<div class=\"protocol-list\">${architecture.variants.map((v,i)=>`<article class=\"protocol\"><small>VARIANT 0${i+1}</small><h3>${e(v)}</h3><p>Same"
+        },
+        {
+          "file": "docs/assessments/ai_in_production/methods-and-results.md",
+          "line": 3,
+          "excerpt": "Current software successor · 24 October 2026. Shared admission/drain, native case timing/accounting, four executable controller policies and an isolated predecessor-schema/rece"
+        }
+      ],
+      "scope": "UI wording + focused tests; existing artifact routes preserved",
+      "verification": [
+        "Keep original fixture metrics and statuses. Verify current vs historical labels and existing authenticated method links; no new execution or research result."
+      ]
+    },
+    {
+      "id": "F06",
+      "priority": "Low",
+      "title": "The brand README names Version 11 as active",
+      "problem": "The current brand lock is 14.45; the README still describes Version 11 and its wingbeat asset arrangement. All 59 audited brand file/hash pairs match, so the defect is the guide rather than damaged assets.",
+      "before": "BRAND_LOCK.json defines the active Version 11 brand ... compact fading regional-heading wingbeat.",
+      "after": "BRAND_LOCK.json defines the active approved brand and desktop rules. Read its version, asset references and usage rules directly; old files may remain preserved history. Do not change brand assets or the lock.",
+      "required_files": [
+        "brand/README.md"
+      ],
+      "evidence": [
+        {
+          "file": "brand/README.md",
+          "line": 3,
+          "excerpt": "`BRAND_LOCK.json` defines the active Version 11 brand and desktop interface rules. The controlled formal assets remain:"
+        },
+        {
+          "file": "brand/README.md",
+          "line": 12,
+          "excerpt": "hurr-wing-up-v11.png`, `al-hurr-wing-mid-v11.png` and `al-hurr-wing-down-v11.png` for the compact fading regional-heading wingbeat"
+        },
+        {
+          "file": "brand/BRAND_LOCK.json",
+          "line": 2,
+          "excerpt": "\"version\": \"14.45\","
+        }
+      ],
+      "scope": "documentation",
+      "verification": [
+        "Check exact approved diff and source links; preserve the predecessor and record approved successor identities."
+      ]
+    }
+  ],
+  "optional_separate_changes": [
+    {
+      "id": "O01",
+      "title": "Offer the already-existing current Master PDF",
+      "problem": "The Master download intentionally still selects the previous unversioned PDF. The current v2.6 PDF is verified but not selectable from that control.",
+      "proposal": "After separate navigation approval, expose Current Master v2.6 PDF and keep Previous PDF separately. No PDF regeneration.",
+      "files": [
+        "web/src/ai-project/project-workspace.js",
+        "docs/exports/README.md"
+      ],
+      "evidence": [
+        {
+          "file": "web/src/ai-project/project-workspace.js",
+          "line": 43,
+          "excerpt": "const implementationPdf={href:'/src/ai-project/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf',filename:'autonomous-market-research-and-supplier-sour"
+        },
+        {
+          "file": "docs/exports/reference-v2.6/EXPORT.json",
+          "line": 7,
+          "excerpt": "\"pdf\": \"docs/exports/reference-v2.6/saqr-ai-in-production-master-v2.6-2026-10-23.pdf\","
+        }
+      ]
+    },
+    {
+      "id": "O02",
+      "title": "Remove the Course map tile’s dependency on a fixed preview port",
+      "problem": "The current tile points to http://127.0.0.1:51283/course-map.html. It works only while that separate preview server exists; the application itself mounts /src and does not serve this root file. This is a portability limitation, not a claim that the server is currently down.",
+      "proposal": "Review a bounded serving/routing change so the existing root map has a durable app-owned route, without copying or revising its 98 topics, choices or percentages. Keep this outside a documentation-only approval.",
+      "files": [
+        "web/src/ai-project/project-workspace.js",
+        "backend/src/saqr/api/app.py",
+        "web/tests/course-map-publication.test.js"
+      ],
+      "evidence": [
+        {
+          "file": "web/src/ai-project/project-workspace.js",
+          "line": 583,
+          "excerpt": "r\"><span>04</span><strong>Five agents</strong></a><a class=\"project-reference-tile\" href=\"http://127.0.0.1:51283/course-map.html#nlp-week-1\" target=\"_blank\" rel=\"noopener\" aria-label=\"Course application map (opens in a new tab)\"><span>05</span><strong>Course map</strong></a></n"
+        },
+        {
+          "file": "backend/src/saqr/api/app.py",
+          "line": 1558,
+          "excerpt": "app.mount(\"/src\", StaticFiles(directory=static_path), name=\"web-source\")"
+        }
+      ]
+    }
+  ],
+  "proposed_files": {
+    "backend/README.md": {
+      "category": "documentation",
+      "before_sha256": "cef8bfbd05f1e75c3b626d6e6e44f2d9a6d04c08111e205f0fe41de75e42ea1d",
+      "proposed_sha256": "02452f8e4fc115e9b74c1fce726d891d21d00a3f3c681523cdd8ce466aa2bb62"
+    },
+    "brand/README.md": {
+      "category": "documentation",
+      "before_sha256": "20c965f6492791ce07d6907a525e1cea0c4bdeef03df340cfa520e032a808b81",
+      "proposed_sha256": "82886be48157d601428e35334c3cb8e9f238d149e66dbf65cc576bea0930a085"
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "category": "documentation",
+      "before_sha256": "ba26c95b167875713e5d21207895aa2f3defc74f195f679c4008a8fa8ead4e7d",
+      "proposed_sha256": "baf11dd77a053fecb526e18bffcedb460f599e63aca5dfff9963f3f338f1bfb2"
+    },
+    "docs/assessments/ai_in_production/README.md": {
+      "category": "documentation",
+      "before_sha256": "c9025f4f04442447cb516f268f9772d67d94f47de64cead8a28a93d4523d6a03",
+      "proposed_sha256": "c6ce3331adf05ca479604657085965802af4ca45ce7825462c8dad0d5f1d760c"
+    },
+    "docs/assessments/ai_in_production/methods-and-results.md": {
+      "category": "documentation",
+      "before_sha256": "7ab0309efc2ad579dc6981b211ec46a84bfac138b50060b1a757eac51e120f85",
+      "proposed_sha256": "54e877221c47451e78b97a0dabb6816557a25d300bc9398d3a471d50b1dc0eb7"
+    },
+    "docs/assessments/applied_nlp/data-card-and-annotation.md": {
+      "category": "documentation",
+      "before_sha256": "6796485e93c36c0dee614245535b7479f8f55a822c83c66bff413f53a8540fe8",
+      "proposed_sha256": "9cdc38fc06f7fd638c2a5354bc6750fa4061c271e18b93c2af2637ca9e3dfdc5"
+    },
+    "web/src/ai-project/PROJECTS/COURSES/AI_IN_PRODUCTION.md": {
+      "category": "documentation",
+      "before_sha256": "31adb5e713496608bbc539592675ac6906db253a3b51221c2ca2e05e78a0d4be",
+      "proposed_sha256": "a7dded19119b57d77f724968f3fd81a345e2494d8838566950f212c5318e57ee"
+    },
+    "web/src/ai-project/PROJECTS/COURSES/APPLIED_NLP.md": {
+      "category": "documentation",
+      "before_sha256": "819b93669e8e2cca5be43898197694b5639cd6611cfad4f1bf45244ebafabea8",
+      "proposed_sha256": "e488e9e69368fb1e48ce1660abfaf41d35c9626c184ce7cff7a0de4f65558865"
+    },
+    "web/src/ai-project/PROJECTS/COURSES/FINAL_CAPSTONE.md": {
+      "category": "documentation",
+      "before_sha256": "8c53afce1a5589008c50b1d9271692358cc44312ab0abc50ef40fd0ced9d3859",
+      "proposed_sha256": "67affd238255b44582a6b8ee216529c4bd172e710f8e2a3652d86169e3a75972"
+    },
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/README.md": {
+      "category": "documentation",
+      "before_sha256": "bbc58f2fe7711a48e71188fb945f5381d6ba31176abf7dabe990e95c5cd1478c",
+      "proposed_sha256": "393a8e0912803bf086d1f925cf09efa101f4a6b11d7e73fbc1bcff6991e61fb5"
+    },
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/data/README.md": {
+      "category": "documentation",
+      "before_sha256": "638c7c69412b3d240728656804bc1f4ed10091203bb454d1b7e5a544cb222d95",
+      "proposed_sha256": "36984cc6e1b4dd1bc07fc4f3c19dd3c4403c3a67b602dd91f28a3560288e1783"
+    },
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/decisions/README.md": {
+      "category": "documentation",
+      "before_sha256": "6d671567a3624aef6f34be5eaf4bdd56689666d82b86ce9f3553fde053dca426",
+      "proposed_sha256": "45cbd67e4abbeee9414622d4bda86974c56ac55adacd5ce6f9f9bdcf8b51ee89"
+    },
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/evidence/README.md": {
+      "category": "documentation",
+      "before_sha256": "8ac1982df565c98f00e5f589d83cc142095bc9bc59f339321c91e76c2600f066",
+      "proposed_sha256": "86ad0cc45717da4753b897056c8e9557864a9824cfd65f576552fb9ef21ec639"
+    },
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/experiments/README.md": {
+      "category": "documentation",
+      "before_sha256": "98b43cf1b4131e40e3509eede3a90d60b06e917486bc6262fc12e2a14b126a56",
+      "proposed_sha256": "325f0d321079d1f9aac3e909d382434ef564c966dd4921a4a704d035567f0416"
+    },
+    "web/src/ai-project/PROJECTS/MANAGEMENT.md": {
+      "category": "documentation",
+      "before_sha256": "59ad05d6dbdd1b6f55b4d0e0442eb7bf67e762da5bbabe96cf7211aa061a769c",
+      "proposed_sha256": "c9ae3cd8a707f7e8cf0e9eed62f4363194eef81be10fbf08b3d4e3b216db2690"
+    },
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SOURCE_REGISTER.md": {
+      "category": "documentation",
+      "before_sha256": "bc2204d4c9cac6fe7664ee80dae12732228084707502b736c5b718eedf9a9bc8",
+      "proposed_sha256": "f853f5bb2fc8ee6ec0b46c5323a2e24501593046a33ff6ae248d22058bd2eca2"
+    },
+    "web/src/ai-project/README.md": {
+      "category": "documentation",
+      "before_sha256": "866251c09e5434fc1281179aa1a0af8791d13d25da51fdd76c655d1e3244ca7b",
+      "proposed_sha256": "2a0152917e4c2aef76cacc5da6d592c22e14a3756d578c21025e1bdcc36401d3"
+    },
+    "web/src/ai-project/project-data.js": {
+      "category": "ui-copy",
+      "before_sha256": "c5daa1f98440a77901c5d65f86f4807eb37d6613441f989043b494252acfd5d2",
+      "proposed_sha256": "f8b9fd53733f5ee7512b04bad6b4f0e8640667e68f2476b6e4751d906da66936"
+    },
+    "web/src/ai-project/project-workspace.js": {
+      "category": "ui-copy",
+      "before_sha256": "99e7330b04ae79b95b1ebbc551d3e342e2e9a09846ee25a2c1d33d580ed33713",
+      "proposed_sha256": "4b199e7173c5955b0286e2838931821fdd0bdaefe89d3337920d6a10d65c9290"
+    },
+    "web/src/secondary-views.js": {
+      "category": "ui-copy",
+      "before_sha256": "3b93bc551a78ca9b0d08e74c8e53245b3b35742b971774ab7b8484947cc79881",
+      "proposed_sha256": "3878a81ef7d01b494a268b7346bea79af7e2ee3732da2cda17493cc93de84867"
+    },
+    "web/src/settings-center.js": {
+      "category": "ui-copy",
+      "before_sha256": "22048dd526ebe8fcf01c1ea6306772e6b35bae14b3e307262a0f4bf842b7e7f3",
+      "proposed_sha256": "cb4cca579fe2667b8617cab29b1110d6a4311ce908065d61bb658764746688be"
+    },
+    "web/tests/buyer-workspace.test.js": {
+      "category": "ui-copy",
+      "before_sha256": "b87a82a85d636bb111d5db971d77c54b1869031e156275cc3a819fa4dd5ec439",
+      "proposed_sha256": "e9e23d73fb2f571ce0f9a6e872956af2aed8b1cda391473bbc5cf10376381c66"
+    }
+  },
+  "verification": {
+    "focused_existing_tests": 46,
+    "focused_failures": 0,
+    "reference_markdown_pairs_matching": 24,
+    "brand_path_hash_pairs_matching": 59,
+    "architecture_reference_hashes_matching": 2,
+    "current_master_and_projection_hashes_matching": true,
+    "embedded_master_text_sections_notes_matching": true,
+    "production_companion_source_hash_sections_matching": true,
+    "current_master_pdf_manifest_hash_matching": true,
+    "nlp_pdf_copies_identical": true,
+    "current_guide_markdown_link_failures": 0,
+    "current_application_relative_import_failures": 0,
+    "imported_guide_unresolved_paths": 51
+  },
+  "not_defects": [
+    "All 24 root reference Markdown / reader-copy pairs match, including the active Master. Its embedded source, 13 sections and six technical notes match the canonical projection.",
+    "The course map explicitly preserves its recorded snapshot and links the current plan/execution record. Old blocked trial text in those preserved rows must not be rewritten into a new result.",
+    "The latest course execution record explicitly describes its own pre-upgrade publication. Current root summaries separately record the later local upgrade.",
+    "Checked-in BM25/off examples and the separately approved hybrid/TinyBERT local trial are different scopes. Do not switch defaults to make their text match.",
+    "Four current app files differ from the original v2.6 adoption activeCopies hashes. Later approved successor manifests and historical test helpers explain this; it is not a damaged Master. Preserve old locks rather than replacing old hashes.",
+    "The benchmark README inventory is in an explicitly dated 20 October section; preserve that historical account. Original fixture metrics, unsuccessful trials, official-source snapshots and prior exports remain dated evidence. Do not overwrite them or turn model review into independent labels."
+  ],
+  "limitations": [
+    "Automated inventory and pattern screening covered 8,275 tracked text files under the stated size/type bounds; active-facing findings received targeted source review. This is not a claim of reading every archived line or every binary export.",
+    "No private database, mailbox, credentials or ignored runtime configuration was opened. Native runtime facts are cited from the published sanitized snapshot; no new live operating-state claim is made.",
+    "No model, collection, supplier, GPU, container-build, deployment or PDF/PPT generation was run. No full backend/web test suite was run because this audit changed no product source.",
+    "51 imported-guidance unresolved paths are static resolution results, not 51 independent live-browser failures. Current entry points are separated from historical logs in the linked inventory.",
+    "Proposed patch files are review drafts outside the repository. Applying them requires the chosen bounded approval, predecessor preservation, current focused assertions and approved successor records. They are not drop-in approval to bypass pinned scope checks."
+  ],
+  "approval_batches": [
+    {
+      "name": "A · Documentation corrections",
+      "scope": "F01 guide parts, F02, F04, F05, F06, F07 authority text, F08 and F09 current guidance/link parts",
+      "files": 17,
+      "patch": "proposed-documentation.diff",
+      "excludes": "Master/protocol changes, old locks/history, source-code behavior, runtime/config activation, exports and navigation."
+    },
+    {
+      "name": "B · App metadata and copy",
+      "scope": "F01 catalogue projection, F03, F07 shared note and F10 plus focused assertions",
+      "files": 5,
+      "patch": "proposed-ui-copy.diff",
+      "excludes": "New permissions, backend behavior, inferred real account grants, independent quality claims, PDF generation and O01/O02 navigation."
+    },
+    {
+      "name": "Optional · Separate navigation review",
+      "scope": "O01 current PDF choice and O02 durable Course map route",
+      "files": "not staged",
+      "patch": null,
+      "excludes": "No serving change or new download control is included in A or B."
+    }
+  ]
+}

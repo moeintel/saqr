@@ -60,7 +60,9 @@ test('task pages show saved preferences, complete evidence and no simulated conn
   assert.doesNotMatch(render('integrations'),/<input(?! id="settings-search")|Connect provider|type="password"/);
   assert.match(render('runs'),/Concept proxy did not beat lexical/);
   assert.match(render('runs'),new RegExp('b'.repeat(64)));
-  assert.match(render('results'),/not executed/);
+  assert.match(render('results'),/Four executable policies/);
+  assert.match(render('results'),/independent comparison not run/);
+  assert.doesNotMatch(render('results'),/Prepared protocol · not executed/);
   assert.match(render('sources'),/href="\/api\/research-evidence\/artifacts\/nlp-result"/);
   assert.doesNotMatch(render('sources'),/href="[^"]*SAQR_MASTER/);
 });

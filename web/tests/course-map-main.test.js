@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
+import {readBeforeSourceTruthReconciliation} from './helpers/before-source-truth-reconciliation.js';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 const root=new URL('../../',import.meta.url);
@@ -27,14 +28,14 @@ test('the root course map preserves all 98 topic rows, copy, choices and percent
   }
 });
 
-test('all five project routes use the root map and preserve proposal content',()=>{
+test('historical map publication changed all five routes while preserving proposal content',()=>{
   assert.match(text('README.md'),/\[Course map\]\(course-map\.html\)/);
   assert.match(text('docs/REPOSITORY_AUTHORITY.md'),/\[Course map\]\(\.\.\/course-map\.html\)/);
   function render(before,section){
     const context=vm.createContext({window:{matchMedia:()=>({matches:true})},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
     for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js']){
       const path='web/src/ai-project/'+name;
-      vm.runInContext(text(before&&name==='project-workspace.js'?record+'before/'+path:path),context);
+      vm.runInContext(readBeforeSourceTruthReconciliation(new URL(before&&name==='project-workspace.js'?record+'before/'+path:path,root)).toString(),context);
     }
     return context.window.MAAI_PROJECT_WORKSPACE.render({section});
   }

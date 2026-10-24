@@ -120,7 +120,8 @@ test("technical and academic pages distinguish recorded data from unrun studies"
   const system = renderSystemRecord({ scope: "local", case: { id: "case-1", title: "Task chairs", status: "active", phase: "brief", requirement_version: 1, authority_version: 1, run: null }, actions: [], interventions: [], outbox: [], model_calls: [], activity: [] }, { mailbox: "sandbox", external_actions: "disabled", model_configured: false, validated_scope: { jurisdiction: "UAE", language: "en", category: "one category" } });
   assert.match(system, /No run recorded/);
   assert.match(system, /No model call recorded/);
-  assert.match(system, /no authenticated operator/i);
+  assert.match(system, /signed-in account and current case permissions/);
+  assert.doesNotMatch(system, /no authenticated operator/i);
   assert.doesNotMatch(system, /Retry send/);
   const research = renderResearchEvidence({ sharing: "Local owner view", artifacts: {}, tracks: [
     { id: "nlp", title: "Applied NLP · Fall", status: "measured_development_fixture", contribution: "Grounded retrieval", finding: "Lexical beat concept proxy", metrics: { lexical_recall_at_3: 0.9167 }, limit: "Tiny fixture", sources: [] },

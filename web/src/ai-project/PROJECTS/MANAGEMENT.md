@@ -1,8 +1,10 @@
 # Managing ideas from question to evidence
 
+> Current Saqr authority · 24 October 2026: follow [Repository Authority](../../../../docs/REPOSITORY_AUTHORITY.md), [Master v2.6](REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md) and root [AGENTS.md](../../../../AGENTS.md). The imported multi-candidate StudyBook process below is historical provenance. Its generator package and npm sync/check:projects commands are not installed here and must not be used as the current Saqr workflow. Use the repository verification commands; generate no PDF until its design is explicitly approved.
+
 ## Mandatory approval gate — 25 September 2026
 
-The user's explicit-approval rule in [AGENTS.md](../AGENTS.md) controls every AI-project change, including wording, scope, assessment versions, records, UI/code, PDFs and governance instructions. Older workflow steps below describe how to implement **approved** changes; they do not authorize independent refinement.
+The user's explicit-approval rule in [AGENTS.md](../../../../AGENTS.md) controls every AI-project change, including wording, scope, assessment versions, records, UI/code, PDFs and governance instructions. Older workflow steps below describe how to implement **approved** changes; they do not authorize independent refinement.
 
 **This includes the idea itself.** Its purpose, users, ambition, research direction, scope, autonomy, capabilities, architecture, methods, phases and intended outcomes require explicit approval to change. Retaining a title or similar wording does not permit a conceptual change. Research findings, feasibility concerns and failed experiments may support a clearly labeled recommendation, but must not silently change the approved project or become an adopted plan. Explain the conceptual before/after and its consequences before seeking approval.
 
@@ -12,7 +14,7 @@ All candidates use the same structure. An applied thesis needs a precise claim a
 
 ## One maintained record per idea
 
-For **Saqr — Autonomous Sourcing Intelligence** (formal research title: **Autonomous Supply Market Research and Commercial Sourcing**), the locked [Master Proposal v1.1](REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md) governs the business purpose, full scope, architecture, research questions and method. Its `IDEAS/harness-executive-control/project.json` is the synchronized structured assessment, evidence and decision record. Official faculty sources govern assessment requirements and dates. Tabs, diagrams, generated guides, PDFs and static copies present those sources; they must not introduce competing project meaning. This authority order remains unchanged. The approved bounded successor is [reference v1.1](REVIEWS/SAQR_REFERENCE_V1_1_2026-10-06/SOURCE_LOCK.json); [reference v1.0](REVIEWS/SOURCING_REFERENCE_LOCK_2026-10-06/SOURCE_LOCK.json) and its source remain historical, byte-for-byte.
+For **Saqr — Autonomous Sourcing Intelligence**, approved [Master v2.6](REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md) governs the product/research proposal. The structured assessment record and reader are projections; code, active configuration, measured evidence and execution approval have the separate authorities defined in Repository Authority. Earlier v1.1 sources and locks remain preserved history.
 
 Shared academic context, the locked research area, ranking policy and the list of stable idea IDs live in [project-context.json](REQUIREMENTS/project-context.json). The human explanation and source authority live in [DECISION_CONTEXT.md](REQUIREMENTS/DECISION_CONTEXT.md).
 

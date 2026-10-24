@@ -1,0 +1,46 @@
+TAP version 13
+# Subtest: the root course map preserves all 98 topic rows, copy, choices and percentages
+ok 1 - the root course map preserves all 98 topic rows, copy, choices and percentages
+  ---
+  duration_ms: 7.110375
+  type: 'test'
+  ...
+# Subtest: historical map publication changed all five routes while preserving proposal content
+ok 2 - historical map publication changed all five routes while preserving proposal content
+  ---
+  duration_ms: 83.472833
+  type: 'test'
+  ...
+# Subtest: the obsolete root entry is removed and every predecessor and protected source remains exact
+ok 3 - the obsolete root entry is removed and every predecessor and protected source remains exact
+  ---
+  duration_ms: 1.97175
+  type: 'test'
+  ...
+# Subtest: approved reconciliation keeps exact predecessors, reviewed patches and every protected source
+ok 4 - approved reconciliation keeps exact predecessors, reviewed patches and every protected source
+  ---
+  duration_ms: 106.669875
+  type: 'test'
+  ...
+# Subtest: browser reference links follow the canonical context while the complete Master remains exact
+ok 5 - browser reference links follow the canonical context while the complete Master remains exact
+  ---
+  duration_ms: 19.038583
+  type: 'test'
+  ...
+# Subtest: new documentation links resolve and the optional download and map routes remain exact
+ok 6 - new documentation links resolve and the optional download and map routes remain exact
+  ---
+  duration_ms: 2.0035
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 174.28375

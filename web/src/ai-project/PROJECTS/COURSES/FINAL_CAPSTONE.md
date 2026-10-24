@@ -38,7 +38,7 @@ Autonomous Supply Market Research and Commercial Sourcing
 
 **When to retain the simpler method:** Retain the prompted or supervised baseline if DPO does not improve held-out decision quality enough to justify its full cost, causes unacceptable regressions, or lacks credible independent evaluation. Report negative and inconclusive outcomes.
 
-[Download this assessment document](/proposal-pdfs/harness-executive-control-capstone.pdf)
+[Download this assessment document](../../proposal-pdfs/harness-executive-control-capstone.pdf)
 
 The student chose this application as the working project. Faculty approval, supervision, team membership, data access and submission remain separate. The two Fall courses run concurrently; the full integrated project, including model specialization, is the intended later individual capstone. Shared work must follow applicable faculty conditions.
 

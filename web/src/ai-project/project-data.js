@@ -89,8 +89,8 @@ window.MAAI_PROJECTS = {
   "links": [
     {
       "label": "Master Proposal",
-      "href": "/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_5_2026-10-10.md",
-      "note": "Locked semantic source of truth for the complete project, with all eleven sections and explicit change control."
+      "href": "/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md",
+      "note": "Approved active Master v2.6: course adoption, GPU-first comparison and dated local implementation; v2.5 and earlier references preserved."
     },
     {
       "label": "Product repository",

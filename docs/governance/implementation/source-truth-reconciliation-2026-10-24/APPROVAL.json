@@ -1,0 +1,32 @@
+{
+  "date_local": "2026-10-24",
+  "timezone": "Asia/Dubai",
+  "source": "Direct user instruction in this chat",
+  "verbatim": "approved. fix all 10 issues in both proposed diffs, preserve the history and locked sources, and leave the optional navigation changes out. run the checks when done",
+  "reviewed_findings": [
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "F05",
+    "F07",
+    "F08",
+    "F09",
+    "F10",
+    "F06"
+  ],
+  "approved_patches": {
+    "APPROVED_DOCUMENTATION.diff": "ddceb5aac70d8cdafba19b76aa5ebf53ab8fb476b04c6420af02caf349131ee7",
+    "APPROVED_UI_COPY.diff": "260be93af67c4b30ef69408ada5dd722da0624317320e1c51c7765285377f324"
+  },
+  "required_verification_sync": "Focused current assertions, exact named predecessor handling for chronological tests, integrity/link checks and backend/web repository checks.",
+  "exclusions": [
+    "O01 current-PDF navigation",
+    "O02 Course map serving/navigation",
+    "Master/protocol/brand/style-lock edits",
+    "old governance or historical-source edits",
+    "new runtime configuration, migration, provider/model/collection/supplier/GPU execution",
+    "PDF/PPT generation",
+    "Git publishing"
+  ]
+}

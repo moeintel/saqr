@@ -1,11 +1,14 @@
 # MAAI7501 AI in Production — Semester Project Track
 
+> Current source · 24 October 2026: use the [adopted assessment package](../../../../../docs/assessments/ai_in_production/README.md) for the current proposal, protocol and measured-status boundaries. Initial contribution notes below retain their historical purpose and do not override the current package.
+
+
 **Priority:** Urgent, alongside Applied NLP.<br>
 **Confirmed current ask:** Choose a project and prepare its production-oriented proposal.<br>
-**Proposal:** 11 sections and published rubric; due 27 September 2026 at 00:00 as displayed (timezone unspecified). File format, page limit and team size remain unconfirmed.
+**Proposal:** Eleven required sections and the published rubric remain supplied requirements. The latest supplied calendar records 30 September 2026 at 00:00, with display timezone unspecified; it also records four later milestones. See the [3 October calendar](../REQUIREMENTS/OFFICIAL/ai-production-assignment-calendar-2026-10-03.md). Submission and live LMS state remain unverified.
 
 <!-- project-comparison:start -->
-## Current contribution to the sourcing project
+## Preserved initial contribution · historical
 
 Autonomous Supply Market Research and Commercial Sourcing
 
@@ -27,7 +30,7 @@ Autonomous Supply Market Research and Commercial Sourcing
 
 **When to retain the simpler method:** Retain the strong fixed workflow if adaptation fails to improve complete packages or operating effort at comparable quality; report any duplicate send as a defect.
 
-[Download this assessment document](/proposal-pdfs/harness-executive-control-production.pdf)
+[Download this assessment document](../../proposal-pdfs/harness-executive-control-production.pdf)
 
 The student chose this application as the working project. Faculty approval, supervision, team membership, data access and submission remain separate. The two Fall courses run concurrently; the full integrated project, including model specialization, is the intended later individual capstone. Shared work must follow applicable faculty conditions.
 
@@ -47,7 +50,7 @@ The selected project must include:
 ## Unknowns to update after the professor's briefing
 
 - [ ] Individual or group project
-- [x] Proposal deadline recorded; later milestone dates remain unconfirmed
+- [x] The latest supplied proposal and later milestone dates are recorded in the 3 October calendar; detailed later-deliverable requirements and timezone remain unconfirmed.
 - [ ] Required infrastructure or serving stack
 - [ ] Mandatory report, repository, and demonstration format
 - [x] Proposal rubric saved; later project rubric remains unconfirmed

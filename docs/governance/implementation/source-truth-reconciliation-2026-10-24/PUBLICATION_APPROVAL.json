@@ -1,0 +1,21 @@
+{
+  "date_local": "2026-10-24",
+  "timezone": "Asia/Dubai",
+  "authority": "Direct user instruction in this chat",
+  "verbatim": "commit and push the approved fixes and audit records. keep the optional navigation changes excluded.",
+  "scope": "Publish the completed ten-finding reconciliation, required verification updates and its audit records to origin/main.",
+  "parent_commit": "a21f00fd956fb8ae6845fff589dd59a09fc1060f",
+  "remote": "https://github.com/moeintel/saqr.git",
+  "target_branch": "main",
+  "implementation_audit": "FINAL_AUDIT.json",
+  "implementation_audit_sha256": "f60264b7c1ef9f62c3f807a09edbcd90b57aef0d655c36261972c29fb1b9a769",
+  "scope_sha256": "beb5eeeeca8f6046270e0706dc4ed1108c0d902eb13346508bf453394c31eaea",
+  "precedence": "This publication approval supersedes only the earlier Git publishing exclusion. The implementation-stage approval, scope and final audit remain preserved as dated evidence.",
+  "exclusions": [
+    "O01 current-PDF navigation",
+    "O02 Course map serving/navigation",
+    "Locked sources, exports and previous history edits",
+    "Runtime or live activity changes"
+  ],
+  "verification": "Existing passed backend/web checks remain applicable; no product source changes for publication. Exact staged scope and blob hashes are checked before commit; remote commit identity is checked after push."
+}

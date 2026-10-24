@@ -1,0 +1,281 @@
+--- a/backend/README.md
++++ b/backend/README.md
+@@ -19,7 +19,7 @@
+ 
+ See the [architecture](../docs/architecture.md), [current status](../docs/implementation-status.md) and [operating runbook](../docs/runbook.md). The latest Saved-only real-model test reviewed 26/26 material statements and returned Partial; it did not qualify suppliers or enable handover. Hybrid/TinyBERT are enabled only under the separate local trial approval. Example defaults stay BM25/off.
+ 
+-Market Research keeps private case/directory context local. Generic AI writing and specialist chat can include broader case material. A shared check of what may be sent to each provider is still required before confidential use. Use permitted constructed/redacted inputs until the data owner approves the data, use and receiving service. Model Service is the only provider/model boundary. Commercial arithmetic, permissions, budgets, source validity and buyer authority stay in native code. Missing facts remain unknown and uncertain effects cannot be retried blindly.
++Market Research keeps private case/directory context local. Generic AI writing and specialist chat can include broader case material. The shared Model Service provider-data guard is implemented: recorded-data requests require current native Data Owner approval for the exact case-source digest, receiving service, task and finite expiry, with processing terms confirmed. Redaction alone does not replace that permission; constructed fixtures retain their explicit exception. See the current operating runbook. Model Service remains the only provider/model boundary; commercial arithmetic, permissions, budgets, source validity and buyer authority remain in native code.
+ 
+ ## Tests
+ 
+--- a/brand/README.md
++++ b/brand/README.md
+@@ -1,15 +1,11 @@
+ # Saqr brand authority
+ 
+-`BRAND_LOCK.json` defines the active Version 11 brand and desktop interface rules. The controlled formal assets remain:
++`BRAND_LOCK.json` defines the active approved brand and desktop interface rules; its recorded version is authoritative. At this audit the lock is version 14.45. The controlled formal assets remain:
+ 
+ - `saqr-signature-al-hurr.png`
+ - `saqr-signature-ivory-reverse.png`
+ - `saqr-university-to-market-al-hurr.png`
+ 
+-The desktop application also uses:
+-
+-- `../web/src/assets/saqr-emblem.png` beside a live Source Serif 4 **Saqr** wordmark
+-- `../web/src/assets/al-hurr-wing-up-v11.png`, `al-hurr-wing-mid-v11.png` and `al-hurr-wing-down-v11.png` for the compact fading regional-heading wingbeat
+-- `../web/src/assets/sourcing-agent-icons.png` for the five non-human specialist role medallions
++The current lock specifies desktop asset placement, typography, personas and animation. Consult its exact asset paths and usage rules before reuse; the presence of an older asset file does not make it the current presentation authority.
+ 
+ `reference/` contains the approved Al-Hurr character authority, Knowledge Center references, the user-supplied command-dashboard reference and supporting audit records. `history/` preserves the complete Version 9 and Version 10 records. Historical rejected and superseded prototypes remain frozen in the academic repository.
+--- a/docs/REPOSITORY_AUTHORITY.md
++++ b/docs/REPOSITORY_AUTHORITY.md
+@@ -18,7 +18,7 @@
+ 
+ The active Master bytes, source lock, prior versions, brand and architecture-style locks stay preserved. A later implementation result does not rewrite an approved proposal silently. State the dated result beside it or prepare an exact new revision for approval. Current measured results belong in the status and methods/results pages.
+ 
+-PDF/PPT exports keep their previous approved content. Their labels must make that age clear. Export generation requires settled-design approval. No submission or faculty approval is implied by an editable reader.
++The versioned Master v2.6 PDF and adopted Applied NLP PDFs have their own verified current records in docs/exports/README.md. Older unversioned Master/Production exports and PPT retain previous approved content and explicit age labels. Future export generation requires settled-design approval. An editable reader or export does not imply submission or faculty approval.
+ 
+ ## Current runtime facts
+ 
+--- a/docs/assessments/ai_in_production/README.md
++++ b/docs/assessments/ai_in_production/README.md
+@@ -12,6 +12,6 @@
+ 
+ ## Current evidence and missing work
+ 
+-The Saved-only functional test reviewed 26/26 material statements and returned Partial, with no available handover. Local IFM, hybrid retrieval and TinyBERT execution are established within their approved trial scope. Independent sourcing/language quality, five suitable suppliers, target-host reliability, full time/cost evidence, buyer benefit and the runnable four-arm study remain unproven or unfinished.
++The Saved-only functional test reviewed 26/26 material statements and returned Partial, with no available handover. Local IFM, hybrid retrieval and TinyBERT execution are established within their approved trial scope. Shared admission/readiness/drain, future case timing and the four-policy runner are implemented and locally checked. Independent sourcing/language quality, five suitable suppliers, the actual 240 main runs, full costs, target-host reliability and buyer benefit remain unproven.
+ 
+ Use the [audited course plan](../../reviews/2026-10-23-course-plan-self-audit/plan.html) for the concrete additions. Earlier PDF/PPT files keep prior approved content. This package is not a completed study or production-readiness certificate.
+--- a/docs/assessments/ai_in_production/methods-and-results.md
++++ b/docs/assessments/ai_in_production/methods-and-results.md
+@@ -40,9 +40,9 @@
+ These results are actual local measurements from labelled structured fixtures. They do not measure external provider latency, concurrent multi-process load, GPU inference, availability over time, supplier waiting time or beta-user outcomes.
+ 
+ 
+-## Evaluation work still to deliver
++## Evaluation software and remaining evidence
+ 
+-The [audited plan](../../reviews/2026-10-23-course-plan-self-audit/plan.html) specifies acceptance coverage, joined time/full-cost records, shared admission, readiness/drain, target-host recovery, the executable matched four-arm runner and independent labelled evaluations. The existing Academic registry permits fixture/protocol artifact registration; it is not that runner.
++The [audited plan](../../reviews/2026-10-23-course-plan-self-audit/plan.html) and [execution record](../../reviews/2026-10-24-course-runtime-completion/index.html) distinguish delivered software from remaining evidence. Shared admission/readiness/drain, future timing/accounting and four executable policies exist. Independent acceptance/retrieval/language labels, full costs, actual matched runs and target-host recovery remain open. The Academic registry attaches existing fixture/protocol artifacts; the separate runner executes the four policies.
+ 
+ The main Master design remains 40 episodes (12 development, 8 validation, 20 held-out), with 20 held-out × 4 arms × 3 repeats = 240 main runs. The second scorer checks 80 existing first-repeat outputs. No extra episodes or held-out tuning is authorized. Two-GPU class tests are a separate bounded comparison and are not results already achieved.
+ 
+--- a/docs/assessments/applied_nlp/data-card-and-annotation.md
++++ b/docs/assessments/applied_nlp/data-card-and-annotation.md
+@@ -6,7 +6,7 @@
+ 
+ Combine permitted historical requests/quotations and public supplier service pages/catalogues. Record original document identity, revision, date (including unknown), source class, permission basis and allowed receiving model IDs. Confidential data require source-specific permission for the model provider. Private inputs, captures, gold, reviews and reports stay outside every Git checkout. Declaration fields do not certify permissions.
+ 
+-The existing retrieval benchmark covers English Dubai event photography and two native pools (directory/public). Runtime scope remains Abu Dhabi and also includes saved-case retrieval. The older benchmark cannot validate that third pool. Historical quotations outside the declared study stratum need separate reporting; never silently broaden scope.
++The existing retrieval benchmark covers English Dubai event photography and two native pools (directory/public). The declared academic/default scope is Abu Dhabi; the separately approved local research trial serves Dubai. Runtime research also includes saved-case retrieval. The older benchmark cannot validate that third pool. Historical quotations outside the declared study stratum need separate reporting; never silently broaden scope.
+ 
+ ## Inventory and split
+ 
+--- a/web/src/ai-project/PROJECTS/COURSES/AI_IN_PRODUCTION.md
++++ b/web/src/ai-project/PROJECTS/COURSES/AI_IN_PRODUCTION.md
+@@ -1,11 +1,14 @@
+ # MAAI7501 AI in Production — Semester Project Track
++
++> Current source · 24 October 2026: use the [adopted assessment package](../../../../../docs/assessments/ai_in_production/README.md) for the current proposal, protocol and measured-status boundaries. Initial contribution notes below retain their historical purpose and do not override the current package.
++
+ 
+ **Priority:** Urgent, alongside Applied NLP.<br>
+ **Confirmed current ask:** Choose a project and prepare its production-oriented proposal.<br>
+-**Proposal:** 11 sections and published rubric; due 27 September 2026 at 00:00 as displayed (timezone unspecified). File format, page limit and team size remain unconfirmed.
++**Proposal:** Eleven required sections and the published rubric remain supplied requirements. The latest supplied calendar records 30 September 2026 at 00:00, with display timezone unspecified; it also records four later milestones. See the [3 October calendar](../REQUIREMENTS/OFFICIAL/ai-production-assignment-calendar-2026-10-03.md). Submission and live LMS state remain unverified.
+ 
+ <!-- project-comparison:start -->
+-## Current contribution to the sourcing project
++## Preserved initial contribution · historical
+ 
+ Autonomous Supply Market Research and Commercial Sourcing
+ 
+@@ -27,7 +30,7 @@
+ 
+ **When to retain the simpler method:** Retain the strong fixed workflow if adaptation fails to improve complete packages or operating effort at comparable quality; report any duplicate send as a defect.
+ 
+-[Download this assessment document](/proposal-pdfs/harness-executive-control-production.pdf)
++[Download this assessment document](../../proposal-pdfs/harness-executive-control-production.pdf)
+ 
+ The student chose this application as the working project. Faculty approval, supervision, team membership, data access and submission remain separate. The two Fall courses run concurrently; the full integrated project, including model specialization, is the intended later individual capstone. Shared work must follow applicable faculty conditions.
+ 
+@@ -47,7 +50,7 @@
+ ## Unknowns to update after the professor's briefing
+ 
+ - [ ] Individual or group project
+-- [x] Proposal deadline recorded; later milestone dates remain unconfirmed
++- [x] The latest supplied proposal and later milestone dates are recorded in the 3 October calendar; detailed later-deliverable requirements and timezone remain unconfirmed.
+ - [ ] Required infrastructure or serving stack
+ - [ ] Mandatory report, repository, and demonstration format
+ - [x] Proposal rubric saved; later project rubric remains unconfirmed
+--- a/web/src/ai-project/PROJECTS/COURSES/APPLIED_NLP.md
++++ b/web/src/ai-project/PROJECTS/COURSES/APPLIED_NLP.md
+@@ -1,12 +1,15 @@
+ # MAAI7601 Applied NLP — Working Project Plan
++
++> Current source · 24 October 2026: use the [adopted assessment package](../../../../../docs/assessments/applied_nlp/README.md) for the current proposal, protocol and measured-status boundaries. Initial contribution notes below retain their historical purpose and do not override the current package.
++
+ 
+ **Priority:** Urgent<br>
+ **Confirmed deliverable:** One PDF with 1–2 pages of proposal text; references may use one additional page.<br>
+-**Deadline:** 26 September 2026, 23:59 UAE (extended from 17 September).<br>
++**Latest supplied proposal deadline:** 30 September 2026, 15:59 LMS time; the supplied announcement does not restate its timezone. See the [29 September official announcement](../REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md). This is preserved source evidence, not live LMS or submission verification.
+ **Working project:** Autonomous Supply Market Research and Commercial Sourcing. Faculty approval remains unconfirmed.
+ 
+ <!-- project-comparison:start -->
+-## Current contribution to the sourcing project
++## Preserved initial contribution · historical
+ 
+ Autonomous Supply Market Research and Commercial Sourcing
+ 
+@@ -28,7 +31,7 @@
+ 
+ **When to retain the simpler method:** Keep the simpler baseline if grounding or adaptation does not improve held-out condition accuracy and source support enough to justify its cost.
+ 
+-[Download this assessment document](/proposal-pdfs/harness-executive-control-nlp.pdf)
++[Download this assessment document](../../proposal-pdfs/harness-executive-control-nlp.pdf)
+ 
+ The student chose this application as the working project. Faculty approval, supervision, team membership, data access and submission remain separate. The two Fall courses run concurrently; the full integrated project, including model specialization, is the intended later individual capstone. Shared work must follow applicable faculty conditions.
+ 
+@@ -48,13 +51,13 @@
+ 
+ | Field | Current state |
+ |---|---|
+-| Authors and roles | Not recorded |
++| Authors and roles | Mohammad Abu Jafar; additional collaborators and independent reviewer remain unconfirmed |
+ | Working project | Autonomous Supply Market Research and Commercial Sourcing; chosen by the student, faculty approval unconfirmed |
+ | Primary dataset | Permitted sourcing requests, supplier evidence and quotations; exact dataset and access not confirmed |
+ | Baselines | Defined in the NLP study plan above; final experimental subset not confirmed |
+ | Evaluation set | Must include a human-reviewed or objective held-out set |
+ | Compute budget | Not recorded |
+-| Instructor feedback | Not recorded |
++| Instructor feedback | Artem’s feedback was incorporated in the adopted 24 October proposal; see the current assessment package |
+ 
+ ## Definition of ready to draft
+ 
+@@ -62,4 +65,4 @@
+ 
+ ## Linked assignment
+ 
+-[Updated proposal requirements](../REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-20.md). Open Assignments in the StudyBook to draft the required sections and track your own submission status.
++[Current adopted NLP package](../../../../../docs/assessments/applied_nlp/README.md) and [latest supplied proposal requirements](../REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md). Earlier preparation notes above describe their original plan and do not override the adopted study.
+--- a/web/src/ai-project/PROJECTS/COURSES/FINAL_CAPSTONE.md
++++ b/web/src/ai-project/PROJECTS/COURSES/FINAL_CAPSTONE.md
+@@ -38,7 +38,7 @@
+ 
+ **When to retain the simpler method:** Retain the prompted or supervised baseline if DPO does not improve held-out decision quality enough to justify its full cost, causes unacceptable regressions, or lacks credible independent evaluation. Report negative and inconclusive outcomes.
+ 
+-[Download this assessment document](/proposal-pdfs/harness-executive-control-capstone.pdf)
++[Download this assessment document](../../proposal-pdfs/harness-executive-control-capstone.pdf)
+ 
+ The student chose this application as the working project. Faculty approval, supervision, team membership, data access and submission remain separate. The two Fall courses run concurrently; the full integrated project, including model specialization, is the intended later individual capstone. Shared work must follow applicable faculty conditions.
+ 
+--- a/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/README.md
++++ b/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/README.md
+@@ -1,6 +1,6 @@
+ # Adaptive Context Controller: research workspace
+ 
+-Generated from project.json. Edit the maintained record, then run npm run sync:projects from STUDYBOOK/APP. Keep supporting files beside this index; regeneration does not delete them.
++Preserved generated index from the original StudyBook workflow. That generator is not installed in this Saqr checkout. Follow [Repository Authority](../../../../../../docs/REPOSITORY_AUTHORITY.md) and root AGENTS.md for current sources, approval and verification. Supporting content below retains its original scope; do not regenerate proposals or PDFs as a routine sync step.
+ 
+ **Stage: Scoping.** No completed research experiment recorded.
+ 
+--- a/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/data/README.md
++++ b/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/data/README.md
+@@ -1,6 +1,6 @@
+ # Adaptive Context Controller: data and access
+ 
+-Generated from project.json. Edit the maintained record, then run npm run sync:projects from STUDYBOOK/APP. Keep supporting files beside this index; regeneration does not delete them.
++Preserved generated index from the original StudyBook workflow. That generator is not installed in this Saqr checkout. Follow [Repository Authority](../../../../../../../docs/REPOSITORY_AUTHORITY.md) and root AGENTS.md for current sources, approval and verification. Supporting content below retains its original scope; do not regenerate proposals or PDFs as a routine sync step.
+ 
+ **2 datasets registered; inspect access, licence and split conditions.** Consult each data card before treating access or labels as ready.
+ 
+--- a/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/decisions/README.md
++++ b/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/decisions/README.md
+@@ -1,6 +1,6 @@
+ # Adaptive Context Controller: decision history
+ 
+-Generated from project.json. Edit the maintained record, then run npm run sync:projects from STUDYBOOK/APP. Keep supporting files beside this index; regeneration does not delete them.
++Preserved generated index from the original StudyBook workflow. That generator is not installed in this Saqr checkout. Follow [Repository Authority](../../../../../../../docs/REPOSITORY_AUTHORITY.md) and root AGENTS.md for current sources, approval and verification. Supporting content below retains its original scope; do not regenerate proposals or PDFs as a routine sync step.
+ 
+ **Research stage: Scoping.** Selection and faculty approval remain separate.
+ 
+--- a/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/evidence/README.md
++++ b/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/evidence/README.md
+@@ -1,6 +1,6 @@
+ # Adaptive Context Controller: evidence review
+ 
+-Generated from project.json. Edit the maintained record, then run npm run sync:projects from STUDYBOOK/APP. Keep supporting files beside this index; regeneration does not delete them.
++Preserved generated index from the original StudyBook workflow. That generator is not installed in this Saqr checkout. Follow [Repository Authority](../../../../../../../docs/REPOSITORY_AUTHORITY.md) and root AGENTS.md for current sources, approval and verification. Supporting content below retains its original scope; do not regenerate proposals or PDFs as a routine sync step.
+ 
+ **8 detailed evidence records registered; inspect support and contradictions.** A reference pointer is not a demonstrated research gap.
+ 
+--- a/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/experiments/README.md
++++ b/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/experiments/README.md
+@@ -1,6 +1,6 @@
+ # Adaptive Context Controller: experiment plan
+ 
+-Generated from project.json. Edit the maintained record, then run npm run sync:projects from STUDYBOOK/APP. Keep supporting files beside this index; regeneration does not delete them.
++Preserved generated index from the original StudyBook workflow. That generator is not installed in this Saqr checkout. Follow [Repository Authority](../../../../../../../docs/REPOSITORY_AUTHORITY.md) and root AGENTS.md for current sources, approval and verification. Supporting content below retains its original scope; do not regenerate proposals or PDFs as a routine sync step.
+ 
+ **No completed research experiment recorded.**
+ 
+--- a/web/src/ai-project/PROJECTS/MANAGEMENT.md
++++ b/web/src/ai-project/PROJECTS/MANAGEMENT.md
+@@ -1,8 +1,10 @@
+ # Managing ideas from question to evidence
++
++> Current Saqr authority · 24 October 2026: follow [Repository Authority](../../../../docs/REPOSITORY_AUTHORITY.md), [Master v2.6](REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md) and root [AGENTS.md](../../../../AGENTS.md). The imported multi-candidate StudyBook process below is historical provenance. Its generator package and npm sync/check:projects commands are not installed here and must not be used as the current Saqr workflow. Use the repository verification commands; generate no PDF until its design is explicitly approved.
+ 
+ ## Mandatory approval gate — 25 September 2026
+ 
+-The user's explicit-approval rule in [AGENTS.md](../AGENTS.md) controls every AI-project change, including wording, scope, assessment versions, records, UI/code, PDFs and governance instructions. Older workflow steps below describe how to implement **approved** changes; they do not authorize independent refinement.
++The user's explicit-approval rule in [AGENTS.md](../../../../AGENTS.md) controls every AI-project change, including wording, scope, assessment versions, records, UI/code, PDFs and governance instructions. Older workflow steps below describe how to implement **approved** changes; they do not authorize independent refinement.
+ 
+ **This includes the idea itself.** Its purpose, users, ambition, research direction, scope, autonomy, capabilities, architecture, methods, phases and intended outcomes require explicit approval to change. Retaining a title or similar wording does not permit a conceptual change. Research findings, feasibility concerns and failed experiments may support a clearly labeled recommendation, but must not silently change the approved project or become an adopted plan. Explain the conceptual before/after and its consequences before seeking approval.
+ 
+@@ -12,7 +14,7 @@
+ 
+ ## One maintained record per idea
+ 
+-For **Saqr — Autonomous Sourcing Intelligence** (formal research title: **Autonomous Supply Market Research and Commercial Sourcing**), the locked [Master Proposal v1.1](REQUIREMENTS/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md) governs the business purpose, full scope, architecture, research questions and method. Its `IDEAS/harness-executive-control/project.json` is the synchronized structured assessment, evidence and decision record. Official faculty sources govern assessment requirements and dates. Tabs, diagrams, generated guides, PDFs and static copies present those sources; they must not introduce competing project meaning. This authority order remains unchanged. The approved bounded successor is [reference v1.1](REVIEWS/SAQR_REFERENCE_V1_1_2026-10-06/SOURCE_LOCK.json); [reference v1.0](REVIEWS/SOURCING_REFERENCE_LOCK_2026-10-06/SOURCE_LOCK.json) and its source remain historical, byte-for-byte.
++For **Saqr — Autonomous Sourcing Intelligence**, approved [Master v2.6](REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md) governs the product/research proposal. The structured assessment record and reader are projections; code, active configuration, measured evidence and execution approval have the separate authorities defined in Repository Authority. Earlier v1.1 sources and locks remain preserved history.
+ 
+ Shared academic context, the locked research area, ranking policy and the list of stable idea IDs live in [project-context.json](REQUIREMENTS/project-context.json). The human explanation and source authority live in [DECISION_CONTEXT.md](REQUIREMENTS/DECISION_CONTEXT.md).
+ 
+--- a/web/src/ai-project/PROJECTS/REQUIREMENTS/SOURCE_REGISTER.md
++++ b/web/src/ai-project/PROJECTS/REQUIREMENTS/SOURCE_REGISTER.md
+@@ -17,7 +17,7 @@
+ | [Manzoor Ahmed Khan — official faculty profile](https://mbzuai.ac.ae/academics/faculty-directory/manzoor-ahmed-khan) | Production faculty context; checked 21 September 2026 | **Official public profile; contextual evidence** | Research Interests and Biography inform the professor connection within Production fit. Capstone fit also uses his direct supervision message. Neither source confirms capacity, acceptance or novelty. |
+ | [MAAI7601 syllabus](../../COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf) | Applied NLP course | **Official course context** | Course outcomes, topics, assessment context, and instructor information. |
+ | [MAAI7501 syllabus](../../COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf) | AI in Production course | **Official course context** | Course outcomes, topics, assessment context, and instructor information. |
+-| [Applied AI Hub enrichment map](../../COURSES/AI_IN_PRODUCTION/LECTURES/PROFESSOR_CURRICULUM/CURRICULUM.md) | AI in Production course | **Public Spring 2026 enrichment / technical context** | Topic planning and study guidance only; it does not establish Fall requirements or override the official syllabus and faculty instructions. |
++| Applied AI Hub enrichment map (original curriculum file is not present in this standalone checkout) | AI in Production course | **Public Spring 2026 enrichment / technical context** | Topic planning and study guidance only; it does not establish Fall requirements or override the official syllabus and faculty instructions. |
+ | [PROJECT_ASKS.md](PROJECT_ASKS.md) | All three assessments | **Internal synthesis** | The working interpretation of current asks, confirmed facts, open questions, and cross-course boundaries. |
+ | [Current decision record](DECISION_STATUS.md) | All three assessments and the locked research area | **Generated internal planning** | Current alignment, transparent investigation ordering, open research/data questions and change-control process; generated from the shared project data. |
+ | [Decision context](DECISION_CONTEXT.md) | Personal research direction and all three assessments | **Internal synthesis; student-conversation provenance and official references included** | Connects the locked context/state/control research area to semester and capstone obligations; distinguishes official requirements, personal ambition, proposed contribution boundaries and unresolved feasibility. Does not itself select projects; the generated decision record supplies the current investigation order. |
+--- a/web/src/ai-project/README.md
++++ b/web/src/ai-project/README.md
+@@ -1,11 +1,13 @@
+ # Saqr AI project workspace
+ 
+-This is the independent local copy of the current five-tab AI project from `MoeIntel/AIBrain_2026_Fall`, requested by the user on 8 October 2026.
++Master v2.6 is the active product/research proposal. See the repository's [authority map](../../../docs/REPOSITORY_AUTHORITY.md) and [canonical Master](../../../docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md).
+ 
+-The copied renderer retains **Master Proposal**, **Academic plan**, **AI in Production**, **Applied NLP**, and **Supporting Appendix**, including their original document headers, layout, Explore indexes, typography, illustrations, course details, source files, PDF downloads and PowerPoint download.
++The reader presents the Master, the independent Applied NLP proposal and supporting academic/Production/appendix material. Its current navigation and document labels are defined by the approved local implementation; the original five-tab import is dated provenance.
+ 
+-Open **AI project** directly below Settings Center in Saqr, or use **AI project · All five tabs** in the Settings sidebar. The return link preserves the originating Saqr destination or Settings page. The workspace is served by Saqr's existing server at `/src/ai-project/index.html`; no StudyBook process, network call or filesystem dependency is required.
++The workspace is served at /src/ai-project/index.html. Current implementation progress belongs in [Implementation status](../../../docs/implementation-status.md). Current permissions and configuration govern operation.
+ 
+-`docs/governance/implementation/ai-project-copy-2026-10-08/SNAPSHOT.json` records every imported file, source path, source SHA-256 and local SHA-256. Styles, source documents, fonts, artwork and exports are byte-identical. Five JavaScript files relocate local URLs only. `index.html`, `boot.js`, `navigation.js`, `host.css` and this README are the small Saqr host integration.
++The original 8 October import is recorded in docs/governance/implementation/ai-project-copy-2026-10-08/SNAPSHOT.json. Later approved successors changed local representations. That original snapshot is not a checksum assertion for every current file.
+ 
+-The controlled semantic authority remains `docs/reference/SAQR_MASTER_PROPOSAL_V1_1_2026-10-06.md` and its source lock. This workspace is a versioned snapshot, not an automatic mirror. Future approved revisions must synchronize the affected local representations, preserve the predecessor and update the snapshot record. The copy does not add document editing, faculty approval, experiment results or live supplier authority.
++The versioned Master v2.6 PDF and adopted NLP PDFs have separate verification records. Other previous exports retain their explicit age labels. Future PDF generation requires approval that the design is settled.
++
++Use root [AGENTS.md](../../../AGENTS.md) for change approval and [the runbook](../../../docs/runbook.md) for operation. The copied StudyBook generator is not installed in this repository. Preserve historical sources, locks, exports and approval records; do not regenerate them as a routine sync step.

@@ -18,7 +18,7 @@ Master v2.6 is the main intended AI in Production submission. The AI Project rea
 
 The active Master bytes, source lock, prior versions, brand and architecture-style locks stay preserved. A later implementation result does not rewrite an approved proposal silently. State the dated result beside it or prepare an exact new revision for approval. Current measured results belong in the status and methods/results pages.
 
-PDF/PPT exports keep their previous approved content. Their labels must make that age clear. Export generation requires settled-design approval. No submission or faculty approval is implied by an editable reader.
+The versioned Master v2.6 PDF and adopted Applied NLP PDFs have their own verified current records in docs/exports/README.md. Older unversioned Master/Production exports and PPT retain previous approved content and explicit age labels. Future export generation requires settled-design approval. An editable reader or export does not imply submission or faculty approval.
 
 ## Current runtime facts
 

@@ -1,0 +1,160 @@
+{
+  "status": "complete",
+  "date_local": "2026-10-24",
+  "timezone": "Asia/Dubai",
+  "approved_scope": "All ten audited fixes in the two exact approved diffs, with required verification synchronization.",
+  "resolved_findings": [
+    {
+      "id": "F01",
+      "title": "The active catalogue and guides name three different Masters",
+      "status": "fixed",
+      "affected_representations": [
+        "web/src/ai-project/project-data.js",
+        "web/src/ai-project/README.md",
+        "web/src/ai-project/PROJECTS/MANAGEMENT.md"
+      ]
+    },
+    {
+      "id": "F02",
+      "title": "The backend guide predates the provider-data permission guard",
+      "status": "fixed",
+      "affected_representations": [
+        "backend/README.md"
+      ]
+    },
+    {
+      "id": "F03",
+      "title": "System Record falsely says authenticated operational roles do not exist",
+      "status": "fixed",
+      "affected_representations": [
+        "web/src/secondary-views.js",
+        "web/tests/buyer-workspace.test.js"
+      ]
+    },
+    {
+      "id": "F04",
+      "title": "The linked course working plans retain superseded deadlines and preparation status",
+      "status": "fixed",
+      "affected_representations": [
+        "web/src/ai-project/PROJECTS/COURSES/APPLIED_NLP.md",
+        "web/src/ai-project/PROJECTS/COURSES/AI_IN_PRODUCTION.md"
+      ]
+    },
+    {
+      "id": "F05",
+      "title": "Production subguides mix delivered software with unfinished evidence",
+      "status": "fixed",
+      "affected_representations": [
+        "docs/assessments/ai_in_production/README.md",
+        "docs/assessments/ai_in_production/methods-and-results.md"
+      ]
+    },
+    {
+      "id": "F07",
+      "title": "Global export notes wrongly imply that every export is old",
+      "status": "fixed",
+      "affected_representations": [
+        "docs/REPOSITORY_AUTHORITY.md",
+        "web/src/ai-project/project-workspace.js"
+      ]
+    },
+    {
+      "id": "F08",
+      "title": "The NLP data card conflates academic/default scope with local runtime scope",
+      "status": "fixed",
+      "affected_representations": [
+        "docs/assessments/applied_nlp/data-card-and-annotation.md"
+      ]
+    },
+    {
+      "id": "F09",
+      "title": "Inherited guidance points to unavailable generators and unresolved source paths",
+      "status": "fixed",
+      "affected_representations": [
+        "web/src/ai-project/PROJECTS/MANAGEMENT.md",
+        "web/src/ai-project/PROJECTS/COURSES/APPLIED_NLP.md",
+        "web/src/ai-project/PROJECTS/COURSES/AI_IN_PRODUCTION.md",
+        "web/src/ai-project/PROJECTS/COURSES/FINAL_CAPSTONE.md",
+        "web/src/ai-project/PROJECTS/REQUIREMENTS/SOURCE_REGISTER.md",
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/README.md",
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/data/README.md",
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/decisions/README.md",
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/evidence/README.md",
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/experiments/README.md"
+      ]
+    },
+    {
+      "id": "F10",
+      "title": "Research Evidence presents historical fixtures without a current-evidence entry point",
+      "status": "fixed",
+      "affected_representations": [
+        "web/src/secondary-views.js",
+        "web/src/settings-center.js",
+        "web/tests/buyer-workspace.test.js",
+        "web/tests/settings-experience.test.js"
+      ]
+    },
+    {
+      "id": "F06",
+      "title": "The brand README names Version 11 as active",
+      "status": "fixed",
+      "affected_representations": [
+        "brand/README.md"
+      ]
+    }
+  ],
+  "checks": {
+    "backend": {
+      "passed": 1884,
+      "warnings": 3,
+      "seconds": 601.97,
+      "command": "cd backend && uv run pytest"
+    },
+    "web": {
+      "passed": 663,
+      "failed": 0,
+      "commands": [
+        "npm run check",
+        "npm test",
+        "npm run build"
+      ]
+    },
+    "focused_initial": {
+      "passed": 64
+    },
+    "focused_historical_successor": {
+      "passed": 6
+    },
+    "scope": {
+      "exact_approved_files": 22,
+      "preserved_existing_files": 26,
+      "new_verification_files": 2,
+      "protected_files_unchanged": 331,
+      "reference_markdown_pairs_matching": 24,
+      "old_locks_history_and_exports_unchanged": true,
+      "optional_navigation_unchanged": true,
+      "tracked_changes_within_scope": true,
+      "untracked_files_within_scope": true
+    },
+    "rendered_fixture_copy": "BROWSER_CHECK.json",
+    "diff_whitespace": "pass"
+  },
+  "initial_failure_preserved": "web-tests.initial.log records the obsolete whole-page equality comparison. Only its dated-baseline verification was synchronized; current source and optional-route assertions remain direct.",
+  "preservation": "Exact before/ files, old locks, proposals, exports, dated results and prior approvals are retained. All 331 protected file hashes and 24 Markdown reference pairs pass.",
+  "excluded_optional_changes": {
+    "O01_current_pdf_navigation": "unchanged",
+    "O02_course_map_serving_navigation": "unchanged"
+  },
+  "runtime": "No private runtime inspection, service restart, configuration activation, migration, real model/collection/supplier/GPU action, PDF/PPT generation or Git publishing.",
+  "source_commit_at_approval": "a21f00fd956fb8ae6845fff589dd59a09fc1060f",
+  "records": {
+    "approval": "APPROVAL.json",
+    "scope": "SCOPE.json",
+    "approved_source_diffs": [
+      "APPROVED_DOCUMENTATION.diff",
+      "APPROVED_UI_COPY.diff"
+    ],
+    "verification_diff": "VERIFICATION_SYNC.diff",
+    "final_source_and_test_diff": "FINAL_SOURCE_AND_TEST.diff"
+  }
+}

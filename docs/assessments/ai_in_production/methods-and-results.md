@@ -40,9 +40,9 @@ Run timestamp: `2026-10-06T00:05:19+00:00`.
 These results are actual local measurements from labelled structured fixtures. They do not measure external provider latency, concurrent multi-process load, GPU inference, availability over time, supplier waiting time or beta-user outcomes.
 
 
-## Evaluation work still to deliver
+## Evaluation software and remaining evidence
 
-The [audited plan](../../reviews/2026-10-23-course-plan-self-audit/plan.html) specifies acceptance coverage, joined time/full-cost records, shared admission, readiness/drain, target-host recovery, the executable matched four-arm runner and independent labelled evaluations. The existing Academic registry permits fixture/protocol artifact registration; it is not that runner.
+The [audited plan](../../reviews/2026-10-23-course-plan-self-audit/plan.html) and [execution record](../../reviews/2026-10-24-course-runtime-completion/index.html) distinguish delivered software from remaining evidence. Shared admission/readiness/drain, future timing/accounting and four executable policies exist. Independent acceptance/retrieval/language labels, full costs, actual matched runs and target-host recovery remain open. The Academic registry attaches existing fixture/protocol artifacts; the separate runner executes the four policies.
 
 The main Master design remains 40 episodes (12 development, 8 validation, 20 held-out), with 20 held-out × 4 arms × 3 repeats = 240 main runs. The second scorer checks 80 existing first-repeat outputs. No extra episodes or held-out tuning is authorized. Two-GPU class tests are a separate bounded comparison and are not results already achieved.
 
