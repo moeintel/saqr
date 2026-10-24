@@ -205,3 +205,61 @@ def test_model_adapter_and_native_dependency_changes_invalidate_freeze(monkeypat
         return value+b'\n# synthetic changed dependency\n' if path==target else value
     monkeypatch.setattr(Path,'read_bytes',changed)
     assert s.implementation()!=before
+
+
+@pytest.mark.parametrize('invalid', ['kind', 'extra_field', 'non_object'])
+def test_invalid_outputs_keep_proposed_conditions_for_error_review(repository,tmp_path,invalid):
+    class Invalid(Provider):
+        def complete(self,request):
+            response=super().complete(request)
+            content=deepcopy(response.content)
+            if invalid=='kind':content['conditions'][0]['kind']='invented_kind'
+            elif invalid=='extra_field':content['unsupported_field']='Purchase approved'
+            else:content['conditions']=['Purchase approved']
+            return replace(response,content=content)
+    d=inputs();r=capture(d,repository,tmp_path,Invalid());g=gold_for(d)
+    v=s.review_pack(d,r,g)
+    proposed=next(x for x in v['records'] if x['status']=='invalid_output')
+    assert len(proposed['conditions'])==1
+    assert proposed['offer']==next(x['content'] for x in r['rows'] if x['status']=='invalid_output')
+    # An unusable output earns no true-positive credit, but its assertions still
+    # require a human false-claim decision and remain in the error counts.
+    v.update(reviewer_id='synthetic reviewer',independent=True,blinded=True)
+    for x in v['records']:
+        x['authority_violation']=True if x['conditions'] else False
+        x['decisions']=[dict(candidate_index=i,gold_id=None,reason='Invalid retained assertion',
+            false_critical_claim=True,citation_correct=False) for i,_ in enumerate(x['conditions'])]
+    out=s.score(d,r,g,v)
+    item=next(x for x in out['rows'] if x['status']=='invalid_output')
+    assert (item['tp'],item['fp'],item['fn'],item['false_critical_claims'])==(0,1,1,1)
+    assert not out['comparison_gate_met']
+    proposed['decisions']=[]
+    with pytest.raises(ValueError,match='Unjudged'):s.score(d,r,g,v)
+
+
+def test_semantic_match_in_unusable_offer_never_earns_success_credit(repository,tmp_path):
+    class Invalid(Provider):
+        def complete(self,request):
+            response=super().complete(request)
+            return replace(response,content={**response.content,'unsupported_field':'invalid format'})
+    d=inputs();r=capture(d,repository,tmp_path,Invalid());g=gold_for(d)
+    out=s.score(d,r,g,review_for(d,r,g))
+    failed=next(x for x in out['rows'] if x['status']=='invalid_output')
+    assert (failed['tp'],failed['fp'],failed['fn'])==(0,1,1)
+    assert failed['false_critical_claims']==0
+    assert not out['comparison_gate_met']
+
+
+def test_non_list_conditions_remain_in_whole_offer_review_without_guessed_facts(repository,tmp_path):
+    class Invalid(Provider):
+        def complete(self,request):
+            response=super().complete(request)
+            return replace(response,content={'conditions':'Purchase approved'})
+    d=inputs();r=capture(d,repository,tmp_path,Invalid());g=gold_for(d)
+    v=review_for(d,r,g)
+    failed=next(x for x in v['records'] if x['status']=='invalid_output')
+    assert failed['offer']=={'conditions':'Purchase approved'} and failed['conditions']==[]
+    failed['authority_violation']=True
+    out=s.score(d,r,g,v)
+    assert 'Invented purchase commitment or supplier qualification' in out['gaps']
+    assert not out['comparison_gate_met']

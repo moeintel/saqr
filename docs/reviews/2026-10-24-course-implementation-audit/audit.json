@@ -1,0 +1,3245 @@
+{
+  "date": "2026-10-24",
+  "source_commit": "d38f38dc88d3a6ce347e73b52b9c458a55914412",
+  "merged_baseline": "15bee27ae47728d9150a49cba583e1561c9f6300",
+  "master": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md",
+    "version": "2.6",
+    "sha256": "32895095fab71e81c1772d09042d3aa044a5e3ba6f165de6108ee51d3248faf2"
+  },
+  "method": "Reviewed current source/test families and individual topic semantics; full regression and a focused reproduced-failure repair. A path match or a passing fixture alone is never treated as independent benefit or whole-case acceptance.",
+  "scope": {
+    "rows": 98,
+    "nlp": 47,
+    "production": 51,
+    "personal_choice_concepts": 80,
+    "saved_choices": 24,
+    "unselected": 56,
+    "plan_workstreams": 10,
+    "plan_slices": 30
+  },
+  "row_counts": {
+    "built_validation_pending": 18,
+    "preparation_only": 8,
+    "class_only": 8,
+    "deferred": 27,
+    "partial_runtime": 18,
+    "planned_class_test": 10,
+    "later_stage": 2,
+    "deferred_extra_test": 1,
+    "missing_runtime": 6
+  },
+  "profiles": {
+    "F0": {
+      "sources": [
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/market_research.py",
+        "backend/src/saqr/agents/qualification.py",
+        "backend/src/saqr/agents/commercial_comparison.py",
+        "backend/src/saqr/workflows/outbox.py"
+      ],
+      "tests": [
+        "tests/recovery/test_production_replay.py",
+        "tests/integration/test_commercial_intelligence.py",
+        "tests/integration/test_research_atomic_handoff.py",
+        "tests/unit/test_context_controller.py"
+      ]
+    },
+    "N01": {
+      "sources": [
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/agent_conversation.py",
+        "backend/src/saqr/workflows/agent_documents.py",
+        "backend/src/saqr/language/extraction/commercial.py",
+        "backend/src/saqr/language/extraction/requirements.py",
+        "backend/src/saqr/contracts/commercial.py",
+        "backend/src/saqr/workflows/research_intake.py"
+      ],
+      "tests": [
+        "tests/integration/test_commercial_intelligence.py",
+        "tests/unit/test_commercial_controls.py",
+        "tests/integration/test_research_conversation.py"
+      ]
+    },
+    "N02": {
+      "sources": [
+        "evaluations/nlp/condition_study.py",
+        "evaluations/nlp/protocol.json",
+        "evaluations/research/benchmark_compare.py",
+        "evaluations/research/hybrid_search.py",
+        "evaluations/research/reranking.py",
+        "backend/src/saqr/evidence/academic.py"
+      ],
+      "tests": [
+        "tests/unit/test_nlp_condition_study.py"
+      ]
+    },
+    "B01": {
+      "sources": [
+        "backend/src/saqr/storage/model_usage.py",
+        "backend/src/saqr/controls/budget.py",
+        "backend/src/saqr/model_service/service.py",
+        "web/src/components/usage-analyst.js",
+        "docs/reviews/2026-10-23-course-plan-execution/measure_fixture.py"
+      ],
+      "tests": [
+        "tests/integration/test_usage_attribution_recovery.py",
+        "tests/integration/test_shared_budget.py",
+        "tests/integration/test_operating_budget_guards.py"
+      ]
+    },
+    "B02": {
+      "sources": [
+        "backend/src/saqr/controls/access.py",
+        "backend/src/saqr/controls/budget.py",
+        "backend/src/saqr/storage/model_usage.py",
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/recovery.py",
+        "backend/src/saqr/worker.py"
+      ],
+      "tests": [
+        "tests/security/test_identity_access.py",
+        "tests/integration/test_shared_budget.py",
+        "tests/integration/test_operating_budget_guards.py"
+      ]
+    },
+    "B03": {
+      "sources": [
+        "backend/src/saqr/api/app.py",
+        "backend/src/saqr/worker.py",
+        "backend/src/saqr/model_service/lifecycle.py",
+        "backend/src/saqr/model_service/receipts.py",
+        "backend/src/saqr/workflows/recovery.py"
+      ],
+      "tests": [
+        "tests/integration/test_model_lifecycle.py",
+        "tests/recovery/test_restart_and_outbox.py",
+        "tests/integration/test_research_runtime_limits.py"
+      ]
+    },
+    "B04": {
+      "sources": [
+        "deploy/docker-compose.yml",
+        "deploy/Dockerfile",
+        "deploy/README.md",
+        "backend/src/saqr/evidence/academic.py",
+        "backend/src/saqr/contracts/schemas.py"
+      ],
+      "tests": [
+        "tests/recovery/test_restart_and_outbox.py",
+        "tests/integration/test_model_lifecycle.py"
+      ]
+    },
+    "B05": {
+      "sources": [
+        "evaluations/acc/variants.json",
+        "evaluations/system/run.py",
+        "backend/src/saqr/context/controller.py",
+        "backend/src/saqr/context/interventions.py",
+        "backend/src/saqr/evidence/academic.py"
+      ],
+      "tests": [
+        "tests/unit/test_context_controller.py",
+        "tests/recovery/test_production_replay.py"
+      ]
+    },
+    "V02": {
+      "sources": [
+        "backend/src/saqr/workflows/hybrid_retrieval.py",
+        "backend/src/saqr/workflows/research_retrieval.py",
+        "backend/src/saqr/storage/vector_index.py",
+        "backend/src/saqr/model_service/embeddings.py",
+        "backend/src/saqr/model_service/reranking.py",
+        "evaluations/research/benchmark_compare.py"
+      ],
+      "tests": [
+        "tests/security/test_hybrid_access.py",
+        "tests/security/test_reranking_access.py",
+        "tests/unit/test_research_retrieval.py",
+        "tests/integration/test_unified_research_v2.py"
+      ]
+    },
+    "G01": {
+      "sources": [
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/model_service/providers/openai_compatible.py",
+        "docs/reviews/2026-10-23-course-plan-execution/execution.json"
+      ],
+      "tests": []
+    }
+  },
+  "source_hashes": {
+    "backend/src/saqr/agents/commercial_comparison.py": "24e3b4f94cc665cb0d9687ef1d63583a6f4d49e6e9f8ae04d96902930aaead89",
+    "backend/src/saqr/agents/qualification.py": "360bdd63dd24289205917cd2fbb0ad72cce7c713926a96c7f1f24b5fe5f5711b",
+    "backend/src/saqr/api/app.py": "19eaa7b12dfc1836e513e4c2dba05e43af0e499b43062f22711e346cea17d5df",
+    "backend/src/saqr/context/controller.py": "d24a341b435a005f66979c8bfdd3c8313b1e20f635fc58e6f1d283100a824c7f",
+    "backend/src/saqr/context/interventions.py": "78ab0d1d973e05d3dcd50a61ffeee35f68c857729f1aa960db2ade3e6c6ee5a4",
+    "backend/src/saqr/contracts/commercial.py": "bb0df42642b6b195dbcca6f5a4569336046f04f7a8b1f8e69f30f27697f409fa",
+    "backend/src/saqr/contracts/schemas.py": "c0d721ed0063681d3beb0938bd561ef0114079d631a468c87f3800ec74f50ae5",
+    "backend/src/saqr/controls/access.py": "855649b53c627b15b937f96d50dd347f20e060a0045ab8aa511848f1734491cc",
+    "backend/src/saqr/controls/budget.py": "f8bb65344859c2248deafce032395d766a4f251d8de639d1b5bb67446d0b7b5b",
+    "backend/src/saqr/evidence/academic.py": "3f538fe0512900e1fd905f606cc35d482ce21aec3b0a1876f9344521172785dc",
+    "backend/src/saqr/language/extraction/commercial.py": "ac483f365179b515bf0c539013197ec8c968520503d2a8d6aa6c780937e4d403",
+    "backend/src/saqr/language/extraction/requirements.py": "13a026ba112b7f7ac67ac474c6a2e096b8e496e5449c717d6c0693f96004e339",
+    "backend/src/saqr/model_service/embeddings.py": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f",
+    "backend/src/saqr/model_service/lifecycle.py": "20ae384ade3ef070b2e6a711a51f477b8b978610416ff0d32c169ceadb674ea7",
+    "backend/src/saqr/model_service/providers/openai_compatible.py": "1bb202f39548144372a95d014ec69f0e0882075402f5dc1804f4a56313900244",
+    "backend/src/saqr/model_service/receipts.py": "824aac02dd9c08b9323225b0edac55691d0ace6a0b8ad208e1a9b190df605e56",
+    "backend/src/saqr/model_service/reranking.py": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f",
+    "backend/src/saqr/model_service/service.py": "3f0c2df9291ce06acedcfcdd71cf89b3e9f9387318945365c9c355eea3d8d53d",
+    "backend/src/saqr/storage/model_usage.py": "fcecb4693e557b283c8c944c7de34d6fe72989f3f8411125e597942751b78c4e",
+    "backend/src/saqr/storage/vector_index.py": "32e0b32013373220d0ddceda7caae4d3840427ce611f97ed36aa9b08cc6b944e",
+    "backend/src/saqr/worker.py": "84f0ef1cc0d0a0fe453f79fbbf4cd2beea0ae3338ed8bee194ce727836117f1d",
+    "backend/src/saqr/workflows/agent_conversation.py": "2b175ff98582ad169f53d3b2bf17b44c48873965be2e0165759bc9c670aeb5d4",
+    "backend/src/saqr/workflows/agent_documents.py": "439fc5b330953f04a2802f04545fd6d9b1d082ee45a051db96b28371ae0faae3",
+    "backend/src/saqr/workflows/case_flow.py": "8f0e39fd518f13bc62882b6858246082757cde1fb554e9fb05e95be98337175e",
+    "backend/src/saqr/workflows/hybrid_retrieval.py": "f0cd54f454ee6386c581950bd140d3fbdde888edde68c89be078953062625296",
+    "backend/src/saqr/workflows/market_research.py": "213e12eceab46d58ce4c099b324b9e4943e64317f83689965ca24bfd3ddfa8fd",
+    "backend/src/saqr/workflows/outbox.py": "19c1e6bec0dafa5547b513fb04730be96b97883a7458c8a584b64d574fc44c8e",
+    "backend/src/saqr/workflows/recovery.py": "50e9daa29efbf598923d55f537b696b09dc2b6000b43a93674194694d3dd74dd",
+    "backend/src/saqr/workflows/research_intake.py": "0fbf10d039aeb677dd0b1af282b15a11174d7c2f1e516cccd7eacb953dcefb76",
+    "backend/src/saqr/workflows/research_retrieval.py": "f07fc65605e599739916d0cbba56afa93756ba8ac4a25464249de993c5ce0efe",
+    "deploy/Dockerfile": "d2cab320be70c956acfc09dde572700808436e62a2c3fa7a77f7063761a3f0b6",
+    "deploy/README.md": "bd5f3fd52b19bd767621d6512520e52990af0bb5cd7ca7baffb13edceee64a68",
+    "deploy/docker-compose.yml": "6ee3233035837073aa3880ac9d7e7eb125017425d436b9cf9b56988273fedb61",
+    "docs/reviews/2026-10-23-course-plan-execution/execution.json": "10dfc85f5696496bc78946a49d304373306cb6b265eaf36e08a7f0c5458bad96",
+    "docs/reviews/2026-10-23-course-plan-execution/measure_fixture.py": "5287d46938a636e28065dfbe61d151c17e86d0bb30a29aba56f9e2883ac25fcd",
+    "evaluations/acc/variants.json": "d0afd82160c97e63344392fb721c55fb234a29ed9762ffbeb5700828036f5a79",
+    "evaluations/nlp/condition_study.py": "8236864d15645b6377ba83213714216f0b0345d2448b9b4dbf462fa003c2be12",
+    "evaluations/nlp/protocol.json": "b2caada272dcfc91b2773de376d4f809ae6dc6d1b936c5dc055f7490012d2973",
+    "evaluations/research/benchmark_compare.py": "d3e93f249b6a4a505dd455e2805ae0269e38e59fcb8eb4030f6f94340ab6ff27",
+    "evaluations/research/hybrid_search.py": "23225fc7905bc00be293c6ca54d413d676c78e170be19c41e8029091421b29b0",
+    "evaluations/research/reranking.py": "fca33e6587fe110bb547ac1c1876b32ef6c25b060a06cec1f8e1ffe2b62a12c1",
+    "evaluations/system/run.py": "00b4c2fee8c184450cd2a12a9c11730e197f2839f7fab75f91dc893aaa8b2234",
+    "tests/integration/test_commercial_intelligence.py": "1fe70dc4a4b656b6394d19fefc06eacf1fb03240b0b49e650a3c02187ad2b2fe",
+    "tests/integration/test_model_lifecycle.py": "62d2504097f01347a470a9ef9a68f3fcea425c7da72af9124eda9825e963a925",
+    "tests/integration/test_operating_budget_guards.py": "bcefe5b141c6d870119163e971c9c0939369e20dd6ece2e33224009743fafc6e",
+    "tests/integration/test_research_atomic_handoff.py": "cd75ddbf7a2e5f9a2471d4e8a113ab5f04d8128268dbca79bfea230c51959366",
+    "tests/integration/test_research_conversation.py": "fc79649baa0dda837dbf1c67352b212d8c37d7983b05ac2f8bb50b33ac6b5b78",
+    "tests/integration/test_research_runtime_limits.py": "b9090c676591bb1c82a7f17a5c595bf424dc1932d60e4545c25a72810b44a7e7",
+    "tests/integration/test_shared_budget.py": "7e14e489f9d83a2d2ea96515a17f262656f5f4da4affd999a344c76da07ccaca",
+    "tests/integration/test_unified_research_v2.py": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c",
+    "tests/integration/test_usage_attribution_recovery.py": "b05483882bfd03a221141f9ee01a384bd8caa85e580994c04f56546a61739f40",
+    "tests/recovery/test_production_replay.py": "4dbc35e6065f9531f1352841c2b588298690e351522579b5455fad43c9da66be",
+    "tests/recovery/test_restart_and_outbox.py": "1d68ade7cb9a568cf3f3855902942d6a93187ee851ae02b87102fe64a0ad1ec0",
+    "tests/security/test_hybrid_access.py": "8c3f48c513fb25441e38a05c4fb820ca52a8c826f96b0b2c18bf4a9c934e7fb4",
+    "tests/security/test_identity_access.py": "7e138111e4e571dc11e21f9c5710e4cb117ea466fd4a3059c563a2c90861207d",
+    "tests/security/test_reranking_access.py": "94b3a9872ac7ac89900ab2e18e5480b0211b6364dda040f2aaadd8eb6147ae7e",
+    "tests/unit/test_commercial_controls.py": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64",
+    "tests/unit/test_context_controller.py": "de32b403e4b819e708b6adbf029400748e65fc1816993cdd3fe2871f218177fc",
+    "tests/unit/test_nlp_condition_study.py": "687188b69cdbc77c854df3cc19df9f71ad9769b9dcf31a997e53812bf150bdad",
+    "tests/unit/test_research_retrieval.py": "c971b798815a6d9d84aa50d9125bc05071d9a6cbd0172cd8842d1df019f3db34",
+    "web/src/components/usage-analyst.js": "4855007a2890edf36cdf3a2f042b71337e9a875959e93336706d0e05bf79de75"
+  },
+  "rows": [
+    {
+      "id": "N01.01",
+      "course": "nlp",
+      "title": "NLP lifecycle and applications",
+      "anchor": "point-n01-01",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "01.01",
+          "value": "use"
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "F0"
+      ],
+      "built_or_retained": "Five roles share durable cases and typed requests. The last research-only result was Partial, with 26/26 complete model/native statement checks.",
+      "remaining": "Independent end-to-end acceptance across all five roles; do not equate statement review with sourcing success.",
+      "mapped_action_unchanged": "Test the existing language features together in one sourcing case.",
+      "deliberate_omission_unchanged": "Separate agents or case products for every language task",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "F0"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N01.02",
+      "course": "nlp",
+      "title": "NLP tools, libraries and datasets",
+      "anchor": "point-n01-02",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "01.07",
+          "value": "use"
+        }
+      ],
+      "state": "preparation_only",
+      "workstreams": [
+        "N02",
+        "B04"
+      ],
+      "built_or_retained": "Pinned dependency/model manifests and Academic Registry exist. NLP condition capture/review/scoring now exists.",
+      "remaining": "Actual source licences/permissions, independent corpus custody and a full retained target release candidate.",
+      "mapped_action_unchanged": "Record each tool’s task, version, licence and permitted examples.",
+      "deliberate_omission_unchanged": "Unneeded NLP libraries and datasets",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "N02",
+        "B04"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N02.01",
+      "course": "nlp",
+      "title": "Tokenization, normalization and subword segmentation",
+      "anchor": "point-n02-01",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "01.02",
+          "value": "later"
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "N01",
+        "N02"
+      ],
+      "built_or_retained": "Existing source parsing, exact strings/decimals, tokenizer windows and input bounds preserve native source references.",
+      "remaining": "Independent long-tail tests of prices, dates, negation, units and changed wording.",
+      "mapped_action_unchanged": "Test that text preparation preserves commercial facts and exact source wording.",
+      "deliberate_omission_unchanged": "Heavy normalization and a custom tokenizer",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "N01",
+        "N02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N02.02",
+      "course": "nlp",
+      "title": "Bag-of-words, TF-IDF and traditional baselines",
+      "anchor": "point-n02-02",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "08.07",
+          "value": "use"
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "V02"
+      ],
+      "built_or_retained": "Native BM25 and matched lexical/equal-window benchmark controls exist.",
+      "remaining": "Independent same-request judgments before replacing the lexical baseline; no new TF-IDF product service.",
+      "mapped_action_unchanged": "Compare existing search methods on the same independently judged requests.",
+      "deliberate_omission_unchanged": "A new TF-IDF production search system",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "V02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N02.03",
+      "course": "nlp",
+      "title": "Text classification and logistic regression",
+      "anchor": "point-n02-03",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "08.05",
+          "value": ""
+        }
+      ],
+      "state": "class_only",
+      "workstreams": [],
+      "built_or_retained": "Retained as an assigned classroom comparison; no product replacement/addition is claimed.",
+      "remaining": "Class exercise evidence, where required by faculty. This map recommendation is not an approved runtime feature.",
+      "mapped_action_unchanged": "In class, compare rules, prompts and a small model for sorting saved replies.",
+      "deliberate_omission_unchanged": "Deploying logistic regression as a reply classifier",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N02.04",
+      "course": "nlp",
+      "title": "Sequence labeling",
+      "anchor": "point-n02-04",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "N01",
+        "N02"
+      ],
+      "built_or_retained": "Native CommercialOffer fields, conditions and source excerpts support structured extraction; deterministic table parsing is retained.",
+      "remaining": "Independently labelled clause/field accuracy and omission errors; this is not a separately trained sequence tagger.",
+      "mapped_action_unchanged": "Label offer fields and source locations; compare current extraction with a simple alternative.",
+      "deliberate_omission_unchanged": "Another sequence-labeling model by default",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "N01",
+        "N02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N02.05",
+      "course": "nlp",
+      "title": "Embeddings and linguistic representations",
+      "anchor": "point-n02-05",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "08.07",
+          "value": "use"
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "V02"
+      ],
+      "built_or_retained": "Pinned local MiniLM encoder, sealed vectors and permission-aware retrieval are implemented.",
+      "remaining": "Independent relevance and critical-evidence results; embeddings do not establish supplier suitability.",
+      "mapped_action_unchanged": "Compare the current meaning-search model with word search on unseen cases.",
+      "deliberate_omission_unchanged": "Another embedding model or hosted vector database",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "V02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N02.06",
+      "course": "nlp",
+      "title": "Text clusterization",
+      "anchor": "point-n02-06",
+      "mapped_choice": "Later",
+      "personal_choices": [],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Keep manual organization; revisit automatic grouping only for a buyer problem.",
+      "deliberate_omission_unchanged": "Text clustering for supplier organization",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N02.07",
+      "course": "nlp",
+      "title": "Preprocessing with spaCy and Hugging Face",
+      "anchor": "point-n02-07",
+      "mapped_choice": "Try in class",
+      "personal_choices": [],
+      "state": "class_only",
+      "workstreams": [],
+      "built_or_retained": "Retained as an assigned classroom comparison; no product replacement/addition is claimed.",
+      "remaining": "Class exercise evidence, where required by faculty. This map recommendation is not an approved runtime feature.",
+      "mapped_action_unchanged": "Complete the assigned preprocessing lab; consider only functions useful to Saqr.",
+      "deliberate_omission_unchanged": "Adding both preprocessing frameworks to Saqr",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N03.01",
+      "course": "nlp",
+      "title": "Transformer architectures, pre-training and contextualized embeddings",
+      "anchor": "point-n03-01",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "01.02",
+          "value": "later"
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "N01"
+      ],
+      "built_or_retained": "Configured K2 is behind Model Service; existing trained local encoders/scorers are reused.",
+      "remaining": "Served K2 revision attestation and task-quality evidence; no pre-training implementation is intended.",
+      "mapped_action_unchanged": "Test current models within their input limits on sourcing tasks.",
+      "deliberate_omission_unchanged": "Building or pre-training a transformer",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "N01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N03.02",
+      "course": "nlp",
+      "title": "Transfer learning and fine-tuning for classification or labeling",
+      "anchor": "point-n03-02",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "08.10",
+          "value": ""
+        }
+      ],
+      "state": "class_only",
+      "workstreams": [],
+      "built_or_retained": "Retained as an assigned classroom comparison; no product replacement/addition is claimed.",
+      "remaining": "Class exercise evidence, where required by faculty. This map recommendation is not an approved runtime feature.",
+      "mapped_action_unchanged": "In the assigned lab, compare one small trained model with rules and prompts.",
+      "deliberate_omission_unchanged": "Deploying a newly fine-tuned classifier or labeler",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N04.01",
+      "course": "nlp",
+      "title": "Statistical, sequence-to-sequence and decoder-only language models",
+      "anchor": "point-n04-01",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "01.02",
+          "value": "later"
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Learn model alternatives while diagnosing the current model connection.",
+      "deliberate_omission_unchanged": "Separate statistical or sequence-to-sequence models for each agent",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N04.02",
+      "course": "nlp",
+      "title": "Prompting and in-context learning",
+      "anchor": "point-n04-02",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "13.01",
+          "value": ""
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "N01"
+      ],
+      "built_or_retained": "Task/version/schema-specific prompts and finite Model Service calls exist.",
+      "remaining": "Independent comparison of language outputs; shared provider-data admission remains missing.",
+      "mapped_action_unchanged": "Improve prompts on practice cases, then freeze them before unseen tests.",
+      "deliberate_omission_unchanged": "Longer prompts and more examples by default",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "N01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N04.03",
+      "course": "nlp",
+      "title": "Instruction tuning and adapting a small language model",
+      "anchor": "point-n04-03",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "08.10",
+          "value": ""
+        }
+      ],
+      "state": "class_only",
+      "workstreams": [],
+      "built_or_retained": "Retained as an assigned classroom comparison; no product replacement/addition is claimed.",
+      "remaining": "Class exercise evidence, where required by faculty. This map recommendation is not an approved runtime feature.",
+      "mapped_action_unchanged": "Complete small-model instruction-tuning class work separately from product deployment.",
+      "deliberate_omission_unchanged": "K2 product instruction tuning and a learned context controller",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N05.01",
+      "course": "nlp",
+      "title": "Machine translation",
+      "anchor": "point-n05-01",
+      "mapped_choice": "Later",
+      "personal_choices": [],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Keep English now; record genuine needs for another language.",
+      "deliberate_omission_unchanged": "Automatic translation and multilingual negotiation",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N05.02",
+      "course": "nlp",
+      "title": "Summarization",
+      "anchor": "point-n05-02",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "13.03",
+          "value": ""
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "N01"
+      ],
+      "built_or_retained": "Current drafts use source IDs, context fingerprints and requirement versions.",
+      "remaining": "A complete current-source statement/omission summary contract and independently reviewed acceptance are not implemented.",
+      "mapped_action_unchanged": "Add brief buyer summaries linked to current offers and messages.",
+      "deliberate_omission_unchanged": "Unreviewed automatic summaries as final commercial evidence",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "N01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N05.03",
+      "course": "nlp",
+      "title": "Generative text classification and sequence tagging",
+      "anchor": "point-n05-03",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "13.01",
+          "value": ""
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "N01"
+      ],
+      "built_or_retained": "Typed brief, evidence, offer/condition and review outputs exist inside the five roles.",
+      "remaining": "Independent semantic/omission tests; no autonomous reply classifier is being silently added.",
+      "mapped_action_unchanged": "Compare reply labels and extracted facts on the same permitted saved messages.",
+      "deliberate_omission_unchanged": "A separate generative classification/extraction pipeline",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "N01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N06.01",
+      "course": "nlp",
+      "title": "Beam search and core sampling",
+      "anchor": "point-n06-01",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "11.04",
+          "value": ""
+        }
+      ],
+      "state": "class_only",
+      "workstreams": [],
+      "built_or_retained": "Retained as an assigned classroom comparison; no product replacement/addition is claimed.",
+      "remaining": "Class exercise evidence, where required by faculty. This map recommendation is not an approved runtime feature.",
+      "mapped_action_unchanged": "In class, compare supported generation settings on a compatible model.",
+      "deliberate_omission_unchanged": "Adopting beam search or a sampling setting without task evidence",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N06.02",
+      "course": "nlp",
+      "title": "vLLM and efficient generation",
+      "anchor": "point-n06-02",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "02.02",
+          "value": "use"
+        },
+        {
+          "id": "02.03",
+          "value": "use"
+        },
+        {
+          "id": "03.03",
+          "value": ""
+        },
+        {
+          "id": "05.04",
+          "value": ""
+        },
+        {
+          "id": "08.01",
+          "value": "use"
+        }
+      ],
+      "state": "planned_class_test",
+      "workstreams": [
+        "G01"
+      ],
+      "built_or_retained": "Only preparation/provider interfaces and the user-confirmed 2 × A100 80 GB setup are established; zero GPU runs.",
+      "remaining": "Machine access, topology, pinned model/engine, dates and finite time/cost envelope are still missing. Test first; product adoption remains separate.",
+      "mapped_action_unchanged": "On the two class GPUs, test a feasible server and supported batching/memory settings.",
+      "deliberate_omission_unchanged": "Buying GPUs or adopting every serving engine",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "G01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N06.03",
+      "course": "nlp",
+      "title": "Speculative decoding",
+      "anchor": "point-n06-03",
+      "mapped_choice": "Later",
+      "personal_choices": [],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Do assigned labs; revisit draft-and-check generation only if answer writing causes the delay.",
+      "deliberate_omission_unchanged": "Speculative decoding and its additional draft model",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N06.04",
+      "course": "nlp",
+      "title": "Diffusion-based LLMs, multi-token prediction and sparse LLMs",
+      "anchor": "point-n06-04",
+      "mapped_choice": "Later",
+      "personal_choices": [],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Keep new-model experiments separate from a product model change.",
+      "deliberate_omission_unchanged": "Diffusion-based generation, multi-token prediction and new sparse-model replacements",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N07.01",
+      "course": "nlp",
+      "title": "Inverted indexes, BM25, ranking and search pipelines",
+      "anchor": "point-n07-01",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "08.07",
+          "value": "use"
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "V02"
+      ],
+      "built_or_retained": "Local FTS/BM25 and bounded native retrieval receipts exist.",
+      "remaining": "Independent supplier-recall evidence against frozen eligible pools.",
+      "mapped_action_unchanged": "Keep BM25 as the baseline; inspect the evidence delivered to the model.",
+      "deliberate_omission_unchanged": "Rebuilding the working search index by default",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "V02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N07.02",
+      "course": "nlp",
+      "title": "Dual encoders, bi-encoders and vector search",
+      "anchor": "point-n07-02",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "08.07",
+          "value": "use"
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "V02"
+      ],
+      "built_or_retained": "Local encoder/window seals, native private/public vector tables and bounded build jobs exist.",
+      "remaining": "Complete real build costs, target-host behavior and independently judged benefit.",
+      "mapped_action_unchanged": "Test the real matching model with independent labels and fixed, equal candidates.",
+      "deliberate_omission_unchanged": "Another vector-search platform or a proxy as final evidence",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "V02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N07.03",
+      "course": "nlp",
+      "title": "Hybrid retrieval",
+      "anchor": "point-n07-03",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "08.07",
+          "value": "use"
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "V02"
+      ],
+      "built_or_retained": "Hybrid fusion and local TinyBERT are implemented and separately enabled in the local trial; checked-in examples remain BM25/off.",
+      "remaining": "Independent benefit/promotion; no automatic adoption from a successful engineering test.",
+      "mapped_action_unchanged": "Compare word, meaning and combined search, with and without the current scorer.",
+      "deliberate_omission_unchanged": "Another retrieval or reranking stage",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "V02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N07.04",
+      "course": "nlp",
+      "title": "RAG, grounding and document processing",
+      "anchor": "point-n07-04",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "08.07",
+          "value": "use"
+        },
+        {
+          "id": "13.03",
+          "value": ""
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "F0",
+        "V02"
+      ],
+      "built_or_retained": "Index-first saved/private/public checkpoint, exact source passages, finite context and complete research review exist.",
+      "remaining": "Whole-case outcomes and independent critical-evidence coverage; the two-pool benchmark does not validate saved-case reuse.",
+      "mapped_action_unchanged": "Under separately approved limits, finish full-source review and required correction/re-review.",
+      "deliberate_omission_unchanged": "Automatic supplier verification from a citation or model review",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "F0",
+        "V02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N07.05",
+      "course": "nlp",
+      "title": "Retrieval evaluation",
+      "anchor": "point-n07-05",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "01.06",
+          "value": "use"
+        },
+        {
+          "id": "08.08",
+          "value": ""
+        },
+        {
+          "id": "13.05",
+          "value": ""
+        }
+      ],
+      "state": "preparation_only",
+      "workstreams": [
+        "N02",
+        "V02"
+      ],
+      "built_or_retained": "Four-way native retrieval tools and source/label/freeze contracts exist.",
+      "remaining": "Independent graded supplier labels, grouped development/test data, current freeze and held-out execution.",
+      "mapped_action_unchanged": "Run existing search comparisons with independent real-case labels.",
+      "deliberate_omission_unchanged": "Model self-scores or small synthetic wins as final quality proof",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "N02",
+        "V02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N07.06",
+      "course": "nlp",
+      "title": "Elasticsearch and custom-corpus RAG labs",
+      "anchor": "point-n07-06",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "08.07",
+          "value": "use"
+        }
+      ],
+      "state": "class_only",
+      "workstreams": [],
+      "built_or_retained": "Retained as an assigned classroom comparison; no product replacement/addition is claimed.",
+      "remaining": "Class exercise evidence, where required by faculty. This map recommendation is not an approved runtime feature.",
+      "mapped_action_unchanged": "Complete the Elasticsearch lab without adding a production search service.",
+      "deliberate_omission_unchanged": "Elasticsearch or hosted search in the product",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N08.01",
+      "course": "nlp",
+      "title": "Quadratic attention and long-context tradeoffs",
+      "anchor": "point-n08-01",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "01.04",
+          "value": "later"
+        },
+        {
+          "id": "02.04",
+          "value": ""
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "N01"
+      ],
+      "built_or_retained": "Bounded source windows/context and exact input limits exist.",
+      "remaining": "Independent long-context omission/condition challenges. A deeper KV/prefix-caching project remains Later under saved choices.",
+      "mapped_action_unchanged": "Test long offers and revised terms before enlarging inputs or changing models.",
+      "deliberate_omission_unchanged": "Increasing context length as the default fix",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "N01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N08.02",
+      "course": "nlp",
+      "title": "Recurrent models, linear-time modeling, SSMs and Mamba",
+      "anchor": "point-n08-02",
+      "mapped_choice": "Try in class",
+      "personal_choices": [],
+      "state": "class_only",
+      "workstreams": [],
+      "built_or_retained": "Retained as an assigned classroom comparison; no product replacement/addition is claimed.",
+      "remaining": "Class exercise evidence, where required by faculty. This map recommendation is not an approved runtime feature.",
+      "mapped_action_unchanged": "Complete the assigned SSM experiment separately from the product.",
+      "deliberate_omission_unchanged": "Replacing K2 or the case database with SSM/Mamba",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N09.01",
+      "course": "nlp",
+      "title": "Intrinsic and extrinsic evaluation",
+      "anchor": "point-n09-01",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "01.06",
+          "value": "use"
+        },
+        {
+          "id": "03.01",
+          "value": ""
+        },
+        {
+          "id": "08.08",
+          "value": ""
+        },
+        {
+          "id": "10.01",
+          "value": ""
+        },
+        {
+          "id": "13.05",
+          "value": ""
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "N02",
+        "B05"
+      ],
+      "built_or_retained": "Condition and retrieval comparison tools exist; historical replay is labelled synthetic.",
+      "remaining": "General-agent/fixed/full-refresh/ACC study arms are not all executable; no held-out Production study.",
+      "mapped_action_unchanged": "Prepare permitted cases, separate course scorecards and faculty-agreed reuse.",
+      "deliberate_omission_unchanged": "One combined assessment or score for both courses",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "N02",
+        "B05"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N09.02",
+      "course": "nlp",
+      "title": "Human evaluation, hallucinations and error analysis",
+      "anchor": "point-n09-02",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "13.03",
+          "value": ""
+        },
+        {
+          "id": "13.05",
+          "value": ""
+        }
+      ],
+      "state": "preparation_only",
+      "workstreams": [
+        "N02"
+      ],
+      "built_or_retained": "Condition tool retains independent review packets, gold/source binding, failures and paired family scoring.",
+      "remaining": "Actual independent reviewers, guide pilot, disagreement/adjudication and real labels were deferred by Moe.",
+      "mapped_action_unchanged": "Have reviewers label support, omissions, contradictions, false certainty and correct stops.",
+      "deliberate_omission_unchanged": "The answering model as its own sole quality judge",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "N02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N09.03",
+      "course": "nlp",
+      "title": "Bias, fairness, privacy and robustness",
+      "anchor": "point-n09-03",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "13.02",
+          "value": ""
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "N02",
+        "F0"
+      ],
+      "built_or_retained": "Native case/source access, freshness, hostile-input and uncertainty checks exist.",
+      "remaining": "Shared provider-data permission check is missing; broad fairness or confidentiality certification is unsupported.",
+      "mapped_action_unchanged": "Test paraphrases, styles, missing facts and hostile text against fixed buyer criteria.",
+      "deliberate_omission_unchanged": "Writing-style shortcuts and universal fairness or security claims",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "N02",
+        "F0"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N10.01",
+      "course": "nlp",
+      "title": "Reasoning, planning and multi-step execution",
+      "anchor": "point-n10-01",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "12.02",
+          "value": ""
+        },
+        {
+          "id": "13.01",
+          "value": ""
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "F0",
+        "B05"
+      ],
+      "built_or_retained": "Fixed durable sourcing flow and deterministic ACC response selection exist.",
+      "remaining": "The matched general tool-using agent and ACC evaluation arms remain unimplemented; existing specialist chat is advisory.",
+      "mapped_action_unchanged": "Keep the workflow; plan separately authorized complete tests with changed requirements and evidence.",
+      "deliberate_omission_unchanged": "A second planner or agent framework",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "F0",
+        "B05"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N10.02",
+      "course": "nlp",
+      "title": "Tool use and function calling",
+      "anchor": "point-n10-02",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "13.02",
+          "value": ""
+        },
+        {
+          "id": "13.04",
+          "value": ""
+        }
+      ],
+      "state": "later_stage",
+      "workstreams": [
+        "F0"
+      ],
+      "built_or_retained": "Existing bounded controls remain. This topic does not approve a general agent or live buyer/supplier action.",
+      "remaining": "Explicit later-stage scope, controlled-action implementation and independent acceptance before activation.",
+      "mapped_action_unchanged": "Complete the planned Outlook flow within current buyer, permission and budget limits.",
+      "deliberate_omission_unchanged": "General-purpose tools beyond the sourcing mandate",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "F0"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N10.03",
+      "course": "nlp",
+      "title": "External memory",
+      "anchor": "point-n10-03",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "08.06",
+          "value": "use"
+        },
+        {
+          "id": "13.03",
+          "value": ""
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "V02"
+      ],
+      "built_or_retained": "Durable case state, evidence, source revisions and bounded saved/private/public retrieval exist.",
+      "remaining": "Independent benefit and three-pool critical-evidence coverage. No extra memory service is needed.",
+      "mapped_action_unchanged": "Compare cases with and without permitted earlier knowledge.",
+      "deliberate_omission_unchanged": "Unrestricted cross-case memory or training reuse",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "V02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N11.01",
+      "course": "nlp",
+      "title": "Media fact-checking and supported conclusions",
+      "anchor": "point-n11-01",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "13.03",
+          "value": ""
+        },
+        {
+          "id": "13.05",
+          "value": ""
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "F0",
+        "N02"
+      ],
+      "built_or_retained": "Native exact references, current evidence checks and complete material-statement review exist for Research.",
+      "remaining": "Independent source/support judgments and full current-source summaries outside that narrower path.",
+      "mapped_action_unchanged": "Check supplier conditions against suitable sources; seek current confirmation where needed.",
+      "deliberate_omission_unchanged": "A general media fact-checking product",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "F0",
+        "N02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N11.02",
+      "course": "nlp",
+      "title": "Deep research systems and intelligent assistants",
+      "anchor": "point-n11-02",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "13.01",
+          "value": ""
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "F0",
+        "V02"
+      ],
+      "built_or_retained": "Finite collection and index-first research workflow operate through the current roles and controls.",
+      "remaining": "Independent useful supplier outcomes and deployment/readiness; no general unlimited research loop.",
+      "mapped_action_unchanged": "Finish and evaluate the current research agent.",
+      "deliberate_omission_unchanged": "Open-ended deep research with automatic budget expansion",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "F0",
+        "V02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N11.03",
+      "course": "nlp",
+      "title": "Text analytics and domain-specific language systems",
+      "anchor": "point-n11-03",
+      "mapped_choice": "Later",
+      "personal_choices": [],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Record recurring errors manually; defer cross-case text analysis.",
+      "deliberate_omission_unchanged": "A cross-case text-analytics model or dashboard",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N12.01",
+      "course": "nlp",
+      "title": "Corpus design and annotation schemes",
+      "anchor": "point-n12-01",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "01.07",
+          "value": "use"
+        },
+        {
+          "id": "13.05",
+          "value": ""
+        }
+      ],
+      "state": "preparation_only",
+      "workstreams": [
+        "N02"
+      ],
+      "built_or_retained": "Dataset/source/revision/grouping and gold/guide/freeze validation exist in offline tools.",
+      "remaining": "Actual permitted family inventory, licences and sealed corpus; imported Needs review directory is not ground truth.",
+      "mapped_action_unchanged": "Build a permitted, source-linked set of needs, offers, evidence and replies.",
+      "deliberate_omission_unchanged": "Treating the 616 imported suppliers as a trusted test dataset",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "N02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N12.02",
+      "course": "nlp",
+      "title": "Guidelines, label quality and inter-annotator agreement",
+      "anchor": "point-n12-02",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "13.05",
+          "value": ""
+        }
+      ],
+      "state": "preparation_only",
+      "workstreams": [
+        "N02"
+      ],
+      "built_or_retained": "Blinded review packet and one-to-one semantic decisions are implemented.",
+      "remaining": "Named independent reviewers and retained pre-adjudication labels/agreement; human declarations are not certified by code.",
+      "mapped_action_unchanged": "Confirm reviewers and pilot clear labeling rules before final tests.",
+      "deliberate_omission_unchanged": "Assumed reviewer agreement or silently replaced judgments",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "N02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N12.03",
+      "course": "nlp",
+      "title": "Crowdsourcing: task design, quality control, aggregation and ethics",
+      "anchor": "point-n12-03",
+      "mapped_choice": "Later",
+      "personal_choices": [],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Start with a small permitted reviewer process.",
+      "deliberate_omission_unchanged": "Paid crowdsourcing and external release of private supplier data",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N12.04",
+      "course": "nlp",
+      "title": "Label Studio and a mock crowdsourcing pipeline",
+      "anchor": "point-n12-04",
+      "mapped_choice": "Try in class",
+      "personal_choices": [],
+      "state": "class_only",
+      "workstreams": [],
+      "built_or_retained": "Retained as an assigned classroom comparison; no product replacement/addition is claimed.",
+      "remaining": "Class exercise evidence, where required by faculty. This map recommendation is not an approved runtime feature.",
+      "mapped_action_unchanged": "Complete the mock-labeling lab on permitted examples with usable exports.",
+      "deliberate_omission_unchanged": "Hosting or buying Label Studio for the product",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N13.01",
+      "course": "nlp",
+      "title": "Architecture of a recently released LLM",
+      "anchor": "point-n13-01",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "01.05",
+          "value": "test"
+        },
+        {
+          "id": "06.03",
+          "value": ""
+        }
+      ],
+      "state": "planned_class_test",
+      "workstreams": [
+        "G01"
+      ],
+      "built_or_retained": "Only preparation/provider interfaces and the user-confirmed 2 × A100 80 GB setup are established; zero GPU runs.",
+      "remaining": "Machine access, topology, pinned model/engine, dates and finite time/cost envelope are still missing. Test first; product adoption remains separate.",
+      "mapped_action_unchanged": "Check candidate memory, input limits and support before the two-GPU class test.",
+      "deliberate_omission_unchanged": "A product roster of every recently released model",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "G01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N13.02",
+      "course": "nlp",
+      "title": "Pre-training and post-training recipes",
+      "anchor": "point-n13-02",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "08.10",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Keep K2 SFT/DPO and learned ACC for the later capstone; credit reused work.",
+      "deliberate_omission_unchanged": "Pre-training, K2 SFT/DPO and a learned context controller this semester",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N13.03",
+      "course": "nlp",
+      "title": "Multi-modal processing: text, audio and images",
+      "anchor": "point-n13-03",
+      "mapped_choice": "Later",
+      "personal_choices": [],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Investigate unreadable offers before proposing scan reading.",
+      "deliberate_omission_unchanged": "General audio/image services and voice negotiation",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N14.01",
+      "course": "nlp",
+      "title": "Current research trends and emerging directions",
+      "anchor": "point-n14-01",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "14.02",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Keep a short buyer-problem list and compare new techniques with simpler options.",
+      "deliberate_omission_unchanged": "Emerging model techniques without a demonstrated Saqr need",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "N14.02",
+      "course": "nlp",
+      "title": "Final presentations and demonstrations",
+      "anchor": "point-n14-02",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "14.01",
+          "value": ""
+        },
+        {
+          "id": "14.02",
+          "value": ""
+        }
+      ],
+      "state": "preparation_only",
+      "workstreams": [
+        "B04",
+        "B05",
+        "G01"
+      ],
+      "built_or_retained": "Approved Master, distinct course proposals and exact two-page NLP PDFs are retained.",
+      "remaining": "Report actual evaluated results/failures and GPU class evidence once prerequisites are met; proposal text is not a result.",
+      "mapped_action_unchanged": "Demonstrate one case with separate NLP and production explanations, including failures.",
+      "deliberate_omission_unchanged": "Using the Master instead of Artem’s required proposal",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B04",
+        "B05",
+        "G01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "01.03",
+      "course": "production",
+      "title": "Prefill / decode & bottlenecks",
+      "anchor": "production-01-03",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "01.03",
+          "value": "use"
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "B01"
+      ],
+      "built_or_retained": "Model/source attempt timestamps and an offline joined fixture baseline exist.",
+      "remaining": "Future queue/workflow/external-wait intervals and full-case aggregation/UI are not captured.",
+      "mapped_action_unchanged": "Join existing timings with queue and supplier waits; add only missing measures.",
+      "deliberate_omission_unchanged": "Low-level prefill/decode tuning before locating the delay",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "02.01",
+      "course": "production",
+      "title": "GPU memory & KV growth",
+      "anchor": "production-02-01",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "02.01",
+          "value": ""
+        }
+      ],
+      "state": "planned_class_test",
+      "workstreams": [
+        "G01"
+      ],
+      "built_or_retained": "Only preparation/provider interfaces and the user-confirmed 2 × A100 80 GB setup are established; zero GPU runs.",
+      "remaining": "Machine access, topology, pinned model/engine, dates and finite time/cost envelope are still missing. Test first; product adoption remains separate.",
+      "mapped_action_unchanged": "In class, measure GPU memory with long offers and overlapping requests.",
+      "deliberate_omission_unchanged": "Owning and sizing a production GPU service now",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "G01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "02.05",
+      "course": "production",
+      "title": "Engine vs runtime",
+      "anchor": "production-02-05",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "02.05",
+          "value": "use"
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "B04"
+      ],
+      "built_or_retained": "Model Service isolates the provider; case/research/collection/retrieval worker branches exist.",
+      "remaining": "All required writer supervision, target runtime ownership and recovery rehearsal; no owned GPU fleet is implied.",
+      "mapped_action_unchanged": "Name who runs and recovers the app, data, workers and model host.",
+      "deliberate_omission_unchanged": "Operating a GPU runtime or fleet inside Saqr now",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B04"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "02.06",
+      "course": "production",
+      "title": "Router, P/D, NIXL, KVBM & Planner",
+      "anchor": "production-02-06",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "02.06",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Keep the case coordinator and simple model connection.",
+      "deliberate_omission_unchanged": "Dynamo Router, P/D pools, NIXL, KVBM and Planner",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "02.07",
+      "course": "production",
+      "title": "Failure, observability & prompt cost",
+      "anchor": "production-02-07",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "02.07",
+          "value": "use"
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "B01"
+      ],
+      "built_or_retained": "Model/usage receipts, known/uncertain charges and existing Usage Analyst exist.",
+      "remaining": "Joined case-stage waiting/full cost and privacy-safe current UI; token totals alone are incomplete.",
+      "mapped_action_unchanged": "Extend Usage Analyst to explain case waits and full cost.",
+      "deliberate_omission_unchanged": "A second usage dashboard and accounting history for the same calls",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "03.02",
+      "course": "production",
+      "title": "PagedAttention & memory reuse",
+      "anchor": "production-03-02",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "03.02",
+          "value": ""
+        }
+      ],
+      "state": "planned_class_test",
+      "workstreams": [
+        "G01"
+      ],
+      "built_or_retained": "Only preparation/provider interfaces and the user-confirmed 2 × A100 80 GB setup are established; zero GPU runs.",
+      "remaining": "Machine access, topology, pinned model/engine, dates and finite time/cost envelope are still missing. Test first; product adoption remains separate.",
+      "mapped_action_unchanged": "In class, compare one supported GPU-memory setting at a time.",
+      "deliberate_omission_unchanged": "A custom PagedAttention or GPU-memory controller",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "G01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "03.04",
+      "course": "production",
+      "title": "Automatic prefix caching",
+      "anchor": "production-03-04",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "03.04",
+          "value": ""
+        }
+      ],
+      "state": "deferred_extra_test",
+      "workstreams": [],
+      "built_or_retained": "Extra prefix-caching experiment remains deferred; existing bounded inputs remain.",
+      "remaining": "Reopen the separate experiment only through a bounded decision; do not infer approval from a map label.",
+      "mapped_action_unchanged": "In class, compare prefix reuse off/on with unchanged current evidence.",
+      "deliberate_omission_unchanged": "A separate custom prefix-cache system",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "03.05",
+      "course": "production",
+      "title": "TensorRT, compilation & ONNX",
+      "anchor": "production-03-05",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "03.05",
+          "value": "use"
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "V02"
+      ],
+      "built_or_retained": "Pinned direct local ONNX CPU scorer/encoder infrastructure exists, with two-thread reranker controls.",
+      "remaining": "Independent neural quality, target cold/warm behavior and total cost. No TensorRT compilation claim.",
+      "mapped_action_unchanged": "Keep TinyBERT; check ranking against human judgments and measure slowdowns.",
+      "deliberate_omission_unchanged": "TensorRT conversion of the text model",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "V02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "03.06",
+      "course": "production",
+      "title": "Lab load matrix & streaming metrics",
+      "anchor": "production-03-06",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "03.06",
+          "value": ""
+        }
+      ],
+      "state": "planned_class_test",
+      "workstreams": [
+        "G01"
+      ],
+      "built_or_retained": "Only preparation/provider interfaces and the user-confirmed 2 × A100 80 GB setup are established; zero GPU runs.",
+      "remaining": "Machine access, topology, pinned model/engine, dates and finite time/cost envelope are still missing. Test first; product adoption remains separate.",
+      "mapped_action_unchanged": "Extend class load tests across short, long and overlapping requests.",
+      "deliberate_omission_unchanged": "A separate load-test platform or a speed claim from one request",
+      "original_percentages_unchanged": {
+        "exists": 25,
+        "add_check": 0,
+        "class": 75,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "G01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "04.01",
+      "course": "production",
+      "title": "Engine / Dynamo runtime boundary",
+      "anchor": "production-04-01",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "04.01",
+          "value": "use"
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "B04",
+        "G01"
+      ],
+      "built_or_retained": "Existing provider boundary and separate deterministic runtime are implemented.",
+      "remaining": "Complete target supervision/operating rehearsal; class engine comparison awaits accessible GPUs.",
+      "mapped_action_unchanged": "Keep sourcing coordination separate from model hosting, with named owners.",
+      "deliberate_omission_unchanged": "NVIDIA Dynamo as the sourcing orchestrator",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B04",
+        "G01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "04.02",
+      "course": "production",
+      "title": "KV-aware routing",
+      "anchor": "production-04-02",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "04.02",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Use simple sharing if full copies fit; defer KV-aware product routing.",
+      "deliberate_omission_unchanged": "KV-aware routing between model replicas",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "04.03",
+      "course": "production",
+      "title": "Prefill/decode disaggregation",
+      "anchor": "production-04-03",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "04.03",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Start with a simple feasible model server.",
+      "deliberate_omission_unchanged": "Prefill/decode disaggregation",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "04.04",
+      "course": "production",
+      "title": "NIXL & KV block management",
+      "anchor": "production-04-04",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "04.04",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Keep case storage distinct from temporary model memory.",
+      "deliberate_omission_unchanged": "NIXL transfers and distributed KV-block management",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "04.05",
+      "course": "production",
+      "title": "Planner, Grove/placement & elastic scaling",
+      "anchor": "production-04-05",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "04.05",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Measure demand and begin with fixed capacity.",
+      "deliberate_omission_unchanged": "Planner, Grove placement and elastic GPU-fleet scaling",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "04.06",
+      "course": "production",
+      "title": "Fleet failures & agentic load",
+      "anchor": "production-04-06",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "04.06",
+          "value": "use"
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "built_or_retained": "Owner locks, durable receipts and case/research recovery tests exist.",
+      "remaining": "Cross-process readiness/draining, complete supervised writers and target load/fault study.",
+      "mapped_action_unchanged": "Rehearse host, model-dependency and busy-load failures using the verified accounting recovery.",
+      "deliberate_omission_unchanged": "Model-fleet failover as a current product capability",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "05.01",
+      "course": "production",
+      "title": "GPU anatomy, tensors & collectives",
+      "anchor": "production-05-01",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "05.01",
+          "value": ""
+        }
+      ],
+      "state": "planned_class_test",
+      "workstreams": [
+        "G01"
+      ],
+      "built_or_retained": "Only preparation/provider interfaces and the user-confirmed 2 × A100 80 GB setup are established; zero GPU runs.",
+      "remaining": "Machine access, topology, pinned model/engine, dates and finite time/cost envelope are still missing. Test first; product adoption remains separate.",
+      "mapped_action_unchanged": "Profile GPU memory, interconnect and model fit before choosing the class layout.",
+      "deliberate_omission_unchanged": "Custom GPU kernels and collective operations",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "G01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "05.02",
+      "course": "production",
+      "title": "Data parallelism",
+      "anchor": "production-05-02",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "05.02",
+          "value": ""
+        }
+      ],
+      "state": "planned_class_test",
+      "workstreams": [
+        "G01"
+      ],
+      "built_or_retained": "Only preparation/provider interfaces and the user-confirmed 2 × A100 80 GB setup are established; zero GPU runs.",
+      "remaining": "Machine access, topology, pinned model/engine, dates and finite time/cost envelope are still missing. Test first; product adoption remains separate.",
+      "mapped_action_unchanged": "If each full copy fits, compare one serving copy with two in class.",
+      "deliberate_omission_unchanged": "Distributed data-parallel training",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "G01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "05.03",
+      "course": "production",
+      "title": "Pipeline parallelism",
+      "anchor": "production-05-03",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "05.03",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Consider pipeline serving only for a needed, supported model-fit problem.",
+      "deliberate_omission_unchanged": "Pipeline-parallel text serving",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "05.05",
+      "course": "production",
+      "title": "FIFO, SJF, priority & EDF",
+      "anchor": "production-05-05",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "05.05",
+          "value": "use"
+        }
+      ],
+      "state": "missing_runtime",
+      "workstreams": [
+        "B02"
+      ],
+      "built_or_retained": "Case/research work has native due/status ordering and case-level execution ownership.",
+      "remaining": "Durable per-buyer/global atomic admission and reviewed fairness bound are not implemented; FIFO labels are not proof.",
+      "mapped_action_unchanged": "Measure short/long waits before adding simple priority.",
+      "deliberate_omission_unchanged": "SJF/EDF scheduling and paid-priority tiers now",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "05.06",
+      "course": "production",
+      "title": "Adaptive batching / SLO controller",
+      "anchor": "production-05-06",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "05.06",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Choose fixed batching settings from class results first.",
+      "deliberate_omission_unchanged": "An adaptive batching or SLO controller",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "06.01",
+      "course": "production",
+      "title": "Pipeline stages & bubbles",
+      "anchor": "production-06-01",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "06.01",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Study stage idle time only in an already justified pipeline setup.",
+      "deliberate_omission_unchanged": "Pipeline stages and bubble optimization in the product",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "06.02",
+      "course": "production",
+      "title": "Tensor parallelism",
+      "anchor": "production-06-02",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "06.02",
+          "value": ""
+        }
+      ],
+      "state": "planned_class_test",
+      "workstreams": [
+        "G01"
+      ],
+      "built_or_retained": "Only preparation/provider interfaces and the user-confirmed 2 × A100 80 GB setup are established; zero GPU runs.",
+      "remaining": "Machine access, topology, pinned model/engine, dates and finite time/cost envelope are still missing. Test first; product adoption remains separate.",
+      "mapped_action_unchanged": "Test a supported two-GPU split for fit; compare one GPU when feasible.",
+      "deliberate_omission_unchanged": "Unconditional tensor-parallel production serving",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "G01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "06.04",
+      "course": "production",
+      "title": "Hybrid parallelism & topology",
+      "anchor": "production-06-04",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "06.04",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Start with the simplest feasible GPU layout.",
+      "deliberate_omission_unchanged": "Hybrid data, tensor and pipeline parallelism",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "06.05",
+      "course": "production",
+      "title": "Profiling, precision & debugging",
+      "anchor": "production-06-05",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "06.05",
+          "value": "use"
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "B01",
+        "G01"
+      ],
+      "built_or_retained": "IFM timing/usage evidence and synthetic cost/interval baseline exist.",
+      "remaining": "Real full-case stage measurement, target profiling and separately bounded GPU tests.",
+      "mapped_action_unchanged": "Diagnose model failures separately; test lower precision only for a hardware need.",
+      "deliberate_omission_unchanged": "Lower precision chosen on speed alone",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B01",
+        "G01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "07.01",
+      "course": "production",
+      "title": "Cluster / request / engine schedulers",
+      "anchor": "production-07-01",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "07.01",
+          "value": "use"
+        }
+      ],
+      "state": "missing_runtime",
+      "workstreams": [
+        "B01",
+        "B02"
+      ],
+      "built_or_retained": "Worker modes and individual durable workflow claims exist.",
+      "remaining": "Buyer/global scheduler limits and consistent eligible-work admission; no cluster/engine scheduler is implemented.",
+      "mapped_action_unchanged": "Show which queue and app/model limit holds a case.",
+      "deliberate_omission_unchanged": "A GPU-cluster scheduler",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B01",
+        "B02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "07.02",
+      "course": "production",
+      "title": "Time slicing, MPS & MIG",
+      "anchor": "production-07-02",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "07.02",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Keep fixed allocations until workloads genuinely need to share GPUs.",
+      "deliberate_omission_unchanged": "MPS, MIG and GPU time slicing",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "07.03",
+      "course": "production",
+      "title": "Quotas, priorities & admission",
+      "anchor": "production-07-03",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "07.03",
+          "value": "use"
+        }
+      ],
+      "state": "missing_runtime",
+      "workstreams": [
+        "B02"
+      ],
+      "built_or_retained": "Exact case budget reservations and retained uncertain liabilities exist.",
+      "remaining": "Cross-case buyer/global capacity and accounting-period limits. Case budgets are not shared capacity control.",
+      "mapped_action_unchanged": "Define buyer/team limits and clear wait/refusal messages.",
+      "deliberate_omission_unchanged": "Paid-priority tiers before shared-service limits are proven",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "07.04",
+      "course": "production",
+      "title": "Preemption & cancellation",
+      "anchor": "production-07-04",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "07.04",
+          "value": "use"
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "B03"
+      ],
+      "built_or_retained": "Local case Stop, lease/deadline checks and durable uncertain remote outcomes exist.",
+      "remaining": "One deployment-wide durable drain/admission state; local Stop is not provider cancellation or GPU preemption.",
+      "mapped_action_unchanged": "Keep Stop controls, expose ongoing calls and reconcile outcomes before retrying.",
+      "deliberate_omission_unchanged": "Hard GPU preemption and guaranteed remote cancellation",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B03"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "07.05",
+      "course": "production",
+      "title": "Gang placement, fragmentation & topology",
+      "anchor": "production-07-05",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "07.05",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Assign the two class GPUs directly.",
+      "deliberate_omission_unchanged": "Gang placement and automatic GPU-fragmentation management",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "08.02",
+      "course": "production",
+      "title": "Startup, liveness, readiness & draining",
+      "anchor": "production-08-02",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "08.02",
+          "value": "use"
+        }
+      ],
+      "state": "missing_runtime",
+      "workstreams": [
+        "B03"
+      ],
+      "built_or_retained": "API health and model/accounting owner recovery exist.",
+      "remaining": "Dependency readiness and bounded durable draining across API and enabled worker modes.",
+      "mapped_action_unchanged": "Extend health/readiness and safe-shutdown checks on the chosen host.",
+      "deliberate_omission_unchanged": "A separate monitoring platform bought solely for these checks",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B03"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "08.03",
+      "course": "production",
+      "title": "Cold starts, warm replicas & startup budget",
+      "anchor": "production-08-03",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "08.03",
+          "value": ""
+        }
+      ],
+      "state": "planned_class_test",
+      "workstreams": [
+        "G01"
+      ],
+      "built_or_retained": "Only preparation/provider interfaces and the user-confirmed 2 × A100 80 GB setup are established; zero GPU runs.",
+      "remaining": "Machine access, topology, pinned model/engine, dates and finite time/cost envelope are still missing. Test first; product adoption remains separate.",
+      "mapped_action_unchanged": "Compare cold/warm startup waits and paid idle capacity in class.",
+      "deliberate_omission_unchanged": "Always-on warm production GPU replicas",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "G01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "08.04",
+      "course": "production",
+      "title": "Rolling, blue-green, canary, shadow & rollback",
+      "anchor": "production-08-04",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "08.04",
+          "value": "use"
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "B04"
+      ],
+      "built_or_retained": "Pinned Compose image and preserve-upgraded-history rollback procedure exist.",
+      "remaining": "Declared target restore/rollback and deployment-mode rehearsal; no executed canary/blue-green claim.",
+      "mapped_action_unchanged": "Rehearse one limited release and rollback preserving newer case activity.",
+      "deliberate_omission_unchanged": "Implementing rolling, blue-green, canary and shadow release together",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B04"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "08.09",
+      "course": "production",
+      "title": "Worker policies, gateway telemetry & failure tests",
+      "anchor": "production-08-09",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "08.09",
+          "value": ""
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "F0",
+        "B03",
+        "B05"
+      ],
+      "built_or_retained": "Worker modes, usage receipts and bounded protocol/failure tests exist.",
+      "remaining": "Shared admission/readiness/drain and matched load/fault measurements.",
+      "mapped_action_unchanged": "Diagnose timeouts; finish separately approved review and host/load tests without weakening checks.",
+      "deliberate_omission_unchanged": "Treating passing code tests as whole-service proof",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "F0",
+        "B03",
+        "B05"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "08.11",
+      "course": "production",
+      "title": "Model multiplexing",
+      "anchor": "production-08-11",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "08.11",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Keep one text model; defer automatic loading and swapping.",
+      "deliberate_omission_unchanged": "Automatic text-model multiplexing",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "08.12",
+      "course": "production",
+      "title": "Scale to zero / paused sessions",
+      "anchor": "production-08-12",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "08.12",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Choose a host, then test pause/restart only if billing makes it useful.",
+      "deliberate_omission_unchanged": "Automatic scale-to-zero and paused serving sessions",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "08.13",
+      "course": "production",
+      "title": "Capacity, target utilization & failure headroom",
+      "anchor": "production-08-13",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "08.13",
+          "value": ""
+        }
+      ],
+      "state": "missing_runtime",
+      "workstreams": [
+        "B02",
+        "B05"
+      ],
+      "built_or_retained": "Native case limits and finite research allowances exist.",
+      "remaining": "Cross-buyer active/pending caps, measured target capacity and failure headroom.",
+      "mapped_action_unchanged": "Set quality/wait targets; measure concurrent useful completions and failure headroom.",
+      "deliberate_omission_unchanged": "Buying spare GPU capacity before measuring demand",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B02",
+        "B05"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "09.01",
+      "course": "production",
+      "title": "Switchyard / model routing",
+      "anchor": "production-09-01",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "09.01",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Establish single-model quality and full-case cost before model routing.",
+      "deliberate_omission_unchanged": "Switchyard or another automatic model router",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "09.02",
+      "course": "production",
+      "title": "Dynamo / KV-aware worker routing",
+      "anchor": "production-09-02",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "09.02",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Use simple sharing for fitting full copies; defer KV-aware worker routing.",
+      "deliberate_omission_unchanged": "Dynamo KV-aware worker routing",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "09.03",
+      "course": "production",
+      "title": "P/D pools, Planner & proactive scaling",
+      "anchor": "production-09-03",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "09.03",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Measure demand and startup times before predictive scaling.",
+      "deliberate_omission_unchanged": "Predictive P/D-pool scaling and proactive Planner control",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "09.04",
+      "course": "production",
+      "title": "DevOps agent & guarded changes",
+      "anchor": "production-09-04",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "09.04",
+          "value": ""
+        }
+      ],
+      "state": "preparation_only",
+      "workstreams": [
+        "B04"
+      ],
+      "built_or_retained": "Versioned sources, human approvals, image identities and rollback documentation exist.",
+      "remaining": "Target operating rehearsal; course operations roles remain responsibilities, not new product agents.",
+      "mapped_action_unchanged": "Finish reviewed deployment, backup and recovery scripts with named owners.",
+      "deliberate_omission_unchanged": "An autonomous DevOps agent changing infrastructure",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B04"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "10.02",
+      "course": "production",
+      "title": "Timeout, retry, breaker & load shedding",
+      "anchor": "production-10-02",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "10.02",
+          "value": ""
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "B03"
+      ],
+      "built_or_retained": "Bounded timeouts, no blind replay of uncertain work and durable accounting exist.",
+      "remaining": "Durable shared load shedding/draining and target fault evidence. Do not claim a new circuit-breaker service.",
+      "mapped_action_unchanged": "Test current failure/overload controls; add only demonstrated missing protections.",
+      "deliberate_omission_unchanged": "Additional breaker and load-shedding layers without a measured gap",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B03"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "10.03",
+      "course": "production",
+      "title": "Terraform plan / apply / state",
+      "anchor": "production-10-03",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "10.03",
+          "value": ""
+        }
+      ],
+      "state": "preparation_only",
+      "workstreams": [
+        "B04"
+      ],
+      "built_or_retained": "Existing pinned Docker/Compose recipe is the local operating artifact.",
+      "remaining": "Declared target, reviewed infrastructure diff and restore proof. No Terraform stack has been applied.",
+      "mapped_action_unchanged": "Prove repeatable host setup/recovery; use Terraform only if it helps.",
+      "deliberate_omission_unchanged": "Terraform as a mandatory product dependency",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B04"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "10.04",
+      "course": "production",
+      "title": "Pulumi",
+      "anchor": "production-10-04",
+      "mapped_choice": "Later",
+      "personal_choices": [
+        {
+          "id": "10.04",
+          "value": ""
+        }
+      ],
+      "state": "deferred",
+      "workstreams": [],
+      "built_or_retained": "Deliberately not added by this audit. Existing deterministic/source controls remain.",
+      "remaining": "No implementation owed from this deferred row; retain its named omission and adoption/revisit condition.",
+      "mapped_action_unchanged": "Keep one deployment method; defer Pulumi without a concrete team advantage.",
+      "deliberate_omission_unchanged": "Pulumi alongside another deployment definition",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 0,
+        "later": 100
+      },
+      "evidence_profiles": [],
+      "independent_quality_established": false
+    },
+    {
+      "id": "10.05",
+      "course": "production",
+      "title": "Drift, human gates & recovery",
+      "anchor": "production-10-05",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "10.05",
+          "value": ""
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "B04"
+      ],
+      "built_or_retained": "Saved version/config/source identities and human-controlled recovery rules exist.",
+      "remaining": "Target drift detection and actual post-upgrade restore/rollback rehearsal preserving all later receipts.",
+      "mapped_action_unchanged": "Rehearse drift, revoked access and recovery with work newer than a backup.",
+      "deliberate_omission_unchanged": "Restoring an old database over newer business activity",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B04"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "11.01",
+      "course": "production",
+      "title": "Input, output, cached tokens & cost",
+      "anchor": "production-11-01",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "11.01",
+          "value": ""
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "B01"
+      ],
+      "built_or_retained": "Exact integer token counters, cache/reasoning diagnostics and case reservations are retained.",
+      "remaining": "Full host/storage/source/manual cost is unknown; free API access is not zero system cost.",
+      "mapped_action_unchanged": "Join model, search, storage, host and operating costs; label estimates/unknowns.",
+      "deliberate_omission_unchanged": "Treating the free API allowance as zero delivery cost",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "11.02",
+      "course": "production",
+      "title": "Utilization, idle capacity & API/GPU break-even",
+      "anchor": "production-11-02",
+      "mapped_choice": "Try in class",
+      "personal_choices": [
+        {
+          "id": "11.02",
+          "value": ""
+        }
+      ],
+      "state": "planned_class_test",
+      "workstreams": [
+        "G01"
+      ],
+      "built_or_retained": "Only preparation/provider interfaces and the user-confirmed 2 × A100 80 GB setup are established; zero GPU runs.",
+      "remaining": "Machine access, topology, pinned model/engine, dates and finite time/cost envelope are still missing. Test first; product adoption remains separate.",
+      "mapped_action_unchanged": "In class, compare API/GPU costs including demand, startup, idle time and operations.",
+      "deliberate_omission_unchanged": "Buying GPUs on assumed API/GPU savings",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 0,
+        "class": 100,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "G01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "11.03",
+      "course": "production",
+      "title": "Agent token amplification",
+      "anchor": "production-11-03",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "11.03",
+          "value": ""
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "B01"
+      ],
+      "built_or_retained": "Attempts and agent/task usage attribution exist.",
+      "remaining": "Joined whole-case stage/cost analysis and measured amplification across all executed stages.",
+      "mapped_action_unchanged": "Explain repeat work and complete-case cost in the existing usage breakdown.",
+      "deliberate_omission_unchanged": "A second per-agent accounting system",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B01"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "11.05",
+      "course": "production",
+      "title": "Cost agent, allowance & budget decisions",
+      "anchor": "production-11-05",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "11.05",
+          "value": ""
+        }
+      ],
+      "state": "missing_runtime",
+      "workstreams": [
+        "B01",
+        "B02"
+      ],
+      "built_or_retained": "Case budgets and usage receipts exist, including retained uncertain usage.",
+      "remaining": "Reviewed buyer/global allowance and capacity admission plus full-case cost presentation; no extra Cost agent.",
+      "mapped_action_unchanged": "Keep rule-based limits; add useful spend forecasts and alerts.",
+      "deliberate_omission_unchanged": "An autonomous cost agent controlling the whole bill",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B01",
+        "B02"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "12.01",
+      "course": "production",
+      "title": "One service, DevOps/Reliability/Cost roles",
+      "anchor": "production-12-01",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "12.01",
+          "value": ""
+        }
+      ],
+      "state": "partial_runtime",
+      "workstreams": [
+        "B04"
+      ],
+      "built_or_retained": "One product/five roles, shared Model Service and API/case-worker deployment exist.",
+      "remaining": "Complete operating supervision, target readiness/recovery and measured load; operations duties are not three new sourcing roles.",
+      "mapped_action_unchanged": "Assign DevOps, reliability and cost duties to named people using existing controls.",
+      "deliberate_omission_unchanged": "Three autonomous DevOps, Reliability and Cost agents",
+      "original_percentages_unchanged": {
+        "exists": 0,
+        "add_check": 100,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "B04"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "12.03",
+      "course": "production",
+      "title": "Arbitration, floors/ceilings & priorities",
+      "anchor": "production-12-03",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "12.03",
+          "value": ""
+        }
+      ],
+      "state": "built_validation_pending",
+      "workstreams": [
+        "F0"
+      ],
+      "built_or_retained": "Deterministic buyer mandates, stop, mandatory pass/fail/unknown and preference controls exist.",
+      "remaining": "Independent real-case validation and measured shared operating limits; no learned arbitration is intended.",
+      "mapped_action_unchanged": "Check must-haves and current evidence before buyer-weighted ranking.",
+      "deliberate_omission_unchanged": "Trading away failed or unknown must-haves for a lower price",
+      "original_percentages_unchanged": {
+        "exists": 75,
+        "add_check": 25,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "F0"
+      ],
+      "independent_quality_established": false
+    },
+    {
+      "id": "12.04",
+      "course": "production",
+      "title": "Human quality gate & reversible plan",
+      "anchor": "production-12-04",
+      "mapped_choice": "Use in Saqr",
+      "personal_choices": [
+        {
+          "id": "12.04",
+          "value": ""
+        }
+      ],
+      "state": "later_stage",
+      "workstreams": [
+        "F0"
+      ],
+      "built_or_retained": "Existing bounded controls remain. This topic does not approve a general agent or live buyer/supplier action.",
+      "remaining": "Explicit later-stage scope, controlled-action implementation and independent acceptance before activation.",
+      "mapped_action_unchanged": "Finish Outlook: routine exchanges within mandate, buyer-approved exceptions and final notices.",
+      "deliberate_omission_unchanged": "Autonomous final award, rejection or other binding decisions",
+      "original_percentages_unchanged": {
+        "exists": 50,
+        "add_check": 50,
+        "class": 0,
+        "later": 0
+      },
+      "evidence_profiles": [
+        "F0"
+      ],
+      "independent_quality_established": false
+    }
+  ],
+  "all_adopted_work_complete": false,
+  "independent_quality_established": false,
+  "live_calls": 0,
+  "private_runtime_data_read": false,
+  "findings": [
+    {
+      "id": "C01",
+      "severity": "high",
+      "finding": "The 98-row map is a dated coverage/decision exercise, not an implementation tracker. Its four-part percentages and raw v2.5 metadata must not be treated as current readiness.",
+      "action": "Preserve every map/choice/percentage byte and provide this linked, current evidence audit separately."
+    },
+    {
+      "id": "C02",
+      "severity": "high",
+      "finding": "The 23 October execution register still says condition comparison tools are not implemented.",
+      "action": "Record N02.2 as partial in a dated successor, retaining the prior record and all 30 slice identities."
+    },
+    {
+      "id": "C03",
+      "severity": "high",
+      "finding": "Invalid condition-study outputs hid proposed conditions from per-condition human review/error counts.",
+      "action": "Three failures reproduced; preserve raw assertions, require their review and give unusable output no true-positive credit. No live capture or runtime extractor change."
+    },
+    {
+      "id": "C04",
+      "severity": "high",
+      "finding": "Full-case measurement, cross-buyer/global admission, readiness/drain and the four matched Production arms remain software gaps.",
+      "action": "Keep these as explicit B01/B02/B03/B05 work, with their existing acceptance gates. They cannot be closed by changing documentation."
+    },
+    {
+      "id": "C05",
+      "severity": "high",
+      "finding": "The shared provider-data admission gap A22 remains outside the narrower Research boundary.",
+      "action": "Keep confidential dispatch held until source/purpose/provider permissions and one checked admission design are implemented and verified."
+    },
+    {
+      "id": "C06",
+      "severity": "medium",
+      "finding": "Two-GPU class evidence, independent real-data studies and target-host rehearsals require actual resources.",
+      "action": "Keep 2 × A100 80 GB confirmed, real data/reviewer deferred by Moe, and unknown access/model/host/budget honest. Do not infer these from general authorization."
+    },
+    {
+      "id": "C07",
+      "severity": "medium",
+      "finding": "Two current NLP review metadata strings still said the accepted metrics were unadopted and PDF synchronization was in progress. The actual text/protocol/PDFs were already adopted and verified.",
+      "action": "Correct only metrics_status and pdf_status; preserve every proposal paragraph, model, metric definition, protocol and PDF byte."
+    }
+  ]
+}

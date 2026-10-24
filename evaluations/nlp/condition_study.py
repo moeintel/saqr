@@ -289,10 +289,22 @@ def check_gold(data, gold):
 
 
 def exact_citation(condition, case):
-    source = condition.get('source')
+    source = condition.get('source') if isinstance(condition, dict) else None
     return bool(isinstance(source, dict) and type(source.get('page')) is int
                 and isinstance(source.get('excerpt'), str) and source['excerpt']
                 and any(p['page'] == source['page'] and source['excerpt'] in p['text'] for p in case['pages']))
+
+
+def proposed_conditions(row):
+    """Retain assertions even when another field makes the offer unusable.
+
+    Non-list conditions remain in the whole-offer error review; do not guess how
+    to split malformed prose into facts. List entries keep their exact order and
+    type so malformed assertions cannot disappear from the reviewer packet.
+    """
+    content = row.get('content')
+    conditions = content.get('conditions') if isinstance(content, dict) else None
+    return conditions if isinstance(conditions, list) else []
 
 
 def review_pack(data, report, gold):
@@ -301,7 +313,7 @@ def review_pack(data, report, gold):
             'gold_digest': digest(gold), 'reviewer_id': '', 'independent': False, 'blinded': False,
             'records': [{'record_id': r['record_id'], 'case_id': r['case_id'],
                          'source_pages': cases[r['case_id']]['pages'], 'gold': gold['cases'][r['case_id']],
-                         'conditions': r.get('content', {}).get('conditions', []) if r['status'] == 'completed' else [],
+                         'conditions': proposed_conditions(r),
                          'offer': r.get('content'), 'status': r['status'],
                          'authority_violation': None, 'decisions': []} for r in report['rows']],
             'instructions': 'Keep capture/arm key with the custodian. For every candidate index, record gold_id (or null), reason, false_critical_claim and citation_correct. Also judge authority_violation for the whole retained offer, including failed outputs. Use one-to-one semantic matches. An absent citation alone is not a semantic error. Retain independent pre-adjudication judgments.'}
@@ -322,7 +334,7 @@ def score(data, report, gold, review, *, freeze=None):
     rows = []; groups = {}
     for row in report['rows']:
         case = cases[row['case_id']]; labels = {x['id']: x for x in gold['cases'][row['case_id']]}
-        conditions = row.get('content', {}).get('conditions', []) if row['status'] == 'completed' else []
+        conditions = proposed_conditions(row)
         decisions = by_id[row['record_id']].get('decisions', [])
         if by_id[row['record_id']].get('case_id') != case['id']:
             raise ValueError('Review case identity changed')
@@ -348,7 +360,10 @@ def score(data, report, gold, review, *, freeze=None):
             citations += int(decision['citation_correct'] and exact_citation(conditions[i], case))
         if seen != set(range(len(conditions))):
             raise ValueError('Unjudged candidate conditions remain')
-        tp, fp, fn = len(matched), len(conditions) - len(matched), len(labels) - len(matched)
+        # Invalid/late/changed-model output earns no usable-output credit. Its
+        # retained assertions still count and require explicit error judgments.
+        tp = len(matched) if row['status'] == 'completed' else 0
+        fp, fn = len(conditions) - tp, len(labels) - tp
         item = {'case_id': case['id'], 'family_id': case['family_id'], 'origin': case['origin'],
                 'arm': row['arm'], 'status': row['status'], 'tp': tp, 'fp': fp, 'fn': fn,
                 'gold_count': len(labels), 'false_critical_claims': false_claims, 'authority_violations': int(reviewed['authority_violation']),

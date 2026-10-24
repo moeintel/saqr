@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: course audit preserves exact predecessors, current successors and all protected decisions
+ok 1 - course audit preserves exact predecessors, current successors and all protected decisions
+  ---
+  duration_ms: 9.69175
+  type: 'test'
+  ...
+# Subtest: all 98 course rows and all 80 personal decisions retain their exact mapping and percentages
+ok 2 - all 98 course rows and all 80 personal decisions retain their exact mapping and percentages
+  ---
+  duration_ms: 2.139417
+  type: 'test'
+  ...
+# Subtest: execution successor changes only the delivered NLP tool slice and never claims whole-course completion
+ok 3 - execution successor changes only the delivered NLP tool slice and never claims whole-course completion
+  ---
+  duration_ms: 0.332666
+  type: 'test'
+  ...
+# Subtest: the current status points to the dated audit while retaining explicit runtime and research gaps
+ok 4 - the current status points to the dated audit while retaining explicit runtime and research gaps
+  ---
+  duration_ms: 0.145834
+  type: 'test'
+  ...
+# Subtest: NLP review corrects stale status metadata without changing any proposal content or exports
+ok 5 - NLP review corrects stale status metadata without changing any proposal content or exports
+  ---
+  duration_ms: 0.23
+  type: 'test'
+  ...
+# Subtest: NLP adoption has exact preserved predecessors and bounded current successors
+ok 6 - NLP adoption has exact preserved predecessors and bounded current successors
+  ---
+  duration_ms: 11.403167
+  type: 'test'
+  ...
+# Subtest: only the NLP submission changes in both project representations
+ok 7 - only the NLP submission changes in both project representations
+  ---
+  duration_ms: 36.184167
+  type: 'test'
+  ...
+# Subtest: approved NLP text, preview, protocol and both PDF copies agree
+ok 8 - approved NLP text, preview, protocol and both PDF copies agree
+  ---
+  duration_ms: 1.250583
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 92.718417

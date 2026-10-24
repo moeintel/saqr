@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-24",
+  "method": "Static ModelRequest constructors in backend/src only; not a proof of all dynamic context or provider permissions.",
+  "count": 8,
+  "callsites": [
+    {
+      "path": "backend/src/saqr/language/extraction/commercial.py",
+      "line": 185,
+      "task": "'commercial_review' if explicit_table else 'commercial_extraction'"
+    },
+    {
+      "path": "backend/src/saqr/workflows/agent_conversation.py",
+      "line": 117,
+      "task": "'agent_conversation'"
+    },
+    {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "line": 163,
+      "task": "surface"
+    },
+    {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "line": 331,
+      "task": "'intake'"
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "line": 1197,
+      "task": "'research_review'"
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "line": 1251,
+      "task": "'research_review'"
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "line": 1734,
+      "task": "'research_plan'"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_intake.py",
+      "line": 33,
+      "task": "'research_intake'"
+    }
+  ]
+}

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {readBeforeCourseAudit} from './helpers/before-course-audit.js';
 import vm from 'node:vm';
 const root=new URL('../../',import.meta.url);
 const gov=new URL('docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/',root);
@@ -15,7 +16,7 @@ function catalogue(base){const context=vm.createContext({window:{}});vm.runInCon
 test('NLP adoption has exact preserved predecessors and bounded current successors',()=>{
   assert.equal(scope.request,'fix all');
   for(const [name,entry] of Object.entries(scope.files)){
-    assert.equal(hash(read(name)),entry.after,name+' current');
+    assert.equal(hash(readBeforeCourseAudit(new URL(name,root))),entry.after,name+' exact adopted snapshot');
     assert.equal(hash(read('before/'+name,gov)),entry.before,name+' predecessor');
   }
   for(const [name,digest] of Object.entries(scope.protected))assert.equal(hash(read(name)),digest,name+' protected');
