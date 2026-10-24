@@ -93,7 +93,8 @@ dev:
     ready=0
     for _ in {1..40}; do
         if curl -fsS http://127.0.0.1:4310/api/health >/dev/null 2>&1; then
-            echo "Saqr is ready: http://127.0.0.1:4310/?view=desk"
+            echo "API health passed: http://127.0.0.1:4310/?view=desk"
+            echo "API + case worker started; research readiness is not checked."
             echo "Press Ctrl+C here, or run 'just stop' elsewhere."
             ready=1
             break

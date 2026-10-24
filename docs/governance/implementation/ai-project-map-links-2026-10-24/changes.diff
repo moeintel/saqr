@@ -1,0 +1,155 @@
+--- before/web/src/ai-project/project-workspace.js
++++ web/src/ai-project/project-workspace.js
+@@ -574,7 +574,7 @@
+     const exportLabel=['implementation','academic','production-proposal'].includes(active)?'PREVIOUS PDF':'DOWNLOAD PDF';
+     const headerDownload=download(i,implementationActive?'full':productionActive?'production':nlpProposalActive?'nlp':active==='appendix'?'appendix':active==='academic'?'academic':'full',exportLabel).replace('</button>','</button><button type="button" class="sourcing-button" data-project-ppt="/src/ai-project/autonomous-sourcing-presentation.pptx" data-pdf-filename="autonomous-sourcing-presentation.pptx"><span data-pdf-label>'+'PREVIOUS PPT'+'</span><span data-pdf-icon aria-hidden="true">↓</span></button>');
+     return `<section class="tool-view sourcing-workspace" data-sourcing-workspace data-reading-layout="single-column" data-header-design="proposal-locked" data-project-square-shell="a4" data-active-panel="${active}" data-document-context="${implementationActive?'full':productionActive?'production-proposal':nlpProposalActive?'nlp-proposal':'full'}" data-production-export="${new URLSearchParams(location.search).has('productionPdf')}" data-production-pdf="${productionActive||new URLSearchParams(location.search).has('productionPdf')}" data-project-id="${i.slug}" aria-labelledby="projects-title">
+-      <header class="sourcing-header"><div class="sourcing-hero"><div class="sourcing-title-block"><h1 id="projects-title" tabindex="-1">${titleMarkup}</h1><div class="sourcing-header-abstract" aria-hidden="true"><img src="${assetUrl('/src/ai-project/assets/proposal-artwork/sourcing-header-ai-convergence-2026-09-29.png')}" alt="" decoding="async"></div><div class="sourcing-header-details"><p class="sourcing-subtitle" data-product-identity><strong>${esc(f.productDescriptor)}</strong><br><strong>Formal research title:</strong> ${esc(f.label)}</p><p class="sourcing-subtitle" data-proposal-subtitle>${esc(metadata.Subtitle)}</p><div class="sourcing-header-meta"><div class="sourcing-header-byline"><div class="sourcing-header-author"><p data-proposal-author><strong>Student<span class="sourcing-meta-colon">:</span></strong> ${esc(metadata.Author)}</p><p data-proposal-semester><strong>Semester<span class="sourcing-meta-colon">:</span></strong> Fall 2026 &amp; Capstone</p><p data-proposal-final-semester><strong>Final project:</strong> Next semester</p></div>${P.workstreams.filter(w=>['nlp','production'].includes(w.id)).map(w=>`<div class="sourcing-header-course" data-header-course="${w.id}"><a href="${esc(w.requirementsSource)}" aria-label="${esc(w.code+' '+w.course+' syllabus')}" data-header-course-code>${w.id==='nlp'?'Applied NLP':'AI in Production'}<span class="sourcing-meta-colon">:</span></a><p class="sourcing-header-course-name">${esc(w.course)}</p><p class="sourcing-header-instructor" data-header-instructor>${esc(w.owner)}</p></div>`).join('')}${headerDownload}</div><p class="sourcing-header-status" data-proposal-status data-default-status="${esc(metadata.Status)}"><strong>Status:</strong> ${esc(documentStatus(active,metadata.Status))}</p></div><div class="sourcing-header-actions" aria-label="Project controls"><div class="sourcing-tabs" role="tablist" aria-label="Project sections">${tabs.map(([id,n,label])=>`<button type="button" role="tab" id="sourcing-tab-${id}" aria-controls="sourcing-panel-${id==='appendix'&&primaryPanel(active)==='appendix'?active:id}" aria-selected="${primaryPanel(active)===id}" tabindex="${primaryPanel(active)===id?'0':'-1'}" data-sourcing-tab="${id}"${id==='presentation'?' data-sourcing-slides aria-label="Open six-slide full project presentation"':''}><span>${n}</span> <strong>${label}</strong></button>`).join('')}</div></div></div>
++      <header class="sourcing-header"><div class="sourcing-hero"><div class="sourcing-title-block"><h1 id="projects-title" tabindex="-1">${titleMarkup}</h1><div class="sourcing-header-abstract" aria-hidden="true"><img src="${assetUrl('/src/ai-project/assets/proposal-artwork/sourcing-header-ai-convergence-2026-09-29.png')}" alt="" decoding="async"></div><div class="sourcing-header-details"><p class="sourcing-subtitle" data-product-identity><strong>${esc(f.productDescriptor)}</strong><br><strong>Formal research title:</strong> ${esc(f.label)}</p><p class="sourcing-subtitle" data-proposal-subtitle>${esc(metadata.Subtitle)}</p><div class="sourcing-header-meta"><div class="sourcing-header-byline"><div class="sourcing-header-author"><p data-proposal-author><strong>Student<span class="sourcing-meta-colon">:</span></strong> ${esc(metadata.Author)}</p><p data-proposal-semester><strong>Semester<span class="sourcing-meta-colon">:</span></strong> Fall 2026 &amp; Capstone</p><p data-proposal-final-semester><strong>Final project:</strong> Next semester</p></div>${P.workstreams.filter(w=>['nlp','production'].includes(w.id)).map(w=>`<div class="sourcing-header-course" data-header-course="${w.id}"><a href="${esc(w.requirementsSource)}" aria-label="${esc(w.code+' '+w.course+' syllabus')}" data-header-course-code>${w.id==='nlp'?'Applied NLP':'AI in Production'}<span class="sourcing-meta-colon">:</span></a><p class="sourcing-header-course-name">${esc(w.course)}</p><p class="sourcing-header-instructor" data-header-instructor>${esc(w.owner)}</p></div>`).join('')}${headerDownload}</div><p class="sourcing-header-status" data-proposal-status data-default-status="${esc(metadata.Status)}"><strong>Status:</strong> ${esc(documentStatus(active,metadata.Status))}</p><nav class="project-reference-links" aria-label="Project maps"><a href="http://127.0.0.1:51283/five-agents-concepts.html#team/explanation" target="_blank" rel="noopener">Five-agent view</a><a href="http://127.0.0.1:51283/docs/reviews/2026-10-22-combined-course-plan/index.html#nlp-week-1" target="_blank" rel="noopener">Course application map</a></nav></div><div class="sourcing-header-actions" aria-label="Project controls"><div class="sourcing-tabs" role="tablist" aria-label="Project sections">${tabs.map(([id,n,label])=>`<button type="button" role="tab" id="sourcing-tab-${id}" aria-controls="sourcing-panel-${id==='appendix'&&primaryPanel(active)==='appendix'?active:id}" aria-selected="${primaryPanel(active)===id}" tabindex="${primaryPanel(active)===id?'0':'-1'}" data-sourcing-tab="${id}"${id==='presentation'?' data-sourcing-slides aria-label="Open six-slide full project presentation"':''}><span>${n}</span> <strong>${label}</strong></button>`).join('')}</div></div></div>
+       </div></div>
+       </header><div class="sourcing-navigation" data-shared-navigation${implementationActive||productionActive?' hidden':''}>${implementationActive||productionActive?'':contents(i,active)}</div>
+       <p class="small-note" data-core-version-note>Active Master v2.6 · v2.5, v2.4, v2.3, v2.2, v2.1, v2.0 and v1.10 archived · Hybrid/TinyBERT are enabled for the approved local trial; independent quality promotion remains pending. Live communication retains separate release gates. Existing PDFs and PPT retain their prior approved versions.</p><div class="sourcing-panels">${productionActive?`<div class="production-navigation" data-production-navigation>${productionNavigationMarkup(i)}</div>`:''}<section class="sourcing-panel appendix-panel" role="tabpanel" id="sourcing-panel-appendix" aria-labelledby="sourcing-tab-appendix" tabindex="0" data-sourcing-panel="appendix" ${active==='appendix'?'':'hidden'}>${supportingNavigation('appendix')}${window.MAAI_SOURCING_APPENDIX.render()}</section>${implementationActive?`\n      <div class="implementation-navigation" data-implementation-navigation>${implementationNavigation(i)}</div>`:''}
+--- before/web/src/ai-project/viewer-shell.css
++++ web/src/ai-project/viewer-shell.css
+@@ -7,3 +7,9 @@
+   .project-frame { min-width:0; max-width:100%; }
+   #main-content .project-a4-sheet-body > h2[data-proposal-level="2"] { padding-inline:0; width:100%; min-width:0; }
+ }
++
++/* Shared reference links stay available across the project document tabs. */
++.project-reference-links { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:8px; font:500 12px/1.5 system-ui,sans-serif; }
++.project-reference-links a { color:var(--sourcing-accent,#742d3e); text-decoration:underline; text-underline-offset:3px; }
++.project-reference-links a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
++@media print { .project-reference-links { display:none!important; } }
+--- before/web/tests/helpers/before-whole-system-cleanup.js
++++ web/tests/helpers/before-whole-system-cleanup.js
+@@ -1,7 +1,8 @@
+ // Read one explicitly preserved version for chronological approval tests.
+ // This grants no runtime authority and never substitutes a file outside the exact manifest.
+ import assert from 'node:assert/strict';
+-import {readFileSync,existsSync} from 'node:fs';
++import {existsSync} from 'node:fs';
++import {readBeforeProjectMapLinks as readFileSync} from './before-project-map-links.js';
+ import {createHash} from 'node:crypto';
+ import {relative,resolve} from 'node:path';
+ import {fileURLToPath,pathToFileURL} from 'node:url';
+--- before/web/tests/command-refinement.test.js
++++ web/tests/command-refinement.test.js
+@@ -1,6 +1,6 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+-import {readFileSync} from 'node:fs';
++import {readBeforeProjectMapLinks as readFileSync} from './helpers/before-project-map-links.js';
+ import {createHash} from 'node:crypto';
+ import {renderSourcingDesk,sourcingDeskHeading} from '../src/cases/desk.js';
+ import {nextAction} from '../src/cases/presentation.js';
+--- before/web/tests/master-v2-adoption.test.js
++++ web/tests/master-v2-adoption.test.js
+@@ -1,6 +1,6 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+-import {readFileSync} from 'node:fs';
++import {readBeforeProjectMapLinks as readFileSync} from './helpers/before-project-map-links.js';
+ import {createHash} from 'node:crypto';
+ import vm from 'node:vm';
+ 
+--- before/web/tests/project-consolidation.test.js
++++ web/tests/project-consolidation.test.js
+@@ -1,6 +1,6 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+-import {readFileSync} from 'node:fs';
++import {readBeforeProjectMapLinks as readFileSync} from './helpers/before-project-map-links.js';
+ import {createHash} from 'node:crypto';
+ import vm from 'node:vm';
+ import {workspaceHeading} from '../src/components/workspace-shell.js';
+--- before/web/tests/whole-system-cleanup.test.js
++++ web/tests/whole-system-cleanup.test.js
+@@ -1,6 +1,7 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+-import {readFileSync,existsSync,readdirSync} from 'node:fs';
++import {existsSync,readdirSync} from 'node:fs';
++import {readBeforeProjectMapLinks as readFileSync} from './helpers/before-project-map-links.js';
+ import {createHash} from 'node:crypto';
+ import vm from 'node:vm';
+ const root=new URL('../../',import.meta.url);
+@@ -13,7 +14,7 @@
+ const before=new URL('docs/archive/2026-10-23-before-whole-system-cleanup/',root);
+ const app='web/src/ai-project/';
+ 
+-test('current cleanup is exact and every replaced source keeps its original bytes',()=>{
++test('preserved cleanup baseline is exact and every replaced source keeps its original bytes',()=>{
+   for(const c of changes){
+     if(c.after)assert.equal(hash(readFileSync(new URL(c.path,root))),c.after,c.path);
+     else assert.equal(existsSync(new URL(c.path,root)),false,c.path);
+@@ -58,7 +59,7 @@
+   }
+   return context.window;
+ }
+-test('all five current document routes preserve complete HTML except disclosed export label/hash',()=>{
++test('all five cleanup document routes preserve complete HTML except disclosed export label/hash',()=>{
+   const old=load(true),now=load(false);
+   const normalize=s=>s.replaceAll('DOWNLOAD PPT','PREVIOUS PPT').replaceAll(/data-source-hash="[a-f0-9]{64}"/g,'data-source-hash="verified-separately"');
+   for(const section of ['implementation','production-proposal','nlp-proposal','appendix','academic']){
+--- before/web/tests/helpers/before-project-map-links.js
++++ web/tests/helpers/before-project-map-links.js
+@@ -0,0 +1,23 @@
++// Historical approval checks read the exact pre-link header. Both versions are verified.
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {createHash} from 'node:crypto';
++import {relative,resolve} from 'node:path';
++import {fileURLToPath,pathToFileURL} from 'node:url';
++const root=new URL('../../../',import.meta.url);
++const record=new URL('docs/governance/implementation/ai-project-map-links-2026-10-24/',root);
++const scope=JSON.parse(readFileSync(new URL('SCOPE.json',record),'utf8'));
++const preservedFiles=new Set(["web/src/ai-project/project-workspace.js", "web/src/ai-project/viewer-shell.css", "web/tests/helpers/before-whole-system-cleanup.js", "web/tests/command-refinement.test.js", "web/tests/master-v2-adoption.test.js", "web/tests/project-consolidation.test.js", "web/tests/whole-system-cleanup.test.js"]);
++const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
++export function readBeforeProjectMapLinks(path,...options){
++  if(typeof path==='number'||Buffer.isBuffer(path))return readFileSync(path,...options);
++  const url=path instanceof URL?path:pathToFileURL(resolve(path));
++  if(url.protocol!=='file:')return readFileSync(path,...options);
++  const name=relative(fileURLToPath(root),fileURLToPath(url)).split('\\').join('/');
++  if(!preservedFiles.has(name))return readFileSync(path,...options);
++  const entry=scope.files[name];
++  assert.equal(hash(readFileSync(url)),entry.after,name+' exact approved map links');
++  const prior=new URL('before/'+name,record);
++  assert.equal(hash(readFileSync(prior)),entry.before,name+' exact preserved pre-link header');
++  return readFileSync(prior,...options);
++}
+--- before/web/tests/ai-project-map-links.test.js
++++ web/tests/ai-project-map-links.test.js
+@@ -0,0 +1,32 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {createHash} from 'node:crypto';
++import vm from 'node:vm';
++const root=new URL('../../',import.meta.url);
++const record=new URL('docs/governance/implementation/ai-project-map-links-2026-10-24/',root);
++const scope=JSON.parse(readFileSync(new URL('SCOPE.json',record),'utf8'));
++const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
++function render(before,section){
++  const context=vm.createContext({window:{},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
++  context.window.matchMedia=()=>({matches:true});
++  for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js']){
++    const base=before&&name==='project-workspace.js'?new URL('before/',record):root;
++    vm.runInContext(readFileSync(new URL('web/src/ai-project/'+name,base),'utf8'),context);
++  }
++  return context.window.MAAI_PROJECT_WORKSPACE.render({section});
++}
++test('the two map links are the only reader markup change across all five document routes',()=>{
++  for(const section of ['implementation','nlp-proposal','appendix','academic','production-proposal']){
++    const current=render(false,section),prior=render(true,section);
++    const links=current.match(/<nav class="project-reference-links"[\s\S]*?<\/nav>/g);
++    assert.equal(links?.length,1,section);
++    assert.equal(current.replace(links[0],''),prior,section+' all other markup remains exact');
++    assert.match(links[0],/href="http:\/\/127\.0\.0\.1:51283\/five-agents-concepts\.html#team\/explanation" target="_blank" rel="noopener">Five-agent view/);
++    assert.match(links[0],/href="http:\/\/127\.0\.0\.1:51283\/docs\/reviews\/2026-10-22-combined-course-plan\/index\.html#nlp-week-1" target="_blank" rel="noopener">Course application map/);
++  }
++  for(const name of ['web/src/ai-project/project-workspace.js','web/src/ai-project/viewer-shell.css']){
++    assert.equal(hash(readFileSync(new URL(name,root))),scope.files[name].after,name);
++    assert.equal(hash(readFileSync(new URL('before/'+name,record))),scope.files[name].before,name+' preserved');
++  }
++});

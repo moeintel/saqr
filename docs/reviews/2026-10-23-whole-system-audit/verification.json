@@ -1,0 +1,129 @@
+{
+  "status": "pass",
+  "mode": "read_only_audit_and_unapplied_candidate",
+  "baselineFilesUnchanged": 810,
+  "protectedFilesUnchanged": 2650,
+  "activeChangesPrepared": 35,
+  "predecessorsPreservedExactly": 32,
+  "findings": 22,
+  "backend": {
+    "fresh": true,
+    "passed": 1808,
+    "warnings": 3,
+    "logSha256": "55966f5afe725503f9408136412788a2111650e6fd243bfc8fc554874256614b",
+    "seconds": 491.08
+  },
+  "isolatedCombinedCandidate": {
+    "status": "pass",
+    "backendPassed": 1811,
+    "backendWarnings": 3,
+    "backendSeconds": 486.16,
+    "backendLogSha256": "eb279d5f86b163ef78961941ea4b16fd00dec79960522f6118ed7155eeaa4c1b",
+    "webPassed": 629,
+    "webLogSha256": "2f4c1490460b8de1bd4c4635cd6c6df6dc78f7f79a95fb32dec536819f7dd89e",
+    "scope": "Exact combined cleanup + RFQ-role correction in private disposable source clone; no original .env, databases, mailbox or Git metadata copied. An empty Git context exercises output-path guards. Tests retain the offline network guard."
+  },
+  "rfqRegression": {
+    "before": "1 failed, 2 passed",
+    "after": "3 passed",
+    "externalCalls": 0
+  },
+  "providerContextAudit": {
+    "status": "confirmed_with_constructed_offline_inputs",
+    "calls": [
+      {
+        "task": "RFQ narrative",
+        "result": "Case-only constructed marker reached an offline non-fixture provider boundary",
+        "response": 201
+      },
+      {
+        "task": "Outreach advisory chat",
+        "result": "Case-only constructed marker reached an offline non-fixture provider boundary",
+        "response": 200
+      }
+    ],
+    "realPrivateDataUsed": false,
+    "realNetworkCalls": 0,
+    "actualDisclosureEstablished": false,
+    "logSha256": "e3afe6fb38df1e1d373ed301767dc0327ac0d1206c04d6f06473ef0a1e2166eb",
+    "meaning": "Research local-only controls cannot be generalized to all Model Service callers. Native case access is distinct from recorded processor/data-class admission."
+  },
+  "openReleaseGate": "A22: shared provider/data-permission check is documented but not implemented",
+  "webCommands": {
+    "test": 0,
+    "check": 0,
+    "build": 0
+  },
+  "exactCandidateMatchesRehearsal": true,
+  "candidateReader": {
+    "status": "pass",
+    "scope": "Candidate-only VM checks; not a live deployment or full candidate suite",
+    "routes": [
+      {
+        "route": "implementation",
+        "renderEquivalentExceptDisclosedLabelsAndHash": true,
+        "characters": 282679
+      },
+      {
+        "route": "production-proposal",
+        "renderEquivalentExceptDisclosedLabelsAndHash": true,
+        "characters": 282630
+      },
+      {
+        "route": "nlp-proposal",
+        "renderEquivalentExceptDisclosedLabelsAndHash": true,
+        "characters": 281280
+      },
+      {
+        "route": "appendix",
+        "renderEquivalentExceptDisclosedLabelsAndHash": true,
+        "characters": 281371
+      },
+      {
+        "route": "academic",
+        "renderEquivalentExceptDisclosedLabelsAndHash": true,
+        "characters": 281310
+      }
+    ],
+    "elevenSectionBodiesAndReferencesUnchanged": true,
+    "onlyTwoCanonicalMetadataFieldsChanged": true,
+    "bundleHashValid": true,
+    "masterHashValid": true,
+    "source": "19a65f902690e0d26ac00472e401584a6f64500ee7391d7eff1f8e0fb7483280"
+  },
+  "candidateSyntax": [
+    "web/src/agents/market-research-explanation.js",
+    "web/src/ai-project/project-workspace.js",
+    "web/src/ai-project/sourcing-production-data.js",
+    "web/tests/ai-project-copy.test.js",
+    "web/tests/master-v2.1-adoption.test.js",
+    "web/tests/master-v2.2-adoption.test.js",
+    "web/tests/master-v2.3-adoption.test.js",
+    "web/tests/master-v2.4-adoption.test.js",
+    "web/tests/master-v2.5-adoption.test.js",
+    "web/tests/master-v2.6-adoption.test.js",
+    "web/tests/production-v2.6-alignment.test.js",
+    "web/tests/project-body-layout.test.js",
+    "web/tests/discovery-documentation.test.js",
+    "web/tests/settings-experience.test.js",
+    "web/tests/helpers/before-whole-system-cleanup.js",
+    "web/tests/whole-system-cleanup.test.js"
+  ],
+  "missingCandidateDocLinks": [],
+  "missingReviewLinks": [],
+  "courseRows": 98,
+  "workstreams": 10,
+  "slices": 30,
+  "originalFixtureTablesUnchanged": true,
+  "masterUntouched": true,
+  "liveInstanceActions": 0,
+  "externalModelCalls": 0,
+  "privateRuntimeReads": 0,
+  "limitations": [
+    "No current application writes have been applied.",
+    "The combined checks run in the isolated candidate, not the active personal instance.",
+    "No exhaustive claim that all CSS/assets or every semantic defect are eliminated.",
+    "Rule consolidation beyond the precedence notice is not part of this exact cleanup.",
+    "A22 remains a required data-permission design and release gate; this cleanup does not implement it."
+  ]
+}

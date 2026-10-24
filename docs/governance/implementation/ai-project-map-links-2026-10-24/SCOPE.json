@@ -1,0 +1,61 @@
+{
+  "request": "put a link in ai project to five agent and course applying map",
+  "date": "2026-10-24",
+  "scope": "Two shared header links and their compact styling only. Existing destinations open in a new tab.",
+  "required_sync": [
+    "web/src/ai-project/project-workspace.js",
+    "web/src/ai-project/viewer-shell.css",
+    "web/tests/helpers/before-whole-system-cleanup.js",
+    "web/tests/command-refinement.test.js",
+    "web/tests/master-v2-adoption.test.js",
+    "web/tests/project-consolidation.test.js",
+    "web/tests/whole-system-cleanup.test.js",
+    "web/tests/helpers/before-project-map-links.js",
+    "web/tests/ai-project-map-links.test.js"
+  ],
+  "excluded": [
+    "proposal sources and PDFs",
+    "five-agent content",
+    "course map content and choices",
+    "runtime configuration and behavior"
+  ],
+  "files": {
+    "web/src/ai-project/project-workspace.js": {
+      "before": "f206222232bfe28cf8f047cea922759918e4d987eb5353d8598c3475d2336e90",
+      "after": "86f42733a0a13720272d52bacce49239b2cb92717c4507e3566cf48a173ed97f"
+    },
+    "web/src/ai-project/viewer-shell.css": {
+      "before": "eebcd886fb4d0f21d09faba70e351c721eb6bcd817b7c0e238ebd81d13496fc4",
+      "after": "4db3e5de2bb9abee73ad6d46bf8b60d00cf18bf0e5d210d7a32f88a2430cdf80"
+    },
+    "web/tests/helpers/before-whole-system-cleanup.js": {
+      "before": "4b14f2faef69c565506bddeff56d9ff109a8fb45c6de25e71e826c38e9f1b2b7",
+      "after": "06a388793abbe896a4fb8c650e6870f3739b1fa807308be0637748be70e969c7"
+    },
+    "web/tests/command-refinement.test.js": {
+      "before": "0b79b55d9078680310e3068afad35ab1b08e5e24a16b1efb333dcafdd412eead",
+      "after": "bafabb20d6515d27d54e609493a7395c59b901346e9fc9eafa87ba4235a3c169"
+    },
+    "web/tests/master-v2-adoption.test.js": {
+      "before": "0f4cbcf5dc0b047cd754b1cd0254f0664105e35ca09520d9ea4a36e08f50f0e2",
+      "after": "167fe302304bb781d1128451877b62e687eeb3d4c61593671f6398139e4d5e40"
+    },
+    "web/tests/project-consolidation.test.js": {
+      "before": "a481789c343c495ee956c339895611e9b76f5aab7a2fde8f36aad374bba45b0d",
+      "after": "68bec015e5e4781cfe572adff166e1622a212c2ab5f4cee9cbb102e11fa48404"
+    },
+    "web/tests/whole-system-cleanup.test.js": {
+      "before": "198e1b2c678872bd0458fa2a6eec27cc3abf62efa3197e595fb1871c525b5fdf",
+      "after": "b6451fb69c909719887bb61af1b8a0d9d322d629b1fe461191b4eff1eccf0183"
+    },
+    "web/tests/helpers/before-project-map-links.js": {
+      "before": null,
+      "after": "0bd502c1fa85bfd5f528ce8cb4afb85125c8167dd4befc2f96012694ca6279d5"
+    },
+    "web/tests/ai-project-map-links.test.js": {
+      "before": null,
+      "after": "03584f058a9563eaa3f8fd3da783e94ea870e895a343e546da85d5e2cbb75b04"
+    }
+  },
+  "test_sync": "Historical assertions use exact preserved predecessors only for the seven explicitly changed files, after verifying current and predecessor digests. The current-reader test checks all five complete routes are identical after removing exactly the new two-link navigation. No historical manifest is rewritten."
+}

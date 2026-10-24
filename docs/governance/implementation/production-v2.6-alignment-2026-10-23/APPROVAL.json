@@ -1,0 +1,63 @@
+{
+  "recorded": "2026-10-23T18:03:03.509466+00:00",
+  "userAnswer": "Ok",
+  "inResponseTo": "Approve the exact proposal changes and required synchronization?",
+  "scope": {
+    "status": "exact_proposal_alignment_prepared_not_applied",
+    "requiredActiveSync": [
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-23.json",
+      "docs/assessments/ai_in_production/proposal-draft.md",
+      "web/src/ai-project/sourcing-production-data.js",
+      "web/src/ai-project/project-workspace.js",
+      "docs/REPOSITORY_AUTHORITY.md",
+      "docs/assessments/ai_in_production/requirements-checklist.md"
+    ],
+    "approvalTimeSync": [
+      "Add exact approved successor records for changed active representations; preserve chronological governance records.",
+      "Update active course-renderer/provenance tests to verify the new source and retained predecessor, without deleting historical assertions.",
+      "Record approved scope and preserved source/export hashes; run web syntax/tests/build and focused documentation checks after application."
+    ],
+    "preserved": [
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md",
+      "docs/reviews/2026-10-22-combined-course-plan/combined-map.json",
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json",
+      "all 98 mapping rows and widths/preferences",
+      "Applied NLP proposal body",
+      "previous exports and assessment results",
+      "backend/product runtime and configuration"
+    ],
+    "optionalExcluded": [
+      "PDF/PPT regeneration",
+      "architecture redraw",
+      "new navigation area",
+      "Master revision",
+      "runtime implementation",
+      "model/GPU/data-acquisition runs",
+      "faculty submission or messages"
+    ],
+    "conceptualBefore": "A Production-heavy plan verifies 24 older selections; the archived eleven-section course text retains outdated operating assumptions.",
+    "conceptualAfter": "An audited both-course plan traces all 98 rows; the eleven-section companion explicitly projects v2.6 into deliverables, exact targets, class work and remaining gates. Master stays the main submission.",
+    "approvalRule": {
+      "path": "AGENTS.md",
+      "quote": "Preserve the previous version and wait for explicit approval of that bounded change."
+    }
+  },
+  "review": {
+    "scope.json": "95d2fedc5200a6cec9e66620fec9dddc883ef00b2dde8d6daa8bf4f0b6adc5a4",
+    "proposal-changes.json": "b47cdb464ee1f48622e1c2e34c3241cbc4e6dd4c00cde7c4c17861249787979d",
+    "proposed-sync.diff": "30876b98dabc25cbdfe70811a47f3f3c681d5a7a7f190f788ba041739dc67b74",
+    "proposed-production.json": "db68fd0019ce8278ff4b5be667dede7e00d71b97ad25778d20cc85af6e9fac1a",
+    "audited-plan.json": "e42f34c413314f4f284573c07f7753cf192e96227b631cd4461b43d56fc3e569",
+    "traceability-98.json": "ea4e02e958f7b03149e59b947e0714126ab63a6f2feb92ece3b47181f88b9ac0",
+    "proposal.html": "ccb40828eab240a1adc3993d6222b0ba217dd4e06484fe231fdbf1b27d280088"
+  },
+  "approvedContent": {
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-23.json": "db68fd0019ce8278ff4b5be667dede7e00d71b97ad25778d20cc85af6e9fac1a",
+    "docs/assessments/ai_in_production/proposal-draft.md": "c9591a03130dc4d45f86e5a61e776b533407f370215551bda051f91dbeeded22",
+    "web/src/ai-project/sourcing-production-data.js": "c6c8390d25ca9cc2cf3070f281127c8fd0b352f5479eeaa2d610c724bcb7dc42",
+    "web/src/ai-project/project-workspace.js": "f3058eb558d468664412cda7d3c43147627ac4755c53c19421a7e9c3dc565dd6",
+    "docs/REPOSITORY_AUTHORITY.md": "d0f1977543e989e1b268b590cb40f111eff20ba78fc1fd1f06bb6ee4958460ef",
+    "docs/assessments/ai_in_production/requirements-checklist.md": "871b86e56064fbf1eaa961b8eb84dd460298cddc4779ea1c8383604ce77c9088"
+  },
+  "interpretation": "Approve the prepared six-file Production companion alignment, the audited separate plan and required provenance/test synchronization. No Master or runtime implementation change."
+}

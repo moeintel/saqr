@@ -1,0 +1,760 @@
+[
+  {
+    "role": "Sourcing Brief",
+    "code": [
+      "backend/src/saqr/workflows/case_flow.py",
+      "backend/src/saqr/agents/sourcing_brief.py",
+      "backend/src/saqr/language/extraction/requirements.py"
+    ],
+    "built": "Request interpretation, buyer confirmation, versioned requirements and source-aware drafts.",
+    "tests": [
+      "tests/integration/test_upgrade_workflow.py",
+      "tests/unit/test_commercial_controls.py"
+    ],
+    "missing": "Independent field and condition accuracy on permitted varied requests; current-source summary acceptance under N01/N02.",
+    "named_tests": [
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 16,
+        "test": "test_case_list_exposes_read_only_buyer_desk_summary",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 46,
+        "test": "test_case_list_keeps_missing_run_and_stale_decision_explicit",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 74,
+        "test": "test_intake_uses_model_service_then_waits_for_buyer_confirmation",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 161,
+        "test": "test_intake_labels_deterministic_fallback_when_model_is_unavailable",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 175,
+        "test": "test_draft_persistence_idempotency_and_fact_preservation",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 205,
+        "test": "test_changed_requirements_reject_apply_but_preserve_edited_draft",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 239,
+        "test": "test_unavailable_model_and_unsupported_citation_cannot_fake_success",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 253,
+        "test": "test_drafts_are_case_bound_and_cannot_overwrite_newly_applied_text",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 279,
+        "test": "test_continue_sends_once_and_waits_across_restart",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 300,
+        "test": "test_reply_resumes_without_duplicate_quote_on_callback_retry",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 339,
+        "test": "test_follow_up_limit_and_stop_override_recovery",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 361,
+        "test": "test_requirement_revision_preserves_questions_unless_explicitly_corrected",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 388,
+        "test": "test_case_evidence_invalidates_supplier_draft_and_queued_message",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 443,
+        "test": "test_stop_cancels_all_pending_representations",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 473,
+        "test": "test_replies_complete_the_run_and_raw_reply_requires_review",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 527,
+        "test": "test_concurrent_workers_dispatch_one_saved_intent",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 557,
+        "test": "test_date_only_evidence_is_normalized_before_acc",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 579,
+        "test": "test_intake_rejects_unknown_values_and_action_strings_as_known_facts",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 592,
+        "test": "test_intake_fallback_never_infers_supplier_location_from_currency",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 31,
+        "test": "test_unknown_delivery_charge_never_becomes_zero",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 36,
+        "test": "test_cheapest_supplier_cannot_bypass_mandatory_gate",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 59,
+        "test": "test_purchase_is_always_blocked",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 70,
+        "test": "test_mandatory_confirmation_requires_an_explicit_answer",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 75,
+        "test": "test_zero_total_is_cheapest_and_unconfirmed_licence_blocks_selection",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 106,
+        "test": "test_non_numeric_answers_remain_unknown_without_crashing",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 111,
+        "test": "test_numeric_gate_does_not_round_an_exceeding_value_down",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 116,
+        "test": "test_flat_quote_with_missing_material_terms_stays_on_hold",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 131,
+        "test": "test_unevaluated_preference_blocks_even_a_reviewed_comparable_offer",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      }
+    ],
+    "engineering_proof": "Covered by the post-adoption full suite; independent quality and live approval are separate."
+  },
+  {
+    "role": "Market Research",
+    "code": [
+      "backend/src/saqr/workflows/market_research.py",
+      "backend/src/saqr/workflows/unified_research.py",
+      "backend/src/saqr/workflows/unified_retrieval.py"
+    ],
+    "built": "Permitted local sources, public-only model context, finite actions, retrieval, source-linked reports and complete review.",
+    "tests": [
+      "tests/integration/test_draft_records_flow.py",
+      "tests/integration/test_unified_research_v2.py"
+    ],
+    "missing": "Independent relevance/coverage, five suitable suppliers and qualification. Last real result is Partial, not handover-ready.",
+    "named_tests": [
+      {
+        "path": "tests/integration/test_draft_records_flow.py",
+        "line": 27,
+        "test": "test_complete_record_draft_format_correction_substantive_correction_and_full_rereview",
+        "sha256": "cd89ef4db85b042221828a8d673326bea460c4ce52df456f5f4d9e85fd5dc1c7"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 18,
+        "test": "test_unknown_area_is_a_lead_not_coverage_and_private_eligibility_precedes_limits",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 32,
+        "test": "test_private_projection_preserves_original_placeholder_and_number",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 39,
+        "test": "test_focused_links_preserve_domain_diversity_and_reject_social_and_login",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 46,
+        "test": "test_sitemap_is_host_bounded_and_rejects_entities",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 52,
+        "test": "test_private_derived_context_cannot_escape_and_empty_public_is_empty",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 68,
+        "test": "test_saved_case_search_scores_full_inventory_and_keeps_reusable_unbound_evidence",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 86,
+        "test": "test_opt_out_wording_requires_matching_native_mode",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 97,
+        "test": "test_saved_case_native_fk_build_and_semantic_miss",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 118,
+        "test": "test_three_pool_reranking_admission_never_exceeds_eighty_pairs",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 137,
+        "test": "test_public_only_never_calls_private_or_saved_inventory",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 169,
+        "test": "test_one_start_local_run_builds_requeries_and_reports_without_model_or_http",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 183,
+        "test": "test_parent_pause_stop_and_deadline_fence_native_build",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 201,
+        "test": "test_actual_model_request_omits_private_native_names_and_derived_notes",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 218,
+        "test": "test_migration_rebuild_is_atomic_and_does_not_rewrite_native_records",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 245,
+        "test": "test_finite_build_reuses_verified_encoder_without_reloading_each_source",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 258,
+        "test": "test_saved_only_searches_cached_public_but_cannot_offer_current_reads",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 272,
+        "test": "test_api_and_recovery_coordinators_cannot_drive_the_same_parent",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 287,
+        "test": "test_blank_import_shells_cannot_become_photography_leads_from_control_words",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 301,
+        "test": "test_unified_model_cannot_bypass_http_ledger_with_a_direct_read",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 312,
+        "test": "test_real_alternative_research_purposes_cannot_upload_private_directory_or_case_data",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 332,
+        "test": "test_old_real_company_investigation_stops_before_any_dispatch_reservation",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      },
+      {
+        "path": "tests/integration/test_unified_research_v2.py",
+        "line": 351,
+        "test": "test_alternative_purposes_enforce_source_mode_before_inventory_or_http",
+        "sha256": "946b191c583026fdebe84a7ce953de1a49bcdd9d6893d5b911c5fa78404a2a5c"
+      }
+    ],
+    "engineering_proof": "Covered by the post-adoption full suite; independent quality and live approval are separate."
+  },
+  {
+    "role": "Qualification",
+    "code": [
+      "backend/src/saqr/agents/qualification.py",
+      "backend/src/saqr/workflows/case_flow.py",
+      "backend/src/saqr/language/matching/gates.py"
+    ],
+    "built": "Mandatory pass/fail/unknown checks tied to current supported evidence before commercial comparison.",
+    "tests": [
+      "tests/unit/test_commercial_controls.py",
+      "tests/integration/test_decision_hardening.py"
+    ],
+    "missing": "Independent accuracy and real supplier availability, terms and current confirmations; local leads remain unqualified.",
+    "named_tests": [
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 31,
+        "test": "test_unknown_delivery_charge_never_becomes_zero",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 36,
+        "test": "test_cheapest_supplier_cannot_bypass_mandatory_gate",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 59,
+        "test": "test_purchase_is_always_blocked",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 70,
+        "test": "test_mandatory_confirmation_requires_an_explicit_answer",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 75,
+        "test": "test_zero_total_is_cheapest_and_unconfirmed_licence_blocks_selection",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 106,
+        "test": "test_non_numeric_answers_remain_unknown_without_crashing",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 111,
+        "test": "test_numeric_gate_does_not_round_an_exceeding_value_down",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 116,
+        "test": "test_flat_quote_with_missing_material_terms_stays_on_hold",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/unit/test_commercial_controls.py",
+        "line": 131,
+        "test": "test_unevaluated_preference_blocks_even_a_reviewed_comparable_offer",
+        "sha256": "b21c5db4bcff2c6ec73d1cd04ec9f706a808d9502c15cdfb571938eb72f61e64"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 7,
+        "test": "test_new_failed_evidence_wins_even_in_the_same_second",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 32,
+        "test": "test_open_buyer_question_prevents_a_ready_package",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 44,
+        "test": "test_unreviewed_reply_blocks_its_supplier_and_review_invalidates_package",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 68,
+        "test": "test_malformed_currency_cannot_enter_a_quotation",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 77,
+        "test": "test_flat_quotes_remain_goods_and_currency_is_normalized",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 90,
+        "test": "test_comparison_obeys_the_current_buyer_mandate",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 101,
+        "test": "test_document_cannot_be_used_as_evidence_for_another_supplier",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 114,
+        "test": "test_incomplete_office_archive_is_retained_as_unreadable",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 125,
+        "test": "test_qualification_does_not_require_a_complete_commercial_total",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 136,
+        "test": "test_invalidated_quotation_source_cannot_support_a_recommendation",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 150,
+        "test": "test_saved_package_from_older_controls_requires_refresh",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 159,
+        "test": "test_legacy_quotation_without_source_stays_on_hold",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      }
+    ],
+    "engineering_proof": "Covered by the post-adoption full suite; independent quality and live approval are separate."
+  },
+  {
+    "role": "Outreach & Negotiation",
+    "code": [
+      "backend/src/saqr/agents/outreach_negotiation.py",
+      "backend/src/saqr/workflows/outbox.py",
+      "backend/src/saqr/workflows/actions.py"
+    ],
+    "built": "Draft RFQ/clarification, sandbox delivery, authority limits, follow-up bounds and uncertain-send reconciliation.",
+    "tests": [
+      "tests/recovery/test_restart_and_outbox.py",
+      "tests/integration/test_upgrade_workflow.py"
+    ],
+    "missing": "Live Outlook adapter, explicit live authority and recipient/mandate rehearsal. Live correspondence is outside the initial semester endpoint.",
+    "named_tests": [
+      {
+        "path": "tests/recovery/test_restart_and_outbox.py",
+        "line": 8,
+        "test": "test_database_restart_preserves_complete_case",
+        "sha256": "1d68ade7cb9a568cf3f3855902942d6a93187ee851ae02b87102fe64a0ad1ec0"
+      },
+      {
+        "path": "tests/recovery/test_restart_and_outbox.py",
+        "line": 20,
+        "test": "test_uncertain_send_is_reconciled_before_any_retry",
+        "sha256": "1d68ade7cb9a568cf3f3855902942d6a93187ee851ae02b87102fe64a0ad1ec0"
+      },
+      {
+        "path": "tests/recovery/test_restart_and_outbox.py",
+        "line": 49,
+        "test": "test_old_development_cleanup_preserves_a_new_runs_pid_files",
+        "sha256": "1d68ade7cb9a568cf3f3855902942d6a93187ee851ae02b87102fe64a0ad1ec0"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 16,
+        "test": "test_case_list_exposes_read_only_buyer_desk_summary",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 46,
+        "test": "test_case_list_keeps_missing_run_and_stale_decision_explicit",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 74,
+        "test": "test_intake_uses_model_service_then_waits_for_buyer_confirmation",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 161,
+        "test": "test_intake_labels_deterministic_fallback_when_model_is_unavailable",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 175,
+        "test": "test_draft_persistence_idempotency_and_fact_preservation",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 205,
+        "test": "test_changed_requirements_reject_apply_but_preserve_edited_draft",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 239,
+        "test": "test_unavailable_model_and_unsupported_citation_cannot_fake_success",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 253,
+        "test": "test_drafts_are_case_bound_and_cannot_overwrite_newly_applied_text",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 279,
+        "test": "test_continue_sends_once_and_waits_across_restart",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 300,
+        "test": "test_reply_resumes_without_duplicate_quote_on_callback_retry",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 339,
+        "test": "test_follow_up_limit_and_stop_override_recovery",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 361,
+        "test": "test_requirement_revision_preserves_questions_unless_explicitly_corrected",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 388,
+        "test": "test_case_evidence_invalidates_supplier_draft_and_queued_message",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 443,
+        "test": "test_stop_cancels_all_pending_representations",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 473,
+        "test": "test_replies_complete_the_run_and_raw_reply_requires_review",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 527,
+        "test": "test_concurrent_workers_dispatch_one_saved_intent",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 557,
+        "test": "test_date_only_evidence_is_normalized_before_acc",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 579,
+        "test": "test_intake_rejects_unknown_values_and_action_strings_as_known_facts",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      },
+      {
+        "path": "tests/integration/test_upgrade_workflow.py",
+        "line": 592,
+        "test": "test_intake_fallback_never_infers_supplier_location_from_currency",
+        "sha256": "47601a688f47a65691b2d7ad04240a94ad3005c69204b3ef98fba64e1c8728ce"
+      }
+    ],
+    "engineering_proof": "Covered by the post-adoption full suite; independent quality and live approval are separate."
+  },
+  {
+    "role": "Commercial Intelligence",
+    "code": [
+      "backend/src/saqr/agents/commercial_comparison.py",
+      "backend/src/saqr/agents/commercial_ranking.py",
+      "backend/src/saqr/agents/commercial_analysis.py"
+    ],
+    "built": "Supported same-currency arithmetic, mandatory gates before preferences, lifecycle costs, unknowns and decision package.",
+    "tests": [
+      "tests/unit/test_commercial_ranking.py",
+      "tests/integration/test_decision_hardening.py",
+      "tests/recovery/test_production_replay.py"
+    ],
+    "missing": "Independent usable-package and material-support results; buyer-effort comparison and target-host measurements.",
+    "named_tests": [
+      {
+        "path": "tests/unit/test_commercial_ranking.py",
+        "line": 15,
+        "test": "test_declared_preference_changes_ranking_with_inspectable_contributions",
+        "sha256": "193090d1ba1f1805bad7a93cbb312d4653477308dde5221c065d2d4301945b26"
+      },
+      {
+        "path": "tests/unit/test_commercial_ranking.py",
+        "line": 25,
+        "test": "test_unweighted_or_unsupported_preferences_stay_on_hold",
+        "sha256": "193090d1ba1f1805bad7a93cbb312d4653477308dde5221c065d2d4301945b26"
+      },
+      {
+        "path": "tests/unit/test_commercial_ranking.py",
+        "line": 35,
+        "test": "test_preference_cannot_override_a_failed_mandatory_condition",
+        "sha256": "193090d1ba1f1805bad7a93cbb312d4653477308dde5221c065d2d4301945b26"
+      },
+      {
+        "path": "tests/unit/test_commercial_ranking.py",
+        "line": 42,
+        "test": "test_lifecycle_scope_changes_ranking_and_never_double_counts_included_cost",
+        "sha256": "193090d1ba1f1805bad7a93cbb312d4653477308dde5221c065d2d4301945b26"
+      },
+      {
+        "path": "tests/unit/test_commercial_ranking.py",
+        "line": 53,
+        "test": "test_lifecycle_unknown_is_not_zero_and_expired_evidence_is_not_used",
+        "sha256": "193090d1ba1f1805bad7a93cbb312d4653477308dde5221c065d2d4301945b26"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 7,
+        "test": "test_new_failed_evidence_wins_even_in_the_same_second",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 32,
+        "test": "test_open_buyer_question_prevents_a_ready_package",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 44,
+        "test": "test_unreviewed_reply_blocks_its_supplier_and_review_invalidates_package",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 68,
+        "test": "test_malformed_currency_cannot_enter_a_quotation",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 77,
+        "test": "test_flat_quotes_remain_goods_and_currency_is_normalized",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 90,
+        "test": "test_comparison_obeys_the_current_buyer_mandate",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 101,
+        "test": "test_document_cannot_be_used_as_evidence_for_another_supplier",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 114,
+        "test": "test_incomplete_office_archive_is_retained_as_unreadable",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 125,
+        "test": "test_qualification_does_not_require_a_complete_commercial_total",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 136,
+        "test": "test_invalidated_quotation_source_cannot_support_a_recommendation",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 150,
+        "test": "test_saved_package_from_older_controls_requires_refresh",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/integration/test_decision_hardening.py",
+        "line": 159,
+        "test": "test_legacy_quotation_without_source_stays_on_hold",
+        "sha256": "a97217a164e50c027102073b1a0acba4d58d54a11260051cbd16cae34ef85603"
+      },
+      {
+        "path": "tests/recovery/test_production_replay.py",
+        "line": 9,
+        "test": "test_production_replay_completes_and_preserves_published_results",
+        "sha256": "4dbc35e6065f9531f1352841c2b588298690e351522579b5455fad43c9da66be"
+      }
+    ],
+    "engineering_proof": "Covered by the post-adoption full suite; independent quality and live approval are separate."
+  }
+]

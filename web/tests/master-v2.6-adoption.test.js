@@ -1,6 +1,8 @@
+// Dated approval evidence uses exact preserved pre-cleanup bytes.
+// Actual current files are checked independently in whole-system-cleanup.test.js.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeWholeSystemCleanup as readFileSync} from './helpers/before-whole-system-cleanup.js';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 
@@ -13,16 +15,23 @@ const hash=value=>createHash('sha256').update(value).digest('hex');
 const same=(a,b,label)=>assert.equal(JSON.stringify(a),JSON.stringify(b),label);
 const lock=json('docs/governance/reference-v2.6/SOURCE_LOCK.json');
 const source=read(lock.canonicalPath);
-function load(before=false){
+const alignment=new URL('docs/governance/implementation/production-v2.6-alignment-2026-10-23/',root);
+function alignmentExpected(path,previous){
+  const entry=json('APPROVED_SUCCESSORS.json',alignment).successors[path];
+  if(!entry)return previous;
+  assert.equal(entry.before,previous,path+' approved companion predecessor');
+  return entry.after;
+}
+function load(before=false,atAdoption=false){
   const context=vm.createContext({window:{},URL,URLSearchParams,location:{href:'http://saqr.local/src/ai-project/index.html',pathname:'/src/ai-project/index.html',search:''}});
   for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js']){
-    vm.runInContext(before&&name!=='sourcing-reference-appendix.js'?read('before/web/src/ai-project/'+name,gov):read(name,app),context);
+    vm.runInContext(before&&name!=='sourcing-reference-appendix.js'?read('before/web/src/ai-project/'+name,gov):atAdoption&&['sourcing-production-data.js','project-workspace.js'].includes(name)?read('before/web/src/ai-project/'+name,alignment):read(name,app),context);
   }
   const catalogue=context.window.MAAI_PROJECTS;
   return {idea:catalogue.ideas.find(i=>i.slug===catalogue.projectFocus.id&&i.collection==='current'),workspace:context.window.MAAI_PROJECT_WORKSPACE,production:context.window.MAAI_PRODUCTION_PROPOSAL};
 }
 
-test('v2.6 is exactly the approved patch plus the three disclosed activation labels',()=>{
+test('historical approval snapshot: v2.6 is exactly the approved patch plus the three disclosed activation labels',()=>{
   const folder='docs/reviews/2026-10-23-master-course-adoption/';
   const changes=json(folder+'changes.json'),approval=json('APPROVED_SCOPE.json',gov);
   assert.equal(approval.userAnswer,'Approve draft and required synchronization');
@@ -37,7 +46,7 @@ test('v2.6 is exactly the approved patch plus the three disclosed activation lab
   assert.equal(source,expected);assert.equal(hash(source),lock.canonicalSha256);assert.equal(hash(source),approval.activeMaster.sha256);
 });
 
-test('v2.5 source, reader and lock retain their exact approved bytes',()=>{
+test('historical approval snapshot: v2.5 source, reader and lock retain their exact approved bytes',()=>{
   const archive=json(lock.archiveRecord);
   for(const path of [archive.archiveCopy,archive.retainedVersionedPath])assert.equal(hash(read(path)),archive.sha256,path);
   assert.equal(hash(read(archive.readerProjection.path)),archive.readerProjection.sha256);
@@ -46,7 +55,7 @@ test('v2.5 source, reader and lock retain their exact approved bytes',()=>{
   const oldLock=json(archive.sourceLock);assert.equal(hash(read(oldLock.readerProjection.path)),oldLock.readerProjection.sha256);
 });
 
-test('the active reader contains all thirteen sections, all six notes and the approved complete source',()=>{
+test('historical approval snapshot: the active reader contains all thirteen sections, all six notes and the approved complete source',()=>{
   const reader=json(lock.readerProjection.path),current=load(),full=current.idea.completeProposal;
   assert.equal(reader.sections.length,13);assert.equal(reader.technicalNotes.length,6);
   same(full.sections,reader.sections);same(full.technicalNotes,reader.technicalNotes);
@@ -62,8 +71,8 @@ test('the active reader contains all thirteen sections, all six notes and the ap
   assert.match(reader.rerankingStatus,/implemented-local-trial/);
 });
 
-test('the research questions, study counts and separate course bodies retain their meaning',()=>{
-  const prior=load(true),current=load();
+test('historical approval snapshot: the research questions, study counts and separate course bodies retain their meaning',()=>{
+  const prior=load(true),current=load(false,true);
   for(const key of Object.keys(prior.idea).filter(k=>k!=='completeProposal'))same(current.idea[key],prior.idea[key],key);
   same(current.workspace.academicPlan(current.idea),prior.workspace.academicPlan(prior.idea),'Academic plan');
   same(current.production.sections,prior.production.sections,'eleven-section course body');
@@ -74,10 +83,10 @@ test('the research questions, study counts and separate course bodies retain the
   const previousSettings=read('before/web/src/settings-definition.js',gov);
   assert.equal(read('web/src/settings-definition.js'),previousSettings.replace(lock.previousReference.path,lock.canonicalPath).replace(lock.previousReference.sha256,lock.canonicalSha256));
   const checklist='docs/assessments/ai_in_production/requirements-checklist.md';
-  assert.equal(read(checklist).split('\n').slice(1).join('\n'),read('before/'+checklist,gov).split('\n').slice(1).join('\n'));
+  assert.equal(read('before/'+checklist,alignment).split('\n').slice(1).join('\n'),read('before/'+checklist,gov).split('\n').slice(1).join('\n'));
 });
 
-test('eight professor After projections use the exact new reader while Before, feedback and history stay exact',()=>{
+test('historical approval snapshot: eight professor After projections use the exact new reader while Before, feedback and history stay exact',()=>{
   const folder='docs/reviews/2026-10-19-ai-in-production-revision/';
   const before=json('before/'+folder+'exact-feedback-comparison.json',gov),after=json(folder+'exact-feedback-comparison.json'),reader=json(lock.readerProjection.path);
   const html=read(folder+'index.html'),oldHtml=read('before/'+folder+'index.html',gov);
@@ -96,7 +105,7 @@ test('eight professor After projections use the exact new reader while Before, f
   same(json(folder+'consistency-audit.json').comments,json('before/'+folder+'consistency-audit.json',gov).comments,'original feedback and judgments');
 });
 
-test('readiness excerpts remain verbatim with the original judgments and Before evidence',()=>{
+test('historical approval snapshot: readiness excerpts remain verbatim with the original judgments and Before evidence',()=>{
   const folder='docs/reviews/2026-10-20-master-v2.4-manzoor-readiness/';
   const before=json('before/'+folder+'review.json',gov),after=json(folder+'review.json'),html=read(folder+'index.html');
   assert.equal(after.activeMaster.sha256,lock.canonicalSha256);
@@ -107,7 +116,7 @@ test('readiness excerpts remain verbatim with the original judgments and Before 
   }
 });
 
-test('saved decisions and the accepted table remain exact; concurrent work matches its separate authority',()=>{
+test('historical approval snapshot: saved decisions and the accepted table remain exact; concurrent work matches its separate authority',()=>{
   const before=json('BEFORE.json',gov);
   for(const [path,digest] of Object.entries(before)){
     if(path.startsWith('docs/reviews/2026-10-22-combined-course-plan/')||path==='ai-production-course-plan.html')assert.equal(hash(readFileSync(new URL(path,root))),digest,path);
@@ -120,11 +129,11 @@ test('saved decisions and the accepted table remain exact; concurrent work match
   for(const [path,digest] of Object.entries(json('PARALLEL_WORK_BASELINE.json',gov))){
     const recorded=concurrent.parallelSuccessors[path];
     if(recorded){assert.equal(recorded.before,digest);assert.equal(recorded.after,external.successors[path]?.after||external.new_files[path]);}
-    assert.equal(hash(readFileSync(new URL(path,root))),recorded?.after||digest,path);
+    assert.equal(hash(readFileSync(new URL(path,root))),alignmentExpected(path,recorded?.after||digest),path);
   }
   for(const [path,entry] of Object.entries(concurrent.sharedDocuments)){
     assert.equal(hash(read(entry.adoptedCopy)),entry.adoptedSha256);
-    assert.equal(hash(read(path)),entry.currentSha256);
+    assert.equal(hash(read(path)),alignmentExpected(path,entry.currentSha256));
     assert.equal(entry.currentSha256,external.successors[path].after);
     assert.ok(read(path).includes('SAQR_MASTER_PROPOSAL_V2_6_2026-10-23'));
   }

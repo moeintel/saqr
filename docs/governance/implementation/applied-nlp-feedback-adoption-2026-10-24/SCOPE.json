@@ -1,0 +1,129 @@
+{
+  "request": "fix all",
+  "approval_context": "User instructed fix all after the audited two-page preview, exact proposal diff, protocol and synchronization scope were shown. Subsequent answer later defers actual historical files and independent reviewer.",
+  "scope": "Adopt corrected NLP wording and reviewed A4 design, synchronize assessment/evaluation documentation and NLP PDFs, implement and test the bounded offline same-model extraction evaluation tools.",
+  "new_finding": "Local SAQR_MODEL_ID is IFM/K2-Horizon-375B-A23B, correcting the draft 7B candidate. Do not copy credentials or claim a verified served weights revision.",
+  "files": {
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json": {
+      "before": "94df000d2f2dcd5cd7c43ddd3cc8a1c8a6f0dda671a417f104eedceec57e5899",
+      "after": "598d1fde680c9d970926e458b603b354feeea95aee4a45418836d5fffdc7feae"
+    },
+    "web/src/ai-project/project-data.js": {
+      "before": "c8e906d7f12d4d3fa796e0f8920525aa0bc8fb7303c61b9493c9e4a82c17effe",
+      "after": "c5daa1f98440a77901c5d65f86f4807eb37d6613441f989043b494252acfd5d2"
+    },
+    "docs/assessments/applied_nlp/README.md": {
+      "before": "2061cbef5e0b69067fd6a13e3b856d9727a41920ab76405b5ea85d1d50c7e26c",
+      "after": "331a1e124088d3db43f22d3a9aa50bf2f7880b3eae166fc40a628893b815f183"
+    },
+    "docs/assessments/applied_nlp/proposal-draft.md": {
+      "before": "62a2524d4dfdc6778b90c160fc0febc41451bc7d5a888e9e7532217658144d4c",
+      "after": "7167e695af9ebad6281a3a6ed43e211d074a61fc23682e315c26118202e8af70"
+    },
+    "docs/assessments/applied_nlp/data-card-and-annotation.md": {
+      "before": "d1da0097d5c22359ebe4e9edb2a69e69104f0fcc28e8e52b93bf2f5609e4c5ab",
+      "after": "6796485e93c36c0dee614245535b7479f8f55a822c83c66bff413f53a8540fe8"
+    },
+    "docs/assessments/applied_nlp/methods-and-results.md": {
+      "before": "390221fe599e7b4f51791fbcd7f5b8cafcb75e2210fba95cd11fbfcdf945910e",
+      "after": "baa76cb80525791a3d4419596805517516991bac2fd8d28bc12ece16107c90c7"
+    },
+    "docs/assessments/applied_nlp/requirements-checklist.md": {
+      "before": "5891b3f2911e2c3857f3e47f5a608b2e396af5424ebc25d804599bec0af128cb",
+      "after": "a461c516df08c361f70a84e2b885010ab9f4d39eb5f5f346a295f1eaa827fa44"
+    },
+    "docs/assessments/applied_nlp/demo-script.md": {
+      "before": "fd8ef7d2cd4115600bf0525f63a9a49c76a60b26bee7f0d8590ad1054db54c01",
+      "after": "a0f28ce9f58f7372158c37391a066783d4199517f098d46e7aa6d1b46d42be64"
+    },
+    "docs/assessments/applied_nlp/presentation-outline.md": {
+      "before": "919b41978f07466bda5192455c500092a2cf716bb77e2e9c64935a1e03430daa",
+      "after": "836648e3071ec42edf09d17203a46bc9eb5b4f5d81e6c05578b24b7b61123430"
+    },
+    "evaluations/nlp/README.md": {
+      "before": "a39c41fd3f7bf259185362f9028667b9af5fb7397982f962669576bead908a94",
+      "after": "36d40396189a496bc64cab6996e30e19909384d80fbef04a865f6258501bb298"
+    },
+    "docs/exports/README.md": {
+      "before": "aa7280873f50d536d31985e8a586ba0e869e3f326a389d51bed9c498f47ae91b",
+      "after": "1b8fb5909ba0856ff115bc018b8ba9bb46251ecb67102ef276425949ff01572e"
+    },
+    "docs/exports/autonomous_sourcing_applied_nlp_proposal_mohammad_abujafar.pdf": {
+      "before": "d74657e2c0196652a75b341cf0efea9d5bf7fdc817fb1cd27b435aea566af765",
+      "after": "f999957f9bcb55d6a3b9f85543131ba366ca46e63538424e1686c162d37395ec"
+    },
+    "web/src/ai-project/proposal-pdfs/harness-executive-control-nlp.pdf": {
+      "before": "d74657e2c0196652a75b341cf0efea9d5bf7fdc817fb1cd27b435aea566af765",
+      "after": "f999957f9bcb55d6a3b9f85543131ba366ca46e63538424e1686c162d37395ec"
+    },
+    "web/tests/helpers/before-project-map-links.js": {
+      "before": "fbbb3a3952c010dbde6a061a1c2b535a34d6fa5393b1b0058087e66bac88f100",
+      "after": "682fccf447796e715ac2412767fd53bf91d0cf28b956ecf031373343b8e8cce3"
+    },
+    "web/tests/ai-project-map-links.test.js": {
+      "before": "16a747a97f655364b30c919ea258513f216dc085458216eae281ce90525ca465",
+      "after": "16a747a97f655364b30c919ea258513f216dc085458216eae281ce90525ca465"
+    },
+    "docs/reviews/2026-10-24-applied-nlp-feedback/proposal-draft.json": {
+      "before": "5c5061061e9c6e9dd714957919dab744d051e96d971dc38bd42d586a807c47dd",
+      "after": "c7f3dbdba3fb2ea533ca22e615b8b362db69083e33d992b13bba01a787553d01"
+    },
+    "docs/reviews/2026-10-24-applied-nlp-feedback/study-protocol-draft.json": {
+      "before": "41322518a79ec77ed0de85b21303ae99a68b825a7e8e604d7e0885233d624184",
+      "after": "b2caada272dcfc91b2773de376d4f809ae6dc6d1b936c5dc055f7490012d2973"
+    },
+    "docs/reviews/2026-10-24-applied-nlp-feedback/index.html": {
+      "before": "235686dac7ae91eff6c3ece3f76d958a9c55249d3c6922b5b197c03e4ea961cb",
+      "after": "2c95c173cf0d03ed87f8fff8adf638d64498bf56a1b72ba71888882e268c4eaf"
+    },
+    "docs/reviews/2026-10-24-applied-nlp-feedback/PROVENANCE.json": {
+      "before": "26d5da21998aacb204d48c9028a017ceec0e1953edd1217f48a5349f4a93aa47",
+      "after": "c399fd46792f01ae261fb2a11710aa0c9fc214bc2b61bebe01bc71edbfbd7c14"
+    },
+    "web/tests/course-tab-revision.test.js": {
+      "before": "f871f6ad9068f377fcf4d4fa642c32260197ae3528fa38588ef3dfc14213e41c",
+      "after": "f42ecc8f02f681413fdc3dce20d836f528d01534ee2df465a676b02b24351ff6"
+    }
+  },
+  "protected": {
+    "AGENTS.md": "8f31caaa9a024b81801ad60a4dfebdfd4db82d291f475d0ea25e3f07eec5c3b6",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md": "32895095fab71e81c1772d09042d3aa044a5e3ba6f165de6108ee51d3248faf2",
+    "docs/governance/reference-v2.6/SOURCE_LOCK.json": "7e9dfa3af8204a79d8512c511ff30deb246697c7a01cebfac2ade7db0f872766",
+    "web/src/ai-project/sourcing-production-data.js": "fd947db3e3fb7fed92c9a129c9bea741732c8c88d4358793384d029bb0c6c295",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-23.json": "e6fae06922d6b38146e12b57c6e5f3b03ee5e96e6fcbacbc1d7542864b1f2663",
+    "docs/reviews/2026-10-23-course-plan-self-audit/audited-plan.json": "e42f34c413314f4f284573c07f7753cf192e96227b631cd4461b43d56fc3e569",
+    "docs/reviews/2026-10-23-master-course-adoption/decision-reconciliation.json": "3da8cb951fc6880f3b58b46b20578abe637d6b6a6deebe29e641062698f0ec5f",
+    "docs/reviews/2026-10-22-combined-course-plan/index.html": "662205264a5cf068fccdce2e68897bb7bbbe4a8317342a65b195acbca21cd034",
+    "docs/reviews/2026-10-22-combined-course-plan/combined-map.json": "a05aac7b7c85ee3a0e15bf70acc5bb7d70e42cf29dfcb56535694ac5d643fa07",
+    "config/current-scope.json": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998",
+    "config/retrieval.example.json": "931a8f78d1831ed4e8061334acd40d0d777d6cf5993954a3eec8021b3bd3b199",
+    "config/reranking-tinybert.example.json": "2958561f715ed7c69735d0b7a9d90b0278d6d1d09755f0f38666b062eb372cf1",
+    "config/reranking.example.json": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58",
+    "backend/src/saqr/language/extraction/commercial.py": "ac483f365179b515bf0c539013197ec8c968520503d2a8d6aa6c780937e4d403",
+    "backend/src/saqr/model_service/service.py": "3f0c2df9291ce06acedcfcdd71cf89b3e9f9387318945365c9c355eea3d8d53d",
+    "evaluations/nlp/run.py": "864ac15078a41f378d93aedef79d95520945da53101a37700ddc149ab01f9a39",
+    "evaluations/nlp/results/development_results.json": "c40c94d4f5e24a2c58db282dd1daa0b76e6233cdbaccc0459ebcaf5e3def5bd0",
+    "evaluations/research/benchmark_compare.py": "d3e93f249b6a4a505dd455e2805ae0269e38e59fcb8eb4030f6f94340ab6ff27",
+    "docs/exports/reference-v2.6/saqr-ai-in-production-master-v2.6-2026-10-23.pdf": "67cccb6dc2ffe8a6b87a7450a3300ccd84776876bad4b707eb17fbac7970d88f"
+  },
+  "excluded": [
+    "No Master or Production body revision",
+    "No runtime controls, provider logic, supplier database or existing benchmark changes",
+    "No live data collection, inference, mail, purchase or deployment",
+    "No invented case permission, reviewer, labels or held-out result",
+    "No assertion that revised text is the exact graded submission"
+  ],
+  "deferred_by_user": [
+    "actual permitted historical files",
+    "independent reviewer identity and labels"
+  ],
+  "added": {
+    "evaluations/nlp/condition_study.py": "6023fc98bc0bf1bc30d49ef15dd05620c867f3e637a0cf0d6491fc63c5a35aa2",
+    "evaluations/nlp/protocol.json": "b2caada272dcfc91b2773de376d4f809ae6dc6d1b936c5dc055f7490012d2973",
+    "tests/unit/test_nlp_condition_study.py": "0debbfd8e3cc3ccdcd735362f2c4f10b7092dd31171faf28e05a7363fcadb4cd",
+    "web/tests/helpers/before-nlp-feedback.js": "e2018254673bc33edbbbfe4adad19331f5644aa963e434de75f15d59977046a4",
+    "web/tests/nlp-feedback-adoption.test.js": "09ca1386ac1847fe88724ec9d8a4459b492a44a4247d7e9f0d5ff49da978601b",
+    "docs/reviews/2026-10-24-applied-nlp-feedback/export_nlp.py": "1a0fc0b0dbfafc30cb66ccae35cb9493802dbfdc78fd43e60a8bd1cd85f99885"
+  },
+  "verification_note": "Offline engineering only; permitted inventory, independent labels/custody and served revision remain deferred/pending. Current screen uses its existing automatic A4 reflow; the PDF and source page break precede section 4."
+}

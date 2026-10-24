@@ -1,0 +1,80 @@
+{
+  "status": "Separate proposed revision for review; not applied to the submitted/current proposal.",
+  "title": "Autonomous Supply Market Research and Commercial Sourcing",
+  "subtitle": "Applied NLP study: supplier relevance and quotation conditions",
+  "author": "Mohammad Abu Jafar",
+  "professor": "Artem Shelmanov",
+  "sections": [
+    {
+      "heading": "Motivation and objectives",
+      "paragraphs": [
+        "I will build a reusable language-processing component for Saqr that matches a procurement request to supplier evidence and reads the conditions in supplier quotations. The first evaluation will cover English-language event-photography requests in Abu Dhabi. For example, a supplier’s quoted delivery time may apply only above a minimum order quantity. The system must preserve that condition rather than present the delivery time as unconditional.",
+        "The study asks two questions: does hybrid search with the existing TinyBERT reranker improve supplier relevance over word search, and does requiring source passages improve the extraction of critical quotation terms compared with direct extraction? The wider sourcing application is shared infrastructure; this course assesses these language tasks."
+      ]
+    },
+    {
+      "heading": "Expected impact",
+      "paragraphs": [
+        "A buyer should be able to enter a new request, inspect a shortlist and see the passages supporting each recommendation and quotation term. Missing evidence remains unknown. The study will test recommendation relevance and condition extraction; it will not claim reduced purchasing cost, faster procurement or verified supplier availability."
+      ]
+    },
+    {
+      "heading": "Proposed approach and data",
+      "paragraphs": [
+        "I plan to use IFM/K2-Horizon-7B through Saqr’s Model Service to interpret requests and extract quotation terms, using the same frozen model and settings for both extraction methods. BM25 word search and the pinned all-MiniLM-L6-v2 encoder retrieve evidence. The existing Xenova/ms-marco-TinyBERT-L-2-v2 model then reranks the retrieved request–passage pairs. TinyBERT already runs locally in the approved Market Research trial; it is not a new training proposal. Exact revisions, prompts and input limits will be frozen. Its independent sourcing-quality benefit remains to be measured.",
+        "Data will come from historical procurement requests and their associated quotations or correspondence that I obtain permission to use, together with public supplier service pages and catalogues. Saqr’s existing ERP-derived supplier directory can supply permitted starting records; it is not a set of relevance labels or proof that a supplier meets a request. Each source will retain its date, origin and use restrictions. Confidential material will stay within the processing arrangement approved for that material.",
+        "A human reviewer will label supplier relevance against the request and identify the critical quotation terms and their supporting passages. I will prepare the annotation guide; a second reviewer will independently check held-out judgments, with disagreements resolved and retained. Reviewer participation and actual corpus counts are still to be confirmed. Constructed examples will remain separately identified.",
+        "Related requests, supplier revisions and conversation threads will stay in one data split. Development cases will be used to choose settings; unseen request families will be held out. Both search methods will use the same permitted supplier pool. Both extraction methods will receive the same documents. The existing independent-retrieval plan retains its separate 50-family target; that target is not a claim that 50 historical quotation cases have been collected."
+      ]
+    },
+    {
+      "heading": "Evaluation",
+      "paragraphs": [
+        "The final scorecard will contain two measures. Supplier Precision@5 is the number of manually judged relevant suppliers in the five returned positions, divided by five and averaged across held-out request families. Empty positions count as misses; duplicate suppliers receive no extra credit. A relevance judgment means that the available evidence matches the request, not that the supplier is qualified or currently available. Unresolved judgments must be settled before scoring or reported as incomplete evaluation, never silently counted as irrelevant. This five-result comparison requires positive test requests with at least five independently identified relevant suppliers in the reviewed pool; no-match requests will be tested separately.",
+        "Critical-condition F1 will measure extraction. A correct item must preserve the value, unit and qualifying condition and point to the correct source passage. A wrong or unsupported item is an error; a missed labelled item is an omission. F1 combines precision and recall, so returning very few terms cannot earn a misleadingly strong result. For example, extracting “ten days” while omitting “only for orders of at least 500 units” is incorrect.",
+        "Using supplier Precision@5, I will compare BM25, BM25 plus MiniLM, and that same hybrid search with TinyBERT reranking. The TinyBERT comparison will use the same candidate passages and delivery limits, so a larger evidence allowance cannot explain a gain. Direct and source-constrained K2 extraction will be compared using critical-condition F1 on the same documents. Results will be paired by request family, with uncertainty reported. I will retain the simpler method unless the held-out comparison supports improvement. Latency, cost and error examples are supporting diagnostics. Historical and constructed cases will be reported separately. Live correspondence and model training are outside these comparisons."
+      ]
+    },
+    {
+      "heading": "Expected deliverables",
+      "paragraphs": [
+        "The deliverable will be a reusable Saqr component with a request input, replaceable document collection, supplier shortlist and source-linked quotation terms. It will accept future requests without case-specific prompts or hard-coded supplier answers. I will provide the code, source/permission manifest, annotation guide, frozen experiment settings, the two final result tables and an error analysis. An unseen-request demonstration will show supported results and an honest incomplete result when evidence is insufficient."
+      ]
+    }
+  ],
+  "models": [
+    {
+      "role": "Request interpretation and quotation extraction",
+      "model": "IFM/K2-Horizon-7B",
+      "status": "Proposed named study model; exact endpoint revision and permitted processing still need verification.",
+      "source": "https://huggingface.co/IFM/K2-Horizon-7B"
+    },
+    {
+      "role": "Semantic search",
+      "model": "sentence-transformers/all-MiniLM-L6-v2",
+      "repository": "Qdrant/all-MiniLM-L6-v2-onnx",
+      "revision": "d13954661f83248295ba75c1ed411eef3b7b936e",
+      "status": "Existing repository-pinned encoder; model choice is not independent sourcing-quality evidence.",
+      "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+    },
+    {
+      "role": "Rerank retrieved request–passage pairs",
+      "model": "Xenova/ms-marco-TinyBERT-L-2-v2",
+      "revision": "b76bb5e1fefd66aa36cd108622d768e86c015ff1",
+      "status": "Already implemented and enabled for the separately approved local Market Research trial; independent sourcing quality remains unproven.",
+      "local_manifest": "config/reranking-tinybert.example.json",
+      "implementation": "backend/src/saqr/model_service/reranking.py"
+    }
+  ],
+  "metrics_status": "Proposed final NLP scorecard. No result, faculty acceptance or numeric performance promise inferred.",
+  "excluded_from_core_study": [
+    "optional classifier training",
+    "extra reranker training",
+    "ACC comparison",
+    "GPU serving study",
+    "live correspondence",
+    "SFT/DPO"
+  ],
+  "preserved": "These remain distinct wider-product/course/capstone work where already planned; no implementation is deleted or deactivated.",
+  "correction": "TinyBERT was incorrectly omitted from the first draft. It is an existing reranker in the course comparison, distinct from the MiniLM encoder and K2 language model. No active runtime setting changed."
+}

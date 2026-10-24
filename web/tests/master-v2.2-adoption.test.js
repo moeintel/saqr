@@ -1,11 +1,14 @@
+// Dated approval evidence uses exact preserved pre-cleanup bytes.
+// Actual current files are checked independently in whole-system-cleanup.test.js.
 import {localLoginExpected} from './helpers/local-login-successor.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeWholeSystemCleanup as readFileSync} from './helpers/before-whole-system-cleanup.js';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 
 const root=new URL('../../',import.meta.url);
+const courseAlignment=new URL('docs/governance/implementation/production-v2.6-alignment-2026-10-23/',root);
 const app=new URL('web/src/ai-project/',root);
 const gov=new URL('docs/governance/implementation/master-v2.2-clarifications-2026-10-20/',root);
 const successor=new URL('docs/governance/implementation/master-v2.3-evidence-feasibility-2026-10-20/',root);
@@ -26,7 +29,7 @@ function load(before=false){
   return {context,workspace:context.window.MAAI_PROJECT_WORKSPACE,idea:catalog.ideas.find(i=>i.slug===catalog.projectFocus.id&&i.collection==='current'),production:context.window.MAAI_PRODUCTION_PROPOSAL};
 }
 
-test('v2.2 applies exactly seven approved body replacements and two cover metadata edits',()=>{
+test('historical approval snapshot: v2.2 applies exactly seven approved body replacements and two cover metadata edits',()=>{
   const approved=json('docs/reviews/2026-10-20-master-clarifications/changes.json');
   let expected=read(approved.source);
   assert.equal(hash(expected),approved.sourceSha256);
@@ -40,7 +43,7 @@ test('v2.2 applies exactly seven approved body replacements and two cover metada
   assert.equal(read('PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_2_2026-10-20.md',app),expected);
 });
 
-test('preserved v2.2 reader and all thirteen sections use exactly the approved HTML fragments',()=>{
+test('historical approval snapshot: preserved v2.2 reader and all thirteen sections use exactly the approved HTML fragments',()=>{
   const old=json('web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.json');
   const expected=structuredClone(old.sections),edits=json('PROJECTION_REPLACEMENTS.json',gov);
   for(const c of edits){const section=expected[c.section-1];assert.equal(section.html.split(c.before).length-1,1,c.id);section.html=section.html.replace(c.before,c.after);}
@@ -57,7 +60,7 @@ test('preserved v2.2 reader and all thirteen sections use exactly the approved H
   assert.equal(reader.rerankingStatus,'planned');
 });
 
-test('v2.1 source, projection and lock are archived with their original exact bytes',()=>{
+test('historical approval snapshot: v2.1 source, projection and lock are archived with their original exact bytes',()=>{
   const record=json('docs/reference/archive/v2.1/ARCHIVE.json');
   for(const path of [record.archiveCopy,record.retainedVersionedPath])assert.equal(hash(readFileSync(new URL(path,root))),record.sha256,path);
   assert.equal(hash(readFileSync(new URL(record.readerProjection.path,root))),record.readerProjection.sha256);
@@ -65,18 +68,18 @@ test('v2.1 source, projection and lock are archived with their original exact by
   assert.equal(record.replacedBy.path,lock.canonicalPath);assert.equal(record.replacedBy.sha256,lock.canonicalSha256);
 });
 
-test('course questions, academic plan, NLP and appendix remain unchanged',()=>{
+test('historical approval snapshot: course questions, academic plan, NLP and appendix remain unchanged',()=>{
   const before=load(true),current=load();
   for(const key of Object.keys(before.idea).filter(k=>k!=='completeProposal'))same(current.idea[key],before.idea[key],key);
   same(current.workspace.academicPlan(current.idea),before.workspace.academicPlan(before.idea),'academic plan');
   same(current.production.sections,before.production.sections,'eleven preserved course sections');
   for(const key of Object.keys(before.production).filter(k=>!['methodsReference','referencesHtml','sourceHash'].includes(k)))same(current.production[key],before.production[key],key);
-  assert.equal(read('docs/assessments/ai_in_production/proposal-draft.md'),read('before/docs/assessments/ai_in_production/proposal-draft.md',gov));
+  assert.equal(read('before/docs/assessments/ai_in_production/proposal-draft.md',courseAlignment),read('before/docs/assessments/ai_in_production/proposal-draft.md',gov));
   const expected=read('before/web/src/settings-definition.js',gov).replace('docs/reference/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md',lock.canonicalPath).replace(lock.previousReference.sha256,lock.canonicalSha256);
   assert.equal(read('before/web/src/settings-definition.js',successor),expected);
 });
 
-test('dated v2.2 professor review retains original Before and exact v2.2 After wording',()=>{
+test('historical approval snapshot: dated v2.2 professor review retains original Before and exact v2.2 After wording',()=>{
   const folder='docs/reviews/2026-10-19-ai-in-production-revision/';
   const old=json('before/'+folder+'exact-feedback-comparison.json',gov),current=json('before/'+folder+'exact-feedback-comparison.json',successor);
   const html=read('before/'+folder+'index.html',successor);
@@ -94,7 +97,7 @@ test('dated v2.2 professor review retains original Before and exact v2.2 After w
   assert.match(html,/14 earlier changes \+ 4 clarifications applied/);
 });
 
-test('protected assets, exports, historical locks and the other chat’s work retain exact bytes',()=>{
+test('historical approval snapshot: protected assets, exports, historical locks and the other chat’s work retain exact bytes',()=>{
   const latest=json('APPROVED_CHANGED_FILES.json',successor);
   const benchmark=json('docs/governance/implementation/dubai-photography-benchmark-2026-10-20/PARALLEL_WORK_SUCCESSORS.json').successors;
   const fourWay=json('docs/governance/implementation/four-way-benchmark-2026-10-20/PARALLEL_WORK_SUCCESSORS.json').successors;

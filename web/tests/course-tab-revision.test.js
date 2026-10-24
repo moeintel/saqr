@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeNlpFeedback as readFileSync} from './helpers/before-nlp-feedback.js';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 
@@ -9,10 +9,10 @@ const app=new URL('web/src/ai-project/',root);
 const gov=new URL('docs/governance/implementation/academic-production-tab-sync-2026-10-19/',root);
 const read=(path,base=root)=>readFileSync(new URL(path,base),'utf8');
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-function loadWorkspace(workspace=read('project-workspace.js',app),catalogSource=read('project-data.js',app)){
+function loadWorkspace(workspace=read('project-workspace.js',app),catalogSource=read('project-data.js',app),productionSource=read('sourcing-production-data.js',app)){
   const context=vm.createContext({window:{},URL,URLSearchParams,location:{href:'http://saqr.local/src/ai-project/index.html',search:''}});
   vm.runInContext(catalogSource,context);
-  vm.runInContext(read('sourcing-production-data.js',app),context);
+  vm.runInContext(productionSource,context);
   context.window.matchMedia=()=>({matches:true});
   context.window.MAAI_PROJECT_PRESENTATION={completeProposal:()=>'',proposalContents:()=>''};
   context.window.MAAI_SOURCING_APPENDIX={render:()=>'',contents:()=>''};
@@ -29,13 +29,13 @@ test('all eleven Production sections preserve the approved review wording and so
   const canonical=JSON.parse(source);
   assert.equal(JSON.stringify(production.sections),JSON.stringify(canonical.sections));
   assert.equal(idea.courses.production.question,canonical.courseQuestion);
-  const review=read('docs/reviews/2026-10-19-ai-in-production-revision/index.html');
+  const review=read(canonical.sourceReview);
   const article=review.match(/<article\b[\s\S]*?<\/article>/)[0];
   assert.equal(hash(article),canonical.sourceReviewArticleSha256);
   const sections=[...article.matchAll(/<section class="proposal-section" id="section-(\d+)"[\s\S]*?<\/section>/g)];
   assert.equal(sections.length,11);assert.equal(production.sections.length,11);
   for(const [index,match] of sections.entries()){
-    const body=match[0].replace(/^<section[^>]*>\s*<div class="section-title">[\s\S]*?<\/div>/,'').replace(/<\/section>$/,'');
+    const body=match[0].replace(/^<section[^>]*>\s*(?:<div class="section-title">[\s\S]*?<\/div>|<p class="eyebrow">[\s\S]*?<\/p><h2>[\s\S]*?<\/h2>)/,'').replace(/<\/section>$/,'');
     assert.equal(plain(production.sections[index].html),plain(body),`Section ${index+1}`);
   }
 });
@@ -94,5 +94,18 @@ test('archived master, NLP, appendix, research boundaries and export bytes remai
   Object.assign(adopted,JSON.parse(read('docs/governance/implementation/master-v2.4-editorial-adoption-2026-10-20/APPROVED_CHANGED_FILES.json')));
   Object.assign(adopted,JSON.parse(read('docs/governance/implementation/master-v2.5-simple-example-2026-10-20/APPROVED_CHANGED_FILES.json')));
   Object.assign(adopted,JSON.parse(read('docs/governance/implementation/master-v2.6-course-adoption-2026-10-23/APPROVED_CHANGED_FILES.json')));
+  Object.assign(adopted,JSON.parse(read('docs/governance/implementation/production-v2.6-alignment-2026-10-23/APPROVED_CHANGED_FILES.json')));
   for(const [path,digest] of Object.entries(JSON.parse(read('PROTECTED_FILES.json',gov))))assert.equal(hash(readFileSync(new URL(path,root))),adopted[path]||digest,path);
+});
+
+test('the previous eleven-section course draft remains tied to its exact original review',()=>{
+  const canonical=JSON.parse(read('PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json',app));
+  const article=read('docs/reviews/2026-10-19-ai-in-production-revision/index.html').match(/<article\b[\s\S]*?<\/article>/)[0];
+  assert.equal(hash(article),canonical.sourceReviewArticleSha256);
+  const sections=[...article.matchAll(/<section class="proposal-section" id="section-(\d+)"[\s\S]*?<\/section>/g)];
+  assert.equal(sections.length,11);
+  for(const [index,match] of sections.entries()){
+    const body=match[0].replace(/^<section[^>]*>\s*<div class="section-title">[\s\S]*?<\/div>/,'').replace(/<\/section>$/,'');
+    assert.equal(plain(canonical.sections[index].html),plain(body),'Historical section '+(index+1));
+  }
 });

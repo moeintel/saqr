@@ -181,3 +181,51 @@
   .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter .body-record-table :is(th,td):first-child {grid-column:1/-1!important;color:#173b57!important;font-weight:650!important;}
   .global-view:has([data-semantic-body="true"]) .sourcing-workspace .body-chapter .body-record-table td:not(:first-child)::before {content:attr(data-label)!important;display:block!important;margin:0 0 6px!important;color:#6d6b67!important;font:500 9px/1.5 ui-monospace,monospace!important;text-transform:uppercase!important;letter-spacing:.04em!important;}
 }
+
+/* Screen A4 sheets: preserve the document content and let the existing paginator
+   move whole paragraphs, list items and table rows between measured pages. */
+@media screen and (min-width:961px) {
+  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .project-a4-sheet.body-chapter {
+    display:flex!important;flex-direction:column!important;
+    width:100%!important;height:calc(100cqi * 297 / 210)!important;
+    min-height:calc(100cqi * 297 / 210)!important;max-height:calc(100cqi * 297 / 210)!important;
+    margin:0 0 24px!important;padding:32px 38px 24px!important;
+    border:1px solid #d6d8d5!important;background:#fbf9f4!important;
+    overflow:visible!important;
+  }
+  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .project-a4-sheet-body {
+    flex:1 1 auto!important;min-height:0!important;overflow:visible!important;
+  }
+  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .project-a4-sheet-folio {
+    flex:none;display:flex;justify-content:space-between;gap:16px;
+    margin-top:16px;padding-top:8px;border-top:1px solid #d6d8d5;
+    color:#6d6b67;font:500 9px/1.4 system-ui,sans-serif;letter-spacing:.04em;
+  }
+  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .project-a4-sheet-body > :is(h2,.section-title,.appendix-heading) {
+    display:flex!important;align-items:baseline!important;gap:10px!important;
+    margin:0 0 18px!important;padding:0 0 12px!important;border:0!important;
+    border-bottom:1px solid #d6d8d5!important;background:transparent!important;
+    font:650 22px/1.2 system-ui,sans-serif!important;color:#173b57!important;
+  }
+  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .project-a4-sheet-body :is(figure img,.appendix-image img) {
+    max-height:calc(100cqi * .92)!important;object-fit:contain!important;
+  }
+  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .project-a4-continuation {
+    color:#6d6b67;font:500 10px/1.5 system-ui,sans-serif;margin-bottom:14px;
+  }
+  .global-view:has([data-semantic-body="true"]) .sourcing-workspace .project-a4-oversize {
+    outline:1px solid #89651f;outline-offset:3px;
+  }
+  .global-view:has([data-semantic-body="true"]) .sourcing-workspace > .project-version-details[data-core-version-note] {
+    margin:10px 0 10px -24px!important;font:11px/1.5 system-ui,sans-serif!important;
+    color:#6d6b67;
+  }
+  .project-version-details > summary {display:flex;align-items:baseline;gap:10px;cursor:pointer;list-style:none;}
+  .project-version-details > summary::-webkit-details-marker {display:none;}
+  .project-version-details > summary strong {color:#173b57;font-weight:650;}
+  .project-version-details .project-note-prompt {margin-left:auto;color:#742d3e;text-decoration:underline;text-underline-offset:3px;}
+  .project-version-details > p {margin:8px 0 0!important;padding:10px 12px;border:1px solid #d6d8d5;background:#fbf9f4;}
+  .project-version-details > summary:focus-visible {outline:2px solid #742d3e;outline-offset:3px;}
+  [data-supporting-documents] {margin:0 0 12px!important;}
+  [data-supporting-documents] > .small-note {font:11px/1.5 system-ui,sans-serif!important;margin:0 0 4px!important;}
+}

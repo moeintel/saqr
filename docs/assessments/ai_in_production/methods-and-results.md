@@ -1,27 +1,18 @@
-# Production methods and actual local results
+# AI in Production: methods and measured results
 
-## Reproduce
+Current evidence summary · 23 October 2026. The approved Master targets are planned acceptance criteria, not achieved results. The eleven-section course companion is supporting material.
 
-```bash
-cd backend
-uv run pytest
-cd ../..
-PYTHONPATH=backend/src backend/.venv/bin/python evaluations/system/run.py
-```
+## Latest bounded real-model functional result
 
-Results are written to `evaluations/system/results/local_replay_results.json`.
+The [Saved-only result](../../governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json) passed functional validation with complete, current review of **26/26 material statements**. The result remained **Partial**: two public proposals, two local leads and no available handover. No substantive correction was needed in its final accepted review. This review was part of the model/native pipeline, not independent human ground truth.
 
-## What the tests exercise
+The trial preserved all 616 private Needs review suppliers and 2,414 imported records/grants. It made no new collection request, supplier message, purchase or executed handover. It retained known/uncertain usage and prior failures. Its free API charge does not price hosting, reviewer work or GPU operation.
 
-- Durable case and requirement/quotation versions.
-- Mandatory gate, missing-charge and buyer-authority behavior.
-- Seven ACC responses and recorded intervention path.
-- Delayed supplier event, duplicate-event idempotency and stop.
-- Transactional outbox and uncertain-send reconciliation.
-- Restart persistence, backup restoration and transaction rollback.
-- Cross-case evidence isolation.
-- Missing/malformed model and unsupported parser failure.
-- Real API routes and local browser assets.
+This establishes one bounded Saved-only functional path. Independent relevance, supplier suitability/availability/terms, five-supplier coverage, the full five-role live journey, target-host performance and buyer benefit remain unproven.
+
+## Earlier zero-model fixture result
+
+The following measurements are retained as dated fixture evidence. They are not a current real-model throughput claim.
 
 ## Actual structured-replay result
 
@@ -46,20 +37,20 @@ Run timestamp: `2026-10-06T00:05:19+00:00`.
 
 These results are actual local measurements from labelled structured fixtures. They do not measure external provider latency, concurrent multi-process load, GPU inference, availability over time, supplier waiting time or beta-user outcomes.
 
-## Controlled replay and beta procedure
 
-1. Freeze code/config/data versions and the expected event sequence.
-2. Replay known structured inputs, including delay, duplicate, malformed, stale and uncertain outcomes.
-3. Confirm audit trail, no duplicate external action, recovery and decision correctness.
-4. Shadow real permitted cases without sending messages or influencing decisions.
-5. Only after authorization, run a limited sandbox/pilot with named recipients, mandate, stop condition and incident owner.
+## Evaluation work still to deliver
 
-## Full controller study readiness
+The [audited plan](../../reviews/2026-10-23-course-plan-self-audit/plan.html) specifies acceptance coverage, joined time/full-cost records, shared admission, readiness/drain, target-host recovery, the executable matched four-arm runner and independent labelled evaluations. The existing Academic registry permits fixture/protocol artifact registration; it is not that runner.
 
-`evaluations/acc/variants.json` preserves the four arms and controls. The comparison has not run: authentic grouped cases, frozen protocol, runtime model access and approved budget are absent. No ACC-superiority claim is made.
+The main Master design remains 40 episodes (12 development, 8 validation, 20 held-out), with 20 held-out × 4 arms × 3 repeats = 240 main runs. The second scorer checks 80 existing first-repeat outputs. No extra episodes or held-out tuning is authorized. Two-GPU class tests are a separate bounded comparison and are not results already achieved.
 
-## Revised planned evaluation · 19 October 2026
+## Reproduce code checks
 
-This paragraph records the revised proposal, not additional measured results. The updated course question is: Can Saqr’s five-agent sourcing service be deployed and operated reliably under increasing workload, delayed supplier replies, changing requirements and process failures, while preserving buyer authority and meeting defined quality, latency, throughput and total cost limits?
+```sh
+cd backend && uv run pytest
+cd ../web && npm run check && npm test && npm run build
+```
 
-Use controlled structured-event replay with a fixed language component to isolate workflow faults, and real model calls to measure model-facing quality, structured-output failures, latency and cost. The revised proposal §§6–10 specify workload/failure/recovery checks, role and buyer-authority boundaries, deployment/release responsibilities and full-cost accounting. The formal ACC question, 40-episode split and 240-main-run design remain unchanged. Authentic access, independent labels, acceptance limits, one validated model and target-host rehearsal remain prerequisites. The 6 October measurements above remain zero-model fixture evidence; no buyer benefit, SAP superiority or live readiness follows from them.
+Running an old evaluation script writes its fixture result file; do not overwrite a published result merely to verify the source. Preserve a new run under a distinct reviewed output and compare its identity. A new real-model/GPU/acquisition run needs its own approved inputs, resources and finite limits.
+
+The [previous methods/results page](../../archive/2026-10-23-before-whole-system-cleanup/docs/assessments/ai_in_production/methods-and-results.md) is preserved byte-for-byte. No independent results or production-readiness claim has been added.

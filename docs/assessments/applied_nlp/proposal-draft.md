@@ -1,33 +1,39 @@
-# Evidence-Grounded Supplier Discovery and Quotation Understanding
+# Autonomous Supply Market Research and Commercial Sourcing
+
+Applied NLP · Applied NLP study: supplier retrieval and quotation conditions
+
+Mohammad Abu Jafar · Professor Artem Shelmanov
 
 ## Motivation and objectives
 
-Procurement requests, quotations and supplier messages express the same commercial fact in different language, and critical conditions are often embedded in prose. “Ten-day delivery” may apply only above a 500-unit MOQ, while a requested quantity is 200. A conventional extraction system can preserve the number and lose the condition, causing a commercially unsafe comparison. This project asks whether evidence-constrained language processing improves sourcing understanding by preserving values, conditions, uncertainty and exact support.
+I will evaluate and complete Saqr’s existing component for matching procurement requests to supplier evidence and reading quotation conditions. The initial retrieval study uses the existing English-language Dubai event-photography benchmark. A quotation may promise delivery within ten days only after the buyer selects the photographs; the system must preserve that condition.
 
-The objectives are to build a grouped sourcing-document corpus and annotation guide; extract request, condition and quotation fields; retrieve passages relevant to a commercial claim; compare simple and stronger grounded baselines; and measure field accuracy, retrieval quality, source support and unsupported conclusions. The contribution is language understanding and grounding, independent of live supplier email and independent of the number of agents or tools in Saqr.
+The study asks whether meaning-based search and reranking improve supplier retrieval, and whether requiring supporting passages improves quotation interpretation. It reuses the sourcing application rather than building a separate system for a fixed dataset.
 
 ## Expected impact
 
-The immediate benefit is a sourcing record that buyers can challenge: each material field links to the passage that supports it, conditional terms remain conditional, and missing information remains unknown. Better retrieval and extraction should reduce manual document comparison while avoiding false certainty. The research value is a focused evaluation of how grounding changes error type in a realistic applied NLP workflow.
+A buyer should be able to enter a new request, inspect supplier evidence and see current quotation terms with unresolved questions. The experiments assess retrieval and interpretation. Supplier qualification, availability and purchasing decisions remain separate.
 
 ## Proposed approach and data
 
-The study uses permitted request documents, quotations and replayed supplier messages. Records will be grouped by case and supplier before splitting so near-duplicate revisions cannot leak across development, validation and test. Labels cover requirements, quotation fields, conditions, relations, evidence spans and unsupported conclusions. Model-assisted candidate labels may accelerate annotation, but independently reviewed labels are the ground truth.
+BM25 provides word search. The existing sentence-transformers/all-MiniLM-L6-v2 encoder adds meaning-based search, and Xenova/ms-marco-TinyBERT-L-2-v2 reorders the retrieved passages. TinyBERT already runs locally. The existing offline comparison also retains Xenova/ms-marco-MiniLM-L-6-v2 as a larger reranker; this is distinct from the MiniLM encoder.
 
-Retrieval compares lexical ranking with semantic/hybrid ranking. Extraction compares a direct structured baseline with an evidence-constrained method that must retain an exact passage for every material value. Conditions such as MOQ-qualified lead time are represented explicitly. A small classifier or reranker will be added only if enough reviewed labels exist and development results justify it. The fixed replay design keeps the study runnable without live supplier communication.
+The local configuration names IFM/K2-Horizon-375B-A23B; its exact served revision must be recorded before experiments. I will reuse Saqr’s request and quotation contracts. Code copies explicit commercial tables and checks arithmetic; K2 reviews ambiguities and extracts terms from prose. Table parsing will not be presented as model extraction.
+
+Data will combine permitted historical requests and quotations with public supplier service pages and catalogues. Historical quotation cases must match the declared study scope or be reported separately. Sources retain their dates, origins and use restrictions. Directory records provide starting evidence, not relevance labels. Confidential records require permission for the receiving model provider.
+
+The retrieval target remains 50 independently judged request families: 20 development and 30 held out, with two grouped paraphrases each. This does not mean that 50 historical quotation cases are available. Reviewers will label supplier relevance and quotation conditions before seeing system outputs. Related cases, threads and revisions stay together; future replies remain hidden at earlier decision points. Actual source counts, extraction sample size and reviewer participation must be recorded before test execution.
 
 ## Evaluation
 
-Retrieval uses recall@k and mean reciprocal rank, with errors grouped by synonym, condition, revision and distractor. Extraction uses exact field accuracy and precision/recall where span labels support it. Grounding uses source-support rate and the count of unsupported conclusions. Grouped held-out cases stay untouched until the protocol and labels are frozen. Planned ablations remove passage constraints, condition representation and semantic normalization separately.
+Three measures answer the study questions. Supplier recall@8 measures how many independently labelled relevant suppliers appear within the first eight retrieved source records in each collection. Duplicate records do not earn extra supplier credit. The denominator is the relevant suppliers in that frozen, permitted collection, not all suppliers in the market.
 
-Development-fixture results currently verify the runner only. They do not support a final research claim because the examples are author-created and not independently reviewed. Authentic-data results, confidence intervals where feasible and a concrete error analysis will replace the fixture-only evidence in the final report.
+nDCG@8 measures whether suppliers with higher human relevance grades appear earlier, using grades from zero to three and the same record cutoff. I will compare BM25, hybrid search, hybrid plus TinyBERT and hybrid plus the larger MiniLM reranker, retaining the matched word-search controls. The existing gates require at least 0.05 additional recall for hybrid and 0.03 additional nDCG for reranking, with the paired 95% interval above zero and the existing evidence and non-regression checks.
+
+Critical-condition F1 measures whether extracted values retain their units, currency and qualifying conditions. Direct and source-constrained K2 methods receive the same quotation or message prefix, model and limits. Human reviewers judge both against the source; a missing citation alone does not make a correct direct extraction wrong. Citation accuracy is checked separately. The proposed practical threshold is a 0.05 increase in family-averaged F1 without more false critical claims.
+
+Cases are not selected because a method succeeds or because five relevant suppliers exist. No-match cases, missing judgments, failures and unknowns remain visible. Results and uncertainty are grouped by request family; paraphrases are not independent cases. Historical and independently written public-source requests are reported separately. Cost, latency and error examples support the three main measures. A negative result is retained; no experiment automatically changes the application.
 
 ## Expected deliverables
 
-1. A permission-tracked grouped document corpus and data card.
-2. An annotation guide with independent-review and disagreement procedure.
-3. Reproducible lexical, semantic/hybrid, direct-extraction and evidence-constrained baselines.
-4. Evaluation tables, ablations, error analysis and limitations.
-5. A Saqr demonstration showing requirement correction, conditional terms, quotation revision, source inspection and a supported or incomplete comparison.
-
-The operational Saqr application is shared infrastructure with the concurrent AI in Production project. The assessed NLP contribution remains the language pipeline, dataset and evaluation. Cross-course reuse, collaborators and AI assistance will be disclosed under faculty conditions.
+I will deliver the reusable request-to-evidence and quotation component, permitted data and split manifests, annotation guide, frozen settings, two comparison tables and error analysis. An unseen-request demonstration will replace the input and document collection without hard-coded supplier answers. Live correspondence, GPU serving and new model training remain separate work.

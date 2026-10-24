@@ -1,7 +1,9 @@
+// Dated approval evidence uses exact preserved pre-cleanup bytes.
+// Actual current files are checked independently in whole-system-cleanup.test.js.
 import {renderWorkspaceNavigation} from '../src/components/workspace-shell.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeWholeSystemCleanup as readFileSync} from './helpers/before-whole-system-cleanup.js';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {projectEntryPath, projectReturnPath} from '../src/ai-project/navigation.js';
@@ -24,10 +26,11 @@ Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/govern
 Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.4-editorial-adoption-2026-10-20/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
 Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.5-simple-example-2026-10-20/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
 Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.6-course-adoption-2026-10-23/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
+Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/implementation/production-v2.6-alignment-2026-10-23/ACTIVE_COPY_MANIFEST.json', import.meta.url))).files);
 const snapshot = JSON.parse(readFileSync(new URL('../../docs/governance/implementation/ai-project-copy-2026-10-08/SNAPSHOT.json', import.meta.url)));
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 
-test('the independent bundle contains every controlled source, style, asset and export', () => {
+test('historical approval snapshot: the independent bundle contains every controlled source, style, asset and export', () => {
   for (const [path, file] of Object.entries(snapshot.files)) {
     const bytes = readFileSync(new URL(path, bundle));
     if (approved.files[path]) { assert.equal(hash(bytes), approved.files[path].sha256, path); continue; }
@@ -40,7 +43,7 @@ test('the independent bundle contains every controlled source, style, asset and 
   }
 });
 
-test('copied data retains the approved Master, all five documents and independent course bodies', () => {
+test('historical approval snapshot: copied data retains the approved Master, all five documents and independent course bodies', () => {
   const context = {window:{}};vm.createContext(context);
   vm.runInContext(readFileSync(new URL('project-data.js', bundle), 'utf8'), context);
   const catalog = context.window.MAAI_PROJECTS;
@@ -62,7 +65,7 @@ test('copied data retains the approved Master, all five documents and independen
   assert.equal(hash(source),hash(originalMaster));
 });
 
-test('active source lock includes the component core while preserving prior approved bytes',()=>{
+test('historical approval snapshot: active source lock includes the component core while preserving prior approved bytes',()=>{
   const lock=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.5/SOURCE_LOCK.json',import.meta.url)));
   for(const item of [{path:lock.canonicalPath,sha256:lock.canonicalSha256},lock.componentCore,lock.previousReference]){
     assert.equal(hash(readFileSync(new URL('../../'+item.path,import.meta.url))),item.sha256);
@@ -73,7 +76,7 @@ test('active source lock includes the component core while preserving prior appr
   assert.match(core,/Marketing & Media is the user-selected first pilot category/);
 });
 
-test('project entry and return preserve the originating case or Settings page', () => {
+test('historical approval snapshot: project entry and return preserve the originating case or Settings page', () => {
   for (const origin of ['/?view=case&id=case_123&tab=evidence&supplier=supplier_9','/?view=settings&workspace=academic&section=sources','/?view=desk&region=Sharjah']) {
     const entry = new URL(projectEntryPath(origin), 'https://saqr.local');
     assert.equal(entry.pathname, '/src/ai-project/index.html');
@@ -84,7 +87,7 @@ test('project entry and return preserve the originating case or Settings page', 
   for (const unsafe of [null, '//example.com', 'https://example.com', '/src/private', '/\\example.com', 'javascript:alert(1)']) assert.equal(projectReturnPath(unsafe), '/?view=desk');
 });
 
-test('entry loads only local project modules and the five preserved PDF targets are real exports', () => {
+test('historical approval snapshot: entry loads only local project modules and the five preserved PDF targets are real exports', () => {
   const html=readFileSync(new URL('index.html',bundle),'utf8');
   assert.doesNotMatch(html,/4173|4326|AIBrain_2026_Fall|experience\.js|learning-engine\.js/);
   for(const [,path] of html.matchAll(/(?:src|href)="([^"#][^"]+)"/g)) {
@@ -96,7 +99,7 @@ test('entry loads only local project modules and the five preserved PDF targets 
 });
 
 
-test('AI project frame has the same workspace destinations and current reference without changing documents',()=>{
+test('historical approval snapshot: AI project frame has the same workspace destinations and current reference without changing documents',()=>{
   const html=readFileSync(new URL('index.html',bundle),'utf8');
   for(const view of ['desk','cases','suppliers','quotations','knowledge','settings']) assert.ok(renderWorkspaceNavigation({project:true}).includes('/?view='+view),view);
   assert.match(html,/aria-label="Saqr navigation"/);
@@ -107,7 +110,7 @@ test('AI project frame has the same workspace destinations and current reference
   assert.match(shell,/@media print\{#workspace-header,#workspace-navigation,\.project-contextbar\{display:none!important/);
 });
 
-test('current methods metadata matches the current master and component lock',()=>{
+test('historical approval snapshot: current methods metadata matches the current master and component lock',()=>{
   const lock=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v2.6/SOURCE_LOCK.json',import.meta.url)));
   const context=vm.createContext({window:{}});
   vm.runInContext(readFileSync(new URL('sourcing-production-data.js',bundle),'utf8'),context);

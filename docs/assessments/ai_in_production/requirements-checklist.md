@@ -1,27 +1,27 @@
-> **Current submission source · approved 23 October 2026:** [Master Proposal v2.6](../../reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md) is the intended main AI in Production submission. The [previous eleven-section course draft](archive/2026-10-19-course-draft/proposal-draft.md) is preserved as history under Supporting. Academic plan and Applied NLP bodies remain unchanged. Faculty acceptance of the structure and submission are still pending. Existing checklist rows below retain the previous course mapping; they are not a faculty-agreed mapping of the thirteen-section Master.
+> **Course alignment · 23 October 2026:** Master v2.6 remains the intended main AI in Production submission. This checklist traces its thirteen sections to the eleven supplied course requirements and the aligned course companion. Faculty acceptance and submission remain pending.
 
-# AI in Production requirements-to-evidence checklist
+# AI in Production requirements and acceptance evidence
 
-Updated 19 October 2026 to match the revised eleven-section proposal and original AI Project tab. “Wording updated” is not implementation acceptance, a research result or faculty approval.
+| Official requirement | Master v2.6 | Course companion | Evidence or remaining gate |
+|---|---|---|---|
+| 1 Title and team | §§1,6 | §1 | Mohammad is proposed lead/operator; buyer, data owner and independent reviewer must accept their roles. |
+| 2 Problem definition | §2 | §2 | Preserve documented competitor overlap; observe three development cases with two buyers before a buyer-benefit claim. |
+| 3 Objectives and outcomes | §§3,9,13 | §3 | Concrete timing/cost, shared limits, readiness/drain, release/recovery and executable controller deliverables; design targets remain unmeasured. |
+| 4 Users and use case | §§4,7 | §4 | Five roles, one case, direct entry, buyer authority, source-linked outputs; initial endpoint is quotation readiness/decision package. Live Outlook and final notices are later. |
+| 5 AI approach | §§5,12 | §5 | One Model Service; deterministic gates/arithmetic. Independent NLP retrieval/extraction/condition tests remain a separate assessment. |
+| 6 Deployment and governance | §6 | §6 | 2 vCPU/4 GiB/80 GiB candidate and IFM API reference; planned bounded two-GPU class track; actual host/terms/limits still gates. |
+| 7 Architecture | §§5,7; notes A–C | §7 | Existing workflow, queue, budgets and native evidence. Atomic shared admission and readiness/drain are work to complete, not measured readiness. |
+| 8 Lifecycle | §8; notes B,C | §8 | Pin versions and permissions; extend fixture-only run contracts only if needed; rehearse restore/rollback preserving newer data and usage. |
+| 9 Monitoring/evaluation | §9; note D | §9 | 40 episodes (12/8/20), 240 main runs and 80 existing outputs second-scored. Missing executable four-arm runner, independent labels and target-host evidence remain explicit. |
+| 10 Security/privacy | §10 | §10 | Current access before context/dispatch/publication; changed rights/mandates stop stale work. Team identity cannot come from directory labels. |
+| 11 Cost/resources | §11 | §11 | Retain USD 400 ceiling (200/100/60/40), reconcile earlier/unknown use; class resources and full operating effort separate. No new spending authority. |
 
-| Official section/rubric | Tailored proposal / evidence | Current boundary |
-|---|---|---|
-| 1. Title and team | Proposal §1; student, course and proposed work ownership. | Wording updated; collaborators, participating buyer and independent reviewer remain unconfirmed. |
-| 2. Problem definition | §2; Deloitte context, documented SAP/Keelvar overlap, full-case delegation/direct specialist entry/inspectable decisions. | Local buyer baseline and practical benefit remain unproven; no SAP superiority claim. |
-| 3. Objectives/outcomes | §3; deployment, load, delayed replies, changes, failures, buyer authority and operating limits. | Acceptance limits, validated runtime model and measured feasibility still need to be frozen. |
-| 4. Users/use case | §4; all five agents, buyer visibility/control, autonomous routine exchanges and worked method. | Full Outlook/communications loop remains planned; approved decision notices are a separate extension beyond quotation readiness. |
-| 5. Why AI / harnesses | §5; northbound buyer interface, southbound tools, shared Model Service, role contracts and deterministic gates. | One runtime model must be validated; role names do not imply separate models or servers. |
-| 6. Deployment/governance | §6; proposed host, shared API/case worker, separate finite collection mode, owners and staged release. | Target-host wiring, capacity, authentication/TLS and deployment rehearsal remain release gates. |
-| 7. Architecture | §7; current state, role proposal, context assessment, ACC, workflow validation, tool outcome and audit. | Implementation and authority limits remain explicit; the model cannot grant its own permissions. |
-| 8. MLOps/LLMOps | §8; source admission, labels, versioned candidate, replay, release/recovery and monitoring. | Existing local controls require target-environment acceptance; automated training/learning remains later work. |
-| 9. Monitoring/evaluation | §9; model-serving and runtime checks, buyer-value checks and unchanged 40-episode / four-variant / 240-main-run controller design. | The 6 October replay used zero runtime model calls. Authentic cases, independent labels, real-model measurements and main controller study remain pending. |
-| 10. Security/privacy | §10; case access, untrusted evidence, current mandate, recipients, confidential offers, external actions and accountable owners. | Live credentials, permissions, target authentication/TLS and controlled release remain separate prerequisites. |
-| 11. Cost/resources | §11; five-role model/tool use, failures/incomplete work, sources, mailbox, infrastructure and buyer/reviewer effort. | Preserve the USD 400 allocation and 110–155-hour planning estimate; these do not prove feasibility or authorize spend. |
+## Current engineering result
 
-## Later supplied milestones
+The completed 23 October Saved-only trial passed complete/current text-support review for 26/26 material statements. Its outcome remained Partial, with two public candidate proposals and two local leads. No handover, supplier qualification, independent retrieval benefit or production readiness follows. See [measured result](../../governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json).
 
-The 3 October LMS calendar lists Architecture (15 Oct), Implementation v1 (29 Oct), Final (18 Nov) and Beta results (29 Nov), with display timezone unspecified. Detailed instructions for those later milestones are not locally available, so this package does not invent their format or acceptance criteria.
+## Preserved boundaries
 
-## Preserved material
+The locked Master, both research questions/course separation and the ACC question, 98-row mapping, saved choices, percentages, widths, Applied NLP body and existing exports remain unchanged. Class/lab work does not add product features; new prefix-caching, training, extra roles and live Outlook remain outside the first milestone.
 
-The master, Applied NLP and supporting appendix are unchanged. Dated measured results in `methods-and-results.md` remain intact. PDF/PPT downloads retain previous approved exports; defense slides/demo notes have not been regenerated by this text update.
+The supplied LMS schedule remains dated source material. Actual class dates, serving depth and faculty acceptance must be confirmed; this alignment invents no deadline or new assignment requirement.

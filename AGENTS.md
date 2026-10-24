@@ -8,6 +8,13 @@ The formal research title remains **Autonomous Supply Market Research and Commer
 
 The active Master Proposal is `docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md`. Its SHA-256 is recorded in `docs/governance/reference-v2.6/SOURCE_LOCK.json`. Master v2.5 is archived at `docs/reference/archive/v2.5/`; v2.4 is archived at `docs/reference/archive/v2.4/`; v2.3 is archived at `docs/reference/archive/v2.3/`; v2.2 is archived at `docs/reference/archive/v2.2/`; v2.1 is archived at `docs/reference/archive/v2.1/`; v2.0 is archived at `docs/reference/archive/v2.0/`; v1.10 remains archived at `docs/reference/archive/v1.10/`. Original versioned sources and locks remain preserved. The approved Master records hybrid/TinyBERT as implemented and enabled for the separately approved local trial; independent quality promotion and deployment remain pending. Proposal approval does not authorize wider runtime changes. The brand authority is `brand/BRAND_LOCK.json`.
 
+## Current precedence · whole-system documentation cleanup, 23 October 2026
+
+- Master v2.6 is active. Current implementation/status/runbook are the present account; dated repair entries below preserve their original approval scope and failures.
+- The last Saved-only functional trial passed 26/26 complete current statement review and returned Partial. It did not establish independent quality, supplier qualification or available handover.
+- Completed trial-specific Start/Continue allowances, action counts and deadlines below are historical and grant no new execution authority. Durable privacy, access, source, accounting and buyer-authority invariants still apply; later explicit bounded approvals supersede earlier defaults only within their scope.
+- Do not append another full trial narrative to every current guide. Update the current status once and link exact dated governance evidence. Preserve old references and original locks.
+
 ## Architecture diagram style · locked 21 October 2026
 
 - All new or revised Saqr architecture explanations and diagrams must follow `docs/design/architecture-style/STYLE_LOCK.json` and its hash-pinned `reference.svg` / `reference.png`. Human guide: `docs/design/architecture-style/index.html`.

@@ -1,0 +1,23 @@
+{
+  "status": "separate_design_required_not_implemented",
+  "finding": "A22",
+  "mappedExistingWork": [
+    "F0.2",
+    "N01.1",
+    "B04.1"
+  ],
+  "decisions": [
+    "D4 provider/host terms",
+    "D5 data ownership and permissions"
+  ],
+  "acceptance": [
+    "Inventory outbound tasks and exact case fields sent; separate local research processing from external provider dispatch.",
+    "Data Owner decisions must name permitted data classes, purposes and processors; native case grants alone do not supply that decision.",
+    "Design one explicit pre-dispatch admission/minimization check at the existing Model Service boundary. Preserve permitted constructed/redacted workflows and local private retrieval.",
+    "Test all affected tasks with harmless canaries: denied data stops before dispatch/charge; permission/source/configuration changes stop queued or late output; permitted minimal context still works."
+  ],
+  "exclusions": [
+    "No new runtime guard/schema or source authorization applied by this audit.",
+    "No real confidential/provider/GPU experiment; no change to 40 episodes, 240 main runs, course choices or budget."
+  ]
+}

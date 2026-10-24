@@ -1,0 +1,1 @@
+Preserved source snapshot before the proposed whole-system cleanup. Original relative links retain their original source context, recorded in MANIFEST.json. These files are historical source, not active run instructions. No original bytes were edited.

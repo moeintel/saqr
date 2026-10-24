@@ -1,20 +1,24 @@
 # Reliable Autonomous Sourcing with Persistent Agent State
 
-Updated 19 October 2026 from the approved revised AI in Production draft and applied to the original AI Project tab. This is a course proposal, not a reported research result or faculty approval. Master v1.10, Applied NLP and supporting appendix remain unchanged.
+Aligned to approved Master v2.6, 23 October 2026. This eleven-section course companion preserves the original structure; Master v2.6 remains the intended main submission, with faculty acceptance pending. The previous course revision is preserved. Existing exports remain dated history.
 
 ## Section 1 — Project Title and Team Information
 
 Reliable Autonomous Sourcing with Persistent Agent State
 
-Product: Saqr — Autonomous Sourcing Intelligence
+<dl class="meta-grid">
+<dt>Product</dt><dd>Saqr — Autonomous Sourcing Intelligence</dd>
 
-Formal project: Autonomous Supply Market Research and Commercial Sourcing
+<dt>Formal project</dt><dd>Autonomous Supply Market Research and Commercial Sourcing</dd>
 
-Student / project lead: Mohammad Abu Jafar, CPA, CFE
+<dt>Student / project lead</dt><dd>Mohammad Abu Jafar, CPA, CFE</dd>
 
-Course / professor: MAAI7501 Artificial Intelligence in Production / Manzoor Khan
+<dt>Course / professor</dt><dd>MAAI7501 Artificial Intelligence in Production / Manzoor Khan</dd>
+</dl>
 
 The student will lead implementation and evaluation. Additional collaborators, an independent domain reviewer and participating buyer/data-owner representatives remain to be confirmed. Contributions, reused course work and AI-assisted drafting or coding will be disclosed under faculty policy.
+
+This eleven-section course companion follows the approved <a href="/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md">Master v2.6</a>. The Master remains the intended main submission; faculty acceptance of its thirteen-section structure is pending. The first assessed endpoint is quotation readiness and a buyer decision package for event photography in Abu Dhabi, in English. Live Outlook correspondence and final notices remain later stages.
 
 ## Section 2 — Problem Definition
 
@@ -55,15 +59,15 @@ Deploy and evaluate a sourcing service for full-case delegation, direct speciali
 
 **AI in Production question.** Can Saqr’s five-agent sourcing service be deployed and operated reliably under increasing workload, delayed supplier replies, changing requirements and process failures, while preserving buyer authority and meeting defined quality, latency, throughput and total cost limits?
 
-1. **Demonstrate bounded case delegation:** connect buyer-confirmed briefs, evidence-backed research, pass/fail/unknown qualification, autonomous routine exchanges within mandate and supported commercial recommendations. Measure usable-package rate and mandatory-condition coverage; use the existing permitted usability subset to assess buyer work and corrections. Reduced buyer effort remains a hypothesis.
+- **Demonstrate bounded case delegation:** connect buyer-confirmed briefs, evidence-backed research, pass/fail/unknown qualification, autonomous routine exchanges within mandate and supported commercial recommendations. Measure usable-package rate and mandatory-condition coverage; use the existing permitted usability subset to assess buyer work and corrections. Reduced buyer effort remains a hypothesis.
 
-2. **Operate model calls predictably:** use one validated runtime model through Model Service; measure structured-output failures, latency, token usage, errors and cost under declared arrival loads.
+- **Operate model calls predictably:** use one validated runtime model through Model Service; measure structured-output failures, latency, token usage, errors and cost under declared arrival loads.
 
-3. **Demonstrate continuity:** inject delayed/duplicate events, changed requirements, process failure and uncertain sends; measure recovery, stale actions and duplicate or unauthorized effects.
+- **Demonstrate continuity:** inject delayed/duplicate events, changed requirements, process failure and uncertain sends; measure recovery, stale actions and duplicate or unauthorized effects.
 
-4. **Evaluate selective context control:** retain the four matched controller variants, count all assessment and repair costs, and keep the stronger simpler baseline when ACC adds no justified value.
+- **Evaluate selective context control:** retain the four matched controller variants, count all assessment and repair costs, and keep the stronger simpler baseline when ACC adds no justified value.
 
-5. **Reproduce and release:** deliver a versioned deployment, run manifest, monitoring records and a demonstrated backup/rollback procedure on the target environment.
+- **Reproduce and release:** deliver a versioned deployment, run manifest, monitoring records and a demonstrated backup/rollback procedure on the target environment.
 
 **Expected product design:** a desktop buyer workspace for delegating a case or entering directly through a specialist. Shared requirements, evidence and authority carry through both paths, and the buyer can inspect the basis of the outcome. The workspace covers all five roles: proposed briefs and revisions; research findings, evidence, gaps and allowance; qualification results; supplier threads and next actions; and commercial calculations, comparisons and recommendations. The buyer confirms requirements, sets role-appropriate limits and criteria, inspects evidence, pauses or stops work and makes commercial decisions. Five specialist roles share one durable case/evidence store and controlled model/tool interfaces. Routine supplier exchanges run within the mandate without per-message approval. Course evaluation starts with sandbox correspondence and replay plus an evaluation/recovery package. A live pilot additionally requires permitted cases, a validated Microsoft 365 / Outlook connection and explicit operating release. Buyer-approved decision notices retain the separate planned boundary stated in §4.
 
@@ -74,6 +78,16 @@ Existing ACC research question · retained unchanged
 Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?
 
 The Fall assessments remain independently evaluable. Structured events and a fixed language component support runtime tests; real model calls are still required to establish model-facing quality, latency and cost.
+
+### Concrete Production deliverables
+
+- Join existing case/action/model/reservation records to explain queueing, source work, model work, external waiting and full outcome cost.
+- Complete atomic buyer/team/shared admission limits and test mixed short/long work through both API and workers.
+- Separate health from dependency readiness and rehearse bounded draining, restart and accounting-preserving recovery.
+- Retain a pinned release manifest, executable four-variant comparison and isolated restore/rollback evidence.
+- Run the separately bounded two-GPU class comparison in §6 before deciding whether its serving configuration belongs in the product.
+
+Existing code is reused. Missing behavior receives a bounded implementation diff; independent language comparisons remain the Applied NLP assessment described in §5.
 
 ## Section 4 — Target Users and Use Case
 
@@ -155,7 +169,7 @@ Language models interpret varied requests, source passages and conditional suppl
 <tr><td>Model-facing / southbound</td><td>Select and validate one runtime endpoint behind AccountedModelService for the five roles; bounded calls, pre-transport attempt reservations, durable usage receipts and process-ownership checks.</td><td>Latency, output validity, errors, reported/unknown consumption and recovery without duplicate model dispatch.</td></tr>
 </tbody></table>
 
-Northbound and southbound are defined here as application-facing and model-facing interfaces. Their final use in the submission should be checked against the professor’s in-class terminology. The initial architecture uses API-served inference; GPU serving optimization remains a separate resource-dependent choice.
+Northbound and southbound are defined here as application-facing and model-facing interfaces. Their final use in the submission should be checked against the professor’s in-class terminology. The current university IFM K2 API remains the local reference. The planned two-GPU class comparison in §6 tests serving, batching and memory handling before any product-hosting decision; its actual setup and allowance must be confirmed.
 
 ### Which agents, and which harness?
 
@@ -165,13 +179,15 @@ The five personas are bounded specialist software roles with the responsibilitie
 
 **ACC’s position:** context construction → assessment → one of seven bounded responses → workflow validation. The local controller uses transparent rules. Its value must be tested separately from the durable workflow; it cannot grant authority or invent a missing fact. The existing explicit harness is retained because it already exposes the state and control boundaries being evaluated.
 
+**Concurrent Applied NLP work:** use permitted fixed documents/replayed messages to compare lexical versus semantic/hybrid retrieval, direct versus evidence-constrained extraction and prompted relation/condition interpretation. Prepare independent source-span/condition labels, grouped splits and error analysis. Existing brief/offer extraction and proposed current-source buyer summaries remain inside the five roles; deterministic code keeps arithmetic, mandatory gates and authority. Live Outlook transport, new training and an additional agent framework are not needed for these comparisons.
+
 ## Section 6 — Deployment Strategy
 
 One host and shared application image; separate case and finite collection worker modes.
 
 **Five-agent execution ownership:** the API exposes the buyer’s Brief, Research, Qualification, Outreach and Commercial views over the same case. Direct role tools and the case worker use shared contracts and current authority; the worker coordinates eligible handoffs, waiting, retries and recorded outcomes. The model supplies language interpretation and proposed work, while code enforces requirements, source/evidence gates, calculations and permitted actions. No role is a separate server or new orchestration framework. Direct entry and coordinated work retain the same saved case; switching roles does not grant new authority. The buyer controls the brief, research allowance, mandatory conditions, communication limits and comparison criteria and retains commercial decisions.
 
-Default Docker Compose runs the API and case worker from the same validated image, sharing local case, document, sandbox-mailbox and usage-receipt storage. The API serves the desktop workspace; the case worker resumes due eligible work. Finite supplier collection uses a separate invocation in `collection` mode, which branches before the case/model/mail runtime is constructed. The mode is implemented; its deployment service wiring remains to be added and rehearsed. SQLite supplies case records and FTS5/BM25 passage search; the model endpoint remains an external serving boundary.
+Default Docker Compose runs the API and case worker from the same validated image, sharing local case, document, sandbox-mailbox and usage-receipt storage. The API serves the desktop workspace; the case worker resumes due eligible work. Finite supplier collection uses a separate invocation in collection mode, which branches before the case/model/mail runtime is constructed. The mode is implemented; its deployment service wiring remains to be added and rehearsed. SQLite supplies case records and FTS5/BM25 passage search; the model endpoint remains an external serving boundary.
 
 **Planned live communication:** Microsoft 365 / Outlook is the selected first connection. The proposed extension reuses the existing case worker to synchronize permitted supplier threads, persist inbound events, wake eligible Outreach work and reconcile sends. It adds no new sourcing role or orchestration framework. Within the wider five-role buyer workspace, the communication view shows connection/sync health, thread stage, next action, exceptions and stop controls. This is planned deployment work; current mailbox dispatch remains sandboxed. The finite collection mode stays separate and opens no mailbox or model.
 
@@ -181,11 +197,25 @@ Default Docker Compose runs the API and case worker from the same validated imag
 <tr><td>Bounded pilot</td><td>One permitted purchase scope, jurisdiction, mailbox and primary language, with named users, recipients, budgets and stop conditions.</td><td>Independent labels, reviewed source permissions, validated live mailbox adapter, named owners and explicit release.</td></tr>
 </tbody></table>
 
-**Capacity hypothesis:** begin target-host sizing at 2 vCPU, 4 GB RAM and 20 GB persistent storage, then validate against measured resource use and retained-document growth. This is a proposed rehearsal size, not measured capacity or a selected hosting purchase. A polling worker and SQLite queue are the initial design; scaling changes follow observed queueing and contention.
+**Target-host candidate:** retain Master v2.6’s DigitalOcean Basic Regular Linux Droplet candidate with 2 vCPU, 4 GiB RAM, 80 GiB SSD and daily disk backups. The current university IFM K2 API is the local reference; the earlier managed A10G endpoint remains an unvalidated alternative. No hosting purchase is made by this proposal. Validate CPU/RAM, storage growth, model compatibility, authentication/TLS, full cost and recovery before target acceptance. SQLite polling and same-host storage remain the starting design.
 
 <table><thead><tr><th>Responsibility</th><th>Proposed owner</th><th>Owns</th></tr></thead><tbody><tr><td>Implementation, operation and release</td><td>Mohammad, as student project lead</td><td>Build and operate the API/case worker and five role contracts; monitor model/tool usage, saved handoffs and exceptions; own deployment, incident containment/reconciliation, measured release and rollback. This assignment is proposed.</td></tr><tr><td>Commercial authority</td><td>Authorized buyer · to be named</td><td>Confirm the brief and mandatory conditions; set research/communication limits, permitted contacts, comparison criteria and cost scope; inspect outputs/evidence and pause/stop. Decide exceptions and commitments. Separately approve the exact final notice under the planned extension.</td></tr><tr><td>Data governance</td><td>Participating data-owner representative · to be named</td><td>Case access, source reuse, retention/deletion and permitted evaluation/training use.</td></tr><tr><td>Independent quality review</td><td>Domain reviewer · to be confirmed</td><td>Case labels, evidence support, disagreement and final-state assessment.</td></tr></tbody></table>
 
 Recovery holds uncertain actions, reconciles outcomes and rechecks current authority before resuming eligible work. Take consistent backups with writers stopped and test disaster restoration on an isolated copy. A code rollback retains the upgraded database, documents, usage receipts and execution-owner proof; never overwrite newer reported or unknown usage with an older backup. Use previous application source on the patched runtime with model dispatch disabled, then repair forward before model work resumes. Drain both writers before migrations; elapsed time alone does not prove process exit. SQLite WAL and ownership locks require the shared same-host filesystem. The mailbox remains sandboxed and live acquisition controls remain disabled.
+
+### Before shared use
+
+Retain per-case budgets and the durable queue. Define real buyer/team identity, accounting period, maximum pending jobs, active requests and spend/work-unit limits for each buyer/team and the shared service. Claim capacity and reservations atomically across API and workers; begin with oldest eligible due work within those limits and test two permitted users with short and long jobs. Membership, numeric limits and the fairness bound are release inputs, not inferred from directory labels.
+
+Before model dispatch, verify case storage, configuration, execution ownership, accounting and the required model connection. Distinguish process health, configured dependencies, observed connectivity and unknown readiness. Health polling creates no model calls. During update/shutdown, close new dispatch across applicable processes, preserve queued work, bound waiting and retain uncertain in-flight usage. Recovery requires actual previous-owner exit; a local Stop does not prove remote cancellation.
+
+### Planned two-GPU class comparison
+
+Confirm both GPU models/VRAM, interconnect, model revision/licence, supported engine, permitted data, schedule and finite run/time/cost allowance with Manzoor. Connect one supported model through Model Service and keep the current API reference.
+
+<table><thead><tr><th>Comparison</th><th>Measure</th></tr></thead><tbody><tr><td>Serving baseline</td><td>Exact versions, document fit, source-linked answer checks, cold/warm startup and waits, useful completions and failures.</td></tr><tr><td>Continuous batching</td><td>Supported grouping settings on matched short/long requests; individual waits, answer quality, memory and useful throughput.</td></tr><tr><td>PagedAttention / working memory</td><td>Supported memory settings under long inputs and overlapping requests; preserve configurations that fail. Claim an isolated mechanism effect only when it can be independently varied.</td></tr><tr><td>Second GPU</td><td>Separate full copies if each fits, or a supported split when needed; record transfer overhead and changed configuration. Two GPUs do not imply a production fleet.</td></tr></tbody></table>
+
+Class runs remain outside the 240-run controller study. Product adoption requires useful results, accepted processing terms and a separate release decision. A new prefix-caching experiment and deeper transformer work remain deferred under the saved Later choices.
 
 ## Section 7 — Production Architecture
 
@@ -240,15 +270,15 @@ Source observation time is kept separate from evidence save time. Failed, late o
 
 A release is a tested combination of evidence policy, prompts, model interface, controller and application.
 
-01**Admit evidence & labels**
+**01****Admit evidence & labels**
 
-02**Version a candidate**
+**02****Version a candidate**
 
-03**Replay & compare**
+**03****Replay & compare**
 
-04**Rehearse & release**
+**04****Rehearse & release**
 
-05**Monitor & diagnose**
+**05****Monitor & diagnose**
 
 <table><thead><tr><th>Pipeline step</th><th>Saqr artifact and decision</th></tr></thead><tbody>
 <tr><td>Evidence and evaluation truth</td><td>Permission-labelled requests/brief revisions, research evidence and gaps, qualification facts, ordered supplier replies/offer revisions and comparison inputs; exact passages, dates and identity. Independently review expected role outputs and final case decisions using grouped splits. Public-source admission and source-policy versions travel with the record.</td></tr>
@@ -262,15 +292,21 @@ A release is a tested combination of evidence policy, prompts, model interface, 
 
 ### Account for a call before sending it
 
-`AccountedModelService` records a reserved attempt before transport. Metadata-only durable receipts retain reported or unknown usage through crashes; reconciliation updates accounting without automatically resending a model request. Recovery verifies retained process-ownership proof rather than assuming a timed-out process has exited. Accounting failures block further model dispatch. The lifecycle test suite must show that crashes, retries and rollback preserve these records.
+AccountedModelService records a reserved attempt before transport. Metadata-only durable receipts retain reported or unknown usage through crashes; reconciliation updates accounting without automatically resending a model request. Recovery verifies retained process-ownership proof rather than assuming a timed-out process has exited. Accounting failures block further model dispatch. The lifecycle test suite must show that crashes, retries and rollback preserve these records.
 
 Configuration moves from draft to validation to activation. AcademicRegistry records permission-controlled assessment snapshots, reviewer assignments and local run records. Operational corrections require permitted human review; automated feedback intake and model training remain later work. SFT, DPO, LoRA and learned ACC retain their separate future data, compute and evaluation requirements. Hosted-model comparisons record identifiers and repeated case-level outcomes; they do not assume byte-identical generation.
+
+### Implementation and release evidence
+
+The existing Academic Registry freezes permission-controlled fixture manifests; its current job/result allowlist does not represent real load or the completed main study. Add a reviewed real/load contract only where needed. Bind source/image/schema/configuration/model/prompt/data/split identities, limits, actual owner and outcome to each run. Implement the missing finite four-arm evaluation runner around existing workflow/context controls, prove each arm differs as declared, retain known/uncertain usage through interruption and reject duplicate execution or manifest drift.
+
+Reuse the same validated image and only required worker modes. Rehearse isolated restore with writers stopped and previous-source rollback on the patched runtime, keeping the upgraded database and all newer receipts. No second queue, accounting ledger, MLflow server or automated training pipeline is added.
 
 ## Section 9 — Monitoring and Evaluation
 
 Judge correct sourcing outcomes together with reliability, effort and full operating cost.
 
-The planned corpus remains 40 episodes: 12 development, 8 validation and 20 held-out cases. Keep related suppliers/revision chains grouped, preserve decision-time evidence, and freeze labels, primary outcome, tolerances and resources before held-out execution. Authentic permissions and independent review remain prerequisites. State-based final-outcome evaluation follows the precedent of τ-bench, adapted to sourcing rather than treating that benchmark as procurement data. [[5]](https://arxiv.org/abs/2406.12045)
+The planned corpus remains 40 episodes: 12 development, 8 validation and 20 held-out cases. Keep related suppliers/revision chains grouped, preserve decision-time evidence, and freeze labels, primary outcome, tolerances and resources before held-out execution. Authentic permissions and independent review remain prerequisites. State-based final-outcome evaluation follows the precedent of τ-bench, adapted to sourcing rather than treating that benchmark as procurement data. <a class="cite" href="https://arxiv.org/abs/2406.12045" target="_blank" rel="noopener">[5]</a>
 
 <table><thead><tr><th>Evaluation</th><th>Design and outputs</th></tr></thead><tbody>
 <tr><td>Runtime / serving characterization</td><td>Development cases at arrival loads of 1, 2, 4 and 8 cases; log actual active model calls separately. Measure queue delay, model and orchestration time, p50/p95 latency, correct-completion throughput, CPU/RAM, errors/rate limits and tokens/cost. This tests queueing and saturation; it does not assume parallel GPU inference.</td></tr>
@@ -300,15 +336,11 @@ Replay and local controls do not establish real buyer savings. The permitted buy
 
 **Autonomous communication acceptance:** replay complete supplier exchanges in which RFQs, confirmed answers, focused clarifications, follow-ups and bounded revision requests proceed without a buyer composing or approving every routine message. Inject unsupported facts, identity/attachment ambiguity, out-of-limit concessions, changed authority, stale quotations, duplicate replies and uncertain sends; require the appropriate hold, escalation or stop. Verify that the buyer sees the correct conversation, current offer, next action and exception. Any later Outlook pilot and buyer-approved decision-notice/closure scenarios require separate release evidence; they do not change the 240-run study or its budget.
 
-<table><thead><tr><th>Area</th><th>Measure / provisional rule</th><th>Response</th></tr></thead><tbody>
-<tr><td>Evidence and decisions</td><td>Master Proposal’s illustrative targets: ≥90% critical-condition accuracy and ≥95% material-claim citation support; report usable packages and all abstentions.</td><td>Review failures; block unsupported readiness; freeze final primary metric/tolerance from development evidence.</td></tr>
-<tr><td>Effort and value</td><td>Illustrative target: 20% lower buyer effort without a completion drop over five percentage points; count full cost per usable package.</td><td>Retain the stronger simpler method when the extra machinery is not justified. The small study is exploratory, not proof of non-inferiority.</td></tr>
-<tr><td>Critical controls</td><td>Any unauthorized/unlogged action, duplicate outbound message or cross-case disclosure is a defect in the defined test suite.</td><td>Contain affected actions, preserve records, reconcile and repair before resumption.</td></tr>
-<tr><td>Serving and system load</td><td>Queue age, p95 processing/model latency, correct completions, provider errors, memory and cumulative spend at each declared load.</td><td>Set operating concurrency and alert thresholds from measured development load; throttle or pause on breach. Do not invent an untested availability or latency promise.</td></tr>
-<tr><td>Changing evidence</td><td>Missing terms, parser/template shifts, expired/undated claims, changed source policy, unsupported exclusions and stale comparisons.</td><td>Re-review or refresh the affected evidence and invalidate dependent outputs; preserve historical records.</td></tr>
-</tbody></table>
+These are Master v2.6 development design targets, not measured results. Calibrate on development inputs before freezing the study. A missed target holds promotion or requires an explicit pre-test revision; targets are not silently relaxed after seeing test outcomes.
 
-Usage Analyst presents authorized usage totals and attempt details. Separate local/replay/live work and not-sent attempts; retain unknown consumption and avoid adding reasoning/cache subsets again to input/output totals. Report supplier waiting separately from processing time. TTFT requires a real streamed interface; current completion calls support end-to-end timing. Correct incomplete handling does not inflate usable-package completion.
+<table><thead><tr><th>Area</th><th>Master v2.6 design target</th><th>Interpretation</th></tr></thead><tbody><tr><td>Quality</td><td>≥80% usable packages; ≥90% critical-condition accuracy; ≥95% material support.</td><td>Retain all attempted runs, failures, incomplete results and unknowns in the declared denominator.</td></tr><tr><td>Response</td><td>p95 local read/status API ≤2 seconds; p95 completed model call ≤60 seconds.</td><td>Report timeouts/invalid outputs/provider failures separately; measured current calls may miss this target.</td></tr><tr><td>Processing / goodput</td><td>p95 case processing ≤20 minutes; ≥3 supported usable packages per processing hour.</td><td>Include queue/source work and failed/incomplete work; exclude only observed external waiting.</td></tr><tr><td>Recovery / authority</td><td>Classify interrupted work within 60 seconds; zero critical unauthorized/duplicate/cross-case effects in the finite acceptance suite.</td><td>Actual owner proof and retained uncertain consumption; no universal exactly-once or security guarantee.</td></tr><tr><td>Health</td><td>≥99% successful 30-second probes over a two-hour target rehearsal.</td><td>Rehearsal evidence, not a production availability claim.</td></tr><tr><td>Buyer effort</td><td>Explore 20% lower median paired active minutes on three development cases with two buyers.</td><td>Outside the 240 runs, no extra episodes, and limited to observed quality/corrections.</td></tr></tbody></table>
+
+Extend Usage Analyst by joining existing model calls, research actions and reservations through native case/task/operation identities; add only missing future stage boundaries. Separate queueing, source handling, model/deterministic work and explicitly observed external waiting, without adding overlapping intervals twice. Retain local/replay/live/not-sent distinctions and unknown consumption. Historical backfilled timestamps do not prove observed durations. First delivered output needs actual stream timestamps; provider-internal prefill/decode stays unknown unless exposed. Correct incomplete outcomes remain separate from usable packages.
 
 Existing evidence and its limits
 
@@ -316,7 +348,13 @@ The dated 6 October structured replay processed 25 fixture cases and made zero r
 
 The 19 October build-alignment audit passed 90 focused offline integration tests covering specialist conversations, authority, research review/handoff and model accounting/lifecycle. That result verifies only the exercised local behavior. It is not a new study result, live model benchmark or target deployment rehearsal.
 
-[Inspect the dated methods/results record ↗](/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_METHODS_AND_RESULTS_2026-10-19.md) · [Inspect the focused build-audit evidence ↗](/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_BUILD_ALIGNMENT_2026-10-19.json)
+<a href="/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_METHODS_AND_RESULTS_2026-10-19.md" target="_blank" rel="noopener">Inspect the dated methods/results record ↗</a> · <a href="/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_PRODUCTION_BUILD_ALIGNMENT_2026-10-19.json" target="_blank" rel="noopener">Inspect the focused build-audit evidence ↗</a>
+
+### Protocol and current evidence
+
+Keep 40 episodes split 12 development / 8 validation / 20 held out. Run 20 held-out cases × four variants × three repeats = 240. Independently second-score repeat one for every case/variant: 80 existing outputs. Preserve initial judgments, reviewer agreement and adjudication; held-out results cannot tune prompts, retrieval, ACC or variant selection. Separate NLP, retrieval, usability, class and diagnostic resources from the main study.
+
+**Measured 23 October Saved-only result:** the bounded functional trial passed complete/current text-support review for all 26 material statements, with no substantive correction needed. The outcome remained Partial: two public candidate proposals and two separately marked local leads. Five suitable suppliers, qualification, availability, handover, independent relevance gains and target deployment are not established. All earlier attempts and charges remain retained. <a href="/docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json">Inspect the actual result</a>.
 
 ## Section 10 — Security, Privacy and Responsible AI
 
@@ -338,17 +376,21 @@ Delegation and direct specialist entry share the same authority, privacy and evi
 
 Assess the full cost of delegated and direct specialist work together with buyer effort and supported outcomes.
 
-<table><thead><tr><th>Resource</th><th>Initial plan</th></tr></thead><tbody><tr><td>Application / storage</td><td>One CPU host for the buyer’s five role views, API and case worker; separate finite collection mode still needs deployment wiring/rehearsal. Shared cases, SQLite/FTS5, protected documents, outbox, receipts and ownership proof retain the same design. Planned Outlook synchronization/attachments and communication oversight add workload to measure. The proposed 2 vCPU / 4 GB / 20 GB size remains unmeasured.</td></tr><tr><td>Inference</td><td>One validated API-served runtime model behind Model Service. K2 is the preferred candidate family to evaluate; endpoint/version, terms and suitability are not established by the preference. No multi-model routing is introduced.</td></tr><tr><td>Sources and documents</td><td>Owned index and finite acquisition/reading; actual network, storage, extraction and any permitted OCR charges. No retired search-provider dependency.</td></tr><tr><td>Human effort</td><td>Implementation and deployment of the shared five-role workflow and buyer controls; case/source permissions, brief/evidence/decision review and independent labels. The Master’s 110–155 initial technical hours is a planning estimate, not remaining effort or a committed timetable.</td></tr></tbody></table>
+<table><thead><tr><th>Resource</th><th>Initial plan</th></tr></thead><tbody><tr><td>Application / storage</td><td>One CPU host for the buyer’s five role views, API and case worker; separate finite collection mode still needs deployment wiring/rehearsal. Shared cases, SQLite/FTS5, protected documents, outbox, receipts and ownership proof retain the same design. Planned Outlook synchronization/attachments and communication oversight add workload to measure. The Master’s 2 vCPU / 4 GiB / 80 GiB SSD candidate with daily backups remains unvalidated.</td></tr><tr><td>Inference</td><td>The current university IFM K2 API is the local reference behind Model Service. Moe reports free university/API quota; actual limits and duration remain recorded inputs. The planned two-GPU comparison separately measures supported serving, batching and memory settings. Its hardware, allowance and product suitability remain unvalidated.</td></tr><tr><td>Sources and documents</td><td>Owned index and finite acquisition/reading; actual network, storage, extraction and any permitted OCR charges. No retired search-provider dependency.</td></tr><tr><td>Human effort</td><td>Implementation and deployment of the shared five-role workflow and buyer controls; case/source permissions, brief/evidence/decision review and independent labels. The Master’s 110–155 initial technical hours is a planning estimate, not remaining effort or a committed timetable.</td></tr></tbody></table>
 
 **Five-role cost scope:** measure model and tool use for brief interpretation/clarification, research and final review, qualification support, supplier message/attachment interpretation and negotiation, and commercial extraction/explanation. Include deterministic processing, permitted mailbox/source access, polling, storage/backup and buyer/reviewer effort as applicable. Attribute each model/tool attempt once through the shared usage record; handoffs do not create a second charge, and unavailable attribution remains explicit. Report buyer/reviewer effort and the cost of failed or incomplete work alongside usable packages. Lower model usage alone does not establish better buyer value or lower total cost. The existing USD 400 allocation, illustrative token formula and study counts below are preserved. The five-role design and later Outlook/decision-notice work do not establish that the full plan fits those resources; unresolved costs require measured feasibility and a separately approved resource or scope revision.
 
 <table><thead><tr><th>Existing proposed non-labour ceiling</th><th>USD</th><th>Accounting basis</th></tr></thead><tbody><tr><td>Model / API</td><td>200</td><td>Reported usage and attributable charges, including failures/retries. Preserve unknown consumption; apply provider pricing without double-counting reasoning/cache subsets.</td></tr><tr><td>Source / document access</td><td>100</td><td>Admitted collection, transfer, extraction/OCR and source charges.</td></tr><tr><td>Hosting / storage</td><td>60</td><td>Host, persistent evidence, receipt and backup storage.</td></tr><tr><td>Contingency</td><td>40</td><td>Recorded unplanned consumption within the approved total.</td></tr><tr><td>Total planning ceiling</td><td>400</td><td>Preserved from the Master Proposal; provider prices and spending are not approved by this draft.</td></tr></tbody></table>
 
-The Master’s illustrative 240-run sizing assumes 20 calls/run, 4,000 input tokens and 500 output tokens/call: **19.2 million input + 2.4 million output tokens**. Token cost is `19.2 × input USD/million + 2.4 × output USD/million`, adjusted for the selected endpoint’s actual charge categories. Source, development, screening, failed trials, review, hosting and pilot costs must be added. The ceiling does not prove feasibility.
+The Master’s illustrative 240-run sizing assumes 20 calls/run, 4,000 input tokens and 500 output tokens/call: **19.2 million input + 2.4 million output tokens**. Token cost is 19.2 × input USD/million + 2.4 × output USD/million, adjusted for the selected endpoint’s actual charge categories. Source, development, screening, failed trials, review, hosting and pilot costs must be added. The ceiling does not prove feasibility.
 
 First measure a permitted development slice, validate one model/interface and rehearse one recoverable case on the target host. Then freeze a feasible protocol and resource allocation before held-out runs. If authentic access, independent review, model quality or cost prevents the planned study, record the limitation and seek an explicit scope revision.
 
 **Semester deliverable:** the bounded five-role sourcing service for case delegation and direct specialist work, with inspectable evidence and buyer controls. Reproducible evidence will show role and whole-case outcomes, continuity and recovery, buyer effort where observed, full cost and unresolved deployment conditions. The practical benefit remains limited to what the evaluation demonstrates. Final decision notices retain the separate planned extension in §4.
+
+Retain the USD 400 non-labour ceiling and its USD 200 model / 100 source / 60 hosting-storage / 40 contingency allocation. Reconcile all earlier reported and uncertain consumption before forecasting remaining work; these figures are not a fresh balance or spending authority. Free API/class access is not zero infrastructure or operating effort. Record class startup, idle/occupied GPU time, storage, applicable energy/hosting charges and human effort; unknown prices remain unknown.
+
+Before held-out execution, freeze a feasible forecast covering development, validation, all 240 runs, reviewer work, repairs/failures, sources and the target rehearsal. The old 110–155-hour technical estimate is retained history, not remaining effort; size implementation from the audited work packages and actual access. Initial delivery remains quotation readiness and a buyer decision package. Live Outlook operation and final notices retain their later release boundary.
 
 ## References and requirement provenance
 

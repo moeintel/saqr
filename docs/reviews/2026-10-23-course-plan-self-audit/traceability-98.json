@@ -1,0 +1,1421 @@
+[
+  {
+    "id": "N01.01",
+    "course": "nlp",
+    "title": "NLP lifecycle and applications",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "F0"
+    ],
+    "mappedAction": "Test the existing language features together in one sourcing case.",
+    "mappedOmission": "Separate agents or case products for every language task",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "The completed 23 October Saved-only trial passed 26/26 material support items with a Partial outcome. Earlier review-blocked wording is historical; independent quality and full-case acceptance remain open.",
+    "anchor": "point-n01-01"
+  },
+  {
+    "id": "N01.02",
+    "course": "nlp",
+    "title": "NLP tools, libraries and datasets",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "N02",
+      "B04"
+    ],
+    "mappedAction": "Record each tool’s task, version, licence and permitted examples.",
+    "mappedOmission": "Unneeded NLP libraries and datasets",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n01-02"
+  },
+  {
+    "id": "N02.01",
+    "course": "nlp",
+    "title": "Tokenization, normalization and subword segmentation",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "N01",
+      "N02"
+    ],
+    "mappedAction": "Test that text preparation preserves commercial facts and exact source wording.",
+    "mappedOmission": "Heavy normalization and a custom tokenizer",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n02-01"
+  },
+  {
+    "id": "N02.02",
+    "course": "nlp",
+    "title": "Bag-of-words, TF-IDF and traditional baselines",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "V02"
+    ],
+    "mappedAction": "Compare existing search methods on the same independently judged requests.",
+    "mappedOmission": "A new TF-IDF production search system",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n02-02"
+  },
+  {
+    "id": "N02.03",
+    "course": "nlp",
+    "title": "Text classification and logistic regression",
+    "mappedChoice": "Try in class",
+    "treatment": "assigned_class_only",
+    "workstreams": [],
+    "mappedAction": "In class, compare rules, prompts and a small model for sorting saved replies.",
+    "mappedOmission": "Deploying logistic regression as a reply classifier",
+    "reason": "Complete the assigned lab separately on permitted examples. No product adoption, extra study run or production service is inferred.",
+    "statusCorrection": "",
+    "anchor": "point-n02-03"
+  },
+  {
+    "id": "N02.04",
+    "course": "nlp",
+    "title": "Sequence labeling",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "N01",
+      "N02"
+    ],
+    "mappedAction": "Label offer fields and source locations; compare current extraction with a simple alternative.",
+    "mappedOmission": "Another sequence-labeling model by default",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n02-04"
+  },
+  {
+    "id": "N02.05",
+    "course": "nlp",
+    "title": "Embeddings and linguistic representations",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "V02"
+    ],
+    "mappedAction": "Compare the current meaning-search model with word search on unseen cases.",
+    "mappedOmission": "Another embedding model or hosted vector database",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n02-05"
+  },
+  {
+    "id": "N02.06",
+    "course": "nlp",
+    "title": "Text clusterization",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Keep manual organization; revisit automatic grouping only for a buyer problem.",
+    "mappedOmission": "Text clustering for supplier organization",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "point-n02-06"
+  },
+  {
+    "id": "N02.07",
+    "course": "nlp",
+    "title": "Preprocessing with spaCy and Hugging Face",
+    "mappedChoice": "Try in class",
+    "treatment": "assigned_class_only",
+    "workstreams": [],
+    "mappedAction": "Complete the assigned preprocessing lab; consider only functions useful to Saqr.",
+    "mappedOmission": "Adding both preprocessing frameworks to Saqr",
+    "reason": "Complete the assigned lab separately on permitted examples. No product adoption, extra study run or production service is inferred.",
+    "statusCorrection": "",
+    "anchor": "point-n02-07"
+  },
+  {
+    "id": "N03.01",
+    "course": "nlp",
+    "title": "Transformer architectures, pre-training and contextualized embeddings",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "N01"
+    ],
+    "mappedAction": "Test current models within their input limits on sourcing tasks.",
+    "mappedOmission": "Building or pre-training a transformer",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n03-01"
+  },
+  {
+    "id": "N03.02",
+    "course": "nlp",
+    "title": "Transfer learning and fine-tuning for classification or labeling",
+    "mappedChoice": "Try in class",
+    "treatment": "assigned_class_only",
+    "workstreams": [],
+    "mappedAction": "In the assigned lab, compare one small trained model with rules and prompts.",
+    "mappedOmission": "Deploying a newly fine-tuned classifier or labeler",
+    "reason": "Complete the assigned lab separately on permitted examples. No product adoption, extra study run or production service is inferred.",
+    "statusCorrection": "",
+    "anchor": "point-n03-02"
+  },
+  {
+    "id": "N04.01",
+    "course": "nlp",
+    "title": "Statistical, sequence-to-sequence and decoder-only language models",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Learn model alternatives while diagnosing the current model connection.",
+    "mappedOmission": "Separate statistical or sequence-to-sequence models for each agent",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "point-n04-01"
+  },
+  {
+    "id": "N04.02",
+    "course": "nlp",
+    "title": "Prompting and in-context learning",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "N01"
+    ],
+    "mappedAction": "Improve prompts on practice cases, then freeze them before unseen tests.",
+    "mappedOmission": "Longer prompts and more examples by default",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "The completed 23 October Saved-only trial passed 26/26 material support items with a Partial outcome. Earlier review-blocked wording is historical; independent quality and full-case acceptance remain open.",
+    "anchor": "point-n04-02"
+  },
+  {
+    "id": "N04.03",
+    "course": "nlp",
+    "title": "Instruction tuning and adapting a small language model",
+    "mappedChoice": "Try in class",
+    "treatment": "assigned_class_only",
+    "workstreams": [],
+    "mappedAction": "Complete small-model instruction-tuning class work separately from product deployment.",
+    "mappedOmission": "K2 product instruction tuning and a learned context controller",
+    "reason": "Complete the assigned lab separately on permitted examples. No product adoption, extra study run or production service is inferred.",
+    "statusCorrection": "",
+    "anchor": "point-n04-03"
+  },
+  {
+    "id": "N05.01",
+    "course": "nlp",
+    "title": "Machine translation",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Keep English now; record genuine needs for another language.",
+    "mappedOmission": "Automatic translation and multilingual negotiation",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "point-n05-01"
+  },
+  {
+    "id": "N05.02",
+    "course": "nlp",
+    "title": "Summarization",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "N01"
+    ],
+    "mappedAction": "Add brief buyer summaries linked to current offers and messages.",
+    "mappedOmission": "Unreviewed automatic summaries as final commercial evidence",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n05-02"
+  },
+  {
+    "id": "N05.03",
+    "course": "nlp",
+    "title": "Generative text classification and sequence tagging",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "N01"
+    ],
+    "mappedAction": "Compare reply labels and extracted facts on the same permitted saved messages.",
+    "mappedOmission": "A separate generative classification/extraction pipeline",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n05-03"
+  },
+  {
+    "id": "N06.01",
+    "course": "nlp",
+    "title": "Beam search and core sampling",
+    "mappedChoice": "Try in class",
+    "treatment": "assigned_class_only",
+    "workstreams": [],
+    "mappedAction": "In class, compare supported generation settings on a compatible model.",
+    "mappedOmission": "Adopting beam search or a sampling setting without task evidence",
+    "reason": "Complete the assigned lab separately on permitted examples. No product adoption, extra study run or production service is inferred.",
+    "statusCorrection": "",
+    "anchor": "point-n06-01"
+  },
+  {
+    "id": "N06.02",
+    "course": "nlp",
+    "title": "vLLM and efficient generation",
+    "mappedChoice": "Try in class",
+    "treatment": "class_experiment",
+    "workstreams": [
+      "G01"
+    ],
+    "mappedAction": "On the two class GPUs, test a feasible server and supported batching/memory settings.",
+    "mappedOmission": "Buying GPUs or adopting every serving engine",
+    "reason": "Bounded class work under Master §6; actual hardware, engine, inputs and run allowance remain gates.",
+    "statusCorrection": "",
+    "anchor": "point-n06-02"
+  },
+  {
+    "id": "N06.03",
+    "course": "nlp",
+    "title": "Speculative decoding",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Do assigned labs; revisit draft-and-check generation only if answer writing causes the delay.",
+    "mappedOmission": "Speculative decoding and its additional draft model",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "point-n06-03"
+  },
+  {
+    "id": "N06.04",
+    "course": "nlp",
+    "title": "Diffusion-based LLMs, multi-token prediction and sparse LLMs",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Keep new-model experiments separate from a product model change.",
+    "mappedOmission": "Diffusion-based generation, multi-token prediction and new sparse-model replacements",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "point-n06-04"
+  },
+  {
+    "id": "N07.01",
+    "course": "nlp",
+    "title": "Inverted indexes, BM25, ranking and search pipelines",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "V02"
+    ],
+    "mappedAction": "Keep BM25 as the baseline; inspect the evidence delivered to the model.",
+    "mappedOmission": "Rebuilding the working search index by default",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n07-01"
+  },
+  {
+    "id": "N07.02",
+    "course": "nlp",
+    "title": "Dual encoders, bi-encoders and vector search",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "V02"
+    ],
+    "mappedAction": "Test the real matching model with independent labels and fixed, equal candidates.",
+    "mappedOmission": "Another vector-search platform or a proxy as final evidence",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n07-02"
+  },
+  {
+    "id": "N07.03",
+    "course": "nlp",
+    "title": "Hybrid retrieval",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "V02"
+    ],
+    "mappedAction": "Compare word, meaning and combined search, with and without the current scorer.",
+    "mappedOmission": "Another retrieval or reranking stage",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "The completed 23 October Saved-only trial passed 26/26 material support items with a Partial outcome. Earlier review-blocked wording is historical; independent quality and full-case acceptance remain open.",
+    "anchor": "point-n07-03"
+  },
+  {
+    "id": "N07.04",
+    "course": "nlp",
+    "title": "RAG, grounding and document processing",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "F0",
+      "V02"
+    ],
+    "mappedAction": "Under separately approved limits, finish full-source review and required correction/re-review.",
+    "mappedOmission": "Automatic supplier verification from a citation or model review",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "The completed 23 October Saved-only trial passed 26/26 material support items with a Partial outcome. Earlier review-blocked wording is historical; independent quality and full-case acceptance remain open.",
+    "anchor": "point-n07-04"
+  },
+  {
+    "id": "N07.05",
+    "course": "nlp",
+    "title": "Retrieval evaluation",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "N02",
+      "V02"
+    ],
+    "mappedAction": "Run existing search comparisons with independent real-case labels.",
+    "mappedOmission": "Model self-scores or small synthetic wins as final quality proof",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n07-05"
+  },
+  {
+    "id": "N07.06",
+    "course": "nlp",
+    "title": "Elasticsearch and custom-corpus RAG labs",
+    "mappedChoice": "Try in class",
+    "treatment": "assigned_class_only",
+    "workstreams": [],
+    "mappedAction": "Complete the Elasticsearch lab without adding a production search service.",
+    "mappedOmission": "Elasticsearch or hosted search in the product",
+    "reason": "Complete the assigned lab separately on permitted examples. No product adoption, extra study run or production service is inferred.",
+    "statusCorrection": "",
+    "anchor": "point-n07-06"
+  },
+  {
+    "id": "N08.01",
+    "course": "nlp",
+    "title": "Quadratic attention and long-context tradeoffs",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "N01"
+    ],
+    "mappedAction": "Test long offers and revised terms before enlarging inputs or changing models.",
+    "mappedOmission": "Increasing context length as the default fix",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "The completed 23 October Saved-only trial passed 26/26 material support items with a Partial outcome. Earlier review-blocked wording is historical; independent quality and full-case acceptance remain open.",
+    "anchor": "point-n08-01"
+  },
+  {
+    "id": "N08.02",
+    "course": "nlp",
+    "title": "Recurrent models, linear-time modeling, SSMs and Mamba",
+    "mappedChoice": "Try in class",
+    "treatment": "assigned_class_only",
+    "workstreams": [],
+    "mappedAction": "Complete the assigned SSM experiment separately from the product.",
+    "mappedOmission": "Replacing K2 or the case database with SSM/Mamba",
+    "reason": "Complete the assigned lab separately on permitted examples. No product adoption, extra study run or production service is inferred.",
+    "statusCorrection": "",
+    "anchor": "point-n08-02"
+  },
+  {
+    "id": "N09.01",
+    "course": "nlp",
+    "title": "Intrinsic and extrinsic evaluation",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "N02",
+      "B05"
+    ],
+    "mappedAction": "Prepare permitted cases, separate course scorecards and faculty-agreed reuse.",
+    "mappedOmission": "One combined assessment or score for both courses",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n09-01"
+  },
+  {
+    "id": "N09.02",
+    "course": "nlp",
+    "title": "Human evaluation, hallucinations and error analysis",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "N02"
+    ],
+    "mappedAction": "Have reviewers label support, omissions, contradictions, false certainty and correct stops.",
+    "mappedOmission": "The answering model as its own sole quality judge",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n09-02"
+  },
+  {
+    "id": "N09.03",
+    "course": "nlp",
+    "title": "Bias, fairness, privacy and robustness",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "N02",
+      "F0"
+    ],
+    "mappedAction": "Test paraphrases, styles, missing facts and hostile text against fixed buyer criteria.",
+    "mappedOmission": "Writing-style shortcuts and universal fairness or security claims",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n09-03"
+  },
+  {
+    "id": "N10.01",
+    "course": "nlp",
+    "title": "Reasoning, planning and multi-step execution",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "F0",
+      "B05"
+    ],
+    "mappedAction": "Keep the workflow; plan separately authorized complete tests with changed requirements and evidence.",
+    "mappedOmission": "A second planner or agent framework",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "The completed 23 October Saved-only trial passed 26/26 material support items with a Partial outcome. Earlier review-blocked wording is historical; independent quality and full-case acceptance remain open.",
+    "anchor": "point-n10-01"
+  },
+  {
+    "id": "N10.02",
+    "course": "nlp",
+    "title": "Tool use and function calling",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "later_product_stage",
+    "workstreams": [
+      "F0"
+    ],
+    "mappedAction": "Complete the planned Outlook flow within current buyer, permission and budget limits.",
+    "mappedOmission": "General-purpose tools beyond the sourcing mandate",
+    "reason": "Current tool/authority contracts stay in acceptance tests. Live Outlook monitoring, reply handling, negotiation and final notices remain after quotation readiness under Master §§1,6,13.",
+    "statusCorrection": "",
+    "anchor": "point-n10-02"
+  },
+  {
+    "id": "N10.03",
+    "course": "nlp",
+    "title": "External memory",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "V02"
+    ],
+    "mappedAction": "Compare cases with and without permitted earlier knowledge.",
+    "mappedOmission": "Unrestricted cross-case memory or training reuse",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n10-03"
+  },
+  {
+    "id": "N11.01",
+    "course": "nlp",
+    "title": "Media fact-checking and supported conclusions",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "F0",
+      "N02"
+    ],
+    "mappedAction": "Check supplier conditions against suitable sources; seek current confirmation where needed.",
+    "mappedOmission": "A general media fact-checking product",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "The completed 23 October Saved-only trial passed 26/26 material support items with a Partial outcome. Earlier review-blocked wording is historical; independent quality and full-case acceptance remain open.",
+    "anchor": "point-n11-01"
+  },
+  {
+    "id": "N11.02",
+    "course": "nlp",
+    "title": "Deep research systems and intelligent assistants",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "F0",
+      "V02"
+    ],
+    "mappedAction": "Finish and evaluate the current research agent.",
+    "mappedOmission": "Open-ended deep research with automatic budget expansion",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "The completed 23 October Saved-only trial passed 26/26 material support items with a Partial outcome. Earlier review-blocked wording is historical; independent quality and full-case acceptance remain open.",
+    "anchor": "point-n11-02"
+  },
+  {
+    "id": "N11.03",
+    "course": "nlp",
+    "title": "Text analytics and domain-specific language systems",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Record recurring errors manually; defer cross-case text analysis.",
+    "mappedOmission": "A cross-case text-analytics model or dashboard",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "point-n11-03"
+  },
+  {
+    "id": "N12.01",
+    "course": "nlp",
+    "title": "Corpus design and annotation schemes",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "N02"
+    ],
+    "mappedAction": "Build a permitted, source-linked set of needs, offers, evidence and replies.",
+    "mappedOmission": "Treating the 616 imported suppliers as a trusted test dataset",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n12-01"
+  },
+  {
+    "id": "N12.02",
+    "course": "nlp",
+    "title": "Guidelines, label quality and inter-annotator agreement",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "N02"
+    ],
+    "mappedAction": "Confirm reviewers and pilot clear labeling rules before final tests.",
+    "mappedOmission": "Assumed reviewer agreement or silently replaced judgments",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "point-n12-02"
+  },
+  {
+    "id": "N12.03",
+    "course": "nlp",
+    "title": "Crowdsourcing: task design, quality control, aggregation and ethics",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Start with a small permitted reviewer process.",
+    "mappedOmission": "Paid crowdsourcing and external release of private supplier data",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "point-n12-03"
+  },
+  {
+    "id": "N12.04",
+    "course": "nlp",
+    "title": "Label Studio and a mock crowdsourcing pipeline",
+    "mappedChoice": "Try in class",
+    "treatment": "assigned_class_only",
+    "workstreams": [],
+    "mappedAction": "Complete the mock-labeling lab on permitted examples with usable exports.",
+    "mappedOmission": "Hosting or buying Label Studio for the product",
+    "reason": "Complete the assigned lab separately on permitted examples. No product adoption, extra study run or production service is inferred.",
+    "statusCorrection": "",
+    "anchor": "point-n12-04"
+  },
+  {
+    "id": "N13.01",
+    "course": "nlp",
+    "title": "Architecture of a recently released LLM",
+    "mappedChoice": "Try in class",
+    "treatment": "class_experiment",
+    "workstreams": [
+      "G01"
+    ],
+    "mappedAction": "Check candidate memory, input limits and support before the two-GPU class test.",
+    "mappedOmission": "A product roster of every recently released model",
+    "reason": "Bounded class work under Master §6; actual hardware, engine, inputs and run allowance remain gates.",
+    "statusCorrection": "",
+    "anchor": "point-n13-01"
+  },
+  {
+    "id": "N13.02",
+    "course": "nlp",
+    "title": "Pre-training and post-training recipes",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Keep K2 SFT/DPO and learned ACC for the later capstone; credit reused work.",
+    "mappedOmission": "Pre-training, K2 SFT/DPO and a learned context controller this semester",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "point-n13-02"
+  },
+  {
+    "id": "N13.03",
+    "course": "nlp",
+    "title": "Multi-modal processing: text, audio and images",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Investigate unreadable offers before proposing scan reading.",
+    "mappedOmission": "General audio/image services and voice negotiation",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "point-n13-03"
+  },
+  {
+    "id": "N14.01",
+    "course": "nlp",
+    "title": "Current research trends and emerging directions",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Keep a short buyer-problem list and compare new techniques with simpler options.",
+    "mappedOmission": "Emerging model techniques without a demonstrated Saqr need",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "point-n14-01"
+  },
+  {
+    "id": "N14.02",
+    "course": "nlp",
+    "title": "Final presentations and demonstrations",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B04",
+      "B05",
+      "G01"
+    ],
+    "mappedAction": "Demonstrate one case with separate NLP and production explanations, including failures.",
+    "mappedOmission": "Using the Master instead of Artem’s required proposal",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "The completed 23 October Saved-only trial passed 26/26 material support items with a Partial outcome. Earlier review-blocked wording is historical; independent quality and full-case acceptance remain open.",
+    "anchor": "point-n14-02"
+  },
+  {
+    "id": "01.03",
+    "course": "production",
+    "title": "Prefill / decode & bottlenecks",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B01"
+    ],
+    "mappedAction": "Join existing timings with queue and supplier waits; add only missing measures.",
+    "mappedOmission": "Low-level prefill/decode tuning before locating the delay",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-01-03"
+  },
+  {
+    "id": "02.01",
+    "course": "production",
+    "title": "GPU memory & KV growth",
+    "mappedChoice": "Try in class",
+    "treatment": "class_experiment",
+    "workstreams": [
+      "G01"
+    ],
+    "mappedAction": "In class, measure GPU memory with long offers and overlapping requests.",
+    "mappedOmission": "Owning and sizing a production GPU service now",
+    "reason": "Bounded class work under Master §6; actual hardware, engine, inputs and run allowance remain gates.",
+    "statusCorrection": "",
+    "anchor": "production-02-01"
+  },
+  {
+    "id": "02.05",
+    "course": "production",
+    "title": "Engine vs runtime",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B04"
+    ],
+    "mappedAction": "Name who runs and recovers the app, data, workers and model host.",
+    "mappedOmission": "Operating a GPU runtime or fleet inside Saqr now",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-02-05"
+  },
+  {
+    "id": "02.06",
+    "course": "production",
+    "title": "Router, P/D, NIXL, KVBM & Planner",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Keep the case coordinator and simple model connection.",
+    "mappedOmission": "Dynamo Router, P/D pools, NIXL, KVBM and Planner",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-02-06"
+  },
+  {
+    "id": "02.07",
+    "course": "production",
+    "title": "Failure, observability & prompt cost",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B01"
+    ],
+    "mappedAction": "Extend Usage Analyst to explain case waits and full cost.",
+    "mappedOmission": "A second usage dashboard and accounting history for the same calls",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-02-07"
+  },
+  {
+    "id": "03.02",
+    "course": "production",
+    "title": "PagedAttention & memory reuse",
+    "mappedChoice": "Try in class",
+    "treatment": "class_experiment",
+    "workstreams": [
+      "G01"
+    ],
+    "mappedAction": "In class, compare one supported GPU-memory setting at a time.",
+    "mappedOmission": "A custom PagedAttention or GPU-memory controller",
+    "reason": "Bounded class work under Master §6; actual hardware, engine, inputs and run allowance remain gates.",
+    "statusCorrection": "",
+    "anchor": "production-03-02"
+  },
+  {
+    "id": "03.04",
+    "course": "production",
+    "title": "Automatic prefix caching",
+    "mappedChoice": "Try in class",
+    "treatment": "deferred_extra_experiment",
+    "workstreams": [],
+    "mappedAction": "In class, compare prefix reuse off/on with unchanged current evidence.",
+    "mappedOmission": "A separate custom prefix-cache system",
+    "reason": "Master §6 explicitly defers a new prefix-caching experiment under the saved Later choice. An assigned class lab does not activate a product feature or add a new experiment.",
+    "statusCorrection": "",
+    "anchor": "production-03-04"
+  },
+  {
+    "id": "03.05",
+    "course": "production",
+    "title": "TensorRT, compilation & ONNX",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "V02"
+    ],
+    "mappedAction": "Keep TinyBERT; check ranking against human judgments and measure slowdowns.",
+    "mappedOmission": "TensorRT conversion of the text model",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-03-05"
+  },
+  {
+    "id": "03.06",
+    "course": "production",
+    "title": "Lab load matrix & streaming metrics",
+    "mappedChoice": "Try in class",
+    "treatment": "class_experiment",
+    "workstreams": [
+      "G01"
+    ],
+    "mappedAction": "Extend class load tests across short, long and overlapping requests.",
+    "mappedOmission": "A separate load-test platform or a speed claim from one request",
+    "reason": "Bounded class work under Master §6; actual hardware, engine, inputs and run allowance remain gates.",
+    "statusCorrection": "",
+    "anchor": "production-03-06"
+  },
+  {
+    "id": "04.01",
+    "course": "production",
+    "title": "Engine / Dynamo runtime boundary",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B04",
+      "G01"
+    ],
+    "mappedAction": "Keep sourcing coordination separate from model hosting, with named owners.",
+    "mappedOmission": "NVIDIA Dynamo as the sourcing orchestrator",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-04-01"
+  },
+  {
+    "id": "04.02",
+    "course": "production",
+    "title": "KV-aware routing",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Use simple sharing if full copies fit; defer KV-aware product routing.",
+    "mappedOmission": "KV-aware routing between model replicas",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-04-02"
+  },
+  {
+    "id": "04.03",
+    "course": "production",
+    "title": "Prefill/decode disaggregation",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Start with a simple feasible model server.",
+    "mappedOmission": "Prefill/decode disaggregation",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-04-03"
+  },
+  {
+    "id": "04.04",
+    "course": "production",
+    "title": "NIXL & KV block management",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Keep case storage distinct from temporary model memory.",
+    "mappedOmission": "NIXL transfers and distributed KV-block management",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-04-04"
+  },
+  {
+    "id": "04.05",
+    "course": "production",
+    "title": "Planner, Grove/placement & elastic scaling",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Measure demand and begin with fixed capacity.",
+    "mappedOmission": "Planner, Grove placement and elastic GPU-fleet scaling",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-04-05"
+  },
+  {
+    "id": "04.06",
+    "course": "production",
+    "title": "Fleet failures & agentic load",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B03",
+      "B04",
+      "B05"
+    ],
+    "mappedAction": "Rehearse host, model-dependency and busy-load failures using the verified accounting recovery.",
+    "mappedOmission": "Model-fleet failover as a current product capability",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-04-06"
+  },
+  {
+    "id": "05.01",
+    "course": "production",
+    "title": "GPU anatomy, tensors & collectives",
+    "mappedChoice": "Try in class",
+    "treatment": "class_experiment",
+    "workstreams": [
+      "G01"
+    ],
+    "mappedAction": "Profile GPU memory, interconnect and model fit before choosing the class layout.",
+    "mappedOmission": "Custom GPU kernels and collective operations",
+    "reason": "Bounded class work under Master §6; actual hardware, engine, inputs and run allowance remain gates.",
+    "statusCorrection": "",
+    "anchor": "production-05-01"
+  },
+  {
+    "id": "05.02",
+    "course": "production",
+    "title": "Data parallelism",
+    "mappedChoice": "Try in class",
+    "treatment": "class_experiment",
+    "workstreams": [
+      "G01"
+    ],
+    "mappedAction": "If each full copy fits, compare one serving copy with two in class.",
+    "mappedOmission": "Distributed data-parallel training",
+    "reason": "Bounded class work under Master §6; actual hardware, engine, inputs and run allowance remain gates.",
+    "statusCorrection": "",
+    "anchor": "production-05-02"
+  },
+  {
+    "id": "05.03",
+    "course": "production",
+    "title": "Pipeline parallelism",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Consider pipeline serving only for a needed, supported model-fit problem.",
+    "mappedOmission": "Pipeline-parallel text serving",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-05-03"
+  },
+  {
+    "id": "05.05",
+    "course": "production",
+    "title": "FIFO, SJF, priority & EDF",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B02"
+    ],
+    "mappedAction": "Measure short/long waits before adding simple priority.",
+    "mappedOmission": "SJF/EDF scheduling and paid-priority tiers now",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-05-05"
+  },
+  {
+    "id": "05.06",
+    "course": "production",
+    "title": "Adaptive batching / SLO controller",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Choose fixed batching settings from class results first.",
+    "mappedOmission": "An adaptive batching or SLO controller",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-05-06"
+  },
+  {
+    "id": "06.01",
+    "course": "production",
+    "title": "Pipeline stages & bubbles",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Study stage idle time only in an already justified pipeline setup.",
+    "mappedOmission": "Pipeline stages and bubble optimization in the product",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-06-01"
+  },
+  {
+    "id": "06.02",
+    "course": "production",
+    "title": "Tensor parallelism",
+    "mappedChoice": "Try in class",
+    "treatment": "class_experiment",
+    "workstreams": [
+      "G01"
+    ],
+    "mappedAction": "Test a supported two-GPU split for fit; compare one GPU when feasible.",
+    "mappedOmission": "Unconditional tensor-parallel production serving",
+    "reason": "Bounded class work under Master §6; actual hardware, engine, inputs and run allowance remain gates.",
+    "statusCorrection": "",
+    "anchor": "production-06-02"
+  },
+  {
+    "id": "06.04",
+    "course": "production",
+    "title": "Hybrid parallelism & topology",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Start with the simplest feasible GPU layout.",
+    "mappedOmission": "Hybrid data, tensor and pipeline parallelism",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-06-04"
+  },
+  {
+    "id": "06.05",
+    "course": "production",
+    "title": "Profiling, precision & debugging",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B01",
+      "G01"
+    ],
+    "mappedAction": "Diagnose model failures separately; test lower precision only for a hardware need.",
+    "mappedOmission": "Lower precision chosen on speed alone",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "The completed 23 October Saved-only trial passed 26/26 material support items with a Partial outcome. Earlier review-blocked wording is historical; independent quality and full-case acceptance remain open.",
+    "anchor": "production-06-05"
+  },
+  {
+    "id": "07.01",
+    "course": "production",
+    "title": "Cluster / request / engine schedulers",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B01",
+      "B02"
+    ],
+    "mappedAction": "Show which queue and app/model limit holds a case.",
+    "mappedOmission": "A GPU-cluster scheduler",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-07-01"
+  },
+  {
+    "id": "07.02",
+    "course": "production",
+    "title": "Time slicing, MPS & MIG",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Keep fixed allocations until workloads genuinely need to share GPUs.",
+    "mappedOmission": "MPS, MIG and GPU time slicing",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-07-02"
+  },
+  {
+    "id": "07.03",
+    "course": "production",
+    "title": "Quotas, priorities & admission",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B02"
+    ],
+    "mappedAction": "Define buyer/team limits and clear wait/refusal messages.",
+    "mappedOmission": "Paid-priority tiers before shared-service limits are proven",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-07-03"
+  },
+  {
+    "id": "07.04",
+    "course": "production",
+    "title": "Preemption & cancellation",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B03"
+    ],
+    "mappedAction": "Keep Stop controls, expose ongoing calls and reconcile outcomes before retrying.",
+    "mappedOmission": "Hard GPU preemption and guaranteed remote cancellation",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-07-04"
+  },
+  {
+    "id": "07.05",
+    "course": "production",
+    "title": "Gang placement, fragmentation & topology",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Assign the two class GPUs directly.",
+    "mappedOmission": "Gang placement and automatic GPU-fragmentation management",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-07-05"
+  },
+  {
+    "id": "08.02",
+    "course": "production",
+    "title": "Startup, liveness, readiness & draining",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B03"
+    ],
+    "mappedAction": "Extend health/readiness and safe-shutdown checks on the chosen host.",
+    "mappedOmission": "A separate monitoring platform bought solely for these checks",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-08-02"
+  },
+  {
+    "id": "08.03",
+    "course": "production",
+    "title": "Cold starts, warm replicas & startup budget",
+    "mappedChoice": "Try in class",
+    "treatment": "class_experiment",
+    "workstreams": [
+      "G01"
+    ],
+    "mappedAction": "Compare cold/warm startup waits and paid idle capacity in class.",
+    "mappedOmission": "Always-on warm production GPU replicas",
+    "reason": "Bounded class work under Master §6; actual hardware, engine, inputs and run allowance remain gates.",
+    "statusCorrection": "",
+    "anchor": "production-08-03"
+  },
+  {
+    "id": "08.04",
+    "course": "production",
+    "title": "Rolling, blue-green, canary, shadow & rollback",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B04"
+    ],
+    "mappedAction": "Rehearse one limited release and rollback preserving newer case activity.",
+    "mappedOmission": "Implementing rolling, blue-green, canary and shadow release together",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-08-04"
+  },
+  {
+    "id": "08.09",
+    "course": "production",
+    "title": "Worker policies, gateway telemetry & failure tests",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "F0",
+      "B03",
+      "B05"
+    ],
+    "mappedAction": "Diagnose timeouts; finish separately approved review and host/load tests without weakening checks.",
+    "mappedOmission": "Treating passing code tests as whole-service proof",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "The completed 23 October Saved-only trial passed 26/26 material support items with a Partial outcome. Earlier review-blocked wording is historical; independent quality and full-case acceptance remain open.",
+    "anchor": "production-08-09"
+  },
+  {
+    "id": "08.11",
+    "course": "production",
+    "title": "Model multiplexing",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Keep one text model; defer automatic loading and swapping.",
+    "mappedOmission": "Automatic text-model multiplexing",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-08-11"
+  },
+  {
+    "id": "08.12",
+    "course": "production",
+    "title": "Scale to zero / paused sessions",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Choose a host, then test pause/restart only if billing makes it useful.",
+    "mappedOmission": "Automatic scale-to-zero and paused serving sessions",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-08-12"
+  },
+  {
+    "id": "08.13",
+    "course": "production",
+    "title": "Capacity, target utilization & failure headroom",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B02",
+      "B05"
+    ],
+    "mappedAction": "Set quality/wait targets; measure concurrent useful completions and failure headroom.",
+    "mappedOmission": "Buying spare GPU capacity before measuring demand",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-08-13"
+  },
+  {
+    "id": "09.01",
+    "course": "production",
+    "title": "Switchyard / model routing",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Establish single-model quality and full-case cost before model routing.",
+    "mappedOmission": "Switchyard or another automatic model router",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-09-01"
+  },
+  {
+    "id": "09.02",
+    "course": "production",
+    "title": "Dynamo / KV-aware worker routing",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Use simple sharing for fitting full copies; defer KV-aware worker routing.",
+    "mappedOmission": "Dynamo KV-aware worker routing",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-09-02"
+  },
+  {
+    "id": "09.03",
+    "course": "production",
+    "title": "P/D pools, Planner & proactive scaling",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Measure demand and startup times before predictive scaling.",
+    "mappedOmission": "Predictive P/D-pool scaling and proactive Planner control",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-09-03"
+  },
+  {
+    "id": "09.04",
+    "course": "production",
+    "title": "DevOps agent & guarded changes",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B04"
+    ],
+    "mappedAction": "Finish reviewed deployment, backup and recovery scripts with named owners.",
+    "mappedOmission": "An autonomous DevOps agent changing infrastructure",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-09-04"
+  },
+  {
+    "id": "10.02",
+    "course": "production",
+    "title": "Timeout, retry, breaker & load shedding",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B03"
+    ],
+    "mappedAction": "Test current failure/overload controls; add only demonstrated missing protections.",
+    "mappedOmission": "Additional breaker and load-shedding layers without a measured gap",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-10-02"
+  },
+  {
+    "id": "10.03",
+    "course": "production",
+    "title": "Terraform plan / apply / state",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B04"
+    ],
+    "mappedAction": "Prove repeatable host setup/recovery; use Terraform only if it helps.",
+    "mappedOmission": "Terraform as a mandatory product dependency",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-10-03"
+  },
+  {
+    "id": "10.04",
+    "course": "production",
+    "title": "Pulumi",
+    "mappedChoice": "Later",
+    "treatment": "deferred",
+    "workstreams": [],
+    "mappedAction": "Keep one deployment method; defer Pulumi without a concrete team advantage.",
+    "mappedOmission": "Pulumi alongside another deployment definition",
+    "reason": "Retain the mapped deferral; this plan adds no implementation.",
+    "statusCorrection": "",
+    "anchor": "production-10-04"
+  },
+  {
+    "id": "10.05",
+    "course": "production",
+    "title": "Drift, human gates & recovery",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B04"
+    ],
+    "mappedAction": "Rehearse drift, revoked access and recovery with work newer than a backup.",
+    "mappedOmission": "Restoring an old database over newer business activity",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-10-05"
+  },
+  {
+    "id": "11.01",
+    "course": "production",
+    "title": "Input, output, cached tokens & cost",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B01"
+    ],
+    "mappedAction": "Join model, search, storage, host and operating costs; label estimates/unknowns.",
+    "mappedOmission": "Treating the free API allowance as zero delivery cost",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-11-01"
+  },
+  {
+    "id": "11.02",
+    "course": "production",
+    "title": "Utilization, idle capacity & API/GPU break-even",
+    "mappedChoice": "Try in class",
+    "treatment": "class_experiment",
+    "workstreams": [
+      "G01"
+    ],
+    "mappedAction": "In class, compare API/GPU costs including demand, startup, idle time and operations.",
+    "mappedOmission": "Buying GPUs on assumed API/GPU savings",
+    "reason": "Bounded class work under Master §6; actual hardware, engine, inputs and run allowance remain gates.",
+    "statusCorrection": "",
+    "anchor": "production-11-02"
+  },
+  {
+    "id": "11.03",
+    "course": "production",
+    "title": "Agent token amplification",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B01"
+    ],
+    "mappedAction": "Explain repeat work and complete-case cost in the existing usage breakdown.",
+    "mappedOmission": "A second per-agent accounting system",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-11-03"
+  },
+  {
+    "id": "11.05",
+    "course": "production",
+    "title": "Cost agent, allowance & budget decisions",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B01",
+      "B02"
+    ],
+    "mappedAction": "Keep rule-based limits; add useful spend forecasts and alerts.",
+    "mappedOmission": "An autonomous cost agent controlling the whole bill",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-11-05"
+  },
+  {
+    "id": "12.01",
+    "course": "production",
+    "title": "One service, DevOps/Reliability/Cost roles",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "B04"
+    ],
+    "mappedAction": "Assign DevOps, reliability and cost duties to named people using existing controls.",
+    "mappedOmission": "Three autonomous DevOps, Reliability and Cost agents",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-12-01"
+  },
+  {
+    "id": "12.03",
+    "course": "production",
+    "title": "Arbitration, floors/ceilings & priorities",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "current_implementation_or_validation",
+    "workstreams": [
+      "F0"
+    ],
+    "mappedAction": "Check must-haves and current evidence before buyer-weighted ranking.",
+    "mappedOmission": "Trading away failed or unknown must-haves for a lower price",
+    "reason": "Apply the existing Master commitments through these bounded packages; test existing behavior before proposing a repair.",
+    "statusCorrection": "",
+    "anchor": "production-12-03"
+  },
+  {
+    "id": "12.04",
+    "course": "production",
+    "title": "Human quality gate & reversible plan",
+    "mappedChoice": "Use in Saqr",
+    "treatment": "later_product_stage",
+    "workstreams": [
+      "F0"
+    ],
+    "mappedAction": "Finish Outlook: routine exchanges within mandate, buyer-approved exceptions and final notices.",
+    "mappedOmission": "Autonomous final award, rejection or other binding decisions",
+    "reason": "Current tool/authority contracts stay in acceptance tests. Live Outlook monitoring, reply handling, negotiation and final notices remain after quotation readiness under Master §§1,6,13.",
+    "statusCorrection": "",
+    "anchor": "production-12-04"
+  }
+]

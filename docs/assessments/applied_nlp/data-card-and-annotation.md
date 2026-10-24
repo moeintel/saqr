@@ -1,42 +1,29 @@
-# Data card and annotation guide
+# Data card and condition annotation guide
 
-## Current dataset
+Actual historical files and independent reviewer participation were deferred by Moe on 24 October 2026. The following is an adopted protocol, not a collected dataset or reviewer commitment.
 
-`evaluations/nlp/data/development_fixture.json` contains author-created examples for runner verification. It has no supplier confidentiality risk and no claim to market authenticity. Review status is `author_created_not_independently_reviewed`.
+## Sources and scope
 
-## Intended authentic corpus
+Combine permitted historical requests/quotations and public supplier service pages/catalogues. Record original document identity, revision, date (including unknown), source class, permission basis and allowed receiving model IDs. Confidential data require source-specific permission for the model provider. Private inputs, captures, gold, reviews and reports stay outside every Git checkout. Declaration fields do not certify permissions.
 
-- Buyer requests and specifications with permission.
-- Supplier quotations and revisions with permission and protected access.
-- Replayed supplier messages derived from permitted records.
-- Public product/compliance material with source and licence recorded.
+The existing retrieval benchmark covers English Dubai event photography and two native pools (directory/public). Runtime scope remains Abu Dhabi and also includes saved-case retrieval. The older benchmark cannot validate that third pool. Historical quotations outside the declared study stratum need separate reporting; never silently broaden scope.
 
-Do not ingest employer or supplier-confidential material without explicit permission. Preserve original files, hashes, source, date, scope and access label.
+## Inventory and split
 
-## Grouped splits
+The retrieval target is 50 independent request families: 20 development/30 held out, two grouped paraphrases each, about 100 labelled suppliers across two pools. These are targets, not collected counts. The extraction family target must follow the permitted inventory and annotation pilot; it does not inherit retrieval counts or the Production study’s 40 episodes.
 
-Group by sourcing case and supplier identity before splitting. All revisions and near duplicates from one thread stay in one split. Use development for method changes, validation for selection/thresholds, and a sealed test set once. Chronological knowledge-reuse evaluation is separate.
+Group families, quotation/reply chains, document revisions and near duplicates before splitting. Keep only the complete decision-time message prefix; future replies cannot leak into earlier cases. Separate supplier/template overlap where practicable and disclose residual overlap. Code catches repeated identities and exact page hashes across splits; humans must identify paraphrases/near duplicates.
 
-## Annotation units
+## Independent annotation
 
-| Label | Definition |
-|---|---|
-| Requirement | Buyer condition with value, unit, operator and mandatory/preference status. |
-| Quotation field | Currency, unit price, quantity, delivery, tax, validity, MOQ or other declared term. |
-| Condition | Clause that limits when a value applies. |
-| Evidence span | Smallest passage that supports the labelled claim. |
-| Relation | Link from condition to affected value/requirement. |
-| Unsupported | A proposed conclusion with no sufficient passage. |
-| Unknown | Material value absent or explicitly unresolved. |
+1. Name the primary annotator and independent reviewer/custodian, record access, and pilot a frozen guide. No generation model supplies its own gold.
+2. Label every eligible supplier for retrieval with human relevance grades 0..3. Unjudged is unknown; it cannot become irrelevant. Directory Needs review status is not a relevance label.
+3. Label atomic material quotation conditions from sources before reading outputs: document/revision, affected term/item, value/unit/currency/operator, polarity and every applicability qualifier. Preserve unknowns and supersession boundaries. Exact restatements count once; distinct qualifications remain distinct.
+4. Review each anonymous candidate with one-to-one semantic matches to gold, explicit reasons, false-critical-claim and citation decisions. Wrong attachment, negation or qualifier is one FP and one FN. Define permitted decimal/unit equivalence; do not invent conversions. Missing direct-arm citations alone do not change semantic correctness.
+5. Retain independent pre-adjudication judgments and all adjudication decisions. Seal exact data, guide, gold, development result, model revision/attestation, implementation and target before held-out capture. Keep the capture/arm key with the custodian. Citation style may partially reveal treatment; disclose this limitation.
 
-## Review procedure
+The executable projection uses native `CommercialOffer.conditions`/`OfferCondition`. Its F1 concerns material condition clauses; it is not a score for every price field, brief extraction or product readiness. Gold requires exact source-page excerpts and stable affected-term labels. Annotation correctness and independence remain human responsibilities.
 
-1. Annotator A labels from the written guide without seeing model output where feasible.
-2. Annotator B independently reviews a defined sample and all ambiguous/conditional cases.
-3. Disagreements are recorded by label and adjudicated; the original labels remain traceable.
-4. Model-assisted labels remain `candidate` until a human reviewer marks them accepted.
-5. Freeze guide version, data manifest and hashes before final evaluation.
+## Empty and failed cases
 
-## Quality gates
-
-Record field/span agreement, disagreement categories, missing labels and group leakage checks. Reviewer identities/capacity and authentic corpus permissions are still unconfirmed.
+Missing labels are not an empty-gold case. Positive gold with empty/invalid/failed output retains every false negative. Zero-gold cases earn no F1 credit; any asserted material condition fails the separate safety gate. Retain failed output/accounting and review its errors; failure cannot become a successful empty answer.

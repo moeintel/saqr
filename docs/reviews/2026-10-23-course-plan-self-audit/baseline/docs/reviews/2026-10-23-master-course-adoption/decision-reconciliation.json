@@ -1,0 +1,898 @@
+{
+  "savedSource": "docs/reviews/2026-10-22-combined-course-plan/saved-decision-check-2026-10-23.json",
+  "savedSourceSha256": "5c183a2e841e7e431ec0880a38378973c8e07f0c0104a3a18cd13cee87482b26",
+  "savedCounts": {
+    "use": 21,
+    "later": 2,
+    "test": 1,
+    "": 56
+  },
+  "clarification": {
+    "concepts": [
+      "02.02",
+      "02.03",
+      "08.01"
+    ],
+    "answer": "Test on GPUs first",
+    "status": "Confirmed user answer; saved selections untouched"
+  },
+  "unselectedPolicy": "No blank or Not required label is an approved skip, addition or deletion.",
+  "rows": [
+    {
+      "id": "01.01",
+      "courseConcept": "Production lifecycle & inference harness",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Retain the five-agent journey. This selection adds no second coordinator or new endpoint commitment.",
+      "changes": [
+        "R3"
+      ],
+      "source": "/ai-production-course-plan.html#concept-01-01"
+    },
+    {
+      "id": "01.02",
+      "courseConcept": "Transformer, tokens & attention",
+      "savedValue": "later",
+      "savedLabel": "Later",
+      "selected": true,
+      "proposedTreatment": "Keep the saved Later decision. No deeper transformer project or new prefix-caching experiment is added; existing basic input and evidence checks remain.",
+      "changes": [
+        "G5"
+      ],
+      "source": "/ai-production-course-plan.html#concept-01-02"
+    },
+    {
+      "id": "01.03",
+      "courseConcept": "Prefill / decode & bottlenecks",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Clarify stage-level timing if needed; do not present latency measurement as a new feature or claim new phase metrics exist.",
+      "changes": [
+        "T1"
+      ],
+      "source": "/ai-production-course-plan.html#concept-01-03"
+    },
+    {
+      "id": "01.04",
+      "courseConcept": "KV cache, prefix reuse & placement",
+      "savedValue": "later",
+      "savedLabel": "Later",
+      "selected": true,
+      "proposedTreatment": "Keep the saved Later decision. No deeper transformer project or new prefix-caching experiment is added; existing basic input and evidence checks remain.",
+      "changes": [
+        "G5"
+      ],
+      "source": "/ai-production-course-plan.html#concept-01-04"
+    },
+    {
+      "id": "01.05",
+      "courseConcept": "Parallelism, MoE & disaggregation overview",
+      "savedValue": "test",
+      "savedLabel": "Test first",
+      "selected": true,
+      "proposedTreatment": "Preserve Test first. The draft proposes interpreting this as a bounded two-GPU serving/layout comparison; this interpretation awaits approval with the draft.",
+      "changes": [
+        "G1",
+        "G3",
+        "G5",
+        "G6"
+      ],
+      "source": "/ai-production-course-plan.html#concept-01-05"
+    },
+    {
+      "id": "01.06",
+      "courseConcept": "SLO, throughput & goodput",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Correct/on-time usable outcomes and failures already belong to the study. Keep the measurement, not a new analytics service.",
+      "changes": [
+        "R3",
+        "C1",
+        "T1"
+      ],
+      "source": "/ai-production-course-plan.html#concept-01-06"
+    },
+    {
+      "id": "01.07",
+      "courseConcept": "MLflow, experiment tracking, registry & releases",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Retain the existing Master commitment without another feature or platform. Versioning and release evidence are already specified. No MLflow purchase or added server is implied.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-01-07"
+    },
+    {
+      "id": "02.01",
+      "courseConcept": "GPU memory & KV growth",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-02-01"
+    },
+    {
+      "id": "02.02",
+      "courseConcept": "Continuous batching",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "User clarified: test on the class GPUs first; product adoption depends on useful results. Preserve the saved Use in Saqr selection.",
+      "changes": [
+        "G1",
+        "G3",
+        "G5",
+        "G6"
+      ],
+      "source": "/ai-production-course-plan.html#concept-02-02"
+    },
+    {
+      "id": "02.03",
+      "courseConcept": "PagedAttention",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "User clarified: test on the class GPUs first; product adoption depends on useful results. Preserve the saved Use in Saqr selection.",
+      "changes": [
+        "G1",
+        "G3",
+        "G5",
+        "G6"
+      ],
+      "source": "/ai-production-course-plan.html#concept-02-03"
+    },
+    {
+      "id": "02.04",
+      "courseConcept": "Prefix caching & long context",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-02-04"
+    },
+    {
+      "id": "02.05",
+      "courseConcept": "Engine vs runtime",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Keep app/runtime/model ownership distinct. This does not require Saqr to own a GPU fleet.",
+      "changes": [
+        "G2"
+      ],
+      "source": "/ai-production-course-plan.html#concept-02-05"
+    },
+    {
+      "id": "02.06",
+      "courseConcept": "Router, P/D, NIXL, KVBM & Planner",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-02-06"
+    },
+    {
+      "id": "02.07",
+      "courseConcept": "Failure, observability & prompt cost",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Extend/read the existing records when needed. No duplicate ledger or dashboard is necessary.",
+      "changes": [
+        "C1",
+        "T1"
+      ],
+      "source": "/ai-production-course-plan.html#concept-02-07"
+    },
+    {
+      "id": "03.01",
+      "courseConcept": "Fair serving benchmark",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-03-01"
+    },
+    {
+      "id": "03.02",
+      "courseConcept": "PagedAttention & memory reuse",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-03-02"
+    },
+    {
+      "id": "03.03",
+      "courseConcept": "Continuous batching & chunked prefill",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-03-03"
+    },
+    {
+      "id": "03.04",
+      "courseConcept": "Automatic prefix caching",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-03-04"
+    },
+    {
+      "id": "03.05",
+      "courseConcept": "TensorRT, compilation & ONNX",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Existing local ONNX scorer belongs to the separate implementation record. Use does not authorize TensorRT conversion or quality promotion; proposed status synchronization needs a fresh dated evidence check.",
+      "changes": [
+        "M3",
+        "R1",
+        "R2",
+        "R4",
+        "R6"
+      ],
+      "source": "/ai-production-course-plan.html#concept-03-05"
+    },
+    {
+      "id": "03.06",
+      "courseConcept": "Lab load matrix & streaming metrics",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-03-06"
+    },
+    {
+      "id": "04.01",
+      "courseConcept": "Engine / Dynamo runtime boundary",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Keep business orchestration and model serving separate. No Dynamo adoption follows from using five agents.",
+      "changes": [
+        "G2"
+      ],
+      "source": "/ai-production-course-plan.html#concept-04-01"
+    },
+    {
+      "id": "04.02",
+      "courseConcept": "KV-aware routing",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-04-02"
+    },
+    {
+      "id": "04.03",
+      "courseConcept": "Prefill/decode disaggregation",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-04-03"
+    },
+    {
+      "id": "04.04",
+      "courseConcept": "NIXL & KV block management",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-04-04"
+    },
+    {
+      "id": "04.05",
+      "courseConcept": "Planner, Grove/placement & elastic scaling",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-04-05"
+    },
+    {
+      "id": "04.06",
+      "courseConcept": "Fleet failures & agentic load",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Retain recovery/failure tests. Local app recovery and untested model-fleet failover remain distinct.",
+      "changes": [
+        "O1"
+      ],
+      "source": "/ai-production-course-plan.html#concept-04-06"
+    },
+    {
+      "id": "05.01",
+      "courseConcept": "GPU anatomy, tensors & collectives",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-05-01"
+    },
+    {
+      "id": "05.02",
+      "courseConcept": "Data parallelism",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-05-02"
+    },
+    {
+      "id": "05.03",
+      "courseConcept": "Pipeline parallelism",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-05-03"
+    },
+    {
+      "id": "05.04",
+      "courseConcept": "Lab 08 engine selection & KV routing",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-05-04"
+    },
+    {
+      "id": "05.05",
+      "courseConcept": "FIFO, SJF, priority & EDF",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "State a simple shared-work waiting/fairness check if included. Do not silently add SJF/EDF, paid priorities or a new scheduler.",
+      "changes": [
+        "O1"
+      ],
+      "source": "/ai-production-course-plan.html#concept-05-05"
+    },
+    {
+      "id": "05.06",
+      "courseConcept": "Adaptive batching / SLO controller",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-05-06"
+    },
+    {
+      "id": "06.01",
+      "courseConcept": "Pipeline stages & bubbles",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-06-01"
+    },
+    {
+      "id": "06.02",
+      "courseConcept": "Tensor parallelism",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-06-02"
+    },
+    {
+      "id": "06.03",
+      "courseConcept": "MoE, expert parallelism & all-to-all",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-06-03"
+    },
+    {
+      "id": "06.04",
+      "courseConcept": "Hybrid parallelism & topology",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-06-04"
+    },
+    {
+      "id": "06.05",
+      "courseConcept": "Profiling, precision & debugging",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Keep profiling within the measured service. Lower precision is a separate reviewed candidate change, not automatically authorized by Use.",
+      "changes": [
+        "T1"
+      ],
+      "source": "/ai-production-course-plan.html#concept-06-05"
+    },
+    {
+      "id": "07.01",
+      "courseConcept": "Cluster / request / engine schedulers",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Keep the existing app worker and case queues; explain their waiting states. No cluster scheduler is required.",
+      "changes": [
+        "O1"
+      ],
+      "source": "/ai-production-course-plan.html#concept-07-01"
+    },
+    {
+      "id": "07.02",
+      "courseConcept": "Time slicing, MPS & MIG",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-07-02"
+    },
+    {
+      "id": "07.03",
+      "courseConcept": "Quotas, priorities & admission",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "An explicit buyer/team admission-and-fairness requirement would add useful detail before shared use. Distinguish it from the current per-case caps.",
+      "changes": [
+        "O1"
+      ],
+      "source": "/ai-production-course-plan.html#concept-07-03"
+    },
+    {
+      "id": "07.04",
+      "courseConcept": "Preemption & cancellation",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Retain stop/reconciliation checks; stopping local dispatch must not imply remote cancellation or erased charges.",
+      "changes": [
+        "O1"
+      ],
+      "source": "/ai-production-course-plan.html#concept-07-04"
+    },
+    {
+      "id": "07.05",
+      "courseConcept": "Gang placement, fragmentation & topology",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-07-05"
+    },
+    {
+      "id": "08.01",
+      "courseConcept": "Engine, model server, platform & replica",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "User clarified: test on the class GPUs first; product adoption depends on useful results. Preserve the saved Use in Saqr selection.",
+      "changes": [
+        "G1",
+        "G2",
+        "G3",
+        "G4",
+        "G5",
+        "C1",
+        "C2",
+        "G6"
+      ],
+      "source": "/ai-production-course-plan.html#concept-08-01"
+    },
+    {
+      "id": "08.02",
+      "courseConcept": "Startup, liveness, readiness & draining",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Make dependency readiness and safe shutdown explicit if included. Migration drain instructions and basic health probes are narrower than these service behaviours.",
+      "changes": [
+        "O1"
+      ],
+      "source": "/ai-production-course-plan.html#concept-08-02"
+    },
+    {
+      "id": "08.03",
+      "courseConcept": "Cold starts, warm replicas & startup budget",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-08-03"
+    },
+    {
+      "id": "08.04",
+      "courseConcept": "Rolling, blue-green, canary, shadow & rollback",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Keep one rehearsed update/rollback path with current usage retained. No need to implement every rollout strategy.",
+      "changes": [
+        "O1"
+      ],
+      "source": "/ai-production-course-plan.html#concept-08-04"
+    },
+    {
+      "id": "08.05",
+      "courseConcept": "Model choice, classifiers, cascade & fallback",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-08-05"
+    },
+    {
+      "id": "08.06",
+      "courseConcept": "Cache mechanisms & semantic similarity thresholds",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Keep current permissions/versions/freshness. A semantic whole-answer cache remains a separate unselected feature.",
+      "changes": [
+        "R2",
+        "R5"
+      ],
+      "source": "/ai-production-course-plan.html#concept-08-06"
+    },
+    {
+      "id": "08.07",
+      "courseConcept": "RAG, top-K, reranking, adaptive retrieval & packing",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "selected": true,
+      "proposedTreatment": "Keep and independently assess the existing retrieval stages. Updating dated implementation status is not quality promotion, a new vector-service purchase or permission to edit the other chat\u2019s code.",
+      "changes": [
+        "M3",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6"
+      ],
+      "source": "/ai-production-course-plan.html#concept-08-07"
+    },
+    {
+      "id": "08.08",
+      "courseConcept": "Cost minimization with quality/latency constraints",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-08-08"
+    },
+    {
+      "id": "08.09",
+      "courseConcept": "Worker policies, gateway telemetry & failure tests",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-08-09"
+    },
+    {
+      "id": "08.10",
+      "courseConcept": "LoRA adapters",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-08-10"
+    },
+    {
+      "id": "08.11",
+      "courseConcept": "Model multiplexing",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-08-11"
+    },
+    {
+      "id": "08.12",
+      "courseConcept": "Scale to zero / paused sessions",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-08-12"
+    },
+    {
+      "id": "08.13",
+      "courseConcept": "Capacity, target utilization & failure headroom",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-08-13"
+    },
+    {
+      "id": "09.01",
+      "courseConcept": "Switchyard / model routing",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-09-01"
+    },
+    {
+      "id": "09.02",
+      "courseConcept": "Dynamo / KV-aware worker routing",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-09-02"
+    },
+    {
+      "id": "09.03",
+      "courseConcept": "P/D pools, Planner & proactive scaling",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-09-03"
+    },
+    {
+      "id": "09.04",
+      "courseConcept": "DevOps agent & guarded changes",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-09-04"
+    },
+    {
+      "id": "10.01",
+      "courseConcept": "SLI, SLO, SLA, error budget & burn",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-10-01"
+    },
+    {
+      "id": "10.02",
+      "courseConcept": "Timeout, retry, breaker & load shedding",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-10-02"
+    },
+    {
+      "id": "10.03",
+      "courseConcept": "Terraform plan / apply / state",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-10-03"
+    },
+    {
+      "id": "10.04",
+      "courseConcept": "Pulumi",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-10-04"
+    },
+    {
+      "id": "10.05",
+      "courseConcept": "Drift, human gates & recovery",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-10-05"
+    },
+    {
+      "id": "11.01",
+      "courseConcept": "Input, output, cached tokens & cost",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-11-01"
+    },
+    {
+      "id": "11.02",
+      "courseConcept": "Utilization, idle capacity & API/GPU break-even",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-11-02"
+    },
+    {
+      "id": "11.03",
+      "courseConcept": "Agent token amplification",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-11-03"
+    },
+    {
+      "id": "11.04",
+      "courseConcept": "Caching, batching, quantization & routing tradeoffs",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-11-04"
+    },
+    {
+      "id": "11.05",
+      "courseConcept": "Cost agent, allowance & budget decisions",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-11-05"
+    },
+    {
+      "id": "12.01",
+      "courseConcept": "One service, DevOps/Reliability/Cost roles",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-12-01"
+    },
+    {
+      "id": "12.02",
+      "courseConcept": "Concurrent proposals & stale observations",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-12-02"
+    },
+    {
+      "id": "12.03",
+      "courseConcept": "Arbitration, floors/ceilings & priorities",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-12-03"
+    },
+    {
+      "id": "12.04",
+      "courseConcept": "Human quality gate & reversible plan",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-12-04"
+    },
+    {
+      "id": "13.01",
+      "courseConcept": "Planner / orchestrator & specialist execution",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-13-01"
+    },
+    {
+      "id": "13.02",
+      "courseConcept": "Scoped tools & least privilege",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-13-02"
+    },
+    {
+      "id": "13.03",
+      "courseConcept": "Runbook memory, freshness & provenance",
+      "savedValue": "",
+      "savedLabel": "Not required",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-13-03"
+    },
+    {
+      "id": "13.04",
+      "courseConcept": "Human gates for quality, spend & effects",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-13-04"
+    },
+    {
+      "id": "13.05",
+      "courseConcept": "Outcome/regression evaluation & audited autonomy",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-13-05"
+    },
+    {
+      "id": "14.01",
+      "courseConcept": "Normal / peak / failure demonstration",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-14-01"
+    },
+    {
+      "id": "14.02",
+      "courseConcept": "Technical defence & tradeoffs",
+      "savedValue": "",
+      "savedLabel": "Not decided",
+      "selected": false,
+      "proposedTreatment": "Unselected. Retain existing approved Master commitments; propose no new feature from this row.",
+      "changes": [],
+      "source": "/ai-production-course-plan.html#concept-14-02"
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "status": "Comprehensive read-only audit; corrections confined to separate review artifact.",
+  "recorded_utc": "2026-10-23T23:28:57.298014+00:00",
+  "scope": "Applied NLP draft, faculty feedback, code/model manifests, native evaluation, Master v2.6, N01/N02/V02, source representations and NLP PDFs. Not a new complete runtime/production audit.",
+  "verdict": "Draft corrected. Not ready to claim an independently validated study or final execution readiness; actual data, reviewers, served checkpoint and the extraction evaluator remain open.",
+  "findings": [
+    {
+      "id": "A01",
+      "status": "corrected_draft",
+      "issue": "Existing TinyBERT and model roles",
+      "finding": "TinyBERT is already the local reranker. MiniLM retrieval encoder and MiniLM reranker are separate models. K2 is the language model.",
+      "sources": [
+        "config/retrieval.example.json",
+        "config/reranking-tinybert.example.json",
+        "config/reranking.example.json",
+        "docs/implementation-status.md"
+      ]
+    },
+    {
+      "id": "A02",
+      "status": "corrected_draft",
+      "issue": "Missing fourth comparison",
+      "finding": "The three-arm review draft omitted the approved larger MiniLM reranker comparator. Restore four arms and existing lexical controls; keep dev-only selection and no automatic promotion.",
+      "sources": [
+        "evaluations/research/benchmark_compare.py",
+        "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md"
+      ]
+    },
+    {
+      "id": "A03",
+      "status": "corrected_draft",
+      "issue": "Precision@5 and five-positive selection",
+      "finding": "The draft introduced a new cutoff and excluded low-positive cases. Reuse existing recall@8 and nDCG@8; count source records and distinct suppliers accurately. Zero positives/unjudged inputs cannot create a passing aggregate.",
+      "sources": [
+        "evaluations/research/hybrid_search.py",
+        "evaluations/research/benchmark_metrics.py",
+        "backend/src/saqr/workflows/unified_retrieval.py"
+      ]
+    },
+    {
+      "id": "A04",
+      "status": "corrected_draft",
+      "issue": "Biased extraction scoring",
+      "finding": "Requiring citations for semantic correctness in only one arm would predetermine the outcome. Judge both methods’ semantic conditions from sources; score citations separately. Retain failures and wrong qualifiers.",
+      "sources": [
+        "evaluations/nlp/run.py",
+        "backend/src/saqr/language/extraction/commercial.py"
+      ]
+    },
+    {
+      "id": "A05",
+      "status": "corrected_draft",
+      "issue": "Deterministic tables vs model work",
+      "finding": "The application copies and validates explicit tables with code and asks the model to review questions. Prose extraction differs. Do not attribute table preservation to K2 or add a second runtime pipeline.",
+      "sources": [
+        "backend/src/saqr/language/extraction/commercial.py",
+        "docs/reviews/2026-10-23-course-plan-self-audit/audited-plan.json"
+      ]
+    },
+    {
+      "id": "A06",
+      "status": "corrected_draft",
+      "issue": "Study geography and coverage",
+      "finding": "Current declared app scope is Abu Dhabi; the existing offline pilot is Dubai. Reuse the Dubai benchmark explicitly without changing app scope or claiming the two-pool evaluation covers current three-pool runtime.",
+      "sources": [
+        "config/current-scope.json",
+        "config/supplier-index-pilot.example.json",
+        "evaluations/research/benchmark_metrics.py",
+        "backend/src/saqr/workflows/unified_retrieval.py"
+      ]
+    },
+    {
+      "id": "A07",
+      "status": "open",
+      "issue": "Actual data and independent reviewers",
+      "finding": "Both is the confirmed data direction, not an inventory, data-owner/provider approval, reviewer commitment or corpus labels. Directory records and the 26/26 functional review are not ground truth.",
+      "sources": [
+        "feedback.json",
+        "docs/assessments/applied_nlp/data-card-and-annotation.md",
+        "docs/implementation-status.md",
+        "docs/architecture.md"
+      ]
+    },
+    {
+      "id": "A08",
+      "status": "open",
+      "issue": "Exact served K2 model",
+      "finding": "The named 7B checkpoint is a proposal candidate. The adapter accepts configured K2-Horizon IDs; this does not prove exact served weights/revision. Read-only runtime-status returned 401; no session bypass, credentials or model request used.",
+      "sources": [
+        "backend/src/saqr/model_service/providers/openai_compatible.py",
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/api/app.py"
+      ]
+    },
+    {
+      "id": "A09",
+      "status": "open",
+      "issue": "Evaluator not implemented",
+      "finding": "The NLP runner is an authored regex/token fixture. Native retrieval benchmark exists, but same-K2 direct/grounded extraction and the proposed condition-F1 evaluator/sample freeze remain work.",
+      "sources": [
+        "evaluations/nlp/run.py",
+        "evaluations/research/benchmark_compare.py",
+        "docs/assessments/applied_nlp/methods-and-results.md"
+      ]
+    },
+    {
+      "id": "A10",
+      "status": "verified_preserved",
+      "issue": "Master, course choices and runtime",
+      "finding": "No Master revision is required to prepare this bounded NLP draft. Keep five roles, code authority, N01/N02/V02, saved choices and separate Production/GPU/ACC work. This audit changes only the review directory.",
+      "sources": [
+        "AGENTS.md",
+        "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md",
+        "docs/reviews/2026-10-23-course-plan-self-audit/audited-plan.json"
+      ]
+    },
+    {
+      "id": "A11",
+      "status": "open",
+      "issue": "Active reader, PDFs and submitted identity",
+      "finding": "Current active NLP reader is still the broad earlier wording; both existing PDF copies are identical two-page A4 files and retain that wording, with no TinyBERT/named K2. They do not contain this new review draft. Exact graded file has not been identified; no export or submission made.",
+      "sources": [
+        "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+        "docs/exports/autonomous_sourcing_applied_nlp_proposal_mohammad_abujafar.pdf",
+        "web/src/ai-project/proposal-pdfs/harness-executive-control-nlp.pdf",
+        "feedback.json"
+      ]
+    },
+    {
+      "id": "A12",
+      "status": "corrected_draft",
+      "issue": "Faculty format and useful language",
+      "finding": "Retain five required headings in order, Times New Roman, justified text and two A4 preview pages. Remove wholesale product narrative and unrealistic bulk-order example from event-photography study; keep protocol detail below the proposal.",
+      "sources": [
+        "web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md"
+      ]
+    }
+  ],
+  "counts": {
+    "corrected_draft": 7,
+    "open": 4,
+    "verified_preserved": 1
+  },
+  "protected_sources_before": {
+    "AGENTS.md": "8f31caaa9a024b81801ad60a4dfebdfd4db82d291f475d0ea25e3f07eec5c3b6",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md": "32895095fab71e81c1772d09042d3aa044a5e3ba6f165de6108ee51d3248faf2",
+    "docs/governance/reference-v2.6/SOURCE_LOCK.json": "7e9dfa3af8204a79d8512c511ff30deb246697c7a01cebfac2ade7db0f872766",
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json": "94df000d2f2dcd5cd7c43ddd3cc8a1c8a6f0dda671a417f104eedceec57e5899",
+    "web/src/ai-project/project-data.js": "c8e906d7f12d4d3fa796e0f8920525aa0bc8fb7303c61b9493c9e4a82c17effe",
+    "web/src/ai-project/project-workspace.js": "37953ee0311b48d4e03bb5f4a8e3d5942d5b894659fae4cc2dab1bd89fdcb8ea",
+    "web/src/ai-project/project-body.css": "a725cb3cb6e831fc9e79e088214c25f51afea641021331332c17035d9d026752",
+    "web/src/ai-project/viewer-shell.css": "f0c7e4e74b36d17e2365fa0d5928d2fd86e7dd2f7331481338b6d69d4fa79738",
+    "docs/assessments/applied_nlp/proposal-draft.md": "62a2524d4dfdc6778b90c160fc0febc41451bc7d5a888e9e7532217658144d4c",
+    "docs/assessments/applied_nlp/data-card-and-annotation.md": "d1da0097d5c22359ebe4e9edb2a69e69104f0fcc28e8e52b93bf2f5609e4c5ab",
+    "docs/assessments/applied_nlp/methods-and-results.md": "390221fe599e7b4f51791fbcd7f5b8cafcb75e2210fba95cd11fbfcdf945910e",
+    "docs/assessments/applied_nlp/requirements-checklist.md": "5891b3f2911e2c3857f3e47f5a608b2e396af5424ebc25d804599bec0af128cb",
+    "docs/assessments/applied_nlp/demo-script.md": "fd8ef7d2cd4115600bf0525f63a9a49c76a60b26bee7f0d8590ad1054db54c01",
+    "docs/assessments/applied_nlp/presentation-outline.md": "919b41978f07466bda5192455c500092a2cf716bb77e2e9c64935a1e03430daa",
+    "docs/reviews/2026-10-23-course-plan-self-audit/audited-plan.json": "e42f34c413314f4f284573c07f7753cf192e96227b631cd4461b43d56fc3e569",
+    "docs/reviews/2026-10-23-master-course-adoption/decision-reconciliation.json": "3da8cb951fc6880f3b58b46b20578abe637d6b6a6deebe29e641062698f0ec5f",
+    "docs/reviews/2026-10-22-combined-course-plan/index.html": "662205264a5cf068fccdce2e68897bb7bbbe4a8317342a65b195acbca21cd034",
+    "docs/architecture.md": "d3f3129d595dbd03b3ed5bad641cfee9037e7ef2191f24b71bbb765f2c92ca9d",
+    "docs/implementation-status.md": "816e624d594a9a76135dd02b11807d79a2720e687f7951e3f0b4c0a592a74dc5",
+    "config/retrieval.example.json": "931a8f78d1831ed4e8061334acd40d0d777d6cf5993954a3eec8021b3bd3b199",
+    "config/reranking-tinybert.example.json": "2958561f715ed7c69735d0b7a9d90b0278d6d1d09755f0f38666b062eb372cf1",
+    "config/reranking.example.json": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58",
+    "config/current-scope.json": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998",
+    "config/supplier-index-pilot.example.json": "e1a757fb33fe9e9ac9d9b80003cb4f5384c7c74cfe8d50b4940aae464e1df245",
+    "backend/src/saqr/workflows/unified_retrieval.py": "465a3632fbb2d1b1af8843f30f7a266855936240998b0ae89bafc287d1677017",
+    "backend/src/saqr/workflows/hybrid_retrieval.py": "f0cd54f454ee6386c581950bd140d3fbdde888edde68c89be078953062625296",
+    "backend/src/saqr/language/extraction/commercial.py": "ac483f365179b515bf0c539013197ec8c968520503d2a8d6aa6c780937e4d403",
+    "backend/src/saqr/model_service/reranking.py": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f",
+    "backend/src/saqr/model_service/embeddings.py": "d405f96e27263966dfbf59de9c010c8a05bd79491d9108560f978b08da41ad7f",
+    "evaluations/research/hybrid_search.py": "23225fc7905bc00be293c6ca54d413d676c78e170be19c41e8029091421b29b0",
+    "evaluations/research/benchmark_compare.py": "d3e93f249b6a4a505dd455e2805ae0269e38e59fcb8eb4030f6f94340ab6ff27",
+    "evaluations/research/benchmark_metrics.py": "efb2a8ff87fd393eb379f575a4c52acac6482838fa300891329bd75c9b452d04",
+    "evaluations/nlp/run.py": "864ac15078a41f378d93aedef79d95520945da53101a37700ddc149ab01f9a39",
+    "evaluations/nlp/data/development_fixture.json": "9e91c1300c93f502ee746081751f367dd37c9f34d9231badf5f4a4ca15950877",
+    "evaluations/nlp/results/development_results.json": "c40c94d4f5e24a2c58db282dd1daa0b76e6233cdbaccc0459ebcaf5e3def5bd0",
+    "docs/exports/autonomous_sourcing_applied_nlp_proposal_mohammad_abujafar.pdf": "d74657e2c0196652a75b341cf0efea9d5bf7fdc817fb1cd27b435aea566af765",
+    "web/src/ai-project/proposal-pdfs/harness-executive-control-nlp.pdf": "d74657e2c0196652a75b341cf0efea9d5bf7fdc817fb1cd27b435aea566af765",
+    "docs/exports/reference-v2.6/saqr-ai-in-production-master-v2.6-2026-10-23.pdf": "67cccb6dc2ffe8a6b87a7450a3300ccd84776876bad4b707eb17fbac7970d88f",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md": "1c4fd9e889ca7a0bdc98355b827df0c35c98e8acac14ca47793da91eeab93d48"
+  },
+  "not_executed": [
+    "No full backend/web regression rerun: runtime/app source unchanged.",
+    "No real model/scorer loaded or downloaded; focused tests use synthetic fixtures. No real inference.",
+    "No private runtime DB, credentials or mailbox accessed.",
+    "No acquisition, messages, supplier contact, deployment or promotion.",
+    "No PDF generated."
+  ],
+  "pdf_inspection": {
+    "sha256_both_copies": "d74657e2c0196652a75b341cf0efea9d5bf7fdc817fb1cd27b435aea566af765",
+    "pages": 2,
+    "page_dimensions_pt": [
+      595.28,
+      841.89
+    ],
+    "contains_current_review_draft": false,
+    "preserved": true,
+    "active_reader_paragraphs_matched": "14/14"
+  },
+  "required_adoption_sync": [
+    "Archive the current NLP working source and existing PDFs, preserve exact graded source separately if identified.",
+    "Update active nlpSubmission in project.json and its project-data.js copy with identical approved text; preserve Master and Production bodies.",
+    "Update Applied NLP proposal, data card, requirements checklist, planned methods/results, demo and presentation descriptions; retain authored fixture history.",
+    "Attach the approved protocol/metric definitions to N01/N02/V02 work without changing frozen benchmark counts, candidate scope or runtime permissions.",
+    "After design approval, regenerate only NLP PDFs, compare their complete text/pages/links with the approved reader and record exact source/PDF hashes."
+  ],
+  "optional_separate_work": [
+    "Identify and archive the exact LMS-submitted bytes; no LMS access/submission implied.",
+    "Any new geography, third-pool study or additional classification/training needs its own protocol and approval."
+  ],
+  "reviewed_source_hashes": {
+    "config/retrieval.example.json": "931a8f78d1831ed4e8061334acd40d0d777d6cf5993954a3eec8021b3bd3b199",
+    "config/reranking-tinybert.example.json": "2958561f715ed7c69735d0b7a9d90b0278d6d1d09755f0f38666b062eb372cf1",
+    "config/reranking.example.json": "b2806a65c16cf17e4d6d0711c0bca08e43e7ffc71756fbee25dfefdee4a31e58",
+    "docs/implementation-status.md": "816e624d594a9a76135dd02b11807d79a2720e687f7951e3f0b4c0a592a74dc5",
+    "evaluations/research/benchmark_compare.py": "d3e93f249b6a4a505dd455e2805ae0269e38e59fcb8eb4030f6f94340ab6ff27",
+    "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md": "32895095fab71e81c1772d09042d3aa044a5e3ba6f165de6108ee51d3248faf2",
+    "evaluations/research/hybrid_search.py": "23225fc7905bc00be293c6ca54d413d676c78e170be19c41e8029091421b29b0",
+    "evaluations/research/benchmark_metrics.py": "efb2a8ff87fd393eb379f575a4c52acac6482838fa300891329bd75c9b452d04",
+    "backend/src/saqr/workflows/unified_retrieval.py": "465a3632fbb2d1b1af8843f30f7a266855936240998b0ae89bafc287d1677017",
+    "evaluations/nlp/run.py": "864ac15078a41f378d93aedef79d95520945da53101a37700ddc149ab01f9a39",
+    "backend/src/saqr/language/extraction/commercial.py": "ac483f365179b515bf0c539013197ec8c968520503d2a8d6aa6c780937e4d403",
+    "docs/reviews/2026-10-23-course-plan-self-audit/audited-plan.json": "e42f34c413314f4f284573c07f7753cf192e96227b631cd4461b43d56fc3e569",
+    "config/current-scope.json": "dc509b46b7ba332f2a4dc2f677f5486aa621b16a6da7664a5a384c9067abc998",
+    "config/supplier-index-pilot.example.json": "e1a757fb33fe9e9ac9d9b80003cb4f5384c7c74cfe8d50b4940aae464e1df245",
+    "feedback.json": "2c7e0ca5bd55836f9424298769e7717c16c80f0f7fa4113c373b19e86df3d5a7",
+    "docs/assessments/applied_nlp/data-card-and-annotation.md": "d1da0097d5c22359ebe4e9edb2a69e69104f0fcc28e8e52b93bf2f5609e4c5ab",
+    "docs/architecture.md": "d3f3129d595dbd03b3ed5bad641cfee9037e7ef2191f24b71bbb765f2c92ca9d",
+    "backend/src/saqr/model_service/providers/openai_compatible.py": "1bb202f39548144372a95d014ec69f0e0882075402f5dc1804f4a56313900244",
+    "backend/src/saqr/model_service/service.py": "3f0c2df9291ce06acedcfcdd71cf89b3e9f9387318945365c9c355eea3d8d53d",
+    "backend/src/saqr/api/app.py": "19eaa7b12dfc1836e513e4c2dba05e43af0e499b43062f22711e346cea17d5df",
+    "docs/assessments/applied_nlp/methods-and-results.md": "390221fe599e7b4f51791fbcd7f5b8cafcb75e2210fba95cd11fbfcdf945910e",
+    "AGENTS.md": "8f31caaa9a024b81801ad60a4dfebdfd4db82d291f475d0ea25e3f07eec5c3b6",
+    "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json": "94df000d2f2dcd5cd7c43ddd3cc8a1c8a6f0dda671a417f104eedceec57e5899",
+    "docs/exports/autonomous_sourcing_applied_nlp_proposal_mohammad_abujafar.pdf": "d74657e2c0196652a75b341cf0efea9d5bf7fdc817fb1cd27b435aea566af765",
+    "web/src/ai-project/proposal-pdfs/harness-executive-control-nlp.pdf": "d74657e2c0196652a75b341cf0efea9d5bf7fdc817fb1cd27b435aea566af765",
+    "web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md": "1c4fd9e889ca7a0bdc98355b827df0c35c98e8acac14ca47793da91eeab93d48"
+  },
+  "verification": {
+    "protected_sources_unchanged": 39,
+    "active_changes_by_this_audit": 0,
+    "active_nlp_submission_copies_equal": true,
+    "current_nlp_pdf_copies_equal": true,
+    "active_reader_paragraphs_found_in_current_pdf": "14/14",
+    "current_pdfs_contain_new_review_draft": false,
+    "focused_tests": {
+      "command": "cd backend && uv run pytest -c pyproject.toml ../tests/unit/test_hybrid_evaluation.py ../tests/unit/test_supplier_benchmark.py ../tests/unit/test_reranking_evaluation.py -q",
+      "passed": 68,
+      "exit_code": 0,
+      "scope": "Existing synthetic/offline engineering tests, not independent model quality.",
+      "initial_invocation": "Without explicit -c, external tests selected a configuration lacking the integration-fixture path and two modules failed collection. Fixed the invocation; no code change."
+    },
+    "layout": "Two A4 preview pages, five numbered headings in order, Times New Roman, justified, no overflow; complete draft wording verified from browser DOM.",
+    "pdfs_generated": 0,
+    "new_model_calls": 0,
+    "errors": []
+  }
+}

@@ -1,8 +1,8 @@
-# Official exports
+# Preserved approved exports
 
-The current Master Proposal is the complete text edition of locked reference v1.4, dated 9 October 2026. Affected Production packages retain their original pages and append the approved specialist experience and bounded research controls. The presentation retains its six original slides and adds two slides for that operating experience. Previous affected exports are retained in `history/reference-v1.3/`, `history/reference-v1.2/` and `history/reference-v1.1/`; unchanged academic exports retain their migration bytes. The controlled Markdown remains the semantic authority. Live source quality and supplier authority have not been established by these exports.
+Master v2.6 is the active editable proposal, controlled by [its source lock](../governance/reference-v2.6/SOURCE_LOCK.json). The older PDF/PPT files below retain earlier approved content, except the Applied NLP revision recorded below. The exact Master v2.6 export is separately stored under `reference-v2.6/`; the older Production companion exports have not been regenerated. Do not label an older export as the current proposal.
 
-- `autonomous_sourcing_master_proposal_mohammad_abujafar.pdf` — complete Master Proposal
+- `autonomous_sourcing_master_proposal_mohammad_abujafar.pdf` — previous approved Master export
 - `autonomous_sourcing_academic_plan_mohammad_abujafar.pdf` — three-course academic plan
 - `autonomous_sourcing_applied_nlp_proposal_mohammad_abujafar.pdf` — Applied NLP proposal
 - `autonomous_sourcing_ai_in_production_proposal_mohammad_abujafar.pdf` — AI in Production proposal
@@ -11,8 +11,11 @@ The current Master Proposal is the complete text edition of locked reference v1.
 - `autonomous_sourcing_individual_capstone_proposal_mohammad_abujafar.pdf` — later individual capstone proposal
 - `autonomous-sourcing-acc-technical-reference.pdf` — ACC technical reference
 - `autonomous_sourcing_supporting_appendix_mohammad_abujafar.pdf` — supporting appendix
-- `autonomous-sourcing-presentation.pptx` — current presentation export
+- `autonomous-sourcing-presentation.pptx` — previous approved presentation export
 
-The controlled Markdown proposal in `../reference/` remains the semantic source of truth.
 
-The approved v1.4 Market Research methods are included in the Master Proposal, appended to affected Production packages and synchronized in presentation slide 8. Earlier pages and other assessment exports retain their existing content.
+Use the current AI Project reader or canonical Markdown for current wording. Previous history remains in the existing version folders. The earlier documentation cleanup changed no export bytes. The later approved NLP synchronization is recorded below. PDF regeneration requires approval that the current design is settled; an earlier PDF deliverable request is not that approval.
+
+## Applied NLP feedback revision · 24 October 2026
+
+The two NLP PDF copies now follow the adopted 12-paragraph proposal and approved two-page A4 design. Their predecessors are preserved under `docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/`. Source/text/page/font checks and hashes are recorded in that governance folder. This synchronization changes neither Master/Production exports nor submission/faculty status.

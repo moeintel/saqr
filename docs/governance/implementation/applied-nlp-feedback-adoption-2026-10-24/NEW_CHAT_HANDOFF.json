@@ -1,0 +1,130 @@
+{
+  "purpose": "Fresh-chat continuation requested by Moe. Finish the authorized NLP fixes, then verify, push and merge the approved repository work. Do not report publication complete before remote evidence.",
+  "latest_user_instructions": [
+    "fix all",
+    "Actual historical files and independent reviewer: later",
+    "take all the main points and main context of our recent convo and lets open a new chat",
+    "make sure all pushed merged no issues"
+  ],
+  "workspace": "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr",
+  "git": {
+    "branch": "codex/internal-supplier-directory",
+    "head": "0b4e5c91",
+    "origin": "https://github.com/moeintel/saqr.git",
+    "status_entries_at_handoff": 403,
+    "existing_branch_pr": {
+      "number": 73,
+      "state": "MERGED",
+      "url": "https://github.com/moeintel/saqr/pull/73"
+    },
+    "meaning": "PR73 is historical. Hundreds of current changes remain local; no commit/push/PR/merge was done by the NLP task. Inspect ownership, approvals, ignored/private data and remote state before selecting publishable paths. Use a codex/ branch for a new release if needed; never force-push or blindly stage everything."
+  },
+  "product_context": {
+    "product": "Saqr — Autonomous Sourcing Intelligence",
+    "formal_title": "Autonomous Supply Market Research and Commercial Sourcing",
+    "roles": [
+      "Sourcing Brief Agent",
+      "Market Research Agent",
+      "Qualification Agent",
+      "Outreach & Negotiation Agent",
+      "Commercial Intelligence Agent"
+    ],
+    "architecture": "One durable sourcing case, current evidence/state, five specialist roles, shared replaceable Model Service, ACC interventions when needed, deterministic commercial controls, controlled actions and buyer authority.",
+    "active_master": "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md",
+    "master_sha256": "32895095fab71e81c1772d09042d3aa044a5e3ba6f165de6108ee51d3248faf2",
+    "precedence": "Read actual AGENTS.md. Master v2.6 is active; older pasted v2.5 instructions and dated failed trials are historical. Preserve Master/brand/architecture locks and prior bytes.",
+    "last_measured_trial": "Saved-source functional validation passed complete current model review of 26/26 statements and returned Partial: two public proposals and two local leads, no qualified supplier or available handover. It is not independent relevance evidence.",
+    "retrieval": "Local approved trial uses hybrid and applied TinyBERT. Safe examples remain BM25/off. Actual runtime has saved-case, internal-directory and public pools; the existing offline benchmark covers only directory/public. No automatic promotion.",
+    "model_correction": "A safe local read found SAQR_MODEL_ID=IFM/K2-Horizon-375B-A23B. The prior 7B proposal candidate was wrong. No credential was copied, no inference was performed. Exact served weights/revision remain unverified.",
+    "course_tracks": "Applied NLP measures language tasks; concurrent AI in Production covers runtime/workflow and separate ACC study; later capstone may cover SFT/DPO with fresh approval/resources. Never conflate studies or claim all planned work is implemented.",
+    "gpu": "Moe confirmed two A100 GPUs with 80GB each for Manzoor class work. No GPU experiment executed; access, engine/model, topology, dates and finite resource envelope remain unconfirmed.",
+    "operational_limits": "No new live acquisition, supplier mail, purchases, private-data sharing, training or deployment is authorized by this documentation/evaluation task. Model provider rights remain source-specific. Never publish .env, keys, SQLite DBs, mailbox/runtime data."
+  },
+  "previous_completed_work": [
+    "Master v2.6 and aligned Production companion were adopted in prior work. Whole-system cleanup preserved prior docs and removed three uncalled modules. Large portions of that earlier work are still uncommitted.",
+    "Final exact Master v2.6 PDF: docs/exports/reference-v2.6/saqr-ai-in-production-master-v2.6-2026-10-23.pdf, 25 pages, sha256 67cccb6dc2ffe8a6b87a7450a3300ccd84776876bad4b707eb17fbac7970d88f. Preserve it.",
+    "AI Project has Five agents and Course map tiles, and restored A4 screen cuts for five document routes. Course map has 98 topics, percentages/mappings and saved choices; preserve them.",
+    "Prior NLP audit inspected code, Master, native benchmark and PDFs: seven draft corrections, four external/software gaps. 68 focused benchmark tests passed with explicit backend pytest config. This does not validate newly added condition_study.py.",
+    "Prior existing NLP PDF copies matched all 14 old reader paragraphs, two A4 pages, same sha256 d74657e2c0196652a75b341cf0efea9d5bf7fdc817fb1cd27b435aea566af765. Those copies are now stale against the newly adopted 12-paragraph text and must be synchronized after preserving them."
+  ],
+  "artem_feedback": {
+    "grade": "14.40 / 15 (96.00%)",
+    "graded_as_displayed": "Saturday, 17 October 2026, 5:34 PM",
+    "status": "Finalized",
+    "points": [
+      "Promising idea but vague approach. Name the actual model.",
+      "Identify actual data sources.",
+      "Too many irrelevant metrics: define clear final success measures. Suggested supplier recall on historical cases or manually judged supplier precision.",
+      "Deliver a reusable system for future requests, not a fixed-dataset solution.",
+      "Text looks AI-generated and contains details with little useful value."
+    ],
+    "evidence": "docs/reviews/2026-10-24-applied-nlp-feedback/feedback.json",
+    "exact_graded_file": "Not identified; do not claim current reader/PDF is the exact LMS submission.",
+    "data_answer": "Moe confirmed Both: historical procurement requests/quotations and public supplier sources. Actual files and independent reviewer are explicitly deferred until later. Do not ask again now or invent data/labels/reviewer commitments."
+  },
+  "adopted_study": {
+    "model_roles": [
+      "BM25 word search",
+      "sentence-transformers/all-MiniLM-L6-v2 encoder from pinned Qdrant ONNX revision d13954661f83248295ba75c1ed411eef3b7b936e",
+      "Xenova/ms-marco-TinyBERT-L-2-v2 reranker b76bb5e1fefd66aa36cd108622d768e86c015ff1",
+      "Larger offline comparator Xenova/ms-marco-MiniLM-L-6-v2 reranker a09144355adeed5f58c8ed011d209bf8ee5a1fec",
+      "Configured IFM/K2-Horizon-375B-A23B for request/prose interpretation and quotation review; served revision must be frozen"
+    ],
+    "four_way": "Existing BM25, hybrid, hybrid+TinyBERT and hybrid+larger MiniLM comparison with matched/equal-window lexical controls. Choose none/TinyBERT/MiniLM on development only. Preserve four-way-calibration-v2 and immutable candidate passages.",
+    "metrics": [
+      "Supplier recall@8 within frozen eligible collection, first eight source records per pool, deduplicate suppliers without refill; not market-wide recall or eight distinct recommendations.",
+      "nDCG@8 with human grades0..3; existing +0.05 recall and +0.03 nDCG gates, positive family-paired95% interval, non-regression and evidence checks stay intact.",
+      "Critical-condition F1 from independent one-to-one semantic matches, equal family weights; proposed adopted +0.05 gain and no extra false critical claims. Citations are a separate check. Missing direct-arm citation alone cannot create a semantic failure."
+    ],
+    "counts": "50 independent retrieval families (20 dev/30 held out; two grouped paraphrases each; about100 labelled suppliers across two pools) remains a target, not actual data. Do not borrow that count for historical quotation/extraction cases or the40-episode Production study.",
+    "geography": "Existing offline benchmark is English Dubai event photography. Runtime declared scope is Abu Dhabi. Keep them separate; do not silently broaden corpus or runtime.",
+    "extraction": "Reuse native CommercialOffer/OfferCondition and Model Service. Deterministic code copies/validates explicit tables and arithmetic; K2 reviews ambiguity and handles prose. No second runtime extractor. Scope final condition F1 precisely, retain failures/empty cases, no hidden truncation, no model self-labels.",
+    "deliverable": "Reusable input/document-to-evidence and quotation component, permitted source/split manifests, independent annotation guide, frozen protocols and two comparison tables, unseen-request demo. No supplier qualification/purchasing authority inferred."
+  },
+  "current_in_progress_files": {
+    "governance": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/",
+    "SCOPE.json": "19 predecessors preserved under before/, 19 protected sources hashed. after hashes are still null and must be finalized after verification. Contains fix all authorization and later deferral.",
+    "MODEL_ID_CHECK.json": "Safe configured ID only; no secrets.",
+    "active_source_updated": [
+      "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json -> proposal.editorial.nlpSubmission",
+      "web/src/ai-project/project-data.js -> same current project nlpSubmission",
+      "docs/assessments/applied_nlp/proposal-draft.md"
+    ],
+    "active_text": "640 body words, 12 paragraphs, five required headings, page break before section4 Evaluation. Full Master/Production source bodies must remain unchanged.",
+    "protocol_updated": [
+      "evaluations/nlp/protocol.json",
+      "docs/reviews/2026-10-24-applied-nlp-feedback/study-protocol-draft.json"
+    ],
+    "review_draft_updated": "docs/reviews/2026-10-24-applied-nlp-feedback/proposal-draft.json now names configured375B-A23B; review index.html is NOT updated and still shows old draft/7B and not-adopted status.",
+    "new_unreviewed_software": "evaluations/nlp/condition_study.py (22,576bytes) was just written and has NOT been tested or audited. No real capture run. Review thoroughly and simplify if needed. It uses native CommercialOffer schema projected to optional citations for both arms, AccountedModelService capture injection, separate gold, blinded human match pack and family scoring; CLI check/review/score has no live provider construction.",
+    "possible_gap_to_fix": "The new score function needs explicit zero-gold/false-assertion safety checks and tests; review all malformed/missing/unjudged/failure/custody/model-version/freeze/citation cases. Do not present this draft software as verified.",
+    "unchanged_yet": "Other Applied NLP docs/README, evaluation README, exports README, both NLP PDFs, historical snapshot test helper chain and review HTML have not been synchronized. No new code tests or full suites have run after adoption."
+  },
+  "next_actions": [
+    "Finish condition_study.py review and meaningful focused tests: same-model/same-doc/budget requests, no gold in prompts, no direct citation penalty, one-to-one matching, failed/empty/unjudged cases, grouped splits, frozen identities/custody, private output/no overwrite and retained accounting/deadlines. Use synthetic inputs and existing fixtures only; keep actual data/review deferred.",
+    "Synchronize Applied NLP README/data card/methods/checklist/demo/presentation and evaluation README/protocol. Preserve old evaluations/nlp/run.py and development_results.json as historical authored engineering evidence, not the real neural/model comparison. Keep exact served checkpoint unknown unless verified without guessing.",
+    "Update review HTML to adopted status and actual configured model. Preserve previous preview under governance before/. Regenerate ONLY the two NLP PDFs from the now-approved reviewed A4 design and active wording; archive prior copies; verify all12 paragraphs, five headings, fonts, A4 two pages and no clipping. Do not regenerate Master/Production PDFs.",
+    "Preserve chronological snapshot tests by extending the exact predecessor/successor chain; never rewrite older locks/hashes or weaken historical tests. Existing helper web/tests/helpers/before-project-map-links.js feeds before-whole-system-cleanup.js. Existing web/tests/ai-project-map-links.test.js pins exact A4 bytes. New approval needs separate frozen hashes and current behavior tests.",
+    "Run cd backend && uv run pytest -c pyproject.toml (explicit -c important for selected external test paths); cd web && npm run check && npm test && npm run build. Verify protected Master/Production/course-map/saved-choice/runtime bytes and only approved NLP properties changed in the large catalogue.",
+    "Perform the user-authorized publication: inspect all403 current status entries and dated scopes, exclude secrets/private/runtime data and unrelated work, fetch/reconcile main safely, create/update a codex/ branch and coherent PR(s), push, attach every created PR with attach_artifact, wait for required checks, merge only green approved scope, verify remote main includes commits and no intended publishable changes remain. No force-push or unreviewed all-files staging. PR73 is already merged and does not satisfy this new work.",
+    "Report precise completed vs user-deferred facts and exact merged PR/commit evidence. Do not claim no issues merely because old tests passed."
+  ],
+  "useful_files": [
+    "docs/reviews/2026-10-24-applied-nlp-feedback/audit.json",
+    "docs/reviews/2026-10-24-applied-nlp-feedback/verification.json",
+    "docs/reviews/2026-10-23-course-plan-self-audit/audited-plan.json",
+    "docs/architecture.md",
+    "docs/implementation-status.md",
+    "evaluations/research/benchmark_compare.py",
+    "evaluations/research/benchmark_metrics.py",
+    "backend/src/saqr/language/extraction/commercial.py",
+    "docs/reviews/2026-10-23-final-ai-production-proposal/export_proposal.py"
+  ],
+  "preview_and_runtime": {
+    "active_app": "http://127.0.0.1:4310/src/ai-project/index.html#view=projects&project=nlp-proposal",
+    "review": "http://127.0.0.1:51283/docs/reviews/2026-10-24-applied-nlp-feedback/index.html#proposal",
+    "servers": "Existing4310 app and51283 repo-only staticserver; reuse, do not restart casually.",
+    "browser": "Use cua_repl; new session read docs first. No hidden app state or credential exposure. Keep screenshot proof of final preview."
+  },
+  "preferences": "Result-first ADHD-friendly updates, at most5 parallel list items; concise plain language, candid limits. Continue autonomously within approved scope, no repeated permission questions. Do not spawn agents unless explicitly requested or AGENTS/skill says so. Avoid new frameworks or runtime layers. Preserve unrelated local changes."
+}

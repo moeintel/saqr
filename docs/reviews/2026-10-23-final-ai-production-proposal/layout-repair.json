@@ -1,0 +1,5 @@
+{
+  "initial_candidate": "history/row-split-v1.pdf",
+  "issue": "Two long table cells were split across pages, preventing contiguous per-cell extraction verification. No text rewrite or source change.",
+  "repair": "Keep each table row together; all native rows fit within an A4 content frame."
+}

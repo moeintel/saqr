@@ -1,0 +1,32 @@
+{
+  "request": "no i mean give them tiles",
+  "date": "2026-10-24",
+  "scope": "Move the same two destinations into the existing header tile grid, alongside the three unchanged primary document tabs. Links remain normal links opening a new tab.",
+  "excluded": [
+    "proposal content",
+    "PDF exports",
+    "document tab behavior",
+    "destination content",
+    "course choices and column widths",
+    "runtime settings"
+  ],
+  "files": {
+    "web/src/ai-project/project-workspace.js": {
+      "before": "86f42733a0a13720272d52bacce49239b2cb92717c4507e3566cf48a173ed97f",
+      "after": "83437542d84e679b62cd17e695377a1e1f267fc62118b3c633be8a0552763963"
+    },
+    "web/src/ai-project/viewer-shell.css": {
+      "before": "4db3e5de2bb9abee73ad6d46bf8b60d00cf18bf0e5d210d7a32f88a2430cdf80",
+      "after": "f0c7e4e74b36d17e2365fa0d5928d2fd86e7dd2f7331481338b6d69d4fa79738"
+    },
+    "web/tests/helpers/before-project-map-links.js": {
+      "before": "0bd502c1fa85bfd5f528ce8cb4afb85125c8167dd4befc2f96012694ca6279d5",
+      "after": "7e52a9c3f424b9b4520758cef8e25565904d5f10c65e9480bf07f85d2edb201e"
+    },
+    "web/tests/ai-project-map-links.test.js": {
+      "before": "03584f058a9563eaa3f8fd3da783e94ea870e895a343e546da85d5e2cbb75b04",
+      "after": "bcf32832b5938267286177f7336373b5420fb4b88c3aaa32df45d60a2318a70b"
+    }
+  },
+  "test_sync": "Accept only this exact successor through the preserved link-version check; retain all historical bytes and compare complete current rendered documents after removing the two map tiles."
+}

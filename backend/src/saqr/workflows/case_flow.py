@@ -68,7 +68,7 @@ class CaseFlow:
         surface, supplier_id = payload["surface"], payload.get("supplier_id")
         roles = {
             "brief": "Sourcing Brief Agent",
-            "rfq": "Sourcing Brief Agent",
+            "rfq": "Outreach & Negotiation Agent",
             "assessment": "Qualification Agent",
             "clarification": "Outreach & Negotiation Agent",
             "decision": "Commercial Intelligence Agent",
@@ -165,7 +165,7 @@ class CaseFlow:
             agent={'brief':'brief','rfq':'outreach','assessment':'qualification','clarification':'outreach','decision':'comparison'}[surface],
             retry_of=payload.get('retry_of'),
             case_id=case_id,
-            prompt_version="sourcing-narrative-v2-bounded",
+            prompt_version="sourcing-narrative-v3-rfq-role" if surface == "rfq" else "sourcing-narrative-v2-bounded",
             prompt=instruction + prompt_context,
             response_schema={
                 "type": "object",

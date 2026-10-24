@@ -1,0 +1,31 @@
+{
+  "status": "pass",
+  "recordedAt": "2026-10-23T19:34:52.106318+00:00",
+  "artifacts": {
+    "build_review.py": "ab4fdb69caeb24c42689ef960cc3fb80f960b3d0b5b21db7b4d0e6b4bc2d8934",
+    "execution-final.png": "8f5675db41ed89657a1a959392662525297c9fa08e456b83ed026d7b184b68c1",
+    "execution.json": "10dfc85f5696496bc78946a49d304373306cb6b265eaf36e08a7f0c5458bad96",
+    "five-role-acceptance.json": "53f90e23bcd49a75e26d9ded7fd76b7d4791dc8c5c09511796754f9fc230ec1d",
+    "index.html": "d34fff6f6c7c31223f6f444825ee3edd46db7540a9ee9f9d588e4324c37191cf",
+    "language-contract-inventory.json": "922414076d1eb10e2dc34e03317e4f39b76822067bcb4d63d289d864d49b111f",
+    "measure_fixture.py": "5287d46938a636e28065dfbe61d151c17e86d0bb30a29aba56f9e2883ac25fcd",
+    "measurement-baseline.json": "3df9e8b3a37ee575b0ffc34e2c52193770422b779a543d5e38f988ccda612259",
+    "measurement-checks.log": "c7fe5359a0aa2310815cb239e3a93f3750f8ebbec47e8f8b887b01627b63eebe",
+    "measurement-fixture-records.json": "46f9dfaf8e03fe5396c7682195a9e7852020e984429e907127104f2e63c00adf",
+    "outbound-callsite-inventory.json": "a03a74449f67825f18bac8d8de7720c22fa00987adcb26d1686fecf9fa349c63"
+  },
+  "checks": {
+    "all_30_slices_present": true,
+    "no_dependency_cycle": true,
+    "all_98_mapping_rows_preserved": true,
+    "constructed_measurement_checks": 10,
+    "constructed_cases": 3,
+    "direct_model_request_constructors": 8,
+    "language_feature_families": 6,
+    "browser_overflow": false,
+    "python_syntax": "pass",
+    "json": "pass",
+    "local_links": 19
+  },
+  "scope": "Separate reports and constructed temporary fixtures; no additional product source changes beyond the exact approved cleanup."
+}
