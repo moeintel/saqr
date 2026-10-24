@@ -7,7 +7,8 @@ from pathlib import Path, PurePosixPath
 from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, RedirectResponse
+from fastapi.responses import FileResponse, RedirectResponse, Response
+from fastapi.staticfiles import StaticFiles
 
 
 PUBLISHED_FILES = json.loads(Path(__file__).with_name("documentation-files.json").read_text())
@@ -36,7 +37,8 @@ def _published_file(root: Path, name: str) -> Path:
 
 
 def install_documentation_routes(
-    app: FastAPI, root: Path, web: Path, *, api_reference: bool
+    app: FastAPI, root: Path, web: Path, *, api_reference: bool,
+    static_files: StaticFiles | None = None,
 ) -> None:
     # /api/ uses the application's existing identity/access middleware. This is a
     # finite source-file allowlist, never a repository or runtime directory mount.
@@ -60,9 +62,35 @@ def install_documentation_routes(
             methods=["GET"], include_in_schema=False,
         )
 
+    def web_file(name: str) -> Path:
+        key = "web/src/" + name
+        if key in PUBLISHED_FILES and PUBLISHED_FILES[key] != key:
+            return _published_file(root, key)
+        return _regular_file(web, name)
+
+    if static_files is not None:
+        def published_asset(request: Request) -> Response:
+            path = request.url.path
+            key = "web" + path if path.startswith("/src/") else "web/src" + path
+            target = _published_file(root, key)
+            return static_files.file_response(target, target.stat(), request.scope)
+
+        # Exact legacy URLs share one preserved original. Register before the
+        # static mounts; never allow arbitrary symlinks outside the web tree.
+        for name, target in PUBLISHED_FILES.items():
+            if not name.startswith("web/src/") or name == target:
+                continue
+            paths = [name.removeprefix("web")]
+            if name.startswith("web/src/assets/"):
+                paths.append(name.removeprefix("web/src"))
+            for path in paths:
+                app.add_api_route(
+                    path, published_asset, methods=["GET", "HEAD"], include_in_schema=False,
+                )
+
     def legacy_project_file(request: Request) -> RedirectResponse:
         name = request.url.path.lstrip("/")
-        _regular_file(web / "ai-project", name)
+        web_file("ai-project/" + name)
         suffix = "?" + request.url.query if request.url.query else ""
         return RedirectResponse("/src/ai-project/" + quote(name, safe="/") + suffix)
 
@@ -74,7 +102,7 @@ def install_documentation_routes(
 
     @app.get("/web/src/{asset_path:path}", include_in_schema=False)
     def legacy_web_file(asset_path: str) -> RedirectResponse:
-        _regular_file(web, asset_path)
+        web_file(asset_path)
         return RedirectResponse("/src/" + quote(asset_path, safe="/"))
 
     if api_reference:

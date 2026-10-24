@@ -7,5 +7,5 @@ const output = resolve(root, "dist");
 
 await rm(output, { recursive: true, force: true });
 await mkdir(output, { recursive: true });
-await cp(source, output, { recursive: true });
+await cp(source, output, { recursive: true, verbatimSymlinks: true });
 console.log(`Built Saqr web assets at ${output}`);

@@ -114,3 +114,70 @@ def test_api_reference_links_open_the_working_schema_under_unchanged_csp(tmp_pat
             assert response.status_code == 200
             assert response.json() == schema
             assert "script-src 'self';" in response.headers["content-security-policy"]
+
+
+def test_duplicate_asset_urls_keep_exact_bytes_and_static_http_semantics(tmp_path):
+    aliases = {name: target for name, target in PUBLISHED_FILES.items()
+               if name.startswith("web/src/") and name != target}
+    assert aliases
+    with _reader(tmp_path) as client:
+        for name, target in aliases.items():
+            original = ROOT / target
+            assert not original.is_symlink()
+            assert (ROOT / name).is_symlink()
+            assert (ROOT / name).read_bytes() == original.read_bytes()
+            paths = [name.removeprefix("web"), "/" + name]
+            if name.startswith("web/src/ai-project/proposal-pdfs/"):
+                paths.append(name.removeprefix("web/src/ai-project"))
+            if name.startswith("web/src/assets/"):
+                paths.append(name.removeprefix("web/src"))
+            for path in paths:
+                response = client.get(path)
+                assert response.status_code == 200, path
+                assert response.content == original.read_bytes(), path
+            path = paths[0]
+            head = client.head(path)
+            assert head.status_code == 200 and not head.content
+            assert int(head.headers["content-length"]) == original.stat().st_size
+            assert client.get(path, headers={"If-None-Match": head.headers["etag"]}).status_code == 304
+            assert client.get(path, headers={"If-Modified-Since": head.headers["last-modified"]}).status_code == 304
+            partial = client.get(path, headers={"Range": "bytes=0-15"})
+            assert partial.status_code == 206
+            assert partial.content == original.read_bytes()[:16]
+            assert partial.headers["content-range"] == f"bytes 0-15/{original.stat().st_size}"
+
+
+@pytest.mark.parametrize("tree", ["src", "dist"])
+def test_asset_aliases_use_only_allowlisted_regular_originals(tmp_path, monkeypatch, tree):
+    from fastapi import FastAPI
+    from fastapi.staticfiles import StaticFiles
+    import saqr.api.documentation as documentation
+    root = tmp_path / "repository"
+    original = root / "docs/export.pdf"
+    original.parent.mkdir(parents=True)
+    original.write_bytes(b"%PDF-preserved-original")
+    web = root / "web" / tree
+    web.mkdir(parents=True)
+    (web / "export.pdf").symlink_to("../../docs/export.pdf")
+    private = root / "private.pdf"
+    private.write_bytes(b"private")
+    (web / "unlisted.pdf").symlink_to(private)
+    monkeypatch.setattr(documentation, "PUBLISHED_FILES", {"web/src/export.pdf": "docs/export.pdf"})
+    app = FastAPI()
+    files = StaticFiles(directory=web)
+    documentation.install_documentation_routes(app, root, web, api_reference=False, static_files=files)
+    app.mount("/src", files)
+    with TestClient(app) as client:
+        assert client.get("/src/export.pdf").content == original.read_bytes()
+        assert client.get("/web/src/export.pdf").content == original.read_bytes()
+        assert client.get("/src/unlisted.pdf").status_code == 404
+        assert client.get("/web/src/unlisted.pdf").status_code == 404
+        # Retargeting a publishing alias cannot expose a private file.
+        (web / "export.pdf").unlink()
+        (web / "export.pdf").symlink_to(private)
+        assert client.get("/src/export.pdf").content == original.read_bytes()
+        # The canonical target itself may never become a symlink.
+        original.unlink()
+        original.symlink_to(private)
+        for path in ("/src/export.pdf", "/web/src/export.pdf", "/api/documentation/web/src/export.pdf"):
+            assert client.get(path).status_code == 404, path

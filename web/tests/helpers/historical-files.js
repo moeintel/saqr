@@ -8,7 +8,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 const root=new URL('../../../',import.meta.url);
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const packed=readFileSync(new URL('../fixtures/historical-files.json.gz',import.meta.url));
-assert.equal(hash(packed),'f7c6b845659b713263689c67439e21492e2df7ecca3906cfe4f6bdc6f0be172b','exact reviewed historical input map');
+assert.equal(hash(packed),'78212498c4af337f91b8db50f16be16bd72ac5a1fb08a037ef36ec6185eb1a69','exact reviewed historical input map');
 const data=JSON.parse(gunzipSync(packed));
 const containers=new Map(),payloads=new Map();
 function source(index){

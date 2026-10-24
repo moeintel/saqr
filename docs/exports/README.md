@@ -18,4 +18,4 @@ Use the current AI Project reader or canonical Markdown for current wording. Pre
 
 ## Applied NLP feedback revision · 24 October 2026
 
-The two NLP PDF copies now follow the adopted 12-paragraph proposal and approved two-page A4 design. Their predecessors are preserved under `docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/`. Source/text/page/font checks and hashes are recorded in that governance folder. This synchronization changes neither Master/Production exports nor submission/faculty status.
+The two NLP PDF download paths share the preserved export and follow the adopted 12-paragraph proposal and approved two-page A4 design. Their predecessors are preserved under `docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/`. Source/text/page/font checks and hashes are recorded in that governance folder. This synchronization changes neither Master/Production exports nor submission/faculty status.

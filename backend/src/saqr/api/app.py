@@ -1551,21 +1551,24 @@ def create_app(
     def run_recovery(repository: Repo) -> dict[str, Any]:
         return recover(repository, app.state.mailbox)
 
-    if static_path.exists():
+    from saqr.api.documentation import install_documentation_routes
+    web_files = StaticFiles(directory=static_path) if static_path.exists() else None
+    install_documentation_routes(
+        app, ROOT, static_path,
+        api_reference=resolved_auth_settings.environment != "production",
+        static_files=web_files,
+    )
+
+    if web_files is not None:
         assets = static_path / "assets"
         if assets.exists():
             app.mount("/assets", StaticFiles(directory=assets), name="assets")
-        app.mount("/src", StaticFiles(directory=static_path), name="web-source")
+        app.mount("/src", web_files, name="web-source")
 
         @app.get("/")
         def index() -> FileResponse:
             return FileResponse(static_path / "index.html")
 
-    from saqr.api.documentation import install_documentation_routes
-    install_documentation_routes(
-        app, ROOT, static_path,
-        api_reference=resolved_auth_settings.environment != "production",
-    )
     return app
 
 

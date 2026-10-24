@@ -10,7 +10,7 @@ Current source account · 24 October 2026. [Status](implementation-status.md) re
 
 ## Development launcher
 
-The app serves `/course-map.html` on the same origin; it no longer needs the separate preview server. Published source links require the existing authenticated session. Legacy `/proposal-pdfs/`, `/PROJECTS/`, `/COURSES/` and `/web/src/` paths redirect to their existing files. In non-production, `/docs` and `/redoc` open the generated `/openapi.json` reference under the unchanged content policy. Existing running services pick up backend route changes only at their next separately authorized restart.
+The app serves `/course-map.html` on the same origin; it no longer needs the separate preview server. Published source links require the existing authenticated session. Legacy `/proposal-pdfs/`, `/PROJECTS/`, `/COURSES/` and `/web/src/` paths redirect to their existing files. In non-production, `/docs` and `/redoc` open the generated `/openapi.json` reference under the unchanged content policy. Published PDF/PPT and legacy image paths are relative aliases to originals in `docs/exports/` and `brand/`; keep those canonical files alongside `web/src` or `web/dist` when packaging. Existing running services pick up backend route changes only at their next separately authorized restart.
 
 From the repository root, `just setup` prepares the environment and `just dev` starts API plus ordinary case worker. It loads the ignored root `.env`; direct backend commands do not. Open `http://127.0.0.1:4310`.
 

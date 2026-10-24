@@ -20,6 +20,7 @@ COPY web /app/web
 COPY course-map.html README.md AGENTS.md /app/
 COPY config /app/config
 COPY docs /app/docs
+COPY brand/saqr-paper-relief.png brand/saqr-signature-al-hurr.png /app/brand/
 COPY evaluations /app/evaluations
 COPY tests /app/tests
 COPY deploy/README.md deploy/docker-compose.yml /app/deploy/

@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {readFileSync,existsSync,mkdtempSync,mkdirSync,copyFileSync,readlinkSync,symlinkSync,lstatSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {resolve,dirname} from 'node:path';
+import {execFileSync} from 'node:child_process';
 import vm from 'node:vm';
 
 const root=new URL('../../',import.meta.url);
@@ -22,4 +25,28 @@ test('current reader routes use the app origin and preserve previous-edition exp
     if(section==='implementation')assert.match(html,/href="\/docs\//);
     if(section==='production-proposal')assert.match(html,/Historical course companion/);
   }
+});
+
+test('the existing build preserves relative publication aliases and their original bytes',()=>{
+  const fixture=mkdtempSync(resolve(tmpdir(),'saqr-build-aliases-'));
+  try{
+    mkdirSync(resolve(fixture,'web/scripts'),{recursive:true});
+    copyFileSync(new URL('web/scripts/build.mjs',root),resolve(fixture,'web/scripts/build.mjs'));
+    const published=JSON.parse(readFileSync(new URL('backend/src/saqr/api/documentation-files.json',root)));
+    const aliases=Object.entries(published).filter(([name,target])=>name.startsWith('web/src/')&&name!==target);
+    assert.ok(aliases.length);
+    for(const [name,target] of aliases){
+      const source=resolve(fixture,name),original=resolve(fixture,target);
+      mkdirSync(dirname(source),{recursive:true});mkdirSync(dirname(original),{recursive:true});
+      copyFileSync(new URL(target,root),original);
+      symlinkSync(readlinkSync(new URL(name,root)),source);
+    }
+    execFileSync(process.execPath,[resolve(fixture,'web/scripts/build.mjs')]);
+    for(const [name,target] of aliases){
+      const built=resolve(fixture,name.replace('web/src/','web/dist/'));
+      assert.ok(lstatSync(built).isSymbolicLink(),name);
+      assert.equal(readlinkSync(built),readlinkSync(new URL(name,root)),name);
+      assert.deepEqual(readFileSync(built),readFileSync(resolve(fixture,target)),name);
+    }
+  }finally{rmSync(fixture,{recursive:true,force:true});}
 });
