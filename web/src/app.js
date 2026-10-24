@@ -1733,14 +1733,6 @@ async function returnToSourcing() {
 }
 async function handleSettingsAction(control) {
   const action = control.dataset.settingsAction, id = control.dataset.id;
-  if(action==='research-architecture'||action==='agent-architecture') {
-    const panel=$(action==='research-architecture'?'market-research-architecture':'agent-architecture-'+AGENTS[Number(id)]?.stage);
-    if(!panel) return;
-    const expanded=control.getAttribute('aria-expanded')==='true';
-    control.setAttribute('aria-expanded',String(!expanded));
-    panel.hidden=expanded;
-    return;
-  }
   if(action==='workspace-appearance') { workspaceAppearance.open(control); return; }
   if(action==='project-documents') { openProjectDocuments(); return; }
   if(action==='back') { await returnToSourcing(); return; }
@@ -2528,10 +2520,10 @@ function bindEvents() {
   window.matchMedia?.("(prefers-color-scheme: dark)")?.addEventListener?.("change", () => queueMicrotask(syncWorkspaceAppearance));
   // Routine explanations use the same hover, focus and Escape behavior throughout the workspace.
   $("workspace-content").addEventListener('keydown',event=>{
-    if(event.key==='Escape') event.target.closest?.('.market-research-explanation .mr-term-help,.saved-search-help')?.setAttribute('data-dismissed','');
+    if(event.key==='Escape') event.target.closest?.('.saved-search-help')?.setAttribute('data-dismissed','');
   });
   for(const eventName of ['focusin','pointerover','click']) $("workspace-content").addEventListener(eventName,event=>{
-    event.target.closest?.('.market-research-explanation .mr-term-help,.saved-search-help')?.removeAttribute('data-dismissed');
+    event.target.closest?.('.saved-search-help')?.removeAttribute('data-dismissed');
   });
   bindRequestForm({
     dialog: $("request-dialog"),

@@ -1,3 +1,4 @@
+import {resolveAgentGuide} from '../src/agents/guide.js';
 import {workspaceHeading} from '../src/components/workspace-shell.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -115,21 +116,23 @@ test('Settings uses the shared native guide while retaining its research access 
   const denied=render('architecture',{roles:['buyer']});assert.match(denied,/Permission required/);assert.doesNotMatch(denied,/agent-guide-title/);
 });
 
-test('expanding Market Research preserves navigation and unsaved state without calling the API',async()=>{
-  const panel={hidden:true};
-  const control={dataset:{settingsAction:'research-architecture'},expanded:'false',getAttribute(){return this.expanded;},setAttribute(name,value){assert.equal(name,'aria-expanded');this.expanded=value;}};
-  const context=vm.createContext({document:{getElementById:()=>panel},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],api:new Proxy({}, {get(){throw Error('Unexpected API access');}})});
+test('current guide links preserve unsaved Settings and case state when leaving is declined',()=>{
+  const links=[...render('architecture').matchAll(/href="([^"]+)" data-agent-guide/g)].map(match=>match[1].replaceAll('&amp;','&'));
+  assert.ok(links.length>=8);
+  let confirmations=0;
+  const context=vm.createContext({document:{getElementById:()=>({open:false})},window:{confirm:()=>{confirmations++;return false;}},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],URL,URLSearchParams,resolveAgentGuide,location:new URL('http://saqr.local/?view=settings&section=architecture'),api:new Proxy({}, {get(){throw Error('Unexpected API access');}})});
   const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
-  vm.runInContext(source+'\nthis.guide={state,handleSettingsAction};',context);
-  const {state,handleSettingsAction}=context.guide;
-  state.page='settings';state.settingsPage='architecture';state.dirty=true;state.settingsDirty=true;
-  for(const expectedHidden of [false,true]){
-    await handleSettingsAction(control);
-    assert.equal(panel.hidden,expectedHidden);
-    assert.equal(control.expanded,String(!expectedHidden));
+  vm.runInContext(source+'\nthis.guide={state,handleIntroductionGo};',context);
+  const {state,handleIntroductionGo}=context.guide;
+  state.page='settings';state.settingsPage='architecture';state.dirty=true;state.settingsDirty=true;state.current={id:'saved-case'};
+  for(const href of links){
+    const event={button:0,target:{closest:()=>({href,hasAttribute:name=>name==='data-agent-guide'})},preventDefault(){this.defaultPrevented=true;}};
+    handleIntroductionGo(event);
+    assert.equal(event.defaultPrevented,true);
     assert.equal(state.page,'settings');assert.equal(state.settingsPage,'architecture');
-    assert.equal(state.dirty,true);assert.equal(state.settingsDirty,true);
+    assert.equal(state.dirty,true);assert.equal(state.settingsDirty,true);assert.equal(state.current.id,'saved-case');
   }
+  assert.equal(confirmations,links.length);
 });
 
 test('standalone research explains the locked design with reviewed location and conversation-led entry',async()=>{

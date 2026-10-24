@@ -9,7 +9,7 @@ from saqr.controls.budget import reserve, settle, budget_view
 from saqr.integrations.mailbox.sandbox import SandboxMailbox
 from saqr.integrations.search.replay import ReplaySearchAdapter
 from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
-from saqr.model_service.service import ModelRequest, ModelResponse, ModelUnavailable, ReplayModelService, complete_with_budget
+from saqr.model_service.service import ModelRequest, ModelResponse, ModelUnavailable, ReplayModelService, accounted_model
 from saqr.storage.database import Database, json_text
 from saqr.storage.repository import CaseRepository
 from saqr.workflows.market_research import ResearchFlow
@@ -67,12 +67,12 @@ def test_concurrent_reservations_cannot_overspend_and_survive_restart(repository
 
 def test_configured_model_reserves_settles_and_cannot_repeat_operation(repository,prices):
     case=create_case(repository);mandate(repository,case,'1');model=PaidFixture()
-    response=complete_with_budget(model,request(case),repository=repository,operation_key='turn-1')
+    response=accounted_model(model, repository).complete(request(case), operation_key='turn-1')
     assert response.cost_aed=='0.00015'
     row=repository.database.fetch_one('SELECT * FROM budget_reservations')
     assert row['status']=='settled' and row['charged_aed']=='0.00015'
     with pytest.raises(ModelUnavailable,match='already reserved'):
-        complete_with_budget(model,request(case),repository=repository,operation_key='turn-1')
+        accounted_model(model, repository).complete(request(case), operation_key='turn-1')
     assert model.calls==1
 
 
@@ -80,7 +80,7 @@ def test_configured_model_reserves_settles_and_cannot_repeat_operation(repositor
 def test_configured_model_cannot_call_when_case_allowance_is_insufficient(repository,prices,budget):
     case=create_case(repository);mandate(repository,case,budget);model=PaidFixture()
     with pytest.raises(ModelUnavailable,match='operating budget'):
-        complete_with_budget(model,request(case),repository=repository,operation_key='turn-1')
+        accounted_model(model, repository).complete(request(case), operation_key='turn-1')
     assert model.calls==0
     assert repository.database.fetch_all('SELECT * FROM budget_reservations')==[]
 
@@ -88,18 +88,18 @@ def test_configured_model_cannot_call_when_case_allowance_is_insufficient(reposi
 def test_uncertain_provider_charge_blocks_further_paid_work(repository,prices):
     case=create_case(repository);mandate(repository,case,'1');model=PaidFixture(fails=True)
     with pytest.raises(ModelUnavailable,match='Connection lost'):
-        complete_with_budget(model,request(case),repository=repository,operation_key='lost')
+        accounted_model(model, repository).complete(request(case), operation_key='lost')
     row=repository.database.fetch_one('SELECT * FROM budget_reservations')
     assert row['status']=='uncertain' and row['charged_aed']==row['reserved_aed']
     with pytest.raises(ModelUnavailable,match='uncertain charges'):
-        complete_with_budget(model,request(case),repository=repository,operation_key='new-attempt')
+        accounted_model(model, repository).complete(request(case), operation_key='new-attempt')
     assert model.calls==1
 
 
 def test_usage_above_bound_is_retained_and_blocks_more_calls(repository,prices):
     case=create_case(repository);mandate(repository,case,'1');model=PaidFixture(units=(100000,100))
     with pytest.raises(ModelUnavailable,match='exceeded'):
-        complete_with_budget(model,request(case),repository=repository,operation_key='overrun')
+        accounted_model(model, repository).complete(request(case), operation_key='overrun')
     row=repository.database.fetch_one('SELECT * FROM budget_reservations')
     assert row['status']=='overrun' and row['charged_aed']=='0.1001'
 
@@ -125,7 +125,7 @@ def test_research_invalid_model_usage_keeps_the_full_shared_reservation(reposito
     row=repository.database.fetch_one("SELECT * FROM budget_reservations WHERE kind='research_model'")
     assert row['status']=='uncertain' and row['charged_aed']==row['reserved_aed']
     with pytest.raises(ModelUnavailable,match='uncertain charges'):
-        complete_with_budget(model,request(case),repository=repository,operation_key='after-invalid-usage')
+        accounted_model(model, repository).complete(request(case), operation_key='after-invalid-usage')
     assert model.calls==1
 
 
@@ -204,12 +204,12 @@ def test_case_model_unknown_or_invalid_usage_keeps_charge_held(repository, price
     case=create_case(repository);mandate(repository,case,'2')
     units=[100,50];units[position]=reported
     model=PaidFixture(units=tuple(units))
-    response=complete_with_budget(model,request(case),repository=repository,operation_key='unknown-usage')
+    response=accounted_model(model, repository).complete(request(case), operation_key='unknown-usage')
     assert response.content['reply']=='Fixture reply' and response.cost_aed is None
     row=repository.database.fetch_one('SELECT * FROM budget_reservations WHERE case_id=?',(case,))
     assert row['status']=='uncertain' and row['charged_aed']==row['reserved_aed']
     with pytest.raises(ModelUnavailable,match='uncertain charges'):
-        complete_with_budget(model,request(case),repository=repository,operation_key='later-call')
+        accounted_model(model, repository).complete(request(case), operation_key='later-call')
     assert model.calls==1
 
 
@@ -225,7 +225,7 @@ def test_research_missing_usage_keeps_charge_held_without_invalid_count_failure(
     row=repository.database.fetch_one("SELECT * FROM budget_reservations WHERE case_id=? AND kind='research_model'",(case,))
     assert row['status']=='uncertain' and row['charged_aed']==row['reserved_aed']
     with pytest.raises(ModelUnavailable,match='uncertain charges'):
-        complete_with_budget(model,request(case),repository=repository,operation_key='later-call')
+        accounted_model(model, repository).complete(request(case), operation_key='later-call')
     assert model.calls==1
 
 
@@ -236,8 +236,7 @@ def test_research_missing_usage_keeps_charge_held_without_invalid_count_failure(
 def test_case_and_research_preserve_existing_cost_rounding(repository, prices, monkeypatch, units, exact, rounded):
     monkeypatch.setenv('SAQR_MODEL_INPUT_AED_PER_MILLION','0.5')
     case=create_case(repository);mandate(repository,case,'2')
-    response=complete_with_budget(PaidFixture(units=units),request(case),
-                                  repository=repository,operation_key='exact-cost')
+    response=accounted_model(PaidFixture(units=units), repository).complete(request(case), operation_key='exact-cost')
     row=repository.database.fetch_one('SELECT * FROM budget_reservations WHERE case_id=?',(case,))
     assert row['status']=='settled' and Decimal(row['charged_aed'])==Decimal(exact)
     assert Decimal(response.cost_aed)==Decimal(exact)

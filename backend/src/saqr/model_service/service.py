@@ -372,10 +372,6 @@ def complete_recorded(model, request, *, repository=None, operation_key=None,
                                                        origin=origin, reservation=reservation)
 
 
-def complete_with_budget(model, request, *, repository=None, operation_key=None):
-    return accounted_model(model, repository).complete(request, operation_key=operation_key or request.operation_key)
-
-
 def _with_budget(model: AccountedModelService, request: ModelRequest, *, repository=None, operation_key=None) -> ModelResponse:
     """Use explicit free replay or reserve the priced case request before calling.
 
