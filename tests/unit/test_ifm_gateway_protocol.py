@@ -140,11 +140,12 @@ def test_coordinator_covers_the_long_request_without_extending_its_deadline(rema
     from saqr.workflows import unified_research as u
     deadline=(datetime.now(UTC)+timedelta(seconds=remaining)).isoformat()
     class Connection:
-        state={'deadline':deadline};last=None
-        def execute(self,sql,args):
+        state={'deadline':deadline};last=None;runtime=False
+        def execute(self,sql,args=()):
+            self.runtime='runtime_control' in sql
             if sql.startswith('SELECT'):return self
             self.last=args;return self
-        def fetchone(self):return {'status':'running','state_json':json.dumps(self.state)}
+        def fetchone(self):return {'state':'accepting'} if self.runtime else {'status':'running','state_json':json.dumps(self.state)}
     class Database:
         conn=Connection()
         @contextmanager

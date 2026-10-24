@@ -1,0 +1,210 @@
+{
+  "authorization": "fic all radically",
+  "baseline": "f80d53692a0f4afb2fcee9b693924affaae254c9",
+  "approved_plan": "docs/reviews/2026-10-23-course-plan-self-audit/audited-plan.json",
+  "before": "Case-level attempts, budgets, process ownership and fixture protocols exist. Shared work limits/drain, joined case timing, shared model-data admission, complete source-linked summaries and four executable study paths are missing.",
+  "after": "Add these missing controls at existing storage/workflow/Model Service/UI boundaries; exercise them offline and preserve honest external gates.",
+  "required_sync": [
+    "backend migrations, native controls, Model Service, API and worker",
+    "existing Usage Analyst and current-source summary surface",
+    "offline evaluation/recovery tools and focused tests",
+    "current architecture/status/runbook and affected Settings/research explanations",
+    "dated execution successor and exact preservation/verification evidence"
+  ],
+  "preserve": [
+    "Master and assessed proposal text",
+    "PDF exports",
+    "98-row map, percentages, saved choices and widths",
+    "five roles, commercial controls, source/access/accounting and buyer authority",
+    "private runtime data"
+  ],
+  "external_gates": [
+    "historical files and independent reviewer deferred by Moe",
+    "actual GPU access/topology/model/engine/schedule/bounded costs",
+    "target host/identity and accepted provider/data-processing terms"
+  ],
+  "state": "verified_software_external_gates_open",
+  "files": {
+    "AGENTS.md": {
+      "before": "8f31caaa9a024b81801ad60a4dfebdfd4db82d291f475d0ea25e3f07eec5c3b6",
+      "after": "6d93e44972d423e3848d20eb9e999df738635af00b5d385faeed3c4dea807f04"
+    },
+    "backend/src/saqr/api/app.py": {
+      "before": "19eaa7b12dfc1836e513e4c2dba05e43af0e499b43062f22711e346cea17d5df",
+      "after": "7c0e2255ed3952c34b7be2260a983ca73ee767bfbbd386c170062ac997f4bcc5"
+    },
+    "backend/src/saqr/context/assessment.py": {
+      "before": "70b4b341dbb569b28b24a29d9f933d479f2ec47281108c4d4d0f213c9e0ac280",
+      "after": "7894a0c9cd85c2fad2662aa5d6d0dc4881ef1a4ca8f9f2e3823ec6bcffdc2672"
+    },
+    "backend/src/saqr/evidence/academic.py": {
+      "before": "3f538fe0512900e1fd905f606cc35d482ce21aec3b0a1876f9344521172785dc",
+      "after": "9dc0b7d29417b7fec2da1a264c278cf21f5b60459799768862a284260cc85163"
+    },
+    "backend/src/saqr/model_service/lifecycle.py": {
+      "before": "20ae384ade3ef070b2e6a711a51f477b8b978610416ff0d32c169ceadb674ea7",
+      "after": "e6459a7e7c129fa2db655ae9ec843977d15681f7eb40a536bb2dcfecb2fc576b"
+    },
+    "backend/src/saqr/model_service/service.py": {
+      "before": "3f0c2df9291ce06acedcfcdd71cf89b3e9f9387318945365c9c355eea3d8d53d",
+      "after": "2a6f6f11a9be2aaeb3b5c126d86dbc66851e689a8b4ff37da151231d1d0c98d1"
+    },
+    "backend/src/saqr/storage/repository.py": {
+      "before": "528833344e0591af754c20ee8e202697c1c8d614c19d791532bc45747f4ce5df",
+      "after": "fc3b147c028d303032131efe07b3d7152317764cab07b1b76649cc1939023b0a"
+    },
+    "backend/src/saqr/worker.py": {
+      "before": "84f0ef1cc0d0a0fe453f79fbbf4cd2beea0ae3338ed8bee194ce727836117f1d",
+      "after": "ca681fd4dc1e968f30e21ff323ffcd4edc23f65c742ce40b57433f4cc60541f7"
+    },
+    "backend/src/saqr/workflows/case_flow.py": {
+      "before": "8f0e39fd518f13bc62882b6858246082757cde1fb554e9fb05e95be98337175e",
+      "after": "50086b1cd8d95853cffe99913883cdfb6a0ca91f116bc2b1eb7f32ec8e808cd6"
+    },
+    "backend/src/saqr/workflows/embedding_build.py": {
+      "before": "f8c6de1f4835f0cce1b7655e5f56bf36e66719462a2731059bff0fcaa99df8c4",
+      "after": "ba62efcec8c48c6533b3b2433a2afe353d7e7dbc7252204d84f77842384cc3d5"
+    },
+    "backend/src/saqr/workflows/market_research.py": {
+      "before": "213e12eceab46d58ce4c099b324b9e4943e64317f83689965ca24bfd3ddfa8fd",
+      "after": "f4847842df749631c949fe0fd53af02f335b4537d2fa021b73ecd771cc5ff82e"
+    },
+    "backend/src/saqr/workflows/recovery.py": {
+      "before": "50e9daa29efbf598923d55f537b696b09dc2b6000b43a93674194694d3dd74dd",
+      "after": "ccaa622b87b4103d4b4718c9c84e32cdbacc741f039fced5edef416c12332e23"
+    },
+    "backend/src/saqr/workflows/supplier_collection.py": {
+      "before": "78ffe7de070f5aa8d90491e195fc10f0f2d8ddf7de0784984b7e893faa37cc12",
+      "after": "c98874b96dbdc11efb167f54c0c9ea74d369dcb99fe7141a8b051722f532f38a"
+    },
+    "backend/src/saqr/workflows/unified_research.py": {
+      "before": "a3f0080c147c2eb9e54c39f40f35cf23e5550e044b8dac1aad3a055810b74d7e",
+      "after": "8b5d1aa803a5e013d604a614193db358c4bb739a1f2291d19e25cdff85eb7802"
+    },
+    "deploy/README.md": {
+      "before": "bd5f3fd52b19bd767621d6512520e52990af0bb5cd7ca7baffb13edceee64a68",
+      "after": "16a647c7335af8aeaa06d7b8c9f60f5384f7b702c66cbddacbbc31742ef62bcc"
+    },
+    "deploy/docker-compose.yml": {
+      "before": "6ee3233035837073aa3880ac9d7e7eb125017425d436b9cf9b56988273fedb61",
+      "after": "7cf3998b0f4e24c011aecaf90bdc730caf2970504b5fc5836f70afed240e89e4"
+    },
+    "docs/architecture.md": {
+      "before": "d3f3129d595dbd03b3ed5bad641cfee9037e7ef2191f24b71bbb765f2c92ca9d",
+      "after": "0b285cc7713d0dcae5d40fab2e482e56a2f0691b76d747fd0bfdd725e38aac3b"
+    },
+    "docs/assessments/ai_in_production/methods-and-results.md": {
+      "before": "48d6da8f9dafba20e5b288ae731006baecd008fead2d76229c21fd9a98da060e",
+      "after": "7ab0309efc2ad579dc6981b211ec46a84bfac138b50060b1a757eac51e120f85"
+    },
+    "docs/assessments/applied_nlp/methods-and-results.md": {
+      "before": "baa76cb80525791a3d4419596805517516991bac2fd8d28bc12ece16107c90c7",
+      "after": "8b90127b1379fe398e79941257c86bad072648ea86bb2fc7b021989d2a1abe61"
+    },
+    "docs/implementation-status.md": {
+      "before": "3c7ba43e46b6520c803db7e3368934749106b9a4b7106452248ac69ee07a6fbc",
+      "after": "303b17a5afa7d4410f17c5b68147d7d359c2d296d05af421e63b4a786b190477"
+    },
+    "docs/runbook.md": {
+      "before": "d96edfb05c08cb7d978d78d82293ed8c04830acd79c1f93f2e0dc28524fb8267",
+      "after": "b58c2a33a0476679dfbb7b6383b75c549e39b9ebd97118db8ae1c3756cd4285f"
+    },
+    "evaluations/acc/variants.json": {
+      "before": "d0afd82160c97e63344392fb721c55fb234a29ed9762ffbeb5700828036f5a79",
+      "after": "5212fa855d943f9cc7529b1ae6f70f92d26a75a83a3fc0cbba35bead12df4fd1"
+    },
+    "five-agents-concepts.html": {
+      "before": "8babdd65e3c823eb27fef48d80e6a4355d719382de042447c818acc15aff9d53",
+      "after": "cf6bba3e150ddc30225bb72f3e5a43b6a44ae2a8157da8e8fb1817025adaaefe"
+    },
+    "tests/integration/test_collection_request_accounting.py": {
+      "before": "7cfedcaef52f4aa109b5473f00d881faeb6699a570a3638c43a132b8acce885a",
+      "after": "5137a28a2951737c58d70422870c1af7642b70574c8e4a4528a1923cb28d7a86"
+    },
+    "tests/integration/test_exact_token_counting.py": {
+      "before": "cf07e0f9bec53ec7d27785939212109de89727feb376caed1a0b494fbd5fa335",
+      "after": "56aa13c017a0bda2bbf0a04b788337b0878c235fab4663ac9c3a66c10fbabe10"
+    },
+    "tests/integration/test_index_safety_regressions.py": {
+      "before": "1a4da9289631024b735ea84ac802913137d6df4838cc4e5f16e3a8887ab70638",
+      "after": "7e6c9a1f04dd812684e5c12339e24fb00ee95b458d69975bcc477cc40d0a32e2"
+    },
+    "tests/integration/test_model_lifecycle.py": {
+      "before": "62d2504097f01347a470a9ef9a68f3fcea425c7da72af9124eda9825e963a925",
+      "after": "f25329ad6a049fadc2e6e8b346ec873155075245583c4f0af39b48cee7894ee0"
+    },
+    "tests/unit/test_ifm_gateway_protocol.py": {
+      "before": "9d36098c6489d5084f841e22dc8a51c3a6e60fd2f62f09feebd8e22cbaf991c9",
+      "after": "507d58d72d3c56c70c46ebbb5d9a5b00086ad4849281b7ab7ad23818d4938435"
+    },
+    "web/src/api.js": {
+      "before": "3f7eb54cacbd47f6ef59c87cf003001e4b05de632c3c74b652f53a2e18dcf9a3",
+      "after": "dc5551ad5c6bc19f881def216ad71ce0cd843f06d402bf43a96acf1835d16fe9"
+    },
+    "web/src/app.js": {
+      "before": "6ccba934708d3e7335e1787753031976d9de2c3d2a420388fdcf55861250242f",
+      "after": "7547ec158b4628859694ae2c42f6f7ae1839c8dae6641ce428bc0937016f0291"
+    },
+    "web/src/comparisons/table.js": {
+      "before": "53cce52d3b73a8e9844d048b04439642f23e3ff81c58999b317749e49a61bfd7",
+      "after": "9f49b16e8594411990c6c2c4994126a3aa908568b4f7facf7dcbfae9ff6ea513"
+    },
+    "web/src/components/usage-analyst.css": {
+      "before": "ca873cba08afe22a07b52d00b261aa48e7717ffdf4a48485ec30ed4d580f064b",
+      "after": "6e47fe24585e3492df9b18298aab2390205ea58e142258a0e20546ba71f4d228"
+    },
+    "web/src/components/usage-analyst.js": {
+      "before": "4855007a2890edf36cdf3a2f042b71337e9a875959e93336706d0e05bf79de75",
+      "after": "2da3bb9fce50214be667ba4d74f6815619b8454b874c574cfd44e4172f6e4484"
+    },
+    "web/src/settings-center.js": {
+      "before": "af6343f6db7fb4b451b5b846ad8e3ff48fa9cedbf583c26322b3c41b1340d5cc",
+      "after": "5fe48d94f90e4f21580d6dbadc292167db6bd7e7bd4c2ba600cd2be28d32fdff"
+    },
+    "web/src/styles.css": {
+      "before": "bc6e909b46dcf50b60bd3694779ea0bdc68ed9b75f0011ef41b44d26eee0f5d1",
+      "after": "94ab58b75d575d1924e8077e00f9112a404ac6562cfdbc4b1bc9b8976fcdbda0"
+    },
+    "web/tests/completion-audit.test.js": {
+      "before": "7c981bf675dd9564facedebf71587f8db674d01ff8ee250b5c1d30167d3e4302",
+      "after": "28452afb155da37ae1ea8416596f924ba04b8e2322cfedccc6af6db5b48fc1d8"
+    },
+    "web/tests/course-implementation-audit.test.js": {
+      "before": "55c4dd6a3703330ff7bd892f24f80644cf7e05a3fa8cbbe2589eabccf1206768",
+      "after": "50892f392971f10dec2644d927fe6d2b4c053776adf4f15477ce8c48cd40122f"
+    },
+    "web/tests/helpers/before-course-audit.js": {
+      "before": "72b901918bc2d00014b4f11fe4a691569e2c4f064479df2f398da9f5d4f6c64a",
+      "after": "2111de41096eaed2c948eacebf4141534ad42fc42f5aa98d0ba9c2c3d20fcef2"
+    },
+    "web/tests/nlp-feedback-adoption.test.js": {
+      "before": "c32484d7a8decb520ef727d17fc5a7e9fd803a524d965ec4876554998a389e70",
+      "after": "558749ad1b5bf3e33fa1f29348aeca5fbf38f15e83088f819af2a2766aaf3f78"
+    },
+    "web/tests/requirement-screening.test.js": {
+      "before": "7f838320542caf353a8d1b0b3740b84af2904e2d70446de34f62721717e75905",
+      "after": "6d5a3c8d27a7fcc1fe4f6c392ed90ef1068b25fca04c505bdbc9c6dfb66baa02"
+    }
+  },
+  "new_files": {
+    "backend/migrations/030_runtime_controls.sql": "84f6fb6345ce4488b8b6947a21e12e535760e8c503e30256f0993df404b14129",
+    "backend/src/saqr/controls/operations.py": "44de83b0d3d14069a150374f04bf47a720b4e8135188588555c4a4b20d03bcfb",
+    "backend/src/saqr/controls/provider_data.py": "a6877ed93a5185f851f877d240c34a59596b61bd5366f3146cc48d9ffe0cc552",
+    "backend/src/saqr/controls/shutdown.py": "7c3e889b1529cf3ba3906a74b797de45c673af33fce9c5ba0bcf6b3974e51d6a",
+    "backend/src/saqr/storage/case_measurements.py": "c737b00684f02c62d0fc1c85ced987e2851394b54d9acc02e4e229958ab68053",
+    "backend/src/saqr/workflows/source_summary.py": "434deebf5d04e3b08a8f6a7ced32cc94e5aad6fb7a0705bf4e35fd29fe7d5564",
+    "docs/reviews/2026-10-24-course-runtime-completion/build_review.py": "3d4b2834ead54f15706041f34d65da70d6cb0812fa44d189cfe169137b0cdf59",
+    "docs/reviews/2026-10-24-course-runtime-completion/preview.html": "53b8e8c5eb0cb1fc9ed88d354e2a57739d775e7975d2f9ad73fabb8a00fe8b5f",
+    "docs/reviews/2026-10-24-course-runtime-completion/preview.js": "c6dcaf8c82d7782d72b4a03ed847e7b03525a6e8c9d2fc7c378f6aa18668f42c",
+    "docs/reviews/2026-10-24-course-runtime-completion/ui-fixture.json": "60135800e4fb49376672d1400090997b3ebc1643f8cac5c3a4f855f7d6d3016b",
+    "evaluations/acc/runner.py": "bfd3e84f2956f4f9fac453320d86c07e11cdfe467c762737ff76767f5443ccfe",
+    "scripts/rehearse_course_runtime.py": "1ea7e08f9118b0ec5f113e00280cab53e6382e032e0fd703a8a52142acfd70e7",
+    "tests/integration/test_controller_study_runner.py": "515fad5540f053ec90538a1291a1fc3000ba975da36191907d913bdb9be3f124",
+    "tests/integration/test_course_runtime_controls.py": "56d32a4cea6d266a56a5981b01a804304517e0139ccedc87cb039e490461a837",
+    "tests/recovery/test_course_runtime_shutdown.py": "f6044ad60d4f040c6ab3c8acb419b5789d7b9bc08094779c3a782cb83d452b61",
+    "tests/security/test_course_controls_access.py": "e595cb7f17de23ac189c7124b8341a2809be18211a67b1a874558b69d587bd1e",
+    "web/tests/course-runtime-integrity.test.js": "0825b5e7c3046eff67522463da985a008202a6204ed43853ee9664bbea688705",
+    "web/tests/course-runtime-ui.test.js": "0614394b1839dba6ef86b09d1013f8ec4b2ed49c566509ad5c6160ca4bc47138",
+    "web/tests/helpers/before-course-runtime.js": "a00940fc80e6053aa6db549df485c7b6e4661be8be2605c54adcc5959215310a"
+  }
+}

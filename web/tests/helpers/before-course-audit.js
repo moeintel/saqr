@@ -1,6 +1,6 @@
 // Exact chronology for old approval tests; current successors have direct tests.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeCourseRuntime as readFileSync} from './before-course-runtime.js';
 import {createHash} from 'node:crypto';
 import {relative,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';

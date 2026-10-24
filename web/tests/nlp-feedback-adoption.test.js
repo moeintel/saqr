@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeCourseRuntime as readFileSync} from './helpers/before-course-runtime.js';
 import {createHash} from 'node:crypto';
 import {readBeforeCourseAudit} from './helpers/before-course-audit.js';
 import vm from 'node:vm';

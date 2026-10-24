@@ -10,7 +10,7 @@ const money = (value, currency) =>
 export function renderComparison(caseData, options = {}) {
   const decision = caseData.latest_decision_package;
   if (!decision) {
-    return `<div class="error-state"><h2>No comparison yet</h2><p>Record supplier evidence and quotations, then refresh the comparison.</p></div>`;
+    return `${renderSourceSummary(caseData.source_summary)}<div class="error-state"><h2>No comparison yet</h2><p>Record supplier evidence and quotations, then refresh the comparison.</p></div>`;
   }
   const stale = decisionIsStale(caseData, decision);
   const recommendation = decision.recommendation;
@@ -59,8 +59,17 @@ export function renderComparison(caseData, options = {}) {
       <section class="recommendation ${decision.status === "incomplete" || stale ? "incomplete" : ""}" aria-label="Saqr recommendation"><div><span class="eyebrow">${stale ? "HISTORICAL SAQR ASSESSMENT" : "SAQR ASSESSMENT"}</span><h3>${stale ? "Refresh before deciding" : decision.status === "decision_ready" ? "Decision-ready recommendation" : "Commercial position remains incomplete"}</h3></div><div class="recommendation-supplier"><span>Current recommendation</span><strong>${recommendation.supplier_name ? escapeHtml(recommendation.supplier_name) : "No supplier recommended"}</strong></div><p>${escapeHtml(recommendation.reason)}</p><div class="buyer-authority"><span>${buyerControlLabel}</span><strong>${escapeHtml(recommendation.buyer_authority)}</strong></div></section>
       <div class="table-wrap comparison-wrap" tabindex="0" role="region" aria-label="Commercial comparison; scroll horizontally on small screens"><table class="record-table comparison-table"><colgroup><col class="comparison-supplier"><col class="comparison-gates"><col class="comparison-issues"><col class="comparison-total"><col class="comparison-state"></colgroup><thead><tr><th>Supplier and offer</th><th>Mandatory conditions</th><th>Open issues</th><th class="number">Commercial total</th><th>Decision state</th></tr></thead><tbody>${rows}</tbody></table></div>
       <button class="text-button" type="button" data-view="agent-comparison">Upload and review commercial offers →</button>
+      ${renderSourceSummary(caseData.source_summary)}
       <p class="comparison-truth">Only current, supported and comparable amounts can lead the decision. Historical or conditional amounts remain visible as context.</p>
     </div>`;
+}
+
+export function renderSourceSummary(data) {
+  if(!data)return '';
+  if(data.status!=='complete')return `<p class="stale-warning">${escapeHtml(data.notice)}</p>`;
+  const label=key=>key.replaceAll('_',' ');
+  const fields=value=>Array.isArray(value)?`<ol>${value.map(item=>`<li>${fields(item)}</li>`).join('')}</ol>`:value&&typeof value==='object'?`<dl>${Object.entries(value).map(([key,v])=>`<dt>${escapeHtml(label(key))}</dt><dd>${fields(v)}</dd>`).join('')}</dl>`:escapeHtml(value==null?'Unknown':String(value));
+  return `<details class="editor-section source-summary"><summary>Current offers, conditions &amp; exact sources</summary><p>${escapeHtml(data.notice)}</p>${data.case_stopped?'<p>Buyer stopped this case. These records grant no further action.</p>':''}${data.offers.map(offer=>`<article><h3>${escapeHtml(offer.supplier_name)} · offer v${escapeHtml(offer.revision)}</h3><p>${escapeHtml(offer.label)}</p>${offer.issues.map(issue=>`<p class="stale-warning">${escapeHtml(issue)}</p>`).join('')}${offer.source_evidence_id?`<button class="text-button" data-evidence="${escapeHtml(offer.source_evidence_id)}">Inspect offer source ↗</button>`:''}<details><summary>Every recorded term and unknown</summary>${fields(offer.fields)}${offer.unknown_fields.length?`<p>Unknown: ${offer.unknown_fields.map(k=>escapeHtml(label(k))).join(', ')}</p>`:''}</details></article>`).join('')}${(data.incoming_messages||[]).length?`<details><summary>Received messages (${data.incoming_messages.length}) · review status retained</summary>${data.incoming_messages.map(m=>`<article><h3>${escapeHtml(m.subject)}</h3><p>${escapeHtml(m.status)} · ${escapeHtml(m.created_at)}</p><blockquote>${escapeHtml(m.body)}</blockquote></article>`).join('')}</details>`:''}${data.open_questions.length?`<h3>Unresolved questions</h3><ul>${data.open_questions.map(q=>`<li>${escapeHtml(q.question)}</li>`).join('')}</ul>`:''}<details><summary>Exact current evidence excerpts (${data.sources.length})</summary>${data.sources.map(source=>`<article><button class="text-button" data-evidence="${escapeHtml(source.id)}">${escapeHtml(source.source_label)} ↗</button><p>${escapeHtml(source.evidence_status)}${source.expired?' · Expired':''} · observed ${escapeHtml(source.observed_at||'Unknown')} · page ${escapeHtml(source.page??'Unknown')}</p><blockquote>${escapeHtml(source.passage)}</blockquote></article>`).join('')||'<p>No source evidence recorded.</p>'}</details></details>`;
 }
 
 export function decisionIsStale(

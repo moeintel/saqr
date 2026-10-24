@@ -1181,6 +1181,15 @@ class CaseRepository:
         case["conversation_activity"] = self.conversation_activity(case_id)
         case["agent_entries"] = self.agent_entries(case_id)
         case["agent_jobs"] = self.agent_jobs(case)
+        from saqr.workflows.source_summary import source_summary
+        # Creation can build an internal view before the route grants its new
+        # case. The summary is published only after the native grant exists.
+        from saqr.controls.operations import ACTOR
+        from saqr.controls.access import AccessService
+        actor=ACTOR.get()
+        access=AccessService(self.database)
+        if not actor or actor.startswith('fixture:') or access.permits(access.get_principal(actor),'case:view',case_id)[0]:
+            case['source_summary'] = source_summary(self,case_id)
         return case
 
     def requirement_versions(self, case_id: str) -> list[dict[str, Any]]:
@@ -1871,6 +1880,7 @@ class CaseRepository:
                 (reason, now, case_id),
             )
             connection.execute("UPDATE market_research SET status='stopped',reason='The buyer stopped this case.',updated_at=? WHERE case_id=?", (now, case_id))
+            connection.execute("UPDATE runtime_operations SET state='cancelled',actual_units=0,finished_at=? WHERE case_id=? AND state='queued'",(now,case_id))
             # Correspondence and its durable intent must show the same stopped outcome.
             connection.execute(
                 "UPDATE messages SET status='cancelled' WHERE case_id=? AND dedupe_key IN (SELECT intent_key FROM outbox WHERE case_id=? AND status='pending')",

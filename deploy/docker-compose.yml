@@ -7,6 +7,7 @@ services:
     volumes:
       - ../var:/app/var
     restart: unless-stopped
+    stop_grace_period: 35s
   worker:
     image: ${SAQR_IMAGE:?Set SAQR_IMAGE to the validated image ID or digest}
     pull_policy: never
@@ -14,3 +15,28 @@ services:
     volumes:
       - ../var:/app/var
     restart: unless-stopped
+    stop_grace_period: 35s
+  research:
+    profiles: ["research"]
+    image: ${SAQR_IMAGE:?Set SAQR_IMAGE to the validated image ID or digest}
+    pull_policy: never
+    command: ["saqr-worker", "--mode", "research", "--queued"]
+    volumes: ["../var:/app/var"]
+    restart: unless-stopped
+    stop_grace_period: 35s
+  collection:
+    profiles: ["collection"]
+    image: ${SAQR_IMAGE:?Set SAQR_IMAGE to the validated image ID or digest}
+    pull_policy: never
+    command: ["saqr-worker", "--mode", "collection", "--queued"]
+    volumes: ["../var:/app/var"]
+    restart: unless-stopped
+    stop_grace_period: 35s
+  retrieval:
+    profiles: ["retrieval"]
+    image: ${SAQR_IMAGE:?Set SAQR_IMAGE to the validated image ID or digest}
+    pull_policy: never
+    command: ["saqr-worker", "--mode", "retrieval", "--queued"]
+    volumes: ["../var:/app/var"]
+    restart: unless-stopped
+    stop_grace_period: 35s

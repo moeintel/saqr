@@ -125,6 +125,18 @@ print(UsageReceipts(CaseRepository(Database(sys.argv[1]))).recover(pending_only=
         assert view['coverage']['accounting_pending']==0 and view['totals']['unknown']==(0 if known else 1)
         validate_retry(repository,ModelRequest('agent_conversation','Fixture',{},case_id=case,agent='brief',retry_of=row['id']))
         # New explicit operation succeeds; old reservation and attempt remain intact.
+        # This successor also retains dispatch capacity. A current Operator
+        # reconciles proven prior-owner exit, separately from monetary history.
+        from saqr.controls.operations import RuntimeControl
+        from saqr.controls.access import AccessService
+        runtime=RuntimeControl(repository.database);runtime.recover()
+        actor=AccessService(repository.database).ensure_development_principal().id
+        completion=repository.add_evidence(case,{'claim_key':'fixture_provider_completed','claim_type':'billing',
+            'value':{'model_call_id':row['id'],'provider_completed':True},'evidence_status':'supported',
+            'source_label':'Constructed subprocess completion proof','passage':'The injected offline provider has exited; no real remote call exists.',
+            'scope':'fixture','version':1,'confidentiality':'case'})
+        operation=repository.database.fetch_one('SELECT id FROM runtime_operations WHERE attempt_id=?',(row['id'],))
+        runtime.reconcile(operation['id'],actor=actor,reason='Explicit constructed completion review after proven owner exit',completion_evidence_id=completion)
         from test_accounted_model_service import setup
         gateway,request,sends,_=setup(repository,monkeypatch)
         request=replace(request,case_id=case,retry_of=row['id'])

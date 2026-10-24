@@ -96,6 +96,8 @@ def admit_collection(flow,case_id,state):
 
 def advance(flow,case_id):
     """One resumable bounded orchestration checkpoint; no polling loop is stored as a job."""
+    from saqr.controls.operations import RuntimeControl
+    if RuntimeControl(flow.database).control()['state']!='accepting':return False
     from saqr.workflows.market_research import research_view
     row=flow.database.fetch_one('SELECT * FROM market_research WHERE case_id=?',(case_id,))
     if not row or row['status'] not in {'queued','running'}:return False
@@ -167,6 +169,8 @@ def _coordinate(flow,case_id,token=None,*,release=False):
             if previous.get('token')!=token:return None
             state.pop('_unified_coordinator',None)
         else:
+            from saqr.controls.operations import RuntimeControl
+            if RuntimeControl(flow.database).control(c)['state']!='accepting':return None
             if row['status'] not in {'queued','running'}:return None
             if token and previous.get('token')!=token:return None
             if not token and previous.get('until','')>utc_now():return None

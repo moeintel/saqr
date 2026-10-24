@@ -33,7 +33,9 @@ def test_fixture_cache_cannot_authorize_live_origin(repository,monkeypatch):
     config=IndexControl(enabled=True,collection=True,live_approved=True,permission_basis='Synthetic live permission; no HTTP',budget_window='test',maintenance_budget_aed='10',request_cost_aed='.001',mib_cost_aed='.001')
     reader=Reader();flow=SupplierCollection(repository.database,reader=reader)
     monkeypatch.setattr(flow.index,'configuration',lambda *a:('test',config))
-    def start(source,fixture):return flow.start({'source_id':source,'expected_config_id':'test','request_key':source,'fixture':fixture},actor='test')
+    from saqr.controls.access import AccessService
+    actor=AccessService(repository.database).ensure_development_principal().id
+    def start(source,fixture):return flow.start({'source_id':source,'expected_config_id':'test','request_key':source,'fixture':fixture},actor=actor)
     flow.step(start('offline',True)['id']);reader.calls.clear()
     flow.step(start('live',False)['id'])
     assert reader.calls==[('robots','https://shared.example.com/robots.txt')]

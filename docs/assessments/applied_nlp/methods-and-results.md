@@ -1,5 +1,7 @@
 # Applied NLP methods and evidence status
 
+Current software successor · 24 October 2026. Current-source offer/message summaries now retain exact recorded terms, source excerpts, unknowns and revisions. The controller reuses the native date-only/invalid-expiry rule. Shared model-data permission is enforced before external transport and publication. These are engineering changes; they add no independent relevance, extraction or buyer-benefit result. See the [execution evidence](../../reviews/2026-10-24-course-runtime-completion/index.html).
+
 The adopted study uses the existing four-way native retrieval comparison (BM25, hybrid, hybrid + TinyBERT, hybrid + larger MiniLM), frozen supplier recall@8/nDCG@8 and matched lexical controls. `evaluations/nlp/condition_study.py` adds the offline same-model direct/grounded condition comparison through the existing Model Service. Equal source prefixes, schema/output/time budgets and independent one-to-one semantic judgments isolate the treatment. Family F1, false critical claims and separate citation checks follow `evaluations/nlp/protocol.json`. Zero-gold assertions and failures cannot earn a pass.
 
 The configured model is `IFM/K2-Horizon-375B-A23B`; exact served revision/attestation, real permitted inventory, extraction target and independent reviewer remain pending. No real capture or independent result has run. The two final comparison tables therefore have no observed values yet. Moe deferred historical files and independent review until later.

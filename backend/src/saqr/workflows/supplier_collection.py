@@ -25,6 +25,8 @@ class SupplierCollection:
     def start(self,payload,*,actor,connection=None):
         job=CollectionJob.model_validate(payload)
         with (self.database.transaction() if connection is None else nullcontext(connection)) as connection:
+            from saqr.controls.operations import RuntimeControl
+            RuntimeControl(self.database).require_accepting(connection)
             config_id,config=self.index.configuration(connection)
             if config_id != job.expected_config_id: raise ValueError('Operating configuration changed; refresh before collection')
             profile=self.index.profile(job.source_id,connection)
@@ -59,6 +61,7 @@ class SupplierCollection:
             if len(set(hosts))>job.max_domains or any(hosts.count(host)>job.max_pages_per_domain for host in set(hosts)):
                 raise ValueError('Reviewed seeds exceed the job domain or per-domain page allowance')
             self.index.require_storage(connection, 131072 + len(json_text(job.model_dump()).encode())*8 + len(urls)*16384)
+            RuntimeControl(self.database).require_pending(actor,connection)
             ident=new_id('index_job'); now=utc_now()
             connection.execute('INSERT INTO index_jobs(id,request_key,source_id,source_version,config_id,budget_window,actor,status,input_json,usage_json,lease_token,lease_until,deadline,reason,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)',
                 (ident,job.request_key,profile.id,profile.version,config_id,config.budget_window or 'fixture',actor,'queued',json_text(job.model_dump()),
@@ -120,11 +123,34 @@ class SupplierCollection:
         return self.job(ident)
 
     def step(self,ident):
+        from saqr.controls.operations import RuntimeControl,AdmissionDenied
+        row=self.database.fetch_one('SELECT status,input_json FROM index_jobs WHERE id=?',(ident,))
+        if not row:raise KeyError('Collection job not found')
+        if row['status'] not in {'queued','running'}:return self.job(ident)
+        spec=read_json(row['input_json'])
+        if spec.get('archive_manifest') and not spec.get('fixture'):
+            # An obsolete job may have no current actor. Fence it before any
+            # admission attempt, preserving all prior usage and source input.
+            self.database.execute("UPDATE index_jobs SET status='partial',reason='Live manual archive jobs are retired; start automatic discovery' WHERE id=? AND (lease_until IS NULL OR lease_until<=?)",(ident,utc_now()))
+            return self.job(ident)
+        try:
+            with RuntimeControl(self.database).worker_batch('index_jobs',ident):
+                return self._step(ident)
+        except AdmissionDenied as exc:
+            return {**self.job(ident),'busy':True,'admission_reason':str(exc)}
+        except PermissionError:
+            self.database.execute("UPDATE index_jobs SET status='partial',reason='Saved worker account or source permission needs review' WHERE id=? AND lease_token IS NULL",(ident,))
+            return self.job(ident)
+
+    def _step(self,ident):
+        from saqr.controls.operations import RuntimeControl
+        if RuntimeControl(self.database).control()['state']!='accepting':return {'id':ident,'status':'draining'}
         from time import monotonic
         first=self.database.fetch_one('SELECT input_json FROM index_jobs WHERE id=?',(ident,))
         if first and read_json(first['input_json']).get('mode')=='automatic_wider_web':return self._step_automatic(ident)
         started=monotonic();token=new_id('collection_lease')
         with self.database.transaction() as connection:
+            RuntimeControl(self.database).require_accepting(connection)
             row=connection.execute('SELECT * FROM index_jobs WHERE id=?',(ident,)).fetchone()
             if not row:raise KeyError('Collection job not found')
             if row['status'] not in {'queued','running'}:return self.job(ident,connection)
@@ -251,6 +277,8 @@ class SupplierCollection:
             usage=read_json(current['usage_json']);usage['elapsed_seconds']+=monotonic()-started
             active_config,active_control=self.index.configuration(connection)
             admitted=current['status']=='running' and current['lease_until']>utc_now() and current['deadline']>utc_now() and active_config==row['config_id'] and (spec.fixture or active_control.collection)
+            try:RuntimeControl(self.database).guard_worker_batch()
+            except ValueError as exc:admitted=False;error=str(exc)
             try:self.index.profile(profile.id,connection,version=profile.version)
             except ValueError:admitted=False
             if fetched>reserve:error='Response exceeds reserved byte allowance'
@@ -403,6 +431,8 @@ class SupplierCollection:
         requests=CollectionRequests(self.index,fetch=self.collection_fetch)
         token=new_id('collection_lease');started=monotonic()
         with self.database.transaction() as connection:
+            from saqr.controls.operations import RuntimeControl
+            RuntimeControl(self.database).require_accepting(connection)
             row=connection.execute('SELECT * FROM index_jobs WHERE id=?',(ident,)).fetchone()
             if not row:raise KeyError('Collection job not found')
             row=dict(row);state=read_json(row['state_json']);spec=CollectionJob.model_validate(read_json(row['input_json']))
@@ -489,6 +519,8 @@ class SupplierCollection:
             if current['lease_token']!=token:return self.job(ident,connection)
             usage=read_json(current['usage_json']);usage['elapsed_seconds']+=monotonic()-started
             try:
+                from saqr.controls.operations import RuntimeControl
+                RuntimeControl(self.database).guard_worker_batch()
                 requests.admitted(connection,current,token)
                 if work['work_kind'] in {'page','robots','sitemap'}:self._auto_admit_site(profile,state,work['url'],data,connection)
                 admitted=True

@@ -678,18 +678,30 @@ class CaseFlow:
                     )
 
     def enqueue(self, case_id: str) -> dict[str, Any]:
+        from saqr.controls.operations import RuntimeControl, actor_for, timestamp as observation_time
         case = self.repository.require_case(case_id)
         if case["status"] == "stopped":
             raise ValueError("The buyer stopped this case")
         now = utc_now()
+        actor = actor_for(self.repository,case_id)
+        runtime = RuntimeControl(self.repository.database)
         with self.repository.database.transaction() as connection:
+            runtime.require_accepting(connection)
+            old = connection.execute('SELECT status,requested_by FROM case_runs WHERE case_id=?',(case_id,)).fetchone()
+            if old and (old['status'] in {'running','stopped'} or old['status']=='queued' and old['requested_by']):
+                return self.repository.get_case_view(case_id)['run']
+            operation = runtime.acquire(self.repository,kind='case_queue',key=new_id('queued'),case_id=case_id,
+                                        actor=actor,queued=True,connection=connection)
             connection.execute(
-                """INSERT INTO case_runs(case_id,status,stage,reason,created_at,updated_at)
-                VALUES (?,'queued','brief','Ready to continue the sourcing case',?,?)
-                ON CONFLICT(case_id) DO UPDATE SET status='queued',updated_at=excluded.updated_at
+                """INSERT INTO case_runs(case_id,status,stage,reason,created_at,updated_at,requested_by,queue_operation_id)
+                VALUES (?,'queued','brief','Ready to continue the sourcing case',?,?,?,?)
+                ON CONFLICT(case_id) DO UPDATE SET status='queued',updated_at=excluded.updated_at,
+                  requested_by=excluded.requested_by,queue_operation_id=excluded.queue_operation_id
                 WHERE case_runs.status NOT IN ('running','stopped')""",
-                (case_id, now, now),
+                (case_id, now, now, actor, operation),
             )
+            connection.execute("INSERT INTO operation_spans(id,case_id,operation_key,stage,started_at) VALUES (?,?,?,'queue',?)",
+                               (new_id('span'),case_id,operation,observation_time()))
         return self.repository.get_case_view(case_id)["run"]
 
     def queue_message(
@@ -751,10 +763,29 @@ class CaseFlow:
         return key
 
     def advance(self, case_id: str) -> dict[str, Any]:
+        from saqr.controls.operations import RuntimeControl, actor_for, acting_as
+        runtime=RuntimeControl(self.repository.database)
+        if runtime.control()['state']!='accepting':return {'status':'draining'}
+        row=self.repository.database.fetch_one('SELECT * FROM case_runs WHERE case_id=?',(case_id,))
+        if not row:return {'status':'not_running'}
+        if self.repository.require_case(case_id)['status']=='stopped':
+            if row['queue_operation_id']:runtime.finish(row['queue_operation_id'],state='cancelled',units=0)
+            return {'status':'not_running'}
+        if not row['requested_by'] and self.repository.require_case(case_id)['data_label']!='development_fixture':
+            return {'status':'needs_review','reason':'Requeue with a current requesting account; historical ownership is unknown'}
+        try:actor=actor_for(self.repository,case_id,row['requested_by'])
+        except (ValueError,PermissionError,KeyError):
+            return {'status':'needs_review','reason':'The requesting account or current case permission needs review'}
+        with acting_as(actor):
+            return self._advance(case_id)
+
+    def _advance(self, case_id: str) -> dict[str, Any]:
         """Resume a bounded run from persisted records. Waiting never holds a process open."""
         now = datetime.now(UTC)
         token = new_id("lease")
         with self.repository.database.transaction() as connection:
+            from saqr.controls.operations import RuntimeControl,timestamp as observation_time
+            RuntimeControl(self.repository.database).require_accepting(connection)
             row = connection.execute(
                 "SELECT * FROM case_runs WHERE case_id=?", (case_id,)
             ).fetchone()
@@ -772,10 +803,17 @@ class CaseFlow:
                 return {"status": "waiting"}
             state = read_json(row["state_json"], {})
             steps = read_json(row["steps_json"], {})
+            connection.execute("UPDATE operation_spans SET finished_at=?,outcome='completed' WHERE case_id=? AND stage='external_wait' AND finished_at IS NULL",(observation_time(),case_id))
             connection.execute(
                 "UPDATE case_runs SET status='running',lease_token=?,lease_until=?,updated_at=? WHERE case_id=?",
                 (token, (now + timedelta(minutes=5)).isoformat(), utc_now(), case_id),
             )
+            if row['queue_operation_id']:
+                connection.execute("UPDATE runtime_operations SET state='completed',finished_at=? WHERE id=? AND state='queued'",(utc_now(),row['queue_operation_id']))
+                connection.execute("UPDATE operation_spans SET finished_at=?,outcome='completed' WHERE operation_key=? AND stage='queue' AND finished_at IS NULL",(observation_time(),row['queue_operation_id']))
+            from saqr.controls.operations import timestamp
+            span_id=new_id('span')
+            connection.execute("INSERT INTO operation_spans(id,case_id,operation_key,stage,started_at) VALUES (?,?,?,'workflow',?)",(span_id,case_id,token,timestamp()))
 
         def progress(stage, status, reason, due=None, *, handoff_from=None):
             steps[stage] = {"status": status, "detail": reason}
@@ -801,6 +839,8 @@ class CaseFlow:
                     ),
                 ).rowcount
                 if changed:
+                    if status=='waiting':
+                        connection.execute("INSERT OR IGNORE INTO operation_spans(id,case_id,operation_key,stage,started_at) VALUES (?,?,?,'external_wait',?)",(new_id('span'),case_id,token,observation_time()))
                     if handoff_from:
                         version = connection.execute("SELECT active_requirement_version FROM cases WHERE id=?", (case_id,)).fetchone()[0]
                         self.repository.record_agent_entry(connection, case_id, stage, "workflow_handoff", source_agent=handoff_from, reference=f"pipeline:{handoff_from}:{stage}:v{version}", requirement_version=version)
@@ -1037,6 +1077,10 @@ class CaseFlow:
                 "blocked",
                 f"The run stopped safely: {type(exc).__name__}. Review the case activity before continuing.",
             )
+        finally:
+            from saqr.controls.operations import end_span
+            saved=self.repository.database.fetch_one('SELECT status FROM case_runs WHERE case_id=?',(case_id,))
+            end_span(self.repository,span_id,'failed' if saved['status']=='blocked' else 'interrupted' if saved['status']=='running' else 'completed')
 
     def create_development_scenario(self) -> str:
         """Create the documented illustrative case as labelled replay data."""

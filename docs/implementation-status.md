@@ -2,11 +2,13 @@
 
 Current account · 24 October 2026. [Master v2.6](reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md) defines the approved proposal; this page reports implementation evidence. Targets are not measured results.
 
-## Course implementation audit · 24 October
+## Course software execution · 24 October
 
-The [98-topic code and evidence audit](reviews/2026-10-24-course-implementation-audit/index.html) accounts for every map row and all 24 saved choices. It preserves the original percentages, which describe four-part component coverage rather than implementation completion. The same 30-slice plan still has nine implementation-open slices, three partial, four prepared and nine requiring resources; four baseline/inventory/report slices are complete and one checks existing retrieval controls. **The adopted course work is not all implemented.**
+The [execution successor](reviews/2026-10-24-course-runtime-completion/index.html) implements the approved software work: shared model/collection/cache admission, durable drain and local readiness, current-source summaries, future case timing/accounting, four executable study policies and an isolated migration/restore rehearsal. The same 30-slice plan now records 15 bounded software/baseline slices complete, four partial, nine requiring resources, one prepared and one verifying existing retrieval controls. **The adopted course work is not all implemented and independently validated.**
 
-The offline quotation-condition capture/review/scoring tools delivered in PR85 move N02.2 from not implemented to partial. This audit repaired invalid-output assertion retention and added regression checks. Historical files and independent reviewer/labels remain deferred by Moe; exact served K2 revision, source/provider permission and a finite real-run allowance are still prerequisites. No real condition study, GPU run or new live action is claimed. The [current execution record](reviews/2026-10-24-course-implementation-audit/execution.json) succeeds the preserved 23 October snapshot; it does not rewrite the approved plan or Master.
+The original 98-topic map, percentages, all 80 personal concept values and 24 saved choices are unchanged. Complete here means a bounded software slice; it does not establish independent task quality or deployment. The [preceding audit](reviews/2026-10-24-course-implementation-audit/index.html) remains dated evidence. Its nine previously open implementation slices are superseded by the current execution record rather than silently rewritten.
+
+Historical files and independent reviewer/labels remain deferred by Moe. Actual GPU access and its finite run envelope, exact served K2 revision, target-host/image validation and accepted source/provider terms still require real resources. No new external model request, acquisition, supplier correspondence, purchase or GPU experiment ran. The private running instance was not migrated, restarted or activated by this change. Use the controlled upgrade procedure before running the new code against it.
 
 ## Current evidence
 
@@ -18,16 +20,16 @@ That trial recorded 1,808 backend and 618 web checks. The later [Production alig
 
 | Area | Built and locally checked | Still missing |
 |---|---|---|
-| Brief | Request interpretation, confirmed requirements, source-aware drafts and revisions | Independent varied-document accuracy and source-linked summary acceptance |
+| Brief | Request interpretation, confirmed requirements, source-aware drafts/revisions and current-source summary contract | Independent varied-document accuracy and summary acceptance |
 | Research | Local saved/private/public checkpoint, finite public collection capability, hybrid/TinyBERT local trial, evidence-linked report and complete review | Independent relevance/coverage; five suitable suppliers; qualification/handover in the final trial |
 | Qualification | Mandatory pass/fail/unknown conditions tied to current evidence | Real supplier confirmations and independent condition accuracy |
 | Outreach | RFQ/clarification drafting, sandbox delivery, follow-up limits, reconciliation | Live Outlook integration, approved recipients and a bounded live rehearsal; later stage |
 | Commercial Intelligence | Same-currency decimal totals, preference/lifecycle controls and current-source decision package | Independent usable-package/support results and measured buyer benefit |
 | Access and settings | Native roles/case grants, local username login, OIDC path, versioned configuration | Target-host identity/TLS/secret operation and team ownership policy |
-| Data sent to model providers | Research keeps private records local; case access is checked | One shared check of which data each provider may receive, including general AI writing/chat, before confidential use |
-| Usage and recovery | Durable actions, model receipts, known/uncertain charges, stop and recovery tests | Joined queue/local/provider/supplier timing and full host/reviewer cost evidence |
-| Deployment | Local API/case-worker launcher, pinned-image Compose, backup/recovery procedures | Complete research worker supervision, readiness/drain, load/restore/rollback rehearsal |
-| Academic | Permission/reviewer/run registry and fixture/protocol artifacts | Executable four-arm study, permitted grouped cases, independent labels, calibration/freeze and held-out runs |
+| Data sent to model providers | Shared Model Service checks current actor, exact case-source digest, receiving service, task and finite Data Owner permission before dispatch and publication | Actual source/provider terms and current native approval; no permission is inferred from case access |
+| Usage and recovery | Durable actions, receipts, shared admission, observed queue/source/model/workflow/wait intervals and case accounting in Usage Analyst | Older timing gaps, actual supplier response time and full host/source/reviewer costs |
+| Deployment | Local readiness, durable drain, bounded shutdown, common-image worker profiles and fixture migration/receipt-restore rehearsal | Actual image build, target-host identity/TLS, resource/load evidence and deployment rehearsal |
+| Academic | Permission/reviewer/run registry, four executable study policies, native tool/Model Service accounting and distinct refresh/ACC behavior tests | Permitted grouped cases, independent labels, calibration/freeze and actual held-out runs |
 
 The [five-role acceptance matrix](reviews/2026-10-23-whole-system-audit/index.html#roles) names source paths, current tests and open proof. Test selection is evidence, not a claim that every behavior is exhaustively covered.
 

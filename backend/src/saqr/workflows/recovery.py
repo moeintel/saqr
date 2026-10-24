@@ -13,6 +13,11 @@ from saqr.workflows.outbox import deliver_pending, reconcile_uncertain
 def recover(
     repository: CaseRepository, mailbox: SandboxMailbox, *, flow=None
 ) -> dict[str, Any]:
+    from saqr.controls.operations import RuntimeControl
+    runtime=RuntimeControl(repository.database)
+    runtime.recover(repository)
+    if runtime.control()['state']!='accepting':
+        return {'status':'draining','advanced':[],'research_advanced':[],'delivered':[],'reconciled':[],'resumable_cases':[]}
     reconciled = reconcile_uncertain(repository, mailbox)
     delivered = deliver_pending(repository, mailbox)
     from saqr.workflows.case_flow import CaseFlow
@@ -31,7 +36,7 @@ def recover(
             repository.database.execute("UPDATE budget_reservations SET status='uncertain',settled_at=? WHERE id=? AND status='reserved'", (now,row['id']))
     pending = repository.database.fetch_all(
         """SELECT case_id FROM case_runs WHERE status='queued'
-        OR (status='running' AND lease_until<?) OR (status='waiting' AND next_due_at<=?)""",
+        OR (status='running' AND lease_until<?) OR (status='waiting' AND next_due_at<=?) ORDER BY created_at,case_id""",
         (now, now),
     )
     advanced = [

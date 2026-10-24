@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeCourseRuntime as readFileSync} from './helpers/before-course-runtime.js';
 import {createHash} from 'node:crypto';
 const root=new URL('../../',import.meta.url);
 const review='docs/reviews/2026-10-24-course-implementation-audit/';

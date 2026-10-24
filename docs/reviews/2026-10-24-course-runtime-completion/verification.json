@@ -1,0 +1,76 @@
+{
+  "state": "verified_software_external_gates_open",
+  "date": "2026-10-24",
+  "tested_code_commit": "66f4f8cf6c25a3f4e8b8e429eb0739fcd17164a1",
+  "source_scope": "Exact files in SCOPE.json; subsequent verification-only commit does not change runtime code",
+  "backend": {
+    "command": "cd backend && uv run pytest -c pyproject.toml --durations=12",
+    "passed": 1884,
+    "failed": 0,
+    "summary": "1884 passed, 3 warnings in 601.15s (0:10:01)",
+    "initial_full_run_failures": 4,
+    "initial_failures_repaired_and_retested": 4,
+    "latest_related_test_set": 96
+  },
+  "web": {
+    "passed": 644,
+    "failed": 0,
+    "syntax": "passed",
+    "build": "passed",
+    "integrity": "passed"
+  },
+  "preservation": {
+    "exact_predecessors": 40,
+    "exact_new_sources": 19,
+    "protected_authorities": 28,
+    "same_plan_requirements": 30,
+    "course_topics": 98,
+    "other_eight_concept_views": "unchanged",
+    "master_pdfs_map_percentages_saved_choices_widths": "unchanged"
+  },
+  "rehearsal": {
+    "migration": "030_runtime_controls",
+    "receipts_and_rows_preserved": true,
+    "older_backup_overwrite_refused": true,
+    "previous_source_on_upgraded_fixture": {
+      "source_read_ok": true,
+      "model_dispatch_disabled": true,
+      "newer_calls_preserved": 2
+    },
+    "candidate_files": 256,
+    "candidate_digest": "b3419d0528b3c37e1c079e04873d9ed9fbe90a648162a4930d3898acfa74023d"
+  },
+  "browser": {
+    "review_rows": 30,
+    "review_console_errors": 0,
+    "review_horizontal_overflow": false,
+    "preview": "Actual renderers; all terms/unknowns and exact structured-offer source inspected in a disposable native fixture",
+    "proof": "preview-verified.png"
+  },
+  "remote_ci": {
+    "configured_checks": 0,
+    "claim": "Local verification only; no GitHub CI pass is implied"
+  },
+  "external_runs": 0,
+  "private_runtime_migrated": false,
+  "private_runtime_restarted": false,
+  "new_data_owner_approval": false,
+  "remaining": [
+    "Historical files and independent reviewer/labels deferred by Moe",
+    "Actual two-A100 access, model/engine/topology/schedule and finite costs",
+    "Built image, target-host identity/TLS and actual deployment rehearsal",
+    "Accepted source/provider terms and native data-processing approval before dependent calls"
+  ],
+  "claim_limit": "Software and isolated engineering checks; no independent task-quality, supplier qualification, remote cancellation or production-readiness result",
+  "logs": {
+    "backend-clean.log": "a6595a1bf24aad214362bda28470673b937e2a5d2e1227e309791874aaeb6f8f",
+    "backend-initial.log": "16d4b06f43bd0c636271d30db6ec254b237b2f521fb40b4ad9be012de557db0f",
+    "backend-focused.log": "6c700ffd1f93e1053113d6b05cfaffc9b1faa0519887c893fae36f0fe4e3e738",
+    "failed-retest.log": "eb3a7957fbb2e699aef82325f277e6350f5a5ad4679567ab7a7e1d3255b6c8e6",
+    "restore.log": "18004266365a982216773a7053c2ffc1ab1b06a1d1cd44f59a0df115438cf7a6",
+    "web.log": "e415bcda5879628dc9fa0132abd5d413d84499994db653fa02a287649c048e26",
+    "syntax.log": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+    "build.log": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+    "integrity.log": "6993cc7d974b7825a2bd83d5ce53a6a16c0e9e94ba5376b4cf8378528d2cc029"
+  }
+}
