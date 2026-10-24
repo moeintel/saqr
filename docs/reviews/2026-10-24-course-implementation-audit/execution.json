@@ -1,0 +1,610 @@
+{
+  "recorded": "2026-10-24",
+  "supersedes_execution_snapshot_only": "docs/reviews/2026-10-23-course-plan-execution/execution.json",
+  "approved_plan_unchanged": "docs/reviews/2026-10-23-course-plan-self-audit/audited-plan.json",
+  "items": [
+    {
+      "id": "F0.1",
+      "title": "Preserve the audited result",
+      "state": "complete",
+      "evidence_or_next_work": "Audited source/result fingerprints and exact before/after records retained.",
+      "requirement": "Pin current source/configuration fingerprints and the final saved-source audit. Record the 26/26 current review, Partial outcome, four leads and unavailable handover. Keep earlier failures, usage and the original test limits.",
+      "workstream": "F0",
+      "dependencies": [],
+      "source_paths": [
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/market_research.py",
+        "tests/recovery/test_production_replay.py",
+        "evaluations/system/run.py",
+        "docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json"
+      ]
+    },
+    {
+      "id": "F0.2",
+      "title": "Inventory all five roles",
+      "state": "complete",
+      "evidence_or_next_work": "Five-role inventory has named existing tests and explicit missing independent proof.",
+      "requirement": "Map the existing development/recovery tests to Brief, Research, Qualification, Outreach and Commercial Intelligence. Check direct entry, handoffs, changed requirements, unknown conditions, supported arithmetic, authority and sandbox effects. Passing Market Research alone does not close this inventory.",
+      "workstream": "F0",
+      "dependencies": [],
+      "source_paths": [
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/market_research.py",
+        "tests/recovery/test_production_replay.py",
+        "evaluations/system/run.py",
+        "docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json"
+      ]
+    },
+    {
+      "id": "F0.3",
+      "title": "Record only the missing acceptance work",
+      "state": "complete",
+      "evidence_or_next_work": "RFQ defect reproduced and fixed; shared provider permission gap reproduced and retained as A22.",
+      "requirement": "Use permitted fixtures to reproduce missing checks. Any newly discovered product defect gets its own bounded change proposal; do not reopen the completed draft-format repair by default.",
+      "workstream": "F0",
+      "dependencies": [],
+      "source_paths": [
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/market_research.py",
+        "tests/recovery/test_production_replay.py",
+        "evaluations/system/run.py",
+        "docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json"
+      ]
+    },
+    {
+      "id": "N01.1",
+      "title": "Freeze feature contracts and failure cases",
+      "state": "prepared",
+      "evidence_or_next_work": "Six feature contracts and all eight direct ModelRequest construction sites inventoried. Independent failure-case corpus and final acceptance contract still need freeze.",
+      "requirement": "Inventory the actual brief-intake and commercial extraction paths, their native schemas and current tests. Define labelled cases for units, dates, negatives, exclusions, long documents, changed terms, missing information and hostile source text. Deliver an input/output/owner/source-reference matrix; do not replace working extractors or add a second pipeline.",
+      "workstream": "N01",
+      "dependencies": [
+        "F0",
+        "N02.1"
+      ],
+      "source_paths": [
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/agent_documents.py",
+        "backend/src/saqr/language/extraction/requirements.py",
+        "backend/src/saqr/language/extraction/commercial.py",
+        "backend/src/saqr/contracts/commercial.py",
+        "backend/src/saqr/agents/outreach_negotiation.py",
+        "backend/src/saqr/agents/commercial_comparison.py"
+      ]
+    },
+    {
+      "id": "N01.2",
+      "title": "Repair only demonstrated extraction and interpretation gaps",
+      "state": "not_implemented",
+      "evidence_or_next_work": "Only demonstrated language failures should change extraction; current fixtures do not close independent task quality.",
+      "requirement": "Run those cases through existing Model Service and deterministic contracts on permitted development inputs. Correct failed preservation, source-location, field or revision behavior only. Saved/replayed reply interpretation is an NLP feature; it does not activate inbox monitoring or sending. Code retains decimal calculations and pass/fail/unknown authority.",
+      "workstream": "N01",
+      "dependencies": [
+        "F0",
+        "N02.1"
+      ],
+      "source_paths": [
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/agent_documents.py",
+        "backend/src/saqr/language/extraction/requirements.py",
+        "backend/src/saqr/language/extraction/commercial.py",
+        "backend/src/saqr/contracts/commercial.py",
+        "backend/src/saqr/agents/outreach_negotiation.py",
+        "backend/src/saqr/agents/commercial_comparison.py"
+      ]
+    },
+    {
+      "id": "N01.3",
+      "title": "Complete current-source buyer summaries",
+      "state": "not_implemented",
+      "evidence_or_next_work": "Current generic drafts are not an independently checked statement-to-source buyer-summary contract.",
+      "requirement": "Prepare brief summaries from current permitted offers/messages with exact supporting references, unresolved terms and revision identity. Show summaries as interpretations, retain originals, and invalidate/recompute after relevant source, requirement or permission changes. Test omitted conditions, invented facts, contradictory revisions and revoked access before a bounded UI integration.",
+      "workstream": "N01",
+      "dependencies": [
+        "F0",
+        "N02.1"
+      ],
+      "source_paths": [
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/agent_documents.py",
+        "backend/src/saqr/language/extraction/requirements.py",
+        "backend/src/saqr/language/extraction/commercial.py",
+        "backend/src/saqr/contracts/commercial.py",
+        "backend/src/saqr/agents/outreach_negotiation.py",
+        "backend/src/saqr/agents/commercial_comparison.py"
+      ]
+    },
+    {
+      "id": "N02.1",
+      "title": "Define data, labels and custody",
+      "state": "resources_required",
+      "evidence_or_next_work": "Annotation/data-custody requirements are explicit. No permitted independent case corpus or reviewer identities were supplied.",
+      "requirement": "Inventory permitted briefs, evidence, offers and saved replies. Define fields, exact evidence spans, mandatory conditions, unsupported claims, contradictions and correct unknowns. Group case/supplier/revision families, record licences/permissions and keep hidden answers outside evaluated contexts. Pilot the guide with independently retained judgments; record disagreement before adjudication.",
+      "workstream": "N02",
+      "dependencies": [
+        "F0"
+      ],
+      "source_paths": [
+        "evaluations/nlp/run.py",
+        "evaluations/nlp/README.md",
+        "evaluations/research/hybrid_search.py",
+        "evaluations/research/reranking.py",
+        "backend/src/saqr/evidence/academic.py"
+      ]
+    },
+    {
+      "id": "N02.2",
+      "title": "Extend the fixture evaluator to declared real comparisons",
+      "state": "partial",
+      "evidence_or_next_work": "Real condition capture/review/score tools now exist and were regression-tested; existing four-way retrieval tools remain. Real corpus, independent labels/custody, model attestation and actual capture are pending. This does not complete all language comparisons.",
+      "requirement": "Keep the existing authored fixture results as engineering history. Add explicit permitted dataset manifests, grouped partitions, adapter identities and finite runs for lexical versus semantic/hybrid retrieval, direct versus evidence-constrained extraction, and prompted relation/condition interpretation. Do not turn the imported supplier directory into trusted ground truth.",
+      "workstream": "N02",
+      "dependencies": [
+        "F0"
+      ],
+      "source_paths": [
+        "evaluations/nlp/run.py",
+        "evaluations/nlp/README.md",
+        "evaluations/research/hybrid_search.py",
+        "evaluations/research/reranking.py",
+        "backend/src/saqr/evidence/academic.py",
+        "evaluations/nlp/condition_study.py",
+        "evaluations/nlp/protocol.json",
+        "tests/unit/test_nlp_condition_study.py"
+      ]
+    },
+    {
+      "id": "N02.3",
+      "title": "Report independent task and buyer-facing errors",
+      "state": "resources_required",
+      "evidence_or_next_work": "Independent labels, disagreement records and frozen test custody are not available.",
+      "requirement": "Freeze metrics and allowed comparisons before test execution. Report condition/field precision and recall, unsupported conclusions, omissions, contradictions, revision errors and correct abstentions, plus reviewer agreement and uncertainty. Keep separate NLP and Production scorecards; reuse cases only with faculty/data-owner conditions and no extra main-study episodes.",
+      "workstream": "N02",
+      "dependencies": [
+        "F0"
+      ],
+      "source_paths": [
+        "evaluations/nlp/run.py",
+        "evaluations/nlp/README.md",
+        "evaluations/research/hybrid_search.py",
+        "evaluations/research/reranking.py",
+        "backend/src/saqr/evidence/academic.py"
+      ]
+    },
+    {
+      "id": "B01.1",
+      "title": "Build the read-only baseline report",
+      "state": "complete",
+      "evidence_or_next_work": "Native-table read-only baseline executed: three constructed scenarios and ten reconciliation/access/uncertainty checks pass.",
+      "requirement": "Join model_calls, research_actions, budget_reservations and existing case audit records by their native IDs. First prove which timestamps, attribution and costs exist. Produce an offline report on permitted fixtures or a private disposable snapshot; no live-database writes or model dispatch.",
+      "workstream": "B01",
+      "dependencies": [
+        "F0"
+      ],
+      "source_paths": [
+        "backend/src/saqr/storage/model_usage.py",
+        "backend/src/saqr/storage/repository.py",
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/market_research.py",
+        "backend/src/saqr/api/app.py",
+        "web/src/components/usage-analyst.js"
+      ]
+    },
+    {
+      "id": "B01.2",
+      "title": "Capture only missing future intervals",
+      "state": "not_implemented",
+      "evidence_or_next_work": "Measurement proves missing queue/workflow/external-wait capture. Current updated_at cannot reconstruct it.",
+      "requirement": "Add bounded content-free start/finish/queue/wait markers through the existing native audit/action path. Do not put telemetry into the business-event input bus. Reuse operation identities; preserve unknown historical timing, interrupted intervals and overlapping work. Add a schema field or index only where the measured read contract requires it.",
+      "workstream": "B01",
+      "dependencies": [
+        "F0"
+      ],
+      "source_paths": [
+        "backend/src/saqr/storage/model_usage.py",
+        "backend/src/saqr/storage/repository.py",
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/market_research.py",
+        "backend/src/saqr/api/app.py",
+        "web/src/components/usage-analyst.js"
+      ]
+    },
+    {
+      "id": "B01.3",
+      "title": "Extend the existing Usage Analyst",
+      "state": "not_implemented",
+      "evidence_or_next_work": "Existing Usage Analyst retained. A full-case report/UI remains dependent on reviewed capture and aggregation contracts.",
+      "requirement": "Expose an authorized case summary, stage breakdown and complete/partial cost basis in the existing screen. Readiness, performance and research quality remain separate labels. Host/source/manual cost inputs belong to a reviewed run manifest initially; a new billing or manual-cost product is outside this slice. Any forecast or alert uses a reviewed remaining allowance and observed workload; unknown host/source prices remain unknown. Add no automatic cloud shutdown or new Cost agent.",
+      "workstream": "B01",
+      "dependencies": [
+        "F0"
+      ],
+      "source_paths": [
+        "backend/src/saqr/storage/model_usage.py",
+        "backend/src/saqr/storage/repository.py",
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/market_research.py",
+        "backend/src/saqr/api/app.py",
+        "web/src/components/usage-analyst.js"
+      ]
+    },
+    {
+      "id": "B02.1",
+      "title": "Freeze the capacity and attribution contract",
+      "state": "prepared",
+      "evidence_or_next_work": "Routine policy choices delegated by the user; conservative local draft recorded separately. Real team membership remains unknown.",
+      "requirement": "Define the charging principal, authoritative team membership, accounting period, pending-job cap, active-dispatch cap and spend/work-unit limits. Cover API requests, workers and pre-case intake. Do not assign ownerless historical usage to the current viewer or infer a team from a directory label.",
+      "workstream": "B02",
+      "dependencies": [
+        "F0"
+      ],
+      "source_paths": [
+        "backend/src/saqr/controls/access.py",
+        "backend/src/saqr/controls/settings.py",
+        "backend/src/saqr/controls/budget.py",
+        "backend/src/saqr/storage/model_usage.py",
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/worker.py",
+        "backend/src/saqr/workflows/recovery.py",
+        "backend/src/saqr/api/app.py"
+      ]
+    },
+    {
+      "id": "B02.2",
+      "title": "Implement buyer/shared admission atomically",
+      "state": "not_implemented",
+      "evidence_or_next_work": "No new cross-process buyer/global capacity claim or queue reservation has been added by cleanup.",
+      "requirement": "Claim capacity and existing budget reservations in the durable dispatch path. Bind stable operation ID, current actor/case rights, configuration version and execution owner. Release database locks before network work. Recheck stop/access/configuration before dispatch and publication. Select oldest eligible due work under the reviewed per-buyer limits.",
+      "workstream": "B02",
+      "dependencies": [
+        "F0"
+      ],
+      "source_paths": [
+        "backend/src/saqr/controls/access.py",
+        "backend/src/saqr/controls/settings.py",
+        "backend/src/saqr/controls/budget.py",
+        "backend/src/saqr/storage/model_usage.py",
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/worker.py",
+        "backend/src/saqr/workflows/recovery.py",
+        "backend/src/saqr/api/app.py"
+      ]
+    },
+    {
+      "id": "B02.3",
+      "title": "Complete the team boundary before a team pilot",
+      "state": "resources_required",
+      "evidence_or_next_work": "No authoritative team directory/membership was provided. Buyer-only technical work cannot close a team release gate.",
+      "requirement": "Use genuine native membership and review how changes affect queued work and retained attribution. If a buyer-only technical slice is approved first, label it incomplete for team use and keep the team pilot held. Test the fairness bound chosen in D2; FIFO alone is not a general starvation guarantee.",
+      "workstream": "B02",
+      "dependencies": [
+        "F0"
+      ],
+      "source_paths": [
+        "backend/src/saqr/controls/access.py",
+        "backend/src/saqr/controls/settings.py",
+        "backend/src/saqr/controls/budget.py",
+        "backend/src/saqr/storage/model_usage.py",
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/worker.py",
+        "backend/src/saqr/workflows/recovery.py",
+        "backend/src/saqr/api/app.py"
+      ]
+    },
+    {
+      "id": "B03.1",
+      "title": "Make dependency readiness explicit",
+      "state": "prepared",
+      "evidence_or_next_work": "Exact health/readiness distinction and no-probe-charge policy documented; runtime readiness implementation remains open.",
+      "requirement": "Reuse the running app/worker runtime to inspect store, current configuration, ownership and accounting. Report configured model, observed model connection and unknown remote readiness separately. Retain the simple health response; detailed reasons are restricted to the appropriate current role. Polling must not create unbudgeted model requests.",
+      "workstream": "B03",
+      "dependencies": [
+        "B02.1"
+      ],
+      "source_paths": [
+        "backend/src/saqr/api/app.py",
+        "backend/src/saqr/worker.py",
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/model_service/lifecycle.py",
+        "backend/src/saqr/model_service/receipts.py",
+        "backend/src/saqr/workflows/recovery.py",
+        "backend/src/saqr/workflows/outbox.py"
+      ]
+    },
+    {
+      "id": "B03.2",
+      "title": "Coordinate draining across API and workers",
+      "state": "not_implemented",
+      "evidence_or_next_work": "Durable multi-process draining is not implemented by changing the launcher message.",
+      "requirement": "Use one durable deployment/configuration-bound admission state, not a process-local boolean. A drain closes new dispatch in every applicable process, preserves queued work, and waits only within a declared deadline for in-flight work. Save uncertain outcomes and require real prior-owner exit before recovery.",
+      "workstream": "B03",
+      "dependencies": [
+        "B02.1"
+      ],
+      "source_paths": [
+        "backend/src/saqr/api/app.py",
+        "backend/src/saqr/worker.py",
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/model_service/lifecycle.py",
+        "backend/src/saqr/model_service/receipts.py",
+        "backend/src/saqr/workflows/recovery.py",
+        "backend/src/saqr/workflows/outbox.py"
+      ]
+    },
+    {
+      "id": "B03.3",
+      "title": "Rehearse stop and restart boundaries",
+      "state": "not_implemented",
+      "evidence_or_next_work": "Existing owner/recovery tests remain; new readiness/drain failure paths require implementation first.",
+      "requirement": "Exercise normal shutdown, forced exit, blocked storage, accounting faults and remote timeouts. Keep the existing process-lifetime owner lock until actual exit. Collection/retrieval health checks must not construct a model or mailbox; supplier waiting must not hold a worker slot.",
+      "workstream": "B03",
+      "dependencies": [
+        "B02.1"
+      ],
+      "source_paths": [
+        "backend/src/saqr/api/app.py",
+        "backend/src/saqr/worker.py",
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/model_service/lifecycle.py",
+        "backend/src/saqr/model_service/receipts.py",
+        "backend/src/saqr/workflows/recovery.py",
+        "backend/src/saqr/workflows/outbox.py"
+      ]
+    },
+    {
+      "id": "B04.1",
+      "title": "Freeze candidate and result identities",
+      "state": "partial",
+      "evidence_or_next_work": "Cleanup source and result identities are pinned. Target image, private runtime configuration, accepted processing terms and dataset are not a complete retained release candidate.",
+      "requirement": "Record source/image/schema/configuration/model/prompt/data hashes, source permissions, limits, targets, owners and rollback instructions. Reuse the Academic Registry. Its current tracks/results are allowlisted fixtures: add a reviewed real/load job/result contract only if needed; never relabel fixture results as measured live evidence.",
+      "workstream": "B04",
+      "dependencies": [
+        "F0",
+        "B02.2",
+        "B03.2",
+        "B01.2"
+      ],
+      "source_paths": [
+        "backend/src/saqr/evidence/academic.py",
+        "backend/src/saqr/contracts/schemas.py",
+        "deploy/docker-compose.yml",
+        "deploy/Dockerfile",
+        "deploy/README.md",
+        "tests/integration/test_model_lifecycle.py",
+        "tests/recovery/test_restart_and_outbox.py"
+      ]
+    },
+    {
+      "id": "B04.2",
+      "title": "Rehearse the required deployment modes",
+      "state": "resources_required",
+      "evidence_or_next_work": "No target host/access was supplied. Current Compose supervises API/case worker only.",
+      "requirement": "Use the same validated image for API and workers on the permitted same-host storage arrangement. Wire only required case/research/finite collection/retrieval modes. Validate exact migrations, FTS5, process ownership and backups. OIDC/HTTPS and accepted processing terms are gates for shared/external use.",
+      "workstream": "B04",
+      "dependencies": [
+        "F0",
+        "B02.2",
+        "B03.2",
+        "B01.2"
+      ],
+      "source_paths": [
+        "backend/src/saqr/evidence/academic.py",
+        "backend/src/saqr/contracts/schemas.py",
+        "deploy/docker-compose.yml",
+        "deploy/Dockerfile",
+        "deploy/README.md",
+        "tests/integration/test_model_lifecycle.py",
+        "tests/recovery/test_restart_and_outbox.py"
+      ]
+    },
+    {
+      "id": "B04.3",
+      "title": "Prove restore and rollback without erasing history",
+      "state": "not_implemented",
+      "evidence_or_next_work": "Local recovery tests are retained; target restore/rollback rehearsal requires the candidate and all writers to be coordinated.",
+      "requirement": "Stop both writers for a consistent backup; restore into an isolated copy. Rehearse previous application source on the patched runtime with model dispatch disabled, keeping the upgraded database and newer receipts. Record defects and repair forward before re-enabling model work.",
+      "workstream": "B04",
+      "dependencies": [
+        "F0",
+        "B02.2",
+        "B03.2",
+        "B01.2"
+      ],
+      "source_paths": [
+        "backend/src/saqr/evidence/academic.py",
+        "backend/src/saqr/contracts/schemas.py",
+        "deploy/docker-compose.yml",
+        "deploy/Dockerfile",
+        "deploy/README.md",
+        "tests/integration/test_model_lifecycle.py",
+        "tests/recovery/test_restart_and_outbox.py"
+      ]
+    },
+    {
+      "id": "B05.1",
+      "title": "Make all four arms executable",
+      "state": "not_implemented",
+      "evidence_or_next_work": "Four arm labels are still not a runnable matched controller study. No wrapper is presented as the missing general tool agent.",
+      "requirement": "The inspected ACC folder has a variants declaration; no runnable four-arm comparison was found. Reuse workflow/context/tool controls to implement only missing evaluation adapters and a finite runner. Demonstrate that fixed workflow, general tool agent, full refresh and ACC actually differ as declared while sharing model, tools, evidence, role allocation and budgets.",
+      "workstream": "B05",
+      "dependencies": [
+        "F0"
+      ],
+      "source_paths": [
+        "evaluations/acc/variants.json",
+        "evaluations/system/run.py",
+        "backend/src/saqr/context/controller.py",
+        "backend/src/saqr/context/builder.py",
+        "backend/src/saqr/context/interventions.py",
+        "backend/src/saqr/evidence/academic.py",
+        "backend/src/saqr/storage/model_usage.py"
+      ]
+    },
+    {
+      "id": "B05.2",
+      "title": "Prepare labels and development calibration early",
+      "state": "resources_required",
+      "evidence_or_next_work": "Permitted grouped cases, independent reviewers and actual operating resources are not inferred from general authorization.",
+      "requirement": "Arrange permitted grouped cases, event-time evidence, hidden rubrics and independent reviewer access. Prepare 1/2/4/8-case load/fault experiments on development inputs. Keep acquisition, calibration, usability, GPU and retrieval protocols/accounting separate from the 240 main runs.",
+      "workstream": "B05",
+      "dependencies": [
+        "F0"
+      ],
+      "source_paths": [
+        "evaluations/acc/variants.json",
+        "evaluations/system/run.py",
+        "backend/src/saqr/context/controller.py",
+        "backend/src/saqr/context/builder.py",
+        "backend/src/saqr/context/interventions.py",
+        "backend/src/saqr/evidence/academic.py",
+        "backend/src/saqr/storage/model_usage.py"
+      ]
+    },
+    {
+      "id": "B05.3",
+      "title": "Freeze, run, second-score and report",
+      "state": "resources_required",
+      "evidence_or_next_work": "Runner/candidate gates, independent custody and finite remaining run budget must pass before 240 held-out runs.",
+      "requirement": "After the candidate, development/validation gates and actual resource forecast pass, freeze the 40-episode 12/8/20 split and run 20 held-out cases × four arms × three repeats = 240. Second-score the 80 existing repeat-one outputs. Preserve every attempt/failure/interruption, all costs and the original denominator.",
+      "workstream": "B05",
+      "dependencies": [
+        "F0"
+      ],
+      "source_paths": [
+        "evaluations/acc/variants.json",
+        "evaluations/system/run.py",
+        "backend/src/saqr/context/controller.py",
+        "backend/src/saqr/context/builder.py",
+        "backend/src/saqr/context/interventions.py",
+        "backend/src/saqr/evidence/academic.py",
+        "backend/src/saqr/storage/model_usage.py"
+      ]
+    },
+    {
+      "id": "V02.1",
+      "title": "Freeze the existing comparison protocol",
+      "state": "prepared",
+      "evidence_or_next_work": "Existing matched-window/scorer/native-pool protocols inventoried; no new held-out freeze or three-pool benchmark widening.",
+      "requirement": "Reuse matched lexical controls, immutable encoder/scorer manifests, exact windows and declared native evaluation pools. Runtime now has its own current three-pool eligibility; do not silently broaden an older two-pool benchmark or change its held-out families.",
+      "workstream": "V02",
+      "dependencies": [
+        "F0"
+      ],
+      "source_paths": [
+        "backend/src/saqr/workflows/hybrid_retrieval.py",
+        "backend/src/saqr/workflows/research_retrieval.py",
+        "backend/src/saqr/model_service/reranking.py",
+        "evaluations/research/hybrid_search.py",
+        "evaluations/research/reranking.py",
+        "tests/security/test_hybrid_access.py",
+        "tests/security/test_reranking_access.py"
+      ]
+    },
+    {
+      "id": "V02.2",
+      "title": "Test rights and cache invalidation",
+      "state": "verified_existing",
+      "evidence_or_next_work": "Current rights/cache/fallback checks are in the full backend regression suite. Independent relevance is a different requirement.",
+      "requirement": "Retain current guards for native permissions, source versions/dates, expiry, revocation, stale/corrupt/partial caches, restart and finite fallback. Denied access is not a reason to expose a lexical fallback.",
+      "workstream": "V02",
+      "dependencies": [
+        "F0"
+      ],
+      "source_paths": [
+        "backend/src/saqr/workflows/hybrid_retrieval.py",
+        "backend/src/saqr/workflows/research_retrieval.py",
+        "backend/src/saqr/model_service/reranking.py",
+        "evaluations/research/hybrid_search.py",
+        "evaluations/research/reranking.py",
+        "tests/security/test_hybrid_access.py",
+        "tests/security/test_reranking_access.py"
+      ]
+    },
+    {
+      "id": "V02.3",
+      "title": "Measure benefit and record a separate decision",
+      "state": "resources_required",
+      "evidence_or_next_work": "Independent labels, target-host timing and complete acquisition/encoding costs remain unavailable.",
+      "requirement": "Obtain independent labels and actual target cold/warm timing, CPU/RAM, acquisition/encoding costs and exact evidence reaching model context. Report losses/failures/unknowns alongside gains. No report activates configuration or promotes quality automatically. Separately declared development comparisons may test permitted prior-case knowledge reuse; neither benchmark results nor stored cases authorize training or cross-case access.",
+      "workstream": "V02",
+      "dependencies": [
+        "F0"
+      ],
+      "source_paths": [
+        "backend/src/saqr/workflows/hybrid_retrieval.py",
+        "backend/src/saqr/workflows/research_retrieval.py",
+        "backend/src/saqr/model_service/reranking.py",
+        "evaluations/research/hybrid_search.py",
+        "evaluations/research/reranking.py",
+        "tests/security/test_hybrid_access.py",
+        "tests/security/test_reranking_access.py"
+      ]
+    },
+    {
+      "id": "G01.1",
+      "title": "Confirm hardware and the test envelope",
+      "state": "partial",
+      "evidence_or_next_work": "User confirmed two A100 GPUs with 80 GB each. Machine access, interconnect, model/engine and finite class envelope remain unprovided.",
+      "requirement": "Moe/Manzoor confirm both GPU models/VRAM, interconnect, model revision/licence, supported engine, allowed data, schedule, run/time/cost caps and processing terms. Use permitted development tasks; retain the current API as the reference.",
+      "workstream": "G01",
+      "dependencies": [],
+      "source_paths": [
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/model_service/providers/openai_compatible.py",
+        "deploy/README.md",
+        "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md"
+      ]
+    },
+    {
+      "id": "G01.2",
+      "title": "Run matched comparisons one factor at a time",
+      "state": "resources_required",
+      "evidence_or_next_work": "No accessible GPU endpoint was provided; no GPU run or performance result is claimed.",
+      "requirement": "First verify supported answers and document fit. Compare batching settings, then supported memory settings. Test independent model copies when the model fits, or a supported split when justified. Record failed configurations, cold/warm behavior, transfer cost and useful completions.",
+      "workstream": "G01",
+      "dependencies": [],
+      "source_paths": [
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/model_service/providers/openai_compatible.py",
+        "deploy/README.md",
+        "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md"
+      ]
+    },
+    {
+      "id": "G01.3",
+      "title": "Separate class evidence from adoption",
+      "state": "resources_required",
+      "evidence_or_next_work": "Adoption depends on useful measured class results and operating/release checks.",
+      "requirement": "A changed model/precision/engine is a changed configuration. If the memory mechanism cannot be varied independently, report that limit instead of claiming an isolated PagedAttention effect. Product adoption requires useful measured results plus B04/B05 operating/release checks.",
+      "workstream": "G01",
+      "dependencies": [],
+      "source_paths": [
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/model_service/providers/openai_compatible.py",
+        "deploy/README.md",
+        "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md"
+      ]
+    }
+  ],
+  "counts": {
+    "complete": 4,
+    "prepared": 4,
+    "not_implemented": 9,
+    "resources_required": 9,
+    "partial": 3,
+    "verified_existing": 1
+  },
+  "changes": [
+    {
+      "id": "N02.2",
+      "before": "not_implemented",
+      "after": "partial",
+      "reason": "Offline condition study tools delivered in merged PR85, with invalid-output error-retention repair in this audit."
+    }
+  ],
+  "all_course_work_complete": false,
+  "new_external_runs": 0
+}

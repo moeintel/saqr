@@ -1,0 +1,84 @@
+FFF                                                                      [100%]
+=================================== FAILURES ===================================
+_____ test_invalid_outputs_keep_proposed_conditions_for_error_review[kind] _____
+
+repository = <saqr.storage.repository.CaseRepository object at 0x10b9bbe00>
+tmp_path = PosixPath('/private/var/folders/fv/wd8d2dzj75j267kq81r1sfq80000gn/T/pytest-of-moe/pytest-1035/test_invalid_outputs_keep_prop0')
+invalid = 'kind'
+
+    @pytest.mark.parametrize('invalid', ['kind', 'extra_field', 'non_object'])
+    def test_invalid_outputs_keep_proposed_conditions_for_error_review(repository,tmp_path,invalid):
+        class Invalid(Provider):
+            def complete(self,request):
+                response=super().complete(request)
+                content=deepcopy(response.content)
+                if invalid=='kind':content['conditions'][0]['kind']='invented_kind'
+                elif invalid=='extra_field':content['unsupported_field']='Purchase approved'
+                else:content['conditions']=['Purchase approved']
+                return replace(response,content=content)
+        d=inputs();r=capture(d,repository,tmp_path,Invalid());g=gold_for(d)
+        v=s.review_pack(d,r,g)
+        proposed=next(x for x in v['records'] if x['status']=='invalid_output')
+>       assert len(proposed['conditions'])==1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+../tests/unit/test_nlp_condition_study.py:223: AssertionError
+_ test_invalid_outputs_keep_proposed_conditions_for_error_review[extra_field] __
+
+repository = <saqr.storage.repository.CaseRepository object at 0x10b7c2e90>
+tmp_path = PosixPath('/private/var/folders/fv/wd8d2dzj75j267kq81r1sfq80000gn/T/pytest-of-moe/pytest-1035/test_invalid_outputs_keep_prop1')
+invalid = 'extra_field'
+
+    @pytest.mark.parametrize('invalid', ['kind', 'extra_field', 'non_object'])
+    def test_invalid_outputs_keep_proposed_conditions_for_error_review(repository,tmp_path,invalid):
+        class Invalid(Provider):
+            def complete(self,request):
+                response=super().complete(request)
+                content=deepcopy(response.content)
+                if invalid=='kind':content['conditions'][0]['kind']='invented_kind'
+                elif invalid=='extra_field':content['unsupported_field']='Purchase approved'
+                else:content['conditions']=['Purchase approved']
+                return replace(response,content=content)
+        d=inputs();r=capture(d,repository,tmp_path,Invalid());g=gold_for(d)
+        v=s.review_pack(d,r,g)
+        proposed=next(x for x in v['records'] if x['status']=='invalid_output')
+>       assert len(proposed['conditions'])==1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+../tests/unit/test_nlp_condition_study.py:223: AssertionError
+__ test_invalid_outputs_keep_proposed_conditions_for_error_review[non_object] __
+
+repository = <saqr.storage.repository.CaseRepository object at 0x10bddb890>
+tmp_path = PosixPath('/private/var/folders/fv/wd8d2dzj75j267kq81r1sfq80000gn/T/pytest-of-moe/pytest-1035/test_invalid_outputs_keep_prop2')
+invalid = 'non_object'
+
+    @pytest.mark.parametrize('invalid', ['kind', 'extra_field', 'non_object'])
+    def test_invalid_outputs_keep_proposed_conditions_for_error_review(repository,tmp_path,invalid):
+        class Invalid(Provider):
+            def complete(self,request):
+                response=super().complete(request)
+                content=deepcopy(response.content)
+                if invalid=='kind':content['conditions'][0]['kind']='invented_kind'
+                elif invalid=='extra_field':content['unsupported_field']='Purchase approved'
+                else:content['conditions']=['Purchase approved']
+                return replace(response,content=content)
+        d=inputs();r=capture(d,repository,tmp_path,Invalid());g=gold_for(d)
+        v=s.review_pack(d,r,g)
+        proposed=next(x for x in v['records'] if x['status']=='invalid_output')
+>       assert len(proposed['conditions'])==1
+E       assert 0 == 1
+E        +  where 0 = len([])
+
+../tests/unit/test_nlp_condition_study.py:223: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ::test_invalid_outputs_keep_proposed_conditions_for_error_review[kind]
+FAILED ::test_invalid_outputs_keep_proposed_conditions_for_error_review[extra_field]
+FAILED ::test_invalid_outputs_keep_proposed_conditions_for_error_review[non_object]

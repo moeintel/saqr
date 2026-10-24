@@ -1,7 +1,7 @@
 // Preserve the exact pre-NLP successor for older chronological approval tests.
 // Current NLP behavior and protected bytes are tested independently.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeCourseAudit as readFileSync} from './before-course-audit.js';
 import {createHash} from 'node:crypto';
 import {relative,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';

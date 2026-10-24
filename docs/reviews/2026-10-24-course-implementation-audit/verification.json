@@ -1,0 +1,69 @@
+{
+  "date": "2026-10-24",
+  "checks_complete": true,
+  "backend": {
+    "command": "cd backend && uv run pytest -c pyproject.toml",
+    "passed": 1847,
+    "warnings": 3,
+    "seconds": 478.92,
+    "exit_code": 0,
+    "scope_note": "Full final suite after the repair includes all 36 condition-study tests; the focused 36 are a subset, not additional tests."
+  },
+  "focused_condition": {
+    "passed": 36,
+    "reproduced_before_repair": 3,
+    "added_regression_cases": 5,
+    "exit_code": 0
+  },
+  "web": {
+    "command": "cd web && npm run check && npm test && npm run build",
+    "passed": 638,
+    "failed": 0,
+    "syntax": "pass",
+    "build": "pass",
+    "exit_code": 0
+  },
+  "mapping": {
+    "rows": 98,
+    "nlp": 47,
+    "production": 51,
+    "personal_concepts": 80,
+    "saved_choices": 24,
+    "all_values_unchanged": true,
+    "all_percentages_unchanged": true
+  },
+  "plan": {
+    "workstreams": 10,
+    "slices": 30,
+    "same_approved_plan": true,
+    "dependency_graph_acyclic": true,
+    "counts": {
+      "complete": 4,
+      "prepared": 4,
+      "not_implemented": 9,
+      "resources_required": 9,
+      "partial": 3,
+      "verified_existing": 1
+    }
+  },
+  "preservation": {
+    "protected_files": 30,
+    "source_test_files_pinned": 61,
+    "predecessors_preserved": 6,
+    "master_unchanged": true,
+    "proposal_paragraphs_and_metric_definitions_unchanged": true,
+    "NLP_review_status_fields_corrected": [
+      "metrics_status",
+      "pdf_status"
+    ],
+    "all_PDF_bytes_unchanged": true,
+    "browser_preferences_read_or_written": false
+  },
+  "browser": "BROWSER_CHECK.json",
+  "live_model_calls": 0,
+  "collection_calls": 0,
+  "GPU_runs": 0,
+  "private_runtime_data_read": false,
+  "remote_CI": "No remote CI configured; local checks only.",
+  "scope_limit": "Audit and demonstrated offline evaluator repair complete. Nine plan slices remain implementation-open, three partial, four prepared and nine resource-dependent; this is not full course implementation or research/deployment readiness."
+}

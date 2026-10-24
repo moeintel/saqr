@@ -1,6 +1,12 @@
 # Saqr implementation status
 
-Current account · 23 October 2026. [Master v2.6](reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md) defines the approved proposal; this page reports implementation evidence. Targets are not measured results.
+Current account · 24 October 2026. [Master v2.6](reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md) defines the approved proposal; this page reports implementation evidence. Targets are not measured results.
+
+## Course implementation audit · 24 October
+
+The [98-topic code and evidence audit](reviews/2026-10-24-course-implementation-audit/index.html) accounts for every map row and all 24 saved choices. It preserves the original percentages, which describe four-part component coverage rather than implementation completion. The same 30-slice plan still has nine implementation-open slices, three partial, four prepared and nine requiring resources; four baseline/inventory/report slices are complete and one checks existing retrieval controls. **The adopted course work is not all implemented.**
+
+The offline quotation-condition capture/review/scoring tools delivered in PR85 move N02.2 from not implemented to partial. This audit repaired invalid-output assertion retention and added regression checks. Historical files and independent reviewer/labels remain deferred by Moe; exact served K2 revision, source/provider permission and a finite real-run allowance are still prerequisites. No real condition study, GPU run or new live action is claimed. The [current execution record](reviews/2026-10-24-course-implementation-audit/execution.json) succeeds the preserved 23 October snapshot; it does not rewrite the approved plan or Master.
 
 ## Current evidence
 
