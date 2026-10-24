@@ -1,0 +1,18 @@
+{
+  "date": "2026-10-24",
+  "request": "Commit and push the course map changes to the main repo, including the old page deletion. Keep live collection, supplier messages and purchases disabled.",
+  "scope": [
+    "publish the existing 98-topic map at course-map.html",
+    "remove ai-production-course-plan.html with retained dated bytes",
+    "update README, repository authority and the Course map tile",
+    "retain focused behavior and exact historical approval checks",
+    "commit and push this bounded change to origin/main"
+  ],
+  "separation": "Built from clean origin/main; earlier uncommitted native five-agent work remains separate. The earlier local integration evidence is not published as a prerequisite.",
+  "excluded": [
+    "five-agent UI integration",
+    "backend, migrations, runtime data, secrets, configuration or permissions",
+    "map topic wording, choices, percentages or styling changes",
+    "live collection, supplier messages or purchases"
+  ]
+}

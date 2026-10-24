@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-24",
+  "approval": "APPROVAL.json",
+  "base_commit": "e1cf41f04ff79f69c08eda437e641c051cc1abb4",
+  "files": {
+    "README.md": {
+      "before": "986814d79928b19478f1041c8b00da11b0d056911d059546a98a7de21b110770",
+      "after": "fccd9e996240835230f66626d3bbb2f4e621b12ebbd34666a5e749f6ba202aab"
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "b0d8d335a6190fdfa099f8292dfee5f888e23f04af4b63677eee91932321826e",
+      "after": "6c1aa9180ac30c20dd15f025582809679bd12b26df405f396338ab2115ca39f3"
+    },
+    "web/src/ai-project/project-workspace.js": {
+      "before": "37953ee0311b48d4e03bb5f4a8e3d5942d5b894659fae4cc2dab1bd89fdcb8ea",
+      "after": "7ab9f6aa2c8b9ee6d3538fb207e13770035031642af659c1b16081be8c916f57"
+    },
+    "web/tests/helpers/before-course-runtime.js": {
+      "before": "a00940fc80e6053aa6db549df485c7b6e4661be8be2605c54adcc5959215310a",
+      "after": "5e04ae8774fb5ac90452294ff911fb16779bb9cc388090041539f13adcc2ce9f"
+    },
+    "web/tests/ai-project-map-links.test.js": {
+      "before": "16a747a97f655364b30c919ea258513f216dc085458216eae281ce90525ca465",
+      "after": "04639ce8fd5314301ae29ef19ae69ce4ecfcb05c8738bc065f6e7c45a587558a"
+    },
+    "web/tests/course-runtime-integrity.test.js": {
+      "before": "0825b5e7c3046eff67522463da985a008202a6204ed43853ee9664bbea688705",
+      "after": "13add19c337b9650e7dd48f79a59080ec27ca95481ae5444707220c928ac0b7b"
+    },
+    "ai-production-course-plan.html": {
+      "before": "467d63ea76b2bc333ed3630e4e7ff10802173d89f58c3a1d868af731d79bf8d6",
+      "after": null
+    }
+  },
+  "new_files": {
+    "course-map.html": "8fdff8ef04d6b1f412a4d59c442df2bd2bdcdd1dc05b677add215667b7d94997",
+    "web/tests/course-map-main.test.js": "b3872f3628f1fae40eb1d5d75935513cead59cae0b34f817ed7f9228e4042f26",
+    "web/tests/helpers/before-published-course-map.js": "5ac1516c47536693459556b6ac7a1f2f11dcc4dd0d0aaab3dd5fabb599ef1413"
+  },
+  "main_map": "course-map.html",
+  "map_source": "docs/reviews/2026-10-22-combined-course-plan/index.html",
+  "preserved": "All 98 topic rows, choices, percentages, dates, CSS, scripts and saved width keys. Dated source pages remain historical evidence.",
+  "publication_scope": "Only course map and required navigation/documentation/test synchronization; no native five-agent integration.",
+  "runtime_changes": false
+}

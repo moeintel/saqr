@@ -9,7 +9,7 @@ This repository is the active source for Saqr code, configuration, tests, curren
 | What is the approved product/research proposal? | [Master v2.6](reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md), [exact source lock](governance/reference-v2.6/SOURCE_LOCK.json) |
 | What does the current implementation do? | `backend/src/`, `web/src/`, migrations and active configuration; [architecture](architecture.md) explains them |
 | What has actually been measured? | [Implementation status](implementation-status.md), linked immutable/datable result records and test logs |
-| What remains from the courses? | [Audited course plan](reviews/2026-10-23-course-plan-self-audit/plan.html), original saved choices and 98-row map |
+| How do the courses map to Saqr, and what remains? | [Course map](../course-map.html) is the main 98-topic entry; the [audited plan](reviews/2026-10-23-course-plan-self-audit/plan.html) defines the work and the [latest execution record](reviews/2026-10-24-course-runtime-completion/index.html) reports progress. Saved choices remain preserved. |
 | What may be executed now? | Latest explicit bounded user approval, current native permissions/configuration and `AGENTS.md`; an old receipt or a plan grants no new authority |
 
 ## Proposal and AI Project copies

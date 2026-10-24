@@ -10,7 +10,7 @@
 | How does the system work? | [Architecture](docs/architecture.md) |
 | How do I operate and recover it? | [Runbook](docs/runbook.md) |
 | Which proposal and copies are authoritative? | [Repository authority](docs/REPOSITORY_AUTHORITY.md) |
-| What exactly remains from the courses? | [Audited plan](docs/reviews/2026-10-23-course-plan-self-audit/plan.html) — 98 topics, 10 workstreams, 30 slices |
+| How do both courses map to Saqr? | [Course map](course-map.html) — 98 topics; [implementation plan](docs/reviews/2026-10-23-course-plan-self-audit/plan.html) and [latest execution record](docs/reviews/2026-10-24-course-runtime-completion/index.html) |
 
 ## Current position · 23 October 2026
 
