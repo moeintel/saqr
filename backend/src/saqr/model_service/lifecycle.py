@@ -82,6 +82,18 @@ def owner_has_exited(database_path, owner_id):
         os.close(fd)
 
 
+def ownership_ready(database_path):
+    """Read-only readiness check: never create a process identity or lock file."""
+    key=(os.getpid(),str(Path(database_path).resolve()))
+    with _registry_lock:
+        if key not in _owners:return False
+        _ident,fd,path=_owners[key]
+        try:
+            old,current=os.fstat(fd),path.stat()
+            return not path.is_symlink() and stat.S_ISREG(current.st_mode) and (old.st_dev,old.st_ino)==(current.st_dev,current.st_ino)
+        except OSError:return False
+
+
 def _close_owners():
     for _, fd, _ in _owners.values():
         os.close(fd)

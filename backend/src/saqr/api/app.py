@@ -148,6 +148,8 @@ def create_app(
     flow = CaseFlow(
         repository, model=model_service, search=search_adapter, mailbox=mailbox
     )
+    from saqr.controls.operations import RuntimeControl
+    RuntimeControl(database).control()
     static_path = Path(web_path or os.getenv("SAQR_WEB_PATH", ROOT / "web" / "src"))
 
     app = FastAPI(
@@ -183,6 +185,12 @@ def create_app(
     Flow = Annotated[CaseFlow, Depends(case_flow)]
 
     def permission_for(method: str, path: str) -> tuple[str, str | None]:
+        if path == '/api/readiness':
+            return 'system:read',None
+        if path=='/api/runtime-operations' or path.startswith('/api/runtime-operations/'):
+            return 'recovery:run',None
+        if path.startswith('/api/settings/runtime-control'):
+            return ('administration:read' if method=='GET' else 'release:activate'),None
         if path.startswith('/api/directory'):
             return ('directory:read' if method=='GET' else 'directory:write'),None
         if path.startswith('/api/categories'):
@@ -250,6 +258,8 @@ def create_app(
         match = re.match(r"^/api/cases/([^/]+)(?:/(.*))?$", path)
         if match:
             case_id, suffix = match.group(1), match.group(2) or ""
+            if suffix.startswith('provider-data') and method!='GET':
+                return 'data:approve',case_id
             if method == "GET":
                 return "case:view", case_id
             if suffix.startswith('operating-budget/') or suffix in {"authority", "requirements", "category", "stop", "agents/research/start", "agents/research/prepare", "agents/research/control"}:
@@ -364,7 +374,9 @@ def create_app(
                 allowed=True,
                 reason=reason,
             )
-        return await call_next(request)
+        from saqr.controls.operations import acting_as
+        with acting_as(principal.id):
+            return await call_next(request)
 
     @app.middleware("http")
     async def security_headers(request: Request, call_next: Any):
@@ -404,6 +416,70 @@ def create_app(
     @app.exception_handler(ModelUnavailable)
     async def model_unavailable(_request: Any, exc: ModelUnavailable):
         return JSONResponse(status_code=503, content={"detail": str(exc)})
+
+    from saqr.controls.operations import AdmissionDenied, RuntimeControl
+
+    @app.exception_handler(AdmissionDenied)
+    async def admission_denied(_request: Any, exc: AdmissionDenied):
+        return JSONResponse(status_code=503,content={'detail':str(exc),'code':'admission_closed'})
+
+    @app.get('/api/readiness')
+    def readiness():
+        try:
+            with database.read_snapshot(fresh=True,timeout=.05) as con:
+                store=con.execute('PRAGMA quick_check').fetchone()[0]=='ok'
+                row=con.execute('SELECT state,policy_json FROM runtime_control WHERE id=1').fetchone()
+                active=con.execute("SELECT COUNT(*) FROM runtime_operations WHERE state IN ('running','uncertain') AND kind!='case_queue'").fetchone()[0]
+                dispatch=row is not None and row['state']=='accepting' and active<read_json(row['policy_json'])['shared_active']
+                state=row['state'] if row else 'not_initialized'
+        except sqlite3.Error:
+            store=False;dispatch=False;state='store_unavailable'
+        accounting=not flow.model.accounting_blocked
+        from saqr.model_service.lifecycle import ownership_ready
+        ownership=ownership_ready(database.path)
+        return {'ready':store and accounting and identity.ready and dispatch and ownership,
+                'store':store,'accounting':accounting,'identity':identity.ready,
+                'dispatch':dispatch,'state':state,'ownership':ownership,
+                'provider':'not_probed','remote_readiness':'unknown'}
+
+    @app.get('/api/settings/runtime-control')
+    def runtime_control():
+        return RuntimeControl(database).snapshot()
+
+    @app.post('/api/settings/runtime-control/{action}')
+    def change_runtime(action: str, payload: dict[str,Any], request: Request):
+        runtime=RuntimeControl(database)
+        common=dict(actor=request.state.principal.id,expected_version=payload.get('expected_version'),reason=payload.get('reason',''))
+        if action=='policy':return runtime.configure(payload.get('policy',{}),**common)
+        if action=='drain':return runtime.set_draining(**common)
+        if action=='resume':return runtime.resume(**common)
+        raise ValueError('Choose policy, drain or resume')
+
+    @app.post('/api/runtime-operations/{operation_id}/reconcile')
+    def reconcile_runtime(operation_id: str,payload: dict[str,Any],request: Request):
+        RuntimeControl(database).reconcile(operation_id,actor=request.state.principal.id,reason=payload.get('reason',''),
+                                            completion_evidence_id=payload.get('completion_evidence_id'))
+        return {'status':'reconciled','budget_released':False}
+
+    @app.get('/api/runtime-operations')
+    def operation_reservations(request: Request,case_id: str | None=Query(default=None,max_length=160)):
+        return RuntimeControl(database).operations(request.state.principal.id,case_id)
+
+    @app.post('/api/cases/{case_id}/provider-data')
+    def approve_provider_data(case_id: str, payload: dict[str,Any], request: Request, repository: Repo):
+        from saqr.controls.provider_data import ProviderDataPermissions
+        return ProviderDataPermissions(repository).approve(case_id=case_id,provider_binding=flow.model.binding_id,
+            tasks=payload.get('tasks'),approved_by=request.state.principal.id,reason=payload.get('reason'),
+            hours=payload.get('hours',24),terms_confirmed=payload.get('terms_confirmed',False))
+
+    @app.post('/api/cases/{case_id}/provider-data/{approval_id}/revoke')
+    def revoke_provider_data(case_id: str, approval_id: str, request: Request, repository: Repo):
+        from saqr.controls.provider_data import ProviderDataPermissions
+        repository.require_case(case_id)
+        row=database.fetch_one('SELECT case_id FROM provider_data_approvals WHERE id=?',(approval_id,))
+        if not row or row['case_id']!=case_id:raise KeyError('Permission record not found in this case')
+        ProviderDataPermissions(repository).revoke(approval_id,request.state.principal.id)
+        return {'status':'revoked'}
 
     @app.get("/api/health")
     def health() -> dict[str, Any]:
@@ -640,6 +716,8 @@ def create_app(
                 for item in repository.scoped(visible_case_ids).list_cases()
             ],
             "configurations": configurations,
+            "runtime_control": {**RuntimeControl(database).snapshot(),
+                'reservations':RuntimeControl(database).operations(principal.id) if access.permits(principal,'recovery:run')[0] else None},
             "runtime": {"operating_scope": declared_scope, "session_minutes": resolved_auth_settings.session_minutes,
                         "retention_applied": False, "scope_source": "config/current-scope.json"},
             "supplier_index": SupplierIndex(database).snapshot(),
@@ -1037,6 +1115,9 @@ def create_app(
                             case_id=case_id, agent=agent, category=category, task=task, model=model, status=status,
                             usage_state=usage_state, days=days, offset=offset, limit=limit, call_id=call_id)
         result['coverage']['accounting_blocked'] = flow.model.accounting_blocked
+        if case_id and case_id!='not_recorded':
+            from saqr.storage.case_measurements import case_measurements
+            result['case_measurements']=case_measurements(repository,case_id)
         return result
 
     @app.get("/api/research-evidence")
@@ -1488,4 +1569,12 @@ def run() -> None:
     """Start the local Saqr API and buyer workspace."""
     import uvicorn
 
-    uvicorn.run("saqr.api.app:create_app", factory=True, host="127.0.0.1", port=4310, reload=False,proxy_headers=False)
+    from saqr.controls.shutdown import shutdown_handler
+    app=create_app()
+    _stopping,stop=shutdown_handler(app.state.repository.database)
+    class DrainingServer(uvicorn.Server):
+        def handle_exit(self,sig,frame):
+            stop(sig,frame)
+            super().handle_exit(sig,frame)
+    DrainingServer(uvicorn.Config(app,host='127.0.0.1',port=4310,reload=False,proxy_headers=False,
+                                 timeout_graceful_shutdown=30)).run()

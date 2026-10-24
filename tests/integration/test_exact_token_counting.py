@@ -140,13 +140,16 @@ def test_capture_failure_retry_and_replay_preserve_exact_usage(repository,monkey
         with pytest.raises(ModelUnavailable) as failure:
             gateway.complete(request if not index else replace(request,retry_of=first),operation_key='exact-'+str(index))
         if not index:first=failure.value.attribution['attempt_id']
+        else:assert failure.value.attribution['not_sent'] is True
     before=repository.database.fetch_all('SELECT * FROM model_calls ORDER BY id')
     assert gateway.receipts.recover()==gateway.receipts.recover()==0
     assert before==repository.database.fetch_all('SELECT * FROM model_calls ORDER BY id')
     view=usage_view(repository,days=0)
-    assert len(sends)==view['totals']['calls']==2 and view['totals']['retries']==1
-    assert view['totals']['input_units']==2*MAX and view['totals']['failed_units']==2*MAX+6
-    assert len(list(gateway.receipts.path.glob('model_*.json')))==2
+    # The exact oversized first report remains intact. The new rolling work
+    # allowance blocks the explicit retry before transport, even at zero price.
+    assert len(sends)==view['totals']['calls']==1 and view['totals']['retries']==0
+    assert view['totals']['input_units']==MAX and view['totals']['failed_units']==MAX+3
+    assert len(list(gateway.receipts.path.glob('model_*.json')))==1
 
 
 def test_actual_api_json_to_node_ui_and_csv_roundtrip(client):

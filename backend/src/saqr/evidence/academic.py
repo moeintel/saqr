@@ -35,7 +35,7 @@ RESULT_RULES = {
         "artifact_key": "acc-protocol",
         "outcome": "inconclusive",
         "status": "inconclusive",
-        "summary": "The protocol is prepared, but the ACC comparison has not run.",
+        "summary": "Four policies have isolated engineering tests; the independent ACC comparison has not run.",
     },
 }
 

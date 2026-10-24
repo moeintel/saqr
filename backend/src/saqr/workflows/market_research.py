@@ -297,6 +297,10 @@ class ResearchFlow:
         return result
 
     def start(self, case_id, payload, principal_id=None):
+        from saqr.controls.operations import RuntimeControl,ACTOR
+        RuntimeControl(self.database).require_accepting()
+        current_actor=ACTOR.get()
+        if principal_id is None and current_actor and not current_actor.startswith('fixture:'):principal_id=current_actor
         case = self.repository.require_case(case_id)
         if case['status'] == 'stopped': raise ValueError('Stopped cases cannot start research')
         goal, location = payload['goal'].strip(), payload.get('location', '').strip()
@@ -319,6 +323,7 @@ class ResearchFlow:
         now = utc_now()
         saved_sources, historical_suppliers = ([],[]) if payload.get('_intake_only') or source_mode=='public' or mode=='suppliers' and 'source_mode' in payload and getattr(self.search,'local',False) else prepare_records(self.repository, case_id, goal, principal_id,scope=directory_scope(case,payload),include_directory=mode!='suppliers' and source_mode!='case',this_case_only=source_mode=='case',include_saved=source_mode!='private')
         with self.database.transaction() as connection:
+            RuntimeControl(self.database).require_accepting(connection)
             current = connection.execute('SELECT status,active_requirement_version FROM cases WHERE id=?', (case_id,)).fetchone()
             if current['status'] == 'stopped' or current['active_requirement_version'] != case['active_requirement_version']:
                 raise ValueError('The case changed while preparing research. Review its current brief.')
@@ -474,6 +479,8 @@ class ResearchFlow:
         return research_view(self.repository, case_id)
 
     def drive(self, case_id):
+        from saqr.controls.operations import RuntimeControl,acting_as
+        if RuntimeControl(self.database).control()['state']!='accepting':return {'status':'draining'}
         row=self.database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?',(case_id,))
         if row and read_json(row['state_json']).get('unified'):
             from saqr.workflows.unified_research import drive
@@ -501,9 +508,19 @@ class ResearchFlow:
         return research_view(self.repository,case_id)
 
     def step(self, case_id):
+        from saqr.controls.operations import RuntimeControl,acting_as
+        if RuntimeControl(self.database).control()['state']!='accepting':return {'status':'draining'}
+        row=self.database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?',(case_id,))
+        actor=read_json(row['state_json']).get('directory_actor_id') if row else None
+        with acting_as(actor):
+            return self._step(case_id)
+
+    def _step(self, case_id):
         self.repository.require_case(case_id)
         token, now = new_id('research_lease'), datetime.now(UTC)
         with self.database.transaction() as connection:
+            from saqr.controls.operations import RuntimeControl
+            RuntimeControl(self.database).require_accepting(connection)
             row = connection.execute('SELECT * FROM market_research WHERE case_id=?', (case_id,)).fetchone()
             if not row or row['status'] not in ACTIVE: return None
             if row['lease_until'] and row['lease_until'] > now.isoformat(): return {'status': row['status'], 'busy': True}
@@ -1737,6 +1754,18 @@ class ResearchFlow:
                             'market-research-structured-v5-draft-format' if self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' else 'market-research-lean-v2', max_output_tokens=self.model_output_tokens, timeout_seconds=self.model_draft_timeout_seconds, reasoning_effort=self.model.research_protocol.get('draft_reasoning_effort',self.model_reasoning_effort))
 
     def _tool(self, kind, pending, case_id, *, reranking_work=None):
+        from saqr.controls.operations import RuntimeControl,start_span,end_span
+        RuntimeControl(self.database).require_accepting()
+        span=start_span(self.repository,case_id,new_id('source'),'source')
+        try:
+            result=self._source_tool(kind,pending,case_id,reranking_work=reranking_work)
+        except BaseException:
+            end_span(self.repository,span,'failed')
+            raise
+        end_span(self.repository,span)
+        return result
+
+    def _source_tool(self, kind, pending, case_id, *, reranking_work=None):
         if kind=='search' and order_rules.applies(research_view(self.repository,case_id)['state']):
             saved_state=read_json(self.database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?',(case_id,))['state_json'])
             return order_rules.local_search(self,case_id,saved_state,pending.get('query',''),exploratory=pending.get('exploratory',False),reranking_work=reranking_work)

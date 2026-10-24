@@ -57,6 +57,8 @@ class EmbeddingBuilds:
         return {r['pool']: r['revision'] for r in self.database.fetch_all('SELECT * FROM research_corpus_revisions')}
 
     def start(self, payload, *, actor):
+        from saqr.controls.operations import RuntimeControl
+        RuntimeControl(self.database).require_accepting()
         payload = EmbeddingBuild.model_validate(payload)
         with self.database.read_snapshot():
             self._access(actor, payload)
@@ -76,6 +78,7 @@ class EmbeddingBuilds:
                      'native_binding': native, 'eligible_sources': len(sources), 'source_cursor': 0, 'window_cursor': 0,
                      'published_sources': 0, 'reused_sources': 0, 'cutoff': len(sources) > payload.max_sources}
         with self.database.transaction() as connection:
+            RuntimeControl(self.database).require_accepting(connection)
             self._access(actor, payload)
             if configuration(self.database, connection)[0] != config_id or self._native_binding() != native:
                 raise ValueError('Configuration or source access changed during build review')
@@ -86,6 +89,7 @@ class EmbeddingBuilds:
                 return self.get(replay['id'],actor=actor)
             VectorIndex(self.database).register(connection, control.manifest)
             VectorIndex(self.database).reserve_storage(connection, control, 0)
+            RuntimeControl(self.database).require_pending(actor,connection)
             ident = new_id('embedding_build'); now = utc_now()
             deadline = (datetime.now(UTC) + timedelta(seconds=payload.seconds)).isoformat()
             connection.execute('''INSERT INTO embedding_builds(id,actor_id,request_key,config_id,manifest_id,status,input_json,state_json,usage_json,deadline,created_at,updated_at)
@@ -128,6 +132,25 @@ class EmbeddingBuilds:
         return row['id'] if row else None
 
     def step(self, ident):
+        from saqr.controls.operations import RuntimeControl,AdmissionDenied
+        row=self.database.fetch_one('SELECT status FROM embedding_builds WHERE id=?',(ident,))
+        if not row:raise KeyError('Local cache job not found')
+        if row['status'] not in {'queued','running'}:
+            saved=self.database.fetch_one('SELECT status,reason FROM embedding_builds WHERE id=?',(ident,))
+            return {'id':ident,**saved}
+        try:
+            with RuntimeControl(self.database).worker_batch('embedding_builds',ident):
+                return self._step(ident)
+        except AdmissionDenied as exc:
+            saved=self.database.fetch_one('SELECT status,reason FROM embedding_builds WHERE id=?',(ident,))
+            return {'id':ident,**saved,'busy':True,'admission_reason':str(exc)}
+        except PermissionError:
+            self.database.execute("UPDATE embedding_builds SET status='needs_review',reason='Saved worker account or source permission needs review' WHERE id=? AND lease_token IS NULL",(ident,))
+            return {'id':ident,**self.database.fetch_one('SELECT status,reason FROM embedding_builds WHERE id=?',(ident,))}
+
+    def _step(self, ident):
+        from saqr.controls.operations import RuntimeControl
+        if RuntimeControl(self.database).control()['state']!='accepting':return {'id':ident,'status':'draining'}
         row = self.database.fetch_one('SELECT * FROM embedding_builds WHERE id=?', (ident,))
         if not row:
             raise KeyError('Local cache job not found')
@@ -138,6 +161,7 @@ class EmbeddingBuilds:
         acquired = False; begin = monotonic(); cpu = process_time(); vectors = []; windows = []; source = None
         try:
             with self.database.transaction() as connection:
+                RuntimeControl(self.database).require_accepting(connection)
                 current = connection.execute('SELECT * FROM embedding_builds WHERE id=?', (ident,)).fetchone()
                 if current['status'] not in {'queued','running'} or current['lease_until'] and current['lease_until'] > utc_now():
                     return {'id': ident, 'status': current['status'], 'reason': 'Another worker owns this batch'}
@@ -200,6 +224,7 @@ class EmbeddingBuilds:
                     # A process death leaves a conservative, inspectable reservation; no silent retry/reset.
                     usage['uncertain_windows'] = len(missing)
                     with self.database.transaction() as connection:
+                        RuntimeControl(self.database).require_accepting(connection)
                         self._access(actor,payload)
                         admitted=connection.execute('SELECT status,lease_token,lease_until,deadline FROM embedding_builds WHERE id=?',(ident,)).fetchone()
                         if (admitted['status']!='running' or admitted['lease_token']!=token
@@ -225,6 +250,7 @@ class EmbeddingBuilds:
             usage['cpu_seconds'] += round(process_time()-cpu, 6)
             usage['wall_seconds'] += round(monotonic()-begin, 6)
             with self.database.transaction() as connection:
+                RuntimeControl(self.database).guard_worker_batch()
                 current = connection.execute('SELECT * FROM embedding_builds WHERE id=?', (ident,)).fetchone()
                 if current['lease_token'] != token or current['status'] != 'running':
                     # A late worker records its known work but cannot publish over a newer owner.

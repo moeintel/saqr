@@ -167,6 +167,15 @@ class AccountedModelService:
 
     def complete(self, request, *, operation_key, origin='case_assistance', reservation_id=None):
         unsent = self._validate(request, operation_key)
+        if self.kind == 'live':
+            from saqr.controls.operations import actor_for
+            from saqr.controls.provider_data import ProviderDataPermissions
+            try:
+                actor = actor_for(self.repository,request.case_id,request.requested_by)
+                request = replace(request,requested_by=actor)
+                ProviderDataPermissions(self.repository).require(request,self.binding_id)
+            except Exception as exc:
+                raise ModelUnavailable(str(exc),attribution={**unsent,'input_units':0,'output_units':0,'cost':'0'}) from exc
         if origin not in {'case_assistance','market_research'}:
             raise ModelUnavailable('Unknown model-work origin', attribution=unsent)
         if origin == 'market_research':
@@ -199,7 +208,80 @@ class AccountedModelService:
             raise
         return attribution
 
-    def _recorded(self, request, *, operation_key, origin='case_assistance', reservation=None):
+    def _recorded(self, request, *, operation_key, origin='case_assistance', reservation=None, admitted_operation=None):
+        from saqr.storage.database import json_text
+        from saqr.storage.model_usage import validate_retry
+        from saqr.controls.operations import RuntimeControl, actor_for, start_span, end_span
+        validate_retry(self.repository,request)
+        runtime=RuntimeControl(self.repository.database)
+        if runtime.control()['state']!='accepting' and not admitted_operation:
+            raise ModelUnavailable('Saqr is draining; new model dispatch is closed',attribution={'not_sent':True,'input_units':0,'output_units':0,'cost':'0'})
+        if self.kind!='live':
+            return self._provider_recorded(request,operation_key=operation_key,origin=origin,reservation=reservation)
+        from saqr.controls.provider_data import ProviderDataPermissions
+        permissions=ProviderDataPermissions(self.repository)
+        unsent=self._validate(request,operation_key)
+        operation=admitted_operation
+        span=None
+        response=None
+        try:
+            actor=actor_for(self.repository,request.case_id,request.requested_by)
+            request=replace(request,requested_by=actor)
+            permission=permissions.require(request,self.binding_id)
+            units=len(request.prompt.encode())+len(json_text(request.response_schema).encode())+2048+request.max_output_tokens
+            operation=operation or runtime.acquire(self.repository,kind='model',key=operation_key,case_id=request.case_id,actor=actor,units=units)
+            span=start_span(self.repository,request.case_id,operation,'model') if request.case_id else None
+        except Exception as exc:
+            data={**unsent,'input_units':0,'output_units':0,'cost':'0'}
+            if operation:
+                try:runtime.finish(operation,state='failed',units=0)
+                except Exception as cleanup:
+                    from saqr.model_service.receipts import AccountingUnavailable
+                    self._fault=cleanup
+                    failure=AccountingUnavailable('Unsent operation settlement could not be saved')
+                    failure.attribution=data
+                    raise failure from cleanup
+            raise ModelUnavailable(str(exc),attribution=data) from exc
+        def guard():
+            try:
+                runtime.guard(self.repository,operation)
+                if permissions.require(request,self.binding_id)!=permission:
+                    raise PermissionError('Data-processing permission changed before dispatch')
+            except Exception as exc:
+                raise ModelUnavailable(str(exc), attribution={**unsent,'input_units':0,'output_units':0,'cost':'0'}) from exc
+        try:
+            response=self._provider_recorded(request,operation_key=operation_key,origin=origin,reservation=reservation,
+                                             runtime_operation=operation,before_dispatch=guard)
+            runtime.guard(self.repository,operation,publication=True)
+            if permissions.require(request,self.binding_id)!=permission:
+                raise ModelUnavailable('Data-processing permission or case sources changed; output withheld')
+            counts=(response.input_units,response.output_units)
+            actual=sum(counts) if all(valid_usage_count(v) for v in counts) else None
+            # A complete returned reply releases execution capacity. Missing
+            # token counts still retain the full rolling allowance reservation.
+            runtime.finish(operation,state='completed',units=actual)
+            if span:end_span(self.repository,span)
+            return response
+        except BaseException as exc:
+            data=model_attribution(response) if response is not None else dict(getattr(exc,'attribution',{}))
+            exc.attribution=data
+            known=all(valid_usage_count(data.get(k)) for k in ('input_units','output_units'))
+            actual=data['input_units']+data['output_units'] if known else 0 if data.get('not_sent') else None
+            completed=response is not None or data.get('finish_reason') in {'stop','length'}
+            try:
+                runtime.finish(operation,state='failed' if actual is not None or completed else 'uncertain',units=actual)
+                if span:end_span(self.repository,span,'failed' if isinstance(exc,Exception) else 'interrupted')
+            except Exception as cleanup:
+                from saqr.model_service.receipts import AccountingUnavailable
+                self._fault=cleanup
+                if isinstance(exc,AccountingUnavailable):raise exc
+                failure=AccountingUnavailable('Operation settlement storage failed; original usage attribution is retained')
+                failure.attribution=data
+                raise failure from cleanup
+            raise
+
+    def _provider_recorded(self, request, *, operation_key, origin='case_assistance', reservation=None,
+                           runtime_operation=None, before_dispatch=None):
         from saqr.storage.model_usage import begin_attempt, finish_attempt, TASK_AGENTS
         from saqr.model_service.receipts import AccountingUnavailable
         from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
@@ -214,6 +296,9 @@ class AccountedModelService:
             if request.session_id is not None:identity.append(request.session_id)
             fingerprint = hashlib.sha256(json_text(identity).encode()).hexdigest()
             attempt_id = begin_attempt(self.repository, request, self, operation_key, origin=origin, reservation=reservation, fingerprint=fingerprint)
+            if runtime_operation:
+                from saqr.controls.operations import RuntimeControl
+                RuntimeControl(self.repository.database).bind_attempt(runtime_operation,attempt_id)
         except Exception as exc:
             # No provider transport has started; preserve duplicate-operation provenance.
             exc.attribution = {**unsent, **getattr(exc, 'attribution', {})}
@@ -244,6 +329,8 @@ class AccountedModelService:
                 error.attribution = dict(data, attempt_id=attempt_id, budget_reservation_id=reservation)
                 raise error from exc
         try:
+            if before_dispatch:
+                before_dispatch()
             if type(self._provider).complete is OpenAICompatibleProvider.complete:
                 response = self._provider._complete(request, capture_usage=capture)
             else:
@@ -323,8 +410,11 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
         # tokenized input. Output is bounded by the actual provider request.
         input_bound = len(request.prompt.encode()) + len(json_text(request.response_schema).encode()) + 2048
         maximum = model_cost_aed(prices[0], prices[1], input_bound, request.max_output_tokens)
+        from saqr.controls.operations import RuntimeControl
         with repository.database.transaction() as connection:
             reservation = reserve(connection, request.case_id, operation_key, request.task, maximum)
+            operation = RuntimeControl(repository.database).acquire(repository,kind='model',key=operation_key,
+                case_id=request.case_id,actor=request.requested_by,units=input_bound+request.max_output_tokens,connection=connection)
     except (ValueError, KeyError, InvalidOperation) as exc:
         raise ModelUnavailable(
             f"Paid model work is blocked by the case operating budget: {exc}. Use the direct tools or a local development replay.",
@@ -342,7 +432,7 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
         raise
     response = None
     try:
-        response = complete_recorded(model, request, repository=repository, operation_key=operation_key, reservation=reservation)
+        response = model._recorded(request, operation_key=operation_key, reservation=reservation, admitted_operation=operation)
         units = (response.input_units, response.output_units)
         known = all(valid_usage_count(n) for n in units)
         actual = model_cost_aed(prices[0], prices[1], *units) if known else None
@@ -360,7 +450,12 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
         from saqr.model_service.receipts import AccountingUnavailable
         try:
             with repository.database.transaction() as connection:
-                settle(connection, reservation)
+                observed=(attribution.get('input_units'),attribution.get('output_units'))
+                actual=0 if attribution.get('not_sent') else model_cost_aed(prices[0],prices[1],*observed) if all(valid_usage_count(n) for n in observed) else None
+                settle(connection, reservation, actual)
+            if attribution.get('not_sent'):
+                from saqr.controls.operations import RuntimeControl
+                RuntimeControl(repository.database).finish(operation,state='failed',units=0)
         except Exception as settlement_error:
             model._fault = settlement_error
             failure = AccountingUnavailable('Settlement storage failed; model work is blocked')

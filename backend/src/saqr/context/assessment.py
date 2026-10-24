@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
 from typing import Any
+from saqr.agents.qualification import expired
 
 
 def assess_context(context: dict[str, Any], proposal: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -18,8 +18,8 @@ def assess_context(context: dict[str, Any], proposal: dict[str, Any] | None = No
             flags.append({"type": "conflict", "detail": f"Claim {item['claim_key']} is contradicted."})
         if item["evidence_status"] == "unresolved":
             flags.append({"type": "missing_fact", "detail": f"Claim {item['claim_key']} is unresolved."})
-        if item.get("valid_until") and datetime.fromisoformat(item["valid_until"]) < datetime.now(UTC):
-            flags.append({"type": "stale_evidence", "detail": f"Claim {item['claim_key']} is past its validity date."})
+        if expired(item.get('valid_until')):
+            flags.append({"type": "stale_evidence", "detail": f"Claim {item['claim_key']} needs a current validity check."})
     for question in context["open_questions"]:
         flags.append({"type": "missing_fact", "detail": question["question"]})
     if proposal and proposal.get("requirement_version") not in (None, case["active_requirement_version"]):

@@ -51,7 +51,7 @@ docker run --rm --network none \
 The complete source mount supplies the existing test fixtures and controlled
 assessment files excluded from production. Test transport is blocked and private
 runtime directories are hidden by the temporary mount. Container verification
-must confirm the actual API and worker binding, FTS5, migration 018, offline tests
+must confirm the actual API and worker binding, FTS5, migration 030, offline tests
 and identical Compose image IDs. These are local checks; OIDC/TLS and any external
 activation remain separate release work.
 
@@ -71,8 +71,15 @@ The worker now reuses one runtime. Full receipt checks run at startup; normal
 polling recovers only indexed unfinished work. Rebuild and validate the changed
 image, then select its exact immutable ID for both services as above.
 
-Drain both old writers before migration019. Historical open rows without owner
+Drain both old writers before the current migrations. Historical open rows without owner
 metadata need explicit quiesced review; a timestamp is not sufficient. Safe rollback
 retains upgraded DB/receipts/ownership proof and disables model dispatch on the
 patched runtime. Previous code does not provide the new lifecycle protection, so
 repair forward before re-enabling model work.
+
+
+## Current admission and shutdown release
+
+Migration 030 and `controls/operations.py` coordinate local model, collection and cache admission in the same SQLite database. The optional Compose profiles do not authorize new jobs or live controls. All services retain the same immutable `SAQR_IMAGE`; API/worker exit limits are bounded and Compose allows a short outer margin. A forced process exit retains native reservations/receipts and proves no remote cancellation. A failed store may prevent persisting a drain; stop all writers externally and inspect their retained state.
+
+Use the current [upgrade/runbook](../docs/runbook.md#controlled-upgrade-for-migration-030). The isolated `scripts/rehearse_course_runtime.py` checks predecessor-schema migration and DB/receipt restore without reading the private runtime. It refuses an existing restore destination so an older backup cannot overwrite post-upgrade usage. It is not a target-host deployment or an old-binary rollback result. Build and validate the actual candidate image before selecting it for any host.

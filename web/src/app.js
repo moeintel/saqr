@@ -1780,6 +1780,14 @@ async function handleSettingsAction(control) {
   if(action==='recovery') {
     reviewSettingsChange({title:'Run protected recovery',detail:'Check durable work across your permitted cases and resume eligible work. This does not release external sends or create commercial authority.',rows:[['Recovery','Not requested','Operator-authorized check']],confirm:'Run recovery',operation:async()=>{const result=await api.runRecovery();const count=result.resumable_cases?.length||0;state.settingsNotice=`Recovery checked ${count} resumable case${count===1?'':'s'}.`;return result;},success:null});return;
   }
+  if(action==='runtime-drain'||action==='runtime-resume') {
+    const current=state.administration?.runtime_control;if(!current)return;
+    const step=action==='runtime-drain'?'drain':'resume';
+    reviewSettingsChange({title:step==='drain'?'Close new work and drain':'Reopen reviewed dispatch',
+      detail:step==='drain'?'New dispatch closes across the API and workers. Existing receipts, queued work and uncertain outcomes stay saved. This does not confirm remote cancellation.':'The server rechecks the state version and refuses reopening while active or uncertain work or writer leases remain.',
+      rows:[['Dispatch',current.state,step==='drain'?'draining':'accepting']],confirm:step==='drain'?'Drain work':'Reopen dispatch',
+      operation:()=>api.controlRuntime(step,{expected_version:current.version,reason:'Release Owner reviewed shared dispatch '+step+' in Operations'})});return;
+  }
   if(action==='run-step') {
     const step=control.dataset.step;
     const operation={freeze:api.freezeAcademicRun,queue:api.queueAcademicRun,'attach-result':api.attachAcademicResult}[step];

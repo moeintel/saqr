@@ -1,0 +1,343 @@
+{
+  "data_label": "development_fixture",
+  "summary": {
+    "case_id": "case_70d8f4cb8fc44dca",
+    "requirement_version": 1,
+    "case_stopped": false,
+    "offers": [
+      {
+        "id": "quote_eed46ea39f3b49d1",
+        "supplier_id": "supplier_e90d8b5e370545ee",
+        "supplier_name": "Fixture Supplier A",
+        "revision": 2,
+        "source_evidence_id": "evidence_04c14f6e043e4d9f",
+        "source_current": true,
+        "source_revision": 1,
+        "fields": {
+          "currency": "AED",
+          "unit_price": "380",
+          "quantity": 200,
+          "delivery_charge": "800",
+          "lead_time_days": null,
+          "minimum_order_quantity": 500,
+          "valid_until": null,
+          "terms": {
+            "clarification": "Ten-day delivery applies only from 500 units."
+          },
+          "commercial": null
+        },
+        "unknown_fields": [
+          "lead_time_days",
+          "valid_until",
+          "commercial"
+        ],
+        "issues": [
+          "Field-level source references are not recorded for this manual/legacy offer; review the original quotation"
+        ],
+        "label": "Recorded interpretation; check the exact source. Supplier-stated is not independently verified."
+      },
+      {
+        "id": "quote_42526b439a18485e",
+        "supplier_id": "supplier_12cd6017d98d4066",
+        "supplier_name": "Fixture Supplier B",
+        "revision": 2,
+        "source_evidence_id": "evidence_c7d2a09a88434b48",
+        "source_current": true,
+        "source_revision": 1,
+        "fields": {
+          "currency": "AED",
+          "unit_price": "410",
+          "quantity": 200,
+          "delivery_charge": "1200",
+          "lead_time_days": 8,
+          "minimum_order_quantity": 100,
+          "valid_until": "2999-12-31T00:00:00+00:00",
+          "terms": {
+            "revision_reason": "Supplier confirmed improved lead time and price."
+          },
+          "commercial": {
+            "buyer_assumptions": null,
+            "charges": [
+              {
+                "amount": "0",
+                "base": "unknown",
+                "base_status": "unknown",
+                "description": "Explicit fixture tax",
+                "kind": "tax",
+                "percent": null,
+                "source": {
+                  "excerpt": "Tax AED 0.",
+                  "page": 1
+                }
+              }
+            ],
+            "conditions": [
+              {
+                "kind": "other",
+                "percent": null,
+                "source": {
+                  "excerpt": "Payment due on delivery.",
+                  "page": 1
+                },
+                "text": "Payment due on delivery.",
+                "trigger": null
+              },
+              {
+                "kind": "validity",
+                "percent": null,
+                "source": {
+                  "excerpt": "Valid until 2999-12-31.",
+                  "page": 1
+                },
+                "text": "Valid until 2999-12-31.",
+                "trigger": null
+              }
+            ],
+            "currency": "AED",
+            "currency_source": {
+              "excerpt": "AED 410",
+              "page": 1
+            },
+            "lines": [
+              {
+                "allowance": false,
+                "category": "Goods",
+                "description": "Task chairs",
+                "duration": null,
+                "id": "chairs",
+                "parent_id": null,
+                "quantity": "200",
+                "quoted_total": "82000",
+                "rate_basis": "quantity",
+                "source": {
+                  "excerpt": "200 units at AED 410 each, total 82000.",
+                  "page": 1
+                },
+                "unit": "units",
+                "unit_rate": "410"
+              },
+              {
+                "allowance": false,
+                "category": "Delivery",
+                "description": "Delivery",
+                "duration": null,
+                "id": "delivery",
+                "parent_id": null,
+                "quantity": null,
+                "quoted_total": null,
+                "rate_basis": "fixed",
+                "source": {
+                  "excerpt": "Delivery AED 1200.",
+                  "page": 1
+                },
+                "unit": null,
+                "unit_rate": "1200"
+              }
+            ],
+            "observations": [],
+            "quoted_grand_total": "83200",
+            "quoted_subtotal": "83200",
+            "quoted_total_basis": "including_tax",
+            "supplier_name": null,
+            "total_source": {
+              "excerpt": "Grand total AED 83200 including tax.",
+              "page": 1
+            },
+            "unresolved": []
+          }
+        },
+        "unknown_fields": [],
+        "issues": [],
+        "label": "Recorded interpretation; check the exact source. Supplier-stated is not independently verified."
+      },
+      {
+        "id": "quote_85e513c708694dfe",
+        "supplier_id": "supplier_74a66fee0e8c45df",
+        "supplier_name": "Fixture Supplier C",
+        "revision": 1,
+        "source_evidence_id": "evidence_9a851572a9fd4b73",
+        "source_current": true,
+        "source_revision": 1,
+        "fields": {
+          "currency": "AED",
+          "unit_price": "360",
+          "quantity": 200,
+          "delivery_charge": null,
+          "lead_time_days": 9,
+          "minimum_order_quantity": 100,
+          "valid_until": null,
+          "terms": {},
+          "commercial": null
+        },
+        "unknown_fields": [
+          "delivery_charge",
+          "valid_until",
+          "commercial"
+        ],
+        "issues": [
+          "Field-level source references are not recorded for this manual/legacy offer; review the original quotation"
+        ],
+        "label": "Recorded interpretation; check the exact source. Supplier-stated is not independently verified."
+      }
+    ],
+    "sources": [
+      {
+        "id": "evidence_fe5d8941d5e64c01",
+        "supplier_id": "supplier_74a66fee0e8c45df",
+        "document_id": null,
+        "source_label": "Development fixture quotation C",
+        "source_uri": null,
+        "passage": "Delivery in 9 days; delivery charge omitted.",
+        "page": null,
+        "scope": "requested_quantity_200",
+        "observed_at": "",
+        "valid_until": null,
+        "version": 1,
+        "evidence_status": "supplier_stated",
+        "claim_key": "lead_time_days",
+        "value": 9,
+        "expired": false
+      },
+      {
+        "id": "evidence_bc25b37287a54cc8",
+        "supplier_id": "supplier_12cd6017d98d4066",
+        "document_id": null,
+        "source_label": "Development fixture quotation B revision 2",
+        "source_uri": null,
+        "passage": "Revised lead time: 8 calendar days for 200 units.",
+        "page": null,
+        "scope": "requested_quantity_200",
+        "observed_at": "",
+        "valid_until": null,
+        "version": 2,
+        "evidence_status": "supplier_stated",
+        "claim_key": "lead_time_days",
+        "value": 8,
+        "expired": false
+      },
+      {
+        "id": "evidence_dc2f0f8f2bf349fa",
+        "supplier_id": "supplier_e90d8b5e370545ee",
+        "document_id": null,
+        "source_label": "Development fixture supplier clarification A",
+        "source_uri": null,
+        "passage": "The quoted ten-day delivery is available only for a minimum order of 500 units; lead time for 200 units is not confirmed.",
+        "page": null,
+        "scope": "requested_quantity_200",
+        "observed_at": "",
+        "valid_until": null,
+        "version": 2,
+        "evidence_status": "unresolved",
+        "claim_key": "lead_time_days",
+        "value": null,
+        "expired": false
+      },
+      {
+        "id": "evidence_9a851572a9fd4b73",
+        "supplier_id": "supplier_74a66fee0e8c45df",
+        "document_id": null,
+        "source_label": "Development fixture quotation C",
+        "source_uri": null,
+        "passage": "Quoted chair model states compliance with EN 1335.",
+        "page": null,
+        "scope": "quoted_model",
+        "observed_at": "",
+        "valid_until": null,
+        "version": 1,
+        "evidence_status": "supplier_stated",
+        "claim_key": "standard",
+        "value": "EN 1335",
+        "expired": false
+      },
+      {
+        "id": "evidence_c7d2a09a88434b48",
+        "supplier_id": "supplier_12cd6017d98d4066",
+        "document_id": null,
+        "source_label": "Development fixture quotation B",
+        "source_uri": null,
+        "passage": "Quoted chair model states compliance with EN 1335. 200 units at AED 410 each, total 82000. Delivery AED 1200. Tax AED 0. Payment due on delivery. Valid until 2999-12-31. Grand total AED 83200 including tax.",
+        "page": null,
+        "scope": "quoted_model",
+        "observed_at": "",
+        "valid_until": null,
+        "version": 1,
+        "evidence_status": "supplier_stated",
+        "claim_key": "standard",
+        "value": "EN 1335",
+        "expired": false
+      },
+      {
+        "id": "evidence_04c14f6e043e4d9f",
+        "supplier_id": "supplier_e90d8b5e370545ee",
+        "document_id": null,
+        "source_label": "Development fixture quotation A",
+        "source_uri": null,
+        "passage": "Quoted chair model states compliance with EN 1335.",
+        "page": null,
+        "scope": "quoted_model",
+        "observed_at": "",
+        "valid_until": null,
+        "version": 1,
+        "evidence_status": "supplier_stated",
+        "claim_key": "standard",
+        "value": "EN 1335",
+        "expired": false
+      }
+    ],
+    "incoming_messages": [],
+    "open_questions": [],
+    "superseded_source_ids": [
+      "evidence_275f14c73e1d4d9f",
+      "evidence_675cd44d5c9f4f97"
+    ],
+    "status": "complete",
+    "digest": "a8c3e74838e1994fc20026e20856154052b2346231a3a605ea4ef118bbaa5cab",
+    "notice": "Rebuilt from current permitted records. Exact source excerpts and recorded interpretations stay separate. Missing values remain unknown; no qualification, readiness or buyer decision is granted."
+  },
+  "measurements": {
+    "case_id": "case_70d8f4cb8fc44dca",
+    "scope": "All retained case records; separate from the call-table filters",
+    "timing": {
+      "queue": {
+        "measured_seconds": 0.084102,
+        "observations": 1,
+        "unfinished": 0
+      },
+      "source": {
+        "measured_seconds": null,
+        "observations": 0,
+        "unfinished": 0
+      },
+      "model": {
+        "measured_seconds": null,
+        "observations": 0,
+        "unfinished": 0
+      },
+      "workflow": {
+        "measured_seconds": 0.649021,
+        "observations": 1,
+        "unfinished": 0
+      },
+      "external_wait": {
+        "measured_seconds": null,
+        "observations": 1,
+        "unfinished": 1
+      }
+    },
+    "observed_wall_seconds": 0.733123,
+    "settled_aed": "0",
+    "held_aed": "0",
+    "committed_aed": "0",
+    "unlinked_model_costs": 0,
+    "unlinked_source_costs": 0,
+    "needs_reconciliation": false,
+    "full_cost_aed": null,
+    "unmeasured_costs": [
+      "host",
+      "storage",
+      "shared acquisition allocation",
+      "manual review"
+    ],
+    "notice": "Intervals overlap and are not additive. Only new observations are measured; earlier gaps and unfinished spans stay unknown. Waiting-state time includes polling or buyer delay; it is not measured supplier response time. Each budget reservation is counted once, including failed work."
+  }
+}

@@ -1,0 +1,416 @@
+"""One shared interface for runtime language-model access."""
+
+from __future__ import annotations
+
+import time
+import os
+import re
+from dataclasses import dataclass, replace
+from decimal import InvalidOperation
+from typing import Any, Protocol
+
+
+@dataclass(frozen=True)
+class ModelRequest:
+    task: str
+    prompt: str
+    response_schema: dict[str, Any]
+    case_id: str | None = None
+    prompt_version: str = "v1"
+    timeout_seconds: int | None = None
+    reasoning_effort: str | None = None
+    max_output_tokens: int = 2048
+    agent: str | None = None
+    operation_key: str | None = None
+    requested_by: str | None = None
+    retry_of: str | None = None
+    session_id: str | None = None
+
+
+@dataclass(frozen=True)
+class ModelResponse:
+    content: dict[str, Any]
+    provider: str
+    model_id: str
+    model_version: str | None
+    latency_ms: int
+    input_units: int | None = None
+    output_units: int | None = None
+    cost: str | None = None
+    budget_reservation_id: str | None = None
+    cost_aed: str | None = None
+    attempt_id: str | None = None
+    finish_reason: str | None = None
+    reasoning_units: int | None = None
+    cached_input_units: int | None = None
+    provider_total_units: int | None = None
+    reasoning_accounting_anomaly: bool = False
+
+
+class ModelService(Protocol):
+    def complete(self, request: ModelRequest, *, operation_key: str, origin: str = 'case_assistance', reservation_id: str | None = None) -> ModelResponse: ...
+
+
+class ModelUnavailable(RuntimeError):
+    def __init__(self, message: str, *, attribution: dict[str, Any] | None = None):
+        super().__init__(message)
+        self.attribution = attribution or {}
+
+
+class UnavailableModelService:
+    """Honest default when no runtime model credential is configured."""
+
+    def complete(self, request: ModelRequest) -> ModelResponse:
+        raise ModelUnavailable(
+            "No runtime model is configured. Set SAQR_MODEL_BASE_URL, SAQR_MODEL_API_KEY and SAQR_MODEL_ID."
+        )
+
+
+class ReplayModelService:
+    """Deterministic test/replay provider; responses are never presented as live."""
+
+    def __init__(self, responses: dict[str, dict[str, Any]]) -> None:
+        self.responses = responses
+
+    def complete(self, request: ModelRequest) -> ModelResponse:
+        started = time.perf_counter()
+        if request.task not in self.responses:
+            raise ModelUnavailable(
+                f"No development replay exists for task {request.task!r}"
+            )
+        return ModelResponse(
+            content=self.responses[request.task],
+            provider="development_replay",
+            model_id="fixture",
+            model_version="1",
+            latency_ms=max(1, int((time.perf_counter() - started) * 1000)),
+        )
+
+
+def valid_usage_count(value: Any) -> bool:
+    """Whether a reported count is a nonnegative integer, excluding Boolean values."""
+    from saqr.storage.model_usage import valid_count
+    return valid_count(value)
+
+
+def model_cost_aed(input_rate, output_rate, input_units, output_units):
+    """Calculate exact AED cost; the caller owns rounding and settlement policy."""
+    return (input_rate * input_units + output_rate * output_units) / 1_000_000
+
+
+class AccountedModelService:
+    """The only production model entry point; provider transport stays private."""
+    def __init__(self, repository, provider):
+        if repository is None:
+            raise ModelUnavailable('A durable repository is required before model work')
+        from saqr.model_service.receipts import UsageReceipts
+        from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
+        import hashlib
+        from saqr.storage.database import json_text
+        self.repository, self._provider = repository, provider
+        self.receipts = UsageReceipts(repository)
+        self.kind = ('replay' if isinstance(provider, ReplayModelService) else
+                     'unavailable' if isinstance(provider, UnavailableModelService) else
+                     'live' if isinstance(provider, OpenAICompatibleProvider) else 'unsupported')
+        self.configured = self.kind != 'unavailable'
+        self.model_id = getattr(provider, 'model_id', 'fixture' if self.kind == 'replay' else 'not_configured')
+        self.timeout_seconds = getattr(provider, 'timeout_seconds', 60)
+        self.binding_id = hashlib.sha256(json_text([type(provider).__module__, type(provider).__qualname__,
+            getattr(provider, 'base_url', None), getattr(provider, 'model_id', None)]).encode()).hexdigest()
+        self._fault = None
+        try:
+            self.execution_owner_id
+            self.receipts.recover()
+        except Exception as exc:
+            self._fault = exc
+
+    @property
+    def accounting_blocked(self):
+        """A local fault or shared blocking marker; never a full archive audit."""
+        try:
+            return bool(self._fault) or (self.receipts.path / '.blocked').exists()
+        except OSError:
+            return True
+
+    @property
+    def research_protocol(self):
+        """Measured provider protocol; workflows never inspect model-family IDs."""
+        return dict(getattr(self._provider,'research_protocol',{})) if self.kind=='live' else {}
+
+    def record_outcome(self, case_id, data, status, error=None):
+        """Retain a local accounting fault even if its durable marker cannot be saved."""
+        from saqr.model_service.receipts import AccountingUnavailable
+        from saqr.storage.model_usage import record_outcome
+        try:
+            return record_outcome(self.repository, case_id, data, status, error)
+        except Exception as exc:
+            self._fault = exc
+            if isinstance(exc, AccountingUnavailable):
+                raise
+            raise AccountingUnavailable('Outcome accounting failed; model work is blocked') from exc
+
+    @property
+    def execution_owner_id(self):
+        from saqr.model_service.lifecycle import execution_owner
+        return execution_owner(self.repository.database.path)
+
+    def recover(self):
+        from saqr.model_service.receipts import AccountingUnavailable
+        if self._fault:
+            raise AccountingUnavailable('Durable accounting is unavailable; model work is blocked') from self._fault
+        try:
+            self.execution_owner_id
+            return self.receipts.recover(pending_only=True)
+        except Exception as exc:
+            self._fault = exc
+            raise AccountingUnavailable('Durable accounting is unavailable; model work is blocked') from exc
+
+    def complete(self, request, *, operation_key, origin='case_assistance', reservation_id=None):
+        unsent = self._validate(request, operation_key)
+        if origin not in {'case_assistance','market_research'}:
+            raise ModelUnavailable('Unknown model-work origin', attribution=unsent)
+        if origin == 'market_research':
+            try:
+                row = self.repository.database.fetch_one('SELECT case_id,operation_key FROM budget_reservations WHERE id=?', (reservation_id,))
+                if self.kind not in {'replay','unavailable'} and (not row or row['case_id'] != request.case_id or row['operation_key'] != operation_key):
+                    raise ModelUnavailable('Research requires its existing case reservation')
+            except Exception as exc:
+                exc.attribution = {**unsent, **getattr(exc, 'attribution', {})}
+                raise
+            return self._recorded(request, operation_key=operation_key, origin=origin, reservation=reservation_id)
+        return _with_budget(self, request, repository=self.repository, operation_key=operation_key)
+
+    def _validate(self, request, operation_key):
+        from saqr.storage.model_usage import TASK_AGENTS, AGENTS
+        from saqr.model_service.receipts import AccountingUnavailable
+        attribution = dict(not_sent=True, agent=request.agent or TASK_AGENTS.get(request.task),
+                           task=request.task, requested_by=request.requested_by, model_id=self.model_id,
+                           provider=type(self).__name__, prompt_version=request.prompt_version)
+        if attribution['agent'] not in AGENTS:
+            raise ModelUnavailable('A declared usage agent is required before model work', attribution=attribution)
+        if self.kind == 'live' and not request.case_id and not request.requested_by:
+            raise ModelUnavailable('A pre-case request owner is required before model work', attribution=attribution)
+        if not operation_key:
+            raise ModelUnavailable('An operation key is required before model work', attribution=attribution)
+        try:
+            self.recover()
+        except Exception as exc:
+            exc.attribution = attribution
+            raise
+        return attribution
+
+    def _recorded(self, request, *, operation_key, origin='case_assistance', reservation=None):
+        from saqr.storage.model_usage import begin_attempt, finish_attempt, TASK_AGENTS
+        from saqr.model_service.receipts import AccountingUnavailable
+        from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
+        import hashlib
+        from saqr.storage.database import json_text
+        unsent = self._validate(request, operation_key)
+        try:
+            body = self._provider.request_body(request) if type(self._provider).complete is OpenAICompatibleProvider.complete else dict(
+                task=request.task, prompt=request.prompt, schema=request.response_schema,
+                max_output_tokens=request.max_output_tokens, reasoning_effort=request.reasoning_effort)
+            identity=[self.binding_id,body]
+            if request.session_id is not None:identity.append(request.session_id)
+            fingerprint = hashlib.sha256(json_text(identity).encode()).hexdigest()
+            attempt_id = begin_attempt(self.repository, request, self, operation_key, origin=origin, reservation=reservation, fingerprint=fingerprint)
+        except Exception as exc:
+            # No provider transport has started; preserve duplicate-operation provenance.
+            exc.attribution = {**unsent, **getattr(exc, 'attribution', {})}
+            raise
+        started = time.perf_counter()
+        captured = False
+        def capture(data, *, failed=False):
+            nonlocal captured
+            receipt_saved = False
+            try:
+                receipt, digest = self.receipts.save(attempt_id, fingerprint, data, failed=failed)
+                receipt_saved = True
+                self.receipts.apply(receipt, digest)
+                captured = True
+            except Exception as exc:
+                self._fault = exc
+                # Preserve usage in the other store if receipt storage fails.
+                try:
+                    finish_attempt(self.repository, attempt_id, data, status='failed', error=exc)
+                except Exception:
+                    pass
+                if not receipt_saved:
+                    try:
+                        self.receipts.block()
+                    except Exception:
+                        pass
+                error = AccountingUnavailable('Usage accounting failed; further model work is blocked')
+                error.attribution = dict(data, attempt_id=attempt_id, budget_reservation_id=reservation)
+                raise error from exc
+        try:
+            if type(self._provider).complete is OpenAICompatibleProvider.complete:
+                response = self._provider._complete(request, capture_usage=capture)
+            else:
+                response = self._provider.complete(request)
+            if not captured:
+                capture(model_attribution(response))
+        except Exception as exc:
+            data = dict(getattr(exc, 'attribution', {}))
+            data.setdefault('provider', 'development_replay' if self.kind=='replay' else 'openai_compatible' if self.kind=='live' else type(self._provider).__name__)
+            data.setdefault('model_id', self.model_id)
+            data.setdefault('latency_ms', int((time.perf_counter()-started)*1000))
+            data.update(attempt_id=attempt_id, budget_reservation_id=reservation)
+            if not captured and not isinstance(exc, AccountingUnavailable):
+                capture(data, failed=True)
+            try:
+                self.repository.database.execute("UPDATE model_calls SET status='failed',error=COALESCE(error,?) WHERE id=?", (
+                    'timeout' if 'timeout' in str(exc).casefold() or 'timed out' in str(exc).casefold() else
+                    'output_limit' if data.get('finish_reason')=='length' else
+                    'invalid_json' if data.get('response_json_failed') else
+                    'response_schema' if data.get('response_schema_failed') else 'model_request_failed',attempt_id))
+            except Exception:
+                self._fault = exc
+            exc.attribution = data
+            exc.model_attribution = data
+            raise
+        return replace(response, attempt_id=attempt_id, budget_reservation_id=reservation or response.budget_reservation_id)
+
+
+def accounted_model(model, repository):
+    if repository is None:
+        raise ModelUnavailable('A durable repository is required before model work')
+    if isinstance(model, AccountedModelService):
+        if model.repository.database.path != repository.database.path:
+            raise ValueError('Model Service belongs to another database')
+        return model
+    return AccountedModelService(repository, model)
+
+
+def complete_recorded(model, request, *, repository=None, operation_key=None,
+                      origin='case_assistance', reservation=None):
+    """Compatibility entry point; recording is mandatory, including fixtures."""
+    return accounted_model(model, repository)._recorded(request, operation_key=operation_key or request.operation_key,
+                                                       origin=origin, reservation=reservation)
+
+
+def complete_with_budget(model, request, *, repository=None, operation_key=None):
+    return accounted_model(model, repository).complete(request, operation_key=operation_key or request.operation_key)
+
+
+def _with_budget(model: AccountedModelService, request: ModelRequest, *, repository=None, operation_key=None) -> ModelResponse:
+    """Use explicit free replay or reserve the priced case request before calling.
+
+    Intake has no confirmed case or budget, so it retains the free fallback.
+    Unknown adapters and unpriced configured providers remain blocked.
+    """
+    if model.kind in {'replay','unavailable'}:
+        try:
+            return complete_recorded(model, request, repository=repository, operation_key=operation_key)
+        except ModelUnavailable as exc:
+            if model.kind == 'replay':
+                exc.attribution.setdefault('provider', 'development_replay')
+                exc.attribution.setdefault('model_id', 'fixture')
+                exc.attribution.setdefault('cost', '0')
+            raise
+    from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
+    from saqr.controls.budget import amount, reserve, settle
+    from saqr.storage.model_usage import TASK_AGENTS
+    from saqr.storage.database import json_text
+    try:
+        if repository and request.retry_of:
+            from saqr.storage.model_usage import validate_retry
+            validate_retry(repository, request)
+        if model.kind != 'live' or not repository or not request.case_id or not operation_key:
+            raise ValueError('A case, operation key and supported provider are required')
+        prices = [amount(os.environ[key]) for key in ('SAQR_MODEL_INPUT_AED_PER_MILLION', 'SAQR_MODEL_OUTPUT_AED_PER_MILLION')]
+        # UTF-8 bytes plus schema and envelope overhead deliberately overestimate
+        # tokenized input. Output is bounded by the actual provider request.
+        input_bound = len(request.prompt.encode()) + len(json_text(request.response_schema).encode()) + 2048
+        maximum = model_cost_aed(prices[0], prices[1], input_bound, request.max_output_tokens)
+        with repository.database.transaction() as connection:
+            reservation = reserve(connection, request.case_id, operation_key, request.task, maximum)
+    except (ValueError, KeyError, InvalidOperation) as exc:
+        raise ModelUnavailable(
+            f"Paid model work is blocked by the case operating budget: {exc}. Use the direct tools or a local development replay.",
+            attribution={"provider": type(model).__name__,
+                         "model_id": getattr(model, "model_id", "not_configured"),
+                         "input_units": 0, "output_units": 0, "cost": "0", "not_sent": True,
+                         "agent": request.agent or TASK_AGENTS.get(request.task), "task": request.task, "requested_by": request.requested_by},
+        ) from exc
+    except Exception as exc:
+        # Reservation failed before entering the accounted provider transport.
+        exc.attribution = {"provider":type(model).__name__, "model_id":model.model_id,
+            "not_sent":True, "agent":request.agent or TASK_AGENTS.get(request.task),
+            "task":request.task, "requested_by":request.requested_by,
+            "prompt_version":request.prompt_version, **getattr(exc, 'attribution', {})}
+        raise
+    response = None
+    try:
+        response = complete_recorded(model, request, repository=repository, operation_key=operation_key, reservation=reservation)
+        units = (response.input_units, response.output_units)
+        known = all(valid_usage_count(n) for n in units)
+        actual = model_cost_aed(prices[0], prices[1], *units) if known else None
+        with repository.database.transaction() as connection:
+            settle(connection, reservation, actual)
+        if known and (units[0] > input_bound or units[1] > request.max_output_tokens):
+            repository.database.execute("UPDATE budget_reservations SET status='overrun' WHERE id=?", (reservation,))
+            raise ModelUnavailable('Reported model usage exceeded its reserved bound; review provider configuration before continuing')
+        return replace(response, budget_reservation_id=reservation, cost_aed=str(actual) if actual is not None else None)
+    except Exception as exc:
+        attribution = model_attribution(response) if response else dict(getattr(exc, 'attribution', {}))
+        attribution.setdefault('provider', type(model).__name__)
+        attribution.setdefault('model_id', getattr(model, 'model_id', 'not_configured'))
+        attribution.update(budget_reservation_id=reservation)
+        from saqr.model_service.receipts import AccountingUnavailable
+        try:
+            with repository.database.transaction() as connection:
+                settle(connection, reservation)
+        except Exception as settlement_error:
+            model._fault = settlement_error
+            failure = AccountingUnavailable('Settlement storage failed; model work is blocked')
+            failure.attribution = attribution
+            raise failure from settlement_error
+        if isinstance(exc, AccountingUnavailable):
+            exc.attribution = attribution
+            raise
+        raise ModelUnavailable(str(exc), attribution=attribution) from exc
+
+
+def configured_model(repository) -> AccountedModelService:
+    """Use one endpoint, or an explicit unavailable service. Never silently replay."""
+    from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
+
+    base_url, api_key, model_id = (
+        os.getenv(name)
+        for name in ("SAQR_MODEL_BASE_URL", "SAQR_MODEL_API_KEY", "SAQR_MODEL_ID")
+    )
+    if not all((base_url, api_key, model_id)):
+        return AccountedModelService(repository, UnavailableModelService())
+    return AccountedModelService(repository, OpenAICompatibleProvider(
+        base_url=base_url, api_key=api_key, model_id=model_id
+    ))
+
+
+def model_attribution(response: ModelResponse) -> dict[str, Any]:
+    actual_id = response.model_version or response.model_id
+    is_k2 = response.provider != "development_replay" and bool(
+        re.search(r"k2[\s_/-]*horizon|horizon[\s_/-]*k2", actual_id, re.I)
+    )
+    return {
+        "provider": response.provider,
+        "model_id": response.model_id,
+        "model_version": response.model_version,
+        "latency_ms": response.latency_ms,
+        "input_units": response.input_units,
+        "output_units": response.output_units,
+        "cost": response.cost,
+        "cost_aed": response.cost_aed,
+        "budget_reservation_id": response.budget_reservation_id,
+        "attempt_id": response.attempt_id,
+        "finish_reason": response.finish_reason,
+        "reasoning_units": response.reasoning_units,
+        "cached_input_units": response.cached_input_units,
+        "provider_total_units": response.provider_total_units,
+        "reasoning_accounting_anomaly": response.reasoning_accounting_anomaly,
+        "label": "Development replay"
+        if response.provider == "development_replay"
+        else "Powered by K2"
+        if is_k2
+        else f"Model: {actual_id}",
+    }

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeCourseRuntime as readFileSync} from './helpers/before-course-runtime.js';
 import {createHash} from 'node:crypto';
 import {renderResearchReport} from '../src/agents/research-report.js';
 const check={requirement_key:'req:crew_count',label:'Crew <minimum>',mandatory:true,operator:'gte',expected:2,unit:'photographers',actual:1,actual_unit:'photographers',status:'fail',reason:'Recorded crew is below the confirmed minimum.',fact_refs:['fact<one>'],source_refs:['native'],subject_kind:'item',subject_ref:'offer<one>',exclusion_applied:true};

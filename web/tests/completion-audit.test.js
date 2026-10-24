@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeCourseRuntime as readFileSync} from './helpers/before-course-runtime.js';
 import {createHash} from 'node:crypto';
 const text=readFileSync(new URL('../../five-agents-concepts.html',import.meta.url),'utf8');
 const payload=JSON.parse(text.match(/<script type="application\/json" id="concept-pages">([\s\S]*?)<\/script>/)[1]);

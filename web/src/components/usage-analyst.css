@@ -197,3 +197,9 @@ html[data-appearance=dark] .ua-agent.selected>strong{color:var(--ua-teal)}
 .ua-attribution button[aria-pressed=true]{border-color:var(--ua-teal);color:var(--ua-teal)}
 .ua-attribution small{flex-basis:100%;color:var(--muted)}
 .ua-call .ua-recovery-note{font-size:.8em;line-height:1.4}
+.ua-case-measurement-grid{display:grid;grid-template-columns:minmax(300px,1fr) minmax(250px,1fr);gap:20px}
+.ua-case-measurements table{width:100%;border-collapse:collapse;text-align:left}
+.ua-case-measurements th,.ua-case-measurements td{padding:6px;border-bottom:1px solid var(--line);font-weight:400}
+.ua-case-measurements thead th{font-weight:600}
+.ua-case-measurements dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ua-case-measurements dd{margin:0;font-variant-numeric:tabular-nums}

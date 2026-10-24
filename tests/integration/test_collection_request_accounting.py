@@ -34,7 +34,9 @@ def test_two_workers_cannot_dispatch_the_same_work(repository,monkeypatch):
 
 def test_shared_budget_is_reserved_before_a_second_job_runs(repository,monkeypatch):
     flow,fixture,job,config=automatic(repository,monkeypatch);config.window_requests=1
-    second=flow.start({**job['input'],'request_key':'second-concurrent'},actor='test')
+    # Distinct fixture accounts let the shared window ledger (rather than the
+    # new one-active-item-per-account guard) decide this concurrency case.
+    second=flow.start({**job['input'],'request_key':'second-concurrent'},actor='other-test')
     entered=threading.Event();release=threading.Event()
     def held(payload):entered.set();assert release.wait(5);return fixture(payload)
     flow.collection_fetch=held

@@ -1,0 +1,23 @@
+{
+  "state": "clean_backend_suite_running",
+  "external_runs": 0,
+  "private_runtime_changed": false,
+  "master_pdfs_map_and_saved_choices": "unchanged",
+  "latest_focused_backend": {
+    "passed": 96
+  },
+  "full_pass_defects": {
+    "observed": 4,
+    "resolved_and_retested": 4
+  },
+  "web": {
+    "passed": 644,
+    "syntax": "passed",
+    "build": "passed"
+  },
+  "limitations": [
+    "Independent data/review deferred by Moe",
+    "GPU and target-host runs not executed",
+    "No automatic live activation"
+  ]
+}
