@@ -1,0 +1,47 @@
+# Saqr
+
+**A buyer-controlled sourcing workspace.** Saqr turns a purchasing request into a versioned brief, supplier evidence, checked offers and a decision package. The buyer controls commitments. Five specialist roles share one durable case and one Model Service.
+
+## Start here
+
+| Need | Current source |
+|---|---|
+| What is built, measured and still missing? | [Implementation status](docs/implementation-status.md) |
+| How does the system work? | [Architecture](docs/architecture.md) |
+| How do I operate and recover it? | [Runbook](docs/runbook.md) |
+| Which proposal and copies are authoritative? | [Repository authority](docs/REPOSITORY_AUTHORITY.md) |
+| How do both courses map to Saqr? | [Course map](course-map.html) — 98 topics; [implementation plan](docs/reviews/2026-10-23-course-plan-self-audit/plan.html) and [latest execution record](docs/reviews/2026-10-24-course-runtime-completion/index.html) |
+
+## Current position · 23 October 2026
+
+- **Built:** local case workflow, five roles, access controls, evidence/offer versions, deterministic commercial checks, controlled sandbox actions, recovery and replaceable model access. Local research also uses hybrid retrieval and TinyBERT under its separate trial approval.
+- **Measured:** one bounded Saved-only research test passed complete current review of 26/26 material statements. It returned **Partial**, with two public proposals and two local leads. Handover was unavailable. [Exact result](docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json). This is functional evidence, not independent supplier-quality evidence.
+- **Still missing:** independent language/retrieval labels, complete five-role acceptance coverage, joined full-case time/cost reporting, buyer/team capacity controls, service readiness/drain, target-host recovery and the executable four-arm study. The course plan names the concrete work and exit checks.
+
+The active [Master v2.6](docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md) is the intended AI in Production submission, not submitted or faculty approved. The eleven-section course companion is supporting material. Applied NLP has its own dataset and evaluation. Earlier PDFs and PPT keep their previous approved content.
+
+## Local development
+
+```sh
+just setup
+just dev
+```
+
+Open `http://127.0.0.1:4310`. `just dev` starts the API and ordinary case worker; it does **not** supervise research, collection or retrieval worker modes. API health is not complete service readiness. Use the [runbook](docs/runbook.md) for modes, identity and recovery. Do not restart an existing approved local trial to apply documentation.
+
+The checked-in default scope is event photography in Abu Dhabi, English and sandbox correspondence. The separately approved Dubai research pilot is not a change to the academic study scope. Runtime state/configuration is private and is not determined by an old static status string.
+
+## Verify
+
+```sh
+cd backend && uv run pytest
+cd ../web && npm run check && npm test && npm run build
+```
+
+Fixture evaluation tools are described in the runbook. Tests do not establish independent sourcing quality or production readiness. No training, supplier messaging, purchasing or new paid trial follows from a passing check.
+
+## Code owners
+
+`web/src/` owns the buyer interface; `workflows/` owns actions and recovery; `storage/` owns durable records; `controls/` owns access, authority and budgets; `model_service/` owns external/local model interfaces; `agents/` and `language/` own commercial and language operations; `context/` owns context assessment and ACC choices. [Detailed boundaries](docs/architecture.md).
+
+The previous README is preserved [byte-for-byte](docs/archive/2026-10-23-before-whole-system-cleanup/README.md). Dated reviews and governance receipts remain historical evidence; their old “current” labels are not new operating instructions.

@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-24",
+  "request": "put the course map on main repo and delete au-rpordictuin the old version of it",
+  "interpretation": "Publish the existing 98-topic combined course map at course-map.html in the repository root, replace active navigation, and remove the obsolete 80-topic ai-production-course-plan.html root entry. Preserve dated sources and saved preferences.",
+  "before": "Current combined map opens from a dated review directory; the obsolete AI Production-only page remains at repository root.",
+  "after": "Root course-map.html is the current course map entry; README, repository authority and Course map tile point to it. Obsolete root entry removed with its exact bytes retained in before/.",
+  "required_sync": [
+    "root map and resource/source links",
+    "README course entry",
+    "repository authority map entry",
+    "AI Project Course map tile",
+    "focused route/content-preservation tests and exact historical predecessor checks"
+  ],
+  "excluded": [
+    "map wording, topic selections, percentages and styling changes",
+    "backend, database, active configuration or permissions",
+    "Master, assessment content or exports",
+    "live collection, supplier messages and purchases",
+    "Git publishing"
+  ]
+}

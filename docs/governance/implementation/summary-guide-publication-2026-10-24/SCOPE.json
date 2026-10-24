@@ -1,0 +1,54 @@
+{
+  "date": "2026-10-24",
+  "authorization": "Fix both gaps, then commit and push the updated summaries and corrected five-agent guide to main. Keep live collection, supplier messages and purchases disabled.",
+  "base_commit": "58c689ab3ca00439de5bfbf28eeaa79d61243850",
+  "files": {
+    "README.md": {
+      "before": "fccd9e996240835230f66626d3bbb2f4e621b12ebbd34666a5e749f6ba202aab",
+      "after": "195105dc6fddc38afaadabc9c7b8ba3bcd3f8d38e272c459f98cf57856383be4"
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "6c1aa9180ac30c20dd15f025582809679bd12b26df405f396338ab2115ca39f3",
+      "after": "ba26c95b167875713e5d21207895aa2f3defc74f195f679c4008a8fa8ead4e7d"
+    },
+    "docs/implementation-status.md": {
+      "before": "31935818ae5262301c9490c809e10e947d6a11b35a57c3013914c7cf03f98531",
+      "after": "f1aea48cefacdbf80446f2994f92457ba8223d24b02aaf973936ffcdb8ca8e23"
+    },
+    "docs/architecture.md": {
+      "before": "117bbe0a44ee6ceee13b6a5e67afa16a91950918afb35946bb06c3bc1026b26b",
+      "after": "91fdbd420fa75391397afc7bbf1d1b34c6c330eff0f65cffc15cb61cc8bf5b71"
+    },
+    "docs/runbook.md": {
+      "before": "b58c2a33a0476679dfbb7b6383b75c549e39b9ebd97118db8ae1c3756cd4285f",
+      "after": "247556947aae738c1c87c1a24721368c41c3439962e2dd7caf976ada52333d0a"
+    },
+    "AGENTS.md": {
+      "before": "66e7f07f176212eb3e3c85a25db5c25005eab6ae7c2d12c4abb8465e7f8dab3f",
+      "after": "0134fadba930d27773d832d0a47eca74cb0b196b0cc15e03e4b9aa7027fda898"
+    },
+    "web/tests/helpers/before-course-map.js": {
+      "before": "d0440bdd0ceb7b259fc94d8fc8c9c0a87cf95c6d30f5fabce71e5f818a653d1a",
+      "after": "f2393aa920ce90ad714774b6fdac74582939903a95404226663bb7e672eebe30"
+    },
+    "web/tests/course-map-publication.test.js": {
+      "before": "a05d20ddb779c6944f168b8784fdadc3268787d531bcb1b045817635eaac6b13",
+      "after": "621475c392fec9044a822058ce867becddf95da7eb6af44d6041dd8205a4ee3c"
+    }
+  },
+  "new_files": {
+    "web/tests/helpers/before-summary-sync.js": "40dc1220f27984ab1f239baf393cfc502480e60b4ef13f24990a2f499b638889",
+    "web/tests/source-authority-current.test.js": "7dfc21c7206271be1509bac287d23fdb00b84fcbcc9affc4f54f3fbc8bba1e7b",
+    "docs/governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json": "6aacccbb24c12eba68c34c64865af7cb5e24bd08d7bc00b8b4299089778d650b"
+  },
+  "guide_source": "docs/governance/implementation/native-five-agent-guide-2026-10-24/SCOPE.json",
+  "guide_source_sha256": "25b61dad38845943ab32dbe85592828105a94ee8569e3da392394fc8eb273c39",
+  "local_course_map_chronology": "docs/governance/implementation/course-map-main-repo-2026-10-24/SCOPE.json",
+  "local_course_map_chronology_sha256": "a07f2cb9ab8edbc5d4acf4dd80a6fea48449c8963131ce12f325f1a2e31d89d2",
+  "excluded": [
+    "backend, migrations, active runtime configuration, permissions and private records",
+    "Master, assessed proposals, PDF/PPT exports and brand/style locks",
+    "course-map topic wording, saved choices and percentages",
+    "model generation, collection, supplier messages, purchases, GPU or target-host experiments"
+  ]
+}

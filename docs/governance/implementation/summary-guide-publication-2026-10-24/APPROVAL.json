@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-24",
+  "request": "Fix both gaps, then commit and push the updated summaries and corrected five-agent guide to main. Keep live collection, supplier messages and purchases disabled.",
+  "conceptual_before": "Current summaries still list implemented controls as missing and describe a pre-upgrade instance. The approved native five-agent guide is local only.",
+  "conceptual_after": "Current summaries name existing controls, the completed local upgrade and remaining independent gates; the exact approved native guide and corrected architecture styling are published to main.",
+  "required_sync": [
+    "README.md",
+    "docs/REPOSITORY_AUTHORITY.md",
+    "docs/implementation-status.md",
+    "docs/architecture.md",
+    "docs/runbook.md",
+    "AGENTS.md",
+    "web/tests/helpers/before-course-map.js",
+    "web/tests/course-map-publication.test.js"
+  ],
+  "guide_files": "The exact approved guide scope plus its preserved review and local course-map predecessor checks.",
+  "publication": "Commit and push only these approved changes; keep live actions disabled.",
+  "prior_scope_preserved": true
+}

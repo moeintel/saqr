@@ -12,6 +12,8 @@ Current source account · 24 October 2026. Proposal: [Master v2.6](reference/SAQ
 
 Evidence gaps return to research or controlled questions. Buyer ambiguity returns to the buyer. A changed source or authority stops affected work. Recovery rechecks current state; it does not replay uncertain effects blindly.
 
+The current five-agent explanation is native app content under **About → Five agents** (`?view=about&section=agents`). The team and each specialist have Explanation and Architecture views. Settings reuses the same renderer while retaining its existing research permissions. All six maps follow the [locked architecture composition](design/architecture-style/index.html): one vertical flow, large headings, selective borders, meaningful branches and visible return routes. Technical component names have plain explanations. The original `five-agents-concepts.html` remains preserved history; the app no longer opens it. [Approval and verification](governance/implementation/native-five-agent-guide-2026-10-24/APPROVAL.json).
+
 ## Shared operation and source controls
 
 Migration 030 adds a durable deployment state, immutable policy/state history, per-operation ownership, future timing spans, finite provider-data approvals and explicit controller-study episodes. Current local defaults are one active item per account, two shared, ten pending per account, 1,000/2,000 admitted model attempts and 1,000,000/2,000,000 conservative input/output work units per rolling 24 hours. These are engineering limits, not measured capacity or a spending grant. Existing exact case AED reservations remain authoritative; team membership is not invented.
@@ -26,7 +28,7 @@ Commercial Intelligence exposes a deterministic digest of current recorded offer
 
 The explicitly invoked study runner executes four policies over common native tools and the accounted Model Service: fixed order, agent-selected tools, full context refresh and selective ACC repair. Native drafting remains proposed and unsent. Recorded episodes require exact approved dataset bytes containing the frozen case input digest, a current independent reviewer and native case access. Steps, model calls and original elapsed time are finite; interrupted episodes are retained rather than replayed. Execution completion does not assign a task-quality score or prove ACC benefit.
 
-The [execution successor](reviews/2026-10-24-course-runtime-completion/index.html) contains the bounded engineering evidence. This source change has not activated or migrated the private running instance.
+The [execution successor](reviews/2026-10-24-course-runtime-completion/index.html) contains the bounded engineering evidence at its original pre-upgrade snapshot. The later controlled local upgrade verified backup/restore, migrated to `030_runtime_controls` and restarted the API, research and retrieval services. Local dispatch resumed under explicit approval; collection and case-delivery workers stayed stopped, with live collection, supplier messages and purchases disabled. [Sanitized local-instance record](governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json). This does not establish target-host deployment or independent quality.
 
 ## Execution ownership
 

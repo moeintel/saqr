@@ -1,0 +1,96 @@
+{
+  "authorization": "Approved, integrate the corrected five-agents page into the app now. Use this architecture style throughout, keep the wording clear, and keep live collection, supplier messages and purchases disabled.",
+  "date": "2026-10-24",
+  "approval": "Corrected native five-agent guide and six architecture layouts, including required tests and documentation synchronization.",
+  "files": {
+    "AGENTS.md": {
+      "before": "6d93e44972d423e3848d20eb9e999df738635af00b5d385faeed3c4dea807f04",
+      "after": "66e7f07f176212eb3e3c85a25db5c25005eab6ae7c2d12c4abb8465e7f8dab3f"
+    },
+    "docs/architecture.md": {
+      "before": "0b285cc7713d0dcae5d40fab2e482e56a2f0691b76d747fd0bfdd725e38aac3b",
+      "after": "117bbe0a44ee6ceee13b6a5e67afa16a91950918afb35946bb06c3bc1026b26b"
+    },
+    "docs/implementation-status.md": {
+      "before": "303b17a5afa7d4410f17c5b68147d7d359c2d296d05af421e63b4a786b190477",
+      "after": "31935818ae5262301c9490c809e10e947d6a11b35a57c3013914c7cf03f98531"
+    },
+    "web/package.json": {
+      "before": "40943d909800419630a1eda19f64b7932df45e961f5241f421e25b693e8177c9",
+      "after": "9e925baecaf90a8efafc5051bc1ceb22b47c99b78b31aad56dfde3f135ec0911"
+    },
+    "web/src/ai-project/project-workspace.js": {
+      "before": "37953ee0311b48d4e03bb5f4a8e3d5942d5b894659fae4cc2dab1bd89fdcb8ea",
+      "after": "9846350f6247508076c11b91dd538ff001f0b70a7b45c88d45ff2df52577cd12"
+    },
+    "web/src/app.js": {
+      "before": "7547ec158b4628859694ae2c42f6f7ae1839c8dae6641ce428bc0937016f0291",
+      "after": "58572e9a2891a5d43447752b4f303ecc94743cb7a50a01129a0653bad4c44cf4"
+    },
+    "web/src/components/workspace-shell.js": {
+      "before": "90f649efb238b5cc3c69b956b658bf07968ed56499fabd722d5fd9062a75ff19",
+      "after": "a710faebe2ba175895d40e6e5bd118b5d1a7db7f33562ecd33ed1f5ea6458fdd"
+    },
+    "web/src/index.html": {
+      "before": "b38b695d8c0ef37a46a83d3800a94a766cf431036a62c4aa3f7b0f57964493d9",
+      "after": "0fd8c9f91d51ef477b41cb13d3e52d4d0df9fc9e6a238cacb5290b2cd4648ff2"
+    },
+    "web/src/introduction.js": {
+      "before": "a85852c7424dcdd6a486f71efb5b593c73432a8aaa373645153ba6bb44392350",
+      "after": "3ea44103a0306e751dd07a05e837e1374f6167adf7919a1ca64130a00f15328f"
+    },
+    "web/src/settings-center.js": {
+      "before": "5fe48d94f90e4f21580d6dbadc292167db6bd7e7bd4c2ba600cd2be28d32fdff",
+      "after": "22048dd526ebe8fcf01c1ea6306772e6b35bae14b3e307262a0f4bf842b7e7f3"
+    },
+    "web/tests/ai-project-map-links.test.js": {
+      "before": "16a747a97f655364b30c919ea258513f216dc085458216eae281ce90525ca465",
+      "after": "b19bae4d8f10526b50fc1d367e042bb23fdaf7dd9e19d9dc8312d3d249686c58"
+    },
+    "web/tests/course-runtime-integrity.test.js": {
+      "before": "0825b5e7c3046eff67522463da985a008202a6204ed43853ee9664bbea688705",
+      "after": "20dca8a21b3a9f4fec69c43dfe100678e7c1e2b5b52e9073b3bece40ac373747"
+    },
+    "web/tests/helpers/before-course-runtime.js": {
+      "before": "a00940fc80e6053aa6db549df485c7b6e4661be8be2605c54adcc5959215310a",
+      "after": "dce58214d2f2eebbd14a94a3a901d859149312fb31aebe8030070ec27023750b"
+    },
+    "web/tests/introduction.test.js": {
+      "before": "74b9a0b5e8d3e9aa060c464540f55b62ccf204e8b3f34acfc7a41d65c93c64ae",
+      "after": "e71e5cc3c33994222e1cc2a0d99f305c8f9e76026f22f631ad7fe7bccb679459"
+    },
+    "web/tests/settings-experience.test.js": {
+      "before": "a4536741408dfe228bf74e19070c1b78924666d9270b1ca9fcaba7358a092abc",
+      "after": "b93e1fd8213879449dc000d480fcc81bed14369fd920fda07e50ae76f1ba8771"
+    },
+    "web/tests/all-agent-experience.test.js": {
+      "before": "164d853cba2bdb7cd9cb0872f35a088a6dcac24b2dbd97ae6e01f06cf0f94ff9",
+      "after": "de1874a03db5f98f65c7e045742916dcc9359baafd9c2bafb1437b95bdb2d188"
+    }
+  },
+  "new_files": {
+    "web/src/agents/guide.js": "b9bb8fc34a7f264e424df51fc3c8aaecf0591be3bebcfc8a324f0904c14697b7",
+    "web/src/agents/guide-content.js": "f67b23a71218a1a9215799c6859dab0f9f5862746395be30de9e093d85bbfc98",
+    "web/src/agents/guide-architecture.js": "796d5823f0cff026962e52b771b47f7960e57d0190dc45466a09e00cd853732c",
+    "web/src/agents/guide.css": "aa3f7f3b1bcfe4eb2f4fa93e894a0cfccaa3aeaa4f55feba492472686a62dbe7",
+    "web/tests/agent-guide.test.js": "586d0b7fc05f777ce4110631b33b002665a17733d9afdb1b614609d789b7aa54",
+    "web/tests/helpers/before-native-agent-guide.js": "332f8e46612de6730792e3cdcc43204b3bb19cedd1c103fc48f654fa985970e1"
+  },
+  "excluded": [
+    "backend code",
+    "operating configuration",
+    "identity or role changes",
+    "private case data",
+    "collection",
+    "supplier messages",
+    "purchases",
+    "locked proposals",
+    "PDFs",
+    "unrelated diagrams"
+  ],
+  "implementation_repairs": [
+    "Keep the approved ivory/navy diagram colours legible in a dark app frame; no global theme change.",
+    "Load the scoped guide stylesheet after app styles and retain system sans-serif headings so app typography cannot override the approved architecture design."
+  ],
+  "review": "docs/reviews/2026-10-24-native-five-agent-guide/"
+}

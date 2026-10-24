@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { renderIntroduction, shouldShowIntroduction } from '../src/introduction.js';
+import {resolveAgentGuide} from '../src/agents/guide.js';
 
 const params = query => new URLSearchParams(query);
 test('normal entry shows introduction, with an explicit last-workspace opt-out', () => {
@@ -37,7 +38,7 @@ function navigation({confirm = false, updatePreferences} = {}) {
     window:{matchMedia:()=>({matches:false}),scrollTo(){},confirm:()=>confirm},
     history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],createSavedSearchController,
     api:{updatePreferences:async changes=>{calls.push(changes);return updatePreferences ? updatePreferences(changes) : {values:changes};}},
-    renderIntroduction,setTimeout:()=>1,clearTimeout(){},calls,
+    renderIntroduction,resolveAgentGuide,URL,URLSearchParams,location:new URL('http://saqr.local/?view=about'),setTimeout:()=>1,clearTimeout(){},calls,
   });
   const source = readFileSync(new URL('../src/app.js',import.meta.url),'utf8')
     .replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
@@ -48,7 +49,7 @@ function navigation({confirm = false, updatePreferences} = {}) {
     workspaceAppearance={setAppearanceMode:mode=>calls.push(mode)};
     this.navigation={state,openIntroduction,handleIntroductionGo,toggleWorkspaceAppearance,root:document.documentElement};
   `,context);
-  const event = (overrides={}) => ({button:0,target:{closest:selector=>selector==='[data-introduction-go]'?{}:null},preventDefault(){this.defaultPrevented=true;},...overrides});
+  const event = (overrides={}) => ({button:0,target:{closest:selector=>selector.includes('[data-introduction-go]')?{hasAttribute:()=>false}:null},preventDefault(){this.defaultPrevented=true;},...overrides});
   return {...context.navigation,calls,nodes,event};
 }
 
@@ -81,6 +82,16 @@ test('introduction offers the approved overview and a native same-origin Go link
   assert.match(html,/href="\/\?view=desk" data-introduction-go/);
   assert.match(html,/Define the need/);assert.match(html,/Research the market/);assert.match(html,/Check suppliers/);assert.match(html,/Discuss terms/);assert.match(html,/Compare offers/);
   assert.doesNotMatch(html,/<form|<iframe|window\.open|Design preview|127\.0\.0\.1/);
+});
+
+test('the guide stays in About with history and existing navigation guards',()=>{
+  const h=navigation();h.state.cases=[{id:'saved'}];
+  const event=h.event({target:{closest:()=>({href:'http://saqr.local/?view=about&section=agents&agent=research&mode=architecture',hasAttribute:name=>name==='data-agent-guide'})}});
+  h.handleIntroductionGo(event);
+  assert.equal(h.state.page,'about');assert.equal(h.state.agentGuide.group,'research');assert.equal(h.state.agentGuide.mode,'architecture');
+  assert.match(h.nodes['introduction-workspace'].innerHTML,/2A\. Word search · BM25/);assert.deepEqual(h.calls,['about','push']);assert.equal(h.state.cases[0].id,'saved');
+  for(const flag of ['dirty','busy']){const blocked=navigation();blocked.state[flag]=true;blocked.openIntroduction(true,{group:'research',mode:'architecture'});assert.equal(blocked.state.agentGuide,null);assert.deepEqual(blocked.calls,[]);}
+  h.openIntroduction();assert.equal(h.state.agentGuide,null);assert.match(h.nodes['introduction-workspace'].innerHTML,/Go to Command/);
 });
 
 test('the moon saves the existing appearance preference and synchronizes shared controls', async () => {

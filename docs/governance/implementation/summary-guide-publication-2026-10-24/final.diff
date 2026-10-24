@@ -1,0 +1,444 @@
+diff --git a/AGENTS.md b/AGENTS.md
+index 137a7508..70b39b02 100644
+--- a/AGENTS.md
++++ b/AGENTS.md
+@@ -15,6 +15,12 @@ The active Master Proposal is `docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-
+ - Completed trial-specific Start/Continue allowances, action counts and deadlines below are historical and grant no new execution authority. Durable privacy, access, source, accounting and buyer-authority invariants still apply; later explicit bounded approvals supersede earlier defaults only within their scope.
+ - Do not append another full trial narrative to every current guide. Update the current status once and link exact dated governance evidence. Preserve old references and original locks.
+ 
++### Current local state and publication · 24 October 2026
++
++The controlled local upgrade completed backup/restore verification, migration `030_runtime_controls`, operating configuration 11 and restart. Local dispatch resumed under explicit approval; live collection, supplier messages and purchases remain disabled. The shared provider-data permission guard is implemented; current Data Owner permission and actual processing terms remain required for recorded-data model requests. The authenticated model listing check establishes reachability only.
++
++Use the root `course-map.html` for the preserved 98-topic mapping, the existing 30-task plan for approved additions and its latest execution record for progress. The native About five-agent guide uses the locked architecture style. Current status and the sanitized local-instance snapshot are synchronized in `docs/governance/implementation/summary-guide-publication-2026-10-24/`; older pre-upgrade statements below describe their original snapshots. Two A100 GPUs with 80 GB each are confirmed for planning; actual access, interconnect, model/engine and a finite experiment allowance remain open. The Master, dated course choices and historical approvals are unchanged.
++
+ ## Architecture diagram style · locked 21 October 2026
+ 
+ - All new or revised Saqr architecture explanations and diagrams must follow `docs/design/architecture-style/STYLE_LOCK.json` and its hash-pinned `reference.svg` / `reference.png`. Human guide: `docs/design/architecture-style/index.html`.
+@@ -772,3 +778,9 @@ Current wire: records-v2 with a fixed end marker and native completeness checks;
+ The user's “fic all radically” authorizes the bounded implementation recorded in `docs/governance/implementation/course-runtime-completion-2026-10-24/SCOPE.json`. Current source adds shared native admission (including collection/cache batches), versioned durable drain/readiness, finite provider-data permission, current recorded-source summaries, case measurements and four executable study policies. Preserve original native roles, rights/source/usage controls, all historical unknowns and owner-exit proof. Conservative local limits are engineering choices, not measured capacity, team membership or spending permission.
+ 
+ Master/PDFs, original map/percentages and saved course choices remain unchanged. The private running instance is not migrated or activated by this code publication. Follow the controlled upgrade/runbook; never reopen unknown work automatically. Independent historical files/reviewer remain deferred by Moe, and actual GPU/host/provider terms and finite experimental envelopes are resource gates. Fixture studies, forced-exit and schema/receipt restore checks establish software behavior only. Current evidence/status: `docs/reviews/2026-10-24-course-runtime-completion/index.html` and `docs/implementation-status.md`.
++
++## Native five-agent guide · approved 24 October 2026
++
++The corrected review is approved for integration under About → Five agents, with Settings sharing the same renderer and the AI project entry staying inside the app. All six groups retain Explanation and Architecture views. Use the hash-pinned 21 October architecture style throughout new or revised architecture work: large readable headings, an open vertical flow, selective borders, meaningful branches, a clear result and explicit return routes. Explain technical names in plain language. The original standalone concept page and earlier reviews remain preserved history.
++
++This approval covers the reviewed UI, clear copy, focused tests and required documentation only. It grants no backend behavior, source/provider permission, model execution, runtime migration, live collection, supplier messaging, purchase, proposal/PDF or branding change. Evidence: `docs/governance/implementation/native-five-agent-guide-2026-10-24/`.
+diff --git a/README.md b/README.md
+index a4a7f515..a3579be6 100644
+--- a/README.md
++++ b/README.md
+@@ -12,11 +12,15 @@
+ | Which proposal and copies are authoritative? | [Repository authority](docs/REPOSITORY_AUTHORITY.md) |
+ | How do both courses map to Saqr? | [Course map](course-map.html) — 98 topics; [implementation plan](docs/reviews/2026-10-23-course-plan-self-audit/plan.html) and [latest execution record](docs/reviews/2026-10-24-course-runtime-completion/index.html) |
+ 
+-## Current position · 23 October 2026
++## Current position · 24 October 2026
+ 
+-- **Built:** local case workflow, five roles, access controls, evidence/offer versions, deterministic commercial checks, controlled sandbox actions, recovery and replaceable model access. Local research also uses hybrid retrieval and TinyBERT under its separate trial approval.
++- **Built:** local case workflow, five roles, access controls, evidence/offer versions, deterministic commercial checks, controlled sandbox actions, recovery and replaceable model access. The later course work adds shared work limits, readiness checks and safe stopping, provider-data permission checks, current-source summaries, case timing/accounting and four executable study variants. Local research uses hybrid retrieval and TinyBERT under its separate trial approval. [Software evidence and remaining work](docs/reviews/2026-10-24-course-runtime-completion/index.html).
+ - **Measured:** one bounded Saved-only research test passed complete current review of 26/26 material statements. It returned **Partial**, with two public proposals and two local leads. Handover was unavailable. [Exact result](docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json). This is functional evidence, not independent supplier-quality evidence.
+-- **Still missing:** independent language/retrieval labels, complete five-role acceptance coverage, joined full-case time/cost reporting, buyer/team capacity controls, service readiness/drain, target-host recovery and the executable four-arm study. The course plan names the concrete work and exit checks.
++- **Still missing:** independent language/retrieval labels and full-case acceptance evidence; real team membership and limits; complete source, host and human costs; the exact served model revision and accepted processing terms; actual target-host deployment/recovery and measured study/GPU runs. The study runner exists; its 240 main runs have not been completed. The execution record tracks the same 30 tasks without treating code checks as research results.
++
++The local instance completed its controlled backup, migration to `030_runtime_controls` and restart on 24 October. Local dispatch resumed after explicit approval. **Live collection, supplier messages and purchases remain disabled.** The authenticated provider model listing succeeded; inference quality and the exact served revision remain unverified. [Sanitized local-instance record](docs/governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json).
++
++**About → Five agents** now contains the team and all five specialists, each with Explanation and Architecture views. Settings uses the same guide and the six maps follow the locked architecture style. The Course map tile opens the root [98-topic map](course-map.html); its dated coverage percentages are separate from implementation progress.
+ 
+ The active [Master v2.6](docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md) is the intended AI in Production submission, not submitted or faculty approved. The eleven-section course companion is supporting material. Applied NLP has its own dataset and evaluation. Earlier PDFs and PPT keep their previous approved content.
+ 
+diff --git a/docs/REPOSITORY_AUTHORITY.md b/docs/REPOSITORY_AUTHORITY.md
+index 1118ef6d..526f8226 100644
+--- a/docs/REPOSITORY_AUTHORITY.md
++++ b/docs/REPOSITORY_AUTHORITY.md
+@@ -24,7 +24,11 @@ PDF/PPT exports keep their previous approved content. Their labels must make tha
+ 
+ The separately approved local research trial enabled hybrid retrieval and applied TinyBERT. Checked-in examples remain BM25/off. Supplier communication, purchasing, private external sharing and wider deployment remain excluded. The latest Saved-only functional result was Partial with 26/26 complete current statement review; independent quality and qualification remain unproven. [Exact record](governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json).
+ 
+-Market Research privacy controls do not cover every AI writing/chat task. Until the data owner approves what can be sent and a shared code check enforces that decision, use only permitted constructed or appropriately redacted inputs. See Master §10 and the concrete A22 finding.
++The shared Model Service now checks current provider-data permission before external dispatch and publication. Recorded case data requires a Data Owner approval naming the exact current sources, receiving service, task and finite expiry; case access alone grants no external-processing permission. Market Research also keeps its narrower private-context boundary. The former A22 missing-code finding is resolved in the [course software execution](reviews/2026-10-24-course-runtime-completion/index.html); actual source/provider terms and current native approvals remain separate gates. Constructed fixtures retain their explicit fixture exception. Redaction alone does not approve sending recorded case data. See Master §10.
++
++The local instance completed backup verification, migration `030_runtime_controls` and restart on 24 October; dispatch resumed under explicit approval. Live collection, supplier messages and purchases remain disabled. The provider's authenticated model listing was reachable; no inference result or exact served-revision validation follows from that check. The [sanitized local-instance record](governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json) identifies this snapshot; current native status governs later operation.
++
++The native **About → Five agents** guide explains the current roles and architecture using the [locked style](design/architecture-style/STYLE_LOCK.json). It is an explanation of approved behavior, not a new source of execution authority. Its standalone predecessor remains historical evidence.
+ 
+ The static Abu Dhabi scope is distinct from the approved local Dubai research pilot and private runtime configuration. Read native runtime status for a current operating instance; do not infer it from an old doc or a static `runtime_model` label.
+ 
+diff --git a/docs/architecture.md b/docs/architecture.md
+index e1980f1f..b3354317 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -12,6 +12,8 @@ Current source account · 24 October 2026. Proposal: [Master v2.6](reference/SAQ
+ 
+ Evidence gaps return to research or controlled questions. Buyer ambiguity returns to the buyer. A changed source or authority stops affected work. Recovery rechecks current state; it does not replay uncertain effects blindly.
+ 
++The current five-agent explanation is native app content under **About → Five agents** (`?view=about&section=agents`). The team and each specialist have Explanation and Architecture views. Settings reuses the same renderer while retaining its existing research permissions. All six maps follow the [locked architecture composition](design/architecture-style/index.html): one vertical flow, large headings, selective borders, meaningful branches and visible return routes. Technical component names have plain explanations. The original `five-agents-concepts.html` remains preserved history; the app no longer opens it. [Approval and verification](governance/implementation/native-five-agent-guide-2026-10-24/APPROVAL.json).
++
+ ## Shared operation and source controls
+ 
+ Migration 030 adds a durable deployment state, immutable policy/state history, per-operation ownership, future timing spans, finite provider-data approvals and explicit controller-study episodes. Current local defaults are one active item per account, two shared, ten pending per account, 1,000/2,000 admitted model attempts and 1,000,000/2,000,000 conservative input/output work units per rolling 24 hours. These are engineering limits, not measured capacity or a spending grant. Existing exact case AED reservations remain authoritative; team membership is not invented.
+@@ -26,7 +28,7 @@ Commercial Intelligence exposes a deterministic digest of current recorded offer
+ 
+ The explicitly invoked study runner executes four policies over common native tools and the accounted Model Service: fixed order, agent-selected tools, full context refresh and selective ACC repair. Native drafting remains proposed and unsent. Recorded episodes require exact approved dataset bytes containing the frozen case input digest, a current independent reviewer and native case access. Steps, model calls and original elapsed time are finite; interrupted episodes are retained rather than replayed. Execution completion does not assign a task-quality score or prove ACC benefit.
+ 
+-The [execution successor](reviews/2026-10-24-course-runtime-completion/index.html) contains the bounded engineering evidence. This source change has not activated or migrated the private running instance.
++The [execution successor](reviews/2026-10-24-course-runtime-completion/index.html) contains the bounded engineering evidence at its original pre-upgrade snapshot. The later controlled local upgrade verified backup/restore, migrated to `030_runtime_controls` and restarted the API, research and retrieval services. Local dispatch resumed under explicit approval; collection and case-delivery workers stayed stopped, with live collection, supplier messages and purchases disabled. [Sanitized local-instance record](governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json). This does not establish target-host deployment or independent quality.
+ 
+ ## Execution ownership
+ 
+diff --git a/docs/implementation-status.md b/docs/implementation-status.md
+index 387c8349..3a5d5327 100644
+--- a/docs/implementation-status.md
++++ b/docs/implementation-status.md
+@@ -8,10 +8,18 @@ The [execution successor](reviews/2026-10-24-course-runtime-completion/index.htm
+ 
+ The original 98-topic map, percentages, all 80 personal concept values and 24 saved choices are unchanged. Complete here means a bounded software slice; it does not establish independent task quality or deployment. The [preceding audit](reviews/2026-10-24-course-implementation-audit/index.html) remains dated evidence. Its nine previously open implementation slices are superseded by the current execution record rather than silently rewritten.
+ 
+-Historical files and independent reviewer/labels remain deferred by Moe. Actual GPU access and its finite run envelope, exact served K2 revision, target-host/image validation and accepted source/provider terms still require real resources. No new external model request, acquisition, supplier correspondence, purchase or GPU experiment ran. The private running instance was not migrated, restarted or activated by this change. Use the controlled upgrade procedure before running the new code against it.
++Historical files and independent reviewer/labels remain deferred by Moe. Actual GPU access and its finite run envelope, exact served K2 revision, target-host/image validation and accepted source/provider terms still require real resources. The software execution record describes its original pre-upgrade snapshot; the later local upgrade is recorded below. Neither publication nor the upgrade performed a new model-generation request, acquisition, supplier exchange, purchase or GPU experiment.
++
++## Local instance · 24 October
++
++The separately approved controlled upgrade verified a coordinated backup and restore, migrated the stopped local database from 029 to `030_runtime_controls`, activated operating configuration 11 and restarted the API, research and retrieval services. Local dispatch resumed after explicit Release Owner approval. Collection and case-delivery workers stayed stopped; live collection, supplier messages and purchases remain disabled. [Sanitized instance record](governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json).
++
++An authenticated request to the remote provider's model listing succeeded and listed the configured K2 model. No generation request was sent. Current provider-data permission, actual processing terms, the exact served revision and inference quality remain separate requirements. This local upgrade does not establish target-host readiness or independent sourcing quality.
+ 
+ ## Current evidence
+ 
++The five-agent guide is integrated into About, with one explanation and one architecture view for the team and each specialist. Settings uses the same guide. The six maps use the locked 21 October architecture style, and the AI project entry opens the app page in the same tab. This is a presentation change; collection, supplier messaging, purchases, permissions and research results are unchanged. [Bounded approval](governance/implementation/native-five-agent-guide-2026-10-24/APPROVAL.json).
++
+ The [last bounded Saved-only research test](governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json) passed functional validation: **26/26 material statements supported by complete, current model review**. It returned **Partial** with two public proposals and two local leads. Handover was unavailable. This does not establish independent human agreement, five suitable suppliers, qualification, availability, commercial terms or a complete live case.
+ 
+ That trial recorded 1,808 backend and 618 web checks. The later [Production alignment](governance/implementation/production-v2.6-alignment-2026-10-23/FINAL_AUDIT.json) records 623 web checks plus syntax/build. These are dated code checks. The whole-system audit records any fresh checks separately; counts do not establish product quality.
+diff --git a/docs/runbook.md b/docs/runbook.md
+index 43be124a..7918ae30 100644
+--- a/docs/runbook.md
++++ b/docs/runbook.md
+@@ -70,7 +70,9 @@ No supplier messaging, purchases, new collection or real-model/GPU experiment fo
+ 
+ ## Controlled upgrade for migration 030
+ 
+-This change has not touched the private running instance. Before upgrading it:
++The approved local instance completed this procedure on 24 October: coordinated backup/restore verification, migration from 029 to `030_runtime_controls`, operating configuration 11 and restart of API, research and retrieval services. Local dispatch resumed under explicit approval. Live collection, supplier messages and purchases remain disabled; collection and case-delivery workers stayed stopped. [Sanitized instance record](governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json). Do not repeat migration or restart merely because the original software execution record predates that upgrade.
++
++For another separately approved upgrade, inspect the actual current version and follow these steps:
+ 
+ 1. Inspect the current actors, native jobs, case charges and receipts. Record the exact old/candidate source and image/configuration identities. Do not infer remote readiness from API health.
+ 2. A Release Owner closes dispatch with `POST /api/settings/runtime-control/drain` and the current state version, or uses the Operations review action once this version is running. For a predecessor without that route, stop every API/case/research/collection/retrieval writer explicitly before migration. OS stop closes dispatch in upgraded processes and exits within the declared limit; keep the instance closed after restart.
+diff --git a/web/package.json b/web/package.json
+index cdd30882..a373e41a 100644
+--- a/web/package.json
++++ b/web/package.json
+@@ -5,7 +5,7 @@
+   "type": "module",
+   "scripts": {
+     "build": "node scripts/build.mjs",
+-    "check": "node --check src/app.js && node --check src/auth.js && node --check src/components/usage-analyst.js && node --check src/introduction.js && node --check src/agents/personas.js && node --check src/agents/badges.js && node --check src/agents/orbit.js && node --check src/agents/role-drawings.js && node --check src/agents/working-sheet.js && node --check src/agents/workspace.js && node --check src/agents/research.js && node --check src/agents/conversation.js && node --check src/api.js && node --check src/directory.js && node --check src/portfolio.js && node --check src/secondary-views.js && node --check src/settings-center.js && node --check src/cases/authority.js && node --check src/cases/desk.js && node --check src/cases/map-experience.js && node --check src/cases/presentation.js && node --check src/cases/workspace.js && node --check src/requests/form.js && node --check src/comparisons/table.js && node --check src/components/k2-brand.js && node --check src/components/k2-action.js && node --check src/components/assistant-presence.js && node --check src/components/source-inspector.js && node --check src/components/workflow-view.js && node --check src/components/workspace-appearance.js && node --check src/ai-project/project-appearance.js && node --check src/ai-project/boot.js && node --check src/ai-project/navigation.js && node --check src/icon-library/icons.js && node --check src/icon-library/library.js && node --check src/icon-library/motion.js && node --check src/icon-library/application.js && node --check src/components/workspace-controls.js && node --check src/components/workspace-shell.js && node --check src/components/saved-search.js",
++    "check": "node --check src/app.js && node --check src/auth.js && node --check src/components/usage-analyst.js && node --check src/introduction.js && node --check src/agents/personas.js && node --check src/agents/badges.js && node --check src/agents/orbit.js && node --check src/agents/role-drawings.js && node --check src/agents/working-sheet.js && node --check src/agents/workspace.js && node --check src/agents/research.js && node --check src/agents/conversation.js && node --check src/api.js && node --check src/directory.js && node --check src/portfolio.js && node --check src/secondary-views.js && node --check src/settings-center.js && node --check src/cases/authority.js && node --check src/cases/desk.js && node --check src/cases/map-experience.js && node --check src/cases/presentation.js && node --check src/cases/workspace.js && node --check src/requests/form.js && node --check src/comparisons/table.js && node --check src/components/k2-brand.js && node --check src/components/k2-action.js && node --check src/components/assistant-presence.js && node --check src/components/source-inspector.js && node --check src/components/workflow-view.js && node --check src/components/workspace-appearance.js && node --check src/ai-project/project-appearance.js && node --check src/ai-project/boot.js && node --check src/ai-project/navigation.js && node --check src/icon-library/icons.js && node --check src/icon-library/library.js && node --check src/icon-library/motion.js && node --check src/icon-library/application.js && node --check src/components/workspace-controls.js && node --check src/components/workspace-shell.js && node --check src/components/saved-search.js && node --check src/agents/guide.js && node --check src/agents/guide-content.js && node --check src/agents/guide-architecture.js",
+     "test": "node --test tests/*.test.js"
+   }
+ }
+diff --git a/web/src/ai-project/project-workspace.js b/web/src/ai-project/project-workspace.js
+index 0d63fb2b..d853f99a 100644
+--- a/web/src/ai-project/project-workspace.js
++++ b/web/src/ai-project/project-workspace.js
+@@ -580,7 +580,7 @@
+     const exportLabel=['implementation','academic','production-proposal'].includes(active)?'PREVIOUS PDF':'DOWNLOAD PDF';
+     const headerDownload=download(i,implementationActive?'full':productionActive?'production':nlpProposalActive?'nlp':active==='appendix'?'appendix':active==='academic'?'academic':'full',exportLabel).replace('</button>','</button><button type="button" class="sourcing-button" data-project-ppt="/src/ai-project/autonomous-sourcing-presentation.pptx" data-pdf-filename="autonomous-sourcing-presentation.pptx"><span data-pdf-label>'+'PREVIOUS PPT'+'</span><span data-pdf-icon aria-hidden="true">↓</span></button>');
+     return `<section class="tool-view sourcing-workspace" data-sourcing-workspace data-reading-layout="single-column" data-header-design="proposal-locked" data-project-square-shell="a4" data-active-panel="${active}" data-document-context="${implementationActive?'full':productionActive?'production-proposal':nlpProposalActive?'nlp-proposal':'full'}" data-production-export="${new URLSearchParams(location.search).has('productionPdf')}" data-production-pdf="${productionActive||new URLSearchParams(location.search).has('productionPdf')}" data-project-id="${i.slug}" aria-labelledby="projects-title">
+-      <header class="sourcing-header"><div class="sourcing-hero"><div class="sourcing-title-block"><h1 id="projects-title" tabindex="-1">${titleMarkup}</h1><div class="sourcing-header-abstract" aria-hidden="true"><img src="${assetUrl('/src/ai-project/assets/proposal-artwork/sourcing-header-ai-convergence-2026-09-29.png')}" alt="" decoding="async"></div><div class="sourcing-header-details"><p class="sourcing-subtitle" data-product-identity><strong>${esc(f.productDescriptor)}</strong><br><strong>Formal research title:</strong> ${esc(f.label)}</p><p class="sourcing-subtitle" data-proposal-subtitle>${esc(metadata.Subtitle)}</p><div class="sourcing-header-meta"><div class="sourcing-header-byline"><div class="sourcing-header-author"><p data-proposal-author><strong>Student<span class="sourcing-meta-colon">:</span></strong> ${esc(metadata.Author)}</p><p data-proposal-semester><strong>Semester<span class="sourcing-meta-colon">:</span></strong> Fall 2026 &amp; Capstone</p><p data-proposal-final-semester><strong>Final project:</strong> Next semester</p></div>${P.workstreams.filter(w=>['nlp','production'].includes(w.id)).map(w=>`<div class="sourcing-header-course" data-header-course="${w.id}"><a href="${esc(w.requirementsSource)}" aria-label="${esc(w.code+' '+w.course+' syllabus')}" data-header-course-code>${w.id==='nlp'?'Applied NLP':'AI in Production'}<span class="sourcing-meta-colon">:</span></a><p class="sourcing-header-course-name">${esc(w.course)}</p><p class="sourcing-header-instructor" data-header-instructor>${esc(w.owner)}</p></div>`).join('')}${headerDownload}</div><p class="sourcing-header-status" data-proposal-status data-default-status="${esc(metadata.Status)}"><strong>Status:</strong> ${esc(documentStatus(active,metadata.Status))}</p></div><div class="sourcing-header-actions" aria-label="Project controls"><div class="sourcing-tabs" role="tablist" aria-label="Project sections">${tabs.map(([id,n,label])=>`<button type="button" role="tab" id="sourcing-tab-${id}" aria-controls="sourcing-panel-${id==='appendix'&&primaryPanel(active)==='appendix'?active:id}" aria-selected="${primaryPanel(active)===id}" tabindex="${primaryPanel(active)===id?'0':'-1'}" data-sourcing-tab="${id}"${id==='presentation'?' data-sourcing-slides aria-label="Open six-slide full project presentation"':''}><span>${n}</span> <strong>${label}</strong></button>`).join('')}</div><nav class="project-reference-links" aria-label="Project maps"><a class="project-reference-tile" href="http://127.0.0.1:51283/five-agents-concepts.html#team/explanation" target="_blank" rel="noopener" aria-label="Five-agent view (opens in a new tab)"><span>04</span><strong>Five agents</strong></a><a class="project-reference-tile" href="http://127.0.0.1:51283/course-map.html#nlp-week-1" target="_blank" rel="noopener" aria-label="Course application map (opens in a new tab)"><span>05</span><strong>Course map</strong></a></nav></div></div>
++      <header class="sourcing-header"><div class="sourcing-hero"><div class="sourcing-title-block"><h1 id="projects-title" tabindex="-1">${titleMarkup}</h1><div class="sourcing-header-abstract" aria-hidden="true"><img src="${assetUrl('/src/ai-project/assets/proposal-artwork/sourcing-header-ai-convergence-2026-09-29.png')}" alt="" decoding="async"></div><div class="sourcing-header-details"><p class="sourcing-subtitle" data-product-identity><strong>${esc(f.productDescriptor)}</strong><br><strong>Formal research title:</strong> ${esc(f.label)}</p><p class="sourcing-subtitle" data-proposal-subtitle>${esc(metadata.Subtitle)}</p><div class="sourcing-header-meta"><div class="sourcing-header-byline"><div class="sourcing-header-author"><p data-proposal-author><strong>Student<span class="sourcing-meta-colon">:</span></strong> ${esc(metadata.Author)}</p><p data-proposal-semester><strong>Semester<span class="sourcing-meta-colon">:</span></strong> Fall 2026 &amp; Capstone</p><p data-proposal-final-semester><strong>Final project:</strong> Next semester</p></div>${P.workstreams.filter(w=>['nlp','production'].includes(w.id)).map(w=>`<div class="sourcing-header-course" data-header-course="${w.id}"><a href="${esc(w.requirementsSource)}" aria-label="${esc(w.code+' '+w.course+' syllabus')}" data-header-course-code>${w.id==='nlp'?'Applied NLP':'AI in Production'}<span class="sourcing-meta-colon">:</span></a><p class="sourcing-header-course-name">${esc(w.course)}</p><p class="sourcing-header-instructor" data-header-instructor>${esc(w.owner)}</p></div>`).join('')}${headerDownload}</div><p class="sourcing-header-status" data-proposal-status data-default-status="${esc(metadata.Status)}"><strong>Status:</strong> ${esc(documentStatus(active,metadata.Status))}</p></div><div class="sourcing-header-actions" aria-label="Project controls"><div class="sourcing-tabs" role="tablist" aria-label="Project sections">${tabs.map(([id,n,label])=>`<button type="button" role="tab" id="sourcing-tab-${id}" aria-controls="sourcing-panel-${id==='appendix'&&primaryPanel(active)==='appendix'?active:id}" aria-selected="${primaryPanel(active)===id}" tabindex="${primaryPanel(active)===id?'0':'-1'}" data-sourcing-tab="${id}"${id==='presentation'?' data-sourcing-slides aria-label="Open six-slide full project presentation"':''}><span>${n}</span> <strong>${label}</strong></button>`).join('')}</div><nav class="project-reference-links" aria-label="Project maps"><a class="project-reference-tile" href="/?view=about&amp;section=agents&amp;agent=team&amp;mode=explanation" aria-label="Five agents in Saqr"><span>04</span><strong>Five agents</strong></a><a class="project-reference-tile" href="http://127.0.0.1:51283/course-map.html#nlp-week-1" target="_blank" rel="noopener" aria-label="Course application map (opens in a new tab)"><span>05</span><strong>Course map</strong></a></nav></div></div>
+       </div></div>
+       </header><div class="sourcing-navigation" data-shared-navigation${implementationActive||productionActive?' hidden':''}>${implementationActive||productionActive?'':contents(i,active)}</div>
+       <details class="project-version-details" data-core-version-note><summary><strong>Master v2.6</strong><span>Current proposal</span><span class="project-note-prompt">Status &amp; previous versions</span></summary><p class="small-note">Active Master v2.6 · v2.5, v2.4, v2.3, v2.2, v2.1, v2.0 and v1.10 archived · Hybrid/TinyBERT are enabled for the approved local trial; independent quality promotion remains pending. Live communication retains separate release gates. Existing PDFs and PPT retain their prior approved versions.</p></details><div class="sourcing-panels">${productionActive?`<div class="production-navigation" data-production-navigation>${productionNavigationMarkup(i)}</div>`:''}<section class="sourcing-panel appendix-panel" role="tabpanel" id="sourcing-panel-appendix" aria-labelledby="sourcing-tab-appendix" tabindex="0" data-sourcing-panel="appendix" ${active==='appendix'?'':'hidden'}>${supportingNavigation('appendix')}${window.MAAI_SOURCING_APPENDIX.render()}</section>${implementationActive?`\n      <div class="implementation-navigation" data-implementation-navigation>${implementationNavigation(i)}</div>`:''}
+diff --git a/web/src/app.js b/web/src/app.js
+index b5740e4b..2e764b1f 100644
+--- a/web/src/app.js
++++ b/web/src/app.js
+@@ -6,6 +6,7 @@ import {syncWorkspaceControls,bindWorkspaceControls} from './components/workspac
+ import {mountFamilyIconSlots,bindFamilyIconClicks} from './icon-library/application.js?v=20261017-static-orbit-plugs';
+ import {openWorkSection} from './agents/working-sheet.js?v=20261011-icon-placement';
+ import {sendOnEnter, renderPending, renderMessage, formatReply, sizeChatInput, markMessageArrivals, replyWork} from './agents/conversation.js?v=20261011-icon-placement';
++import {resolveAgentGuide} from './agents/guide.js';
+ import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261015-shared-shell';
+ import { personaDialog, avatarContent } from './agents/personas.js?v=20261017-command-final';
+ import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261017-command-final';
+@@ -58,7 +59,7 @@ function directoryDefaults(){return {kind:'Suppliers',query:'',offset:0,items:[]
+ const state = {
+   agentEntry: 'lobby', agentRosterVisible:false, agentConversationQueries: {}, agentStartDrafts: {}, agentBadgeDetail: null, badgeRecords: {}, healthAt: null, healthError: null, cases: [], current: null, page: "about", tab: "desk", supplier: null,
+   systemCaseId: null, session: null,
+-  preferences: null, settingsTab: "personal", settingsPage: "appearance", settingsSearch: "",
++  preferences: null, agentGuide: null, settingsTab: "personal", settingsPage: "appearance", settingsSearch: "",
+   settingsNotice: null, settingsDirty: false, settingsOrigin: null, systemRecord: null, systemError: null, administration: null,
+   administrationError: null, academicSettings: null, academicError: null,
+   usageData:null, usageError:null, usageLoading:false, usageFilters:{days:30}, usageSelected:null, usageOffset:0, usageEpoch:0,
+@@ -1084,6 +1085,7 @@ function updateUrl(mode = "replace") {
+     if (inlineAgentCase() && state.deskRegion !== "all") params.set("map_region", state.deskRegion);
+   } else {
+     params.set("view", state.page);
++    if(state.page === "about" && state.agentGuide){params.set("section","agents");params.set("agent",state.agentGuide.group);params.set("mode",state.agentGuide.mode);}
+     if (state.page === "usage" && state.usageFilters.case_id) params.set("case_id",state.usageFilters.case_id);
+     if (state.page === "settings") {
+       params.set("workspace", state.settingsTab); params.set("section",state.settingsPage);
+@@ -1126,22 +1128,30 @@ function openDesk(navigate = true) {
+   if (state.deskAgent !== "all") focusAgentWorkspace();
+   else $("workspace").focus({ preventScroll: true });
+ }
+-function openIntroduction(navigate = true) {
++function openIntroduction(navigate = true, guide = null) {
+   if (navigate && !canNavigate()) return;
+   ++state.openEpoch;
+   saveAgentStartDraft();
+   state.current = null; state.supplier = null; state.dirty = false;
++  const guideParams = new URLSearchParams(location.search);
++  state.agentGuide = guide || (!navigate && guideParams.get('section') === 'agents' ? resolveAgentGuide(guideParams) : null);
+   showPage('about');
+-  $('introduction-workspace').innerHTML = renderIntroduction({principal:state.session?.principal,appearance:document.documentElement.dataset.appearance});
++  $('introduction-workspace').innerHTML = renderIntroduction({principal:state.session?.principal,appearance:document.documentElement.dataset.appearance,guide:state.agentGuide});
+   syncWorkspaceAppearance();
+   updateUrl(navigate ? 'push' : 'replace');
+   window.scrollTo(0, 0);
+   $('workspace').focus({preventScroll:true});
+ }
+ function handleIntroductionGo(event) {
+-  const link = event.target.closest('[data-introduction-go]');
++  const link = event.target.closest('[data-introduction-go], [data-agent-guide]');
+   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+-  event.preventDefault(); openDesk();
++  event.preventDefault();
++  if(link.hasAttribute('data-agent-guide')){
++    const params=new URL(link.href,location.href).searchParams;
++    openIntroduction(true,params.get('section')==='agents'?resolveAgentGuide(params):null);
++    return;
++  }
++  openDesk();
+ }
+ function applyDeskParams(params) {
+   state.deskMode=params.get('mode')==='scenario'?'scenario':'recorded';
+diff --git a/web/src/components/workspace-shell.js b/web/src/components/workspace-shell.js
+index 547b81fe..c1377dd2 100644
+--- a/web/src/components/workspace-shell.js
++++ b/web/src/components/workspace-shell.js
+@@ -85,6 +85,7 @@ export function workspaceHeading(state,commandHeading={}) {
+     return {eyebrow:'Saqr / Settings',title:'Settings',description:'Your workspace, connected services and research controls.'};
+   }
+   if (state.page==='usage') return {eyebrow:'Saqr / AI usage',title:'Usage Analyst',description:'See where your AI work goes. Recorded tokens, calls and gaps across your accessible cases.'};
++  if (state.page==='about' && state.agentGuide) return {eyebrow:'Saqr / About',title:'Five agents',description:'One saved case. Clear responsibilities. Your decision.'};
+   if (state.page==='about') return {eyebrow:'Saqr / About',title:'About Saqr',description:'Autonomous Sourcing Intelligence'};
+   if (state.page==='project') return {eyebrow:'Saqr / AI project',title:'Your AI project',description:'Master Proposal / AI in Production · Applied NLP · Supporting'};
+   if (portfolioHeadings[state.page]) return {eyebrow:`Saqr / ${workspaceLinks.find(([id])=>id===state.page+'-nav')?.[1]||'Evidence & knowledge'}`,title:portfolioHeadings[state.page][1],description:portfolioHeadings[state.page][2]};
+diff --git a/web/src/index.html b/web/src/index.html
+index 02b76de8..142d8be9 100644
+--- a/web/src/index.html
++++ b/web/src/index.html
+@@ -25,6 +25,7 @@
+     <link rel="stylesheet" href="/src/agents/orbit.css?v=20261017-command-final" />
+     <link rel="stylesheet" href="/src/settings-center.css" />
+     <link rel="stylesheet" href="/src/portfolio.css" />
++    <link rel="stylesheet" href="/src/agents/guide.css" />
+   </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+diff --git a/web/src/introduction.js b/web/src/introduction.js
+index f27d51ab..3bb3ab04 100644
+--- a/web/src/introduction.js
++++ b/web/src/introduction.js
+@@ -1,4 +1,6 @@
+-// Approved About landing; no sourcing action runs from this page.
++import {renderAgentGuide} from './agents/guide.js';
++
++// About and five-agent explanation; no sourcing action runs from these pages.
+ export function shouldShowIntroduction(params, preferences = {}) {
+   if (params.has('case')) return false;
+   if (params.has('view')) return ['about', 'introduction'].includes(params.get('view'));
+@@ -6,6 +8,7 @@ export function shouldShowIntroduction(params, preferences = {}) {
+ }
+ 
+ export function renderIntroduction(options = {}) {
++  if(options.guide)return renderAgentGuide(options.guide);
+   return `<svg class="intro-icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="intro-icon-people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-5a6 6 0 0 1 12 0v5M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v2"/></symbol><symbol id="intro-icon-document" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6M9 17h6"/></symbol><symbol id="intro-icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="intro-icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol></svg><div class="intro-page">
+-<section class="intro-introduction" aria-labelledby="intro-title"><div class="intro-hero"><p class="intro-eyebrow">Autonomous Sourcing Intelligence</p><h2 id="intro-title">You define what you need.<br><span>Saqr brings the market into focus.</span></h2><p class="intro-hero-copy">Five specialists help you research suppliers, check their evidence, work through commercial terms and compare offers.<br>One saved case. You make the final decision.</p></div><ol class="intro-flow" aria-label="The five sourcing stages"><li><span class="intro-step">1</span>Define the need</li><li><span class="intro-step">2</span>Research the market</li><li><span class="intro-step">3</span>Check suppliers</li><li><span class="intro-step">4</span>Discuss terms</li><li><span class="intro-step">5</span>Compare offers</li></ol><div class="intro-outputs"><article><svg aria-hidden="true"><use href="#intro-icon-people"/></svg><div><h2>Supplier options, with sources</h2><p>See the evidence behind each option and what still needs checking.</p></div></article><article><svg aria-hidden="true"><use href="#intro-icon-document"/></svg><div><h2>Offers you can compare</h2><p>Understand costs, conditions and the questions left unanswered.</p></div></article><article><svg aria-hidden="true"><use href="#intro-icon-check"/></svg><div><h2>Your limits. Your decision.</h2><p>Set the boundaries for supplier contact and keep commercial authority.</p></div></article></div><div class="intro-actions"><a class="intro-go button button-primary" href="/?view=desk" data-introduction-go>Go to Command<svg aria-hidden="true"><use href="#intro-icon-arrow"/></svg></a><small>Start a sourcing case or use a specialist directly.</small></div></section></div>`;
++<section class="intro-introduction" aria-labelledby="intro-title"><div class="intro-hero"><p class="intro-eyebrow">Autonomous Sourcing Intelligence</p><h2 id="intro-title">You define what you need.<br><span>Saqr brings the market into focus.</span></h2><p class="intro-hero-copy">Five specialists help you research suppliers, check their evidence, work through commercial terms and compare offers.<br>One saved case. You make the final decision.</p></div><ol class="intro-flow" aria-label="The five sourcing stages"><li><span class="intro-step">1</span>Define the need</li><li><span class="intro-step">2</span>Research the market</li><li><span class="intro-step">3</span>Check suppliers</li><li><span class="intro-step">4</span>Discuss terms</li><li><span class="intro-step">5</span>Compare offers</li></ol><div class="intro-outputs"><article><svg aria-hidden="true"><use href="#intro-icon-people"/></svg><div><h2>Supplier options, with sources</h2><p>See the evidence behind each option and what still needs checking.</p></div></article><article><svg aria-hidden="true"><use href="#intro-icon-document"/></svg><div><h2>Offers you can compare</h2><p>Understand costs, conditions and the questions left unanswered.</p></div></article><article><svg aria-hidden="true"><use href="#intro-icon-check"/></svg><div><h2>Your limits. Your decision.</h2><p>Set the boundaries for supplier contact and keep commercial authority.</p></div></article></div><div class="intro-actions"><a class="intro-go button button-primary" href="/?view=desk" data-introduction-go>Go to Command<svg aria-hidden="true"><use href="#intro-icon-arrow"/></svg></a><small>Start a sourcing case or use a specialist directly.</small><a class="text-link" href="/?view=about&amp;section=agents&amp;agent=team&amp;mode=explanation" data-agent-guide>How the five agents work</a></div></section></div>`;
+ }
+diff --git a/web/src/settings-center.js b/web/src/settings-center.js
+index 8b9c025b..c3e61c4a 100644
+--- a/web/src/settings-center.js
++++ b/web/src/settings-center.js
+@@ -1,3 +1,4 @@
++import {renderAgentGuide} from './agents/guide.js';
+ import {renderUsageWorkspace} from './components/usage-analyst.js?v=20261015-shared-shell';
+ import {renderFamilyIcon} from './icon-library/icons.js';
+ import {renderAgentMethod} from './agents/conversation.js?v=20261011-icon-placement';
+@@ -128,8 +129,9 @@ function research(academic) {
+   return grid(`<div class="research-title"><h2>Autonomous Supply Market Research and Commercial Sourcing</h2><p>Saqr is the complete product. Academic contributions remain independently bounded.</p></div>`+section('Three academic contributions','Fall projects run concurrently; the individual capstone is later.',`<div class="track-list">${(academic.tracks||[]).map((t,i)=>`<article class="track-row"><span class="track-number">0${i+1}</span><div><h3>${e(t.title)}</h3><p>${e(t.contribution)}</p><small>${e(t.limit)}</small></div>${tag(label(t.status),'blue')}</article>`).join('')}</div>`)+section('Working research question','Exact wording from the locked Master Proposal.',body(`<p class="question">${e(architecture.question)}</p><p class="small-note">Adaptive Executive Control for LLM Agents Under Context Interference</p>`))+note('Research claims follow evidence','Development fixture findings, local replay checks and prepared protocols have different claim limits. No faculty approval or demonstrated controller advantage is implied.','blue'),rail('Project authority','<p>One durable sourcing case, five specialists, source-linked evidence, context assessment and controlled execution.</p>'+link('Explore architecture','architecture'))+rail('Current evidence',link('Results & limitations','results')+'<p>Inspect measured findings and studies that have not run.</p>')+rail('Sharing boundary',`<p>${e(academic.sharing)}</p><small>Professor inspection remains inside the authenticated workspace.</small>`));
+ }
+ function architecturePage() {
+-  return section('One durable sourcing case','Logical explanation from the locked proposal · Section 5.',`<div class="architecture"><div class="architecture-boundary"><strong>Buyer request, requirements & mandate</strong><span>Commercial authority stays with the buyer</span></div><div class="architecture-roles">${architecture.roles.map(([name],i)=>`<button type="button" class="agent-box" data-settings-action="${i===1?'research-architecture':'agent-architecture'}" data-id="${i}" aria-expanded="false" aria-controls="${i===1?'market-research-architecture':'agent-architecture-'+AGENTS[i].stage}"><span>SPECIALIST 0${i+1}</span><strong>${e(name)}</strong><small>How it works ↓</small></button>`).join('')}</div>${renderMarketResearchExplanation()}${AGENTS.filter(agent=>agent.stage!=='research').map(agent=>`<section id="agent-architecture-${agent.stage}" class="agent-architecture-inline" hidden><h3>${e(agent.name)}</h3>${renderAgentMethod(agent.stage)}<p class="small-note">Existing specialist responsibility · one saved case · shared Model Service · buyer authority.</p></section>`).join('')}<div class="architecture-signal">Proposed action + current evidence and versioned state ↓</div><div class="architecture-core"><div class="architecture-node"><strong>Evidence & case state</strong><p>Requirements, supplier observations, sources, versions and unresolved conditions.</p></div><div class="architecture-node controller"><strong>Context/state assessment → ACC</strong><p>Assess missing, conflicting, stale, ambiguous or unsupported information; choose a bounded response.</p></div><div class="architecture-node"><strong>Durable workflow & controls</strong><p>Validate authority, budgets, versions and execution. Persist handoffs, waits and retries.</p></div></div><div class="architecture-model"><div><strong>Shared Model Service</strong><p>Replaceable language and reasoning interface · K2 candidate family</p></div><span>Specialists + context reasoning</span></div><p class="architecture-caption">Specialists propose. ACC selects a response and records the intervention. The workflow validates and executes permitted actions. Awards, purchases, payments and signatures remain with the buyer.</p></div>`)+grid(section('Using a specialist directly','One focused workspace, with the same case and controls.',body('<p>Choose an agent and describe your need in your own words. Continue the conversation, review its suggestions, and open the role tools when a confirmed change or source check is needed.</p><p>Research interpretation shares the research allowance. Other specialists allow 20 conversation messages per case, with bounded replies. Conversations do not send correspondence, approve suppliers or change commercial figures.</p><p>Optional AgentCTRL personas change appearance only. Choose a face from the workspace or Comfort &amp; companion settings.</p>'))+section('Seven bounded controller responses','The controller does not execute an action.',body(`<div class="chips">${architecture.responses.map(r=>`<span class="chip">${e(r)}</span>`).join('')}</div><p class="small-note">Missing facts require clarification, escalation or an incomplete result. An intervention cannot invent a fact.</p>`))+note('Logical architecture, not a deployment claim','This sourced explanation adds no agent responsibility, routing algorithm, research result or commercial authority.','blue'),rail('Inspect a specialist','<p>Select a role for its responsibility and implementation explanation. Every specialist expands here with its strength and current method. Market Research retains its detailed explanation and diagrams. This adds no new responsibilities or authority.</p>')+rail('Source authority',`<small>${e(architecture.source)}</small>`+sourceHash(architecture.sha256)+link('Reference library','sources'))+rail('Follow recorded execution',link('Activity & recovery','operations')));
++  return renderAgentGuide({group:'team',mode:'architecture',headingLevel:3});
+ }
++
+ function datasets(academic,roles) {
+   const r=academic.registry||{},configure=canConfigureResearch(roles),approve=roles.includes('data_owner');
+   return grid(section('Dataset permission','A source file’s presence is not permission for every use.',r.datasets?.length?r.datasets.map(d=>`<div class="result-row"><div><h3>${e(d.name)}</h3><p>${e(trackName(d.track))} · ${e(d.intended_use)}</p><small>Basis: ${e(d.permission_basis)}<br>Requested by ${e(d.requested_by_name||d.requested_by)} · Decided by ${e(d.decided_by_name||'Pending')}</small>${sourceHash(d.sha256)}</div><div class="result-end">${tag(d.permission_status,d.permission_status==='permitted'?'ready':'pending')}${approve?button('Review permission','dataset-decision','small',`data-id="${e(d.id)}"`):''}</div></div>`).join(''):empty('No registered snapshots','Register an allowlisted source and state its intended use. A Data Owner makes the permission decision.'),configure&&r.dataset_sources?.length?button('Register request','dataset','primary'):'')+section('Reviewer assignments','Local self-assignment does not establish independent review.',r.reviewer_assignments?.length?r.reviewer_assignments.map(a=>`<div class="version-row"><div><strong>${e(a.display_name)}</strong><small>${e(trackName(a.track))} · ${e(label(a.review_role))} · ${e(time(a.assigned_at))}</small></div>${tag(a.status)}</div>`).join(''):empty('No reviewer assignments','An eligible person must hold the Reviewer role before assignment.'),configure&&r.eligible_reviewers?.length?button('Assign reviewer','reviewer'):'')+note('Permission is specific to the recorded use','A permitted snapshot does not imply permission for external sharing or capstone training. Reviewer independence requires separate evidence.','amber'),rail('Allowlisted sources',(r.dataset_sources||[]).map(s=>`<p><strong>${e(s.filename)}</strong></p>${sourceHash(s.sha256)}`).join('')||'<p>No local source is available.</p>')+rail('Research responsibilities',facts([['Register & assign','Researcher / Reviewer'],['Permission decision','Data Owner'],['Capstone training',r.capstone_training||'disabled']])));
+diff --git a/web/tests/ai-project-map-links.test.js b/web/tests/ai-project-map-links.test.js
+index d28edbb6..acbc0fb2 100644
+--- a/web/tests/ai-project-map-links.test.js
++++ b/web/tests/ai-project-map-links.test.js
+@@ -1,6 +1,6 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+-import {readBeforePublishedCourseMap as readFileSync} from './helpers/before-published-course-map.js';
++import {readBeforeNativeAgentGuide as readFileSync} from './helpers/before-native-agent-guide.js';
+ import {createHash} from 'node:crypto';
+ import vm from 'node:vm';
+ const root=new URL('../../',import.meta.url);
+@@ -19,7 +19,7 @@ function render(before,section){
+   }
+   return context.window.MAAI_PROJECT_WORKSPACE.render({section});
+ }
+-test('the two map tiles are the only reader markup change across all five document routes',()=>{
++test('historical approval: the two map tiles were the only reader markup change across all five document routes',()=>{
+   for(const section of ['implementation','nlp-proposal','appendix','academic','production-proposal']){
+     const current=render(false,section),prior=render(true,section);
+     const links=current.match(/<nav class="project-reference-links"[\s\S]*?<\/nav>/g);
+diff --git a/web/tests/all-agent-experience.test.js b/web/tests/all-agent-experience.test.js
+index 45602b7f..8edd2bdc 100644
+--- a/web/tests/all-agent-experience.test.js
++++ b/web/tests/all-agent-experience.test.js
+@@ -7,17 +7,18 @@ import {AGENTS,renderAgentConversation,renderAgentWorkLayout,renderAgentPanel} f
+ import {renderSettingsCenter} from '../src/settings-center.js';
+ const data={id:'case',title:'Event companies',description:'Events companies',status:'active',suppliers:[],evidence:[],documents:[],requirements:{requirements:[]}};
+ const turn=(status='succeeded',changes={})=>({agent:'brief',message:'What should I check?',reply:'**Next:**\n\n1. Event type\n2. City',status,created_at:new Date().toISOString(),source_ids:[],...changes});
+-test('every specialist has a clear strength and inline current method in workspace and Settings',()=>{
++test('every specialist has a clear workspace method and a native architecture destination in Settings',()=>{
+  const settings=renderSettingsCenter({section:'architecture',roles:['researcher'],personal:{values:{}},administration:{},academic:{}});
+  for(const agent of AGENTS){
+   const method=renderAgentMethod(agent.stage);assert.ok(method.includes(agentIdentity[agent.stage].strength.replaceAll('&','&amp;')));assert.match(method,/How it works/);assert.match(method,/Shared technical architecture/);assert.match(method,/How Saqr does it/);assert.equal((method.match(/<li>/g)||[]).length,agent.stage==='research'?5:3);
+   if(agent.stage==='research')continue;
+   const layout=renderAgentWorkLayout(data,agent.stage,'<form id="role-tool"></form>',{model_configured:true});
+   for(const id of ['agent-conversation-scroll','agent-work-scroll','agent-conversation-form','agent-inline-inspection','role-tool'])assert.ok(layout.includes(`id="${id}"`));
+-  assert.ok(settings.includes(`aria-controls="agent-architecture-${agent.stage}"`));assert.ok(settings.includes(`id="agent-architecture-${agent.stage}"`));
++  const guideGroup=agent.stage==='comparison'?'commercial':agent.stage;
++  assert.ok(settings.includes(`agent=${guideGroup}&amp;mode=architecture`));
+  }
+  assert.match(renderAgentPanel([],'brief'),/class="agent-command-back"[^>]*data-desk-agent="all"/);assert.match(renderAgentPanel([],'brief'),/agent-back-icon/);assert.match(renderAgentPanel([],'brief'),/Collapse agent workspace/);
+- assert.doesNotMatch(renderSettingsCenter({section:'architecture',roles:['buyer'],personal:{values:{}}}),/agent-architecture-brief/);
++ assert.doesNotMatch(renderSettingsCenter({section:'architecture',roles:['buyer'],personal:{values:{}}}),/agent-guide-title/);
+ });
+ test('formatted replies remain inert and support short paragraphs, emphasis and numbered questions',()=>{
+  const html=formatReply('**Scope**\n\n1. <script>alert(1)</script>\n2. `Quoted` & unknown\n\n# Next step');
+diff --git a/web/tests/course-runtime-integrity.test.js b/web/tests/course-runtime-integrity.test.js
+index de37e9ba..9e6cd994 100644
+--- a/web/tests/course-runtime-integrity.test.js
++++ b/web/tests/course-runtime-integrity.test.js
+@@ -1,11 +1,11 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+-import {readBeforePublishedCourseMap as readFileSync} from './helpers/before-published-course-map.js';
++import {readBeforeNativeAgentGuide as readFileSync} from './helpers/before-native-agent-guide.js';
+ import {createHash} from 'node:crypto';
+ const root=new URL('../../',import.meta.url),gov='docs/governance/implementation/course-runtime-completion-2026-10-24/',review='docs/reviews/2026-10-24-course-runtime-completion/';
+ const read=p=>readFileSync(new URL(p,root)),json=p=>JSON.parse(read(p)),hash=b=>createHash('sha256').update(b).digest('hex');
+ 
+-test('runtime implementation retains exact predecessors and protects approved proposals and choices',()=>{
++test('historical runtime implementation retains exact predecessors and protects approved proposals and choices',()=>{
+  const scope=json(gov+'SCOPE.json');assert.equal(scope.authorization,'fic all radically');
+  for(const [p,v] of Object.entries(scope.files)){
+   assert.equal(hash(read(p)),v.after,p+' current runtime source');
+diff --git a/web/tests/helpers/before-course-runtime.js b/web/tests/helpers/before-course-runtime.js
+index 48621d52..1bc3fe8f 100644
+--- a/web/tests/helpers/before-course-runtime.js
++++ b/web/tests/helpers/before-course-runtime.js
+@@ -1,6 +1,6 @@
+ // Exact predecessor for dated approval snapshots. Current code is tested directly.
+ import assert from 'node:assert/strict';
+-import {readBeforePublishedCourseMap as readFileSync} from './before-published-course-map.js';
++import {readBeforeNativeAgentGuide as readFileSync} from './before-native-agent-guide.js';
+ import {createHash} from 'node:crypto';
+ import {relative,resolve} from 'node:path';
+ import {fileURLToPath,pathToFileURL} from 'node:url';
+diff --git a/web/tests/introduction.test.js b/web/tests/introduction.test.js
+index 8acedc83..1d7cd06c 100644
+--- a/web/tests/introduction.test.js
++++ b/web/tests/introduction.test.js
+@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
+ import { readFileSync } from 'node:fs';
+ import vm from 'node:vm';
+ import { renderIntroduction, shouldShowIntroduction } from '../src/introduction.js';
++import {resolveAgentGuide} from '../src/agents/guide.js';
+ 
+ const params = query => new URLSearchParams(query);
+ test('normal entry shows introduction, with an explicit last-workspace opt-out', () => {
+@@ -37,7 +38,7 @@ function navigation({confirm = false, updatePreferences} = {}) {
+     window:{matchMedia:()=>({matches:false}),scrollTo(){},confirm:()=>confirm},
+     history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],createSavedSearchController,
+     api:{updatePreferences:async changes=>{calls.push(changes);return updatePreferences ? updatePreferences(changes) : {values:changes};}},
+-    renderIntroduction,setTimeout:()=>1,clearTimeout(){},calls,
++    renderIntroduction,resolveAgentGuide,URL,URLSearchParams,location:new URL('http://saqr.local/?view=about'),setTimeout:()=>1,clearTimeout(){},calls,
+   });
+   const source = readFileSync(new URL('../src/app.js',import.meta.url),'utf8')
+     .replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+@@ -48,7 +49,7 @@ function navigation({confirm = false, updatePreferences} = {}) {
+     workspaceAppearance={setAppearanceMode:mode=>calls.push(mode)};
+     this.navigation={state,openIntroduction,handleIntroductionGo,toggleWorkspaceAppearance,root:document.documentElement};
+   `,context);
+-  const event = (overrides={}) => ({button:0,target:{closest:selector=>selector==='[data-introduction-go]'?{}:null},preventDefault(){this.defaultPrevented=true;},...overrides});
++  const event = (overrides={}) => ({button:0,target:{closest:selector=>selector.includes('[data-introduction-go]')?{hasAttribute:()=>false}:null},preventDefault(){this.defaultPrevented=true;},...overrides});
+   return {...context.navigation,calls,nodes,event};
+ }
+ 
+@@ -83,6 +84,16 @@ test('introduction offers the approved overview and a native same-origin Go link
+   assert.doesNotMatch(html,/<form|<iframe|window\.open|Design preview|127\.0\.0\.1/);
+ });
+ 
++test('the guide stays in About with history and existing navigation guards',()=>{
++  const h=navigation();h.state.cases=[{id:'saved'}];
++  const event=h.event({target:{closest:()=>({href:'http://saqr.local/?view=about&section=agents&agent=research&mode=architecture',hasAttribute:name=>name==='data-agent-guide'})}});
++  h.handleIntroductionGo(event);
++  assert.equal(h.state.page,'about');assert.equal(h.state.agentGuide.group,'research');assert.equal(h.state.agentGuide.mode,'architecture');
++  assert.match(h.nodes['introduction-workspace'].innerHTML,/2A\. Word search · BM25/);assert.deepEqual(h.calls,['about','push']);assert.equal(h.state.cases[0].id,'saved');
++  for(const flag of ['dirty','busy']){const blocked=navigation();blocked.state[flag]=true;blocked.openIntroduction(true,{group:'research',mode:'architecture'});assert.equal(blocked.state.agentGuide,null);assert.deepEqual(blocked.calls,[]);}
++  h.openIntroduction();assert.equal(h.state.agentGuide,null);assert.match(h.nodes['introduction-workspace'].innerHTML,/Go to Command/);
++});
++
+ test('the moon saves the existing appearance preference and synchronizes shared controls', async () => {
+   const h=navigation();const button=h.nodes['introduction-theme'];
+   await h.toggleWorkspaceAppearance(button);
+diff --git a/web/tests/settings-experience.test.js b/web/tests/settings-experience.test.js
+index b2e13c0b..b4f7675a 100644
+--- a/web/tests/settings-experience.test.js
++++ b/web/tests/settings-experience.test.js
+@@ -100,24 +100,17 @@ test('source definition matches protected Master bytes, responsibilities, exact
+   assert.deepEqual(architecture.variants,protocol.variants.map(v=>v.label));
+ });
+ 
+-test('Market Research explanation is inline, access-controlled and separates current behavior from proposals',()=>{
++test('Settings uses the shared native guide while retaining its research access boundary',()=>{
+   const html=render('architecture');
+-  assert.match(html,/data-settings-action="research-architecture"[^>]*aria-expanded="false" aria-controls="market-research-architecture"/);
+-  assert.match(html,/<section id="market-research-architecture"[^>]*hidden>/);
+-  assert.match(html,/Historical proposals remain in versioned reference files/);
++  assert.match(html,/class="agent-guide agent-guide-architecture-view"/);
++  assert.match(html,/<h3 id="agent-guide-title">One case, five specialists<\/h3>/);
++  assert.match(html,/agent=research&amp;mode=architecture/);
++  assert.match(html,/What is built and what remains/);
++  assert.match(html,/Live Outlook correspondence is planned work/);
+   assert.doesNotMatch(html,/Tavily|Brave/);
+-  assert.match(html,/Built locally · independent quality pending/);
+-  assert.match(html,/Fixture work needs an injected offline loader/);
++  assert.match(html,/Independent quality testing/);
+   assert.doesNotMatch(html,/<iframe|<dialog/);
+-  const researchPanel=html.split('id="market-research-architecture"')[1].split('</section>')[0];
+-  assert.doesNotMatch(researchPanel,/<details/);
+-  assert.doesNotMatch(render('architecture',{roles:['buyer']}),/id="market-research-architecture"/);
+-  const activeLock=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v2.6/SOURCE_LOCK.json',import.meta.url),'utf8'));
+-  assert.ok(html.includes('Master Proposal v'+activeLock.referenceVersion+' is the current locked reference'));
+-  assert.doesNotMatch(html,/Master Proposal v2\.5 is the current locked reference/);
+-  assert.match(html,/How it works technically/);
+-  assert.match(html,/Marketing &amp; Media is the first pilot/);
+-  assert.match(html,/Local supplier discovery requires an area/);
++  const denied=render('architecture',{roles:['buyer']});assert.match(denied,/Permission required/);assert.doesNotMatch(denied,/agent-guide-title/);
+ });
+ 
+ test('expanding Market Research preserves navigation and unsaved state without calling the API',async()=>{

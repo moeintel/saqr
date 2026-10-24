@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforePublishedCourseMap as readFileSync} from './helpers/before-published-course-map.js';
+import {readBeforeNativeAgentGuide as readFileSync} from './helpers/before-native-agent-guide.js';
 import {createHash} from 'node:crypto';
 const root=new URL('../../',import.meta.url),gov='docs/governance/implementation/course-runtime-completion-2026-10-24/',review='docs/reviews/2026-10-24-course-runtime-completion/';
 const read=p=>readFileSync(new URL(p,root)),json=p=>JSON.parse(read(p)),hash=b=>createHash('sha256').update(b).digest('hex');
 
-test('runtime implementation retains exact predecessors and protects approved proposals and choices',()=>{
+test('historical runtime implementation retains exact predecessors and protects approved proposals and choices',()=>{
  const scope=json(gov+'SCOPE.json');assert.equal(scope.authorization,'fic all radically');
  for(const [p,v] of Object.entries(scope.files)){
   assert.equal(hash(read(p)),v.after,p+' current runtime source');

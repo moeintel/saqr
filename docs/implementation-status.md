@@ -8,9 +8,17 @@ The [execution successor](reviews/2026-10-24-course-runtime-completion/index.htm
 
 The original 98-topic map, percentages, all 80 personal concept values and 24 saved choices are unchanged. Complete here means a bounded software slice; it does not establish independent task quality or deployment. The [preceding audit](reviews/2026-10-24-course-implementation-audit/index.html) remains dated evidence. Its nine previously open implementation slices are superseded by the current execution record rather than silently rewritten.
 
-Historical files and independent reviewer/labels remain deferred by Moe. Actual GPU access and its finite run envelope, exact served K2 revision, target-host/image validation and accepted source/provider terms still require real resources. No new external model request, acquisition, supplier correspondence, purchase or GPU experiment ran. The private running instance was not migrated, restarted or activated by this change. Use the controlled upgrade procedure before running the new code against it.
+Historical files and independent reviewer/labels remain deferred by Moe. Actual GPU access and its finite run envelope, exact served K2 revision, target-host/image validation and accepted source/provider terms still require real resources. The software execution record describes its original pre-upgrade snapshot; the later local upgrade is recorded below. Neither publication nor the upgrade performed a new model-generation request, acquisition, supplier exchange, purchase or GPU experiment.
+
+## Local instance · 24 October
+
+The separately approved controlled upgrade verified a coordinated backup and restore, migrated the stopped local database from 029 to `030_runtime_controls`, activated operating configuration 11 and restarted the API, research and retrieval services. Local dispatch resumed after explicit Release Owner approval. Collection and case-delivery workers stayed stopped; live collection, supplier messages and purchases remain disabled. [Sanitized instance record](governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json).
+
+An authenticated request to the remote provider's model listing succeeded and listed the configured K2 model. No generation request was sent. Current provider-data permission, actual processing terms, the exact served revision and inference quality remain separate requirements. This local upgrade does not establish target-host readiness or independent sourcing quality.
 
 ## Current evidence
+
+The five-agent guide is integrated into About, with one explanation and one architecture view for the team and each specialist. Settings uses the same guide. The six maps use the locked 21 October architecture style, and the AI project entry opens the app page in the same tab. This is a presentation change; collection, supplier messaging, purchases, permissions and research results are unchanged. [Bounded approval](governance/implementation/native-five-agent-guide-2026-10-24/APPROVAL.json).
 
 The [last bounded Saved-only research test](governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json) passed functional validation: **26/26 material statements supported by complete, current model review**. It returned **Partial** with two public proposals and two local leads. Handover was unavailable. This does not establish independent human agreement, five suitable suppliers, qualification, availability, commercial terms or a complete live case.
 

@@ -6,6 +6,7 @@ import {syncWorkspaceControls,bindWorkspaceControls} from './components/workspac
 import {mountFamilyIconSlots,bindFamilyIconClicks} from './icon-library/application.js?v=20261017-static-orbit-plugs';
 import {openWorkSection} from './agents/working-sheet.js?v=20261011-icon-placement';
 import {sendOnEnter, renderPending, renderMessage, formatReply, sizeChatInput, markMessageArrivals, replyWork} from './agents/conversation.js?v=20261011-icon-placement';
+import {resolveAgentGuide} from './agents/guide.js';
 import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261015-shared-shell';
 import { personaDialog, avatarContent } from './agents/personas.js?v=20261017-command-final';
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261017-command-final';
@@ -58,7 +59,7 @@ function directoryDefaults(){return {kind:'Suppliers',query:'',offset:0,items:[]
 const state = {
   agentEntry: 'lobby', agentRosterVisible:false, agentConversationQueries: {}, agentStartDrafts: {}, agentBadgeDetail: null, badgeRecords: {}, healthAt: null, healthError: null, cases: [], current: null, page: "about", tab: "desk", supplier: null,
   systemCaseId: null, session: null,
-  preferences: null, settingsTab: "personal", settingsPage: "appearance", settingsSearch: "",
+  preferences: null, agentGuide: null, settingsTab: "personal", settingsPage: "appearance", settingsSearch: "",
   settingsNotice: null, settingsDirty: false, settingsOrigin: null, systemRecord: null, systemError: null, administration: null,
   administrationError: null, academicSettings: null, academicError: null,
   usageData:null, usageError:null, usageLoading:false, usageFilters:{days:30}, usageSelected:null, usageOffset:0, usageEpoch:0,
@@ -1084,6 +1085,7 @@ function updateUrl(mode = "replace") {
     if (inlineAgentCase() && state.deskRegion !== "all") params.set("map_region", state.deskRegion);
   } else {
     params.set("view", state.page);
+    if(state.page === "about" && state.agentGuide){params.set("section","agents");params.set("agent",state.agentGuide.group);params.set("mode",state.agentGuide.mode);}
     if (state.page === "usage" && state.usageFilters.case_id) params.set("case_id",state.usageFilters.case_id);
     if (state.page === "settings") {
       params.set("workspace", state.settingsTab); params.set("section",state.settingsPage);
@@ -1126,22 +1128,30 @@ function openDesk(navigate = true) {
   if (state.deskAgent !== "all") focusAgentWorkspace();
   else $("workspace").focus({ preventScroll: true });
 }
-function openIntroduction(navigate = true) {
+function openIntroduction(navigate = true, guide = null) {
   if (navigate && !canNavigate()) return;
   ++state.openEpoch;
   saveAgentStartDraft();
   state.current = null; state.supplier = null; state.dirty = false;
+  const guideParams = new URLSearchParams(location.search);
+  state.agentGuide = guide || (!navigate && guideParams.get('section') === 'agents' ? resolveAgentGuide(guideParams) : null);
   showPage('about');
-  $('introduction-workspace').innerHTML = renderIntroduction({principal:state.session?.principal,appearance:document.documentElement.dataset.appearance});
+  $('introduction-workspace').innerHTML = renderIntroduction({principal:state.session?.principal,appearance:document.documentElement.dataset.appearance,guide:state.agentGuide});
   syncWorkspaceAppearance();
   updateUrl(navigate ? 'push' : 'replace');
   window.scrollTo(0, 0);
   $('workspace').focus({preventScroll:true});
 }
 function handleIntroductionGo(event) {
-  const link = event.target.closest('[data-introduction-go]');
+  const link = event.target.closest('[data-introduction-go], [data-agent-guide]');
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault(); openDesk();
+  event.preventDefault();
+  if(link.hasAttribute('data-agent-guide')){
+    const params=new URL(link.href,location.href).searchParams;
+    openIntroduction(true,params.get('section')==='agents'?resolveAgentGuide(params):null);
+    return;
+  }
+  openDesk();
 }
 function applyDeskParams(params) {
   state.deskMode=params.get('mode')==='scenario'?'scenario':'recorded';

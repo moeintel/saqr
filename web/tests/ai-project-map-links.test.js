@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforePublishedCourseMap as readFileSync} from './helpers/before-published-course-map.js';
+import {readBeforeNativeAgentGuide as readFileSync} from './helpers/before-native-agent-guide.js';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 const root=new URL('../../',import.meta.url);
@@ -19,7 +19,7 @@ function render(before,section){
   }
   return context.window.MAAI_PROJECT_WORKSPACE.render({section});
 }
-test('the two map tiles are the only reader markup change across all five document routes',()=>{
+test('historical approval: the two map tiles were the only reader markup change across all five document routes',()=>{
   for(const section of ['implementation','nlp-proposal','appendix','academic','production-proposal']){
     const current=render(false,section),prior=render(true,section);
     const links=current.match(/<nav class="project-reference-links"[\s\S]*?<\/nav>/g);

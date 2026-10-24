@@ -100,24 +100,17 @@ test('source definition matches protected Master bytes, responsibilities, exact 
   assert.deepEqual(architecture.variants,protocol.variants.map(v=>v.label));
 });
 
-test('Market Research explanation is inline, access-controlled and separates current behavior from proposals',()=>{
+test('Settings uses the shared native guide while retaining its research access boundary',()=>{
   const html=render('architecture');
-  assert.match(html,/data-settings-action="research-architecture"[^>]*aria-expanded="false" aria-controls="market-research-architecture"/);
-  assert.match(html,/<section id="market-research-architecture"[^>]*hidden>/);
-  assert.match(html,/Historical proposals remain in versioned reference files/);
+  assert.match(html,/class="agent-guide agent-guide-architecture-view"/);
+  assert.match(html,/<h3 id="agent-guide-title">One case, five specialists<\/h3>/);
+  assert.match(html,/agent=research&amp;mode=architecture/);
+  assert.match(html,/What is built and what remains/);
+  assert.match(html,/Live Outlook correspondence is planned work/);
   assert.doesNotMatch(html,/Tavily|Brave/);
-  assert.match(html,/Built locally · independent quality pending/);
-  assert.match(html,/Fixture work needs an injected offline loader/);
+  assert.match(html,/Independent quality testing/);
   assert.doesNotMatch(html,/<iframe|<dialog/);
-  const researchPanel=html.split('id="market-research-architecture"')[1].split('</section>')[0];
-  assert.doesNotMatch(researchPanel,/<details/);
-  assert.doesNotMatch(render('architecture',{roles:['buyer']}),/id="market-research-architecture"/);
-  const activeLock=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v2.6/SOURCE_LOCK.json',import.meta.url),'utf8'));
-  assert.ok(html.includes('Master Proposal v'+activeLock.referenceVersion+' is the current locked reference'));
-  assert.doesNotMatch(html,/Master Proposal v2\.5 is the current locked reference/);
-  assert.match(html,/How it works technically/);
-  assert.match(html,/Marketing &amp; Media is the first pilot/);
-  assert.match(html,/Local supplier discovery requires an area/);
+  const denied=render('architecture',{roles:['buyer']});assert.match(denied,/Permission required/);assert.doesNotMatch(denied,/agent-guide-title/);
 });
 
 test('expanding Market Research preserves navigation and unsaved state without calling the API',async()=>{

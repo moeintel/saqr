@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-24",
+  "approval": "APPROVAL.json",
+  "files": {
+    "README.md": {
+      "before": "986814d79928b19478f1041c8b00da11b0d056911d059546a98a7de21b110770",
+      "after": "fccd9e996240835230f66626d3bbb2f4e621b12ebbd34666a5e749f6ba202aab"
+    },
+    "docs/REPOSITORY_AUTHORITY.md": {
+      "before": "b0d8d335a6190fdfa099f8292dfee5f888e23f04af4b63677eee91932321826e",
+      "after": "6c1aa9180ac30c20dd15f025582809679bd12b26df405f396338ab2115ca39f3"
+    },
+    "web/src/ai-project/project-workspace.js": {
+      "before": "9846350f6247508076c11b91dd538ff001f0b70a7b45c88d45ff2df52577cd12",
+      "after": "99e7330b04ae79b95b1ebbc551d3e342e2e9a09846ee25a2c1d33d580ed33713"
+    },
+    "web/tests/helpers/before-native-agent-guide.js": {
+      "before": "332f8e46612de6730792e3cdcc43204b3bb19cedd1c103fc48f654fa985970e1",
+      "after": "78cfc91cc41b6f643cb4cc4f276eff1017923eadc9772e3ea67575d722407b55"
+    },
+    "web/tests/agent-guide.test.js": {
+      "before": "586d0b7fc05f777ce4110631b33b002665a17733d9afdb1b614609d789b7aa54",
+      "after": "693b9c81e42f6ac71f91086077595df802e73ca3ef1daf60140b588bb0947773"
+    },
+    "ai-production-course-plan.html": {
+      "before": "467d63ea76b2bc333ed3630e4e7ff10802173d89f58c3a1d868af731d79bf8d6",
+      "after": null
+    }
+  },
+  "new_files": {
+    "course-map.html": "8fdff8ef04d6b1f412a4d59c442df2bd2bdcdd1dc05b677add215667b7d94997",
+    "web/tests/course-map-publication.test.js": "a05d20ddb779c6944f168b8784fdadc3268787d531bcb1b045817635eaac6b13",
+    "web/tests/helpers/before-course-map.js": "d0440bdd0ceb7b259fc94d8fc8c9c0a87cf95c6d30f5fabce71e5f818a653d1a"
+  },
+  "map_source": "docs/reviews/2026-10-22-combined-course-plan/index.html",
+  "asset_policy": "Reuse existing exact CSS, scripts and icon atlas; rebase relative links in the root publication. Saved width keys stay unchanged.",
+  "historical_course_links": "References to old AI Production concepts now open the preserved dated course-priorities source, not the removed root page.",
+  "excluded": [
+    "backend/runtime data/configuration/permissions",
+    "Master/proposal/export/style changes",
+    "map topic copy, choices or percentages",
+    "Git publication"
+  ]
+}

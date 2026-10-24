@@ -12,11 +12,15 @@
 | Which proposal and copies are authoritative? | [Repository authority](docs/REPOSITORY_AUTHORITY.md) |
 | How do both courses map to Saqr? | [Course map](course-map.html) — 98 topics; [implementation plan](docs/reviews/2026-10-23-course-plan-self-audit/plan.html) and [latest execution record](docs/reviews/2026-10-24-course-runtime-completion/index.html) |
 
-## Current position · 23 October 2026
+## Current position · 24 October 2026
 
-- **Built:** local case workflow, five roles, access controls, evidence/offer versions, deterministic commercial checks, controlled sandbox actions, recovery and replaceable model access. Local research also uses hybrid retrieval and TinyBERT under its separate trial approval.
+- **Built:** local case workflow, five roles, access controls, evidence/offer versions, deterministic commercial checks, controlled sandbox actions, recovery and replaceable model access. The later course work adds shared work limits, readiness checks and safe stopping, provider-data permission checks, current-source summaries, case timing/accounting and four executable study variants. Local research uses hybrid retrieval and TinyBERT under its separate trial approval. [Software evidence and remaining work](docs/reviews/2026-10-24-course-runtime-completion/index.html).
 - **Measured:** one bounded Saved-only research test passed complete current review of 26/26 material statements. It returned **Partial**, with two public proposals and two local leads. Handover was unavailable. [Exact result](docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json). This is functional evidence, not independent supplier-quality evidence.
-- **Still missing:** independent language/retrieval labels, complete five-role acceptance coverage, joined full-case time/cost reporting, buyer/team capacity controls, service readiness/drain, target-host recovery and the executable four-arm study. The course plan names the concrete work and exit checks.
+- **Still missing:** independent language/retrieval labels and full-case acceptance evidence; real team membership and limits; complete source, host and human costs; the exact served model revision and accepted processing terms; actual target-host deployment/recovery and measured study/GPU runs. The study runner exists; its 240 main runs have not been completed. The execution record tracks the same 30 tasks without treating code checks as research results.
+
+The local instance completed its controlled backup, migration to `030_runtime_controls` and restart on 24 October. Local dispatch resumed after explicit approval. **Live collection, supplier messages and purchases remain disabled.** The authenticated provider model listing succeeded; inference quality and the exact served revision remain unverified. [Sanitized local-instance record](docs/governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json).
+
+**About → Five agents** now contains the team and all five specialists, each with Explanation and Architecture views. Settings uses the same guide and the six maps follow the locked architecture style. The Course map tile opens the root [98-topic map](course-map.html); its dated coverage percentages are separate from implementation progress.
 
 The active [Master v2.6](docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md) is the intended AI in Production submission, not submitted or faculty approved. The eleven-section course companion is supporting material. Applied NLP has its own dataset and evaluation. Earlier PDFs and PPT keep their previous approved content.
 

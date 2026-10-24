@@ -1,6 +1,6 @@
 // Exact predecessor for dated approval snapshots. Current code is tested directly.
 import assert from 'node:assert/strict';
-import {readBeforePublishedCourseMap as readFileSync} from './before-published-course-map.js';
+import {readBeforeNativeAgentGuide as readFileSync} from './before-native-agent-guide.js';
 import {createHash} from 'node:crypto';
 import {relative,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';

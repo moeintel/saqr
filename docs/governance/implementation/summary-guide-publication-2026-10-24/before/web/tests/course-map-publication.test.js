@@ -1,0 +1,58 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync,readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import vm from 'node:vm';
+const root=new URL('../../',import.meta.url);
+const record='docs/governance/implementation/course-map-main-repo-2026-10-24/';
+const read=name=>readFileSync(new URL(name,root));
+const text=name=>read(name).toString();
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+
+test('the root course map preserves all 98 topic rows, copy, choices and percentages',()=>{
+  const rows=html=>[...html.matchAll(/<tr class="topic-row"[\s\S]*?<\/tr>/g)].map(match=>match[0].replace(/\b(?:href|src)="[^"]*"/g,''));
+  const current=text('course-map.html');
+  const prior=text('docs/reviews/2026-10-22-combined-course-plan/index.html');
+  assert.equal(rows(current).length,98);
+  assert.deepEqual(rows(current),rows(prior));
+  assert.equal((current.match(/data-course="nlp" data-relation/g)||[]).length,47);
+  assert.equal((current.match(/data-course="production" data-relation/g)||[]).length,51);
+  assert.doesNotMatch(current,/ai-production-course-plan\.html/);
+  assert.match(current,/23 October topic snapshot/);
+  assert.match(current,/2026-10-24-course-runtime-completion\/index\.html/);
+  assert.match(current,/2026-10-23-course-plan-self-audit\/plan\.html/);
+  for(const match of current.matchAll(/<(?:script|image|link)\b[^>]*\b(?:src|href)="([^"]+)"/g)){
+    const url=new URL(match[1],'http://saqr.local/');
+    if(url.origin==='http://saqr.local')assert.ok(existsSync(new URL(decodeURIComponent(url.pathname).slice(1),root)),url.pathname);
+  }
+});
+
+test('README, authority and all five project reader routes use the root map',()=>{
+  assert.match(text('README.md'),/\[Course map\]\(course-map\.html\)/);
+  assert.match(text('docs/REPOSITORY_AUTHORITY.md'),/\[Course map\]\(\.\.\/course-map\.html\)/);
+  function render(before,section){
+    const context=vm.createContext({window:{matchMedia:()=>({matches:true})},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
+    for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js']){
+      const path='web/src/ai-project/'+name;
+      vm.runInContext(text(before&&name==='project-workspace.js'?record+'before/'+path:path),context);
+    }
+    return context.window.MAAI_PROJECT_WORKSPACE.render({section});
+  }
+  const old='http://127.0.0.1:51283/docs/reviews/2026-10-22-combined-course-plan/index.html#nlp-week-1';
+  const current='http://127.0.0.1:51283/course-map.html#nlp-week-1';
+  for(const section of ['implementation','nlp-proposal','appendix','academic','production-proposal']){
+    assert.equal(render(false,section),render(true,section).replace(old,current),section+' only course-map destination changes');
+  }
+});
+
+test('the obsolete root entry is removed and every predecessor and protected source remains exact',()=>{
+  assert.equal(existsSync(new URL('ai-production-course-plan.html',root)),false);
+  const scope=JSON.parse(read(record+'SCOPE.json'));
+  for(const [name,entry] of Object.entries(scope.files)){
+    if(entry.after===null)assert.equal(existsSync(new URL(name,root)),false,name);
+    else assert.equal(hash(read(name)),entry.after,name+' approved successor');
+    assert.equal(hash(read(record+'before/'+name)),entry.before,name+' exact predecessor');
+  }
+  for(const [name,digest] of Object.entries(scope.new_files))assert.equal(hash(read(name)),digest,name);
+  for(const [name,digest] of Object.entries(JSON.parse(read(record+'BASELINE.json')).protected))assert.equal(hash(read(name)),digest,name+' protected');
+});

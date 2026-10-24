@@ -15,6 +15,12 @@ The active Master Proposal is `docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-
 - Completed trial-specific Start/Continue allowances, action counts and deadlines below are historical and grant no new execution authority. Durable privacy, access, source, accounting and buyer-authority invariants still apply; later explicit bounded approvals supersede earlier defaults only within their scope.
 - Do not append another full trial narrative to every current guide. Update the current status once and link exact dated governance evidence. Preserve old references and original locks.
 
+### Current local state and publication · 24 October 2026
+
+The controlled local upgrade completed backup/restore verification, migration `030_runtime_controls`, operating configuration 11 and restart. Local dispatch resumed under explicit approval; live collection, supplier messages and purchases remain disabled. The shared provider-data permission guard is implemented; current Data Owner permission and actual processing terms remain required for recorded-data model requests. The authenticated model listing check establishes reachability only.
+
+Use the root `course-map.html` for the preserved 98-topic mapping, the existing 30-task plan for approved additions and its latest execution record for progress. The native About five-agent guide uses the locked architecture style. Current status and the sanitized local-instance snapshot are synchronized in `docs/governance/implementation/summary-guide-publication-2026-10-24/`; older pre-upgrade statements below describe their original snapshots. Two A100 GPUs with 80 GB each are confirmed for planning; actual access, interconnect, model/engine and a finite experiment allowance remain open. The Master, dated course choices and historical approvals are unchanged.
+
 ## Architecture diagram style · locked 21 October 2026
 
 - All new or revised Saqr architecture explanations and diagrams must follow `docs/design/architecture-style/STYLE_LOCK.json` and its hash-pinned `reference.svg` / `reference.png`. Human guide: `docs/design/architecture-style/index.html`.
@@ -772,3 +778,9 @@ Current wire: records-v2 with a fixed end marker and native completeness checks;
 The user's “fic all radically” authorizes the bounded implementation recorded in `docs/governance/implementation/course-runtime-completion-2026-10-24/SCOPE.json`. Current source adds shared native admission (including collection/cache batches), versioned durable drain/readiness, finite provider-data permission, current recorded-source summaries, case measurements and four executable study policies. Preserve original native roles, rights/source/usage controls, all historical unknowns and owner-exit proof. Conservative local limits are engineering choices, not measured capacity, team membership or spending permission.
 
 Master/PDFs, original map/percentages and saved course choices remain unchanged. The private running instance is not migrated or activated by this code publication. Follow the controlled upgrade/runbook; never reopen unknown work automatically. Independent historical files/reviewer remain deferred by Moe, and actual GPU/host/provider terms and finite experimental envelopes are resource gates. Fixture studies, forced-exit and schema/receipt restore checks establish software behavior only. Current evidence/status: `docs/reviews/2026-10-24-course-runtime-completion/index.html` and `docs/implementation-status.md`.
+
+## Native five-agent guide · approved 24 October 2026
+
+The corrected review is approved for integration under About → Five agents, with Settings sharing the same renderer and the AI project entry staying inside the app. All six groups retain Explanation and Architecture views. Use the hash-pinned 21 October architecture style throughout new or revised architecture work: large readable headings, an open vertical flow, selective borders, meaningful branches, a clear result and explicit return routes. Explain technical names in plain language. The original standalone concept page and earlier reviews remain preserved history.
+
+This approval covers the reviewed UI, clear copy, focused tests and required documentation only. It grants no backend behavior, source/provider permission, model execution, runtime migration, live collection, supplier messaging, purchase, proposal/PDF or branding change. Evidence: `docs/governance/implementation/native-five-agent-guide-2026-10-24/`.

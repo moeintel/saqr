@@ -1,0 +1,45 @@
+.agent-guide{--guide-canvas:#f3f0e8;--guide-surface:#fbf9f4;--guide-heading:#173b57;--guide-action:#742d3e;--guide-text:#2b2d2f;--guide-muted:#6d6b67;--guide-line:#d6d8d5;--guide-gold:#89651f;max-width:1160px;margin:0 auto;color:var(--guide-text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;padding:0 0 48px}
+.agent-guide *{box-sizing:border-box}.agent-guide a{color:var(--guide-action);text-underline-offset:4px}.agent-guide :focus-visible{outline:2px solid var(--guide-action);outline-offset:4px}.agent-guide h2,.agent-guide h3,.agent-guide h4,.agent-guide h5{font-family:inherit;font-weight:700;color:var(--guide-heading);letter-spacing:-.025em;line-height:1.3}.agent-guide h2{font-size:30px}.agent-guide h3{font-size:23px}.agent-guide h4,.agent-guide h5{font-size:21px}.agent-guide p{margin:8px 0 0}.agent-guide-breadcrumb{display:flex;gap:12px;align-items:center;font-size:13px;padding:12px 0 20px;color:var(--guide-muted)}.agent-guide-roles{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--guide-line);padding:0 0 14px}.agent-guide-roles a{padding:7px 11px;text-decoration:none;color:var(--guide-heading);border:1px solid transparent;border-radius:4px;font-size:14px}.agent-guide-roles a[aria-current=page]{background:var(--guide-surface);border-color:var(--guide-heading);font-weight:650}.agent-guide-heading{padding:30px 0 24px;border:0;background:none}.agent-guide-heading h2,.agent-guide-heading h3{margin:5px 0 12px;font-size:32px;max-width:30ch}.agent-guide-heading>p:last-child{font-size:18px;max-width:76ch;color:var(--guide-muted)}.agent-guide-eyebrow,.agent-guide-stage-label{font:11px/1.6 SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.065em;color:var(--guide-muted)}.agent-guide-modes{display:flex;gap:26px;border-bottom:1px solid var(--guide-line);margin-bottom:30px}.agent-guide-modes a{padding:8px 0 11px;text-decoration:none;color:var(--guide-muted);border-bottom:2px solid transparent}.agent-guide-modes a[aria-current=page]{color:var(--guide-action);border-color:var(--guide-action);font-weight:650}.agent-guide-reading{max-width:900px;margin:0 auto}.agent-guide-reading>section{margin:0 0 32px}.agent-guide-reading>section>h3,.agent-guide-reading>section>h4{margin:0 0 12px}.agent-guide-reading ul{padding-left:22px}.agent-guide-reading li{margin-bottom:8px}.agent-guide-pairs{margin:0}.agent-guide-pairs>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;padding:16px 0;border-bottom:1px solid var(--guide-line)}.agent-guide-pairs dt{color:var(--guide-heading);font-weight:650}.agent-guide-pairs dd{margin:0}.agent-guide-authority{border-left:3px solid var(--guide-action);padding:8px 0 8px 20px}.agent-guide-shared{border-top:1px solid var(--guide-line);border-bottom:1px solid var(--guide-line);padding:16px 0}.agent-guide-shared summary{cursor:pointer;color:var(--guide-action);font-weight:650}.agent-guide-shared h3,.agent-guide-shared h4{font-size:18px;margin:22px 0 6px}
+/* Match the approved reference: open central stages, selective borders,
+   two real search channels, large type and one clear result. */
+.agent-guide-architecture-view .agent-guide-reading{max-width:1104px}
+.agent-guide-map-heading{padding:0 24px 26px;border:0;background:none}
+.agent-guide-map-heading h3,.agent-guide-map-heading h4{font-size:34px;line-height:1.2;margin:0 0 12px}
+.agent-guide-map-heading>p{font-size:21px;line-height:1.4;color:var(--guide-muted);margin:0}
+.agent-guide-map{background:var(--guide-surface);border:1px solid var(--guide-line);border-radius:9px;margin:0;padding:36px 46px 24px;text-align:center}
+.agent-guide-map h4,.agent-guide-map h5{font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.025em;margin:0 0 10px}
+.agent-guide-map p{font-size:22px;line-height:1.4;color:var(--guide-muted);margin:0 auto;max-width:70ch}
+.agent-guide-start{padding:4px 0 0}
+.agent-guide-map .agent-guide-map-meta,.agent-guide-map-meta{font:12px/1.55 SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.025em;color:var(--guide-muted);margin:4px auto 0;max-width:none}
+.agent-guide-stages{list-style:none;padding:0!important;margin:0}
+.agent-guide-stages>li{position:relative;list-style:none;margin:50px 0 0;padding:12px 0;min-height:94px;border:0;background:none}
+.agent-guide-stages>li:before,.agent-guide-result:before{content:"";position:absolute;width:1px;height:22px;left:50%;top:-36px;background:var(--guide-line)}
+.agent-guide-stages>li:after,.agent-guide-result:after{content:"";position:absolute;width:8px;height:8px;left:calc(50% - 3.5px);top:-21px;border-right:1.5px solid var(--guide-muted);border-bottom:1.5px solid var(--guide-muted);transform:rotate(45deg)}
+.agent-guide-stages>.agent-guide-stage-check{border:1px solid #b9aa8d;border-radius:6px;padding:14px 18px}
+.agent-guide-stages>.agent-guide-stage-optional{border:1px solid var(--guide-line);border-radius:6px;padding:18px}
+.agent-guide-map .agent-guide-stage-detail{font-size:18px;line-height:1.4;margin-top:4px}
+.agent-guide-map .agent-guide-stage-note{font:12px/1.6 SFMono-Regular,Menlo,Consolas,monospace;color:var(--guide-gold);text-transform:uppercase;letter-spacing:.02em;margin-top:10px;max-width:none}
+.agent-guide-stage-label{display:block;margin-bottom:7px}
+.agent-guide-stages>.agent-guide-branch-stage{padding:0}
+.agent-guide-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.agent-guide-branch{min-width:0;min-height:112px;padding:23px 18px;border-radius:7px;display:flex;flex-direction:column;justify-content:center}
+.agent-guide-branch-words{background:#eef2f5}.agent-guide-branch-meaning{background:#f4edef}
+.agent-guide-map .agent-guide-branch p{font-size:21px;max-width:30ch}
+.agent-guide-result{position:relative;border:1px solid var(--guide-heading);border-radius:6px;margin:50px 0 26px;padding:24px 18px}
+.agent-guide-throughout{border-top:1px solid var(--guide-line);padding-top:16px}
+.agent-guide-throughout .agent-guide-map-meta{color:var(--guide-heading)}
+.agent-guide-map .agent-guide-throughout p{font-size:17px;margin-top:8px;max-width:none}
+.agent-guide-map figcaption{color:var(--guide-muted);font-size:13px;line-height:1.5;max-width:78ch;margin:14px auto 0}
+.agent-guide-return{padding:18px 24px 0;background:none;border:0}
+.agent-guide-return h4,.agent-guide-return h5{font-size:18px;margin:0;line-height:1.4}
+.agent-guide-return p{font-size:16px;color:var(--guide-muted)}
+.agent-guide-architecture~section,.agent-guide-architecture~.agent-guide-shared{max-width:900px;margin-left:auto;margin-right:auto}
+.agent-guide-roles a:hover,.agent-guide-modes a:hover{color:var(--guide-action);background:var(--guide-surface)}
+/* Use the current workspace palette in dark appearance; layout and semantics stay identical. */
+[data-appearance=dark] .agent-guide{--guide-canvas:#161f27;--guide-surface:#1e2b35;--guide-heading:#d8e7ef;--guide-action:#e4b7c1;--guide-text:#e7e4dd;--guide-muted:#bcc2c5;--guide-line:#44515b;--guide-gold:#cbb078}
+/* Keep the approved diagram colours legible inside a dark app frame. */
+[data-appearance=dark] .agent-guide-map{--guide-surface:#fbf9f4;--guide-heading:#173b57;--guide-muted:#6d6b67;--guide-line:#d6d8d5;--guide-gold:#89651f}
+@media(max-width:1000px){.agent-guide-roles{gap:4px}.agent-guide-roles a{font-size:13px}.agent-guide-pairs>div{grid-template-columns:160px minmax(0,1fr);gap:18px}}
+@media(prefers-reduced-motion:reduce){.agent-guide *{scroll-behavior:auto!important}}
+
+@media(max-width:1000px){.agent-guide-map{padding-left:30px;padding-right:30px}.agent-guide-map h4,.agent-guide-map h5{font-size:27px}.agent-guide-map p{font-size:20px}}

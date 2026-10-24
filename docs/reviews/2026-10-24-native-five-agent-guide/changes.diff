@@ -1,0 +1,370 @@
+--- a/web/src/agents/guide-architecture.js
++++ b/web/src/agents/guide-architecture.js
+@@ -0,0 +1,20 @@
++// Match the approved composition without treating its old proposed content as authority.
++export const researchArchitecture = {
++  title: 'From request to supplier candidates',
++  subtitle: 'One main flow. Evidence and unanswered questions stay visible.',
++  input: ['Your sourcing request', 'The confirmed need, location, timing and research limits.'],
++  inputNote: 'Saved cases / Private directory / Saved public sources',
++  stages: [
++    {title:'1. Confirm and screen',frame:'check',text:'Requirements · permissions · supported facts',detail:'Exclude proven mismatches. Missing or conflicting facts stay Unknown.'},
++    {branches:[
++      {title:'2A. Word search · BM25',text:'Match words, names and identifiers.',tone:'words'},
++      {title:'2B. Vector search',text:'Find passages with related meanings.',tone:'meaning'},
++    ]},
++    {title:'3. Combine results · RRF',text:'Combine the two ordered search lists.'},
++    {title:'4. TinyBERT evidence ranking',text:'Put the most relevant passages first.',detail:'Local processing under the approved trial settings.'},
++    {title:'5. Further public collection',frame:'optional',text:'Skip this stage unless a separate approved job is needed.',detail:'Add permitted pages to the saved index, then explicitly repeat the search.',note:'Optional · Live collection disabled · Skip this stage when unavailable or unnecessary'},
++    {title:'6. Explain and review',text:'Model Service + source and requirement checks',detail:'Private supplier text and derived private names stay local.'},
++  ],
++  output: ['Supplier candidates with evidence and gaps', 'Requirement checks · sources · unanswered questions · draft supplier questions'],
++  outputNote: 'Ready / Partial / Blocked · You select any transfer to Qualification',
++};
+--- a/web/src/agents/guide-content.js
++++ b/web/src/agents/guide-content.js
+@@ -0,0 +1,136 @@
++// Current explanatory copy. Describes existing work; grants no execution authority.
++export const agentGuide = {
++  team: {
++    name: 'All five agents', title: 'One case, five specialists',
++    summary: 'You describe the purchase. Five specialists keep the requirements, supplier evidence, conversations and offers together. You make the commercial decision.',
++    purpose: 'You can delegate a case or begin with one specialist. Each uses the same saved case. Work can return to an earlier stage when an answer, offer or requirement changes.',
++    outputs: ['A confirmed purchasing brief and clear limits.', 'Supplier options with sources, checks and unanswered questions.', 'Comparable offers and a recommendation with its limitations.'],
++    method: [['Sourcing Brief', 'Clarifies what you need and records the requirements you confirm.'], ['Market Research', 'Finds possible suppliers in permitted sources and explains the evidence behind each lead.'], ['Qualification', 'Checks each supplier against the confirmed requirements. Missing evidence stays unknown.'], ['Outreach & Negotiation', 'Prepares supplier questions and offer discussions within your instructions. Live correspondence remains a separate release step.'], ['Commercial Intelligence', 'Checks offer details, calculates comparable costs and explains the available choice.']],
++    returns: [['Unclear need', 'Return to you before changing a material requirement.'], ['Missing supplier fact', 'Save a specific question for Outreach; use the recorded answer when work continues.'], ['Changed offer or evidence', 'Repeat the affected checks before relying on an earlier result.']],
++    boundary: 'You approve material requirement changes, exceptions and commercial commitments. Saqr cannot award, sign, pay or purchase on your behalf.',
++    built: 'The five roles share saved cases, evidence, permissions and usage records. They are responsibilities within one system; the diagram does not mean five model services run at once.',
++    pending: 'Independent quality testing, real supplier confirmations and checks on the machine chosen for deployment remain outstanding. Live Outlook correspondence is planned work.',
++    start: ['Your purchasing need', 'Scope, timing, requirements and limits that you confirm.'],
++    steps: [
++      ['Sourcing Brief', 'Confirm the need', 'Save the brief and the buyer’s instructions. Important ambiguity returns to the buyer.'],
++      ['Market Research', 'Find options and evidence', 'Search permitted saved sources first. Further collection needs a separate approval with fixed limits.'],
++      ['Qualification', 'Check each requirement', 'Record pass, fail or unknown with the supporting source. A promising lead is not a qualified supplier.'],
++      ['Outreach & Negotiation', 'Resolve supplier questions', 'Prepare controlled questions and review recorded replies. A changed answer can return work to Research or Qualification.'],
++      ['Commercial Intelligence', 'Compare the available offers', 'Check terms, totals and unresolved conditions. Explain what the evidence supports.'],
++    ],
++    result: ['A supported or explicitly incomplete decision package', 'You decide whether to proceed, ask for more information or stop.'],
++    loop: 'New supplier information returns to Research or Qualification. A revised offer returns to Commercial Intelligence. A material requirement change returns to you, then to every affected check.',
++    example: 'For an event photography purchase, the brief records the venue, date, hours and deliverables. Research finds leads; Qualification checks their evidence; Outreach prepares missing questions; Commercial Intelligence compares supported offers. Missing availability or price remains visible.',
++  },
++  brief: {
++    name: 'Sourcing Brief', title: 'Sourcing Brief Agent',
++    summary: 'Turns a purchasing need into clear requirements and the content suppliers need to quote.',
++    purpose: 'Helps you describe the work, location, timing, quantities and expected result. It separates what you confirmed from suggestions and unanswered questions.',
++    outputs: ['A saved purchasing brief and confirmed requirements.', 'A supplier request package with the relevant scope and conditions.', 'Open buyer questions and the limits for later work.'],
++    method: [['Read the request', 'Use the buyer’s words and any permitted supporting documents.'], ['Identify missing decisions', 'Ask about details that would materially change the purchase.'], ['Prepare the brief', 'Propose clear requirements, deliverables and supplier questions.'], ['Buyer confirms', 'Save the confirmed version before dependent sourcing work.']],
++    returns: [['Material ambiguity', 'Ask the buyer; a model suggestion cannot become a confirmed fact.'], ['Changed requirement', 'Save the new confirmed version and repeat the checks that depend on it.']],
++    boundary: 'The buyer confirms the purchasing need and authority. Interpreted wording cannot silently change either.',
++    built: 'Request interpretation, direct entry, saved requirements and revisions are implemented. External interpretation also requires current permission to send the selected case data to the model provider.',
++    pending: 'Accuracy across independently reviewed, varied purchasing documents remains to be established.',
++    start: ['A purchasing request', 'Buyer wording and permitted supporting documents.'],
++    steps: [
++      ['Buyer input', 'Read what is needed', 'Keep stated facts, proposed wording and missing information separate.'],
++      ['Brief preparation', 'Make the requirement clear', 'Describe scope, quantity, timing, deliverables and the conditions that matter.'],
++      ['Required decision', 'Resolve important gaps', 'Ask the buyer before filling a material gap or changing a requirement.'],
++      ['Buyer confirmation', 'Save the agreed brief', 'Record the confirmed requirements, instructions and limits as a new version.'],
++      ['Specialist work', 'Use the confirmed request', 'Research and later supplier questions use that same saved version.'],
++    ],
++    result: ['A clear, confirmed sourcing brief', 'A shared basis for research, supplier checks and quotations.'],
++    loop: 'If the buyer changes a material requirement, return to confirmation and repeat all affected supplier and offer checks. Earlier versions remain available for inspection.',
++    example: '“Photograph our event” becomes a proposed scope with venue, date, coverage hours and deliverables. If the date or required outputs are missing, they stay questions until the buyer answers.',
++  },
++  research: {
++    name: 'Market Research', title: 'Market Research Agent',
++    summary: 'Finds plausible suppliers and explains their apparent fit using permitted evidence.',
++    purpose: 'Starts with the confirmed need and searches accessible saved cases, the private directory and saved public sources. It keeps supplier statements, historical records and its interpretation distinct.',
++    outputs: ['Candidate suppliers with exact supporting passages.', 'Requirement-by-requirement findings and unresolved facts.', 'Questions for the buyer or supplier, plus a clear research outcome.'],
++    method: [['Confirm the research scope', 'Freeze what the investigation is allowed to examine and its fixed limits.'], ['Search saved sources first', 'Check current access, source dates and relevance before selecting evidence.'], ['Investigate gaps', 'Use a suitable source for each question. Further public collection requires separate review and approval.'], ['Review the findings', 'Check every material final statement against its exact evidence. A complete review can still return a partial answer.']],
++    returns: [['Buyer information is missing', 'Ask the buyer when it changes the search.'], ['Only the supplier can answer', 'Save a targeted question for Outreach. No automatic message is authorized.'], ['Evidence or access changes', 'Stop affected work and reassess the saved sources before continuing.']],
++    boundary: 'A search match does not prove capability, availability or qualification. The buyer selects any handoff to Qualification; incomplete or outdated findings cannot become a ready result.',
++    built: 'Saved-source search, local word and meaning matching, local passage reordering, investigations with fixed limits and complete final text-support review are implemented. Private directory text and derived private names stay local in Market Research.',
++    pending: 'Independent relevance and coverage testing remain outstanding. The last saved-source functional trial returned Partial: five suitable suppliers were not established, and no handover was available.',
++    start: ['A confirmed research request', 'Scope, requirements, access, time and usage limits.'],
++    steps: [
++      ['Saved sources first', 'Check what is already available', 'Search accessible case records, private directory records and saved public pages. Old or undated evidence keeps its limits.'],
++      ['Local search', 'Find relevant passages', 'Word matching and meaning matching offer different ways to find evidence. Their results are combined and may be reordered locally.'],
++      ['Evidence checks', 'Check each material condition', 'Keep the source, date and exact passage. Missing supplier-only facts become saved questions.'],
++      ['Optional work · currently disabled locally', 'Request further public collection', 'Skip this stage when saved evidence is sufficient or collection is unavailable. Otherwise, review a separate job with fixed limits and explicitly search its saved results again.'],
++      ['Final review', 'Review the whole answer', 'Check every material statement against current evidence within the original allowance. Failed or incomplete review blocks handoff.'],
++    ],
++    result: ['Supplier findings with evidence and visible gaps', 'Ready, Partial or Blocked describes the saved result; it is not supplier qualification.'],
++    loop: 'If permitted new sources or supplier answers arrive, explicitly search again and repeat every affected check. Stop or return an incomplete answer when the original limits are reached; an old allowance never resets itself.',
++    example: 'A saved service page can support “advertises event photography.” It cannot, by itself, establish availability on the required date. That needs suitable current evidence or a supplier answer.',
++    searchDetail: 'Word search uses BM25. Local meaning search uses the reviewed encoder. Fixed reciprocal-rank fusion combines the two result lists; the approved local trial can use TinyBERT to reorder the passages. Access checks run first. These are search methods, not supplier approval or independent quality results.',
++  },
++  qualification: {
++    name: 'Qualification', title: 'Qualification Agent',
++    summary: 'Checks each supplier against the buyer’s confirmed requirements and the evidence available.',
++    purpose: 'Makes supplier checks explicit. Each mandatory condition needs the right source, a current date where required and a result that can be explained.',
++    outputs: ['Pass, fail or unknown for each required condition.', 'The source and reason behind each result.', 'Missing facts and the questions or checks needed next.'],
++    method: [['Read confirmed requirements', 'Use the current saved version and the supplier being checked.'], ['Match relevant evidence', 'Check identity, source suitability, dates and permissions.'], ['Apply the rules', 'Use explicit comparisons. Missing or conflicting support stays unknown.'], ['Save the assessment', 'Keep the results with the case and expose the conditions that block progress.']],
++    returns: [['Evidence is missing or unsuitable', 'Return to Research or prepare a supplier question through Outreach.'], ['A requirement or source changes', 'Repeat the affected assessment; an earlier pass is not permanent.']],
++    boundary: 'A model suggestion cannot approve a supplier or waive a buyer requirement. The buyer owns exceptions and commercial decisions.',
++    built: 'Rule-based requirement checks and saved evidence-linked assessments are implemented. The result is limited to the conditions and sources actually checked.',
++    pending: 'Real supplier confirmations and independently measured condition accuracy remain outstanding.',
++    start: ['A supplier and the current requirements', 'Use the same saved case, identity and source evidence.'],
++    steps: [
++      ['Requirements', 'Identify every required condition', 'Use the buyer-confirmed version. Do not convert an internal preference into a supplier fact.'],
++      ['Evidence', 'Find the right support', 'Check source, identity, permission and date for each condition.'],
++      ['Rule checks', 'Record pass, fail or unknown', 'Apply the saved comparison rule. Missing and conflicting facts remain visible.'],
++      ['Gaps', 'Route the unanswered questions', 'Research checks suitable sources; Outreach prepares supplier-only questions.'],
++      ['Current assessment', 'Save and recheck before progress', 'Changed requirements or evidence require a fresh assessment.'],
++    ],
++    result: ['An explained supplier assessment', 'Every result keeps its evidence and the conditions still unresolved.'],
++    loop: 'A new supplier answer returns to evidence matching and rule checks. A changed purchasing condition returns to the current confirmed brief before the affected supplier is reassessed.',
++    example: 'If a required certificate is absent, the result is Unknown, with a question for the supplier. A statement that the company “works with major clients” does not replace the required certificate.',
++  },
++  outreach: {
++    name: 'Outreach & Negotiation', title: 'Outreach & Negotiation Agent',
++    summary: 'Prepares supplier questions and offer discussions within the buyer’s instructions.',
++    purpose: 'Uses the confirmed request, saved supplier questions and current offer terms. It keeps messages, replies and revisions in the same case.',
++    outputs: ['Requests for quotation and specific clarification drafts.', 'Recorded replies, follow-up status and offer revisions.', 'Questions or exceptions that need the buyer’s decision.'],
++    method: [['Prepare the message', 'Use the current brief, supplier and unresolved questions.'], ['Check permission and limits', 'Check the allowed action, recipient, follow-ups and negotiation rounds before any delivery.'], ['Review recorded replies', 'Keep the original message and the facts it supports.'], ['Return updated information', 'Send new evidence to Research, Qualification or Commercial Intelligence for fresh checks.']],
++    returns: [['The discussion exceeds the buyer’s limits', 'Ask the buyer before proceeding.'], ['A reply changes a supplier fact or offer', 'Repeat the affected supplier or commercial check.'], ['Delivery is uncertain', 'Retain the attempt and inspect its result before sending again.']],
++    boundary: 'Supplier contact requires the current delivery controls and buyer instructions. Saqr cannot accept a contract, award work or commit money.',
++    built: 'Controlled drafts, sandbox delivery, follow-up limits and recorded reply checks are implemented. Live supplier messages are disabled in this local instance.',
++    pending: 'Live Outlook integration, approved recipients and a separately authorized live rehearsal remain planned work.',
++    start: ['A confirmed request and supplier question', 'Use the selected supplier, current terms and buyer instructions.'],
++    steps: [
++      ['Draft', 'Prepare the supplier message', 'Ask a specific question or request an offer against the confirmed scope.'],
++      ['Required checks', 'Check recipient, permission and limits', 'A draft or model reply cannot authorize delivery.'],
++      ['Delivery boundary · live messages disabled', 'Use the permitted delivery channel', 'The current build supports controlled sandbox delivery. Live Outlook correspondence needs separate implementation and approval.'],
++      ['Recorded reply', 'Review the answer and revisions', 'Keep the original message, dates, supporting passages and unresolved points.'],
++      ['Next check', 'Return the answer to the right specialist', 'Research revisits findings, Qualification repeats conditions, and Commercial Intelligence checks revised offers.'],
++    ],
++    result: ['An inspectable exchange and a clear next step', 'Updated evidence, a revised offer, a saved question or a decision for the buyer.'],
++    loop: 'A follow-up or further negotiation round must fit the original confirmed limits. Changed requirements return to the buyer. An uncertain send is investigated before any retry.',
++    example: 'A supplier omits travel costs. Outreach prepares a question asking whether travel is included. The recorded reply goes back to Commercial Intelligence before the offers are compared again.',
++  },
++  commercial: {
++    name: 'Commercial Intelligence', title: 'Commercial Intelligence Agent',
++    summary: 'Checks offer details, compares supported costs and explains the available decision.',
++    purpose: 'Keeps quantities, coverage, exclusions, validity and price conditions visible. It compares offers against the same confirmed purchasing need.',
++    outputs: ['Structured offer terms linked to source passages.', 'Checked calculations and an explained comparison.', 'A recommendation with missing terms, assumptions and buyer decisions visible.'],
++    method: [['Read the offers', 'Keep original documents, exact terms and later revisions.'], ['Check the figures', 'Calculate supported quantities, rates, fees, discounts and tax with explicit arithmetic.'], ['Check comparability', 'Apply mandatory conditions before price and preferences. Keep unknown currency or charging bases unresolved.'], ['Explain the choice', 'Show the result and its limitations using current evidence.']],
++    returns: [['A price basis or term is missing', 'Prepare a specific clarification through Outreach.'], ['An offer or requirement changes', 'Recalculate and repeat the affected comparison.']],
++    boundary: 'The buyer chooses the supplier and owns every commercial commitment. A recommendation cannot award, purchase, sign or pay.',
++    built: 'Offer extraction, source checks, exact decimal calculations and same-currency comparisons are implemented. Supported historical price information can provide context; it does not prove a current market price.',
++    pending: 'Independent decision-package quality and measured buyer benefit remain outstanding. No automatic external pricing benchmark is established.',
++    start: ['Current offers and confirmed requirements', 'Include source documents, revisions and the buyer’s preferences.'],
++    steps: [
++      ['Offer reading', 'Keep each term with its source', 'Separate quoted facts, interpretations, exclusions and unanswered questions.'],
++      ['Calculations', 'Check the supported arithmetic', 'Use explicit quantities, rates and charging bases. Do not invent a missing currency or tax basis.'],
++      ['Requirement checks', 'Check what can be compared', 'Apply mandatory conditions first. Incomplete or outdated support remains visible.'],
++      ['Comparison', 'Compare equivalent terms', 'Use supported same-currency totals and the buyer’s stated preferences.'],
++      ['Recommendation', 'Explain the available choice', 'Show the basis, limitations and any clarification needed before a decision.'],
++    ],
++    result: ['An explained commercial decision package', 'The buyer can decide, request clarification or stop.'],
++    loop: 'Missing terms return to Outreach. A revised offer returns to source checks and calculations. Changed requirements repeat the affected supplier and offer checks.',
++    example: 'Two photography offers quote different coverage hours. The comparison shows that difference and any missing extra-hour rate. It cannot call the lower headline price the better offer without checking equivalent coverage.',
++  },
++};
+--- a/web/src/agents/guide.css
++++ b/web/src/agents/guide.css
+@@ -0,0 +1,43 @@
++.agent-guide{--guide-canvas:#f3f0e8;--guide-surface:#fbf9f4;--guide-heading:#173b57;--guide-action:#742d3e;--guide-text:#2b2d2f;--guide-muted:#6d6b67;--guide-line:#d6d8d5;--guide-gold:#89651f;max-width:1160px;margin:0 auto;color:var(--guide-text);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;padding:0 0 48px}
++.agent-guide *{box-sizing:border-box}.agent-guide a{color:var(--guide-action);text-underline-offset:4px}.agent-guide :focus-visible{outline:2px solid var(--guide-action);outline-offset:4px}.agent-guide h2,.agent-guide h3,.agent-guide h4,.agent-guide h5{color:var(--guide-heading);letter-spacing:-.025em;line-height:1.3}.agent-guide h2{font-size:30px}.agent-guide h3{font-size:23px}.agent-guide h4,.agent-guide h5{font-size:21px}.agent-guide p{margin:8px 0 0}.agent-guide-breadcrumb{display:flex;gap:12px;align-items:center;font-size:13px;padding:12px 0 20px;color:var(--guide-muted)}.agent-guide-roles{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--guide-line);padding:0 0 14px}.agent-guide-roles a{padding:7px 11px;text-decoration:none;color:var(--guide-heading);border:1px solid transparent;border-radius:4px;font-size:14px}.agent-guide-roles a[aria-current=page]{background:var(--guide-surface);border-color:var(--guide-heading);font-weight:650}.agent-guide-heading{padding:30px 0 24px;border:0;background:none}.agent-guide-heading h2,.agent-guide-heading h3{margin:5px 0 12px;font-size:32px;max-width:30ch}.agent-guide-heading>p:last-child{font-size:18px;max-width:76ch;color:var(--guide-muted)}.agent-guide-eyebrow,.agent-guide-stage-label{font:11px/1.6 SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.065em;color:var(--guide-muted)}.agent-guide-modes{display:flex;gap:26px;border-bottom:1px solid var(--guide-line);margin-bottom:30px}.agent-guide-modes a{padding:8px 0 11px;text-decoration:none;color:var(--guide-muted);border-bottom:2px solid transparent}.agent-guide-modes a[aria-current=page]{color:var(--guide-action);border-color:var(--guide-action);font-weight:650}.agent-guide-reading{max-width:900px;margin:0 auto}.agent-guide-reading>section{margin:0 0 32px}.agent-guide-reading>section>h3,.agent-guide-reading>section>h4{margin:0 0 12px}.agent-guide-reading ul{padding-left:22px}.agent-guide-reading li{margin-bottom:8px}.agent-guide-pairs{margin:0}.agent-guide-pairs>div{display:grid;grid-template-columns:190px minmax(0,1fr);gap:24px;padding:16px 0;border-bottom:1px solid var(--guide-line)}.agent-guide-pairs dt{color:var(--guide-heading);font-weight:650}.agent-guide-pairs dd{margin:0}.agent-guide-authority{border-left:3px solid var(--guide-action);padding:8px 0 8px 20px}.agent-guide-shared{border-top:1px solid var(--guide-line);border-bottom:1px solid var(--guide-line);padding:16px 0}.agent-guide-shared summary{cursor:pointer;color:var(--guide-action);font-weight:650}.agent-guide-shared h3,.agent-guide-shared h4{font-size:18px;margin:22px 0 6px}
++/* Match the approved reference: open central stages, selective borders,
++   two real search channels, large type and one clear result. */
++.agent-guide-architecture-view .agent-guide-reading{max-width:1104px}
++.agent-guide-map-heading{padding:0 24px 26px;border:0;background:none}
++.agent-guide-map-heading h3,.agent-guide-map-heading h4{font-size:34px;line-height:1.2;margin:0 0 12px}
++.agent-guide-map-heading>p{font-size:21px;line-height:1.4;color:var(--guide-muted);margin:0}
++.agent-guide-map{background:var(--guide-surface);border:1px solid var(--guide-line);border-radius:9px;margin:0;padding:36px 46px 24px;text-align:center}
++.agent-guide-map h4,.agent-guide-map h5{font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.025em;margin:0 0 10px}
++.agent-guide-map p{font-size:22px;line-height:1.4;color:var(--guide-muted);margin:0 auto;max-width:70ch}
++.agent-guide-start{padding:4px 0 0}
++.agent-guide-map .agent-guide-map-meta,.agent-guide-map-meta{font:12px/1.55 SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase;letter-spacing:.025em;color:var(--guide-muted);margin:4px auto 0;max-width:none}
++.agent-guide-stages{list-style:none;padding:0!important;margin:0}
++.agent-guide-stages>li{position:relative;list-style:none;margin:50px 0 0;padding:12px 0;min-height:94px;border:0;background:none}
++.agent-guide-stages>li:before,.agent-guide-result:before{content:"";position:absolute;width:1px;height:22px;left:50%;top:-36px;background:var(--guide-line)}
++.agent-guide-stages>li:after,.agent-guide-result:after{content:"";position:absolute;width:8px;height:8px;left:calc(50% - 3.5px);top:-21px;border-right:1.5px solid var(--guide-muted);border-bottom:1.5px solid var(--guide-muted);transform:rotate(45deg)}
++.agent-guide-stages>.agent-guide-stage-check{border:1px solid #b9aa8d;border-radius:6px;padding:14px 18px}
++.agent-guide-stages>.agent-guide-stage-optional{border:1px solid var(--guide-line);border-radius:6px;padding:18px}
++.agent-guide-map .agent-guide-stage-detail{font-size:18px;line-height:1.4;margin-top:4px}
++.agent-guide-map .agent-guide-stage-note{font:12px/1.6 SFMono-Regular,Menlo,Consolas,monospace;color:var(--guide-gold);text-transform:uppercase;letter-spacing:.02em;margin-top:10px;max-width:none}
++.agent-guide-stage-label{display:block;margin-bottom:7px}
++.agent-guide-stages>.agent-guide-branch-stage{padding:0}
++.agent-guide-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
++.agent-guide-branch{min-width:0;min-height:112px;padding:23px 18px;border-radius:7px;display:flex;flex-direction:column;justify-content:center}
++.agent-guide-branch-words{background:#eef2f5}.agent-guide-branch-meaning{background:#f4edef}
++.agent-guide-map .agent-guide-branch p{font-size:21px;max-width:30ch}
++.agent-guide-result{position:relative;border:1px solid var(--guide-heading);border-radius:6px;margin:50px 0 26px;padding:24px 18px}
++.agent-guide-throughout{border-top:1px solid var(--guide-line);padding-top:16px}
++.agent-guide-throughout .agent-guide-map-meta{color:var(--guide-heading)}
++.agent-guide-map .agent-guide-throughout p{font-size:17px;margin-top:8px;max-width:none}
++.agent-guide-map figcaption{color:var(--guide-muted);font-size:13px;line-height:1.5;max-width:78ch;margin:14px auto 0}
++.agent-guide-return{padding:18px 24px 0;background:none;border:0}
++.agent-guide-return h4,.agent-guide-return h5{font-size:18px;margin:0;line-height:1.4}
++.agent-guide-return p{font-size:16px;color:var(--guide-muted)}
++.agent-guide-architecture~section,.agent-guide-architecture~.agent-guide-shared{max-width:900px;margin-left:auto;margin-right:auto}
++.agent-guide-roles a:hover,.agent-guide-modes a:hover{color:var(--guide-action);background:var(--guide-surface)}
++/* Use the current workspace palette in dark appearance; layout and semantics stay identical. */
++[data-appearance=dark] .agent-guide{--guide-canvas:#161f27;--guide-surface:#1e2b35;--guide-heading:#d8e7ef;--guide-action:#e4b7c1;--guide-text:#e7e4dd;--guide-muted:#bcc2c5;--guide-line:#44515b;--guide-gold:#cbb078}
++@media(max-width:1000px){.agent-guide-roles{gap:4px}.agent-guide-roles a{font-size:13px}.agent-guide-pairs>div{grid-template-columns:160px minmax(0,1fr);gap:18px}}
++@media(prefers-reduced-motion:reduce){.agent-guide *{scroll-behavior:auto!important}}
++
++@media(max-width:1000px){.agent-guide-map{padding-left:30px;padding-right:30px}.agent-guide-map h4,.agent-guide-map h5{font-size:27px}.agent-guide-map p{font-size:20px}}
+--- a/web/src/agents/guide.js
++++ b/web/src/agents/guide.js
+@@ -0,0 +1,28 @@
++import {agentGuide} from './guide-content.js';
++import {researchArchitecture} from './guide-architecture.js';
++
++const escape = value => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
++export function resolveAgentGuide(params = new URLSearchParams()) {
++  return {group:Object.hasOwn(agentGuide,params.get('agent'))?params.get('agent'):'team',mode:params.get('mode')==='architecture'?'architecture':'explanation'};
++}
++export function agentGuideUrl(group='team',mode='explanation') {
++  const route=resolveAgentGuide(new URLSearchParams({agent:group,mode}));
++  return '/?'+new URLSearchParams({view:'about',section:'agents',agent:route.group,mode:route.mode});
++}
++export function renderAgentGuide(options = {}) {
++  const {group,mode}=resolveAgentGuide(new URLSearchParams({agent:options.group||'team',mode:options.mode||'explanation'}));
++  const item=agentGuide[group],level=options.headingLevel===3?3:2;
++  const heading=(depth,title,id='')=>`<h${level+depth}${id?` id="${id}"`:''}>${escape(title)}</h${level+depth}>`;
++  const pairs=rows=>`<dl class="agent-guide-pairs">${rows.map(([name,text])=>`<div><dt>${escape(name)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl>`;
++  const architecture=()=>{
++    const titles={team:'From purchasing need to buyer decision',brief:'From request to confirmed brief',qualification:'From supplier evidence to checked requirements',outreach:'From supplier question to recorded answer',commercial:'From quotations to an explained comparison'};
++    const map=group==='research'?researchArchitecture:{
++      title:titles[group],subtitle:'One main flow. Decisions and unanswered questions stay visible.',input:item.start,
++      stages:item.steps.map(([label,title,text],index)=>({title:`${index+1}. ${title}`,text,label:group==='team'?label:'',frame:index===0?'check':group==='outreach'&&index===2?'optional':'',note:group==='outreach'&&index===2?'Live supplier messages disabled':''})),output:item.result,
++    };
++    const stage=part=>part.branches?`<li class="agent-guide-branch-stage"><div class="agent-guide-branches" role="group" aria-label="Two local search methods">${part.branches.map(branch=>`<div class="agent-guide-branch agent-guide-branch-${branch.tone}">${heading(2,branch.title)}<p>${escape(branch.text)}</p></div>`).join('')}</div></li>`:`<li class="agent-guide-stage${part.frame?' agent-guide-stage-'+part.frame:''}">${part.label?`<span class="agent-guide-stage-label">${escape(part.label)}</span>`:''}${heading(2,part.title)}<p>${escape(part.text)}</p>${part.detail?`<p class="agent-guide-stage-detail">${escape(part.detail)}</p>`:''}${part.note?`<p class="agent-guide-stage-note">${escape(part.note)}</p>`:''}</li>`;
++    return `<section class="agent-guide-architecture" aria-labelledby="agent-guide-map-title"><header class="agent-guide-map-heading">${heading(1,map.title,'agent-guide-map-title')}<p>${escape(map.subtitle)}</p></header><figure class="agent-guide-map" aria-labelledby="agent-guide-map-title" aria-describedby="agent-guide-map-caption"><div class="agent-guide-start">${heading(2,map.input[0])}<p>${escape(map.input[1])}</p>${map.inputNote?`<p class="agent-guide-map-meta">${escape(map.inputNote)}</p>`:''}</div><ol class="agent-guide-stages">${map.stages.map(stage).join('')}</ol><div class="agent-guide-result">${heading(2,map.output[0])}<p>${escape(map.output[1])}</p>${map.outputNote?`<p class="agent-guide-stage-detail">${escape(map.outputNote)}</p>`:''}</div><div class="agent-guide-throughout"><span class="agent-guide-map-meta">Applies throughout</span><p>Access · source dates · saved progress · original limits · buyer authority</p></div><figcaption id="agent-guide-map-caption">Read from top to bottom. Stages can repeat when information changes.${group==='research'?' The two search methods are combined; their placement does not imply simultaneous execution.':''}</figcaption></figure><aside class="agent-guide-return" aria-labelledby="agent-guide-return-title">${heading(2,'When work returns','agent-guide-return-title')}<p>${escape(item.loop)}</p></aside></section>`;
++  };
++  const explanation=()=>`<section aria-labelledby="agent-guide-purpose">${heading(1,'What this covers','agent-guide-purpose')}<p>${escape(item.purpose)}</p></section><section aria-labelledby="agent-guide-outputs">${heading(1,'What you receive','agent-guide-outputs')}<ul>${item.outputs.map(text=>`<li>${escape(text)}</li>`).join('')}</ul></section><section aria-labelledby="agent-guide-method">${heading(1,'How it works','agent-guide-method')}${pairs(item.method)}</section><section aria-labelledby="agent-guide-questions">${heading(1,'When an answer is missing or changes','agent-guide-questions')}${pairs(item.returns)}</section><section aria-labelledby="agent-guide-example">${heading(1,'Example','agent-guide-example')}<p>${escape(item.example)}</p></section>`;
++  return `<article class="agent-guide agent-guide-${mode==='architecture'?'architecture-view':'explanation-view'}" aria-labelledby="agent-guide-title"><nav class="agent-guide-breadcrumb" aria-label="About Saqr"><a href="/?view=about" data-agent-guide>About Saqr</a><span aria-hidden="true">/</span><span>Five agents</span></nav><nav class="agent-guide-roles" aria-label="Choose a specialist">${Object.entries(agentGuide).map(([id,role])=>`<a href="${escape(agentGuideUrl(id,mode))}" data-agent-guide${id===group?' aria-current="page"':''}>${escape(role.name)}</a>`).join('')}</nav><header class="agent-guide-heading"><p class="agent-guide-eyebrow">${group==='team'?'Shared sourcing case':'Specialist responsibility'}</p>${heading(0,item.title,'agent-guide-title')}<p>${escape(item.summary)}</p></header><nav class="agent-guide-modes" aria-label="Guide view">${[['explanation','Explanation'],['architecture','Architecture']].map(([value,label])=>`<a href="${escape(agentGuideUrl(group,value))}" data-agent-guide${mode===value?' aria-current="page"':''}>${label}</a>`).join('')}</nav><div class="agent-guide-reading">${mode==='architecture'?architecture():explanation()}<section class="agent-guide-authority" aria-labelledby="agent-guide-authority">${heading(1,'The buyer decides','agent-guide-authority')}<p>${escape(item.boundary)}</p></section><section aria-labelledby="agent-guide-status">${heading(1,'What is built and what remains','agent-guide-status')}<p><strong>Built:</strong> ${escape(item.built)}</p><p><strong>Still to establish:</strong> ${escape(item.pending)}</p></section><details class="agent-guide-shared"><summary>Shared support and technical terms</summary>${heading(1,'The same case throughout')}<p>Requirements, evidence, supplier questions, offers and earlier versions stay together. Current access, source dates and buyer instructions are checked before affected work continues.</p>${heading(1,'One shared Model Service')}<p>Language interpretation and permitted reasoning use the shared Model Service. Sending case data to an external provider requires current approval for that data, task and receiving service. Code checks permission, limits, calculations and allowed actions.</p>${heading(1,'Context checks')}<p>Where connected, the Adaptive Context Controller (ACC) checks whether the working information needs attention. It can continue, retrieve relevant evidence, rebuild the working context, revise the proposed action, ask for clarification, refer a decision to a person or stop. The workflow still checks whether an action is allowed. Not every current path calls this controller.</p>${item.searchDetail?`${heading(1,'Local search methods')}<p>${escape(item.searchDetail)}</p>`:''}<p>This guide explains the current build. It starts no collection, model request, message or purchase.</p></details></div></article>`;
++}
+--- a/web/src/ai-project/project-workspace.js
++++ b/web/src/ai-project/project-workspace.js
+@@ -580,7 +580,7 @@
+     const exportLabel=['implementation','academic','production-proposal'].includes(active)?'PREVIOUS PDF':'DOWNLOAD PDF';
+     const headerDownload=download(i,implementationActive?'full':productionActive?'production':nlpProposalActive?'nlp':active==='appendix'?'appendix':active==='academic'?'academic':'full',exportLabel).replace('</button>','</button><button type="button" class="sourcing-button" data-project-ppt="/src/ai-project/autonomous-sourcing-presentation.pptx" data-pdf-filename="autonomous-sourcing-presentation.pptx"><span data-pdf-label>'+'PREVIOUS PPT'+'</span><span data-pdf-icon aria-hidden="true">↓</span></button>');
+     return `<section class="tool-view sourcing-workspace" data-sourcing-workspace data-reading-layout="single-column" data-header-design="proposal-locked" data-project-square-shell="a4" data-active-panel="${active}" data-document-context="${implementationActive?'full':productionActive?'production-proposal':nlpProposalActive?'nlp-proposal':'full'}" data-production-export="${new URLSearchParams(location.search).has('productionPdf')}" data-production-pdf="${productionActive||new URLSearchParams(location.search).has('productionPdf')}" data-project-id="${i.slug}" aria-labelledby="projects-title">
+-      <header class="sourcing-header"><div class="sourcing-hero"><div class="sourcing-title-block"><h1 id="projects-title" tabindex="-1">${titleMarkup}</h1><div class="sourcing-header-abstract" aria-hidden="true"><img src="${assetUrl('/src/ai-project/assets/proposal-artwork/sourcing-header-ai-convergence-2026-09-29.png')}" alt="" decoding="async"></div><div class="sourcing-header-details"><p class="sourcing-subtitle" data-product-identity><strong>${esc(f.productDescriptor)}</strong><br><strong>Formal research title:</strong> ${esc(f.label)}</p><p class="sourcing-subtitle" data-proposal-subtitle>${esc(metadata.Subtitle)}</p><div class="sourcing-header-meta"><div class="sourcing-header-byline"><div class="sourcing-header-author"><p data-proposal-author><strong>Student<span class="sourcing-meta-colon">:</span></strong> ${esc(metadata.Author)}</p><p data-proposal-semester><strong>Semester<span class="sourcing-meta-colon">:</span></strong> Fall 2026 &amp; Capstone</p><p data-proposal-final-semester><strong>Final project:</strong> Next semester</p></div>${P.workstreams.filter(w=>['nlp','production'].includes(w.id)).map(w=>`<div class="sourcing-header-course" data-header-course="${w.id}"><a href="${esc(w.requirementsSource)}" aria-label="${esc(w.code+' '+w.course+' syllabus')}" data-header-course-code>${w.id==='nlp'?'Applied NLP':'AI in Production'}<span class="sourcing-meta-colon">:</span></a><p class="sourcing-header-course-name">${esc(w.course)}</p><p class="sourcing-header-instructor" data-header-instructor>${esc(w.owner)}</p></div>`).join('')}${headerDownload}</div><p class="sourcing-header-status" data-proposal-status data-default-status="${esc(metadata.Status)}"><strong>Status:</strong> ${esc(documentStatus(active,metadata.Status))}</p></div><div class="sourcing-header-actions" aria-label="Project controls"><div class="sourcing-tabs" role="tablist" aria-label="Project sections">${tabs.map(([id,n,label])=>`<button type="button" role="tab" id="sourcing-tab-${id}" aria-controls="sourcing-panel-${id==='appendix'&&primaryPanel(active)==='appendix'?active:id}" aria-selected="${primaryPanel(active)===id}" tabindex="${primaryPanel(active)===id?'0':'-1'}" data-sourcing-tab="${id}"${id==='presentation'?' data-sourcing-slides aria-label="Open six-slide full project presentation"':''}><span>${n}</span> <strong>${label}</strong></button>`).join('')}</div><nav class="project-reference-links" aria-label="Project maps"><a class="project-reference-tile" href="http://127.0.0.1:51283/five-agents-concepts.html#team/explanation" target="_blank" rel="noopener" aria-label="Five-agent view (opens in a new tab)"><span>04</span><strong>Five agents</strong></a><a class="project-reference-tile" href="http://127.0.0.1:51283/docs/reviews/2026-10-22-combined-course-plan/index.html#nlp-week-1" target="_blank" rel="noopener" aria-label="Course application map (opens in a new tab)"><span>05</span><strong>Course map</strong></a></nav></div></div>
++      <header class="sourcing-header"><div class="sourcing-hero"><div class="sourcing-title-block"><h1 id="projects-title" tabindex="-1">${titleMarkup}</h1><div class="sourcing-header-abstract" aria-hidden="true"><img src="${assetUrl('/src/ai-project/assets/proposal-artwork/sourcing-header-ai-convergence-2026-09-29.png')}" alt="" decoding="async"></div><div class="sourcing-header-details"><p class="sourcing-subtitle" data-product-identity><strong>${esc(f.productDescriptor)}</strong><br><strong>Formal research title:</strong> ${esc(f.label)}</p><p class="sourcing-subtitle" data-proposal-subtitle>${esc(metadata.Subtitle)}</p><div class="sourcing-header-meta"><div class="sourcing-header-byline"><div class="sourcing-header-author"><p data-proposal-author><strong>Student<span class="sourcing-meta-colon">:</span></strong> ${esc(metadata.Author)}</p><p data-proposal-semester><strong>Semester<span class="sourcing-meta-colon">:</span></strong> Fall 2026 &amp; Capstone</p><p data-proposal-final-semester><strong>Final project:</strong> Next semester</p></div>${P.workstreams.filter(w=>['nlp','production'].includes(w.id)).map(w=>`<div class="sourcing-header-course" data-header-course="${w.id}"><a href="${esc(w.requirementsSource)}" aria-label="${esc(w.code+' '+w.course+' syllabus')}" data-header-course-code>${w.id==='nlp'?'Applied NLP':'AI in Production'}<span class="sourcing-meta-colon">:</span></a><p class="sourcing-header-course-name">${esc(w.course)}</p><p class="sourcing-header-instructor" data-header-instructor>${esc(w.owner)}</p></div>`).join('')}${headerDownload}</div><p class="sourcing-header-status" data-proposal-status data-default-status="${esc(metadata.Status)}"><strong>Status:</strong> ${esc(documentStatus(active,metadata.Status))}</p></div><div class="sourcing-header-actions" aria-label="Project controls"><div class="sourcing-tabs" role="tablist" aria-label="Project sections">${tabs.map(([id,n,label])=>`<button type="button" role="tab" id="sourcing-tab-${id}" aria-controls="sourcing-panel-${id==='appendix'&&primaryPanel(active)==='appendix'?active:id}" aria-selected="${primaryPanel(active)===id}" tabindex="${primaryPanel(active)===id?'0':'-1'}" data-sourcing-tab="${id}"${id==='presentation'?' data-sourcing-slides aria-label="Open six-slide full project presentation"':''}><span>${n}</span> <strong>${label}</strong></button>`).join('')}</div><nav class="project-reference-links" aria-label="Project maps"><a class="project-reference-tile" href="/?view=about&amp;section=agents&amp;agent=team&amp;mode=explanation" aria-label="Five agents in Saqr"><span>04</span><strong>Five agents</strong></a><a class="project-reference-tile" href="http://127.0.0.1:51283/docs/reviews/2026-10-22-combined-course-plan/index.html#nlp-week-1" target="_blank" rel="noopener" aria-label="Course application map (opens in a new tab)"><span>05</span><strong>Course map</strong></a></nav></div></div>
+       </div></div>
+       </header><div class="sourcing-navigation" data-shared-navigation${implementationActive||productionActive?' hidden':''}>${implementationActive||productionActive?'':contents(i,active)}</div>
+       <details class="project-version-details" data-core-version-note><summary><strong>Master v2.6</strong><span>Current proposal</span><span class="project-note-prompt">Status &amp; previous versions</span></summary><p class="small-note">Active Master v2.6 · v2.5, v2.4, v2.3, v2.2, v2.1, v2.0 and v1.10 archived · Hybrid/TinyBERT are enabled for the approved local trial; independent quality promotion remains pending. Live communication retains separate release gates. Existing PDFs and PPT retain their prior approved versions.</p></details><div class="sourcing-panels">${productionActive?`<div class="production-navigation" data-production-navigation>${productionNavigationMarkup(i)}</div>`:''}<section class="sourcing-panel appendix-panel" role="tabpanel" id="sourcing-panel-appendix" aria-labelledby="sourcing-tab-appendix" tabindex="0" data-sourcing-panel="appendix" ${active==='appendix'?'':'hidden'}>${supportingNavigation('appendix')}${window.MAAI_SOURCING_APPENDIX.render()}</section>${implementationActive?`\n      <div class="implementation-navigation" data-implementation-navigation>${implementationNavigation(i)}</div>`:''}
+--- a/web/src/app.js
++++ b/web/src/app.js
+@@ -6,6 +6,7 @@
+ import {mountFamilyIconSlots,bindFamilyIconClicks} from './icon-library/application.js?v=20261017-static-orbit-plugs';
+ import {openWorkSection} from './agents/working-sheet.js?v=20261011-icon-placement';
+ import {sendOnEnter, renderPending, renderMessage, formatReply, sizeChatInput, markMessageArrivals, replyWork} from './agents/conversation.js?v=20261011-icon-placement';
++import {resolveAgentGuide} from './agents/guide.js';
+ import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261015-shared-shell';
+ import { personaDialog, avatarContent } from './agents/personas.js?v=20261017-command-final';
+ import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261017-command-final';
+@@ -58,7 +59,7 @@
+ const state = {
+   agentEntry: 'lobby', agentRosterVisible:false, agentConversationQueries: {}, agentStartDrafts: {}, agentBadgeDetail: null, badgeRecords: {}, healthAt: null, healthError: null, cases: [], current: null, page: "about", tab: "desk", supplier: null,
+   systemCaseId: null, session: null,
+-  preferences: null, settingsTab: "personal", settingsPage: "appearance", settingsSearch: "",
++  preferences: null, agentGuide: null, settingsTab: "personal", settingsPage: "appearance", settingsSearch: "",
+   settingsNotice: null, settingsDirty: false, settingsOrigin: null, systemRecord: null, systemError: null, administration: null,
+   administrationError: null, academicSettings: null, academicError: null,
+   usageData:null, usageError:null, usageLoading:false, usageFilters:{days:30}, usageSelected:null, usageOffset:0, usageEpoch:0,
+@@ -1084,6 +1085,7 @@
+     if (inlineAgentCase() && state.deskRegion !== "all") params.set("map_region", state.deskRegion);
+   } else {
+     params.set("view", state.page);
++    if(state.page === "about" && state.agentGuide){params.set("section","agents");params.set("agent",state.agentGuide.group);params.set("mode",state.agentGuide.mode);}
+     if (state.page === "usage" && state.usageFilters.case_id) params.set("case_id",state.usageFilters.case_id);
+     if (state.page === "settings") {
+       params.set("workspace", state.settingsTab); params.set("section",state.settingsPage);
+@@ -1126,22 +1128,30 @@
+   if (state.deskAgent !== "all") focusAgentWorkspace();
+   else $("workspace").focus({ preventScroll: true });
+ }
+-function openIntroduction(navigate = true) {
++function openIntroduction(navigate = true, guide = null) {
+   if (navigate && !canNavigate()) return;
+   ++state.openEpoch;
+   saveAgentStartDraft();
+   state.current = null; state.supplier = null; state.dirty = false;
++  const guideParams = new URLSearchParams(location.search);
++  state.agentGuide = guide || (!navigate && guideParams.get('section') === 'agents' ? resolveAgentGuide(guideParams) : null);
+   showPage('about');
+-  $('introduction-workspace').innerHTML = renderIntroduction({principal:state.session?.principal,appearance:document.documentElement.dataset.appearance});
++  $('introduction-workspace').innerHTML = renderIntroduction({principal:state.session?.principal,appearance:document.documentElement.dataset.appearance,guide:state.agentGuide});
+   syncWorkspaceAppearance();
+   updateUrl(navigate ? 'push' : 'replace');
+   window.scrollTo(0, 0);
+   $('workspace').focus({preventScroll:true});
+ }
+ function handleIntroductionGo(event) {
+-  const link = event.target.closest('[data-introduction-go]');
++  const link = event.target.closest('[data-introduction-go], [data-agent-guide]');
+   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+-  event.preventDefault(); openDesk();
++  event.preventDefault();
++  if(link.hasAttribute('data-agent-guide')){
++    const params=new URL(link.href,location.href).searchParams;
++    openIntroduction(true,params.get('section')==='agents'?resolveAgentGuide(params):null);
++    return;
++  }
++  openDesk();
+ }
+ function applyDeskParams(params) {
+   state.deskMode=params.get('mode')==='scenario'?'scenario':'recorded';
+--- a/web/src/components/workspace-shell.js
++++ b/web/src/components/workspace-shell.js
+@@ -85,6 +85,7 @@
+     return {eyebrow:'Saqr / Settings',title:'Settings',description:'Your workspace, connected services and research controls.'};
+   }
+   if (state.page==='usage') return {eyebrow:'Saqr / AI usage',title:'Usage Analyst',description:'See where your AI work goes. Recorded tokens, calls and gaps across your accessible cases.'};
++  if (state.page==='about' && state.agentGuide) return {eyebrow:'Saqr / About',title:'Five agents',description:'One saved case. Clear responsibilities. Your decision.'};
+   if (state.page==='about') return {eyebrow:'Saqr / About',title:'About Saqr',description:'Autonomous Sourcing Intelligence'};
+   if (state.page==='project') return {eyebrow:'Saqr / AI project',title:'Your AI project',description:'Master Proposal / AI in Production · Applied NLP · Supporting'};
+   if (portfolioHeadings[state.page]) return {eyebrow:`Saqr / ${workspaceLinks.find(([id])=>id===state.page+'-nav')?.[1]||'Evidence & knowledge'}`,title:portfolioHeadings[state.page][1],description:portfolioHeadings[state.page][2]};
+--- a/web/src/index.html
++++ b/web/src/index.html
+@@ -7,6 +7,7 @@
+     <title>Saqr · Autonomous Sourcing Intelligence</title>
+     <link rel="icon" type="image/svg+xml" href="/src/assets/saqr-favicon.svg?v=20261010-elegant" />
+     <script src="/src/startup.js?v=20261010-sidebar-tiles"></script>
++    <link rel="stylesheet" href="/src/agents/guide.css" />
+     <link rel="stylesheet" href="/src/styles.css?v=20261015-shared-shell" />
+     <link rel="stylesheet" href="/src/brand-home.css?v=20261017-section-polish" />
+     <link rel="stylesheet" href="/src/workspace-appearance.css?v=20261017-command-final" />
+--- a/web/src/introduction.js
++++ b/web/src/introduction.js
+@@ -1,4 +1,6 @@
+-// Approved About landing; no sourcing action runs from this page.
++import {renderAgentGuide} from './agents/guide.js';
++
++// About and five-agent explanation; no sourcing action runs from these pages.
+ export function shouldShowIntroduction(params, preferences = {}) {
+   if (params.has('case')) return false;
+   if (params.has('view')) return ['about', 'introduction'].includes(params.get('view'));
+@@ -6,6 +8,7 @@
+ }
+ 
+ export function renderIntroduction(options = {}) {
++  if(options.guide)return renderAgentGuide(options.guide);
+   return `<svg class="intro-icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="intro-icon-people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-5a6 6 0 0 1 12 0v5M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v2"/></symbol><symbol id="intro-icon-document" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6M9 17h6"/></symbol><symbol id="intro-icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="intro-icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol></svg><div class="intro-page">
+-<section class="intro-introduction" aria-labelledby="intro-title"><div class="intro-hero"><p class="intro-eyebrow">Autonomous Sourcing Intelligence</p><h2 id="intro-title">You define what you need.<br><span>Saqr brings the market into focus.</span></h2><p class="intro-hero-copy">Five specialists help you research suppliers, check their evidence, work through commercial terms and compare offers.<br>One saved case. You make the final decision.</p></div><ol class="intro-flow" aria-label="The five sourcing stages"><li><span class="intro-step">1</span>Define the need</li><li><span class="intro-step">2</span>Research the market</li><li><span class="intro-step">3</span>Check suppliers</li><li><span class="intro-step">4</span>Discuss terms</li><li><span class="intro-step">5</span>Compare offers</li></ol><div class="intro-outputs"><article><svg aria-hidden="true"><use href="#intro-icon-people"/></svg><div><h2>Supplier options, with sources</h2><p>See the evidence behind each option and what still needs checking.</p></div></article><article><svg aria-hidden="true"><use href="#intro-icon-document"/></svg><div><h2>Offers you can compare</h2><p>Understand costs, conditions and the questions left unanswered.</p></div></article><article><svg aria-hidden="true"><use href="#intro-icon-check"/></svg><div><h2>Your limits. Your decision.</h2><p>Set the boundaries for supplier contact and keep commercial authority.</p></div></article></div><div class="intro-actions"><a class="intro-go button button-primary" href="/?view=desk" data-introduction-go>Go to Command<svg aria-hidden="true"><use href="#intro-icon-arrow"/></svg></a><small>Start a sourcing case or use a specialist directly.</small></div></section></div>`;
++<section class="intro-introduction" aria-labelledby="intro-title"><div class="intro-hero"><p class="intro-eyebrow">Autonomous Sourcing Intelligence</p><h2 id="intro-title">You define what you need.<br><span>Saqr brings the market into focus.</span></h2><p class="intro-hero-copy">Five specialists help you research suppliers, check their evidence, work through commercial terms and compare offers.<br>One saved case. You make the final decision.</p></div><ol class="intro-flow" aria-label="The five sourcing stages"><li><span class="intro-step">1</span>Define the need</li><li><span class="intro-step">2</span>Research the market</li><li><span class="intro-step">3</span>Check suppliers</li><li><span class="intro-step">4</span>Discuss terms</li><li><span class="intro-step">5</span>Compare offers</li></ol><div class="intro-outputs"><article><svg aria-hidden="true"><use href="#intro-icon-people"/></svg><div><h2>Supplier options, with sources</h2><p>See the evidence behind each option and what still needs checking.</p></div></article><article><svg aria-hidden="true"><use href="#intro-icon-document"/></svg><div><h2>Offers you can compare</h2><p>Understand costs, conditions and the questions left unanswered.</p></div></article><article><svg aria-hidden="true"><use href="#intro-icon-check"/></svg><div><h2>Your limits. Your decision.</h2><p>Set the boundaries for supplier contact and keep commercial authority.</p></div></article></div><div class="intro-actions"><a class="intro-go button button-primary" href="/?view=desk" data-introduction-go>Go to Command<svg aria-hidden="true"><use href="#intro-icon-arrow"/></svg></a><small>Start a sourcing case or use a specialist directly.</small><a class="text-link" href="/?view=about&amp;section=agents&amp;agent=team&amp;mode=explanation" data-agent-guide>How the five agents work</a></div></section></div>`;
+ }
+--- a/web/src/settings-center.js
++++ b/web/src/settings-center.js
+@@ -1,3 +1,4 @@
++import {renderAgentGuide} from './agents/guide.js';
+ import {renderUsageWorkspace} from './components/usage-analyst.js?v=20261015-shared-shell';
+ import {renderFamilyIcon} from './icon-library/icons.js';
+ import {renderAgentMethod} from './agents/conversation.js?v=20261011-icon-placement';
+@@ -128,8 +129,9 @@
+   return grid(`<div class="research-title"><h2>Autonomous Supply Market Research and Commercial Sourcing</h2><p>Saqr is the complete product. Academic contributions remain independently bounded.</p></div>`+section('Three academic contributions','Fall projects run concurrently; the individual capstone is later.',`<div class="track-list">${(academic.tracks||[]).map((t,i)=>`<article class="track-row"><span class="track-number">0${i+1}</span><div><h3>${e(t.title)}</h3><p>${e(t.contribution)}</p><small>${e(t.limit)}</small></div>${tag(label(t.status),'blue')}</article>`).join('')}</div>`)+section('Working research question','Exact wording from the locked Master Proposal.',body(`<p class="question">${e(architecture.question)}</p><p class="small-note">Adaptive Executive Control for LLM Agents Under Context Interference</p>`))+note('Research claims follow evidence','Development fixture findings, local replay checks and prepared protocols have different claim limits. No faculty approval or demonstrated controller advantage is implied.','blue'),rail('Project authority','<p>One durable sourcing case, five specialists, source-linked evidence, context assessment and controlled execution.</p>'+link('Explore architecture','architecture'))+rail('Current evidence',link('Results & limitations','results')+'<p>Inspect measured findings and studies that have not run.</p>')+rail('Sharing boundary',`<p>${e(academic.sharing)}</p><small>Professor inspection remains inside the authenticated workspace.</small>`));
+ }
+ function architecturePage() {
+-  return section('One durable sourcing case','Logical explanation from the locked proposal · Section 5.',`<div class="architecture"><div class="architecture-boundary"><strong>Buyer request, requirements & mandate</strong><span>Commercial authority stays with the buyer</span></div><div class="architecture-roles">${architecture.roles.map(([name],i)=>`<button type="button" class="agent-box" data-settings-action="${i===1?'research-architecture':'agent-architecture'}" data-id="${i}" aria-expanded="false" aria-controls="${i===1?'market-research-architecture':'agent-architecture-'+AGENTS[i].stage}"><span>SPECIALIST 0${i+1}</span><strong>${e(name)}</strong><small>How it works ↓</small></button>`).join('')}</div>${renderMarketResearchExplanation()}${AGENTS.filter(agent=>agent.stage!=='research').map(agent=>`<section id="agent-architecture-${agent.stage}" class="agent-architecture-inline" hidden><h3>${e(agent.name)}</h3>${renderAgentMethod(agent.stage)}<p class="small-note">Existing specialist responsibility · one saved case · shared Model Service · buyer authority.</p></section>`).join('')}<div class="architecture-signal">Proposed action + current evidence and versioned state ↓</div><div class="architecture-core"><div class="architecture-node"><strong>Evidence & case state</strong><p>Requirements, supplier observations, sources, versions and unresolved conditions.</p></div><div class="architecture-node controller"><strong>Context/state assessment → ACC</strong><p>Assess missing, conflicting, stale, ambiguous or unsupported information; choose a bounded response.</p></div><div class="architecture-node"><strong>Durable workflow & controls</strong><p>Validate authority, budgets, versions and execution. Persist handoffs, waits and retries.</p></div></div><div class="architecture-model"><div><strong>Shared Model Service</strong><p>Replaceable language and reasoning interface · K2 candidate family</p></div><span>Specialists + context reasoning</span></div><p class="architecture-caption">Specialists propose. ACC selects a response and records the intervention. The workflow validates and executes permitted actions. Awards, purchases, payments and signatures remain with the buyer.</p></div>`)+grid(section('Using a specialist directly','One focused workspace, with the same case and controls.',body('<p>Choose an agent and describe your need in your own words. Continue the conversation, review its suggestions, and open the role tools when a confirmed change or source check is needed.</p><p>Research interpretation shares the research allowance. Other specialists allow 20 conversation messages per case, with bounded replies. Conversations do not send correspondence, approve suppliers or change commercial figures.</p><p>Optional AgentCTRL personas change appearance only. Choose a face from the workspace or Comfort &amp; companion settings.</p>'))+section('Seven bounded controller responses','The controller does not execute an action.',body(`<div class="chips">${architecture.responses.map(r=>`<span class="chip">${e(r)}</span>`).join('')}</div><p class="small-note">Missing facts require clarification, escalation or an incomplete result. An intervention cannot invent a fact.</p>`))+note('Logical architecture, not a deployment claim','This sourced explanation adds no agent responsibility, routing algorithm, research result or commercial authority.','blue'),rail('Inspect a specialist','<p>Select a role for its responsibility and implementation explanation. Every specialist expands here with its strength and current method. Market Research retains its detailed explanation and diagrams. This adds no new responsibilities or authority.</p>')+rail('Source authority',`<small>${e(architecture.source)}</small>`+sourceHash(architecture.sha256)+link('Reference library','sources'))+rail('Follow recorded execution',link('Activity & recovery','operations')));
+-}
++  return renderAgentGuide({group:'team',mode:'architecture',headingLevel:3});
++}
++
+ function datasets(academic,roles) {
+   const r=academic.registry||{},configure=canConfigureResearch(roles),approve=roles.includes('data_owner');
+   return grid(section('Dataset permission','A source file’s presence is not permission for every use.',r.datasets?.length?r.datasets.map(d=>`<div class="result-row"><div><h3>${e(d.name)}</h3><p>${e(trackName(d.track))} · ${e(d.intended_use)}</p><small>Basis: ${e(d.permission_basis)}<br>Requested by ${e(d.requested_by_name||d.requested_by)} · Decided by ${e(d.decided_by_name||'Pending')}</small>${sourceHash(d.sha256)}</div><div class="result-end">${tag(d.permission_status,d.permission_status==='permitted'?'ready':'pending')}${approve?button('Review permission','dataset-decision','small',`data-id="${e(d.id)}"`):''}</div></div>`).join(''):empty('No registered snapshots','Register an allowlisted source and state its intended use. A Data Owner makes the permission decision.'),configure&&r.dataset_sources?.length?button('Register request','dataset','primary'):'')+section('Reviewer assignments','Local self-assignment does not establish independent review.',r.reviewer_assignments?.length?r.reviewer_assignments.map(a=>`<div class="version-row"><div><strong>${e(a.display_name)}</strong><small>${e(trackName(a.track))} · ${e(label(a.review_role))} · ${e(time(a.assigned_at))}</small></div>${tag(a.status)}</div>`).join(''):empty('No reviewer assignments','An eligible person must hold the Reviewer role before assignment.'),configure&&r.eligible_reviewers?.length?button('Assign reviewer','reviewer'):'')+note('Permission is specific to the recorded use','A permitted snapshot does not imply permission for external sharing or capstone training. Reviewer independence requires separate evidence.','amber'),rail('Allowlisted sources',(r.dataset_sources||[]).map(s=>`<p><strong>${e(s.filename)}</strong></p>${sourceHash(s.sha256)}`).join('')||'<p>No local source is available.</p>')+rail('Research responsibilities',facts([['Register & assign','Researcher / Reviewer'],['Permission decision','Data Owner'],['Capstone training',r.capstone_training||'disabled']])));

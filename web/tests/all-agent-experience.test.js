@@ -7,17 +7,18 @@ import {AGENTS,renderAgentConversation,renderAgentWorkLayout,renderAgentPanel} f
 import {renderSettingsCenter} from '../src/settings-center.js';
 const data={id:'case',title:'Event companies',description:'Events companies',status:'active',suppliers:[],evidence:[],documents:[],requirements:{requirements:[]}};
 const turn=(status='succeeded',changes={})=>({agent:'brief',message:'What should I check?',reply:'**Next:**\n\n1. Event type\n2. City',status,created_at:new Date().toISOString(),source_ids:[],...changes});
-test('every specialist has a clear strength and inline current method in workspace and Settings',()=>{
+test('every specialist has a clear workspace method and a native architecture destination in Settings',()=>{
  const settings=renderSettingsCenter({section:'architecture',roles:['researcher'],personal:{values:{}},administration:{},academic:{}});
  for(const agent of AGENTS){
   const method=renderAgentMethod(agent.stage);assert.ok(method.includes(agentIdentity[agent.stage].strength.replaceAll('&','&amp;')));assert.match(method,/How it works/);assert.match(method,/Shared technical architecture/);assert.match(method,/How Saqr does it/);assert.equal((method.match(/<li>/g)||[]).length,agent.stage==='research'?5:3);
   if(agent.stage==='research')continue;
   const layout=renderAgentWorkLayout(data,agent.stage,'<form id="role-tool"></form>',{model_configured:true});
   for(const id of ['agent-conversation-scroll','agent-work-scroll','agent-conversation-form','agent-inline-inspection','role-tool'])assert.ok(layout.includes(`id="${id}"`));
-  assert.ok(settings.includes(`aria-controls="agent-architecture-${agent.stage}"`));assert.ok(settings.includes(`id="agent-architecture-${agent.stage}"`));
+  const guideGroup=agent.stage==='comparison'?'commercial':agent.stage;
+  assert.ok(settings.includes(`agent=${guideGroup}&amp;mode=architecture`));
  }
  assert.match(renderAgentPanel([],'brief'),/class="agent-command-back"[^>]*data-desk-agent="all"/);assert.match(renderAgentPanel([],'brief'),/agent-back-icon/);assert.match(renderAgentPanel([],'brief'),/Collapse agent workspace/);
- assert.doesNotMatch(renderSettingsCenter({section:'architecture',roles:['buyer'],personal:{values:{}}}),/agent-architecture-brief/);
+ assert.doesNotMatch(renderSettingsCenter({section:'architecture',roles:['buyer'],personal:{values:{}}}),/agent-guide-title/);
 });
 test('formatted replies remain inert and support short paragraphs, emphasis and numbered questions',()=>{
  const html=formatReply('**Scope**\n\n1. <script>alert(1)</script>\n2. `Quoted` & unknown\n\n# Next step');

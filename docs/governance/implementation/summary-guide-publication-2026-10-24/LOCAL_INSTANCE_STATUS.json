@@ -1,0 +1,31 @@
+{
+  "date_local": "2026-10-24",
+  "scope": "Read-only local-instance summary; no runtime action authorized by publication.",
+  "local_upgrade": {
+    "backup_and_restore": "verified",
+    "migration": "030_runtime_controls",
+    "configuration_version": 11,
+    "dispatch_state": "accepting",
+    "runtime_state_version": 3,
+    "policy_version": 1,
+    "api_research_retrieval_restored_in_upgrade": true,
+    "collection_and_delivery_workers_stopped_in_upgrade": true
+  },
+  "disabled_controls": {
+    "public_read": false,
+    "collection": false,
+    "live_approved": false,
+    "automatic_discovery": false,
+    "mailbox": false,
+    "search": false,
+    "external_actions": "disabled"
+  },
+  "provider_check": {
+    "scope": "Earlier authenticated model catalogue check; no inference request",
+    "catalogue_http_status": 200,
+    "configured_model_listed": true,
+    "configured_model": "IFM/K2-Horizon-375B-A23B",
+    "served_revision_attested": false
+  },
+  "evidence_boundary": "Local upgrade and reachability do not establish independent quality, supplier qualification, current provider-data permission or target-host deployment."
+}
