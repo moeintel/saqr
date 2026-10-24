@@ -1,9 +1,11 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforeProjectMapLinks as readFileSync} from './helpers/before-project-map-links.js';
+
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 
+const readFileSync=historicalSnapshot('readBeforeProjectMapLinks');
 const root=new URL('../../',import.meta.url);
 const app=new URL('web/src/ai-project/',root);
 const gov=new URL('docs/governance/implementation/master-v2-adoption-2026-10-19/',root);

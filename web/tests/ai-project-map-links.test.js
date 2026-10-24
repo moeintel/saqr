@@ -1,8 +1,10 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforeNativeAgentGuide as readFileSync} from './helpers/before-native-agent-guide.js';
+
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
+const readFileSync=historicalSnapshot('readBeforeNativeAgentGuide');
 const root=new URL('../../',import.meta.url);
 const record=new URL('docs/governance/implementation/ai-project-map-links-2026-10-24/',root);
 const scope=JSON.parse(readFileSync(new URL('SCOPE.json',record),'utf8'));

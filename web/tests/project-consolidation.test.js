@@ -1,10 +1,12 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforeProjectMapLinks as readFileSync} from './helpers/before-project-map-links.js';
+
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {workspaceHeading} from '../src/components/workspace-shell.js';
 
+const readFileSync=historicalSnapshot('readBeforeProjectMapLinks');
 const root=new URL('../../',import.meta.url);
 const app=new URL('web/src/ai-project/',root);
 const record=new URL('docs/governance/implementation/ai-project-consolidation-2026-10-20/',root);

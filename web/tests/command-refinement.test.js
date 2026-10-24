@@ -1,10 +1,12 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforeProjectMapLinks as readFileSync} from './helpers/before-project-map-links.js';
+
 import {createHash} from 'node:crypto';
 import {renderSourcingDesk,sourcingDeskHeading} from '../src/cases/desk.js';
 import {nextAction} from '../src/cases/presentation.js';
 
+const readFileSync=historicalSnapshot('readBeforeProjectMapLinks');
 const item = overrides => ({id:'case-next',title:'Event suppliers',description:'Dinner, AV and stage',category:'events',
   jurisdiction:'UAE',status:'active',data_label:'user_supplied',suppliers:[],questions:[],quotations:[],
   requirements:{requirements:[]},execution:{case_processing:false},...overrides});

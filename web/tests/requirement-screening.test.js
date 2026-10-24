@@ -1,8 +1,10 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforeCourseRuntime as readFileSync} from './helpers/before-course-runtime.js';
+
 import {createHash} from 'node:crypto';
 import {renderResearchReport} from '../src/agents/research-report.js';
+const readFileSync=historicalSnapshot('readBeforeCourseRuntime');
 const check={requirement_key:'req:crew_count',label:'Crew <minimum>',mandatory:true,operator:'gte',expected:2,unit:'photographers',actual:1,actual_unit:'photographers',status:'fail',reason:'Recorded crew is below the confirmed minimum.',fact_refs:['fact<one>'],source_refs:['native'],subject_kind:'item',subject_ref:'offer<one>',exclusion_applied:true};
 const report={status:'Partial',request:{goal:'Event photography',area:'Dubai',target:5,source_mode:'saved',brief_version:1,as_of:null,allowance:{limits:{max_requests:16},automatic_public:false},unknowns:[]},suppliers:[{reference:'0007',name:'Example Studio',origin:'private',reason:'Saved service clue',service_evidence:'Exact source evidence',area:'Unknown',status:'Possible lead — needs review',gaps:['Confirm availability'],ranking:'Not qualification',source_id:'s',requirement_checks:[{...check,status:'unknown',actual:null,reason:'No comparable native fact.'}]}],requirements:[],coverage:{checkpoint:{pools:{}},activities:[],limitations:[]},recommendation:{next_step:'Review the gaps',reason:'Incomplete evidence',handover_available:false},requirement_screening:{status:'current',reason:'Current native checks',excluded_sources:1,excluded:[{pool:'saved_case',source_ref:'native<one>',checks:[check]}],exclusions_cutoff:false}};
 test('requirement checks retain rule, reference, unknown and exact evidence without certification',()=>{

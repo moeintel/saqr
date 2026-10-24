@@ -1,9 +1,11 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readdirSync} from 'node:fs';
-import {readBeforeProjectMapLinks as readFileSync} from './helpers/before-project-map-links.js';
+
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
+const readFileSync=historicalSnapshot('readBeforeProjectMapLinks');
 const root=new URL('../../',import.meta.url);
 const review=new URL('docs/reviews/2026-10-23-whole-system-audit/',root);
 const read=(p,base=root)=>readFileSync(new URL(p,base),'utf8');

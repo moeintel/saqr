@@ -1,10 +1,12 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 // Dated approval evidence uses exact preserved pre-cleanup bytes.
 // Actual current files are checked independently in whole-system-cleanup.test.js.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforeWholeSystemCleanup as readFileSync} from './helpers/before-whole-system-cleanup.js';
+
 import {createHash} from 'node:crypto';
 
+const readFileSync=historicalSnapshot('readBeforeWholeSystemCleanup');
 const root=new URL('../../',import.meta.url);
 const record=new URL('docs/governance/implementation/semantic-project-body-2026-10-19/',root);
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');

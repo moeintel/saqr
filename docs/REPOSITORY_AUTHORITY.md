@@ -20,17 +20,13 @@ The active Master bytes, source lock, prior versions, brand and architecture-sty
 
 The last versioned Master PDF remains v2.6; it is a preserved approved edition, not an export of active editable Master v2.7. Adopted Applied NLP PDFs retain their own current records in docs/exports/README.md. No v2.7 PDF has been generated. Older unversioned Master/Production exports and PPT retain previous approved content and explicit age labels. Future export generation requires settled-design approval. An editable reader or export does not imply submission or faculty approval.
 
-## Current runtime facts
+## Runtime authority
 
-The separately approved local research trial enabled hybrid retrieval and applied TinyBERT. Checked-in examples remain BM25/off. Supplier communication, purchasing, private external sharing and wider deployment remain excluded. The latest Saved-only functional result was Partial with 26/26 complete current statement review; independent quality and qualification remain unproven. [Exact record](governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json).
+[Implementation status](implementation-status.md) owns dated trial, upgrade and provider-reachability records. Current native permissions/configuration and the latest explicit bounded approval govern operation. A result record, old allowance or static `runtime_model` label grants no new execution authority or automatic promotion.
 
-The shared Model Service now checks current provider-data permission before external dispatch and publication. Recorded case data requires a Data Owner approval naming the exact current sources, receiving service, task and finite expiry; case access alone grants no external-processing permission. Market Research also keeps its narrower private-context boundary. The former A22 missing-code finding is resolved in the [course software execution](reviews/2026-10-24-course-runtime-completion/index.html); actual source/provider terms and current native approvals remain separate gates. Constructed fixtures retain their explicit fixture exception. Redaction alone does not approve sending recorded case data. See Master §10.
+The shared Model Service checks current provider-data permission before external dispatch and publication. Recorded case data requires a Data Owner approval naming the exact current sources, receiving service, task and finite expiry; case access alone grants no external-processing permission. Market Research also keeps its narrower private-context boundary. Actual source/provider terms and current native approvals remain separate gates. Constructed fixtures retain their explicit fixture exception. Redaction alone does not approve sending recorded case data. See Master §10.
 
-The local instance completed backup verification, migration `030_runtime_controls` and restart on 24 October; dispatch resumed under explicit approval. Live collection, supplier messages and purchases remain disabled. The provider's authenticated model listing was reachable; no inference result or exact served-revision validation follows from that check. The [sanitized local-instance record](governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json) identifies this snapshot; current native status governs later operation.
-
-The native **About → Five agents** guide explains the current roles and architecture using the [locked style](design/architecture-style/STYLE_LOCK.json). It is an explanation of approved behavior, not a new source of execution authority. Its standalone predecessor remains historical evidence.
-
-The static Abu Dhabi scope is distinct from the approved local Dubai research pilot and private runtime configuration. Read native runtime status for a current operating instance; do not infer it from an old doc or a static `runtime_model` label.
+The static Abu Dhabi scope is distinct from the separately approved local Dubai pilot. Read native runtime status for the current instance. The native **About → Five agents** guide uses the [locked style](design/architecture-style/STYLE_LOCK.json); its explanation grants no execution authority, and its standalone predecessor remains History.
 
 ## Required synchronization after an approved change
 

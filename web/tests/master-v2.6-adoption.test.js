@@ -1,11 +1,13 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 // Dated approval evidence uses exact preserved pre-cleanup bytes.
 // Actual current files are checked independently in whole-system-cleanup.test.js.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforeWholeSystemCleanup as readFileSync} from './helpers/before-whole-system-cleanup.js';
+
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 
+const readFileSync=historicalSnapshot('readBeforeWholeSystemCleanup');
 const root=new URL('../../',import.meta.url);
 const gov=new URL('docs/governance/implementation/master-v2.6-course-adoption-2026-10-23/',root);
 const app=new URL('web/src/ai-project/',root);

@@ -72,7 +72,7 @@ No supplier messaging, purchases, new collection or real-model/GPU experiment fo
 
 ## Controlled upgrade for migration 030
 
-The approved local instance completed this procedure on 24 October: coordinated backup/restore verification, migration from 029 to `030_runtime_controls`, operating configuration 11 and restart of API, research and retrieval services. Local dispatch resumed under explicit approval. Live collection, supplier messages and purchases remain disabled; collection and case-delivery workers stayed stopped. [Sanitized instance record](governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json). Do not repeat migration or restart merely because the original software execution record predates that upgrade.
+The [implementation status](implementation-status.md#local-instance--24-october) records the completed local upgrade and exact dated evidence. Inspect current native state before a new operation; do not repeat migration or restart merely because an older execution record predates that upgrade.
 
 For another separately approved upgrade, inspect the actual current version and follow these steps:
 

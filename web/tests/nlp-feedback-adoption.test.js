@@ -1,9 +1,12 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforeCourseRuntime as readFileSync} from './helpers/before-course-runtime.js';
+
 import {createHash} from 'node:crypto';
-import {readBeforeCourseAudit} from './helpers/before-course-audit.js';
+
 import vm from 'node:vm';
+const readFileSync=historicalSnapshot('readBeforeCourseRuntime');
+const readBeforeCourseAudit=historicalSnapshot('readBeforeCourseAudit');
 const root=new URL('../../',import.meta.url);
 const gov=new URL('docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/',root);
 const scope=JSON.parse(readFileSync(new URL('SCOPE.json',gov),'utf8'));

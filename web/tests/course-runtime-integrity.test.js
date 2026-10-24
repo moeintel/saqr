@@ -1,7 +1,9 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforeNativeAgentGuide as readFileSync} from './helpers/before-native-agent-guide.js';
+
 import {createHash} from 'node:crypto';
+const readFileSync=historicalSnapshot('readBeforeNativeAgentGuide');
 const root=new URL('../../',import.meta.url),gov='docs/governance/implementation/course-runtime-completion-2026-10-24/',review='docs/reviews/2026-10-24-course-runtime-completion/';
 const read=p=>readFileSync(new URL(p,root)),json=p=>JSON.parse(read(p)),hash=b=>createHash('sha256').update(b).digest('hex');
 

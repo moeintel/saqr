@@ -14,17 +14,11 @@
 
 [Repository authority](docs/REPOSITORY_AUTHORITY.md) explains precedence and maintenance. [History](docs/history/README.md) holds earlier drafts, dated reviews, approvals and evidence. Historical material is excluded from ordinary current-document searches and grants no new execution authority.
 
-## Current position · 24 October 2026
+## Current status
 
-- **Built:** local case workflow, five roles, access controls, evidence/offer versions, deterministic commercial checks, controlled sandbox actions, recovery and replaceable model access. The later course work adds shared work limits, readiness checks and safe stopping, provider-data permission checks, current-source summaries, case timing/accounting and four executable study variants. Local research uses hybrid retrieval and TinyBERT under its separate trial approval. [Software evidence and remaining work](docs/reviews/2026-10-24-course-runtime-completion/index.html).
-- **Measured:** one bounded Saved-only research test passed complete current review of 26/26 material statements. It returned **Partial**, with two public proposals and two local leads. Handover was unavailable. [Exact result](docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json). This is functional evidence, not independent supplier-quality evidence.
-- **Still missing:** independent language/retrieval labels and full-case acceptance evidence; real team membership and limits; complete source, host and human costs; the exact served model revision and accepted processing terms; actual target-host deployment/recovery and measured study/GPU runs. The study runner exists; its 240 main runs have not been completed. The execution record tracks the same 30 tasks without treating code checks as research results.
+Use [Implementation status](docs/implementation-status.md) for built capabilities, measured results, unresolved evidence and exact dated records. Use [Repository authority](docs/REPOSITORY_AUTHORITY.md) for approved proposal editions and submission status.
 
-The local instance completed its controlled backup, migration to `030_runtime_controls` and restart on 24 October. Local dispatch resumed after explicit approval. **Live collection, supplier messages and purchases remain disabled.** The authenticated provider model listing succeeded; inference quality and the exact served revision remain unverified. [Sanitized local-instance record](docs/governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json).
-
-**About → Five agents** now contains the team and all five specialists, each with Explanation and Architecture views. Settings uses the same guide and the six maps follow the locked architecture style. The Course map tile opens the root [98-topic map](course-map.html); its four-part component percentages were audited against the 24 October implementation. The previous baseline remains in History; actual study execution and independent results remain separate.
-
-The active [Master v2.7](docs/reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md) is the intended AI in Production submission, not submitted or faculty approved. The eleven-section course companion is frozen in [History](docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [requirements checklist](docs/assessments/ai_in_production/requirements-checklist.md) maps the supplied rubric directly to the Master. Applied NLP has its own dataset and evaluation. Earlier PDFs and PPT keep their previous approved content.
+Current native state and explicit bounded approval govern operation. Follow the [runbook](docs/runbook.md) before starting, stopping or restarting an existing instance.
 
 ## Local development
 

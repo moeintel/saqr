@@ -1,9 +1,11 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
-import {readBeforeSummarySync as readFileSync} from './helpers/before-summary-sync.js';
+
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
+const readFileSync=historicalSnapshot('readBeforeSummarySync');
 const root=new URL('../../',import.meta.url);
 const record='docs/governance/implementation/course-map-main-repo-2026-10-24/';
 const read=name=>readFileSync(new URL(name,root));

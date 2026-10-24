@@ -1,9 +1,11 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync} from 'node:fs';
-import {readBeforeMasterMapAlignment as readFileSync} from './helpers/before-master-map-alignment.js';
+
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
+const readFileSync=historicalSnapshot('readBeforeMasterMapAlignment');
 const root=new URL('../../',import.meta.url);
 const gov='docs/governance/implementation/source-truth-reconciliation-2026-10-24/';
 const app='web/src/ai-project/';

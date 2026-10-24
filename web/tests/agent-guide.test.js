@@ -1,6 +1,7 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforeCourseMap as readFileSync} from './helpers/before-course-map.js';
+
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {agentGuide} from '../src/agents/guide-content.js';
@@ -9,6 +10,7 @@ import {renderIntroduction} from '../src/introduction.js';
 import {renderSettingsCenter} from '../src/settings-center.js';
 import {workspaceHeading} from '../src/components/workspace-shell.js';
 
+const readFileSync=historicalSnapshot('readBeforeCourseMap');
 const root=new URL('../../',import.meta.url);
 const read=name=>readFileSync(new URL(name,root));
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');

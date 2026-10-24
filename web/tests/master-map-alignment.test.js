@@ -1,12 +1,17 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,lstatSync,readlinkSync} from 'node:fs';
 import {execFileSync,spawnSync} from 'node:child_process';
-import {readBeforeDocumentationCleanup,readBeforeCourseMapRecalculation} from './helpers/before-master-map-alignment.js';
+
 import {createHash} from 'node:crypto';
-import {readBeforeDocumentationAudit} from './helpers/before-documentation-audit.js';
-import {readBeforeNavigationRepair} from './helpers/before-navigation-repair.js';
+
+
 import vm from 'node:vm';
+const readBeforeDocumentationCleanup=historicalSnapshot('readBeforeDocumentationCleanup');
+const readBeforeCourseMapRecalculation=historicalSnapshot('readBeforeCourseMapRecalculation');
+const readBeforeDocumentationAudit=historicalSnapshot('readBeforeDocumentationAudit');
+const readBeforeNavigationRepair=historicalSnapshot('readBeforeNavigationRepair');
 const root=new URL('../../',import.meta.url);
 const read=n=>readFileSync(new URL(n,root));
 const beforeRecalculation=n=>readBeforeCourseMapRecalculation(new URL(n,root));

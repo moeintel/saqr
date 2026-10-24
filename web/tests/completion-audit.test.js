@@ -1,7 +1,9 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforeCourseRuntime as readFileSync} from './helpers/before-course-runtime.js';
+
 import {createHash} from 'node:crypto';
+const readFileSync=historicalSnapshot('readBeforeCourseRuntime');
 const text=readFileSync(new URL('../../five-agents-concepts.html',import.meta.url),'utf8');
 const payload=JSON.parse(text.match(/<script type="application\/json" id="concept-pages">([\s\S]*?)<\/script>/)[1]);
 const receipt=JSON.parse(readFileSync(new URL('../../docs/governance/implementation/completion-audit-2026-10-21/CONCEPT_SYNC.json',import.meta.url),'utf8'));

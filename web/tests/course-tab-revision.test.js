@@ -1,9 +1,11 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforeNlpFeedback as readFileSync} from './helpers/before-nlp-feedback.js';
+
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 
+const readFileSync=historicalSnapshot('readBeforeNlpFeedback');
 const root=new URL('../../',import.meta.url);
 const app=new URL('web/src/ai-project/',root);
 const gov=new URL('docs/governance/implementation/academic-production-tab-sync-2026-10-19/',root);

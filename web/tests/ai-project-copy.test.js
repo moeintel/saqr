@@ -1,13 +1,15 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 // Dated approval evidence uses exact preserved pre-cleanup bytes.
 // Actual current files are checked independently in whole-system-cleanup.test.js.
 import {renderWorkspaceNavigation} from '../src/components/workspace-shell.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforeWholeSystemCleanup as readFileSync} from './helpers/before-whole-system-cleanup.js';
+
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {projectEntryPath, projectReturnPath} from '../src/ai-project/navigation.js';
 
+const readFileSync=historicalSnapshot('readBeforeWholeSystemCleanup');
 const bundle = new URL('../src/ai-project/', import.meta.url);
 const approved = JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.6/ACTIVE_COPY_MANIFEST.json', import.meta.url)));
 Object.assign(approved.files, JSON.parse(readFileSync(new URL('../../docs/governance/reference-v1.7/SOURCE_LOCK.json', import.meta.url))).activeCopies.files);

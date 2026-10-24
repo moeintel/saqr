@@ -1,7 +1,9 @@
+import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readBeforeCourseRuntime as readFileSync} from './helpers/before-course-runtime.js';
+
 import {createHash} from 'node:crypto';
+const readFileSync=historicalSnapshot('readBeforeCourseRuntime');
 const root=new URL('../../',import.meta.url);
 const review='docs/reviews/2026-10-24-course-implementation-audit/';
 const governance='docs/governance/implementation/course-implementation-audit-2026-10-24/';

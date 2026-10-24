@@ -48,15 +48,15 @@ Preserve one durable sourcing case, evidence and current state, five specialist 
 
 Put routine interface explanations in contextual help available on hover and keyboard focus. Keep errors, required decisions and current state visible.
 
-## Current evidence and operating authority
+## Evidence and operating authority
 
-The latest Saved-only functional trial passed complete current review of **26/26 statements** and returned **Partial**, with two public proposals and two local leads. It proves no independent quality, qualification, five suitable suppliers or available handover. Update status once and link exact dated evidence rather than appending the trial narrative everywhere.
+[Implementation status](docs/implementation-status.md) owns dated trial results, local upgrades, resource plans and missing evidence. Link its exact records instead of repeating their narrative in current guides. Software checks and functional trials do not establish independent quality, qualification, handover, faculty acceptance or target-host readiness.
 
-The controlled local upgrade reached migration `030_runtime_controls`, operating configuration 11 and verified restore/restart. Local dispatch resumed under explicit approval; live collection, supplier messages and purchases remain disabled. The provider model listing proves reachability only. Shared provider-data permission is implemented; actual terms, exact current source permission and served revision remain separate gates. Current native state governs operation.
+Current native state and the latest explicit bounded approval govern operation. Live collection, supplier messages and purchases remain disabled. Enabling them, private external sharing or wider deployment requires new explicit bounded approval and current native permissions. Provider reachability grants no inference, source-processing or spending permission; actual terms, exact current source permission and served revision remain separate gates.
 
-The separately approved local trial uses hybrid retrieval and TinyBERT. Checked-in examples remain BM25/off; no automatic promotion follows from a report. Older default-off instructions and completed trial allowances apply only to their original scope. Latest explicit bounded approval supersedes earlier defaults only within its scope.
+Checked-in retrieval examples remain BM25/off. Separately approved local settings apply only within their recorded scope. Earlier defaults, completed-trial allowances and reports grant no automatic promotion, new allowance or reopening of uncertain work.
 
-Abu Jafar and Prof. Manzoor plan two-GPU AI in Production class work. Two A100 GPUs, 80 GB each, are confirmed for planning; actual access, interconnect, model/engine, schedule and finite experiment allowance remain open. This is not an executed study or permission to operate a multi-GPU production service. The study runner exists; actual 240 main runs, independent labels, full costs and target-host validation remain pending.
+Planned class GPU work remains separate from production operation. Actual access, interconnect, model/engine, schedule and a finite experiment allowance must be resolved before execution. The existing study runner does not establish completed runs or independent results.
 
 ## Durable controls remain binding
 
