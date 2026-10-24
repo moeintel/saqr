@@ -7,7 +7,7 @@ import os
 import re
 from dataclasses import dataclass, replace
 from decimal import InvalidOperation
-from typing import Any, Protocol
+from typing import Any
 
 
 @dataclass(frozen=True)
@@ -45,10 +45,6 @@ class ModelResponse:
     cached_input_units: int | None = None
     provider_total_units: int | None = None
     reasoning_accounting_anomaly: bool = False
-
-
-class ModelService(Protocol):
-    def complete(self, request: ModelRequest, *, operation_key: str, origin: str = 'case_assistance', reservation_id: str | None = None) -> ModelResponse: ...
 
 
 class ModelUnavailable(RuntimeError):

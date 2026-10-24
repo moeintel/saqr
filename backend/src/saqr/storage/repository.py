@@ -1847,23 +1847,6 @@ class CaseRepository:
         )
         return [self._decode_json_fields(row, "terms_json", "commercial_json") for row in rows]
 
-    def update_case_state(
-        self, case_id: str, *, status: str | None = None, phase: str | None = None
-    ) -> None:
-        self.require_case(case_id)
-        fields = ["updated_at=?"]
-        values: list[Any] = [utc_now()]
-        if status:
-            fields.append("status=?")
-            values.append(status)
-        if phase:
-            fields.append("phase=?")
-            values.append(phase)
-        values.append(case_id)
-        self.database.execute(
-            f"UPDATE cases SET {', '.join(fields)} WHERE id=?", values
-        )
-
     def stop_case(self, case_id: str, reason: str) -> None:
         self.require_case(case_id)
         now = utc_now()

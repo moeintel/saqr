@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {AGENTS,agentCaseWork,conversationState,renderAgentLobby,renderAgentLauncher,renderAgentWorkLayout,renderAgentNewConversation,renderSavedJob} from '../src/agents/workspace.js';
+import {AGENTS,agentCaseWork,conversationState,renderAgentLobby,renderAgentWorkLayout,renderAgentNewConversation,renderSavedJob} from '../src/agents/workspace.js';
 import {renderAgentMethod,renderAgentSetup} from '../src/agents/conversation.js';
 import {renderResearch} from '../src/agents/research.js';
 import {openWorkSection} from '../src/agents/working-sheet.js';
@@ -94,7 +94,7 @@ test('routine lobby guidance uses unique accessible help while connection and wo
 });
 test('new-conversation guidance stays in contextual help and required inputs and errors stay in the form',()=>{
  for(const {stage} of AGENTS){
-  const html=renderAgentLauncher([],stage,{},true);
+  const html=renderAgentNewConversation(stage);
   assert.ok(html.includes(`aria-describedby="${stage}-start-help"`));
   assert.match(html,/role="tooltip">[\s\S]*Your request is saved as a case/);
   assert.doesNotMatch(html,/<p class="small-note agent-start-note">|<p>Turn your brief/);

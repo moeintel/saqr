@@ -40,9 +40,6 @@ const shortNames={brief:'Brief',research:'Research',qualification:'Qualification
 const stepNames={brief:'Define',research:'Explore',qualification:'Qualify',outreach:'Engage',comparison:'Decide'};
 // Reuse the shared hover, keyboard focus and Escape help behavior.
 const agentHelp=(id,label,copy)=>`<span class="saved-search-help agent-context-help"><button type="button" class="agent-help-trigger" aria-label="${e(label)}" aria-describedby="${e(id)}">i</button><span id="${e(id)}" class="saved-search-hint" role="tooltip">${e(copy)}</span></span>`;
-export function renderAgentSwitcher(stage, values={}, landing=false) {
-  return `<nav class="agent-workspace-nav" aria-label="Choose an agent">${AGENTS.map(item=>`<button type="button" ${landing?`data-desk-agent="${item.stage}"`:`data-view="agent-${item.stage}"`} aria-current="${stage===item.stage?'page':'false'}">${agentAvatar(item.stage,values,'avatar-small')}<span>${shortNames[item.stage]}</span></button>`).join('')}</nav>`;
-}
 export function conversationState(item,stage,now=Date.now()) {
   const chat=item.conversation_activity?.[stage],work=item.agent_activity?.[stage]||item.run?.steps?.[stage];
   const handover=item.agent_entries?.[stage]?.handovers?.at(-1);
@@ -152,10 +149,6 @@ export function renderAgentNewConversation(stage) {
   if(!AGENTS.some(agent=>agent.stage===stage))return '';
   return `<section class="agent-launcher agent-new-conversation" aria-labelledby="agent-composer-heading"><header><h3 id="agent-composer-heading" tabindex="-1">${startQuestions[stage]}</h3>${startHelp(stage)}<button type="button" class="agent-new-close" data-agent-new="${stage}" aria-label="Close new conversation">Close <span aria-hidden="true">×</span></button></header>${renderAgentStartControls(stage)}</section>`;
 }
-export function renderAgentLauncher(cases, stage, values={}, inline=false) {
-  const agent=AGENTS.find(item=>item.stage===stage);if(!agent)return '';
-  return `<section class="agent-landing agent-launcher focused-launcher${inline?' agent-inline-launcher':''}" aria-label="${e(agent.name)} workspace">${inline?renderAgentSwitcher(stage,values,true):'<header class="agent-landing-top"><button class="text-button" type="button" data-desk-agent="all">← Command</button></header>'+renderAgentSwitcher(stage,values,true)}<div class="workspace-layout">${workspacePortrait(stage,values)}<div class="agent-start workspace-copy"><div class="agent-welcome"><div class="agent-launcher-role"><span class="workspace-role">${e(agent.name)}</span>${startHelp(stage)}</div><${inline?'h2':'h1'} id="agent-start-heading" tabindex="-1">${startQuestions[stage]}</${inline?'h2':'h1'}></div>${renderAgentStartControls(stage)}</div></div></section>`;
-}
 export function renderAgentHeader(data, stage, values={}, health={}) {
   const agent=AGENTS.find(item=>item.stage===stage), r=data.research;
   const turns=(data.agent_conversations||[]).filter(item=>item.agent===stage);
@@ -258,9 +251,4 @@ export function reviewedOffer(form, analysis) {
     currency, delivery_date: deliveryDate, note: form.querySelector('[name="review_note"]').value.trim(),
   } : null;
   return offer;
-}
-
-export function renderWorkFacts(data,stage) {
- const counts=stage==='brief'?[[data.requirements?.requirements?.length||0,'requirements'],[data.documents?.length||0,'documents']]:stage==='qualification'?[[data.suppliers?.length||0,'suppliers'],[data.evidence?.length||0,'sources']]:stage==='outreach'?[[data.suppliers?.length||0,'suppliers'],[data.messages?.length||0,'messages']]:[[data.documents?.length||0,'documents'],[data.agent_analyses?.filter(a=>a.agent===stage).length||0,'reviews']];
- return `<dl class="agent-work-facts" aria-label="Saved case records">${counts.map(([n,label])=>`<div><dt>${label}</dt><dd>${n}</dd></div>`).join('')}</dl>`;
 }

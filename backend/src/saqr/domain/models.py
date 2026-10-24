@@ -13,34 +13,6 @@ from enum import StrEnum
 from typing import Any
 
 
-class CaseStatus(StrEnum):
-    ACTIVE = "active"
-    WAITING = "waiting"
-    NEEDS_BUYER = "needs_buyer"
-    DECISION_READY = "decision_ready"
-    INCOMPLETE = "incomplete"
-    STOPPED = "stopped"
-
-
-class CasePhase(StrEnum):
-    INTAKE = "intake"
-    BRIEF = "brief"
-    DISCOVERY = "discovery"
-    QUALIFICATION = "qualification"
-    OUTREACH = "outreach"
-    CLARIFICATION = "clarification"
-    COMPARISON = "comparison"
-    COMPLETE = "complete"
-
-
-class EvidenceStatus(StrEnum):
-    SUPPLIER_STATED = "supplier_stated"
-    SUPPORTED = "supported"
-    CONTRADICTED = "contradicted"
-    SUPERSEDED = "superseded"
-    UNRESOLVED = "unresolved"
-
-
 class GateStatus(StrEnum):
     PASS = "pass"
     FAIL = "fail"

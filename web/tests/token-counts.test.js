@@ -2,7 +2,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {tokenCount,tokenSubtotal,tokenDigits,formatTokens,validateTokenCounts} from '../src/components/token-counts.js';
 import {renderUsageAnalyst,usageSummaryCsv} from '../src/components/usage-analyst.js';
-import {renderSystemRecord} from '../src/secondary-views.js';
 import {renderSettingsCenter} from '../src/settings-center.js';
 
 const exact='18446744073709551621', formatted='18,446,744,073,709,551,621';
@@ -50,9 +49,8 @@ test('bad numeric payload renders unavailable and export refuses it',()=>{
  assert.match(page,/does not mean zero tokens/);assert.match(page,/ua-placeholder-metrics/);assert.doesNotMatch(page,/<strong[^>]*>0<\/strong>|Export totals/);
  assert.throws(()=>usageSummaryCsv(bad),RangeError);
 });
-test('other existing token displays consume decimal strings without rounding',()=>{
+test('current operations token display consumes decimal strings without rounding',()=>{
  const record={case:{id:'case_exact',title:'Fixture'},model_calls:[{...call,model_id:'fixture',prompt_version:'v1'}]};
- assert.ok(renderSystemRecord(record).includes('9223372036854775807'));
  const page=renderSettingsCenter({section:'operations',roles:['buyer'],systemRecord:record});
  assert.ok(page.includes('9223372036854775807'));
  assert.doesNotMatch(page,/9223372036854776000/);

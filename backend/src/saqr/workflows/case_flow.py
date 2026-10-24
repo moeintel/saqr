@@ -57,9 +57,6 @@ class CaseFlow:
     def research(self):
         return ResearchFlow(self.repository, self.model, self.search)
 
-    def research_search(self, case_id: str, query: str) -> dict[str, Any]:
-        return self.research.manual_search(case_id, query.strip())
-
     def generate_draft(self, case_id: str, payload: dict[str, Any]) -> dict[str, Any]:
         """Create narrative only. No requirement, evidence, quote or message is modified."""
         case = self.repository.require_case(case_id)

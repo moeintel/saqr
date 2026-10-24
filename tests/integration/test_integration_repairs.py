@@ -93,13 +93,13 @@ def test_qualification_does_not_accept_expired_or_contradicted_evidence(reposito
 
 
 def test_empty_mandatory_checks_do_not_claim_qualification(repository):
-    from saqr.agents.qualification import qualify_supplier
+    from saqr.agents.qualification import qualification_row
     case = create_case(repository)
     supplier = repository.add_supplier(case, name="Unchecked supplier", website=None)
     requirements = repository.requirement_versions(case)[-1]["requirements"]
     requirements[0]["mandatory"] = False
     repository.revise_requirements(case, requirements, [], "Only a preference confirmed", 1)
-    assert qualify_supplier([], {})["qualification_status"] == "unknown"
+    assert qualification_row([], {"id": supplier, "name": "Unchecked supplier"}, [])["qualification_status"] == "unknown"
     flow = CaseFlow(repository)
     assert flow.qualify_case(case)["assessments"][0]["qualification_status"] == "unknown"
     flow._persist_conditions(case, [{"supplier_id":supplier,"gates":[]}], repository.context_fingerprint(case))

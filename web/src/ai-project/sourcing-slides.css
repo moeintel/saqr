@@ -1,6 +1,6 @@
-@font-face{font-family:Proposal Inter;src:url('./assets/proposal-fonts/Inter-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
-@font-face{font-family:Proposal Inter;src:url('./assets/proposal-fonts/Inter-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
-@font-face{font-family:Proposal Serif;src:url('./assets/proposal-fonts/SourceSerif4-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Proposal Inter;src:url('../assets/fonts/Inter-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:Proposal Inter;src:url('../assets/fonts/Inter-SemiBold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:Proposal Serif;src:url('../assets/fonts/SourceSerif4-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
 @font-face{font-family:Proposal Serif;src:url('./assets/proposal-fonts/SourceSerif4-It.ttf') format('truetype');font-style:italic;font-display:swap}
 :host{display:block;--paper:#f5f2eb;--canvas:#ebe5db;--ink:#141a17;--body:#242824;--teal:#0d5147;--blue:#254f70;--copper:#963d1d;--muted:#4b524b;--rule:#cfc5b7;--sans:'Proposal Inter',sans-serif;--serif:'Proposal Serif',Georgia,serif;color:var(--body);font:400 16px/1.5 var(--sans);background:var(--canvas);font-synthesis:none}
 :host(:fullscreen){width:100vw;height:100vh;overflow:auto}

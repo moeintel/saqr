@@ -7,13 +7,6 @@ from saqr.storage.database import json_text
 POLICY_VERSION='research-sources-v5-2026-10-18'
 
 
-def question_key(text):
-    if re.search(r'\bauthori[sz]|\bcertif',text,re.I):return 'authorization'
-    if re.search(r'\bregist|\blicen[cs]',text,re.I):return 'registration'
-    if re.search(r'\bmembership',text,re.I):return 'membership'
-    return ''
-
-
 def required_family(key):
     # Every purpose in a combined question must be supported by the source role.
     text=re.sub(r'[_-]+',' ',key.casefold())

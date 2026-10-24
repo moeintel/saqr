@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AGENTS, renderAgentLauncher, renderAgentWorkspace, renderAgentPanel, renderAgentSavedCases, renderAgentConversation } from '../src/agents/workspace.js';
+import { AGENTS, renderAgentNewConversation, renderAgentWorkspace, renderAgentPanel, renderAgentSavedCases, renderAgentConversation } from '../src/agents/workspace.js';
 import { renderTab } from '../src/cases/workspace.js';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -27,18 +27,18 @@ test('five specialist workspaces expose their own jobs; only commercial uses the
 });
 
 test('agents start a new task separately from visible saved-case choices', () => {
-  assert.doesNotMatch(renderAgentLauncher([data],'research'),/agent-launch-form/);
+  assert.doesNotMatch(renderAgentNewConversation('research'),/agent-launch-form/);
   assert.match(renderAgentSavedCases([{...data,conversation_activity:{research:{status:'succeeded'}}}],'research'),/data-case="case" data-view="agent-research"/);
-  assert.doesNotMatch(renderAgentLauncher([{...data,status:'stopped'}],'research'),/option value="case"/);
-  assert.match(renderAgentLauncher([],'research'),/agent-direct-form/);
-  assert.match(renderAgentLauncher([],'research'),/Your request is saved as a case/);
+  assert.doesNotMatch(renderAgentNewConversation('research'),/option value="case"/);
+  assert.match(renderAgentNewConversation('research'),/agent-direct-form/);
+  assert.match(renderAgentNewConversation('research'),/Your request is saved as a case/);
 });
 
-test('each redesigned launcher retains its task controls, examples and active saved-case continuation', () => {
+test('each live agent dashboard retains its task controls, examples and saved-case continuation', () => {
   const questions=['What do you need to buy?','What would you like to find?','What should we check?','What should we ask the supplier?','What would you like to understand?'];
   const cases=[{...data,title:'Photography <brief>'},{...data,id:'stopped',status:'stopped'},{...data,id:'illustrative',data_label:'illustrative_scenario'}];
-  for(const [index,agent] of AGENTS.entries()) for(const inline of [true,false]) {
-    const html=renderAgentLauncher(cases,agent.stage,{agent_personas:{[agent.stage]:'gen-5'}},inline);
+  for(const [index,agent] of AGENTS.entries()) {
+    const html=renderAgentPanel(cases,agent.stage,{agent_personas:{[agent.stage]:'gen-5'}},false,'new');
     assert.ok(html.includes(questions[index]));
     assert.match(html,/specialist-avatar workspace-photo/);
     assert.match(html,/id="agent-start-heading" tabindex="-1"/);

@@ -28,7 +28,6 @@ import {
 } from "../src/components/workflow-view.js";
 import { buildCasePayload } from "../src/requests/form.js";
 import { renderAuthority } from "../src/cases/authority.js";
-import { renderResearchEvidence, renderSystemRecord } from "../src/secondary-views.js";
 import { renderSettingsCenter } from "../src/settings-center.js";
 import { portfolioContentFingerprint, renderPortfolioWorkspace } from "../src/portfolio.js";
 
@@ -116,20 +115,22 @@ test("case authority shows effective limits, version and sandbox recipient bound
   assert.doesNotMatch(html, /purchase_authority.*true/);
 });
 
-test("technical and academic pages distinguish recorded data from unrun studies", () => {
-  const system = renderSystemRecord({ scope: "local", case: { id: "case-1", title: "Task chairs", status: "active", phase: "brief", requirement_version: 1, authority_version: 1, run: null }, actions: [], interventions: [], outbox: [], model_calls: [], activity: [] }, { mailbox: "sandbox", external_actions: "disabled", model_configured: false, validated_scope: { jurisdiction: "UAE", language: "en", category: "one category" } });
+test("current operations and academic views distinguish recorded data from unrun studies", () => {
+  const record = { case: { id: "case-1", title: "Task chairs", status: "active", phase: "brief", requirement_version: 1, authority_version: 1, run: null }, actions: [], interventions: [], outbox: [], model_calls: [], activity: [] };
+  const system = renderSettingsCenter({ section: "operations", roles: ["buyer"], systemRecord: record });
   assert.match(system, /No run recorded/);
-  assert.match(system, /No model call recorded/);
-  assert.match(system, /signed-in account and current case permissions/);
-  assert.doesNotMatch(system, /no authenticated operator/i);
-  assert.doesNotMatch(system, /Retry send/);
-  const research = renderResearchEvidence({ sharing: "Local owner view", artifacts: {}, tracks: [
+  assert.match(system, /No model calls recorded/);
+  assert.match(system, /permitted scope/);
+  assert.match(system, /Operator permission is required to run recovery/);
+  assert.doesNotMatch(system, /data-settings-action="recovery"|Retry send/);
+  assert.match(renderSettingsCenter({ section: "operations", roles: [], systemRecord: record }), /Permission required/);
+  const research = renderSettingsCenter({ section: "results", roles: ["researcher"], academic: { sharing: "Local owner view", artifacts: {}, tracks: [
     { id: "nlp", title: "Applied NLP · Fall", status: "measured_development_fixture", contribution: "Grounded retrieval", finding: "Lexical beat concept proxy", metrics: { lexical_recall_at_3: 0.9167 }, limit: "Tiny fixture", sources: [] },
     { id: "capstone", title: "Individual capstone · later", status: "future_phase", contribution: "Fresh evaluation", finding: "Four-arm study has not run", metrics: {}, limit: "Model access pending", sources: [] },
-  ] }, []);
+  ] } });
   assert.match(research, /Lexical beat concept proxy/);
   assert.match(research, /Four-arm study has not run/);
-  assert.match(research, /Load labelled development replay/);
+  assert.match(research, /No comparative controller result is established/);
 });
 
 test("buyer queue gives unresolved questions priority", () => {

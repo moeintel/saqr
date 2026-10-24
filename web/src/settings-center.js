@@ -50,10 +50,6 @@ const visualProfiles = [['precision','Precision','Sans serif · balanced type'],
 const canvases = [['light','Light'],['dark','Dark']];
 const textScales = [['standard','Standard'],['large','Large'],['larger','Larger']];
 
-export function renderAppearanceShortcut() {
-  return `<button type="button" class="button button-secondary command-appearance-trigger" data-workspace-appearance aria-haspopup="dialog" aria-controls="workspace-appearance" aria-expanded="false">${icon('comfort')}Appearance <span aria-hidden="true">⌄</span></button>`;
-}
-
 export function renderSettingsNavigation(page='appearance',query='',roles=[]) {
   return searchSettings(query).map(group=>`<section class="nav-group" style="--group-accent:${group.accent}"><h2>${group.name}</h2>${group.pages.map(id=>`<a class="nav-link" href="${id==='usage'?'?view=usage':'?view=settings&amp;workspace='+group.id+'&amp;section='+id}" data-settings-page="${id}" title="${e(settingsPages[id].name)}${canReadSettings(id,roles)?'':' · Permission required'}" aria-label="${e(settingsPages[id].name)}${canReadSettings(id,roles)?'':' · Permission required'}" ${id===page?'aria-current="page"':''}>${icon(id)}<span class="nav-copy">${e(settingsPages[id].name)}</span>${canReadSettings(id,roles)?'':'<span class="nav-lock" aria-label="Permission required">·</span>'}</a>`).join('')}</section>`).join('') || '<p class="nav-no-results">No matching setting.<br>Try “mailbox”, “ACC” or “motion”.</p>';
 }

@@ -49,10 +49,3 @@ def record_action(
             ),
         )
     return action_id
-
-
-def complete_action(repository: CaseRepository, action_id: str, *, status: str, output: dict[str, Any]) -> None:
-    repository.database.execute(
-        "UPDATE actions SET status=?, output_json=?, completed_at=? WHERE id=?",
-        (status, json_text(output), utc_now(), action_id),
-    )

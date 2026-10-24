@@ -1,9 +1,9 @@
-import {syncWorkspaceControls} from '../src/components/workspace-controls.js';
+import {syncWorkspaceControls,renderWorkspaceControls} from '../src/components/workspace-controls.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {renderSettingsCenter,renderAppearanceShortcut} from '../src/settings-center.js';
+import {renderSettingsCenter} from '../src/settings-center.js';
 
 const defaults = {visual_style:'precision',appearance:'light',text_scale:'standard',assistant:'mira',reduced_motion:false,start_destination:'command',last_workspace:'desk'};
 function preferences(api, systemMotion = false) {
@@ -85,7 +85,7 @@ test('document viewer preferences style the controls without recoloring academic
 
 test('Command appearance opens the shared reference dialog while Settings retains the profile choices',()=>{
   const values={...defaults,visual_style:'editorial',appearance:'dark',text_scale:'larger'};
-  const shortcut=renderAppearanceShortcut(values);
+  const shortcut=renderWorkspaceControls({appearance:values.appearance});
   assert.match(shortcut,/data-workspace-appearance aria-haspopup="dialog" aria-controls="workspace-appearance"/);
   assert.doesNotMatch(shortcut,/popover|data-setting-key/);
   const settings=renderSettingsCenter({active:'personal',section:'appearance',personal:{values}})+renderSettingsCenter({active:'personal',section:'comfort',personal:{values}});
