@@ -1,0 +1,96 @@
+{
+  "status": "audit_complete_corrections_prepared_for_review",
+  "recorded": "2026-10-23T17:28:04.283326+00:00",
+  "master": "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md",
+  "masterSha256": "32895095fab71e81c1772d09042d3aa044a5e3ba6f165de6108ee51d3248faf2",
+  "findings": [
+    {
+      "id": "A01",
+      "severity": "High",
+      "finding": "Full-plan coverage was overstated",
+      "evidence": "The old verifier checks 24 selections from the older Production controls, not all 98 mapped rows.",
+      "correction": "Retain those selections separately and trace all 47 NLP plus 51 Production rows with an explicit disposition."
+    },
+    {
+      "id": "A02",
+      "severity": "High",
+      "finding": "NLP implementation and evaluation were under-specified",
+      "evidence": "The plan has no explicit NLP output/extraction package or independent corpus/annotation package.",
+      "correction": "Add N01 and N02 with existing-code boundaries, deliverables and tests. Keep the two course assessments separate."
+    },
+    {
+      "id": "A03",
+      "severity": "High",
+      "finding": "Historical failures were treated as current repair work",
+      "evidence": "Several table rows retain pre-completion research-review failures. The completed audit records 26/26 reviewed statements and a Partial outcome.",
+      "correction": "Use the current audit in the plan. Preserve the table and locked proposal; no duplicate protocol repair or new model call."
+    },
+    {
+      "id": "A04",
+      "severity": "High",
+      "finding": "The archived course draft lags the Master",
+      "evidence": "The separate eleven-section text retains a 20 GB host hypothesis, optional GPU wording and no explicit shared-admission/readiness requirement.",
+      "correction": "Prepare an aligned eleven-section companion using the exact v2.6 candidate, planned GPU comparison and current operating requirements."
+    },
+    {
+      "id": "A05",
+      "severity": "High",
+      "finding": "A mapping label could be mistaken for execution authority",
+      "evidence": "The table contains 52 editorial Use labels, 27 Later and 19 Try in class; these are not the older 21 personal Use selections or blanket code approval.",
+      "correction": "Master and direct human clarifications take precedence. Record class-only, later-mail and prefix-caching exceptions explicitly."
+    },
+    {
+      "id": "A06",
+      "severity": "High",
+      "finding": "Experiments are declared more concretely than implemented",
+      "evidence": "ACC contains a four-arm declaration; no executable four-arm runner is present. The NLP runner is a small development-fixture baseline.",
+      "correction": "Implement only missing adapters, real-data evaluation contracts and finite runners; keep fixture and real results distinct."
+    },
+    {
+      "id": "A07",
+      "severity": "Medium",
+      "finding": "Implementation readiness needs unresolved operating values",
+      "evidence": "Numeric buyer/team limits, team identity, drain deadline, actual host, reviewer/data permissions and GPU setup are not settled.",
+      "correction": "Keep D1–D6 as gates at the relevant slice. A concrete package is not yet an executable production configuration."
+    },
+    {
+      "id": "A08",
+      "severity": "Medium",
+      "finding": "Some fixes were stated before demonstrating a defect",
+      "evidence": "Existing source-linked commercial extraction and deterministic controls already cover substantial behavior.",
+      "correction": "Write targeted acceptance cases first. Change only failed behavior; preserve source versions, unknowns, exact decimals and buyer authority."
+    },
+    {
+      "id": "A09",
+      "severity": "Medium",
+      "finding": "The initial milestone and later product stages were easy to conflate",
+      "evidence": "The full map includes planned live Outlook work and broader product aims.",
+      "correction": "Keep the first release at quotation readiness and a buyer decision package, with sandbox/replayed correspondence. Live mail/final notices remain later."
+    },
+    {
+      "id": "A10",
+      "severity": "Medium",
+      "finding": "Targets and resource ceilings could be read as measured feasibility",
+      "evidence": "The 60-second model target, declared host, USD 400 ceiling and draft effort ranges have not passed target-host and main-study gates.",
+      "correction": "Retain targets and all failure costs. Re-estimate after baseline; no dates, spend or performance result is inferred."
+    }
+  ],
+  "rowCounts": {
+    "nlp": 47,
+    "production": 51
+  },
+  "mappedLabels": {
+    "Use in Saqr": 52,
+    "Try in class": 19,
+    "Later": 27
+  },
+  "dispositions": {
+    "current_implementation_or_validation": 50,
+    "assigned_class_only": 8,
+    "deferred": 27,
+    "class_experiment": 10,
+    "later_product_stage": 2,
+    "deferred_extra_experiment": 1
+  },
+  "masterConclusion": "Master v2.6 already provides the governing scope and targets. The implementation plan and course-specific projection need concrete reconciliation; no locked-Master revision is proposed."
+}

@@ -1,9 +1,7 @@
-# Applied NLP demonstration — 7 minutes
+# Applied NLP demonstration plan
 
-1. **Problem, 45 seconds:** show Supplier A's 10-day statement and its later 500-unit condition. Explain why extracting only `10` is unsafe for a 200-unit request.
-2. **Data and labels, 60 seconds:** open the data card; explain grouped splits, evidence spans and independent review.
-3. **Retrieval, 60 seconds:** run the NLP evaluator. State plainly that lexical beat the present concept proxy on fixtures.
-4. **Extraction, 90 seconds:** compare direct and evidence-constrained outputs, especially missing delivery charge and historic price.
-5. **Product grounding, 90 seconds:** in Saqr, open the evidence drawer, quotation revisions and mandatory gates.
-6. **Limitations, 45 seconds:** authentic data, independent review and held-out results remain pending.
-7. **Defense close, 30 seconds:** the contribution is measured evidence-grounded understanding, not an agent count.
+1. **Problem · 45 seconds.** Show a quotation’s “ten days after buyer selection” clause. Extracting ten days without its trigger misstates the offer.
+2. **Study · 90 seconds.** Show the exact encoder/TinyBERT/larger MiniLM roles and configured K2 ID. Explain the four-way retrieval controls, frozen @8 records and independent relevance denominator. Exact served K2 revision remains pending.
+3. **Tools · 90 seconds.** Use synthetic inputs to show offline check, anonymous review and condition scoring. Explain identical documents/budgets, optional citations in both schemas, independent one-to-one semantic matches and separate citation checks. Historical token/regex results are labelled engineering only.
+4. **Reuse · 90 seconds.** Demonstrate a new permitted request/document through existing Saqr evidence and quotation components only when separately authorized. No fixed supplier answer, qualification or purchase follows from the comparison.
+5. **Limits · 45 seconds.** Real historical files, independent reviewer, extraction sample/guide freeze, served revision and held-out runs remain pending. Do not present this planned demo as an executed study.

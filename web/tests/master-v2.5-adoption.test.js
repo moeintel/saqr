@@ -1,11 +1,14 @@
+// Dated approval evidence uses exact preserved pre-cleanup bytes.
+// Actual current files are checked independently in whole-system-cleanup.test.js.
 import {localLoginExpected} from './helpers/local-login-successor.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeWholeSystemCleanup as readFileSync} from './helpers/before-whole-system-cleanup.js';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 
 const root=new URL('../../',import.meta.url);
+const courseAlignment=new URL('docs/governance/implementation/production-v2.6-alignment-2026-10-23/',root);
 const app=new URL('web/src/ai-project/',root);
 const gov=new URL('docs/governance/implementation/master-v2.5-simple-example-2026-10-20/',root);
 const successor=new URL('docs/governance/implementation/master-v2.6-course-adoption-2026-10-23/',root);
@@ -23,7 +26,7 @@ function load(before=false){
   return {idea:catalogue.ideas.find(i=>i.slug===catalogue.projectFocus.id&&i.collection==='current'),workspace:c.window.MAAI_PROJECT_WORKSPACE,production:c.window.MAAI_PRODUCTION_PROPOSAL};
 }
 
-test('v2.5 is exactly the approved two-paragraph example and cover changes',()=>{
+test('historical approval snapshot: v2.5 is exactly the approved two-paragraph example and cover changes',()=>{
   const folder='docs/reviews/2026-10-20-simple-commencement-example/';
   const approval=json(folder+'changes.json'),source=read(lock.canonicalPath);
   assert.equal(source,read(folder+'proposed-master-v2.5.md'));
@@ -38,7 +41,7 @@ test('v2.5 is exactly the approved two-paragraph example and cover changes',()=>
   for(const name of ['changes.json','scope.json','proposed-master-v2.5.md','master-v2.4-to-proposed-v2.5.diff'])assert.equal(read(folder+name),read('before/'+folder+name,gov),name);
 });
 
-test('the preserved v2.5 reader renders all thirteen sections, six technical notes, references and archive links',()=>{
+test('historical approval snapshot: the preserved v2.5 reader renders all thirteen sections, six technical notes, references and archive links',()=>{
   const reader=json(lock.readerProjection.path),current=load(),full=current.idea.completeProposal;
   assert.equal(hash(read(lock.readerProjection.path)),lock.readerProjection.sha256);
   assert.equal(reader.sections.length,13);assert.equal(reader.technicalNotes.length,6);
@@ -59,7 +62,7 @@ test('the preserved v2.5 reader renders all thirteen sections, six technical not
   assert.equal(reader.rerankingStatus,'planned');
 });
 
-test('v2.4 source, reader and source lock remain exact in their archive and original paths',()=>{
+test('historical approval snapshot: v2.4 source, reader and source lock remain exact in their archive and original paths',()=>{
   const a=json(lock.archiveRecord);
   for(const path of [a.archiveCopy,a.retainedVersionedPath])assert.equal(hash(readFileSync(new URL(path,root))),a.sha256,path);
   assert.equal(hash(readFileSync(new URL(a.readerProjection.path,root))),a.readerProjection.sha256);
@@ -67,7 +70,7 @@ test('v2.4 source, reader and source lock remain exact in their archive and orig
   assert.equal(a.replacedBy.path,lock.canonicalPath);assert.equal(a.replacedBy.sha256,lock.canonicalSha256);
 });
 
-test('course, Academic plan, NLP, Supporting and Settings behavior retain their prior text',()=>{
+test('historical approval snapshot: course, Academic plan, NLP, Supporting and Settings behavior retain their prior text',()=>{
   const previous=load(true),current=load();
   for(const key of Object.keys(previous.idea).filter(k=>k!=='completeProposal'))same(current.idea[key],previous.idea[key],key);
   same(current.workspace.academicPlan(current.idea),previous.workspace.academicPlan(previous.idea),'academic body');
@@ -75,10 +78,10 @@ test('course, Academic plan, NLP, Supporting and Settings behavior retain their 
   for(const key of Object.keys(previous.production).filter(k=>!['methodsReference','referencesHtml','sourceHash'].includes(k)))same(current.production[key],previous.production[key],key);
   const beforeSettings=read('before/web/src/settings-definition.js',gov);
   assert.equal(read('before/web/src/settings-definition.js',successor),beforeSettings.replace(lock.previousReference.path,lock.canonicalPath).replace(lock.previousReference.sha256,lock.canonicalSha256));
-  assert.equal(hash(read('docs/assessments/ai_in_production/proposal-draft.md')),json('PROTECTED_FILES.json',gov)['docs/assessments/ai_in_production/proposal-draft.md']);
+  assert.equal(hash(read('before/docs/assessments/ai_in_production/proposal-draft.md',courseAlignment)),json('PROTECTED_FILES.json',gov)['docs/assessments/ai_in_production/proposal-draft.md']);
 });
 
-test('preserved v2.5 professor After excerpts contain the exact active sections and relevant retained notes',()=>{
+test('historical approval snapshot: preserved v2.5 professor After excerpts contain the exact active sections and relevant retained notes',()=>{
   const folder='docs/reviews/2026-10-19-ai-in-production-revision/';
   const previous=json('before/'+folder+'exact-feedback-comparison.json',gov),current=json('before/'+folder+'exact-feedback-comparison.json',successor);
   const html=read('before/'+folder+'index.html',successor),oldHtml=read('before/'+folder+'index.html',gov),reader=json(lock.readerProjection.path);
@@ -95,7 +98,7 @@ test('preserved v2.5 professor After excerpts contain the exact active sections 
   assert.ok(html.includes(oldHtml.slice(start,end)),'dated v2.3 and earlier records');
 });
 
-test('all protected originals and other-chat implementation files remain unchanged',()=>{
+test('historical approval snapshot: all protected originals and other-chat implementation files remain unchanged',()=>{
   for(const name of ['PROTECTED_FILES.json','PARALLEL_WORK_BASELINE.json']){
     for(const [path,digest] of Object.entries(json(name,gov)))assert.equal(hash(readFileSync(new URL(path,root))),localLoginExpected(path,digest),path);
   }
@@ -104,7 +107,7 @@ test('all protected originals and other-chat implementation files remain unchang
   assert.ok(source.includes('BM25 stays default and live controls stay disabled.'));
 });
 
-test('the readiness review uses exact v2.5 excerpts and retains every prior judgement',()=>{
+test('historical approval snapshot: the readiness review uses exact v2.5 excerpts and retains every prior judgement',()=>{
   const folder='docs/reviews/2026-10-20-master-v2.4-manzoor-readiness/';
   const before=json('before/'+folder+'review.json',gov),after=json('before/'+folder+'review.json',successor),source=read(lock.canonicalPath),html=read('before/'+folder+'index.html',successor);
   assert.equal(after.activeMaster.sha256,lock.canonicalSha256);

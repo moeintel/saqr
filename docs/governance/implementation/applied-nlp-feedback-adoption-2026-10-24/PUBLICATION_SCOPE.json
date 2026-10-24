@@ -1,0 +1,42 @@
+{
+  "authorization": "make sure all pushed merged no issues; complete approved NLP revision and publish approved repository work",
+  "base": "e718ebd48b601ffdef0fed38c671a75b0c222921",
+  "branch": "codex/course-documents-nlp-feedback-2026-10-24",
+  "scopes": [
+    {
+      "scope": "Production v2.6 companion and audited 98-topic course plan",
+      "approval": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/APPROVAL.json"
+    },
+    {
+      "scope": "Exact whole-system documentation cleanup, three uncalled modules and RFQ role correction",
+      "approval": "docs/governance/implementation/whole-system-cleanup-2026-10-23/APPROVAL.json"
+    },
+    {
+      "scope": "Exact approved Master v2.6 export",
+      "approval": "docs/governance/implementation/final-ai-production-pdf-2026-10-23/"
+    },
+    {
+      "scope": "Existing five-agent/course map tiles and A4 reader",
+      "approval": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/SCOPE.json"
+    },
+    {
+      "scope": "NLP wording, tools, tests, guides and two exports",
+      "approval": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/SCOPE.json"
+    },
+    {
+      "scope": "Separate read-only course plans, audits and synthetic measurement reports",
+      "approval": "Read-only review artifacts; no proposed runtime implementation is applied"
+    }
+  ],
+  "excluded": [
+    "credentials, databases, mailbox and runtime data",
+    "changes to Master v2.6 or its original locks",
+    "runtime activation changes, inference, collection, supplier messages, sharing or deployment",
+    "independent corpus/labels/reviewer commitments deferred by Moe"
+  ],
+  "method": "Build an alternate Git index from current remote main; add only the reviewed changed-path list. Keep the working tree and original branch intact. Verify the complete staged diff and identical current file bytes before publishing.",
+  "remote_checks": "No Actions workflow, branch protection or rulesets configured at inspection. Verify PR checks again before merge.",
+  "repository_visibility": "private; unchanged",
+  "secret_scan": "No credential-pattern or runtime-file hits in changed scope; no email-like identities. The URL segment ai-risk-management was reviewed as a false positive in a broad unbounded sk- scan.",
+  "source_whitespace_check": "Pass for changed active Python/JavaScript/CSS/SQL. Preserved PDFs, exact historical sources and patch files retain original bytes; text whitespace lint does not rewrite them."
+}

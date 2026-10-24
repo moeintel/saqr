@@ -1,4 +1,12 @@
-# Methods, development results and error analysis
+# Applied NLP methods and evidence status
+
+The adopted study uses the existing four-way native retrieval comparison (BM25, hybrid, hybrid + TinyBERT, hybrid + larger MiniLM), frozen supplier recall@8/nDCG@8 and matched lexical controls. `evaluations/nlp/condition_study.py` adds the offline same-model direct/grounded condition comparison through the existing Model Service. Equal source prefixes, schema/output/time budgets and independent one-to-one semantic judgments isolate the treatment. Family F1, false critical claims and separate citation checks follow `evaluations/nlp/protocol.json`. Zero-gold assertions and failures cannot earn a pass.
+
+The configured model is `IFM/K2-Horizon-375B-A23B`; exact served revision/attestation, real permitted inventory, extraction target and independent reviewer remain pending. No real capture or independent result has run. The two final comparison tables therefore have no observed values yet. Moe deferred historical files and independent review until later.
+
+## Historical development fixtures: methods, results and error analysis
+
+These are the small authored fixture methods, not the current application retrieval implementation. Saqr separately implements a pinned local encoder, hybrid retrieval and local reranking. Their engineering/trial execution does not provide independent NLP ground truth. See the [current implementation status](../../implementation-status.md) and [independent-data workstream](../../reviews/2026-10-23-course-plan-self-audit/plan.html).
 
 ## Reproduce
 
@@ -12,7 +20,7 @@ The machine-readable output is `evaluations/nlp/results/development_results.json
 
 ## Methods
 
-| Comparison | Current implementation | Final credible study requirement |
+| Comparison | Fixture implementation | Final credible study requirement |
 |---|---|---|
 | Lexical retrieval | Token-overlap ranking. | Freeze tokenization and evaluate grouped held-out cases. |
 | Semantic proxy | Transparent sourcing-concept normalization. | Evaluate a frozen embedding model or justify retaining the proxy. |
@@ -47,11 +55,11 @@ These are actual runner outputs on five extraction examples, six passages and fo
 4. **Conditional lead time must be relational.** The 10-day/500-unit statement cannot confirm lead time for 200 units.
 5. **The evidence rule can lower recall.** The constrained extractor missed the alternative phrase “AED 950 freight,” producing one field error. The next development step is broader reviewed patterns or a grounded model, not relaxing the support requirement.
 
-## Planned ablations
+## Historical fixture follow-ups (not the adopted study)
 
 - Remove exact-passage retention.
 - Remove explicit condition handling.
 - Remove concept normalization from hybrid retrieval.
-- Add reranking only if reviewed relevance labels and measured need exist.
+- The current adopted study already retains both existing rerankers; this older fixture runner does not implement them.
 
 Final held-out cases have not been created or consumed.

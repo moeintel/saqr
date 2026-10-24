@@ -1,0 +1,28 @@
+{
+  "status": "separate_review_not_applied",
+  "evidence": "feedback.json",
+  "draft": "proposal-draft.json",
+  "preview": "index.html",
+  "active_sources_checked": {
+    "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json": "94df000d2f2dcd5cd7c43ddd3cc8a1c8a6f0dda671a417f104eedceec57e5899",
+    "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/docs/assessments/applied_nlp/proposal-draft.md": "62a2524d4dfdc6778b90c160fc0febc41451bc7d5a888e9e7532217658144d4c",
+    "/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md": "32895095fab71e81c1772d09042d3aa044a5e3ba6f165de6108ee51d3248faf2"
+  },
+  "data_answer": "Both",
+  "model_sources_verified": [
+    "https://huggingface.co/IFM/K2-Horizon-7B",
+    "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+  ],
+  "verification": {
+    "active_source_hashes_unchanged": true,
+    "preview_pages": 2,
+    "page_ratio": "210:297",
+    "page_overflow": false,
+    "horizontal_overflow": false,
+    "five_required_headings_in_order": true,
+    "feedback_grade_and_date_retained": true,
+    "metrics": "Precision@5 for supplier relevance; source-backed critical-condition F1 for extraction; diagnostics kept separate",
+    "data_source": "Both, confirmed by Moe",
+    "preview_screenshot": "preview.png"
+  }
+}

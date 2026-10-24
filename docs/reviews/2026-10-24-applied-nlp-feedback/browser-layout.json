@@ -1,0 +1,68 @@
+{
+  "pages": [
+    {
+      "bodyAlignment": [
+        "justify",
+        "justify",
+        "justify",
+        "justify",
+        "justify",
+        "justify",
+        "justify"
+      ],
+      "bodyText": [
+        "I will evaluate and complete Saqr’s existing component for matching procurement requests to supplier evidence and reading quotation conditions. The initial retrieval study uses the existing English-language Dubai event-photography benchmark. A quotation may promise delivery within ten days only after the buyer selects the photographs; the system must preserve that condition.",
+        "The study asks whether meaning-based search and reranking improve supplier retrieval, and whether requiring supporting passages improves quotation interpretation. It reuses the sourcing application rather than building a separate system for a fixed dataset.",
+        "A buyer should be able to enter a new request, inspect supplier evidence and see current quotation terms with unresolved questions. The experiments assess retrieval and interpretation. Supplier qualification, availability and purchasing decisions remain separate.",
+        "BM25 provides word search. The existing sentence-transformers/all-MiniLM-L6-v2 encoder adds meaning-based search, and Xenova/ms-marco-TinyBERT-L-2-v2 reorders the retrieved passages. TinyBERT already runs locally. The existing offline comparison also retains Xenova/ms-marco-MiniLM-L-6-v2 as a larger reranker; this is distinct from the MiniLM encoder.",
+        "IFM/K2-Horizon-7B is the proposed language model, with its served identity and revision to be verified before experiments. I will reuse Saqr’s request and quotation contracts. Code copies explicit commercial tables and checks arithmetic; K2 reviews ambiguities and extracts terms from prose. Table parsing will not be presented as model extraction.",
+        "Data will combine permitted historical requests and quotations with public supplier service pages and catalogues. Historical quotation cases must match the declared study scope or be reported separately. Sources retain their dates, origins and use restrictions. Directory records provide starting evidence, not relevance labels. Confidential records require permission for the receiving model provider.",
+        "The retrieval target remains 50 independently judged request families: 20 development and 30 held out, with two grouped paraphrases each. This does not mean that 50 historical quotation cases are available. Reviewers will label supplier relevance and quotation conditions before seeing system outputs. Related cases, threads and revisions stay together; future replies remain hidden at earlier decision points. Actual source counts, extraction sample size and reviewer participation must be recorded before test execution."
+      ],
+      "contentBottom": 1099.21875,
+      "font": "\"Times New Roman\", Times, serif",
+      "headings": [
+        "1. Motivation and objectives",
+        "2. Expected impact",
+        "3. Proposed approach and data"
+      ],
+      "height": 1122.51953125,
+      "overflow": [],
+      "page": 1,
+      "ratio": 0.7070624467141092,
+      "width": 793.69140625
+    },
+    {
+      "bodyAlignment": [
+        "justify",
+        "justify",
+        "justify",
+        "justify",
+        "justify"
+      ],
+      "bodyText": [
+        "Three measures answer the study questions. Supplier recall@8 measures how many independently labelled relevant suppliers appear within the first eight retrieved source records in each collection. Duplicate records do not earn extra supplier credit. The denominator is the relevant suppliers in that frozen, permitted collection, not all suppliers in the market.",
+        "nDCG@8 measures whether suppliers with higher human relevance grades appear earlier, using grades from zero to three and the same record cutoff. I will compare BM25, hybrid search, hybrid plus TinyBERT and hybrid plus the larger MiniLM reranker, retaining the matched word-search controls. The existing gates require at least 0.05 additional recall for hybrid and 0.03 additional nDCG for reranking, with the paired 95% interval above zero and the existing evidence and non-regression checks.",
+        "Critical-condition F1 measures whether extracted values retain their units, currency and qualifying conditions. Direct and source-constrained K2 methods receive the same quotation or message prefix, model and limits. Human reviewers judge both against the source; a missing citation alone does not make a correct direct extraction wrong. Citation accuracy is checked separately. The proposed practical threshold is a 0.05 increase in family-averaged F1 without more false critical claims.",
+        "Cases are not selected because a method succeeds or because five relevant suppliers exist. No-match cases, missing judgments, failures and unknowns remain visible. Results and uncertainty are grouped by request family; paraphrases are not independent cases. Historical and independently written public-source requests are reported separately. Cost, latency and error examples support the three main measures. A negative result is retained; no experiment automatically changes the application.",
+        "I will deliver the reusable request-to-evidence and quotation component, permitted data and split manifests, annotation guide, frozen settings, two comparison tables and error analysis. An unseen-request demonstration will replace the input and document collection without hard-coded supplier answers. Live correspondence, GPU serving and new model training remain separate work."
+      ],
+      "contentBottom": 1099.21875,
+      "font": "\"Times New Roman\", Times, serif",
+      "headings": [
+        "4. Evaluation",
+        "5. Expected deliverables"
+      ],
+      "height": 1122.51953125,
+      "overflow": [],
+      "page": 2,
+      "ratio": 0.7070624467141092,
+      "width": 793.69140625
+    }
+  ],
+  "viewport": {
+    "height": 1375,
+    "scrollWidth": 1557,
+    "width": 1576
+  }
+}

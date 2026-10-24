@@ -1,12 +1,15 @@
+// Dated approval evidence uses exact preserved pre-cleanup bytes.
+// Actual current files are checked independently in whole-system-cleanup.test.js.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeWholeSystemCleanup as readFileSync} from './helpers/before-whole-system-cleanup.js';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {inspectPreservation} from './helpers/preservation.js';
 import {localLoginSuccessors} from './helpers/local-login-successor.js';
 
 const root=new URL('../../',import.meta.url);
+const courseAlignment=new URL('docs/governance/implementation/production-v2.6-alignment-2026-10-23/',root);
 const app=new URL('web/src/ai-project/',root);
 const gov=new URL('docs/governance/implementation/master-v2.1-manzoor-adoption-2026-10-19/',root);
 const read=(p,base=root)=>readFileSync(new URL(p,base),'utf8');
@@ -26,7 +29,7 @@ function load(before=false){
   return {context,idea:catalog.ideas.find(i=>i.slug===catalog.projectFocus.id&&i.collection==='current'),workspace:context.window.MAAI_PROJECT_WORKSPACE,production:context.window.MAAI_PRODUCTION_PROPOSAL};
 }
 
-test('Master v2.1 applies exactly fourteen approved source replacements plus version metadata',()=>{
+test('historical approval snapshot: Master v2.1 applies exactly fourteen approved source replacements plus version metadata',()=>{
   const changes=json('docs/reviews/2026-10-19-master-v2-manzoor-gap-proposal/changes.json');
   let expected=read(changes.source);
   assert.equal(hash(expected),changes.sourceSha256);
@@ -42,7 +45,7 @@ test('Master v2.1 applies exactly fourteen approved source replacements plus ver
   assert.equal(read('PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md',app),expected);
 });
 
-test('every approved v2.1 HTML replacement reaches its preserved reader without rewriting other section markup',()=>{
+test('historical approval snapshot: every approved v2.1 HTML replacement reaches its preserved reader without rewriting other section markup',()=>{
   const original=json('web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_0_2026-10-19.json');
   const expected=structuredClone(original.sections);
   const edits=json('PROJECTION_REPLACEMENTS.json',gov);
@@ -68,7 +71,7 @@ test('every approved v2.1 HTML replacement reaches its preserved reader without 
   assert.match(html,/PREVIOUS PDF/);assert.match(html,/PREVIOUS PPT/);
 });
 
-test('the v2.0 source, projection and lock are archived with original bytes',()=>{
+test('historical approval snapshot: the v2.0 source, projection and lock are archived with original bytes',()=>{
   const archive=json('docs/reference/archive/v2.0/ARCHIVE.json');
   assert.equal(archive.status,'archived');
   for(const p of [archive.archiveCopy,archive.retainedVersionedPath])assert.equal(hash(readFileSync(new URL(p,root))),archive.sha256,p);
@@ -79,24 +82,24 @@ test('the v2.0 source, projection and lock are archived with original bytes',()=
   assert.equal(archive.replacedBy.sha256,lock.canonicalSha256);
 });
 
-test('all course bodies, independent questions and academic learning content remain unchanged',()=>{
+test('historical approval snapshot: all course bodies, independent questions and academic learning content remain unchanged',()=>{
   const before=load(true),current=load();
   for(const key of Object.keys(before.idea).filter(k=>k!=='completeProposal'))same(current.idea[key],before.idea[key],key);
   same(current.workspace.academicPlan(current.idea),before.workspace.academicPlan(before.idea),'academic plan');
   same(current.production.sections,before.production.sections,'eleven Production sections');
   for(const key of Object.keys(before.production).filter(k=>!['methodsReference','referencesHtml','sourceHash'].includes(k)))same(current.production[key],before.production[key],key);
   const original=read('before/docs/assessments/ai_in_production/proposal-draft.md',gov);
-  assert.equal(read('docs/assessments/ai_in_production/proposal-draft.md'),original.replaceAll('SAQR_MASTER_PROPOSAL_V2_0_2026-10-19.md','SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md').replaceAll('[Master Proposal v2.0]','[Master Proposal v2.1]'));
+  assert.equal(read('before/docs/assessments/ai_in_production/proposal-draft.md',courseAlignment),original.replaceAll('SAQR_MASTER_PROPOSAL_V2_0_2026-10-19.md','SAQR_MASTER_PROPOSAL_V2_1_2026-10-19.md').replaceAll('[Master Proposal v2.0]','[Master Proposal v2.1]'));
 });
 
-test('historical v2.1 Settings changes only the approved current-reference path and source hash',()=>{
+test('historical approval snapshot: historical v2.1 Settings changes only the approved current-reference path and source hash',()=>{
   const previous=json('docs/reference/archive/v2.0/ARCHIVE.json');
   const before=read('before/web/src/settings-definition.js',gov);
   const expected=before.replace(previous.retainedVersionedPath,lock.canonicalPath).replace(previous.sha256,lock.canonicalSha256);
   assert.equal(read('before/web/src/settings-definition.js',successor),expected);
 });
 
-test('assets, layout, old exports, concepts and locked historical sources retain exact bytes',()=>{
+test('historical approval snapshot: assets, layout, old exports, concepts and locked historical sources retain exact bytes',()=>{
   const protectedFiles=json('PRESERVATION_BASELINE.json',gov);
   assert.ok(Object.keys(protectedFiles).some(p=>p.endsWith('.pptx')));
   assert.ok(Object.keys(protectedFiles).some(p=>p.endsWith('.pdf')));
@@ -126,7 +129,7 @@ test('assets, layout, old exports, concepts and locked historical sources retain
   assert.deepEqual(result.mismatches,[]);
 });
 
-test('reranking remains planned and its approved Master passages remain unchanged',()=>{
+test('historical approval snapshot: reranking remains planned and its approved Master passages remain unchanged',()=>{
   const old=read(lock.previousReference.path),current=read(lock.canonicalPath);
   for(const [start,end] of [['### Planned reranking stage','## 8.'],['### Planned reranking comparison','## 10.']]){
     const excerpt=s=>s.slice(s.indexOf(start),s.indexOf(end,s.indexOf(start)));

@@ -1,0 +1,607 @@
+[
+  {
+    "function": "paginateEditorialDocument",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        233,
+        "function paginateEditorialDocument(root,panel) {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        474,
+        "paginateEditorialDocument(root,panel);"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        481,
+        "paginateEditorialDocument(root,panel);"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        218,
+        "function paginateEditorialDocument(root,panel) {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        460,
+        "paginateEditorialDocument(root,panel);"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        467,
+        "paginateEditorialDocument(root,panel);"
+      ]
+    ]
+  },
+  {
+    "function": "productionBlock",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        486,
+        "function productionBlock(block) {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        538,
+        "return `<article class=\"production-proposal-document proposal-content-flow production-editorial\" data-production-proposal-document data-source-hash=\"$"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        472,
+        "function productionBlock(block) {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        524,
+        "return `<article class=\"production-proposal-document proposal-content-flow production-editorial\" data-production-proposal-document data-source-hash=\"$"
+      ]
+    ]
+  },
+  {
+    "function": "productionVisual",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        492,
+        "if(block.kind==='runtime')return `${productionVisual('architecture')}<p class=\"production-runtime-label\">${esc(block.title)}. ${esc(block.heading)}: $"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        495,
+        "function productionVisual(key) {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        478,
+        "if(block.kind==='runtime')return `${productionVisual('architecture')}<p class=\"production-runtime-label\">${esc(block.title)}. ${esc(block.heading)}: $"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        481,
+        "function productionVisual(key) {"
+      ]
+    ]
+  },
+  {
+    "function": "productionSectionBody",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        499,
+        "function productionSectionBody(section,index) {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        537,
+        "const sheets=data.sections.map((section,index)=>`<section class=\"production-proposal-sheet\" data-production-sheet=\"${index+2}\" data-production-section"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        485,
+        "function productionSectionBody(section,index) {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        523,
+        "const sheets=data.sections.map((section,index)=>`<section class=\"production-proposal-sheet\" data-production-sheet=\"${index+2}\" data-production-section"
+      ]
+    ]
+  },
+  {
+    "function": "productionDocument",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        520,
+        "function productionDocument() {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        977,
+        "<section class=\"sourcing-panel production-proposal-panel\" role=\"tabpanel\" id=\"sourcing-panel-production-proposal\" aria-labelledby=\"sourcing-tab-append"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        506,
+        "function productionDocument() {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        963,
+        "<section class=\"sourcing-panel production-proposal-panel\" role=\"tabpanel\" id=\"sourcing-panel-production-proposal\" aria-labelledby=\"sourcing-tab-produc"
+      ]
+    ]
+  },
+  {
+    "function": "productionRebalanceNode",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        540,
+        "function productionRebalanceNode(markup) {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        547,
+        "return productionRebalanceNode(`<section class=\"production-course-story\" aria-label=\"Three independently assessable project contributions\">"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        553,
+        "const wrapper=productionRebalanceNode('<section class=\"production-objectives-usecase\" aria-label=\"Objectives, course boundary and sourcing use case\"><"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        570,
+        "return productionRebalanceNode(`<section class=\"production-workflow-rebalance production-story-panel\" aria-label=\"Five-stage sourcing journey\">"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        582,
+        "return productionRebalanceNode(`<section class=\"production-ai-method-story\" aria-label=\"AI, deterministic control and durable coordination\">"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        599,
+        "return productionRebalanceNode(`<section class=\"production-deployment-story\" aria-label=\"Four-stage deployment and authority story\">"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        611,
+        "return productionRebalanceNode(`<section class=\"production-architecture-rebalance production-story-panel production-architecture-full-story\" aria-labe"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        618,
+        "const hero=productionRebalanceNode(`<section class=\"production-acc-page production-acc-hero\" data-production-page-break-before=\"true\">"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        627,
+        "const recovery=productionRebalanceNode(`<section class=\"production-acc-page production-acc-guardrails production-acc-control-board\" data-production-pa"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        634,
+        "return productionRebalanceNode(`<section class=\"production-operate-monitor\" aria-label=\"Lifecycle management and monitoring\">"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        640,
+        "return productionRebalanceNode(`<section class=\"production-security-story\" aria-label=\"Security, privacy and responsible AI assurance\">"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        647,
+        "return productionRebalanceNode(`<section class=\"production-resource-rebalance\" aria-label=\"Provisional cost and resource envelope\">"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        526,
+        "function productionRebalanceNode(markup) {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        533,
+        "return productionRebalanceNode(`<section class=\"production-course-story\" aria-label=\"Three independently assessable project contributions\">"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        539,
+        "const wrapper=productionRebalanceNode('<section class=\"production-objectives-usecase\" aria-label=\"Objectives, course boundary and sourcing use case\"><"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        556,
+        "return productionRebalanceNode(`<section class=\"production-workflow-rebalance production-story-panel\" aria-label=\"Five-stage sourcing journey\">"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        568,
+        "return productionRebalanceNode(`<section class=\"production-ai-method-story\" aria-label=\"AI, deterministic control and durable coordination\">"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        585,
+        "return productionRebalanceNode(`<section class=\"production-deployment-story\" aria-label=\"Four-stage deployment and authority story\">"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        597,
+        "return productionRebalanceNode(`<section class=\"production-architecture-rebalance production-story-panel production-architecture-full-story\" aria-labe"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        604,
+        "const hero=productionRebalanceNode(`<section class=\"production-acc-page production-acc-hero\" data-production-page-break-before=\"true\">"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        613,
+        "const recovery=productionRebalanceNode(`<section class=\"production-acc-page production-acc-guardrails production-acc-control-board\" data-production-pa"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        620,
+        "return productionRebalanceNode(`<section class=\"production-operate-monitor\" aria-label=\"Lifecycle management and monitoring\">"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        626,
+        "return productionRebalanceNode(`<section class=\"production-security-story\" aria-label=\"Security, privacy and responsible AI assurance\">"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        633,
+        "return productionRebalanceNode(`<section class=\"production-resource-rebalance\" aria-label=\"Provisional cost and resource envelope\">"
+      ]
+    ]
+  },
+  {
+    "function": "productionArtwork",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        543,
+        "function productionArtwork(path,alt,className='') {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        548,
+        "${productionArtwork('/src/ai-project/assets/proposal-artwork/production-course-progression-mbzuai-v4-2026-10-04.png','Illustrated academic journey fro"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        529,
+        "function productionArtwork(path,alt,className='') {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        534,
+        "${productionArtwork('/src/ai-project/assets/proposal-artwork/production-course-progression-mbzuai-v4-2026-10-04.png','Illustrated academic journey fro"
+      ]
+    ]
+  },
+  {
+    "function": "productionCourseJourneyRebalance",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        546,
+        "function productionCourseJourneyRebalance() {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        555,
+        "const course=productionCourseJourneyRebalance();course.classList.add('is-combined');"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        532,
+        "function productionCourseJourneyRebalance() {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        541,
+        "const course=productionCourseJourneyRebalance();course.classList.add('is-combined');"
+      ]
+    ]
+  },
+  {
+    "function": "productionObjectivesUseCaseRebalance",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        552,
+        "function productionObjectivesUseCaseRebalance(takeaway,pair,methodSource) {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        772,
+        "useCompactStory([],[productionObjectivesUseCaseRebalance(takeaway,pair,methodSource)]);"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        538,
+        "function productionObjectivesUseCaseRebalance(takeaway,pair,methodSource) {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        758,
+        "useCompactStory([],[productionObjectivesUseCaseRebalance(takeaway,pair,methodSource)]);"
+      ]
+    ]
+  },
+  {
+    "function": "productionWorkflowRebalance",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        559,
+        "const workflow=productionWorkflowRebalance();workflow.classList.add('is-combined');"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        569,
+        "function productionWorkflowRebalance() {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        545,
+        "const workflow=productionWorkflowRebalance();workflow.classList.add('is-combined');"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        555,
+        "function productionWorkflowRebalance() {"
+      ]
+    ]
+  },
+  {
+    "function": "productionAiMethodRebalance",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        575,
+        "function productionAiMethodRebalance(takeaway,intro,methodSource,boundaryHeading,boundaryText) {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        782,
+        "useCompactStory([],[productionAiMethodRebalance(takeaway,intro,methodSource,boundaryHeading,boundaryText)]);"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        561,
+        "function productionAiMethodRebalance(takeaway,intro,methodSource,boundaryHeading,boundaryText) {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        768,
+        "useCompactStory([],[productionAiMethodRebalance(takeaway,intro,methodSource,boundaryHeading,boundaryText)]);"
+      ]
+    ]
+  },
+  {
+    "function": "productionDeploymentRebalance",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        591,
+        "function productionDeploymentRebalance() {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        786,
+        "useCompactStory([takeaway].filter(Boolean),[productionDeploymentRebalance()]);"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        577,
+        "function productionDeploymentRebalance() {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        772,
+        "useCompactStory([takeaway].filter(Boolean),[productionDeploymentRebalance()]);"
+      ]
+    ]
+  },
+  {
+    "function": "productionArchitectureRebalance",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        610,
+        "function productionArchitectureRebalance() {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        789,
+        "useCompactStory([],[productionArchitectureRebalance(),...productionAccRebalance()]);"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        596,
+        "function productionArchitectureRebalance() {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        775,
+        "useCompactStory([],[productionArchitectureRebalance(),...productionAccRebalance()]);"
+      ]
+    ]
+  },
+  {
+    "function": "productionAccRebalance",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        615,
+        "function productionAccRebalance() {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        789,
+        "useCompactStory([],[productionArchitectureRebalance(),...productionAccRebalance()]);"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        601,
+        "function productionAccRebalance() {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        775,
+        "useCompactStory([],[productionArchitectureRebalance(),...productionAccRebalance()]);"
+      ]
+    ]
+  },
+  {
+    "function": "productionOperateMonitorRebalance",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        633,
+        "function productionOperateMonitorRebalance() {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        793,
+        "useCompactStory([takeaway].filter(Boolean),[productionOperateMonitorRebalance()]);"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        619,
+        "function productionOperateMonitorRebalance() {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        779,
+        "useCompactStory([takeaway].filter(Boolean),[productionOperateMonitorRebalance()]);"
+      ]
+    ]
+  },
+  {
+    "function": "productionSecurityRebalance",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        639,
+        "function productionSecurityRebalance() {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        801,
+        "useCompactStory([takeaway].filter(Boolean),[productionSecurityRebalance()]);"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        625,
+        "function productionSecurityRebalance() {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        787,
+        "useCompactStory([takeaway].filter(Boolean),[productionSecurityRebalance()]);"
+      ]
+    ]
+  },
+  {
+    "function": "productionResourceRebalance",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        646,
+        "function productionResourceRebalance() {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        803,
+        "if(compact&&entry.section==='11')mainNodes.splice(0,mainNodes.length,mainNodes[0],productionResourceRebalance());"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        632,
+        "function productionResourceRebalance() {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        789,
+        "if(compact&&entry.section==='11')mainNodes.splice(0,mainNodes.length,mainNodes[0],productionResourceRebalance());"
+      ]
+    ]
+  },
+  {
+    "function": "paginateProduction",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        654,
+        "function paginateProduction(root,{expanded=false}={}) {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        1014,
+        "if(panel==='production-proposal')document.fonts.ready.then(()=>{if(root.isConnected)paginateProduction(root,{expanded:root.querySelector('[data-produc"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        1109,
+        "if(root.dataset.activePanel==='production-proposal')document.fonts.ready.then(()=>{if(root.isConnected)paginateProduction(root);});"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        640,
+        "function paginateProduction(root,{expanded=false}={}) {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        998,
+        "if(panel==='production-proposal')document.fonts.ready.then(()=>{if(root.isConnected)paginateProduction(root,{expanded:root.querySelector('[data-produc"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        1093,
+        "if(root.dataset.activePanel==='production-proposal')document.fonts.ready.then(()=>{if(root.isConnected)paginateProduction(root);});"
+      ]
+    ]
+  },
+  {
+    "function": "productionNavigationMarkup",
+    "references": [
+      [
+        "web/src/ai-project/project-workspace.js",
+        924,
+        "function productionNavigationMarkup(i) {"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        948,
+        "productionNavigation.innerHTML=productionNavigationMarkup(i);"
+      ],
+      [
+        "web/src/ai-project/project-workspace.js",
+        971,
+        "<p class=\"small-note\" data-core-version-note>Active Master v2.6 \u00b7 v2.5, v2.4, v2.3, v2.2, v2.1, v2.0 and v1.10 archived \u00b7 Hybrid/TinyBERT are enabled "
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        910,
+        "function productionNavigationMarkup(i) {"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        934,
+        "productionNavigation.innerHTML=productionNavigationMarkup(i);"
+      ],
+      [
+        "web/src/ai-project/design-reviews/body-organization-2026-10-19/workspace-preview.js",
+        957,
+        "<p class=\"small-note\" data-core-version-note>Active editable design: Master v1.6 \u00b7 Market Research local component implemented. Live search quality an"
+      ]
+    ]
+  }
+]

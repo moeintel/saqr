@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeProjectMapLinks as readFileSync} from './helpers/before-project-map-links.js';
 import {createHash} from 'node:crypto';
 import {renderSourcingDesk,sourcingDeskHeading} from '../src/cases/desk.js';
 import {nextAction} from '../src/cases/presentation.js';
@@ -68,6 +68,7 @@ test('brand predecessor is preserved and viewer changes retain controlled source
   Object.assign(adopted.files,JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.4-editorial-adoption-2026-10-20/ACTIVE_COPY_MANIFEST.json',import.meta.url))).files);
   Object.assign(adopted.files,JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.5-simple-example-2026-10-20/ACTIVE_COPY_MANIFEST.json',import.meta.url))).files);
   Object.assign(adopted.files,JSON.parse(readFileSync(new URL('../../docs/governance/implementation/master-v2.6-course-adoption-2026-10-23/ACTIVE_COPY_MANIFEST.json',import.meta.url))).files);
+  Object.assign(adopted.files,JSON.parse(readFileSync(new URL('../../docs/governance/implementation/production-v2.6-alignment-2026-10-23/ACTIVE_COPY_MANIFEST.json',import.meta.url))).files);
   for(const file of ['index.html','host.css','boot.js','project-appearance.js','viewer-shell.css']){
     const bytes=readFileSync(new URL('../src/ai-project/'+file,import.meta.url));
     assert.equal(createHash('sha256').update(bytes).digest('hex'),adopted.files[file]?.sha256||bodyRevision.files[file]?.sha256||layoutRevision.files[file]?.sha256||current.activeCopies.files[file]?.sha256||manifest.files[file].sha256);

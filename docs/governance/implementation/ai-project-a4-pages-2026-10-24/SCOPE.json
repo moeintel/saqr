@@ -1,0 +1,29 @@
+{
+  "request": "pages myst be A4 cut, and fix the text above the orioisak yubder the header",
+  "date": "2026-10-24",
+  "scope": "Restore fixed A4 screen pages for all five document routes using the existing paginator; compact the note below the header with original implementation/archive detail available on expansion. Preserve sources, document wording, controls, map tiles, saved choices and existing PDFs.",
+  "files": {
+    "web/src/ai-project/project-workspace.js": {
+      "before": "83437542d84e679b62cd17e695377a1e1f267fc62118b3c633be8a0552763963",
+      "after": "37953ee0311b48d4e03bb5f4a8e3d5942d5b894659fae4cc2dab1bd89fdcb8ea"
+    },
+    "web/src/ai-project/project-body.css": {
+      "before": "6a8cbb5b2f1a95d5e075313f341d8fbcf68b5ce499db2d82b2dfee0930c15711",
+      "after": "a725cb3cb6e831fc9e79e088214c25f51afea641021331332c17035d9d026752"
+    },
+    "web/tests/helpers/before-project-map-links.js": {
+      "before": "7e52a9c3f424b9b4520758cef8e25565904d5f10c65e9480bf07f85d2edb201e",
+      "after": "fbbb3a3952c010dbde6a061a1c2b535a34d6fa5393b1b0058087e66bac88f100"
+    },
+    "web/tests/ai-project-map-links.test.js": {
+      "before": "bcf32832b5938267286177f7336373b5420fb4b88c3aaa32df45d60a2318a70b",
+      "after": "16a747a97f655364b30c919ea258513f216dc085458216eae281ce90525ca465"
+    }
+  },
+  "excluded": [
+    "proposal source edits",
+    "PDF regeneration",
+    "course map content and choices",
+    "runtime behavior"
+  ]
+}

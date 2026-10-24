@@ -1,0 +1,340 @@
+{
+  "status": "B01.1_constructed_baseline_passed",
+  "private_runtime_data_read": false,
+  "network_calls": 0,
+  "runtime_writes": 0,
+  "fixture_database_retained": false,
+  "record_projection": "measurement-fixture-records.json",
+  "independent_quality_claim": false,
+  "checks": [
+    "overlapping model intervals counted once",
+    "exact decimals retained",
+    "model/action/reservation charge counted once",
+    "unknown historic cost and timing remain unknown",
+    "open/interrupted intervals not invented",
+    "settled zero is distinct from unknown full cost",
+    "complete/partial/interrupted fixtures represented",
+    "denied case rejected before usage aggregation",
+    "cross-case accounting link stops report",
+    "read-only reporting leaves fixture database bytes unchanged"
+  ],
+  "reports": [
+    {
+      "case_reference": "case_e2a2596c66e84163",
+      "data": "constructed_development_fixture",
+      "outcome": "usable_complete_fixture",
+      "outcome_basis": "authored fixture expectation, not independent product-quality judgment",
+      "records": {
+        "model_calls": 2,
+        "research_actions": 4,
+        "reservations": 4
+      },
+      "time": {
+        "window_seconds": "30",
+        "known_union_seconds": "25",
+        "unobserved_seconds": "5",
+        "stage_union_seconds": {
+          "model": "10",
+          "source": "7",
+          "workflow": "4",
+          "external_wait": "7"
+        },
+        "cross_stage_overlap_seconds": "3",
+        "queue_seconds": null,
+        "intervals": [
+          {
+            "id": "c-m1",
+            "stage": "model",
+            "start": "4",
+            "end": "10",
+            "basis": "native_model_timestamps"
+          },
+          {
+            "id": "c-m2",
+            "stage": "model",
+            "start": "8",
+            "end": "14",
+            "basis": "native_model_timestamps"
+          },
+          {
+            "id": "c-a3",
+            "stage": "source",
+            "start": "1",
+            "end": "5",
+            "basis": "native_research_timestamps"
+          },
+          {
+            "id": "c-a4",
+            "stage": "source",
+            "start": "14",
+            "end": "17",
+            "basis": "native_research_timestamps"
+          },
+          {
+            "id": "workflow-a",
+            "stage": "workflow",
+            "start": "0",
+            "end": "2",
+            "basis": "constructed_fixture_marker_only"
+          },
+          {
+            "id": "workflow-b",
+            "stage": "workflow",
+            "start": "16",
+            "end": "18",
+            "basis": "constructed_fixture_marker_only"
+          },
+          {
+            "id": "supplier-wait",
+            "stage": "external_wait",
+            "start": "18",
+            "end": "25",
+            "basis": "constructed_fixture_marker_only"
+          }
+        ],
+        "unverified_intervals": [],
+        "limits": [
+          "Existing updated_at is not a queue history.",
+          "Workflow/external-wait markers are constructed here; runtime capture is still missing.",
+          "Interval union measures coverage, not causal attribution or complete processing time."
+        ]
+      },
+      "cost": {
+        "currency": "AED",
+        "settled_native_subtotal": "0.057",
+        "held_or_uncertain_liability": "0",
+        "unreserved_research_estimates": "0",
+        "full_case_cost": null,
+        "charges_counted_once": [
+          {
+            "basis": "budget_reservations",
+            "id": "c-r1",
+            "state": "settled",
+            "aed": "0.031",
+            "model_ids": [
+              "c-m1"
+            ],
+            "research_ids": [
+              "c-a1"
+            ]
+          },
+          {
+            "basis": "budget_reservations",
+            "id": "c-r2",
+            "state": "settled",
+            "aed": "0.019",
+            "model_ids": [
+              "c-m2"
+            ],
+            "research_ids": [
+              "c-a2"
+            ]
+          },
+          {
+            "basis": "budget_reservations",
+            "id": "c-r3",
+            "state": "settled",
+            "aed": "0.005",
+            "model_ids": [],
+            "research_ids": [
+              "c-a3"
+            ]
+          },
+          {
+            "basis": "budget_reservations",
+            "id": "c-r4",
+            "state": "settled",
+            "aed": "0.002",
+            "model_ids": [],
+            "research_ids": [
+              "c-a4"
+            ]
+          }
+        ],
+        "unreserved_model_ids": [],
+        "unknown_research_ids": [],
+        "host_source_manual_costs": "unknown",
+        "limits": [
+          "Model cost text has no independent currency contract; do not sum it with AED reservations.",
+          "Reservation, model attempt and linked research action may describe one charge, not three.",
+          "Held liabilities and estimates are not settled costs. Host/storage/source/reviewer totals remain unknown."
+        ]
+      }
+    },
+    {
+      "case_reference": "case_b075c3dfe6684500",
+      "data": "constructed_development_fixture",
+      "outcome": "partial_fixture",
+      "outcome_basis": "authored fixture expectation, not independent product-quality judgment",
+      "records": {
+        "model_calls": 3,
+        "research_actions": 1,
+        "reservations": 2
+      },
+      "time": {
+        "window_seconds": "30",
+        "known_union_seconds": "4",
+        "unobserved_seconds": "26",
+        "stage_union_seconds": {
+          "model": "4",
+          "source": "0",
+          "workflow": "0",
+          "external_wait": "0"
+        },
+        "cross_stage_overlap_seconds": "0",
+        "queue_seconds": null,
+        "intervals": [
+          {
+            "id": "p-m1",
+            "stage": "model",
+            "start": "4",
+            "end": "8",
+            "basis": "native_model_timestamps"
+          }
+        ],
+        "unverified_intervals": [
+          {
+            "id": "p-legacy",
+            "reason": "legacy/backfilled duration unverified"
+          },
+          {
+            "id": "p-m2",
+            "reason": "open/interrupted interval; end unknown"
+          },
+          {
+            "id": "p-a1",
+            "reason": "unclassified/open source interval"
+          }
+        ],
+        "limits": [
+          "Existing updated_at is not a queue history.",
+          "Workflow/external-wait markers are constructed here; runtime capture is still missing.",
+          "Interval union measures coverage, not causal attribution or complete processing time."
+        ]
+      },
+      "cost": {
+        "currency": "AED",
+        "settled_native_subtotal": "0.03",
+        "held_or_uncertain_liability": "0.04",
+        "unreserved_research_estimates": "0",
+        "full_case_cost": null,
+        "charges_counted_once": [
+          {
+            "basis": "budget_reservations",
+            "id": "p-r1",
+            "state": "settled",
+            "aed": "0.03",
+            "model_ids": [
+              "p-m1"
+            ],
+            "research_ids": []
+          },
+          {
+            "basis": "budget_reservations",
+            "id": "p-r2",
+            "state": "held_or_uncertain",
+            "aed": "0.04",
+            "model_ids": [
+              "p-m2"
+            ],
+            "research_ids": []
+          }
+        ],
+        "unreserved_model_ids": [
+          "p-legacy"
+        ],
+        "unknown_research_ids": [
+          "p-a1"
+        ],
+        "host_source_manual_costs": "unknown",
+        "limits": [
+          "Model cost text has no independent currency contract; do not sum it with AED reservations.",
+          "Reservation, model attempt and linked research action may describe one charge, not three.",
+          "Held liabilities and estimates are not settled costs. Host/storage/source/reviewer totals remain unknown."
+        ]
+      }
+    },
+    {
+      "case_reference": "case_3eeeabe2f12441b4",
+      "data": "constructed_development_fixture",
+      "outcome": "interrupted_fixture",
+      "outcome_basis": "authored fixture expectation, not independent product-quality judgment",
+      "records": {
+        "model_calls": 1,
+        "research_actions": 1,
+        "reservations": 2
+      },
+      "time": {
+        "window_seconds": "30",
+        "known_union_seconds": "0",
+        "unobserved_seconds": "30",
+        "stage_union_seconds": {
+          "model": "0",
+          "source": "0",
+          "workflow": "0",
+          "external_wait": "0"
+        },
+        "cross_stage_overlap_seconds": "0",
+        "queue_seconds": null,
+        "intervals": [],
+        "unverified_intervals": [
+          {
+            "id": "i-m1",
+            "reason": "open/interrupted interval; end unknown"
+          }
+        ],
+        "limits": [
+          "Existing updated_at is not a queue history.",
+          "Workflow/external-wait markers are constructed here; runtime capture is still missing.",
+          "Interval union measures coverage, not causal attribution or complete processing time."
+        ]
+      },
+      "cost": {
+        "currency": "AED",
+        "settled_native_subtotal": "0",
+        "held_or_uncertain_liability": "0.1000001",
+        "unreserved_research_estimates": "0",
+        "full_case_cost": null,
+        "charges_counted_once": [
+          {
+            "basis": "budget_reservations",
+            "id": "i-r1",
+            "state": "held_or_uncertain",
+            "aed": "0.1000001",
+            "model_ids": [
+              "i-m1"
+            ],
+            "research_ids": [
+              "i-a1"
+            ]
+          },
+          {
+            "basis": "budget_reservations",
+            "id": "i-r2",
+            "state": "settled",
+            "aed": "0",
+            "model_ids": [],
+            "research_ids": []
+          }
+        ],
+        "unreserved_model_ids": [],
+        "unknown_research_ids": [],
+        "host_source_manual_costs": "unknown",
+        "limits": [
+          "Model cost text has no independent currency contract; do not sum it with AED reservations.",
+          "Reservation, model attempt and linked research action may describe one charge, not three.",
+          "Held liabilities and estimates are not settled costs. Host/storage/source/reviewer totals remain unknown."
+        ]
+      }
+    }
+  ],
+  "sources": {
+    "backend/src/saqr/storage/model_usage.py": "fcecb4693e557b283c8c944c7de34d6fe72989f3f8411125e597942751b78c4e",
+    "backend/src/saqr/storage/repository.py": "528833344e0591af754c20ee8e202697c1c8d614c19d791532bc45747f4ce5df",
+    "backend/src/saqr/controls/budget.py": "f8bb65344859c2248deafce032395d766a4f251d8de639d1b5bb67446d0b7b5b",
+    "backend/migrations/009_market_research.sql": "efa08fb17f028698b43f294a706a54cd76a956c46f38c2109e8e952e8b81a835",
+    "backend/migrations/015_case_budget.sql": "93e9a0d90f41173d37aac2b5c9da1787d2c8fee4c72f1972fc5cc6c28fab6e9e",
+    "backend/migrations/016_model_usage.sql": "2520824b57fba85cea2af8af97b5cc15550ad243b38734a9d92990d77e88755f"
+  },
+  "next_work": "Freeze D1 measurement definitions before new runtime capture or Usage Analyst changes."
+}

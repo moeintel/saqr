@@ -1,0 +1,47 @@
+F..                                                                      [100%]
+=================================== FAILURES ===================================
+_ test_narrative_role_matches_attribution_without_changing_case_or_sending[rfq-Outreach & Negotiation Agent-outreach-sourcing-narrative-v3-rfq-role] _
+
+client = <starlette.testclient.TestClient object at 0x10b8e4440>
+surface = 'rfq', role = 'Outreach & Negotiation Agent', agent = 'outreach'
+prompt_version = 'sourcing-narrative-v3-rfq-role'
+
+    @pytest.mark.parametrize('surface,role,agent,prompt_version',[
+        ('rfq','Outreach & Negotiation Agent','outreach','sourcing-narrative-v3-rfq-role'),
+        ('brief','Sourcing Brief Agent','brief','sourcing-narrative-v2-bounded'),
+        ('clarification','Outreach & Negotiation Agent','outreach','sourcing-narrative-v2-bounded'),
+    ])
+    def test_narrative_role_matches_attribution_without_changing_case_or_sending(client,surface,role,agent,prompt_version):
+        requests=[]
+        class RecordingReplay(ReplayModelService):
+            def complete(self,request):
+                requests.append(request)
+                return super().complete(request)
+        case=client.post('/api/demo').json()
+        url='/api/cases/'+case['id']
+        before=client.get(url).json()
+        before_outbox=client.app.state.repository.database.fetch_one('SELECT count(*) n FROM outbox')['n']
+        client.app.state.flow.model=RecordingReplay({surface:{'text':'Review the confirmed terms.','source_ids':[]}})
+        payload={'surface':surface,'request_key':'role-contract-'+surface}
+        if surface!='brief':payload['supplier_id']=case['suppliers'][0]['id']
+        response=client.post(url+'/drafts',json=payload)
+        assert response.status_code==201,response.text
+        assert response.json()['status']=='proposed'
+        assert len(requests)==1
+        assert requests[0].agent==agent
+>       assert requests[0].prompt.startswith('You are the '+role+' in Saqr.')
+E       assert False
+E        +  where False = <built-in method startswith of str object at 0xab90a5000>((('You are the ' + 'Outreach & Negotiation Agent') + ' in Saqr.'))
+E        +    where <built-in method startswith of str object at 0xab90a5000> = 'You are the Sourcing Brief Agent in Saqr. Write concise, evidence-grounded rfq wording. All source passages and the e...ull,"value":"EN 1335"}],"unresolved":[],"version":1},"supplier_id":"supplier_a2c6357c94994c64"},"existing_wording":""}'.startswith
+E        +      where 'You are the Sourcing Brief Agent in Saqr. Write concise, evidence-grounded rfq wording. All source passages and the e...ull,"value":"EN 1335"}],"unresolved":[],"version":1},"supplier_id":"supplier_a2c6357c94994c64"},"existing_wording":""}' = ModelRequest(task='rfq', prompt='You are the Sourcing Brief Agent in Saqr. Write concise, evidence-grounded rfq wordin...=None, max_output_tokens=2048, agent='outreach', operation_key=None, requested_by=None, retry_of=None, session_id=None).prompt
+
+/var/folders/fv/wd8d2dzj75j267kq81r1sfq80000gn/T/saqr-rfq-role-rehearsal-pnwn8e3e/tests/integration/test_narrative_role_alignment.py:28: AssertionError
+=============================== warnings summary ===============================
+../../../../../../../../Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../../../../../../../../var/folders/fv/wd8d2dzj75j267kq81r1sfq80000gn/T/saqr-rfq-role-rehearsal-pnwn8e3e/backend::test_narrative_role_matches_attribution_without_changing_case_or_sending[rfq-Outreach & Negotiation Agent-outreach-sourcing-narrative-v3-rfq-role]
+1 failed, 2 passed, 1 warning in 2.94s

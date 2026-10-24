@@ -1,0 +1,15 @@
+/* Outer desktop geometry is shared with the app in components/workspace-shell.css. */
+@media screen { .project-frame { min-width:1200px; } }
+
+/* Desktop correction: fit the real viewport rather than forcing a 1200px canvas. */
+@media screen and (min-width:961px) {
+  body.global-view { min-width:0; }
+  .project-frame { min-width:0; max-width:100%; }
+  #main-content .project-a4-sheet-body > h2[data-proposal-level="2"] { padding-inline:0; width:100%; min-width:0; }
+}
+
+/* Shared reference links stay available across the project document tabs. */
+.project-reference-links { display:flex; flex-wrap:wrap; gap:6px 16px; margin-top:8px; font:500 12px/1.5 system-ui,sans-serif; }
+.project-reference-links a { color:var(--sourcing-accent,#742d3e); text-decoration:underline; text-underline-offset:3px; }
+.project-reference-links a:focus-visible { outline:2px solid currentColor; outline-offset:3px; }
+@media print { .project-reference-links { display:none!important; } }

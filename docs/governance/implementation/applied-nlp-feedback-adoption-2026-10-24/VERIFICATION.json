@@ -1,0 +1,58 @@
+{
+  "status": "verified_offline",
+  "date": "2026-10-24",
+  "authorization": "fix all; make sure all pushed merged no issues",
+  "focused_condition_tests": 31,
+  "live_model_calls": 0,
+  "collection_calls": 0,
+  "protected_files_unchanged": 19,
+  "prior_sources_preserved": 20,
+  "pdf_verification": "PDF_VERIFICATION.json",
+  "browser": {
+    "review_pages": 2,
+    "reader_pages": 2,
+    "a4_pixels": [
+      794,
+      1123
+    ],
+    "reader_overflow_pixels": [
+      0,
+      0
+    ],
+    "review_overflow": false,
+    "screenshot": "../../../reviews/2026-10-24-applied-nlp-feedback/preview-current.png"
+  },
+  "deferred_by_user": [
+    "actual historical files",
+    "independent reviewer and labels"
+  ],
+  "pending_before_real_study": [
+    "source/provider permissions and extraction inventory/target",
+    "independent guide/custody freeze",
+    "exact served K2 revision and deployment attestation",
+    "separately authorized real capture budget"
+  ],
+  "release": "All local checks pass. Authorized publication follows; exact commit/PR evidence is retained outside the self-referencing commit and in the final report.",
+  "checks": {
+    "backend": {
+      "command": "cd backend && uv run pytest -c pyproject.toml",
+      "passed": 1811,
+      "seconds": 502.27,
+      "exit_code": 0,
+      "collected_before_new_evaluator_tests": true
+    },
+    "condition_evaluator": {
+      "command": "cd backend && uv run pytest -c pyproject.toml ../tests/unit/test_nlp_condition_study.py -q",
+      "passed": 31,
+      "exit_code": 0
+    },
+    "web": {
+      "syntax": "pass",
+      "tests_passed": 633,
+      "build": "pass",
+      "exit_code": 0
+    },
+    "warnings": "Three existing backend deprecation/runpy warnings; zero test failures."
+  },
+  "freeze_audit": "All backend Python, migrations, NLP/research evaluator Python and dependency locks are bound; changes to provider/accounting sources invalidate the study freeze."
+}

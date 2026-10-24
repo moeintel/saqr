@@ -1,0 +1,57 @@
+{
+  "status": "approved_cleanup_applied_and_verified",
+  "recordedAt": "2026-10-23T19:33:32.977155+00:00",
+  "approval_sha256": "04b630b215ddaae940125beb2beab6fa4a00326514085d9bcbfe9ab1d411b98c",
+  "review_seal_sha256": "53a85ed889d5d7455d97fbb36631eb2797d31873f35aa19ed53ab208ead904d2",
+  "changes_manifest_sha256": "c4cbeb1e930f671641aad10172256c2fab561924b51f1a6dbc50372f58abb023",
+  "active_paths": 35,
+  "archives": 34,
+  "exact_predecessors": 32,
+  "baseline_files_checked": 810,
+  "protected_files_checked": 2650,
+  "undisclosed_source_drift": [],
+  "backend": {
+    "passed": 1811,
+    "warnings": 3,
+    "seconds": 463.83,
+    "exit": 0,
+    "log_sha256": "4deeefb328e6c6a3997454b12ed612e03dfc122fa29a5ad5277bee7979d1dbca"
+  },
+  "web": {
+    "passed": 629,
+    "failed": 0,
+    "commands": {
+      "check": 0,
+      "test": 0,
+      "build": 0
+    },
+    "logs": {
+      "web-test.log": "61101a9acd462c124e5c175afcb2434648359d2d211445c6de33a368d193906b",
+      "web-check.log": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+      "web-build.log": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    }
+  },
+  "master_unchanged": true,
+  "proposal_section_bodies_unchanged": true,
+  "course_rows": 98,
+  "saved_choice_and_width_controllers_unchanged": true,
+  "exports_unchanged": true,
+  "live_model_calls": 0,
+  "private_runtime_reads": 0,
+  "new_collection_mail_or_purchases": 0,
+  "runtime_settings_changed": false,
+  "services_restarted": false,
+  "rfq_correction": "Applied in source and passed offline regression. No existing process was restarted; running-instance uptake requires its normal controlled restart.",
+  "open_release_gate": "A22 shared provider/data-permission check remains documented, not implemented.",
+  "additional_plan_work": {
+    "source": "docs/reviews/2026-10-23-course-plan-execution/execution.json",
+    "measurement_report": "docs/reviews/2026-10-23-course-plan-execution/measurement-baseline.json",
+    "status": "full plan rechecked; first read-only report executed; not all 30 implementation slices complete"
+  },
+  "limits": [
+    "Tests establish engineering checks, not independent research quality or target deployment readiness.",
+    "Three pre-existing dependency/runtime warnings remain in the backend log."
+  ],
+  "plan_execution_review_sha256": "3e2280c80c9f9bf82d1a9f26a3408ae86cd0a11ec5ad32bc81198ace72812522",
+  "plan_execution_review": "docs/reviews/2026-10-23-course-plan-execution/VERIFICATION.json"
+}

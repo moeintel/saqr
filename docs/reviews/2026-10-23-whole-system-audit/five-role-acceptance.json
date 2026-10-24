@@ -1,0 +1,73 @@
+[
+  {
+    "role": "Sourcing Brief",
+    "code": [
+      "backend/src/saqr/workflows/case_flow.py",
+      "backend/src/saqr/agents/sourcing_brief.py",
+      "backend/src/saqr/language/extraction/requirements.py"
+    ],
+    "built": "Request interpretation, buyer confirmation, versioned requirements and source-aware drafts.",
+    "tests": [
+      "tests/integration/test_upgrade_workflow.py",
+      "tests/unit/test_commercial_controls.py"
+    ],
+    "missing": "Independent field and condition accuracy on permitted varied requests; current-source summary acceptance under N01/N02."
+  },
+  {
+    "role": "Market Research",
+    "code": [
+      "backend/src/saqr/workflows/market_research.py",
+      "backend/src/saqr/workflows/unified_research.py",
+      "backend/src/saqr/workflows/unified_retrieval.py"
+    ],
+    "built": "Permitted local sources, public-only model context, finite actions, retrieval, source-linked reports and complete review.",
+    "tests": [
+      "tests/integration/test_draft_records_flow.py",
+      "tests/integration/test_unified_research_v2.py"
+    ],
+    "missing": "Independent relevance/coverage, five suitable suppliers and qualification. Last real result is Partial, not handover-ready."
+  },
+  {
+    "role": "Qualification",
+    "code": [
+      "backend/src/saqr/agents/qualification.py",
+      "backend/src/saqr/workflows/case_flow.py",
+      "backend/src/saqr/language/matching/gates.py"
+    ],
+    "built": "Mandatory pass/fail/unknown checks tied to current supported evidence before commercial comparison.",
+    "tests": [
+      "tests/unit/test_commercial_controls.py",
+      "tests/integration/test_decision_hardening.py"
+    ],
+    "missing": "Independent accuracy and real supplier availability, terms and current confirmations; local leads remain unqualified."
+  },
+  {
+    "role": "Outreach & Negotiation",
+    "code": [
+      "backend/src/saqr/agents/outreach_negotiation.py",
+      "backend/src/saqr/workflows/outbox.py",
+      "backend/src/saqr/workflows/actions.py"
+    ],
+    "built": "Draft RFQ/clarification, sandbox delivery, authority limits, follow-up bounds and uncertain-send reconciliation.",
+    "tests": [
+      "tests/recovery/test_restart_and_outbox.py",
+      "tests/integration/test_upgrade_workflow.py"
+    ],
+    "missing": "Live Outlook adapter, explicit live authority and recipient/mandate rehearsal. Live correspondence is outside the initial semester endpoint."
+  },
+  {
+    "role": "Commercial Intelligence",
+    "code": [
+      "backend/src/saqr/agents/commercial_comparison.py",
+      "backend/src/saqr/agents/commercial_ranking.py",
+      "backend/src/saqr/agents/commercial_analysis.py"
+    ],
+    "built": "Supported same-currency arithmetic, mandatory gates before preferences, lifecycle costs, unknowns and decision package.",
+    "tests": [
+      "tests/unit/test_commercial_ranking.py",
+      "tests/integration/test_decision_hardening.py",
+      "tests/recovery/test_production_replay.py"
+    ],
+    "missing": "Independent usable-package and material-support results; buyer-effort comparison and target-host measurements."
+  }
+]

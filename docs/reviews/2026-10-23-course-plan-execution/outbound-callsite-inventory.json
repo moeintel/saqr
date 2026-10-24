@@ -1,0 +1,91 @@
+{
+  "status": "all_direct_ModelRequest_constructors_in_current_runtime_inventoried",
+  "callsite_count": 8,
+  "callsites": [
+    {
+      "source": "backend/src/saqr/language/extraction/commercial.py",
+      "line": 185,
+      "owner": "extract_offer",
+      "task": "'commercial_review' if explicit_table else 'commercial_extraction'",
+      "agent": "'comparison'",
+      "prompt_version": "prompt_version",
+      "schema": "schema",
+      "private_provider_admission": "shared check not established; use permitted constructed/redacted inputs"
+    },
+    {
+      "source": "backend/src/saqr/workflows/agent_conversation.py",
+      "line": 117,
+      "owner": "converse",
+      "task": "'agent_conversation'",
+      "agent": "agent",
+      "prompt_version": "'agent-conversation-v2'",
+      "schema": "{'type': 'object', 'properties': {'reply': {'type': 'string'}, 'source_ids': {'type': 'array', 'items': {'type': 'string'}}}, 'required': ['reply', 'source_ids'], 'additionalProperties': False}",
+      "private_provider_admission": "shared check not established; use permitted constructed/redacted inputs"
+    },
+    {
+      "source": "backend/src/saqr/workflows/case_flow.py",
+      "line": 163,
+      "owner": "CaseFlow.generate_draft",
+      "task": "surface",
+      "agent": "{'brief': 'brief', 'rfq': 'outreach', 'assessment': 'qualification', 'clarification': 'outreach', 'decision': 'comparison'}[surface]",
+      "prompt_version": "'sourcing-narrative-v3-rfq-role' if surface == 'rfq' else 'sourcing-narrative-v2-bounded'",
+      "schema": "{'type': 'object', 'required': ['text', 'source_ids'], 'properties': {'text': {'type': 'string'}, 'source_ids': {'type': 'array', 'items': {'type': 'string'}}}}",
+      "private_provider_admission": "shared check not established; use permitted constructed/redacted inputs"
+    },
+    {
+      "source": "backend/src/saqr/workflows/case_flow.py",
+      "line": 331,
+      "owner": "CaseFlow.interpret_request",
+      "task": "'intake'",
+      "agent": "'brief'",
+      "prompt_version": "'sourcing-intake-v3'",
+      "schema": "schema",
+      "private_provider_admission": "shared check not established; use permitted constructed/redacted inputs"
+    },
+    {
+      "source": "backend/src/saqr/workflows/market_research.py",
+      "line": 1197,
+      "owner": "ResearchFlow._review_request_native",
+      "task": "'research_review'",
+      "agent": null,
+      "prompt_version": "version",
+      "schema": "schema",
+      "private_provider_admission": "shared check not established; use permitted constructed/redacted inputs"
+    },
+    {
+      "source": "backend/src/saqr/workflows/market_research.py",
+      "line": 1251,
+      "owner": "ResearchFlow._direct_review_request",
+      "task": "'research_review'",
+      "agent": null,
+      "prompt_version": "version",
+      "schema": "schema",
+      "private_provider_admission": "shared check not established; use permitted constructed/redacted inputs"
+    },
+    {
+      "source": "backend/src/saqr/workflows/market_research.py",
+      "line": 1734,
+      "owner": "ResearchFlow._model_request_native",
+      "task": "'research_plan'",
+      "agent": null,
+      "prompt_version": "('market-research-correction-v7-records-native' if draft_records else 'market-research-correction-v5-flat-native' if flat_draft else 'market-research-correction-v4-draft-format' if keyed_quotes else 'market-research-correction-v2-exact-spans') if state.get('phase') == 'repair' and context.get('public_review_feedback') else 'market-research-structured-v8-records-native' if draft_records else 'market-research-structured-v6-flat-native' if flat_draft else 'market-research-structured-v5-draft-format' if self.model.research_protocol.get('constrained') and state.get('mode', 'suppliers') == 'suppliers' else 'market-research-lean-v2'",
+      "schema": "schema",
+      "private_provider_admission": "shared check not established; use permitted constructed/redacted inputs"
+    },
+    {
+      "source": "backend/src/saqr/workflows/research_intake.py",
+      "line": 33,
+      "owner": "intake_request",
+      "task": "'research_intake'",
+      "agent": null,
+      "prompt_version": "'research-intake-v2-fact-roles'",
+      "schema": "schema",
+      "private_provider_admission": "shared check not established; use permitted constructed/redacted inputs"
+    }
+  ],
+  "limitations": [
+    "Static constructors alone do not prove every dynamic field or external disclosure.",
+    "Provider wrapper, auto-title additions and local encoder/scorer boundaries require their own source interpretation.",
+    "No external call or real private record was read."
+  ]
+}

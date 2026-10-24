@@ -1,0 +1,22 @@
+{
+  "status": "prepared_not_applied",
+  "before": "RFQ prompt uses Brief identity while request attribution and RFQ module use Outreach",
+  "after": "New RFQ prose requests use Outreach identity and a new RFQ-only prompt version; Brief/clarification keep their existing versions",
+  "changedFiles": [
+    "backend/src/saqr/workflows/case_flow.py",
+    "tests/integration/test_narrative_role_alignment.py"
+  ],
+  "beforeExit": 1,
+  "afterExit": 0,
+  "beforeLogSha256": "fc6507764ab498993c5e85e5172339b53161382f31e61815a952075e764e9810",
+  "afterLogSha256": "825aa1774e6e6ee3f803956922dc5e10c972bf115540087eb6a882fe43ede1ec",
+  "activeWrites": 0,
+  "externalModelCalls": 0,
+  "exclusions": [
+    "No message dispatch or changed authority",
+    "No historical draft/receipt rewrite",
+    "No model/provider/configuration/budget change",
+    "No Master or course question revision"
+  ],
+  "requiredAfterApprovedAdoption": "Run focused draft checks and the full repository checks on the combined adopted source; the cleanup-only full-suite rehearsal does not include this separate correction."
+}

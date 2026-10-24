@@ -1,0 +1,11 @@
+{
+  "scope": "Required historical-test synchronization discovered during focused checks; no additional product change.",
+  "files": [
+    "web/tests/master-v2.1-adoption.test.js",
+    "web/tests/master-v2.2-adoption.test.js",
+    "web/tests/master-v2.3-adoption.test.js",
+    "web/tests/master-v2.4-adoption.test.js",
+    "web/tests/master-v2.5-adoption.test.js"
+  ],
+  "reason": "Retain original v2.1\u2013v2.5 assertions against the exact course source preserved before alignment. New active-source tests verify all fourteen edits and protected content."
+}

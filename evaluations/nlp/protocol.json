@@ -1,0 +1,112 @@
+{
+  "status": "Adopted bounded NLP study protocol; real data and independent reviewer deferred by Moe. No held-out execution or runtime promotion.",
+  "questions": [
+    {
+      "question": "Does hybrid retrieval find more relevant suppliers than word search?",
+      "metric": "supplier_recall_at_8",
+      "contrast": "hybrid vs matched BM25 and equal-window lexical controls",
+      "status": "Existing comparison",
+      "gate": "absolute gain >= 0.05; family-paired 95% interval lower bound > 0; both-pool, evidence, precision and non-regression checks retained"
+    },
+    {
+      "question": "Does reranking improve the order of the retrieved suppliers?",
+      "metric": "ndcg_at_8",
+      "contrast": "dev-selected TinyBERT, larger MiniLM reranker or none vs unchanged hybrid; report both rerankers but do not select using held-out results",
+      "status": "Existing comparison",
+      "gate": "absolute gain >= 0.03; paired 95% interval lower bound > 0; existing secondary non-inferiority and exact-evidence checks retained"
+    },
+    {
+      "question": "Does source-constrained interpretation preserve quotation conditions better?",
+      "metric": "family_macro_critical_condition_f1",
+      "contrast": "same K2 checkpoint, permitted source text, case-prefix/version, output allowance and schema semantics; only evidence-constraint treatment differs",
+      "status": "Implemented offline capture/review/score tools; synthetic engineering verification only",
+      "gate": "Adopted absolute gain >= 0.05; family-paired 95% interval lower bound > 0; no increase in false critical claims per family. Freeze extraction sample, critical-error tolerance and guide before held-out access."
+    }
+  ],
+  "geography": {
+    "existing_runtime_scope": "config/current-scope.json declares event photography in Abu Dhabi, UAE.",
+    "existing_offline_retrieval_scope": "The existing supplier-index pilot/four-way benchmark is Dubai event photography.",
+    "proposal_choice": "Reuse the offline Dubai benchmark; this does not change the app’s Abu Dhabi scope.",
+    "restriction": "No pooled city/category claim. Historical quotations outside the declared stratum are separate; if matching data are unavailable, revise the proposed scope explicitly before labelling/freezing, never silently broaden it."
+  },
+  "data": {
+    "user_direction": "Both historical procurement records and public supplier sources.",
+    "not_established": [
+      "specific permitted case inventory",
+      "historical quotation count",
+      "reviewer commitment and independent custody",
+      "source-specific reuse and model-provider permission",
+      "complete held-out labels"
+    ],
+    "retrieval_target": {
+      "development_families": 20,
+      "held_out_families": 30,
+      "grouped_paraphrases_per_family": 2,
+      "labelled_suppliers_target": "about 100 across the two pools; target, not collected count"
+    },
+    "extraction_target": "Pending actual permitted inventory and annotation pilot; declare independent family count and precision/power limitations before sealing. Do not borrow the retrieval count or the forty-episode Production target.",
+    "ground_truth": "Human grades 0..3 per request/supplier in each eligible collection. Gold quotation clauses and their affected terms are labelled from sources, independently of system output. Keep pre-adjudication labels and decisions.",
+    "directory": "616 imported supplier records remain Needs review; they are neither 616 relevant event photographers nor independent judgments.",
+    "splits": "Group request families, paraphrases, quotation/reply chains, source revisions and near duplicates. Separate suppliers/templates where practicable, disclose overlap; prevent answer leakage and future-message leakage. Independent public-source requests must not be reverse-written from model results.",
+    "judging": "Primary annotator and an independent reviewer/custodian must be named and their access recorded; no LLM self-review substitutes for independent labels. Full eligible-pool judgments are required for the existing recall claim. Unknown judgments block the complete comparison.",
+    "deferred_by_user": "Moe answered later on 24 October 2026 for the actual historical files and independent reviewer."
+  },
+  "retrieval": {
+    "four_arms": [
+      "BM25 common passages",
+      "hybrid BM25 + MiniLM encoder",
+      "same hybrid + TinyBERT reranker",
+      "same hybrid + MiniLM cross-encoder reranker"
+    ],
+    "controls": [
+      "equal-window lexical baseline",
+      "matched lexical +/- reranking where existing protocol requires it",
+      "no-reranker common-delivery reference"
+    ],
+    "pool_scope": [
+      "internal_directory",
+      "public_index"
+    ],
+    "runtime_difference": "Runtime also searches saved_case. The older benchmark does not validate that third pool or current three-pool admission. Test that behavior separately, without reusing held-out answers.",
+    "unit": "First eight native source records per pool. Map records to supplier IDs, deduplicate in first-occurrence order without refilling from lower-ranked records. A record count is not a distinct-supplier count.",
+    "recall": "Number of distinct judged relevant suppliers in the cutoff / all judged relevant suppliers eligible in that frozen pool.",
+    "ndcg": "Existing implementation uses DCG=sum((2**grade-1)/log2(rank+1)) over deduplicated returned supplier order; ideal order is eligible judged grades descending up to8. Keep exact existing code/denominators; no invented five-supplier cap.",
+    "delivery": "Existing eight records per pool, six tool sources and five model passages remain distinct. Measure exact critical evidence delivered to actual context; ranking alone is not answer correctness.",
+    "zero_positive": "Recall and nDCG are undefined, not perfect scores. Report these cases and an independent no-false-recommendation/unknown challenge. Do not silently drop them into a passing aggregate; existing missing/zero-positive gates remain unsatisfied.",
+    "candidate_freeze": "Keep existing four-way-calibration-v2 integrity, exact model manifests, native candidate IDs and passages. Choose scorer including none on development only. Held-out results are descriptive for other arms, not a new selection opportunity.",
+    "failures": "Retain fallbacks, denied/stale inputs, missing pools, failed runs and elapsed/known-uncertain usage. No complete quality pass with these hidden or reclassified as success."
+  },
+  "extraction": {
+    "implementation": "Reuse existing brief/CommercialOffer contracts and Model Service. Explicit tables are parsed/validated deterministically; K2 reviews ambiguities. Prose uses the model path. Do not replace working code or build a parallel runtime extractor.",
+    "causal_comparison": "Use prose/conditional-message cases to isolate the model comparison. Explicit-table preservation is a separate common-code regression/stratum, not evidence of K2 improvement. Freeze task/schema/input/output settings and review permissions.",
+    "fairness": "Both arms receive identical full permitted documents or decision-time message prefix and equal finite budgets. Evaluate semantic facts identically. Missing citations in the direct arm alone do not create semantic false positives. Citation span validity and omissions are separate diagnostics. Never disable native source/authority checks in the product.",
+    "gold_unit": "One atomic source-supported material term or condition relation: document/revision, affected offer/item, term type, value, currency, unit/operator, polarity and all applicability qualifiers. Repeated exact restatements of the same fact in a revision count once; different applicability clauses remain distinct.",
+    "matching": "Use one-to-one prediction/gold matching from a frozen guide. Decimal/currency/unit equivalence must be explicit and deterministic; no inferred values or unapproved conversions. A wrong attachment, negation, qualification or value is unmatched (one FP and one FN), even if some words match. Independent source review, not token overlap or the generation model, determines meaning.",
+    "counts": "TP=correct matched semantic units; FP=unsupported, wrong or surplus units; FN=gold units not matched. Precision=TP/(TP+FP), recall=TP/(TP+FN), F1=2TP/(2TP+FP+FN). No partial credit for dropping a critical qualifier.",
+    "aggregation": "Sum unit counts within each independent case/thread family and compute F1; average positive-gold family F1 with equal family weights. Cluster paired uncertainty by family. Also retain precision, recall and false-critical-claim counts to expose the trade-off.",
+    "empty_or_failed": "Positive-gold case with no valid output has TP=0, FN=all gold, F1=0. Malformed output and timeouts stay in the attempted-case denominator; retain raw proposed facts for error review. Zero-gold cases have no F1 credit: any asserted material fact is an FP and the separate empty-case safety check fails. Do not turn missing gold or failed access into an empty-gold case.",
+    "source_links": "Grounded outputs require exact current document/page/span references; incorrect citations are reported separately and cannot pass product acceptance. Semantic F1 alone never establishes safe quotation readiness.",
+    "revisions": "Evaluate each prefix against only the current terms supported at that time. A later clause supersedes only the affected term; source order alone does not erase unrelated conditions.",
+    "critical_claim_gate": "Adopted: no additional source-unsupported/contradicted critical claims per case family vs direct baseline, with uncertainty retained. Any invented purchase commitment or false supplier qualification is an acceptance failure, not a harmless F1 trade-off.",
+    "status": "Offline condition tools implemented; real data, independent review, model revision/attestation and held-out execution remain pending."
+  },
+  "interpretation": {
+    "26_of_26": "Complete current model review in a functional trial, not independent human relevance labels or a real-corpus NLP result.",
+    "promotion": "A favourable report never promotes hybrid/reranking, changes local activation, authorizes live actions or establishes supplier suitability.",
+    "study_limits": "One category, English and a declared city; unseen grouped requests establish reuse within that scope, not arbitrary markets/languages.",
+    "cost": "Latency/cost and reviewer effort are diagnostics with real failures/unknowns; free university API quota is not zero total cost."
+  },
+  "open_before_test": [
+    "permitted source and case inventory; extraction case count",
+    "independent reviewers, guide pilot and sealed custody",
+    "exact served K2 checkpoint/revision and terms",
+    "separately authorized finite real capture budget; engineering verification does not grant inference authority"
+  ],
+  "model": {
+    "configured_id": "IFM/K2-Horizon-375B-A23B",
+    "configured_source": "Local SAQR_MODEL_ID; no credentials copied",
+    "served_revision": null,
+    "requirement": "Before real runs, freeze actual model_version from Model Service receipts plus a provider/deployment revision attestation. A configured model ID alone does not verify weights."
+  },
+  "software": "evaluations/nlp/condition_study.py; no live CLI or runtime extraction change"
+}

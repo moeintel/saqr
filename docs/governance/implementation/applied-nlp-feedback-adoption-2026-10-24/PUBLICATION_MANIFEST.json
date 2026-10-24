@@ -1,0 +1,3480 @@
+{
+  "base": "e718ebd48b601ffdef0fed38c671a75b0c222921",
+  "scope": "Exact reviewed changes relative to remote main. This manifest excludes its own hash and is bound by the Git commit.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "git_blob": "81768c9c74ebdad7b71087be8371b1eb5d38db1b",
+      "sha256": "8f31caaa9a024b81801ad60a4dfebdfd4db82d291f475d0ea25e3f07eec5c3b6",
+      "bytes": 182336
+    },
+    {
+      "path": "Justfile",
+      "git_blob": "63a62c776a64b1d076755039a82fe600656e91c0",
+      "sha256": "ab803718bf02b8678a9f130105a56a8ae27156afeb349aaf5cdc6263aa475e64",
+      "bytes": 6385
+    },
+    {
+      "path": "README.md",
+      "git_blob": "d0f7fc81fb03b321bfd9ac13bb58b824d15ce1ee",
+      "sha256": "986814d79928b19478f1041c8b00da11b0d056911d059546a98a7de21b110770",
+      "bytes": 3803
+    },
+    {
+      "path": "backend/README.md",
+      "git_blob": "4e52dfebd2e6df3670afefa53bcae81691026be2",
+      "sha256": "cef8bfbd05f1e75c3b626d6e6e44f2d9a6d04c08111e205f0fe41de75e42ea1d",
+      "bytes": 2686
+    },
+    {
+      "path": "backend/src/saqr/agents/market_research.py",
+      "git_blob": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    {
+      "path": "backend/src/saqr/evidence/service.py",
+      "git_blob": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    {
+      "path": "backend/src/saqr/observability/events.py",
+      "git_blob": null,
+      "sha256": null,
+      "bytes": 0
+    },
+    {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "git_blob": "7d3b173ef9eb07973c7c83dde507f226c22968b0",
+      "sha256": "8f0e39fd518f13bc62882b6858246082757cde1fb554e9fb05e95be98337175e",
+      "bytes": 62885
+    },
+    {
+      "path": "docs/REPOSITORY_AUTHORITY.md",
+      "git_blob": "67a659916476421faafee7c48a10ca34e8766ab3",
+      "sha256": "b0d8d335a6190fdfa099f8292dfee5f888e23f04af4b63677eee91932321826e",
+      "bytes": 4207
+    },
+    {
+      "path": "docs/architecture.md",
+      "git_blob": "c84692a645141c2421df21e80dda7d4b7f0eee80",
+      "sha256": "d3f3129d595dbd03b3ed5bad641cfee9037e7ef2191f24b71bbb765f2c92ca9d",
+      "bytes": 7140
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/AGENTS.md",
+      "git_blob": "d5b17f802599d120296d0b3d1d76b219804775e5",
+      "sha256": "410d5e11e647a3fdc764aa34613d13205b36b7ee4473b0d0e6f12975c8eb6c1c",
+      "bytes": 181393
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/MANIFEST.json",
+      "git_blob": "a78cb2e6947d52ccd55c14bd31f27688678ce2e8",
+      "sha256": "eaa0cafc47b913cac62a6422dcc5aca94bbcd9d9cf3a67c2370a35d09bf6538b",
+      "bytes": 8362
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/README.md",
+      "git_blob": "97d8b4ef5912eabf5917d286b807da0181e7fb01",
+      "sha256": "3a9899857ad9e28279f14c10a5f6c01c6cb7d9d2abf62323f4e78ffc6f828804",
+      "bytes": 59964
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/README.txt",
+      "git_blob": "edd62865aeb2a28c68b1406f4450e20092242257",
+      "sha256": "73e56fc834e00a79c495f885b3179a28e81e61f1ff673aacfe2e912857f13269",
+      "bytes": 252
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/backend/README.md",
+      "git_blob": "5e1a0dc519f96f6d4cb45025a846242ea898e309",
+      "sha256": "736ac9b7e511cb804679469941a490621fd49c70ea985a07bf409337b454b141",
+      "bytes": 41193
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/backend/src/saqr/agents/market_research.py",
+      "git_blob": "e2b06898be507fee7847cf3c1724189a492bb858",
+      "sha256": "83c4c65837b49c1294583f02d8ae42ebf5f85f06606ff6c0c1f9ced4808d2f41",
+      "bytes": 846
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/backend/src/saqr/evidence/service.py",
+      "git_blob": "9fad6cdf03d99608f33d7c9af4f457f4674c0876",
+      "sha256": "547c71177ae6019898950acba9ee7ee89f666d1ef6f32c0610aa3e6a1f47af83",
+      "bytes": 1763
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/backend/src/saqr/observability/events.py",
+      "git_blob": "da307dec99c67b93397df80d6c1669882910a5cf",
+      "sha256": "f138f1587a04221bcabe5afe731937baee298c0200238ca0679e85d9cc12ac2e",
+      "bytes": 356
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/backend/src/saqr/workflows/case_flow.py",
+      "git_blob": "882b1951792aae34d857dd545e7c817a19d412b0",
+      "sha256": "5e258c2ce15dceba31961b0088f8420cef7aa2b487e6f7b3494d6dd96a312943",
+      "bytes": 62819
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/docs/REPOSITORY_AUTHORITY.md",
+      "git_blob": "6e580bd087597d8dd5dfcb6d58e3468628da3fc3",
+      "sha256": "d0f1977543e989e1b268b590cb40f111eff20ba78fc1fd1f06bb6ee4958460ef",
+      "bytes": 147244
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/docs/architecture.md",
+      "git_blob": "65d08fb5723c28ed0f1f9229f89c771d91a17bb4",
+      "sha256": "c416052b4c90df02c5b214fec092ad869b8d2aa52738c7e7ce60b978291820b3",
+      "bytes": 277144
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/docs/assessments/ai_in_production/README.md",
+      "git_blob": "c1ecfd0dcccd88d001ae94990e0adf84de8fd7ba",
+      "sha256": "a33792cfbf411a6c7858f99e4c68e8943576753ab0e976ad946d2491f69d4386",
+      "bytes": 1028
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/docs/assessments/ai_in_production/demo-script.md",
+      "git_blob": "da65b37b38d3c7857f687ba70abf21da5ac11ce4",
+      "sha256": "2aef3331fecb974c74aa94f634739d630c2772f392d3cbca3b061f73167aaabe",
+      "bytes": 872
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/docs/assessments/ai_in_production/methods-and-results.md",
+      "git_blob": "d950c5db78d207b586a12b884ba7de35ec8d8340",
+      "sha256": "575a864e390ba4fbea61fd290959e513a9b6ec4dd13a7086a80cdf6a9ff6aac5",
+      "bytes": 3616
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/docs/assessments/applied_nlp/methods-and-results.md",
+      "git_blob": "1008064fe6aebe8829cc9ce277df6f10284636f0",
+      "sha256": "4a55ad20050acc5fdd6dcc0cd44e46703421ad45ba5701ea6f651806717cc903",
+      "bytes": 3158
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/docs/exports/README.md",
+      "git_blob": "d043fd33dc515d014c825522038c90274e367eea",
+      "sha256": "708e69b515a9b40810dbbc7fcdce04347b16acba9786d9fe6f5eb8995c49dfe7",
+      "bytes": 1953
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/docs/implementation-status.md",
+      "git_blob": "9fd64ca39c8e205f2df6959273ba2a8569a3156d",
+      "sha256": "21c840cc59df288e63d25361b73feb42c9151abdb3bc2eb0a50c4ade749f0cf8",
+      "bytes": 46070
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/docs/runbook.md",
+      "git_blob": "d4e627b9a3342f0af003b7bc3729c3f50216197c",
+      "sha256": "c96184ab0bf012e395207fc0c0fb4c3e77fb45f95e95bbb8ea26ca264b78ef01",
+      "bytes": 29763
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/justfile",
+      "git_blob": "ae943f8f309c780559d23c833db4e0b143e4ef23",
+      "sha256": "176481827243381a11fa137dae156427dce7b30e4aa132f4a734370d1a8576bc",
+      "bytes": 6300
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/web/src/agents/market-research-explanation.js",
+      "git_blob": "ab28daccb1cb8d002a772aa6f2a9e5d9e115d882",
+      "sha256": "8f4266110bc1c1319d9e157e1027e5b18f1b150e8323f348300c3216e64e5915",
+      "bytes": 20304
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-23.json",
+      "git_blob": "da16b66872d59ef1193d1a4cb3bd8493fad833c2",
+      "sha256": "db68fd0019ce8278ff4b5be667dede7e00d71b97ad25778d20cc85af6e9fac1a",
+      "bytes": 82784
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/web/src/ai-project/project-workspace.js",
+      "git_blob": "e67f6c7201bb570f7169278d72b82a370aa59df4",
+      "sha256": "b6b21c079dbff46a8cb5ac29fa475be5382c752b94cc37fd4541447981cae3e6",
+      "bytes": 127257
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/web/src/ai-project/sourcing-production-data.js",
+      "git_blob": "a4aae96ddcc516ecd195f133e0450e097c76db23",
+      "sha256": "c6c8390d25ca9cc2cf3070f281127c8fd0b352f5479eeaa2d610c724bcb7dc42",
+      "bytes": 83067
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/ai-project-copy.test.js",
+      "git_blob": "6a10388eaa70b993eb0b4ac7e525d0c10b48e054",
+      "sha256": "dd9faca79b3f80a343352bb63378be8b0de234e738b146f19676eeb5e9adebd1",
+      "bytes": 10736
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/discovery-documentation.test.js",
+      "git_blob": "a0f98d82b7ab8a5390b443cccbe483d069f6991f",
+      "sha256": "6f4e0a1b9c3003cd1ef838ac04ab6771c1fadf89e1d4c50dd4e22bcf60315173",
+      "bytes": 2900
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/master-v2.1-adoption.test.js",
+      "git_blob": "0e4da53a884860d31d606bdfa188d786620b18ab",
+      "sha256": "2ed247d9302050c833d928ed8660bbdf6d6a1211f66bd6a14563e208e4fc48ef",
+      "bytes": 10909
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/master-v2.2-adoption.test.js",
+      "git_blob": "7fd028131b32dd918b75a21eaed9aac970b9bd80",
+      "sha256": "e54f59699f1cae6b0be0b4ff408a7ffdec2139b04abac0b444d8ba40aa59cd40",
+      "bytes": 8549
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/master-v2.3-adoption.test.js",
+      "git_blob": "0854b6ef739003346cd9c7706525ce541fc3beab",
+      "sha256": "58eb55aaa131c44c6e6842159bbdfe8c0d4a1f831f88687af28a9951d0d104af",
+      "bytes": 9589
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/master-v2.4-adoption.test.js",
+      "git_blob": "615931e074f189b097bb1c398a6f6c1cba201ee3",
+      "sha256": "6ee73398fe84401099fa494e840cc83c535dbb2a8c0f448e782d51c26e68dd11",
+      "bytes": 8313
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/master-v2.5-adoption.test.js",
+      "git_blob": "e34db0f6410365d898474a32c1470a3c13c6f7ef",
+      "sha256": "f87001a224e9f6ad9e22d5b37357be4945487c055ccc76f24db31d46dc1591f5",
+      "bytes": 9643
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/master-v2.6-adoption.test.js",
+      "git_blob": "c38ecc908c9aed8479c1ea1d08874aa8322ae17a",
+      "sha256": "cabf417f7983b72065b17d5b64c0d1e21bdef1f2a6ea3e2db5eeaaf5aaf56e40",
+      "bytes": 11430
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/production-v2.6-alignment.test.js",
+      "git_blob": "68500113c65565a0c92b60c124bc04360998d1cf",
+      "sha256": "dbfb9db2d3cf19db7f94210243b01f11319947da4cd612e0be646c2b11b9d309",
+      "bytes": 6136
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/project-body-layout.test.js",
+      "git_blob": "b6dc88e9dab8254f3224015bbba46e6db86eba83",
+      "sha256": "420326e58f47c1aa0ce3ba9974a6bd8c5d6b2515c973ab09e2bc327cc5112a5e",
+      "bytes": 5126
+    },
+    {
+      "path": "docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/settings-experience.test.js",
+      "git_blob": "632a45067d172ebd8bdbc875a33015a5e0d1f990",
+      "sha256": "5dbc785b31825d479ef0b2628458defc52074cf53736b1c1210d771c5a02ed87",
+      "bytes": 16870
+    },
+    {
+      "path": "docs/assessments/ai_in_production/README.md",
+      "git_blob": "4abddc2373e948143776f964e713d6f95b2af9dc",
+      "sha256": "c9025f4f04442447cb516f268f9772d67d94f47de64cead8a28a93d4523d6a03",
+      "bytes": 1594
+    },
+    {
+      "path": "docs/assessments/ai_in_production/demo-script.md",
+      "git_blob": "bf313835aa25a32731a91acac77f86cbae3d3f0d",
+      "sha256": "2104cba06a20addc1f79919417c41d62ad6a8e5fec5c619dc2441c18ac747fa8",
+      "bytes": 1117
+    },
+    {
+      "path": "docs/assessments/ai_in_production/methods-and-results.md",
+      "git_blob": "fb381e6ddf127cf33d84dc17145d4f1eebcc1c7c",
+      "sha256": "48d6da8f9dafba20e5b288ae731006baecd008fead2d76229c21fd9a98da060e",
+      "bytes": 3775
+    },
+    {
+      "path": "docs/assessments/ai_in_production/proposal-draft.md",
+      "git_blob": "dfeec70651192052a838528dd27fc1be4ec4994e",
+      "sha256": "c9591a03130dc4d45f86e5a61e776b533407f370215551bda051f91dbeeded22",
+      "bytes": 74906
+    },
+    {
+      "path": "docs/assessments/ai_in_production/requirements-checklist.md",
+      "git_blob": "86aabed6a8d1bbbc700f0cb0872d65f209ba2dcf",
+      "sha256": "871b86e56064fbf1eaa961b8eb84dd460298cddc4779ea1c8383604ce77c9088",
+      "bytes": 3468
+    },
+    {
+      "path": "docs/assessments/applied_nlp/README.md",
+      "git_blob": "74b0dec22dabd57bf05f3b03d5d8c216d457758d",
+      "sha256": "331a1e124088d3db43f22d3a9aa50bf2f7880b3eae166fc40a628893b815f183",
+      "bytes": 1690
+    },
+    {
+      "path": "docs/assessments/applied_nlp/data-card-and-annotation.md",
+      "git_blob": "1ab322598a20ab18e99656e49620c408c92b817e",
+      "sha256": "6796485e93c36c0dee614245535b7479f8f55a822c83c66bff413f53a8540fe8",
+      "bytes": 3899
+    },
+    {
+      "path": "docs/assessments/applied_nlp/demo-script.md",
+      "git_blob": "621b12cf9bf1ef3c1aa534567123e5d0aeb1afd4",
+      "sha256": "a0f28ce9f58f7372158c37391a066783d4199517f098d46e7aa6d1b46d42be64",
+      "bytes": 1204
+    },
+    {
+      "path": "docs/assessments/applied_nlp/methods-and-results.md",
+      "git_blob": "f2aeb1e1f17515db4d2345b861eb163888f6f29e",
+      "sha256": "baa76cb80525791a3d4419596805517516991bac2fd8d28bc12ece16107c90c7",
+      "bytes": 4706
+    },
+    {
+      "path": "docs/assessments/applied_nlp/presentation-outline.md",
+      "git_blob": "4e0e9788d55380a625e11f0bb7277162dbe7f5d2",
+      "sha256": "836648e3071ec42edf09d17203a46bc9eb5b4f5d81e6c05578b24b7b61123430",
+      "bytes": 743
+    },
+    {
+      "path": "docs/assessments/applied_nlp/proposal-draft.md",
+      "git_blob": "c49796517346461a6756b7f7ec00fea2709ba76c",
+      "sha256": "7167e695af9ebad6281a3a6ed43e211d074a61fc23682e315c26118202e8af70",
+      "bytes": 5067
+    },
+    {
+      "path": "docs/assessments/applied_nlp/requirements-checklist.md",
+      "git_blob": "7f37130e995f85c360d7439d830d9ef263eadc35",
+      "sha256": "a461c516df08c361f70a84e2b885010ab9f4d39eb5f5f346a295f1eaa827fa44",
+      "bytes": 1443
+    },
+    {
+      "path": "docs/exports/README.md",
+      "git_blob": "97d86f742207eabd90e17bc17c594f242db87d3c",
+      "sha256": "1b8fb5909ba0856ff115bc018b8ba9bb46251ecb67102ef276425949ff01572e",
+      "bytes": 2251
+    },
+    {
+      "path": "docs/exports/autonomous_sourcing_applied_nlp_proposal_mohammad_abujafar.pdf",
+      "git_blob": "7ecc2f3fec4e43d70cee50a2f54e1a8a1f40f433",
+      "sha256": "f999957f9bcb55d6a3b9f85543131ba366ca46e63538424e1686c162d37395ec",
+      "bytes": 87222
+    },
+    {
+      "path": "docs/exports/reference-v2.6/EXPORT.json",
+      "git_blob": "dfbbc0e248ebdc831465f2150af612903a6f11e7",
+      "sha256": "a084c28c173f7316e0b40d5af31cea80aaeed09e3cfc06b8f189d4e873b5bef1",
+      "bytes": 1606
+    },
+    {
+      "path": "docs/exports/reference-v2.6/saqr-ai-in-production-master-v2.6-2026-10-23.pdf",
+      "git_blob": "9baf711ba634eca213580e62fa90141c30819c77",
+      "sha256": "67cccb6dc2ffe8a6b87a7450a3300ccd84776876bad4b707eb17fbac7970d88f",
+      "bytes": 207980
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/CONTENT_CHECK.json",
+      "git_blob": "242a31fbfe947d5c74f3289ac820764f85a94fb8",
+      "sha256": "5b250b790604288e059508bc48b5776b7fe33f9181239dfb8411aa46207cf5b0",
+      "bytes": 1345
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/SCOPE.json",
+      "git_blob": "85ff565d1394c4aea7ca164a5a986f497045507d",
+      "sha256": "ff39a096b55b06c4b18b3b466435b27392ee581fa871448a1e3566eb799cba99",
+      "bytes": 1455
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/VERIFIED.json",
+      "git_blob": "f3d14c550549006d3ddedcfed0b06fae3a0bed11",
+      "sha256": "8b24875811d0787be69da1f8cad7b0494a0bf6d1a4e4e312ae0e83b18d84d7ba",
+      "bytes": 1865
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/before/web/src/ai-project/project-body.css",
+      "git_blob": "3cccd7c2a8ec5fa05bac973804f2ea02fd22a338",
+      "sha256": "6a8cbb5b2f1a95d5e075313f341d8fbcf68b5ce499db2d82b2dfee0930c15711",
+      "bytes": 20333
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/before/web/src/ai-project/project-workspace.js",
+      "git_blob": "13e59a5d686bce8bb0b41fec67494aba1c92fa10",
+      "sha256": "83437542d84e679b62cd17e695377a1e1f267fc62118b3c633be8a0552763963",
+      "bytes": 83082
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/before/web/tests/ai-project-map-links.test.js",
+      "git_blob": "bb333d14aaab001c306ca9087731b453468df91b",
+      "sha256": "bcf32832b5938267286177f7336373b5420fb4b88c3aaa32df45d60a2318a70b",
+      "bytes": 2574
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/before/web/tests/helpers/before-project-map-links.js",
+      "git_blob": "33ea50881524c1300af9c3c202c24387ae8fed64",
+      "sha256": "7e52a9c3f424b9b4520758cef8e25565904d5f10c65e9480bf07f85d2edb201e",
+      "bytes": 2125
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/browser-academic.json",
+      "git_blob": "ab62e0abad80960446cad3746e267c66de74d8b7",
+      "sha256": "204c503f5ec80c46e1dd1f415079cfe3b731a66c60028ee4dfb5991366c4ee6e",
+      "bytes": 58232
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/browser-appendix.json",
+      "git_blob": "d61dbd1368a0d32792d3b074c19620855686f234",
+      "sha256": "32d378ef8706bb13f2bdf89ef395a0aa8ed73fdd4d55a9cd88fb3e209a8d170b",
+      "bytes": 40439
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/browser-implementation.json",
+      "git_blob": "828c33e33be01a26b06577b3530e6ea877a43daa",
+      "sha256": "430c97338f9c32ecddad1e65a799ae0f1062754c6f21b79504b405291686a2e2",
+      "bytes": 117196
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/browser-nlp-proposal.json",
+      "git_blob": "6c28355e5515189d8cb04828beaa01dae9ca5aa8",
+      "sha256": "038508d5b6c22e19ef6f9baa536652fe598ca2e2ca8e481a61b71d41cf32d707",
+      "bytes": 9868
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/browser-production-proposal.json",
+      "git_blob": "a3ff730e7c4a45dccbd000b746b3526a15431306",
+      "sha256": "9fc100b0788ccae96d5f4daf89adb5f13701df87c40f30eb0da5a5b07d72413e",
+      "bytes": 100014
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/changes.diff",
+      "git_blob": "40d0bcb4fa048a92434d7aedf8d30cd630cffc2b",
+      "sha256": "523d33b427786c37c672b36fedb4f3fb8f0ba8fd295cf35196b28d13afae173f",
+      "bytes": 25353
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/header-preview.png",
+      "git_blob": "93a88dde976c1b9d1a3a482fa113d0f6b22a0e68",
+      "sha256": "944f4cd54ab2afdd349ff8802d81d7e3df1e66ab0c4edf4119d0ebc1babfe989",
+      "bytes": 155541
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/page-break-preview.png",
+      "git_blob": "5d8509a0b85ceb11947fbb405e06632eb74b8127",
+      "sha256": "9468fe255395807980fe55e592117e222f647643cdd47830af7ad33acb6e27f2",
+      "bytes": 167087
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/source-render.json",
+      "git_blob": "2b721e075672ec6aec31ad3a545a6fb9ac6850e0",
+      "sha256": "a62f48e22416bb4ccd7a51262524d2037d0006720bf5f76362d17e6a823e1603",
+      "bytes": 1434748
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/syntax.log",
+      "git_blob": "236742d84b223804e0dc172c2d169ec873580a28",
+      "sha256": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+      "bytes": 1690
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/verify_content.py",
+      "git_blob": "bff2baa309001e8b0137c537f88381f69d538563",
+      "sha256": "2b7278137aaeced40e59a1e3f125c1dfc68381ab9a5f36256d71291cab2ae4cf",
+      "bytes": 2509
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-a4-pages-2026-10-24/web-tests.log",
+      "git_blob": "2a79c09ed8593cbd8a70161442eedaad8ef731e9",
+      "sha256": "2cea2d70309dd15ed710745ace572b0ff6bcd9918b44e71a98d7248ae3af299d",
+      "bytes": 149442
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-links-2026-10-24/DESTINATIONS.json",
+      "git_blob": "3d9f66c0ae964b7235e0094a47963f0803a3664e",
+      "sha256": "78166ebea02fd46db1bab0b9796bbd07554b25d913fbf25fd6b31de497efe9c2",
+      "bytes": 393
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-links-2026-10-24/SCOPE.json",
+      "git_blob": "9006c6898cb21436bf3d9d570fda41b55e15d8e0",
+      "sha256": "7318d65a1aee3ee90b0244029012965877dc5048f669fca16f4013bbd46ed3ae",
+      "bytes": 3047
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-links-2026-10-24/VERIFIED.json",
+      "git_blob": "2dfb3959d83209f2870b3a48ff157528c96f0c6e",
+      "sha256": "935b44bee5219cadccd8617bb8ccb26d0b791da612067f6241e07c139ab3b9d1",
+      "bytes": 511
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-links-2026-10-24/before/web/src/ai-project/project-workspace.js",
+      "git_blob": "628e21708a2c42a714870b74a9c1809fb136461b",
+      "sha256": "f206222232bfe28cf8f047cea922759918e4d987eb5353d8598c3475d2336e90",
+      "bytes": 82513
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-links-2026-10-24/before/web/src/ai-project/viewer-shell.css",
+      "git_blob": "92c11efd11553da4a233c8c5bfc8af8415502fea",
+      "sha256": "eebcd886fb4d0f21d09faba70e351c721eb6bcd817b7c0e238ebd81d13496fc4",
+      "bytes": 470
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-links-2026-10-24/before/web/tests/command-refinement.test.js",
+      "git_blob": "d19b42d9f8cc6c30e59ccaa483143a41c95ed533",
+      "sha256": "0b79b55d9078680310e3068afad35ab1b08e5e24a16b1efb333dcafdd412eead",
+      "bytes": 15985
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-links-2026-10-24/before/web/tests/helpers/before-whole-system-cleanup.js",
+      "git_blob": "3c7b40824099f0a93c6fde9d773799aba81d09e7",
+      "sha256": "4b14f2faef69c565506bddeff56d9ff109a8fb45c6de25e71e826c38e9f1b2b7",
+      "bytes": 1906
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-links-2026-10-24/before/web/tests/master-v2-adoption.test.js",
+      "git_blob": "48a8f1b05268c4d41940893115413fdbc890f34a",
+      "sha256": "0f4cbcf5dc0b047cd754b1cd0254f0664105e35ca09520d9ea4a36e08f50f0e2",
+      "bytes": 8656
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-links-2026-10-24/before/web/tests/project-consolidation.test.js",
+      "git_blob": "b3da5a939f7f1fd540c60a79bb3a380a42c04351",
+      "sha256": "a481789c343c495ee956c339895611e9b76f5aab7a2fde8f36aad374bba45b0d",
+      "bytes": 6877
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-links-2026-10-24/before/web/tests/whole-system-cleanup.test.js",
+      "git_blob": "b20684e3119f8a8eab5328738d1d3d3dd1c3b797",
+      "sha256": "198e1b2c678872bd0458fa2a6eec27cc3abf62efa3197e595fb1871c525b5fdf",
+      "bytes": 6046
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-links-2026-10-24/changes.diff",
+      "git_blob": "a0703e48f4f7ea3d076c6ba3db6bea79c5bb79f1",
+      "sha256": "541636f5b7b5752939884a0b63afb4cc2d6f75724a030dc06562ebf0e5fdedc4",
+      "bytes": 16208
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-links-2026-10-24/preview.png",
+      "git_blob": "81ffc0cf62f020abb0a502e09136549d41dcc07e",
+      "sha256": "1e47b46f16da3125a96720b7f6726f1f190f52ad384233321925f10dc1df0de7",
+      "bytes": 187128
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-links-2026-10-24/web-tests.log",
+      "git_blob": "a5d6e29ab973943432345dabd5074df3fb592c7c",
+      "sha256": "ea01fb1caf53abd0d6899393b84b6632908d8c08d6cd14e218c724e54fc35cf9",
+      "bytes": 149389
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-tiles-2026-10-24/SCOPE.json",
+      "git_blob": "e681d6c5550679f6390f93072420503c420f4557",
+      "sha256": "f619c300146e347089b898ebc48c3ec3b28b376d2b081bdd9087d03aa3be2b54",
+      "bytes": 1540
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-tiles-2026-10-24/VERIFIED.json",
+      "git_blob": "24454d797fff388c9f2020a1d2814a5b5f02c4a0",
+      "sha256": "39db5484aeadf2cc8a24b858eb2560a3c5e3d4f12b787fcba7baf8de4ffc42e3",
+      "bytes": 540
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-tiles-2026-10-24/before/web/src/ai-project/project-workspace.js",
+      "git_blob": "360c0244febc485549ba3cc2840bd48a26e08932",
+      "sha256": "86f42733a0a13720272d52bacce49239b2cb92717c4507e3566cf48a173ed97f",
+      "bytes": 82865
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-tiles-2026-10-24/before/web/src/ai-project/viewer-shell.css",
+      "git_blob": "93198c2a145ae727090014743cf4f208c97123cd",
+      "sha256": "4db3e5de2bb9abee73ad6d46bf8b60d00cf18bf0e5d210d7a32f88a2430cdf80",
+      "bytes": 968
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-tiles-2026-10-24/before/web/tests/ai-project-map-links.test.js",
+      "git_blob": "c69ea92716270f7eab0c0bd1a466664dee1a4323",
+      "sha256": "03584f058a9563eaa3f8fd3da783e94ea870e895a343e546da85d5e2cbb75b04",
+      "bytes": 2234
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-tiles-2026-10-24/before/web/tests/helpers/before-project-map-links.js",
+      "git_blob": "45f1d689b70a7ba331a9db1697e896b4331a3200",
+      "sha256": "0bd502c1fa85bfd5f528ce8cb4afb85125c8167dd4befc2f96012694ca6279d5",
+      "bytes": 1664
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-tiles-2026-10-24/changes.diff",
+      "git_blob": "e292869e719be95057f3cd50aae09abe562c8879",
+      "sha256": "263f14c3a2bfe13b3233a1ac55947a6a371ce8ee05d9399da970c43dab563bad",
+      "bytes": 15122
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-tiles-2026-10-24/geometry.json",
+      "git_blob": "936ebea87284920c47f34dc358e0ee3fb845ff47",
+      "sha256": "077ae2ae8b5dea0a7ce4a1212f93ae32456663578c18980cf7136a78a92c3b34",
+      "bytes": 719
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-tiles-2026-10-24/preview.png",
+      "git_blob": "690d5847f99cb140c0265b3c698c8b5e8ae64b1a",
+      "sha256": "68188d3cd82b9581e1e4cefe3f7771a1680c5eecdb53bf2d27d031aaca8d5823",
+      "bytes": 187991
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-tiles-2026-10-24/syntax.log",
+      "git_blob": "236742d84b223804e0dc172c2d169ec873580a28",
+      "sha256": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+      "bytes": 1690
+    },
+    {
+      "path": "docs/governance/implementation/ai-project-map-tiles-2026-10-24/web-tests.log",
+      "git_blob": "7ea75ab7e85cff63afb9060a8ab23ac8df345e82",
+      "sha256": "c20a3df98cfa7adc04c051c6a4ce9aa6a0f89a89cf667a95f5feb5e50fc09df0",
+      "bytes": 149385
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/MODEL_ID_CHECK.json",
+      "git_blob": "7fe201a73269bfb5049bf1addf4a8d1fb984d82f",
+      "sha256": "53bd80d0f75cf1dd99c04c502682963af69c1418a6ea6a97300b68a3d9a551f0",
+      "bytes": 343
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/NEW_CHAT_HANDOFF.json",
+      "git_blob": "8f75dec72eec4ecd542d6ded90f4f10b9e962857",
+      "sha256": "e713d8c79d3f8b363baececc3297e51702103c75c6ef372b1916cf73a94f304e",
+      "bytes": 14456
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/PDF_VERIFICATION.json",
+      "git_blob": "3ad933cc2cc731cc904a772e123f90976e1535c8",
+      "sha256": "800b2b108c819b76b4c95bfbe1579adba6b8f5ae461f0cd5523ddc555b63a05b",
+      "bytes": 533
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/PUBLICATION_SCOPE.json",
+      "git_blob": "c039f0a7dfb3fb3c7def4ea2ae3b41c3b3f144e8",
+      "sha256": "3c218bf114018d682b68102ae472d84e7585237a915bdf8f65681a38104ebd68",
+      "bytes": 2525
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/SCOPE.json",
+      "git_blob": "1c889bd1aaacf4b3e041bab1f4d76237d18986b4",
+      "sha256": "d8920cd3b337f91443de4246bdd22037a05ba65f303bc37e44ec1f5b3a690277",
+      "bytes": 9129
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/VERIFICATION.json",
+      "git_blob": "98574a1cc005673c3cba9a74ee775edbb92dd602",
+      "sha256": "895f11a7d5d784a374355142b83c3c7e537f1bc751fa26b23c6be33b789b19d9",
+      "bytes": 1938
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/backend-result.txt",
+      "git_blob": "8a65f80e23d1cbc8c5f2fae030f6e214f1ef78c0",
+      "sha256": "09ae83e6ee7928b37158b102005edf2ef703e0021204090d97e29663d5dd0495",
+      "bytes": 45
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/docs/assessments/applied_nlp/README.md",
+      "git_blob": "8963dffb1b46e82eaf75064987e3581860d02b17",
+      "sha256": "2061cbef5e0b69067fd6a13e3b856d9727a41920ab76405b5ea85d1d50c7e26c",
+      "bytes": 1110
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/docs/assessments/applied_nlp/data-card-and-annotation.md",
+      "git_blob": "94dfbdfb9fbd523389d06d8ae41236abdb0c3c5c",
+      "sha256": "d1da0097d5c22359ebe4e9edb2a69e69104f0fcc28e8e52b93bf2f5609e4c5ab",
+      "bytes": 2292
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/docs/assessments/applied_nlp/demo-script.md",
+      "git_blob": "2c87a02066ad87aeccd09ed8b9f048d1a468dfd7",
+      "sha256": "fd8ef7d2cd4115600bf0525f63a9a49c76a60b26bee7f0d8590ad1054db54c01",
+      "bytes": 919
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/docs/assessments/applied_nlp/methods-and-results.md",
+      "git_blob": "af15afac455dde43a18bed7cc31d65b88479bd01",
+      "sha256": "390221fe599e7b4f51791fbcd7f5b8cafcb75e2210fba95cd11fbfcdf945910e",
+      "bytes": 3609
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/docs/assessments/applied_nlp/presentation-outline.md",
+      "git_blob": "08157c52a62120bda35c73bd1cfeb12f47f3fa4b",
+      "sha256": "919b41978f07466bda5192455c500092a2cf716bb77e2e9c64935a1e03430daa",
+      "bytes": 403
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/docs/assessments/applied_nlp/proposal-draft.md",
+      "git_blob": "2b474d6e3c3a0b952b34ef434550de1461e7887c",
+      "sha256": "62a2524d4dfdc6778b90c160fc0febc41451bc7d5a888e9e7532217658144d4c",
+      "bytes": 4128
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/docs/assessments/applied_nlp/requirements-checklist.md",
+      "git_blob": "89d5c729cbabc986fe3f40b465158ad5369c2296",
+      "sha256": "5891b3f2911e2c3857f3e47f5a608b2e396af5424ebc25d804599bec0af128cb",
+      "bytes": 1406
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/docs/exports/README.md",
+      "git_blob": "aceb921f28286c4032da6fa122db2cb6af37bbcd",
+      "sha256": "aa7280873f50d536d31985e8a586ba0e869e3f326a389d51bed9c498f47ae91b",
+      "bytes": 1639
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/docs/exports/autonomous_sourcing_applied_nlp_proposal_mohammad_abujafar.pdf",
+      "git_blob": "2f1df97ad9004b18d89b23ad5af47d6f1a2cc94b",
+      "sha256": "d74657e2c0196652a75b341cf0efea9d5bf7fdc817fb1cd27b435aea566af765",
+      "bytes": 89555
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/docs/reviews/2026-10-24-applied-nlp-feedback/PROVENANCE.json",
+      "git_blob": "5379ae4aaab85fe897f1e9a1489e36f44d073b4a",
+      "sha256": "26d5da21998aacb204d48c9028a017ceec0e1953edd1217f48a5349f4a93aa47",
+      "bytes": 12739
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/docs/reviews/2026-10-24-applied-nlp-feedback/index.html",
+      "git_blob": "a77ae4e0ac3aae827622cd19356b2d1daf3a41de",
+      "sha256": "235686dac7ae91eff6c3ece3f76d958a9c55249d3c6922b5b197c03e4ea961cb",
+      "bytes": 33527
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/docs/reviews/2026-10-24-applied-nlp-feedback/proposal-draft.json",
+      "git_blob": "5c26367247234397d76030d5a7bc2d8528dd3f57",
+      "sha256": "5c5061061e9c6e9dd714957919dab744d051e96d971dc38bd42d586a807c47dd",
+      "bytes": 7863
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/docs/reviews/2026-10-24-applied-nlp-feedback/study-protocol-draft.json",
+      "git_blob": "1c822b5e1e22c86869e629bb89b339906c7c18c3",
+      "sha256": "41322518a79ec77ed0de85b21303ae99a68b825a7e8e604d7e0885233d624184",
+      "bytes": 10790
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/evaluations/nlp/README.md",
+      "git_blob": "c21b22ee176bf5180cb462ffe4430f1a9b790e38",
+      "sha256": "a39c41fd3f7bf259185362f9028667b9af5fb7397982f962669576bead908a94",
+      "bytes": 649
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+      "git_blob": "c899b5ad84cc407d5c786a6b97554fe3ea36dbda",
+      "sha256": "94df000d2f2dcd5cd7c43ddd3cc8a1c8a6f0dda671a417f104eedceec57e5899",
+      "bytes": 307004
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/web/src/ai-project/project-data.js",
+      "git_blob": "78d46a969fd0753b5e1885c1003f14aa20d727a1",
+      "sha256": "c8e906d7f12d4d3fa796e0f8920525aa0bc8fb7303c61b9493c9e4a82c17effe",
+      "bytes": 2071361
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/web/src/ai-project/proposal-pdfs/harness-executive-control-nlp.pdf",
+      "git_blob": "2f1df97ad9004b18d89b23ad5af47d6f1a2cc94b",
+      "sha256": "d74657e2c0196652a75b341cf0efea9d5bf7fdc817fb1cd27b435aea566af765",
+      "bytes": 89555
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/web/tests/ai-project-map-links.test.js",
+      "git_blob": "78e3468513fc7cbe80bd71005410c466eb1beb1e",
+      "sha256": "16a747a97f655364b30c919ea258513f216dc085458216eae281ce90525ca465",
+      "bytes": 2946
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/web/tests/course-tab-revision.test.js",
+      "git_blob": "1b33c3b984701bd14c87714c9fb4ed8ce20fbbc8",
+      "sha256": "f871f6ad9068f377fcf4d4fa642c32260197ae3528fa38588ef3dfc14213e41c",
+      "bytes": 7813
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/before/web/tests/helpers/before-project-map-links.js",
+      "git_blob": "58d77ce323f5e0a545f97448a8aced4f78465b3d",
+      "sha256": "fbbb3a3952c010dbde6a061a1c2b535a34d6fa5393b1b0058087e66bac88f100",
+      "bytes": 2706
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/condition-tests.log",
+      "git_blob": "2bd2a8553b91390054e3319630369d95bd555330",
+      "sha256": "655e5cb3fbaf6dca2018bfad76aa11c806ecc3e155bc8f258d7b487de42fe3e1",
+      "bytes": 592
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/web-build.log",
+      "git_blob": "a96dfab2b24aa5d3a984810e8cfcacf0886f22df",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "bytes": 131
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/web-check.log",
+      "git_blob": "236742d84b223804e0dc172c2d169ec873580a28",
+      "sha256": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+      "bytes": 1690
+    },
+    {
+      "path": "docs/governance/implementation/applied-nlp-feedback-adoption-2026-10-24/web-tests.log",
+      "git_blob": "40230a6316c199d6937867c79cda852a917a163a",
+      "sha256": "dcd40d7abc4756fdd29a955149fb3f6bbb908feda380bb4a361e44538359bd1f",
+      "bytes": 150026
+    },
+    {
+      "path": "docs/governance/implementation/final-ai-production-pdf-2026-10-23/EXPORT_RECORD.json",
+      "git_blob": "058c99586dd374c38dbf6bfbd929653da1ee0f99",
+      "sha256": "d9680a44c37e9dd2c7f5bb863258dfefd93165f1a006bee9779b5c32759a5dce",
+      "bytes": 1108
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/ACTIVE_COPY_MANIFEST.json",
+      "git_blob": "50e921c25792537f229d0c13cbf0d570b69b3bd0",
+      "sha256": "7967ea2d958837dd302171f15becda2b4f357e7fd2112880aaf6bdb2a976ef38",
+      "bytes": 817
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/APPLIED.json",
+      "git_blob": "c0d1cfd78d2ef91807d0d53c99827cb64621fcaa",
+      "sha256": "a64ed6425555f314cb8dea49c6b6a4289e1eb67666a7503ecb9b71e7935bf205",
+      "bytes": 560
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/APPROVAL.json",
+      "git_blob": "4a366a9bc798a066498870a7b31e2bf2840b1c25",
+      "sha256": "7f402ae6778a0c8cad03f91db07b12980e7c0e917019dbb45c0259cd08d2ee35",
+      "bytes": 4009
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/APPROVED_CHANGED_FILES.json",
+      "git_blob": "b61d2a95d6c30bf952e529f5c9906f0020f84605",
+      "sha256": "8585c9e72255090706696515dcfe1044113fae0eb7be841c53cf496130dcc3ef",
+      "bytes": 756
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/APPROVED_SUCCESSORS.json",
+      "git_blob": "2543f4fda47369ed70a59c508579d7d5a5d1378c",
+      "sha256": "5b5a3419979770f0c7d7330f24789812f2c1073cc40f71c12b523a12fcb34f6e",
+      "bytes": 2232
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/APPROVED_TEST_SUCCESSORS.json",
+      "git_blob": "248fa798c4a2ca0014bafa99497721cd17a9e316",
+      "sha256": "5769185c162208eeff0808bc83cd72a33130f6f7cee025bc93b0659ad9f70a4f",
+      "bytes": 4642
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/BEFORE.json",
+      "git_blob": "d91d3e187c45f2013ef495ed0b80683c431ce695",
+      "sha256": "68287ad4a367ce89532aeadc160bd8e44a7a9fe0f2be6bd396d306f14880377e",
+      "bytes": 1936
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/BROWSER_CHECK.json",
+      "git_blob": "2671f5a1b056c72e0f51ad96ae58df1c62cea8f4",
+      "sha256": "acfb16ec7f7a57fc0c0149f0f6e2a196bc384b438a09ad7cd9fe536182be15bd",
+      "bytes": 465
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/FINAL_AUDIT.json",
+      "git_blob": "18b9c0947055ec8711ec67cf064a34ef1b169b12",
+      "sha256": "9fbf3d21c14f3ffe4433401c76c602353d47242549e52b678f11e98addadd2b8",
+      "bytes": 1749
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/FINAL_CHANGED_FILES.json",
+      "git_blob": "d7ff6d1bf7c4621422a7db65e239b1dc7561d434",
+      "sha256": "f7624fd20866a75ad5ae0e342587d4362720dfd263d4d7f43ca196132cd6afea",
+      "bytes": 2213
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/FINAL_DIFF.patch",
+      "git_blob": "8e282e15f2748621feb848654314fe4b11a30472",
+      "sha256": "69109c677316f740dc721ccc220fa1dfbc7223e60f244246ded18caa5382845d",
+      "bytes": 266431
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/LABEL_ADDENDUM.json",
+      "git_blob": "1509ef27ef74d8451e24ab62fa49465afda93591",
+      "sha256": "6975aec58b68e477573d137e305c1d11efb4afbe3cd59250125f14d101c8bec3",
+      "bytes": 554
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/PROTECTED_INVENTORY.json",
+      "git_blob": "c0f838b7ff6d5024671a7fcaa19dc7e5696c0151",
+      "sha256": "dffcc66449cb5f954fc17be8366f83f1e11c838a1e2f3dc356057b47bc810445",
+      "bytes": 79490
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/TEST_SYNC_ADDENDUM.json",
+      "git_blob": "8173fe0278681241ab00024f6cfdd01abb24027a",
+      "sha256": "ab675b2490d78c5526f9ecee472a3b781488d18b994a7fbd5738ba53b1d3555f",
+      "bytes": 559
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/active-proposal.png",
+      "git_blob": "77105819a1f7ccf9ceaac951b77c3f936c61c52a",
+      "sha256": "350bdee7ea97e4226eeca07fc47e0b3c985e497e9b8c3bd08c421bdd6b257b1d",
+      "bytes": 156881
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/apply_approved.py",
+      "git_blob": "c33d30d6b805495bf9d3293b55ff0e44a20cacc6",
+      "sha256": "5c46d8a258728752b19fb086d106ffcf14272012e9c7923a5100341e958a6cc2",
+      "bytes": 4169
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/docs/REPOSITORY_AUTHORITY.md",
+      "git_blob": "a4d7a6add59c695f7a4e70dec0537d885788cdda",
+      "sha256": "16b9ac89fc4e6ef62b9def8332152b10eac5f50c1e2dcf760206614ee2cebb28",
+      "bytes": 147098
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/docs/assessments/ai_in_production/proposal-draft.md",
+      "git_blob": "ac321711fdfb1fc82db6b9ea1c0611b0cf579987",
+      "sha256": "12a07af2f6496427c5be091b9bab1ec5369731f7bea108ecbc2010b7bf2cbc18",
+      "bytes": 66671
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/docs/assessments/ai_in_production/requirements-checklist.md",
+      "git_blob": "76949538343ffe3f786a7d391e8c4999de5a3786",
+      "sha256": "4d6ef02cd35299b3de3513edb0c70adadf0736749e83363f3f24a706de656451",
+      "bytes": 4213
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/web/src/ai-project/project-workspace.js",
+      "git_blob": "63519f2132a943ed390e07940b4cc94344521c53",
+      "sha256": "cd96c03e1d1e1824086a0cd0d3ac5a210c29a2ac687c7d233d98ce4561408fab",
+      "bytes": 127095
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/web/src/ai-project/sourcing-production-data.js",
+      "git_blob": "89404040a9a04e00f97bc7c01f69726f1e218326",
+      "sha256": "5548e963b4cfcab93ac527a33806104fb5c95a452908763ecb72d89228c45640",
+      "bytes": 74700
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/web/tests/ai-project-copy.test.js",
+      "git_blob": "5d2cfeebf4a667aee15642be5c9cd27a9c27385a",
+      "sha256": "9f554b352db6b84b714c4cc699510c83506a2067a5d9e91905c6e9830339c2c4",
+      "bytes": 10544
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/web/tests/command-refinement.test.js",
+      "git_blob": "296280709d653510463826f081c9767309267fa4",
+      "sha256": "519e5671f7d85c2386db7f09d00efd3613e0ce8b2a9153c2521e3a9063bce906",
+      "bytes": 15794
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/web/tests/course-tab-revision.test.js",
+      "git_blob": "d8fe340d6fed57a8552ddca0351f70eca0e20462",
+      "sha256": "98526296a1802bd8e691b0c318bbfc43539a084127707f5379f1b895c45bd50d",
+      "bytes": 6781
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/web/tests/helpers/local-login-successor.js",
+      "git_blob": "c53076687eac2f5d1dd58812580e905a9063f5d0",
+      "sha256": "1f47ac2398beaccd0bde6d6ee0ca5caf723b9ad3f400eb775ceb4f46e13a4cad",
+      "bytes": 24622
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/web/tests/master-v2.1-adoption.test.js",
+      "git_blob": "79378bcecd1bf22ec72ac70ee10cb84b91403ad2",
+      "sha256": "d3e6b55f940b7f0d47e96d5052fb6a58871bb4b3d0c1e06904e1fb2346648939",
+      "bytes": 10778
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/web/tests/master-v2.2-adoption.test.js",
+      "git_blob": "7b8e493ae6d097c1acf8c2995a2725eb9bc8c980",
+      "sha256": "bb524fcc5ee27cc212a61ca15f83b30fec281c32cc8cf039dde7abfaa58016f6",
+      "bytes": 8418
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/web/tests/master-v2.3-adoption.test.js",
+      "git_blob": "fa821c8a03e59ac9e69b64b19264a3d75f6f20b1",
+      "sha256": "a7d3ad5482b0f10f7f142638f5e26e8c8e57ba141eafa7b91ff16998d263a755",
+      "bytes": 9455
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/web/tests/master-v2.4-adoption.test.js",
+      "git_blob": "5a1f3d7871b74b649679846eddb9af15faae4439",
+      "sha256": "ae47edbff33feb4cd3cc96fbf3f4737a635acd2cff1cba238508603650462d89",
+      "bytes": 8182
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/web/tests/master-v2.5-adoption.test.js",
+      "git_blob": "8ce28f21b29f2f97dc83bf6647b201a8c4b290a9",
+      "sha256": "6c921a3bb94d89a00c4fc1bafc9a83c17e16f15b61da1d64c2ec64638b8184d8",
+      "bytes": 9512
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/web/tests/master-v2.6-adoption.test.js",
+      "git_blob": "bddc0393a6e8fc727bcd4ba4cb4c5b18a6a009e1",
+      "sha256": "1a82c53f021e94b0d94d380edd4718017c7ff2b096e5c33c85b5926a93911531",
+      "bytes": 10852
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/web/tests/project-body-layout.test.js",
+      "git_blob": "c778b446ba3da3bb941c87a7d19340031ded6a47",
+      "sha256": "f552b64aa98ad080736d2049ed6cfda1ad703707b76472a44126aed5b77367d0",
+      "bytes": 4787
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/before/web/tests/project-consolidation.test.js",
+      "git_blob": "8f74fa9f8d4dccf184d2487b67a1a9db56c3fd51",
+      "sha256": "d58f984b082ed513f56fc5936a81c24914f6faa3e005fc3d4090cbedca89c153",
+      "bytes": 6218
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/finalize.py",
+      "git_blob": "18674270b78acbb3e1c6d9b29687a8e0b10e74ce",
+      "sha256": "1061699a90c13cf7baf0a74c8c4b3ddf220bfecc11905590bd1cc1c4f8b9197a",
+      "bytes": 7130
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/focused-tests.log",
+      "git_blob": "ee05c077185dc766061805849ace7a4f789b7a9b",
+      "sha256": "78b95ce1cf53019b3423e6ccdfa6d8fc0b9f7aa0560ec9a78f85b6ad45dc4a86",
+      "bytes": 7940
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/sync_checks.py",
+      "git_blob": "812b0c821873e6466925434dfdfee95f6fbe36f6",
+      "sha256": "388e04202eaf737d204958901be491ab5bdec45ddd72694295bea91b510db925",
+      "bytes": 7871
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/web-build.log",
+      "git_blob": "a96dfab2b24aa5d3a984810e8cfcacf0886f22df",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "bytes": 131
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/web-check.log",
+      "git_blob": "236742d84b223804e0dc172c2d169ec873580a28",
+      "sha256": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+      "bytes": 1690
+    },
+    {
+      "path": "docs/governance/implementation/production-v2.6-alignment-2026-10-23/web-tests.log",
+      "git_blob": "18bd2df91cafcbb9e454318b73783341c648d60f",
+      "sha256": "94a7799f06a37f30d34cbf82a552430d6db6376f643d1d446b6813fbe428bb89",
+      "bytes": 144632
+    },
+    {
+      "path": "docs/governance/implementation/whole-system-cleanup-2026-10-23/APPLIED.json",
+      "git_blob": "ab8c19f1c6e8b91eb4d054d163416a95a0a9bc9e",
+      "sha256": "424f0c79211e41a7554b892c586b1079978c25da7d33d2597b8a4df172bd3f67",
+      "bytes": 22279
+    },
+    {
+      "path": "docs/governance/implementation/whole-system-cleanup-2026-10-23/APPROVAL.json",
+      "git_blob": "5fdfa5d166d41f70d8bc563da11b78e324e3e296",
+      "sha256": "04b630b215ddaae940125beb2beab6fa4a00326514085d9bcbfe9ab1d411b98c",
+      "bytes": 4231
+    },
+    {
+      "path": "docs/governance/implementation/whole-system-cleanup-2026-10-23/EXECUTION_AUTHORITY.json",
+      "git_blob": "340922f81d32f25d34b16ca5d49f22cc0a915b0e",
+      "sha256": "be5e5a77e3dc49e360b560ade81493b4f540f86990e98e92250c060d25757a06",
+      "bytes": 590
+    },
+    {
+      "path": "docs/governance/implementation/whole-system-cleanup-2026-10-23/FINAL_AUDIT.json",
+      "git_blob": "3885c1cbc69e363605974715e42deb910d1b0687",
+      "sha256": "3a014392ff565da8384d9793dfb02ece2d4bcc6ae50288d1babe69dda2fdf794",
+      "bytes": 2504
+    },
+    {
+      "path": "docs/governance/implementation/whole-system-cleanup-2026-10-23/backend.log",
+      "git_blob": "0105850eb0da3b659dc9e0c15ff7d875ee361f4a",
+      "sha256": "4deeefb328e6c6a3997454b12ed612e03dfc122fa29a5ad5277bee7979d1dbca",
+      "bytes": 3372
+    },
+    {
+      "path": "docs/governance/implementation/whole-system-cleanup-2026-10-23/web-build.log",
+      "git_blob": "a96dfab2b24aa5d3a984810e8cfcacf0886f22df",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "bytes": 131
+    },
+    {
+      "path": "docs/governance/implementation/whole-system-cleanup-2026-10-23/web-check.log",
+      "git_blob": "236742d84b223804e0dc172c2d169ec873580a28",
+      "sha256": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+      "bytes": 1690
+    },
+    {
+      "path": "docs/governance/implementation/whole-system-cleanup-2026-10-23/web-results.json",
+      "git_blob": "388415341fcf301d160d8aece6d6a4320ebf4a99",
+      "sha256": "5648e59f4080b769c2452655170263c5252f3d82c128c0e742be790b04472ddf",
+      "bytes": 44
+    },
+    {
+      "path": "docs/governance/implementation/whole-system-cleanup-2026-10-23/web-test.log",
+      "git_blob": "c81cfa5657d8ed552f6147715c3afa8677cb2bc2",
+      "sha256": "61101a9acd462c124e5c175afcb2434648359d2d211445c6de33a368d193906b",
+      "bytes": 149163
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "git_blob": "131c2798efb401e239f044dd1f3335adb12c86b4",
+      "sha256": "816e624d594a9a76135dd02b11807d79a2720e687f7951e3f0b4c0a592a74dc5",
+      "bytes": 5243
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-backlog/BROWSER_CHECK.json",
+      "git_blob": "301e34fbf6c4a9f124bd28153638d5d362836dbe",
+      "sha256": "acbc5210be481954292d8f47d62fa03ed3fa4c9ee3fa79ef077382f7d6034f12",
+      "bytes": 323
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-backlog/SOURCE_SNAPSHOT.json",
+      "git_blob": "c211af5e169b9ba14b6c31ab90379c52b4b6534b",
+      "sha256": "96bade2c490a4c43cd22f1b0eb85fa3a7d853cdc313446692555e4fcb0048a6c",
+      "bytes": 5235
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-backlog/backlog.json",
+      "git_blob": "0f8b18ac1b6bd1fb7ae48f417ab6c194586fcc01",
+      "sha256": "3bbeb39cc132ab8ca69fe587cd112d71309b97992fa55696d39efe1f806fbdb7",
+      "bytes": 40698
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-backlog/build_review.py",
+      "git_blob": "ad9a7413dc482f23ad53c6af6dca5100d8a41b39",
+      "sha256": "4377d16e77bc56fc0f5371a5023f5986f6b3f7559060b97ef3e4ef3d525fe4f1",
+      "bytes": 8792
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-backlog/first-batch.png",
+      "git_blob": "d8cd6a7d7b4f6562d6ac884d3840e6aad8b1b003",
+      "sha256": "20e732c48d30cfbfa804bccf9f573b4a3d9ad25d78a0e8f7ae4e5aa247bf68a6",
+      "bytes": 98688
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-backlog/index.html",
+      "git_blob": "752d0c885dd2f5d9032710040cb54ff36c11517d",
+      "sha256": "29f0beee1cc8131f134f0945588d2992e142024c0d08ffaae3e33148bd104857",
+      "bytes": 47805
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-backlog/prepare_backlog.py",
+      "git_blob": "bffb7b3af8f3f2ca0fa6331875f16d60f842d692",
+      "sha256": "db4ba1db85389ed1b36faf40c13899f95d42f7b573f7f8229fbf89508a351bcc",
+      "bytes": 24244
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-backlog/review.css",
+      "git_blob": "87a95afe36ee604337db844b73f1ba5836a4356b",
+      "sha256": "6acad80de4d55299ebd01a66c84eb1f734187a77dc71062cac59c2dace511ce3",
+      "bytes": 8106
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-backlog/verification.json",
+      "git_blob": "cf292829644722425390719a4ad9fc4bf7667c9a",
+      "sha256": "d79eb913dc869a80207c8966d5d2dff08db4dfafb6fefaa23547763c54bc3b13",
+      "bytes": 1342
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-backlog/verify_review.py",
+      "git_blob": "cca4ddc42ae89ee8cb9d052655887fa6009f7f1b",
+      "sha256": "3c68f70c779d7670cdd019ebeb482e0ea3f4aef9e8bb7683e595476d84d718d1",
+      "bytes": 5884
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-plan/BROWSER_CHECK.json",
+      "git_blob": "82e8f4afd9f86f24a57f681cd66db3531d78737c",
+      "sha256": "cf5ac31aad5ce7aaa651ad1be0c38412c93315f10ead8229d898a2b802b7e5d0",
+      "bytes": 133
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-plan/SOURCE_SNAPSHOT.json",
+      "git_blob": "9569864826f241f9ad7dc7298bb242d7d498c48b",
+      "sha256": "16922118b57d046b251bd72b1c699136c080d8f549e4016984b1443c6317a75e",
+      "bytes": 7079
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-plan/build_plan.py",
+      "git_blob": "1b03af436c5bb14b666c5fe5715522f8a9137312",
+      "sha256": "ca959687465fe6a2f04dc9e88e92fcd85f2d225f52a52ef0eca51a73e85c956d",
+      "bytes": 11029
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-plan/index.html",
+      "git_blob": "b4c7117a756214437dada884682b59fa8c5f21c8",
+      "sha256": "e94003a08443e70da753a93430766d41a042dd6143a838b61f87229017639af9",
+      "bytes": 68751
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-plan/overview.png",
+      "git_blob": "43af3550a6f27a9867f6e1132c6e15efe11608be",
+      "sha256": "1822047672b570b412c9165e938e75f84aafc273125b6e1e91d3a9496671f67c",
+      "bytes": 96754
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-plan/plan.json",
+      "git_blob": "a732cc2c4dad6208f42ecc6f3533f5fc3b2bae46",
+      "sha256": "4d26d6b725944b4c083a3073102dfe071a73a774bb14ea2757a860d7b9c584ef",
+      "bytes": 66384
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-plan/prepare_plan.py",
+      "git_blob": "8d60a6914b045c616599a87757203208537494d6",
+      "sha256": "622f54886ff1df97d30f7efa24a8dc2000bb251c3cd92acda9813a67a4f6c56f",
+      "bytes": 42161
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-plan/review.css",
+      "git_blob": "a92ebf4c80157019a37c00c4d77d5c6d1e3c7a00",
+      "sha256": "909d49599f3a71876e4658aeaa69f10c8209f3d24805c1d2e507932f5e4adb7c",
+      "bytes": 4100
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-plan/verification.json",
+      "git_blob": "f67a1ab88adef6d28012bbe0e0f5a5d763379185",
+      "sha256": "31f11a1d05b3c3d14c146e2bb27a6fa1a259abf9d875071c5ebacacc81582641",
+      "bytes": 1055
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-implementation-plan/verify_plan.py",
+      "git_blob": "b6c231a2fe022fa494a0d63d59a8ae6c8a88379d",
+      "sha256": "16665474cb2a17fee361ae806785bf0904f83e92d99cddbc01ca825016625211",
+      "bytes": 6168
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-execution/VERIFICATION.json",
+      "git_blob": "9013dcf1ea6b5a1b7d4801376900b942aec21e53",
+      "sha256": "3e2280c80c9f9bf82d1a9f26a3408ae86cd0a11ec5ad32bc81198ace72812522",
+      "bytes": 1697
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-execution/build_review.py",
+      "git_blob": "b9161ddee1e801f79dfc14eb949f1acedec3b5fb",
+      "sha256": "ab4fdb69caeb24c42689ef960cc3fb80f960b3d0b5b21db7b4d0e6b4bc2d8934",
+      "bytes": 10279
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-execution/execution-final.png",
+      "git_blob": "d0497e3142ec0b23fc84f027045013f6c3f5e86a",
+      "sha256": "8f5675db41ed89657a1a959392662525297c9fa08e456b83ed026d7b184b68c1",
+      "bytes": 86474
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-execution/execution.json",
+      "git_blob": "d58807a148008a16492dbc1073b3f4c5221a3ed9",
+      "sha256": "10dfc85f5696496bc78946a49d304373306cb6b265eaf36e08a7f0c5458bad96",
+      "bytes": 35204
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-execution/five-role-acceptance.json",
+      "git_blob": "811ccf64640910c99448d274960846054838e52e",
+      "sha256": "53f90e23bcd49a75e26d9ded7fd76b7d4791dc8c5c09511796754f9fc230ec1d",
+      "bytes": 33441
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-execution/index.html",
+      "git_blob": "b9ba3562bb252dadb6a94840e754337a46cc7663",
+      "sha256": "d34fff6f6c7c31223f6f444825ee3edd46db7540a9ee9f9d588e4324c37191cf",
+      "bytes": 18831
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-execution/language-contract-inventory.json",
+      "git_blob": "59cc9598756c95d3f4ceea8aba2b3d1191eccfc4",
+      "sha256": "922414076d1eb10e2dc34e03317e4f39b76822067bcb4d63d289d864d49b111f",
+      "bytes": 4997
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-execution/measure_fixture.py",
+      "git_blob": "8f1174ee5d29718ab115e3e7b1c40d250223f252",
+      "sha256": "5287d46938a636e28065dfbe61d151c17e86d0bb30a29aba56f9e2883ac25fcd",
+      "bytes": 17679
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-execution/measurement-baseline.json",
+      "git_blob": "4797efdd9e869852254dd2bba03ff57aff78c59a",
+      "sha256": "3df9e8b3a37ee575b0ffc34e2c52193770422b779a543d5e38f988ccda612259",
+      "bytes": 11140
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-execution/measurement-checks.log",
+      "git_blob": "bca74d5fe116ad57b0cbe9f81559fe00d34f97e6",
+      "sha256": "c7fe5359a0aa2310815cb239e3a93f3750f8ebbec47e8f8b887b01627b63eebe",
+      "bytes": 109
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-execution/measurement-fixture-records.json",
+      "git_blob": "e5a8fc240fefca041bd35027a63cde6fe5c3fa7f",
+      "sha256": "46f9dfaf8e03fe5396c7682195a9e7852020e984429e907127104f2e63c00adf",
+      "bytes": 8165
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-execution/outbound-callsite-inventory.json",
+      "git_blob": "d8361de8d660ca441fdde24470dd0ff1e449ffdc",
+      "sha256": "a03a74449f67825f18bac8d8de7720c22fa00987adcb26d1686fecf9fa349c63",
+      "bytes": 4641
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/ADOPTION.json",
+      "git_blob": "c3f4718176348f81efe1b2a4d286019b200faade",
+      "sha256": "e8c32179e1743ddfdec60c736ac4117a37d93485a3af293e23591bf17b55c533",
+      "bytes": 545
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/APP_RENDER_CHECK.json",
+      "git_blob": "38e27736eb13aa2488783cec3513ad7221579b7b",
+      "sha256": "273ad2d02774af20f087fe65790311120462b30d318932efa3f5ca3b9d311ee8",
+      "bytes": 192
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/BROWSER_CHECK.json",
+      "git_blob": "f96724c61e2a650c636781689965266ec91ac0ab",
+      "sha256": "8f3529792818fbd80900d3383ca35a50378dec380f7b29b6f78a8deb7993dfe4",
+      "bytes": 1306
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/SOURCE_SNAPSHOT.json",
+      "git_blob": "65858ec4a53ab647dbc749353d911f342ba012f3",
+      "sha256": "32c74ddc5a9a99736e58ee09d389de1f32245a17030466355938c3bbade4b7a7",
+      "bytes": 7369
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/audit.json",
+      "git_blob": "55fe56ac381a9864cf48c74f733b23ce46387b1a",
+      "sha256": "6c63bbce22ca1a313b241a436acaa69632d02df5859a63e47074550f5083eb2b",
+      "bytes": 5102
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/audited-plan.json",
+      "git_blob": "f659a35ed98010b1b0aab91ad8645f6a2a39f7d5",
+      "sha256": "e42f34c413314f4f284573c07f7753cf192e96227b631cd4461b43d56fc3e569",
+      "bytes": 74681
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/AGENTS.md",
+      "git_blob": "d5b17f802599d120296d0b3d1d76b219804775e5",
+      "sha256": "410d5e11e647a3fdc764aa34613d13205b36b7ee4473b0d0e6f12975c8eb6c1c",
+      "bytes": 181393
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/agents/commercial_analysis.py",
+      "git_blob": "ecb10451c19ff4b7362a2730965a48b98ce93b0a",
+      "sha256": "f6dab76ce068ab7c49288d1e8566fff12b56e683d6cdb2242b5e1aa443a052f0",
+      "bytes": 12728
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/agents/commercial_comparison.py",
+      "git_blob": "c2ea54357abc265dd6bb286b56c63345131da2e3",
+      "sha256": "24e3b4f94cc665cb0d9687ef1d63583a6f4d49e6e9f8ae04d96902930aaead89",
+      "bytes": 9514
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/agents/outreach_negotiation.py",
+      "git_blob": "fd69b172267c19d9dd7496cb2c40d28d59b8892a",
+      "sha256": "852b27db748abd8e1cc6c46a881d5eeb6596c0bdec8ecdccb01a35310f49c410",
+      "bytes": 1523
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/api/app.py",
+      "git_blob": "db2057a1907be1b4ffe4e5d14bd77710f4975a56",
+      "sha256": "19eaa7b12dfc1836e513e4c2dba05e43af0e499b43062f22711e346cea17d5df",
+      "bytes": 72198
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/context/builder.py",
+      "git_blob": "06761810c3c345c952ebf89cb5dd0ff5abd44c96",
+      "sha256": "3ba4e7faf32b54417cfcc4a6cee9cfd56d1c26bd22cdd72b1a76abcfe66336c2",
+      "bytes": 1798
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/context/controller.py",
+      "git_blob": "85624def44f13dcd1a16874ec3daba88b4ad32b6",
+      "sha256": "d24a341b435a005f66979c8bfdd3c8313b1e20f635fc58e6f1d283100a824c7f",
+      "bytes": 1422
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/context/interventions.py",
+      "git_blob": "7d517c90def0c8bc4759e7ef15a0a25fb8030d10",
+      "sha256": "78ab0d1d973e05d3dcd50a61ffeee35f68c857729f1aa960db2ade3e6c6ee5a4",
+      "bytes": 1080
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/contracts/schemas.py",
+      "git_blob": "aab6286e5326199567093fee04d31baea8d4da34",
+      "sha256": "c0d721ed0063681d3beb0938bd561ef0114079d631a468c87f3800ec74f50ae5",
+      "bytes": 16975
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/controls/access.py",
+      "git_blob": "86ee763d6acb2d5e8df4078d543650bfe38f5f54",
+      "sha256": "855649b53c627b15b937f96d50dd347f20e060a0045ab8aa511848f1734491cc",
+      "bytes": 10717
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/controls/budget.py",
+      "git_blob": "689634bf037c822d5ae92da91c4957f33f6b4ce3",
+      "sha256": "f8bb65344859c2248deafce032395d766a4f251d8de639d1b5bb67446d0b7b5b",
+      "bytes": 7555
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/controls/settings.py",
+      "git_blob": "ee9b7da25d46d047b358cce407f349a89db0f120",
+      "sha256": "aeef1599c7402051ea7b7078ae0670efa444e7fc06adaaf33babd45620518307",
+      "bytes": 15683
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/evidence/academic.py",
+      "git_blob": "9ac82b2d5d2926c5aec05a46d39e3e0dfe3c0e7a",
+      "sha256": "3f538fe0512900e1fd905f606cc35d482ce21aec3b0a1876f9344521172785dc",
+      "bytes": 12793
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/language/extraction/commercial.py",
+      "git_blob": "e908f33594529b436a58c12899256dffb3acd058",
+      "sha256": "ac483f365179b515bf0c539013197ec8c968520503d2a8d6aa6c780937e4d403",
+      "bytes": 22224
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/language/extraction/requirements.py",
+      "git_blob": "873538fa03c3e0026bcf18de95b8e758e758a2f2",
+      "sha256": "13a026ba112b7f7ac67ac474c6a2e096b8e496e5449c717d6c0693f96004e339",
+      "bytes": 2308
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/model_service/lifecycle.py",
+      "git_blob": "948abd22dcaa500bb472807ffe56bbce42c330ac",
+      "sha256": "20ae384ade3ef070b2e6a711a51f477b8b978610416ff0d32c169ceadb674ea7",
+      "bytes": 3608
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/model_service/providers/openai_compatible.py",
+      "git_blob": "bdd3885b0ffe5660585e21160632cc62e384d338",
+      "sha256": "1bb202f39548144372a95d014ec69f0e0882075402f5dc1804f4a56313900244",
+      "bytes": 23635
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/model_service/receipts.py",
+      "git_blob": "c26f88c940423ecbdd416bb5f355071d2b5fe019",
+      "sha256": "824aac02dd9c08b9323225b0edac55691d0ace6a0b8ad208e1a9b190df605e56",
+      "bytes": 8538
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/model_service/reranking.py",
+      "git_blob": "097a3de97ac98131e4c581c59a7b9d09ebd34d8e",
+      "sha256": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f",
+      "bytes": 7238
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/model_service/service.py",
+      "git_blob": "17c019b81c3c118450006809a4fba4e01462f53f",
+      "sha256": "3f0c2df9291ce06acedcfcdd71cf89b3e9f9387318945365c9c355eea3d8d53d",
+      "bytes": 21131
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/storage/model_usage.py",
+      "git_blob": "5f9482b772e51d9b3ee6594bc9b27406cdd7ab29",
+      "sha256": "fcecb4693e557b283c8c944c7de34d6fe72989f3f8411125e597942751b78c4e",
+      "bytes": 21281
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/storage/repository.py",
+      "git_blob": "c988c08e91d02bae8f7c00d58b3cf61756580194",
+      "sha256": "528833344e0591af754c20ee8e202697c1c8d614c19d791532bc45747f4ce5df",
+      "bytes": 112193
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/worker.py",
+      "git_blob": "3de13cfafe4ae3ffe11d933d8f1b494294802c17",
+      "sha256": "84f0ef1cc0d0a0fe453f79fbbf4cd2beea0ae3338ed8bee194ce727836117f1d",
+      "bytes": 4639
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/workflows/agent_documents.py",
+      "git_blob": "a3b792566c7d321bc39deccbb3a298d4b3929072",
+      "sha256": "439fc5b330953f04a2802f04545fd6d9b1d082ee45a051db96b28371ae0faae3",
+      "bytes": 10063
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/workflows/case_flow.py",
+      "git_blob": "882b1951792aae34d857dd545e7c817a19d412b0",
+      "sha256": "5e258c2ce15dceba31961b0088f8420cef7aa2b487e6f7b3494d6dd96a312943",
+      "bytes": 62819
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/workflows/hybrid_retrieval.py",
+      "git_blob": "a465fabfd8aab6019fc39f69fb9dbb9fc3059b5c",
+      "sha256": "f0cd54f454ee6386c581950bd140d3fbdde888edde68c89be078953062625296",
+      "bytes": 9469
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/workflows/market_research.py",
+      "git_blob": "08823c894b7f043199d7d1a8fb643da3664a6ce3",
+      "sha256": "213e12eceab46d58ce4c099b324b9e4943e64317f83689965ca24bfd3ddfa8fd",
+      "bytes": 190918
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/workflows/outbox.py",
+      "git_blob": "8e85d0f34b909601085c22f1fb3aff5ec2e753ba",
+      "sha256": "19c1e6bec0dafa5547b513fb04730be96b97883a7458c8a584b64d574fc44c8e",
+      "bytes": 8678
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/workflows/recovery.py",
+      "git_blob": "5757c7f269e51de9134d430e78cded47aab9a0bf",
+      "sha256": "50e9daa29efbf598923d55f537b696b09dc2b6000b43a93674194694d3dd74dd",
+      "bytes": 2644
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/backend/src/saqr/workflows/research_retrieval.py",
+      "git_blob": "bc6f02cb7e53ae7e4c5ec4e3ac961e5f99b8786f",
+      "sha256": "f07fc65605e599739916d0cbba56afa93756ba8ac4a25464249de993c5ce0efe",
+      "bytes": 8374
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/deploy/Dockerfile",
+      "git_blob": "ff06c31d08e249daecb87023bda349b8b67403eb",
+      "sha256": "d2cab320be70c956acfc09dde572700808436e62a2c3fa7a77f7063761a3f0b6",
+      "bytes": 2041
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/deploy/README.md",
+      "git_blob": "1af075288bb8684db759e96878c95e0ef481e1be",
+      "sha256": "bd5f3fd52b19bd767621d6512520e52990af0bb5cd7ca7baffb13edceee64a68",
+      "bytes": 5181
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/deploy/docker-compose.yml",
+      "git_blob": "dd300c1344b6be3ebf0e79ecb5ef186235016a2e",
+      "sha256": "6ee3233035837073aa3880ac9d7e7eb125017425d436b9cf9b56988273fedb61",
+      "bytes": 446
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/docs/REPOSITORY_AUTHORITY.md",
+      "git_blob": "a4d7a6add59c695f7a4e70dec0537d885788cdda",
+      "sha256": "16b9ac89fc4e6ef62b9def8332152b10eac5f50c1e2dcf760206614ee2cebb28",
+      "bytes": 147098
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/docs/assessments/ai_in_production/methods-and-results.md",
+      "git_blob": "d950c5db78d207b586a12b884ba7de35ec8d8340",
+      "sha256": "575a864e390ba4fbea61fd290959e513a9b6ec4dd13a7086a80cdf6a9ff6aac5",
+      "bytes": 3616
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/docs/assessments/ai_in_production/proposal-draft.md",
+      "git_blob": "ac321711fdfb1fc82db6b9ea1c0611b0cf579987",
+      "sha256": "12a07af2f6496427c5be091b9bab1ec5369731f7bea108ecbc2010b7bf2cbc18",
+      "bytes": 66671
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/docs/assessments/ai_in_production/requirements-checklist.md",
+      "git_blob": "76949538343ffe3f786a7d391e8c4999de5a3786",
+      "sha256": "4d6ef02cd35299b3de3513edb0c70adadf0736749e83363f3f24a706de656451",
+      "bytes": 4213
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/docs/governance/implementation/draft-records-2026-10-23/FINAL_SCOPE_AUDIT.json",
+      "git_blob": "c555e2a17184acd58f5e254a8a9aae38a3ae7e7c",
+      "sha256": "eaec41b7a645e6592c7a0e7a9be6154e2f38f118c9bb9f58b5ad6ebe736c1b40",
+      "bytes": 1450
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json",
+      "git_blob": "1532f384d3023f7ead38a1b6ad7842dcbad7a234",
+      "sha256": "6b2405c05fac8d1c96af8c16f3e72b3f80ad9391801ea149b95f37efa188c99c",
+      "bytes": 2447
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/docs/governance/reference-v2.6/SOURCE_LOCK.json",
+      "git_blob": "0f773f2beae3e1d291a8e190d390c4ea2ff11b4e",
+      "sha256": "7e9dfa3af8204a79d8512c511ff30deb246697c7a01cebfac2ade7db0f872766",
+      "bytes": 6595
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md",
+      "git_blob": "86abb837f760ba8ca9e1916d9c4802dadbdc0a64",
+      "sha256": "32895095fab71e81c1772d09042d3aa044a5e3ba6f165de6108ee51d3248faf2",
+      "bytes": 86676
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/docs/reviews/2026-10-22-combined-course-plan/combined-map.json",
+      "git_blob": "7f2f7693b980548f032531789d666a18ede54edf",
+      "sha256": "a05aac7b7c85ee3a0e15bf70acc5bb7d70e42cf29dfcb56535694ac5d643fa07",
+      "bytes": 443000
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/docs/reviews/2026-10-23-course-implementation-plan/plan.json",
+      "git_blob": "a732cc2c4dad6208f42ecc6f3533f5fc3b2bae46",
+      "sha256": "4d26d6b725944b4c083a3073102dfe071a73a774bb14ea2757a860d7b9c584ef",
+      "bytes": 66384
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/docs/reviews/2026-10-23-master-course-adoption/decision-reconciliation.json",
+      "git_blob": "468961095fcc1c500e750fc704a6f7b3c70d7d4a",
+      "sha256": "3da8cb951fc6880f3b58b46b20578abe637d6b6a6deebe29e641062698f0ec5f",
+      "bytes": 33507
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/evaluations/acc/variants.json",
+      "git_blob": "a201128e68965c9e24907f7f6007a7514ead2728",
+      "sha256": "d0afd82160c97e63344392fb721c55fb234a29ed9762ffbeb5700828036f5a79",
+      "bytes": 700
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/evaluations/nlp/run.py",
+      "git_blob": "cabfeabc1f6b1a4a22d7725a88cf1f0a2f516dc8",
+      "sha256": "864ac15078a41f378d93aedef79d95520945da53101a37700ddc149ab01f9a39",
+      "bytes": 5205
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/evaluations/research/hybrid_search.py",
+      "git_blob": "780208727df016b5a0ec635813e785d1479c45ca",
+      "sha256": "23225fc7905bc00be293c6ca54d413d676c78e170be19c41e8029091421b29b0",
+      "bytes": 21636
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/evaluations/research/reranking.py",
+      "git_blob": "1169746a1bf0e339c90b46af393732b8961972bf",
+      "sha256": "fca33e6587fe110bb547ac1c1876b32ef6c25b060a06cec1f8e1ffe2b62a12c1",
+      "bytes": 33974
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/evaluations/system/run.py",
+      "git_blob": "97546239a06cefa4d9055510bea009408a66fff3",
+      "sha256": "00b4c2fee8c184450cd2a12a9c11730e197f2839f7fab75f91dc893aaa8b2234",
+      "bytes": 5564
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/tests/integration/test_model_lifecycle.py",
+      "git_blob": "b9011e87f87793cbed436f4e191700ec057b909e",
+      "sha256": "62d2504097f01347a470a9ef9a68f3fcea425c7da72af9124eda9825e963a925",
+      "bytes": 24337
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/tests/recovery/test_production_replay.py",
+      "git_blob": "3bf895ef5542c5fc3c39c947af0fe63ab433587f",
+      "sha256": "4dbc35e6065f9531f1352841c2b588298690e351522579b5455fad43c9da66be",
+      "bytes": 1302
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/tests/recovery/test_restart_and_outbox.py",
+      "git_blob": "0aac33f3feef154c95c3f46f4c77041406c1dad4",
+      "sha256": "1d68ade7cb9a568cf3f3855902942d6a93187ee851ae02b87102fe64a0ad1ec0",
+      "bytes": 2971
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/tests/security/test_hybrid_access.py",
+      "git_blob": "d1231350ecee1c0f6662867cc5ac8399284e086f",
+      "sha256": "8c3f48c513fb25441e38a05c4fb820ca52a8c826f96b0b2c18bf4a9c934e7fb4",
+      "bytes": 2709
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/tests/security/test_reranking_access.py",
+      "git_blob": "a879436b63be10c6ca6fd34fe51517b0a786f55c",
+      "sha256": "94b3a9872ac7ac89900ab2e18e5480b0211b6364dda040f2aaadd8eb6147ae7e",
+      "bytes": 7001
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/web/src/ai-project/PROJECTS/REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md",
+      "git_blob": "5789e26b8bae4d6a96db8cdced65d9b9ec8d280e",
+      "sha256": "cd55bdeabe70f7f07cc5eb89f4b159646218d5489604b8a270fd50048cba946b",
+      "bytes": 9025
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-19.json",
+      "git_blob": "5e4fb52c21ae8c82f9f8445eb41c1b29d99c6cd1",
+      "sha256": "519b6ee7be8e5688ba5d41001eae9c544a8a1f376b5a6cebb782fbe110db5bb2",
+      "bytes": 74309
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/web/src/ai-project/project-data.js",
+      "git_blob": "78d46a969fd0753b5e1885c1003f14aa20d727a1",
+      "sha256": "c8e906d7f12d4d3fa796e0f8920525aa0bc8fb7303c61b9493c9e4a82c17effe",
+      "bytes": 2071361
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/web/src/ai-project/project-workspace.js",
+      "git_blob": "63519f2132a943ed390e07940b4cc94344521c53",
+      "sha256": "cd96c03e1d1e1824086a0cd0d3ac5a210c29a2ac687c7d233d98ce4561408fab",
+      "bytes": 127095
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/web/src/ai-project/sourcing-production-data.js",
+      "git_blob": "89404040a9a04e00f97bc7c01f69726f1e218326",
+      "sha256": "5548e963b4cfcab93ac527a33806104fb5c95a452908763ecb72d89228c45640",
+      "bytes": 74700
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/web/src/components/usage-analyst.js",
+      "git_blob": "df01319bf9dd0a9270b167cba02c235b984ba299",
+      "sha256": "4855007a2890edf36cdf3a2f042b71337e9a875959e93336706d0e05bf79de75",
+      "bytes": 22156
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/web/tests/course-tab-revision.test.js",
+      "git_blob": "d8fe340d6fed57a8552ddca0351f70eca0e20462",
+      "sha256": "98526296a1802bd8e691b0c318bbfc43539a084127707f5379f1b895c45bd50d",
+      "bytes": 6781
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/web/tests/master-v2.6-adoption.test.js",
+      "git_blob": "bddc0393a6e8fc727bcd4ba4cb4c5b18a6a009e1",
+      "sha256": "1a82c53f021e94b0d94d380edd4718017c7ff2b096e5c33c85b5926a93911531",
+      "bytes": 10852
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/baseline/web/tests/project-consolidation.test.js",
+      "git_blob": "8f74fa9f8d4dccf184d2487b67a1a9db56c3fd51",
+      "sha256": "d58f984b082ed513f56fc5936a81c24914f6faa3e005fc3d4090cbedca89c153",
+      "bytes": 6218
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/build_review.py",
+      "git_blob": "88078f5a99545f468778fce4831376e5a23f0a75",
+      "sha256": "0853af9e94a79b349e8636eac72cad91172369989cbc8d031c8ff988a516dc2b",
+      "bytes": 12011
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/changes.html",
+      "git_blob": "4530260b8472a32059e4bffa70996d7837e037cb",
+      "sha256": "3761e7c0a08c29561165e59674fb781fcaa6dfba6f96f8e524f3fb7e7fba3246",
+      "bytes": 20452
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/index.html",
+      "git_blob": "a2bae8fe565aeab815db95eb67fe493626444126",
+      "sha256": "f6a790204bf3e2afe989f99c96f132facea745ead4cf169c6bdd80cf6091be63",
+      "bytes": 11941
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/overview.png",
+      "git_blob": "2302b42bd3159bef5d5e229e91d396d708ebd653",
+      "sha256": "5434453d73c9ebd503b981c1f179b9a40412a9e09ab38777f6d529178aa43cee",
+      "bytes": 136428
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/plan.html",
+      "git_blob": "17e2a458bcefe0f92f56b619b3aeb074cd38d702",
+      "sha256": "f5be934efbcb870280b93b532bfbd16d8960bd4bbd6a4d614fab3151b7754def",
+      "bytes": 40007
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/prepare_review.py",
+      "git_blob": "0f538f18807425a79bac32f07e941e167b485c0f",
+      "sha256": "c60e9f5eac2c95834848429528b84f11c710b373ac7902ef9348e2c03eb93421",
+      "bytes": 45932
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/proposal-article.html",
+      "git_blob": "b56b44938ba8fe05fd25bb61cdc27ea7b7c5efc3",
+      "sha256": "79a47180a2d1e489b6a2c4fe905d2ad300b32b47a7c7383f3316cb90c1d39641",
+      "bytes": 80755
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/proposal-changes.json",
+      "git_blob": "beb97f92ff1cc45b166ac6b2f5a7b7923e548cb0",
+      "sha256": "b47cdb464ee1f48622e1c2e34c3241cbc4e6dd4c00cde7c4c17861249787979d",
+      "bytes": 16104
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/proposal-preview.png",
+      "git_blob": "52f103e64581dc7cc1e40ded3dc7d2943a2ff273",
+      "sha256": "6b1d34e949e960e1dbc5ced1c672e98b5e10998122e1b804dff8fe3b63e04e17",
+      "bytes": 121342
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/proposal.html",
+      "git_blob": "fe05f0f48a9b4ad096e8ff307724f6aeb03bb1fd",
+      "sha256": "ccb40828eab240a1adc3993d6222b0ba217dd4e06484fe231fdbf1b27d280088",
+      "bytes": 82019
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/proposed-files/docs/REPOSITORY_AUTHORITY.md",
+      "git_blob": "6e580bd087597d8dd5dfcb6d58e3468628da3fc3",
+      "sha256": "d0f1977543e989e1b268b590cb40f111eff20ba78fc1fd1f06bb6ee4958460ef",
+      "bytes": 147244
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/proposed-files/docs/assessments/ai_in_production/proposal-draft.md",
+      "git_blob": "dfeec70651192052a838528dd27fc1be4ec4994e",
+      "sha256": "c9591a03130dc4d45f86e5a61e776b533407f370215551bda051f91dbeeded22",
+      "bytes": 74906
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/proposed-files/docs/assessments/ai_in_production/requirements-checklist.md",
+      "git_blob": "86aabed6a8d1bbbc700f0cb0872d65f209ba2dcf",
+      "sha256": "871b86e56064fbf1eaa961b8eb84dd460298cddc4779ea1c8383604ce77c9088",
+      "bytes": 3468
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/proposed-files/web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-23.json",
+      "git_blob": "da16b66872d59ef1193d1a4cb3bd8493fad833c2",
+      "sha256": "db68fd0019ce8278ff4b5be667dede7e00d71b97ad25778d20cc85af6e9fac1a",
+      "bytes": 82784
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/proposed-files/web/src/ai-project/project-workspace.js",
+      "git_blob": "56e882f383cd3aef48bf90616cdc4b1614ad4709",
+      "sha256": "f3058eb558d468664412cda7d3c43147627ac4755c53c19421a7e9c3dc565dd6",
+      "bytes": 127267
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/proposed-files/web/src/ai-project/sourcing-production-data.js",
+      "git_blob": "a4aae96ddcc516ecd195f133e0450e097c76db23",
+      "sha256": "c6c8390d25ca9cc2cf3070f281127c8fd0b352f5479eeaa2d610c724bcb7dc42",
+      "bytes": 83067
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/proposed-production.json",
+      "git_blob": "da16b66872d59ef1193d1a4cb3bd8493fad833c2",
+      "sha256": "db68fd0019ce8278ff4b5be667dede7e00d71b97ad25778d20cc85af6e9fac1a",
+      "bytes": 82784
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/proposed-sync.diff",
+      "git_blob": "547054e8ae683c6608cda39eee962647b8ba44d8",
+      "sha256": "30876b98dabc25cbdfe70811a47f3f3c681d5a7a7f190f788ba041739dc67b74",
+      "bytes": 226238
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/protected-hashes.json",
+      "git_blob": "5233f00d8d2374c4baf113954c83e85d103e5e97",
+      "sha256": "22c5eaf525d954a754c013ce901c77fd4eff15fc11b64289cdd92a3b3b013ba3",
+      "bytes": 819
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/review.css",
+      "git_blob": "0fe5fea280a029f7bf1beae8aa13cddf8ae4bcf5",
+      "sha256": "8cb69aaba8e30635940d8b09626c3618051514e2d81df348e04660d54f2aae87",
+      "bytes": 6905
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/scope.json",
+      "git_blob": "51ce3cc0d55262b4fed5a4b2eb9c8d2851b9bb16",
+      "sha256": "95d2fedc5200a6cec9e66620fec9dddc883ef00b2dde8d6daa8bf4f0b6adc5a4",
+      "bytes": 2092
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/traceability-98.json",
+      "git_blob": "84d8e44a74040eab21172a182c0ede775f28aace",
+      "sha256": "ea4e02e958f7b03149e59b947e0714126ab63a6f2feb92ece3b47181f88b9ac0",
+      "bytes": 58420
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/traceability.html",
+      "git_blob": "f1a8bc82f1161ed64fe7ea8e30ed07fb18b70098",
+      "sha256": "2e83f1564e77d7dc8c33f0032c7fca01a4c85f6366c212205cc4eaeed3396d03",
+      "bytes": 53770
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/verification.json",
+      "git_blob": "76224e13d8c160c89be8b6db804ebe146ad756c0",
+      "sha256": "61a1854fdf630ae3bcbce7dfd5685714cd63d1c08f19562a669c98d738109134",
+      "bytes": 2619
+    },
+    {
+      "path": "docs/reviews/2026-10-23-course-plan-self-audit/verify_review.py",
+      "git_blob": "131fbddd10e1209cff5c9eaeacfb59dc017346c6",
+      "sha256": "d5fadbe139d53efb1e168d7a96b5365acefc8e920add157c59d455add845bb6c",
+      "bytes": 7817
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/SOURCE.json",
+      "git_blob": "502b73f426789b6bcadc740bed9e4fbaba0f2c17",
+      "sha256": "5aec4cafab880d80d4eb88bca295e7fe9aa70c3946a90b62ce4544bcd15a753d",
+      "bytes": 485
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/all-pages.png",
+      "git_blob": "2aab40e42251de362b7acbe8777d7f8d2bb3f5f5",
+      "sha256": "11770da85ea6468e252166e0c268d2ef6ddd66080c402a31aac01ed1b43ea3f9",
+      "bytes": 1696525
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/expected-content.json",
+      "git_blob": "02cb6f06e6f768e1986bb5014dd634016fbc8c5c",
+      "sha256": "2813b67af7b5936e02eafa39adb8d527edb2c8e91e720e5374c4697ba91333d3",
+      "bytes": 106649
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/export-links.json",
+      "git_blob": "4f64b226c71384600462347abd8411cabe15824b",
+      "sha256": "e4cc5900c03395ec1828c4e65919f578fe9520a01d3a3436d73f0d3a2ebf38f5",
+      "bytes": 5282
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/export_proposal.py",
+      "git_blob": "fbdf48ba3c223cd5247568498010389db28b053c",
+      "sha256": "0e5be66805a331f38149555bf75c9f6986ae5d1db228555b087565a0c1e468b3",
+      "bytes": 13822
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/final-visible.png",
+      "git_blob": "2720b31912a532a03d26b20c44d5fe32c9c3d3d3",
+      "sha256": "87c8c77fbdb025229bb400f2efd950d3e0871098c008ab875d23574eb9af1c12",
+      "bytes": 77342
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/history/row-split-v1.pdf",
+      "git_blob": "51c0541c3c50c9b6a94c096c0d5111ff84a901ec",
+      "sha256": "416e968c2bb7b77a1ebccb7a6b1277489b5b05f449f582d9a86b89ad3b300091",
+      "bytes": 208033
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/index.html",
+      "git_blob": "2c9c7281085def3b4e396e161d1e1ee26af263d8",
+      "sha256": "bdaabdcacf273d21c36ba790c0567fe6eaf0088d98292f4e7ba1003a96ef5551",
+      "bytes": 96732
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/initial-content-check.json",
+      "git_blob": "980f92005ba4fff5605a496a8129c820cd4b05c2",
+      "sha256": "e5a9119a42a7d3faf02262c2a0da949519700503a939a776681b89595d3e35ec",
+      "bytes": 125
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/layout-extraction.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/layout-repair.json",
+      "git_blob": "8eb1a2fedc963ce4bf9142360500f151f22e0440",
+      "sha256": "1d03c3f4e9dbb50234df0e8e27d05e92856aeca7f962aea73629d8cdba36468f",
+      "bytes": 297
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/markdown-normalization-differences.json",
+      "git_blob": "6dc5b7f30feaa40af6d19986056ff7815f6b5503",
+      "sha256": "5758a7befa571bbb1c5f1381a719225e400b05f0ada71ab7f0a939913c477308",
+      "bytes": 526
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-01.png",
+      "git_blob": "0ed446b8c48ea56e7679dea33166b3d8c4be0799",
+      "sha256": "c28c0f9a42ce5c5d2351eb55ad8b93d651a37902a81d7ac46a620b1f343cae60",
+      "bytes": 224145
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-02.png",
+      "git_blob": "a8732370ded62b163c5941ae7c579f28ed681bcf",
+      "sha256": "02f05f2ece06560516afe6ca2ad1b4a1d775ab1c017f9621b662f564f8db933c",
+      "bytes": 233446
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-03.png",
+      "git_blob": "abaf31ca3793a3fe09abbd939482721e83868ace",
+      "sha256": "c429de7a84fccd2e58db78bb21c4a53f78724ea36c70e065d1792b6d46542651",
+      "bytes": 212239
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-04.png",
+      "git_blob": "1738cb56602d71a3172e69c647e07b58678f9096",
+      "sha256": "b0859d9ace255463c7dd425e780f96e37dabb090a943ecc64a55221ba2be957b",
+      "bytes": 192665
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-05.png",
+      "git_blob": "df90a446ea54a8ff6a5b835132ad955e2f3778c2",
+      "sha256": "f6112057358f86e2c2e2d936554318cb612a9b15adb927521fb435ec7c2ce744",
+      "bytes": 217471
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-06.png",
+      "git_blob": "276d46ebcaaa39565255ff6a2c622207f6d2dd21",
+      "sha256": "d923f72ba5507d953d5317f8ac9ca9ac665b142ef82fcfe0ee9b25517ed816df",
+      "bytes": 250375
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-07.png",
+      "git_blob": "b2c4fa601b3764c47d845ae5dff173a31a4e12da",
+      "sha256": "7d987482aaec5dba51d6e7ed0d048ad8011487c3eb539667aa3b09c1afdec8a4",
+      "bytes": 190049
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-08.png",
+      "git_blob": "0cff9c3baa6c6a31bfd8311ae7181821e4c27100",
+      "sha256": "8daac9cfa6f00f39062aee9e69f34c6df2d7c271016d5ebb7d8983ae153a7abb",
+      "bytes": 200530
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-09.png",
+      "git_blob": "1560e0c8ac705d5446de5daf85e55aca3e56de47",
+      "sha256": "b2779a93d43434c09d65df86cdd6dc85c5a46fd11d3d31a60146bccb25999c09",
+      "bytes": 209973
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-10.png",
+      "git_blob": "5803ba37c4ea517abb05be667ee4258d064bde77",
+      "sha256": "ee87b88de5686d093021c2905230ea6890b9e7219d0bd63809380000d7e255ce",
+      "bytes": 205559
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-11.png",
+      "git_blob": "30dfebe7ef9e93ccabb14dd4f2f3e9337b63422a",
+      "sha256": "f9dd53bc64edc174c36055c6d6eef1d88d57ebdd8a46376e013d81734823b9a5",
+      "bytes": 217165
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-12.png",
+      "git_blob": "03ee99f0c438ca6c3c6679fb724d52bc51db4fbf",
+      "sha256": "3ddceea0ebb6b8fcbd7b738165e8114784df336fd93d6073ecf7f3fe6b1332e1",
+      "bytes": 213883
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-13.png",
+      "git_blob": "f9382b09fa9c718dec15bf6bacec27379a752b0c",
+      "sha256": "abd1f2d651d3ae5a34dc0e39a8dd148d3c7373eb0cc4dba3baf7019af7e06796",
+      "bytes": 186831
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-14.png",
+      "git_blob": "7b6bdb473d67be8638af48d74073384d766c0e2e",
+      "sha256": "ad90e728627689fcffa1dad1d50154ec2262b970aa066b0384126fa47f94ddc5",
+      "bytes": 251921
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-15.png",
+      "git_blob": "7883a0a97d093282e04a63253eda0b03bfe99a50",
+      "sha256": "5d7868a952bd6a09acfe3408997d6f49bc55e7a7b8a2c0d2127c40c60f34e675",
+      "bytes": 195874
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-16.png",
+      "git_blob": "8e95128817741a52330d208bd3e59021eb50d5b8",
+      "sha256": "322b4e7489640799d63dcf478236bbbf1615bf8b7480d75693ad10833da9f365",
+      "bytes": 161636
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-17.png",
+      "git_blob": "afe35083469ab4aa1572ebe8a76c0efa21b74068",
+      "sha256": "4bd9001f6552f352e6a10155697e8575c41d56a552730cb9b6eac851375b3c44",
+      "bytes": 216667
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-18.png",
+      "git_blob": "1ea1a5d18b7d860b2623383c5b9a98830d5cc390",
+      "sha256": "0d816e2da91e1b5e294ab9ead92ef888c7926216a45d22c93c1452c2f8a339b6",
+      "bytes": 200640
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-19.png",
+      "git_blob": "65fe38ae148778f76468c96f4c3de38e55db4c12",
+      "sha256": "ccb832021a31375fa0beb55543b40a9872a09c421a825b3b7cf8bdea1a84b3cd",
+      "bytes": 147080
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-20.png",
+      "git_blob": "7014915c3d987f13372b83c6eb7ea9fa6f118fb3",
+      "sha256": "44c3bfcdf050883a5e3c118a1199a1db75904f41084986c653924a7fdcce180e",
+      "bytes": 246075
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-21.png",
+      "git_blob": "b0458223e7bd69be1e25516cda5ffe2213a79ffe",
+      "sha256": "2014df4bb824d11a8e3cdaa4dd6ff5be6118a786fea0fb66e3e552f208cf04e9",
+      "bytes": 193179
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-22.png",
+      "git_blob": "b305e99a9ae86b396b58282bcda1f0423c0612d3",
+      "sha256": "136184c84186641fe2b28e8c6a8278abeb79e3e62ba56e73022b8eef24f76d09",
+      "bytes": 278444
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-23.png",
+      "git_blob": "0a2030069ed5da3063ae59a38af40f1106c5ee46",
+      "sha256": "8b4c2a7bb72a9a110d26166dfca8e9b6a4701b28be633fb4f1e033e078b4dfab",
+      "bytes": 296614
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-24.png",
+      "git_blob": "fe69511da3ffb03e45aec296f0581eb70254a4d7",
+      "sha256": "daa959c02864d67c64c6d8a47ae8824ddd8aa9b0a5a022afa60d358e2134159a",
+      "bytes": 182533
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/page-25.png",
+      "git_blob": "3c4a4b387a1cb358db9c772b782ba442651b9990",
+      "sha256": "59022c566542524297ea83eea3a944dab15456d9c9226dfecbbad16f68372488",
+      "bytes": 118874
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/pdf-bounds.html",
+      "git_blob": "b868a64e57e2ee478c0c3ba553dc262420b9cd74",
+      "sha256": "b048185e885f792e78e7e9434ef3fe6484266f314c80c575e5b3473f7254c837",
+      "bytes": 382
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/pdf-layout.xml",
+      "git_blob": "f1b86a019ab53b7949ce39a05303e2992c0b0444",
+      "sha256": "c276c1aee3c7baa03a235882d5be7b0e54a446c5a08b8850c88e7572994a4996",
+      "bytes": 202912
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/pdf-open.png",
+      "git_blob": "3c4e4c69902e682c549626b642d8985a43d214ec",
+      "sha256": "ac00b8182ced1d182d103d1b1c4ace8f11d47574c2087674f8068431d2527119",
+      "bytes": 5683
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/pdf-preview.html",
+      "git_blob": "e6b8dac5ae55f8340de538fe30fb8fed303ea022",
+      "sha256": "4385efe40ea5fb98a8d4c40dc9ddbdd37563b64786a661c7fe1310b913196fc7",
+      "bytes": 5122
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/pdf-text.txt",
+      "git_blob": "7482b7cee80eb2be734a2dfc444f5c42bb26109e",
+      "sha256": "2bedfe7efbb7c980d9ba6e2649c89011d10f5fe0076ef6f9af0b5b0b1e6e1d2c",
+      "bytes": 83143
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/poppler-text.txt",
+      "git_blob": "958b2eb73c5c4aac1c942af38b36e31b34f1cfae",
+      "sha256": "ccdfbb12124508c4bf02b4fe13eadcdd4d843b88912dacac605960befa389c28",
+      "bytes": 86291
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/proposal-content.html",
+      "git_blob": "21f3035d3fdc138e29b454588d6e1dd27d25603d",
+      "sha256": "ccec71790aa54dfaf96e99489e5215d4b3ed8eb632738c3e08ca0e5b70885d31",
+      "bytes": 94250
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/raster.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/verification.json",
+      "git_blob": "dfbbc0e248ebdc831465f2150af612903a6f11e7",
+      "sha256": "a084c28c173f7316e0b40d5af31cea80aaeed09e3cfc06b8f189d4e873b5bef1",
+      "bytes": 1606
+    },
+    {
+      "path": "docs/reviews/2026-10-23-final-ai-production-proposal/verify_export.py",
+      "git_blob": "a8dd21f9d18e686c601701a302007567daa105b2",
+      "sha256": "877ed3057e6b26e05a44dca7525137040d79045cc500ef279462939ea26efb98",
+      "bytes": 5546
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/BACKEND_CODE_STABILITY.json",
+      "git_blob": "16e67234e2ba8afe8b943de3284f84b19855aa0d",
+      "sha256": "ba1d3a2bc19e419752d4cecb9e1915a0bf83bbf78e3088cd6d4d1cfb6bdf1fed",
+      "bytes": 205
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/BASELINE.json",
+      "git_blob": "5afa3a1cb54b63d8bfad386fdf5c38f4717bfdaf",
+      "sha256": "03fd58a919c21d4b73958ce858f5cab6b68f9e0ff090691a7c51ff2aa449080a",
+      "bytes": 150066
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/GENERATED_CACHE_EXCLUSIONS.json",
+      "git_blob": "77fbd800c006382f0097c762598cb56ee6d37eb7",
+      "sha256": "fc90a33aebbb5b7fed70d5dce8ddba58f0ff3361317f644d70a3c995897240a1",
+      "bytes": 6242
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/PROTECTED.json",
+      "git_blob": "e0067a15cc64c5991a7904f7ea3b943e9e6bc2c9",
+      "sha256": "4c76d15d644f0b91d3d12ae64772e7d48c044ab30501e3a3777d7d382c2e84c9",
+      "bytes": 453458
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/REVIEW_SEAL.json",
+      "git_blob": "4fa0d8ce6667a82392d5a6d71047a038e588867e",
+      "sha256": "53a85ed889d5d7455d97fbb36631eb2797d31873f35aa19ed53ab208ead904d2",
+      "bytes": 3500
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/apply_approved_cleanup.py",
+      "git_blob": "64fa3f844c69b6fd69f877a26ba323578ea6d1c2",
+      "sha256": "8e95ddc58c4832ccc50eae2fad6023fb1f8ca60a5881e20ec54d944c057a89c6",
+      "bytes": 3477
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/audit-final.png",
+      "git_blob": "674f269953feda484c0124d692bb23339f92507b",
+      "sha256": "3569d1ffb1f260542e48ede76ef9efecc7b24ccb81d2cdc9e87de2a1120d186c",
+      "bytes": 87608
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/audit-overview.png",
+      "git_blob": "bc78d5630fbb8bae6868913390a7991b13856cd8",
+      "sha256": "4e9b171dbe359e697da688443a6a87edc4cb2655f59180328a4e81b748d7a3dc",
+      "bytes": 83932
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/audit.css",
+      "git_blob": "6efe128dcfef7f1682547079e733b70c90456d05",
+      "sha256": "64623c8f35ac60558121f8f25975dad5e6783ee40c1b3f6ed4b33e7b02df6c1f",
+      "bytes": 2594
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/backend-baseline.log",
+      "git_blob": "99308a3af8725c372ad7cabf7bd21b880c4307ac",
+      "sha256": "55966f5afe725503f9408136412788a2111650e6fd243bfc8fc554874256614b",
+      "bytes": 3372
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/AGENTS.md",
+      "git_blob": "d5b17f802599d120296d0b3d1d76b219804775e5",
+      "sha256": "410d5e11e647a3fdc764aa34613d13205b36b7ee4473b0d0e6f12975c8eb6c1c",
+      "bytes": 181393
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/README.md",
+      "git_blob": "97d8b4ef5912eabf5917d286b807da0181e7fb01",
+      "sha256": "3a9899857ad9e28279f14c10a5f6c01c6cb7d9d2abf62323f4e78ffc6f828804",
+      "bytes": 59964
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/backend/README.md",
+      "git_blob": "5e1a0dc519f96f6d4cb45025a846242ea898e309",
+      "sha256": "736ac9b7e511cb804679469941a490621fd49c70ea985a07bf409337b454b141",
+      "bytes": 41193
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/backend/src/saqr/agents/market_research.py",
+      "git_blob": "e2b06898be507fee7847cf3c1724189a492bb858",
+      "sha256": "83c4c65837b49c1294583f02d8ae42ebf5f85f06606ff6c0c1f9ced4808d2f41",
+      "bytes": 846
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/backend/src/saqr/evidence/service.py",
+      "git_blob": "9fad6cdf03d99608f33d7c9af4f457f4674c0876",
+      "sha256": "547c71177ae6019898950acba9ee7ee89f666d1ef6f32c0610aa3e6a1f47af83",
+      "bytes": 1763
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/backend/src/saqr/observability/events.py",
+      "git_blob": "da307dec99c67b93397df80d6c1669882910a5cf",
+      "sha256": "f138f1587a04221bcabe5afe731937baee298c0200238ca0679e85d9cc12ac2e",
+      "bytes": 356
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/backend/src/saqr/workflows/case_flow.py",
+      "git_blob": "882b1951792aae34d857dd545e7c817a19d412b0",
+      "sha256": "5e258c2ce15dceba31961b0088f8420cef7aa2b487e6f7b3494d6dd96a312943",
+      "bytes": 62819
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/docs/REPOSITORY_AUTHORITY.md",
+      "git_blob": "6e580bd087597d8dd5dfcb6d58e3468628da3fc3",
+      "sha256": "d0f1977543e989e1b268b590cb40f111eff20ba78fc1fd1f06bb6ee4958460ef",
+      "bytes": 147244
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/docs/architecture.md",
+      "git_blob": "65d08fb5723c28ed0f1f9229f89c771d91a17bb4",
+      "sha256": "c416052b4c90df02c5b214fec092ad869b8d2aa52738c7e7ce60b978291820b3",
+      "bytes": 277144
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/docs/assessments/ai_in_production/README.md",
+      "git_blob": "c1ecfd0dcccd88d001ae94990e0adf84de8fd7ba",
+      "sha256": "a33792cfbf411a6c7858f99e4c68e8943576753ab0e976ad946d2491f69d4386",
+      "bytes": 1028
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/docs/assessments/ai_in_production/demo-script.md",
+      "git_blob": "da65b37b38d3c7857f687ba70abf21da5ac11ce4",
+      "sha256": "2aef3331fecb974c74aa94f634739d630c2772f392d3cbca3b061f73167aaabe",
+      "bytes": 872
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/docs/assessments/ai_in_production/methods-and-results.md",
+      "git_blob": "d950c5db78d207b586a12b884ba7de35ec8d8340",
+      "sha256": "575a864e390ba4fbea61fd290959e513a9b6ec4dd13a7086a80cdf6a9ff6aac5",
+      "bytes": 3616
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/docs/assessments/applied_nlp/methods-and-results.md",
+      "git_blob": "1008064fe6aebe8829cc9ce277df6f10284636f0",
+      "sha256": "4a55ad20050acc5fdd6dcc0cd44e46703421ad45ba5701ea6f651806717cc903",
+      "bytes": 3158
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/docs/exports/README.md",
+      "git_blob": "d043fd33dc515d014c825522038c90274e367eea",
+      "sha256": "708e69b515a9b40810dbbc7fcdce04347b16acba9786d9fe6f5eb8995c49dfe7",
+      "bytes": 1953
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/docs/implementation-status.md",
+      "git_blob": "9fd64ca39c8e205f2df6959273ba2a8569a3156d",
+      "sha256": "21c840cc59df288e63d25361b73feb42c9151abdb3bc2eb0a50c4ade749f0cf8",
+      "bytes": 46070
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/docs/runbook.md",
+      "git_blob": "d4e627b9a3342f0af003b7bc3729c3f50216197c",
+      "sha256": "c96184ab0bf012e395207fc0c0fb4c3e77fb45f95e95bbb8ea26ca264b78ef01",
+      "bytes": 29763
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/justfile",
+      "git_blob": "ae943f8f309c780559d23c833db4e0b143e4ef23",
+      "sha256": "176481827243381a11fa137dae156427dce7b30e4aa132f4a734370d1a8576bc",
+      "bytes": 6300
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/web/src/agents/market-research-explanation.js",
+      "git_blob": "ab28daccb1cb8d002a772aa6f2a9e5d9e115d882",
+      "sha256": "8f4266110bc1c1319d9e157e1027e5b18f1b150e8323f348300c3216e64e5915",
+      "bytes": 20304
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-23.json",
+      "git_blob": "da16b66872d59ef1193d1a4cb3bd8493fad833c2",
+      "sha256": "db68fd0019ce8278ff4b5be667dede7e00d71b97ad25778d20cc85af6e9fac1a",
+      "bytes": 82784
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/web/src/ai-project/project-workspace.js",
+      "git_blob": "e67f6c7201bb570f7169278d72b82a370aa59df4",
+      "sha256": "b6b21c079dbff46a8cb5ac29fa475be5382c752b94cc37fd4541447981cae3e6",
+      "bytes": 127257
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/web/src/ai-project/sourcing-production-data.js",
+      "git_blob": "a4aae96ddcc516ecd195f133e0450e097c76db23",
+      "sha256": "c6c8390d25ca9cc2cf3070f281127c8fd0b352f5479eeaa2d610c724bcb7dc42",
+      "bytes": 83067
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/web/tests/ai-project-copy.test.js",
+      "git_blob": "6a10388eaa70b993eb0b4ac7e525d0c10b48e054",
+      "sha256": "dd9faca79b3f80a343352bb63378be8b0de234e738b146f19676eeb5e9adebd1",
+      "bytes": 10736
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/web/tests/discovery-documentation.test.js",
+      "git_blob": "a0f98d82b7ab8a5390b443cccbe483d069f6991f",
+      "sha256": "6f4e0a1b9c3003cd1ef838ac04ab6771c1fadf89e1d4c50dd4e22bcf60315173",
+      "bytes": 2900
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/web/tests/master-v2.1-adoption.test.js",
+      "git_blob": "0e4da53a884860d31d606bdfa188d786620b18ab",
+      "sha256": "2ed247d9302050c833d928ed8660bbdf6d6a1211f66bd6a14563e208e4fc48ef",
+      "bytes": 10909
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/web/tests/master-v2.2-adoption.test.js",
+      "git_blob": "7fd028131b32dd918b75a21eaed9aac970b9bd80",
+      "sha256": "e54f59699f1cae6b0be0b4ff408a7ffdec2139b04abac0b444d8ba40aa59cd40",
+      "bytes": 8549
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/web/tests/master-v2.3-adoption.test.js",
+      "git_blob": "0854b6ef739003346cd9c7706525ce541fc3beab",
+      "sha256": "58eb55aaa131c44c6e6842159bbdfe8c0d4a1f831f88687af28a9951d0d104af",
+      "bytes": 9589
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/web/tests/master-v2.4-adoption.test.js",
+      "git_blob": "615931e074f189b097bb1c398a6f6c1cba201ee3",
+      "sha256": "6ee73398fe84401099fa494e840cc83c535dbb2a8c0f448e782d51c26e68dd11",
+      "bytes": 8313
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/web/tests/master-v2.5-adoption.test.js",
+      "git_blob": "e34db0f6410365d898474a32c1470a3c13c6f7ef",
+      "sha256": "f87001a224e9f6ad9e22d5b37357be4945487c055ccc76f24db31d46dc1591f5",
+      "bytes": 9643
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/web/tests/master-v2.6-adoption.test.js",
+      "git_blob": "c38ecc908c9aed8479c1ea1d08874aa8322ae17a",
+      "sha256": "cabf417f7983b72065b17d5b64c0d1e21bdef1f2a6ea3e2db5eeaaf5aaf56e40",
+      "bytes": 11430
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/web/tests/production-v2.6-alignment.test.js",
+      "git_blob": "68500113c65565a0c92b60c124bc04360998d1cf",
+      "sha256": "dbfb9db2d3cf19db7f94210243b01f11319947da4cd612e0be646c2b11b9d309",
+      "bytes": 6136
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/web/tests/project-body-layout.test.js",
+      "git_blob": "b6dc88e9dab8254f3224015bbba46e6db86eba83",
+      "sha256": "420326e58f47c1aa0ce3ba9974a6bd8c5d6b2515c973ab09e2bc327cc5112a5e",
+      "bytes": 5126
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/before/web/tests/settings-experience.test.js",
+      "git_blob": "632a45067d172ebd8bdbc875a33015a5e0d1f990",
+      "sha256": "5dbc785b31825d479ef0b2628458defc52074cf53736b1c1210d771c5a02ed87",
+      "bytes": 16870
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/broken-doc-links.json",
+      "git_blob": "7e0dcd3e08dc9b65bf23be440f813555c752c7ca",
+      "sha256": "7348db5f1d3e193f1385a995cdf8299d8c11155283da75dbf73311a9e613a056",
+      "bytes": 304
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/build_audit.py",
+      "git_blob": "03651e73e0bfb2d925a10ad91e4434713df79095",
+      "sha256": "d3916c0d9db54be155f4384f16337c0032d3376f6916b8d47a807a5eba291dca",
+      "bytes": 78318
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/build_document_preview.py",
+      "git_blob": "a946b66f2d1e0f23caac1b3c2d9d1272a1025120",
+      "sha256": "bbf830bd0a07b6de2215a7287519d59ab38554a18065bc417ef4c4fe133bf13d",
+      "bytes": 5178
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-backend-cleanup-only-passed.log",
+      "git_blob": "247440e07e684658c01e201faa54dc4818394ae6",
+      "sha256": "79060783ecc920460bb1f623555b5e322103ff42397feb036f8e552895b56cf3",
+      "bytes": 3450
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-backend-environment-recheck.log",
+      "git_blob": "eefee3db43ee29c572275de3ef0f3d676476959d",
+      "sha256": "5f2730ef63e365972285b9952e0ef69fe582558826e924d64e25cfc46a657dc3",
+      "bytes": 699
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-backend-final.log",
+      "git_blob": "bd7f2fa16dba7bdaba2c60665f176bb21567e5c3",
+      "sha256": "eb279d5f86b163ef78961941ea4b16fd00dec79960522f6118ed7155eeaa4c1b",
+      "bytes": 3450
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-backend-no-tests.log",
+      "git_blob": "1de924cfbd508a4443f9f7e40d780b46898f9862",
+      "sha256": "da419212a18f9cec82cafc0b7a8c3b867fa75dfd3b4cb49cc9b3f8424394d670",
+      "bytes": 23
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-backend.log",
+      "git_blob": "594f0ecd5e7dbdfcc6bf6c49ea60a77c9649af29",
+      "sha256": "37356b069e64f70ff0066fcf33ecdea6b568e3e6a0c56f114917a0b1df0ecbf8",
+      "bytes": 6418
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-reader-check.json",
+      "git_blob": "963cbda575c4e3a77a6a2cbd6680ab9937311c1a",
+      "sha256": "a19ad288716016e5c6561b5c28a9209d2c5c024fcfc966d53db00b5af9f4e447",
+      "bytes": 1019
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-web-build.log",
+      "git_blob": "3f7220af1cb0aa5d69e730d5d55b7b4c9ffc8b17",
+      "sha256": "f29bb8a054210d66a74f5f11c2ecfdc6afdceba537bff054024756fb21ec3b24",
+      "bytes": 178
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-web-check.log",
+      "git_blob": "236742d84b223804e0dc172c2d169ec873580a28",
+      "sha256": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+      "bytes": 1690
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-web-final-build.log",
+      "git_blob": "3f7220af1cb0aa5d69e730d5d55b7b4c9ffc8b17",
+      "sha256": "f29bb8a054210d66a74f5f11c2ecfdc6afdceba537bff054024756fb21ec3b24",
+      "bytes": 178
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-web-final-check.log",
+      "git_blob": "236742d84b223804e0dc172c2d169ec873580a28",
+      "sha256": "f8628c96e218224e6a885250bae513c1e8bc5fcbaa91e511fd5f5643951f2771",
+      "bytes": 1690
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-web-final.log",
+      "git_blob": "32b46080bf46ec28d790f75bb16f7973eafc5f5d",
+      "sha256": "2f4c1490460b8de1bd4c4635cd6c6df6dc78f7f79a95fb32dec536819f7dd89e",
+      "bytes": 149139
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-web-results.json",
+      "git_blob": "f0b02342025f80bdd611f8a9d89108810a8cb7ee",
+      "sha256": "680467df6de3be7a66e75da2e6170166f0575b1b814e690c905cda6e3df87bbf",
+      "bytes": 44
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-web-test-v2.log",
+      "git_blob": "5955c6ca38efdfc86c2d6ef6286946c3b38acbb8",
+      "sha256": "af5adb3dac3ce848c66728bdc2d5973185b1ad908036ef40be63c92a203c27ca",
+      "bytes": 161975
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-web-test-v3.log",
+      "git_blob": "685541bd1d1288971cd3182136639ca03d8d4d69",
+      "sha256": "726b98fab5f1e57b36dde61f8df350bb71a6411cf27a7d0d93b969016dbc344d",
+      "bytes": 160852
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-web-test-v4.log",
+      "git_blob": "8eb5777e829bbc608a06d50df0da18f7fa6aa540",
+      "sha256": "bec4627bac68735429d1af35541d79a5f59db8163251b8fe7b557c4f56052f0f",
+      "bytes": 149174
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/candidate-web-test.log",
+      "git_blob": "d9409f1109be4260072691377ea17793b88abd57",
+      "sha256": "3901e6fb2d4be0b292d2e5e939075513eb69ef1543cf182e8190d36fafdad1ac",
+      "bytes": 166807
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/changes.json",
+      "git_blob": "3fa026770923b1c0325dcfc6cf3f6f8c8642df70",
+      "sha256": "c4cbeb1e930f671641aad10172256c2fab561924b51f1a6dbc50372f58abb023",
+      "bytes": 20667
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/cleanup.diff",
+      "git_blob": "fef6ab74d41b70e7da98dd5b3b72ea4c4ab4344c",
+      "sha256": "badbe356143fad3c493fd254dc890c7b2a33d648b9fb1e371ee800f97f3bf873",
+      "bytes": 780875
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/documents.html",
+      "git_blob": "be63457581bd446411a28ecc86a99148861ae475",
+      "sha256": "dfd6a3bfa82f8f00f5fc6e971372e9500fba4b8f3b829d87146f4e5597ca54e6",
+      "bytes": 51166
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/findings.json",
+      "git_blob": "d77c83be9c277fff254f2865a672f3a27b1b81c8",
+      "sha256": "3c88541076e4c6df3fee46b71ef0b56423cdc2efb3a7499ab975c93aecea9e3b",
+      "bytes": 19079
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/five-role-acceptance.json",
+      "git_blob": "8d83707a54f579b8acdd7cab910949d61d1ba863",
+      "sha256": "17db70e3e39731a802becd6286cb80e81b7409b77520dacadf885bd1b0f685a9",
+      "bytes": 3112
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/frontend-functions.json",
+      "git_blob": "d61d28f4e211d23312315127817bf91056739139",
+      "sha256": "be4b2adeea404a281e529219dcd3c062d6ac511bf2ea1a90cbb6b49941454e51",
+      "bytes": 22477
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/index.html",
+      "git_blob": "4aca0b028210396ef947e3c7a7263472bf5cb18f",
+      "sha256": "8d0a7f94abec330b1f22fa82790172c06b84a54b31ccb007e6fd4a6cec9d2baa",
+      "bytes": 44270
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/inspect_reachability.py",
+      "git_blob": "86fcffb4b01b020f5a59a33a7f490ba6a974c515",
+      "sha256": "ddbf72f7e069d2a5d4102560e6added20b3b388091649dd86d3e76fb62654c52",
+      "bytes": 2558
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/legacy-loader-check.json",
+      "git_blob": "068d2911e65aa04142cdc1db571858ce8e0693f5",
+      "sha256": "a56ff2ccbefe1f654cf26fc3b0b7924a1aa27da153dba8187152be77f09b63ff",
+      "bytes": 559
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/plan-addendum.json",
+      "git_blob": "a5c4ef9bd91f2cdd9e0d515184f9b10c6e0c2ee6",
+      "sha256": "170792e7bf02ac285cca04232f8b0b2a539855ad31a6342f0ed1a89f39104471",
+      "bytes": 1146
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/prepare_rfq_fix.py",
+      "git_blob": "e1724e05791200d762ecbeea7a177b3acb33ef08",
+      "sha256": "e0a03f55b0a22d1470af12c03d46acec2e2424f1ac653a028e770372bf07a528",
+      "bytes": 5132
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/prepare_test_sync.py",
+      "git_blob": "77d3f97e431a656b36e1350535847f2b3c1e5ce0",
+      "sha256": "d1dd17774fc347c74fa82df07f202e3d2bb10157ffd8b7c5dc08df742fb33d73",
+      "bytes": 14249
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/AGENTS.md",
+      "git_blob": "81768c9c74ebdad7b71087be8371b1eb5d38db1b",
+      "sha256": "8f31caaa9a024b81801ad60a4dfebdfd4db82d291f475d0ea25e3f07eec5c3b6",
+      "bytes": 182336
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/README.md",
+      "git_blob": "d0f7fc81fb03b321bfd9ac13bb58b824d15ce1ee",
+      "sha256": "986814d79928b19478f1041c8b00da11b0d056911d059546a98a7de21b110770",
+      "bytes": 3803
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/backend/README.md",
+      "git_blob": "4e52dfebd2e6df3670afefa53bcae81691026be2",
+      "sha256": "cef8bfbd05f1e75c3b626d6e6e44f2d9a6d04c08111e205f0fe41de75e42ea1d",
+      "bytes": 2686
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/backend/src/saqr/workflows/case_flow.py",
+      "git_blob": "7d3b173ef9eb07973c7c83dde507f226c22968b0",
+      "sha256": "8f0e39fd518f13bc62882b6858246082757cde1fb554e9fb05e95be98337175e",
+      "bytes": 62885
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/REPOSITORY_AUTHORITY.md",
+      "git_blob": "67a659916476421faafee7c48a10ca34e8766ab3",
+      "sha256": "b0d8d335a6190fdfa099f8292dfee5f888e23f04af4b63677eee91932321826e",
+      "bytes": 4207
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/architecture.md",
+      "git_blob": "c84692a645141c2421df21e80dda7d4b7f0eee80",
+      "sha256": "d3f3129d595dbd03b3ed5bad641cfee9037e7ef2191f24b71bbb765f2c92ca9d",
+      "bytes": 7140
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/AGENTS.md",
+      "git_blob": "d5b17f802599d120296d0b3d1d76b219804775e5",
+      "sha256": "410d5e11e647a3fdc764aa34613d13205b36b7ee4473b0d0e6f12975c8eb6c1c",
+      "bytes": 181393
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/MANIFEST.json",
+      "git_blob": "a78cb2e6947d52ccd55c14bd31f27688678ce2e8",
+      "sha256": "eaa0cafc47b913cac62a6422dcc5aca94bbcd9d9cf3a67c2370a35d09bf6538b",
+      "bytes": 8362
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/README.md",
+      "git_blob": "97d8b4ef5912eabf5917d286b807da0181e7fb01",
+      "sha256": "3a9899857ad9e28279f14c10a5f6c01c6cb7d9d2abf62323f4e78ffc6f828804",
+      "bytes": 59964
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/README.txt",
+      "git_blob": "edd62865aeb2a28c68b1406f4450e20092242257",
+      "sha256": "73e56fc834e00a79c495f885b3179a28e81e61f1ff673aacfe2e912857f13269",
+      "bytes": 252
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/backend/README.md",
+      "git_blob": "5e1a0dc519f96f6d4cb45025a846242ea898e309",
+      "sha256": "736ac9b7e511cb804679469941a490621fd49c70ea985a07bf409337b454b141",
+      "bytes": 41193
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/backend/src/saqr/agents/market_research.py",
+      "git_blob": "e2b06898be507fee7847cf3c1724189a492bb858",
+      "sha256": "83c4c65837b49c1294583f02d8ae42ebf5f85f06606ff6c0c1f9ced4808d2f41",
+      "bytes": 846
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/backend/src/saqr/evidence/service.py",
+      "git_blob": "9fad6cdf03d99608f33d7c9af4f457f4674c0876",
+      "sha256": "547c71177ae6019898950acba9ee7ee89f666d1ef6f32c0610aa3e6a1f47af83",
+      "bytes": 1763
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/backend/src/saqr/observability/events.py",
+      "git_blob": "da307dec99c67b93397df80d6c1669882910a5cf",
+      "sha256": "f138f1587a04221bcabe5afe731937baee298c0200238ca0679e85d9cc12ac2e",
+      "bytes": 356
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/backend/src/saqr/workflows/case_flow.py",
+      "git_blob": "882b1951792aae34d857dd545e7c817a19d412b0",
+      "sha256": "5e258c2ce15dceba31961b0088f8420cef7aa2b487e6f7b3494d6dd96a312943",
+      "bytes": 62819
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/docs/REPOSITORY_AUTHORITY.md",
+      "git_blob": "6e580bd087597d8dd5dfcb6d58e3468628da3fc3",
+      "sha256": "d0f1977543e989e1b268b590cb40f111eff20ba78fc1fd1f06bb6ee4958460ef",
+      "bytes": 147244
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/docs/architecture.md",
+      "git_blob": "65d08fb5723c28ed0f1f9229f89c771d91a17bb4",
+      "sha256": "c416052b4c90df02c5b214fec092ad869b8d2aa52738c7e7ce60b978291820b3",
+      "bytes": 277144
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/docs/assessments/ai_in_production/README.md",
+      "git_blob": "c1ecfd0dcccd88d001ae94990e0adf84de8fd7ba",
+      "sha256": "a33792cfbf411a6c7858f99e4c68e8943576753ab0e976ad946d2491f69d4386",
+      "bytes": 1028
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/docs/assessments/ai_in_production/demo-script.md",
+      "git_blob": "da65b37b38d3c7857f687ba70abf21da5ac11ce4",
+      "sha256": "2aef3331fecb974c74aa94f634739d630c2772f392d3cbca3b061f73167aaabe",
+      "bytes": 872
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/docs/assessments/ai_in_production/methods-and-results.md",
+      "git_blob": "d950c5db78d207b586a12b884ba7de35ec8d8340",
+      "sha256": "575a864e390ba4fbea61fd290959e513a9b6ec4dd13a7086a80cdf6a9ff6aac5",
+      "bytes": 3616
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/docs/assessments/applied_nlp/methods-and-results.md",
+      "git_blob": "1008064fe6aebe8829cc9ce277df6f10284636f0",
+      "sha256": "4a55ad20050acc5fdd6dcc0cd44e46703421ad45ba5701ea6f651806717cc903",
+      "bytes": 3158
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/docs/exports/README.md",
+      "git_blob": "d043fd33dc515d014c825522038c90274e367eea",
+      "sha256": "708e69b515a9b40810dbbc7fcdce04347b16acba9786d9fe6f5eb8995c49dfe7",
+      "bytes": 1953
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/docs/implementation-status.md",
+      "git_blob": "9fd64ca39c8e205f2df6959273ba2a8569a3156d",
+      "sha256": "21c840cc59df288e63d25361b73feb42c9151abdb3bc2eb0a50c4ade749f0cf8",
+      "bytes": 46070
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/docs/runbook.md",
+      "git_blob": "d4e627b9a3342f0af003b7bc3729c3f50216197c",
+      "sha256": "c96184ab0bf012e395207fc0c0fb4c3e77fb45f95e95bbb8ea26ca264b78ef01",
+      "bytes": 29763
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/justfile",
+      "git_blob": "ae943f8f309c780559d23c833db4e0b143e4ef23",
+      "sha256": "176481827243381a11fa137dae156427dce7b30e4aa132f4a734370d1a8576bc",
+      "bytes": 6300
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/web/src/agents/market-research-explanation.js",
+      "git_blob": "ab28daccb1cb8d002a772aa6f2a9e5d9e115d882",
+      "sha256": "8f4266110bc1c1319d9e157e1027e5b18f1b150e8323f348300c3216e64e5915",
+      "bytes": 20304
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-23.json",
+      "git_blob": "da16b66872d59ef1193d1a4cb3bd8493fad833c2",
+      "sha256": "db68fd0019ce8278ff4b5be667dede7e00d71b97ad25778d20cc85af6e9fac1a",
+      "bytes": 82784
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/web/src/ai-project/project-workspace.js",
+      "git_blob": "e67f6c7201bb570f7169278d72b82a370aa59df4",
+      "sha256": "b6b21c079dbff46a8cb5ac29fa475be5382c752b94cc37fd4541447981cae3e6",
+      "bytes": 127257
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/web/src/ai-project/sourcing-production-data.js",
+      "git_blob": "a4aae96ddcc516ecd195f133e0450e097c76db23",
+      "sha256": "c6c8390d25ca9cc2cf3070f281127c8fd0b352f5479eeaa2d610c724bcb7dc42",
+      "bytes": 83067
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/ai-project-copy.test.js",
+      "git_blob": "6a10388eaa70b993eb0b4ac7e525d0c10b48e054",
+      "sha256": "dd9faca79b3f80a343352bb63378be8b0de234e738b146f19676eeb5e9adebd1",
+      "bytes": 10736
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/discovery-documentation.test.js",
+      "git_blob": "a0f98d82b7ab8a5390b443cccbe483d069f6991f",
+      "sha256": "6f4e0a1b9c3003cd1ef838ac04ab6771c1fadf89e1d4c50dd4e22bcf60315173",
+      "bytes": 2900
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/master-v2.1-adoption.test.js",
+      "git_blob": "0e4da53a884860d31d606bdfa188d786620b18ab",
+      "sha256": "2ed247d9302050c833d928ed8660bbdf6d6a1211f66bd6a14563e208e4fc48ef",
+      "bytes": 10909
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/master-v2.2-adoption.test.js",
+      "git_blob": "7fd028131b32dd918b75a21eaed9aac970b9bd80",
+      "sha256": "e54f59699f1cae6b0be0b4ff408a7ffdec2139b04abac0b444d8ba40aa59cd40",
+      "bytes": 8549
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/master-v2.3-adoption.test.js",
+      "git_blob": "0854b6ef739003346cd9c7706525ce541fc3beab",
+      "sha256": "58eb55aaa131c44c6e6842159bbdfe8c0d4a1f831f88687af28a9951d0d104af",
+      "bytes": 9589
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/master-v2.4-adoption.test.js",
+      "git_blob": "615931e074f189b097bb1c398a6f6c1cba201ee3",
+      "sha256": "6ee73398fe84401099fa494e840cc83c535dbb2a8c0f448e782d51c26e68dd11",
+      "bytes": 8313
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/master-v2.5-adoption.test.js",
+      "git_blob": "e34db0f6410365d898474a32c1470a3c13c6f7ef",
+      "sha256": "f87001a224e9f6ad9e22d5b37357be4945487c055ccc76f24db31d46dc1591f5",
+      "bytes": 9643
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/master-v2.6-adoption.test.js",
+      "git_blob": "c38ecc908c9aed8479c1ea1d08874aa8322ae17a",
+      "sha256": "cabf417f7983b72065b17d5b64c0d1e21bdef1f2a6ea3e2db5eeaaf5aaf56e40",
+      "bytes": 11430
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/production-v2.6-alignment.test.js",
+      "git_blob": "68500113c65565a0c92b60c124bc04360998d1cf",
+      "sha256": "dbfb9db2d3cf19db7f94210243b01f11319947da4cd612e0be646c2b11b9d309",
+      "bytes": 6136
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/project-body-layout.test.js",
+      "git_blob": "b6dc88e9dab8254f3224015bbba46e6db86eba83",
+      "sha256": "420326e58f47c1aa0ce3ba9974a6bd8c5d6b2515c973ab09e2bc327cc5112a5e",
+      "bytes": 5126
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/archive/2026-10-23-before-whole-system-cleanup/web/tests/settings-experience.test.js",
+      "git_blob": "632a45067d172ebd8bdbc875a33015a5e0d1f990",
+      "sha256": "5dbc785b31825d479ef0b2628458defc52074cf53736b1c1210d771c5a02ed87",
+      "bytes": 16870
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/assessments/ai_in_production/README.md",
+      "git_blob": "4abddc2373e948143776f964e713d6f95b2af9dc",
+      "sha256": "c9025f4f04442447cb516f268f9772d67d94f47de64cead8a28a93d4523d6a03",
+      "bytes": 1594
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/assessments/ai_in_production/demo-script.md",
+      "git_blob": "bf313835aa25a32731a91acac77f86cbae3d3f0d",
+      "sha256": "2104cba06a20addc1f79919417c41d62ad6a8e5fec5c619dc2441c18ac747fa8",
+      "bytes": 1117
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/assessments/ai_in_production/methods-and-results.md",
+      "git_blob": "fb381e6ddf127cf33d84dc17145d4f1eebcc1c7c",
+      "sha256": "48d6da8f9dafba20e5b288ae731006baecd008fead2d76229c21fd9a98da060e",
+      "bytes": 3775
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/assessments/applied_nlp/methods-and-results.md",
+      "git_blob": "af15afac455dde43a18bed7cc31d65b88479bd01",
+      "sha256": "390221fe599e7b4f51791fbcd7f5b8cafcb75e2210fba95cd11fbfcdf945910e",
+      "bytes": 3609
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/exports/README.md",
+      "git_blob": "aceb921f28286c4032da6fa122db2cb6af37bbcd",
+      "sha256": "aa7280873f50d536d31985e8a586ba0e869e3f326a389d51bed9c498f47ae91b",
+      "bytes": 1639
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/implementation-status.md",
+      "git_blob": "131c2798efb401e239f044dd1f3335adb12c86b4",
+      "sha256": "816e624d594a9a76135dd02b11807d79a2720e687f7951e3f0b4c0a592a74dc5",
+      "bytes": 5243
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/docs/runbook.md",
+      "git_blob": "b06fe0ae2bbfb8e513a51b45035ad82e7baf9512",
+      "sha256": "d96edfb05c08cb7d978d78d82293ed8c04830acd79c1f93f2e0dc28524fb8267",
+      "bytes": 6307
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/justfile",
+      "git_blob": "63a62c776a64b1d076755039a82fe600656e91c0",
+      "sha256": "ab803718bf02b8678a9f130105a56a8ae27156afeb349aaf5cdc6263aa475e64",
+      "bytes": 6385
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/tests/integration/test_narrative_role_alignment.py",
+      "git_blob": "4f4aecbae491ac3c0fb877d57d037e7e5c4d2093",
+      "sha256": "9150f18a4edc1db6320cfd75a5fb86325ef3e860a362335d5788741871bdc153",
+      "bytes": 1853
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/src/agents/market-research-explanation.js",
+      "git_blob": "e16f453cddfcfb8a0aeb70537e7cfa563901ecef",
+      "sha256": "d69b5a51263bc71780e77e75d55603ede217a3f7b3207d8ac71e79a995bff603",
+      "bytes": 20394
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-23.json",
+      "git_blob": "d73cc270fabafcf36e3ec404dd474cbac5d65e25",
+      "sha256": "e6fae06922d6b38146e12b57c6e5f3b03ee5e96e6fcbacbc1d7542864b1f2663",
+      "bytes": 82953
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/src/ai-project/project-workspace.js",
+      "git_blob": "628e21708a2c42a714870b74a9c1809fb136461b",
+      "sha256": "f206222232bfe28cf8f047cea922759918e4d987eb5353d8598c3475d2336e90",
+      "bytes": 82513
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/src/ai-project/sourcing-production-data.js",
+      "git_blob": "e06b6243831d705cdbca4e93c63e41458e74be4c",
+      "sha256": "fd947db3e3fb7fed92c9a129c9bea741732c8c88d4358793384d029bb0c6c295",
+      "bytes": 83236
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/tests/ai-project-copy.test.js",
+      "git_blob": "4ae134c3971152fb9071cb87b6a901954d4983ad",
+      "sha256": "22a0d3ce5b5bf1da35528cd3f12f405921bd6e93d2ec317c572962870c39ce54",
+      "bytes": 11161
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/tests/discovery-documentation.test.js",
+      "git_blob": "fede21ab9242dda36efc8e4176ce58651603c135",
+      "sha256": "92f6b5a82c81883d6d02e091a00bd0822c402decc58fe585135ea72fd8000949",
+      "bytes": 3157
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/tests/helpers/before-whole-system-cleanup.js",
+      "git_blob": "3c7b40824099f0a93c6fde9d773799aba81d09e7",
+      "sha256": "4b14f2faef69c565506bddeff56d9ff109a8fb45c6de25e71e826c38e9f1b2b7",
+      "bytes": 1906
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/tests/master-v2.1-adoption.test.js",
+      "git_blob": "ceab8d0bffac87b82a6414b413df286dfe50cfab",
+      "sha256": "98d4b4d064084a91809f939e8a1b993c4c6983693bb9cc02bf7c8e75b869bb13",
+      "bytes": 11334
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/tests/master-v2.2-adoption.test.js",
+      "git_blob": "cce5a140442f21129bfa3b1fd23b7271313cdf1f",
+      "sha256": "f2fca00c1213a6dcab3ac56c226b47a6775df7d82616ffc307c3b75236c3c57b",
+      "bytes": 8944
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/tests/master-v2.3-adoption.test.js",
+      "git_blob": "04f87522142f104695cd2bb33d06883eea754d44",
+      "sha256": "991b131b70663222f5c3fecf48e6177d572bb9af54ac68bd6ba9ef68f529a99f",
+      "bytes": 9984
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/tests/master-v2.4-adoption.test.js",
+      "git_blob": "429d9849f51a10135b67d23fa96e15fc3f279854",
+      "sha256": "d5f009e2bfe30915bd0692d26221642533d0e1955d7cc673998d24744a0bc534",
+      "bytes": 8708
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/tests/master-v2.5-adoption.test.js",
+      "git_blob": "4bb1a2f87b7186ce66a94ef32600df8af215a1c1",
+      "sha256": "c75dd41cb63428726e85eb1be3b9c6e3c66f2858ff1eb13faadc837e98d2b015",
+      "bytes": 10068
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/tests/master-v2.6-adoption.test.js",
+      "git_blob": "4294b8498fb42d824e89927c86bad239a3170bed",
+      "sha256": "a0ca5a9cd99e5ea467377e7ea4cd2086f13b1552ea5431c764847560e1370cec",
+      "bytes": 11855
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/tests/production-v2.6-alignment.test.js",
+      "git_blob": "8d32ba4fa921e1bbf2a65bc9caa1132249b84aca",
+      "sha256": "5414b7bffef87ea4e0cad62f55c5c03982765ec4f024310ebcc00846ffc1b4f5",
+      "bytes": 6471
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/tests/project-body-layout.test.js",
+      "git_blob": "4f0cdf0a171c5096d7f8259a5d9938d757431db1",
+      "sha256": "9f2874e8473760fc1e4ed6d3954d59cf764076d9e9059fe91d68dcebc6b7d57c",
+      "bytes": 5401
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/tests/settings-experience.test.js",
+      "git_blob": "b2e13c0b4469daa32509c09cfa65a1008458a779",
+      "sha256": "a4536741408dfe228bf74e19070c1b78924666d9270b1ca9fcaba7358a092abc",
+      "bytes": 17128
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/proposed-files/web/tests/whole-system-cleanup.test.js",
+      "git_blob": "b20684e3119f8a8eab5328738d1d3d3dd1c3b797",
+      "sha256": "198e1b2c678872bd0458fa2a6eec27cc3abf62efa3197e595fb1871c525b5fdf",
+      "bytes": 6046
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/provider-context-audit.json",
+      "git_blob": "c9c39b1a1e56b0ac389e0e3cc3031bd933b708f0",
+      "sha256": "8271efc6e75027e7772394ed69d8e789058ba831ce8ebe785277e54a079315ca",
+      "bytes": 766
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/provider-context-probe.log",
+      "git_blob": "cc1a15a835c1f6b3ce78e7ba173a6a189e235987",
+      "sha256": "e3afe6fb38df1e1d373ed301767dc0327ac0d1206c04d6f06473ef0a1e2166eb",
+      "bytes": 431
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/provider_context_probe.py",
+      "git_blob": "f3db7cc6564f357bf17f4f8dca8fb823eb9b93f3",
+      "sha256": "3493df5569142d1040dcda83b006fbc9ce6809b5ba156334ac2fe56fd5d50a29",
+      "bytes": 2306
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/python-reachability.json",
+      "git_blob": "124d52763452ee2f4d3b6b51f52b655ebd8fdfc7",
+      "sha256": "b7bbd1fd321161ac85ab4f8df8985c9e513fdb5e3d75e82819039683fdb21524",
+      "bytes": 25086
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/rehearsal.json",
+      "git_blob": "23e7fcbb22f312ed14d6e46f12ba1fd7b8777aa5",
+      "sha256": "f867e6e36f1f6dea6501fbaf14f309ba3e71434d471ef8c13d862dac29172da0",
+      "bytes": 404
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/rehearse.py",
+      "git_blob": "c7d860b75b4948c073d858e2901193f544f88684",
+      "sha256": "7c63b4abb0f465a2472d72559c5588a07cb4597aa99fc4485c6e87ef4167237d",
+      "bytes": 1807
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/representation-audit.json",
+      "git_blob": "34835e9076d0d92b483de580f4fc1a473206a8e1",
+      "sha256": "4d80f3d35ce3394b0235a24ae397eca0c49771f11d0a4cc8d54f80e4e6030c30",
+      "bytes": 6047
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/rfq-role-correction/after-harness-v1.log",
+      "git_blob": "d3afddc05ac8571fcb6b472827897b6392d5629d",
+      "sha256": "9123a28dd23a00aff4d406ea59429955aeeca996c84620e6d0961b44103fe760",
+      "bytes": 9673
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/rfq-role-correction/after.log",
+      "git_blob": "f4eed43521105ce278cdb7fa9176f0cdd5368f4a",
+      "sha256": "825aa1774e6e6ee3f803956922dc5e10c972bf115540087eb6a882fe43ede1ec",
+      "bytes": 699
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/rfq-role-correction/before-harness-v1.log",
+      "git_blob": "b9dfba3a4317c03408d4ee2bb67bff808ce7f897",
+      "sha256": "705ec59dd5c58cc0a1cf4f0fc432072d9aec64cd69518626f788438c2aedd180",
+      "bytes": 9673
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/rfq-role-correction/before.log",
+      "git_blob": "28ad2d451d4de585df8a92ea73ef3317e5664fee",
+      "sha256": "fc6507764ab498993c5e85e5172339b53161382f31e61815a952075e764e9810",
+      "bytes": 4139
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/rfq-role-correction/correction.diff",
+      "git_blob": "a860e63e6502a313e3f79135feb569589b784b88",
+      "sha256": "48ae39eb15efaa047d3d083a7fff2d380fdef07aba0a188f03cca1f5aadb9f8e",
+      "bytes": 3031
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/rfq-role-correction/proposed-files/backend/src/saqr/workflows/case_flow.py",
+      "git_blob": "7d3b173ef9eb07973c7c83dde507f226c22968b0",
+      "sha256": "8f0e39fd518f13bc62882b6858246082757cde1fb554e9fb05e95be98337175e",
+      "bytes": 62885
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/rfq-role-correction/proposed-files/tests/integration/test_narrative_role_alignment.py",
+      "git_blob": "4f4aecbae491ac3c0fb877d57d037e7e5c4d2093",
+      "sha256": "9150f18a4edc1db6320cfd75a5fb86325ef3e860a362335d5788741871bdc153",
+      "bytes": 1853
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/rfq-role-correction/scope.json",
+      "git_blob": "a7a033ee9d5c342fa4cb0351164c1c68829cf674",
+      "sha256": "9df1c71285a2e3fd043fc1bdce6429a8c95cedaaf13cd2e45bcfe8b889e5abf2",
+      "bytes": 1091
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/scope.json",
+      "git_blob": "4087b1d3d3591ed603b45b401a7d0881ed966793",
+      "sha256": "1a069643a2c7a2810906b57a858154c52b535a2c116d3e2aa6fddd8b7a4246d9",
+      "bytes": 12880
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/test-index.json",
+      "git_blob": "3bdccf876e3bb8895949f78894fe31f4f2bf2532",
+      "sha256": "838e7908cda883a60dedc4d0a7edc125260bea0d7d371808a07bd74a500f45a1",
+      "bytes": 164400
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/test-sync-changes.json",
+      "git_blob": "3c7480b0e599f2fdf2b96384f443e0f5b45f58ed",
+      "sha256": "dfd250c319238e3a815bfa1807c62badd318a586712054dfc9cce040ee799c47",
+      "bytes": 4762
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/test-sync.diff",
+      "git_blob": "130042a1194ce795ea898b519a50ab83592cdc1b",
+      "sha256": "f50bc6988d7ffe8119ae30f85786c8214b7a50ac1245c916761d4259529c8eef",
+      "bytes": 49584
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/verification.json",
+      "git_blob": "d25b77a2e021ab47cb7aee8e26f379314f1faa37",
+      "sha256": "3c02e4c81a9667b6a570c44790d27c5e40448ca14a330137780e6968fb2cf2c1",
+      "bytes": 4791
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/verify_audit.py",
+      "git_blob": "c8ae06c931e0ac8f92dc790d97526c929558b4f8",
+      "sha256": "9f97110d36ce081fb44d6b068a9bebc3d8ba3c87230d8c3a8387452257660eb4",
+      "bytes": 9950
+    },
+    {
+      "path": "docs/reviews/2026-10-23-whole-system-audit/verify_reader.mjs",
+      "git_blob": "bb2e08c19372dd12c6ea1fd9016319d35fecd5dc",
+      "sha256": "19a65f902690e0d26ac00472e401584a6f64500ee7391d7eff1f8e0fb7483280",
+      "bytes": 3043
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/PROVENANCE.json",
+      "git_blob": "095770e094f30eca7a80f6a4a488f578f2e748dc",
+      "sha256": "c399fd46792f01ae261fb2a11710aa0c9fc214bc2b61bebe01bc71edbfbd7c14",
+      "bytes": 13200
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/audit.json",
+      "git_blob": "82d2d5b8fdc4c6d2411987b75fe0dbaca7bfa382",
+      "sha256": "fc07ec05e5268f5aa303fa6df1127a21f6de7d70d9b6b3b37421233a60dd1c8a",
+      "bytes": 17793
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/browser-layout.json",
+      "git_blob": "8313f89e17527043fe116de3fc796618f39ddd7b",
+      "sha256": "5096f323e27993635ce14bd2be35db82c6bde3d7bfee855bccf0209c32ecaaec",
+      "bytes": 6026
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/changes.diff",
+      "git_blob": "f8941d558d1bc567a17b0f4557eb8e3ed6c352d9",
+      "sha256": "a6f291cd30bb876f36c27e6634421a211f0ddebd4d520f5248dcedb20573b11d",
+      "bytes": 15468
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/export_nlp.py",
+      "git_blob": "58b0ddaf0bb18c59036449bccbbe1584b67ef234",
+      "sha256": "1a0fc0b0dbfafc30cb66ccae35cb9493802dbfdc78fd43e60a8bd1cd85f99885",
+      "bytes": 9995
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/feedback.json",
+      "git_blob": "f4ac8f33fd4414451ed64e31134f4634dfa91121",
+      "sha256": "2c7e0ca5bd55836f9424298769e7717c16c80f0f7fa4113c373b19e86df3d5a7",
+      "bytes": 1679
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/history/before-comprehensive-audit/PROVENANCE.json",
+      "git_blob": "0ec7c83e12f489ac237e3f97a00f720fc2fac330",
+      "sha256": "97074f77152d24899cd98270bb2615e14d2b6116c209c8b8faac27388ed66298",
+      "bytes": 1885
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/history/before-comprehensive-audit/index.html",
+      "git_blob": "a37a51502b595cffa9aa9d3d8649219de93eed12",
+      "sha256": "41f43f9364d7752347e6114d95161afd3fcccf99c700a515d5791bf23f8f7f8f",
+      "bytes": 13607
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/history/before-comprehensive-audit/proposal-draft.json",
+      "git_blob": "edcc43a39987cfc668d0914bf8038bde20f3e985",
+      "sha256": "6ba31d87b6e019a43e3e444ea1eba6715a95bceaf24d3a968c6badcd5fe06545",
+      "bytes": 8319
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/history/before-tinybert-correction/PROVENANCE.json",
+      "git_blob": "004feccd5f6a03ef57f9d3e47e46118748cf6d4b",
+      "sha256": "22b60a8fbe518d22a8331769334f1c2faa2f654f432815c1be236cd6182b2591",
+      "bytes": 1381
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/history/before-tinybert-correction/index.html",
+      "git_blob": "b70bf9529614fcac225b680c90bacdbaef497d0d",
+      "sha256": "e31f3d96e62ba451d2d3a76c9f2d6cfa88e615c5bce9f3fd612af412788ec00f",
+      "bytes": 13100
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/history/before-tinybert-correction/proposal-draft.json",
+      "git_blob": "960a360ee839eaf8e36d37fe973644cd2078df3c",
+      "sha256": "93ee85c4ffd23306103135d43563f93f86f98707461d9d140de0510da3696aca",
+      "bytes": 7410
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/index.html",
+      "git_blob": "af415576d71fce8ce9e5b41ad29a966e03c003ad",
+      "sha256": "2c95c173cf0d03ed87f8fff8adf638d64498bf56a1b72ba71888882e268c4eaf",
+      "bytes": 15360
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/pdf-current-page-1.png",
+      "git_blob": "3ff9d981fe47ce509417792a1dab190171bc7501",
+      "sha256": "c2ed28efbc7813870f222fb149b893b57507484db51742676072aa90d894845c",
+      "bytes": 248514
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/pdf-current-page-2.png",
+      "git_blob": "27610f24a84e50c12190a66f93791026848d5c34",
+      "sha256": "f77ef75d9152130b3f76ed36942f5bdaa549bc36e5d83b9b31ecdf8bc298d91c",
+      "bytes": 193506
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/preview-audited-page-2.png",
+      "git_blob": "09c5adbb41ff919e080b403c5f16fc50d64c93b5",
+      "sha256": "7350cb3a36a0f689bcc666bb025e82fac86e669209ed2de2fcfc459472bac951",
+      "bytes": 164748
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/preview-audited.png",
+      "git_blob": "3bd15ad9e65eec463bd52a87687c0dbca86945c9",
+      "sha256": "3106cb4b3d828fb9d51647e5efbadae587d5f1dd4bd8871c1d82f5ba0f763d2c",
+      "bytes": 195976
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/preview-current.png",
+      "git_blob": "d7a5bc012629d329bdb6c3c98ba5d501def43f45",
+      "sha256": "2e1bec5d345fb4b6748e2f64867cf5da5b1a66bd912a36f850b357780a781148",
+      "bytes": 665135
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/preview-tinybert.png",
+      "git_blob": "8ca02c3bf5be765e646808328ff4e6c144120bfb",
+      "sha256": "520351dd5f1d42d073e8a2a4842bb844dbf281939e5c4472bbdc66d4ba42f138",
+      "bytes": 236610
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/preview.png",
+      "git_blob": "7480d678eecec161c4fd791c6b0aef55bc573562",
+      "sha256": "f75993148d4d82e21446e1a5ad53f42d4c3174a76cda63a3c91981112059ee39",
+      "bytes": 135537
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/proposal-content.html",
+      "git_blob": "7408098acbbd02498f610e081a37820e62d75406",
+      "sha256": "b81936a6bd241b74ec7b328415b52270dc56c6713c72bdca2911f99ba9a4b719",
+      "bytes": 5518
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/proposal-draft.json",
+      "git_blob": "4b6aae2b2906583358f8da58728e9b5c3958ccce",
+      "sha256": "c7f3dbdba3fb2ea533ca22e615b8b362db69083e33d992b13bba01a787553d01",
+      "bytes": 8098
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/study-protocol-draft.json",
+      "git_blob": "08ad6aea947c35adf6c4b469ebae9c4af27f1700",
+      "sha256": "b2caada272dcfc91b2773de376d4f809ae6dc6d1b936c5dc055f7490012d2973",
+      "bytes": 11353
+    },
+    {
+      "path": "docs/reviews/2026-10-24-applied-nlp-feedback/verification.json",
+      "git_blob": "7e573ff3d72bd83f727f885c4a76e36ec8862510",
+      "sha256": "584e77f25f98a7e0d3c32ef4c170ca13eadd3a2783ed176ef764309092e7c0bd",
+      "bytes": 1283
+    },
+    {
+      "path": "docs/runbook.md",
+      "git_blob": "b06fe0ae2bbfb8e513a51b45035ad82e7baf9512",
+      "sha256": "d96edfb05c08cb7d978d78d82293ed8c04830acd79c1f93f2e0dc28524fb8267",
+      "bytes": 6307
+    },
+    {
+      "path": "evaluations/nlp/README.md",
+      "git_blob": "c30579955474ce2fa1074f3d07ab7444cca05249",
+      "sha256": "36d40396189a496bc64cab6996e30e19909384d80fbef04a865f6258501bb298",
+      "bytes": 4287
+    },
+    {
+      "path": "evaluations/nlp/condition_study.py",
+      "git_blob": "2eb442a3842940a45c137a870dc8c5a1ec5b7e2c",
+      "sha256": "6023fc98bc0bf1bc30d49ef15dd05620c867f3e637a0cf0d6491fc63c5a35aa2",
+      "bytes": 27638
+    },
+    {
+      "path": "evaluations/nlp/protocol.json",
+      "git_blob": "08ad6aea947c35adf6c4b469ebae9c4af27f1700",
+      "sha256": "b2caada272dcfc91b2773de376d4f809ae6dc6d1b936c5dc055f7490012d2973",
+      "bytes": 11353
+    },
+    {
+      "path": "tests/integration/test_narrative_role_alignment.py",
+      "git_blob": "4f4aecbae491ac3c0fb877d57d037e7e5c4d2093",
+      "sha256": "9150f18a4edc1db6320cfd75a5fb86325ef3e860a362335d5788741871bdc153",
+      "bytes": 1853
+    },
+    {
+      "path": "tests/unit/test_nlp_condition_study.py",
+      "git_blob": "651cb829b081fa1830a3eb3b914ee7c62d22d443",
+      "sha256": "0debbfd8e3cc3ccdcd735362f2c4f10b7092dd31171faf28e05a7363fcadb4cd",
+      "bytes": 11288
+    },
+    {
+      "path": "web/src/agents/market-research-explanation.js",
+      "git_blob": "e16f453cddfcfb8a0aeb70537e7cfa563901ecef",
+      "sha256": "d69b5a51263bc71780e77e75d55603ede217a3f7b3207d8ac71e79a995bff603",
+      "bytes": 20394
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+      "git_blob": "8205c5dc1e9d3b368a16ba5b1b2ec7a85c07eef8",
+      "sha256": "598d1fde680c9d970926e458b603b354feeea95aee4a45418836d5fffdc7feae",
+      "bytes": 304063
+    },
+    {
+      "path": "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-23.json",
+      "git_blob": "d73cc270fabafcf36e3ec404dd474cbac5d65e25",
+      "sha256": "e6fae06922d6b38146e12b57c6e5f3b03ee5e96e6fcbacbc1d7542864b1f2663",
+      "bytes": 82953
+    },
+    {
+      "path": "web/src/ai-project/project-body.css",
+      "git_blob": "ce051df5346f0e93cd5d6b1f2a392b8036f8dd45",
+      "sha256": "a725cb3cb6e831fc9e79e088214c25f51afea641021331332c17035d9d026752",
+      "bytes": 23523
+    },
+    {
+      "path": "web/src/ai-project/project-data.js",
+      "git_blob": "81be7b52804879ece4e1423a23cf14ab74a2ad43",
+      "sha256": "c5daa1f98440a77901c5d65f86f4807eb37d6613441f989043b494252acfd5d2",
+      "bytes": 2068412
+    },
+    {
+      "path": "web/src/ai-project/project-workspace.js",
+      "git_blob": "4266116674137f558bb753fb5899eeaea2ac228e",
+      "sha256": "37953ee0311b48d4e03bb5f4a8e3d5942d5b894659fae4cc2dab1bd89fdcb8ea",
+      "bytes": 84865
+    },
+    {
+      "path": "web/src/ai-project/proposal-pdfs/harness-executive-control-nlp.pdf",
+      "git_blob": "7ecc2f3fec4e43d70cee50a2f54e1a8a1f40f433",
+      "sha256": "f999957f9bcb55d6a3b9f85543131ba366ca46e63538424e1686c162d37395ec",
+      "bytes": 87222
+    },
+    {
+      "path": "web/src/ai-project/sourcing-production-data.js",
+      "git_blob": "e06b6243831d705cdbca4e93c63e41458e74be4c",
+      "sha256": "fd947db3e3fb7fed92c9a129c9bea741732c8c88d4358793384d029bb0c6c295",
+      "bytes": 83236
+    },
+    {
+      "path": "web/src/ai-project/viewer-shell.css",
+      "git_blob": "23da991010c886beffade6d9f153d8ea2180e9ef",
+      "sha256": "f0c7e4e74b36d17e2365fa0d5928d2fd86e7dd2f7331481338b6d69d4fa79738",
+      "bytes": 2134
+    },
+    {
+      "path": "web/tests/ai-project-copy.test.js",
+      "git_blob": "4ae134c3971152fb9071cb87b6a901954d4983ad",
+      "sha256": "22a0d3ce5b5bf1da35528cd3f12f405921bd6e93d2ec317c572962870c39ce54",
+      "bytes": 11161
+    },
+    {
+      "path": "web/tests/ai-project-map-links.test.js",
+      "git_blob": "78e3468513fc7cbe80bd71005410c466eb1beb1e",
+      "sha256": "16a747a97f655364b30c919ea258513f216dc085458216eae281ce90525ca465",
+      "bytes": 2946
+    },
+    {
+      "path": "web/tests/command-refinement.test.js",
+      "git_blob": "61584834355efb4a94a2141e44823a5bd58574ca",
+      "sha256": "bafabb20d6515d27d54e609493a7395c59b901346e9fc9eafa87ba4235a3c169",
+      "bytes": 16044
+    },
+    {
+      "path": "web/tests/course-tab-revision.test.js",
+      "git_blob": "13261b4dc5ce801ce76e6257d7241f0f42443e59",
+      "sha256": "f42ecc8f02f681413fdc3dce20d836f528d01534ee2df465a676b02b24351ff6",
+      "bytes": 7863
+    },
+    {
+      "path": "web/tests/discovery-documentation.test.js",
+      "git_blob": "fede21ab9242dda36efc8e4176ce58651603c135",
+      "sha256": "92f6b5a82c81883d6d02e091a00bd0822c402decc58fe585135ea72fd8000949",
+      "bytes": 3157
+    },
+    {
+      "path": "web/tests/helpers/before-nlp-feedback.js",
+      "git_blob": "2b2b4dc3aabcd00be0dff162417f9818e85887d8",
+      "sha256": "e2018254673bc33edbbbfe4adad19331f5644aa963e434de75f15d59977046a4",
+      "bytes": 1376
+    },
+    {
+      "path": "web/tests/helpers/before-project-map-links.js",
+      "git_blob": "04f545efb80dbc121234db22dbbf21b97797a24d",
+      "sha256": "682fccf447796e715ac2412767fd53bf91d0cf28b956ecf031373343b8e8cce3",
+      "bytes": 2748
+    },
+    {
+      "path": "web/tests/helpers/before-whole-system-cleanup.js",
+      "git_blob": "0c176ab6190b848ce53b68a5f8643f7deb57e7fb",
+      "sha256": "06a388793abbe896a4fb8c650e6870f3739b1fa807308be0637748be70e969c7",
+      "bytes": 1982
+    },
+    {
+      "path": "web/tests/helpers/local-login-successor.js",
+      "git_blob": "3885001aea6ef6157298046c30a355b57a6a1b6f",
+      "sha256": "4b92917d170c913773630a359f50355b5a5c500e330e9dfa331ba9ca5a7bf084",
+      "bytes": 25426
+    },
+    {
+      "path": "web/tests/master-v2-adoption.test.js",
+      "git_blob": "44592e8085d60a6fe270f8123f1839c37f795f1a",
+      "sha256": "167fe302304bb781d1128451877b62e687eeb3d4c61593671f6398139e4d5e40",
+      "bytes": 8715
+    },
+    {
+      "path": "web/tests/master-v2.1-adoption.test.js",
+      "git_blob": "ceab8d0bffac87b82a6414b413df286dfe50cfab",
+      "sha256": "98d4b4d064084a91809f939e8a1b993c4c6983693bb9cc02bf7c8e75b869bb13",
+      "bytes": 11334
+    },
+    {
+      "path": "web/tests/master-v2.2-adoption.test.js",
+      "git_blob": "cce5a140442f21129bfa3b1fd23b7271313cdf1f",
+      "sha256": "f2fca00c1213a6dcab3ac56c226b47a6775df7d82616ffc307c3b75236c3c57b",
+      "bytes": 8944
+    },
+    {
+      "path": "web/tests/master-v2.3-adoption.test.js",
+      "git_blob": "04f87522142f104695cd2bb33d06883eea754d44",
+      "sha256": "991b131b70663222f5c3fecf48e6177d572bb9af54ac68bd6ba9ef68f529a99f",
+      "bytes": 9984
+    },
+    {
+      "path": "web/tests/master-v2.4-adoption.test.js",
+      "git_blob": "429d9849f51a10135b67d23fa96e15fc3f279854",
+      "sha256": "d5f009e2bfe30915bd0692d26221642533d0e1955d7cc673998d24744a0bc534",
+      "bytes": 8708
+    },
+    {
+      "path": "web/tests/master-v2.5-adoption.test.js",
+      "git_blob": "4bb1a2f87b7186ce66a94ef32600df8af215a1c1",
+      "sha256": "c75dd41cb63428726e85eb1be3b9c6e3c66f2858ff1eb13faadc837e98d2b015",
+      "bytes": 10068
+    },
+    {
+      "path": "web/tests/master-v2.6-adoption.test.js",
+      "git_blob": "4294b8498fb42d824e89927c86bad239a3170bed",
+      "sha256": "a0ca5a9cd99e5ea467377e7ea4cd2086f13b1552ea5431c764847560e1370cec",
+      "bytes": 11855
+    },
+    {
+      "path": "web/tests/nlp-feedback-adoption.test.js",
+      "git_blob": "a8405c59c5b563884eb9fbfb97ae539b812e4b87",
+      "sha256": "09ca1386ac1847fe88724ec9d8a4459b492a44a4247d7e9f0d5ff49da978601b",
+      "bytes": 3405
+    },
+    {
+      "path": "web/tests/production-v2.6-alignment.test.js",
+      "git_blob": "8d32ba4fa921e1bbf2a65bc9caa1132249b84aca",
+      "sha256": "5414b7bffef87ea4e0cad62f55c5c03982765ec4f024310ebcc00846ffc1b4f5",
+      "bytes": 6471
+    },
+    {
+      "path": "web/tests/project-body-layout.test.js",
+      "git_blob": "4f0cdf0a171c5096d7f8259a5d9938d757431db1",
+      "sha256": "9f2874e8473760fc1e4ed6d3954d59cf764076d9e9059fe91d68dcebc6b7d57c",
+      "bytes": 5401
+    },
+    {
+      "path": "web/tests/project-consolidation.test.js",
+      "git_blob": "f1e1010c04b92003497dbbd1e95c7bcfcce125f5",
+      "sha256": "68bec015e5e4781cfe572adff166e1622a212c2ab5f4cee9cbb102e11fa48404",
+      "bytes": 6936
+    },
+    {
+      "path": "web/tests/settings-experience.test.js",
+      "git_blob": "b2e13c0b4469daa32509c09cfa65a1008458a779",
+      "sha256": "a4536741408dfe228bf74e19070c1b78924666d9270b1ca9fcaba7358a092abc",
+      "bytes": 17128
+    },
+    {
+      "path": "web/tests/whole-system-cleanup.test.js",
+      "git_blob": "c846dc2413e753aa0615d04dd15a2a984f163b9f",
+      "sha256": "b6451fb69c909719887bb61af1b8a0d9d322d629b1fe461191b4eff1eccf0183",
+      "bytes": 6141
+    }
+  ]
+}

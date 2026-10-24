@@ -106,13 +106,15 @@ test('Market Research explanation is inline, access-controlled and separates cur
   assert.match(html,/<section id="market-research-architecture"[^>]*hidden>/);
   assert.match(html,/Historical proposals remain in versioned reference files/);
   assert.doesNotMatch(html,/Tavily|Brave/);
-  assert.match(html,/Built locally · live evaluation pending/);
+  assert.match(html,/Built locally · independent quality pending/);
   assert.match(html,/Fixture work needs an injected offline loader/);
   assert.doesNotMatch(html,/<iframe|<dialog/);
   const researchPanel=html.split('id="market-research-architecture"')[1].split('</section>')[0];
   assert.doesNotMatch(researchPanel,/<details/);
   assert.doesNotMatch(render('architecture',{roles:['buyer']}),/id="market-research-architecture"/);
-  assert.match(html,/Master Proposal v2.5 is the current locked reference/);
+  const activeLock=JSON.parse(readFileSync(new URL('../../docs/governance/reference-v2.6/SOURCE_LOCK.json',import.meta.url),'utf8'));
+  assert.ok(html.includes('Master Proposal v'+activeLock.referenceVersion+' is the current locked reference'));
+  assert.doesNotMatch(html,/Master Proposal v2\.5 is the current locked reference/);
   assert.match(html,/How it works technically/);
   assert.match(html,/Marketing &amp; Media is the first pilot/);
   assert.match(html,/Local supplier discovery requires an area/);

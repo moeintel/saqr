@@ -35,8 +35,12 @@ test('only four current concept views change while eight preserved views keep th
 test('current operator instructions require no manual archive selection or individual job launch',()=>{
  const readme=readFileSync(new URL('README.md',root),'utf8');
  assert.doesNotMatch(readme,/Archive jobs require a frozen Common Crawl input manifest|collection CLI requires an explicit saved job ID/);
- assert.match(readme,/--mode collection --queued/);
- assert.match(readme,/Live manual-archive jobs are retired/);
+ assert.match(readme,/runbook/);
+ const runbook=readFileSync(new URL('docs/runbook.md',root),'utf8');
+ assert.match(runbook,/Collection `--mode collection`/);
+ assert.match(runbook,/original finite job bounds/);
+ assert.match(runbook,/existing.*services|existing API\/worker services/);
+ assert.match(runbook,/does not supervise.*or prove cancellation.*remote request/);
  const cfg=JSON.parse(readFileSync(new URL('config/supplier-index-pilot.example.json',root)));
  for(const key of ['enabled','public_read','collection','live_approved'])assert.equal(cfg[key],false);
  assert.equal(cfg.automatic_discovery.enabled,false);

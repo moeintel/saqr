@@ -1,0 +1,91 @@
+{
+  "status": "source_inventory_complete_contract_freeze_pending",
+  "features": [
+    {
+      "feature": "Buyer request interpretation",
+      "owner": "Sourcing Brief",
+      "input": "buyer request, category menu, language",
+      "output": "IntakeProposal: typed requirements and unresolved questions; buyer confirmation remains required",
+      "source": "backend/src/saqr/workflows/case_flow.py",
+      "anchor": "def interpret_request",
+      "current_guard": "schema, duplicate-key, unknown-value and operator checks; no currency-to-location inference",
+      "gap": "Every field does not yet have an independently evaluated exact source-span contract.",
+      "line": 228,
+      "source_sha256": "8f0e39fd518f13bc62882b6858246082757cde1fb554e9fb05e95be98337175e"
+    },
+    {
+      "feature": "Narrative drafts",
+      "owner": "selected specialist; RFQ/clarification are Outreach",
+      "input": "current case/requirements, bounded evidence, permitted quotations, buyer answers; whole-case drafts may include two bounded document excerpts",
+      "output": "text and source_ids; proposed draft tied to context fingerprint and requirement version",
+      "source": "backend/src/saqr/workflows/case_flow.py",
+      "anchor": "def generate_draft",
+      "current_guard": "supplier isolation, current fingerprint, no native facts or sending changed",
+      "gap": "A valid source ID alone does not prove every sentence is supported. Shared outbound data permission is missing.",
+      "line": 63,
+      "source_sha256": "8f0e39fd518f13bc62882b6858246082757cde1fb554e9fb05e95be98337175e"
+    },
+    {
+      "feature": "Specialist chat",
+      "owner": "selected specialist",
+      "input": "case need, requirements, supplier/evidence/offer metadata, bounded same-role history and buyer message",
+      "output": "reply and source_ids; advisory conversation only",
+      "source": "backend/src/saqr/workflows/agent_conversation.py",
+      "anchor": "def converse",
+      "current_guard": "case/supplier scope, supplied IDs, bounded prompt and output, no tool authority",
+      "gap": "Shared provider permission and independent material-statement/omission checks remain missing.",
+      "line": 43,
+      "source_sha256": "2b175ff98582ad169f53d3b2bf17b44c48873965be2e0165759bc9c670aeb5d4"
+    },
+    {
+      "feature": "Commercial extraction/review",
+      "owner": "Commercial Intelligence",
+      "input": "readable source pages or exact table passages, buyer requirements/questions and instruction",
+      "output": "CommercialOffer or observation questions; original wording and exact decimal strings retained",
+      "source": "backend/src/saqr/language/extraction/commercial.py",
+      "anchor": "def extract_offer",
+      "current_guard": "deterministic table parity, exact page/excerpt/number/condition checks and current-source publication",
+      "gap": "Independent varied-document performance and shared provider permission remain missing.",
+      "line": 126,
+      "source_sha256": "ac483f365179b515bf0c539013197ec8c968520503d2a8d6aa6c780937e4d403"
+    },
+    {
+      "feature": "Research intake",
+      "owner": "Market Research",
+      "input": "bounded buyer conversation, confirmed case area, prior interpretation and category menu",
+      "output": "ResearchIntake with typed roles and exact buyer passages",
+      "source": "backend/src/saqr/workflows/research_intake.py",
+      "anchor": "def intake_request",
+      "current_guard": "exact value/passage, category/location conflict checks; confirmed Start owns authority",
+      "gap": "Independent interpretation quality and input-processing permission must be established.",
+      "line": 14,
+      "source_sha256": "0fbf10d039aeb677dd0b1af282b15a11174d7c2f1e516cccd7eacb953dcefb76"
+    },
+    {
+      "feature": "Research draft and complete review",
+      "owner": "Market Research",
+      "input": "typed request and permitted public passages; private-derived context stays local",
+      "output": "strict records/native evidence statements and complete keyed review",
+      "source": "backend/src/saqr/workflows/market_research.py",
+      "anchor": "def _model_request_native",
+      "current_guard": "native evidence support, complete review, finite allowance/deadline and current source/access checks",
+      "gap": "Independent judgments, supplier suitability and complete-case quality remain unproven.",
+      "line": 1374,
+      "source_sha256": "213e12eceab46d58ce4c099b324b9e4943e64317f83689965ca24bfd3ddfa8fd"
+    }
+  ],
+  "challenge_dimensions": [
+    "units and quantities",
+    "calendar dates versus durations",
+    "negatives and exclusions",
+    "missing currency/charges",
+    "long-document tails",
+    "revised or contradictory terms",
+    "revoked access/current source changes",
+    "hostile source instructions",
+    "incorrect or absent citation",
+    "omitted material condition"
+  ],
+  "quality_status": "No independent data, label or reviewer identity is inferred.",
+  "runtime_changes": 0
+}

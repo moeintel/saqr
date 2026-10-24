@@ -1,11 +1,14 @@
+// Dated approval evidence uses exact preserved pre-cleanup bytes.
+// Actual current files are checked independently in whole-system-cleanup.test.js.
 import {localLoginExpected} from './helpers/local-login-successor.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeWholeSystemCleanup as readFileSync} from './helpers/before-whole-system-cleanup.js';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 
 const root=new URL('../../',import.meta.url);
+const courseAlignment=new URL('docs/governance/implementation/production-v2.6-alignment-2026-10-23/',root);
 const app=new URL('web/src/ai-project/',root);
 const gov=new URL('docs/governance/implementation/master-v2.3-evidence-feasibility-2026-10-20/',root);
 const successor=new URL('docs/governance/implementation/master-v2.4-editorial-adoption-2026-10-20/',root);
@@ -23,7 +26,7 @@ function load(before=false){
   return {context,workspace:context.window.MAAI_PROJECT_WORKSPACE,idea:catalog.ideas.find(i=>i.slug===catalog.projectFocus.id&&i.collection==='current'),production:context.window.MAAI_PRODUCTION_PROPOSAL};
 }
 
-test('v2.3 applies exactly the approved thirteen body replacements and two cover edits',()=>{
+test('historical approval snapshot: v2.3 applies exactly the approved thirteen body replacements and two cover edits',()=>{
   const approved=json('docs/reviews/2026-10-20-master-evidence-feasibility/changes.json');
   let expected=read(approved.sourcePath);assert.equal(hash(expected),approved.sourceSha256);
   assert.equal(approved.replacements.length,13);assert.equal(approved.metadataEdits.length,2);
@@ -36,7 +39,7 @@ test('v2.3 applies exactly the approved thirteen body replacements and two cover
   assert.equal(read('docs/reviews/2026-10-20-master-evidence-feasibility/proposed-master-v2.3.txt'),expected);
 });
 
-test('preserved v2.3 reader contains only approved HTML replacements and current source metadata',()=>{
+test('historical approval snapshot: preserved v2.3 reader contains only approved HTML replacements and current source metadata',()=>{
   const old=json('web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_2_2026-10-20.json');
   const expected=structuredClone(old.sections);
   for(const c of json('PROJECTION_REPLACEMENTS.json',gov)){
@@ -56,7 +59,7 @@ test('preserved v2.3 reader contains only approved HTML replacements and current
   assert.equal(reader.rerankingStatus,'planned');
 });
 
-test('v2.2 archive preserves exact original source, reader and source lock bytes',()=>{
+test('historical approval snapshot: v2.2 archive preserves exact original source, reader and source lock bytes',()=>{
   const a=json('docs/reference/archive/v2.2/ARCHIVE.json');
   for(const p of [a.archiveCopy,a.retainedVersionedPath])assert.equal(hash(readFileSync(new URL(p,root))),a.sha256,p);
   assert.equal(hash(readFileSync(new URL(a.readerProjection.path,root))),a.readerProjection.sha256);
@@ -64,21 +67,21 @@ test('v2.2 archive preserves exact original source, reader and source lock bytes
   assert.equal(a.replacedBy.path,lock.canonicalPath);assert.equal(a.replacedBy.sha256,lock.canonicalSha256);
 });
 
-test('course questions, academic plan, NLP, appendix and non-Master project data are preserved',()=>{
+test('historical approval snapshot: course questions, academic plan, NLP, appendix and non-Master project data are preserved',()=>{
   const before=load(true),current=load();
   for(const key of Object.keys(before.idea).filter(k=>k!=='completeProposal'))same(current.idea[key],before.idea[key],key);
   same(current.workspace.academicPlan(current.idea),before.workspace.academicPlan(before.idea),'academic plan');
   same(current.production.sections,before.production.sections,'eleven course sections');
   for(const key of Object.keys(before.production).filter(k=>!['methodsReference','referencesHtml','sourceHash'].includes(k)))same(current.production[key],before.production[key],key);
   const coursePath='docs/assessments/ai_in_production/proposal-draft.md';
-  assert.equal(hash(read(coursePath)),json('PROTECTED_FILES.json',gov)[coursePath]);
+  assert.equal(hash(read('before/'+coursePath,courseAlignment)),json('PROTECTED_FILES.json',gov)[coursePath]);
   const old=json('before/web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json',gov),context=json('web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json');
   same(context.links.filter(x=>x.label!=='Master Proposal'),old.links.filter(x=>x.label!=='Master Proposal'),'other reference links');
   const expected=read('before/web/src/settings-definition.js',gov).replace('docs/reference/SAQR_MASTER_PROPOSAL_V2_2_2026-10-20.md',lock.canonicalPath).replace(lock.previousReference.sha256,lock.canonicalSha256);
   assert.equal(read('before/web/src/settings-definition.js',successor),expected);
 });
 
-test('dated professor After excerpts use v2.3 while original Before and history remain exact',()=>{
+test('historical approval snapshot: dated professor After excerpts use v2.3 while original Before and history remain exact',()=>{
   const f='docs/reviews/2026-10-19-ai-in-production-revision/';
   const old=json('before/'+f+'exact-feedback-comparison.json',gov),now=json('before/'+f+'exact-feedback-comparison.json',successor);
   const html=read('before/'+f+'index.html',successor),previous=read('before/'+f+'index.html',gov);
@@ -96,7 +99,7 @@ test('dated professor After excerpts use v2.3 while original Before and history 
   assert.deepEqual(now.comparisons[5].afterSections,[6,11]);
 });
 
-test('approval artifacts stay exact, with no runtime or other-chat changes',()=>{
+test('historical approval snapshot: approval artifacts stay exact, with no runtime or other-chat changes',()=>{
   const benchmark=json('docs/governance/implementation/dubai-photography-benchmark-2026-10-20/PARALLEL_WORK_SUCCESSORS.json').successors;
   const fourWay=json('docs/governance/implementation/four-way-benchmark-2026-10-20/PARALLEL_WORK_SUCCESSORS.json').successors;
   const fourWayAudit=json('docs/governance/implementation/four-way-benchmark-audit-2026-10-20/PARALLEL_WORK_SUCCESSORS.json').successors;

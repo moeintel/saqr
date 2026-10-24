@@ -1,0 +1,19 @@
+{
+  "status": "pass",
+  "date": "2026-10-24",
+  "checks": {
+    "syntax": "pass",
+    "web_tests": {
+      "passed": 630,
+      "failed": 0
+    },
+    "build": "pass",
+    "all_five_routes_preserve_every_other_markup_byte": true,
+    "both_destination_http_statuses": 200,
+    "both_destination_files_unchanged": true,
+    "browser_primary_tabs": "Master, Applied NLP, Supporting: both links visible",
+    "exact_change_and_predecessor_hashes": "pass"
+  },
+  "preview": "preview.png",
+  "scope": "SCOPE.json"
+}

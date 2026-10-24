@@ -1,0 +1,967 @@
+{
+  "status": "Implementation planning review; no code or execution authorized by this artifact",
+  "recorded": "2026-10-23T16:22:52.956317+00:00",
+  "master": "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md",
+  "masterSha256": "32895095fab71e81c1772d09042d3aa044a5e3ba6f165de6108ee51d3248faf2",
+  "selectionSource": "docs/reviews/2026-10-23-master-course-adoption/decision-reconciliation.json",
+  "selectionSourceSha256": "3da8cb951fc6880f3b58b46b20578abe637d6b6a6deebe29e641062698f0ec5f",
+  "counts": {
+    "saved": 24,
+    "use": 21,
+    "later": 2,
+    "testFirst": 1,
+    "unselected": 56,
+    "originalTopics": 98
+  },
+  "recommendation": "Prepare the bounded B01 timing/full-cost design and code diff first. Retain the passed other-chat audit in V01 and inventory remaining five-role acceptance coverage; do not duplicate its repair or start another test.",
+  "order": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05"
+  ],
+  "parallel": [
+    "V01",
+    "V02",
+    "G01"
+  ],
+  "packages": [
+    {
+      "id": "V01",
+      "title": "Close the evidence for the existing workflow",
+      "track": "Existing work",
+      "status": "Saved-source check passed",
+      "priority": "P0",
+      "concepts": [
+        "01.01"
+      ],
+      "dependsOn": [],
+      "exists": [
+        "CaseFlow already coordinates the five roles with saved state and controlled actions.",
+        "The other chat’s final audit passes: all 26 material statements reviewed; Partial result with two public and two local leads. No substantive correction was needed."
+      ],
+      "gap": "This completed Saved-only Market Research check does not establish five suitable suppliers, availability/terms, a complete five-role sourcing case or production readiness.",
+      "proposedChange": [
+        "Retain the completed citation, privacy and cumulative-usage audit as the current baseline, including all earlier failed attempts.",
+        "Identify which existing five-role release fixtures and sandbox handoffs already pass, then list only the remaining acceptance gaps."
+      ],
+      "doneWhen": [
+        "The saved-source result has a final audited receipt and its Partial/gap labels are visible.",
+        "The existing five-role acceptance pack covers supported outputs, buyer controls, changed requirements and direct-task continuity.",
+        "Any needed substantive correction and full re-review are tested; a successful trial that needed none is labelled accordingly."
+      ],
+      "touchpoints": [
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/market_research.py",
+        "tests/recovery/test_production_replay.py",
+        "evaluations/system/run.py"
+      ],
+      "evidence": [
+        "case",
+        "research",
+        "replay",
+        "currentresult",
+        "currentaudit"
+      ],
+      "boundaries": [
+        "Coordination with existing work; no duplicate draft-format repair or new trial is started here.",
+        "No qualification, live communication or full-case benefit claim follows from two public leads."
+      ],
+      "decisionNeeded": ""
+    },
+    {
+      "id": "B01",
+      "title": "Explain where a case spends time and money",
+      "track": "Build order",
+      "status": "Extend existing records",
+      "priority": "1",
+      "concepts": [
+        "01.03",
+        "01.06",
+        "02.07",
+        "06.05"
+      ],
+      "dependsOn": [],
+      "exists": [
+        "Model attempts, call duration, token quantities, reservations and uncertain spend are already recorded.",
+        "Research actions have timestamps; Usage Analyst already inspects authorized call records."
+      ],
+      "gap": "The inspected UI and call records do not provide one joined explanation of queueing, case stages, source work, model work and complete outcome cost.",
+      "proposedChange": [
+        "Join existing IDs/timestamps first; add only missing queue/stage boundaries to the existing native action/event records.",
+        "Keep processing and explicitly observed buyer/supplier waiting separate; represent overlapping work without adding durations twice.",
+        "Extend the existing Usage Analyst with case-stage timing and a complete/partial cost breakdown; keep private text out of telemetry."
+      ],
+      "doneWhen": [
+        "A repeatable offline scenario with known waits and overlapping work reconciles to the case elapsed time.",
+        "Call, search, review, correction, failure and unknown costs retain provenance and are counted once.",
+        "A stalled or incomplete case is visible; provider-internal prefill/decode timing remains unknown unless directly observed."
+      ],
+      "touchpoints": [
+        "backend/src/saqr/storage/model_usage.py",
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/workflows/case_flow.py",
+        "backend/src/saqr/workflows/market_research.py",
+        "web/src/components/usage-analyst.js"
+      ],
+      "evidence": [
+        "model",
+        "usage",
+        "analyst"
+      ],
+      "boundaries": [
+        "Reuse existing records and screen; no second usage ledger or observability service.",
+        "Free university API quota is not zero total operating cost."
+      ],
+      "decisionNeeded": "Confirm the bounded stage vocabulary and how to record missing host/source/manual costs before the code diff."
+    },
+    {
+      "id": "B02",
+      "title": "Limit shared work and keep waiting fair",
+      "track": "Build order",
+      "status": "New shared control",
+      "priority": "2",
+      "concepts": [
+        "05.05",
+        "07.01",
+        "07.03"
+      ],
+      "dependsOn": [
+        "B01"
+      ],
+      "exists": [
+        "Per-case budgets reserve costs atomically and keep uncertain usage held.",
+        "Saved case/research queues and owner leases exist; recovery already resumes eligible work."
+      ],
+      "gap": "No buyer/team/global admission policy was found in the inspected dispatch, worker, budget and settings paths. Per-case budget tests do not establish those limits.",
+      "proposedChange": [
+        "Add reviewed limits for pending jobs, active model requests and spend per buyer and shared service, using native identity and case rights.",
+        "Coordinate API and worker admissions atomically through the existing durable work path; use oldest eligible due work and bound long jobs.",
+        "Recheck access, stop state and current limits at dispatch and settlement; show a concise waiting/limit reason without disclosing other buyers."
+      ],
+      "doneWhen": [
+        "Two authorized buyers with short and long jobs cannot exceed shared or per-buyer caps through concurrent API/worker admission.",
+        "Restart, retries and uncertain calls retain capacity/spend accounting; one buyer cannot consume the entire declared share.",
+        "Ordering is deterministic, future-due/denied work is ineligible and access revocation blocks dispatch."
+      ],
+      "touchpoints": [
+        "backend/src/saqr/controls/budget.py",
+        "backend/src/saqr/controls/access.py",
+        "backend/src/saqr/controls/settings.py",
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/worker.py"
+      ],
+      "evidence": [
+        "budget",
+        "budgettests",
+        "identity",
+        "worker",
+        "recovery"
+      ],
+      "boundaries": [
+        "Reuse the existing queue and budget records; no SJF/EDF engine, priority tier or cluster scheduler.",
+        "Current Principal declares no team field. Do not infer team membership from directory owner labels."
+      ],
+      "decisionNeeded": "Freeze numeric limits, the accounting period, and an authoritative team-membership design or an explicitly approved buyer-only first slice. The team requirement remains open until resolved."
+    },
+    {
+      "id": "B03",
+      "title": "Check readiness and stop dispatch safely",
+      "track": "Build order",
+      "status": "Complete service behavior",
+      "priority": "3",
+      "concepts": [
+        "04.06",
+        "07.04",
+        "08.02"
+      ],
+      "dependsOn": [
+        "B02"
+      ],
+      "exists": [
+        "Health reports app/authentication state; runtime status reports configured dependencies.",
+        "Model accounting blocks faults, process ownership is recorded and recovery preserves uncertain work."
+      ],
+      "gap": "Those checks do not form a shared dependency-readiness/admission state or an application-level drain protocol across API and workers.",
+      "proposedChange": [
+        "Distinguish process health, local dependency readiness and unknown/unavailable remote model readiness.",
+        "Before dispatch, check the store, current configuration, ownership, accounting and required model connection through existing boundaries.",
+        "Drain API and applicable workers together: stop new dispatch, retain queued work, settle or preserve uncertain calls, then verify previous owners exited."
+      ],
+      "doneWhen": [
+        "Dependency faults and draining prevent new model dispatch while required status/stop views remain inspectable.",
+        "Stopping or killing a process preserves saved work, receipts, known and uncertain charges; recovery needs real ownership proof.",
+        "Each worker mode retains its construction boundary; collection/retrieval cannot start a model or mailbox during health/drain checks."
+      ],
+      "touchpoints": [
+        "backend/src/saqr/api/app.py",
+        "backend/src/saqr/worker.py",
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/model_service/lifecycle.py",
+        "backend/src/saqr/workflows/recovery.py"
+      ],
+      "evidence": [
+        "health",
+        "runtime",
+        "model",
+        "owners",
+        "ownertests",
+        "outbox"
+      ],
+      "boundaries": [
+        "A local Stop does not cancel an already accepted remote request or erase its cost.",
+        "Readiness polling must not create unbudgeted model calls; any actual provider probe needs a declared bounded allowance."
+      ],
+      "decisionNeeded": ""
+    },
+    {
+      "id": "B04",
+      "title": "Freeze a release and rehearse recovery",
+      "track": "Evidence and release",
+      "status": "Reuse and validate",
+      "priority": "4",
+      "concepts": [
+        "01.07",
+        "02.05",
+        "04.01",
+        "04.06",
+        "08.04"
+      ],
+      "dependsOn": [
+        "V01",
+        "B01",
+        "B02",
+        "B03"
+      ],
+      "exists": [
+        "A native Academic Registry already freezes manifests and restricts job/result kinds.",
+        "Compose pins one image for API and worker; deployment notes preserve the newer DB, usage receipts and process ownership through rollback."
+      ],
+      "gap": "A local recipe and fixture registry do not establish an exercised target-host release, restore and rollback with current model behavior.",
+      "proposedChange": [
+        "Use one manifest for exact source/image/model/config/data versions, limits, evaluation pack, decision owner and rollback steps.",
+        "Wire only the required existing worker modes and confirm same-host storage/ownership assumptions on the declared target.",
+        "Rehearse an isolated backup restore and previous-code rollback on the patched runtime with model dispatch held; retain all later usage."
+      ],
+      "doneWhen": [
+        "The retained image/config reproduce the intended roles and source-mode boundaries; required OIDC/TLS passes before shared access.",
+        "Restored state, pending work and receipts reconcile; rollback does not replay uncertain requests or restore an older consumption balance.",
+        "A named owner records pass/hold and defects; actual real/load reports are not attached under fixture-only result labels."
+      ],
+      "touchpoints": [
+        "backend/src/saqr/evidence/academic.py",
+        "deploy/docker-compose.yml",
+        "deploy/README.md",
+        "tests/integration/test_model_lifecycle.py",
+        "tests/recovery/test_restart_and_outbox.py"
+      ],
+      "evidence": [
+        "registry",
+        "registryfreeze",
+        "compose",
+        "deploy",
+        "ownertests"
+      ],
+      "boundaries": [
+        "No new MLflow server or requirement to implement every rollout strategy.",
+        "Candidate host, infrastructure spend and external account creation remain separate decisions."
+      ],
+      "decisionNeeded": "Confirm the target environment and whether new allowlisted run/result kinds are needed; show their concrete diff before extension."
+    },
+    {
+      "id": "B05",
+      "title": "Measure useful completions under load",
+      "track": "Evidence and release",
+      "status": "Evaluation still required",
+      "priority": "5",
+      "concepts": [
+        "01.06",
+        "04.06",
+        "06.05"
+      ],
+      "dependsOn": [
+        "V01",
+        "B01",
+        "B02",
+        "B03",
+        "B04"
+      ],
+      "exists": [
+        "The structured replay and four controller-variant declaration already exist.",
+        "Master §9 defines quality, latency, throughput, failure, recovery and full-cost targets."
+      ],
+      "gap": "Fixture timing and passing unit tests do not establish real model goodput, buyer benefit or the frozen controller comparison.",
+      "proposedChange": [
+        "Calibrate the operating point on declared development inputs at 1, 2, 4 and 8 cases; measure active calls rather than assuming GPU parallelism.",
+        "Freeze manifests, labels, contrasts, target revisions and the actual budget before held-out execution.",
+        "Use the approved main study unchanged; classify correct incomplete results separately from usable completed packages."
+      ],
+      "doneWhen": [
+        "Reports retain every attempt, failure, timeout, invalid output and unknown cost; successful-call percentiles are separate from the full attempt denominator.",
+        "Queueing and source work are included in processing; only observed external waiting is excluded.",
+        "The 40-episode split and 240-run controller comparison retain their approved controls and independent review; inconclusive outcomes remain visible."
+      ],
+      "touchpoints": [
+        "evaluations/system/run.py",
+        "evaluations/acc/variants.json",
+        "backend/src/saqr/evidence/academic.py",
+        "backend/src/saqr/storage/model_usage.py"
+      ],
+      "evidence": [
+        "replay",
+        "variants",
+        "registry",
+        "usage"
+      ],
+      "boundaries": [
+        "No added held-out runs, tuning on test labels or presumed performance result.",
+        "The two-hour health/target rehearsal and cost forecast need their own declared execution allowance."
+      ],
+      "decisionNeeded": ""
+    },
+    {
+      "id": "V02",
+      "title": "Validate the retrieval and cache work already built",
+      "track": "Evidence and release",
+      "status": "Built; benefit unproven",
+      "priority": "Parallel validation",
+      "concepts": [
+        "03.05",
+        "08.06",
+        "08.07"
+      ],
+      "dependsOn": [
+        "V01"
+      ],
+      "exists": [
+        "Hybrid retrieval and the pinned CPU ONNX TinyBERT scorer already exist and are locally enabled under separate approval.",
+        "Native source permissions, exact windows, stale-cache fallbacks and evaluation tools already exist."
+      ],
+      "gap": "Independent sourcing relevance, full acquisition/encoding costs and target-host performance remain separate from implementation and one reviewed research result.",
+      "proposedChange": [
+        "Reuse the frozen independent relevance/evidence protocol and matched lexical controls; respect the protocol’s native evaluation pools and the runtime’s current three-pool eligibility.",
+        "Retain cache/access/version/freshness regressions across edits, expiry, revocation, restart and optional-stage failure.",
+        "Measure actual target CPU/memory, cold/warm failures and complete costs before any quality/promotion claim."
+      ],
+      "doneWhen": [
+        "Independent judged held-out families and exact supporting passages establish the declared contrast; unjudged material remains unknown.",
+        "Private evidence never crosses the approved boundary; cache/scorer failures retain explicit reasons and source permissions.",
+        "A recorded promotion decision follows the existing gates; no report silently changes active configuration."
+      ],
+      "touchpoints": [
+        "backend/src/saqr/workflows/hybrid_retrieval.py",
+        "backend/src/saqr/model_service/reranking.py",
+        "evaluations/research/reranking.py",
+        "tests/security/test_hybrid_access.py",
+        "tests/security/test_reranking_access.py"
+      ],
+      "evidence": [
+        "hybrid",
+        "scorer",
+        "retrievaleval",
+        "cachetests"
+      ],
+      "boundaries": [
+        "Keep the existing ONNX path; TensorRT conversion and a semantic whole-answer cache are not added.",
+        "No hosted vector service, new encoder or fresh private dataset access is implied."
+      ],
+      "decisionNeeded": ""
+    },
+    {
+      "id": "G01",
+      "title": "Run the bounded two-GPU class comparison",
+      "track": "Class experiment",
+      "status": "Conditional on class setup",
+      "priority": "Separate track",
+      "concepts": [
+        "01.05",
+        "02.02",
+        "02.03",
+        "08.01"
+      ],
+      "dependsOn": [],
+      "exists": [
+        "One replaceable runtime model is already behind Model Service.",
+        "The approved Master now specifies a bounded class baseline, batching/memory comparisons and conditional product adoption."
+      ],
+      "gap": "GPU models/VRAM, interconnect, model, engine, schedule and experiment allowance are not selected; no GPU result is established.",
+      "proposedChange": [
+        "Confirm the two-GPU setup and freeze model, serving engine, permitted development tasks and class run/cost limits.",
+        "Establish the API/reference and class serving baseline; compare supported batching and memory settings one factor at a time.",
+        "Use separate copies if the complete model fits; test a supported split only when justified. Preserve failed configurations and transfer costs."
+      ],
+      "doneWhen": [
+        "Record exact versions, answer checks, cold/warm waiting, useful completions, failures and memory for every configuration.",
+        "A changed model/precision/engine is reported as a changed configuration; no isolated PagedAttention claim without an independent setting.",
+        "Product hosting/adoption follows useful measured results and a separate release decision."
+      ],
+      "touchpoints": [
+        "backend/src/saqr/model_service/service.py",
+        "backend/src/saqr/model_service/providers/openai_compatible.py",
+        "deploy/README.md"
+      ],
+      "evidence": [
+        "model",
+        "deploy"
+      ],
+      "boundaries": [
+        "Keep class runs separate from the 240-run controller study.",
+        "No custom GPU allocator, scheduler, production fleet or automatic model/precision change."
+      ],
+      "decisionNeeded": "Manzoor and Moe must confirm hardware, engine/model, dates, allowed data and resource envelope before execution."
+    }
+  ],
+  "mapping": [
+    {
+      "id": "01.01",
+      "concept": "Production lifecycle & inference harness",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "V01"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [
+        "N01.01"
+      ],
+      "productionRow": null,
+      "source": "/ai-production-course-plan.html#concept-01-01"
+    },
+    {
+      "id": "01.02",
+      "concept": "Transformer, tokens & attention",
+      "savedValue": "later",
+      "savedLabel": "Later",
+      "backlog": [],
+      "treatment": "Deferred; keep the saved Later choice. Existing basic checks remain.",
+      "nlpReferences": [
+        "N02.01",
+        "N03.01",
+        "N04.01"
+      ],
+      "productionRow": null,
+      "source": "/ai-production-course-plan.html#concept-01-02"
+    },
+    {
+      "id": "01.03",
+      "concept": "Prefill / decode & bottlenecks",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "B01"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [],
+      "productionRow": "production-01-03",
+      "source": "/ai-production-course-plan.html#concept-01-03"
+    },
+    {
+      "id": "01.04",
+      "concept": "KV cache, prefix reuse & placement",
+      "savedValue": "later",
+      "savedLabel": "Later",
+      "backlog": [],
+      "treatment": "Deferred; keep the saved Later choice. Existing basic checks remain.",
+      "nlpReferences": [
+        "N08.01"
+      ],
+      "productionRow": null,
+      "source": "/ai-production-course-plan.html#concept-01-04"
+    },
+    {
+      "id": "01.05",
+      "concept": "Parallelism, MoE & disaggregation overview",
+      "savedValue": "test",
+      "savedLabel": "Test first",
+      "backlog": [
+        "G01"
+      ],
+      "treatment": "Bounded class comparison; execution/adoption conditional.",
+      "nlpReferences": [
+        "N13.01"
+      ],
+      "productionRow": null,
+      "source": "/ai-production-course-plan.html#concept-01-05"
+    },
+    {
+      "id": "01.06",
+      "concept": "SLO, throughput & goodput",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "B01",
+        "B05"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [
+        "N07.05",
+        "N09.01"
+      ],
+      "productionRow": null,
+      "source": "/ai-production-course-plan.html#concept-01-06"
+    },
+    {
+      "id": "01.07",
+      "concept": "MLflow, experiment tracking, registry & releases",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "B04"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [
+        "N01.02",
+        "N12.01"
+      ],
+      "productionRow": null,
+      "source": "/ai-production-course-plan.html#concept-01-07"
+    },
+    {
+      "id": "02.02",
+      "concept": "Continuous batching",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "G01"
+      ],
+      "treatment": "Bounded class comparison; execution/adoption conditional.",
+      "nlpReferences": [
+        "N06.02"
+      ],
+      "productionRow": null,
+      "source": "/ai-production-course-plan.html#concept-02-02"
+    },
+    {
+      "id": "02.03",
+      "concept": "PagedAttention",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "G01"
+      ],
+      "treatment": "Bounded class comparison; execution/adoption conditional.",
+      "nlpReferences": [
+        "N06.02"
+      ],
+      "productionRow": null,
+      "source": "/ai-production-course-plan.html#concept-02-03"
+    },
+    {
+      "id": "02.05",
+      "concept": "Engine vs runtime",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "B04"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [],
+      "productionRow": "production-02-05",
+      "source": "/ai-production-course-plan.html#concept-02-05"
+    },
+    {
+      "id": "02.07",
+      "concept": "Failure, observability & prompt cost",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "B01"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [],
+      "productionRow": "production-02-07",
+      "source": "/ai-production-course-plan.html#concept-02-07"
+    },
+    {
+      "id": "03.05",
+      "concept": "TensorRT, compilation & ONNX",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "V02"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [],
+      "productionRow": "production-03-05",
+      "source": "/ai-production-course-plan.html#concept-03-05"
+    },
+    {
+      "id": "04.01",
+      "concept": "Engine / Dynamo runtime boundary",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "B04"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [],
+      "productionRow": "production-04-01",
+      "source": "/ai-production-course-plan.html#concept-04-01"
+    },
+    {
+      "id": "04.06",
+      "concept": "Fleet failures & agentic load",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "B03",
+        "B04",
+        "B05"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [],
+      "productionRow": "production-04-06",
+      "source": "/ai-production-course-plan.html#concept-04-06"
+    },
+    {
+      "id": "05.05",
+      "concept": "FIFO, SJF, priority & EDF",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "B02"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [],
+      "productionRow": "production-05-05",
+      "source": "/ai-production-course-plan.html#concept-05-05"
+    },
+    {
+      "id": "06.05",
+      "concept": "Profiling, precision & debugging",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "B01",
+        "B05"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [],
+      "productionRow": "production-06-05",
+      "source": "/ai-production-course-plan.html#concept-06-05"
+    },
+    {
+      "id": "07.01",
+      "concept": "Cluster / request / engine schedulers",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "B02"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [],
+      "productionRow": "production-07-01",
+      "source": "/ai-production-course-plan.html#concept-07-01"
+    },
+    {
+      "id": "07.03",
+      "concept": "Quotas, priorities & admission",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "B02"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [],
+      "productionRow": "production-07-03",
+      "source": "/ai-production-course-plan.html#concept-07-03"
+    },
+    {
+      "id": "07.04",
+      "concept": "Preemption & cancellation",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "B03"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [],
+      "productionRow": "production-07-04",
+      "source": "/ai-production-course-plan.html#concept-07-04"
+    },
+    {
+      "id": "08.01",
+      "concept": "Engine, model server, platform & replica",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "G01"
+      ],
+      "treatment": "Bounded class comparison; execution/adoption conditional.",
+      "nlpReferences": [
+        "N06.02"
+      ],
+      "productionRow": null,
+      "source": "/ai-production-course-plan.html#concept-08-01"
+    },
+    {
+      "id": "08.02",
+      "concept": "Startup, liveness, readiness & draining",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "B03"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [],
+      "productionRow": "production-08-02",
+      "source": "/ai-production-course-plan.html#concept-08-02"
+    },
+    {
+      "id": "08.04",
+      "concept": "Rolling, blue-green, canary, shadow & rollback",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "B04"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [],
+      "productionRow": "production-08-04",
+      "source": "/ai-production-course-plan.html#concept-08-04"
+    },
+    {
+      "id": "08.06",
+      "concept": "Cache mechanisms & semantic similarity thresholds",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "V02"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [
+        "N10.03"
+      ],
+      "productionRow": null,
+      "source": "/ai-production-course-plan.html#concept-08-06"
+    },
+    {
+      "id": "08.07",
+      "concept": "RAG, top-K, reranking, adaptive retrieval & packing",
+      "savedValue": "use",
+      "savedLabel": "Use in Saqr",
+      "backlog": [
+        "V02"
+      ],
+      "treatment": "Reuse/complete/validate the existing Saqr capability as specified by the linked work package.",
+      "nlpReferences": [
+        "N02.02",
+        "N02.05",
+        "N07.01",
+        "N07.02",
+        "N07.03",
+        "N07.04",
+        "N07.06"
+      ],
+      "productionRow": null,
+      "source": "/ai-production-course-plan.html#concept-08-07"
+    }
+  ],
+  "evidence": {
+    "health": {
+      "path": "backend/src/saqr/api/app.py",
+      "line": 409,
+      "anchor": "def health()",
+      "sha256": "19eaa7b12dfc1836e513e4c2dba05e43af0e499b43062f22711e346cea17d5df",
+      "finding": "Health reports app and authentication state. It does not check store/accounting/ownership/model dependency readiness."
+    },
+    "runtime": {
+      "path": "backend/src/saqr/api/app.py",
+      "line": 564,
+      "anchor": "def runtime_status()",
+      "sha256": "19eaa7b12dfc1836e513e4c2dba05e43af0e499b43062f22711e346cea17d5df",
+      "finding": "Runtime status reports configured flags; configuration is not measured remote readiness."
+    },
+    "worker": {
+      "path": "backend/src/saqr/worker.py",
+      "line": 40,
+      "anchor": "def run()",
+      "sha256": "84f0ef1cc0d0a0fe453f79fbbf4cd2beea0ae3338ed8bee194ce727836117f1d",
+      "finding": "Separate worker modes exist. Research chooses an updated_at-ordered eligible row; this is narrower than a buyer/team admission policy."
+    },
+    "recovery": {
+      "path": "backend/src/saqr/workflows/recovery.py",
+      "line": 13,
+      "anchor": "def recover(",
+      "sha256": "50e9daa29efbf598923d55f537b696b09dc2b6000b43a93674194694d3dd74dd",
+      "finding": "Recovery resumes saved case/research work and retains uncertain reservations. It is not a global capacity gate."
+    },
+    "budget": {
+      "path": "backend/src/saqr/controls/budget.py",
+      "line": 40,
+      "anchor": "def reserve(",
+      "sha256": "f8bb65344859c2248deafce032395d766a4f251d8de639d1b5bb67446d0b7b5b",
+      "finding": "Atomic reservations enforce one case operating budget, preserve unknown spend and reject duplicate operation keys."
+    },
+    "budgettests": {
+      "path": "tests/integration/test_shared_budget.py",
+      "line": 51,
+      "anchor": "def test_concurrent_reservations_cannot_overspend",
+      "sha256": "7e14e489f9d83a2d2ea96515a17f262656f5f4da4affd999a344c76da07ccaca",
+      "finding": "Concurrent reservations are tested inside one case; the word shared refers to case/research tools sharing that case budget."
+    },
+    "identity": {
+      "path": "backend/src/saqr/controls/access.py",
+      "line": 73,
+      "anchor": "class Principal:",
+      "sha256": "855649b53c627b15b937f96d50dd347f20e060a0045ab8aa511848f1734491cc",
+      "finding": "Current Principal has id, issuer, subject, name, email, roles and development flag; no team membership field is declared here."
+    },
+    "model": {
+      "path": "backend/src/saqr/model_service/service.py",
+      "line": 101,
+      "anchor": "class AccountedModelService",
+      "sha256": "3f0c2df9291ce06acedcfcdd71cf89b3e9f9387318945365c9c355eea3d8d53d",
+      "finding": "The shared Model Service owns attempts, receipts, accounting faults and provider calls."
+    },
+    "usage": {
+      "path": "backend/src/saqr/storage/model_usage.py",
+      "line": 200,
+      "anchor": "def usage_view(",
+      "sha256": "fcecb4693e557b283c8c944c7de34d6fe72989f3f8411125e597942751b78c4e",
+      "finding": "Native usage aggregation and attempt timestamps already exist; current records must remain authoritative."
+    },
+    "analyst": {
+      "path": "web/src/components/usage-analyst.js",
+      "line": 28,
+      "anchor": "function callDetail(",
+      "sha256": "4855007a2890edf36cdf3a2f042b71337e9a875959e93336706d0e05bf79de75",
+      "finding": "Usage Analyst already shows call latency, tokens, failures and unknown usage. It does not present a complete joined case-stage/full-cost report."
+    },
+    "owners": {
+      "path": "backend/src/saqr/model_service/lifecycle.py",
+      "line": 32,
+      "anchor": "def execution_owner(",
+      "sha256": "20ae384ade3ef070b2e6a711a51f477b8b978610416ff0d32c169ceadb674ea7",
+      "finding": "Process lifetime ownership proof already exists and must remain part of recovery."
+    },
+    "ownertests": {
+      "path": "tests/integration/test_model_lifecycle.py",
+      "line": 88,
+      "anchor": "def test_real_owner_exit_recovers_once",
+      "sha256": "62d2504097f01347a470a9ef9a68f3fcea425c7da72af9124eda9825e963a925",
+      "finding": "Tests cover real owner exit, retained receipts, reservations and recovery."
+    },
+    "case": {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "line": 39,
+      "anchor": "class CaseFlow:",
+      "sha256": "5e258c2ce15dceba31961b0088f8420cef7aa2b487e6f7b3494d6dd96a312943",
+      "finding": "Five-role coordination, durable case work, authority checks and leases already exist."
+    },
+    "research": {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "line": 174,
+      "anchor": "class ResearchFlow",
+      "sha256": "213e12eceab46d58ce4c099b324b9e4943e64317f83689965ca24bfd3ddfa8fd",
+      "finding": "The other chat owns the active saved-source completion repair and trial; consume its final audited outcome."
+    },
+    "outbox": {
+      "path": "backend/src/saqr/workflows/outbox.py",
+      "line": 144,
+      "anchor": "def deliver_pending(",
+      "sha256": "19c1e6bec0dafa5547b513fb04730be96b97883a7458c8a584b64d574fc44c8e",
+      "finding": "Outbound effects and uncertain-send reconciliation already have their own controls; future shutdown must preserve them."
+    },
+    "replay": {
+      "path": "evaluations/system/run.py",
+      "line": 25,
+      "anchor": "def ",
+      "sha256": "00b4c2fee8c184450cd2a12a9c11730e197f2839f7fab75f91dc893aaa8b2234",
+      "finding": "The local structured replay runner exists; its fixtures do not measure real model quality or external waiting."
+    },
+    "registry": {
+      "path": "backend/src/saqr/evidence/academic.py",
+      "line": 43,
+      "anchor": "class AcademicRegistry",
+      "sha256": "3f538fe0512900e1fd905f606cc35d482ce21aec3b0a1876f9344521172785dc",
+      "finding": "Native dataset, reviewer and run records already exist. Current job tracks/results are explicitly allowlisted."
+    },
+    "registryfreeze": {
+      "path": "backend/src/saqr/evidence/academic.py",
+      "line": 225,
+      "anchor": "def freeze(",
+      "sha256": "3f538fe0512900e1fd905f606cc35d482ce21aec3b0a1876f9344521172785dc",
+      "finding": "Existing manifests can be frozen and queued. New live/load result kinds require explicit support, not relabelling fixture output."
+    },
+    "compose": {
+      "path": "deploy/docker-compose.yml",
+      "line": 1,
+      "anchor": "services:",
+      "sha256": "6ee3233035837073aa3880ac9d7e7eb125017425d436b9cf9b56988273fedb61",
+      "finding": "API and worker share a validated image; the shown Compose file wires the case worker, not separate research/collection/retrieval services."
+    },
+    "deploy": {
+      "path": "deploy/README.md",
+      "line": 58,
+      "anchor": "Safe rollback uses",
+      "sha256": "bd5f3fd52b19bd767621d6512520e52990af0bb5cd7ca7baffb13edceee64a68",
+      "finding": "Existing rollback instructions retain the upgraded DB and receipts with model dispatch disabled; target-host rehearsal remains distinct."
+    },
+    "hybrid": {
+      "path": "backend/src/saqr/workflows/hybrid_retrieval.py",
+      "line": 72,
+      "anchor": "def pool(",
+      "sha256": "f0cd54f454ee6386c581950bd140d3fbdde888edde68c89be078953062625296",
+      "finding": "Permitted lexical/vector pools and explicit fallbacks already exist."
+    },
+    "scorer": {
+      "path": "backend/src/saqr/model_service/reranking.py",
+      "line": 18,
+      "anchor": "class LocalReranker:",
+      "sha256": "eef35251fbcd09de5c1d06e35a277d51f7a3b0ae1720a2189e043e875ae11c1f",
+      "finding": "Pinned local ONNX scorer and finite inference guards already exist; no TensorRT conversion is required."
+    },
+    "retrievaleval": {
+      "path": "evaluations/research/reranking.py",
+      "line": 46,
+      "anchor": "def validate(",
+      "sha256": "fca33e6587fe110bb547ac1c1876b32ef6c25b060a06cec1f8e1ffe2b62a12c1",
+      "finding": "Frozen grouped labels, both native evaluation pools and exact evidence diagnostics are enforced by existing evaluation tooling."
+    },
+    "cachetests": {
+      "path": "tests/security/test_hybrid_access.py",
+      "line": 9,
+      "anchor": "def ",
+      "sha256": "8c3f48c513fb25441e38a05c4fb820ca52a8c826f96b0b2c18bf4a9c934e7fb4",
+      "finding": "Access tests already exist; retaining them is necessary, not evidence of independently measured relevance."
+    },
+    "currentresult": {
+      "path": "docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json",
+      "line": 63,
+      "anchor": "saved_source_e2e_pass",
+      "sha256": "6b2405c05fac8d1c96af8c16f3e72b3f80ad9391801ea149b95f37efa188c99c",
+      "finding": "Audited Saved-only functional test passed: complete/current review of 26 material statements, Partial result, no substantive correction required. This is not independent quality or deployment proof."
+    },
+    "currentaudit": {
+      "path": "docs/governance/implementation/draft-records-2026-10-23/FINAL_SCOPE_AUDIT.json",
+      "line": 27,
+      "anchor": "native_saved_source_functional_result",
+      "sha256": "eaec41b7a645e6592c7a0e7a9be6154e2f38f118c9bb9f58b5ad6ebe736c1b40",
+      "finding": "Final audit records 1,808 backend and 618 web checks, supplier privacy/immutability, cleanup and preserved peer Master bytes; no new crawling/messages/purchases."
+    },
+    "variants": {
+      "path": "evaluations/acc/variants.json",
+      "line": 2,
+      "anchor": "protocol_prepared_not_executed",
+      "sha256": "d0afd82160c97e63344392fb721c55fb234a29ed9762ffbeb5700828036f5a79",
+      "finding": "Four controller variants and held constants are prepared. The main comparison has not been established as executed by this file."
+    }
+  },
+  "targetsSource": "Master §9; quoted targets remain design targets, not measurements",
+  "openDecisions": [
+    "Stage vocabulary and missing/full-cost inputs for B01.",
+    "Buyer/team/shared numeric caps, period and authoritative team membership for B02.",
+    "Target host/authentication, required workers and allowed run/result types for B04.",
+    "Independent labels/review resources and execution allowances for B05/V02.",
+    "GPU hardware/model/engine/schedule/allowance for G01."
+  ],
+  "exclusions": [
+    "No edits to active Master, 98-topic table, saved selections, percentages or widths.",
+    "No product code/config changes, new runtime jobs, model calls, data acquisition, supplier messages, purchases or exports.",
+    "No promotion of hybrid/TinyBERT or change to checked-in defaults.",
+    "No additions or deletions inferred from the 56 unselected concepts.",
+    "Two saved Later choices and later SFT/DPO/LoRA/learned ACC remain deferred."
+  ]
+}

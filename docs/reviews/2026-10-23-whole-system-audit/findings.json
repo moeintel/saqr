@@ -1,0 +1,323 @@
+[
+  {
+    "id": "A01",
+    "priority": "high",
+    "title": "Current authority points at old versions",
+    "problem": "The runbook names Master v1.10; implementation status names v1.6 and says updated 10 October; README still has a v2.5 unchanged claim. Market Research help and its test also name v2.5. Master v2.6 is active.",
+    "result": "A reader can follow the wrong requirements even though the approved source is available.",
+    "evidence": [
+      "docs/runbook.md:3",
+      "docs/implementation-status.md:5",
+      "README.md:33",
+      "web/src/agents/market-research-explanation.js:36",
+      "web/tests/settings-experience.test.js:115",
+      "docs/governance/reference-v2.6/SOURCE_LOCK.json"
+    ],
+    "action": "Name v2.6 once in each current guide; preserve the prior guides byte-for-byte as dated history.",
+    "scope": "cleanup"
+  },
+  {
+    "id": "A02",
+    "priority": "high",
+    "title": "The documentation mixes current instructions with a repair diary",
+    "problem": "Seven primary guides total more than 600 KB. Several start with eight trial outcomes before the actual title. Old passages still call themselves current.",
+    "result": "Finding the current operating rule requires reconstructing the conversation.",
+    "evidence": [
+      "README.md:1",
+      "backend/README.md:1",
+      "docs/architecture.md:1",
+      "docs/REPOSITORY_AUTHORITY.md:85"
+    ],
+    "action": "Replace repeated primary guides with concise purpose-specific accounts and synchronize academic/export entry guides. Preserve every original byte and existing evidence.",
+    "scope": "cleanup"
+  },
+  {
+    "id": "A03",
+    "priority": "high",
+    "title": "Health is described as full readiness",
+    "problem": "The launch script prints Saqr is ready after HTTP success from /api/health. The route reports process health and identity configuration, not queue, research-worker, model, storage, drain or capacity readiness.",
+    "result": "A healthy API can be presented as a usable complete service.",
+    "evidence": [
+      "justfile:94",
+      "backend/src/saqr/api/app.py:408",
+      "deploy/docker-compose.yml:1"
+    ],
+    "action": "Change only the launch message and runbook wording now. Keep actual readiness, admission and drain implementation in approved workstreams B02/B03.",
+    "scope": "cleanup_and_planned_build"
+  },
+  {
+    "id": "A04",
+    "priority": "high",
+    "title": "Local launcher and deployment do not cover all worker modes",
+    "problem": "just dev and Docker Compose start the API and ordinary case worker. worker.py also has research, collection and retrieval modes. Compose has no separate research service.",
+    "result": "The checked-in deployment cannot be cited as a rehearsed complete research deployment.",
+    "evidence": [
+      "deploy/docker-compose.yml",
+      "justfile",
+      "backend/src/saqr/worker.py"
+    ],
+    "action": "Document the exact launcher coverage. Review target worker supervision and resource limits under B03/B04; do not start extra workers during this audit.",
+    "scope": "planned_build"
+  },
+  {
+    "id": "A05",
+    "priority": "high",
+    "title": "Published implementation status understates and overstates different capabilities",
+    "problem": "The table says Runtime model not configured, embedding model missing and latest backend checks 70. Later exact evidence establishes local IFM, hybrid and TinyBERT execution, but not independent sourcing quality.",
+    "result": "The status sheet is no longer a usable account of what exists.",
+    "evidence": [
+      "docs/implementation-status.md:118",
+      "docs/implementation-status.md:130",
+      "docs/implementation-status.md:144",
+      "docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json"
+    ],
+    "action": "Replace the table with per-capability built / measured / still missing evidence, and exact source links.",
+    "scope": "cleanup"
+  },
+  {
+    "id": "A06",
+    "priority": "high",
+    "title": "My last proposal alignment left contradictory metadata",
+    "problem": "methodsReference.courseBodyStatus says current Master targets are not applied, although fourteen approved wording edits applied them to the companion. The body is correct; metadata is stale.",
+    "result": "Code consuming the metadata can describe the wrong revision.",
+    "evidence": [
+      "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-23.json",
+      "web/src/ai-project/sourcing-production-data.js",
+      "docs/governance/implementation/production-v2.6-alignment-2026-10-23/APPROVAL.json"
+    ],
+    "action": "Correct only two metadata strings, regenerate the same data bundle and its exact source hash. Preserve all eleven sections, references, question and Master bytes.",
+    "scope": "cleanup"
+  },
+  {
+    "id": "A07",
+    "priority": "medium",
+    "title": "One old PPT is labelled current on other tabs",
+    "problem": "The same preserved PPT file is called PREVIOUS PPT on Master but DOWNLOAD PPT on other routes. The exports README still calls v1.4 the current Master export.",
+    "result": "The label can imply the older presentation contains v2.6 updates.",
+    "evidence": [
+      "web/src/ai-project/project-workspace.js:966",
+      "web/src/ai-project/project-workspace.js:1002"
+    ],
+    "action": "Use PREVIOUS PPT consistently and correct the export guide. Keep every export byte and download behavior unchanged.",
+    "scope": "cleanup"
+  },
+  {
+    "id": "A08",
+    "priority": "medium",
+    "title": "Three backend modules have no internal caller",
+    "problem": "agents/market_research.py, evidence/service.py and observability/events.py are not imported from any runtime entry point or referenced by tests/evaluations. Active research, reuse and audit have other owners.",
+    "result": "The unused EvidenceService also describes freshness differently from the current native reuse path and could mislead future edits.",
+    "evidence": [
+      "python-reachability.json",
+      "backend/src/saqr/agents/market_research.py",
+      "backend/src/saqr/evidence/service.py",
+      "backend/src/saqr/observability/events.py"
+    ],
+    "action": "Preserve exact copies, then remove these three internal modules after approval. No package initializer or used evaluation baseline is removed.",
+    "scope": "cleanup"
+  },
+  {
+    "id": "A09",
+    "priority": "medium",
+    "title": "The active proposal reader carries a bypassed legacy renderer",
+    "problem": "The current bundle always supplies full-revised-draft, so the old A4 fallback, artwork rebalancing helpers and pagination branch are bypassed. The historical design preview has its own copy.",
+    "result": "About 380 lines of obsolete rendering logic obscure the current route.",
+    "evidence": [
+      "web/src/ai-project/project-workspace.js:486",
+      "web/src/ai-project/project-workspace.js:523",
+      "web/src/ai-project/project-workspace.js:657",
+      "frontend-functions.json"
+    ],
+    "action": "Remove only the inactive Production renderer path. Keep the current eleven-section HTML, all other document readers, old preview, artwork and PDF/PPT files.",
+    "scope": "cleanup"
+  },
+  {
+    "id": "A10",
+    "priority": "high",
+    "title": "A protocol declaration is not a runnable experiment",
+    "problem": "evaluations/acc/variants.json lists four arms. The Academic registry permits three fixture/protocol jobs and loads allowlisted artifacts; it does not execute the 240-run four-arm study.",
+    "result": "A project plan that calls the registry or JSON file a complete experimental runner would be false.",
+    "evidence": [
+      "evaluations/acc/variants.json",
+      "backend/src/saqr/evidence/academic.py:15",
+      "docs/reviews/2026-10-23-course-plan-self-audit/audited-plan.json"
+    ],
+    "action": "Keep B05 explicit: implement four runnable arms, common inputs/caps, calibration freeze, held-out custody, repeat identity and recorded failures.",
+    "scope": "planned_build"
+  },
+  {
+    "id": "A11",
+    "priority": "high",
+    "title": "NLP fixture results are not the independent NLP study",
+    "problem": "evaluations/nlp/run.py uses small authored examples and a transparent concept-overlap proxy. Real encoder/reranker engineering exists elsewhere, but independent grouped labels and sourcing quality remain missing.",
+    "result": "A passing fixture runner cannot establish extraction, retrieval or summary quality.",
+    "evidence": [
+      "evaluations/nlp/run.py",
+      "backend/src/saqr/language/retrieval/baselines.py",
+      "docs/assessments/applied_nlp/proposal-draft.md",
+      "docs/reviews/2026-10-23-course-plan-self-audit/audited-plan.json"
+    ],
+    "action": "Retain the used fixture baseline. Deliver N01/N02 and V02 with permitted grouped documents, independent review, exact spans, baseline comparisons and error analysis.",
+    "scope": "planned_build"
+  },
+  {
+    "id": "A12",
+    "priority": "high",
+    "title": "The entire five-role product is not validated by one research test",
+    "problem": "The latest Saved-only functional trial reviewed 26/26 material statements. It ended Partial with two public and two local leads and no available handover.",
+    "result": "It proves one bounded research path, not five suitable suppliers, qualifications, supplier replies, usable complete cases or buyer benefit.",
+    "evidence": [
+      "docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json",
+      "tests/recovery/test_production_replay.py",
+      "backend/src/saqr/workflows/case_flow.py"
+    ],
+    "action": "Keep the result precise and build F0 acceptance coverage for all five roles before adding another feature.",
+    "scope": "cleanup_and_planned_build"
+  },
+  {
+    "id": "A13",
+    "priority": "high",
+    "title": "Per-case accounting is not buyer/team-wide capacity control",
+    "problem": "Principal has identity and roles but no team identifier. Native case budgets and action leases do not provide the proposed buyer/team/global admission policy.",
+    "result": "Concurrent cases could satisfy local limits without demonstrating the future shared-service cap.",
+    "evidence": [
+      "backend/src/saqr/controls/access.py:73",
+      "backend/src/saqr/controls/budget.py",
+      "docs/reviews/2026-10-23-course-plan-self-audit/audited-plan.json"
+    ],
+    "action": "Decide the owner/team model and implement B02 on the existing native boundary. Do not invent a new service or imply it already exists.",
+    "scope": "planned_build"
+  },
+  {
+    "id": "A14",
+    "priority": "high",
+    "title": "Time and cost records exist but full-case measurements remain incomplete",
+    "problem": "Native actions/model receipts/Usage Analyst record work and uncertain charges. Joined queue, local work, provider, supplier wait and full host/reviewer cost evidence is not the completed B01 deliverable.",
+    "result": "Provider latency or a free API quota cannot stand in for end-to-end time and total cost.",
+    "evidence": [
+      "backend/src/saqr/storage/model_usage.py",
+      "backend/src/saqr/workflows/actions.py",
+      "web/src/components/usage-analyst.js",
+      "docs/reviews/2026-10-23-course-plan-self-audit/audited-plan.json"
+    ],
+    "action": "Join existing records rather than build a second ledger. Preserve unknown token/cost values and report measured versus missing stages.",
+    "scope": "planned_build"
+  },
+  {
+    "id": "A15",
+    "priority": "medium",
+    "title": "The default scope file is not the local trial result",
+    "problem": "config/current-scope.json still declares Abu Dhabi, sandbox, external_actions false and runtime_model not configured. The API uses category/jurisdiction defaults; current Settings and recorded local trial have separately approved runtime configuration.",
+    "result": "Changing the academic scope to Dubai or treating the static runtime_model string as live status would both be wrong.",
+    "evidence": [
+      "config/current-scope.json",
+      "backend/src/saqr/api/app.py:132",
+      "backend/src/saqr/api/app.py:1005",
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md",
+      "docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json"
+    ],
+    "action": "Document three separate facts: academic/default scope, local Dubai research pilot and actual configured runtime. Preserve defaults and permissions.",
+    "scope": "cleanup"
+  },
+  {
+    "id": "A16",
+    "priority": "medium",
+    "title": "The current methods/results page stops at old evidence",
+    "problem": "The page records the 6 October fixture replay and 19 October plan, while the live companion includes the later Saved-only result.",
+    "result": "Two current academic surfaces give different impressions of what has been observed.",
+    "evidence": [
+      "docs/assessments/ai_in_production/methods-and-results.md",
+      "docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json"
+    ],
+    "action": "Add current dated result, retained old fixture evidence, exact provenance and missing studies. Do not relabel model-reviewed statements as independent human judgments.",
+    "scope": "cleanup"
+  },
+  {
+    "id": "A17",
+    "priority": "medium",
+    "title": "Test preservation has become difficult to maintain",
+    "problem": "Historical assertions and exact hashes are chained through successive before-copies. A new cleanup legitimately changes protected current files while older approval evidence must remain exact.",
+    "result": "Changing expected hashes blindly would erase approval history; leaving the tests untouched would reject legitimate successors.",
+    "evidence": [
+      "web/tests/helpers/local-login-successor.js",
+      "web/tests/production-v2.6-alignment.test.js"
+    ],
+    "action": "At adoption, record exact before/after hashes and scope, bind historical assertions to their preserved version, then add current semantic checks. Do not rewrite an old lock or weaken assertions.",
+    "scope": "adoption_verification"
+  },
+  {
+    "id": "A18",
+    "priority": "medium",
+    "title": "Agent working rules contain expired one-run permissions",
+    "problem": "AGENTS.md includes many finished deadlines, remaining action counts and superseded protocol descriptions beside durable rules. The latest result supersedes pending labels but does not authorize a new run.",
+    "result": "An agent could mistake a historical continuation allowance for current authority.",
+    "evidence": [
+      "AGENTS.md:698",
+      "AGENTS.md:724",
+      "AGENTS.md:756"
+    ],
+    "action": "Prepare a short current precedence notice and archive link; preserve the detailed rules. Full rule consolidation requires a clause-by-clause obligation map, not deletion by date.",
+    "scope": "cleanup"
+  },
+  {
+    "id": "A19",
+    "priority": "medium",
+    "title": "Large workflow files are maintenance risks, not proof of dead code",
+    "problem": "market_research.py is about 1,992 lines, case_flow.py 1,326 and API app.py 1,491. Their runtime import graph is connected.",
+    "result": "A broad rewrite during evidence repair would increase risk and destroy a stable comparison baseline.",
+    "evidence": [
+      "python-reachability.json",
+      "backend/src/saqr/workflows/market_research.py",
+      "backend/src/saqr/workflows/case_flow.py"
+    ],
+    "action": "Keep working flows. Add acceptance contracts before any future extraction of responsibilities. No framework migration or architecture replacement is proposed.",
+    "scope": "retain"
+  },
+  {
+    "id": "A20",
+    "priority": "high",
+    "title": "Research targets, local evidence and release claims need separate labels",
+    "problem": "Master targets are planned acceptance criteria. Engineering checks, a current model-reviewed Partial and independent held-out quality are different evidence levels.",
+    "result": "A single applied percentage or implemented label can conceal an unrun study or an unavailable deployment gate.",
+    "evidence": [
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md",
+      "docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json",
+      "docs/reviews/2026-10-23-course-plan-self-audit/audited-plan.json",
+      "docs/reviews/2026-10-22-combined-course-plan/combined-map.json"
+    ],
+    "action": "Use Built / Measured / Pending in current docs. Keep all saved choices, percentages and mapping intact; do not manufacture progress numbers.",
+    "scope": "cleanup_and_planned_build"
+  },
+  {
+    "id": "A21",
+    "priority": "medium",
+    "title": "RFQ narrative generation uses the wrong role identity",
+    "problem": "CaseFlow labels a new RFQ prose prompt as the Sourcing Brief Agent, but records its ModelRequest.agent as outreach. The dedicated RFQ module and Master assign correspondence to Outreach & Negotiation.",
+    "result": "The model receives a role instruction that disagrees with the recorded owner. Native sending authority remains separate and is not bypassed.",
+    "evidence": [
+      "backend/src/saqr/workflows/case_flow.py:70",
+      "backend/src/saqr/workflows/case_flow.py:163",
+      "backend/src/saqr/agents/outreach_negotiation.py:8",
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md:93",
+      "rfq-role-correction/correction.diff"
+    ],
+    "action": "Change the RFQ prompt identity to Outreach and give only new RFQ prose requests a new prompt version. The offline regression fails before and passes after; Brief/clarification versions and no-send behavior stay checked.",
+    "scope": "minimal_runtime_correction"
+  },
+  {
+    "id": "A22",
+    "priority": "high",
+    "title": "Research privacy does not cover every AI task",
+    "problem": "Market Research keeps private case/directory context local. Generic draft and specialist-chat builders can include case-only evidence in a model request. An offline non-fixture provider probe received a constructed case-only marker for both RFQ drafting and Outreach chat on a recorded-labelled test case, without a recorded check of which data that provider is allowed to receive.",
+    "result": "The local Research guarantee must not be advertised for every AI path. Case access and a free API quota do not establish external processing permission. This probe used only constructed text and sent no real network request; it does not show an actual private-data disclosure.",
+    "evidence": [
+      "backend/src/saqr/workflows/agent_conversation.py:77",
+      "backend/src/saqr/workflows/case_flow.py:83",
+      "backend/src/saqr/context/builder.py:10",
+      "docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md:334",
+      "provider-context-probe.log"
+    ],
+    "action": "Keep the Master restriction to permitted constructed/redacted inputs until Data Owner admission. Prioritize one shared check of the data each model provider may receive, and send only the fields needed for the task. Map it to F0/N01/B04; do not infer authority from case grants or silently build a new policy in this cleanup.",
+    "scope": "release_gate_requires_separate_design"
+  }
+]

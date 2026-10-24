@@ -1,0 +1,265 @@
+{
+  "data": "constructed_development_fixture_only",
+  "records": {
+    "cases": [
+      {
+        "id": "case_3eeeabe2f12441b4",
+        "data_label": "development_fixture"
+      },
+      {
+        "id": "case_b075c3dfe6684500",
+        "data_label": "development_fixture"
+      },
+      {
+        "id": "case_e2a2596c66e84163",
+        "data_label": "development_fixture"
+      }
+    ],
+    "model_calls": [
+      {
+        "id": "c-m1",
+        "case_id": "case_e2a2596c66e84163",
+        "status": "completed",
+        "origin": "case_assistance",
+        "operation_key": "c-m1",
+        "budget_reservation_id": "c-r1",
+        "started_at": "2026-10-23T00:00:04+00:00",
+        "finished_at": "2026-10-23T00:00:10+00:00",
+        "accounting_version": 2,
+        "dispatch_state": "local",
+        "cost": "999"
+      },
+      {
+        "id": "c-m2",
+        "case_id": "case_e2a2596c66e84163",
+        "status": "completed",
+        "origin": "case_assistance",
+        "operation_key": "c-m2",
+        "budget_reservation_id": "c-r2",
+        "started_at": "2026-10-23T00:00:08+00:00",
+        "finished_at": "2026-10-23T00:00:14+00:00",
+        "accounting_version": 2,
+        "dispatch_state": "local",
+        "cost": "999"
+      },
+      {
+        "id": "i-m1",
+        "case_id": "case_3eeeabe2f12441b4",
+        "status": "interrupted",
+        "origin": "case_assistance",
+        "operation_key": "i-m1",
+        "budget_reservation_id": "i-r1",
+        "started_at": "2026-10-23T00:00:08+00:00",
+        "finished_at": null,
+        "accounting_version": 2,
+        "dispatch_state": "local",
+        "cost": "999"
+      },
+      {
+        "id": "p-legacy",
+        "case_id": "case_b075c3dfe6684500",
+        "status": "completed",
+        "origin": "legacy",
+        "operation_key": "p-legacy",
+        "budget_reservation_id": null,
+        "started_at": "2026-10-23T00:00:00+00:00",
+        "finished_at": "2026-10-23T00:00:00+00:00",
+        "accounting_version": 1,
+        "dispatch_state": "local",
+        "cost": "999"
+      },
+      {
+        "id": "p-m1",
+        "case_id": "case_b075c3dfe6684500",
+        "status": "completed",
+        "origin": "case_assistance",
+        "operation_key": "p-m1",
+        "budget_reservation_id": "p-r1",
+        "started_at": "2026-10-23T00:00:04+00:00",
+        "finished_at": "2026-10-23T00:00:08+00:00",
+        "accounting_version": 2,
+        "dispatch_state": "local",
+        "cost": "999"
+      },
+      {
+        "id": "p-m2",
+        "case_id": "case_b075c3dfe6684500",
+        "status": "interrupted",
+        "origin": "case_assistance",
+        "operation_key": "p-m2",
+        "budget_reservation_id": "p-r2",
+        "started_at": "2026-10-23T00:00:12+00:00",
+        "finished_at": null,
+        "accounting_version": 2,
+        "dispatch_state": "local",
+        "cost": "999"
+      }
+    ],
+    "research_actions": [
+      {
+        "id": "c-a1",
+        "case_id": "case_e2a2596c66e84163",
+        "kind": "model",
+        "status": "completed",
+        "model_call_id": "c-m1",
+        "budget_reservation_id": "c-r1",
+        "cost_aed": "0.031",
+        "started_at": "2026-10-23T00:00:03+00:00",
+        "finished_at": "2026-10-23T00:00:11+00:00"
+      },
+      {
+        "id": "c-a2",
+        "case_id": "case_e2a2596c66e84163",
+        "kind": "model",
+        "status": "completed",
+        "model_call_id": "c-m2",
+        "budget_reservation_id": "c-r2",
+        "cost_aed": "0.019",
+        "started_at": "2026-10-23T00:00:07+00:00",
+        "finished_at": "2026-10-23T00:00:15+00:00"
+      },
+      {
+        "id": "c-a3",
+        "case_id": "case_e2a2596c66e84163",
+        "kind": "read",
+        "status": "completed",
+        "model_call_id": null,
+        "budget_reservation_id": "c-r3",
+        "cost_aed": "0.005",
+        "started_at": "2026-10-23T00:00:01+00:00",
+        "finished_at": "2026-10-23T00:00:05+00:00"
+      },
+      {
+        "id": "c-a4",
+        "case_id": "case_e2a2596c66e84163",
+        "kind": "search",
+        "status": "completed",
+        "model_call_id": null,
+        "budget_reservation_id": "c-r4",
+        "cost_aed": "0.002",
+        "started_at": "2026-10-23T00:00:14+00:00",
+        "finished_at": "2026-10-23T00:00:17+00:00"
+      },
+      {
+        "id": "i-a1",
+        "case_id": "case_3eeeabe2f12441b4",
+        "kind": "model",
+        "status": "completed",
+        "model_call_id": "i-m1",
+        "budget_reservation_id": "i-r1",
+        "cost_aed": null,
+        "started_at": "2026-10-23T00:00:07+00:00",
+        "finished_at": null
+      },
+      {
+        "id": "p-a1",
+        "case_id": "case_b075c3dfe6684500",
+        "kind": "read",
+        "status": "completed",
+        "model_call_id": null,
+        "budget_reservation_id": null,
+        "cost_aed": null,
+        "started_at": "2026-10-23T00:00:01+00:00",
+        "finished_at": null
+      }
+    ],
+    "budget_reservations": [
+      {
+        "id": "c-r1",
+        "case_id": "case_e2a2596c66e84163",
+        "operation_key": "c-r1",
+        "status": "settled",
+        "charged_aed": "0.031",
+        "reserved_aed": "0.031"
+      },
+      {
+        "id": "c-r2",
+        "case_id": "case_e2a2596c66e84163",
+        "operation_key": "c-r2",
+        "status": "settled",
+        "charged_aed": "0.019",
+        "reserved_aed": "0.019"
+      },
+      {
+        "id": "c-r3",
+        "case_id": "case_e2a2596c66e84163",
+        "operation_key": "c-r3",
+        "status": "settled",
+        "charged_aed": "0.005",
+        "reserved_aed": "0.005"
+      },
+      {
+        "id": "c-r4",
+        "case_id": "case_e2a2596c66e84163",
+        "operation_key": "c-r4",
+        "status": "settled",
+        "charged_aed": "0.002",
+        "reserved_aed": "0.002"
+      },
+      {
+        "id": "i-r1",
+        "case_id": "case_3eeeabe2f12441b4",
+        "operation_key": "i-r1",
+        "status": "uncertain",
+        "charged_aed": "0.1000001",
+        "reserved_aed": "0.1000001"
+      },
+      {
+        "id": "i-r2",
+        "case_id": "case_3eeeabe2f12441b4",
+        "operation_key": "i-r2",
+        "status": "settled",
+        "charged_aed": "0",
+        "reserved_aed": "0"
+      },
+      {
+        "id": "p-r1",
+        "case_id": "case_b075c3dfe6684500",
+        "operation_key": "p-r1",
+        "status": "settled",
+        "charged_aed": "0.03",
+        "reserved_aed": "0.03"
+      },
+      {
+        "id": "p-r2",
+        "case_id": "case_b075c3dfe6684500",
+        "operation_key": "p-r2",
+        "status": "uncertain",
+        "charged_aed": "0.04",
+        "reserved_aed": "0.04"
+      }
+    ],
+    "fixture_markers": [
+      {
+        "id": "case_3eeeabe2f12441b4case_window",
+        "case_id": "case_3eeeabe2f12441b4",
+        "detail_json": "{\"key\": \"case_window\", \"stage\": \"window\", \"start\": 0, \"end\": 30, \"fixture_outcome\": \"interrupted_fixture\"}"
+      },
+      {
+        "id": "case_b075c3dfe6684500case_window",
+        "case_id": "case_b075c3dfe6684500",
+        "detail_json": "{\"key\": \"case_window\", \"stage\": \"window\", \"start\": 0, \"end\": 30, \"fixture_outcome\": \"partial_fixture\"}"
+      },
+      {
+        "id": "case_e2a2596c66e84163case_window",
+        "case_id": "case_e2a2596c66e84163",
+        "detail_json": "{\"key\": \"case_window\", \"stage\": \"window\", \"start\": 0, \"end\": 30, \"fixture_outcome\": \"usable_complete_fixture\"}"
+      },
+      {
+        "id": "case_e2a2596c66e84163supplier-wait",
+        "case_id": "case_e2a2596c66e84163",
+        "detail_json": "{\"key\": \"supplier-wait\", \"stage\": \"external_wait\", \"start\": 18, \"end\": 25, \"fixture_outcome\": null}"
+      },
+      {
+        "id": "case_e2a2596c66e84163workflow-a",
+        "case_id": "case_e2a2596c66e84163",
+        "detail_json": "{\"key\": \"workflow-a\", \"stage\": \"workflow\", \"start\": 0, \"end\": 2, \"fixture_outcome\": null}"
+      },
+      {
+        "id": "case_e2a2596c66e84163workflow-b",
+        "case_id": "case_e2a2596c66e84163",
+        "detail_json": "{\"key\": \"workflow-b\", \"stage\": \"workflow\", \"start\": 16, \"end\": 18, \"fixture_outcome\": null}"
+      }
+    ]
+  }
+}
