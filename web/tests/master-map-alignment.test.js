@@ -2,11 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,lstatSync,readlinkSync} from 'node:fs';
 import {execFileSync,spawnSync} from 'node:child_process';
-import {readBeforeDocumentationCleanup} from './helpers/before-master-map-alignment.js';
+import {readBeforeDocumentationCleanup,readBeforeCourseMapRecalculation} from './helpers/before-master-map-alignment.js';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 const root=new URL('../../',import.meta.url);
 const read=n=>readFileSync(new URL(n,root));
+const beforeRecalculation=n=>readBeforeCourseMapRecalculation(new URL(n,root));
 const atAlignment=n=>readBeforeDocumentationCleanup(new URL(n,root));
 const json=n=>JSON.parse(read(n));
 const hash=b=>createHash('sha256').update(b).digest('hex');
@@ -23,12 +24,12 @@ test('historical Master/map alignment retains exact approved successors and lock
  assert.equal(hash(read(lock.canonicalPath)),lock.canonicalSha256);
  assert.equal(hash(read(lock.readerProjection.path)),lock.readerProjection.sha256);
 });
-test('all 98 map identities, choices, relationships and historical part percentages stay exact',()=>{
+test('historical alignment preserves all 98 original identities, choices, relationships and percentages',()=>{
  const before=json('docs/reviews/2026-10-22-combined-course-plan/combined-map.json');
- const after=json('docs/course-map/2026-10-24/map.json');
+ const after=JSON.parse(beforeRecalculation('docs/course-map/2026-10-24/map.json'));
  assert.equal(after.rows.length,98);
  for(let i=0;i<98;i++)for(const k of ['id','anchor','ai','choice','rowCoverage','recordedFields'])assert.deepEqual(after.rows[i][k],before.rows[i][k],after.rows[i].id+' '+k);
- const html=read('course-map.html').toString();
+ const html=beforeRecalculation('course-map.html').toString();
  assert.equal((html.match(/<tr class="topic-row"/g)||[]).length,98);
  assert.match(html,/23 October baseline/);
  assert.match(html,/24 October 2026/);
@@ -72,13 +73,15 @@ test('current Master projections agree; map fingerprints retain their exact reco
  const map=json('docs/course-map/2026-10-24/map.json');
  assert.equal(map.master.path,lock.canonicalPath);
  assert.equal(map.master.sha256,lock.canonicalSha256);
- for(const [name,digest] of Object.entries(map.sourceFingerprints))assert.equal(hash(atAlignment(name)),digest,name+' source fingerprint at the recorded map cutoff');
+ for(const [name,digest] of Object.entries(map.sourceFingerprints))assert.equal(hash(read(name)),digest,name+' current map source fingerprint');
+ const historical=JSON.parse(beforeRecalculation('docs/course-map/2026-10-24/map.json'));
+ for(const [name,digest] of Object.entries(historical.sourceFingerprints))assert.equal(hash(atAlignment(name)),digest,name+' exact earlier map cutoff');
 });
 
 
 // Current semantic checks deliberately use readFileSync, never a historical snapshot wrapper.
 const cleanupPath='docs/history/cleanup-2026-10-24/';
-test('approved physical cleanup preserves every moved byte, protected lookup and directory alias',()=>{
+test('dated physical cleanup preserves every moved byte, protected lookup and directory alias',()=>{
  const record=json(cleanupPath+'MOVE_RECORD.json');
  assert.equal(record.review_revision,2);
  assert.equal(record.moves.length,9256);
@@ -92,7 +95,7 @@ test('approved physical cleanup preserves every moved byte, protected lookup and
   const link=readlinkSync(new URL(item.to,root));assert.equal(link,item.link_text);assert.equal(hash(link),item.sha256);
  }
  for(const item of record.aliases){assert.ok(lstatSync(new URL(item.path,root)).isSymbolicLink());assert.equal(readlinkSync(new URL(item.path,root)),item.target);}
- for(const [name,entry] of Object.entries(record.changed_files))assert.equal(hash(read(name)),entry.after,name+' bounded cleanup successor');
+ for(const [name,entry] of Object.entries(record.changed_files))assert.equal(hash(beforeRecalculation(name)),entry.after,name+' bounded dated cleanup successor');
  assert.equal(hash(read(record.checkpoint.path)),record.checkpoint.sha256);
 });
 
@@ -168,4 +171,60 @@ test('current support links retain the ten official sources and two assessment-b
   const body=read(name).toString();assert.doesNotMatch(body,/\]\([^)]*ACTIVE\/README\.md\)/);assert.match(body,/\[assessment boundaries\]\(\/docs\/assessment-boundaries\.md\)/);
  }
  assert.ok(existsSync(new URL('docs/assessment-boundaries.md',root)));
+});
+
+
+const coveragePath='docs/history/course-map/coverage-recalculation-2026-10-24/';
+test('current component audit credits only five supported parts and preserves all 98 fixed rubrics',()=>{
+ const audit=json(coveragePath+'AUDIT.json');
+ const prior=JSON.parse(beforeRecalculation('docs/course-map/2026-10-24/map.json'));
+ const current=json('docs/course-map/2026-10-24/map.json');
+ const html=read('course-map.html').toString();
+ const expected=new Set(['N02.01:4','N03.01:4','N05.02:4','07.01:3','08.09:3']);
+ const changed=new Set();
+ assert.equal(current.rows.length,98);assert.equal(audit.rows.length,98);
+ assert.deepEqual(current.previousPercentageBaseline,prior.percentageBaseline);
+ assert.equal(current.percentageBaseline.date,'2026-10-24');
+ assert.equal(current.percentageBaseline.source,coveragePath+'AUDIT.json');
+ assert.match(html,/24 October component audit/);assert.doesNotMatch(html,/present in the 23 October baseline/);
+ assert.equal((html.match(/<tr class="topic-row"/g)||[]).length,98);
+ for(let i=0;i<98;i++){
+  const old=prior.rows[i],row=current.rows[i],decision=audit.rows[i],computed={};
+  assert.equal(row.id,old.id);assert.equal(decision.id,row.id);
+  for(const key of Object.keys(old).filter(k=>k!=='rowCoverage'))assert.deepEqual(row[key],old[key],row.id+' fixed '+key);
+  assert.equal(row.rowCoverage.parts.length,4);assert.equal(decision.parts.length,4);
+  for(let p=0;p<4;p++){
+   const before=old.rowCoverage.parts[p],after=row.rowCoverage.parts[p],record=decision.parts[p];
+   for(const key of Object.keys(before).filter(k=>k!=='status'))assert.deepEqual(after[key],before[key],row.id+' fixed part '+(p+1));
+   if(before.status!==after.status){changed.add(row.id+':'+(p+1));assert.equal(before.status,'add_check');assert.equal(after.status,'exists');}
+   assert.ok(['exists','add_check','class','later'].includes(after.status));computed[after.status]=(computed[after.status]||0)+25;
+   assert.equal(record.number,p+1);assert.equal(record.label,after.label);assert.equal(record.before_status,before.status);assert.equal(record.proposed_status,after.status);
+   assert.ok(record.finding&&record.evidence.length);for(const key of record.evidence)assert.ok(audit.evidence[key],key);
+  }
+  assert.deepEqual(row.rowCoverage.percentages,computed,row.id+' exact arithmetic');
+  assert.equal(Object.values(computed).reduce((a,b)=>a+b,0),100);
+  const tr=html.split('<tr class="topic-row" id="'+row.anchor+'"')[1];assert.ok(tr,row.anchor);
+  const badge=tr.match(/<strong data-row-percentage="exists">(\d+)%/);assert.equal(Number(badge[1]),computed.exists||0,row.id+' visible badge');
+  const note=html.split('id="coverage-'+row.anchor+'"')[1].split('</section>')[0];
+  assert.deepEqual([...note.matchAll(/data-part-status="([^"]+)"/g)].map(m=>m[1]),row.rowCoverage.parts.map(p=>p.status),row.id+' visible four parts');
+ }
+ assert.deepEqual(changed,expected);assert.equal(audit.summary.rows_unchanged,93);assert.equal(audit.summary.parts_audited,392);
+ assert.equal(audit.summary.decreases,0);assert.equal(audit.rejected_credit.length,7);
+});
+
+test('dated component evidence and compact predecessor stay exact while current fingerprints read current files',()=>{
+ const audit=json(coveragePath+'AUDIT.json');
+ assert.equal(hash(read(audit.checkpoint.path)),audit.checkpoint.sha256);
+ assert.equal(Object.keys(audit.files).length,8);
+ for(const [name,entry] of Object.entries(audit.files)){
+  assert.equal(hash(read(name)),entry.after,name+' current approved successor');
+  assert.equal(hash(beforeRecalculation(name)),entry.before,name+' exact preserved baseline');
+ }
+ let references=0;
+ for(const group of Object.values(audit.evidence))for(const ref of group.references){
+  const evidence=beforeRecalculation(ref.path);assert.equal(hash(evidence),ref.sha256,ref.path+' audited bytes');
+  const lines=evidence.toString().split('\n');assert.ok(lines[ref.line-1].includes(ref.needle.split('\n')[0]),ref.path+' exact evidence line');references++;
+ }
+ assert.equal(references,87);
+ for(const [name,digest] of Object.entries(json('docs/course-map/2026-10-24/map.json').sourceFingerprints))assert.equal(hash(read(name)),digest,name+' current source');
 });

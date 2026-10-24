@@ -17,6 +17,22 @@ const decode=(bytes,options)=>{
  const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;
  return encoding?bytes.toString(encoding):bytes;
 };
+// Only this named percentage successor resolves to the exact pre-recalculation bytes.
+const percentageAudit=JSON.parse(readFileSync(new URL('docs/history/course-map/coverage-recalculation-2026-10-24/AUDIT.json',root),'utf8'));
+const percentageCheckpointBytes=readFileSync(new URL(percentageAudit.checkpoint.path,root));
+assert.equal(hash(percentageCheckpointBytes),percentageAudit.checkpoint.sha256,'exact compact percentage checkpoint');
+const percentageCheckpoint=JSON.parse(gunzipSync(percentageCheckpointBytes));
+export function readBeforeCourseMapRecalculation(path,...options){
+ if(typeof path==='number'||Buffer.isBuffer(path))return readFileSync(path,...options);
+ const url=path instanceof URL?path:pathToFileURL(resolve(path));
+ if(url.protocol!=='file:')return readFileSync(path,...options);
+ const name=nameOf(url),entry=percentageAudit.files[name];
+ if(!entry)return readFileSync(path,...options);
+ assert.equal(hash(readFileSync(url)),entry.after,name+' exact percentage successor');
+ const prior=Buffer.from(percentageCheckpoint.files[name].base64,'base64');
+ assert.equal(hash(prior),entry.before,name+' exact pre-percentage bytes');
+ return decode(prior,options);
+}
 // Only the explicitly recorded cleanup successors can resolve to a frozen predecessor.
 export function readBeforeDocumentationCleanup(path,...options){
  if(typeof path==='number'||Buffer.isBuffer(path))return readFileSync(path,...options);
@@ -24,7 +40,7 @@ export function readBeforeDocumentationCleanup(path,...options){
  if(url.protocol!=='file:')return readFileSync(path,...options);
  const name=nameOf(url),entry=cleanup.changed_files[name],move=moved.get(name);
  if(entry){
-  assert.equal(hash(readFileSync(url)),entry.after,name+' exact cleanup successor');
+  assert.equal(hash(readBeforeCourseMapRecalculation(url)),entry.after,name+' exact cleanup successor');
   assert.ok(entry.before,name+' must have a pre-cleanup predecessor');
   const prior=move?readFileSync(new URL(move.to,root)):Buffer.from(checkpoint.files[name].base64,'base64');
   assert.equal(hash(prior),entry.before,name+' exact pre-cleanup bytes');
@@ -35,7 +51,7 @@ export function readBeforeDocumentationCleanup(path,...options){
   assert.equal(hash(prior),move.sha256,name+' exact relocated predecessor');
   return decode(prior,options);
  }
- return readFileSync(path,...options);
+ return readBeforeCourseMapRecalculation(path,...options);
 }
 const record=new URL('docs/governance/implementation/master-map-alignment-2026-10-24/',root);
 const scope=JSON.parse(readFileSync(new URL('SCOPE.json',record),'utf8'));

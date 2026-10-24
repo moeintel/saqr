@@ -22,6 +22,6 @@ The completed 23 October Saved-only trial passed complete/current text-support r
 
 ## Preserved boundaries
 
-The locked Master, both research questions/course separation and the ACC question, 98-row mapping, saved choices, percentages, widths, Applied NLP body and existing exports remain unchanged. Class/lab work does not add product features; new prefix-caching, training, extra roles and live Outlook remain outside the first milestone.
+The locked Master, both research questions/course separation and the ACC question, 98-row mapping, saved choices, widths, Applied NLP body and existing exports remain unchanged. The previous percentage baseline remains exact in History; current component coverage follows its dated code/evidence audit. Class/lab work does not add product features; new prefix-caching, training, extra roles and live Outlook remain outside the first milestone.
 
 The supplied LMS schedule remains dated source material. Actual class dates, serving depth and faculty acceptance must be confirmed; this alignment invents no deadline or new assignment requirement.

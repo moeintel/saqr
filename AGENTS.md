@@ -10,7 +10,7 @@ Use the five main documents linked from [README](README.md):
 2. [Implementation status](docs/implementation-status.md): built, measured and missing work.
 3. [Architecture](docs/architecture.md): current implementation, explained against code/configuration.
 4. [Runbook](docs/runbook.md): controlled operation, stopping, recovery and upgrade.
-5. [Course map](course-map.html): 98 preserved topics and choices, with explicitly historical 23 October percentages; the existing 30-task plan and exact execution edition track work.
+5. [Course map](course-map.html): 98 preserved topics and choices, with dated four-part component coverage audited on 24 October and the earlier percentage baseline preserved in History; the existing 30-task plan and exact execution edition track work.
 
 [Repository authority](docs/REPOSITORY_AUTHORITY.md) explains precedence. Applied NLP has its own adopted [proposal](docs/assessments/applied_nlp/proposal-draft.md) and [protocol](evaluations/nlp/protocol.json); it is a separate assessed language/data study. The former eleven-section Production draft is frozen history, not a second current proposal.
 
