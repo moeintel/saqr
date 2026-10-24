@@ -1,0 +1,45 @@
+{
+  "status": "Approved alignment applied and verified",
+  "date": "2026-10-24",
+  "source_commit_at_approval": "897579fe923f99bb79142fbd07d7038e64faecb2",
+  "approval_record": "docs/governance/implementation/master-map-alignment-2026-10-24/APPROVAL.json",
+  "master_version": "2.7",
+  "master_sha256": "027dad7fab9c387c424913c1900ede84bfca31089792d01e5f61475f7facdbfc",
+  "topic_rows": 98,
+  "changed_application_rows": 42,
+  "naming_rows": 78,
+  "rendered_fields_checked": 1274,
+  "local_map_links_checked": 2698,
+  "protected_originals": 336,
+  "choices_relationships_and_dated_percentages": "preserved exactly",
+  "names": [
+    "Abu Jafar",
+    "Prof. Manzoor",
+    "Prof. Artem"
+  ],
+  "checks": {
+    "backend": {
+      "passed": 1884,
+      "warnings": 3,
+      "seconds": 592.38,
+      "command": "cd backend && uv run pytest"
+    },
+    "web": {
+      "passed": 667,
+      "failed": 0,
+      "commands": [
+        "npm run check",
+        "npm test",
+        "npm run build"
+      ]
+    },
+    "focused_initial": 12,
+    "focused_current_authority": 26
+  },
+  "optional_navigation": "unchanged",
+  "original_review_verification": "docs/governance/implementation/master-map-alignment-2026-10-24/REVIEW_VERIFICATION.json",
+  "evidence_boundary": "These are document/software checks; independent quality, faculty approval, supplier qualification and target deployment remain separate.",
+  "runtime_actions": 0,
+  "pdf_exports": 0,
+  "git_publication": false
+}

@@ -1,0 +1,77 @@
+{
+  "status": "complete",
+  "date": "2026-10-24",
+  "approved_scope": "Master v2.7 and current course-map alignment, exact required synchronization and the explicit naming correction.",
+  "approval": "APPROVAL.json",
+  "naming_amendment": "NAMING_AMENDMENT.json",
+  "source_commit_at_approval": "897579fe923f99bb79142fbd07d7038e64faecb2",
+  "master": {
+    "version": "2.7",
+    "canonical": "docs/reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md",
+    "source_lock": "docs/governance/reference-v2.7/SOURCE_LOCK.json",
+    "sha256": "027dad7fab9c387c424913c1900ede84bfca31089792d01e5f61475f7facdbfc"
+  },
+  "course_map": {
+    "path": "course-map.html",
+    "rows": 98,
+    "application_rows_updated": 42,
+    "naming_rows_updated": 78,
+    "dated_percentage_baseline": "2026-10-23; exact original values, parts and statuses retained"
+  },
+  "checks": {
+    "backend": {
+      "passed": 1884,
+      "warnings": 3,
+      "seconds": 592.38,
+      "command": "cd backend && uv run pytest"
+    },
+    "web": {
+      "passed": 667,
+      "failed": 0,
+      "commands": [
+        "npm run check",
+        "npm test",
+        "npm run build"
+      ]
+    },
+    "focused_initial": 12,
+    "focused_current_authority": 26,
+    "focused_final": 4
+  },
+  "preservation": {
+    "status": "pass",
+    "approved_existing_files": 27,
+    "new_source_and_preservation_files": 15,
+    "protected_originals": 336,
+    "master_sections": 13,
+    "technical_notes": 6,
+    "topic_rows": 98,
+    "rendered_fields": 1274,
+    "local_map_links": 2698,
+    "choices_relationships_percentages_and_recorded_fields": "exact",
+    "only_reviewed_map_changes_and_name_amendment": true,
+    "source_hashes_current": true,
+    "archive_copies": "exact",
+    "optional_navigation": "unchanged",
+    "tracked_and_untracked_scope": "pass"
+  },
+  "approved_text_comparison": "APPROVED_TEXT_COMPARISON.json",
+  "rendered_check": "BROWSER_CHECK.json",
+  "initial_web_failure": "web-tests.initial.log retains two obsolete v2.6 assertions. Their exact originals and current-version synchronization are recorded in VERIFICATION_SYNC.json.",
+  "final_verification_metadata": "Only the public map verification receipt and scope status were finalized after full checks; a final direct four-test pass verifies all final hashes. Code, Master wording and map wording were unchanged after the successful full run.",
+  "excluded": [
+    "Optional PDF-button target change",
+    "Optional course-map serving/route change",
+    "PDF/PPT generation",
+    "Old locked source/reader/lock or original review edits",
+    "Study counts, targets, budgets and assessment protocol changes",
+    "Runtime configuration, migration, provider permission or live/model/GPU/collection/supplier/purchase actions",
+    "Git commit/push"
+  ],
+  "current_names": [
+    "Abu Jafar",
+    "Prof. Manzoor",
+    "Prof. Artem"
+  ],
+  "faculty_approval_inferred": false
+}

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync,readFileSync} from 'node:fs';
+import {existsSync} from 'node:fs';
+import {readBeforeMasterMapAlignment as readFileSync} from './helpers/before-master-map-alignment.js';
 import {readBeforeSourceTruthReconciliation} from './helpers/before-source-truth-reconciliation.js';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
@@ -10,7 +11,7 @@ const read=name=>readFileSync(new URL(name,root));
 const text=name=>read(name).toString();
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 
-test('the root course map preserves all 98 topic rows, copy, choices and percentages',()=>{
+test('the historical root-map publication preserves all 98 topic rows, copy, choices and percentages',()=>{
   const rows=html=>[...html.matchAll(/<tr class="topic-row"[\s\S]*?<\/tr>/g)].map(match=>match[0].replace(/\b(?:href|src)="[^"]*"/g,''));
   const current=text('course-map.html');
   const prior=text('docs/reviews/2026-10-22-combined-course-plan/index.html');

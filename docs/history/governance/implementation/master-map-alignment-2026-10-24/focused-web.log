@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: the historical root-map publication preserves all 98 topic rows, copy, choices and percentages
+ok 1 - the historical root-map publication preserves all 98 topic rows, copy, choices and percentages
+  ---
+  duration_ms: 8.032791
+  type: 'test'
+  ...
+# Subtest: historical map publication changed all five routes while preserving proposal content
+ok 2 - historical map publication changed all five routes while preserving proposal content
+  ---
+  duration_ms: 103.691
+  type: 'test'
+  ...
+# Subtest: the obsolete root entry is removed and every predecessor and protected source remains exact
+ok 3 - the obsolete root entry is removed and every predecessor and protected source remains exact
+  ---
+  duration_ms: 3.07375
+  type: 'test'
+  ...
+# Subtest: current Master/map alignment matches every reviewed successor and preserves locked sources
+ok 4 - current Master/map alignment matches every reviewed successor and preserves locked sources
+  ---
+  duration_ms: 108.669
+  type: 'test'
+  ...
+# Subtest: all 98 map identities, choices, relationships and historical part percentages stay exact
+ok 5 - all 98 map identities, choices, relationships and historical part percentages stay exact
+  ---
+  duration_ms: 5.114042
+  type: 'test'
+  ...
+# Subtest: current Master and course map use the approved names without implying faculty approval
+ok 6 - current Master and course map use the approved names without implying faculty approval
+  ---
+  duration_ms: 2.799125
+  type: 'test'
+  ...
+# Subtest: current summaries distinguish implemented course software from unfinished independent evidence
+ok 7 - current summaries distinguish implemented course software from unfinished independent evidence
+  ---
+  duration_ms: 1.360791
+  type: 'test'
+  ...
+# Subtest: current local-upgrade and privacy statements cite the measured snapshot without granting new authority
+ok 8 - current local-upgrade and privacy statements cite the measured snapshot without granting new authority
+  ---
+  duration_ms: 1.037084
+  type: 'test'
+  ...
+# Subtest: historical summary publication preserves locked authorities, approved guide code and every predecessor
+ok 9 - historical summary publication preserves locked authorities, approved guide code and every predecessor
+  ---
+  duration_ms: 4.786375
+  type: 'test'
+  ...
+# Subtest: approved reconciliation keeps exact predecessors, reviewed patches and every protected source
+ok 10 - approved reconciliation keeps exact predecessors, reviewed patches and every protected source
+  ---
+  duration_ms: 117.4865
+  type: 'test'
+  ...
+# Subtest: browser reference links follow the canonical context while the complete Master remains exact
+ok 11 - browser reference links follow the canonical context while the complete Master remains exact
+  ---
+  duration_ms: 21.635125
+  type: 'test'
+  ...
+# Subtest: new documentation links resolve and the optional download and map routes remain exact
+ok 12 - new documentation links resolve and the optional download and map routes remain exact
+  ---
+  duration_ms: 2.572542
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 185.427084

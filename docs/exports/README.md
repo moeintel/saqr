@@ -1,6 +1,6 @@
 # Preserved approved exports
 
-Master v2.6 is the active editable proposal, controlled by [its source lock](../governance/reference-v2.6/SOURCE_LOCK.json). The older PDF/PPT files below retain earlier approved content, except the Applied NLP revision recorded below. The exact Master v2.6 export is separately stored under `reference-v2.6/`; the older Production companion exports have not been regenerated. Do not label an older export as the current proposal.
+Master v2.7 is the active editable proposal, controlled by [its source lock](../governance/reference-v2.7/SOURCE_LOCK.json). No v2.7 PDF or PPT has been generated. The approved v2.6 export and its original manifest remain exact as the last versioned Master PDF. The older PDF/PPT files below retain earlier approved content, except the Applied NLP revision recorded below. The exact Master v2.6 export is separately stored under `reference-v2.6/`; the older Production companion exports have not been regenerated. Do not label an older export as the current proposal.
 
 - `autonomous_sourcing_master_proposal_mohammad_abujafar.pdf` — previous approved Master export
 - `autonomous_sourcing_academic_plan_mohammad_abujafar.pdf` — three-course academic plan

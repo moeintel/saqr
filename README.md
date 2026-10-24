@@ -4,13 +4,15 @@
 
 ## Start here
 
-| Need | Current source |
-|---|---|
-| What is built, measured and still missing? | [Implementation status](docs/implementation-status.md) |
-| How does the system work? | [Architecture](docs/architecture.md) |
-| How do I operate and recover it? | [Runbook](docs/runbook.md) |
-| Which proposal and copies are authoritative? | [Repository authority](docs/REPOSITORY_AUTHORITY.md) |
-| How do both courses map to Saqr? | [Course map](course-map.html) — 98 topics; [implementation plan](docs/reviews/2026-10-23-course-plan-self-audit/plan.html) and [latest execution record](docs/reviews/2026-10-24-course-runtime-completion/index.html) |
+| Main document | Source | Use |
+|---|---|---|
+| Main proposal | [docs/reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md](docs/reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md) | Approved Saqr scope and intended AI in Production submission. |
+| Implementation status | [docs/implementation-status.md](docs/implementation-status.md) | What is built, measured and still missing. |
+| Architecture | [docs/architecture.md](docs/architecture.md) | How the current implementation works. |
+| Runbook | [docs/runbook.md](docs/runbook.md) | Operate, stop, recover and upgrade within authority. |
+| Course map | [course-map.html](course-map.html) | Daily course reading; links to the same approved plan and execution record. |
+
+[Repository authority](docs/REPOSITORY_AUTHORITY.md) explains precedence and maintenance. [History](docs/history/README.md) holds earlier drafts, dated reviews, approvals and evidence. Historical material is excluded from ordinary current-document searches and grants no new execution authority.
 
 ## Current position · 24 October 2026
 
@@ -22,7 +24,7 @@ The local instance completed its controlled backup, migration to `030_runtime_co
 
 **About → Five agents** now contains the team and all five specialists, each with Explanation and Architecture views. Settings uses the same guide and the six maps follow the locked architecture style. The Course map tile opens the root [98-topic map](course-map.html); its dated coverage percentages are separate from implementation progress.
 
-The active [Master v2.6](docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md) is the intended AI in Production submission, not submitted or faculty approved. The eleven-section course companion is supporting material. Applied NLP has its own dataset and evaluation. Earlier PDFs and PPT keep their previous approved content.
+The active [Master v2.7](docs/reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md) is the intended AI in Production submission, not submitted or faculty approved. The eleven-section course companion is frozen in [History](docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [requirements checklist](docs/assessments/ai_in_production/requirements-checklist.md) maps the supplied rubric directly to the Master. Applied NLP has its own dataset and evaluation. Earlier PDFs and PPT keep their previous approved content.
 
 ## Local development
 

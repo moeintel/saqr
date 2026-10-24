@@ -1,6 +1,6 @@
 # Saqr implementation status
 
-Current account · 24 October 2026. [Master v2.6](reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md) defines the approved proposal; this page reports implementation evidence. Targets are not measured results.
+Current account · 24 October 2026. [Master v2.7](reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md) defines the approved proposal; this page reports implementation evidence. Targets are not measured results.
 
 ## Course software execution · 24 October
 
@@ -8,7 +8,7 @@ The [execution successor](reviews/2026-10-24-course-runtime-completion/index.htm
 
 The original 98-topic map, percentages, all 80 personal concept values and 24 saved choices are unchanged. Complete here means a bounded software slice; it does not establish independent task quality or deployment. The [preceding audit](reviews/2026-10-24-course-implementation-audit/index.html) remains dated evidence. Its nine previously open implementation slices are superseded by the current execution record rather than silently rewritten.
 
-Historical files and independent reviewer/labels remain deferred by Moe. Actual GPU access and its finite run envelope, exact served K2 revision, target-host/image validation and accepted source/provider terms still require real resources. The software execution record describes its original pre-upgrade snapshot; the later local upgrade is recorded below. Neither publication nor the upgrade performed a new model-generation request, acquisition, supplier exchange, purchase or GPU experiment.
+Historical files and independent reviewer/labels remain deferred by Abu Jafar. Actual GPU access and its finite run envelope, exact served K2 revision, target-host/image validation and accepted source/provider terms still require real resources. The software execution record describes its original pre-upgrade snapshot; the later local upgrade is recorded below. Neither publication nor the upgrade performed a new model-generation request, acquisition, supplier exchange, purchase or GPU experiment.
 
 ## Local instance · 24 October
 
@@ -43,8 +43,8 @@ The [five-role acceptance matrix](reviews/2026-10-23-whole-system-audit/index.ht
 
 ## Authority and scope
 
-- Master: **v2.6**. It is the intended AI in Production submission, not a faculty-approved submission.
-- Production companion: eleven sections aligned to v2.6. Applied NLP remains an independent language/data study sharing Saqr infrastructure.
+- Master: **v2.7**. It is the intended AI in Production submission, not a faculty-approved submission.
+- Production: Master v2.7 is the single active proposal. The former eleven-section companion is frozen in [History](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the Master. Applied NLP remains an independent language/data study sharing Saqr infrastructure.
 - Academic/default scope: event photography in Abu Dhabi, English. The separate local research pilot serves Dubai; this does not silently alter the academic study.
 - Local retrieval: hybrid and TinyBERT were enabled by separate trial approval. Checked-in examples remain BM25/off. Independent promotion is pending.
 - The 616 private Needs review suppliers and 2,414 imported records/grants were unchanged in the last trial. No new crawling, messages, purchases or executed handover occurred in it.

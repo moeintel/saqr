@@ -2,15 +2,24 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync} from 'node:fs';
 import {createHash} from 'node:crypto';
+import {relative} from 'node:path';
+import {fileURLToPath} from 'node:url';
 const root=new URL('../../',import.meta.url);
 const reportURL=new URL('docs/reviews/2026-10-18-automatic-wider-web-discovery-implementation/index.html',root);
 
-test('current discovery architecture has valid local artifact links and five explicit live gates',()=>{
+test('historical discovery edition links resolve through exact approved relocations and retains five live gates',()=>{
  const html=readFileSync(reportURL,'utf8');
  for(const [,value] of html.matchAll(/href="([^"]+)"/g)){
   assert.doesNotMatch(value,/[<>\n]/,'No template replacement inside an href');
   const link=new URL(value,reportURL);
-  if(link.protocol==='file:'){link.hash='';link.search='';assert.ok(existsSync(link),value);}
+  if(link.protocol==='file:'){
+   link.hash='';link.search='';
+   const name=relative(fileURLToPath(root),fileURLToPath(link)).split('\\').join('/');
+   const move=JSON.parse(readFileSync(new URL('docs/history/cleanup-2026-10-24/MOVE_RECORD.json',root))).moves.find(item=>item.from===name);
+   const target=move?new URL(move.to,root):link;
+   assert.ok(existsSync(target),value);
+   if(move)assert.equal(createHash('sha256').update(readFileSync(target)).digest('hex'),move.sha256);
+  }
  }
  assert.equal((html.match(/class="gate"/g)||[]).length,5);
  assert.match(html,/cannot automatically prove independent quality/);
@@ -18,8 +27,8 @@ test('current discovery architecture has valid local artifact links and five exp
  assert.match(html,/Merging this change does not deploy it/);
 });
 
-test('only four current concept views change while eight preserved views keep their exact bytes',()=>{
- const html=readFileSync(new URL('five-agents-concepts.html',root),'utf8');
+test('historical concept predecessor retains four revised views and eight exact preserved views',()=>{
+ const html=readFileSync(new URL('docs/history/prototypes/five-agents-concepts.html',root),'utf8');
  const pages=JSON.parse(html.match(/<script[^>]*type="application\/json"[^>]*>([\s\S]*?)<\/script>/)[1]).pages;
  const preserved=JSON.parse(readFileSync(new URL('docs/governance/implementation/automatic-wider-web-discovery-2026-10-18/CONCEPT_VIEWS_PRESERVED.json',root)));
  assert.equal(Object.keys(preserved).length,8);

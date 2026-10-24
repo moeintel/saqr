@@ -10,7 +10,9 @@ An agentic sourcing system that takes an internal purchasing request and indepen
 
 The student chose this application as the working project. Faculty approval, supervision, team membership, data access and submission remain separate. The two Fall courses run concurrently; the full integrated project, including model specialization, is the intended later individual capstone. Shared work must follow applicable faculty conditions.
 
-[Open the project workspace](/#view=projects) · [Full development PDF](/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf) · [Complete editable proposal](/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md)
+[Open the project workspace](/#view=projects) · [Full development PDF](/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf) · [Complete editable proposal](/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md)
+
+> Supporting research background. The active Master v2.7 and adopted Applied NLP proposal govern their respective assessments; the earlier discussion below retains its dated context.
 
 ## Applied Natural Language Processing
 
@@ -757,7 +759,7 @@ Applied NLP and AI in Production run in parallel. Their outputs can support the 
 
 **Evaluation and independence:** Compare lexical with semantic/hybrid retrieval, direct with evidence-constrained structured extraction, and relation/condition interpretation against independent labels. Fixed documents and replayed messages keep the language study viable without live email. Its contribution is measured understanding and grounding, not tool count.
 
-The [NLP syllabus](../../COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf) covers corpus/annotation, retrieval, adaptation, integrated applications and evaluation. The work connects to [Artem's published research interests](https://mbzuai.ac.ae/academics/faculty-directory/artem-shelmanov) without implying supervision. The [latest supplied proposal notice](OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md) requires one PDF with 1–2 main pages, an optional references page, and these sections in order: Motivation and objectives; Expected impact; Proposed approach and data; Evaluation; Expected deliverables. Preliminary results are not required. It records 30 September 2026, 15:59 LMS time without restating timezone; group membership remains unconfirmed.
+The [NLP syllabus](../../COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf) covers corpus/annotation, retrieval, adaptation, integrated applications and evaluation. The work connects to [Artem's published research interests](https://mbzuai.ac.ae/academics/faculty-directory/artem-shelmanov) without implying supervision. The [latest supplied proposal notice](../REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md) requires one PDF with 1–2 main pages, an optional references page, and these sections in order: Motivation and objectives; Expected impact; Proposed approach and data; Evaluation; Expected deliverables. Preliminary results are not required. It records 30 September 2026, 15:59 LMS time without restating timezone; group membership remains unconfirmed.
 
 ### Artificial Intelligence in Production — Professor Manzoor Khan
 
@@ -767,7 +769,7 @@ The [NLP syllabus](../../COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_L
 
 **Evaluation and independence:** Start with known structured updates and a fixed language component so runtime completion, recovery and resource use are independent of NLP progress. Add language variability separately; this is not another NLP accuracy experiment.
 
-This matches the [Production syllabus](../../COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf) and [proposal brief](OFFICIAL/ai-production-project-proposal-deliverable-lms.md), and connects to [Manzoor's stated interests](https://mbzuai.ac.ae/academics/faculty-directory/manzoor-ahmed-khan/) without implying supervision. The brief has eleven sections; Production Strategy and MLOps/LLMOps Strategy each carry 20%. The latest LMS calendar displays 30 September 2026, 00:00 with unspecified timezone.
+This matches the [Production syllabus](../../COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf) and [proposal brief](../REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md), and connects to [Manzoor's stated interests](https://mbzuai.ac.ae/academics/faculty-directory/manzoor-ahmed-khan/) without implying supervision. The brief has eleven sections; Production Strategy and MLOps/LLMOps Strategy each carry 20%. The latest LMS calendar displays 30 September 2026, 00:00 with unspecified timezone.
 
 ### Later individual capstone — complete sourcing system with model specialization
 
@@ -785,7 +787,7 @@ The intended model family is K2 Horizon. The experiment begins only after a suit
 
 The complete integrated system is the capstone deliverable; model training is one contribution within it. Scope review must confirm category, trainable model, review capacity, compute, fresh tests and minimum contribution. If specialization is infeasible, a revised scope requires explicit agreement; the Fall application alone does not complete the capstone.
 
-The [programme rules](OFFICIAL/maai-final-project-rules-2026.docx) allow applied AI research, engineering and system-development under committee expectations. The direction relates to [Manzoor's public research interests](https://mbzuai.ac.ae/academics/faculty-directory/manzoor-ahmed-khan/) and supplied [supervision guidance](OFFICIAL/manzoor-final-project-supervision-message.md) without establishing supervision, approval or novelty.
+The [programme rules](../REQUIREMENTS/OFFICIAL/maai-final-project-rules-2026.docx) allow applied AI research, engineering and system-development under committee expectations. The direction relates to [Manzoor's public research interests](https://mbzuai.ac.ae/academics/faculty-directory/manzoor-ahmed-khan/) and supplied [supervision guidance](../REQUIREMENTS/OFFICIAL/manzoor-final-project-supervision-message.md) without establishing supervision, approval or novelty.
 
 ### Project lead and domain expertise
 
@@ -957,7 +959,7 @@ The separate NLP submission draws from Sections 1–2, 4–7 and 10 but follows 
 
 ### Capstone proposal coverage
 
-The [supplied programme rules](OFFICIAL/maai-final-project-rules-2026.docx) let the committee refine scope and evidence. This proposal supplies the following material for a later individual capstone proposal:
+The [supplied programme rules](../REQUIREMENTS/OFFICIAL/maai-final-project-rules-2026.docx) let the committee refine scope and evidence. This proposal supplies the following material for a later individual capstone proposal:
 
 | Capstone proposal topic | Location |
 |---|---|
@@ -980,9 +982,9 @@ The final report and defense follow committee requirements, including individual
 
 | Assessment | Controlling material | Timing recorded in the supplied sources |
 |---|---|---|
-| Applied NLP | [Latest supplied proposal notice](OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md) and [syllabus](../../COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf). Single PDF, 1–2 main pages and at most one references page; preliminary results are not required. | 30 September 2026, 15:59 LMS time; the announcement does not restate the LMS timezone. |
-| AI in Production | [Latest supplied LMS calendar](OFFICIAL/ai-production-assignment-calendar-2026-10-03.md), [proposal brief](OFFICIAL/ai-production-project-proposal-deliverable-lms.md) and [syllabus](../../COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf). Eleven-section brief; proposal page limit, file format and project team size are not specified in the supplied notice. | 30 September 2026, 00:00 as displayed; display timezone is unspecified. |
-| Later individual capstone | [Programme rules](OFFICIAL/maai-final-project-rules-2026.docx) and [supervision guidance](OFFICIAL/manzoor-final-project-supervision-message.md). Committee approval controls the individual project scope and expectations. | No exact outreach or capstone submission date is supplied. |
+| Applied NLP | [Latest supplied proposal notice](../REQUIREMENTS/OFFICIAL/applied-nlp-project-proposal-lms-2026-09-29.md) and [syllabus](../../COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf). Single PDF, 1–2 main pages and at most one references page; preliminary results are not required. | 30 September 2026, 15:59 LMS time; the announcement does not restate the LMS timezone. |
+| AI in Production | [Latest supplied LMS calendar](../REQUIREMENTS/OFFICIAL/ai-production-assignment-calendar-2026-10-03.md), [proposal brief](../REQUIREMENTS/OFFICIAL/ai-production-project-proposal-deliverable-lms.md) and [syllabus](../../COURSES/AI_IN_PRODUCTION/SYLLABUS/MAAI7501_Artificial_Intelligence_in_Production_Fall_2026-27.pdf). Eleven-section brief; proposal page limit, file format and project team size are not specified in the supplied notice. | 30 September 2026, 00:00 as displayed; display timezone is unspecified. |
+| Later individual capstone | [Programme rules](../REQUIREMENTS/OFFICIAL/maai-final-project-rules-2026.docx) and [supervision guidance](../REQUIREMENTS/OFFICIAL/manzoor-final-project-supervision-message.md). Committee approval controls the individual project scope and expectations. | No exact outreach or capstone submission date is supplied. |
 
 Both Fall courses have 14-week concurrent teaching plans; this does not mean fourteen weeks remain. Faculty requirements govern assessment; broader learning and product goals remain project choices.
 

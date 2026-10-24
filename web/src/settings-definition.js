@@ -98,8 +98,8 @@ export function academicRunPayload(values, allowedJobs = []) {
   };
 }
 export const architecture = {
-  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md',
-  sha256: '32895095fab71e81c1772d09042d3aa044a5e3ba6f165de6108ee51d3248faf2',
+  source: 'docs/reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md',
+  sha256: '027dad7fab9c387c424913c1900ede84bfca31089792d01e5f61475f7facdbfc',
   question: 'Under the same model, tools, information access and total operating budget, can an Adaptive Context Controller reduce incorrect agent actions caused by outdated, conflicting or unrelated context and improve usable sourcing outcomes compared with strong state-management and retrieval baselines?',
   roles: [
     ['Sourcing Brief Agent', 'Turn the internal request into a buyer-facing sourcing brief and the content for a supplier-facing request package.'],

@@ -24,4 +24,4 @@ Diagnosis may cost as much as rebuilding; native tasks may contain little interf
 
 [project.json](project.json) is this idea's maintained record. The app, full brief and these indexes are generated from it. Shared academic requirements and research direction are maintained once in [the common context](../../REQUIREMENTS/DECISION_CONTEXT.md).
 
-Browser shortlist choices are personal progress, saved and exportable in the app; they do not change this research record or select an assessment. Before using a result in a thesis, register its evidence and limitations in project.json. Selected assessment work belongs in [ACTIVE](../../ACTIVE/README.md) with its own contribution and faculty status.
+Browser shortlist choices are personal progress, saved and exportable in the app; they do not change this research record or select an assessment. Before using a result in a thesis, register its evidence and limitations in project.json. Selected assessment work belongs in [assessment boundaries](/docs/assessment-boundaries.md) with its own contribution and faculty status.

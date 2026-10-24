@@ -8,8 +8,8 @@ import {renderResearchMethods} from '../src/agents/research-methods.js';
 
 const root=new URL('../../',import.meta.url);
 
-test('main concepts and agent instructions reflect final current controls',()=>{
-  const html=readFileSync(new URL('five-agents-concepts.html',root),'utf8');
+test('historical concepts and current agent instructions retain durable research controls',()=>{
+  const html=readFileSync(new URL('docs/history/prototypes/five-agents-concepts.html',root),'utf8');
   const pages=JSON.parse(html.match(/<script[^>]*type="application\/json"[^>]*>([\s\S]*?)<\/script>/)[1]).pages;
   for(const key of ['research/map','research/explanation','team/map','team/explanation']){
     assert.match(pages[key].html,/Current implementation · automatic discovery/);

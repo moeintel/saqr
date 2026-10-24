@@ -1,0 +1,33 @@
+{
+  "cause": "Initial full web suite: 664 passed; two current-authority tests still selected v2.6.",
+  "scope": "Current assertions only; no production behavior change. Exact original files preserved.",
+  "changes": [
+    {
+      "path": "web/tests/integration-repairs.test.js",
+      "before_sha256": "03b1a7640b1854e958018b838499c8fbc3f7ce1a0d8196d6030b7ef53dac795d",
+      "after_sha256": "0ed5dbafea56a5b38e6da125347ff33fc9662c739dcd458f9a69f3c248dc0963",
+      "changes": [
+        {
+          "before": "/Locked Master Proposal v2\\.6/",
+          "after": "/Locked Master Proposal v2\\.7/"
+        },
+        {
+          "before": "SAQR_MASTER_PROPOSAL_V2_6_2026-10-23",
+          "after": "SAQR_MASTER_PROPOSAL_V2_7_2026-10-24"
+        }
+      ]
+    },
+    {
+      "path": "web/tests/settings-experience.test.js",
+      "before_sha256": "5bcaa1e69223f98f890c82a87154921be2da6c1a32c66b8790983c0a17b3574e",
+      "after_sha256": "3ed1df268632ab6cf7f5ae9d3913fa6f6bf943792b63346d2d58d141ea28acca",
+      "changes": [
+        {
+          "before": "new URL('../../docs/reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md',import.meta.url)",
+          "after": "new URL('../../'+architecture.source,import.meta.url)"
+        }
+      ]
+    }
+  ],
+  "failed_run": "web-tests.initial.log"
+}

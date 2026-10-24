@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync,existsSync} from 'node:fs';
+import {existsSync} from 'node:fs';
+import {readBeforeMasterMapAlignment as readFileSync} from './helpers/before-master-map-alignment.js';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 const root=new URL('../../',import.meta.url);

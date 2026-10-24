@@ -1,6 +1,6 @@
 # Saqr operating and recovery runbook
 
-Current source account · 24 October 2026. [Status](implementation-status.md) reports measured evidence; [Master v2.6](reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md) defines the approved proposal. This guide does not authorize a new live action or trial.
+Current source account · 24 October 2026. [Status](implementation-status.md) reports measured evidence; [Master v2.7](reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md) defines the approved proposal. This guide does not authorize a new live action or trial.
 
 ## Inspect before starting
 
@@ -87,3 +87,7 @@ The fixture-only command `PYTHONPATH=backend/src backend/.venv/bin/python script
 Shared admission defaults and immutable policy history are visible in Operations. A policy change is a separate native Release Owner action with an expected version and reason. Pre-case external intake without a data permission is blocked; direct intake remains usable. Real supplier messages, purchases, new collection, confidential/provider processing and GPU runs remain separately controlled.
 
 The four-policy study runner is an explicitly invoked Python tool, not an automatic queue action. Recorded episodes require a permitted Production dataset, an independently assigned current reviewer with native case access, and `dataset_source` naming the exact approved JSON bytes. The manifest's `case_input_digests` list must include the frozen native input digest for the prepared case. An unrelated permitted dataset, changed file, revoked assignment or missing member blocks dispatch. Every arm/repetition uses a fresh matched case; freeze those copies before the study. Native drafts remain proposed and unsent. Execution completion supplies no independent quality score.
+
+## Documentation and historical controls
+
+Use [Repository authority](REPOSITORY_AUTHORITY.md) for the five current documents and [History](history/README.md) for original approvals and evidence. The [preserved instruction journal](history/instructions/AGENTS_2026-10-24.md) retains every durable source, permission, accounting and buyer-authority invariant. Read the relevant sections before changing those areas. Its dated trial commands, action ceilings, deadlines and Start/Continue allowances grant no new execution authority; current native permissions and the latest bounded approval govern operation.

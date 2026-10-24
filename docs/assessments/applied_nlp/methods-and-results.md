@@ -4,7 +4,7 @@ Current software successor · 24 October 2026. Current-source offer/message summ
 
 The adopted study uses the existing four-way native retrieval comparison (BM25, hybrid, hybrid + TinyBERT, hybrid + larger MiniLM), frozen supplier recall@8/nDCG@8 and matched lexical controls. `evaluations/nlp/condition_study.py` adds the offline same-model direct/grounded condition comparison through the existing Model Service. Equal source prefixes, schema/output/time budgets and independent one-to-one semantic judgments isolate the treatment. Family F1, false critical claims and separate citation checks follow `evaluations/nlp/protocol.json`. Zero-gold assertions and failures cannot earn a pass.
 
-The configured model is `IFM/K2-Horizon-375B-A23B`; exact served revision/attestation, real permitted inventory, extraction target and independent reviewer remain pending. No real capture or independent result has run. The two final comparison tables therefore have no observed values yet. Moe deferred historical files and independent review until later.
+The configured model is `IFM/K2-Horizon-375B-A23B`; exact served revision/attestation, real permitted inventory, extraction target and independent reviewer remain pending. No real capture or independent result has run. The two final comparison tables therefore have no observed values yet. Abu Jafar deferred historical files and independent review until later.
 
 ## Historical development fixtures: methods, results and error analysis
 

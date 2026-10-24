@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: current Master/map alignment matches every reviewed successor and preserves locked sources
+ok 1 - current Master/map alignment matches every reviewed successor and preserves locked sources
+  ---
+  duration_ms: 94.563166
+  type: 'test'
+  ...
+# Subtest: all 98 map identities, choices, relationships and historical part percentages stay exact
+ok 2 - all 98 map identities, choices, relationships and historical part percentages stay exact
+  ---
+  duration_ms: 4.400042
+  type: 'test'
+  ...
+# Subtest: current Master and course map use the approved names without implying faculty approval
+ok 3 - current Master and course map use the approved names without implying faculty approval
+  ---
+  duration_ms: 2.148834
+  type: 'test'
+  ...
+# Subtest: current Master projections, catalogue links and map fingerprints identify the same exact source
+ok 4 - current Master projections, catalogue links and map fingerprints identify the same exact source
+  ---
+  duration_ms: 17.348917
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 151.759542

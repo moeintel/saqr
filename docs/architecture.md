@@ -1,6 +1,6 @@
 # Saqr architecture
 
-Current source account · 24 October 2026. Proposal: [Master v2.6](reference/SAQR_MASTER_PROPOSAL_V2_6_2026-10-23.md). Implementation evidence: [current status](implementation-status.md). This describes existing behavior and explicitly marks planned work.
+Current source account · 24 October 2026. Proposal: [Master v2.7](reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md). Implementation evidence: [current status](implementation-status.md). This describes existing behavior and explicitly marks planned work.
 
 ## One case, five roles, buyer authority
 
@@ -12,7 +12,7 @@ Current source account · 24 October 2026. Proposal: [Master v2.6](reference/SAQ
 
 Evidence gaps return to research or controlled questions. Buyer ambiguity returns to the buyer. A changed source or authority stops affected work. Recovery rechecks current state; it does not replay uncertain effects blindly.
 
-The current five-agent explanation is native app content under **About → Five agents** (`?view=about&section=agents`). The team and each specialist have Explanation and Architecture views. Settings reuses the same renderer while retaining its existing research permissions. All six maps follow the [locked architecture composition](design/architecture-style/index.html): one vertical flow, large headings, selective borders, meaningful branches and visible return routes. Technical component names have plain explanations. The original `five-agents-concepts.html` remains preserved history; the app no longer opens it. [Approval and verification](governance/implementation/native-five-agent-guide-2026-10-24/APPROVAL.json).
+The current five-agent explanation is native app content under **About → Five agents** (`?view=about&section=agents`). The team and each specialist have Explanation and Architecture views. Settings reuses the same renderer while retaining its existing research permissions. All six maps follow the [locked architecture composition](design/architecture-style/index.html): one vertical flow, large headings, selective borders, meaningful branches and visible return routes. Technical component names have plain explanations. The original [standalone five-agent predecessor](history/prototypes/five-agents-concepts.html) is preserved history; the native guide is the current explanation. [Approval and verification](governance/implementation/native-five-agent-guide-2026-10-24/APPROVAL.json).
 
 ## Shared operation and source controls
 

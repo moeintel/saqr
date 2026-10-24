@@ -1,0 +1,210 @@
+[
+  {
+    "id": "M01",
+    "title": "Create a successor version; retain v2.6",
+    "before": "**Reference version:** 2.6 · 23 October 2026.",
+    "after": "**Reference version:** 2.7 · 24 October 2026.",
+    "evidence": []
+  },
+  {
+    "id": "M02",
+    "title": "Preserve every locked predecessor",
+    "before": "**Reference control:** Active Master approved by Moe; v2.5 and all earlier archived references retain their original source, reader and lock bytes.",
+    "after": "**Reference control:** Active Master approved by Moe; v2.6 and all earlier references retain their original source, reader and lock bytes. This successor synchronizes dated facts and current records without changing the research questions, study counts, targets, budgets or release gates.",
+    "evidence": []
+  },
+  {
+    "id": "M03",
+    "title": "Identify the current snapshot and daily entry points",
+    "before": "**Adoption status:** Product reference approved by Moe. Faculty approval, empirical outcomes and live release are separate. Local hybrid retrieval and TinyBERT reranking are implemented and enabled for the separately approved local trial; independent quality promotion remains pending.",
+    "after": "**Adoption status:** Product reference approved by Moe. Faculty approval, empirical outcomes and live release are separate. Local hybrid retrieval and TinyBERT reranking are implemented and enabled for the separately approved local trial; independent quality promotion remains pending.\n\n**Record cutoff:** 24 October 2026. Use the [course map](/course-map.html) for the 98-topic reading path, the existing [30-slice plan](/docs/reviews/2026-10-23-course-plan-self-audit/plan.html) for approved work, and its [latest execution record](/docs/reviews/2026-10-24-course-runtime-completion/index.html) plus [implementation status](/docs/implementation-status.md) for progress. The map retains its explicitly dated 23 October four-part percentages; they are not a live completion measure. Current authenticated native records and the latest bounded approval govern operation.",
+    "evidence": [
+      "docs/REPOSITORY_AUTHORITY.md",
+      "docs/implementation-status.md"
+    ]
+  },
+  {
+    "id": "M04",
+    "title": "Separate academic scope from the local pilot and NLP benchmark",
+    "before": "Autonomous award, signing, purchasing, payment, broad ERP integration and unrestricted negotiation are outside that endpoint.",
+    "after": "Autonomous award, signing, purchasing, payment, broad ERP integration and unrestricted negotiation are outside that endpoint. The separately approved Saved-only Dubai research pilot and the adopted Applied NLP Dubai retrieval benchmark do not change the Abu Dhabi/English Production replay scope. They retain their own permissions, protocols and evidence boundaries.",
+    "evidence": [
+      "docs/assessments/applied_nlp/proposal-draft.md",
+      "docs/implementation-status.md"
+    ]
+  },
+  {
+    "id": "M05",
+    "title": "Retain the old role snapshot and add its current successor",
+    "before": "### Recorded implementation status · 19 October 2026",
+    "after": "### Historical role implementation snapshot · 19 October 2026",
+    "evidence": []
+  },
+  {
+    "id": "M06",
+    "title": "Record current language and sandbox boundaries",
+    "before": "Research first checks saved case material, the private directory and permitted public index. Gaps go to the buyer, supplier or a separately authorized finite collection job as appropriate. Research readiness requires current evidence and a complete final review; collection mechanics and evidence rules are retained in Technical note A.",
+    "after": "Research first checks saved case material, the private directory and permitted public index. Gaps go to the buyer, supplier or a separately authorized finite collection job as appropriate. Research readiness requires current evidence and a complete final review; collection mechanics and evidence rules are retained in Technical note A.\n\n**Current implementation · 24 October:** source-linked brief, offer and saved-message contracts, current-source buyer summaries and the existing sandbox paths are locally checked. The Saved-only research trial completed current review and returned Partial (§9). Independent all-five-role quality, live Outlook monitoring, automatic live replies/attachments, complete negotiation and final notices remain unproven or later work. The [current capability record](/docs/implementation-status.md) distinguishes delivered software from those gates.",
+    "evidence": [
+      "docs/implementation-status.md",
+      "docs/reviews/2026-10-24-course-runtime-completion/execution.json"
+    ]
+  },
+  {
+    "id": "M07",
+    "title": "Describe Compose as a target arrangement, not a validated image",
+    "before": "Docker Compose runs the FastAPI application and case worker from the same validated image on one CPU host. They share SQLite case records, documents, sandbox-mail records and usage receipts. FTS5/BM25 supplies passage search. The worker resumes due eligible work and coordinates handoffs, waiting and retries; the Model Service calls an external inference endpoint.",
+    "after": "The target Docker Compose arrangement uses the FastAPI application and case worker from one pinned application image on one CPU host. Common-image profiles are prepared; the actual image build and target-host validation remain pending. They share SQLite case records, documents, sandbox-mail records and usage receipts. FTS5/BM25 supplies passage search. The worker resumes due eligible work and coordinates handoffs, waiting and retries; the Model Service calls an external inference endpoint.",
+    "evidence": [
+      "docs/reviews/2026-10-24-course-runtime-completion/execution.json",
+      "docs/architecture.md"
+    ]
+  },
+  {
+    "id": "M08",
+    "title": "Update separate worker wiring without claiming deployment",
+    "before": "Collection runs separately in finite `collection` mode before case/model/mail runtime construction. That mode exists, but deployment wiring and rehearsal remain work. The optional finite `retrieval` mode is likewise separate, opens no case/model/mailbox, creates no recurring work and needs its own resource/deployment check.",
+    "after": "Collection runs separately in finite `collection` mode before case/model/mail runtime construction. Optional common-image Compose profiles for research, collection and retrieval are prepared. Actual target-host deployment and rehearsal remain pending. The finite `retrieval` mode remains separate, opens no case/model/mailbox and creates no recurring work. The development launcher starts only the API and ordinary case worker; separately supervised modes require explicit operating review.",
+    "evidence": [
+      "deploy/docker-compose.yml",
+      "docs/runbook.md"
+    ]
+  },
+  {
+    "id": "M09",
+    "title": "Record the configured model without inventing served-model attestation",
+    "before": "The current university IFM K2 API is the local reference connection.",
+    "after": "The current university IFM K2 API is the local reference connection, configured as `IFM/K2-Horizon-375B-A23B`. The 24 October authenticated model listing established reachability only; it did not establish the exact served revision or a new inference result.",
+    "evidence": [
+      "docs/governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json"
+    ]
+  },
+  {
+    "id": "M10",
+    "title": "Update confirmed class hardware and retain open experiment decisions",
+    "before": "Moe and Manzoor plan to test Saqr on two GPUs. The GPU models and memory, connection between them, model, engine, schedule and experiment allowance are not selected. Confirm these with Manzoor before freezing the comparison. Keep one replaceable runtime model behind Model Service and use permitted development tasks; class access does not authorize confidential processing.",
+    "after": "Moe and Manzoor plan to test Saqr on two A100 GPUs with 80 GB memory each, confirmed by Moe for planning. Actual machine access, the connection between GPUs, model/revision, serving engine, schedule and finite experiment allowance remain open. Confirm these with Manzoor before freezing the comparison. No GPU execution or performance result is established. Keep one replaceable runtime model behind Model Service and use permitted development tasks; class access does not authorize confidential processing.",
+    "evidence": [
+      "docs/reviews/2026-10-24-course-runtime-completion/execution.json"
+    ]
+  },
+  {
+    "id": "M11",
+    "title": "Separate implemented admission from unproven team fairness",
+    "before": "Retain the existing per-case budgets and saved worker queue. Before a shared pilot, record maximum pending jobs, active model requests and spend for each buyer/team, plus the shared service limit. Start with the oldest eligible due work within those limits and keep long jobs bounded, so one buyer cannot consume the whole allowance. Freeze the order and limits in the release manifest and test two permitted users with short and long jobs. These admission and fairness checks remain work to complete; a cluster scheduler or GPU-sharing service is not required.",
+    "after": "Retain the existing per-case budgets and saved worker queue. Shared native admission is implemented for model requests and finite collection/cache batches: the current conservative local policy permits one active item per account, two shared and ten pending per account, with a rolling 24-hour work allowance. Capacity and case-money reservations retain their separate accounting and current rights/source/configuration guards. These values are engineering choices, not measured capacity or spending authority.\n\nBefore a shared pilot, confirm genuine team membership, owners, per-buyer/team spend and a measured service limit. Start with the oldest eligible due work within the reviewed limits and keep long jobs bounded. Freeze ordering and limits in the release manifest and test permitted users with short and long jobs. Team membership and fairness validation remain gates; FIFO alone is not a starvation guarantee. No cluster scheduler or GPU-sharing service is required.",
+    "evidence": [
+      "docs/reviews/2026-10-24-course-runtime-completion/execution.json",
+      "docs/architecture.md"
+    ]
+  },
+  {
+    "id": "M12",
+    "title": "Record local readiness, durable drain and controlled upgrade",
+    "before": "Treat readiness separately from a running process. Before admitting model work, verify the case store, current configuration, ownership, usage recording and required model connection. During shutdown or update, stop new dispatch, save pending work, settle or retain uncertain in-flight usage and verify that the previous owner exited. A local Stop prevents new authorized work; it does not prove that an accepted remote request has stopped or that its charge disappeared. Reuse the existing release and recovery path rather than adding a second queue or ledger.",
+    "after": "Treat readiness separately from a running process. Authenticated local readiness, durable deployment drain, bounded shutdown and prior-owner checks are implemented. Local readiness checks store, identity, configuration, ownership, accounting and admission without probing the provider; remote readiness stays unknown. During shutdown or update, close new dispatch across every applicable writer, save pending work, settle or retain uncertain in-flight usage and verify that the previous owner exited. A local Stop does not prove remote cancellation or remove a charge. Target-host load, readiness and recovery acceptance remain pending.\n\nThe separately approved 24 October local upgrade verified coordinated backup/restore, migrated the stopped instance to `030_runtime_controls`, activated operating configuration 11 and restarted API, research and retrieval services. Local dispatch resumed under explicit approval. Collection and case-delivery workers stayed stopped; live collection, supplier messages and purchases remain disabled. This is a dated local result, not target-host deployment or authority for another action. [Sanitized instance record](/docs/governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json).",
+    "evidence": [
+      "docs/runbook.md",
+      "docs/governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json"
+    ]
+  },
+  {
+    "id": "M13",
+    "title": "Distinguish executable study policies from actual research runs",
+    "before": "The main study is **20 cases × 4 variants × 3 repeats = 240 runs**. Assessment, repair, reconsideration, verification, retries and uncertain consumption count. Report each variant’s outcomes, paired case differences, intervals and failures, clustering repeated runs by case.",
+    "after": "The main study is **20 cases × 4 variants × 3 repeats = 240 runs**. Assessment, repair, reconsideration, verification, retries and uncertain consumption count. Report each variant’s outcomes, paired case differences, intervals and failures, clustering repeated runs by case.\n\n**Implementation · 24 October:** all four finite policies have executable paths through common native tools and the accounted Model Service, with distinct fixed-order, selected-tool, full-refresh and selective ACC behavior checked locally. The 240 main runs have not been performed. Permitted grouped cases, independent labels/reviewer custody, calibration/freeze, model attestation, actual target resources and a finite run allowance remain prerequisites. Authored fixtures and software checks supply no independent quality score.",
+    "evidence": [
+      "docs/reviews/2026-10-24-course-runtime-completion/execution.json",
+      "evaluations/acc/variants.json"
+    ]
+  },
+  {
+    "id": "M14",
+    "title": "Preserve failed trials and add the final measured result",
+    "before": "A recorded Saved-only request/candidate test on 23 October failed to establish a complete current research review; its [measured result](/docs/governance/implementation/request-candidate-contract-2026-10-23/MEASURED_RESULT.json) retains zero of four material review items settled and no handover. This is a different investigation from the earlier partial review, whose progress remains historical. The subsequent [declared-record draft repair](/docs/reviews/2026-10-23-draft-records/index.html) is implemented, with its real-model outcome still pending at this proposal cut-off. Engineering checks, one valid draft or a partly reviewed report do not establish a completed research task, independent relevance gains or production readiness.",
+    "after": "The earlier Saved-only request/candidate test on 23 October failed to establish a complete current research review; its [measured result](/docs/governance/implementation/request-candidate-contract-2026-10-23/MEASURED_RESULT.json) retains zero of four material review items settled and no handover. The earlier 24/33 review and its timeout remain separate dated history. Neither record is rewritten.\n\nThe subsequent [declared-record draft repair](/docs/reviews/2026-10-23-draft-records/index.html) passed its bounded Saved-only functional trial: **26/26 material statements received complete current text-support review**, and the native outcome was **Partial / diminishing returns**. It retained two public proposals and two separately marked local leads. Five suitable suppliers were not established; no supplier was qualified and handover was unavailable. [Exact measured result](/docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json). This proves the bounded saved-source functional flow, not independent review accuracy, retrieval benefit, current market coverage or a complete live buyer case.\n\nThe 24 October course execution records 15 bounded software/baseline slices complete, four partial, nine requiring resources, one prepared and one verifying existing controls. The later source-of-truth reconciliation recorded 1,884 backend and 663 web tests, plus syntax/build; these are dated engineering checks. Historical failed attempts, unknown usage, original allowances and locked evidence remain preserved. [Execution record](/docs/reviews/2026-10-24-course-runtime-completion/index.html); [reconciliation checks](/docs/governance/implementation/source-truth-reconciliation-2026-10-24/FINAL_AUDIT.json).",
+    "evidence": [
+      "docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json",
+      "docs/governance/implementation/source-truth-reconciliation-2026-10-24/FINAL_AUDIT.json"
+    ]
+  },
+  {
+    "id": "M15",
+    "title": "Explain the existing provider-data guard without granting permission",
+    "before": "Requests can contain employee information, supplier contacts and confidential commercial terms. The data owner must approve data classes, uses, users and processors before confidential dispatch. Until then, use only permitted constructed or appropriately redacted inputs. Current retention settings record policy; they do not prove automated deletion.",
+    "after": "Requests can contain employee information, supplier contacts and confidential commercial terms. Recorded case-data requests require a current Data Owner approval naming the exact current case-source digest, receiving service, task, finite expiry and terms/use statement. The shared Model Service now checks that approval and native access before external dispatch and publication; source, actor, task, recipient or expiry changes stop the request. Case access and redaction alone do not authorize external processing. Constructed fixtures retain their explicit fixture exception. Market Research additionally keeps its narrower local-only private-context boundary. Actual source/provider terms and current native permission remain required; this proposal creates neither. Current retention settings record policy; they do not prove automated deletion.",
+    "evidence": [
+      "docs/architecture.md",
+      "backend/README.md",
+      "docs/REPOSITORY_AUTHORITY.md"
+    ]
+  },
+  {
+    "id": "M16",
+    "title": "Align the relationship to the adopted separate NLP proposal",
+    "before": "Applied NLP independently compares lexical versus semantic/hybrid retrieval, direct versus evidence-constrained extraction, and prompted relation/condition interpretation against independent labels. Begin with prompts/record format. A small supervised classifier or reranker requires suitable labels, resources and measured need; it is not the active retrieval build or K2 sourcing-model SFT/DPO.\n\nUse permitted fixed documents/replayed messages, a labelling guide, grouped train/development/test splits, simpler baselines and error analysis. The study can run without live email or the Production runtime. Production can independently test structured events with a fixed language component, but serving quality/latency/cost still need real-model measurements. Attribute any cross-assessment/capstone reuse under faculty conditions. This section describes the relationship; the separate course text is unchanged.",
+    "after": "The [Applied NLP working proposal adopted on 24 October](/docs/assessments/applied_nlp/proposal-draft.md) independently evaluates supplier retrieval and quotation-condition interpretation. Retrieval compares BM25, hybrid, hybrid + TinyBERT and hybrid + the larger MiniLM reranker with the existing matched lexical controls. The MiniLM reranker is distinct from the MiniLM encoder. Quotation interpretation compares direct and source-constrained K2 methods on identical documents, schemas and finite budgets; deterministic table copying and arithmetic are not claimed as model extraction.\n\nThe three main measures are supplier recall@8, nDCG@8 and family-macro critical-condition F1, under the existing [frozen protocol](/evaluations/nlp/protocol.json). Recall/nDCG use the first eight source records per collection with duplicate suppliers receiving no extra credit; the relevant-supplier denominator is the frozen permitted collection, not the entire market. Retrieval retains 50 independently judged families, 20 development and 30 held out, with two grouped paraphrases each. Historical quotation cases must match the declared study scope or be reported separately; 50 retrieval families do not imply 50 available historical quotation cases.\n\nUse permitted fixed documents/replayed messages, independent labels, grouped splits, retained disagreements and error analysis. Exact served-model attestation, actual historical files and independent reviewer participation remain pending; no independent quality result is claimed. The separate five-heading proposal, thresholds, cutoffs, PDFs and custody remain authoritative for that assessment and are not revised by this synchronization. Live correspondence, the separate class GPU exercise and new training remain outside that NLP study. Cross-assessment reuse still requires faculty conditions and attribution.",
+    "evidence": [
+      "docs/assessments/applied_nlp/proposal-draft.md",
+      "evaluations/nlp/protocol.json"
+    ]
+  },
+  {
+    "id": "M17",
+    "title": "Link one existing backlog and its current progress",
+    "before": "Hybrid retrieval and TinyBERT reranking are implemented and enabled for the approved local trial. Independent quality promotion, target deployment and full cost evidence remain pending. Checked-in examples remain BM25/off; class experiments, live communication and later training retain their separate resources and release gates.",
+    "after": "Hybrid retrieval and TinyBERT reranking are implemented and enabled for the approved local trial. Independent quality promotion, target deployment and full cost evidence remain pending. Checked-in examples remain BM25/off; class experiments, live communication and later training retain their separate resources and release gates.\n\nUse the existing [10-workstream, 30-slice plan](/docs/reviews/2026-10-23-course-plan-self-audit/plan.html) and [24 October execution successor](/docs/reviews/2026-10-24-course-runtime-completion/index.html) rather than creating another backlog. The 98-topic map is the course reading path; its dated part percentages are distinct from those execution states. Historical files and independent review were deferred by Moe; dependent quality work remains open rather than complete. No trial, run, purchase, export or deployment follows from this proposal revision.",
+    "evidence": [
+      "docs/implementation-status.md"
+    ]
+  },
+  {
+    "id": "M18",
+    "title": "Identify current configuration separately from the old model-card scenario",
+    "before": "The candidate is **Institute of Foundation Models K2 Horizon**, not a substitute Kimi tariff/benchmark. The [IFM model card](https://huggingface.co/IFM/K2-Horizon-7B) describes OpenAI-compatible serving, and [Hugging Face custom containers](https://huggingface.co/docs/inference-endpoints/en/guides/custom_container) provide a deployment route. Validate their actual combination.",
+    "after": "The local reference is **Institute of Foundation Models K2 Horizon**, configured as `IFM/K2-Horizon-375B-A23B`; exact served revision, licence and deployment attestation remain unverified. The older [IFM 7B model card](https://huggingface.co/IFM/K2-Horizon-7B) and [Hugging Face custom-container route](https://huggingface.co/docs/inference-endpoints/en/guides/custom_container) belong to the preserved 20 October alternative and cost scenario, not proof that the current API serves that 7B checkpoint. Validate any chosen combination under its own manifest.",
+    "evidence": [
+      "docs/governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json",
+      "docs/assessments/applied_nlp/proposal-draft.md"
+    ]
+  },
+  {
+    "id": "M19",
+    "title": "Cover every writer in the backup boundary",
+    "before": "Before migration, drain both writers and verify exit.",
+    "after": "Before migration, coordinate and drain every applicable API, case, research, collection and retrieval writer, preserve active/uncertain work and verify actual owner exit.",
+    "evidence": [
+      "docs/runbook.md"
+    ]
+  },
+  {
+    "id": "M20",
+    "title": "State the timing view exists and retain historical unknowns",
+    "before": "Usage Analyst exposes only authorized totals/attempts. Separate local, replay, live and not-sent work; preserve unknown usage and count reasoning/cache subsets only once. Join existing records by case and task to distinguish queueing, source handling, model calls and external buyer/supplier waiting.",
+    "after": "Usage Analyst exposes only authorized totals/attempts and now includes content-free native case timing/accounting. Separate local, replay, live and not-sent work; preserve unknown usage and count reasoning/cache subsets only once. New intervals distinguish queueing, source handling, model calls, workflow and recorded waits. Earlier missing timing remains unknown, overlapping intervals are not added twice, and actual supplier waiting plus host/source/reviewer costs remain incomplete.",
+    "evidence": [
+      "docs/architecture.md",
+      "docs/reviews/2026-10-24-course-runtime-completion/execution.json"
+    ]
+  },
+  {
+    "id": "M21",
+    "title": "Describe reranking tools as implemented with quality still pending",
+    "before": "Planned reranking compares matched lexical ± reranking and matched hybrid ± reranking, retaining BM25 as a reference.",
+    "after": "The implemented offline comparison tools retain BM25, hybrid, hybrid + TinyBERT and hybrid + the larger MiniLM reranker, with matched lexical/equal-window controls. Execution tools do not establish independent benefit. The adopted NLP scorecard is identified in §12; the existing independent-label and promotion protocol remains unchanged.",
+    "evidence": [
+      "docs/assessments/applied_nlp/proposal-draft.md",
+      "docs/reviews/2026-10-20-dubai-photography-benchmark-tools/index.html"
+    ]
+  },
+  {
+    "id": "M22",
+    "title": "Replace the old global implementation cutoff with current evidence",
+    "before": "Implementation status is based on the dated 19 October records: [architecture](/docs/architecture.md), [internal directory](/docs/reviews/2026-10-19-internal-supplier-directory/index.html), [index-first research](/docs/reviews/2026-10-19-index-first-research-implementation/index.html) and [hybrid experiment](/docs/reviews/2026-10-19-hybrid-search-implementation/index.html). Those records establish local behavior and release gates, not live supplier outcomes or market benefit.",
+    "after": "Current implementation/status cutoff is 24 October 2026: [architecture](/docs/architecture.md), [implementation status](/docs/implementation-status.md), [runbook](/docs/runbook.md), [course execution](/docs/reviews/2026-10-24-course-runtime-completion/index.html), [final Saved-only result](/docs/governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json) and [sanitized local instance](/docs/governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json). The dated [internal directory](/docs/reviews/2026-10-19-internal-supplier-directory/index.html), [index-first](/docs/reviews/2026-10-19-index-first-research-implementation/index.html) and [hybrid](/docs/reviews/2026-10-19-hybrid-search-implementation/index.html) records retain their original scope and failures. These records establish bounded local behavior, not independent sourcing quality, live supplier outcomes or target-host readiness.",
+    "evidence": [
+      "docs/implementation-status.md",
+      "docs/REPOSITORY_AUTHORITY.md"
+    ]
+  }
+]

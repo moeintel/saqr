@@ -1,6 +1,6 @@
 // Exact approved predecessors for chronological tests; current sources have direct checks.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeMasterMapAlignment as readFileSync} from './before-master-map-alignment.js';
 import {createHash} from 'node:crypto';
 import {relative,resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
