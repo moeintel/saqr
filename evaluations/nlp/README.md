@@ -32,4 +32,6 @@ A shuffled anonymous review pack withholds arm labels. The custodian retains the
 PYTHONPATH=backend/src backend/.venv/bin/python evaluations/nlp/run.py
 ```
 
+The historical command above overwrites the published `results/development_results.json`; it has no output-path flag. Do not run it in this checkout as a routine documentation check. Use the repository test suite, or rerun a separately isolated copy with its fixture data while preserving the original result.
+
 They do not execute the actual MiniLM/TinyBERT/K2 study. Do not report those results as independent sourcing quality. See the assessment data card for exact annotation and scope limits.

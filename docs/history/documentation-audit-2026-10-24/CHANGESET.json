@@ -1,0 +1,61 @@
+{
+  "purpose": "Exact predecessors for the documentation cleanup; grants no runtime or study authority.",
+  "baseline_head": "2916301fe3d718bc0993afda64e33163af14cbec",
+  "files": {
+    "README.md": {
+      "before": "569a5c3a7858da11414e5cdc9129d37f07524f7ec1b8ab19207a06cb425fdcfb",
+      "after": "999ce96c31d2bd5a4287ed38fe43d2b8d3d733c6ed5c7bad52a5c86606ab351b"
+    },
+    "backend/README.md": {
+      "before": "02452f8e4fc115e9b74c1fce726d891d21d00a3f3c681523cdd8ce466aa2bb62",
+      "after": "075b0ec077f0960831472fd0c27a8fad543866aed012f53c1d5ef04903b2162a"
+    },
+    ".env.example": {
+      "before": "356e9aa82db248335309db0d63629cefa85f3a24d462bc06f1f43f1978f51e51",
+      "after": "99e4a5a5f872f25dce708bde1395ac8909a8f5bfeee6cda65254af9aa2f50ac5"
+    },
+    "docs/runbook.md": {
+      "before": "f41e49d898c65bfc1326f835383bc32dcec69c133d1546ce3f9d91f2beaaf373",
+      "after": "32064f26c5ecfe463a9f3dbea6c0e9c948eabed9b7cec9fc9ad47f84f98593aa"
+    },
+    "evaluations/system/README.md": {
+      "before": "cd3ec268464e46f0af49d12db864de315500a880232f3bbc997f122636fb6d94",
+      "after": "25bc011769d5bb4eacbe86919743f937654996fe52ef7b62bcec4840726c5f89"
+    },
+    "evaluations/nlp/README.md": {
+      "before": "36d40396189a496bc64cab6996e30e19909384d80fbef04a865f6258501bb298",
+      "after": "805e105c781423202fa30fc8dc757821a5d862e87ca81aa82ad82bd9594054d6"
+    },
+    "docs/assessments/applied_nlp/methods-and-results.md": {
+      "before": "029e6510df40f3145a2ae2319a599cf29a625d6aa012f332f8adf7cb1b554830",
+      "after": "e720384a16707bcc398a7474ff8e1db3bb4990b1a97884d56dd4a8f365a86304"
+    },
+    "web/tests/helpers/before-master-map-alignment.js": {
+      "before": "100e8e9972e7ef794cd4d629ff2edea4e084c5b691391d62924593c46cc713f9",
+      "after": "cad36910e76842c3263c2b84fa654169f240c1b266dffc46d5669ab455817d7d"
+    },
+    "web/tests/master-map-alignment.test.js": {
+      "before": "583e2f9bfb36461ab16940be1b1ca35b5b26545adf0c0d61599d9c1f1d99f469",
+      "after": "9488017f068c7f0312c7282f896c142e185ee5194022c6aa6a2452ee06c58037"
+    },
+    "docs/course-map/2026-10-24/map.json": {
+      "before": "c87a138357f9759e6145bd545c81bd5f82e8afbc138ed211a8574749d80d7b75",
+      "after": "095bb48ac5a78b8f0d9a77ef89c516dbfe331ae40ef7605b79b60ad39a8db416"
+    }
+  },
+  "new_files": {
+    "web/tests/helpers/before-documentation-audit.js": "0f0428e212ef0de390842ad465837df910c244714f5dc65a0f40da662fb9b978"
+  },
+  "checkpoint": {
+    "path": "docs/history/documentation-audit-2026-10-24/checkpoint.json.gz",
+    "sha256": "9e778d4cd491cd402760b28dfecfc9a02b73f220125a39c8e8828c99ee42612d"
+  },
+  "exclusions": [
+    "runtime/application behavior",
+    "locked proposals/protocols/exports",
+    "old governance bytes",
+    "course topic data, percentages and choices",
+    "UI and navigation",
+    "CI wiring"
+  ]
+}

@@ -10,6 +10,8 @@ Current source account · 24 October 2026. [Status](implementation-status.md) re
 
 ## Development launcher
 
+The app serves `/course-map.html` on the same origin; it no longer needs the separate preview server. Published source links require the existing authenticated session. Legacy `/proposal-pdfs/`, `/PROJECTS/`, `/COURSES/` and `/web/src/` paths redirect to their existing files. In non-production, `/docs` and `/redoc` open the generated `/openapi.json` reference under the unchanged content policy. Existing running services pick up backend route changes only at their next separately authorized restart.
+
 From the repository root, `just setup` prepares the environment and `just dev` starts API plus ordinary case worker. It loads the ignored root `.env`; direct backend commands do not. Open `http://127.0.0.1:4310`.
 
 `GET /api/health` reports API health and identity configuration. It does not prove model availability, research-worker capacity, source readiness, durable drain or production readiness. The launcher must say API health passed, not that the whole system is ready.
@@ -22,8 +24,8 @@ From the repository root, `just setup` prepares the environment and `just dev` s
 |---|---|---|
 | Default case worker | Durable case recovery and sandbox outbox | Reconcile uncertain effects before another delivery |
 | Research `--mode research --queued` | Resume saved authorized research | Existing parent/version/rights/deadline/allowance; no new recurring job |
-| Collection `--mode collection` | Explicit finite permitted public acquisition | No model/private case/mailbox; original finite job bounds |
-| Retrieval `--mode retrieval` | Explicit finite encoder/cache work | Reviewed local artifacts, native rights, sealed publication and cumulative usage |
+| Collection `--mode collection` with exactly one of `--queued` or `--job-id <id>` | Explicit finite permitted public acquisition | No model/private case/mailbox; original finite job bounds |
+| Retrieval `--mode retrieval` with exactly one of `--queued` or `--job-id <id>` | Explicit finite encoder/cache work | Reviewed local artifacts, native rights, sealed publication and cumulative usage |
 
 The CLI's explicit-job and queue flags determine admission; review `worker.py` before changing service wiring. Compose starts API and case worker by default; explicit research, collection and retrieval profiles reuse the same selected image. Local readiness/drain and isolated failure/restore checks exist in source. An actual built image and target-host supervision/resource rehearsal are still release gates.
 
@@ -32,7 +34,7 @@ The CLI's explicit-job and queue flags determine admission; review `worker.py` b
 - **Local username mode:** loopback-only, single process, existing personal account/session. OS-owner TTY setup/reset only; never enter passwords in command arguments, environment, chat or logs. No copied case/Operator grants.
 - **Development mode:** clearly labelled loopback identity for development fixtures. It is not the local personal-login mode and cannot be used for shared hosting.
 - **Production/OIDC path:** configured issuer/client/redirect/secret, secure cookie and target HTTPS are required. Native role and case grants remain separate. Target-host operation is unproven.
-- **Configuration:** use reviewed versioned activation. Do not copy a private config into Git, widen access, or infer live state from `config/current-scope.json`.
+- **Configuration:** use reviewed versioned activation. The [backend setup guide](../backend/README.md#setup-and-configuration) owns process inputs, path resolution and environment loading. Do not copy a private config into Git, widen access, or infer live state from `config/current-scope.json`.
 
 ## Confidential data and model services
 

@@ -12,13 +12,7 @@ These are the small authored fixture methods, not the current application retrie
 
 ## Reproduce
 
-From the repository root:
-
-```bash
-PYTHONPATH=backend/src backend/.venv/bin/python evaluations/nlp/run.py
-```
-
-The machine-readable output is `evaluations/nlp/results/development_results.json`.
+The historical runner is `evaluations/nlp/run.py`; its published output is `evaluations/nlp/results/development_results.json`. Follow the [evaluation guide](../../../evaluations/nlp/README.md#historical-fixture-runner) for reproduction. The default command overwrites that published result, so use the repository tests for routine verification or an isolated fixture copy for a new run.
 
 ## Methods
 

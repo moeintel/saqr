@@ -157,8 +157,8 @@ def create_app(
         title="Saqr",
         description="Autonomous Sourcing Intelligence — buyer-controlled sourcing workflow",
         version="0.1.0",
-        docs_url=None if resolved_auth_settings.environment == "production" else "/docs",
-        redoc_url=None if resolved_auth_settings.environment == "production" else "/redoc",
+        docs_url=None,
+        redoc_url=None,
         openapi_url=None if resolved_auth_settings.environment == "production" else "/openapi.json",
     )
     app.state.database = database
@@ -1561,6 +1561,11 @@ def create_app(
         def index() -> FileResponse:
             return FileResponse(static_path / "index.html")
 
+    from saqr.api.documentation import install_documentation_routes
+    install_documentation_routes(
+        app, ROOT, static_path,
+        api_reference=resolved_auth_settings.environment != "production",
+    )
     return app
 
 

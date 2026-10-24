@@ -28,6 +28,8 @@ The active [Master v2.7](docs/reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md)
 
 ## Local development
 
+Install `just` and `uv` and use Python ≥3.12 whose SQLite binding is ≥3.51.3 with FTS5. See [backend setup and configuration](backend/README.md#setup-and-configuration) for the prerequisite check, environment loading and the Node.js version used for web validation.
+
 ```sh
 just setup
 just dev
@@ -48,6 +50,6 @@ Fixture evaluation tools are described in the runbook. Tests do not establish in
 
 ## Code owners
 
-`web/src/` owns the buyer interface; `workflows/` owns actions and recovery; `storage/` owns durable records; `controls/` owns access, authority and budgets; `model_service/` owns external/local model interfaces; `agents/` and `language/` own commercial and language operations; `context/` owns context assessment and ACC choices. [Detailed boundaries](docs/architecture.md).
+`web/src/` owns the buyer interface. Under `backend/src/saqr/`, `workflows/` owns actions and recovery; `storage/` owns durable records; `controls/` owns access, authority and budgets; `model_service/` owns external/local model interfaces; `agents/` and `language/` own commercial and language operations; `context/` owns context assessment and ACC choices. [Detailed boundaries](docs/architecture.md).
 
 The previous README is preserved [byte-for-byte](docs/archive/2026-10-23-before-whole-system-cleanup/README.md). Dated reviews and governance receipts remain historical evidence; their old “current” labels are not new operating instructions.

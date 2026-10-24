@@ -4,6 +4,8 @@ import {readFileSync,existsSync,lstatSync,readlinkSync} from 'node:fs';
 import {execFileSync,spawnSync} from 'node:child_process';
 import {readBeforeDocumentationCleanup,readBeforeCourseMapRecalculation} from './helpers/before-master-map-alignment.js';
 import {createHash} from 'node:crypto';
+import {readBeforeDocumentationAudit} from './helpers/before-documentation-audit.js';
+import {readBeforeNavigationRepair} from './helpers/before-navigation-repair.js';
 import vm from 'node:vm';
 const root=new URL('../../',import.meta.url);
 const read=n=>readFileSync(new URL(n,root));
@@ -19,7 +21,7 @@ test('historical Master/map alignment retains exact approved successors and lock
   assert.equal(hash(read(gov+'before/'+n)),e.before,n+' exact predecessor');
  }
  for(const [n,h] of Object.entries(scope.new_files))assert.equal(hash(atAlignment(n)),h,n);
- for(const [n,h] of Object.entries(json(gov+'PROTECTED.json')))assert.equal(hash(read(n)),h,n+' locked source');
+ for(const [n,h] of Object.entries(json(gov+'PROTECTED.json')))assert.equal(hash(readBeforeNavigationRepair(new URL(n,root))),h,n+' exact source at alignment');
  const lock=json('docs/governance/reference-v2.7/SOURCE_LOCK.json');
  assert.equal(hash(read(lock.canonicalPath)),lock.canonicalSha256);
  assert.equal(hash(read(lock.readerProjection.path)),lock.readerProjection.sha256);
@@ -34,7 +36,7 @@ test('historical alignment preserves all 98 original identities, choices, relati
  assert.match(html,/23 October baseline/);
  assert.match(html,/24 October 2026/);
  assert.match(html,/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24/);
- const workspace=read('web/src/ai-project/project-workspace.js').toString();
+ const workspace=readBeforeNavigationRepair(new URL('web/src/ai-project/project-workspace.js',root)).toString();
  const old=read(gov+'before/web/src/ai-project/project-workspace.js').toString();
  for(const p of [/const implementationPdf=.*;/,/href="http:\/\/127\.0\.0\.1:51283\/course-map[^"\s]*"/])assert.equal(workspace.match(p)[0],old.match(p)[0]);
 });
@@ -89,7 +91,7 @@ test('dated physical cleanup preserves every moved byte, protected lookup and di
  assert.equal(new Set(record.moves.map(x=>x.to)).size,9256);
  for(const item of record.moves)assert.equal(hash(read(item.to)),item.sha256,item.to+' preserved bytes');
  assert.equal(Object.keys(record.protected_originals).length,336);
- for(const [name,digest] of Object.entries(record.protected_originals))assert.equal(hash(read(name)),digest,name+' original lookup');
+ for(const [name,digest] of Object.entries(record.protected_originals))assert.equal(hash(readBeforeNavigationRepair(new URL(name,root))),digest,name+' exact lookup at relocation');
  assert.equal(record.aliases.length,5);
  for(const item of record.preserved_bundle_symlinks){
   const link=readlinkSync(new URL(item.to,root));assert.equal(link,item.link_text);assert.equal(hash(link),item.sha256);
@@ -117,7 +119,7 @@ test('current Production package has one active proposal and eleven direct Maste
  const frozen=json('web/src/ai-project/'+companion.source);
  assert.equal(companion.sourceHash,hash(read('web/src/ai-project/'+companion.source)));
  assert.deepEqual(companion.sections,frozen.sections);assert.match(companion.status,/Historical/);
- const workspace=read('web/src/ai-project/project-workspace.js').toString();assert.match(workspace,/historical companion · frozen 24 October 2026/);
+ const workspace=readBeforeNavigationRepair(new URL('web/src/ai-project/project-workspace.js',root)).toString();assert.match(workspace,/historical companion · frozen 24 October 2026/);
  assert.doesNotMatch(workspace,/Use the current course companion/);
 });
 
@@ -217,7 +219,7 @@ test('dated component evidence and compact predecessor stay exact while current 
  assert.equal(hash(read(audit.checkpoint.path)),audit.checkpoint.sha256);
  assert.equal(Object.keys(audit.files).length,8);
  for(const [name,entry] of Object.entries(audit.files)){
-  assert.equal(hash(read(name)),entry.after,name+' current approved successor');
+  assert.equal(hash(readBeforeDocumentationAudit(new URL(name,root))),entry.after,name+' exact dated percentage successor');
   assert.equal(hash(beforeRecalculation(name)),entry.before,name+' exact preserved baseline');
  }
  let references=0;

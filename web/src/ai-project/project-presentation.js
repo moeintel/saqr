@@ -75,7 +75,7 @@
     const full=idea.completeProposal;if(!full)return '';
     if(full.format==='approved-master-v2'){
       // IDs are local to this document; the unchanged course draft shares its source fragments.
-      const referenceBase=full.referenceBaseURL?new URL('docs/',full.referenceBaseURL).href:'/docs/';
+      const referenceBase='/docs/';
       const body=html=>html.replace(/\bid="([^"]+)"/g,'id="master-v2-$1"').replace(/href="#([^"]+)"/g,'href="#master-v2-$1"').replace(/href="\/docs\//g,`href="${esc(referenceBase)}`);
       const heading=(number,title)=>`<h2 id="proposal-section-${number}" tabindex="-1" data-proposal-level="2"><span class="proposal-section-number">${number<=full.sections.length?number+'.':''}</span> <span class="proposal-section-title">${esc(title)}</span></h2>`;
       const sections=full.sections.map(section=>`${heading(section.number,section.title)}${body(section.html)}`).join('');
