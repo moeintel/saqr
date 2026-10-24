@@ -18,6 +18,8 @@ An authenticated request to the remote provider's model listing succeeded and li
 
 ## Current evidence
 
+The navigation repair serves the course map and its published source/assets on the app's origin and restores compatibility URLs for existing PDFs and project sources. Source responses use the existing authenticated API boundary. Historical records, export bytes, course coverage and saved choices are preserved; this source change does not restart the running local instance or establish container/target-host validation.
+
 The five-agent guide is integrated into About, with one explanation and one architecture view for the team and each specialist. Settings uses the same guide. The six maps use the locked 21 October architecture style, and the AI project entry opens the app page in the same tab. This is a presentation change; collection, supplier messaging, purchases, permissions and research results are unchanged. [Bounded approval](governance/implementation/native-five-agent-guide-2026-10-24/APPROVAL.json).
 
 The [last bounded Saved-only research test](governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json) passed functional validation: **26/26 material statements supported by complete, current model review**. It returned **Partial** with two public proposals and two local leads. Handover was unavailable. This does not establish independent human agreement, five suitable suppliers, qualification, availability, commercial terms or a complete live case.

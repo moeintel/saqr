@@ -32,6 +32,8 @@ The [execution successor](reviews/2026-10-24-course-runtime-completion/index.htm
 
 ## Execution ownership
 
+App document navigation uses an explicit list of published repository files. The course map and source links resolve through authenticated, read-only `/api/documentation/` responses on the app's own origin. Legacy PDF/project paths redirect to the existing web assets. Private runtime folders and directory browsing are not published; historical bodies and export bytes remain unchanged.
+
 | Owner | Responsibility | Main source |
 |---|---|---|
 | API | Authenticated reads and commands; native permission/version checks | `backend/src/saqr/api/app.py` |

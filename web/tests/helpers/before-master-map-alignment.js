@@ -1,6 +1,6 @@
 // Exact named predecessors for chronological approval tests. Current semantics use real fs.
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readBeforeDocumentationAudit as readFileSync} from './before-documentation-audit.js';
 import {createHash} from 'node:crypto';
 import {gunzipSync} from 'node:zlib';
 import {relative,resolve} from 'node:path';

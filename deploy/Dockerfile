@@ -17,9 +17,12 @@ RUN python -c "import sqlite3; assert sqlite3.sqlite_version_info == (3,51,3), s
 WORKDIR /app
 COPY backend /app/backend
 COPY web /app/web
+COPY course-map.html README.md AGENTS.md /app/
 COPY config /app/config
 COPY docs /app/docs
 COPY evaluations /app/evaluations
+COPY tests /app/tests
+COPY deploy/README.md deploy/docker-compose.yml /app/deploy/
 COPY deploy/requirements.lock /app/requirements.lock
 RUN pip install --no-cache-dir --require-hashes -r /app/requirements.lock \
     && pip install --no-cache-dir --no-deps /app/backend

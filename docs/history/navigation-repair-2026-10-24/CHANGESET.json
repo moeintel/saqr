@@ -1,0 +1,100 @@
+{
+  "date": "2026-10-24",
+  "approval": {
+    "source": "Direct user instruction",
+    "verbatim": "Fix the remaining old PDF links and app navigation issues too. Keep the historical files intact."
+  },
+  "files": {
+    ".dockerignore": {
+      "before": "5d8c3e254afb8f10a5f126053b7977cedba8646463cec9e64e31fe5fa22ae05b",
+      "after": "410df8860dc0c23b2499e7f342543bd7eb7d64baa6f24b5a79ff0d58de6e77ad"
+    },
+    "AGENTS.md": {
+      "before": "d01b15c4b6b5eb1cb2a003a33b5e8e09d5a3cf755eeaed0d6812e12f8ca8d386",
+      "after": "5e9b222e375f32d573d0f973445dc46f9acd4ef502c7f9f7022f79095608c065"
+    },
+    "backend/README.md": {
+      "before": "075b0ec077f0960831472fd0c27a8fad543866aed012f53c1d5ef04903b2162a",
+      "after": "8a9c02f2599c54aa5e63c6873be4b7587a718feec24362515f8a0a47d7a557ec"
+    },
+    "backend/src/saqr/api/app.py": {
+      "before": "7c0e2255ed3952c34b7be2260a983ca73ee767bfbbd386c170062ac997f4bcc5",
+      "after": "480f267f831da44f935400c4eed230ae60ff8aa981ead7955b6c9fd1f1d0a711"
+    },
+    "deploy/Dockerfile": {
+      "before": "d2cab320be70c956acfc09dde572700808436e62a2c3fa7a77f7063761a3f0b6",
+      "after": "9bdc0ac4578d74f00dce6ce567b2f95ef851870cb33574aa9179e03793caff61"
+    },
+    "deploy/README.md": {
+      "before": "16a647c7335af8aeaa06d7b8c9f60f5384f7b702c66cbddacbbc31742ef62bcc",
+      "after": "d7670f4c27708a786a2682b0178b8f0d6acb9ebb4dd7a6b38af01aad445ad33d"
+    },
+    "docs/architecture.md": {
+      "before": "6931d4ec2b7d6fdf99eac3c658666aef5e1eba6ecded1dc25ad6393e52e7c939",
+      "after": "8d3575611ca9e34b260b150a335a9ebe577ee3511fdac1dbf2259e3ed4073cef"
+    },
+    "docs/course-map/2026-10-24/map.json": {
+      "before": "095bb48ac5a78b8f0d9a77ef89c516dbfe331ae40ef7605b79b60ad39a8db416",
+      "after": "9371b33547125b9d31eb93c1290c23269c63aa1665ef42a346af61c7c4dd8512"
+    },
+    "docs/implementation-status.md": {
+      "before": "06c7c95244aa94854d2df1d0604a881f9ec29cb4ae6e140db5465ce26152b239",
+      "after": "901bdf53b7f15eeb5fc24a2afc88281a683824e7c0e00c5ba832c7b67b4df005"
+    },
+    "docs/runbook.md": {
+      "before": "32064f26c5ecfe463a9f3dbea6c0e9c948eabed9b7cec9fc9ad47f84f98593aa",
+      "after": "4b94b4c4e8920a121fffc9b9c4958eca68a5e7ff6bf9ec4405d4433fd3169d51"
+    },
+    "web/src/ai-project/README.md": {
+      "before": "518850ad3bc0ff611970d1757c2ae056853dd23730b59be8f52f3f72686bb3a2",
+      "after": "9f3f25aff5e0d76ce8cd7416c25583c4080de1dd475d2b3bf5a5adba2a77b838"
+    },
+    "web/src/ai-project/project-presentation.js": {
+      "before": "19ade4abb82b36243d1288558d0bcd05fa75bf3cd90443f4cb1a9617604437f5",
+      "after": "37649cc4137ebd276f2c775f3f8299d144d92ffa953c97a4a8264a50ecbcc84a"
+    },
+    "web/src/ai-project/project-workspace.js": {
+      "before": "c537731a9127466664a6bb982d2b701a5217c5ab589f17ac9986a99d55ad685a",
+      "after": "a2d155b414a15fee14f775a725f1ae132bc9472001d21b3a7337995a1cbce43c"
+    },
+    "web/tests/master-map-alignment.test.js": {
+      "before": "9488017f068c7f0312c7282f896c142e185ee5194022c6aa6a2452ee06c58037",
+      "after": "442b22159a467c441b4cc3a3775855c63ffd702b4c242008ccddb1bacc3dcbd4"
+    },
+    "web/tests/helpers/before-documentation-audit.js": {
+      "before": "0f0428e212ef0de390842ad465837df910c244714f5dc65a0f40da662fb9b978",
+      "after": "910f6546ce61f81a2cb8c4cb34862e7507cf1fdf68580e6ab832952a93f179e2"
+    }
+  },
+  "checkpoint": {
+    "path": "docs/history/navigation-repair-2026-10-24/checkpoint.json.gz",
+    "sha256": "1fb55268438053730e2167fa26c7fbd586c4e7f91c3e378e9f9af1861a3ffbe8"
+  },
+  "scope": "Read-only PDF/source compatibility links; same-origin course map; generated API schema links; source/test/packaging synchronization.",
+  "excluded": [
+    "historical file/export/proposal byte changes",
+    "topic/percentage/choice changes",
+    "private runtime data",
+    "live restart/dispatch",
+    "new PDFs",
+    "model/GPU/supplier work"
+  ],
+  "verification": {
+    "backend_full": "1890 passed; 3 existing warnings",
+    "backend_route_checks": "6 passed, including all current map targets and API-reference slash variants",
+    "web": "675 passed; syntax and build passed",
+    "history_and_exports": "Every existing historical entry and PDF/PPTX matches its pre-repair hash",
+    "map": "HTML exact; 98 topic rows/percentages/choices exact; only source fingerprints refreshed",
+    "browser": "Isolated app reader and course map verified; source/PDF URLs checked against exact files",
+    "container": "Explicit file-inclusion checks passed; image build not executed",
+    "live_instance": "Not restarted; current port 4310 still returns 404 for the new map route. Activation requires a separately authorized controlled restart."
+  },
+  "new_files": {
+    "backend/src/saqr/api/documentation-files.json": "4ee32c82eae952359e6a2e005d476bbda0a0be9109af6d641f4644512eee3f40",
+    "backend/src/saqr/api/documentation.py": "7f3134b7a7afb6ca53e30431d9630294ec6fd996edb4984930ed642509245c80",
+    "docs/history/navigation-repair-2026-10-24/checkpoint.json.gz": "1fb55268438053730e2167fa26c7fbd586c4e7f91c3e378e9f9af1861a3ffbe8",
+    "tests/integration/test_documentation_navigation.py": "e2dca3e0d44ee8eeb2d6ad872ee459199c2b23e332751e31ae9005434fd2fba2",
+    "web/tests/documentation-navigation.test.js": "6e81442eca3ccbdad16347ad1507dce1476bb6d0d548d85ce841174273fa672e",
+    "web/tests/helpers/before-navigation-repair.js": "8fd5e5457a25cc86c625826ace464a86da193b9959f343155e220ed04e565f10"
+  }
+}

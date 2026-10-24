@@ -82,7 +82,7 @@ Use Commercial Centre cream `#f3f0e8`, ivory `#fbf9f4`, navy `#173b57`, burgundy
 
 ## Synchronization and checks
 
-After an approved behavior change, synchronize affected architecture/status/runbook, Settings and affected native research/team guide views. Preserve unrelated views, saved choices and locked bytes. Change proposal projections only after separately approved canonical proposal revision. Current documentation cleanup excludes the optional PDF target and temporary course-map route changes.
+After an approved behavior change, synchronize affected architecture/status/runbook, Settings and affected native research/team guide views. Preserve unrelated views, saved choices and locked bytes. Change proposal projections only after separately approved canonical proposal revision. The separately authorized 24 October navigation repair restores read-only document/PDF links and same-origin course-map access; it grants no export regeneration, service restart or live-action authority.
 
 Run focused changed tests plus applicable repository checks:
 
