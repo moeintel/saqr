@@ -1,10 +1,9 @@
 """Complete, extractive offer/evidence digest. Never invent a commercial fact."""
-from hashlib import sha256
 
 from saqr.controls.access import AccessService
 from saqr.controls.operations import ACTOR
 from saqr.agents.qualification import expired
-from saqr.storage.database import json_text,read_json
+from saqr.storage.database import json_digest, json_text,read_json
 
 
 def source_summary(repository,case_id):
@@ -57,7 +56,7 @@ def source_summary(repository,case_id):
                   | {'expired':expired(r.get('valid_until'))} for r in current]
         body={'case_id':case_id,'requirement_version':case['active_requirement_version'],'case_stopped':case['status']=='stopped',
               'offers':offers,'sources':excerpts,'incoming_messages':messages,'open_questions':questions,'superseded_source_ids':sorted(retired)}
-        digest=sha256(json_text(body).encode()).hexdigest()
+        digest=json_digest(body)
         if len(json_text(body).encode())>512*1024:
             result={'case_id':case_id,'status':'too_large','digest':digest,'source_count':len(excerpts),'offer_count':len(offers),
                     'notice':'The complete summary exceeds its display limit. Review original evidence and offers; no partial summary is presented.'}

@@ -4,10 +4,9 @@ Native case access never supplies third-party processing permission. Approval is
 an explicit Data Owner statement, not a software certification of legal terms.
 """
 from datetime import UTC, datetime, timedelta
-from hashlib import sha256
 from uuid import uuid4
 
-from saqr.storage.database import json_text, read_json
+from saqr.storage.database import json_digest, json_text, read_json
 from saqr.controls.access import AccessService
 from saqr.controls.operations import timestamp
 
@@ -20,7 +19,7 @@ def source_digest(repository, case_id):
     # prose and usage are excluded: they do not change permission for the inputs.
     for table in ('requirement_versions','evidence','quotations','documents','messages','unresolved_questions'):
         records[table]=repository.database.fetch_all(f'SELECT * FROM {table} WHERE case_id=? ORDER BY id',(case_id,))
-    return sha256(json_text({'case':fields,'records':records,'time_sensitive_context':repository.context_fingerprint(case_id)}).encode()).hexdigest()
+    return json_digest({'case':fields,'records':records,'time_sensitive_context':repository.context_fingerprint(case_id)})
 
 
 class ProviderDataPermissions:

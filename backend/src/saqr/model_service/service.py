@@ -101,8 +101,7 @@ class AccountedModelService:
             raise ModelUnavailable('A durable repository is required before model work')
         from saqr.model_service.receipts import UsageReceipts
         from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
-        import hashlib
-        from saqr.storage.database import json_text
+        from saqr.storage.database import json_digest
         self.repository, self._provider = repository, provider
         self.receipts = UsageReceipts(repository)
         self.kind = ('replay' if isinstance(provider, ReplayModelService) else
@@ -111,8 +110,8 @@ class AccountedModelService:
         self.configured = self.kind != 'unavailable'
         self.model_id = getattr(provider, 'model_id', 'fixture' if self.kind == 'replay' else 'not_configured')
         self.timeout_seconds = getattr(provider, 'timeout_seconds', 60)
-        self.binding_id = hashlib.sha256(json_text([type(provider).__module__, type(provider).__qualname__,
-            getattr(provider, 'base_url', None), getattr(provider, 'model_id', None)]).encode()).hexdigest()
+        self.binding_id = json_digest([type(provider).__module__, type(provider).__qualname__,
+            getattr(provider, 'base_url', None), getattr(provider, 'model_id', None)])
         self._fault = None
         try:
             self.execution_owner_id
@@ -281,8 +280,7 @@ class AccountedModelService:
         from saqr.storage.model_usage import begin_attempt, finish_attempt, TASK_AGENTS
         from saqr.model_service.receipts import AccountingUnavailable
         from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
-        import hashlib
-        from saqr.storage.database import json_text
+        from saqr.storage.database import json_digest
         unsent = self._validate(request, operation_key)
         try:
             body = self._provider.request_body(request) if type(self._provider).complete is OpenAICompatibleProvider.complete else dict(
@@ -290,7 +288,7 @@ class AccountedModelService:
                 max_output_tokens=request.max_output_tokens, reasoning_effort=request.reasoning_effort)
             identity=[self.binding_id,body]
             if request.session_id is not None:identity.append(request.session_id)
-            fingerprint = hashlib.sha256(json_text(identity).encode()).hexdigest()
+            fingerprint = json_digest(identity)
             attempt_id = begin_attempt(self.repository, request, self, operation_key, origin=origin, reservation=reservation, fingerprint=fingerprint)
             if runtime_operation:
                 from saqr.controls.operations import RuntimeControl

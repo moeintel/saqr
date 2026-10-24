@@ -7,11 +7,10 @@ from copy import deepcopy
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal, InvalidOperation
 from time import monotonic
-import hashlib
 
 from saqr.contracts.research import RequirementScreenReceipt, RequirementScreenCheck
 from saqr.language.matching.gates import evaluate_gate
-from saqr.storage.database import json_text, read_json
+from saqr.storage.database import json_digest, json_text, read_json
 from saqr.storage.vector_index import source_id
 from saqr.workflows.research_policy import source_check, claim_purpose, freshness_days
 
@@ -276,7 +275,7 @@ class RequirementScreen:
                 excluded = [s for s in sources if source_id(s) not in kept_ids]
                 result[pool] = kept
                 self.receipt['pools'][pool] = {'examined_sources': len(sources), 'excluded_sources': len(excluded),
-                    'selection_digest': hashlib.sha256(json_text(sorted(kept_ids)).encode()).hexdigest(),
+                    'selection_digest': json_digest(sorted(kept_ids)),
                     'excluded': [self.describe(pool, s) for s in excluded[:40]], 'exclusions_cutoff': len(excluded) > 40, 'selected': []}
             self._time()
             self.receipt['valid_until'] = min(self.expiries) if self.expiries else None
@@ -286,7 +285,7 @@ class RequirementScreen:
             result = pools; self.groups = {}
             self.receipt.update(status='incomplete', reason=str(exc)[:600], valid_until=None)
             self.receipt['pools'] = {p: {'examined_sources': len(ss), 'excluded_sources': 0,
-                'selection_digest': hashlib.sha256(json_text(sorted(source_id(s) for s in ss)).encode()).hexdigest(),
+                'selection_digest': json_digest(sorted(source_id(s) for s in ss)),
                 'excluded': [], 'exclusions_cutoff': False, 'selected': []} for p, ss in pools.items()}
         self.receipt['wall_ms'] = round((monotonic() - self.started) * 1000, 3)
         return result

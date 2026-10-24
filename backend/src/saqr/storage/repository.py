@@ -13,7 +13,7 @@ from datetime import UTC, datetime
 from typing import Any
 from uuid import uuid4
 
-from saqr.storage.database import Database, json_text, read_json, utc_now
+from saqr.storage.database import json_digest, Database, json_text, read_json, utc_now
 from saqr.contracts.search import SearchError, SearchResponse, SearchScope, match_text, normalize_query
 
 
@@ -539,7 +539,7 @@ class CaseRepository:
     def _portfolio_cursor(
         cursor: str | None, filters: dict[str, Any], as_of: str
     ) -> tuple[str | None, str | None, str]:
-        fingerprint = hashlib.sha256(json_text(filters).encode()).hexdigest()[:16]
+        fingerprint = json_digest(filters)[:16]
         if not cursor:
             return None, None, as_of
         try:
@@ -576,7 +576,7 @@ class CaseRepository:
         page = bounded[:limit]
         next_cursor = None
         if len(bounded) > limit and page:
-            fingerprint = hashlib.sha256(json_text(filters).encode()).hexdigest()[:16]
+            fingerprint = json_digest(filters)[:16]
             last = page[-1]
             payload = json.dumps(
                 {
@@ -1014,8 +1014,8 @@ class CaseRepository:
                 rows = read(**params, q=query, _search_rows=True)["items"]
                 rows.sort(key=lambda row: (str(row.get("sort_time") or row.get("updated_at") or row.get("created_at") or ""), str(row["id"])), reverse=True)
                 items = [self._search_result(group, row) for row in rows]
-                snapshot = hashlib.sha256(json_text(items).encode()).hexdigest()
-                identity = hashlib.sha256(json_text({"q": query, "scope": params, "group": group, "limit": limit}).encode()).hexdigest()
+                snapshot = json_digest(items)
+                identity = json_digest({"q": query, "scope": params, "group": group, "limit": limit})
                 start = 0
                 if cursor:
                     try:
@@ -1997,7 +1997,7 @@ class CaseRepository:
         # Never revive old work when an amendment restores the same authority values.
         if case["active_authority_version"] > 1:
             inputs["authority_version"] = case["active_authority_version"]
-        return hashlib.sha256(json_text(inputs).encode()).hexdigest()
+        return json_digest(inputs)
 
     def wake_run(self, case_id: str) -> None:
         self.database.execute(

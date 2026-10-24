@@ -1,11 +1,10 @@
 """Source-linked commercial offer proposals inside one durable case."""
 from __future__ import annotations
 
-from hashlib import sha256
 
 from saqr.agents.commercial_analysis import analyse_offer
 from saqr.language.extraction.commercial import extract_offer
-from saqr.storage.database import json_text, read_json, utc_now
+from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.repository import new_id
 
 ROLES = {
@@ -64,8 +63,8 @@ def analyse_document(repository, model, case_id, agent, payload):
         raise KeyError('Document not found in this case')
     if document.get('supplier_id') and document['supplier_id'] != supplier_id:
         raise PermissionError('Document belongs to another supplier; choose its owner')
-    input_fingerprint = sha256(json_text({'agent':agent, 'supplier_id':supplier_id,
-        'document_id':document['id'], 'instruction':payload.get('instruction','')}).encode()).hexdigest()
+    input_fingerprint = json_digest({'agent':agent, 'supplier_id':supplier_id,
+        'document_id':document['id'], 'instruction':payload.get('instruction','')})
     reserved = repository.database.fetch_one('SELECT input_fingerprint FROM agent_analysis_requests WHERE case_id=? AND request_key=?', (case_id, payload['request_key']))
     if reserved and reserved['input_fingerprint'] != input_fingerprint:
         raise ValueError('Request key was already used for different agent inputs')

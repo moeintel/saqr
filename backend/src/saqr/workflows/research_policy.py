@@ -1,8 +1,7 @@
 """Deterministic source-purpose and date checks; relevance is not authority."""
 from datetime import UTC, datetime
-import hashlib
 import re
-from saqr.storage.database import json_text
+from saqr.storage.database import json_digest
 
 POLICY_VERSION='research-sources-v5-2026-10-18'
 
@@ -75,7 +74,7 @@ def source_check(source,key='',*,entity=''):
 def policy_snapshot(requirements,goal=''):
     rules=[{'key':r['key'],'label':r.get('label',''),'families':sorted(required_family(r['key']+' '+r.get('label',''))),'mandatory':bool(r.get('mandatory'))} for r in requirements]
     purpose=goal if regulated_purpose(goal) else ''
-    return {'version':POLICY_VERSION,'rules':rules,'answer_purpose':purpose,'digest':hashlib.sha256(json_text([POLICY_VERSION,rules,purpose]).encode()).hexdigest()}
+    return {'version':POLICY_VERSION,'rules':rules,'answer_purpose':purpose,'digest':json_digest([POLICY_VERSION,rules,purpose])}
 
 
 def policy_checks(state):

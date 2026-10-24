@@ -181,3 +181,19 @@ def test_asset_aliases_use_only_allowlisted_regular_originals(tmp_path, monkeypa
         original.symlink_to(private)
         for path in ("/src/export.pdf", "/web/src/export.pdf", "/api/documentation/web/src/export.pdf"):
             assert client.get(path).status_code == 404, path
+
+
+@pytest.mark.parametrize("tree", ["src", "dist"])
+def test_preserved_mind_map_module_keeps_exact_script_and_mime(tmp_path, tree):
+    from hashlib import sha256
+    app = create_app(
+        database_path=tmp_path / "fixture.db", document_path=tmp_path / "documents",
+        mailbox_path=tmp_path / "mailbox", web_path=ROOT / "web" / tree,
+    )
+    path = "ai-project/STUDYBOOK/APP/ai-brain/mind-map-data.js"
+    with TestClient(app) as client:
+        for url in ("/src/" + path, "/web/src/" + path, "/api/documentation/web/src/" + path):
+            response = client.get(url)
+            assert response.status_code == 200
+            assert sha256(response.content).hexdigest() == '96a8483cdd5ecf7da8bd9e4f8b5e4417dead594cdb15efea970eb94a1b82c60f'
+            assert response.headers['content-type'].split(';')[0] == 'text/javascript'

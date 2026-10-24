@@ -5,7 +5,7 @@ import hashlib
 import json
 import os
 from urllib.parse import urlsplit, urlunsplit
-from saqr.storage.database import json_text, read_json, utc_now
+from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.repository import new_id
 from saqr.integrations.search.common_crawl_catalogue import collection_url
 
@@ -112,7 +112,7 @@ class CollectionRequests:
     def _cache_key(self,payload,fixture):
         # Current pages/robots and mutable release lists are never re-dated by cache.
         if payload['kind'] not in {'summary','cdx','archive'} or not payload.get('identity'):return None
-        return hashlib.sha256(json_text([bool(fixture),payload]).encode()).hexdigest()
+        return json_digest([bool(fixture),payload])
 
     def _prune_cache(self, quota, *, incoming=0, replacing=None):
         folder=self.database.path.parent/'supplier-index-cache'

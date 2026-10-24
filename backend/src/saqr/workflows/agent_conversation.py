@@ -1,10 +1,9 @@
 """Bounded language help. Conversations cannot execute sourcing actions."""
 from __future__ import annotations
 
-import hashlib
 
 from saqr.model_service.service import ModelRequest, model_attribution, accounted_model
-from saqr.storage.database import json_text, read_json, utc_now
+from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.repository import new_id
 from saqr.workflows.agent_documents import ROLES, _record_model_call
 from saqr.workflows.conversation_title import with_conversation_title
@@ -24,7 +23,7 @@ def conversation_fingerprint(repository, case_id):
     context={'case':repository.context_fingerprint(case_id),'need':case['description'],'area':case['jurisdiction'],
         'checks':repository.database.fetch_all('SELECT id,qualification_checked_at,qualification_gates_json FROM suppliers WHERE case_id=? ORDER BY id',(case_id,)),
         'analyses':repository.database.fetch_all('SELECT id,status FROM agent_analyses WHERE case_id=? ORDER BY id',(case_id,))}
-    return hashlib.sha256(json_text(context).encode()).hexdigest()
+    return json_digest(context)
 
 
 def conversations(repository, case_id):

@@ -1,11 +1,10 @@
 """Canonical public evidence and a rebuildable SQLite keyword index."""
 from datetime import UTC, datetime
-import hashlib
 import re
 from pathlib import Path
 from urllib.parse import urlsplit
 from saqr.contracts.supplier_index import IndexControl, PublicDocument, SourceProfile
-from saqr.storage.database import json_text, read_json, utc_now
+from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.repository import new_id
 from saqr.workflows.research_retrieval import passages
 
@@ -64,8 +63,8 @@ class SupplierIndex:
 
     @staticmethod
     def admission_version(profile, recipe):
-        return hashlib.sha256(json_text([profile.id,profile.version,recipe.version,recipe.public_site_rule,
-            recipe.public_site_basis,recipe.deny_hosts]).encode()).hexdigest()
+        return json_digest([profile.id,profile.version,recipe.version,recipe.public_site_rule,
+            recipe.public_site_basis,recipe.deny_hosts])
 
     def public_admission(self, url, *, source_id=None, source_version=None, fixture=False, connection=None):
         """Recheck automatic-source permission for both collection and case reuse."""
@@ -111,7 +110,7 @@ class SupplierIndex:
         trusted_hosts = profile.named_hosts
         if document.family in {'issuer','manufacturer','register','association'} and (document.family != profile.family or host not in trusted_hosts):
             raise ValueError('Source authority must match the reviewed source profile and host')
-        digest = hashlib.sha256(json_text([document.text,document.original_text,document.archived,document.family,document.extractor,document.supplier_name,document.supplier_website,[f.model_dump() for f in document.facts]]).encode()).hexdigest()
+        digest = json_digest([document.text,document.original_text,document.archived,document.family,document.extractor,document.supplier_name,document.supplier_website,[f.model_dump() for f in document.facts]])
         existing = connection.execute('SELECT id FROM index_documents WHERE source_id=? AND source_version=? AND url=? AND content_hash=?',
             (profile.id,profile.version,document.url,digest)).fetchone()
         if existing:
@@ -125,7 +124,7 @@ class SupplierIndex:
         if document.supplier_name:
             if urlsplit(document.supplier_website).hostname.encode('idna').decode('ascii').lower() != host:
                 raise ValueError('Supplier identity needs its own website source; directory names remain leads')
-            identity = hashlib.sha256(json_text([document.supplier_name.casefold(),host,profile.fixture]).encode()).hexdigest()
+            identity = json_digest([document.supplier_name.casefold(),host,profile.fixture])
             row = connection.execute('SELECT id FROM index_suppliers WHERE identity_key=?',(identity,)).fetchone()
             supplier_id = row['id'] if row else new_id('index_supplier')
             if not row:

@@ -32,7 +32,7 @@ The [execution successor](reviews/2026-10-24-course-runtime-completion/index.htm
 
 ## Execution ownership
 
-App document navigation uses an explicit list of published repository files. The course map and source links resolve through authenticated, read-only `/api/documentation/` responses on the app's own origin. Legacy PDF/project paths redirect to the existing web URLs. Duplicate PDF/PPT and legacy image bodies use relative file aliases to preserved originals in `docs/exports/` and `brand/`. The same finite publication list serves those exact URLs, including range and conditional requests, before the static mounts; arbitrary outbound symlinks remain rejected. Source and built web trees require those canonical files alongside them. Private runtime folders and directory browsing are not published; historical bodies and export bytes remain unchanged.
+App document navigation uses an explicit list of published repository files. The course map and source links resolve through authenticated, read-only `/api/documentation/` responses on the app's own origin. Legacy PDF/project paths redirect to the existing web URLs. Duplicate PDF/PPT, legacy image and legacy mind-map data bodies use relative file aliases to preserved originals in `docs/exports/`, `brand/` and the explicitly published historical source. The same finite publication list serves those exact URLs, including range and conditional requests, before the static mounts; arbitrary outbound symlinks remain rejected. Source and built web trees require those canonical files alongside them. Private runtime folders and directory browsing are not published; historical bodies and export bytes remain unchanged.
 
 | Owner | Responsibility | Main source |
 |---|---|---|

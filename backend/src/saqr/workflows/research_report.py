@@ -1,9 +1,8 @@
 """Five-part local report assembly. Private facts never need external synthesis."""
 from urllib.parse import urlsplit
-import hashlib
 import sqlite3
 from copy import deepcopy
-from saqr.storage.database import utc_now,json_text,read_json
+from saqr.storage.database import json_digest, utc_now, read_json
 from saqr.workflows.research_privacy import public_source
 from saqr.workflows.research_methods import review_is_current,review_fingerprint,company_website,report_review_enabled
 from saqr.workflows.research_order import assessment_current,aggregate_goal,complete_supplier_questions
@@ -104,7 +103,7 @@ def assemble(row,database=None):
         status='Directory lead — needs company confirmation' if directory else 'Possible lead — needs review' if private or saved else 'Supplier-stated evidence — qualification remains separate' if candidate or identity else 'Website lead — identity and service need review'
         if origin=='public' and not reviewed and not directory:status='Public lead — needs evidence review'
         own_sources={source['id'], *(c['source_id'] for c in (candidate or {}).get('claims',[]))}
-        row={'reference':source.get('supplier_reference') or identity or ('lead_'+hashlib.sha256(json_text(key).encode()).hexdigest()[:16] if candidate else source.get('retrieval_ref') or source['id']),
+        row={'reference':source.get('supplier_reference') or identity or ('lead_'+json_digest(key)[:16] if candidate else source.get('retrieval_ref') or source['id']),
             'name':name,'website':website,'origin':origin,'source_id':source['id'],'source_family':family,'evidence_sources':[evidence],
             'reason':'Public source retrieved for this request; inspect the exact service evidence.' if origin=='public' else 'Saved local record matched this request; capability and coverage still need confirmation.',
             'proposed_summary':(candidate or {}).get('summary') or '', 'summary_review_status':'reviewed' if reviewed and candidate else 'provisional',

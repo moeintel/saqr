@@ -8,7 +8,7 @@ from contextlib import nullcontext
 import hashlib
 import json
 from saqr.evidence.reuse import find_reusable_knowledge
-from saqr.storage.database import json_text, read_json, utc_now
+from saqr.storage.database import json_digest, json_text, read_json, utc_now
 
 REVIEW_PROMPT_VERSION = 'market-research-review-v11-ifm-gateway'
 REPORT_REVIEW_POLICY = 'complete-report-review-v17-native-completion'
@@ -20,11 +20,11 @@ from saqr.workflows.research_policy import source_check, policy_checks, claim_pu
 
 
 def research_item_id(collection, item):
-    return collection + '_' + hashlib.sha256(json_text(item).encode()).hexdigest()[:24]
+    return collection + '_' + json_digest(item)[:24]
 
 
 def evidence_reference(source, passage):
-    return 'e_' + hashlib.sha256(json_text([source['id'], hashlib.sha256(source['text'].encode()).hexdigest(), passage]).encode()).hexdigest()[:24]
+    return 'e_' + json_digest([source['id'], hashlib.sha256(source['text'].encode()).hexdigest(), passage])[:24]
 
 
 def evidence_packet(source, passage):
@@ -68,7 +68,7 @@ def review_fingerprint(state):
         'valid_until', 'expired', 'evidence_status', 'supplier_name', 'supplier_website', 'request_conditions_match', 'source_family', 'checked_at', 'index_document_id', 'index_supplier_id', 'index_content_hash', 'source_profile_id', 'source_profile_version', 'captured_at', 'discovery_route', 'freshness', 'discovery', 'scope_hint', 'service_area_evidence', 'directory_record_id', 'directory_binding', 'directory_actor_id', 'directory_case_id', 'directory_kind', 'directory_scope')},
         'text_hash': hashlib.sha256(source['text'].encode()).hexdigest()} for source in state.get('sources', [])]
     data['review_prompt'] = REVIEW_PROMPT_VERSION
-    return hashlib.sha256(json_text(data).encode()).hexdigest()
+    return json_digest(data)
 
 
 def without_passages(value):
@@ -306,7 +306,7 @@ def prepare_records(repository, case_id, goal="", principal_id=None, scope=None,
             'retrieved_at': row.get('observed_at') or None,
             'content_hash': hashlib.sha256(row['passage'].encode()).hexdigest(),
             'evidence_status': row['evidence_status'], 'valid_until': row.get('valid_until'),
-            'case_evidence_id':row['id'], 'case_supplier_id':row.get('supplier_id'), 'case_evidence_binding':hashlib.sha256(json_text(dict(row)).encode()).hexdigest(),
+            'case_evidence_id':row['id'], 'case_supplier_id':row.get('supplier_id'), 'case_evidence_binding':json_digest(dict(row)),
             'expired': expired(row.get('valid_until')), 'source_case_id': origin,
             'request_conditions_match': not historical and scope==directory_scope(case,{}), 'supplier_name': supplier['name'] if supplier else None,
             'supplier_website': supplier['website'] if supplier else None}

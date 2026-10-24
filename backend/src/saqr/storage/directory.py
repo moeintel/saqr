@@ -14,7 +14,7 @@ from pydantic import TypeAdapter
 
 from saqr.contracts.directory import DirectoryInput, FIELD_MODELS
 from saqr.controls.access import ROLE_PERMISSIONS
-from saqr.storage.database import json_text, read_json, utc_now
+from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.repository import CaseRepository, new_id, normalize_identity, supplier_website
 from saqr.workflows.research_retrieval import passages
 
@@ -593,7 +593,7 @@ class InternalDirectory:
             hits=[]
             for hit in result:
                 row=records[hit['record_id']];view=self._view(row,refs.get(row['id']));view.update(passage=hit['passage'],locator=hit['locator'],bm25_rank=hit['rank'],
-                    binding=hashlib.sha256(json_text(self._binding(row['id'],records,refs)).encode()).hexdigest())
+                    binding=json_digest(self._binding(row['id'],records,refs)))
                 hits.append(view)
             return hits
 
@@ -679,7 +679,7 @@ class InternalDirectory:
             if ids is not None:allowed = set(allowed) & set(ids)
             hits=[]
             for ident in sorted(allowed):
-                view=self._view(records[ident],refs.get(ident));view['binding']=hashlib.sha256(json_text(self._binding(ident,records,refs)).encode()).hexdigest();hits.append(view)
+                view=self._view(records[ident],refs.get(ident));view['binding']=json_digest(self._binding(ident,records,refs));hits.append(view)
             sources=self._sources(hits,case_id or '',{'category':category,'area':area},meaningful_leads=meaningful_leads)
             if sum(len(s['text'].encode()) for s in sources)>67108864:
                 raise EncoderUnavailable('Permitted directory text exceeds finite vector input allowance')
@@ -702,5 +702,5 @@ class InternalDirectory:
                     and self._readable(ident,self.principal_id,records,grants,refs) and self._eligible(ident,records,refs)
                     and source['directory_case_id'] in self._case_ids(self.principal_id)
                     and self._shareable(ident,source['directory_case_id'],records,grants,refs)
-                    and hashlib.sha256(json_text(self._binding(ident,records,refs)).encode()).hexdigest()==source['directory_binding'])
+                    and json_digest(self._binding(ident,records,refs))==source['directory_binding'])
         except (KeyError,ValueError,PermissionError):return False

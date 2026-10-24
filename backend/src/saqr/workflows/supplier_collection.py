@@ -9,7 +9,7 @@ from urllib.robotparser import RobotFileParser
 from saqr.contracts.supplier_index import CollectionJob
 from saqr.integrations.search.common_crawl import archive_url, records
 from saqr.integrations.search.public_web import public_url
-from saqr.storage.database import json_text,read_json,utc_now
+from saqr.storage.database import json_digest, json_text,read_json,utc_now
 from saqr.storage.repository import new_id
 from saqr.storage.supplier_index import SupplierIndex
 
@@ -356,7 +356,7 @@ class SupplierCollection:
         ident=new_id('index_job');now=utc_now()
         state={'version':1,'selector_version':VERSION,'recipe':recipe,'phase':'catalogue_selection',
                'terms':list(dict.fromkeys(profile.terms+config.automatic_discovery.service_terms)),
-               'sampling_seed':hashlib.sha256(json_text([profile.id,profile.version,config_id,config.budget_window,VERSION]).encode()).hexdigest(),
+               'sampling_seed':json_digest([profile.id,profile.version,config_id,config.budget_window,VERSION]),
                'releases':[],'release_candidates':[],'catalogues':{},'candidates':[],'archives_selected':False,
                'coverage':{'catalogue_blocks_inspected':0,'capture_rows_inspected':0,'archived_leads':0,'current_pages':0,'denied_sources':0,'new_companies':0,'duplicates':0,'cutoffs':[],
                  'limitations':['Bounded sampled archive/catalogue coverage; the wider web is not exhaustively searched.','Configured '+profile.area+' scope is a hint, not evidence of a supplier service area.']}}
@@ -381,7 +381,7 @@ class SupplierCollection:
         url=normalized_address(url)
         identity=[kind,url] if kind in {'page','robots'} else [kind,url,data]
         if kind=='robots' and data.get('robots_origin'):identity.append(data['robots_origin'])
-        key=hashlib.sha256(json_text(identity).encode()).hexdigest()
+        key=json_digest(identity)
         if connection.execute('SELECT id FROM index_urls WHERE job_id=? AND request_key=?',(ident,key)).fetchone():return
         if connection.execute('SELECT count(*) FROM index_urls WHERE job_id=?',(ident,)).fetchone()[0]>=state['recipe']['queue_items']:
             if 'Queue item allowance reached' not in state['coverage']['cutoffs']:state['coverage']['cutoffs'].append('Queue item allowance reached')
@@ -605,7 +605,7 @@ class SupplierCollection:
                     'identity':info['identity']}
         if kind=='archive':
             return {'kind':'archive','url':work['url'],'offset':data['offset'],'length':data['length'],'max_bytes':data['length'],
-                    'identity':hashlib.sha256(json_text(data).encode()).hexdigest()}
+                    'identity':json_digest(data)}
         return {'kind':'robots' if kind=='robots' else 'page','url':work['url'],'max_bytes':512000 if kind=='robots' else 350000}
 
     def _auto_parse(self, work, state, result):
@@ -629,7 +629,7 @@ class SupplierCollection:
             size=int(match[3])
             if not 0<size<2**40:raise ValueError('Catalogue size is outside supported bounds')
             return {'size':size,'etag':headers.get('etag'),'modified':headers.get('last-modified'),
-                    'identity':hashlib.sha256(json_text([data['crawl'],size,headers.get('etag'),headers.get('last-modified')]).encode()).hexdigest(),'bounds':{}}
+                    'identity':json_digest([data['crawl'],size,headers.get('etag'),headers.get('last-modified')]),'bounds':{}}
         if kind=='seek':return cat.seek_result(data['seek'],body,payload['offset'],payload['total'])
         if kind=='sample':return cat.sample_block(body,payload['offset'],payload['total'],data['point'],data['prefix'],data['first'])
         if kind=='cdx':return cat.captures(body,data['crawl'],AutomaticDiscovery.model_validate(state['recipe']))
