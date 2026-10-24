@@ -131,7 +131,6 @@ export const api = {
     send(`${casePath(id)}/drafts/${draft}`, body, "PATCH"),
   addSupplier: (id, body) => send(`${casePath(id)}/suppliers`, body),
   addEvidence: (id, body) => send(`${casePath(id)}/evidence`, body),
-  addQuotation: (id, body) => send(`${casePath(id)}/quotations`, body),
   reconcileBudget: (id, reservation, body) => send(`${casePath(id)}/operating-budget/${encodeURIComponent(reservation)}/reconcile`, body),
   recordReply: (id, body) => send(`${casePath(id)}/events`, body),
   sendMessage: (id, body) => send(`${casePath(id)}/messages`, body),

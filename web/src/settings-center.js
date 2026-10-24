@@ -4,7 +4,6 @@ import {renderFamilyIcon} from './icon-library/icons.js';
 import { agentAvatar } from './agents/personas.js?v=20261017-command-final';
 import { AGENTS } from './agents/workspace.js?v=20261017-command-final';
 import {settingsGroups, settingsPages, searchSettings, resolveSettingsRoute, canReadSettings, canConfigureResearch, roleDescriptions, architecture} from "./settings-definition.js?v=20261010-branding";
-import {renderAgentConcept} from './agents/concepts.js?v=20261009-research-methods';
 
 const e = (value) => String(value ?? '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const icons = {
@@ -220,8 +219,6 @@ export function renderSettingsDialog(kind,data={}) {
   } else if(kind==='run') {
     title='Create a run draft';
     content='<p>Only allowlisted jobs are available. Seed zero is valid. A draft freezes only after the server’s checks pass.</p>'+form(kind,select('Job','job_key',registry.allowed_jobs.map(j=>[j.key,`${trackName(j.track)} · ${label(j.key)}`]))+field('Random seed','random_seed',0,'number',0)+select('Permitted dataset','dataset_snapshot_id',[['','None'],...registry.datasets.filter(d=>d.permission_status==='permitted').map(d=>[d.id,`${trackName(d.track)} · ${d.name}`])])+select('Assigned reviewer','reviewer_assignment_id',[['','None'],...registry.reviewer_assignments.filter(a=>a.status==='assigned').map(a=>[a.id,`${trackName(a.track)} · ${a.display_name}`])])+textarea('Objective','objective')+textarea('Limitations','limitations'),'Create run draft');
-  } else if(kind==='agent-info') {
-    const role=architecture.roles[Number(id)];title=role[0];content=`<p>${e(role[1])}</p><p class="small-note">Exact responsibility · Master Proposal Section 5</p>${sourceHash(architecture.sha256)}${renderAgentConcept(Number(id))}`;
   } else if(kind==='role-info') {title=label(id);content=`<p>${e(roleDescriptions[id])}</p><p>Roles and explicit case grants remain separately enforced by the server.</p>`;}
   return `<div class="dialog-title"><span>SAQR / CONTROLLED SETTINGS</span><button type="button" data-settings-action="close" aria-label="Close dialog">×</button></div><div class="dialog-body"><h2 id="settings-dialog-title" tabindex="-1">${e(title)}</h2><p class="form-error" role="alert" hidden></p>${content}</div>`;
 }

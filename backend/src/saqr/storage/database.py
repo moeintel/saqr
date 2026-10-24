@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import sqlite3
 from contextlib import contextmanager, closing
 from contextvars import ContextVar
@@ -19,6 +20,10 @@ def utc_now() -> str:
 
 def json_text(value: Any) -> str:
     return json.dumps(value, separators=(",", ":"), sort_keys=True)
+
+
+def json_digest(value: Any) -> str:
+    return hashlib.sha256(json_text(value).encode()).hexdigest()
 
 
 def read_json(value: str | None, default: Any = None) -> Any:

@@ -7,7 +7,7 @@ No model, network, mailbox, database write or provider provisioning lives here.
 from copy import deepcopy
 import hashlib
 from saqr.contracts.research import ResearchReviewScan, ResearchReview, ResearchScanWire
-from saqr.storage.database import json_text
+from saqr.storage.database import json_digest as digest, json_text
 from saqr.workflows.research_retrieval import ResearchContextLimit
 
 PLAN_VERSION = 'full-source-review-plan-v3-bounded-selection'
@@ -29,10 +29,6 @@ COVERAGE_REVIEW_GUIDANCE = (
 
 class ReviewCapacity(ResearchContextLimit):
     """The complete review cannot fit its fixed input or finite action bound."""
-
-
-def digest(value):
-    return hashlib.sha256(json_text(value).encode()).hexdigest()
 
 
 def block(source, start, end):

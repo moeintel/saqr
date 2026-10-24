@@ -1,9 +1,8 @@
 """Deterministic supplier-discovery order. Receipts prove execution, never supplier truth."""
-import hashlib
 import re
 import sqlite3
 from time import monotonic
-from saqr.storage.database import json_text, read_json, utc_now
+from saqr.storage.database import json_digest as digest, json_text, read_json, utc_now
 from saqr.workflows.research_policy import source_check, claim_purpose, regulated_purpose
 
 ORDER_VERSION = 'research-order-v2'
@@ -38,10 +37,6 @@ class EvidenceRuleError(ValueError):
     def __init__(self, issues):
         super().__init__('Supported coverage requires eligible current source evidence')
         self.issues = issues
-
-
-def digest(value):
-    return hashlib.sha256(json_text(value).encode()).hexdigest()
 
 
 def applies(state):

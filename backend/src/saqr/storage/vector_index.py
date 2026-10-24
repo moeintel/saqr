@@ -8,7 +8,7 @@ from threading import Lock
 from weakref import WeakKeyDictionary
 from saqr.contracts.retrieval import RetrievalControl
 from saqr.model_service.embeddings import EncoderUnavailable, vector_bytes
-from saqr.storage.database import json_text, read_json, utc_now
+from saqr.storage.database import json_digest as digest, json_text, read_json, utc_now
 
 # One bounded process-local cache per database; native permissions run before lookup.
 _CACHES=WeakKeyDictionary()
@@ -18,10 +18,6 @@ _MAX_CACHE_BYTES=256*1024*1024
 TABLES = {'public_index': ('public_passage_vectors', 'document_id'),
           'internal_directory': ('directory_passage_vectors', 'record_id'),
           'saved_case': ('case_evidence_vectors', 'evidence_id')}
-
-
-def digest(value):
-    return hashlib.sha256(json_text(value).encode()).hexdigest()
 
 
 def configuration(database, connection=None):

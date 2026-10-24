@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {agentConcepts,renderAgentConcept} from '../src/agents/concepts.js';
+import {agentConcepts,renderAgentConcept} from '../../docs/history/reviews/2026-10-10-market-research-foundation/settings-proposed/web/src/agents/concepts.js';
 import {renderResearchMethods,renderOutreachResearchQuestions} from '../src/agents/research-methods.js';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -15,7 +15,7 @@ const data={status:'active',evidence:[{id:'reply',supplier_id:'s1',evidence_stat
     supplier_questions:[{id:'question',supplier_id:'s1',question:'Confirm date?',reason:'Current availability',requirement_version:1,status:'open'},
       {id:'other-q',supplier_id:'s2',question:'Other supplier question?',reason:'Other',requirement_version:1,status:'open'}]}}};
 
-test('architecture has both saved responses and four reserved explanation slots',()=>{
+test('preserved 9 October concept snapshot has both saved responses and four reserved explanation slots',()=>{
   assert.equal(agentConcepts.length,5);
   assert.equal(agentConcepts.filter(c=>c.status==='approved').length,1);
   const html=renderAgentConcept(1);

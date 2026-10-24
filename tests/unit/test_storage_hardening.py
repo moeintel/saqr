@@ -1,7 +1,7 @@
 import sqlite3
 import zipfile
 import pytest
-from saqr.storage.database import Database
+from saqr.storage.database import Database, json_digest
 from saqr.integrations.documents.parser import extract_pages, UnsupportedDocument
 
 
@@ -64,3 +64,18 @@ def test_migration_keeps_semicolons_inside_sql_strings(tmp_path):
     (migrations/'001_strings.sql').write_text("CREATE TABLE notes(value TEXT); INSERT INTO notes VALUES ('confirmed; source retained');")
     database=Database(tmp_path/'db.sqlite',migrations);database.migrate()
     assert database.fetch_one('SELECT value FROM notes')['value'] == 'confirmed; source retained'
+
+
+@pytest.mark.parametrize("value, expected", [
+    (None, '74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b'),
+    ({}, '44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a'),
+    ({'b': 2, 'a': 1}, '43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777'),
+    ({'a': 1, 'b': 2}, '43258cff783fe7036d8a43033f830adfc60ec037382473548ac742b888292777'),
+    (['Saqr', 'صقر', 'é', True, None, 9223372036854775807, -0.0, 1.0], '7355eec3db790851982550660f297b52e76de1a731d02b1707b9f49109ee6773')
+])
+def test_json_fingerprints_preserve_existing_native_identifiers(value, expected):
+    from saqr.workflows.research_order import digest as order_digest
+    from saqr.workflows.research_review import digest as review_digest
+    from saqr.storage.vector_index import digest as vector_digest
+    for fingerprint in (json_digest, order_digest, review_digest, vector_digest):
+        assert fingerprint(value) == expected

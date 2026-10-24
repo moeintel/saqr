@@ -1769,7 +1769,7 @@ async function handleSettingsAction(control) {
     const person=state.administration.people.find(p=>p.id===id);
     openSettingsDialog('person',{person}); return;
   }
-  if(['role-info','agent-info','configuration','dataset','dataset-decision','reviewer','run'].includes(action)) {
+  if(['role-info','configuration','dataset','dataset-decision','reviewer','run'].includes(action)) {
     openSettingsDialog(action,{id}); return;
   }
   if(action==='reset') {

@@ -34,9 +34,3 @@ def lexical(database, sources, query, *, limit=20):
         a,piece=min(passages(source['text']),key=lambda p:(-len(set(terms)&set(re.findall(r'[^\W_]{3,}',p[1].casefold()))),p[0]))
         result.append({**source,'bm25_rank':row['rank'],'retrieval_passage':{'start':a,'end':a+len(piece),'text':piece}})
     return result
-
-
-def current(database,actor,case_id,source,**scope):
-    rows=inventory(database,actor,case_id,ids=[source.get('case_evidence_id')],**scope)
-    return any(s['id']==source.get('case_evidence_id') and s['case_evidence_binding']==source.get('case_evidence_binding')
-               and s['text']==source.get('text') for s in rows)
