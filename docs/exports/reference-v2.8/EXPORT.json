@@ -1,0 +1,188 @@
+{
+  "status": "passed",
+  "canonical": "docs/reference/SAQR_MASTER_PROPOSAL_V2_8_2026-10-25.md",
+  "canonical_sha256": "4a68b56be0a605fb17d50180afa7e79c6efd829b6d65ef401fe4b2370f78eaca",
+  "source_lock": "docs/governance/reference-v2.8/SOURCE_LOCK.json",
+  "source_lock_unchanged": true,
+  "pdf": "docs/exports/reference-v2.8/saqr-ai-in-production-master-v2.8-2026-10-26.pdf",
+  "pdf_sha256": "32be63c54c00099e2c9f0e734e9dafd407b31faf24849d98fc6377ffa7db917c",
+  "pdf_bytes": 5127490,
+  "pages": 33,
+  "paper_mm": [
+    210,
+    297
+  ],
+  "source_wording_changes": 0,
+  "all_page_cuts_match_approved_HTML": true,
+  "reader_page_text_exact": true,
+  "pdf_page_text_complete": true,
+  "pdf_text_verification_method": "Exact normalized DOM page text versus approved preview; PDF per-page character inventory including generated list markers and continuation headings, case-insensitive for CSS small caps; bounding boxes and full visual review.",
+  "course_map_links_preserved": 29,
+  "unique_course_topics": 26,
+  "course_link_annotations": 39,
+  "out_of_page_bounds": 0,
+  "fonts_embedded": true,
+  "replacement_glyphs": 0,
+  "visual_review": {
+    "all_33_pages_rasterized_and_inspected": true,
+    "inspection_sheets": 11,
+    "clipped_text_or_tables": 0,
+    "overlapping_footers": 0
+  },
+  "latest_cover": "web/src/ai-project/assets/proposal-artwork/project-proposal-cover-v2.8.svg",
+  "latest_cover_sha256": "491b53e8b12606b098cc10c7225434909812ab8011a04348bb1c6cde56d05159",
+  "approved_design": {
+    "design.css": "7c15dc7837b0793689f1f94377b2e78e578c293ea5c5bfa5f91600f5360c47fa",
+    "cover-after.svg": "491b53e8b12606b098cc10c7225434909812ab8011a04348bb1c6cde56d05159",
+    "project-workspace-preview.js": "db16a922ceb4366a789494b1f225078381a998830f5a686b03dd6a9859001ad5",
+    "rendered-after.json": "a2a876f70fe0d8cba6b7065799597d129e4d5538ab9333bf6e7c206bac240e29"
+  },
+  "renderer": "Frozen approved 33-page HTML and resolved screen styles rendered with Chromium; exact A4 boxes normalized without changing content streams. Fonts embedded. Internal contents destinations and native course-topic URLs retained.",
+  "export_date": "2026-10-26",
+  "proposal_date": "2026-10-25",
+  "design_approval": "Approved. Apply this 33-page design to the AI project and generate the PDF. Keep the latest cover, approved wording and course-map links, and check every page before finishing.",
+  "dated_no_export_metadata_preserved": true,
+  "previous_exports_preserved": true,
+  "submission": "unconfirmed",
+  "faculty_acceptance": "unconfirmed",
+  "approved_design_application": {
+    "patch_sha256": "6d4aff4199be5e4c62303d98a26b1a88e18c156c1ffeeb1fbdfa9ea04fbfa9fa",
+    "files": [
+      {
+        "path": "backend/src/saqr/api/documentation-files.json",
+        "before_sha256": "3a989dcba61cb76555205e9815ecdeee2e082029331ea6463270ba7f0186a05b",
+        "after_sha256": "b91942cec63e603597cc1924384d46d1d9d90ac97ed8a0f388bacee63e6062a5"
+      },
+      {
+        "path": "docs/REPOSITORY_AUTHORITY.md",
+        "before_sha256": "dcbd10e76db3610b8929515a078eb8f3ca1afcd8f72be760f0280f599c763ea4",
+        "after_sha256": "aaf05969ea8c90bde06498aa4294769534f036884c5d281d3abb511b5ae55cc5"
+      },
+      {
+        "path": "docs/exports/README.md",
+        "before_sha256": "e6628a9b8dc99a11034df833102e23207d4792902c8645552f1b7ffa81610653",
+        "after_sha256": "277de55f0c74a98cc053bd75f29e463f07a4785eb51d54c258f5d15d8c5a05b9"
+      },
+      {
+        "path": "web/src/ai-project/index.html",
+        "before_sha256": "11d278074e1697da7c5213c4b4dec530828c567bc78b336869715322d720fe21",
+        "after_sha256": "e09cde35d275419f07ff9930bd4d953e742c86a1c6898c0495eaa186868c12e5"
+      },
+      {
+        "path": "web/src/ai-project/project-body.css",
+        "before_sha256": "2b841c67fe994702f7b38d227d546d12873b4239ee7e0abd58655b42dfcf67cf",
+        "after_sha256": "e3d9a33f4015d9f71b01c3fb295985266b5412e896102147e15d5eb77815e023"
+      },
+      {
+        "path": "web/src/ai-project/project-body.js",
+        "before_sha256": "004f29d5291be19cf36e1d4aae233e47e345bd235586d3dd33203b0c73e1042b",
+        "after_sha256": "b5051e69fa372fe6daf78b7c9d9f634710ff55113c698e8191f6d36f9f00d405"
+      },
+      {
+        "path": "web/src/ai-project/project-workspace.js",
+        "before_sha256": "e03a5fc54c77b583ff2ac21fcac4c84e5e0b0155d555bc455cabda9f4962ef68",
+        "after_sha256": "edcf0f70a528a1592096f53bfa80e6b798c0439fd7a4ff621c13e76f0059a956"
+      },
+      {
+        "path": "web/tests/helpers/historical-files.js",
+        "before_sha256": "fe0220caf72a0580fc1bbc26e58c38e7945b787eff098e252acb577a2377f4e7",
+        "after_sha256": "525b13f47e3e2628bcbe242f66c1669cb8f3455d5802af7616fb253d1492f9f1"
+      },
+      {
+        "path": "web/tests/master-editorial-publication.test.js",
+        "before_sha256": "7645222fccaa6d065ed8daeb4bf0ec116be4fd502f54e34f0d45d54c2e44f1c6",
+        "after_sha256": "9f2c392565542228499b276cb29f34dab6be8bb690d401a97e6b83e7312a409a"
+      },
+      {
+        "path": "web/tests/master-map-alignment.test.js",
+        "before_sha256": "e4c32e469ff1882d0181ccb62002cedc975f8a759085bb2ac151f109896584ae",
+        "after_sha256": "49fd496c815ecc27d8d18170d8e47a62df5a306238d52d91e0832fd4707e3c73"
+      },
+      {
+        "path": "web/tests/project-reference-views.test.js",
+        "before_sha256": "f9c2b38e6841365eeaade50d3e15514a197622b67ac87f1f2a6d4a30d7b5451d",
+        "after_sha256": "ddbeaaf761c9a791850dd66af7e346b1081fea92ba7a6dc6249d5ae3def80cea"
+      },
+      {
+        "path": "web/src/ai-project/assets/proposal-artwork/project-proposal-cover-v2.8.svg",
+        "before_sha256": null,
+        "after_sha256": "491b53e8b12606b098cc10c7225434909812ab8011a04348bb1c6cde56d05159",
+        "symlink": null
+      },
+      {
+        "path": "docs/exports/reference-v2.8/saqr-ai-in-production-master-v2.8-2026-10-26.pdf",
+        "before_sha256": null,
+        "after_sha256": "32be63c54c00099e2c9f0e734e9dafd407b31faf24849d98fc6377ffa7db917c",
+        "symlink": null
+      },
+      {
+        "path": "web/src/ai-project/proposal-pdfs/reference-v2.8/saqr-ai-in-production-master-v2.8-2026-10-26.pdf",
+        "before_sha256": null,
+        "after_sha256": "32be63c54c00099e2c9f0e734e9dafd407b31faf24849d98fc6377ffa7db917c",
+        "symlink": "../../../../../docs/exports/reference-v2.8/saqr-ai-in-production-master-v2.8-2026-10-26.pdf"
+      },
+      {
+        "path": "web/tests/fixtures/project-body-before-33-a4.js",
+        "before_sha256": null,
+        "after_sha256": "004f29d5291be19cf36e1d4aae233e47e345bd235586d3dd33203b0c73e1042b",
+        "symlink": null
+      }
+    ],
+    "protected_originals_verified": 323,
+    "required_synchronization": "Current reader, current PDF control, new versioned cover/PDF, finite document publisher and existing export authority notes. Dated source/projection export metadata remains unchanged."
+  },
+  "contents_page_targets": [
+    3,
+    4,
+    5,
+    7,
+    9,
+    10,
+    12,
+    13,
+    15,
+    20,
+    22,
+    24,
+    25,
+    27,
+    33
+  ],
+  "reader_resize_widths_verified": [
+    760,
+    1200,
+    1000,
+    760
+  ],
+  "reader_followup": {
+    "date": "2026-10-26",
+    "approval": "Fix the illustration so it stays within the Explore column. Commit, push and merge the verified design and PDF; keep dispatch drained.",
+    "change": "Shared measured column position and width for Explore navigation and the decorative illustration.",
+    "files": [
+      {
+        "path": "web/src/ai-project/index.html",
+        "before_sha256": "e09cde35d275419f07ff9930bd4d953e742c86a1c6898c0495eaa186868c12e5",
+        "after_sha256": "d94e3814a4d2c8708b842154ab98807cd048297515ed98fe91ec4343f82692cc"
+      },
+      {
+        "path": "web/src/ai-project/project-body.css",
+        "before_sha256": "e3d9a33f4015d9f71b01c3fb295985266b5412e896102147e15d5eb77815e023",
+        "after_sha256": "31d1f2ca4afd44793bbb1a633aba37baf68596d88cb25f6a39ad4614a95f0c48"
+      },
+      {
+        "path": "web/src/ai-project/project-workspace.js",
+        "before_sha256": "edcf0f70a528a1592096f53bfa80e6b798c0439fd7a4ff621c13e76f0059a956",
+        "after_sha256": "a882297adcb537b6d09388fbea4b62bc720d5ac1704d3402603aa4d0d9be9467"
+      }
+    ],
+    "patch_sha256": "bc76435e7183bb94b4ca0a3db476103169cd0c90e86fbe610a3d928235fd40b3",
+    "desktop_widths_checked": [
+      1000,
+      1200,
+      1440
+    ],
+    "all_33_page_texts_unchanged": true,
+    "course_map_links_unchanged": 29,
+    "pdf_byte_exact": true
+  }
+}

@@ -1,6 +1,6 @@
 # Saqr architecture
 
-Current source account · 24 October 2026. Proposal: [Master v2.7](reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md). Implementation evidence: [current status](implementation-status.md). This describes existing behavior and explicitly marks planned work.
+Current source account · 24 October 2026. Proposal: [Master v2.8](reference/SAQR_MASTER_PROPOSAL_V2_8_2026-10-25.md). Implementation evidence: [current status](implementation-status.md). This describes existing behavior and explicitly marks planned work.
 
 ## One case, five roles, buyer authority
 

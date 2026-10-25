@@ -1,0 +1,102 @@
+{
+  "recorded": "2026-10-25",
+  "status": "Approved editorial publication applied and verified; direct canonical HTTP route awaits separately authorized API reload",
+  "approval_patch_sha256": "adaa8c769ca57cff9a31ab9d88bf103ff26d98faa6f250871c663bc4ca91948e",
+  "canonical_sha256": "4a68b56be0a605fb17d50180afa7e79c6efd829b6d65ef401fe4b2370f78eaca",
+  "approved_body_sha256": "2d2bdac2b8ac69f3d2b19d56243bd80905b2e8623797ed08b2193a1cde1c3c04",
+  "wording": {
+    "approved_body_byte_exact": true,
+    "publication_metadata_diff": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/PUBLICATION_METADATA.patch",
+    "published_readable_words": 9086,
+    "baseline_readable_words": 11549,
+    "removed_words": 2463,
+    "reduction_percent": 21.3,
+    "approved_candidate_words": 9084,
+    "metadata_word_difference": 2
+  },
+  "checks": {
+    "backend": {
+      "command": "cd backend && uv run pytest",
+      "passed": 1910,
+      "failed": 0,
+      "warnings": 3,
+      "elapsed_seconds": 613.09
+    },
+    "web_tests": {
+      "command": "cd web && npm test",
+      "passed": 699,
+      "failed": 0
+    },
+    "web_syntax": {
+      "command": "cd web && npm run check",
+      "passed": true
+    },
+    "web_build": {
+      "command": "cd web && npm run build",
+      "passed": true
+    },
+    "diff_whitespace": {
+      "command": "git diff --check",
+      "passed": true
+    }
+  },
+  "preservation": {
+    "protected_files_verified": 323,
+    "course_topics": 98,
+    "course_map_HTML_and_JSON_exact": true,
+    "unrelated_catalogue_records_and_syllabus_links_exact": true,
+    "no_runtime_permissions_or_service_processes_changed": true,
+    "no_PDF_or_PPT_generated": true
+  },
+  "reader": {
+    "canonical_and_all_projections_match": true,
+    "fixed_A4_HTML_pages_before": 41,
+    "fixed_A4_HTML_pages_after": 34,
+    "dimensions_css_px": [
+      793.6875,
+      1122.5
+    ],
+    "body_px": 13,
+    "table_px": 12,
+    "pagination_text_exact": true,
+    "contents_numbers_correct": true,
+    "overflow": false,
+    "course_links": 29,
+    "distinct_course_destinations_verified_by_click": 26,
+    "local_reader_link_targets_returning_200_in_read_only_preview": 56,
+    "live_reader": "http://127.0.0.1:4310/src/ai-project/index.html#view=projects&project=implementation",
+    "live_source_projection_http": 200,
+    "unauthenticated_live_course_map": "Sign-in requirement retained; all course-route click checks used the isolated read-only preview."
+  },
+  "pending_activation": {
+    "path": "/docs/reference/SAQR_MASTER_PROPOSAL_V2_8_2026-10-25.md",
+    "current_live_HTTP_status": 404,
+    "reason": "Existing API imports documentation-files.json at startup. The updated manifest is tested by the full backend suite but the existing service has not been restarted.",
+    "required_action": "Separately approved coordinated drain/reload under current native permissions and runbook; retain existing operation limits and accounting.",
+    "reader_available_without_reload": true
+  },
+  "logs": {
+    "backend-tests.log": {
+      "path": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/verification/backend-tests.log",
+      "sha256": "bcd760496cee7773d7d0a62d9c6e2b27bd53f9e033d172300f4b5aabb4460673"
+    },
+    "web-tests.log": {
+      "path": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/verification/web-tests.log",
+      "sha256": "b9e7ef2ec1c5712e0facd19ef1b2a5189a754d456dbc814515332a465400d8c8"
+    },
+    "web-check.log": {
+      "path": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/verification/web-check.log",
+      "sha256": "00c14a5f22db4edd140e84daf85e709b0ae1b4fbbd53bd35571f25eca0d558cc"
+    },
+    "web-build.log": {
+      "path": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/verification/web-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    }
+  },
+  "scope": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/SCOPE.json",
+  "publication_diff": {
+    "path": "/Users/moe/.codex/visualizations/2026/10/24/01a16f1c-d6bb-7b23-b9c1-f2ac5589025d/proposal-editorial-cut-review/application/applied-publication.patch",
+    "sha256": "e2d68aefdc25183b8eb67635a712812ca48384076a148b7813bc28d1359c7982"
+  },
+  "git": "Uncommitted; no push or merge requested for this publication."
+}

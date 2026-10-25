@@ -1,0 +1,45 @@
+{
+  "status": "Applied under explicit user approval",
+  "date_local": "2026-10-25",
+  "timezone": "Asia/Dubai",
+  "verbatim": "Approved. Apply patch adaa8c76 as a new proposal version, sync the AI project view, preserve locked originals and course-map choices, run the required checks, and confirm the final wording matches the approved diff.",
+  "source_commit": "56a0c53991cf333f01013ddacff01f8d100760ed",
+  "patch": {
+    "path": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/APPROVED.patch",
+    "sha256": "adaa8c769ca57cff9a31ab9d88bf103ff26d98faa6f250871c663bc4ca91948e"
+  },
+  "approved_candidate": {
+    "path": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/APPROVED.md",
+    "sha256": "f718fe3e32abdb64788029fe0312c465e86a1fa97c9ee388a57ccd99f14d817e"
+  },
+  "canonical": {
+    "path": "docs/reference/SAQR_MASTER_PROPOSAL_V2_8_2026-10-25.md",
+    "sha256": "4a68b56be0a605fb17d50180afa7e79c6efd829b6d65ef401fe4b2370f78eaca"
+  },
+  "approved_body_sha256": "2d2bdac2b8ac69f3d2b19d56243bd80905b2e8623797ed08b2193a1cde1c3c04",
+  "publication_metadata_only": [
+    "Title changed from proposed editorial revision to Saqr Master Proposal",
+    "Reference version 2.8 dated 25 October 2026 added",
+    "Review status changed to explicit Abu Jafar approval of adaa8c76; v2.7 preservation and unconfirmed submission/faculty/live release retained",
+    "This draft changed to This revision in the no-authority sentence"
+  ],
+  "body_policy": "From section 1 through final references, canonical bytes equal the approved candidate exactly.",
+  "exclusions": [
+    "All earlier proposal sources, projections, locks and exports",
+    "Course map HTML, structured map, all 98 choices and dated audit cutoffs",
+    "Assessment protocols, runtime behavior and permissions",
+    "PDF/PPT regeneration, design, typography, icons and architecture figures",
+    "Service restart, collection, supplier communication, inference, GPU work, spending",
+    "Git commit/push/merge"
+  ],
+  "metrics": {
+    "approved_readable_words_before": 11549,
+    "approved_readable_words_after": 9084,
+    "approved_reduction": 2465,
+    "main_sections_before": 9042,
+    "main_sections_after": 6655,
+    "fixed_A4_HTML_pages_before": 41,
+    "fixed_A4_HTML_pages_after": 34,
+    "note": "Approved counts include review metadata; publication metadata is recorded separately. HTML pagination is not PDF pagination."
+  }
+}

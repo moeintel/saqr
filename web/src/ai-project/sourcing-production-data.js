@@ -1,4 +1,4 @@
-// Frozen historical course companion; Master v2.7 is the single active Production proposal.
+// Frozen historical course companion; Master v2.8 is the single active Production proposal.
 window.MAAI_PRODUCTION_PROPOSAL = {
   "source": "PROJECTS/REQUIREMENTS/SAQR_AI_IN_PRODUCTION_REVISED_2026-10-24.json",
   "sourceHash": "0aabae43e46d36df34b64a20628b39d0563529f23abde2b380940a9b041422b7",
@@ -10,7 +10,7 @@ window.MAAI_PRODUCTION_PROPOSAL = {
   "courseQuestion": "Can Saqr’s five-agent sourcing service be deployed and operated reliably under increasing workload, delayed supplier replies, changing requirements and process failures, while preserving buyer authority and meeting defined quality, latency, throughput and total cost limits?",
   "sourceReview": "docs/reviews/2026-10-23-course-plan-self-audit/proposal.html",
   "sourceReviewArticleSha256": "79a47180a2d1e489b6a2c4fe905d2ad300b32b47a7c7383f3316cb90c1d39641",
-  "status": "Historical course companion, frozen 24 October 2026. Master v2.7 is the single active Production proposal. Not submitted or faculty approved.",
+  "status": "Historical course companion, frozen 24 October 2026. Master v2.8 is the single active Production proposal. Not submitted or faculty approved.",
   "exportStatus": "Editable text review only. Existing PDF/PPT exports remain their previous approved versions.",
   "sections": [
     {

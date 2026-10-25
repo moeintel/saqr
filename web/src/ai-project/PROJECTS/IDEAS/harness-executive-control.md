@@ -10,9 +10,9 @@ An agentic sourcing system that takes an internal purchasing request and indepen
 
 The student chose this application as the working project. Faculty approval, supervision, team membership, data access and submission remain separate. The two Fall courses run concurrently; the full integrated project, including model specialization, is the intended later individual capstone. Shared work must follow applicable faculty conditions.
 
-[Open the project workspace](/#view=projects) · [Full development PDF](/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf) · [Complete editable proposal](/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md)
+[Open the project workspace](/#view=projects) · [Full development PDF](/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf) · [Complete editable proposal](/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_8_2026-10-25.md)
 
-> Supporting research background. The active Master v2.7 and adopted Applied NLP proposal govern their respective assessments; the earlier discussion below retains its dated context.
+> Supporting research background. The active Master v2.8 and adopted Applied NLP proposal govern their respective assessments; the earlier discussion below retains its dated context.
 
 ## Applied Natural Language Processing
 
