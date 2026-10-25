@@ -6,7 +6,7 @@ This repository is the active source for Saqr code, configuration, tests, curren
 
 | Question | Authority |
 |---|---|
-| What is the approved product/research proposal? | [Master v2.8](reference/SAQR_MASTER_PROPOSAL_V2_8_2026-10-25.md), [exact source lock](governance/reference-v2.8/SOURCE_LOCK.json) |
+| What is the approved product/research proposal? | [Master v2.9](reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md), [exact source lock](governance/reference-v2.9/SOURCE_LOCK.json) |
 | What does the current implementation do? | `backend/src/`, `web/src/`, migrations and active configuration; [architecture](architecture.md) explains them |
 | What has actually been measured? | [Implementation status](implementation-status.md), linked immutable/datable result records and test logs |
 | How do the courses map to Saqr, and what remains? | [Course map](../course-map.html) is the main 98-topic entry; the [audited plan](reviews/2026-10-23-course-plan-self-audit/plan.html) defines the work and the [latest execution record](reviews/2026-10-24-course-runtime-completion/index.html) reports progress. Saved choices remain preserved. |
@@ -14,17 +14,17 @@ This repository is the active source for Saqr code, configuration, tests, curren
 
 ## Proposal and AI Project copies
 
-Master v2.8 is the main intended AI in Production submission. The AI Project reader uses its exact JSON/Markdown projections. The eleven-section Production companion is frozen [historical material](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [requirements checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the Master. Applied NLP has a separate assessed language/data question. Supporting academic and appendix material retain their dated purpose.
+Master v2.9 is the main intended AI in Production submission. The AI Project reader uses its exact JSON/Markdown projections. The eleven-section Production companion is frozen [historical material](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [requirements checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the Master. Applied NLP has a separate assessed language/data question. Supporting academic and appendix material retain their dated purpose.
 
 The active Master bytes, source lock, prior versions, brand and architecture-style locks stay preserved. A later implementation result does not rewrite an approved proposal silently. State the dated result beside it or prepare an exact new revision for approval. Current measured results belong in the status and methods/results pages.
 
-The active proposal and approved PDF are Master v2.8. Its separate [export record](exports/reference-v2.8/EXPORT.json) verifies the approved 33-page A4 design, exact wording and course-map links. The dated source lock and proposal projections remain exact. Master v2.7, v2.6 and older PDF editions remain preserved; PPT retains its earlier edition. Adopted Applied NLP PDFs retain their own current records in docs/exports/README.md. Future design revisions require settled-design approval before export. An editable reader or export does not imply submission or faculty approval.
+The active proposal and approved PDF are Master v2.9. Its separate [export record](exports/reference-v2.9/EXPORT.json) verifies the approved 50-page A4 design, exact wording and course-map links. The dated source lock and proposal projections remain exact. Master v2.8, v2.7, v2.6 and older PDF editions remain preserved; PPT retains its earlier edition. Adopted Applied NLP PDFs retain their own current records in docs/exports/README.md. Future design revisions require settled-design approval before export. An editable reader or export does not imply submission or faculty approval.
 
 ## Runtime authority
 
 [Implementation status](implementation-status.md) owns dated trial, upgrade and provider-reachability records. Current native permissions/configuration and the latest explicit bounded approval govern operation. A result record, old allowance or static `runtime_model` label grants no new execution authority or automatic promotion.
 
-The shared Model Service checks current provider-data permission before external dispatch and publication. Recorded case data requires a Data Owner approval naming the exact current sources, receiving service, task and finite expiry; case access alone grants no external-processing permission. Market Research also keeps its narrower private-context boundary. Actual source/provider terms and current native approvals remain separate gates. Constructed fixtures retain their explicit fixture exception. Redaction alone does not approve sending recorded case data. See Master §10.
+The shared Model Service checks current provider-data permission before external dispatch and publication. Recorded case data requires a Data Owner approval naming the exact current sources, receiving service, task and finite expiry; case access alone grants no external-processing permission. Market Research also keeps its narrower private-context boundary. Actual source/provider terms and current native approvals remain separate gates. Constructed fixtures retain their explicit fixture exception. Redaction alone does not approve sending recorded case data. See Master §9 and Appendix F.
 
 The static Abu Dhabi scope is distinct from the separately approved local Dubai pilot. Read native runtime status for the current instance. The native **About → Five agents** guide uses the [locked style](design/architecture-style/STYLE_LOCK.json); its explanation grants no execution authority, and its standalone predecessor remains History.
 

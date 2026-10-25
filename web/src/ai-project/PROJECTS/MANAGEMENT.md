@@ -1,6 +1,6 @@
 # Managing ideas from question to evidence
 
-> Current Saqr authority · 24 October 2026: follow [Repository Authority](../../../../docs/REPOSITORY_AUTHORITY.md), [Master v2.8](REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_8_2026-10-25.md) and root [AGENTS.md](../../../../AGENTS.md). The imported multi-candidate StudyBook process below is historical provenance. Its generator package and npm sync/check:projects commands are not installed here and must not be used as the current Saqr workflow. Use the repository verification commands; generate no PDF until its design is explicitly approved.
+> Current Saqr authority · 24 October 2026: follow [Repository Authority](../../../../docs/REPOSITORY_AUTHORITY.md), [Master v2.9](REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md) and root [AGENTS.md](../../../../AGENTS.md). The imported multi-candidate StudyBook process below is historical provenance. Its generator package and npm sync/check:projects commands are not installed here and must not be used as the current Saqr workflow. Use the repository verification commands; generate no PDF until its design is explicitly approved.
 
 ## Mandatory approval gate — 25 September 2026
 
@@ -14,7 +14,7 @@ All candidates use the same structure. An applied thesis needs a precise claim a
 
 ## One maintained record per idea
 
-For **Saqr — Autonomous Sourcing Intelligence**, approved [Master v2.8](REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_8_2026-10-25.md) governs the product/research proposal. The structured assessment record and reader are projections; code, active configuration, measured evidence and execution approval have the separate authorities defined in Repository Authority. Earlier v1.1 sources and locks remain preserved history.
+For **Saqr — Autonomous Sourcing Intelligence**, approved [Master v2.9](REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md) governs the product/research proposal. The structured assessment record and reader are projections; code, active configuration, measured evidence and execution approval have the separate authorities defined in Repository Authority. Earlier v1.1 sources and locks remain preserved history.
 
 Shared academic context, the locked research area, ranking policy and the list of stable idea IDs live in [project-context.json](REQUIREMENTS/project-context.json). The human explanation and source authority live in [DECISION_CONTEXT.md](REQUIREMENTS/DECISION_CONTEXT.md).
 

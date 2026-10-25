@@ -52,6 +52,7 @@
     sections.forEach(section=>section.classList.add('body-chapter'));
   };
   const addMasterIllustration=root=>{
+    if(root.querySelector('[data-fixed-publication]'))return;
     const workflow=root.querySelector('[data-master-version="2.6"] #proposal-section-4')||root.querySelector('#proposal-section-3');
     workflow?.after(illustration('production-workflow-journey-2026-10-04.png','Illustration of the sourcing journey: request, research, supplier exchanges, rechecking and comparison. See the source workflow table below.'));
   };

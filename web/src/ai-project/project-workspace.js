@@ -10,7 +10,7 @@
   function documentStatus(panel, fallback) {
     if(panel==='agents')return 'Five agents · Shared case, evidence and buyer authority';
     if(panel==='course-map')return 'Course map · Preserved topics, recorded choices and evidence';
-    if(panel==='implementation')return 'AI in Production · Master v2.8 · Submission unconfirmed';
+    if(panel==='implementation')return 'AI in Production · Master v2.9 · Submission unconfirmed';
     if(panel==='nlp-proposal')return 'Applied NLP · NLP study within Saqr · Submission unconfirmed';
     if(panel==='production-proposal')return 'Historical AI in Production course companion';
     if(panel==='academic')return 'Academic plan · Supporting material';
@@ -20,7 +20,7 @@
   function supportingNavigation(panel) {
     const documents=[['appendix','Supporting Appendix'],['academic','Academic plan'],['production-proposal','Historical AI in Production course companion']];
     const links=documents.map(([id,label])=>`<a href="#view=projects&project=${id}" data-supporting-document="${id}"${panel===id?' aria-current="page"':''}>${label}</a>`).join(' · ');
-    const archive=panel==='production-proposal'?'<p class="small-note" data-production-archive-note><strong>Historical course companion · frozen 24 October 2026; its approved study design is preserved.</strong> Master v2.8 remains the intended main AI in Production submission. <a href="/docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md" target="_blank" rel="noopener">Read the frozen course draft</a>. <a href="#view=projects&project=implementation" data-supporting-document="implementation">Open Project Proposal →</a></p>':'';
+    const archive=panel==='production-proposal'?'<p class="small-note" data-production-archive-note><strong>Historical course companion · frozen 24 October 2026; its approved study design is preserved.</strong> Master v2.9 remains the intended main AI in Production submission. <a href="/docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md" target="_blank" rel="noopener">Read the frozen course draft</a>. <a href="#view=projects&project=implementation" data-supporting-document="implementation">Open Project Proposal →</a></p>':'';
     return `<div class="sourcing-study" data-supporting-documents><p class="small-note"><strong>Supporting documents:</strong> ${links}</p>${archive}</div>`;
   }
   const assetUrl = path => {
@@ -42,7 +42,7 @@
     "/src/ai-project/proposal-pdfs/harness-executive-control-capstone.pdf": "autonomous_sourcing_individual_capstone_proposal_mohammad_abujafar.pdf"
 });
   const pdfFilename=file=>pdfDownloadNames[file.href]||file.filename;
-  const implementationPdf={href:'/src/ai-project/proposal-pdfs/reference-v2.8/saqr-ai-in-production-master-v2.8-2026-10-26.pdf',filename:'saqr-ai-in-production-master-v2.8-2026-10-26.pdf'};
+  const implementationPdf={href:'/src/ai-project/proposal-pdfs/reference-v2.9/saqr-ai-in-production-master-v2.9-2026-10-26.pdf',filename:'saqr-ai-in-production-master-v2.9-2026-10-26.pdf'};
   const academicPdf={href:'/src/ai-project/proposal-pdfs/autonomous-sourcing-academic-plan.pdf',filename:'autonomous-sourcing-academic-plan.pdf'};
   const productionPdf={href:'/src/ai-project/proposal-pdfs/autonomous-sourcing-ai-in-production-proposal.pdf',filename:'autonomous-sourcing-ai-in-production-proposal.pdf'};
   const nlpProposalHeadings=['Motivation and objectives','Expected impact','Proposed approach and data','Evaluation','Expected deliverables'];
@@ -58,7 +58,7 @@
   const supportingAppendixPdf={href:'/src/ai-project/supporting-appendix-business-methods-and-nlp-foundations.pdf',filename:'supporting-appendix-business-methods-and-nlp-foundations.pdf'};
   function download(i, track, label) {
     const file = track === 'appendix' ? supportingAppendixPdf : track === 'academic' ? academicPdf : ['full','implementation'].includes(track) ? implementationPdf : track === 'production' ? productionPdf : i.proposalDownloads.find(f => f.track === track);
-    return `<div class="sourcing-download" data-download-group><button type="button" class="sourcing-button ${['full','implementation'].includes(track) ? 'is-primary' : ''}" title="${file===implementationPdf?'Download Master v2.8 PDF · 33 A4 pages':label==='DOWNLOAD PDF'?'Download PDF':esc(label)}" data-project-pdf="${esc(file.href)}" data-pdf-filename="${esc(pdfFilename(file))}" data-pdf-track="${track}"><span data-pdf-label${label==='Full business proposal PDF'?' style="white-space:normal;min-width:0;max-width:84px"':''}>${esc(label)}</span> <span data-pdf-icon aria-hidden="true">↓</span></button><p class="sourcing-download-status" role="status" aria-live="polite" data-pdf-status></p></div>`;
+    return `<div class="sourcing-download" data-download-group><button type="button" class="sourcing-button ${['full','implementation'].includes(track) ? 'is-primary' : ''}" title="${file===implementationPdf?'Download Master v2.9 PDF · 50 A4 pages':label==='DOWNLOAD PDF'?'Download PDF':esc(label)}" data-project-pdf="${esc(file.href)}" data-pdf-filename="${esc(pdfFilename(file))}" data-pdf-track="${track}"><span data-pdf-label${label==='Full business proposal PDF'?' style="white-space:normal;min-width:0;max-width:84px"':''}>${esc(label)}</span> <span data-pdf-icon aria-hidden="true">↓</span></button><p class="sourcing-download-status" role="status" aria-live="polite" data-pdf-status></p></div>`;
   }
   function academicPlan(i) {
     const blocks=[], e=i.proposal.editorial;
@@ -556,7 +556,7 @@
     }
     if(contentsBody){
       const entries=[...documentNode.querySelectorAll('h2[id^="proposal-section-"]')].filter(heading=>heading.id!=='proposal-section-0');
-      contentsBody.innerHTML='<h2>Contents</h2><p class="publication-contents-note">Project Proposal · Master v2.8</p><nav aria-label="Proposal contents">'+entries.map(heading=>{
+      contentsBody.innerHTML='<h2>Contents</h2><p class="publication-contents-note">Project Proposal · Master v2.9</p><nav aria-label="Proposal contents">'+entries.map(heading=>{
         const number=heading.id.slice('proposal-section-'.length),page=pages.indexOf(heading.closest('.project-a4-sheet'))+1;
         const sectionNumber=heading.querySelector('.proposal-section-number')?.textContent.trim()||'';
         const sectionTitle=heading.querySelector('.proposal-section-title')?.textContent.trim()||heading.textContent.trim();
@@ -583,6 +583,8 @@
   }
   function syncEditorialPagination(root,panel) {
     if(!a4Documents[panel])return;
+    // Approved page cuts are fixed; viewport changes must not rewrite the publication.
+    if(panel==='implementation'&&root.querySelector('[data-fixed-publication]'))return;
     if(panel==='implementation'&&!proposalFontsLoaded){
       if(!root._proposalFontWait){root._proposalFontWait=true;loadProposalFonts().then(()=>{
         if(!root.isConnected)return;
@@ -714,7 +716,7 @@
       <section class="sourcing-panel project-reference-view" role="tabpanel" id="sourcing-panel-agents" aria-labelledby="sourcing-tab-agents" tabindex="0" data-sourcing-panel="agents" ${active==='agents'?'':'hidden'}><div data-project-agent-guide></div></section>
       <section class="sourcing-panel project-reference-view" role="tabpanel" id="sourcing-panel-course-map" aria-labelledby="sourcing-tab-course-map" tabindex="0" data-sourcing-panel="course-map" ${active==='course-map'?'':'hidden'}><div data-project-course-map></div></section>
       </div>
-      <section class="project-record" aria-labelledby="project-record-title"><h2 id="project-record-title">Project record</h2><p class="small-note">Active Master v2.8 · v2.7, v2.6, v2.5, v2.4, v2.3, v2.2, v2.1, v2.0 and v1.10 archived · Hybrid/TinyBERT are enabled for the approved local trial; independent quality promotion remains pending. Live communication retains separate release gates. The approved Master v2.8 PDF follows the 33-page A4 design. PPT retains its earlier edition. Adopted NLP PDFs retain their separate current verification records. Older unversioned Master/Production PDFs and PPT remain previous approved editions.</p></section>
+      <section class="project-record" aria-labelledby="project-record-title"><h2 id="project-record-title">Project record</h2><p class="small-note">Active Master v2.9 · v2.8, v2.7, v2.6, v2.5, v2.4, v2.3, v2.2, v2.1, v2.0 and v1.10 archived · Hybrid/TinyBERT are enabled for the approved local trial; independent quality promotion remains pending. Live communication retains separate release gates. The approved Master v2.9 PDF follows the 50-page A4 design. PPT retains its earlier edition. Adopted NLP PDFs retain their separate current verification records. Older unversioned Master/Production PDFs and PPT remain previous approved editions.</p></section>
     </section>`;
   }
   function updateDocumentContext(root,panel) {
@@ -738,8 +740,8 @@
     const file=panel==='appendix'?supportingAppendixPdf:panel==='academic'?academicPdf:baseline?implementationPdf:production?productionPdf:nlpProposal?i.proposalDownloads.find(item=>item.track==='nlp'):implementationPdf;
     const label='DOWNLOAD PDF';
     button.dataset.projectPdf=file.href;button.dataset.pdfFilename=pdfFilename(file);button.dataset.pdfTrack=panel==='appendix'?'appendix':panel==='academic'?'academic':baseline?'full':production?'production':nlpProposal?'nlp':'full';button.dataset.originalLabel=label;
-    button.querySelector('[data-pdf-label]').textContent=label;button.querySelector('[data-pdf-icon]').textContent='↓';button.disabled=false;button.title=file===implementationPdf?'Download Master v2.8 PDF · 33 A4 pages':'Download PDF';delete button.dataset.downloadState;
-    if(['academic','production-proposal'].includes(panel)){button.title=production?'Previous approved export of the archived course draft; use Master v2.8 for the intended main submission.':'Previous approved export of the supporting Academic plan.';}
+    button.querySelector('[data-pdf-label]').textContent=label;button.querySelector('[data-pdf-icon]').textContent='↓';button.disabled=false;button.title=file===implementationPdf?'Download Master v2.9 PDF · 50 A4 pages':'Download PDF';delete button.dataset.downloadState;
+    if(['academic','production-proposal'].includes(panel)){button.title=production?'Previous approved export of the archived course draft; use Master v2.9 for the intended main submission.':'Previous approved export of the supporting Academic plan.';}
     const ppt=root.querySelector('[data-project-ppt] [data-pdf-label]');
     if(ppt)ppt.textContent='DOWNLOAD PPT';
     const pdfLabel=button.querySelector('[data-pdf-label]');pdfLabel.style.whiteSpace='';pdfLabel.style.minWidth='';pdfLabel.style.maxWidth='';
@@ -874,7 +876,7 @@
       }
       const slideJump=event.target.closest('[data-slide-jump]');
       if(slideJump){event.preventDefault();event.stopPropagation();root._slidesDeck.go(Number(slideJump.dataset.slideJump)-1);return;}
-      const jump=event.target.closest('[data-proposal-jump],[data-academic-jump],[data-academic-map-jump],[data-implementation-jump],[data-blueprint-jump],[data-production-proposal-jump],[data-nlp-proposal-jump],[data-appendix-jump],[data-proposal-top]');
+      const jump=event.target.closest('[data-publication-anchor],[data-proposal-jump],[data-academic-jump],[data-academic-map-jump],[data-implementation-jump],[data-blueprint-jump],[data-production-proposal-jump],[data-nlp-proposal-jump],[data-appendix-jump],[data-proposal-top]');
       if(jump){
         event.preventDefault();event.stopPropagation();
         const panel=jump.hasAttribute('data-appendix-jump')?'appendix':jump.hasAttribute('data-implementation-jump')?'implementation':jump.hasAttribute('data-academic-jump')||jump.hasAttribute('data-academic-map-jump')?'academic':jump.hasAttribute('data-blueprint-jump')?'implementation':jump.hasAttribute('data-production-proposal-jump')?'production-proposal':jump.hasAttribute('data-nlp-proposal-jump')?'nlp-proposal':'implementation';
@@ -883,8 +885,9 @@
         }
         if(jump.hasAttribute('data-proposal-top')||jump.dataset.proposalJump==='0'){window.scrollTo({top:0,behavior:'instant'});root.querySelector(jump.dataset.proposalJump==='0'?'#proposal-section-0':'#projects-title').focus({preventScroll:true});}
         else {
-          const target=root.querySelector('#'+(jump.hasAttribute('data-blueprint-jump')?'blueprint':jump.hasAttribute('data-proposal-jump')?'proposal':panel)+'-section-'+Number(jump.dataset.productionProposalJump||jump.dataset.implementationJump||jump.dataset.academicJump||jump.dataset.academicMapJump||jump.dataset.blueprintJump||jump.dataset.nlpProposalJump||jump.dataset.appendixJump||jump.dataset.proposalJump));
+          const target=jump.dataset.publicationAnchor?document.getElementById(jump.dataset.publicationAnchor):root.querySelector('#'+(jump.hasAttribute('data-blueprint-jump')?'blueprint':jump.hasAttribute('data-proposal-jump')?'proposal':panel)+'-section-'+Number(jump.dataset.productionProposalJump||jump.dataset.implementationJump||jump.dataset.academicJump||jump.dataset.academicMapJump||jump.dataset.blueprintJump||jump.dataset.nlpProposalJump||jump.dataset.appendixJump||jump.dataset.proposalJump));
           if(target){
+            if(jump.dataset.publicationAnchor)target.tabIndex=-1;
             target.focus({preventScroll:true});
             const offset=(document.querySelector('.atlas-header,#workspace-header')?.getBoundingClientRect().height||0)+(root.dataset.freezeHeader==='true'?(root.querySelector('.sourcing-header')?.getBoundingClientRect().height||0):0)+24;
             const top=Math.max(0,target.getBoundingClientRect().top+window.scrollY-offset);

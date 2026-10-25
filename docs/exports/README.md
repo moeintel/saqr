@@ -1,6 +1,6 @@
 # Preserved approved exports
 
-Master v2.8 is the active proposal, controlled by [its source lock](../governance/reference-v2.8/SOURCE_LOCK.json). Its approved [33-page A4 PDF](reference-v2.8/saqr-ai-in-production-master-v2.8-2026-10-26.pdf) follows the latest cover and the same page cuts as the AI Project reader. The [export record](reference-v2.8/EXPORT.json) verifies the design, exact source, page checks and course-map links. This separately approved export succeeds the dated no-export metadata; source locks and proposal projections remain exact. Master v2.7 and v2.6 PDFs, their original manifests and all older PDF/PPT files remain preserved. PPT retains its earlier edition. Do not label an older export as the current proposal.
+Master v2.9 is the active proposal, controlled by [its source lock](../governance/reference-v2.9/SOURCE_LOCK.json). Its approved [50-page A4 PDF](reference-v2.9/saqr-ai-in-production-master-v2.9-2026-10-26.pdf) uses the same fixed page cuts and latest cover as the AI Project reader: 17 main pages, 30 technical appendix pages, plus cover, contents and references. The [export record](reference-v2.9/EXPORT.json) binds the source, page checks and course-map links. All previous proposals, locks, the v2.8 33-page PDF and older PDF/PPT files remain exact. PPT retains its earlier edition. Do not label an older export as the current proposal.
 
 - `autonomous_sourcing_master_proposal_mohammad_abujafar.pdf` — previous approved Master export
 - `autonomous_sourcing_academic_plan_mohammad_abujafar.pdf` — three-course academic plan

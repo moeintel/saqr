@@ -1,6 +1,6 @@
 # Saqr architecture
 
-Current source account · 24 October 2026. Proposal: [Master v2.8](reference/SAQR_MASTER_PROPOSAL_V2_8_2026-10-25.md). Implementation evidence: [current status](implementation-status.md). This describes existing behavior and explicitly marks planned work.
+Current source account · 24 October 2026. Proposal: [Master v2.9](reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md). Implementation evidence: [current status](implementation-status.md). This describes existing behavior and explicitly marks planned work.
 
 ## One case, five roles, buyer authority
 
@@ -53,7 +53,7 @@ The five roles are logical responsibilities, not five independently deployed mod
 
 Native actor, case, record, source and current-viewer permissions are checked before bounded retrieval or scoring. Search similarity cannot establish service area, capability, availability or qualification. Unknown dates stay unknown; historical records remain inspectable and do not become fresh because they were indexed again.
 
-The local trial uses saved-case, directory and public pools, local hybrid retrieval and TinyBERT under explicit recorded-data approval. Checked-in examples remain BM25/off. In Market Research, private records and their derived names, notes and histories stay local; only the typed request and permitted public passages enter the external model. Generic AI writing and specialist chat can construct broader case context. The shared provider-data guard now checks the exact current case-source digest, task and receiving service across external Model Service calls; this is additional to Research's narrower private-context boundary. Being allowed to open a case does not approve sending its contents to a provider. Follow Master §10 and obtain the current native Data Owner approval before dependent recorded-data calls. No hosted vector service, new model download or training is implied.
+The local trial uses saved-case, directory and public pools, local hybrid retrieval and TinyBERT under explicit recorded-data approval. Checked-in examples remain BM25/off. In Market Research, private records and their derived names, notes and histories stay local; only the typed request and permitted public passages enter the external model. Generic AI writing and specialist chat can construct broader case context. The shared provider-data guard now checks the exact current case-source digest, task and receiving service across external Model Service calls; this is additional to Research's narrower private-context boundary. Being allowed to open a case does not approve sending its contents to a provider. Follow Master §9 and Appendix F and obtain the current native Data Owner approval before dependent recorded-data calls. No hosted vector service, new model download or training is implied.
 
 Drafts use the declared strict records-v2 wire. Reviews use exact short aliases mapped back to native identifiers. Model Service validates complete canonical contracts; native evidence checks determine support and completion. The model does not grant access, authorize spending, invent missing facts or choose native readiness. These protocol details belong in the current implementation code and its [exact review](reviews/2026-10-23-draft-records/index.html), not repeated trial narratives in every guide.
 

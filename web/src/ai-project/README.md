@@ -1,6 +1,6 @@
 # Saqr AI project workspace
 
-Master v2.8 is the active product/research proposal. See the repository's [authority map](../../../docs/REPOSITORY_AUTHORITY.md) and [canonical Master](../../../docs/reference/SAQR_MASTER_PROPOSAL_V2_8_2026-10-25.md).
+Master v2.9 is the active product/research proposal. See the repository's [authority map](../../../docs/REPOSITORY_AUTHORITY.md) and [canonical Master](../../../docs/reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md).
 
 The reader presents the Master, the independent Applied NLP proposal and supporting academic/Production/appendix material. Its current navigation and document labels are defined by the approved local implementation; the original five-tab import is dated provenance.
 
