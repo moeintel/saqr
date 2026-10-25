@@ -15,9 +15,26 @@
 .project-reference-view :is(.agent-guide-reading,.agent-guide-architecture~section,.agent-guide-architecture~.agent-guide-shared){width:100%;max-width:none;margin-inline:0}
 .project-reference-view .agent-guide-heading h2{font-size:var(--project-title-size)!important}
 .project-reference-view .agent-guide-heading>p:last-child{font-size:var(--project-body-size)}
-.project-reference-view .agent-guide-roles a,.project-reference-view .agent-guide-modes a{font-size:var(--project-label-size)}
-.project-reference-view .agent-guide-roles a[aria-current=page],.project-reference-view .agent-guide-modes a[aria-current=page]{font-weight:600}
-.project-reference-view .agent-guide-modes{position:static}
+@font-face{font-family:BadgeLilita;src:url("/src/assets/fonts/LilitaOne-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
+.project-reference-view .project-agent-navigation{margin:0 0 16px;padding:4px 0 10px;border-bottom:1px solid var(--guide-line)}
+.project-reference-view .agent-guide-roles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;padding:0;border:0}
+.project-reference-view .agent-guide-roles a{--agent-tone:#173b57;position:relative;isolation:isolate;display:flex;align-items:center;gap:6px;min-width:0;min-height:76px;padding:12px 7px 8px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--guide-heading);text-decoration:none}
+.project-reference-view .agent-guide-roles a::before{content:"";position:absolute;inset:0 auto 0 0;width:76px;z-index:-1;pointer-events:none;background:var(--agent-tone);opacity:.055;mask:url('/src/assets/saqr-core-icon.png') center/contain no-repeat}
+.project-reference-view .agent-guide-roles a[data-agent-role=brief]{--agent-tone:#276a76}
+.project-reference-view .agent-guide-roles a[data-agent-role=research]{--agent-tone:#a56541}
+.project-reference-view .agent-guide-roles a[data-agent-role=qualification]{--agent-tone:#823f57}
+.project-reference-view .agent-guide-roles a[data-agent-role=outreach]{--agent-tone:#4c5e88}
+.project-reference-view .agent-guide-roles a[data-agent-role=commercial]{--agent-tone:#49715e}
+.project-reference-view .agent-guide-roles a[aria-current=page]{background:color-mix(in srgb,var(--guide-surface) 94%,var(--agent-tone));border-color:color-mix(in srgb,var(--agent-tone) 32%,var(--guide-line));box-shadow:inset 0 -2px var(--agent-tone)}
+.project-reference-view .agent-guide-roles a:hover{background:var(--guide-surface);border-color:color-mix(in srgb,var(--agent-tone) 32%,var(--guide-line))}
+.project-reference-view .project-agent-number{position:absolute;top:0;left:5px;z-index:-1;font:400 27px/1 BadgeLilita,Arial,sans-serif;color:var(--agent-tone);opacity:.22;letter-spacing:-.06em}
+.project-reference-view .project-agent-name{font:400 13px/1.2 BadgeLilita,Arial,sans-serif;color:color-mix(in srgb,var(--agent-tone) 65%,var(--guide-heading));overflow-wrap:normal}
+.project-reference-view .agent-guide-roles .specialist-avatar{display:flex;align-items:flex-end;justify-content:center;flex:0 0 38px;width:38px;height:46px;overflow:hidden}
+.project-reference-view .agent-guide-roles .specialist-avatar img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom}
+.project-reference-view .project-agent-team{display:flex;flex:0 0 44px;width:44px;align-items:flex-end}
+.project-reference-view .project-agent-team .specialist-avatar{flex-basis:20px;width:20px;height:32px}
+.project-reference-view .project-agent-team .specialist-avatar+.specialist-avatar{margin-left:-14px}
+@media(max-width:1050px){.project-reference-view .agent-guide-roles{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .project-reference-view .agent-guide :is(h3,h4,h5){font-size:var(--project-section-size);font-weight:600}
 .project-reference-view :is(.agent-guide-eyebrow,.agent-guide-stage-label,.agent-guide-map-meta,.agent-guide-map .agent-guide-stage-note){font-size:var(--project-support-size)}
 .project-reference-view .agent-guide-map-heading :is(h3,h4){font-size:var(--project-title-size)}
@@ -27,6 +44,39 @@
 .project-reference-view .agent-guide-map .agent-guide-stage-detail{font-size:var(--project-diagram-detail-size)}
 .project-reference-view .agent-guide-map figcaption{font-size:var(--project-support-size)}
 .project-reference-view .agent-guide-map{container-type:inline-size;border-radius:4px}
+/* Explanation and the complete architecture share one numbered reading page. */
+.project-reference-view .project-agent-combined .agent-guide-heading{padding:0 0 20px}
+.project-reference-view .project-agent-combined .agent-guide-heading h2{margin:4px 0 8px}
+.project-reference-view .project-agent-overview{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:26px;align-items:start;margin:0 0 24px}
+.project-reference-view .project-agent-overview>*{min-width:0}
+.project-reference-view .project-agent-explanation>section{margin:0 0 22px}
+.project-reference-view .project-agent-explanation :is(h3,h4){margin:0 0 8px}
+.project-reference-view .project-agent-explanation ul{padding-left:18px;margin:10px 0}
+.project-reference-view .project-agent-explanation li{margin-bottom:7px}
+.project-reference-view .project-agent-explanation .agent-guide-authority{padding:8px 0 8px 14px;border-left-width:2px}
+.project-reference-view .project-agent-explanation .agent-guide-return{padding:0}
+.project-reference-view .project-agent-explanation .agent-guide-return p{font-size:var(--project-body-size)}
+.project-reference-view .project-agent-combined .agent-guide-map-heading{padding:0 0 12px}
+.project-reference-view .project-agent-combined .agent-guide-map-heading h3{font-size:17px;margin:0 0 6px}
+.project-reference-view .project-agent-combined .agent-guide-map-heading>p{font-size:12px;line-height:1.45}
+.project-reference-view .project-agent-combined .agent-guide-map{padding:18px 16px 14px;margin:0}
+.project-reference-view .project-agent-combined .agent-guide-map :is(h4,h5){font-size:14px;line-height:1.25;margin:0 0 5px}
+.project-reference-view .project-agent-combined .agent-guide-map p{font-size:12px;line-height:1.4}
+.project-reference-view .project-agent-combined .agent-guide-map :is(.agent-guide-map-meta,.agent-guide-stage-note,.agent-guide-stage-label){font-size:9px;line-height:1.4}
+.project-reference-view .project-agent-combined .agent-guide-stage-label{margin-bottom:4px}
+.project-reference-view .project-agent-combined .agent-guide-stages>li{margin:22px 0 0;padding:6px 8px;min-height:0}
+.project-reference-view .project-agent-combined :is(.agent-guide-stages>li,.agent-guide-result)::before{height:10px;top:-18px}
+.project-reference-view .project-agent-combined :is(.agent-guide-stages>li,.agent-guide-result)::after{width:5px;height:5px;left:calc(50% - 2px);top:-11px}
+.project-reference-view .project-agent-combined .agent-guide-stages>.agent-guide-branch-stage{padding:0}
+.project-reference-view .project-agent-combined .agent-guide-branches{gap:10px}
+.project-reference-view .project-agent-combined .agent-guide-branch{padding:12px 8px;min-height:0;border-radius:4px}
+.project-reference-view .project-agent-combined .agent-guide-map .agent-guide-stage-detail{font-size:11px;line-height:1.4}
+.project-reference-view .project-agent-combined .agent-guide-map .agent-guide-stage-note{margin-top:6px}
+.project-reference-view .project-agent-combined .agent-guide-result{padding:12px;margin:22px 0 14px;border-radius:4px}
+.project-reference-view .project-agent-combined .agent-guide-throughout{padding-top:10px}
+.project-reference-view .project-agent-combined .agent-guide-map .agent-guide-throughout p{font-size:10px;line-height:1.4;margin-top:5px}
+.project-reference-view .project-agent-combined .agent-guide-map figcaption{font-size:10px;line-height:1.4;margin-top:10px}
+@media(max-width:960px){.project-reference-view .project-agent-overview{grid-template-columns:1fr}}
 /* Five agents uses the existing A4 reader; controls remain outside its numbered sheets. */
 @media screen and (min-width:961px){
  #main-content .sourcing-workspace[data-active-panel="agents"] .sourcing-panels{display:grid!important}
