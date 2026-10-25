@@ -18,6 +18,8 @@ const beforeRecalculation=n=>readBeforeCourseMapRecalculation(new URL(n,root));
 const atAlignment=n=>readBeforeDocumentationCleanup(new URL(n,root));
 const json=n=>JSON.parse(read(n));
 const hash=b=>createHash('sha256').update(b).digest('hex');
+// The dated map retains its original source cutoff after navigation-only guide updates.
+const mapCutoffBytes=name=>read(['docs/architecture.md','docs/runbook.md'].includes(name)?'docs/history/reviews/2026-10-25-ai-project-integration/before/'+name:name);
 const gov='docs/governance/implementation/master-map-alignment-2026-10-24/';
 test('historical Master/map alignment retains exact approved successors and locked sources',()=>{
  const scope=json(gov+'SCOPE.json');
@@ -80,7 +82,7 @@ test('current Master projections agree; map fingerprints retain their exact reco
  const map=json('docs/course-map/2026-10-24/map.json');
  assert.equal(map.master.path,lock.canonicalPath);
  assert.equal(map.master.sha256,lock.canonicalSha256);
- for(const [name,digest] of Object.entries(map.sourceFingerprints))assert.equal(hash(read(name)),digest,name+' current map source fingerprint');
+ for(const [name,digest] of Object.entries(map.sourceFingerprints))assert.equal(hash(mapCutoffBytes(name)),digest,name+' exact recorded map cutoff');
  const historical=JSON.parse(beforeRecalculation('docs/course-map/2026-10-24/map.json'));
  for(const [name,digest] of Object.entries(historical.sourceFingerprints))assert.equal(hash(atAlignment(name)),digest,name+' exact earlier map cutoff');
 });
@@ -219,7 +221,7 @@ test('current component audit credits only five supported parts and preserves al
  assert.equal(audit.summary.decreases,0);assert.equal(audit.rejected_credit.length,7);
 });
 
-test('dated component evidence and compact predecessor stay exact while current fingerprints read current files',()=>{
+test('dated component evidence, compact predecessor and original source cutoffs stay exact',()=>{
  const audit=json(coveragePath+'AUDIT.json');
  assert.equal(hash(read(audit.checkpoint.path)),audit.checkpoint.sha256);
  assert.equal(Object.keys(audit.files).length,8);
@@ -233,5 +235,53 @@ test('dated component evidence and compact predecessor stay exact while current 
   const lines=evidence.toString().split('\n');assert.ok(lines[ref.line-1].includes(ref.needle.split('\n')[0]),ref.path+' exact evidence line');references++;
  }
  assert.equal(references,87);
- for(const [name,digest] of Object.entries(json('docs/course-map/2026-10-24/map.json').sourceFingerprints))assert.equal(hash(read(name)),digest,name+' current source');
+ for(const [name,digest] of Object.entries(json('docs/course-map/2026-10-24/map.json').sourceFingerprints))assert.equal(hash(mapCutoffBytes(name)),digest,name+' exact recorded map cutoff');
+});
+
+
+function currentProposalDownload(section, switching = false) {
+ const context=vm.createContext({window:{matchMedia:()=>({matches:true})},URL,URLSearchParams,
+  location:{href:'http://127.0.0.1:4310/src/ai-project/index.html',pathname:'/src/ai-project/index.html',search:''}});
+ for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js'])
+  vm.runInContext(read('web/src/ai-project/'+name).toString(),context);
+ let source=read('web/src/ai-project/project-workspace.js').toString();
+ // Expose the existing private tab selector only inside this isolated test VM.
+ const exportLine='  window.MAAI_PROJECT_WORKSPACE=';
+ assert.equal(source.split(exportLine).length,2);
+ source=source.replace(exportLine,'  window.testDownloadContext=updateDocumentContext;\n'+exportLine);
+ vm.runInContext(source,context);
+ if(!switching) {
+  const html=context.window.MAAI_PROJECT_WORKSPACE.render({section});
+  const button=html.match(/<button[^>]*data-project-pdf="[^"]+"[^>]*>[\s\S]*?<\/button>/)[0];
+  return {url:button.match(/data-project-pdf="([^"]+)"/)[1],
+   filename:button.match(/data-pdf-filename="([^"]+)"/)[1],
+   label:button.match(/data-pdf-label[^>]*>([^<]+)</)[1]};
+ }
+ const label={style:{}},icon={};
+ const button={dataset:{},removeAttribute(){},querySelector:q=>q==='[data-pdf-label]'?label:icon,
+  closest:()=>({querySelector:()=>null})};
+ const element={dataset:{},setAttribute(){},querySelector:q=>q==='[data-project-pdf]'?button:null};
+ context.window.testDownloadContext(element,section);
+ return {url:button.dataset.projectPdf,filename:button.dataset.pdfFilename,label:label.textContent};
+}
+
+test('Master PDF selects the matching v2.7 version on initial load and tab switches',()=>{
+ const filename='saqr-ai-in-production-master-v2.7-2026-10-24.pdf';
+ const expected={url:'/src/ai-project/proposal-pdfs/reference-v2.7/'+filename,filename,label:'DOWNLOAD PDF'};
+ for(const section of ['implementation','proposal','overview','blueprint'])
+  assert.deepEqual(currentProposalDownload(section),expected,section);
+ assert.deepEqual(currentProposalDownload('implementation',true),expected,'return to Master');
+});
+
+test('the Master PDF update preserves other proposal and historical download targets',()=>{
+ const expected={
+  'nlp-proposal':['/src/ai-project/proposal-pdfs/harness-executive-control-nlp.pdf','DOWNLOAD PDF'],
+  'production-proposal':['/src/ai-project/proposal-pdfs/autonomous-sourcing-ai-in-production-proposal.pdf','DOWNLOAD PDF'],
+  academic:['/src/ai-project/proposal-pdfs/autonomous-sourcing-academic-plan.pdf','DOWNLOAD PDF'],
+  appendix:['/src/ai-project/supporting-appendix-business-methods-and-nlp-foundations.pdf','DOWNLOAD PDF'],
+ };
+ for(const [section,[url,label]] of Object.entries(expected))for(const switching of [false,true]) {
+  const actual=currentProposalDownload(section,switching);
+  assert.equal(actual.url,url,section);assert.equal(actual.label,label,section);
+ }
 });

@@ -46,7 +46,7 @@ export function renderWorkspaceNavigation({project=false}={}) {
           <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
           <button id="usage-analyst-nav" type="button" aria-label="Usage Analyst" title="Usage Analyst"><span class="nav-icon" data-saqr-icon="working" aria-hidden="true"></span><span class="nav-copy">Usage Analyst<small>Tokens · calls · coverage</small></span></button>
           <button id="introduction-nav" type="button" aria-label="About" title="About"><span class="nav-icon" data-saqr-icon="method" aria-hidden="true"></span><span class="nav-copy">About</span></button>
-          <button id="ai-project-nav" type="button" aria-label="AI project" title="AI project"><span class="nav-icon" data-saqr-icon="sources" aria-hidden="true"></span><span class="nav-copy">AI project<small>Complete proposal · five document tabs</small></span></button>
+          <button id="ai-project-nav" type="button" aria-label="AI project" title="AI project"><span class="nav-icon" data-saqr-icon="sources" aria-hidden="true"></span><span class="nav-copy">AI project<small>Proposal · agents · course map</small></span></button>
         </nav>
         <div class="nav-foot">
           <strong>Commercial authority stays with you.</strong>
@@ -66,6 +66,7 @@ export function renderWorkspaceNavigation({project=false}={}) {
       const pattern=new RegExp('<button([^>]*id="'+id+'"[^>]*)>([\\s\\S]*?)<\\/button>');
       markup=markup.replace(pattern,(_,attrs,content)=>'<a'+attrs.replace(/ type="button"/,'')+' href="'+e(href)+'">'+content+'</a>');
     }
+    markup=markup.replace('<details class="workspace-details"><summary>Workspace details</summary>','<div class="workspace-details">').replace('</button></details>','</button></div>');
     markup=markup.replace('id="load-demo"','id="load-demo" hidden');
     markup=markup.replace('Checking model connection…','Runtime status is not checked in the document viewer.');
   }
@@ -87,7 +88,7 @@ export function workspaceHeading(state,commandHeading={}) {
   if (state.page==='usage') return {eyebrow:'Saqr / AI usage',title:'Usage Analyst',description:'See where your AI work goes. Recorded tokens, calls and gaps across your accessible cases.'};
   if (state.page==='about' && state.agentGuide) return {eyebrow:'Saqr / About',title:'Five agents',description:'One saved case. Clear responsibilities. Your decision.'};
   if (state.page==='about') return {eyebrow:'Saqr / About',title:'About Saqr',description:'Autonomous Sourcing Intelligence'};
-  if (state.page==='project') return {eyebrow:'Saqr / AI project',title:'Your AI project',description:'Master Proposal / AI in Production · Applied NLP · Supporting'};
+  if (state.page==='project') return {eyebrow:'Saqr / AI project',title:'Your AI project',description:'Project Proposal / AI in Production · Applied NLP · Supporting · Five agents · Course map'};
   if (portfolioHeadings[state.page]) return {eyebrow:`Saqr / ${workspaceLinks.find(([id])=>id===state.page+'-nav')?.[1]||'Evidence & knowledge'}`,title:portfolioHeadings[state.page][1],description:portfolioHeadings[state.page][2]};
   return {eyebrow:'Saqr / Command',title:commandHeading.title||'Your sourcing work, in focus.',description:commandHeading.description||'Your cases, the next useful step and five specialists ready to help.'};
 }

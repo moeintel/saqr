@@ -1,3 +1,4 @@
+import {mountProjectReferenceViews} from './project-reference-views.js';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
 import {projectReturnPath} from './navigation.js';
@@ -142,11 +143,13 @@ try {
       link.href = target.href;
     }
   }, {capture:true});
-  workspace.mount(root, {onNavigate:recordSection});
-  window.addEventListener('popstate', () => workspace.navigate(root, currentSection()));
+  const references=mountProjectReferenceViews(root);
+  workspace.mount(root, {onNavigate:section=>{recordSection(section);references.activate(section);}});
+  references.activate(currentSection());
+  window.addEventListener('popstate', () => {workspace.navigate(root,currentSection());references.activate(currentSection());});
   window.addEventListener('hashchange', () => {
     const params = new URLSearchParams(location.hash.slice(1));
-    if (params.has('project')) workspace.navigate(root, currentSection(), {focus:false});
+    if (params.has('project')) {workspace.navigate(root,currentSection(),{focus:false});references.activate(currentSection());}
   });
   await document.fonts.ready;
   host.focus({preventScroll:true});

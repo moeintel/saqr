@@ -1,0 +1,50 @@
+@font-face{font-family:SaqrCourse;src:url("/web/src/assets/fonts/Introduction-Inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+/* Project-owned reading views; original guides, course records and exports stay shared. */
+@media screen {
+ #main-content .sourcing-workspace:is([data-active-panel="agents"],[data-active-panel="course-map"]) :is([data-shared-navigation],.sourcing-download){display:none!important}
+ #main-content .sourcing-workspace:is([data-active-panel="agents"],[data-active-panel="course-map"]) .sourcing-panels{display:block!important;width:100%!important;max-width:none!important;margin:10px 0 0!important;padding:0 0 50px!important}
+ #main-content .sourcing-workspace .project-reference-view{background:#fbf9f4!important;color:#2b2d2f;width:100%!important;max-width:none!important;margin:0!important;padding:26px!important;grid-column:1/-1!important;font:400 var(--project-body-size)/1.6 Inter,Arial,sans-serif}
+}
+.project-reference-view *{box-sizing:border-box}
+.project-reference-view [hidden]{display:none!important}
+.project-reference-view :is(h2,h3,h4){font-family:inherit!important;color:#173b57;letter-spacing:-.025em;line-height:1.3;font-weight:600}
+.project-reference-view a{color:#742d3e;text-underline-offset:3px}
+.project-reference-view :focus-visible{outline:2px solid #742d3e;outline-offset:4px}
+.project-reference-view .agent-guide{--guide-canvas:#f3f0e8;--guide-surface:#fbf9f4;--guide-heading:#173b57;--guide-action:#742d3e;--guide-text:#2b2d2f;--guide-muted:#6d6b67;--guide-line:#d6d8d5;--guide-gold:#89651f;width:100%;max-width:none;margin:0;padding-bottom:16px;font:inherit}
+.project-reference-view .agent-guide-heading{padding-top:24px}
+.project-reference-view :is(.agent-guide-reading,.agent-guide-architecture~section,.agent-guide-architecture~.agent-guide-shared){width:100%;max-width:none;margin-inline:0}
+.project-reference-view .agent-guide-heading h2{font-size:var(--project-title-size)!important}
+.project-reference-view .agent-guide-heading>p:last-child{font-size:var(--project-body-size)}
+.project-reference-view .agent-guide-roles a,.project-reference-view .agent-guide-modes a{font-size:var(--project-label-size)}
+.project-reference-view .agent-guide-roles a[aria-current=page],.project-reference-view .agent-guide-modes a[aria-current=page]{font-weight:600}
+.project-reference-view .agent-guide-modes{position:static}
+.project-reference-view .agent-guide :is(h3,h4,h5){font-size:var(--project-section-size);font-weight:600}
+.project-reference-view :is(.agent-guide-eyebrow,.agent-guide-stage-label,.agent-guide-map-meta,.agent-guide-map .agent-guide-stage-note){font-size:var(--project-support-size)}
+.project-reference-view .agent-guide-map-heading :is(h3,h4){font-size:var(--project-title-size)}
+.project-reference-view .agent-guide-map :is(h4,h5){font-size:var(--project-stage-size)}
+.project-reference-view :is(.agent-guide-map-heading>p,.agent-guide-return p){font-size:var(--project-body-size)}
+.project-reference-view :is(.agent-guide-map p,.agent-guide-map .agent-guide-branch p,.agent-guide-map .agent-guide-throughout p){font-size:var(--project-diagram-body-size)}
+.project-reference-view .agent-guide-map .agent-guide-stage-detail{font-size:var(--project-diagram-detail-size)}
+.project-reference-view .agent-guide-map figcaption{font-size:var(--project-support-size)}
+.project-reference-view .agent-guide-map{container-type:inline-size;border-radius:4px}
+/* Five agents uses the existing A4 reader; controls remain outside its numbered sheets. */
+@media screen and (min-width:961px){
+ #main-content .sourcing-workspace[data-active-panel="agents"] .sourcing-panels{display:grid!important}
+ #main-content .sourcing-workspace[data-active-panel="agents"] .project-reference-view{grid-column:1!important;grid-row:1;min-width:0;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+}
+.project-reference-view .agent-guide-reading>.project-a4-sheet{margin:0 0 24px!important}
+.project-reference-view .project-a4-sheet-body>.agent-guide-heading{padding-top:0}
+.project-reference-view .project-a4-sheet-body>h3{margin:24px 0 12px}
+.project-reference-view .project-a4-sheet-body>h3:first-child{margin-top:0}
+.project-reference-view .project-a4-sheet-body>.agent-guide-map-heading{padding-inline:0}
+.project-reference-view .project-a4-continuation::before{content:attr(data-continuation-label) " · continued"}
+/* Course map has no right document index or reserved index track. */
+@media screen and (min-width:961px){
+ #main-content .sourcing-workspace[data-active-panel="course-map"] .project-reference-view{max-width:none!important;padding:0!important;background:#f3f0e8!important}
+}
+
+/* Full-width references keep the original artwork faint beneath their reading area. */
+@media screen{
+ #main-content .sourcing-workspace:is([data-active-panel="agents"],[data-active-panel="course-map"]) .sourcing-header-abstract{-webkit-mask-image:linear-gradient(#000 calc(var(--sourcing-frozen-header-h) - 16px),rgba(0,0,0,.06) var(--sourcing-frozen-header-h));mask-image:linear-gradient(#000 calc(var(--sourcing-frozen-header-h) - 16px),rgba(0,0,0,.06) var(--sourcing-frozen-header-h))}
+ #main-content .sourcing-workspace:is([data-active-panel="agents"],[data-active-panel="course-map"]) .sourcing-header-actions>.sourcing-download{visibility:hidden;pointer-events:none}
+}

@@ -1,0 +1,292 @@
+/* The original course document lives inside the project, with isolated styles.
+ * Its content, column layout and resource files remain the published originals. */
+export function courseMapAssetUrl(value,origin) {
+  const url=new URL(value,origin+'/course-map.html');
+  if(url.origin!==origin||!['http:','https:'].includes(url.protocol))throw new Error('The course map requested an unsupported local asset.');
+  return url.href;
+}
+export function courseMapRoute(anchor='',course='') {
+  return '#'+new URLSearchParams({view:'projects',project:'course-map',...(['nlp','production'].includes(course)?{course}:{}),...(anchor?{anchor}:{})});
+}
+export function validateCourseMapRows(expected,actual) {
+  if(!Array.isArray(expected)||!expected.length||new Set(expected).size!==expected.length||!Array.isArray(actual)||expected.length!==actual.length||expected.some((id,index)=>typeof id!=='string'||id!==actual[index]))throw new Error('The original course map does not match its current source record.');
+}
+export function courseTopicNavigation(ids,current) {
+  const index=ids.indexOf(current);
+  return index<0?null:{index,previous:ids[index-1]??null,next:ids[index+1]??null};
+}
+export async function mountOriginalCourseMap(host,source,expectedIds) {
+  const original=new DOMParser().parseFromString(source,'text/html');
+  validateCourseMapRows(expectedIds,[...original.querySelectorAll('.topic-row[data-concept]')].map(row=>row.dataset.concept));
+  if(!original.querySelector('#course-map table'))throw new Error('The original course map is incomplete.');
+  const sheet=original.querySelector('link[rel="stylesheet"]');
+  if(!sheet)throw new Error('The original course map stylesheet is missing.');
+  const response=await fetch(courseMapAssetUrl(sheet.getAttribute('href'),location.origin),{credentials:'same-origin'});
+  if(!response.ok)throw new Error('The original course map styling could not be loaded.');
+  // Only document-root selectors are retargeted. All original table rules stay exact.
+  const css=(await response.text()).replaceAll(':root',':host').replace(/\bhtml(?=\s*[{,])/g,':host').replace(/\bbody(?=\s*[{,])/g,'#course-surface');
+  const root=host.shadowRoot||host.attachShadow({mode:'open'});
+  const style=document.createElement('style');
+  style.textContent=css+`
+:host{display:block;min-width:0}:host(.resizing-columns),:host(.resizing-columns) *{cursor:col-resize!important;user-select:none!important}[hidden]{display:none!important}header{position:static!important}.reading-nav{top:var(--course-top,0px)}thead th{top:calc(var(--course-top,0px) + var(--sticky-stack))}.week-label{top:calc(var(--course-top,0px) + var(--sticky-stack) + var(--head-height) + 16px)}[id]{scroll-margin-top:calc(var(--course-top,0px) + var(--sticky-stack) + var(--head-height) + 16px)}.topic-row[data-current-anchor]>td{box-shadow:inset 0 2px var(--burgundy)}
+.course-map-records{margin-top:16px}.coverage-summary>header{padding-inline:0}.course-topic-navigation{display:flex;align-items:center;gap:8px;padding:8px 0 0;margin-top:6px;border-top:1px solid var(--rule,#d6d8d5);font-size:12px;color:#173b57}
+.course-topic-navigation label{font-weight:600;white-space:nowrap}.course-topic-navigation select{flex:1;min-width:0;max-width:460px;height:30px;padding:3px 8px;border:1px solid #d6d8d5;border-radius:2px;background:#fbf9f4;color:#173b57;font:inherit}
+.course-topic-navigation button{min-height:30px;padding:3px 9px;border:1px solid #d6d8d5;border-radius:2px;background:#fbf9f4;color:#742d3e;font:600 11px/1.4 SaqrCourse,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.course-topic-navigation button:disabled{color:#6d6b67;opacity:.5;cursor:default}.course-topic-navigation :is(button,select):focus-visible{outline:2px solid #742d3e;outline-offset:2px}.course-topic-position{font:11px/1.4 SFMono-Regular,Menlo,monospace;white-space:nowrap}
+@media(min-width:961px){#course-map table{min-width:min(800px,100%)}}
+@media(max-width:600px){.course-topic-navigation{flex-wrap:wrap}.course-topic-navigation select{flex-basis:70%}}`;
+  const surface=document.createElement('div');surface.id='course-surface';
+  surface.append(...[...original.body.childNodes].map(node=>document.importNode(node,true)));
+  for(const node of surface.querySelectorAll('[src],image[href]')){
+    const attr=node.hasAttribute('src')?'src':'href';node.setAttribute(attr,courseMapAssetUrl(node.getAttribute(attr),location.origin));
+  }
+  for(const link of surface.querySelectorAll('a[href]')){
+    const href=link.getAttribute('href');
+    if(href.startsWith('#')){link.dataset.courseAnchor=href.slice(1);link.href=courseMapRoute(href.slice(1));}
+    else{const url=new URL(href,location.origin+'/course-map.html');if(!['http:','https:'].includes(url.protocol)){link.removeAttribute('href');continue;}link.href=url.href;link.target='_blank';link.rel='noopener';}
+  }
+  root.replaceChildren(style,surface);
+  const header=root.querySelector('header'),nav=root.querySelector('.reading-nav'),head=root.querySelector('thead');
+  const groups=[...root.querySelectorAll('tbody[data-week-start]')],links=[...root.querySelectorAll('.week-index-link')],notes=[...root.querySelectorAll('.topic-note[data-week-group]')];
+  const rows=[...root.querySelectorAll('.topic-row[data-concept]')],ids=rows.map(row=>row.dataset.concept);
+  // Keep the dated source notes intact, after the selected course table.
+  const table=root.querySelector('#course-map table'),records=root.querySelector('#current-records');
+  records.prepend(header);table.after(root.querySelector('.course-map-records'),records);
+  const courseIndexes=[...nav.querySelectorAll('.index-row')];
+  const courseChoices=[...host.closest('[data-sourcing-workspace]').querySelectorAll('[data-course-choice]')];
+  const navigator=document.createElement('div');navigator.className='course-topic-navigation';navigator.setAttribute('role','group');navigator.setAttribute('aria-label','Topic number navigation');
+  navigator.innerHTML='<label for="course-topic-number">Topic number</label><select id="course-topic-number"></select><button type="button" data-topic-direction="previous">← Previous</button><button type="button" data-topic-direction="next">Next →</button><span class="course-topic-position" aria-label="Position in the selected course"></span>';
+  const selector=navigator.querySelector('select'),previous=navigator.querySelector('[data-topic-direction="previous"]'),next=navigator.querySelector('[data-topic-direction="next"]'),position=navigator.querySelector('.course-topic-position');
+  nav.append(navigator);nav.setAttribute('aria-label','Course weeks and topic numbers');
+  let activeCourse='',activeIds=[],currentTopic=ids[0],scheduled=0,columnsMounted=false;
+  function selectCourse(course){
+    if(activeCourse===course)return;
+    activeCourse=course;surface.dataset.course=course;
+    for(const group of groups)group.hidden=group.dataset.course!==course;
+    for(const note of notes)note.hidden=!groups.some(group=>group.id===note.dataset.weekGroup&&!group.hidden);
+    for(const index of courseIndexes){
+      const first=index.querySelector('[data-course-anchor]');
+      index.hidden=!groups.some(group=>group.id===first?.dataset.courseAnchor&&!group.hidden);
+    }
+    for(const choice of courseChoices){
+      if(choice.dataset.courseChoice===course)choice.setAttribute('aria-current','page');
+      else choice.removeAttribute('aria-current');
+    }
+    selector.replaceChildren();
+    const selectedRows=rows.filter(row=>row.dataset.course===course);activeIds=selectedRows.map(row=>row.dataset.concept);
+    for(const row of selectedRows){
+      const option=document.createElement('option');option.value=row.dataset.concept;
+      option.textContent=row.dataset.concept+' · '+row.querySelector('[data-field="course-title"]').textContent.trim();selector.append(option);
+    }
+    showTopic(activeIds[0]);
+  }
+  function showTopic(id){
+    const state=courseTopicNavigation(activeIds,id);if(!state)return;
+    currentTopic=id;selector.value=id;position.textContent=(state.index+1)+' / '+activeIds.length;
+    previous.disabled=state.previous===null;next.disabled=state.next===null;
+    previous.textContent=state.previous?'← '+state.previous:'← Previous';next.textContent=state.next?state.next+' →':'Next →';
+    previous.setAttribute('aria-label',state.previous?'Previous topic '+state.previous:'Previous topic');next.setAttribute('aria-label',state.next?'Next topic '+state.next:'Next topic');
+  }
+  function goToTopic(id){const row=rows.find(item=>item.dataset.concept===id);if(row){history.pushState(null,'',courseMapRoute(row.id,row.dataset.course));restore();}}
+  selector.addEventListener('change',()=>goToTopic(selector.value));
+  for(const button of [previous,next])button.addEventListener('click',()=>goToTopic(courseTopicNavigation(activeIds,currentTopic)?.[button.dataset.topicDirection]));
+  function markWeek(){
+    scheduled=0;if(!host.getClientRects().length)return;
+    const boundary=Math.max(head.getBoundingClientRect().bottom,nav.getBoundingClientRect().bottom+head.getBoundingClientRect().height)+24;
+    const visibleGroups=groups.filter(group=>!group.hidden),visibleNotes=notes.filter(note=>!note.hidden);
+    if(!visibleGroups.length)return;
+    let current=visibleGroups[0];for(const group of visibleGroups){if(group.getBoundingClientRect().top<=boundary)current=group;else break;}
+    if(visibleNotes[0]?.getBoundingClientRect().top<=boundary){let note=visibleNotes[0];for(const item of visibleNotes){if(item.getBoundingClientRect().top<=boundary)note=item;else break;}current=groups.find(group=>group.id===note.dataset.weekGroup)||current;showTopic(note.dataset.noteFor);}
+    else{const weekRows=[...current.querySelectorAll('.topic-row')];let row=weekRows[0];for(const item of weekRows){if(item.getBoundingClientRect().top<=boundary)row=item;else break;}showTopic(row.dataset.concept);}
+    for(const link of links){if(link.dataset.courseAnchor===current.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}
+  }
+  function schedule(){if(!scheduled)scheduled=requestAnimationFrame(markWeek);}
+  function measure(){
+    if(!host.getClientRects().length)return;
+    if(!columnsMounted&&root.querySelector('table').getBoundingClientRect().width){mountColumnWidths(root);columnsMounted=true;}
+    const projectHeader=host.closest('[data-sourcing-workspace]').querySelector('.sourcing-header');
+    host.style.setProperty('--course-top',Math.max(0,projectHeader.getBoundingClientRect().bottom)+'px');
+    host.style.setProperty('--sticky-stack',nav.getBoundingClientRect().height+'px');
+    host.style.setProperty('--head-height',head.getBoundingClientRect().height+'px');schedule();
+  }
+  function restore(params=new URLSearchParams(location.hash.slice(1))){
+    let anchor=params.get('anchor');
+    if(!anchor&&params.get('topic'))anchor=[...root.querySelectorAll('[data-concept]')].find(row=>row.dataset.concept===params.get('topic'))?.id;
+    if(anchor?.startsWith('shared-'))anchor=anchor.slice(7);
+    const target=anchor?root.getElementById(anchor):null;
+    const owner=target?.closest('[data-course],[data-week-group]');
+    const targetCourse=owner?.dataset.course||groups.find(group=>group.id===owner?.dataset.weekGroup)?.dataset.course;
+    selectCourse(targetCourse||(['nlp','production'].includes(params.get('course'))?params.get('course'):'nlp'));
+    measure();
+    root.querySelector('[data-current-anchor]')?.removeAttribute('data-current-anchor');
+    if(target){const topic=target.closest('.topic-row,[data-note-for]');if(topic)showTopic(topic.dataset.concept||topic.dataset.noteFor);if(target.matches('.topic-row'))target.setAttribute('data-current-anchor','');requestAnimationFrame(()=>{target.scrollIntoView({block:'start'});schedule();});}
+    else if(!anchor)window.scrollTo({top:0,left:0,behavior:'instant'});
+  }
+  root.addEventListener('click',event=>{
+    const link=event.target.closest('a[data-course-anchor]');
+    if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    event.preventDefault();history.pushState(null,'',courseMapRoute(link.dataset.courseAnchor,activeCourse));restore();
+  });
+  window.addEventListener('scroll',schedule,{passive:true});
+  const observer=new ResizeObserver(measure);[nav,head,host.closest('[data-sourcing-workspace]').querySelector('.sourcing-header')].forEach(node=>observer.observe(node));
+  measure();
+  // Font swapping changes row heights; settle the reading layout before restoring a deep link.
+  await document.fonts.ready;measure();return {activate:restore};
+}
+
+/* Original column interactions, scoped to the embedded course table.
+ * Frozen predecessor: docs/reviews/2026-10-22-combined-course-plan/column-resize.js. */
+function mountColumnWidths(root) {
+  const table = root.querySelector('#course-map table');
+  const reset = root.querySelector('#reset-column-widths');
+  if (!table || !reset) return;
+  const columns = [...table.querySelectorAll('col')];
+  const headers = [...table.querySelectorAll('thead th')];
+  const mergedLast = columns.length === 5 && [3, 4].includes(headers.length) &&
+    headers.slice(0, -1).every(header => header.colSpan === 1) &&
+    headers[headers.length - 1].colSpan === columns.length - headers.length + 1;
+  if (columns.length < 2 || (columns.length !== headers.length && !mergedLast)) return;
+
+  // This layout has different columns; retain all earlier width keys unchanged.
+  const key = 'saqr.combined-course-plan.week-topic-widths.v1';
+  const measured = columns.map(col => col.getBoundingClientRect().width);
+  const total = measured.reduce((a, b) => a + b, 0);
+  if (!total) return;
+  const defaults = measured.map(width => width / total * 100);
+  const minimum = [6, 16, 17, 17, 22];
+  let widths = [...defaults];
+  let drag = null;
+  const handles = [];
+  try {
+    let saved = JSON.parse(localStorage.getItem(key));
+    if (saved === null) {
+      const previous = JSON.parse(localStorage.getItem('saqr.combined-course-plan.value-limits-widths.v1'));
+      if (Array.isArray(previous) && previous.length === 4 &&
+          previous.every(n => Number.isFinite(n) && n > 0) &&
+          Math.abs(previous.reduce((a, b) => a + b, 0) - 100) < 0.01) {
+        // Restore the user's week width; share the remaining space with the concept column.
+        const concept = 20;
+        const scale = (100 - previous[0] - concept) / (100 - previous[0]);
+        saved = [previous[0], concept, ...previous.slice(1).map(n => n * scale)];
+      }
+    }
+    if (Array.isArray(saved) && saved.length === columns.length &&
+        saved.every((n, i) => Number.isFinite(n) && n >= minimum[i] - 0.001) &&
+        Math.abs(saved.reduce((a, b) => a + b, 0) - 100) < 0.01) widths = saved;
+  } catch { /* Storage can be unavailable; dragging still works. */ }
+
+  function save() {
+    try { localStorage.setItem(key, JSON.stringify(widths)); } catch { /* Optional. */ }
+  }
+  // Keep the five stored tracks; the final visible header can span the last two or three.
+  function rightEnd(i) {
+    return mergedLast && i === headers.length - 2 ? columns.length : i + 2;
+  }
+  function rightWidth(i, source = widths) {
+    return source.slice(i + 1, rightEnd(i)).reduce((a, b) => a + b, 0);
+  }
+  function rightMinimum(i) {
+    return minimum.slice(i + 1, rightEnd(i)).reduce((a, b) => a + b, 0);
+  }
+  function apply() {
+    columns.forEach((col, i) => { col.style.width = `${widths[i]}%`; });
+    ['--application-track', '--addition-track', '--omission-track'].forEach((name, i) => {
+      table.style.setProperty(name, `${widths[i + 2]}fr`);
+    });
+    table.style.setProperty('--course-footer-size', widths[1] < 20 ? '7.5px' : '9px');
+    table.style.setProperty('--course-footer-number', widths[1] < 20 ? '12px' : '14px');
+    table.style.setProperty('--course-footer-gap', widths[1] < 20 ? '1px' : '4px');
+    handles.forEach((handle, i) => {
+      handle.setAttribute('aria-valuemin', minimum[i].toFixed(1));
+      handle.setAttribute('aria-valuemax', (widths[i] + rightWidth(i) - rightMinimum(i)).toFixed(1));
+      handle.setAttribute('aria-valuenow', widths[i].toFixed(1));
+      handle.setAttribute('aria-valuetext', `${widths[i].toFixed(1)}% and ${rightWidth(i).toFixed(1)}%`);
+    });
+    reset.disabled = widths.every((n, i) => Math.abs(n - defaults[i]) < 0.01);
+  }
+  function resizePair(i, left, source = widths) {
+    const sum = source[i] + rightWidth(i, source);
+    const next = Math.max(minimum[i], Math.min(sum - rightMinimum(i), left));
+    widths = [...source];
+    widths[i] = next;
+    if (rightEnd(i) > i + 2) {
+      const remaining = sum - next;
+      const end = rightEnd(i);
+      if (end === i + 3) {
+        widths[i + 1] = Math.max(minimum[i + 1], Math.min(remaining - minimum[i + 2], remaining * source[i + 1] / rightWidth(i, source)));
+      } else {
+        const spare = remaining - rightMinimum(i);
+        const previousSpare = source.slice(i + 1, end).reduce((n, width, offset) => n + Math.max(0, width - minimum[i + 1 + offset]), 0);
+        for (let j = i + 1; j < end; j++) {
+          const share = previousSpare > 0 ? Math.max(0, source[j] - minimum[j]) / previousSpare : 1 / (end - i - 1);
+          widths[j] = minimum[j] + spare * share;
+        }
+      }
+      widths[end - 1] = remaining - widths.slice(i + 1, end - 1).reduce((a, b) => a + b, 0);
+    } else widths[i + 1] = sum - next;
+    apply();
+  }
+  function finish(cancelled = false) {
+    if (!drag) return;
+    const previous = drag;
+    drag = null;
+    root.host.classList.remove('resizing-columns');
+    if (cancelled) { widths = previous.widths; apply(); }
+    else save();
+    if (previous.handle.hasPointerCapture(previous.id)) previous.handle.releasePointerCapture(previous.id);
+  }
+  function restoreDefaults() {
+    finish(true);
+    widths = [...defaults];
+    apply();
+    save();
+  }
+
+  headers.slice(0, -1).forEach((header, i) => {
+    const handle = document.createElement('span');
+    const left = header.firstChild.textContent.trim();
+    const right = headers[i + 1].firstChild.textContent.trim();
+    handle.className = 'column-resizer';
+    handle.tabIndex = 0;
+    handle.setAttribute('role', 'separator');
+    handle.setAttribute('aria-orientation', 'vertical');
+    handle.setAttribute('aria-label', `Resize ${left} and ${right} columns`);
+    handle.title = 'Drag to resize. Arrow keys adjust; Shift makes larger steps. Double-click resets widths.';
+    header.append(handle);
+    handles.push(handle);
+    handle.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || drag) return;
+      event.preventDefault();
+      handle.focus({preventScroll: true});
+      drag = {id: event.pointerId, handle, i, x: event.clientX, tableWidth: table.getBoundingClientRect().width, widths: [...widths]};
+      handle.setPointerCapture(event.pointerId);
+      root.host.classList.add('resizing-columns');
+    });
+    handle.addEventListener('pointermove', event => {
+      if (!drag || drag.id !== event.pointerId || drag.handle !== handle) return;
+      resizePair(i, drag.widths[i] + (event.clientX - drag.x) / drag.tableWidth * 100, drag.widths);
+    });
+    handle.addEventListener('pointerup', event => { if (drag?.id === event.pointerId) finish(); });
+    handle.addEventListener('pointercancel', () => finish(true));
+    handle.addEventListener('lostpointercapture', () => finish(true));
+    handle.addEventListener('dblclick', restoreDefaults);
+    handle.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && drag) { event.preventDefault(); finish(true); return; }
+      const step = event.shiftKey ? 5 : 1;
+      let leftWidth;
+      if (event.key === 'ArrowLeft') leftWidth = widths[i] - step;
+      else if (event.key === 'ArrowRight') leftWidth = widths[i] + step;
+      else if (event.key === 'Home') leftWidth = minimum[i];
+      else if (event.key === 'End') leftWidth = widths[i] + rightWidth(i) - rightMinimum(i);
+      else return;
+      event.preventDefault();
+      if (drag) finish(true);
+      resizePair(i, leftWidth);
+      save();
+    });
+  });
+  window.addEventListener('blur', () => finish(true));
+  reset.addEventListener('click', restoreDefaults);
+  reset.hidden = false;
+  apply();
+}

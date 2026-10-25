@@ -18,7 +18,7 @@ Master v2.7 is the main intended AI in Production submission. The AI Project rea
 
 The active Master bytes, source lock, prior versions, brand and architecture-style locks stay preserved. A later implementation result does not rewrite an approved proposal silently. State the dated result beside it or prepare an exact new revision for approval. Current measured results belong in the status and methods/results pages.
 
-The last versioned Master PDF remains v2.6; it is a preserved approved edition, not an export of active editable Master v2.7. Adopted Applied NLP PDFs retain their own current records in docs/exports/README.md. No v2.7 PDF has been generated. Older unversioned Master/Production exports and PPT retain previous approved content and explicit age labels. Future export generation requires settled-design approval. An editable reader or export does not imply submission or faculty approval.
+The current versioned Master PDF matches active Master v2.7; its separate [export record](exports/reference-v2.7/EXPORT.json) verifies the locked source and PDF. Master v2.6 remains a preserved previous edition. Adopted Applied NLP PDFs retain their own current records in docs/exports/README.md. Older unversioned Master/Production exports and PPT retain previous approved content and explicit age labels. Future export generation requires settled-design approval. An editable reader or export does not imply submission or faculty approval.
 
 ## Runtime authority
 

@@ -1,15 +1,17 @@
 (() => {
   const P = window.MAAI_PROJECTS;
   const tracks = ['nlp', 'production', 'capstone'];
-  const tabs = [['implementation','01','Master Proposal · AI in Production'],['nlp-proposal','02','Applied NLP'],['appendix','03','Supporting']];
-  const sections = ['appendix', 'proposal', 'academic', 'presentation', 'implementation', 'blueprint', 'production-proposal', 'nlp-proposal', 'versions', 'requirements', 'overview', ...tracks];
+  const tabs = [['implementation','01','Project Proposal'],['nlp-proposal','02','Applied NLP'],['appendix','03','Supporting'],['agents','04','Five agents'],['course-map','05','Course map']];
+  const sections = ['agents', 'course-map', 'appendix', 'proposal', 'academic', 'presentation', 'implementation', 'blueprint', 'production-proposal', 'nlp-proposal', 'versions', 'requirements', 'overview', ...tracks];
   const sectionId = section => section === 'overview' ? 'proposal' : sections.includes(section) ? section : 'implementation';
-  const panelId = section => ['blueprint','proposal','overview'].includes(section) ? 'implementation' : ['appendix','presentation','implementation','production-proposal','nlp-proposal'].includes(section) ? section : tracks.includes(section) || ['academic','versions','requirements'].includes(section) ? 'academic' : 'implementation';
+  const panelId = section => ['blueprint','proposal','overview'].includes(section) ? 'implementation' : ['agents','course-map','appendix','presentation','implementation','production-proposal','nlp-proposal'].includes(section) ? section : tracks.includes(section) || ['academic','versions','requirements'].includes(section) ? 'academic' : 'implementation';
   const esc = value => String(value ?? '').replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
   const primaryPanel = panel => ['academic','production-proposal'].includes(panel) ? 'appendix' : panel;
   function documentStatus(panel, fallback) {
-    if(panel==='implementation')return 'AI in Production · Master v2.7 · Not submitted';
-    if(panel==='nlp-proposal')return 'Applied NLP · NLP study within Saqr · Not submitted';
+    if(panel==='agents')return 'Five agents · Shared case, evidence and buyer authority';
+    if(panel==='course-map')return 'Course map · Preserved topics, recorded choices and evidence';
+    if(panel==='implementation')return 'AI in Production · Master v2.7 · Submission unconfirmed';
+    if(panel==='nlp-proposal')return 'Applied NLP · NLP study within Saqr · Submission unconfirmed';
     if(panel==='production-proposal')return 'Historical AI in Production course companion';
     if(panel==='academic')return 'Academic plan · Supporting material';
     if(panel==='appendix')return 'Supporting · Appendix and planning material';
@@ -18,7 +20,7 @@
   function supportingNavigation(panel) {
     const documents=[['appendix','Supporting Appendix'],['academic','Academic plan'],['production-proposal','Historical AI in Production course companion']];
     const links=documents.map(([id,label])=>`<a href="#view=projects&project=${id}" data-supporting-document="${id}"${panel===id?' aria-current="page"':''}>${label}</a>`).join(' · ');
-    const archive=panel==='production-proposal'?'<p class="small-note" data-production-archive-note><strong>Historical course companion · frozen 24 October 2026; its approved study design is preserved.</strong> Master v2.7 remains the intended main AI in Production submission. <a href="/docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md" target="_blank" rel="noopener">Read the frozen course draft</a>. <a href="#view=projects&project=implementation" data-supporting-document="implementation">Open Master Proposal →</a></p>':'';
+    const archive=panel==='production-proposal'?'<p class="small-note" data-production-archive-note><strong>Historical course companion · frozen 24 October 2026; its approved study design is preserved.</strong> Master v2.7 remains the intended main AI in Production submission. <a href="/docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md" target="_blank" rel="noopener">Read the frozen course draft</a>. <a href="#view=projects&project=implementation" data-supporting-document="implementation">Open Project Proposal →</a></p>':'';
     return `<div class="sourcing-study" data-supporting-documents><p class="small-note"><strong>Supporting documents:</strong> ${links}</p>${archive}</div>`;
   }
   const assetUrl = path => {
@@ -40,7 +42,7 @@
     "/src/ai-project/proposal-pdfs/harness-executive-control-capstone.pdf": "autonomous_sourcing_individual_capstone_proposal_mohammad_abujafar.pdf"
 });
   const pdfFilename=file=>pdfDownloadNames[file.href]||file.filename;
-  const implementationPdf={href:'/src/ai-project/proposal-pdfs/autonomous-market-research-and-supplier-sourcing-full.pdf',filename:'autonomous-market-research-and-supplier-sourcing-full.pdf'};
+  const implementationPdf={href:'/src/ai-project/proposal-pdfs/reference-v2.7/saqr-ai-in-production-master-v2.7-2026-10-24.pdf',filename:'saqr-ai-in-production-master-v2.7-2026-10-24.pdf'};
   const academicPdf={href:'/src/ai-project/proposal-pdfs/autonomous-sourcing-academic-plan.pdf',filename:'autonomous-sourcing-academic-plan.pdf'};
   const productionPdf={href:'/src/ai-project/proposal-pdfs/autonomous-sourcing-ai-in-production-proposal.pdf',filename:'autonomous-sourcing-ai-in-production-proposal.pdf'};
   const nlpProposalHeadings=['Motivation and objectives','Expected impact','Proposed approach and data','Evaluation','Expected deliverables'];
@@ -55,8 +57,8 @@
   const names = {nlp: 'Applied NLP', production: 'AI in Production', capstone: 'Individual capstone'};
   const supportingAppendixPdf={href:'/src/ai-project/supporting-appendix-business-methods-and-nlp-foundations.pdf',filename:'supporting-appendix-business-methods-and-nlp-foundations.pdf'};
   function download(i, track, label) {
-    const file = track === 'appendix' ? supportingAppendixPdf : track === 'academic' ? academicPdf : track === 'implementation' ? implementationPdf : track === 'production' ? productionPdf : i.proposalDownloads.find(f => f.track === track);
-    return `<div class="sourcing-download" data-download-group><button type="button" class="sourcing-button ${['full','implementation'].includes(track) ? 'is-primary' : ''}" data-project-pdf="${esc(file.href)}" data-pdf-filename="${esc(pdfFilename(file))}" data-pdf-track="${track}"><span data-pdf-label${label==='Full business proposal PDF'?' style="white-space:normal;min-width:0;max-width:84px"':''}>${esc(label)}</span> <span data-pdf-icon aria-hidden="true">↓</span></button><p class="sourcing-download-status" role="status" aria-live="polite" data-pdf-status></p></div>`;
+    const file = track === 'appendix' ? supportingAppendixPdf : track === 'academic' ? academicPdf : ['full','implementation'].includes(track) ? implementationPdf : track === 'production' ? productionPdf : i.proposalDownloads.find(f => f.track === track);
+    return `<div class="sourcing-download" data-download-group><button type="button" class="sourcing-button ${['full','implementation'].includes(track) ? 'is-primary' : ''}" title="${label==='DOWNLOAD PDF'?'Download PDF':esc(label)}" data-project-pdf="${esc(file.href)}" data-pdf-filename="${esc(pdfFilename(file))}" data-pdf-track="${track}"><span data-pdf-label${label==='Full business proposal PDF'?' style="white-space:normal;min-width:0;max-width:84px"':''}>${esc(label)}</span> <span data-pdf-icon aria-hidden="true">↓</span></button><p class="sourcing-download-status" role="status" aria-live="polite" data-pdf-status></p></div>`;
   }
   function academicPlan(i) {
     const blocks=[], e=i.proposal.editorial;
@@ -216,7 +218,13 @@
     for(const track of tracks)html=html.replace(new RegExp(`<p[^>]*>ACADEMIC_DOWNLOAD_${track}</p>`),'');
     return '<p class="small-note" data-course-revision-note>Academic plan updated 19 October 2026 to match the revised Production draft. Applied NLP and capstone contributions remain distinct. PDF/PPT downloads retain their previous approved versions.</p>'+html;
   }
-  const a4Documents={implementation:['[data-complete-proposal]','Master Proposal'],academic:['[data-academic-document]','Academic plan'],'production-proposal':['[data-production-proposal-document]','AI in Production companion'],'nlp-proposal':['[data-nlp-proposal-document]','Applied NLP'],appendix:['[data-appendix-document]','Supporting Appendix']};
+  function projectProposalCover(i) {
+    const framing=i.appliedFraming,full=i.completeProposal;
+    const edition=full.sourceMarkdown.match(/^\*\*Reference version:\*\*\s*(.+)\.\s*$/m)?.[1]||full.referenceVersion;
+    const alt=`${framing.label}. ${framing.productName} — ${framing.productDescriptor}. ${i.projectHeaderMetadata.Subtitle} ${i.projectHeaderMetadata.Author}. Fall 2026. Applied NLP: Prof. Artem. AI in Production: Prof. Manzoor.`;
+    return `<div class="project-proposal-cover" data-presentation-only="true"><h2 id="proposal-section-0" tabindex="-1">Project Proposal</h2><img class="proposal-cover-artwork" src="${assetUrl('/src/ai-project/assets/proposal-artwork/project-proposal-cover.svg')}" width="1086" height="1448" alt="${esc(alt)}"><p class="proposal-cover-record">Master v${esc(edition)} · Submission and faculty acceptance unconfirmed.<br>Concept illustration; figures in the photograph are not measured results.</p></div>`;
+  }
+  const a4Documents={agents:['[data-project-agent-guide] .agent-guide-reading','Five agents'],implementation:['[data-complete-proposal]','Project Proposal'],academic:['[data-academic-document]','Academic plan'],'production-proposal':['[data-production-proposal-document]','AI in Production companion'],'nlp-proposal':['[data-nlp-proposal-document]','Applied NLP'],appendix:['[data-appendix-document]','Supporting Appendix']};
   function editorialA4Folio(sheet,page,total) {
     const number=String(page).padStart(2,'0'),totalLabel=String(total).padStart(2,'0');
     const footer=sheet.querySelector('.project-a4-sheet-folio');
@@ -225,6 +233,7 @@
     footer.querySelector('[data-project-a4-page]').textContent=number;
     footer.querySelector('[data-project-a4-total]').textContent=totalLabel;
   }
+  const editorialPageFits=body=>body.scrollHeight<=body.clientHeight+1&&body.scrollWidth<=body.clientWidth+1;
   function restoreEditorialDocument(documentNode) {
     if(!documentNode?._a4SourceMarkup)return;
     const open=[...documentNode.querySelectorAll('details')].map(item=>item.open);
@@ -233,6 +242,15 @@
     delete documentNode.dataset.a4PagesReady;
     delete documentNode.dataset.a4PageCount;
   }
+  // Read only an existing leading label; never infer a role from prose farther into the paragraph.
+  const paragraphRole=label=>{
+    if(!label.endsWith(':'))return '';
+    if(/(?:^|\s)question:$/i.test(label))return 'question';
+    if(/^(?:hypothetical|worked|illustrative) example:$/i.test(label))return 'example';
+    if(/^(?:concise )?problem statement:$/i.test(label))return 'statement';
+    if(/^author(?: and proposed project lead)?:$/i.test(label))return 'attribution';
+    return 'labelled';
+  };
   function paginateEditorialDocument(root,panel) {
     if(!a4Documents[panel])return;
     const documentNode=root.querySelector(a4Documents[panel][0]);
@@ -241,20 +259,27 @@
     if(window.innerWidth<=960){restoreEditorialDocument(documentNode);return;}
     if(documentNode.dataset.a4PagesReady==='true')return;
     restoreEditorialDocument(documentNode);
+    for(const paragraph of documentNode.querySelectorAll('.body-chapter p')){
+      const label=paragraph.firstChild;
+      if(label?.nodeType!==1||label.tagName!=='STRONG'||paragraph.closest('td,th,li'))continue;
+      const role=paragraphRole(label.textContent.replace(/\s+/g,' ').trim());
+      if(role)paragraph.dataset.readingRole=role;
+    }
     const source=[...documentNode.children].flatMap(node=>node.matches('.body-chapter,.opening,.nlp-proposal-identity')?[...node.children]:[node]);
-    const sectionName=a4Documents[panel][1];
-    let current=null,currentSection='';
+    const sectionName=panel==='agents'?root.querySelector('#agent-guide-title')?.textContent||a4Documents[panel][1]:a4Documents[panel][1];
+    let current=null,currentSection=panel==='agents'?sectionName:'';
     const pages=[];
+    let contentsBody=null;
     const newPage=()=>{
       const sheet=document.createElement('section');
-      sheet.className='project-a4-sheet'+(root.dataset.semanticBody==='true'?' body-chapter':'');
+      sheet.className='project-a4-sheet'+(root.dataset.semanticBody==='true'&&panel!=='agents'?' body-chapter':'');
       sheet.dataset.projectA4Sheet=panel;
       sheet.innerHTML=`<div class="project-a4-sheet-body"></div><footer class="project-a4-sheet-folio"><span>${sectionName}</span><span>Page <strong data-project-a4-page></strong> / <span data-project-a4-total></span></span></footer>`;
       sheet.dataset.section=currentSection;
       pages.push(sheet);documentNode.append(sheet);current=sheet.querySelector('.project-a4-sheet-body');
       return current;
     };
-    const fits=()=>current.scrollHeight<=current.clientHeight+1;
+    const fits=()=>editorialPageFits(current);
     const continuation=label=>{
       const marker=document.createElement('div');marker.className='project-a4-continuation';marker.dataset.continuationLabel=label;marker.setAttribute('aria-hidden','true');return marker;
     };
@@ -329,12 +354,21 @@
         clone.append(item);
         if(fits())continue;
         item.remove();
+        if(panel==='agents'&&item.matches('.agent-guide-stages')){
+          splitList(item,()=>clone,label,()=>open(nextFactory()));
+          continue;
+        }
         if(!clone.children.length)clone.remove();
         open(nextFactory()).append(item);
         if(!fits())item.classList.add('project-a4-oversize');
       }
     };
     const startFragment=node=>{
+      if(panel==='agents'&&node.matches('.agent-guide-map')){
+        const clone=node.cloneNode(false);
+        if(node.firstElementChild)clone.append(node.firstElementChild.cloneNode(true));
+        return clone;
+      }
       if(node.matches('table')){
         const clone=node.cloneNode(false);
         if(node.caption)clone.append(node.caption.cloneNode(true));
@@ -401,7 +435,7 @@
       current ||= newPage();current.append(node);
       if(fits())return;
       node.remove();
-      if(panel!=='implementation'){
+      if(panel!=='implementation'&&panel!=='agents'){
         const onlyHeading=current.children.length===1&&current.firstElementChild?.matches('h2');
         if(!onlyHeading&&current.children.length)newPage();
         if(node.matches('.proposal-flow-section')&&splitFlowSection(node))return;
@@ -420,12 +454,26 @@
       if(node.matches('.proposal-flow-section')){if(!flowStartFits(node))moveToFreshPage();splitFlowSection(node);return;}
       if(node.matches('table')&&node.tBodies.length){if(!startFits(current,node))moveToFreshPage();splitTable(node,()=>current,currentSection);return;}
       if(node.matches('ol,ul')&&node.children.length){if(!startFits(current,node))moveToFreshPage();splitList(node,()=>current,currentSection);return;}
+      if(panel==='agents'&&node.matches('.agent-guide-map')){
+        if(!startFits(current,node))moveToFreshPage();splitContainer(node,()=>current,currentSection);return;
+      }
+      if(panel==='agents'&&node.matches('dl')){
+        moveToFreshPage();splitContainer(node,()=>current,currentSection);return;
+      }
       if(node.matches('figure')&&node.children.length){if(!startFits(current,node))moveToFreshPage();splitContainer(node,()=>current,currentSection);return;}
       moveToFreshPage();
       current.append(node);
       if(!fits())node.classList.add('project-a4-oversize');
     };
     documentNode.replaceChildren();
+    if(panel==='implementation'){
+      currentSection='Project Proposal';newPage();
+      pages[0].classList.remove('body-chapter');pages[0].classList.add('project-a4-cover');
+      current.innerHTML=projectProposalCover(project());
+      currentSection='Contents';contentsBody=newPage();
+      pages.at(-1).classList.add('project-a4-contents');
+      contentsBody.dataset.presentationOnly='true';current=null;
+    }
     for(const node of source){
       if(panel==='implementation'&&node.matches('.proposal-back-top')){
         current ||=newPage();
@@ -460,16 +508,23 @@
         const childRect=child.getBoundingClientRect();
         if((childRect.bottom-rect.top)/rect.height>.25)continue;
         nextBody.prepend(child);
-        if(nextBody.scrollHeight<=nextBody.clientHeight+1){
+        if(editorialPageFits(nextBody)){
           sheet.remove();pages.splice(index,1);index--;
         }else body.append(child);
       }
+    }
+    if(contentsBody){
+      const entries=[...documentNode.querySelectorAll('h2[id^="proposal-section-"]')].filter(heading=>heading.id!=='proposal-section-0');
+      contentsBody.innerHTML='<h2>Contents</h2><p class="publication-contents-note">Project Proposal · Master v2.7</p><nav aria-label="Proposal contents">'+entries.map(heading=>{
+        const number=heading.id.slice('proposal-section-'.length),page=pages.indexOf(heading.closest('.project-a4-sheet'))+1;
+        return `<a href="#${heading.id}" data-proposal-jump="${number}" aria-label="${esc(heading.textContent.trim())}, reading page ${page}"><span>${esc(heading.textContent.trim())}</span><span class="publication-contents-page" aria-hidden="true">${String(page).padStart(2,'0')}</span></a>`;
+      }).join('')+'</nav><p class="publication-contents-note">Reading pages follow this screen edition. The downloaded PDF retains its approved edition and pagination.</p>';
     }
     pages.forEach((sheet,index)=>editorialA4Folio(sheet,index+1,pages.length));
     documentNode.dataset.a4PageCount=String(pages.length);
     documentNode.dataset.a4PagesReady='true';
     documentNode.dataset.a4LayoutWidth=String(Math.round(documentNode.getBoundingClientRect().width));
-    documentNode.dataset.a4Overflow=String(pages.some(sheet=>sheet.querySelector('.project-a4-sheet-body').scrollHeight>sheet.querySelector('.project-a4-sheet-body').clientHeight+1));
+    documentNode.dataset.a4Overflow=String(pages.some(sheet=>!editorialPageFits(sheet.querySelector('.project-a4-sheet-body'))));
   }
   function syncEditorialPagination(root,panel) {
     if(!a4Documents[panel])return;
@@ -479,7 +534,7 @@
     const width=String(Math.round(documentNode.getBoundingClientRect().width));
     if(documentNode.dataset.a4LayoutWidth&&documentNode.dataset.a4LayoutWidth!==width)restoreEditorialDocument(documentNode);
     paginateEditorialDocument(root,panel);
-    const overflow=[...(documentNode?.querySelectorAll('.project-a4-sheet-body')||[])].some(body=>body.scrollHeight>body.clientHeight+1);
+    const overflow=[...(documentNode?.querySelectorAll('.project-a4-sheet-body')||[])].some(body=>!editorialPageFits(body));
     if(overflow&&documentNode.dataset.a4Overflow!=='true'){
       restoreEditorialDocument(documentNode);
       requestAnimationFrame(()=>{
@@ -496,7 +551,7 @@
       const sections=data.sections.map(section=>`<section class="proposal-section" data-production-section="${section.number}" aria-labelledby="production-proposal-section-${section.number}"><div class="section-title"><span class="number">${String(section.number).padStart(2,'0')}</span><h2 id="production-proposal-section-${section.number}" tabindex="-1">${esc(section.title)}</h2></div>${section.html}</section>`).join('');
       return `<article class="production-revised-draft" data-production-proposal-document data-production-revised-draft data-source-hash="${esc(data.sourceHash)}"><header class="opening"><p class="kicker">AI in Production · historical companion · frozen 24 October 2026</p><h1>${esc(data.assessmentTitle)}</h1><p>${esc(data.title)}</p><p class="small">${esc(data.status)} ${esc(data.exportStatus)}</p></header>${sections}<section class="references" aria-labelledby="production-proposal-section-12"><h2 id="production-proposal-section-12" tabindex="-1">References and requirement provenance</h2>${data.referencesHtml}</section></article>`;
     }
-    return '<p>The AI in Production proposal format is unavailable. Use the active Master Proposal.</p>';
+    return '<p>The AI in Production proposal format is unavailable. Use the active Project Proposal.</p>';
   }
   function paginateProduction(root) {
     const documentNode=root.querySelector('[data-production-proposal-document]');
@@ -533,20 +588,16 @@
     return `<aside class="proposal-contents"><p class="proposal-index-heading">Explore the academic plan</p><nav aria-label="Academic plan sections">${headings.map((b,n)=>`<a href="#academic-section-${n+1}" data-academic-jump="${n+1}"><span>${String(n+1).padStart(2,'0')}</span><span>${esc(b.text.replace(/^\d+\.\s*/,''))}</span></a>`).join('')}</nav></aside>`;
   }
   function implementationNavigation(i) {
-    const navigation=contents(i,'implementation').replace('class="proposal-contents"','class="proposal-contents" data-master-navigation');
-    return `<details class="implementation-body-index"><summary>Explore the project <span aria-hidden="true">+</span></summary>${navigation}</details>`;
+    const navigation=contents(i,'implementation').replace('class="proposal-contents"','class="proposal-contents" data-master-navigation').replace(/(<nav[^>]*>)/,'$1<a href="#proposal-section-0" data-proposal-jump="0"><span>—</span><span>Cover</span></a>');
+    return `<div class="implementation-body-index">${navigation}</div>`;
   }
   function productionNavigationMarkup(i) {
-    return `<details class="project-body-index production-body-index"${window.matchMedia('(min-width:961px)').matches?' open':''}><summary>Explore the historical companion <span aria-hidden="true">+</span></summary>${contents(i,'production-proposal')}</details>`;
-  }
-  function syncImplementationNavigation(root) {
-    const index=root.querySelector('.implementation-body-index');
-    if(index)index.open=window.matchMedia('(min-width:961px)').matches;
+    return `<div class="project-body-index production-body-index">${contents(i,'production-proposal')}</div>`;
   }
   function placeSharedNavigation(root,panel) {
     const navigation=root.querySelector('[data-shared-navigation]');
     if(!navigation)return;
-    const dedicated=['implementation','production-proposal'].includes(panel);
+    const dedicated=['implementation','production-proposal','agents','course-map'].includes(panel);
     navigation.hidden=dedicated;
     if(window.matchMedia('(min-width:961px)').matches&&!dedicated)root.querySelector('.sourcing-panels').prepend(navigation);
     else root.querySelector('.sourcing-header').after(navigation);
@@ -555,7 +606,7 @@
     const implementation=panel==='implementation',production=panel==='production-proposal';
     // One navigation serves the continuous phone flow and the desktop A4 rail.
     const sharedNavigation=root.querySelector('[data-shared-navigation]');
-    sharedNavigation.innerHTML=implementation||production?'':contents(i,panel);
+    sharedNavigation.innerHTML=implementation||production||['agents','course-map'].includes(panel)?'':contents(i,panel);
     placeSharedNavigation(root,panel);
     let productionNavigation=root.querySelector('[data-production-navigation]');
     if(production){
@@ -567,23 +618,27 @@
     else {
       if(!bodyNavigation){root.querySelector('.sourcing-panels').insertAdjacentHTML('afterbegin','<div class="implementation-navigation" data-implementation-navigation></div>');bodyNavigation=root.querySelector('[data-implementation-navigation]');}
       bodyNavigation.innerHTML=implementationNavigation(i);
-      syncImplementationNavigation(root);
     }
   }
+  // Original Adobe Acrobat and PowerPoint colours are applied in CSS; original paths retained.
+  // Sources: https://commons.wikimedia.org/wiki/File:Adobe_Acrobat_DC_logo_2020.svg
+  // https://commons.wikimedia.org/wiki/File:Microsoft_Office_PowerPoint_(2019%E2%80%932025).svg
+  const downloadArtwork={"pdf":"<svg class=\"project-download-artwork\" viewBox=\"0 0 256 256\" width=\"26\" height=\"26\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M45.257 0h165.485C235.886 0 256 20.114 256 45.257v165.486C256 235.886 235.886 256 210.742 256H45.257C20.114 256 0 235.886 0 210.743V45.257C0 20.114 20.114 0 45.257 0z\" /><path fill=\"#fbf9f4\" d=\"M204.144 147.657c-11.887-12.343-44.344-7.314-52.115-6.4-11.428-10.972-19.199-24.229-21.942-28.8 4.114-12.343 6.856-24.686 7.314-37.942 0-11.429-4.571-23.771-17.372-23.771-4.571 0-8.686 2.742-10.972 6.399-5.485 9.601-3.2 28.801 5.486 48.458-5.028 14.171-9.6 27.885-22.4 52.114-13.257 5.484-41.143 18.285-43.429 32-.914 4.113.457 8.229 3.657 11.428 3.2 2.743 7.314 4.114 11.429 4.114 16.914 0 33.371-23.313 44.8-42.972 9.6-3.199 24.686-7.771 39.772-10.514 17.828 15.543 33.371 17.828 41.6 17.828 10.971 0 15.086-4.571 16.457-8.686 2.285-4.57.914-9.599-2.285-13.256zm-11.43 7.772c-.457 3.2-4.57 6.399-11.885 4.571-8.686-2.285-16.457-6.4-23.314-11.886 5.943-.915 19.199-2.286 28.8-.457 3.657.914 7.314 3.2 6.399 7.772zm-76.342-94.172c.914-1.371 2.286-2.285 3.657-2.285 4.114 0 5.028 5.028 5.028 9.143-.457 9.601-2.286 19.2-5.485 28.343-6.858-18.286-5.486-31.087-3.2-35.201zm-.914 88.686c3.657-7.314 8.686-20.115 10.514-25.601 4.114 6.856 10.971 15.086 14.629 18.743 0 .458-14.172 3.2-25.143 6.858zm-26.972 18.286C77.972 185.6 67 196.571 61.057 196.571c-.914 0-1.829-.457-2.743-.914-1.372-.915-1.829-2.286-1.372-4.114 1.372-6.4 13.258-15.086 31.544-23.314z\" /></svg>","ppt":"<svg class=\"project-download-artwork\" viewBox=\"0 0 1919.95 1786\" width=\"26\" height=\"26\" aria-hidden=\"true\" focusable=\"false\"><path fill=\"currentColor\" d=\"M1160.9,982.3L1026.95,0h-10.002C529.872,1.422,135.372,395.922,133.95,882.998V893L1160.9,982.3z\" opacity=\".45\" /> <path fill=\"currentColor\" d=\"M1036.952,0h-10.002v893l446.5,178.6l446.5-178.6v-10.002C1918.528,395.922,1524.028,1.422,1036.952,0z\" opacity=\".7\" /> <path fill=\"currentColor\" d=\"M1919.95,893v9.823c-1.398,487.185-395.992,881.779-883.177,883.177h-19.646 c-487.185-1.398-881.779-395.992-883.177-883.177V893H1919.95z\" /> <path fill=\"currentColor\" d=\"M81.843,401.85h818.613c45.201,0,81.843,36.643,81.843,81.843v818.613 c0,45.201-36.643,81.844-81.843,81.844H81.843C36.643,1384.15,0,1347.507,0,1302.307V483.693C0,438.493,36.643,401.85,81.843,401.85 z\" /> <path fill=\"#fbf9f4\" d=\"M500.08,620.144c53.289-3.596,106.119,11.883,149.042,43.668c35.8,31.961,54.929,78.599,51.883,126.493 c0.585,33.294-8.287,66.071-25.584,94.524c-17.512,27.964-42.742,50.263-72.646,64.207c-34.187,15.9-71.564,23.751-109.259,22.95 H389.973v192.441H283.929V620.144H500.08z M389.884,888.848h91.265c28.933,2.125,57.641-6.438,80.683-24.066 c19.058-18.282,29.047-44.063,27.281-70.413c0-59.98-34.857-89.97-104.57-89.97h-94.658V888.848z\" /> </svg>"};
   function render({standalone = false, section = 'implementation'} = {}) {
     const i = project(); if (!i) return '<section class="tool-view"><h1>Project unavailable</h1><p>The sourcing record could not be loaded. Reload the page to try again.</p></section>';
     const f = i.appliedFraming;
     const active = panelId(sectionId(section));
     const metadata = i.projectHeaderMetadata||Object.fromEntries([...i.completeProposal.sourceMarkdown.matchAll(/^\*\*(Subtitle|Author|Date|Status):\*\*\s*(.+)$/gm)].map(([,key,value])=>[key,value.trim()]));
     const implementationActive=active==='implementation',productionActive=active==='production-proposal',nlpProposalActive=active==='nlp-proposal';
+    const referenceActive=['agents','course-map'].includes(active);
     const titleMarkup=esc(f.productName||f.label);
-    const exportLabel=['implementation','academic','production-proposal'].includes(active)?'PREVIOUS PDF':'DOWNLOAD PDF';
-    const headerDownload=download(i,implementationActive?'full':productionActive?'production':nlpProposalActive?'nlp':active==='appendix'?'appendix':active==='academic'?'academic':'full',exportLabel).replace('</button>','</button><button type="button" class="sourcing-button" data-project-ppt="/src/ai-project/autonomous-sourcing-presentation.pptx" data-pdf-filename="autonomous-sourcing-presentation.pptx"><span data-pdf-label>'+'PREVIOUS PPT'+'</span><span data-pdf-icon aria-hidden="true">↓</span></button>');
+    const exportLabel='DOWNLOAD PDF';
+    const headerDownload=download(i,implementationActive?'full':productionActive?'production':nlpProposalActive?'nlp':active==='appendix'?'appendix':active==='academic'?'academic':'full',exportLabel).replace('</button>',downloadArtwork.pdf+'</button><button type="button" class="sourcing-button" title="Download the archived presentation (PPT)" aria-label="Download archived presentation (PPT)" data-project-ppt="/src/ai-project/autonomous-sourcing-presentation.pptx" data-pdf-filename="autonomous-sourcing-presentation.pptx">'+downloadArtwork.ppt+'<span data-pdf-label>'+'DOWNLOAD PPT'+'</span><span data-pdf-icon aria-hidden="true">↓</span></button>');
     return `<section class="tool-view sourcing-workspace" data-sourcing-workspace data-reading-layout="single-column" data-header-design="proposal-locked" data-project-square-shell="a4" data-active-panel="${active}" data-document-context="${implementationActive?'full':productionActive?'production-proposal':nlpProposalActive?'nlp-proposal':'full'}" data-production-export="${new URLSearchParams(location.search).has('productionPdf')}" data-production-pdf="${productionActive||new URLSearchParams(location.search).has('productionPdf')}" data-project-id="${i.slug}" aria-labelledby="projects-title">
-      <header class="sourcing-header"><div class="sourcing-hero"><div class="sourcing-title-block"><h1 id="projects-title" tabindex="-1">${titleMarkup}</h1><div class="sourcing-header-abstract" aria-hidden="true"><img src="${assetUrl('/src/ai-project/assets/proposal-artwork/sourcing-header-ai-convergence-2026-09-29.png')}" alt="" decoding="async"></div><div class="sourcing-header-details"><p class="sourcing-subtitle" data-product-identity><strong>${esc(f.productDescriptor)}</strong><br><strong>Formal research title:</strong> ${esc(f.label)}</p><p class="sourcing-subtitle" data-proposal-subtitle>${esc(metadata.Subtitle)}</p><div class="sourcing-header-meta"><div class="sourcing-header-byline"><div class="sourcing-header-author"><p data-proposal-author><strong>Student<span class="sourcing-meta-colon">:</span></strong> ${esc(metadata.Author)}</p><p data-proposal-semester><strong>Semester<span class="sourcing-meta-colon">:</span></strong> Fall 2026 &amp; Capstone</p><p data-proposal-final-semester><strong>Final project:</strong> Next semester</p></div>${P.workstreams.filter(w=>['nlp','production'].includes(w.id)).map(w=>`<div class="sourcing-header-course" data-header-course="${w.id}"><a href="${esc(w.requirementsSource)}" aria-label="${esc(w.code+' '+w.course+' syllabus')}" data-header-course-code>${w.id==='nlp'?'Applied NLP':'AI in Production'}<span class="sourcing-meta-colon">:</span></a><p class="sourcing-header-course-name">${esc(w.course)}</p><p class="sourcing-header-instructor" data-header-instructor>${esc(w.owner)}</p></div>`).join('')}${headerDownload}</div><p class="sourcing-header-status" data-proposal-status data-default-status="${esc(metadata.Status)}"><strong>Status:</strong> ${esc(documentStatus(active,metadata.Status))}</p></div><div class="sourcing-header-actions" aria-label="Project controls"><div class="sourcing-tabs" role="tablist" aria-label="Project sections">${tabs.map(([id,n,label])=>`<button type="button" role="tab" id="sourcing-tab-${id}" aria-controls="sourcing-panel-${id==='appendix'&&primaryPanel(active)==='appendix'?active:id}" aria-selected="${primaryPanel(active)===id}" tabindex="${primaryPanel(active)===id?'0':'-1'}" data-sourcing-tab="${id}"${id==='presentation'?' data-sourcing-slides aria-label="Open six-slide full project presentation"':''}><span>${n}</span> <strong>${label}</strong></button>`).join('')}</div><nav class="project-reference-links" aria-label="Project maps"><a class="project-reference-tile" href="/?view=about&amp;section=agents&amp;agent=team&amp;mode=explanation" aria-label="Five agents in Saqr"><span>04</span><strong>Five agents</strong></a><a class="project-reference-tile" href="/course-map.html#nlp-week-1" target="_blank" rel="noopener" aria-label="Course application map (opens in a new tab)"><span>05</span><strong>Course map</strong></a></nav></div></div>
+      <header class="sourcing-header"><div class="sourcing-hero"><div class="sourcing-title-block"><h1 id="projects-title" tabindex="-1">${titleMarkup}</h1><div class="sourcing-header-abstract" aria-hidden="true"><img src="${assetUrl('/src/ai-project/assets/proposal-artwork/sourcing-header-ai-convergence-2026-09-29.png')}" alt="" decoding="async"></div><div class="sourcing-header-details"><p class="sourcing-subtitle" data-product-identity><strong>${esc(f.productDescriptor)}</strong><br><strong>Formal research title:</strong> ${esc(f.label)}</p><p class="sourcing-subtitle" data-proposal-subtitle${active==='course-map'?' hidden':''}>${esc(metadata.Subtitle)}</p><nav class="project-course-switcher" aria-label="Choose a course" data-course-introduction${active==='course-map'?'':' hidden'}><a href="#view=projects&amp;project=course-map&amp;course=nlp" data-course-choice="nlp"><strong>Applied NLP</strong><span>Prof. Artem</span></a><a href="#view=projects&amp;project=course-map&amp;course=production" data-course-choice="production"><strong>AI in Production</strong><span>Prof. Manzoor</span></a></nav><div class="sourcing-header-meta"><div class="sourcing-header-byline"><div class="sourcing-header-author"><p data-proposal-author><strong>Student<span class="sourcing-meta-colon">:</span></strong> ${esc(metadata.Author)}</p><p data-proposal-semester><strong>Semester<span class="sourcing-meta-colon">:</span></strong> Fall 2026</p><p data-proposal-final-semester><strong>Final project:</strong> Next semester</p></div>${P.workstreams.filter(w=>['nlp','production'].includes(w.id)).map(w=>`<div class="sourcing-header-course" data-header-course="${w.id}"><a href="${esc(w.requirementsSource)}" aria-label="${esc(w.code+' '+w.course+' syllabus')}" data-header-course-code>${w.id==='nlp'?'Applied NLP':'AI in Production'}<span class="sourcing-meta-colon">:</span></a><p class="sourcing-header-course-name">${esc(w.course)}</p><p class="sourcing-header-instructor" data-header-instructor>${esc(w.owner)}</p></div>`).join('')}</div><p class="sourcing-header-status" data-proposal-status data-default-status="${esc(metadata.Status)}"><strong>Status:</strong> ${esc(documentStatus(active,metadata.Status))}</p></div><div class="sourcing-header-actions" aria-label="Project controls"><div class="sourcing-tabs" role="tablist" aria-label="Project sections">${tabs.map(([id,n,label])=>`<button type="button" role="tab" id="sourcing-tab-${id}" aria-controls="sourcing-panel-${id==='appendix'&&primaryPanel(active)==='appendix'?active:id}" aria-selected="${primaryPanel(active)===id}" tabindex="${primaryPanel(active)===id?'0':'-1'}" data-sourcing-tab="${id}"${id==='presentation'?' data-sourcing-slides aria-label="Open six-slide full project presentation"':''}><span>${n}</span> <strong>${label}</strong></button>`).join('')}</div>${headerDownload}</div></div>
       </div></div>
-      </header><div class="sourcing-navigation" data-shared-navigation${implementationActive||productionActive?' hidden':''}>${implementationActive||productionActive?'':contents(i,active)}</div>
-      <details class="project-version-details" data-core-version-note><summary><strong>Master v2.7</strong><span>Current proposal</span><span class="project-note-prompt">Status &amp; previous versions</span></summary><p class="small-note">Active Master v2.7 · v2.6, v2.5, v2.4, v2.3, v2.2, v2.1, v2.0 and v1.10 archived · Hybrid/TinyBERT are enabled for the approved local trial; independent quality promotion remains pending. Live communication retains separate release gates. The last versioned Master PDF is the preserved v2.6 edition; no v2.7 export has been generated. Adopted NLP PDFs retain their separate current verification records. Older unversioned Master/Production PDFs and PPT remain previous approved editions.</p></details><div class="sourcing-panels">${productionActive?`<div class="production-navigation" data-production-navigation>${productionNavigationMarkup(i)}</div>`:''}<section class="sourcing-panel appendix-panel" role="tabpanel" id="sourcing-panel-appendix" aria-labelledby="sourcing-tab-appendix" tabindex="0" data-sourcing-panel="appendix" ${active==='appendix'?'':'hidden'}>${supportingNavigation('appendix')}${window.MAAI_SOURCING_APPENDIX.render()}</section>${implementationActive?`\n      <div class="implementation-navigation" data-implementation-navigation>${implementationNavigation(i)}</div>`:''}
+      </header><div class="sourcing-navigation" data-shared-navigation${implementationActive||productionActive||referenceActive?' hidden':''}>${implementationActive||productionActive||referenceActive?'':contents(i,active)}</div>
+      <div class="sourcing-panels">${productionActive?`<div class="production-navigation" data-production-navigation>${productionNavigationMarkup(i)}</div>`:''}<section class="sourcing-panel appendix-panel" role="tabpanel" id="sourcing-panel-appendix" aria-labelledby="sourcing-tab-appendix" tabindex="0" data-sourcing-panel="appendix" ${active==='appendix'?'':'hidden'}>${supportingNavigation('appendix')}${window.MAAI_SOURCING_APPENDIX.render()}</section>${implementationActive?`\n      <div class="implementation-navigation" data-implementation-navigation>${implementationNavigation(i)}</div>`:''}
       <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-academic" aria-labelledby="sourcing-tab-appendix" tabindex="0" data-sourcing-panel="academic" ${active==='academic'?'':'hidden'}>
         ${supportingNavigation('academic')}${academicDocument(i,standalone)}
       </section>
@@ -591,7 +646,10 @@
       <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-implementation" aria-labelledby="sourcing-tab-implementation" tabindex="0" data-sourcing-panel="implementation" ${active==='implementation'?'':'hidden'}>${window.MAAI_PROJECT_PRESENTATION.completeProposal(i,{inlineDocument:true})}${i.completeProposal.format==='approved-master-v2'?'':`<details class="sourcing-study sourcing-references"><summary>Supporting research references <span aria-hidden="true">+</span></summary><p>These sources inform the supporting study. They do not establish novelty or measured advantage.</p><ul>${i.sources.map(s=>`<li><a href="${esc(s.href)}">${esc(s.label)}</a></li>`).join('')}</ul></details>`}</section>
       <section class="sourcing-panel production-proposal-panel" role="tabpanel" id="sourcing-panel-production-proposal" aria-labelledby="sourcing-tab-appendix" tabindex="0" data-sourcing-panel="production-proposal" ${active==='production-proposal'?'':'hidden'}>${supportingNavigation('production-proposal')}${productionDocument()}</section>
       <section class="sourcing-panel nlp-proposal-panel" role="tabpanel" id="sourcing-panel-nlp-proposal" aria-labelledby="sourcing-tab-nlp-proposal" tabindex="0" data-sourcing-panel="nlp-proposal" ${active==='nlp-proposal'?'':'hidden'}>${nlpProposalDocument(i)}</section>
+      <section class="sourcing-panel project-reference-view" role="tabpanel" id="sourcing-panel-agents" aria-labelledby="sourcing-tab-agents" tabindex="0" data-sourcing-panel="agents" ${active==='agents'?'':'hidden'}><div data-project-agent-guide></div></section>
+      <section class="sourcing-panel project-reference-view" role="tabpanel" id="sourcing-panel-course-map" aria-labelledby="sourcing-tab-course-map" tabindex="0" data-sourcing-panel="course-map" ${active==='course-map'?'':'hidden'}><div data-project-course-map></div></section>
       </div>
+      <section class="project-record" aria-labelledby="project-record-title"><h2 id="project-record-title">Project record</h2><p class="small-note">Active Master v2.7 · v2.6, v2.5, v2.4, v2.3, v2.2, v2.1, v2.0 and v1.10 archived · Hybrid/TinyBERT are enabled for the approved local trial; independent quality promotion remains pending. Live communication retains separate release gates. The Master PDF matches the active v2.7 proposal; the v2.6 export remains preserved. Adopted NLP PDFs retain their separate current verification records. Older unversioned Master/Production PDFs and PPT remain previous approved editions.</p></section>
     </section>`;
   }
   function updateDocumentContext(root,panel) {
@@ -600,21 +658,25 @@
     root.dataset.documentContext=baseline?'full':production?'production-proposal':nlpProposal?'nlp-proposal':'full';
     root.dataset.productionPdf=production||new URLSearchParams(location.search).has('productionPdf')?'true':'false';
     root.setAttribute('aria-labelledby','projects-title');
+    const introduction=root.querySelector('[data-proposal-subtitle]');
+    const courseIntroduction=root.querySelector('[data-course-introduction]');
+    if(introduction)introduction.hidden=panel==='course-map';
+    if(courseIntroduction)courseIntroduction.hidden=panel!=='course-map';
     const headerStatus=root.querySelector('[data-proposal-status]');
     if(headerStatus)headerStatus.innerHTML=`<strong>Status:</strong> ${esc(documentStatus(panel,headerStatus.dataset.defaultStatus))}`;
     const downloadGroup=root.querySelector('[data-download-group]');
-    const downloadTarget=root.querySelector('.sourcing-header-byline');
+    const downloadTarget=root.querySelector('.sourcing-header-actions');
     if(downloadGroup&&downloadTarget&&downloadGroup.parentElement!==downloadTarget)downloadTarget.append(downloadGroup);
     if(downloadGroup)downloadGroup.hidden=false;
     const button=root.querySelector('[data-project-pdf]');
     if(!button||!i)return;
-    const file=panel==='appendix'?supportingAppendixPdf:panel==='academic'?academicPdf:baseline?implementationPdf:production?productionPdf:i.proposalDownloads.find(item=>item.track=== (nlpProposal?'nlp':'full'));
+    const file=panel==='appendix'?supportingAppendixPdf:panel==='academic'?academicPdf:baseline?implementationPdf:production?productionPdf:nlpProposal?i.proposalDownloads.find(item=>item.track==='nlp'):implementationPdf;
     const label='DOWNLOAD PDF';
     button.dataset.projectPdf=file.href;button.dataset.pdfFilename=pdfFilename(file);button.dataset.pdfTrack=panel==='appendix'?'appendix':panel==='academic'?'academic':baseline?'full':production?'production':nlpProposal?'nlp':'full';button.dataset.originalLabel=label;
-    button.querySelector('[data-pdf-label]').textContent=label;button.querySelector('[data-pdf-icon]').textContent='↓';button.disabled=false;button.removeAttribute('title');delete button.dataset.downloadState;
-    if(['implementation','academic','production-proposal'].includes(panel)){button.querySelector('[data-pdf-label]').textContent='PREVIOUS PDF';button.dataset.originalLabel='PREVIOUS PDF';button.title=baseline?'Previous approved export; Master v2.7 is the active on-screen source.':production?'Previous approved export of the archived course draft; use Master v2.7 for the intended main submission.':'Previous approved export of the supporting Academic plan.';}
+    button.querySelector('[data-pdf-label]').textContent=label;button.querySelector('[data-pdf-icon]').textContent='↓';button.disabled=false;button.title='Download PDF';delete button.dataset.downloadState;
+    if(['academic','production-proposal'].includes(panel)){button.title=production?'Previous approved export of the archived course draft; use Master v2.7 for the intended main submission.':'Previous approved export of the supporting Academic plan.';}
     const ppt=root.querySelector('[data-project-ppt] [data-pdf-label]');
-    if(ppt)ppt.textContent='PREVIOUS PPT';
+    if(ppt)ppt.textContent='DOWNLOAD PPT';
     const pdfLabel=button.querySelector('[data-pdf-label]');pdfLabel.style.whiteSpace='';pdfLabel.style.minWidth='';pdfLabel.style.maxWidth='';
     const feedback=button.closest('[data-download-group]')?.querySelector('[data-pdf-status]');if(feedback)feedback.textContent='';
   }
@@ -640,7 +702,7 @@
     const header=root.querySelector('.sourcing-header');
     const appHeader=document.querySelector('.atlas-header,#workspace-header');
     const appDock=document.querySelector('.atlas-dock');
-    let active=['academic','production-proposal'].includes(root.dataset.activePanel)?root.dataset.activePanel:'implementation',pending=0;
+    let active=['academic','production-proposal','agents','course-map'].includes(root.dataset.activePanel)?root.dataset.activePanel:'implementation',pending=0;
     const update=()=>{
       if(!root.isConnected)return;
       const headerHeight=header.getBoundingClientRect().height;
@@ -687,7 +749,7 @@
     const textChanges=new MutationObserver(queue);
     textChanges.observe(root,{childList:true,characterData:true,subtree:true});
     const implementationBreakpoint=window.matchMedia('(min-width:961px)');
-    const syncImplementationBreakpoint=()=>{updateNavigation(root,project(),active);syncImplementationNavigation(root);syncEditorialPagination(root,active);};
+    const syncImplementationBreakpoint=()=>{updateNavigation(root,project(),active);syncEditorialPagination(root,active);};
     implementationBreakpoint.addEventListener('change',syncImplementationBreakpoint);
     syncImplementationBreakpoint();
     const resize=new ResizeObserver(queue);[header,appHeader,appDock].filter(Boolean).forEach(el=>resize.observe(el));
@@ -754,7 +816,7 @@
         if(!jump.hasAttribute('data-proposal-top')&&root.querySelector(`[data-sourcing-panel="${panel}"]`).hidden){
           onNavigate?.(panel);navigate(root,panel,{focus:false,scroll:false});
         }
-        if(jump.hasAttribute('data-proposal-top')){window.scrollTo({top:0,behavior:'instant'});root.querySelector('#projects-title').focus({preventScroll:true});}
+        if(jump.hasAttribute('data-proposal-top')||jump.dataset.proposalJump==='0'){window.scrollTo({top:0,behavior:'instant'});root.querySelector(jump.dataset.proposalJump==='0'?'#proposal-section-0':'#projects-title').focus({preventScroll:true});}
         else {
           const target=root.querySelector('#'+(jump.hasAttribute('data-blueprint-jump')?'blueprint':jump.hasAttribute('data-proposal-jump')?'proposal':panel)+'-section-'+Number(jump.dataset.productionProposalJump||jump.dataset.implementationJump||jump.dataset.academicJump||jump.dataset.academicMapJump||jump.dataset.blueprintJump||jump.dataset.nlpProposalJump||jump.dataset.appendixJump||jump.dataset.proposalJump));
           if(target){

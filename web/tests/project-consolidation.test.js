@@ -31,7 +31,7 @@ test('the three primary tabs identify one main Production submission and its NLP
   ]);
   assert.match(html,/AI in Production · Master v2.6 · Not submitted/);
   assert.match(workspace.render({section:'nlp-proposal'}),/Applied NLP · NLP study within Saqr · Not submitted/);
-  assert.equal(workspaceHeading({page:'project'}).description,'Master Proposal / AI in Production · Applied NLP · Supporting');
+  assert.equal(workspaceHeading({page:'project'}).description,'Project Proposal / AI in Production · Applied NLP · Supporting · Five agents · Course map');
 });
 
 test('Supporting retains all three document routes and accessible primary selection on old links',()=>{
