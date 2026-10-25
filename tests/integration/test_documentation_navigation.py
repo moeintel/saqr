@@ -1,6 +1,7 @@
 """Documentation links use exact saved files without publishing private runtime state."""
 
 from pathlib import Path
+import json
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
@@ -14,6 +15,33 @@ from saqr.controls.identity import AuthSettings
 
 
 ROOT = Path(__file__).parents[2]
+
+
+def test_v29_native_reader_links_and_pdf_publish_exact_files(tmp_path):
+    reader = json.loads((ROOT / "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.json").read_text())
+    class Targets(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.paths = set()
+        def handle_starttag(self, tag, attributes):
+            for key, value in attributes:
+                if key in {"href", "src"} and value:
+                    url = urlsplit(value)
+                    if url.path and not url.scheme and not url.netloc:
+                        self.paths.add(url.path)
+    targets = Targets()
+    targets.feed("".join(reader["pages"]))
+    assert len(reader["pages"]) == 50
+    assert len(targets.paths) > 20
+    record = json.loads((ROOT / "docs/exports/reference-v2.9/EXPORT.json").read_text())
+    pdf_url = "/src/ai-project/proposal-pdfs/reference-v2.9/" + Path(record["pdf"]).name
+    with _reader(tmp_path) as client:
+        for path in targets.paths:
+            assert client.get(path).status_code == 200, path
+        response = client.get(pdf_url)
+        assert response.status_code == 200
+        assert response.content == (ROOT / record["pdf"]).read_bytes()
+        assert client.get("/api/documentation/" + record["source_lock"]).status_code == 200
 
 
 def _reader(tmp_path, **overrides):

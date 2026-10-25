@@ -132,12 +132,13 @@ test('course routes retain topic anchors and restrict selection to the two origi
 });
 
 
-test('the proposal cover uses current source identity without changing proposal sections',()=>{
+test('the preserved v2.8 cover retains its original identity and artwork',()=>{
  const context=vm.createContext({window:{},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
  for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js'])vm.runInContext(read('web/src/ai-project/'+name),context);
  const source=read('web/src/ai-project/project-workspace.js').replace('  const a4Documents=','  window.testCover=projectProposalCover;\n  const a4Documents=');
  vm.runInContext(source,context);
  const catalog=context.window.MAAI_PROJECTS,idea=catalog.ideas.find(i=>i.slug===catalog.projectFocus.id&&i.collection==='current');
+ idea.completeProposal={...idea.completeProposal,referenceVersion:'2.8',sourceMarkdown:read('docs/reference/SAQR_MASTER_PROPOSAL_V2_8_2026-10-25.md')};
  const before=JSON.stringify(idea.completeProposal),html=context.window.testCover(idea);
  assert.match(html,/data-presentation-only="true"/);assert.match(html,/id="proposal-section-0" tabindex="-1">Project Proposal<\/h2>/);
  for(const text of ['SAQR',idea.projectHeaderMetadata.Subtitle,idea.projectHeaderMetadata.Author,'Prof. Manzoor','Master v2.8 · 25 October 2026'])assert.ok(html.includes(escape(text)),text);

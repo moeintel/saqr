@@ -6,7 +6,7 @@
 
 | Main document | Source | Use |
 |---|---|---|
-| Main proposal | [docs/reference/SAQR_MASTER_PROPOSAL_V2_8_2026-10-25.md](docs/reference/SAQR_MASTER_PROPOSAL_V2_8_2026-10-25.md) | Approved Saqr scope and intended AI in Production submission. |
+| Main proposal | [docs/reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md](docs/reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md) | Approved Saqr scope and intended AI in Production submission. |
 | Implementation status | [docs/implementation-status.md](docs/implementation-status.md) | What is built, measured and still missing. |
 | Architecture | [docs/architecture.md](docs/architecture.md) | How the current implementation works. |
 | Runbook | [docs/runbook.md](docs/runbook.md) | Operate, stop, recover and upgrade within authority. |

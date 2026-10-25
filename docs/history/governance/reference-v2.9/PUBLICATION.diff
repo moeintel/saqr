@@ -1,0 +1,123 @@
+--- approved-review.md
++++ docs/reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md
+@@ -1,6 +1,6 @@
+ # SAQR
+ 
+-Project proposal · Master v2.9 · Editorial draft for approval
++Project proposal · Master v2.9 · 26 October 2026
+ 
+ AI in Production · Prof. Manzoor · Fall 2026
+ 
+@@ -8,7 +8,7 @@
+ 
+ Formal research title: Autonomous Supply Market Research and Commercial Sourcing.
+ 
+-This draft restructures the approved v2.8 proposal. Its evidence cutoff remains 24 October 2026. Submission and faculty acceptance are unconfirmed. It does not authorize operation, spending or changes to either course assessment.
++This approved revision restructures the preserved v2.8 proposal. Its evidence cutoff remains 24 October 2026. Submission and faculty acceptance are unconfirmed. It does not authorize operation, spending or changes to either course assessment.
+ 
+ ## 1. Executive Summary
+ 
+@@ -20,7 +20,7 @@
+ 
+ The proposed contribution is evidence about whether this service can maintain correct results, buyer authority and acceptable performance and cost under changing requirements, delayed replies and failures. A 40-episode corpus supports development, validation and a planned 240-run comparison. Neither independent sourcing quality nor ACC benefit has yet been established.
+ 
+-{{figure:phases}}
++<figure id="fig-1"><img src="/src/ai-project/assets/proposal-artwork/reference-v2.9/phases.svg" alt="One product, two phases. Assessment boundaries remain distinct."><figcaption>Figure 1. One product, two phases. Assessment boundaries remain distinct.</figcaption></figure>
+ 
+ ## 2. Problem Definition and Opportunity
+ 
+@@ -47,7 +47,7 @@
+ 
+ The five agents are specialist responsibilities, not five models or servers. They share current requirement and authority versions, evidence and the same Model Service. Direct entry must preserve this continuity. Combined purchases retain one case and explicit conditions for each part. The workflow in [Figure 2](#fig-2) shows the intended journey; the roles need not execute concurrently.
+ 
+-{{figure:workflow}}
++<figure id="fig-2"><img src="/src/ai-project/assets/proposal-artwork/reference-v2.9/workflow.svg" alt="Five-role sourcing journey and buyer decision points. Gaps return for review."><figcaption>Figure 2. Five-role sourcing journey and buyer decision points. Gaps return for review.</figcaption></figure>
+ 
+ ### 3.2 What the buyer receives
+ 
+@@ -86,13 +86,13 @@
+ 
+ [Figure 3](#fig-3) shows the browser/API boundary, shared workflow, Model Service and durable records. Models interpret language and propose work. Code retains source/access checks, versions, arithmetic, mandatory conditions and authority; the detailed record and recovery contracts remain in Appendices A–C.
+ 
+-{{figure:architecture}}
++<figure id="fig-3"><img src="/src/ai-project/assets/proposal-artwork/reference-v2.9/architecture.svg" alt="Shared execution and separate finite/offline work. Arrows show communication, not concurrent agents."><figcaption>Figure 3. Shared execution and separate finite/offline work. Arrows show communication, not concurrent agents.</figcaption></figure>
+ 
+ A material event selects permitted current context. The role proposes work; workflow code validates source, schema, versions, assessment, authority and allowance before saving or acting. New requirements or changed source rights invalidate dependent work. Gaps return to Research, controlled supplier questions or buyer clarification. The planned live mailbox loop is detailed in Appendix B and is not represented as operational.
+ 
+ ### 5.2 Adaptive context control
+ 
+-{{figure:acc}}
++<figure id="fig-4"><img src="/src/ai-project/assets/proposal-artwork/reference-v2.9/acc.svg" alt="Assessment, selective intervention and execution gates. Authority remains outside the controller."><figcaption>Figure 4. Assessment, selective intervention and execution gates. Authority remains outside the controller.</figcaption></figure>
+ 
+ The sequence in [Figure 4](#fig-4) uses transparent rules. It cannot create facts, waive mandatory conditions, grant permission or inspect hidden model reasoning. Its intervention is recorded separately from workflow validation. Appendix B retains layer responsibilities, retrieval limits and the 157-field directory boundary; Appendix C retains accounted transport and recovery.
+ 
+@@ -102,13 +102,13 @@
+ 
+ ### 6.1 Language work across the five agents
+ 
+-{{figure:nlproles}}
++<figure id="fig-5"><img src="/src/ai-project/assets/proposal-artwork/reference-v2.9/nlproles.svg" alt="NLP work across all five roles. Source evidence, deterministic decisions and buyer authority remain distinct."><figcaption>Figure 5. NLP work across all five roles. Source evidence, deterministic decisions and buyer authority remain distinct.</figcaption></figure>
+ 
+ The outputs in [Figure 5](#fig-5) retain source passages and current requirement/offer versions. Brief extraction must not invent priorities. Retrieval must distinguish relevance from supplier qualification. Quotation interpretation must preserve units, currencies, negation, timing and applicability. Commercial explanations use checked amounts rather than model arithmetic. Appendix E retains the task-level error measures for every role.
+ 
+ ### 6.2 Retrieval and conditional quotation reading
+ 
+-{{figure:nlp}}
++<figure id="fig-6"><img src="/src/ai-project/assets/proposal-artwork/reference-v2.9/nlp.svg" alt="Retrieval and interpretation are complementary tasks within the same product; the two branches do not imply concurrent execution."><figcaption>Figure 6. Retrieval and interpretation are complementary tasks within the same product; the two branches do not imply concurrent execution.</figcaption></figure>
+ 
+ [Figure 6](#fig-6) separates two language problems: selecting relevant evidence and interpreting its meaning. The encoder is `sentence-transformers/all-MiniLM-L6-v2`; reranking compares `Xenova/ms-marco-TinyBERT-L-2-v2` and the larger `Xenova/ms-marco-MiniLM-L-6-v2` cross-encoder. The latter is not the MiniLM encoder. Runtime also searches saved-case evidence; the older two-pool benchmark does not validate that third pool or current three-pool admission.
+ 
+@@ -134,7 +134,7 @@
+ 
+ ### 7.1 Deployment and serving choices
+ 
+-{{figure:deployment}}
++<figure id="fig-7"><img src="/src/ai-project/assets/proposal-artwork/reference-v2.9/deployment.svg" alt="Candidate production topology and distinct resource scenarios. Target deployment, model attestation and class access remain pending."><figcaption>Figure 7. Candidate production topology and distinct resource scenarios. Target deployment, model attestation and class access remain pending.</figcaption></figure>
+ 
+ [Figure 7](#fig-7) distinguishes the application host, two model-resource scenarios and the separate class exercise. The target release pins the application image, FastAPI and case worker; SQLite, protected files and FTS5/BM25 share the CPU host. Building the image, target deployment and operational rehearsal remain pending at the evidence cutoff.
+ 
+@@ -142,7 +142,7 @@
+ 
+ ### 7.2 Release, observe and recover
+ 
+-{{figure:operations}}
++<figure id="fig-8"><img src="/src/ai-project/assets/proposal-artwork/reference-v2.9/operations.svg" alt="Release evidence, observation and recovery. Rehearsal and tests do not authorize a pilot or live effects."><figcaption>Figure 8. Release evidence, observation and recovery. Rehearsal and tests do not authorize a pilot or live effects.</figcaption></figure>
+ 
+ The sequence in [Figure 8](#fig-8) separates release evidence from permission to operate. Pin code, image, schema, data/split hashes, prompts, role contracts, model/provider settings, retrieval, ACC and control limits. Repeated held-out tuning is forbidden. Shadow use and the pilot each need their own permitted release; a passing test cannot open dispatch.
+ 
+@@ -154,7 +154,7 @@
+ 
+ The corpus remains **40 episodes: 12 development, 8 validation and 20 held out**. Related requests, supplier identities where practicable, templates, conversations, revisions and near duplicates stay in one split. Agents receive only decision-time evidence. The comparison in [Figure 9](#fig-9) uses final case state, drawing on [τ-bench’s approach](https://arxiv.org/abs/2406.12045) without treating that benchmark as procurement data.
+ 
+-{{figure:evaluation}}
++<figure id="fig-9"><img src="/src/ai-project/assets/proposal-artwork/reference-v2.9/evaluation.svg" alt="Frozen case splits, four variants and case-level outcomes. All 240 main runs are planned."><figcaption>Figure 9. Frozen case splits, four variants and case-level outcomes. All 240 main runs are planned.</figcaption></figure>
+ 
+ Choose the strongest non-ACC service reference on validation cases by usable-package completion, breaking ties by lower full variable cost; freeze it before held-out execution. ACC’s contribution uses the matched state/retrieval-agent versus ACC contrast. Full refresh is the alternative context strategy. Assessment, repair, verification, retries and uncertain consumption all count. Report paired case differences, intervals and failures, clustering repeats by case.
+ 
+@@ -180,7 +180,7 @@
+ 
+ ## 9. Security, Privacy and Responsible AI
+ 
+-{{figure:security}}
++<figure id="fig-10"><img src="/src/ai-project/assets/proposal-artwork/reference-v2.9/security.svg" alt="Permission checks before reads, provider processing and effects; changed authority stops affected work."><figcaption>Figure 10. Permission checks before reads, provider processing and effects; changed authority stops affected work.</figcaption></figure>
+ 
+ [Figure 10](#fig-10) places access checks before reads and effects, and separates model interpretation from authority. Supplier material is evidence, not instructions. Competing offers and private case content cannot leak through supplier messages or public collection. Changed rights or an expired mandate stop affected work; models, ranks and ACC cannot enlarge permission.
+ 
+@@ -192,7 +192,7 @@
+ 
+ ### 10.1 Resources and feasibility gates
+ 
+-{{figure:budget}}
++<figure id="fig-11"><img src="/src/ai-project/assets/proposal-artwork/reference-v2.9/budget.svg" alt="Preserved non-labour allocations and dated scenario. Assumptions are not current quotations or completed expenditure."><figcaption>Figure 11. Preserved non-labour allocations and dated scenario. Assumptions are not current quotations or completed expenditure.</figcaption></figure>
+ 
+ The non-labour ceiling remains **USD 400**, allocated in [Figure 11](#fig-11). The dated managed-endpoint scenario totals USD 291.20 including source allowance and contingency, conditional on 120 billable model-instance hours. It is not a quote for the current university API or class GPUs. Application allowances do not cap cloud bills.
+ 
+@@ -200,7 +200,7 @@
+ 
+ ### 10.2 Phase 1 delivery and Phase 2 outlook
+ 
+-{{figure:roadmap}}
++<figure id="fig-12"><img src="/src/ai-project/assets/proposal-artwork/reference-v2.9/roadmap.svg" alt="Gated Phase 1 sequence and conditional Phase 2. No dates or releases are assumed."><figcaption>Figure 12. Gated Phase 1 sequence and conditional Phase 2. No dates or releases are assumed.</figcaption></figure>
+ 
+ Phase 1 deliverables are the five-role service, controlled NLP pipeline, reproducible controller study, operating evidence and handover package. The existing 30-slice plan and execution record retain their authority; component coverage is not completion. The four-week sequence in [Figure 12](#fig-12) is conditional on agreed dates, effort and reviewer capacity. Failed gates pause dependent work.
+ 

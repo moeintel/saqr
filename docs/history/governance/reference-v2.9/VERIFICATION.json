@@ -1,0 +1,27 @@
+{
+  "date": "2026-10-26",
+  "base_commit": "4e4ed504b73a5d88bf31e82a5a91288c1bd8ffd9",
+  "approved_body_changed": false,
+  "backend_full_tests": {
+    "passed": 1910,
+    "warnings": 3
+  },
+  "backend_document_publication_tests": {
+    "passed": 22
+  },
+  "web_tests": {
+    "passed": 706
+  },
+  "syntax_checks": "passed",
+  "web_build": "passed",
+  "protected_files_exact": 181,
+  "course_map_topics_and_choices_preserved": 98,
+  "native_and_pdf_checks": "docs/exports/reference-v2.9/EXPORT.json",
+  "whitespace_check": "passed excluding the intentionally preserved unified-diff context markers",
+  "runtime": "draining; zero in-flight and queued jobs; 93 business/permission/configuration/accounting tables exact; no schema or model/live actions",
+  "publication_reload": "Requires separate approval; prepared controlled API/research/retrieval reload with dispatch remaining drained.",
+  "exclusions": [
+    "No changes to locked previous sources or exports, course choices, adopted NLP assessment or runtime policy.",
+    "PPT remains its earlier edition; no implied submission or faculty approval."
+  ]
+}

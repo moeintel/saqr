@@ -46,23 +46,24 @@ test('every approved course link resolves to the correct preserved course topic'
 });
 
 test('reader, canonical Markdown and publication metadata agree while retained downloads declare their edition',()=>{
- const reader=json(lock.readerProjection.path),context={window:{}};
+ const currentLock=json("docs/governance/reference-v2.9/SOURCE_LOCK.json");
+ const reader=json(currentLock.readerProjection.path),context={window:{}};
  vm.runInNewContext(read('web/src/ai-project/project-data.js'),context);
  const idea=context.window.MAAI_PROJECTS.ideas.find(i=>i.slug==='harness-executive-control'&&i.collection==='current');
  const predecessor={window:{}};vm.runInNewContext(read(gov+'before/web/src/ai-project/project-data.js'),predecessor);
  const unchanged=c=>{const x=JSON.parse(JSON.stringify(c));delete x.updated;delete x.links[0].href;delete x.links[0].note;delete x.workstreams[1].ask;delete x.workstreams[1].status;delete x.ideas.find(i=>i.slug==='harness-executive-control'&&i.collection==='current').completeProposal;return x;};
  assert.deepEqual(unchanged(context.window.MAAI_PROJECTS),unchanged(predecessor.window.MAAI_PROJECTS),'unrelated catalogue records, choices and link targets remain exact');
- assert.equal(idea.completeProposal.referenceVersion,'2.8');assert.equal(reader.version,'2.8');
- assert.equal(idea.completeProposal.sourceMarkdown,read(lock.canonicalPath));
- assert.equal(read('web'+idea.completeProposal.source),read(lock.canonicalPath));
- assert.equal(hash(read(lock.readerProjection.path)),lock.readerProjection.sha256);
+ assert.equal(idea.completeProposal.referenceVersion,'2.9');assert.equal(reader.version,'2.9');
+ assert.equal(idea.completeProposal.sourceMarkdown,read(currentLock.canonicalPath));
+ assert.equal(read('web'+idea.completeProposal.source),read(currentLock.canonicalPath));
+ assert.equal(hash(read(currentLock.readerProjection.path)),currentLock.readerProjection.sha256);
  assert.deepEqual(JSON.parse(JSON.stringify(idea.completeProposal.sections)),reader.sections);
- assert.equal(idea.completeProposal.sections.length,13);assert.equal(idea.completeProposal.technicalNotes.length,6);
- assert.match(idea.completeProposal.exportStatus,/PDF remains v2\.7/);
+ assert.equal(idea.completeProposal.sections.length,10);assert.equal(idea.completeProposal.technicalNotes.length,10);
+ assert.match(idea.completeProposal.exportStatus,/Approved Master v2\.9 PDF: 50 A4 pages/);
  const workspace=read('web/src/ai-project/project-workspace.js');
- assert.equal(workspace.split('Download Master v2.8 PDF · 33 A4 pages').length-1,2,'initial render and tab switches');
- assert.match(workspace,/approved Master v2\.8 PDF follows the 33-page A4 design/);
- assert.equal(json('backend/src/saqr/api/documentation-files.json')[lock.canonicalPath],lock.canonicalPath);
+ assert.equal(workspace.split('Download Master v2.9 PDF · 50 A4 pages').length-1,2,'initial render and tab switches');
+ assert.match(workspace,/approved Master v2\.9 PDF follows the 50-page A4 design/);
+ assert.equal(json('backend/src/saqr/api/documentation-files.json')[currentLock.canonicalPath],currentLock.canonicalPath);
 });
 
 

@@ -1,0 +1,73 @@
+/* Approved fixed 50-page Master v2.9; changes to viewport never repaginate text. */
+@font-face{font-family:PublicationInter;src:url(../assets/fonts/Inter-Regular.ttf)}
+@font-face{font-family:PublicationInter;src:url(assets/proposal-fonts/Inter-Italic.ttf);font-style:italic}
+@font-face{font-family:PublicationCinzel;src:url(../assets/fonts/Cinzel-Variable.ttf);font-weight:400 900}
+@font-face{font-family:PublicationSerif;src:url(../assets/fonts/SourceSerif4-Regular.ttf)}
+@font-face{font-family:PublicationSerif;src:url(../assets/fonts/SourceSerif4-Semibold.ttf);font-weight:600}
+#main-content #sourcing-panel-implementation .master-publication{--paper:#fbf9f4;--canvas:#f3f0e8;--navy:#173b57;--burgundy:#742d3e;--text:#2b2d2f;--muted:#6d6b67;--rule:#d6d8d5;--copper:#a53e18;font:14.667px/1.48 PublicationInter,Arial,sans-serif!important;color:var(--text)!important;letter-spacing:normal!important;}
+#main-content #sourcing-panel-implementation .master-publication *{all:revert!important;box-sizing:border-box!important;}
+#main-content #sourcing-panel-implementation .master-publication *::before,#main-content #sourcing-panel-implementation .master-publication *::after{content:none!important;}
+#main-content #sourcing-panel-implementation .master-publication a{color:var(--navy)!important;text-decoration-color:#b5b8b7!important;text-underline-offset:3px!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-page-frame{position:relative!important;flex:none!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-page{position:relative!important;width:210mm!important;height:297mm!important;background:var(--paper)!important;border:1px solid var(--rule)!important;transform-origin:top left!important;overflow:hidden!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-page-head{position:absolute!important;top:31px!important;left:64px!important;right:64px!important;display:flex!important;justify-content:space-between!important;gap:20px!important;padding-bottom:10px!important;border-bottom:1px solid var(--rule)!important;font-size:10.667px!important;color:var(--navy)!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-page-head span:first-child{font-family:PublicationCinzel!important;font-size:12px!important;font-weight:600!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-page-head span:last-child{text-align:right!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-page-body{position:absolute!important;top:77px!important;left:64px!important;right:64px!important;bottom:72px!important;font-size:14.667px!important;line-height:1.48!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-page-foot{position:absolute!important;bottom:29px!important;left:64px!important;right:64px!important;border-top:1px solid var(--rule)!important;padding-top:10px!important;display:flex!important;justify-content:space-between!important;color:var(--muted)!important;font-size:10.667px!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-page-foot::before{content:""!important;width:30%!important;height:1px!important;position:absolute!important;top:-1px!important;left:0!important;background:var(--copper)!important}
+#main-content #sourcing-panel-implementation .master-publication h2{display:flex!important;align-items:baseline!important;gap:16px!important;font-family:PublicationCinzel,Georgia,serif!important;font-size:23px!important;font-weight:600!important;color:var(--navy)!important;line-height:1.22!important;margin:23px 0 18px!important;padding-top:12px!important;border-top:1px solid var(--copper)!important}
+#main-content #sourcing-panel-implementation .master-publication h2 .publication-number{flex:0 0 25px!important;font-family:PublicationInter!important;font-size:14.667px!important;color:var(--copper)!important;font-weight:500!important;font-variant-numeric:tabular-nums!important}
+#main-content #sourcing-panel-implementation .master-publication h3{font-size:17.333px!important;line-height:1.3!important;color:var(--navy)!important;margin:21px 0 11px!important;font-weight:600!important}
+#main-content #sourcing-panel-implementation .master-publication h4{font-size:14.667px!important;color:var(--navy)!important;margin:17px 0 9px!important;font-weight:600!important}
+#main-content #sourcing-panel-implementation .master-publication p{margin:0 0 12px!important;text-align:left!important}
+#main-content #sourcing-panel-implementation .master-publication strong{font-weight:600!important;color:var(--navy)!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-page-body>h2:first-child{margin-top:0!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-page-body>h3:first-child,#main-content #sourcing-panel-implementation .master-publication .publication-page-body>h4:first-child{margin-top:0!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-callout{border-left:2px solid var(--copper)!important;margin:17px 10px 17px 0!important;padding:5px 20px!important;font-family:PublicationSerif,Georgia,serif!important;font-size:16px!important;font-style:italic!important;line-height:1.45!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-callout strong{display:block!important;font-family:PublicationInter!important;font-size:13.333px!important;font-style:normal!important;margin-bottom:6px!important;color:var(--copper)!important}
+#main-content #sourcing-panel-implementation .master-publication table{border-collapse:collapse!important;width:100%!important;table-layout:fixed!important;margin:16px 0 18px!important;font-size:13.333px!important;line-height:1.4!important;text-align:left!important}
+#main-content #sourcing-panel-implementation .master-publication caption{text-align:left!important;color:var(--muted)!important;font-size:12.667px!important;padding:0 0 9px!important;font-weight:500!important}
+#main-content #sourcing-panel-implementation .master-publication thead{display:table-header-group!important;background:#eeebe4!important}
+#main-content #sourcing-panel-implementation .master-publication th{font-weight:600!important;color:var(--navy)!important;border-top:1px solid var(--copper)!important;border-bottom:1px solid var(--navy)!important}
+#main-content #sourcing-panel-implementation .master-publication td,#main-content #sourcing-panel-implementation .master-publication th{padding:11px 13px!important;vertical-align:top!important;overflow-wrap:anywhere!important}
+#main-content #sourcing-panel-implementation .master-publication td{border-bottom:1px solid var(--rule)!important}
+#main-content #sourcing-panel-implementation .master-publication th:first-child,#main-content #sourcing-panel-implementation .master-publication td:first-child{width:28%!important}
+#main-content #sourcing-panel-implementation .master-publication td:first-child{font-weight:500!important;color:var(--navy)!important}
+#main-content #sourcing-panel-implementation .master-publication tr{break-inside:avoid!important}
+#main-content #sourcing-panel-implementation .master-publication table[data-kind="serving"] td:first-child{width:27%!important}
+#main-content #sourcing-panel-implementation .master-publication li{margin:0 0 9px!important}
+#main-content #sourcing-panel-implementation .master-publication ul,#main-content #sourcing-panel-implementation .master-publication ol{padding-left:22px!important;margin:10px 0 16px!important}
+#main-content #sourcing-panel-implementation .master-publication code{font-size:12.8px!important;overflow-wrap:anywhere!important}
+#main-content #sourcing-panel-implementation .master-publication figure{margin:17px 0 20px!important;break-inside:avoid!important}
+#main-content #sourcing-panel-implementation .master-publication figure img{display:block!important;width:100%!important;height:auto!important}
+#main-content #sourcing-panel-implementation .master-publication figcaption{font-size:12.667px!important;line-height:1.4!important;color:var(--muted)!important;margin-top:10px!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-cover .publication-page-body{inset:0!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-cover img{width:100%!important;height:100%!important;object-fit:contain!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-cover .publication-cover-edition{position:absolute!important;bottom:26px!important;left:42px!important;right:42px!important;font-size:10.667px!important;text-align:center!important;color:var(--muted)!important;background:var(--paper)!important;padding:4px!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-cover .publication-page-head,#main-content #sourcing-panel-implementation .master-publication .publication-cover .publication-page-foot{display:none!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-toc-list{list-style:none!important;padding:0!important;margin:15px 0!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-toc-list li{margin:0!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-toc-list a{display:flex!important;gap:12px!important;padding:6px 0!important;text-decoration:none!important;border-bottom:1px solid #e8e7e0!important;font-size:13.333px!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-toc-list .publication-dots{flex:1!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-toc-list b{font-variant-numeric:tabular-nums!important;color:var(--navy)!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-toc-note{font-size:12.667px!important;color:var(--muted)!important;line-height:1.45!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-toc h3{font-family:PublicationCinzel!important;margin:20px 0 8px!important}
+#main-content #sourcing-panel-implementation .master-publication .cover-label{color:var(--navy)!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-cover img{display:block!important}
+#main-content #sourcing-panel-implementation .master-publication table[data-kind="targets"] th:first-child,#main-content #sourcing-panel-implementation .master-publication table[data-kind="targets"] td:first-child{width:17%!important}
+#main-content #sourcing-panel-implementation .master-publication table[data-kind="targets"] th:nth-child(2),#main-content #sourcing-panel-implementation .master-publication table[data-kind="targets"] td:nth-child(2){width:48%!important}
+#main-content #sourcing-panel-implementation .master-publication table[data-kind="targets"] th:nth-child(3),#main-content #sourcing-panel-implementation .master-publication table[data-kind="targets"] td:nth-child(3){width:35%!important}
+#main-content #sourcing-panel-implementation .master-publication table[data-kind="agents"] th:first-child,#main-content #sourcing-panel-implementation .master-publication table[data-kind="agents"] td:first-child{width:24%!important}
+#main-content #sourcing-panel-implementation .master-publication table[data-kind="agents"] th:nth-child(2),#main-content #sourcing-panel-implementation .master-publication table[data-kind="agents"] td:nth-child(2){width:45%!important}
+#main-content #sourcing-panel-implementation .master-publication table[data-kind="agents"] th:nth-child(3),#main-content #sourcing-panel-implementation .master-publication table[data-kind="agents"] td:nth-child(3){width:31%!important}
+#main-content #sourcing-panel-implementation .master-publication table[data-kind="budget"] th:first-child,#main-content #sourcing-panel-implementation .master-publication table[data-kind="budget"] td:first-child{width:72%!important}
+#main-content #sourcing-panel-implementation .master-publication table[data-kind="cost"] th:first-child,#main-content #sourcing-panel-implementation .master-publication table[data-kind="cost"] td:first-child{width:26%!important}
+#main-content #sourcing-panel-implementation .master-publication table[data-kind="cost"] th:nth-child(2),#main-content #sourcing-panel-implementation .master-publication table[data-kind="cost"] td:nth-child(2){width:30%!important}
+#main-content #sourcing-panel-implementation .master-publication figure[data-key="architecture"] img{width:90%!important;margin-inline:auto!important}
+#main-content #sourcing-panel-implementation .master-publication figure[data-key="architecture"] figcaption{max-width:90%!important;margin-inline:auto!important}
+#main-content #sourcing-panel-implementation .master-publication table[data-kind="nlp-study"] th:first-child,#main-content #sourcing-panel-implementation .master-publication table[data-kind="nlp-study"] td:first-child{width:29%!important}
+#main-content #sourcing-panel-implementation .master-publication table[data-kind="nlp-study"] th:nth-child(2),#main-content #sourcing-panel-implementation .master-publication table[data-kind="nlp-study"] td:nth-child(2){width:39%!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-page-body [id]{scroll-margin-top:85px!important}
+#main-content #sourcing-panel-implementation .master-publication .publication-page-frame{height:297mm!important;width:210mm!important;margin:0 0 24px!important;}
+@media print{#main-content #sourcing-panel-implementation .master-publication .publication-page{border-color:transparent!important;}#main-content #sourcing-panel-implementation .master-publication .publication-page-frame{margin:0!important;break-after:page;}#main-content #sourcing-panel-implementation .master-publication .publication-page-frame:last-child{break-after:auto;}}
