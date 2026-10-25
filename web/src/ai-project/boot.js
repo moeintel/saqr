@@ -1,4 +1,4 @@
-import {mountProjectReferenceViews} from './project-reference-views.js';
+import {mountProjectReferenceViews} from './project-reference-views.js?v=20261026-combined-agents';
 import {mountFamilyIconSlots,bindFamilyIconClicks} from '../icon-library/application.js?v=20261011-icon-placement';
 import {mountProjectAppearance,projectPalettes,normalizeLogoTreatment} from './project-appearance.js?v=20261015-shared-header';
 import {projectReturnPath} from './navigation.js';
@@ -21,6 +21,7 @@ const systemDark = window.matchMedia('(prefers-color-scheme: dark)');
 let shellThemeSaving = false;
 let documentAppearance;
 let verifiedProfile = null;
+let references;
 const controlsHost = document.getElementById('workspace-header-controls');
 function controlsNotice(message) {
   const notice = document.getElementById('project-controls-notice');
@@ -110,6 +111,7 @@ async function readWorkspaceProfile() {
       localStorage.setItem('saqr.textScale',saved.values.text_scale);
     } catch { controlsNotice('Your saved workspace appearance is active. Browser storage is unavailable.'); }
     refreshShell();
+    references?.activate(currentSection());
   } catch { controlsNotice('Workspace preferences could not be refreshed. Cached appearance is retained.'); }
 }
 // Read signed-in identity once. No model, research or supplier request is made.
@@ -143,7 +145,7 @@ try {
       link.href = target.href;
     }
   }, {capture:true});
-  const references=mountProjectReferenceViews(root);
+  references=mountProjectReferenceViews(root,{preferences:()=>verifiedProfile||{}});
   workspace.mount(root, {onNavigate:section=>{recordSection(section);references.activate(section);}});
   references.activate(currentSection());
   window.addEventListener('popstate', () => {workspace.navigate(root,currentSection());references.activate(currentSection());});

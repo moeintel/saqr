@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
+import {renderProjectAgentNavigation} from '../src/ai-project/project-reference-views.js';
 import {renderWorkspaceNavigation} from '../src/components/workspace-shell.js';
 import {courseMapAssetUrl,courseMapRoute,validateCourseMapRows,courseTopicNavigation} from '../src/ai-project/course-map-view.js';
 
@@ -22,7 +23,7 @@ test('all five project destinations are native panels with one selected tab on d
   assert.match(html,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
   assert.match(html,new RegExp('id="sourcing-panel-'+section+'"[^>]*(?<! hidden)>'));
   assert.doesNotMatch(html,/project-reference-links|<iframe|<details class="(?:project-header-info|project-version-details|implementation-body-index|project-body-index)/);
-  assert.match(html,/data-product-identity/);
+  assert.doesNotMatch(html,/data-product-identity/);
   assert.match(html,/data-sourcing-tab="implementation"[^>]*><span>01<\/span> <strong>Project Proposal<\/strong>/);
   assert.match(html,new RegExp('data-proposal-subtitle'+(section==='course-map'?' hidden':'')+'>AI that researches markets'));
   assert.match(html,new RegExp('data-course-introduction'+(section==='course-map'?'':' hidden')+'>'));
@@ -34,7 +35,9 @@ test('all five project destinations are native panels with one selected tab on d
   assert.match(html,/<div class="sourcing-header-abstract" aria-hidden="true"><img src="[^"\n]*sourcing-header-ai-convergence-2026-09-29\.png"/);
   assert.match(html,/<div class="sourcing-header-byline">/);
   const header=html.match(/<header class="sourcing-header">([\s\S]+?)<\/header>/)[1];
-  assert.doesNotMatch(header,/Capstone/i);
+  assert.doesNotMatch(header,/Capstone|Formal research title|Autonomous Sourcing Intelligence/i);
+  assert.ok(header.indexOf('data-proposal-status')<header.indexOf('class="sourcing-header-byline"'));
+  assert.match(header,/within the buyer’s mandate/);
   assert.match(header,/data-proposal-semester>[\s\S]*?Fall 2026<\/p>/);
   const downloads=[...header.matchAll(/<button\b([^>]*data-project-(?:pdf|ppt)[^>]*)>([\s\S]*?)<\/button>/g)];
   assert.equal(downloads.length,2);
@@ -52,7 +55,7 @@ test('download marks retain their original brand colours with restrained depth',
  const styles=read('web/src/ai-project/project-body.css');
  assert.match(styles,/\[data-project-pdf\] \.project-download-artwork\{color:#ec1c24\}/i);
  assert.match(styles,/\[data-project-ppt\] \.project-download-artwork\{color:#d24726\}/i);
- assert.match(styles,/\.project-download-artwork\{[^}]*width:18px[^}]*height:18px[^}]*drop-shadow\(0 1px 1px/i);
+ assert.match(styles,/\.project-download-artwork\{[^}]*width:16px[^}]*height:16px[^}]*drop-shadow\(0 1px 1px/i);
  assert.match(styles,/\.sourcing-button:hover \.project-download-artwork\{[^}]*translateY\(-1px\)[^}]*drop-shadow\(0 2px 2px/i);
 });
 
@@ -177,4 +180,32 @@ test('publication pagination rejects overflow in either dimension, allowing only
  assert.equal(fits({clientWidth:800,scrollWidth:832,clientHeight:1100,scrollHeight:1100}),false);
  assert.equal(fits({clientWidth:800,scrollWidth:800,clientHeight:1100,scrollHeight:1102}),false);
  assert.equal(fits({clientWidth:800,scrollWidth:1200,clientHeight:1100,scrollHeight:1300}),false);
+});
+
+
+test('picture badges open one combined view for all six agents, including old mode links',()=>{
+ for(const group of ['team','brief','research','qualification','outreach','commercial'])for(const mode of ['explanation','architecture']){
+  const html=renderProjectAgentNavigation({group,mode});
+  const anchors=[...html.matchAll(/<a href="([^"]+)"[^>]*>/g)].map(match=>({url:new URLSearchParams(match[1].replaceAll('&amp;','&').slice(1)),current:match[0].includes('aria-current="page"')}));
+  assert.equal(anchors.length,6);
+  assert.equal(anchors.filter(item=>item.current).length,1);
+  for(const item of anchors){
+   assert.equal(item.url.get('project'),'agents');
+   assert.equal(item.url.has('mode'),false);
+   assert.equal(item.current,item.url.get('agent')===group);
+  }
+  for(const name of ['reem','emma','alex','moe','ethan'])assert.ok(html.includes('saqr-'+name+'.webp'));
+  assert.doesNotMatch(html,/<details|<summary|<button|Guide view/);
+ }
+});
+
+test('guide badges respect saved portraits and role-symbol choices without writing preferences',()=>{
+ const preferences={agent_personas:{brief:'gen-9',research:'role',comparison:'gen-7'}};
+ const before=JSON.stringify(preferences);
+ const html=renderProjectAgentNavigation({group:'commercial',mode:'architecture'},preferences);
+ assert.match(html,/saqr-dima.webp/);assert.match(html,/saqr-maryam.webp/);
+ assert.doesNotMatch(html,/saqr-reem.webp|saqr-emma.webp|saqr-ethan.webp/);
+ assert.equal(JSON.stringify(preferences),before);
+ const fallback=renderProjectAgentNavigation({group:'unknown',mode:'unknown'});
+ assert.match(fallback,/agent=team" data-agent-guide data-agent-role="team" aria-current="page"/);
 });
