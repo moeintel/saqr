@@ -197,3 +197,25 @@ def test_preserved_mind_map_module_keeps_exact_script_and_mime(tmp_path, tree):
             assert response.status_code == 200
             assert sha256(response.content).hexdigest() == '96a8483cdd5ecf7da8bd9e4f8b5e4417dead594cdb15efea970eb94a1b82c60f'
             assert response.headers['content-type'].split(';')[0] == 'text/javascript'
+
+
+@pytest.mark.parametrize("tree", ["src", "dist"])
+@pytest.mark.parametrize("path, expected_hash", [
+    ('agents/guide-content.js', 'f67b23a71218a1a9215799c6859dab0f9f5862746395be30de9e093d85bbfc98'),
+    ('agents/guide-architecture.js', '796d5823f0cff026962e52b771b47f7960e57d0190dc45466a09e00cd853732c'),
+    ('ai-project/sourcing-reference-appendix.js', 'bc4dd4e92e69ed8213c4c1721ae97a3a54223f804177d0c45d65005dfb86e5e1'),
+    ('agents/guide.js', 'b9bb8fc34a7f264e424df51fc3c8aaecf0591be3bebcfc8a324f0904c14697b7'),
+    ('introduction.js', '3ea44103a0306e751dd07a05e837e1374f6167adf7919a1ca64130a00f15328f'),
+])
+def test_preserved_runtime_modules_keep_exact_script_and_mime(tmp_path, tree, path, expected_hash):
+    from hashlib import sha256
+    app = create_app(
+        database_path=tmp_path / "fixture.db", document_path=tmp_path / "documents",
+        mailbox_path=tmp_path / "mailbox", web_path=ROOT / "web" / tree,
+    )
+    with TestClient(app) as client:
+        for url in ("/src/" + path, "/web/src/" + path, "/api/documentation/web/src/" + path):
+            response = client.get(url)
+            assert response.status_code == 200
+            assert sha256(response.content).hexdigest() == expected_hash
+            assert response.headers['content-type'].split(';')[0] == 'text/javascript'
