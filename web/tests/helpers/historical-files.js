@@ -13,6 +13,108 @@ const data=JSON.parse(gunzipSync(packed));
 const containers=new Map(),payloads=new Map();
 // These formerly unchanged inputs now have a navigation successor.
 const retainedInputs={
+  // The fixed A4 reader has a separately approved successor; dated checks retain their exact input.
+  "web/src/ai-project/project-body.js": {
+    "file": "web/tests/fixtures/project-body-before-33-a4.js",
+    "sha256": "004f29d5291be19cf36e1d4aae233e47e345bd235586d3dd33203b0c73e1042b"
+  },
+  "web/src/ai-project/sourcing-production-data.js": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/web/src/ai-project/sourcing-production-data.js",
+    "sha256": "6528c1824700be33090d4580f026f3de32d92d9517c1c242d51d577c319a7afb"
+  },
+  "web/tests/integration-repairs.test.js": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/web/tests/integration-repairs.test.js",
+    "sha256": "0ed5dbafea56a5b38e6da125347ff33fc9662c739dcd458f9a69f3c248dc0963"
+  },
+  "web/tests/project-reference-views.test.js": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/web/tests/project-reference-views.test.js",
+    "sha256": "cabe33ff216478a54aaacf48aac94d6f36a6570ca103de4947b1278b882af57f"
+  },
+  "web/tests/master-map-alignment.test.js": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/web/tests/master-map-alignment.test.js",
+    "sha256": "ad7c52c2ecbd95063c82622b99aed01dfdcaa6f0b5ffe72be5191105094deb1a"
+  },
+  // Exact predecessor inputs for the approved v2.8 publication.
+  "README.md": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/README.md",
+    "sha256": "27c1843b22ae144b6e8e2b585f9fd5f6a9f283993a6c3510f94571ce5ade84ab"
+  },
+  "AGENTS.md": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/AGENTS.md",
+    "sha256": "f2f4fa7b2bdc972668f2fc9bb914e8974663bb0f84ace7cf9ccf04f22787fcda"
+  },
+  "docs/REPOSITORY_AUTHORITY.md": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/docs/REPOSITORY_AUTHORITY.md",
+    "sha256": "7961869c140f261c428df1e227aa4ec6bddec5d00b9f88a67b627672697168b9"
+  },
+  "docs/architecture.md": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/docs/architecture.md",
+    "sha256": "3e9730c8b09e88fa77fb8f77bedd5f547a07ddcd73fc346c2a0463d07b119698"
+  },
+  "docs/implementation-status.md": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/docs/implementation-status.md",
+    "sha256": "901bdf53b7f15eeb5fc24a2afc88281a683824e7c0e00c5ba832c7b67b4df005"
+  },
+  "docs/runbook.md": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/docs/runbook.md",
+    "sha256": "3db13db815a2667cb8f5140d5cde58636f25551a1c6c443d1068f756a59ce7a8"
+  },
+  "docs/exports/README.md": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/docs/exports/README.md",
+    "sha256": "c24c874e195d54c908254f3c87d67f5d1825852fd80c8863dd6a62c91ddd93ed"
+  },
+  "docs/assessments/ai_in_production/README.md": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/docs/assessments/ai_in_production/README.md",
+    "sha256": "9f48a6b323dc90e27ca2ea9ea9d5d170ed295496c8e6a1f8a170ea6e1e137d86"
+  },
+  "docs/assessments/ai_in_production/methods-and-results.md": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/docs/assessments/ai_in_production/methods-and-results.md",
+    "sha256": "330579dd33e3b1be50ebaccaaab467e72aa75558c1d0cda3b2549e5c90e4e216"
+  },
+  "docs/assessments/ai_in_production/requirements-checklist.md": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/docs/assessments/ai_in_production/requirements-checklist.md",
+    "sha256": "865b2bf052532aa6fd6a1fc2b60ea637075888070700f1a161ee4d6d774b65af"
+  },
+  "backend/src/saqr/api/documentation-files.json": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/backend/src/saqr/api/documentation-files.json",
+    "sha256": "2a32427a781c9e72b99c617481a3a1b41092df821077739fef64194d2b960963"
+  },
+  "web/src/settings-definition.js": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/web/src/settings-definition.js",
+    "sha256": "26304213d4c703b478abbd7ff51422ae11606177f983e08f6a5228dfa049c7b7"
+  },
+  "web/src/ai-project/project-data.js": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/web/src/ai-project/project-data.js",
+    "sha256": "6eddb2e741ed7b9537ff962c2583acad35999a1a0bdd226709c755f86c69339b"
+  },
+  "web/src/ai-project/project-workspace.js": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/web/src/ai-project/project-workspace.js",
+    "sha256": "8c50fcac0ad04d99c52f62e82b75a2a5506598c335868ecfbdf8f9d5764153be"
+  },
+  "web/src/ai-project/README.md": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/web/src/ai-project/README.md",
+    "sha256": "948a7d669c4d6a90f8171b95410a38e5926948ceae30bcc925d6c70e204b9247"
+  },
+  "web/src/ai-project/project-presentation.js": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/web/src/ai-project/project-presentation.js",
+    "sha256": "37649cc4137ebd276f2c775f3f8299d144d92ffa953c97a4a8264a50ecbcc84a"
+  },
+  "web/src/ai-project/PROJECTS/MANAGEMENT.md": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/web/src/ai-project/PROJECTS/MANAGEMENT.md",
+    "sha256": "bbd3267405c623f5f95fc4cb1a33f6b74abca59859ca1b04cae729a00cfe4e87"
+  },
+  "web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json",
+    "sha256": "0143d503b83fbb59343f8739db01d218a180b03c4e05d2b99e73263744306fc7"
+  },
+  "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control.md",
+    "sha256": "11a34385adc52a6f5262c95a89168ab0fb68df512bf8d6d983f3c4f38b41f1e8"
+  },
+  "web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json": {
+    "file": "docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json",
+    "sha256": "8bda1738266dad920667f3e54cf1fe9c26af2e82ce77db14b390ad3264cf0a99"
+  },
   "web/src/ai-project/boot.js": {
     "file": "docs/history/reviews/2026-10-25-ai-project-integration/before/web/src/ai-project/boot.js",
     "sha256": "6b6fccbe97a9d4b1e25f38800192944760bdcc30c16e17311172d7140b3232cb"

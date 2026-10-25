@@ -1,6 +1,6 @@
 # Saqr operating and recovery runbook
 
-Current source account · 24 October 2026. [Status](implementation-status.md) reports measured evidence; [Master v2.7](reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md) defines the approved proposal. This guide does not authorize a new live action or trial.
+Current source account · 24 October 2026. [Status](implementation-status.md) reports measured evidence; [Master v2.8](reference/SAQR_MASTER_PROPOSAL_V2_8_2026-10-25.md) defines the approved proposal. This guide does not authorize a new live action or trial.
 
 ## Inspect before starting
 

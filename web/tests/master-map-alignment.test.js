@@ -19,7 +19,7 @@ const atAlignment=n=>readBeforeDocumentationCleanup(new URL(n,root));
 const json=n=>JSON.parse(read(n));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 // The dated map retains its original source cutoff after navigation-only guide updates.
-const mapCutoffBytes=name=>read(['docs/architecture.md','docs/runbook.md'].includes(name)?'docs/history/reviews/2026-10-25-ai-project-integration/before/'+name:name);
+const mapCutoffBytes=name=>read(['docs/architecture.md','docs/runbook.md'].includes(name)?'docs/history/reviews/2026-10-25-ai-project-integration/before/'+name:['AGENTS.md','docs/implementation-status.md'].includes(name)?'docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/'+name:name);
 const gov='docs/governance/implementation/master-map-alignment-2026-10-24/';
 test('historical Master/map alignment retains exact approved successors and locked sources',()=>{
  const scope=json(gov+'SCOPE.json');
@@ -48,7 +48,7 @@ test('historical alignment preserves all 98 original identities, choices, relati
  for(const p of [/const implementationPdf=.*;/,/href="http:\/\/127\.0\.0\.1:51283\/course-map[^"\s]*"/])assert.equal(workspace.match(p)[0],old.match(p)[0]);
 });
 
-test('current Master and course map use the approved names without implying faculty approval',()=>{
+test('preserved Master v2.7 and course map use the approved names without implying faculty approval',()=>{
  const master=read('docs/reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md').toString();
  const map=read('course-map.html').toString();
  for(const body of [master,map]){
@@ -63,7 +63,7 @@ test('current Master and course map use the approved names without implying facu
 });
 
 test('current Master projections agree; map fingerprints retain their exact recorded cutoff',()=>{
- const lock=json('docs/governance/reference-v2.7/SOURCE_LOCK.json');
+ const lock=json('docs/governance/reference-v2.8/SOURCE_LOCK.json');
  const reader=json(lock.readerProjection.path);
  const idea=json('web/src/ai-project/PROJECTS/IDEAS/harness-executive-control/project.json');
  const full=idea.completeProposal;
@@ -80,8 +80,9 @@ test('current Master projections agree; map fingerprints retain their exact reco
  const normalize=x=>JSON.parse(JSON.stringify(x).replaceAll('/src/ai-project/','/'));
  assert.deepEqual(normalize(catalogue.links),canonical.links);
  const map=json('docs/course-map/2026-10-24/map.json');
- assert.equal(map.master.path,lock.canonicalPath);
- assert.equal(map.master.sha256,lock.canonicalSha256);
+ const mapSource=json('docs/governance/reference-v2.7/SOURCE_LOCK.json');
+ assert.equal(map.master.path,mapSource.canonicalPath);
+ assert.equal(map.master.sha256,mapSource.canonicalSha256);
  for(const [name,digest] of Object.entries(map.sourceFingerprints))assert.equal(hash(mapCutoffBytes(name)),digest,name+' exact recorded map cutoff');
  const historical=JSON.parse(beforeRecalculation('docs/course-map/2026-10-24/map.json'));
  for(const [name,digest] of Object.entries(historical.sourceFingerprints))assert.equal(hash(atAlignment(name)),digest,name+' exact earlier map cutoff');
@@ -112,7 +113,7 @@ test('current Production package has one active proposal and eleven direct Maste
  assert.equal(existsSync(new URL('docs/assessments/ai_in_production/proposal-draft.md',root)),false);
  assert.ok(existsSync(new URL('docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md',root)));
  const guide=read('docs/assessments/ai_in_production/README.md').toString();
- assert.match(guide,/Single active proposal/);assert.match(guide,/Master v2\.7/);assert.match(guide,/faculty acceptance remain unconfirmed/);
+ assert.match(guide,/Single active proposal/);assert.match(guide,/Master v2\.8/);assert.match(guide,/faculty acceptance remain unconfirmed/);
  const checklist=read('docs/assessments/ai_in_production/requirements-checklist.md').toString();
  const rows=checklist.split('\n').filter(x=>/^\| \d/.test(x));assert.equal(rows.length,11);
  for(const row of rows){const cells=row.split('|');assert.equal(cells.length,5);assert.match(cells[2],/§/);}
@@ -135,14 +136,14 @@ test('current course states agree with the catalogue while preserving personal c
  const vmContext=vm.createContext({window:{}});vm.runInContext(read('web/src/ai-project/project-data.js').toString(),vmContext);
  const catalogue=JSON.parse(JSON.stringify(vmContext.window.MAAI_PROJECTS));
  const normalize=x=>JSON.parse(JSON.stringify(x).replaceAll('/src/ai-project/','/'));
- assert.equal(canonical.updated,'24 October 2026');assert.equal(catalogue.updated,canonical.updated);
+ assert.equal(canonical.updated,'25 October 2026');assert.equal(catalogue.updated,canonical.updated);
  assert.deepEqual(normalize(catalogue.workstreams),canonical.workstreams);
  assert.equal(canonical.selected,null);assert.equal(catalogue.selected,null);
  const prior=JSON.parse(atAlignment('web/src/ai-project/PROJECTS/REQUIREMENTS/project-context.json'));
  for(let i=0;i<3;i++)for(const key of ['id','deliverable','deadline','deadlineAt','milestones','ownership','requirementsSource'])assert.deepEqual(canonical.workstreams[i][key],prior.workstreams[i][key],key);
  const [nlp,production,capstone]=canonical.workstreams;
  assert.equal(nlp.owner,'Prof. Artem');assert.match(nlp.status,/Working proposal adopted/);
- assert.equal(production.owner,'Prof. Manzoor');assert.match(production.status,/Master v2\.7 active/);
+ assert.equal(production.owner,'Prof. Manzoor');assert.match(production.status,/Master v2\.8 active/);
  for(const stream of [nlp,production])assert.match(stream.status,/submission and faculty acceptance unconfirmed/);
  assert.match(capstone.status,/supervisor and committee unconfirmed/);
  for(const name of ['README.md','methods-and-results.md']){
@@ -265,9 +266,9 @@ function currentProposalDownload(section, switching = false) {
  return {url:button.dataset.projectPdf,filename:button.dataset.pdfFilename,label:label.textContent};
 }
 
-test('Master PDF selects the matching v2.7 version on initial load and tab switches',()=>{
- const filename='saqr-ai-in-production-master-v2.7-2026-10-24.pdf';
- const expected={url:'/src/ai-project/proposal-pdfs/reference-v2.7/'+filename,filename,label:'DOWNLOAD PDF'};
+test('Master PDF uses the approved v2.8 export on initial load and tab switches',()=>{
+ const filename='saqr-ai-in-production-master-v2.8-2026-10-26.pdf';
+ const expected={url:'/src/ai-project/proposal-pdfs/reference-v2.8/'+filename,filename,label:'DOWNLOAD PDF'};
  for(const section of ['implementation','proposal','overview','blueprint'])
   assert.deepEqual(currentProposalDownload(section),expected,section);
  assert.deepEqual(currentProposalDownload('implementation',true),expected,'return to Master');

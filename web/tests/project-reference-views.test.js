@@ -137,14 +137,14 @@ test('the proposal cover uses current source identity without changing proposal 
  const catalog=context.window.MAAI_PROJECTS,idea=catalog.ideas.find(i=>i.slug===catalog.projectFocus.id&&i.collection==='current');
  const before=JSON.stringify(idea.completeProposal),html=context.window.testCover(idea);
  assert.match(html,/data-presentation-only="true"/);assert.match(html,/id="proposal-section-0" tabindex="-1">Project Proposal<\/h2>/);
- for(const text of [idea.appliedFraming.productName,idea.appliedFraming.productDescriptor,idea.appliedFraming.label,idea.projectHeaderMetadata.Author,'Prof. Manzoor','Master v2.7 · 24 October 2026'])assert.ok(html.includes(escape(text)),text);
+ for(const text of ['SAQR',idea.projectHeaderMetadata.Subtitle,idea.projectHeaderMetadata.Author,'Prof. Manzoor','Master v2.8 · 25 October 2026'])assert.ok(html.includes(escape(text)),text);
  assert.match(html,/Submission and faculty acceptance unconfirmed/);
- assert.match(html,/project-proposal-cover\.svg/);
+ assert.match(html,/project-proposal-cover-v2\.8\.svg/);
  assert.match(html,/figures in the photograph are not measured results/);
- const artwork=read('web/src/ai-project/assets/proposal-artwork/project-proposal-cover.svg');
+ const artwork=read('web/src/ai-project/assets/proposal-artwork/project-proposal-cover-v2.8.svg');
  const title=[...artwork.matchAll(/<text[^>]*id="project-title-\d+"[^>]*>([^<]+)<\/text>/g)].map(match=>match[1]).join(' ');
  const mission=[...artwork.matchAll(/<text[^>]*id="cover-description-line-\d+"[^>]*>([^<]+)<\/text>/g)].map(match=>match[1]).join(' ');
- assert.equal(title,idea.appliedFraming.label);assert.equal(mission,idea.projectHeaderMetadata.Subtitle);
+ assert.equal(title,'SAQR');assert.equal(mission,idea.projectHeaderMetadata.Subtitle);
  for(const text of ['PROJECT PROPOSAL',idea.projectHeaderMetadata.Author,'Prof. Artem','Prof. Manzoor'])assert.ok(artwork.includes(text),text);
  assert.doesNotMatch(artwork,/Capstone/i);assert.doesNotMatch(html,/Capstone/i);
  assert.match(artwork,/id="photographic-illustration"/);assert.match(artwork,/clip-path="url\(#photo-diagonal-clip\)"/);

@@ -1,0 +1,180 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import {renderWorkspaceNavigation} from '../src/components/workspace-shell.js';
+import {courseMapAssetUrl,courseMapRoute,validateCourseMapRows,courseTopicNavigation} from '../src/ai-project/course-map-view.js';
+
+const root=new URL('../../',import.meta.url);
+const read=name=>readFileSync(new URL(name,root),'utf8');
+const map=JSON.parse(read('docs/course-map/2026-10-24/map.json'));
+const escape=value=>String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+
+test('all five project destinations are native panels with one selected tab on direct entry',()=>{
+ const context=vm.createContext({window:{matchMedia:()=>({matches:true})},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
+ for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js','project-workspace.js'])vm.runInContext(read('web/src/ai-project/'+name),context);
+ const workspace=context.window.MAAI_PROJECT_WORKSPACE;
+ for(const section of ['implementation','nlp-proposal','appendix','agents','course-map']){
+  assert.equal(workspace.sectionId(section),section);
+  const html=workspace.render({section});
+  assert.equal((html.match(/role="tab"/g)||[]).length,5);
+  assert.equal((html.match(/aria-selected="true"/g)||[]).length,1);
+  assert.match(html,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
+  assert.match(html,new RegExp('id="sourcing-panel-'+section+'"[^>]*(?<! hidden)>'));
+  assert.doesNotMatch(html,/project-reference-links|<iframe|<details class="(?:project-header-info|project-version-details|implementation-body-index|project-body-index)/);
+  assert.match(html,/data-product-identity/);
+  assert.match(html,/data-sourcing-tab="implementation"[^>]*><span>01<\/span> <strong>Project Proposal<\/strong>/);
+  assert.match(html,new RegExp('data-proposal-subtitle'+(section==='course-map'?' hidden':'')+'>AI that researches markets'));
+  assert.match(html,new RegExp('data-course-introduction'+(section==='course-map'?'':' hidden')+'>'));
+  for(const course of ['nlp','production']){
+   assert.ok(html.includes('href="#view=projects&amp;project=course-map&amp;course='+course+'"'));
+   assert.ok(html.includes('data-course-choice="'+course+'"'));
+  }
+  assert.doesNotMatch(html,/my idea is simple/);
+  assert.match(html,/<div class="sourcing-header-abstract" aria-hidden="true"><img src="[^"\n]*sourcing-header-ai-convergence-2026-09-29\.png"/);
+  assert.match(html,/<div class="sourcing-header-byline">/);
+  const header=html.match(/<header class="sourcing-header">([\s\S]+?)<\/header>/)[1];
+  assert.doesNotMatch(header,/Capstone/i);
+  assert.match(header,/data-proposal-semester>[\s\S]*?Fall 2026<\/p>/);
+  const downloads=[...header.matchAll(/<button\b([^>]*data-project-(?:pdf|ppt)[^>]*)>([\s\S]*?)<\/button>/g)];
+  assert.equal(downloads.length,2);
+  for(const [,attributes,body] of downloads){
+   assert.match(body,/<svg[^>]*class="project-download-artwork"[^>]*aria-hidden="true"/);
+   assert.match(body,/<span data-pdf-label>DOWNLOAD (?:PDF|PPT)<\/span>/);
+   assert.match(attributes,/data-pdf-filename="[^"<>]+\.(?:pdf|pptx)"/);
+  }
+  assert.match(header,/role="status" aria-live="polite" data-pdf-status/);
+  assert.match(html,/Prof. Manzoor/);assert.match(html,/Prof. Artem/);assert.match(html,/id="project-record-title"/);
+ }
+});
+
+test('download marks retain their original brand colours with restrained depth',()=>{
+ const styles=read('web/src/ai-project/project-body.css');
+ assert.match(styles,/\[data-project-pdf\] \.project-download-artwork\{color:#ec1c24\}/i);
+ assert.match(styles,/\[data-project-ppt\] \.project-download-artwork\{color:#d24726\}/i);
+ assert.match(styles,/\.project-download-artwork\{[^}]*width:18px[^}]*height:18px[^}]*drop-shadow\(0 1px 1px/i);
+ assert.match(styles,/\.sourcing-button:hover \.project-download-artwork\{[^}]*translateY\(-1px\)[^}]*drop-shadow\(0 2px 2px/i);
+});
+
+test('the original course document retains all current rows, fields, notes and resize resources',()=>{
+ const html=read('course-map.html');
+ assert.equal((html.match(/class="topic-row"/g)||[]).length,map.rows.length);
+ for(const row of map.rows){assert.ok(html.includes('data-concept="'+row.id+'"'),row.id);assert.ok(html.includes('id="notes-'+row.anchor+'"'),row.id+' notes');}
+ assert.match(html,/column-resize\.js/);assert.match(html,/review\.css/);assert.match(html,/<table[^>]*aria-label="Week, course concept/);
+});
+
+test('course assets resolve against the original document and cannot introduce an external source',()=>{
+ assert.equal(courseMapAssetUrl('docs/reviews/map.css?v=1','http://saqr.local'),'http://saqr.local/docs/reviews/map.css?v=1');
+ assert.equal(courseMapAssetUrl('/web/src/assets/icon.png','http://saqr.local'),'http://saqr.local/web/src/assets/icon.png');
+ for(const bad of ['https://external.example/style.css','javascript:alert(1)','data:text/html,bad','//outside.example/x'])assert.throws(()=>courseMapAssetUrl(bad,'http://saqr.local'));
+});
+
+test('week and evidence anchors remain native project routes, including quoted and escaped IDs',()=>{
+ for(const anchor of ['nlp-week-7','evidence-point-n01-01','point-"<&']){
+  const hash=courseMapRoute(anchor);const params=new URLSearchParams(hash.slice(1));
+  assert.equal(params.get('view'),'projects');assert.equal(params.get('project'),'course-map');assert.equal(params.get('anchor'),anchor);assert.ok(!hash.includes('<'));
+ }
+});
+
+test('the original table must match the complete ordered current topic identities',()=>{
+ const ids=map.rows.map(row=>row.id);assert.doesNotThrow(()=>validateCourseMapRows(ids,[...ids]));
+ for(const actual of [ids.slice(1),[...ids,'unknown'],[...ids].reverse(),[ids[0],...ids.slice(0,-1)]])assert.throws(()=>validateCourseMapRows(ids,actual));
+ for(const invalid of [null,[],['A','A']])assert.throws(()=>validateCourseMapRows(invalid,invalid));
+});
+
+test('topic number navigation follows original order without wrapping or guessing unknown numbers',()=>{
+ const ids=map.rows.map(row=>row.id);
+ assert.deepEqual(courseTopicNavigation(ids,ids[0]),{index:0,previous:null,next:ids[1]});
+ assert.deepEqual(courseTopicNavigation(ids,ids.at(-1)),{index:ids.length-1,previous:ids.at(-2),next:null});
+ const boundary=map.rows.findIndex(row=>row.course!==map.rows[0].course);
+ assert.equal(courseTopicNavigation(ids,ids[boundary-1]).next,ids[boundary]);
+ assert.equal(courseTopicNavigation(ids,ids[boundary]).previous,ids[boundary-1]);
+ assert.equal(courseTopicNavigation(ids,'unknown'),null);assert.equal(courseTopicNavigation([],ids[0]),null);
+});
+
+test('the project sidebar keeps its existing status readable without a disclosure',()=>{
+ const project=renderWorkspaceNavigation({project:true});
+ assert.doesNotMatch(project,/<details|<summary/);assert.match(project,/Runtime status is not checked/);
+ assert.match(project,/Local workspace · sandbox mailbox/);assert.match(project,/id="load-demo" hidden/);
+ assert.match(renderWorkspaceNavigation(),/<details class="workspace-details">/);
+});
+
+
+test('reader folios retain accessible page numbers and totals when a guide changes page count',()=>{
+ const context=vm.createContext({window:{},URL,URLSearchParams});
+ const source=read('web/src/ai-project/project-workspace.js').replace('  function restoreEditorialDocument(documentNode) {','  window.testFolio=editorialA4Folio;\n  function restoreEditorialDocument(documentNode) {');
+ vm.runInContext(source,context);
+ const page={},total={},attributes={};
+ const footer={setAttribute:(name,value)=>attributes[name]=value,querySelector:selector=>selector==='[data-project-a4-page]'?page:total};
+ const sheet={querySelector:()=>footer};
+ context.window.testFolio(sheet,1,12);
+ assert.equal(page.textContent,'01');assert.equal(total.textContent,'12');assert.equal(attributes['aria-label'],'Reading page 01 of 12');
+ context.window.testFolio(sheet,3,3);
+ assert.equal(page.textContent,'03');assert.equal(total.textContent,'03');assert.equal(attributes['aria-label'],'Reading page 03 of 03');
+});
+
+
+test('course routes retain topic anchors and restrict selection to the two original courses',()=>{
+ for(const course of ['nlp','production']){
+  const params=new URLSearchParams(courseMapRoute('notes-point-n01-01',course).slice(1));
+  assert.equal(params.get('course'),course);assert.equal(params.get('anchor'),'notes-point-n01-01');
+  const ids=map.rows.filter(row=>row.course===course).map(row=>row.id);
+  assert.equal(ids.length,course==='nlp'?47:51);
+  assert.equal(courseTopicNavigation(ids,ids[0]).previous,null);
+  assert.equal(courseTopicNavigation(ids,ids.at(-1)).next,null);
+  const other=map.rows.find(row=>row.course!==course).id;
+  assert.equal(courseTopicNavigation(ids,other),null);
+ }
+ assert.equal(new URLSearchParams(courseMapRoute('','unknown').slice(1)).has('course'),false);
+});
+
+
+test('the proposal cover uses current source identity without changing proposal sections',()=>{
+ const context=vm.createContext({window:{},URL,URLSearchParams,location:new URL('http://saqr.local/src/ai-project/index.html')});
+ for(const name of ['project-data.js','sourcing-production-data.js','project-presentation.js','sourcing-reference-appendix.js'])vm.runInContext(read('web/src/ai-project/'+name),context);
+ const source=read('web/src/ai-project/project-workspace.js').replace('  const a4Documents=','  window.testCover=projectProposalCover;\n  const a4Documents=');
+ vm.runInContext(source,context);
+ const catalog=context.window.MAAI_PROJECTS,idea=catalog.ideas.find(i=>i.slug===catalog.projectFocus.id&&i.collection==='current');
+ const before=JSON.stringify(idea.completeProposal),html=context.window.testCover(idea);
+ assert.match(html,/data-presentation-only="true"/);assert.match(html,/id="proposal-section-0" tabindex="-1">Project Proposal<\/h2>/);
+ for(const text of [idea.appliedFraming.productName,idea.appliedFraming.productDescriptor,idea.appliedFraming.label,idea.projectHeaderMetadata.Author,'Prof. Manzoor','Master v2.7 · 24 October 2026'])assert.ok(html.includes(escape(text)),text);
+ assert.match(html,/Submission and faculty acceptance unconfirmed/);
+ assert.match(html,/project-proposal-cover\.svg/);
+ assert.match(html,/figures in the photograph are not measured results/);
+ const artwork=read('web/src/ai-project/assets/proposal-artwork/project-proposal-cover.svg');
+ const title=[...artwork.matchAll(/<text[^>]*id="project-title-\d+"[^>]*>([^<]+)<\/text>/g)].map(match=>match[1]).join(' ');
+ const mission=[...artwork.matchAll(/<text[^>]*id="cover-description-line-\d+"[^>]*>([^<]+)<\/text>/g)].map(match=>match[1]).join(' ');
+ assert.equal(title,idea.appliedFraming.label);assert.equal(mission,idea.projectHeaderMetadata.Subtitle);
+ for(const text of ['PROJECT PROPOSAL',idea.projectHeaderMetadata.Author,'Prof. Artem','Prof. Manzoor'])assert.ok(artwork.includes(text),text);
+ assert.doesNotMatch(artwork,/Capstone/i);assert.doesNotMatch(html,/Capstone/i);
+ assert.match(artwork,/id="photographic-illustration"/);assert.match(artwork,/clip-path="url\(#photo-diagonal-clip\)"/);
+ assert.doesNotMatch(artwork,/<script|<foreignObject|(?:href|src)="https?:/);
+ assert.equal(JSON.stringify(idea.completeProposal),before);
+});
+
+
+test('reading roles follow explicit source labels without interpreting unlabeled prose',()=>{
+ const context=vm.createContext({window:{},URL,URLSearchParams});
+ const source=read('web/src/ai-project/project-workspace.js').replace('  function paginateEditorialDocument(root,panel) {','  window.testParagraphRole=paragraphRole;\n  function paginateEditorialDocument(root,panel) {');
+ vm.runInContext(source,context);
+ const role=context.window.testParagraphRole;
+ for(const label of ['AI in Production question:','ACC question:','Later specialization question:'])assert.equal(role(label),'question');
+ assert.equal(role('Hypothetical example:'),'example');assert.equal(role('Problem statement:'),'statement');
+ assert.equal(role('Author and proposed project lead:'),'attribution');assert.equal(role('Index-first research:'),'labelled');
+ for(const prose of ['The buyer can ask a question.','A hypothetical example can help','This is a question',''])assert.equal(role(prose),'');
+ const master=read('docs/reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md');
+ assert.match(master,/\*\*AI in Production question:\*\*/);assert.match(master,/\*\*Hypothetical example:\*\*/);
+});
+
+
+test('publication pagination rejects overflow in either dimension, allowing only rounding tolerance',()=>{
+ const context=vm.createContext({window:{},URL,URLSearchParams});
+ const source=read('web/src/ai-project/project-workspace.js').replace('  function restoreEditorialDocument(documentNode) {','  window.testPageFits=editorialPageFits;\n  function restoreEditorialDocument(documentNode) {');
+ vm.runInContext(source,context);
+ const fits=context.window.testPageFits;
+ assert.equal(fits({clientWidth:800,scrollWidth:800,clientHeight:1100,scrollHeight:1100}),true);
+ assert.equal(fits({clientWidth:800,scrollWidth:801,clientHeight:1100,scrollHeight:1101}),true);
+ assert.equal(fits({clientWidth:800,scrollWidth:832,clientHeight:1100,scrollHeight:1100}),false);
+ assert.equal(fits({clientWidth:800,scrollWidth:800,clientHeight:1100,scrollHeight:1102}),false);
+ assert.equal(fits({clientWidth:800,scrollWidth:1200,clientHeight:1100,scrollHeight:1300}),false);
+});

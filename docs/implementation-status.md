@@ -1,6 +1,6 @@
 # Saqr implementation status
 
-Current account · 24 October 2026. [Master v2.7](reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md) defines the approved proposal; this page reports implementation evidence. Targets are not measured results.
+Current account · 24 October 2026. [Master v2.8](reference/SAQR_MASTER_PROPOSAL_V2_8_2026-10-25.md) defines the approved proposal; this page reports implementation evidence. Targets are not measured results.
 
 ## Course software execution · 24 October
 
@@ -46,7 +46,7 @@ The [five-role acceptance matrix](reviews/2026-10-23-whole-system-audit/index.ht
 ## Authority and scope
 
 - Master: **v2.7**. It is the intended AI in Production submission, not a faculty-approved submission.
-- Production: Master v2.7 is the single active proposal. The former eleven-section companion is frozen in [History](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the Master. Applied NLP remains an independent language/data study sharing Saqr infrastructure.
+- Production: Master v2.8 is the single active proposal. The former eleven-section companion is frozen in [History](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the Master. Applied NLP remains an independent language/data study sharing Saqr infrastructure.
 - Academic/default scope: event photography in Abu Dhabi, English. The separate local research pilot serves Dubai; this does not silently alter the academic study.
 - Local retrieval: hybrid and TinyBERT were enabled by separate trial approval. Checked-in examples remain BM25/off. Independent promotion is pending.
 - The 616 private Needs review suppliers and 2,414 imported records/grants were unchanged in the last trial. No new crawling, messages, purchases or executed handover occurred in it.

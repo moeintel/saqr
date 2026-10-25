@@ -10,7 +10,7 @@
   function documentStatus(panel, fallback) {
     if(panel==='agents')return 'Five agents · Shared case, evidence and buyer authority';
     if(panel==='course-map')return 'Course map · Preserved topics, recorded choices and evidence';
-    if(panel==='implementation')return 'AI in Production · Master v2.7 · Submission unconfirmed';
+    if(panel==='implementation')return 'AI in Production · Master v2.8 · Submission unconfirmed';
     if(panel==='nlp-proposal')return 'Applied NLP · NLP study within Saqr · Submission unconfirmed';
     if(panel==='production-proposal')return 'Historical AI in Production course companion';
     if(panel==='academic')return 'Academic plan · Supporting material';
@@ -20,7 +20,7 @@
   function supportingNavigation(panel) {
     const documents=[['appendix','Supporting Appendix'],['academic','Academic plan'],['production-proposal','Historical AI in Production course companion']];
     const links=documents.map(([id,label])=>`<a href="#view=projects&project=${id}" data-supporting-document="${id}"${panel===id?' aria-current="page"':''}>${label}</a>`).join(' · ');
-    const archive=panel==='production-proposal'?'<p class="small-note" data-production-archive-note><strong>Historical course companion · frozen 24 October 2026; its approved study design is preserved.</strong> Master v2.7 remains the intended main AI in Production submission. <a href="/docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md" target="_blank" rel="noopener">Read the frozen course draft</a>. <a href="#view=projects&project=implementation" data-supporting-document="implementation">Open Project Proposal →</a></p>':'';
+    const archive=panel==='production-proposal'?'<p class="small-note" data-production-archive-note><strong>Historical course companion · frozen 24 October 2026; its approved study design is preserved.</strong> Master v2.8 remains the intended main AI in Production submission. <a href="/docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md" target="_blank" rel="noopener">Read the frozen course draft</a>. <a href="#view=projects&project=implementation" data-supporting-document="implementation">Open Project Proposal →</a></p>':'';
     return `<div class="sourcing-study" data-supporting-documents><p class="small-note"><strong>Supporting documents:</strong> ${links}</p>${archive}</div>`;
   }
   const assetUrl = path => {
@@ -42,7 +42,7 @@
     "/src/ai-project/proposal-pdfs/harness-executive-control-capstone.pdf": "autonomous_sourcing_individual_capstone_proposal_mohammad_abujafar.pdf"
 });
   const pdfFilename=file=>pdfDownloadNames[file.href]||file.filename;
-  const implementationPdf={href:'/src/ai-project/proposal-pdfs/reference-v2.7/saqr-ai-in-production-master-v2.7-2026-10-24.pdf',filename:'saqr-ai-in-production-master-v2.7-2026-10-24.pdf'};
+  const implementationPdf={href:'/src/ai-project/proposal-pdfs/reference-v2.8/saqr-ai-in-production-master-v2.8-2026-10-26.pdf',filename:'saqr-ai-in-production-master-v2.8-2026-10-26.pdf'};
   const academicPdf={href:'/src/ai-project/proposal-pdfs/autonomous-sourcing-academic-plan.pdf',filename:'autonomous-sourcing-academic-plan.pdf'};
   const productionPdf={href:'/src/ai-project/proposal-pdfs/autonomous-sourcing-ai-in-production-proposal.pdf',filename:'autonomous-sourcing-ai-in-production-proposal.pdf'};
   const nlpProposalHeadings=['Motivation and objectives','Expected impact','Proposed approach and data','Evaluation','Expected deliverables'];
@@ -58,7 +58,7 @@
   const supportingAppendixPdf={href:'/src/ai-project/supporting-appendix-business-methods-and-nlp-foundations.pdf',filename:'supporting-appendix-business-methods-and-nlp-foundations.pdf'};
   function download(i, track, label) {
     const file = track === 'appendix' ? supportingAppendixPdf : track === 'academic' ? academicPdf : ['full','implementation'].includes(track) ? implementationPdf : track === 'production' ? productionPdf : i.proposalDownloads.find(f => f.track === track);
-    return `<div class="sourcing-download" data-download-group><button type="button" class="sourcing-button ${['full','implementation'].includes(track) ? 'is-primary' : ''}" title="${label==='DOWNLOAD PDF'?'Download PDF':esc(label)}" data-project-pdf="${esc(file.href)}" data-pdf-filename="${esc(pdfFilename(file))}" data-pdf-track="${track}"><span data-pdf-label${label==='Full business proposal PDF'?' style="white-space:normal;min-width:0;max-width:84px"':''}>${esc(label)}</span> <span data-pdf-icon aria-hidden="true">↓</span></button><p class="sourcing-download-status" role="status" aria-live="polite" data-pdf-status></p></div>`;
+    return `<div class="sourcing-download" data-download-group><button type="button" class="sourcing-button ${['full','implementation'].includes(track) ? 'is-primary' : ''}" title="${file===implementationPdf?'Download Master v2.8 PDF · 33 A4 pages':label==='DOWNLOAD PDF'?'Download PDF':esc(label)}" data-project-pdf="${esc(file.href)}" data-pdf-filename="${esc(pdfFilename(file))}" data-pdf-track="${track}"><span data-pdf-label${label==='Full business proposal PDF'?' style="white-space:normal;min-width:0;max-width:84px"':''}>${esc(label)}</span> <span data-pdf-icon aria-hidden="true">↓</span></button><p class="sourcing-download-status" role="status" aria-live="polite" data-pdf-status></p></div>`;
   }
   function academicPlan(i) {
     const blocks=[], e=i.proposal.editorial;
@@ -221,8 +221,8 @@
   function projectProposalCover(i) {
     const framing=i.appliedFraming,full=i.completeProposal;
     const edition=full.sourceMarkdown.match(/^\*\*Reference version:\*\*\s*(.+)\.\s*$/m)?.[1]||full.referenceVersion;
-    const alt=`${framing.label}. ${framing.productName} — ${framing.productDescriptor}. ${i.projectHeaderMetadata.Subtitle} ${i.projectHeaderMetadata.Author}. Fall 2026. Applied NLP: Prof. Artem. AI in Production: Prof. Manzoor.`;
-    return `<div class="project-proposal-cover" data-presentation-only="true"><h2 id="proposal-section-0" tabindex="-1">Project Proposal</h2><img class="proposal-cover-artwork" src="${assetUrl('/src/ai-project/assets/proposal-artwork/project-proposal-cover.svg')}" width="1086" height="1448" alt="${esc(alt)}"><p class="proposal-cover-record">Master v${esc(edition)} · Submission and faculty acceptance unconfirmed.<br>Concept illustration; figures in the photograph are not measured results.</p></div>`;
+    const alt=`SAQR. ${i.projectHeaderMetadata.Subtitle} ${i.projectHeaderMetadata.Author}. Fall 2026. Applied NLP: Prof. Artem. AI in Production: Prof. Manzoor.`;
+    return `<div class="project-proposal-cover" data-presentation-only="true"><h2 id="proposal-section-0" tabindex="-1">Project Proposal</h2><img class="proposal-cover-artwork" src="${assetUrl('/src/ai-project/assets/proposal-artwork/project-proposal-cover-v2.8.svg')}" width="1086" height="1448" alt="${esc(alt)}"><p class="proposal-cover-record">Master v${esc(edition)} · Submission and faculty acceptance unconfirmed. Concept illustration; figures in the photograph are not measured results.</p></div>`;
   }
   const a4Documents={agents:['[data-project-agent-guide] .agent-guide-reading','Five agents'],implementation:['[data-complete-proposal]','Project Proposal'],academic:['[data-academic-document]','Academic plan'],'production-proposal':['[data-production-proposal-document]','AI in Production companion'],'nlp-proposal':['[data-nlp-proposal-document]','Applied NLP'],appendix:['[data-appendix-document]','Supporting Appendix']};
   function editorialA4Folio(sheet,page,total) {
@@ -256,14 +256,29 @@
     const documentNode=root.querySelector(a4Documents[panel][0]);
     if(!documentNode)return;
     documentNode._a4SourceMarkup ||= documentNode.innerHTML;
-    if(window.innerWidth<=960){restoreEditorialDocument(documentNode);return;}
+    if(window.innerWidth<=960&&panel!=='implementation'){restoreEditorialDocument(documentNode);return;}
     if(documentNode.dataset.a4PagesReady==='true')return;
     restoreEditorialDocument(documentNode);
     for(const paragraph of documentNode.querySelectorAll('.body-chapter p')){
+      if(paragraph.textContent.trim().startsWith('Course map:')&&paragraph.querySelector('a[href*="project=course-map"]'))paragraph.dataset.courseLinks='true';
       const label=paragraph.firstChild;
       if(label?.nodeType!==1||label.tagName!=='STRONG'||paragraph.closest('td,th,li'))continue;
       const role=paragraphRole(label.textContent.replace(/\s+/g,' ').trim());
       if(role)paragraph.dataset.readingRole=role;
+      if(role&&paragraph.textContent.trim()===label.textContent.trim())paragraph.dataset.keepWithNext='true';
+    }
+    for(const table of documentNode.querySelectorAll('table')){
+      const cells=[...(table.tHead?.rows[0]?.cells||[])],labels=cells.map(cell=>cell.textContent.trim());
+      if(labels[1]==='USD ceiling')table.dataset.financialTable='true';
+      if(panel!=='implementation')continue;
+      // Column widths follow the content's role; retain generous horizontal padding.
+      const reportColumns={
+        'Trigger':[45,55], 'Proposed retention':[45,55], 'Course area':[60,40],
+        'Mock evidence / output':[36,36,28], 'Component':[25,30,45]
+      };
+      const widths=table.hasAttribute('data-financial-table')?[75,25]:
+        reportColumns[labels[0]]||(cells.length===2?[32,68]:cells.length===3?[25,40,35]:null);
+      if(widths?.length===cells.length)cells.forEach((cell,index)=>cell.style.setProperty('width',widths[index]+'%','important'));
     }
     const source=[...documentNode.children].flatMap(node=>node.matches('.body-chapter,.opening,.nlp-proposal-identity')?[...node.children]:[node]);
     const sectionName=panel==='agents'?root.querySelector('#agent-guide-title')?.textContent||a4Documents[panel][1]:a4Documents[panel][1];
@@ -432,9 +447,16 @@
     };
     const place=node=>{
       if(node.matches('.table-wrap')&&node.children.length===1&&node.firstElementChild.matches('table')){place(node.firstElementChild);return;}
-      current ||= newPage();current.append(node);
+      current ||= newPage();
+      const previous=current.lastElementChild;
+      current.append(node);
       if(fits())return;
+      // Keep a short course-map note with the paragraph it belongs to.
+      const keepCourseNote=panel==='implementation'&&node.hasAttribute('data-course-links')&&previous?.matches('p')&&
+        node.getBoundingClientRect().bottom-previous.getBoundingClientRect().top<current.clientHeight*.5;
       node.remove();
+      if(keepCourseNote){previous.remove();newPage();current.append(previous,node);return;}
+
       if(panel!=='implementation'&&panel!=='agents'){
         const onlyHeading=current.children.length===1&&current.firstElementChild?.matches('h2');
         if(!onlyHeading&&current.children.length)newPage();
@@ -445,7 +467,7 @@
         if(node.matches('.academic-journey,details')&&node.children.length){splitContainer(node,()=>current,currentSection);return;}
         current.append(node);if(!fits())node.classList.add('project-a4-oversize');return;
       }
-      const trailingHeading=current.lastElementChild?.matches('h2,h3,h4,.section-title')?current.lastElementChild:null;
+      const trailingHeading=current.lastElementChild?.matches('h2,h3,h4,.section-title,[data-keep-with-next]')?current.lastElementChild:null;
       const moveToFreshPage=()=>{
         if(!current.children.length)return;
         if(trailingHeading){trailingHeading.remove();newPage();current.append(trailingHeading);}
@@ -470,11 +492,13 @@
       currentSection='Project Proposal';newPage();
       pages[0].classList.remove('body-chapter');pages[0].classList.add('project-a4-cover');
       current.innerHTML=projectProposalCover(project());
+      const coverRecord=current.querySelector('.proposal-cover-record');
+      pages[0].querySelector('.project-a4-sheet-folio').firstElementChild.replaceWith(coverRecord);
       currentSection='Contents';contentsBody=newPage();
       pages.at(-1).classList.add('project-a4-contents');
       contentsBody.dataset.presentationOnly='true';current=null;
     }
-    for(const node of source){
+    for(const [sourceIndex,node] of source.entries()){
       if(panel==='implementation'&&node.matches('.proposal-back-top')){
         current ||=newPage();
         const footer=pages.at(-1).querySelector('.project-a4-sheet-folio');
@@ -488,7 +512,18 @@
           if(current?.children.length)newPage();else current ||=newPage();
           current.append(node);continue;
         }
-        if(current?.children.length)newPage();else current ||=newPage();
+        // A short continuation may share the next section, provided its heading
+        // and opening block fit together. Substantial chapters still start fresh.
+        let shareContinuation=false;
+        const next=source[sourceIndex+1];
+        if(current?.children.length&&!current.querySelector('h2')&&next){
+          const bodyRect=current.getBoundingClientRect(),last=current.lastElementChild.getBoundingClientRect();
+          if((last.bottom-bodyRect.top)/bodyRect.height<.45){
+            const probe=node.cloneNode(true);current.append(probe);
+            shareContinuation=startFits(current,next);probe.remove();
+          }
+        }
+        if(current?.children.length&&!shareContinuation)newPage();else current ||=newPage();
         current.append(node);
         continue;
       }
@@ -515,22 +550,46 @@
     }
     if(contentsBody){
       const entries=[...documentNode.querySelectorAll('h2[id^="proposal-section-"]')].filter(heading=>heading.id!=='proposal-section-0');
-      contentsBody.innerHTML='<h2>Contents</h2><p class="publication-contents-note">Project Proposal · Master v2.7</p><nav aria-label="Proposal contents">'+entries.map(heading=>{
+      contentsBody.innerHTML='<h2>Contents</h2><p class="publication-contents-note">Project Proposal · Master v2.8</p><nav aria-label="Proposal contents">'+entries.map(heading=>{
         const number=heading.id.slice('proposal-section-'.length),page=pages.indexOf(heading.closest('.project-a4-sheet'))+1;
-        return `<a href="#${heading.id}" data-proposal-jump="${number}" aria-label="${esc(heading.textContent.trim())}, reading page ${page}"><span>${esc(heading.textContent.trim())}</span><span class="publication-contents-page" aria-hidden="true">${String(page).padStart(2,'0')}</span></a>`;
-      }).join('')+'</nav><p class="publication-contents-note">Reading pages follow this screen edition. The downloaded PDF retains its approved edition and pagination.</p>';
+        const sectionNumber=heading.querySelector('.proposal-section-number')?.textContent.trim()||'';
+        const sectionTitle=heading.querySelector('.proposal-section-title')?.textContent.trim()||heading.textContent.trim();
+        return `<a href="#${heading.id}" data-proposal-jump="${number}" aria-label="${esc(heading.textContent.trim())}, reading page ${page}"><span class="publication-contents-label"><span class="publication-contents-number">${esc(sectionNumber)}</span> <span>${esc(sectionTitle)}</span></span><span class="publication-contents-page" aria-hidden="true">${String(page).padStart(2,'0')}</span></a>`;
+      }).join('')+'</nav><p class="publication-contents-note">Page references follow this A4 edition.</p>';
     }
     pages.forEach((sheet,index)=>editorialA4Folio(sheet,index+1,pages.length));
     documentNode.dataset.a4PageCount=String(pages.length);
     documentNode.dataset.a4PagesReady='true';
+    documentNode.dataset.proposalFontsReady=String(proposalFontsLoaded);
     documentNode.dataset.a4LayoutWidth=String(Math.round(documentNode.getBoundingClientRect().width));
     documentNode.dataset.a4Overflow=String(pages.some(sheet=>!editorialPageFits(sheet.querySelector('.project-a4-sheet-body'))));
   }
+  let proposalFontsReady;
+  let proposalFontsLoaded=false;
+  function loadProposalFonts() {
+    return proposalFontsReady ||= Promise.all([
+      document.fonts.load('400 13px ProposalSans'),
+      document.fonts.load('600 12px ProposalSans'),
+      document.fonts.load('500 26px ProposalTitle'),
+      document.fonts.load('600 13px ProposalTitle'),
+      document.fonts.load('400 italic 13px ProposalItalic')
+    ]).then(()=>document.fonts.ready).then(()=>{proposalFontsLoaded=true;});
+  }
   function syncEditorialPagination(root,panel) {
     if(!a4Documents[panel])return;
+    if(panel==='implementation'&&!proposalFontsLoaded){
+      if(!root._proposalFontWait){root._proposalFontWait=true;loadProposalFonts().then(()=>{
+        if(!root.isConnected)return;
+        const documentNode=root.querySelector(a4Documents[panel][0]);
+        if(documentNode)restoreEditorialDocument(documentNode);
+        syncEditorialPagination(root,panel);
+        root._proposalReader?.refresh();
+      });}
+      return;
+    }
     const documentNode=root.querySelector(a4Documents[panel][0]);
     if(!documentNode||!documentNode.getBoundingClientRect().width)return;
-    if(window.innerWidth<=960){restoreEditorialDocument(documentNode);return;}
+    if(window.innerWidth<=960&&panel!=='implementation'){restoreEditorialDocument(documentNode);return;}
     const width=String(Math.round(documentNode.getBoundingClientRect().width));
     if(documentNode.dataset.a4LayoutWidth&&documentNode.dataset.a4LayoutWidth!==width)restoreEditorialDocument(documentNode);
     paginateEditorialDocument(root,panel);
@@ -649,7 +708,7 @@
       <section class="sourcing-panel project-reference-view" role="tabpanel" id="sourcing-panel-agents" aria-labelledby="sourcing-tab-agents" tabindex="0" data-sourcing-panel="agents" ${active==='agents'?'':'hidden'}><div data-project-agent-guide></div></section>
       <section class="sourcing-panel project-reference-view" role="tabpanel" id="sourcing-panel-course-map" aria-labelledby="sourcing-tab-course-map" tabindex="0" data-sourcing-panel="course-map" ${active==='course-map'?'':'hidden'}><div data-project-course-map></div></section>
       </div>
-      <section class="project-record" aria-labelledby="project-record-title"><h2 id="project-record-title">Project record</h2><p class="small-note">Active Master v2.7 · v2.6, v2.5, v2.4, v2.3, v2.2, v2.1, v2.0 and v1.10 archived · Hybrid/TinyBERT are enabled for the approved local trial; independent quality promotion remains pending. Live communication retains separate release gates. The Master PDF matches the active v2.7 proposal; the v2.6 export remains preserved. Adopted NLP PDFs retain their separate current verification records. Older unversioned Master/Production PDFs and PPT remain previous approved editions.</p></section>
+      <section class="project-record" aria-labelledby="project-record-title"><h2 id="project-record-title">Project record</h2><p class="small-note">Active Master v2.8 · v2.7, v2.6, v2.5, v2.4, v2.3, v2.2, v2.1, v2.0 and v1.10 archived · Hybrid/TinyBERT are enabled for the approved local trial; independent quality promotion remains pending. Live communication retains separate release gates. The approved Master v2.8 PDF follows the 33-page A4 design. PPT retains its earlier edition. Adopted NLP PDFs retain their separate current verification records. Older unversioned Master/Production PDFs and PPT remain previous approved editions.</p></section>
     </section>`;
   }
   function updateDocumentContext(root,panel) {
@@ -673,8 +732,8 @@
     const file=panel==='appendix'?supportingAppendixPdf:panel==='academic'?academicPdf:baseline?implementationPdf:production?productionPdf:nlpProposal?i.proposalDownloads.find(item=>item.track==='nlp'):implementationPdf;
     const label='DOWNLOAD PDF';
     button.dataset.projectPdf=file.href;button.dataset.pdfFilename=pdfFilename(file);button.dataset.pdfTrack=panel==='appendix'?'appendix':panel==='academic'?'academic':baseline?'full':production?'production':nlpProposal?'nlp':'full';button.dataset.originalLabel=label;
-    button.querySelector('[data-pdf-label]').textContent=label;button.querySelector('[data-pdf-icon]').textContent='↓';button.disabled=false;button.title='Download PDF';delete button.dataset.downloadState;
-    if(['academic','production-proposal'].includes(panel)){button.title=production?'Previous approved export of the archived course draft; use Master v2.7 for the intended main submission.':'Previous approved export of the supporting Academic plan.';}
+    button.querySelector('[data-pdf-label]').textContent=label;button.querySelector('[data-pdf-icon]').textContent='↓';button.disabled=false;button.title=file===implementationPdf?'Download Master v2.8 PDF · 33 A4 pages':'Download PDF';delete button.dataset.downloadState;
+    if(['academic','production-proposal'].includes(panel)){button.title=production?'Previous approved export of the archived course draft; use Master v2.8 for the intended main submission.':'Previous approved export of the supporting Academic plan.';}
     const ppt=root.querySelector('[data-project-ppt] [data-pdf-label]');
     if(ppt)ppt.textContent='DOWNLOAD PPT';
     const pdfLabel=button.querySelector('[data-pdf-label]');pdfLabel.style.whiteSpace='';pdfLabel.style.minWidth='';pdfLabel.style.maxWidth='';
@@ -719,8 +778,8 @@
         const frame=root.querySelector('.sourcing-panels'),box=frame.getBoundingClientRect(),style=getComputedStyle(frame);
         const columns=style.gridTemplateColumns.split(' ').map(parseFloat);
         if(columns.length===2&&columns.every(Number.isFinite)){
-          index.style.setProperty('--sourcing-index-left',(box.left+parseFloat(style.paddingLeft)+columns[0]+parseFloat(style.columnGap))+'px');
-          index.style.setProperty('--sourcing-index-width',columns[1]+'px');
+          root.style.setProperty('--sourcing-index-left',(box.left+parseFloat(style.paddingLeft)+columns[0]+parseFloat(style.columnGap))+'px');
+          root.style.setProperty('--sourcing-index-width',columns[1]+'px');
           index.style.setProperty('--sourcing-index-top',(header.getBoundingClientRect().bottom+10)+'px');
           index.style.setProperty('--sourcing-index-root-top',(header.getBoundingClientRect().bottom-root.getBoundingClientRect().top+10)+'px');
         }

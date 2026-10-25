@@ -51,8 +51,21 @@
     if(continuation){continuation.previousElementSibling.append(...continuation.children);continuation.remove();}
     sections.forEach(section=>section.classList.add('body-chapter'));
   };
+  const addMasterIllustration=root=>{
+    const workflow=root.querySelector('[data-master-version="2.6"] #proposal-section-4')||root.querySelector('#proposal-section-3');
+    workflow?.after(illustration('production-workflow-journey-2026-10-04.png','Illustration of the sourcing journey: request, research, supplier exchanges, rechecking and comparison. See the source workflow table below.'));
+  };
   workspace.mount=(root,options)=>{
-    if(!window.matchMedia('(min-width:961px)').matches){originalMount(root,options);return;}
+    if(!window.matchMedia('(min-width:961px)').matches){
+      // The Master uses the same fixed paper composition on a narrow desktop window.
+      const master=root.querySelector('[data-complete-proposal]');
+      if(master){
+        const before=normalized(master);chapters(master);root.dataset.semanticBody='true';
+        if(normalized(master)!==before)throw new Error('Master layout changed proposal text');
+        addMasterIllustration(root);
+      }
+      originalMount(root,options);return;
+    }
     const panels=[...root.querySelectorAll('[data-sourcing-panel]:not([data-sourcing-panel="presentation"])')];
     const sourceText=new Map(panels.map(panel=>{
       const copy=panel.cloneNode(true);
@@ -68,8 +81,7 @@
       panel.dataset.bodyTextPreserved=String(normalized(panel)===sourceText.get(panel.dataset.sourcingPanel));
       if(panel.dataset.bodyTextPreserved!=='true')throw new Error('Project body layout changed proposal text: '+panel.dataset.sourcingPanel);
     }
-    const workflow=root.querySelector('[data-master-version="2.6"] #proposal-section-4')||root.querySelector('#proposal-section-3');
-    workflow?.after(illustration('production-workflow-journey-2026-10-04.png','Illustration of the sourcing journey: request, research, supplier exchanges, rechecking and comparison. See the source workflow table below.'));
+    addMasterIllustration(root);
     const production=root.querySelector('[data-production-section="4"] > .section-title');
     production?.after(illustration('production-workflow-journey-2026-10-04.png','Illustration of the proposed sourcing workflow. The five-agent responsibilities and buyer controls are defined in the unchanged section text.'));
     for(const table of root.querySelectorAll('.sourcing-panel table')){

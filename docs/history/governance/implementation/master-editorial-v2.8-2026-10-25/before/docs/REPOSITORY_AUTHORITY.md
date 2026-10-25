@@ -1,0 +1,48 @@
+# Repository authority
+
+This repository is the active source for Saqr code, configuration, tests, current editable documentation and controlled proposal copies. The academic StudyBook repository retains historical/course material; it is not the active Saqr codebase.
+
+## Which source answers which question?
+
+| Question | Authority |
+|---|---|
+| What is the approved product/research proposal? | [Master v2.7](reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md), [exact source lock](governance/reference-v2.7/SOURCE_LOCK.json) |
+| What does the current implementation do? | `backend/src/`, `web/src/`, migrations and active configuration; [architecture](architecture.md) explains them |
+| What has actually been measured? | [Implementation status](implementation-status.md), linked immutable/datable result records and test logs |
+| How do the courses map to Saqr, and what remains? | [Course map](../course-map.html) is the main 98-topic entry; the [audited plan](reviews/2026-10-23-course-plan-self-audit/plan.html) defines the work and the [latest execution record](reviews/2026-10-24-course-runtime-completion/index.html) reports progress. Saved choices remain preserved. |
+| What may be executed now? | Latest explicit bounded user approval, current native permissions/configuration and `AGENTS.md`; an old receipt or a plan grants no new authority |
+
+## Proposal and AI Project copies
+
+Master v2.7 is the main intended AI in Production submission. The AI Project reader uses its exact JSON/Markdown projections. The eleven-section Production companion is frozen [historical material](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [requirements checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the Master. Applied NLP has a separate assessed language/data question. Supporting academic and appendix material retain their dated purpose.
+
+The active Master bytes, source lock, prior versions, brand and architecture-style locks stay preserved. A later implementation result does not rewrite an approved proposal silently. State the dated result beside it or prepare an exact new revision for approval. Current measured results belong in the status and methods/results pages.
+
+The current versioned Master PDF matches active Master v2.7; its separate [export record](exports/reference-v2.7/EXPORT.json) verifies the locked source and PDF. Master v2.6 remains a preserved previous edition. Adopted Applied NLP PDFs retain their own current records in docs/exports/README.md. Older unversioned Master/Production exports and PPT retain previous approved content and explicit age labels. Future export generation requires settled-design approval. An editable reader or export does not imply submission or faculty approval.
+
+## Runtime authority
+
+[Implementation status](implementation-status.md) owns dated trial, upgrade and provider-reachability records. Current native permissions/configuration and the latest explicit bounded approval govern operation. A result record, old allowance or static `runtime_model` label grants no new execution authority or automatic promotion.
+
+The shared Model Service checks current provider-data permission before external dispatch and publication. Recorded case data requires a Data Owner approval naming the exact current sources, receiving service, task and finite expiry; case access alone grants no external-processing permission. Market Research also keeps its narrower private-context boundary. Actual source/provider terms and current native approvals remain separate gates. Constructed fixtures retain their explicit fixture exception. Redaction alone does not approve sending recorded case data. See Master §10.
+
+The static Abu Dhabi scope is distinct from the separately approved local Dubai pilot. Read native runtime status for the current instance. The native **About → Five agents** guide uses the [locked style](design/architecture-style/STYLE_LOCK.json); its explanation grants no execution authority, and its standalone predecessor remains History.
+
+## Required synchronization after an approved change
+
+1. Change only the approved source/behavior and preserve its predecessor.
+2. Synchronize affected code/UI, current architecture/status/runbook/Settings and the affected research/team concepts when behavior changes. Preserve unrelated views and saved user state.
+3. Update proposal projections only when their canonical proposal change was separately approved. Keep historical locks exact and record a new successor, not a replacement old hash.
+4. Verify focused behavior and applicable repository checks; record exact before/after files, exclusions and remaining limits.
+
+Current diagrams follow [STYLE_LOCK](design/architecture-style/STYLE_LOCK.json); brand follows `brand/BRAND_LOCK.json`. Never commit private runtime data or secrets.
+
+The [previous authority page](archive/2026-10-23-before-whole-system-cleanup/docs/REPOSITORY_AUTHORITY.md) and all existing governance evidence remain preserved. A dated page calling itself “current” describes its own snapshot, not a new active instruction.
+
+## Current documentation and history
+
+The Master is the single active Production proposal. Use current status, architecture and runbook for implementation and operation; use the course map for course reading and the existing plan/execution record for work. The supplied eleven-section course requirements are mapped directly to the Master in the existing checklist. The old course draft is preserved in History, not maintained as a second proposal. Faculty acceptance and submission remain unconfirmed.
+
+All movable dated working records live under docs/history/. Original bodies and hashes stay exact. Compatibility directory aliases preserve old lock/fixture lookup paths without duplicate document bodies. Protected reference originals and runtime-bound reader/source assets retain required paths; only the active Master and adopted independent NLP proposal carry current proposal authority. The History index links these explicit exceptions.
+
+Read current sources first. Search History only when investigating exact provenance, original approval scope or the relevant durable invariant. Newest date, a heading saying “current”, and an old unspent allowance do not establish current authority.
