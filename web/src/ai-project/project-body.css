@@ -162,7 +162,7 @@
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-header{width:calc(100% + 2 * var(--project-content-gutter))!important;margin-inline:calc(-1 * var(--project-content-gutter))!important;padding:16px var(--project-content-gutter) 12px!important}
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-header::before{content:none!important}
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-header::after{left:0!important;right:0!important;width:100%!important}
- #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-title-block{display:grid!important;grid-template-columns:var(--project-columns)!important;column-gap:var(--project-frame-gap)!important;min-height:0!important;padding:0!important}
+ #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-title-block{display:grid!important;grid-template-columns:minmax(0,1fr) 176.4px!important;column-gap:var(--project-frame-gap)!important;min-height:0!important;padding:0!important}
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-header-details{display:contents!important}
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-title-block>h1{grid-column:1;grid-row:1;align-self:center;width:max-content;max-width:none!important;padding:0!important}
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-header-details>.sourcing-subtitle{grid-column:1;grid-row:2;min-width:0;max-width:none!important;padding:0!important;font:400 calc(11.55px + var(--frame-step,0px)*.5)/1.4 Inter,Arial,sans-serif!important;margin:6.3px 0 0!important}
@@ -192,7 +192,7 @@
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-header-actions .sourcing-download-status:not(:empty){flex-basis:100%;font-size:11.55px}
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-header-abstract{opacity:.55!important;width:var(--project-index-width)!important;right:var(--project-content-gutter)!important}
  /* The illustration shares the measured Explore column, including while scrolling. */
- #main-content .sourcing-workspace[data-active-panel="implementation"] .sourcing-header-abstract{left:var(--sourcing-index-left)!important;right:auto!important;width:var(--sourcing-index-width)!important}
+ #main-content .sourcing-workspace:is([data-active-panel="implementation"],[data-active-panel="nlp-proposal"],[data-active-panel="appendix"]) .sourcing-header-abstract{left:var(--sourcing-index-left)!important;right:auto!important;width:var(--sourcing-index-width)!important}
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .sourcing-header-abstract img{top:70%;left:50%;width:calc(var(--project-index-width) * 2.6);height:var(--project-index-width)}
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .production-revised-draft>.opening h1{font-size:24px!important}
  #main-content .sourcing-workspace[data-semantic-body="true"][data-header-design="proposal-locked"][data-document-context] .project-record{margin:24px 0!important}
@@ -563,7 +563,7 @@
 
 /* A4 remains a physical canvas; window width does not change its typesetting. */
 @media screen{
- #main-content .sourcing-workspace[data-active-panel="implementation"]{--project-index-width:calc(176.4px + 2 * (var(--project-tile-size) + var(--project-tile-gap)));--project-columns:210mm var(--project-index-width)!important;width:calc(210mm + var(--project-index-width) + var(--project-frame-gap,18.9px))!important;max-width:none!important;}
+ #main-content .sourcing-workspace:is([data-active-panel="implementation"],[data-active-panel="nlp-proposal"],[data-active-panel="appendix"]){--project-index-width:var(--sourcing-index-width,294px);--project-columns:210mm minmax(176.4px,1fr)!important;width:100%!important;min-width:calc(210mm + 176.4px + var(--project-frame-gap,18.9px));max-width:none!important;}
  #main-content #sourcing-panel-implementation{width:210mm!important;container-type:inline-size;}
 
  #main-content #sourcing-panel-implementation .project-full-document{display:block!important;width:210mm!important;max-width:none!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;}
@@ -595,3 +595,52 @@
 /* Editable reader branding; the frozen publication stylesheet stays exact. */
 #main-content #sourcing-panel-implementation .master-publication .publication-page-head span.publication-running-brand[class]{display:inline-flex!important;align-items:center!important;gap:6px!important;font-family:SaqrWordmark,Georgia,serif!important;font-weight:500!important;letter-spacing:-.02em!important}
 #main-content #sourcing-panel-implementation .master-publication .publication-running-brand img{display:block!important;width:21px!important;height:17px!important;object-fit:contain!important;opacity:.65!important}
+
+/* Companion readers share the Master edition's physical page and type scale.
+   Only the editable reader changes; approved source documents and PDFs remain exact. */
+@media screen {
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix){width:210mm!important;container-type:inline-size}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .project-a4-sheet{
+  box-sizing:border-box!important;position:relative!important;display:flex!important;flex-direction:column!important;
+  width:210mm!important;height:297mm!important;min-height:297mm!important;max-height:297mm!important;
+  padding:77px 64px 72px!important;margin:0 0 24px!important;border:1px solid #d6d8d5!important;border-radius:0!important;background:#fbf9f4!important;
+  --project-prose-width:100%;--project-body-size:14.667px;--project-label-size:13.333px;--project-section-size:17.333px;
+ }
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .project-a4-sheet-body{flex:1!important;min-height:0!important;width:100%!important;max-width:none!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .project-a4-sheet-head{
+  position:absolute;top:31px;left:64px;right:64px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+  padding:0 0 10px;border-bottom:1px solid #d6d8d5;color:#173b57;font:400 10.667px/1.48 PublicationInter,Arial,sans-serif;
+ }
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .project-a4-sheet-head>span:first-child{display:inline-flex;align-items:center;gap:6px;font:500 12px/1.48 SaqrWordmark,Georgia,serif;letter-spacing:-.02em}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .project-a4-sheet-head img{width:21px;height:17px;object-fit:contain;opacity:.65}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter :is(p,li,dd,dt,blockquote){font:400 14.667px/1.48 PublicationInter,Arial,sans-serif!important;color:#2b2d2f!important;text-align:left!important;text-indent:0!important;hyphens:manual!important;letter-spacing:normal!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter p{margin:0 0 12px!important;padding:0!important;max-width:none!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter :is(h2,h3[id]){
+  display:block!important;font:600 23px/1.22 PublicationCinzel,Georgia,serif!important;color:#173b57!important;
+  margin:23px 0 18px!important;padding:12px 0 0!important;border:0!important;border-top:1px solid #a53e18!important;
+ }
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter h3:not([id]){font:600 17.333px/1.3 PublicationInter,Arial,sans-serif!important;color:#173b57!important;margin:21px 0 11px!important}
+ #main-content #sourcing-panel-nlp-proposal .body-chapter h3[id]{font:600 17.333px/1.3 PublicationInter,Arial,sans-serif!important;margin:21px 0 11px!important;padding:0!important;border:0!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter h4{font:600 14.667px/1.48 PublicationInter,Arial,sans-serif!important;color:#173b57!important;margin:17px 0 9px!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .project-a4-sheet-body>:is(h2,h3,h4):first-child{margin-top:0!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter strong{color:#173b57!important;font-weight:600!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter :is(ol,ul){margin:10px 0 16px!important;padding-left:22px!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter li{margin:0 0 9px!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter table{width:100%!important;table-layout:fixed!important;margin:16px 0 18px!important;font:400 13.333px/1.4 PublicationInter,Arial,sans-serif!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter :is(td,th){padding:11px 13px!important;vertical-align:top!important;border:0!important;border-bottom:1px solid #d6d8d5!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter th{background:#eeebe4!important;color:#173b57!important;border-top:1px solid #a53e18!important;border-bottom:1px solid #173b57!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter :is(td,th):first-child{width:28%!important;color:#173b57!important;font-weight:500!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter tbody :is(td,th){background:transparent!important;border-top:0!important;border-bottom:1px solid #d6d8d5!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter :is(td,th) :is(p,li){font-size:13.333px!important;line-height:1.4!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter figure{margin:17px 0 20px!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) :is(.nlp-proposal-document,.appendix-document){display:block!important;width:210mm!important;max-width:none!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important}
+ #main-content #sourcing-panel-appendix .appendix-positioned{position:static!important;inset:auto!important;width:100%!important;max-width:100%!important;transform:none!important}
+ #main-content #sourcing-panel-appendix .body-chapter figure img{display:block!important;width:100%!important;height:auto!important;max-height:740px!important;object-fit:contain!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter figcaption{font:400 12.667px/1.4 PublicationInter,Arial,sans-serif!important;color:#6d6b67!important;margin-top:10px!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .body-chapter .project-a4-continuation{font:400 10.667px/1.48 PublicationInter,Arial,sans-serif!important;color:#6d6b67!important;margin:0 0 14px!important}
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .project-a4-sheet-folio{
+  position:absolute;bottom:29px;left:64px;right:64px;margin:0!important;padding:10px 0 0!important;border-top:1px solid #d6d8d5!important;
+  display:flex;justify-content:space-between;font:400 10.667px/1.48 PublicationInter,Arial,sans-serif!important;color:#6d6b67!important;letter-spacing:normal!important;
+ }
+ #main-content :is(#sourcing-panel-nlp-proposal,#sourcing-panel-appendix) .project-a4-sheet-folio::before{content:"";position:absolute;top:-1px;left:0;width:30%;height:1px;background:#a53e18}
+}

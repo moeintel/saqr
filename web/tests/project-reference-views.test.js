@@ -134,6 +134,23 @@ test('reader folios retain accessible page numbers and totals when a guide chang
  assert.equal(page.textContent,'03');assert.equal(total.textContent,'03');assert.equal(attributes['aria-label'],'Reading page 03 of 03');
 });
 
+test('a directly opened companion keeps its own contents rail during reader initialization',()=>{
+ const context=vm.createContext({
+  window:{initialPanels:[],matchMedia:()=>({addEventListener(){},removeEventListener(){}}),addEventListener(){},removeEventListener(){}},
+  document:{querySelector:()=>null,fonts:{ready:{then(){}}}},
+  MutationObserver:class{observe(){} disconnect(){}},ResizeObserver:class{observe(){} disconnect(){}},
+  URL,URLSearchParams
+ });
+ const source=read('web/src/ai-project/project-workspace.js')
+  .replace('  let disposeReadingNavigation=', '  window.testReadingNavigation=createReadingNavigation;\n  let disposeReadingNavigation=')
+  .replace('updateNavigation(root,project(),active);syncEditorialPagination(root,active);','window.initialPanels.push(active);');
+ vm.runInContext(source,context);
+ for(const panel of ['nlp-proposal','appendix','implementation','agents','course-map']){
+  context.window.testReadingNavigation({dataset:{activePanel:panel},isConnected:false,querySelector:()=>null});
+ }
+ assert.deepEqual(Array.from(context.window.initialPanels),['nlp-proposal','appendix','implementation','agents','course-map']);
+});
+
 
 test('course routes retain topic anchors and restrict selection to the two original courses',()=>{
  for(const course of ['nlp','production']){

@@ -226,6 +226,7 @@
     return `<div class="project-proposal-cover" data-presentation-only="true"><h2 id="proposal-section-0" tabindex="-1">Project Proposal</h2><img class="proposal-cover-artwork" src="${assetUrl('/src/ai-project/assets/proposal-artwork/project-proposal-cover-v2.8.svg')}" width="1086" height="1448" alt="${esc(alt)}"><p class="proposal-cover-record">Master v${esc(edition)} · Submission and faculty acceptance unconfirmed. Concept illustration; figures in the photograph are not measured results.</p></div>`;
   }
   const a4Documents={agents:['[data-project-agent-guide] .agent-guide-reading','Five agents'],implementation:['[data-complete-proposal]','Project Proposal'],academic:['[data-academic-document]','Academic plan'],'production-proposal':['[data-production-proposal-document]','AI in Production companion'],'nlp-proposal':['[data-nlp-proposal-document]','Applied NLP'],appendix:['[data-appendix-document]','Supporting Appendix']};
+  const reportPanels=new Set(['nlp-proposal','appendix']);
   function editorialA4Folio(sheet,page,total) {
     const number=String(page).padStart(2,'0'),totalLabel=String(total).padStart(2,'0');
     const footer=sheet.querySelector('.project-a4-sheet-folio');
@@ -257,7 +258,7 @@
     const documentNode=root.querySelector(a4Documents[panel][0]);
     if(!documentNode)return;
     documentNode._a4SourceMarkup ||= documentNode.innerHTML;
-    if(window.innerWidth<=960&&panel!=='implementation'){restoreEditorialDocument(documentNode);return;}
+    if(window.innerWidth<=960&&panel!=='implementation'&&!reportPanels.has(panel)){restoreEditorialDocument(documentNode);return;}
     if(documentNode.dataset.a4PagesReady==='true')return;
     restoreEditorialDocument(documentNode);
     for(const paragraph of documentNode.querySelectorAll('.body-chapter p')){
@@ -282,6 +283,15 @@
       if(widths?.length===cells.length)cells.forEach((cell,index)=>cell.style.setProperty('width',widths[index]+'%','important'));
     }
     const source=[...documentNode.children].flatMap(node=>node.matches('.body-chapter,.opening,.nlp-proposal-identity')?[...node.children]:[node]);
+    // Old appendix page cuts split a single table into adjacent fragments.
+    // Rejoin only matching columns; the paginator repeats their header at real page breaks.
+    if(panel==='appendix')for(let index=1;index<source.length;index++){
+      const previous=source[index-1],node=source[index];
+      if(!previous.matches('table')||!node.matches('table')||!previous.tHead||!node.tHead||previous.caption||node.caption||previous.tFoot||node.tFoot)continue;
+      const columns=table=>[...table.tHead.rows].map(row=>[...row.cells].map(cell=>cell.textContent.replace(/\s+/g,' ').trim()));
+      if(JSON.stringify(columns(previous))!==JSON.stringify(columns(node)))continue;
+      previous.append(...node.tBodies);source.splice(index--,1);
+    }
     const sectionName=panel==='agents'?root.querySelector('#agent-guide-title')?.textContent||a4Documents[panel][1]:a4Documents[panel][1];
     let current=null,currentSection=panel==='agents'?sectionName:'';
     const pages=[];
@@ -290,7 +300,7 @@
       const sheet=document.createElement('section');
       sheet.className='project-a4-sheet'+(root.dataset.semanticBody==='true'&&panel!=='agents'?' body-chapter':'');
       sheet.dataset.projectA4Sheet=panel;
-      sheet.innerHTML=`<div class="project-a4-sheet-body"></div><footer class="project-a4-sheet-folio"><span>${sectionName}</span><span>Page <strong data-project-a4-page></strong> / <span data-project-a4-total></span></span></footer>`;
+      sheet.innerHTML=`${reportPanels.has(panel)?`<header class="project-a4-sheet-head"><span><img src="${assetUrl('/src/assets/saqr-detailed-relief-ring-free.png')}" alt="">Saqr</span><span>${esc(sectionName)}</span></header>`:''}<div class="project-a4-sheet-body"></div><footer class="project-a4-sheet-folio"><span>${sectionName}</span><span>Page <strong data-project-a4-page></strong> / <span data-project-a4-total></span></span></footer>`;
       sheet.dataset.section=currentSection;
       pages.push(sheet);documentNode.append(sheet);current=sheet.querySelector('.project-a4-sheet-body');
       return current;
@@ -464,7 +474,7 @@
         return;
       }
 
-      if(panel!=='implementation'&&panel!=='agents'){
+      if(panel!=='implementation'&&panel!=='agents'&&!reportPanels.has(panel)){
         const onlyHeading=current.children.length===1&&current.firstElementChild?.matches('h2');
         if(!onlyHeading&&current.children.length)newPage();
         if(node.matches('.proposal-flow-section')&&splitFlowSection(node))return;
@@ -488,6 +498,11 @@
       }
       if(panel==='agents'&&node.matches('dl')){
         moveToFreshPage();splitContainer(node,()=>current,currentSection);return;
+      }
+      if(reportPanels.has(panel)&&node.matches('figure')){
+        moveToFreshPage();current.append(node);
+        if(!fits())node.classList.add('project-a4-oversize');
+        return;
       }
       if(node.matches('figure')&&node.children.length){if(!startFits(current,node))moveToFreshPage();splitContainer(node,()=>current,currentSection);return;}
       moveToFreshPage();
@@ -513,7 +528,7 @@
         footer.firstElementChild.replaceWith(node);
         continue;
       }
-      if(node.matches('h2[id],.section-title')){
+      if(node.matches('h2[id],.section-title')||(panel==='appendix'&&node.matches('h3[id]'))){
         currentSection=node.textContent.trim();
         if(panel!=='implementation'){
           if(current?.children.length)newPage();else current ||=newPage();
@@ -579,14 +594,16 @@
       document.fonts.load('600 12px ProposalSans'),
       document.fonts.load('500 26px ProposalTitle'),
       document.fonts.load('600 13px ProposalTitle'),
-      document.fonts.load('400 italic 13px ProposalItalic')
+      document.fonts.load('400 italic 13px ProposalItalic'),
+      document.fonts.load('400 14.667px PublicationInter'),
+      document.fonts.load('600 23px PublicationCinzel')
     ]).then(()=>document.fonts.ready).then(()=>{proposalFontsLoaded=true;});
   }
   function syncEditorialPagination(root,panel) {
     if(!a4Documents[panel])return;
     // Approved page cuts are fixed; viewport changes must not rewrite the publication.
     if(panel==='implementation'&&root.querySelector('[data-fixed-publication]'))return;
-    if(panel==='implementation'&&!proposalFontsLoaded){
+    if((panel==='implementation'||reportPanels.has(panel))&&!proposalFontsLoaded){
       if(!root._proposalFontWait){root._proposalFontWait=true;loadProposalFonts().then(()=>{
         if(!root.isConnected)return;
         const documentNode=root.querySelector(a4Documents[panel][0]);
@@ -598,7 +615,7 @@
     }
     const documentNode=root.querySelector(a4Documents[panel][0]);
     if(!documentNode||!documentNode.getBoundingClientRect().width)return;
-    if(window.innerWidth<=960&&panel!=='implementation'){restoreEditorialDocument(documentNode);return;}
+    if(window.innerWidth<=960&&panel!=='implementation'&&!reportPanels.has(panel)){restoreEditorialDocument(documentNode);return;}
     const width=String(Math.round(documentNode.getBoundingClientRect().width));
     if(documentNode.dataset.a4LayoutWidth&&documentNode.dataset.a4LayoutWidth!==width)restoreEditorialDocument(documentNode);
     paginateEditorialDocument(root,panel);
@@ -772,7 +789,7 @@
     const header=root.querySelector('.sourcing-header');
     const appHeader=document.querySelector('.atlas-header,#workspace-header');
     const appDock=document.querySelector('.atlas-dock');
-    let active=['academic','production-proposal','agents','course-map'].includes(root.dataset.activePanel)?root.dataset.activePanel:'implementation',pending=0;
+    let active=panelId(root.dataset.activePanel),pending=0;
     const update=()=>{
       if(!root.isConnected)return;
       const headerHeight=header.getBoundingClientRect().height;
