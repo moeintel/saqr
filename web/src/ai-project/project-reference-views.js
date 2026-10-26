@@ -16,6 +16,7 @@ export function renderProjectAgentNavigation(selection,preferences={}) {
 
 export function mountProjectReferenceViews(root,{preferences=()=>({})}={}) {
   const guideHost=root.querySelector('[data-project-agent-guide]');
+  const guideNavigation=root.querySelector('[data-project-agent-navigation]');
   const mapHost=root.querySelector('[data-project-course-map]');
   let guideRoute={group:'team',mode:'explanation'},guideKey='',courseView=null,mapLoading=false;
   function showGuide(params=new URLSearchParams(location.hash.slice(1))) {
@@ -33,7 +34,8 @@ export function mountProjectReferenceViews(root,{preferences=()=>({})}={}) {
       section.append(heading,...[...disclosure.childNodes].filter(node=>node!==summary));disclosure.replaceWith(section);
     }
     guideHost.querySelector('.agent-guide-modes').remove();
-    guideHost.querySelector('.agent-guide-roles').outerHTML=renderProjectAgentNavigation(guideRoute,values);
+    guideHost.querySelector('.agent-guide-roles').remove();
+    guideNavigation.innerHTML=renderProjectAgentNavigation(guideRoute,values);
     const reading=guideHost.querySelector('.agent-guide-reading');
     const architectureSource=document.createElement('template');
     architectureSource.innerHTML=renderAgentGuide({...guideRoute,mode:'architecture'});
@@ -52,21 +54,21 @@ export function mountProjectReferenceViews(root,{preferences=()=>({})}={}) {
     if(courseView||mapLoading)return;mapLoading=true;
     mapHost.innerHTML='<p role="status">Loading the current course map…</p>';
     try {
-      const replies=await Promise.all(['/course-map.html','/api/documentation/docs/course-map/2026-10-24/map.json'].map(url=>fetch(url,{credentials:'same-origin'})));
-      if(replies.some(response=>!response.ok))throw new Error(replies.some(response=>[401,403].includes(response.status))?'Sign in with current workspace access to read the course map.':'The course map could not be loaded.');
-      const [source,record]=await Promise.all([replies[0].text(),replies[1].json()]);
-      mapHost.replaceChildren();courseView=await mountOriginalCourseMap(mapHost,source,record.rows?.map(row=>row.id));courseView.activate();
+      const response=await fetch(new URL('./assets/course-map/content.json',import.meta.url),{credentials:'omit'});
+      if(!response.ok)throw new Error('The course map could not be loaded.');
+      const {html,css,topicIds}=await response.json();
+      mapHost.replaceChildren();courseView=await mountOriginalCourseMap(mapHost,html,topicIds,css);courseView.activate();
     } catch(error) {
       const notice=mapHost.shadowRoot||mapHost;notice.innerHTML=`<p role="alert">${escape(error.message)}</p><button type="button" data-course-retry>Retry loading the course map</button>`;notice.querySelector('[data-course-retry]').addEventListener('click',loadMap);
     } finally {mapLoading=false;}
   }
-  guideHost.addEventListener('click',event=>{
+  guideNavigation.addEventListener('click',event=>{
     const link=event.target.closest('[data-agent-guide]');
     if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     const href=link.getAttribute('href');
     event.preventDefault();history.pushState(null,'',href);showGuide();
     // Retain keyboard position when replacing the selected guide and its controls.
-    guideHost.querySelector('.agent-guide-roles [aria-current="page"]')?.focus({preventScroll:true});
+    guideNavigation.querySelector('.agent-guide-roles [aria-current="page"]')?.focus({preventScroll:true});
     window.scrollTo({top:0,left:0,behavior:'instant'});
   });
   return {activate(section){

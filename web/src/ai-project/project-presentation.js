@@ -35,7 +35,7 @@
   }
   function proposalContents(idea){
     if(idea.completeProposal?.contents){
-      return `<aside class="proposal-contents"><p class="proposal-index-heading">Explore the project</p><nav aria-label="Project sections index">${idea.completeProposal.contents.map(item=>{const label=item.number<=10?String(item.number).padStart(2,'0'):item.number===11?'R':String.fromCharCode(65+item.number-12);const title=item.title.replace(/^(?:\d+\.|[A-J]\.)\s*/,'');return `<a href="#${esc(item.id)}" data-proposal-jump="${item.number}"><span>${label}</span><span>${esc(title)}</span></a>`;}).join('')}</nav></aside>`;
+      return `<aside class="proposal-contents"><p class="proposal-index-heading">Explore the project</p><nav aria-label="Project sections index">${idea.completeProposal.contents.map(item=>{const label=item.number<=10?String(item.number).padStart(2,'0'):item.number===11?'R':String.fromCharCode(65+item.number-12);const title=item.title.replace(/^(?:\d+\.|[A-J]\.)\s*/,'');return `<a href="#${esc(item.id)}" data-proposal-jump="${item.number}"${item.number>=11?' data-proposal-supplement':''}><span>${label}</span><span>${esc(title)}</span></a>`;}).join('')}</nav></aside>`;
     }
     const headings=idea.completeProposal?.blocks.filter(b=>b.kind==='heading'&&b.level===2)||[];
     return `<aside class="proposal-contents"><p class="proposal-index-heading">Explore the project</p><nav aria-label="Project sections index">${headings.map((b,n)=>{const title=b.text.replace(/^\d+\.\s*/,'');return `<a href="#proposal-section-${n+1}" data-proposal-jump="${n+1}"><span>${String(n+1).padStart(2,'0')}</span><span>${esc(title)}</span></a>`;}).join('')}</nav></aside>`;
@@ -77,7 +77,13 @@
   function completeProposal(idea,{inlineDocument=false}={}){
     const full=idea.completeProposal;if(!full)return '';
     if(full.pages){
-      return `<div class="proposal-reading-layout"><article class="project-full-document master-publication" data-complete-proposal data-fixed-publication data-master-version="${esc(full.referenceVersion)}" data-source-hash="${esc(full.sourceHash)}" data-a4-pages-ready="true" data-a4-page-count="${full.pages.length}">${full.pages.join('')}</article></div>`;
+      // Editable UI refinements; the published page source and PDF stay immutable.
+      const pages=full.referenceVersion==='2.9'?full.pages.map((page,index)=>{
+        if(index===0)page=page.replace('/reference-v2.9/cover-v2.9.svg','/reference-v2.9/cover-v2.9-ui.svg');
+        if(index===1)page=page.replace('<p class="publication-toc-note">AI in Production · Prof. Manzoor<br/>One product, two phases. Applied NLP retains its separate assessment.</p>','');
+        return page.replace('<span>SAQR / Project proposal</span>','<span class="publication-running-brand"><img src="/src/assets/saqr-detailed-relief-ring-free.png" alt="" aria-hidden="true">Saqr</span>');
+      }):full.pages;
+      return `<div class="proposal-reading-layout"><article class="project-full-document master-publication" data-complete-proposal data-fixed-publication data-master-version="${esc(full.referenceVersion)}" data-source-hash="${esc(full.sourceHash)}" data-a4-pages-ready="true" data-a4-page-count="${pages.length}">${pages.join('')}</article></div>`;
     }
     if(full.format==='approved-master-v2'){
       // IDs are local to this document; the unchanged course draft shares its source fragments.

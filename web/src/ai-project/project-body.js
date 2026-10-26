@@ -37,7 +37,8 @@
         if(node.id)chapter.setAttribute('aria-labelledby',node.id);
         doc.append(chapter);
       }
-      chapter.append(node);
+      if(node.matches('.appendix-visual-caption')&&chapter.lastElementChild?.matches('figure'))chapter.lastElementChild.append(node);
+      else chapter.append(node);
     }
   };
   const reflowNlp=panel=>{
@@ -65,6 +66,8 @@
         if(normalized(master)!==before)throw new Error('Master layout changed proposal text');
         addMasterIllustration(root);
       }
+      reflowAppendix(root.querySelector('[data-sourcing-panel="appendix"]'));
+      reflowNlp(root.querySelector('[data-sourcing-panel="nlp-proposal"]'));
       originalMount(root,options);return;
     }
     const panels=[...root.querySelectorAll('[data-sourcing-panel]:not([data-sourcing-panel="presentation"])')];

@@ -47,3 +47,28 @@ test('v2.9 export matches the locked source, A4 geometry and every reviewed page
  const publisher=json('backend/src/saqr/api/documentation-files.json');const alias='web/src/ai-project/proposal-pdfs/reference-v2.9/'+record.pdf.split('/').at(-1);
  assert.equal(publisher[alias],record.pdf);assert.equal(hash(alias),record.pdf_sha256);
 });
+test('editable v2.9 UI preserves every page body while refining cover and running headers',()=>{
+ const context={window:{},URL};for(const n of ['project-data.js','project-presentation.js'])vm.runInNewContext(read('web/src/ai-project/'+n),context);
+ const idea=context.window.MAAI_PROJECTS.ideas.find(i=>i.slug==='harness-executive-control'&&i.collection==='current');
+ const before=JSON.stringify(idea.completeProposal);
+ const html=context.window.MAAI_PROJECT_PRESENTATION.completeProposal(idea,{inlineDocument:true});
+ assert.equal(JSON.stringify(idea.completeProposal),before);
+ assert.match(html,/cover-v2\.9-ui\.svg/);
+ assert.doesNotMatch(html,/AI in Production · Prof\. Manzoor<br\/>One product, two phases/);
+ assert.match(html,/Evidence cutoff: 24 October 2026\./);
+ assert.equal((html.match(/class="publication-page-frame"/g)||[]).length,50);
+ assert.equal((html.match(/class="publication-running-brand"/g)||[]).length,50);
+ assert.doesNotMatch(html,/SAQR \/ Project proposal/);
+ for(const page of reader.pages.slice(2))assert.ok(html.includes(page.replace('<span>SAQR / Project proposal</span>','<span class="publication-running-brand"><img src="/src/assets/saqr-detailed-relief-ring-free.png" alt="" aria-hidden="true">Saqr</span>')));
+ for(const entry of reader.contents)assert.ok(html.includes(`data-proposal-jump="${entry.number}" href="#${entry.id}"`));
+ const cover=read('web/src/ai-project/assets/proposal-artwork/reference-v2.9/cover-v2.9-ui.svg');
+ assert.match(cover,/>Professor Artem Shelmanov</);assert.match(cover,/>Professor Manzoor Khan</);
+ assert.match(cover,/id="project-title-1"[^>]+filter="url\(#saqr-wordmark-depth\)"/);
+ assert.match(cover,/font-variation-settings:'wght' 500/);
+ assert.match(cover,/id="project-title-1"[^>]*>Saqr</);
+ const embedded=cover.match(/font-family:'CoverWordmark';src:url\(data:[^,]+,([^\)]+)/)[1];
+ assert.equal(createHash('sha256').update(Buffer.from(embedded,'base64')).digest('hex'),hash('web/src/assets/fonts/Cinzel-Variable.ttf'));
+ const contents=context.window.MAAI_PROJECT_PRESENTATION.proposalContents(idea);
+ assert.equal((contents.match(/data-proposal-supplement/g)||[]).length,11);
+ for(const entry of reader.contents)assert.ok(contents.includes(`href="#${entry.id}" data-proposal-jump="${entry.number}"`));
+});

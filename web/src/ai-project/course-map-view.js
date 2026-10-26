@@ -3,6 +3,7 @@
 export function courseMapAssetUrl(value,origin) {
   const url=new URL(value,origin+'/course-map.html');
   if(url.origin!==origin||!['http:','https:'].includes(url.protocol))throw new Error('The course map requested an unsupported local asset.');
+  if(url.pathname==='/docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png')return new URL('./assets/course-map/topic-icons.png',import.meta.url).href;
   return url.href;
 }
 export function courseMapRoute(anchor='',course='') {
@@ -15,19 +16,20 @@ export function courseTopicNavigation(ids,current) {
   const index=ids.indexOf(current);
   return index<0?null:{index,previous:ids[index-1]??null,next:ids[index+1]??null};
 }
-export async function mountOriginalCourseMap(host,source,expectedIds) {
+export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) {
   const original=new DOMParser().parseFromString(source,'text/html');
   validateCourseMapRows(expectedIds,[...original.querySelectorAll('.topic-row[data-concept]')].map(row=>row.dataset.concept));
   if(!original.querySelector('#course-map table'))throw new Error('The original course map is incomplete.');
-  const sheet=original.querySelector('link[rel="stylesheet"]');
-  if(!sheet)throw new Error('The original course map stylesheet is missing.');
-  const response=await fetch(courseMapAssetUrl(sheet.getAttribute('href'),location.origin),{credentials:'same-origin'});
-  if(!response.ok)throw new Error('The original course map styling could not be loaded.');
+  if(typeof sourceCss!=='string'||!sourceCss.trim())throw new Error('The original course map stylesheet is missing.');
   // Only document-root selectors are retargeted. All original table rules stay exact.
-  const css=(await response.text()).replaceAll(':root',':host').replace(/\bhtml(?=\s*[{,])/g,':host').replace(/\bbody(?=\s*[{,])/g,'#course-surface');
+  const css=sourceCss.replaceAll(':root',':host').replace(/\bhtml(?=\s*[{,])/g,':host').replace(/\bbody(?=\s*[{,])/g,'#course-surface');
   const root=host.shadowRoot||host.attachShadow({mode:'open'});
   const style=document.createElement('style');
   style.textContent=css+`
+:host{--body-size:var(--project-body-size,13px);--cell-heading-size:var(--project-section-size,15px);--subheading-size:var(--project-body-size,13px)}
+:is(.topic-row,.topic-subrow)>:is(.current-cell,.recommend-cell,.value-cell){--body-size:var(--project-body-size,13px)}
+.unified-plan-cell .decision-brief .omission-decision .excluded-concept,.omission-decision>.cell-notes>.band-heading{font-size:var(--body-size)}
+.unified-plan-cell .addition-decision :is(.tradeoff-pro,.tradeoff-con){font-size:var(--project-support-size,11px)}
 :host{display:block;min-width:0}:host(.resizing-columns),:host(.resizing-columns) *{cursor:col-resize!important;user-select:none!important}[hidden]{display:none!important}header{position:static!important}.reading-nav{top:var(--course-top,0px)}thead th{top:calc(var(--course-top,0px) + var(--sticky-stack))}.week-label{top:calc(var(--course-top,0px) + var(--sticky-stack) + var(--head-height) + 16px)}[id]{scroll-margin-top:calc(var(--course-top,0px) + var(--sticky-stack) + var(--head-height) + 16px)}.topic-row[data-current-anchor]>td{box-shadow:inset 0 2px var(--burgundy)}
 .course-map-records{margin-top:16px}.coverage-summary>header{padding-inline:0}.course-topic-navigation{display:flex;align-items:center;gap:8px;padding:8px 0 0;margin-top:6px;border-top:1px solid var(--rule,#d6d8d5);font-size:12px;color:#173b57}
 .course-topic-navigation label{font-weight:600;white-space:nowrap}.course-topic-navigation select{flex:1;min-width:0;max-width:460px;height:30px;padding:3px 8px;border:1px solid #d6d8d5;border-radius:2px;background:#fbf9f4;color:#173b57;font:inherit}
@@ -37,6 +39,8 @@ export async function mountOriginalCourseMap(host,source,expectedIds) {
 @media(max-width:600px){.course-topic-navigation{flex-wrap:wrap}.course-topic-navigation select{flex-basis:70%}}`;
   const surface=document.createElement('div');surface.id='course-surface';
   surface.append(...[...original.body.childNodes].map(node=>document.importNode(node,true)));
+  // The native reader owns navigation and column sizing; source scripts stay inert.
+  surface.querySelectorAll('script').forEach(node=>node.remove());
   for(const node of surface.querySelectorAll('[src],image[href]')){
     const attr=node.hasAttribute('src')?'src':'href';node.setAttribute(attr,courseMapAssetUrl(node.getAttribute(attr),location.origin));
   }
