@@ -25,8 +25,11 @@ test('all five project destinations are native panels with one selected tab on d
   assert.doesNotMatch(html,/project-reference-links|<iframe|<details class="(?:project-header-info|project-version-details|implementation-body-index|project-body-index)/);
   assert.doesNotMatch(html,/data-product-identity/);
   assert.match(html,/data-sourcing-tab="implementation"[^>]*><span>01<\/span> <strong>Project Proposal<\/strong>/);
-  assert.match(html,new RegExp('data-proposal-subtitle'+(section==='course-map'?' hidden':'')+'>AI that researches markets'));
+  assert.match(html,new RegExp('data-proposal-subtitle'+(['agents','course-map'].includes(section)?' hidden':'')+'>AI that researches markets'));
+  assert.match(html,new RegExp('data-project-agent-navigation'+(section==='agents'?'':' hidden')+'></div>'));
+  assert.match(html,/data-sourcing-tab="agents"[^>]*><span>04<\/span> <strong>SAQR's Agents<\/strong>/);
   assert.match(html,new RegExp('data-course-introduction'+(section==='course-map'?'':' hidden')+'>'));
+  assert.match(html,/<h2 class="project-course-title">How I apply your course to my project<\/h2>/);
   for(const course of ['nlp','production']){
    assert.ok(html.includes('href="#view=projects&amp;project=course-map&amp;course='+course+'"'));
    assert.ok(html.includes('data-course-choice="'+course+'"'));
@@ -38,6 +41,8 @@ test('all five project destinations are native panels with one selected tab on d
   assert.doesNotMatch(header,/Capstone|Formal research title|Autonomous Sourcing Intelligence/i);
   assert.ok(header.indexOf('data-proposal-status')<header.indexOf('class="sourcing-header-byline"'));
   assert.match(header,/within the buyer’s mandate/);
+  assert.match(header,/data-header-instructor>Professor Artem Shelmanov<\/p>/);
+  assert.match(header,/data-header-instructor>Professor Manzoor Khan<\/p>/);
   assert.match(header,/data-proposal-semester>[\s\S]*?Fall 2026<\/p>/);
   const downloads=[...header.matchAll(/<button\b([^>]*data-project-(?:pdf|ppt)[^>]*)>([\s\S]*?)<\/button>/g)];
   assert.equal(downloads.length,2);
@@ -51,10 +56,10 @@ test('all five project destinations are native panels with one selected tab on d
  }
 });
 
-test('download marks retain their original brand colours with restrained depth',()=>{
+test('download marks use muted brand colours with restrained depth',()=>{
  const styles=read('web/src/ai-project/project-body.css');
- assert.match(styles,/\[data-project-pdf\] \.project-download-artwork\{color:#ec1c24\}/i);
- assert.match(styles,/\[data-project-ppt\] \.project-download-artwork\{color:#d24726\}/i);
+ assert.match(styles,/\[data-project-pdf\] \.project-download-artwork\{color:#b74349\}/i);
+ assert.match(styles,/\[data-project-ppt\] \.project-download-artwork\{color:#b3684b\}/i);
  assert.match(styles,/\.project-download-artwork\{[^}]*width:16px[^}]*height:16px[^}]*drop-shadow\(0 1px 1px/i);
  assert.match(styles,/\.sourcing-button:hover \.project-download-artwork\{[^}]*translateY\(-1px\)[^}]*drop-shadow\(0 2px 2px/i);
 });
@@ -64,6 +69,19 @@ test('the original course document retains all current rows, fields, notes and r
  assert.equal((html.match(/class="topic-row"/g)||[]).length,map.rows.length);
  for(const row of map.rows){assert.ok(html.includes('data-concept="'+row.id+'"'),row.id);assert.ok(html.includes('id="notes-'+row.anchor+'"'),row.id+' notes');}
  assert.match(html,/column-resize\.js/);assert.match(html,/review\.css/);assert.match(html,/<table[^>]*aria-label="Week, course concept/);
+});
+
+test('the sign-in-free course reader contains the exact source table, styles, artwork and ordered topic identities',()=>{
+ const directory='web/src/ai-project/assets/course-map/';
+ const bundle=JSON.parse(read(directory+'content.json'));
+ assert.equal(bundle.html,read('course-map.html'));
+ assert.equal(bundle.css,read('docs/reviews/2026-10-22-combined-course-plan/review.css'));
+ assert.deepEqual(bundle.topicIds,map.rows.map(row=>row.id));
+ assert.deepEqual(readFileSync(new URL(directory+'topic-icons.png',root)),readFileSync(new URL('docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png',root)));
+ const loader=read('web/src/ai-project/project-reference-views.js');
+ assert.doesNotMatch(loader,/\/api\/documentation|Sign in with current workspace access/);
+ assert.match(loader,/assets\/course-map\/content\.json/);
+ assert.match(courseMapAssetUrl('docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png','http://saqr.local'),/\/assets\/course-map\/topic-icons\.png$/);
 });
 
 test('course assets resolve against the original document and cannot introduce an external source',()=>{

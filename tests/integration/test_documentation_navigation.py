@@ -134,6 +134,31 @@ def test_document_sources_require_identity_and_production_hides_api_schema(tmp_p
             assert client.get(path).status_code == 404
 
 
+def test_native_course_map_opens_without_a_session_and_preserves_source_records(tmp_path):
+    settings = AuthSettings(
+        environment="production", mode="oidc", issuer="https://issuer.example",
+        client_id="fixture", client_secret="fixture-secret",
+        redirect_uri="https://saqr.example/api/auth/callback", cookie_secure=True,
+    )
+    with _reader(tmp_path, auth_settings=settings) as client:
+        response = client.get("/src/ai-project/assets/course-map/content.json")
+        assert response.status_code == 200
+        bundle = response.json()
+        assert bundle["html"] == (ROOT / "course-map.html").read_text()
+        edition = ROOT / "docs/reviews/2026-10-22-combined-course-plan"
+        assert bundle["css"] == (edition / "review.css").read_text()
+        record = json.loads((ROOT / "docs/course-map/2026-10-24/map.json").read_text())
+        assert bundle["topicIds"] == [row["id"] for row in record["rows"]]
+        assert len(bundle["topicIds"]) == 98
+        image = client.get("/src/ai-project/assets/course-map/topic-icons.png")
+        assert image.status_code == 200
+        assert image.content == (edition / "assets/course-topic-icons-v1.png").read_bytes()
+        assert client.get("/web/src/assets/fonts/Introduction-Inter.woff2").status_code == 200
+        # Publishing this static course view does not expose workspace or source APIs.
+        for path in ("/api/cases", "/api/settings", "/api/documentation/docs/course-map/2026-10-24/map.json"):
+            assert client.get(path).status_code == 401
+
+
 def test_api_reference_links_open_the_working_schema_under_unchanged_csp(tmp_path):
     with _reader(tmp_path) as client:
         schema = client.get("/openapi.json").json()

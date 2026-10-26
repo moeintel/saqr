@@ -35,6 +35,10 @@ test('the existing build preserves relative publication aliases and their origin
   try{
     mkdirSync(resolve(fixture,'web/scripts'),{recursive:true});
     copyFileSync(new URL('web/scripts/build.mjs',root),resolve(fixture,'web/scripts/build.mjs'));
+    for(const name of ['web/scripts/course-map.mjs','course-map.html','docs/course-map/2026-10-24/map.json','docs/reviews/2026-10-22-combined-course-plan/review.css','docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png']){
+      mkdirSync(dirname(resolve(fixture,name)),{recursive:true});
+      copyFileSync(new URL(name,root),resolve(fixture,name));
+    }
     const published=JSON.parse(readFileSync(new URL('backend/src/saqr/api/documentation-files.json',root)));
     const aliases=Object.entries(published).filter(([name,target])=>name.startsWith('web/src/')&&name!==target);
     assert.ok(aliases.length);
@@ -45,6 +49,7 @@ test('the existing build preserves relative publication aliases and their origin
       symlinkSync(readlinkSync(new URL(name,root)),source);
     }
     execFileSync(process.execPath,[resolve(fixture,'web/scripts/build.mjs')]);
+    for(const name of ['content.json','topic-icons.png'])assert.deepEqual(readFileSync(resolve(fixture,'web/dist/ai-project/assets/course-map',name)),readFileSync(new URL('web/src/ai-project/assets/course-map/'+name,root)),name+' reproducible publication');
     for(const [name,target] of aliases){
       const built=resolve(fixture,name.replace('web/src/','web/dist/'));
       assert.ok(lstatSync(built).isSymbolicLink(),name);
