@@ -56,10 +56,10 @@ test('each live agent dashboard retains its task controls, examples and saved-ca
     assert.match(continuation,/data-case="stopped"/);assert.match(continuation,/Review saved case/);
     assert.equal((continuation.match(/data-case="case"/g)||[]).length,1);
   }
-  assert.match(renderAgentPanel([],'research'),/Collapse agent workspace/);
+  assert.match(renderAgentPanel([],'research'),/Return to Command/);
   assert.doesNotMatch(renderAgentPanel([],'research'),/Workspace<\/b> · New task/);
   assert.match(renderAgentPanel([],'research',{},true),/command-agent-context/);
-  assert.match(renderAgentPanel([],'research'),/data-desk-agent="all" aria-label="Collapse agent workspace"/);
+  assert.match(renderAgentPanel([],'research'),/data-desk-agent="all" aria-label="Return to Command"/);
 });
 
 test('the saved shared frame retains every role tool and conversation controls', () => {
@@ -79,8 +79,8 @@ test('the saved shared frame retains every role tool and conversation controls',
   for(const caseData of [{...data,status:'stopped'},{...data,agent_conversations:[{...turn,status:'pending',created_at:new Date().toISOString()}]},{...data,agent_conversations:Array(20).fill(turn)}]) {
     assert.match(renderAgentConversation(caseData,'brief',{model_configured:true}),/class="chat-send"[^>]*disabled/);
   }
-  assert.match(renderAgentConversation(data,'brief',{model_configured:false}),/AI is not connected/);
-  assert.match(renderAgentConversation({...data,agent_conversations:[{...turn,status:'failed',error:'Unavailable <retry>'}]},'brief'),/Unavailable &lt;retry&gt; Your message is saved/);
+  assert.match(renderAgentConversation(data,'brief',{model_configured:false}),/AI status needs checking/);
+  assert.match(renderAgentConversation({...data,agent_conversations:[{...turn,status:'failed',error:'Unavailable <retry>'}]},'brief'),/Reply unavailable\.[\s\S]*Your message is saved/);
 });
 
 test('research shows retained query and source while candidate claims remain unqualified', () => {

@@ -8,7 +8,7 @@ import { renderComparison } from '../src/comparisons/table.js';
 function handlers({ unsaved = [], controls = [], api = {} } = {}) {
   const nodes = {
     'tab-content': { querySelectorAll: (selector) => selector.includes('data-unsaved') ? unsaved : controls },
-    'toast': {}, 'case-workflow': { querySelector: () => ({ focus() {} }) },
+    'toast': {}, 'case-workflow': { setAttribute(){}, scrollIntoView(){this.scrolled=true;}, focus(){this.focused=true;} },
   };
   const context = vm.createContext({
     document: { getElementById: (id) => nodes[id] },
@@ -24,13 +24,13 @@ function handlers({ unsaved = [], controls = [], api = {} } = {}) {
   return { ...context.handlers, nodes };
 }
 
-test('expanding work details retains unsaved requirements and dirty state', async () => {
+test('navigating to visible work details retains unsaved requirements and dirty state', async () => {
   const h = handlers();
   h.state.current = { id: 'case' }; h.state.dirty = true;
-  const button = { dataset: { action: 'toggle-workflow' } };
+  const button = { dataset: { action: 'open-workflow' } };
   await h.contentClick({ target: { closest: () => button } });
   assert.equal(h.state.dirty, true);
-  assert.equal(h.nodes['case-workflow'].outerHTML, 'expanded=true');
+  assert.equal(h.nodes['case-workflow'].scrolled,true);assert.equal(h.nodes['case-workflow'].focused,true);
   // The handler never replaces the tab containing the requirement editor.
   assert.equal(h.nodes['tab-content'].innerHTML, undefined);
 });
@@ -86,26 +86,26 @@ test('editing while a case loads cancels navigation and retains the current case
   assert.match(h.nodes.toast.textContent, /Navigation paused/);
 });
 
-test('opening working limits reveals enclosing disclosures without replacing unsaved inputs', async () => {
+test('opening working limits focuses the visible section without replacing unsaved inputs', async () => {
   const editor = { value: 'Buyer edit', dataset: { unsaved: 'true' } };
   const h = handlers({ unsaved: [editor] });
   const outer = { tagName: 'DETAILS', open: false };
   const inner = { tagName: 'DETAILS', open: false, parentElement: outer };
   let scrolled = false;
-  h.nodes['case-authority'] = { parentElement: inner, scrollIntoView() { scrolled = true; } };
+  h.nodes['case-authority'] = { parentElement: inner, setAttribute(){}, focus(){}, scrollIntoView() { scrolled = true; } };
   h.state.current = { id: 'case' }; h.state.dirty = true;
   await h.contentClick({ target: { closest: () => ({ dataset: { action: 'open-authority' } }) } });
-  assert.equal(outer.open, true); assert.equal(inner.open, true); assert.equal(scrolled, true);
+  assert.equal(outer.open, false); assert.equal(inner.open, false); assert.equal(scrolled, true);
   assert.equal(editor.value, 'Buyer edit'); assert.equal(h.state.dirty, true);
   assert.equal(h.nodes['tab-content'].innerHTML, undefined);
 });
 
-test('expanding recorded work opens its disclosure and leaves the brief untouched', async () => {
+test('navigating to recorded work leaves the brief untouched', async () => {
   const h = handlers();
   h.nodes['case-workflow-detail'] = { open: false };
   h.state.current = { id: 'case' }; h.state.dirty = true;
-  await h.contentClick({ target: { closest: () => ({ dataset: { action: 'toggle-workflow' } }) } });
-  assert.equal(h.nodes['case-workflow-detail'].open, true);
+  await h.contentClick({ target: { closest: () => ({ dataset: { action: 'open-workflow' } }) } });
+  assert.equal(h.nodes['case-workflow'].scrolled,true);
   assert.equal(h.nodes['tab-content'].innerHTML, undefined);
   assert.equal(h.state.dirty, true);
 });

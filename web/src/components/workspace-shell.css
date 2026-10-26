@@ -61,7 +61,7 @@
   #workspace-navigation .nav-foot{margin-top:6px;padding-top:8px;border:0;border-top:1px solid var(--line);font:400 calc(9px + var(--frame-step))/1.45 Inter,Arial,sans-serif;color:var(--muted)}
   #workspace-navigation .nav-foot>strong{font-size:inherit;font-weight:500;color:var(--muted)}
   #workspace-navigation .workspace-details{margin-top:4px}
-  #workspace-navigation .workspace-details summary{font-size:inherit;color:var(--muted);cursor:pointer}
+  #workspace-navigation .workspace-details .record-section-heading{font-size:inherit;color:var(--muted);cursor:default}
   #workspace-navigation .workspace-details :is(p,.connection,.session-status,.text-button){font-size:var(--workspace-support-size);line-height:1.5}
   #workspace-navigation .text-button{border:0;background:transparent;color:var(--muted)}
   #workspace-navigation :is(button,a):focus-visible{outline:2px solid var(--workspace-brand-accent,#742d3e);outline-offset:2px}

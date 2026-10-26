@@ -45,7 +45,7 @@ export function renderK2Field(
         : ""
     }
     <p class="generation-error inline-error" role="alert" hidden></p>
-    ${latest?.model?.model_id ? `<details class="history"><summary>Generation details</summary><p>Provider: ${escape(latest.model.provider)} · Model: ${escape(latest.model.model_id)} · Reported version: ${escape(latest.model.model_version || "Not supplied")} · ${escape(latest.model.latency_ms)} ms</p></details>` : ""}
-    ${records.length ? `<details class="history"><summary>Wording history · ${records.length}</summary>${records.map((draft) => `<article><strong>${escape(draft.status)} · v${draft.requirement_version}</strong><small>${escape(draft.model?.label || draft.error || "Request recorded")}</small><p>${escape(draft.body || "No output was applied.")}</p></article>`).join("")}</details>` : ""}
+    ${latest?.model?.model_id ? `<section data-record-section class="history"><h3 class="record-section-heading">Generation details</h3><p>Provider: ${escape(latest.model.provider)} · Model: ${escape(latest.model.model_id)} · Reported version: ${escape(latest.model.model_version || "Not supplied")} · ${escape(latest.model.latency_ms)} ms</p></section>` : ""}
+    ${records.length ? `<section data-record-section class="history"><h3 class="record-section-heading">Wording history · ${records.length}</h3>${records.map((draft) => `<article><strong>${escape(draft.status)} · v${draft.requirement_version}</strong><small>${escape(draft.model?.label || draft.error || "Request recorded")}</small><p>${escape(draft.body || "No output was applied.")}</p></article>`).join("")}</section>` : ""}
   </section>`;
 }

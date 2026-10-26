@@ -104,11 +104,10 @@ export function openWorkSection(root,id,{focus=true,targetId=null}={}) {
     if(button.dataset.agentSection===(id.endsWith('-work-tools')?id.replace('-work-tools','-current-work'):id))button.setAttribute('aria-current','page');
     else button.removeAttribute('aria-current');
   });
-  if(view.tagName==='DETAILS')view.open=true;
   const scroll=root.querySelector('.sheet-viewport');
   if(scroll)scroll.scrollTop=0;
   const target=targetId?[...view.querySelectorAll('[id]')].find(node=>node.id===targetId):null;
-  if(target){for(let node=target;node&&node!==view;node=node.parentElement)if(node.tagName==='DETAILS')node.open=true;target.scrollIntoView({block:'nearest'});}
-  if(focus){const heading=(target||view).querySelector('h3,h4,summary')||view;heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
+  if(target){target.scrollIntoView({block:'nearest'});}
+  if(focus){const heading=(target||view).querySelector('h3,h4')||view;heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
   return true;
 }

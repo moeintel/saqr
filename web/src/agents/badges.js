@@ -17,9 +17,10 @@ const limits = {
 // These are setup signals, never connectivity tests or permission grants.
 export function badgeConnections(health = {}) {
   const setup = (value) => value === true ? 'Configured' : value === false ? 'Not set up' : 'Status unavailable';
+  const ai=health.ai_assistance;
   const mailbox = health.mailbox === 'sandbox' ? 'Test only' : 'Status unavailable';
   return {
-    model: { title: 'AI assistance', short: 'AI', state: setup(health.model_configured), tone: health.model_configured === true ? 'connected' : 'limited', text: 'The five specialists use the same AI connection. Setup is recorded; a response still depends on the service being available.' },
+    model: { title: 'AI assistance', short: 'AI', state: ai?.label || (health.model_configured===true?'Provider set up':setup(health.model_configured)), tone: ai?.can_send===true?'connected':'limited', text: ai?.blockers?.[0]?.detail || 'A provider setting is not permission to send case data. Open the case to check AI setup, current permission and allowance.' },
     search: { title: 'Web search', short: 'Web', state: setup(health.search?.configured), tone: health.search?.configured === true ? 'connected' : 'limited', text: health.search?.configured === true ? 'A search service is set up. Each run still needs its approved goal, limits and permitted sources.' : health.search?.configured === false ? 'Live web discovery cannot start until a permitted search service is set up and enabled.' : 'Search setup could not be checked. Open connection settings to inspect it.' },
     mailbox: { title: 'Supplier email', short: 'Email', state: mailbox, tone: 'limited', text: health.mailbox === 'sandbox' ? 'The current mailbox is a local test environment. It cannot send to real suppliers.' : 'Mailbox setup could not be checked. This badge does not authorize supplier contact.' },
   };

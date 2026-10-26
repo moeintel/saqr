@@ -10,9 +10,30 @@ const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
 const packed=readFileSync(new URL('../fixtures/historical-files.json.gz',import.meta.url));
 assert.equal(hash(packed),'745125685ada02a7224e70871ac1a11c7be6709b3e332445d656a8d311700be5','exact reviewed historical input map');
 const data=JSON.parse(gunzipSync(packed));
+// Exact predecessors for dated evidence; current behavior tests read the live source.
+const setupPacked=readFileSync(new URL('../fixtures/ai-setup-predecessors.json.gz',import.meta.url));
+assert.equal(hash(setupPacked),'acc12e6a196d919f1caca502f1ee5b2ea886c31461bd7bfde02bc7866ea53717','exact AI setup predecessors');
+const setupPredecessors=JSON.parse(gunzipSync(setupPacked));
 const containers=new Map(),payloads=new Map();
 // These formerly unchanged inputs now have a navigation successor.
 const retainedInputs={
+  "web/tests/map-experience.test.js": {
+    "file": "web/tests/fixtures/map-experience-test-before-printed-map.js",
+    "sha256": "b2dfdea5b0e99118d3431580b8be42877f3829c6387a4864759b2bf7892cbdc6"
+  },
+  "web/src/cases/map-experience.js": {
+    "file": "web/tests/fixtures/map-experience-before-printed-map.js",
+    "sha256": "0bae29ffc39d0f6c0b389549652f42bafff4431f465159dd17d12e551ac2a5f1"
+  },
+  // The approved printed map supersedes these sources; dated audits keep their exact bytes.
+  "web/src/cases/desk.js": {
+    "file": "web/tests/fixtures/desk-before-printed-map.js",
+    "sha256": "6745d4dfb4d15dae336b629f597bde19f9253a797632c96dba28656447cdb5bf"
+  },
+  "web/src/workspace-appearance.css": {
+    "file": "web/tests/fixtures/workspace-appearance-before-printed-map.css",
+    "sha256": "dc2bcab6ac30c44439d6024e8502bc734cd5353354d60232431cf2594df1766e"
+  },
   // The fixed A4 reader has a separately approved successor; dated checks retain their exact input.
   "web/src/ai-project/project-body.js": {
     "file": "web/tests/fixtures/project-body-before-33-a4.js",
@@ -152,7 +173,12 @@ export function snapshot(name){
     if(Object.hasOwn(data.rejected[name]||{},key))throw new Error(data.rejected[name][key]);
     if(!Object.hasOwn(data.views[name],key)){
       const retained=retainedInputs[key];
-      if(!retained)return readFileSync(path,...options);
+      if(!retained){
+        if(!Object.hasOwn(setupPredecessors,key))return readFileSync(path,...options);
+        const bytes=Buffer.from(setupPredecessors[key],'base64');
+        const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;
+        return encoding?bytes.toString(encoding):bytes;
+      }
       const bytes=readFileSync(new URL(retained.file,root));
       assert.equal(hash(bytes),retained.sha256,key+' exact historical input');
       const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;
@@ -162,4 +188,9 @@ export function snapshot(name){
     const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;
     return encoding?bytes.toString(encoding):Buffer.from(bytes);
   };
+}
+
+export function beforeAiSetup(name) {
+  assert.ok(Object.hasOwn(setupPredecessors,name), name+" exact predecessor available");
+  return Buffer.from(setupPredecessors[name],"base64");
 }

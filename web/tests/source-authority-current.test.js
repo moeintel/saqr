@@ -62,7 +62,7 @@ test('historical summary publication preserves locked authorities, approved guid
   for(const [name,digest] of Object.entries(scope.new_files))assert.equal(hash(readSnapshot(name)),digest,name);
   for(const [name,digest] of Object.entries(json(prefix+'BASELINE.json').protected))assert.equal(hash(readSnapshot(name)),digest,name+' locked source');
   const guide=json('docs/governance/implementation/native-five-agent-guide-2026-10-24/SCOPE.json');
-  for(const [name,digest] of Object.entries(guide.new_files))if(name.startsWith('web/src/agents/'))assert.equal(hash(read(name)),digest,name+' approved guide code');
+  for(const [name,digest] of Object.entries(guide.new_files))if(name.startsWith('web/src/agents/'))assert.equal(hash(readSnapshot(name)),digest,name+' approved guide code');
   const lock=json('docs/governance/reference-v2.6/SOURCE_LOCK.json');
   assert.equal(hash(read(lock.canonicalPath)),lock.canonicalSha256);
 });

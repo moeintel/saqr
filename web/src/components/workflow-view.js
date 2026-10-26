@@ -88,10 +88,10 @@ export function renderCaseJourney(caseData, motion = {}, preferences = {}) {
   }).join("")}</nav>`;
 }
 
-export function renderWorkflow(caseData, { expanded = false, motion = {} } = {}) {
+export function renderWorkflow(caseData, { motion = {} } = {}) {
   const waits = Object.entries(caseData.run?.state?.waiting || {});
   const journey = recordedJourney(caseData);
-  return `<section id="case-workflow" class="execution ${expanded ? "expanded" : ""}" aria-label="Case progress"><div class="execution-heading"><div><span class="eyebrow">CASE PROGRESS</span><h2>One commercial thread from request to decision</h2><span>Recorded work only · five specialist roles · evidence stays attached</span></div><div class="execution-actions"><button class="text-button" type="button" data-action="toggle-workflow" aria-expanded="${expanded}">${expanded ? "Hide detail" : "Show detail"}</button></div></div>
+  return `<section id="case-workflow" class="execution" aria-label="Case progress"><div class="execution-heading"><div><span class="eyebrow">CASE PROGRESS</span><h2>One commercial thread from request to decision</h2><span>Recorded work only · five specialist roles · evidence stays attached</span></div></div>
     <div class="workflow-summary">${summary(caseData)}</div>
     <div class="case-motion" data-recorded-stages="${journey.recorded.filter(Boolean).length}">
       ${outcomeCard(caseData)}
@@ -102,7 +102,7 @@ export function renderWorkflow(caseData, { expanded = false, motion = {} } = {})
     </div>
     <div class="workflow-roles">${ROLES.map(([key, name, output], index) => role(caseData, key, name, output, index, motion, journey.recorded[index], journey.completed[index])).join("")}</div>
     ${latestActivity(caseData)}
-    ${expanded ? `<div class="workflow-detail"><div class="workflow-returns"><span>Recorded supplier reply</span><span aria-hidden="true">→</span><span>Qualification</span><span aria-hidden="true">→</span><span>Commercial comparison</span><small>Replies return to the recorded case. Saqr does not infer a transition that is absent from the record.</small></div>${waits.length ? `<div class="supplier-waits"><strong>Supplier waits</strong>${waits.map(([supplierId, wait]) => `<div><span class="wait-dot"></span><span>${escape(supplierName(caseData, supplierId))}<small>${escape(readable(wait.intent) || "Awaiting supplier information")} · due ${date(wait.due)}</small></span></div>`).join("")}</div>` : `<p class="workflow-empty">${caseData.run ? escape(caseData.run.reason || "No supplier wait is recorded.") : "No run recorded. Historical evidence and decisions remain available."}</p>`}</div>` : ""}
+    <div class="workflow-detail"><div class="workflow-returns"><span>Recorded supplier reply</span><span aria-hidden="true">→</span><span>Qualification</span><span aria-hidden="true">→</span><span>Commercial comparison</span><small>Replies return to the recorded case. Saqr does not infer a transition that is absent from the record.</small></div>${waits.length ? `<div class="supplier-waits"><strong>Supplier waits</strong>${waits.map(([supplierId, wait]) => `<div><span class="wait-dot"></span><span>${escape(supplierName(caseData, supplierId))}<small>${escape(readable(wait.intent) || "Awaiting supplier information")} · due ${date(wait.due)}</small></span></div>`).join("")}</div>` : `<p class="workflow-empty">${caseData.run ? escape(caseData.run.reason || "No supplier wait is recorded.") : "No run recorded. Historical evidence and decisions remain available."}</p>`}</div>
     <p class="workflow-truth">Stages show saved records. A tick requires a confirmed brief, a completed search, resolved condition checks, actual communication or a ready decision. Uploading an offer does not complete the other agents. This view does not expose hidden reasoning or estimate unrecorded progress.</p></section>`;
 }
 

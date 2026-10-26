@@ -43,11 +43,11 @@ test('header updates only text, retaining controls and escaping titles through t
  syncWorkspaceHeader({getElementById:id=>nodes[id]},{eyebrow:'Case',title:'<img onerror=bad()>',description:'& saved'});
  assert.equal(nodes['workspace-title'].textContent,'<img onerror=bad()>');assert.equal(nodes['workspace-description'].textContent,'& saved');assert.equal(nodes['workspace-header-controls'],controls);assert.equal(controls.textContent,'before');
 });
-test('current-case renderer preserves saved order, selected case and exact disclosure count',()=>{
+test('current-case renderer shows every loaded case and retains selection',()=>{
  const before=JSON.stringify(cases),closed=currentCaseView(cases),open=currentCaseView(cases,{expanded:true,currentId:'case-6'});
- assert.equal(closed.count,8);assert.equal((closed.markup.match(/data-case=/g)||[]).length,5);assert.equal(closed.moreText,'Show more (3)');
- assert.equal((open.markup.match(/data-case=/g)||[]).length,8);assert.match(open.markup,/data-case="case-6"[^>]*aria-current="page"/);assert.equal(open.moreText,'Show less');
- assert.equal(JSON.stringify(cases),before);assert.equal(currentCaseView(cases.slice(0,4),{expanded:true}).expanded,false);
+ assert.equal(closed.count,8);assert.equal((closed.markup.match(/data-case=/g)||[]).length,8);assert.equal(closed.moreText,undefined);
+ assert.equal((open.markup.match(/data-case=/g)||[]).length,8);assert.match(open.markup,/data-case="case-6"[^>]*aria-current="page"/);assert.equal(open.moreText,undefined);
+ assert.equal(JSON.stringify(cases),before);assert.equal(currentCaseView(cases.slice(0,4)).count,4);
 });
 test('missing case data is explicit and saved titles and IDs remain inert in both shells',()=>{
  const unavailable=currentCaseView([],{error:'offline'});assert.equal(unavailable.count,'Unavailable');assert.match(unavailable.markup,/Saved cases unavailable/);assert.equal(currentCaseView([]).count,0);

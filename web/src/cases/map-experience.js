@@ -4,6 +4,7 @@ const WORK_MIN_WIDTH = 280;
 const MAP_WIDTH = 1000;
 const MAP_HEIGHT = 788;
 const MAX_ZOOM = 3;
+const FIT_ZOOM = 1.5;
 const clamp = (value, minimum, maximum) => Math.max(minimum, Math.min(maximum, value));
 
 // One camera survives filters and is shared by the compact and expanded map.
@@ -22,12 +23,16 @@ export function createMapViewport() {
         listeners.push(() => target.removeEventListener(name, listener, options));
       };
       const apply = () => {
-        const width = MAP_WIDTH / zoom, height = MAP_HEIGHT / zoom;
+        // Grow the reading space first; only higher magnification crops the camera.
+        const space = Math.min(zoom, FIT_ZOOM);
+        const cameraZoom = zoom / space;
+        root.style.setProperty("--map-space-scale", String(space));
+        const width = MAP_WIDTH / cameraZoom, height = MAP_HEIGHT / cameraZoom;
         cx = clamp(cx, width / 2, MAP_WIDTH - width / 2);
         cy = clamp(cy, height / 2, MAP_HEIGHT - height / 2);
         for (const map of maps) {
           map.setAttribute("viewBox", `${cx - width / 2} ${cy - height / 2} ${width} ${height}`);
-          map.dataset.zoomed = String(zoom > 1);
+          map.dataset.zoomed = String(zoom > FIT_ZOOM);
         }
         for (const control of controls) {
           control.querySelector("output").textContent = `${Math.round(zoom * 100)}%`;
@@ -37,11 +42,12 @@ export function createMapViewport() {
       };
       const fit = () => { zoom = 1; cx = MAP_WIDTH / 2; cy = MAP_HEIGHT / 2; apply(); };
       const change = (next, anchor) => {
-        const previous = zoom;
+        const previous = Math.max(1, zoom / FIT_ZOOM);
         zoom = clamp(Math.round(next * 100) / 100, 1, MAX_ZOOM);
         if (anchor) {
-          cx = anchor.x - (anchor.x - cx) * previous / zoom;
-          cy = anchor.y - (anchor.y - cy) * previous / zoom;
+          const cameraZoom = Math.max(1, zoom / FIT_ZOOM);
+          cx = anchor.x - (anchor.x - cx) * previous / cameraZoom;
+          cy = anchor.y - (anchor.y - cy) * previous / cameraZoom;
         }
         apply();
       };
@@ -79,7 +85,7 @@ export function createMapViewport() {
         }, { passive: false });
         on(map, "pointerdown", event => {
           dragged = false;
-          if (zoom === 1 || event.button !== 0 || event.isPrimary === false || event.target.closest("button")) return;
+          if (zoom <= FIT_ZOOM || event.button !== 0 || event.isPrimary === false || event.target.closest("button")) return;
           dragging = { id: event.pointerId, x: event.clientX, y: event.clientY, cx, cy, scale: map.getScreenCTM()?.a || 1, map };
         });
         on(map, "pointermove", event => {
@@ -107,7 +113,7 @@ export function createMapViewport() {
           event.preventDefault(); event.stopImmediatePropagation(); dragged = false;
         }, true);
         on(map, "focusin", event => {
-          if (dragging || zoom === 1 || event.target === map) return;
+          if (dragging || zoom <= FIT_ZOOM || event.target === map) return;
           const target = event.target.closest("[data-desk-region],foreignObject");
           if (!target) return;
           const bounds = target.getBBox();

@@ -40,7 +40,7 @@ async function request(path, options = {}) {
       : typeof payload?.detail === "string"
         ? payload.detail
         : `Request failed (${response.status}).`;
-    throw Object.assign(new Error(detail), {status: response.status, code: payload?.code});
+    throw Object.assign(new Error(detail), {status: response.status, code: payload?.code, aiAssistance: payload?.ai_assistance});
   }
   return payload;
 }
@@ -125,6 +125,7 @@ export const api = {
   compare: (id) => send(`${casePath(id)}/compare`, {}),
   controller: (id) => send(`${casePath(id)}/controller`, {}),
   stop: (id, reason) => send(`${casePath(id)}/stop`, { reason }),
+  approveProviderData: (id, body) => send(`${casePath(id)}/provider-data`, body),
   converse: (id, agent, body) => send(`${casePath(id)}/agents/${encodeURIComponent(agent)}/conversation`, body),
   generate: (id, body) => send(`${casePath(id)}/drafts`, body),
   updateDraft: (id, draft, body) =>

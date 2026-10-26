@@ -94,6 +94,21 @@ def model_cost_aed(input_rate, output_rate, input_units, output_units):
     return (input_rate * input_units + output_rate * output_units) / 1_000_000
 
 
+def configured_prices():
+    """Unknown prices are a setup problem, never an invented free allowance."""
+    from saqr.controls.budget import amount
+    try:
+        return tuple(amount(os.environ[key]) for key in ('SAQR_MODEL_INPUT_AED_PER_MILLION', 'SAQR_MODEL_OUTPUT_AED_PER_MILLION'))
+    except (KeyError, ValueError, InvalidOperation):
+        raise ValueError('AI input and output prices need setup. Ask the workspace administrator to record the current prices.') from None
+
+
+def request_cost(request, prices):
+    from saqr.storage.database import json_text
+    input_bound = len(request.prompt.encode()) + len(json_text(request.response_schema).encode()) + 2048
+    return model_cost_aed(*prices, input_bound, request.max_output_tokens)
+
+
 class AccountedModelService:
     """The only production model entry point; provider transport stays private."""
     def __init__(self, repository, provider):
@@ -395,11 +410,16 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
             validate_retry(repository, request)
         if model.kind != 'live' or not repository or not request.case_id or not operation_key:
             raise ValueError('A case, operation key and supported provider are required')
-        prices = [amount(os.environ[key]) for key in ('SAQR_MODEL_INPUT_AED_PER_MILLION', 'SAQR_MODEL_OUTPUT_AED_PER_MILLION')]
+        try:
+            prices = configured_prices()
+        except ValueError as exc:
+            raise ModelUnavailable(str(exc), attribution={'not_sent': True, 'input_units': 0, 'output_units': 0, 'cost': '0',
+                'model_id': model.model_id, 'agent': request.agent or TASK_AGENTS.get(request.task), 'task': request.task,
+                'requested_by': request.requested_by}) from exc
         # UTF-8 bytes plus schema and envelope overhead deliberately overestimate
         # tokenized input. Output is bounded by the actual provider request.
         input_bound = len(request.prompt.encode()) + len(json_text(request.response_schema).encode()) + 2048
-        maximum = model_cost_aed(prices[0], prices[1], input_bound, request.max_output_tokens)
+        maximum = request_cost(request, prices)
         from saqr.controls.operations import RuntimeControl
         with repository.database.transaction() as connection:
             reservation = reserve(connection, request.case_id, operation_key, request.task, maximum)

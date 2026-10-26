@@ -1,5 +1,5 @@
 import {mountOriginalCourseMap} from './course-map-view.js';
-import {renderAgentGuide,resolveAgentGuide} from '../agents/guide.js';
+import {renderAgentGuide,resolveAgentGuide} from '../agents/guide-view.js';
 import {agentGuide} from '../agents/guide-content.js';
 import {agentAvatar} from '../agents/personas.js';
 
@@ -27,12 +27,6 @@ export function mountProjectReferenceViews(root,{preferences=()=>({})}={}) {
     guideHost.innerHTML=renderAgentGuide({...guideRoute,mode:'explanation'});
     guideHost.querySelector('.agent-guide').classList.add('project-agent-combined');
     guideHost.querySelector('.agent-guide-breadcrumb')?.remove();
-    const disclosure=guideHost.querySelector('.agent-guide-shared');
-    if(disclosure){
-      const section=document.createElement('section'),summary=disclosure.querySelector('summary'),heading=document.createElement('h3');
-      section.className=disclosure.className;heading.textContent=summary.textContent;
-      section.append(heading,...[...disclosure.childNodes].filter(node=>node!==summary));disclosure.replaceWith(section);
-    }
     guideHost.querySelector('.agent-guide-modes').remove();
     guideHost.querySelector('.agent-guide-roles').remove();
     guideNavigation.innerHTML=renderProjectAgentNavigation(guideRoute,values);

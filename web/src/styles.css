@@ -1116,7 +1116,7 @@ dialog dd {
   margin-top: 12px;
   font-size: 12px;
 }
-.history summary {
+.history .record-section-heading {
   color: var(--muted);
 }
 .history article {
@@ -1170,13 +1170,13 @@ dialog dd {
   padding-top: 16px;
   font-size: 13px;
 }
-.editor-section > summary {
-  cursor: pointer;
+.editor-section > .record-section-heading {
+  cursor:default;
   color: var(--teal);
   font-weight: 600;
   padding: 4px 0;
 }
-.editor-section[open] > summary {
+.editor-section > .record-section-heading {
   margin-bottom: 16px;
 }
 .editor-section p {
@@ -2366,13 +2366,6 @@ form .checkbox-label {
   border-top: 1px solid var(--line);
   background: var(--line);
 }
-.execution:not(.expanded) .workflow-roles {
-  display: none;
-}
-.execution:not(.expanded) .workflow-empty,
-.execution:not(.expanded) .workflow-truth {
-  display: none;
-}
 .workflow-role {
   display: grid;
   grid-template-columns: 24px 1fr;
@@ -3132,7 +3125,7 @@ input:focus-visible {
   padding: 13px 12px;
 }
 .comparison-table .comparison-ranking td { padding-top: 0; }
-.ranking-breakdown summary { color: var(--teal); cursor: pointer; }
+.ranking-breakdown .record-section-heading { color: var(--teal); cursor:default; }
 .ranking-details { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; padding-top: 12px; }
 .ranking-details p { margin: 0; padding: 10px; background: var(--surface); }
 .ranking-details small { display: block; margin-top: 5px; }
@@ -3225,9 +3218,6 @@ input:focus-visible {
 .execution-heading h2 {
   font-size: 20px;
 }
-.execution:not(.expanded) .workflow-roles {
-  display: grid;
-}
 .workflow-roles {
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0;
@@ -3261,9 +3251,6 @@ input:focus-visible {
 }
 .workflow-role.buyer-role .role-mark { color: var(--gold); }
 .workflow-role.buyer-role.ready { box-shadow: inset 0 -2px var(--teal); }
-.execution:not(.expanded) .workflow-role p {
-  display: none;
-}
 .workflow-role strong {
   min-height: 29px;
   line-height: 1.35;
@@ -3588,7 +3575,6 @@ input:focus-visible {
 .case-command-grid .workflow-role { border-top: 0; }
 .case-command-grid .workflow-role.recorded .role-mark { color: var(--teal); }
 .case-command-grid .workflow-role strong { min-height: 28px; }
-.execution:not(.expanded) .workflow-truth { display: block; }
 .workflow-detail { padding-top: 2px; }
 .workflow-event {
   display: flex;
@@ -5083,7 +5069,7 @@ input:focus-visible {
     border-top: 1px solid rgb(244 241 233 / 15%);
     color: inherit;
   }
-  .appearance-settings summary {
+  .appearance-settings .record-section-heading {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 8px;
@@ -5096,10 +5082,7 @@ input:focus-visible {
     list-style: none;
     text-transform: uppercase;
   }
-  .appearance-settings summary::-webkit-details-marker { display: none; }
-  .appearance-settings summary::after { content: "+"; }
-  .appearance-settings[open] summary::after { content: "−"; }
-  .appearance-settings summary small {
+  .appearance-settings .record-section-heading small {
     grid-column: 1 / -1;
     color: rgb(244 241 233 / 42%);
     font-size: 7px;
@@ -5153,15 +5136,6 @@ input:focus-visible {
     color: #f1c675;
   }
 
-  .regional-map-panel {
-    background:
-      radial-gradient(circle at 58% 53%, rgb(31 100 117 / 28%), transparent 37%),
-      radial-gradient(circle at 18% 76%, rgb(199 151 66 / 8%), transparent 27%),
-      linear-gradient(90deg, rgb(102 186 202 / 2.5%) 1px, transparent 1px),
-      linear-gradient(rgb(102 186 202 / 2.5%) 1px, transparent 1px),
-      #07141b !important;
-    background-size: auto, auto, 42px 42px, 42px 42px, auto !important;
-  }
   .regional-command-hub {
     fill: #f1c675;
     stroke: #07141b;
@@ -5337,8 +5311,8 @@ input:focus-visible {
   html[data-appearance="light"] .editorial-v2 .nav-foot,
   html[data-appearance="light"] .appearance-settings { border-top-color: #d4d0c5; }
   html[data-appearance="light"] .editorial-v2 .nav-foot strong { color: #23333a; }
-  html[data-appearance="light"] .appearance-settings summary { color: #35434a; }
-  html[data-appearance="light"] .appearance-settings summary small,
+  html[data-appearance="light"] .appearance-settings .record-section-heading { color: #35434a; }
+  html[data-appearance="light"] .appearance-settings .record-section-heading small,
   html[data-appearance="light"] .appearance-settings-panel > span { color: #727773; }
   html[data-appearance="light"] .appearance-options button { border-color: #d1cdc2; color: #5c6465; }
   html[data-appearance="light"] .appearance-options button[aria-pressed="true"] { border-color: #9b6c2f; color: #6f4516; background: #efe4d1; }
@@ -5536,7 +5510,7 @@ html[data-appearance="light"] .utility-nav button[aria-current="page"] { backgro
 .authority-summary small { color: #5c6668; font-size: 11px; }
 .authority-note { color: #4a5558; font-size: 11px; line-height: 1.55; }
 .authority-editor, .authority-history { margin-top: 15px; border-top: 1px solid #d6d3c9; }
-.authority-editor summary, .authority-history summary { padding: 12px 0; color: #18564f; font-size: 12px; font-weight: 700; cursor: pointer; }
+.authority-editor .record-section-heading, .authority-history .record-section-heading { padding: 12px 0; color: #18564f; font-size: 12px; font-weight: 700; cursor:default; }
 .authority-editor form { display: grid; gap: 10px; max-width: 750px; padding-bottom: 12px; }
 .authority-editor form > label { display: grid; gap: 6px; font-size: 11px; font-weight: 600; }
 .authority-editor .button { justify-self: start; }
@@ -5888,7 +5862,7 @@ html[data-text-scale="larger"] #workspace { font-size: 16px; }
 .version-list button { justify-self: end; padding: 6px 10px; border: 1px solid #8e6734; color: #725127; background: transparent; font-size: 10px; }
 .validation-error { color: #8f3c37 !important; }
 .audit-log { margin-top: 20px; }
-.audit-log summary { color: var(--settings-ink); font-size: 11px; font-weight: 700; cursor: pointer; }
+.audit-log .record-section-heading { color: var(--settings-ink); font-size: 11px; font-weight: 700; cursor:default; }
 .audit-log table { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 9px; }
 .audit-log th, .audit-log td { padding: 8px 5px; border-bottom: 1px solid var(--settings-line); text-align: left; vertical-align: top; }
 .artifact-link { display: flex; justify-content: space-between; gap: 22px; padding: 12px 0; border-top: 1px solid var(--settings-line); text-decoration: none; }
@@ -6432,8 +6406,8 @@ html[data-appearance="dark"] .settings-v2 .protocol small{color:#e1bd84}
 .settings-v2 .form-error {color:#9c3b30;background:#fae9e5;border:1px solid #d4b4aa;padding:12px 15px;margin:12px 0;border-radius:6px;font-size:12px}
 .settings-v2 .source-code {white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
 .settings-v2 .run-record + .run-record {border-top:1px solid var(--line)}
-.settings-v2 details {margin-top:15px;font-size:12px}
-.settings-v2 summary {cursor:pointer;font-weight:600;color:var(--teal)}
+.settings-v2 [data-record-section] {margin-top:15px;font-size:12px}
+.settings-v2 .record-section-heading {cursor:default;font-weight:600;color:var(--teal)}
 .settings-v2 .nav-link span:first-of-type {flex:1}
 .settings-v2 .nav-lock {color:#a8bebc}
 .settings-v2 .dialog-body h2 {font:29px/1.25 SourceSerif,Georgia,serif;margin-bottom:12px}
@@ -6545,8 +6519,8 @@ html[data-visual-style="command"] .agent-heading h2 { font-family: Inter,Arial,s
 .agent-form { display: grid; gap: 14px; }
 .agent-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
 .agent-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 7px; }
-.agent-workspace details, .agent-source details { margin-block: 15px; }
-.agent-workspace summary, .agent-launcher summary, .agent-source summary { cursor: pointer; color: var(--agent-accent); font-size: calc(var(--agent-size) - 1px); font-weight: 600; padding: 7px 0; }
+.agent-workspace [data-record-section], .agent-source [data-record-section] { margin-block: 15px; }
+.agent-workspace .record-section-heading, .agent-launcher .record-section-heading, .agent-source .record-section-heading { cursor:default; color: var(--agent-accent); font-size: calc(var(--agent-size) - 1px); font-weight: 600; padding: 7px 0; }
 .agent-notice { padding: 13px 15px; margin: 0 0 18px; background: var(--agent-soft); border-left: 2px solid var(--line); border-radius: 0 var(--agent-radius) var(--agent-radius) 0; font-size: calc(var(--agent-size) - 1px); }
 .agent-notice strong { color: var(--ink); }
 .agent-notice p { margin: 4px 0 0; }
@@ -6655,7 +6629,7 @@ html[data-visual-style="command"] .agent-heading h2 { font-family: Inter,Arial,s
 .settings-v2 .architecture-agent-heading p{margin-top:6px;font-size:calc(12px + var(--reading-step,0px));color:var(--muted);max-width:95ch}
 /* Approved unified research result: the existing Commercial Centre editorial language. */
 .unified-research-report{background:#fbf9f4;color:#2b2d2f;border:1px solid #d6d8d5;padding:20px;margin:0 0 20px;font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-.unified-research-report header{padding-bottom:14px;border-bottom:1px solid #d6d8d5}.unified-research-report h2{font-size:22px;color:#173b57}.unified-research-report h3{font-size:16px;color:#173b57;margin:0 0 12px}.unified-research-report section{padding:18px 0;border-bottom:1px solid #d6d8d5}.unified-research-report section:last-child{border:0;padding-bottom:0}.unified-research-report th{font:11px ui-monospace,monospace;text-transform:uppercase;color:#6d6b67}.unified-research-report td,.unified-research-report th{padding:9px 12px;vertical-align:top;border-bottom:1px solid #d6d8d5}.unified-research-report small{display:block;color:#6d6b67}.unified-research-report summary{color:#742d3e;cursor:pointer}.unified-research-report blockquote{margin:12px 0;padding:10px 12px;border-left:2px solid #89651f;font-size:13px}.unified-research-report td:first-child{max-width:130px;overflow-wrap:anywhere;font:11px/1.5 ui-monospace,monospace}
+.unified-research-report header{padding-bottom:14px;border-bottom:1px solid #d6d8d5}.unified-research-report h2{font-size:22px;color:#173b57}.unified-research-report h3{font-size:16px;color:#173b57;margin:0 0 12px}.unified-research-report section{padding:18px 0;border-bottom:1px solid #d6d8d5}.unified-research-report section:last-child{border:0;padding-bottom:0}.unified-research-report th{font:11px ui-monospace,monospace;text-transform:uppercase;color:#6d6b67}.unified-research-report td,.unified-research-report th{padding:9px 12px;vertical-align:top;border-bottom:1px solid #d6d8d5}.unified-research-report small{display:block;color:#6d6b67}.unified-research-report .record-section-heading{color:#742d3e;cursor:default}.unified-research-report blockquote{margin:12px 0;padding:10px 12px;border-left:2px solid #89651f;font-size:13px}.unified-research-report td:first-child{max-width:130px;overflow-wrap:anywhere;font:11px/1.5 ui-monospace,monospace}
 
 /* Keep the report readable inside the existing desktop work pane. */
 .unified-research-report .table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
@@ -6665,3 +6639,8 @@ html[data-visual-style="command"] .agent-heading h2 { font-family: Inter,Arial,s
 .unified-research-report td:first-child{min-width:120px;max-width:220px}
 .unified-research-report section:nth-of-type(2) td:nth-child(3){min-width:280px}
 .unified-research-report .table-wrap:focus-visible{outline:2px solid #742d3e;outline-offset:2px}
+
+/* Records and controls stay visible within their selected workspace. */
+[data-record-section] { min-width: 0; margin-block: 14px; }
+.record-section-heading { margin: 0 0 10px; font: 600 13px/1.4 var(--font-body, system-ui, sans-serif); color: var(--navy, #173b57); cursor: default; }
+[data-record-section] + [data-record-section] { border-top: 1px solid var(--line, #d6d8d5); padding-top: 14px; }

@@ -299,7 +299,7 @@ export function nextAction(caseData) {
       title: work.key === "queued" ? "A current-state check is queued." : "The sourcing team is working.",
       reason: caseData.run?.reason || "Open the recorded work to inspect its current stage.",
       label: "View current work",
-      action: "toggle-workflow",
+      action: "open-workflow",
     };
   if (work.key === "waiting")
     return {
@@ -325,7 +325,7 @@ export function nextAction(caseData) {
       title: work.label,
       reason: caseData.run?.reason || "Inspect the recorded exception before sourcing continues.",
       label: "Review the exception",
-      action: "toggle-workflow",
+      action: "open-workflow",
     };
   return {
     title: "Move the sourcing case forward.",

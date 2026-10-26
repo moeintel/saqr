@@ -9,7 +9,7 @@ import {workspaceHeading} from '../src/components/workspace-shell.js';
 const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
 function harness(nodes={},extra={}) {
   const ctx=vm.createContext({document:{activeElement:null,getElementById:id=>nodes[id]},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS,workspaceHeading,sourcingDeskHeading,captureAgentNetwork:()=>({view:'roster',starts:[]}),syncAgentNetwork:()=>{},focusAgentNetwork:()=>{},performance:{now:()=>0},requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{},...extra});
-  vm.runInContext(source+'\nthis.h={state,updateWorkspaceHeader,sharedSearchVisible,renderSharedSearch,collapseAgentWorkspace,activateAgentWorkspace,openAgentConversations,focusAgentWorkspace,toggleAgentStart,foldAgentWorkspace,showAgentRoster,syncAgentCanvas,toggleAgentRecords,filterAgentConversations,toggleAgentPicker,mountAgentCase,contentClick,showBadgePopout,renderBadgeDetails};',ctx);
+  vm.runInContext(source+'\nthis.h={state,updateWorkspaceHeader,sharedSearchVisible,renderSharedSearch,collapseAgentWorkspace,activateAgentWorkspace,openAgentConversations,focusAgentWorkspace,toggleAgentStart,foldAgentWorkspace,showAgentRoster,syncAgentCanvas,filterAgentConversations,toggleAgentPicker,mountAgentCase,contentClick,showBadgePopout,renderBadgeDetails};',ctx);
   return ctx;
 }
 
@@ -23,7 +23,7 @@ test('each agent expands inside the shared agents canvas with one collapse actio
     for(const [caseOpen,entry,expected] of [[false,'lobby','lobby'],[false,'new','new'],[true,'lobby','case']]){
       const panel=renderAgentPanel([],stage,{},caseOpen,entry);
       assert.match(panel,new RegExp(`data-entry="${expected}"`));
-      assert.equal((panel.match(/aria-label="Collapse agent workspace"/g)||[]).length,1);
+      assert.equal((panel.match(/aria-label="Return to Command"/g)||[]).length,1);
       assert.doesNotMatch(panel,/<dialog|aria-modal|role="dialog"/);
       assert.match(panel,/aria-label="Show full five-agent board"/);assert.match(panel,/> Full agents view<\/button>/);
       if(caseOpen)assert.match(panel,new RegExp(`data-agent-conversations="${stage}"`));
@@ -351,19 +351,17 @@ test('new composer corrects sticky overlap while keeping the masthead visually i
  assert.deepEqual(correction,[0,-128]);assert.equal(slot.innerHTML,'<form></form>');
 });
 
-test('show more and search include retained items beyond five without losing the collapsed limit',()=>{
+test('search filters every loaded case and clearing it restores all cases',()=>{
  const rows=Array.from({length:8},(_,i)=>({dataset:{conversationTitle:`Case ${i}`,agentRecordIndex:String(i)},hidden:i>=5}));
  const more={dataset:{recordCount:'8'},expanded:'false',hidden:false,getAttribute(){return this.expanded;},setAttribute(name,value){this.expanded=value;}};
  const group={querySelector:()=>more,querySelectorAll:()=>rows,hidden:false},empty={hidden:true};
  const host={querySelectorAll:()=>[group],querySelector:()=>empty};
  const input={value:'',closest:()=>host};
  const ctx=harness({'agent-conversation-search':input});ctx.h.state.deskAgent='research';
- ctx.h.filterAgentConversations(input);assert.equal(rows.filter(row=>!row.hidden).length,5);
- ctx.h.toggleAgentRecords(more);assert.equal(rows.filter(row=>!row.hidden).length,8);assert.equal(more.textContent,'Show less');
- ctx.h.toggleAgentRecords(more);assert.equal(rows.filter(row=>!row.hidden).length,5);assert.equal(more.textContent,'Show more (3)');
- input.value='Case 7';ctx.h.filterAgentConversations(input);assert.equal(rows[7].hidden,false);assert.equal(more.hidden,true);assert.equal(empty.hidden,true);
+ ctx.h.filterAgentConversations(input);assert.equal(rows.filter(row=>!row.hidden).length,8);
+ input.value='Case 7';ctx.h.filterAgentConversations(input);assert.equal(rows[7].hidden,false);assert.equal(empty.hidden,true);
  input.value='missing';ctx.h.filterAgentConversations(input);assert.equal(empty.hidden,false);assert.equal(group.hidden,true);
- input.value='';ctx.h.filterAgentConversations(input);assert.equal(rows.filter(row=>!row.hidden).length,5);assert.equal(more.hidden,false);assert.equal(group.hidden,false);
+ input.value='';ctx.h.filterAgentConversations(input);assert.equal(rows.filter(row=>!row.hidden).length,8);assert.equal(group.hidden,false);
 });
 
 

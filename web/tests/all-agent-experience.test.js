@@ -17,7 +17,7 @@ test('every specialist has a clear workspace method and a native architecture de
   const guideGroup=agent.stage==='comparison'?'commercial':agent.stage;
   assert.ok(settings.includes(`agent=${guideGroup}&amp;mode=architecture`));
  }
- assert.match(renderAgentPanel([],'brief'),/class="agent-command-back"[^>]*data-desk-agent="all"/);assert.match(renderAgentPanel([],'brief'),/agent-back-icon/);assert.match(renderAgentPanel([],'brief'),/Collapse agent workspace/);
+ assert.match(renderAgentPanel([],'brief'),/class="agent-command-back"[^>]*data-desk-agent="all"/);assert.match(renderAgentPanel([],'brief'),/agent-back-icon/);assert.match(renderAgentPanel([],'brief'),/Return to Command/);
  assert.doesNotMatch(renderSettingsCenter({section:'architecture',roles:['buyer'],personal:{values:{}}}),/agent-guide-title/);
 });
 test('formatted replies remain inert and support short paragraphs, emphasis and numbered questions',()=>{
@@ -35,8 +35,8 @@ test('request motion is tied to fresh pending work; interrupted and stopped requ
  assert.doesNotMatch(renderAgentConversation(expired,'brief',{}),/name="message"[^>]*disabled/);
 });
 test('failed replies, unavailable models, source citations and the existing allowance stay explicit',()=>{
- const failed=renderAgentConversation({...data,agent_conversations:[turn('failed',{error:'Timeout <error>'})]},'brief',{});assert.match(failed,/Reply unavailable: Timeout &lt;error&gt;/);assert.match(failed,/Your message is saved/);
- assert.match(renderAgentConversation(data,'brief',{model_configured:false}),/name="message"[^>]*disabled/);
+ const failed=renderAgentConversation({...data,agent_conversations:[turn('failed',{error:'Timeout <error>'})]},'brief',{});assert.match(failed,/Reply unavailable\. Check saved usage before retrying/);assert.match(failed,/Your message is saved/);
+ const unavailable=renderAgentConversation(data,'brief',{model_configured:false});assert.match(unavailable,/class="chat-send"[^>]*disabled/);assert.doesNotMatch(unavailable,/name="message"[^>]*disabled/);
  const full=renderAgentConversation({...data,agent_conversations:Array.from({length:20},()=>turn())},'brief',{});assert.match(full,/20 \/ 20/);assert.match(full,/name="message"[^>]*disabled/);
  const cited=renderAgentConversation({...data,evidence:[{id:'evidence'}],agent_conversations:[turn('succeeded',{source_ids:['evidence','document'],is_stale:true})]},'brief',{});assert.match(cited,/data-evidence="evidence"/);assert.match(cited,/data-document="document"/);assert.match(cited,/Earlier context/);
 });

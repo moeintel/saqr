@@ -413,6 +413,12 @@ def create_app(
 
         return JSONResponse(status_code=409, content={"detail": str(exc)})
 
+    from saqr.model_service.readiness import AssistanceBlocked, assistance_status
+
+    @app.exception_handler(AssistanceBlocked)
+    async def assistance_blocked(_request: Any, exc: AssistanceBlocked):
+        return JSONResponse(status_code=409, content={'detail': str(exc), 'code': 'ai_setup_required', 'ai_assistance': exc.status})
+
     @app.exception_handler(ModelUnavailable)
     async def model_unavailable(_request: Any, exc: ModelUnavailable):
         return JSONResponse(status_code=503, content={"detail": str(exc)})
@@ -470,7 +476,8 @@ def create_app(
         from saqr.controls.provider_data import ProviderDataPermissions
         return ProviderDataPermissions(repository).approve(case_id=case_id,provider_binding=flow.model.binding_id,
             tasks=payload.get('tasks'),approved_by=request.state.principal.id,reason=payload.get('reason'),
-            hours=payload.get('hours',24),terms_confirmed=payload.get('terms_confirmed',False))
+            hours=payload.get('hours',24),terms_confirmed=payload.get('terms_confirmed',False),
+            expected_source_digest=payload.get('expected_source_digest'), expected_provider_binding=payload.get('expected_provider_binding'))
 
     @app.post('/api/cases/{case_id}/provider-data/{approval_id}/revoke')
     def revoke_provider_data(case_id: str, approval_id: str, request: Request, repository: Repo):
@@ -1243,8 +1250,11 @@ def create_app(
         return app.state.repository.get_case_view(case_id)
 
     @app.get("/api/cases/{case_id}")
-    def get_case(case_id: str, repository: Repo) -> dict[str, Any]:
-        return repository.get_case_view(case_id)
+    def get_case(case_id: str, repository: Repo, request: Request) -> dict[str, Any]:
+        view = repository.get_case_view(case_id)
+        view['ai_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id)
+        view['research_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id, task='research_intake')
+        return view
 
     @app.put("/api/cases/{case_id}/requirements")
     def revise_requirements(

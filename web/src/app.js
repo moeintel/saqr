@@ -1,3 +1,4 @@
+import {bindAiSetup} from './agents/ai-setup.js';
 import {directoryPayload} from './directory.js';
 import {mountAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js?v=20261017-command-final';
 import {createSavedSearchController,renderSearchResults,searchDefaults,normalizeSearchQuery,validateRecordTarget,recordTargetFromParams} from './components/saved-search.js?v=20261017-command-final';
@@ -6,7 +7,7 @@ import {syncWorkspaceControls,bindWorkspaceControls} from './components/workspac
 import {mountFamilyIconSlots,bindFamilyIconClicks} from './icon-library/application.js?v=20261017-static-orbit-plugs';
 import {openWorkSection} from './agents/working-sheet.js?v=20261011-icon-placement';
 import {sendOnEnter, renderPending, renderMessage, formatReply, sizeChatInput, markMessageArrivals, replyWork} from './agents/conversation.js?v=20261011-icon-placement';
-import {resolveAgentGuide} from './agents/guide.js';
+import {resolveAgentGuide,renderAgentGuide} from './agents/guide-view.js';
 import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261015-shared-shell';
 import { personaDialog, avatarContent } from './agents/personas.js?v=20261017-command-final';
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261017-command-final';
@@ -24,7 +25,7 @@ import {
   workState,
 } from "./cases/presentation.js?v=20261009-integration-repairs";
 import { renderDocumentSource, renderEvidenceSource } from "./components/source-inspector.js?v=20261016-review-fixes-2";
-import { renderCaseJourney, renderWorkflow } from "./components/workflow-view.js?v=20261011-icon-placement";
+import { renderCaseJourney } from "./components/workflow-view.js?v=20261011-icon-placement";
 import { bindRequestForm } from "./requests/form.js";
 import { authorityPayload } from "./cases/authority.js?v=20261017-command-final";
 import { renderSettingsCenter, renderSettingsNavigation, renderSettingsDialog } from "./settings-center.js?v=20261017-command-final";
@@ -64,8 +65,7 @@ const state = {
   administrationError: null, academicSettings: null, academicError: null,
   usageData:null, usageError:null, usageLoading:false, usageFilters:{days:30}, usageSelected:null, usageOffset:0, usageEpoch:0,
   usageNotice:null, usageReturnFocus:null,
-  currentCasesExpanded: false,
-  filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "recorded", workflowExpanded: false, health: {},
+  filter: "All", deskRegion: "all", deskAgent: "all", deskCase: "all", deskMode: "recorded", health: {},
   commandSummary: null, recordTarget: null,
   directory:directoryDefaults(),supplierDirectory:null,knowledgeDirectory:null,supplierView:'directory',
   portfolioSummary: null, portfolioData: null, portfolioLoading:false,
@@ -91,10 +91,11 @@ let portfolioLoadSequence = 0;
 let pollInFlight = false;
 let pollTimer;
 let authenticationEnded=false;
+let aiSetup;
 function clearAuthenticatedScreen() {
   if(authenticationEnded)return;
   authenticationEnded=true;invalidateAuthentication();clearInterval(pollTimer);clearTimeout(deskLeaseTimer);clearTimeout(toastTimer);
-  removePrivateOverlays(document);conversationPresentation={key:null,messages:null};
+  aiSetup?.destroy();removePrivateOverlays(document);conversationPresentation={key:null,messages:null};
   sourceReturnFocus=null;badgeControlCase=null;badgeControlCaseId='';
   const epoch=state.openEpoch+1;
   unmountAgentOrbit();badgeFigureSnapshots.clear();badgeStateSnapshots.clear();
@@ -488,7 +489,7 @@ function renderBadgePopout() {
   if(!agent)return false;
   panel.dataset.kind=badgePopoutReturnFocus.dataset.badgePopout;
   panel.innerHTML=(panel.dataset.kind==='connections'
-    ?renderBadgeConnectionsPopout(agent,{health:state.health,error:state.healthError})
+    ?renderBadgeConnectionsPopout(agent,{health:{...state.health,ai_assistance:state.current&&state.tab===`agent-${agent.stage}`?(agent.stage==='research'?state.current.research_assistance:state.current.ai_assistance):null},error:state.healthError})
     :panel.dataset.kind==='metrics'
       ?renderBadgeMetricsPopout(agent,{record:currentBadgeRecords(cases)[agent.current?.item.id],unavailable:Boolean(state.loadError||state.portfolioError)})
       :renderBadgeAutonomyPopout(agent,{unavailable:Boolean(state.loadError||state.portfolioError),cases:state.cases,caseId:badgeControlCaseId}))
@@ -863,12 +864,6 @@ async function activateAgentWorkspace(stage,source) {
     focusAgentWorkspace({reveal:source==='map'});
   } finally {transition?.cancel();}
 }
-function toggleAgentRecords(button) {
-  const expanded=button.getAttribute('aria-expanded')!=='true';
-  button.setAttribute('aria-expanded',String(expanded));
-  button.textContent=expanded?'Show less':`Show more (${Number(button.dataset.recordCount)-5})`;
-  filterAgentConversations($(button.closest?.('.agent-case-picker')?'agent-existing-case-search':'agent-conversation-search'));
-}
 function filterAgentConversations(input) {
   if(!input)return;
   const picker=input.id==='agent-existing-case-search';
@@ -877,17 +872,14 @@ function filterAgentConversations(input) {
   const host=input.closest(picker?'.agent-case-picker':'.agent-conversation-lobby');
   let matches=0;
   host.querySelectorAll(picker?'.agent-conversation-group':'.agent-saved-cases>.agent-conversation-group').forEach(group=>{
-    const more=group.querySelector?.('[data-agent-more]');
-    const expanded=more?.getAttribute('aria-expanded')==='true';
     let found=0;
     group.querySelectorAll('[data-conversation-title]').forEach(row=>{
       const matching=row.dataset.conversationTitle.toLowerCase().includes(query);
-      row.hidden=!matching||(!query&&!expanded&&Number(row.dataset.agentRecordIndex||0)>=5);
+      row.hidden=!matching;
       if(matching)found++;
     });
     matches+=found;
     group.hidden=Boolean(query)&&!found;
-    if(more)more.hidden=Boolean(query);
   });
   host.querySelector(picker?'#agent-picker-no-match':'#agent-conversation-no-match').hidden=!query||matches>0;
 }
@@ -895,7 +887,7 @@ function renderDeskAgent() {
   saveAgentStartDraft();
   // Move the existing case node before replacing the panel so its listeners survive.
   $("workspace-content").append($("case-workspace"));
-  $("command-agent-panel").outerHTML = renderAgentPanel(state.cases, state.deskAgent, state.preferences?.values, inlineAgentCase(), state.agentEntry, state.health);
+  $("command-agent-panel").outerHTML = renderAgentPanel(state.cases, state.deskAgent, state.preferences?.values, inlineAgentCase(), state.agentEntry, {...state.health,ai_assistance:inlineAgentCase()?(state.deskAgent==='research'?state.current?.research_assistance:state.current?.ai_assistance):null});
   syncAgentCanvas();
   $("desk-workspace").querySelector(".command-home").dataset.selectedAgent = state.deskAgent;
   $("desk-workspace").querySelector(".command-specialists").dataset.focusAgent = state.deskAgent;
@@ -914,7 +906,6 @@ function renderDesk({ playFalcon = false } = {}) {
     saveSize: value => savePreference("saqr.commandMapSize", value),
   });
   const flightPlaying = mapExperience.prepareFlight(playFalcon, motionIsReduced());
-  const openDetails = [...desk.querySelectorAll("details[open][data-command-disclosure]")].map(node => node.dataset.commandDisclosure);
   const mapOpen = Boolean($("command-map-dialog")?.open);
   const active = desk.contains(document.activeElement) ? document.activeElement : null;
   const caseFocus=active?.dataset.case?`${active.closest('#command-current-cases')?'#command-current-cases ':active.closest('.command-recent-activity')?'.command-recent-activity ':''}button[data-case="${CSS.escape(active.dataset.case)}"]`:null;
@@ -931,7 +922,6 @@ function renderDesk({ playFalcon = false } = {}) {
     agentCase: inlineAgentCase(),
     agentEntry: state.agentEntry,
     agentRoster: state.agentRosterVisible,
-    casesExpanded:state.currentCasesExpanded,
     caseId: state.deskCase,
     mode: state.deskMode,
     loadError: state.loadError || state.portfolioError,
@@ -939,7 +929,7 @@ function renderDesk({ playFalcon = false } = {}) {
     launchCases: state.cases,
     activity: state.portfolioActivity,
     preferences: state.preferences?.values,
-    health: state.health, healthAt: state.healthAt, healthError: state.healthError,
+    health: {...state.health,ai_assistance:inlineAgentCase()?(state.deskAgent==='research'?state.current?.research_assistance:state.current?.ai_assistance):null}, healthAt: state.healthAt, healthError: state.healthError,
     agentDetail: state.agentBadgeDetail,
     badgeRecords: currentBadgeRecords(cases),
     searchState: getSavedSearch().state,
@@ -950,7 +940,6 @@ function renderDesk({ playFalcon = false } = {}) {
   syncAgentCanvas();
   unmountAgentOrbit();
   unmountAgentOrbit=mountAgentOrbit(desk);
-  for (const key of openDetails) desk.querySelector(`[data-command-disclosure="${CSS.escape(key)}"]`)?.setAttribute("open", "");
   restoreAgentStartDraft(); mountAgentCase();
   renderBadgeDetails();
   if($('agent-badge-popout').open)desk.querySelector(`[data-badge-popout="${badgePopoutReturnFocus?.dataset.badgePopout}"][data-info-agent="${badgePopoutReturnFocus?.dataset.infoAgent}"]`)?.setAttribute('aria-expanded','true');
@@ -1031,7 +1020,7 @@ function renderCase() {
     button.tabIndex = selected ? 0 : -1;
   });
   $("tab-content").setAttribute("aria-labelledby", state.tab.startsWith("agent-") ? "agent-heading" : `tab-${state.tab}`);
-  $("tab-content").innerHTML = renderTab(state.current, state.tab, state.supplier, { workflowExpanded: state.workflowExpanded, motion: state.motion, person: state.person, preferences: state.preferences?.values, health: {...state.health, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
+  $("tab-content").innerHTML = renderTab(state.current, state.tab, state.supplier, { motion: state.motion, person: state.person, preferences: state.preferences?.values, health: {...state.health, ai_assistance:state.tab==='agent-research'?state.current.research_assistance:state.current.ai_assistance, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
   restoreOfferReviewForm();
   const conversation=$("research-conversation-scroll")||$("agent-conversation-scroll");
   if(conversation) {
@@ -1121,7 +1110,7 @@ function openDesk(navigate = true) {
   if (navigate && !canNavigate()) return;
   ++state.openEpoch;
   if (navigate) {state.deskAgent = "all";state.agentRosterVisible=false;}
-  state.current = null; state.supplier = null; state.workflowExpanded = false; state.dirty = false;
+  state.current = null; state.supplier = null; state.dirty = false;
   showPage("desk"); renderDesk({ playFalcon: true }); updateUrl(navigate ? "push" : "replace");
   if (sharedSearchVisible() && getSavedSearch().active()) getSavedSearch().submit();
   window.scrollTo(0, 0);
@@ -1136,7 +1125,7 @@ function openIntroduction(navigate = true, guide = null) {
   const guideParams = new URLSearchParams(location.search);
   state.agentGuide = guide || (!navigate && guideParams.get('section') === 'agents' ? resolveAgentGuide(guideParams) : null);
   showPage('about');
-  $('introduction-workspace').innerHTML = renderIntroduction({principal:state.session?.principal,appearance:document.documentElement.dataset.appearance,guide:state.agentGuide});
+  $('introduction-workspace').innerHTML = state.agentGuide ? renderAgentGuide(state.agentGuide) : renderIntroduction({principal:state.session?.principal,appearance:document.documentElement.dataset.appearance});
   syncWorkspaceAppearance();
   updateUrl(navigate ? 'push' : 'replace');
   window.scrollTo(0, 0);
@@ -1442,20 +1431,20 @@ async function refreshPortfolio({ preserve = true, append = false } = {}) {
   }
 }
 async function expandPortfolioRecord(id) {
+  if(state.portfolioExpanded?.id===id&&!state.portfolioExpanded.error){$('portfolio-record-heading')?.scrollIntoView({block:'start'});return;}
   if(!canNavigate())return;
   const page=inlinePortfolioCase()?state.portfolioContext.page:state.page;
   if(!PORTFOLIO_PAGES.has(page))return;
-  const same=state.portfolioExpanded?.id===id;
   if(inlinePortfolioCase()){$('workspace-content').append($('case-workspace'));state.portfolioContext=null;state.current=null;showPage(page);updateUrl('replace');}
   state.dirty=false;
   const item=(state.portfolioData?.items||state.portfolioSummary?.items||[]).find(x=>x.id===id);
   if(!item)return;
-  state.portfolioExpanded=same?null:{id,loading:true};renderPortfolioPage();
-  if(same)return;
+  state.portfolioExpanded={id,loading:true};renderPortfolioPage();
   const selected=state.portfolioExpanded,epoch=state.openEpoch;
   try {const caseData=await api.getCase(item.case_id||item.id);if(selected!==state.portfolioExpanded||epoch!==state.openEpoch)return;selected.caseData=caseData;}
   catch(error){if(selected!==state.portfolioExpanded||epoch!==state.openEpoch)return;selected.error=error.message;}
   selected.loading=false;renderPortfolioPage();
+  const heading=$('portfolio-record-heading');heading?.focus({preventScroll:true});heading?.scrollIntoView({block:'start'});
 }
 async function openPortfolioTools(tab) {
   if(!canNavigate())return;
@@ -1890,7 +1879,6 @@ async function openCase(id, requested = "desk", navigate = true, supplierId = nu
   state.tab = aliases[requested] || requested;
   if (!TABS.includes(state.tab)) state.tab = "desk";
   state.supplier = supplierId || (sameCase ? state.supplier : null);
-  state.workflowExpanded = sameCase ? state.workflowExpanded : false;
   try {
     showPage("case"); renderCase(); updateUrl(navigate ? "push" : "replace");
     await transition?.open();
@@ -1933,7 +1921,6 @@ function showRecordUnavailable(error) {
   state.current = null;
   state.supplier = null;
   state.recordTarget = null;
-  state.workflowExpanded = false;
   state.dirty = false;
   showPage("unavailable");
   $("global-error").hidden = true;
@@ -1950,16 +1937,15 @@ function revealRecordTarget(target) {
   }
   const selector=target.kind==='quotation'?`[data-quotation-id="${CSS.escape(target.quotation_id)}"]`:target.kind==='reply'?`[data-message-id="${CSS.escape(target.message_id)}"]`:'#supplier-detail h2';
   const node=$('tab-content').querySelector(selector);
-  if(node){for(let p=node.parentElement;p&&p!==$('tab-content');p=p.parentElement)if(p.tagName==='DETAILS')p.open=true;node.setAttribute('tabindex','-1');node.scrollIntoView({block:'center'});node.focus({preventScroll:true});}
+  if(node){node.setAttribute('tabindex','-1');node.scrollIntoView({block:'center'});node.focus({preventScroll:true});}
   else $('workspace-title').focus({preventScroll:true});
 }
 function revealCaseSection(id) {
   const target = $(id);
   if (!target) return;
-  for (let node = target; node && node !== $("case-workspace"); node = node.parentElement) {
-    if (node.tagName === "DETAILS") node.open = true;
-  }
+  target.setAttribute("tabindex", "-1");
   target.scrollIntoView({ block: "start" });
+  target.focus({ preventScroll: true });
 }
 
 function workScroll(id) {const root=$(id);return root?.querySelector?.('.sheet-viewport')||root;}
@@ -1968,6 +1954,7 @@ function captureView() {
   const active = document.activeElement;
   return {
     scrollY: window.scrollY,
+    conversationDrafts: ['agent-conversation-form','research-prepare-form'].map(id=>$(id)).filter(form=>form?.elements?.message).map(form=>({id:form.id,message:form.elements.message.value,requestKey:form.dataset.requestKey,unsaved:form.dataset.unsaved})),
     researchScroll: $('research-conversation-scroll') ? {
       top:$('research-conversation-scroll').scrollTop,
       bottom:$('research-conversation-scroll').scrollHeight-$('research-conversation-scroll').scrollTop-$('research-conversation-scroll').clientHeight<48,
@@ -1985,19 +1972,18 @@ function captureView() {
       sourceJob:$('agent-inspection-content').querySelector?.('[data-saved-job]')?.dataset?.savedJob,
     } : null,
     researchSelected: [...$("tab-content").querySelectorAll("[data-research-select]:checked")].map(node=>node.dataset.researchSelect),
-    details: [...$("tab-content").querySelectorAll("details")].map((item, index) => ({ id: item.id, summary: item.querySelector(":scope > summary")?.textContent, index, open: item.open, autoArea: item.dataset.areaNeeded === "true" })),
     focus: active?.id ? { kind: "id", value: active.id } : active?.name ? { kind: "name", value: active.name } : active?.dataset?.action ? { kind: "action", value: active.dataset.action } : null,
   };
 }
 function restoreView(view) {
   if (!view) return;
+  for(const draft of view.conversationDrafts||[]){
+    const form=$(draft.id);if(!form)continue;form.elements.message.value=draft.message;
+    if(draft.requestKey)form.dataset.requestKey=draft.requestKey;
+    if(draft.unsaved)form.dataset.unsaved=draft.unsaved;sizeChatInput(form.elements.message);
+  }
   for(const node of $("tab-content").querySelectorAll("[data-research-select]")) node.checked = view.researchSelected?.includes(node.dataset.researchSelect) || false;
   updateResearchSelection();
-  const details = [...$("tab-content").querySelectorAll("details")];
-  for (const item of view.details) {
-    const node = item.id ? $(item.id) : details.find(node=>node.querySelector(":scope > summary")?.textContent===item.summary);
-    if (node && !(item.autoArea && item.open && node.dataset.areaNeeded !== "true")) node.open = item.open;
-  }
   if(view.researchScroll && $('research-conversation-scroll')) {
     const saved=view.researchScroll, conversation=$('research-conversation-scroll');
     if(saved.section)openWorkSection($('research-work-scroll'),saved.section,{focus:false});
@@ -2028,6 +2014,11 @@ async function refreshCurrent({ preserve = true } = {}) {
   if(inlinePortfolioCase())state.portfolioExpanded.caseData=data;
   renderCase(); restoreView(view); updateUrl("replace"); await refreshCases({ silent: true });
 }
+async function refreshAiSetup() {
+  const otherEdits=[...$("tab-content").querySelectorAll('[data-unsaved="true"]')].some(node=>!['agent-conversation-form','research-prepare-form'].includes(node.id));
+  if(otherEdits){toast('AI setup checked. Save your other edits before refreshing the case.');return;}
+  await refreshCurrent();
+}
 async function mutation(button, container, operation) {
   if (state.busy) return;
   const unsaved = [...$("tab-content").querySelectorAll('[data-unsaved="true"]')];
@@ -2049,13 +2040,19 @@ async function mutation(button, container, operation) {
     if(pendingLabel)showAgentPending(pendingLabel,container?.id==='agent-conversation-form'?container.elements.message.value:'');
   }
   container?.querySelectorAll(".form-error,.generation-error").forEach((node) => (node.hidden = true));
-  try { await operation(); } catch (error) { showError(error, container); }
+  try { await operation(); } catch (error) {
+    if(error.aiAssistance && state.current){
+      const view=captureView();state.current[container?.id==='research-prepare-form'?'research_assistance':'ai_assistance']=error.aiAssistance;
+      renderCase();restoreView(view);container=$(container.id);
+    }
+    showError(error, container);
+  }
   finally {
     state.busy = false;
     clearResearchPending();
     clearAgentPending();
     controls.forEach(([node, disabled]) => { if (node.isConnected) node.disabled = disabled; });
-    if (button?.isConnected) { button.disabled = false; if(!chatSend)button.textContent = old; }
+    if (button?.isConnected) { button.disabled = controls.find(([node])=>node===button)?.[1]??false; if(!chatSend)button.textContent = old; }
     if(['agent-conversation-form','research-prepare-form'].includes(container?.id)) {
       const composer=document.querySelector(`#${container.id} textarea[name="message"]`);
       if(composer&&!composer.disabled)composer.focus({preventScroll:true});
@@ -2066,7 +2063,7 @@ async function createCase(payload, file) {
   const created = await api.createCase(payload);
   await openCase(created.id, "requirements", false);
   if (file?.size) {
-    try { await api.uploadDocument(created.id, file); await refreshCurrent(); $("requirements-editor").open = true; }
+    try { await api.uploadDocument(created.id, file); await refreshCurrent(); revealCaseSection("requirements-editor"); }
     catch (error) { showError(new Error(`The case is saved. Document upload failed: ${error.message} Retry from Evidence.`)); }
   }
   toast("Brief created. Review the structured requirements and unresolved questions.");
@@ -2091,7 +2088,6 @@ async function generate(button) {
     delete field.dataset.requestKey;
     await refreshCurrent();
     const updated = document.querySelector(`[data-generation="${field.dataset.generation}"]`);
-    if (updated?.closest("details")) updated.closest("details").open = true;
     updated?.querySelector("[data-draft-body]")?.focus();
     toast(result.status === "failed" ? "Generation did not complete. Saved text and edited drafts are retained." : "Draft ready for review. Commercial fields are unchanged.");
   });
@@ -2261,16 +2257,8 @@ async function contentClick(event) {
   }
   const action = button.dataset.action;
   if (action === "qualify") { await mutation(button, null, async () => { await api.qualify(state.current.id); await refreshCurrent(); toast("Supplier conditions checked against the current brief."); }); return; }
-  if (action === "toggle-workflow") {
-    const y = window.scrollY; state.workflowExpanded = !state.workflowExpanded;
-    $("case-workflow").outerHTML = renderWorkflow(state.current, { expanded: state.workflowExpanded, motion: state.motion });
-    if ($("case-workflow-detail")) $("case-workflow-detail").open = true;
-    window.scrollTo(0, y); $("case-workflow").querySelector('[data-action="toggle-workflow"]').focus({ preventScroll: true }); return;
-  }
   if (action === "open-workflow") {
-    if (!canNavigate()) return;
-    state.workflowExpanded = true;
-    renderCase();
+    if (!$("case-workflow")) await openCase(state.current.id, "desk");
     revealCaseSection("case-workflow");
     return;
   }
@@ -2280,12 +2268,10 @@ async function contentClick(event) {
   if (action === "open-activity") { revealCaseSection("case-activity"); return; }
   if (action === "generate") return generate(button);
   if (["apply-draft", "save-draft", "discard-draft"].includes(action)) {
-    const panel = button.closest("[data-draft]"); const field = button.closest("[data-generation]");
+    const panel = button.closest("[data-draft]");
     await mutation(button, panel, async () => {
       await api.updateDraft(state.current.id, panel.dataset.draft, { action: action.split("-")[0], body: panel.querySelector("textarea").value });
       await refreshCurrent();
-      const updated = document.querySelector(`[data-generation="${field.dataset.generation}"]`);
-      if (updated?.closest("details")) updated.closest("details").open = true;
       toast(action === "apply-draft" ? "Wording applied. No requirement was changed and no message was sent." : "Draft saved state updated.");
     }); return;
   }
@@ -2293,7 +2279,7 @@ async function contentClick(event) {
   if (action === "remove-requirement") { button.closest(".requirement-row").remove(); $("requirements-form").dataset.unsaved = "true"; state.editEpoch += 1; state.dirty = true; return; }
   if (action === "continue") { await mutation(button, null, async () => { await api.continue(state.current.id); await refreshCurrent(); toast("The case run is recorded. Routine work continues within the mandate."); }); return; }
   if (action === "compare") { await mutation(button, null, async () => { await api.compare(state.current.id); await openCase(state.current.id, "decision", false); toast("Comparison refreshed against current sources and requirements."); }); return; }
-  if (action === "controller") await mutation(button, null, async () => { const result = await api.controller(state.current.id); await refreshCurrent(); $("case-activity").open = true; toast(`${label(result.decision.response)} — ${result.decision.reason}`); });
+  if (action === "controller") await mutation(button, null, async () => { const result = await api.controller(state.current.id); await refreshCurrent(); revealCaseSection("case-activity"); toast(`${label(result.decision.response)} — ${result.decision.reason}`); });
 }
 function loadOfferReviewAttempt(caseId) {
   let raw;
@@ -2342,7 +2328,7 @@ async function contentSubmit(event) {
     if(form.id==='agent-conversation-form') {
       const requestKey=form.dataset.requestKey||crypto.randomUUID();form.dataset.requestKey=requestKey;
       await api.converse(id,form.dataset.agent,{message:data.get('message').trim(),supplier_id:form.dataset.supplier||null,request_key:requestKey});
-      delete form.dataset.requestKey;
+      delete form.dataset.requestKey;form.elements.message.value='';delete form.dataset.unsaved;
     } else if (form.id === "agent-brief-form") {
       const proposal = await api.interpretIntake({ description: data.get("description"), language: state.current.language || "en" });
       $("requirement-rows").innerHTML = proposal.requirements.map(item => requirementRow(item, state.current?.evidence || [])).join("");
@@ -2353,12 +2339,12 @@ async function contentSubmit(event) {
       editor.dataset.unsaved = "true";
       $("brief-proposal-notice").textContent = `${proposal.attribution?.label || "Brief proposal"}: review the proposed purchasing requirements, then save to confirm. ${(proposal.notice || "").replaceAll("before creating the case", "before saving the brief").replaceAll("before a case exists", "before the brief changes")}`;
       const review=$('agent-requirements-editor');
-      if(review){review.open=true;review.querySelector('summary').textContent='Review proposed requirements';workScroll('agent-work-scroll').scrollTop=0;}
+      if(review){review.querySelector('.record-section-heading').textContent='Review proposed requirements';workScroll('agent-work-scroll').scrollTop=0;}
       state.dirty = true; return;
     } else if(form.id==='research-prepare-form') {
       const requestKey=form.dataset.requestKey||crypto.randomUUID();form.dataset.requestKey=requestKey;
       await api.prepareResearch(id,{message:data.get('message').trim(),region_suggestion:data.get('region_suggestion')||'',max_requests:Number(data.get('max_requests')),minutes:Number(data.get('minutes')),request_key:requestKey});
-      delete form.dataset.requestKey;
+      delete form.dataset.requestKey;form.elements.message.value='';delete form.dataset.unsaved;
     } else if(form.id==='research-allowance-form') {
       const payload={action:'increase',reason:data.get('reason').trim(),max_requests:Number(data.get('max_requests')),additional_minutes:Number(data.get('additional_minutes'))};
       if(data.get('max_cost_aed'))payload.max_cost_aed=data.get('max_cost_aed');
@@ -2543,6 +2529,10 @@ function bindEvents() {
     if(inlinePortfolioCase()) {if(!canNavigate())return;const page=state.portfolioContext.page;state.portfolioContext=null;state.current=null;state.dirty=false;$('workspace-content').append($('case-workspace'));showPage(page);await refreshPortfolio({preserve:false});updateUrl('replace');return;}
     openDesk();
   });
+  aiSetup=bindAiSetup({api,getCase:()=>state.current,getTask:()=>state.tab==='agent-research'?'research_intake':'agent_conversation',refresh:refreshAiSetup,onError:showError,navigate:destination=>{
+    const url=destination==='budget'?`/?case=${encodeURIComponent(state.current.id)}&view=authority`:`/?view=settings&workspace=administration&section=${destination==='operations'?'operations':'integrations'}`;
+    window.open(url,'_blank','noopener');
+  }});
   $("new-request").addEventListener("click", () => { if (!state.busy) $("request-dialog").showModal(); });
   $("load-demo").addEventListener("click", (event) => loadDemo(event.currentTarget));
   $("secondary-workspace").addEventListener("click", async (event) => {
@@ -2617,9 +2607,7 @@ function bindEvents() {
     if(badgePopout){event.preventDefault();showBadgePopout(badgePopout);return;}
     if(await handleSavedSearchClick(event))return;
     const control = event.target.closest("button,[data-desk-region]"); if (!control) return;
-    if(control.hasAttribute("data-current-cases-more")){state.currentCasesExpanded=!state.currentCasesExpanded;renderDesk();$("command-case-list-more")?.focus({preventScroll:true});return;}
     if(control.dataset.agentConversations) {await openAgentConversations(control.dataset.agentConversations);return;}
-    if(control.dataset.agentMore) {toggleAgentRecords(control);return;}
     if(control.hasAttribute('data-agent-roster')) {await showAgentRoster();return;}
     if(control.dataset.agentNew) {
       if(inlineAgentCase())await openAgentConversations(control.dataset.agentNew);
@@ -2713,22 +2701,38 @@ function bindEvents() {
       event.preventDefault();const form=event.target,values=new FormData(form),button=event.submitter;
       if(state.busy)return;state.busy=true;button.disabled=true;
       const message=String(values.get('description')||'').trim(),stage=form.dataset.agent;
+      let createdId=null,firstRequestKey=null;
       api.createCase({title:String(values.get('title')||'').trim()||message.slice(0,100),auto_title:!String(values.get('title')||'').trim(),description:message,entry_agent:stage,category:'Unclassified purchasing need',jurisdiction:String(values.get('jurisdiction')||'').trim()||'Unconfirmed',language:'en',requirements:[],unresolved_questions:['Confirm purchasing requirements before conclusions about supplier fit.'],mandate:{allowed_actions:['compare_offers','draft_rfq'],allowed_recipients:[],max_follow_ups:0,max_negotiation_rounds:0,purchase_authority:false},completion:{minimum_qualified_suppliers:1,minimum_comparable_quotes:1}})
         .then(async created=>{
+          createdId=created.id;
           delete state.agentStartDrafts[stage]; form.reset();
           await openCase(created.id,`agent-${stage}`,false);
-          toast(state.health?.model_configured?'Task saved. Preparing the first reply…':'Task saved. AI is not connected; saving the request for review.');
+          const readiness=stage==='research'?state.current.research_assistance:state.current.ai_assistance;
+          if(readiness?.can_send!==true){
+            const composer=$(stage==='research'?'research-prepare-form':'agent-conversation-form');
+            if(composer){composer.elements.message.value=message;composer.dataset.unsaved='true';state.dirty=true;sizeChatInput(composer.elements.message);}
+            toast('Task saved. Review AI setup before sending; your wording is kept.');return;
+          }
+          firstRequestKey=crypto.randomUUID();
+          toast('Task saved. Preparing the first reply…');
           if(stage==='research') {
             if(state.health?.model_configured)showResearchPending('Interpreting your research request',message);
             $('research-prepare-form')?.querySelectorAll('button,input,textarea').forEach(node=>node.disabled=true);
-            await api.prepareResearch(created.id,{message,region_suggestion:'',max_requests:12,minutes:5,request_key:crypto.randomUUID()});
+            await api.prepareResearch(created.id,{message,region_suggestion:'',max_requests:12,minutes:5,request_key:firstRequestKey});
           } else {
             state.current.agent_conversations=[...(state.current.agent_conversations||[]),{agent:stage,message,status:'pending',created_at:new Date().toISOString()}];renderCase();
-            await api.converse(created.id,stage,{message,request_key:crypto.randomUUID()});
+            await api.converse(created.id,stage,{message,request_key:firstRequestKey});
           }
           await refreshCurrent();toast('Conversation saved. Review suggestions and use the agent tools when needed.');
         })
-        .catch(async error=>{if(state.current?.id && state.page==='case' && stage==='research')await refreshCurrent().catch(()=>{});showError(error,form.isConnected?form:null);}).finally(()=>{state.busy=false;clearResearchPending();if(button.isConnected)button.disabled=false;});return;
+        .catch(async error=>{
+          if(createdId&&state.current?.id===createdId&&state.page==='case'){
+            await refreshCurrent().catch(()=>{});
+            const composer=$(stage==='research'?'research-prepare-form':'agent-conversation-form');
+            if(composer){composer.elements.message.value=message;composer.dataset.unsaved='true';if(firstRequestKey)composer.dataset.requestKey=firstRequestKey;state.dirty=true;sizeChatInput(composer.elements.message);}
+          }
+          showError(error,form.isConnected?form:null);
+        }).finally(()=>{state.busy=false;clearResearchPending();if(button.isConnected)button.disabled=false;});return;
     }
   });
   $("tab-content").addEventListener("keydown",event=>{if(event.key==='Escape'&&!$('research-inline-inspection')?.hidden&&$('research-inline-inspection')){event.preventDefault();closeResearchInspection();}});
@@ -2891,7 +2895,7 @@ async function poll() {
     const fresh = await api.getCase(caseId);
     if (state.current?.id !== caseId || state.openEpoch !== epoch) return;
     if (state.busy) return;
-    const changed = JSON.stringify(fresh.agent_conversations) !== JSON.stringify(state.current.agent_conversations) || JSON.stringify(fresh.research) !== JSON.stringify(state.current.research) || fresh.context_fingerprint !== state.current.context_fingerprint || JSON.stringify(fresh.run) !== JSON.stringify(state.current.run) || fresh.latest_decision_package?.id !== state.current.latest_decision_package?.id || JSON.stringify(fresh.drafts) !== JSON.stringify(state.current.drafts) || JSON.stringify(fresh.messages) !== JSON.stringify(state.current.messages) || JSON.stringify(fresh.quotations) !== JSON.stringify(state.current.quotations);
+    const changed = JSON.stringify(fresh.ai_assistance)!==JSON.stringify(state.current.ai_assistance) || JSON.stringify(fresh.research_assistance)!==JSON.stringify(state.current.research_assistance) || JSON.stringify(fresh.agent_conversations) !== JSON.stringify(state.current.agent_conversations) || JSON.stringify(fresh.research) !== JSON.stringify(state.current.research) || fresh.context_fingerprint !== state.current.context_fingerprint || JSON.stringify(fresh.run) !== JSON.stringify(state.current.run) || fresh.latest_decision_package?.id !== state.current.latest_decision_package?.id || JSON.stringify(fresh.drafts) !== JSON.stringify(state.current.drafts) || JSON.stringify(fresh.messages) !== JSON.stringify(state.current.messages) || JSON.stringify(fresh.quotations) !== JSON.stringify(state.current.quotations);
     if (!changed) return;
     if (state.dirty) { $("refresh-notice").hidden = false; return; }
     const view = captureView(); state.motion = observedMotion(state.current, fresh);

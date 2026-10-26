@@ -43,6 +43,20 @@ test('both map views retain all seven region choices and use distinct accessible
   assert.match(html,/aria-haspopup="dialog"/);
 });
 
+test('map assignments reuse personal portraits in both views and preserve role-symbol choices',()=>{
+  const html=renderSourcingDesk([],{mode:'scenario',preferences:{agent_personas:{brief:'gen-7',research:'role'}}});
+  const markers=[...html.matchAll(/<foreignObject class="regional-map-agent-object"[\s\S]*?<\/foreignObject>/g)].map(match=>match[0]);
+  assert.equal(markers.length,10);
+  const briefs=markers.filter(marker=>marker.includes('data-desk-agent="brief"'));
+  assert.equal(briefs.length,2);
+  for(const marker of briefs) assert.match(marker,/saqr-maryam\.webp/);
+  for(const marker of markers.filter(marker=>marker.includes('data-desk-agent="research"'))) {
+    assert.doesNotMatch(marker,/<img/);
+    assert.match(marker,/◎/);
+  }
+  assert.doesNotMatch(renderSourcingDesk([]),/class="regional-map-agent-object"/);
+});
+
 test('failed loading cannot masquerade as a successful first visit',()=>{
   const html=renderSourcingDesk([],{},'Connection unavailable');
   assert.doesNotMatch(html,/Start with what you need|Create your first case/);

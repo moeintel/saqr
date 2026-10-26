@@ -18,6 +18,10 @@ An authenticated request to the remote provider's model listing succeeded and li
 
 ## Current evidence
 
+The 27 October interface audit replaces content disclosures and five-row “show more” gates with visible sections across the native app. Existing tabs, permission checks and confirmation controls remain in place; historical source bytes, course-map choices and proposal exports are preserved. This is an interface change and grants no operating authority.
+
+The 26 October Desk presentation update aligns the regional map with the workspace theme, places activity and cases below it, and keeps the whole map visible through 150% zoom. Assignment markers reuse personal agent portraits. This changes presentation only; recorded execution state and operating permissions are unchanged.
+
 The navigation repair serves the course map and its published source/assets on the app's origin and restores compatibility URLs for existing PDFs and project sources. Source responses use the existing authenticated API boundary. Historical records, export bytes, course coverage and saved choices are preserved; this source change does not restart the running local instance or establish container/target-host validation.
 
 The five-agent guide is integrated into About, with one explanation and one architecture view for the team and each specialist. Settings uses the same guide. The six maps use the locked 21 October architecture style, and the AI project entry opens the app page in the same tab. This is a presentation change; collection, supplier messaging, purchases, permissions and research results are unchanged. [Bounded approval](governance/implementation/native-five-agent-guide-2026-10-24/APPROVAL.json).
@@ -60,3 +64,5 @@ The 40-episode split and 240 main runs remain unchanged. The separate GPU test i
 ## Historical evidence
 
 The [old status page](archive/2026-10-23-before-whole-system-cleanup/docs/implementation-status.md) retains its earlier tables and exact hashes as history. The [methods/results page](assessments/ai_in_production/methods-and-results.md) separates old zero-model replay from the later real-model functional result. No locked proposal or prior export is rewritten by this status cleanup.
+
+The 26 October AI assistance repair adds case-specific setup checks before chat admission, an explicit existing-permission review UI and editable draft retention. Missing pricing is reported as setup rather than exhausted budget. Known local blockers create no new chat turn or model-call record; existing failed attempts and uncertain accounting remain intact. This is software behavior, not a new provider-data approval, dispatch resumption or model trial.

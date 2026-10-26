@@ -11,7 +11,7 @@ TITLE = '20 laptops, 2 mice and 2 keyboards'
 def new_task(repository, agent='brief', auto=True):
     return repository.create_case(title=MESSAGE, description=MESSAGE, category='Unclassified purchasing need',
         jurisdiction='Unconfirmed', language='en', mandate={'allowed_actions': [], 'purchase_authority': False},
-        completion={}, requirements=[], unresolved=[], entry_agent=agent, auto_title=auto)
+        completion={}, requirements=[], unresolved=[], entry_agent=agent, auto_title=auto, data_label="development_fixture")
 
 
 class TitleModel(ReplayModelService):

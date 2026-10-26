@@ -1,4 +1,4 @@
-import {snapshot as historicalSnapshot} from './helpers/historical-files.js';
+import {snapshot as historicalSnapshot, beforeAiSetup} from './helpers/historical-files.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,existsSync,lstatSync,readlinkSync} from 'node:fs';
@@ -19,7 +19,7 @@ const atAlignment=n=>readBeforeDocumentationCleanup(new URL(n,root));
 const json=n=>JSON.parse(read(n));
 const hash=b=>createHash('sha256').update(b).digest('hex');
 // The dated map retains its original source cutoff after navigation-only guide updates.
-const mapCutoffBytes=name=>read(['docs/architecture.md','docs/runbook.md'].includes(name)?'docs/history/reviews/2026-10-25-ai-project-integration/before/'+name:['AGENTS.md','docs/implementation-status.md'].includes(name)?'docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/'+name:name);
+const mapCutoffBytes=name=>['web/src/comparisons/table.js','web/src/components/usage-analyst.js','backend/src/saqr/model_service/service.py','backend/src/saqr/controls/provider_data.py','backend/src/saqr/controls/operations.py','backend/src/saqr/api/app.py'].includes(name)?beforeAiSetup(name):read(['docs/architecture.md','docs/runbook.md'].includes(name)?'docs/history/reviews/2026-10-25-ai-project-integration/before/'+name:['AGENTS.md','docs/implementation-status.md'].includes(name)?'docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/'+name:name);
 const gov='docs/governance/implementation/master-map-alignment-2026-10-24/';
 test('historical Master/map alignment retains exact approved successors and locked sources',()=>{
  const scope=json(gov+'SCOPE.json');
