@@ -26,21 +26,35 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
   const root=host.shadowRoot||host.attachShadow({mode:'open'});
   const style=document.createElement('style');
   style.textContent=css+`
-:host{--body-size:var(--project-body-size,13px);--cell-heading-size:var(--project-section-size,15px);--subheading-size:var(--project-body-size,13px)}
-:is(.topic-row,.topic-subrow)>:is(.current-cell,.recommend-cell,.value-cell){--body-size:var(--project-body-size,13px)}
-.unified-plan-cell .decision-brief .omission-decision .excluded-concept,.omission-decision>.cell-notes>.band-heading{font-size:var(--body-size)}
-.unified-plan-cell .addition-decision :is(.tradeoff-pro,.tradeoff-con){font-size:var(--project-support-size,11px)}
+/* One app-sized hierarchy, including the original stylesheet's local overrides. */
+:host{--body-size:var(--project-support-size,11px);--cell-heading-size:var(--project-label-size,12px);--subheading-size:var(--project-support-size,11px)}
+#course-map :is(.topic-row,.topic-subrow)>:is(.current-cell,.recommend-cell,.value-cell){--body-size:var(--project-support-size,11px)}
+#course-map :is(thead th,.cell-lead,.week-topic){font-size:var(--cell-heading-size)}
+#course-map :is(.status-prefix,.label-gap,.decision-title,.band-heading,.omission-heading,.cell-label,.label-done,.tradeoff-pro,.tradeoff-con){font-size:var(--subheading-size)}
+#course-map .excluded-concept{font-size:var(--body-size)}
+#course-map .week-label>a>span{font-size:var(--subheading-size)}
+#course-map .week-label>a>strong{font-size:calc(var(--cell-heading-size) * 2)}
+#course-map .concept-heading>.topic-icon{margin:6px 0 0}
 :host{display:block;min-width:0}:host(.resizing-columns),:host(.resizing-columns) *{cursor:col-resize!important;user-select:none!important}[hidden]{display:none!important}header{position:static!important}.reading-nav{top:var(--course-top,0px)}thead th{top:calc(var(--course-top,0px) + var(--sticky-stack))}.week-label{top:calc(var(--course-top,0px) + var(--sticky-stack) + var(--head-height) + 16px)}[id]{scroll-margin-top:calc(var(--course-top,0px) + var(--sticky-stack) + var(--head-height) + 16px)}.topic-row[data-current-anchor]>td{box-shadow:inset 0 2px var(--burgundy)}
-.course-map-records{margin-top:16px}.coverage-summary>header{padding-inline:0}.course-topic-navigation{display:flex;align-items:center;gap:8px;padding:8px 0 0;margin-top:6px;border-top:1px solid var(--rule,#d6d8d5);font-size:12px;color:#173b57}
-.course-topic-navigation label{font-weight:600;white-space:nowrap}.course-topic-navigation select{flex:1;min-width:0;max-width:460px;height:30px;padding:3px 8px;border:1px solid #d6d8d5;border-radius:2px;background:#fbf9f4;color:#173b57;font:inherit}
-.course-topic-navigation button{min-height:30px;padding:3px 9px;border:1px solid #d6d8d5;border-radius:2px;background:#fbf9f4;color:#742d3e;font:600 11px/1.4 SaqrCourse,Arial,sans-serif;white-space:nowrap;cursor:pointer}
-.course-topic-navigation button:disabled{color:#6d6b67;opacity:.5;cursor:default}.course-topic-navigation :is(button,select):focus-visible{outline:2px solid #742d3e;outline-offset:2px}.course-topic-position{font:11px/1.4 SFMono-Regular,Menlo,monospace;white-space:nowrap}
+.course-map-records{margin-top:16px}.coverage-summary>header{padding-inline:0}
+.reading-nav{padding:8px 24px}
+.course-topic-navigation{display:flex;align-items:center;gap:10px;max-width:720px;color:var(--navy);font-size:var(--body-size)}
+.course-topic-navigation label{font-size:10px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
+.course-topic-navigation select{flex:1;min-width:0;height:34px;padding:5px 10px;border:1px solid var(--rule);border-radius:3px;background:var(--ivory);color:var(--navy);font:inherit;cursor:pointer}
+.course-topic-controls{display:flex;align-items:center;gap:2px;padding:2px;border:1px solid var(--rule);border-radius:3px;background:var(--ivory)}
+.course-topic-navigation button{display:grid;place-items:center;width:28px;height:28px;padding:0;border:0;border-radius:2px;background:transparent;color:var(--burgundy);font:16px/1 SaqrCourse,Arial,sans-serif;cursor:pointer}
+.course-topic-navigation button:hover:not(:disabled){background:var(--cream)}
+.course-topic-navigation button:disabled{color:var(--muted);opacity:.35;cursor:default}.course-topic-navigation :is(button,select):focus-visible{outline:2px solid var(--burgundy);outline-offset:2px}.course-topic-position{min-width:58px;text-align:center;font:10px/1.4 SFMono-Regular,Menlo,monospace;white-space:nowrap}
 @media(min-width:961px){#course-map table{min-width:min(800px,100%)}}
 @media(max-width:600px){.course-topic-navigation{flex-wrap:wrap}.course-topic-navigation select{flex-basis:70%}}`;
   const surface=document.createElement('div');surface.id='course-surface';
   surface.append(...[...original.body.childNodes].map(node=>document.importNode(node,true)));
   // The native reader owns navigation and column sizing; source scripts stay inert.
   surface.querySelectorAll('script').forEach(node=>node.remove());
+  for(const concept of surface.querySelectorAll('.concept-body')){
+    const title=concept.querySelector('[data-field="course-title"]'),icon=concept.querySelector('.topic-icon');
+    if(title&&icon)title.after(icon);
+  }
   for(const node of surface.querySelectorAll('[src],image[href]')){
     const attr=node.hasAttribute('src')?'src':'href';node.setAttribute(attr,courseMapAssetUrl(node.getAttribute(attr),location.origin));
   }
@@ -51,27 +65,22 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
   }
   root.replaceChildren(style,surface);
   const header=root.querySelector('header'),nav=root.querySelector('.reading-nav'),head=root.querySelector('thead');
-  const groups=[...root.querySelectorAll('tbody[data-week-start]')],links=[...root.querySelectorAll('.week-index-link')],notes=[...root.querySelectorAll('.topic-note[data-week-group]')];
+  const groups=[...root.querySelectorAll('tbody[data-week-start]')],notes=[...root.querySelectorAll('.topic-note[data-week-group]')];
   const rows=[...root.querySelectorAll('.topic-row[data-concept]')],ids=rows.map(row=>row.dataset.concept);
   // Keep the dated source notes intact, after the selected course table.
   const table=root.querySelector('#course-map table'),records=root.querySelector('#current-records');
   records.prepend(header);table.after(root.querySelector('.course-map-records'),records);
-  const courseIndexes=[...nav.querySelectorAll('.index-row')];
   const courseChoices=[...host.closest('[data-sourcing-workspace]').querySelectorAll('[data-course-choice]')];
   const navigator=document.createElement('div');navigator.className='course-topic-navigation';navigator.setAttribute('role','group');navigator.setAttribute('aria-label','Topic number navigation');
-  navigator.innerHTML='<label for="course-topic-number">Topic number</label><select id="course-topic-number"></select><button type="button" data-topic-direction="previous">← Previous</button><button type="button" data-topic-direction="next">Next →</button><span class="course-topic-position" aria-label="Position in the selected course"></span>';
+  navigator.innerHTML='<label for="course-topic-number">Topic</label><select id="course-topic-number"></select><div class="course-topic-controls"><button type="button" data-topic-direction="previous"><span aria-hidden="true">←</span></button><span class="course-topic-position" aria-label="Position in the selected course"></span><button type="button" data-topic-direction="next"><span aria-hidden="true">→</span></button></div>';
   const selector=navigator.querySelector('select'),previous=navigator.querySelector('[data-topic-direction="previous"]'),next=navigator.querySelector('[data-topic-direction="next"]'),position=navigator.querySelector('.course-topic-position');
-  nav.append(navigator);nav.setAttribute('aria-label','Course weeks and topic numbers');
+  nav.replaceChildren(navigator);nav.setAttribute('aria-label','Course topic navigation');
   let activeCourse='',activeIds=[],currentTopic=ids[0],scheduled=0,columnsMounted=false;
   function selectCourse(course){
     if(activeCourse===course)return;
     activeCourse=course;surface.dataset.course=course;
     for(const group of groups)group.hidden=group.dataset.course!==course;
     for(const note of notes)note.hidden=!groups.some(group=>group.id===note.dataset.weekGroup&&!group.hidden);
-    for(const index of courseIndexes){
-      const first=index.querySelector('[data-course-anchor]');
-      index.hidden=!groups.some(group=>group.id===first?.dataset.courseAnchor&&!group.hidden);
-    }
     for(const choice of courseChoices){
       if(choice.dataset.courseChoice===course)choice.setAttribute('aria-current','page');
       else choice.removeAttribute('aria-current');
@@ -86,10 +95,10 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
   }
   function showTopic(id){
     const state=courseTopicNavigation(activeIds,id);if(!state)return;
-    currentTopic=id;selector.value=id;position.textContent=(state.index+1)+' / '+activeIds.length;
+    currentTopic=id;selector.value=id;position.textContent=String(state.index+1).padStart(2,'0')+' / '+activeIds.length;
     previous.disabled=state.previous===null;next.disabled=state.next===null;
-    previous.textContent=state.previous?'← '+state.previous:'← Previous';next.textContent=state.next?state.next+' →':'Next →';
     previous.setAttribute('aria-label',state.previous?'Previous topic '+state.previous:'Previous topic');next.setAttribute('aria-label',state.next?'Next topic '+state.next:'Next topic');
+    previous.title=previous.getAttribute('aria-label');next.title=next.getAttribute('aria-label');
   }
   function goToTopic(id){const row=rows.find(item=>item.dataset.concept===id);if(row){history.pushState(null,'',courseMapRoute(row.id,row.dataset.course));restore();}}
   selector.addEventListener('change',()=>goToTopic(selector.value));
@@ -102,7 +111,6 @@ export async function mountOriginalCourseMap(host,source,expectedIds,sourceCss) 
     let current=visibleGroups[0];for(const group of visibleGroups){if(group.getBoundingClientRect().top<=boundary)current=group;else break;}
     if(visibleNotes[0]?.getBoundingClientRect().top<=boundary){let note=visibleNotes[0];for(const item of visibleNotes){if(item.getBoundingClientRect().top<=boundary)note=item;else break;}current=groups.find(group=>group.id===note.dataset.weekGroup)||current;showTopic(note.dataset.noteFor);}
     else{const weekRows=[...current.querySelectorAll('.topic-row')];let row=weekRows[0];for(const item of weekRows){if(item.getBoundingClientRect().top<=boundary)row=item;else break;}showTopic(row.dataset.concept);}
-    for(const link of links){if(link.dataset.courseAnchor===current.id)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current');}
   }
   function schedule(){if(!scheduled)scheduled=requestAnimationFrame(markWeek);}
   function measure(){
