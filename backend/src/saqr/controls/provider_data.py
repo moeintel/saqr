@@ -26,7 +26,8 @@ class ProviderDataPermissions:
     def __init__(self, repository):
         self.repository=repository;self.database=repository.database
 
-    def approve(self, *, case_id, provider_binding, tasks, approved_by, reason, hours=24, terms_confirmed=False):
+    def approve(self, *, case_id, provider_binding, tasks, approved_by, reason, hours=24, terms_confirmed=False,
+                expected_source_digest=None, expected_provider_binding=None):
         access=AccessService(self.database);principal=access.get_principal(approved_by)
         from saqr.storage.model_usage import TASK_AGENTS
         if not access.permits(principal,'data:approve')[0] or not access.permits(principal,'case:view',case_id)[0]:
@@ -38,6 +39,9 @@ class ProviderDataPermissions:
                 or type(hours) is not int or not 1<=hours<=168):
             raise ValueError('Name the receiving service, exact tasks, data/use/terms and a finite expiry')
         digest=source_digest(self.repository,case_id)
+        if ((expected_source_digest is not None and expected_source_digest != digest)
+                or (expected_provider_binding is not None and expected_provider_binding != provider_binding)):
+            raise ValueError('Case data or receiving service changed. Reopen AI setup and review the current details before approving.')
         ident='processing_'+uuid4().hex;expires=(datetime.now(UTC)+timedelta(hours=hours)).isoformat()
         with self.database.transaction() as con:
             principal=access.get_principal(approved_by)

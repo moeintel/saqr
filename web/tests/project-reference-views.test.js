@@ -22,7 +22,7 @@ test('all five project destinations are native panels with one selected tab on d
   assert.equal((html.match(/aria-selected="true"/g)||[]).length,1);
   assert.match(html,new RegExp('id="sourcing-tab-'+section+'"[^>]*aria-selected="true"'));
   assert.match(html,new RegExp('id="sourcing-panel-'+section+'"[^>]*(?<! hidden)>'));
-  assert.doesNotMatch(html,/project-reference-links|<iframe|<details class="(?:project-header-info|project-version-details|implementation-body-index|project-body-index)/);
+  assert.doesNotMatch(html,/project-reference-links|<iframe|<(?:details|summary)\b/);
   assert.doesNotMatch(html,/data-product-identity/);
   assert.match(html,/data-sourcing-tab="implementation"[^>]*><span>01<\/span> <strong>Project Proposal<\/strong>/);
   assert.match(html,new RegExp('data-proposal-subtitle'+(['agents','course-map'].includes(section)?' hidden':'')+'>AI that researches markets'));
@@ -117,7 +117,8 @@ test('the project sidebar keeps its existing status readable without a disclosur
  const project=renderWorkspaceNavigation({project:true});
  assert.doesNotMatch(project,/<details|<summary/);assert.match(project,/Runtime status is not checked/);
  assert.match(project,/Local workspace · sandbox mailbox/);assert.match(project,/id="load-demo" hidden/);
- assert.match(renderWorkspaceNavigation(),/<details class="workspace-details">/);
+ assert.doesNotMatch(renderWorkspaceNavigation(),/<details|<summary/);
+ assert.match(renderWorkspaceNavigation(),/data-record-section class="workspace-details"/);
 });
 
 

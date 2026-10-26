@@ -73,7 +73,7 @@ test('Connections is rendered once in the hero immediately after the avatar for 
   const hero=html.slice(html.indexOf('<header class="agent-lobby-head">'),html.indexOf('<div class="agent-conversation-toolbar">'));
   assert.ok(hero.includes('class="workspace-portrait"'));
   assert.ok(hero.indexOf('class="workspace-portrait"')<hero.indexOf('class="agent-desk-connections"'));
-  assert.match(hero,/data-badge-popout="connections"/);assert.ok(hero.includes(`data-info-agent="${agent.stage}"`));assert.match(hero,/Inspect agent connections/);assert.match(hero,/AI assistance/);assert.match(hero,/Configured/);
+  assert.match(hero,/data-badge-popout="connections"/);assert.ok(hero.includes(`data-info-agent="${agent.stage}"`));assert.match(hero,/Inspect agent connections/);assert.match(hero,/AI assistance/);assert.match(hero,/Provider set up/);
   assert.equal((html.match(/class="agent-desk-connections"/g)||[]).length,1);
   assert.doesNotMatch(html.slice(html.indexOf('<div class="agent-dashboard-grid">')),/agent-desk-connections/);
  }
@@ -88,7 +88,7 @@ test('routine lobby guidance uses unique accessible help while connection and wo
   assert.match(html,/class="saved-search-help agent-context-help"/);
   const visible=html.replace(/<span id="[^"]+" class="saved-search-hint" role="tooltip">[\s\S]*?<\/span>/g,'');
   assert.doesNotMatch(visible,/Opening saved work makes no AI request|Setup is checked when used|Chat replies are counted separately|Bring this specialist into a saved case/);
-  assert.match(visible,/AI assistance[\s\S]*Configured/);assert.match(visible,/Reply needs attention/);assert.match(visible,/<dt>need you<\/dt><dd>1<\/dd>/);
+  assert.match(visible,/AI assistance[\s\S]*Provider set up/);assert.match(visible,/Reply needs attention/);assert.match(visible,/<dt>need you<\/dt><dd>1<\/dd>/);
   assert.match(html,/Connections do not grant permission to act/);assert.ok(html.includes(agent.documents.replaceAll('&','&amp;')));
  }
 });
@@ -132,7 +132,7 @@ test('local conversation filtering keeps role-specific query state and shows emp
 });
 test('workspace shortcuts reveal their section without changing saved work or making a request',async()=>{
  const heading={setAttribute(){},focus(){this.focused=true;}};
- const target={id:'agent-method-brief',hidden:true,tagName:'DETAILS',open:false,getBoundingClientRect:()=>({top:400}),querySelector:()=>heading};
+ const target={id:'agent-method-brief',hidden:true,tagName:'SECTION',getBoundingClientRect:()=>({top:400}),querySelector:()=>heading};
  const pane={id:'agent-work-scroll',dataset:{},scrollTop:20,querySelectorAll:selector=>selector==='[data-sheet-view]'?[target]:[],querySelector:()=>pane};
  const content={hidden:true},inspection={hidden:false,dataset:{source:'saved-source'}};
  const nodes={'agent-method-brief':target,'agent-work-content':content,'agent-inline-inspection':inspection};
@@ -141,21 +141,21 @@ test('workspace shortcuts reveal their section without changing saved work or ma
  vm.runInContext(source+'\nthis.h={state,contentClick};',ctx);ctx.h.state.current=data;
  const button={dataset:{agentSection:'agent-method-brief'},closest:()=>pane};
  await ctx.h.contentClick({target:{closest:()=>button}});
- assert.equal(target.open,true);assert.equal(content.hidden,false);assert.equal(inspection.hidden,true);assert.equal(inspection.dataset.source,undefined);assert.equal(pane.scrollTop,0);assert.equal(target.hidden,false);assert.equal(pane.dataset.sheetView,target.id);assert.equal(heading.focused,true);
+ assert.equal(target.open,undefined);assert.equal(content.hidden,false);assert.equal(inspection.hidden,true);assert.equal(inspection.dataset.source,undefined);assert.equal(pane.scrollTop,0);assert.equal(target.hidden,false);assert.equal(pane.dataset.sheetView,target.id);assert.equal(heading.focused,true);
  assert.equal(ctx.h.state.current,data);
  assert.equal(conversationState({...data,conversation_activity:{brief:{updated_at:'2026-10-11T08:00:00Z'}},agent_activity:{brief:{updated_at:'2026-10-11T09:00:00Z'}}},'brief').stamp,'2026-10-11T08:00:00Z');
 });
 
 test('brief proposals reveal the editor for review without confirming a new requirement version',async()=>{
  const editor={elements:{unresolved_questions:{},correction_note:{}},dataset:{}};
- const summary={textContent:''},review={open:false,querySelector:()=>summary},work={scrollTop:300},notice={textContent:''},rows={innerHTML:''};
+ const summary={textContent:''},review={querySelector:()=>summary},work={scrollTop:300},notice={textContent:''},rows={innerHTML:''};
  const nodes={'requirements-form':editor,'agent-requirements-editor':review,'agent-work-scroll':work,'brief-proposal-notice':notice,'requirement-rows':rows};
  const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
  const ctx=vm.createContext({document:{getElementById:id=>nodes[id]},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],FormData:class{get(){return 'Two photographers for five hours each';}},api:{interpretIntake:async()=>({requirements:[{label:'Crew'}],unresolved_questions:[{question:'Which date?'}]})},requirementRow:()=>'<input>',});
  vm.runInContext(source+'\nmutation=async(button,form,operation)=>operation();this.h={state,contentSubmit};',ctx);ctx.h.state.current={...data,active_requirement_version:1};
  const form={id:'agent-brief-form',dataset:{unsaved:'true'},classList:{contains:()=>false}};
  await ctx.h.contentSubmit({preventDefault(){},target:form});
- assert.equal(review.open,true);assert.equal(summary.textContent,'Review proposed requirements');assert.equal(work.scrollTop,0);assert.equal(editor.dataset.unsaved,'true');assert.equal(ctx.h.state.dirty,true);assert.equal(ctx.h.state.current.active_requirement_version,1);
+ assert.equal(review.open,undefined);assert.equal(summary.textContent,'Review proposed requirements');assert.equal(work.scrollTop,0);assert.equal(editor.dataset.unsaved,'true');assert.equal(ctx.h.state.dirty,true);assert.equal(ctx.h.state.current.active_requirement_version,1);
  assert.equal(editor.elements.unresolved_questions.value,'Which date?');assert.match(notice.textContent,/save to confirm/);
 });
 
@@ -183,7 +183,7 @@ test('setup preserves the real working limits, explicit unknowns and existing co
  assert.match(renderAgentSetup(actions,'outreach',{mailbox:'sandbox'}),/Routine actions within case limits/);
  assert.match(renderAgentSetup(actions,'brief',{}),/Prepare and review/);
  assert.match(renderAgentSetup({...actions,status:'stopped'},'outreach',{}),/No sourcing work is running/);
- assert.match(renderAgentSetup(data,'research',{model_configured:true,search:{configured:false}}),/Configured[\s\S]*Web search[\s\S]*Not set up/);
+ assert.match(renderAgentSetup(data,'research',{model_configured:true,search:{configured:false}}),/Provider set up[\s\S]*Web search[\s\S]*Not set up/);
 });
 
 test('case rows retain factual area, time, one action and escaped titles',()=>{
@@ -214,7 +214,7 @@ test('handover, direct starts and saved jobs retain distinct case-linked meaning
  assert.match(html,/Started by you/);assert.match(html,/Handed over by Brief/);assert.match(html,/Handover ready/);
  assert.match(html,/<dt>cases<\/dt><dd>2<\/dd>/);assert.equal((html.match(/data-case="case_direct1234"/g)||[]).length,1);
  assert.match(html,/1 saved output inside this case/);assert.match(html,/RECT1234/);
- assert.match(html,/AI assistance/);assert.match(html,/Configured/);assert.match(html,/Web search/);assert.match(html,/Not set up/);
+ assert.match(html,/AI assistance/);assert.match(html,/Provider set up/);assert.match(html,/Web search/);assert.match(html,/Not set up/);
  assert.doesNotMatch(html,/human name|Start conversation →/);
  const unknown=renderAgentLobby([{...data,conversation_activity:{brief:{status:'succeeded'}}}],'brief');
  assert.match(unknown,/Starting source not recorded/);
@@ -287,16 +287,16 @@ test('saved outputs move inside their case and retain all original output IDs',(
  }
 });
 
-test('case work and inline picker each limit cases to five, regardless of output count',()=>{
+test('case work and inline picker expose every loaded case without a disclosure',()=>{
  for(const {stage} of AGENTS){
   const records=Array.from({length:8},(_,i)=>({...data,id:`case-${i}`,conversation_activity:{[stage]:{status:'succeeded',updated_at:data.updated_at}},agent_jobs:[{id:`job-${i}`,agent:stage,status:'complete',updated_at:data.updated_at}]}));
   const existing=records.map(item=>({...item,id:'existing-'+item.id,conversation_activity:{},agent_jobs:[]}));
   const html=renderAgentLobby([...records,...existing],stage);
   for(const kind of ['work','available']){
-   assert.ok(html.includes(`data-agent-more="${kind}" data-record-count="8" aria-expanded="false" aria-controls="${stage}-${kind}-records">Show more (3)`));
-   const start=html.indexOf(`id="${stage}-${kind}-records"`),end=html.indexOf(`data-agent-more="${kind}"`,start),section=html.slice(start,end);
-   assert.equal((section.match(/data-agent-record-index="\d+" hidden/g)||[]).length,3);
-   assert.equal((section.match(/data-agent-record-index="\d+"  /g)||[]).length,5);
+   assert.doesNotMatch(html,/data-agent-more|Show more|Show less/);
+   const start=html.indexOf(`id="${stage}-${kind}-records"`),end=html.indexOf('</ul>',start),section=html.slice(start,end);
+   assert.equal((section.match(/data-agent-record-index=/g)||[]).length,8);
+   assert.doesNotMatch(section,/<li[^>]*hidden/);
   }
   assert.doesNotMatch(renderAgentLobby(existing.slice(0,5),stage),/data-agent-more=/);
  }

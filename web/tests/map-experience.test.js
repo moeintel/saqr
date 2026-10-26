@@ -161,7 +161,7 @@ function resizeHarness() {
     addEventListener: (name, fn) => { events[name] = fn; }, removeEventListener: name => { delete events[name]; },
   };
   const grid = { style: panel.style, getBoundingClientRect: () => ({ width: 1100 }), getAnimations: () => [] };
-  const root = { querySelectorAll: () => [], getAnimations: () => [], querySelector: name => name === ".command-dashboard" ? grid : name === "[data-map-resize]" ? handle : null };
+  const root = { style: panel.style, querySelectorAll: () => [], getAnimations: () => [], querySelector: name => name === ".command-dashboard" ? grid : name === "[data-map-resize]" ? handle : null };
   const experience = createMapExperience({ readSize: () => null, saveSize: value => { saved.push(JSON.parse(value)); return true; }, now: () => 0 });
   return { experience, root, events, styles, saved, classes, attributes };
 }
@@ -266,11 +266,36 @@ function viewportHarness() {
     control.click = action => control.emit("click", { target: { closest: () => ({ dataset: { mapZoom: action } }) } });
     return control;
   });
-  const root = { querySelectorAll: selector => selector === ".regional-map" ? maps : controls };
+  const styles = new Map();
+  const root = { style: { setProperty: (name, value) => styles.set(name, value) }, querySelectorAll: selector => selector === ".regional-map" ? maps : controls };
   const camera = createMapViewport();
   const box = (index = 0) => maps[index].attributes.get("viewBox").split(" ").map(Number);
-  return { camera, root, maps, controls, box };
+  return { camera, root, maps, controls, box, styles };
 }
+
+test("zoom through 150% grows both views without cropping or panning away any region", () => {
+  const h = viewportHarness(); h.camera.connect(h.root);
+  for (const scale of [1, 1.25, 1.5]) {
+    assert.deepEqual(h.box(), [0, 0, 1000, 788]);
+    assert.deepEqual(h.box(1), h.box());
+    assert.equal(h.styles.get('--map-space-scale'), String(scale));
+    assert.equal(h.controls[1].parts.output.textContent, `${scale * 100}%`);
+    h.maps[0].emit('keydown', { key: 'ArrowRight' });
+    h.maps[0].emit('focusin', { target: { closest: () => ({ getBBox: () => ({ x: 900, y: 100, width: 40, height: 40 }) }) } });
+    assert.deepEqual(h.box(), [0, 0, 1000, 788]);
+    assert.equal(h.maps[0].dataset.zoomed, 'false');
+    if (scale < 1.5) h.controls[0].click('in');
+  }
+  h.camera.connect(h.root);
+  assert.equal(h.styles.get('--map-space-scale'), '1.5');
+  h.controls[1].click('in');
+  assert.ok(h.box()[2] < 1000);
+  assert.equal(h.maps[0].dataset.zoomed, 'true');
+  h.controls[1].click('fit');
+  assert.equal(h.styles.get('--map-space-scale'), '1');
+  assert.deepEqual(h.box(), [0, 0, 1000, 788]);
+  h.camera.stop();
+});
 
 test("map camera shares zoom, clamps bounds, survives rebuild and Full map resets both views", () => {
   const h = viewportHarness(); h.camera.connect(h.root);
@@ -293,11 +318,12 @@ test("map camera shares zoom, clamps bounds, survives rebuild and Full map reset
 });
 
 test("map drag suppresses accidental selection; clicks, cancellation and specialist buttons stay usable", () => {
-  const h = viewportHarness(); h.camera.connect(h.root); h.controls[0].click("in");
+  const h = viewportHarness(); h.camera.connect(h.root);
+  for (let i = 0; i < 4; i++) h.controls[0].click("in");
   const event = { button: 0, pointerId: 1, clientX: 100, clientY: 100 };
   h.maps[0].emit("pointerdown", event);
   h.maps[0].emit("pointermove", { ...event, clientX: 140 });
-  assert.equal(h.box()[0], 60);
+  assert.equal(h.box()[0], 85);
   assert.equal(h.maps[0].hasPointerCapture(1), true);
   h.maps[0].emit("pointerup", event);
   assert.equal(h.maps[0].emit("click").stopped, true);
@@ -320,9 +346,13 @@ test("map keyboard leaves child controls alone; plain scrolling works and modifi
   assert.equal(h.maps[0].emit("wheel", { deltaY: -1 }).prevented, false);
   h.maps[0].emit("wheel", { ctrlKey: true, deltaY: -1, clientX: 900, clientY: 700 });
   assert.equal(h.controls[1].parts.output.textContent, "110%");
-  assert.ok(h.box()[0] > 45); // Pointer anchored, rather than zooming around the centre.
+  assert.deepEqual(h.box(), [0, 0, 1000, 788]);
   h.maps[0].emit("keydown", { key: "+" });
   assert.equal(h.controls[0].parts.output.textContent, "135%");
+  h.maps[0].emit("keydown", { key: "+" });
+  h.maps[0].emit("wheel", { ctrlKey: true, deltaY: -1, clientX: 900, clientY: 700 });
+  assert.equal(h.controls[0].parts.output.textContent, "170%");
+  assert.ok(h.box()[0] > (1000 - h.box()[2]) / 2); // Higher zoom anchors at the pointer.
   h.maps[0].emit("keydown", { key: "Home" });
   assert.deepEqual(h.box(), [0, 0, 1000, 788]);
   h.camera.stop();

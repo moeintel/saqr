@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {agentGuide} from '../src/agents/guide-content.js';
-import {renderAgentGuide,resolveAgentGuide,agentGuideUrl} from '../src/agents/guide.js';
+import {renderAgentGuide,resolveAgentGuide,agentGuideUrl} from '../src/agents/guide-view.js';
 import {renderIntroduction} from '../src/introduction.js';
 import {renderSettingsCenter} from '../src/settings-center.js';
 import {workspaceHeading} from '../src/components/workspace-shell.js';

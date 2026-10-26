@@ -238,9 +238,7 @@
   const editorialPageFits=body=>body.scrollHeight<=body.clientHeight+1&&body.scrollWidth<=body.clientWidth+1;
   function restoreEditorialDocument(documentNode) {
     if(!documentNode?._a4SourceMarkup)return;
-    const open=[...documentNode.querySelectorAll('details')].map(item=>item.open);
     documentNode.innerHTML=documentNode._a4SourceMarkup;
-    documentNode.querySelectorAll('details').forEach((item,index)=>{if(index<open.length)item.open=open[index];});
     delete documentNode.dataset.a4PagesReady;
     delete documentNode.dataset.a4PageCount;
   }
@@ -481,7 +479,7 @@
         if(node.matches('table')&&node.tBodies.length){splitTable(node,()=>current,currentSection);return;}
         if(node.matches('ol,ul')&&node.children.length){splitList(node,()=>current,currentSection);return;}
         if(node.matches('figure')&&node.children.length){splitContainer(node,()=>current,currentSection);return;}
-        if(node.matches('.academic-journey,details')&&node.children.length){splitContainer(node,()=>current,currentSection);return;}
+        if(node.matches('.academic-journey,[data-record-section]')&&node.children.length){splitContainer(node,()=>current,currentSection);return;}
         current.append(node);if(!fits())node.classList.add('project-a4-oversize');return;
       }
       const trailingHeading=current.lastElementChild?.matches('h2,h3,h4,.section-title,[data-keep-with-next]')?current.lastElementChild:null;
@@ -633,7 +631,9 @@
     const data=window.MAAI_PRODUCTION_PROPOSAL;
     if(!data)return '<p>The AI in Production proposal could not be loaded. Reload the page to try again.</p>';
     if(data.format==='full-revised-draft'){
-      const sections=data.sections.map(section=>`<section class="proposal-section" data-production-section="${section.number}" aria-labelledby="production-proposal-section-${section.number}"><div class="section-title"><span class="number">${String(section.number).padStart(2,'0')}</span><h2 id="production-proposal-section-${section.number}" tabindex="-1">${esc(section.title)}</h2></div>${section.html}</section>`).join('');
+      // Keep the frozen source exact; its native reading projection exposes every note.
+      const visibleNotes=html=>html.replace(/<(\/?)(details|summary)(?=[\s>])/g,(_,closing,tag)=>closing?`</${tag==='details'?'section':'h3'}`:tag==='details'?'<section data-record-section':'<h3 class="record-section-heading"');
+      const sections=data.sections.map(section=>`<section class="proposal-section" data-production-section="${section.number}" aria-labelledby="production-proposal-section-${section.number}"><div class="section-title"><span class="number">${String(section.number).padStart(2,'0')}</span><h2 id="production-proposal-section-${section.number}" tabindex="-1">${esc(section.title)}</h2></div>${visibleNotes(section.html)}</section>`).join('');
       return `<article class="production-revised-draft" data-production-proposal-document data-production-revised-draft data-source-hash="${esc(data.sourceHash)}"><header class="opening"><p class="kicker">AI in Production · historical companion · frozen 24 October 2026</p><h1>${esc(data.assessmentTitle)}</h1><p>${esc(data.title)}</p><p class="small">${esc(data.status)} ${esc(data.exportStatus)}</p></header>${sections}<section class="references" aria-labelledby="production-proposal-section-12"><h2 id="production-proposal-section-12" tabindex="-1">References and requirement provenance</h2>${data.referencesHtml}</section></article>`;
     }
     return '<p>The AI in Production proposal format is unavailable. Use the active Project Proposal.</p>';
@@ -728,7 +728,7 @@
         ${supportingNavigation('academic')}${academicDocument(i,standalone)}
       </section>
       <section class="sourcing-panel sourcing-presentation-panel" role="tabpanel" id="sourcing-panel-presentation" aria-label="Sourcing presentation" tabindex="0" data-sourcing-panel="presentation" ${active==='presentation'?'':'hidden'}><div data-sourcing-deck></div></section>
-      <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-implementation" aria-labelledby="sourcing-tab-implementation" tabindex="0" data-sourcing-panel="implementation" ${active==='implementation'?'':'hidden'}>${window.MAAI_PROJECT_PRESENTATION.completeProposal(i,{inlineDocument:true})}${i.completeProposal.format==='approved-master-v2'?'':`<details class="sourcing-study sourcing-references"><summary>Supporting research references <span aria-hidden="true">+</span></summary><p>These sources inform the supporting study. They do not establish novelty or measured advantage.</p><ul>${i.sources.map(s=>`<li><a href="${esc(s.href)}">${esc(s.label)}</a></li>`).join('')}</ul></details>`}</section>
+      <section class="sourcing-panel" role="tabpanel" id="sourcing-panel-implementation" aria-labelledby="sourcing-tab-implementation" tabindex="0" data-sourcing-panel="implementation" ${active==='implementation'?'':'hidden'}>${window.MAAI_PROJECT_PRESENTATION.completeProposal(i,{inlineDocument:true})}${i.completeProposal.format==='approved-master-v2'?'':`<section data-record-section class="sourcing-study sourcing-references"><h3 class="record-section-heading">Supporting research references </h3><p>These sources inform the supporting study. They do not establish novelty or measured advantage.</p><ul>${i.sources.map(s=>`<li><a href="${esc(s.href)}">${esc(s.label)}</a></li>`).join('')}</ul></section>`}</section>
       <section class="sourcing-panel production-proposal-panel" role="tabpanel" id="sourcing-panel-production-proposal" aria-labelledby="sourcing-tab-appendix" tabindex="0" data-sourcing-panel="production-proposal" ${active==='production-proposal'?'':'hidden'}>${supportingNavigation('production-proposal')}${productionDocument()}</section>
       <section class="sourcing-panel nlp-proposal-panel" role="tabpanel" id="sourcing-panel-nlp-proposal" aria-labelledby="sourcing-tab-nlp-proposal" tabindex="0" data-sourcing-panel="nlp-proposal" ${active==='nlp-proposal'?'':'hidden'}>${nlpProposalDocument(i)}</section>
       <section class="sourcing-panel project-reference-view" role="tabpanel" id="sourcing-panel-agents" aria-labelledby="sourcing-tab-agents" tabindex="0" data-sourcing-panel="agents" ${active==='agents'?'':'hidden'}><div data-project-agent-guide></div></section>

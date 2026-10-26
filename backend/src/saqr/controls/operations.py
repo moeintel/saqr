@@ -119,6 +119,24 @@ class RuntimeControl:
         if not access.permits(principal,permission)[0]:raise PermissionError('The saved requesting account no longer permits this worker')
         return actor
 
+    def check_capacity(self, con, actor, kind, units, policy):
+        """Read the same capacity guards used by atomic admission; reserve nothing."""
+        active = list(con.execute("SELECT actor_id FROM runtime_operations WHERE state IN ('running','uncertain') AND kind!='case_queue'"))
+        if len(active) >= policy['shared_active'] or sum(r[0]==actor for r in active) >= policy['buyer_active']:
+            raise AdmissionDenied('Active or uncertain work occupies the account/shared capacity')
+        cutoff = (datetime.now(UTC)-timedelta(hours=24)).isoformat()
+        used = list(con.execute("SELECT actor_id,reserved_units,actual_units FROM runtime_operations WHERE kind='model' AND created_at>=?", (cutoff,)))
+        # Earlier calls retain their actual attribution or an unknown owner.
+        legacy = list(con.execute("SELECT requested_by,input_units,output_units FROM model_calls m WHERE created_at>=? AND dispatch_state='attempted' AND NOT EXISTS(SELECT 1 FROM runtime_operations o WHERE o.attempt_id=m.id)", (cutoff,)))
+        if kind=='model':
+            if any(r[1] is None or r[2] is None for r in legacy):
+                raise AdmissionDenied('Earlier model usage in this accounting window needs reconciliation')
+            shared = sum(int(r[2]) if r[2] is not None else r[1] for r in used) + sum(r[1]+r[2] for r in legacy)
+            buyer = sum(int(r[2]) if r[2] is not None else r[1] for r in used if r[0]==actor) + sum(r[1]+r[2] for r in legacy if r[0]==actor)
+            if (len(used)+len(legacy) >= policy['shared_calls_24h'] or sum(r[0]==actor for r in used+legacy) >= policy['buyer_calls_24h']
+                    or shared+units > policy['shared_units_24h'] or buyer+units > policy['buyer_units_24h']):
+                raise AdmissionDenied('The rolling 24-hour model work allowance is exhausted')
+
     def acquire(self, repository, *, kind, key, case_id=None, actor=None, units=0, queued=False, connection=None, job_table=None, job_id=None):
         actor = self.worker_actor(job_table,job_id) if job_table else actor_for(repository, case_id, actor)
         if not isinstance(key,str) or not 1 <= len(key) <= 240 or type(units) is not int or not 0 <= units <= 100000000:
@@ -137,21 +155,7 @@ class RuntimeControl:
             if queued:
                 self.require_pending(actor,con)
             else:
-                active = list(con.execute("SELECT actor_id FROM runtime_operations WHERE state IN ('running','uncertain') AND kind!='case_queue'"))
-                if len(active) >= policy['shared_active'] or sum(r[0]==actor for r in active) >= policy['buyer_active']:
-                    raise AdmissionDenied('Active or uncertain work occupies the account/shared capacity')
-                cutoff = (datetime.now(UTC)-timedelta(hours=24)).isoformat()
-                used = list(con.execute("SELECT actor_id,reserved_units,actual_units FROM runtime_operations WHERE kind='model' AND created_at>=?", (cutoff,)))
-                # Earlier calls retain their actual attribution or an unknown owner.
-                legacy = list(con.execute("SELECT requested_by,input_units,output_units FROM model_calls m WHERE created_at>=? AND dispatch_state='attempted' AND NOT EXISTS(SELECT 1 FROM runtime_operations o WHERE o.attempt_id=m.id)", (cutoff,)))
-                if kind=='model':
-                    if any(r[1] is None or r[2] is None for r in legacy):
-                        raise AdmissionDenied('Earlier model usage in this accounting window needs reconciliation')
-                    shared = sum(int(r[2]) if r[2] is not None else r[1] for r in used) + sum(r[1]+r[2] for r in legacy)
-                    buyer = sum(int(r[2]) if r[2] is not None else r[1] for r in used if r[0]==actor) + sum(r[1]+r[2] for r in legacy if r[0]==actor)
-                    if (len(used)+len(legacy) >= policy['shared_calls_24h'] or sum(r[0]==actor for r in used+legacy) >= policy['buyer_calls_24h']
-                            or shared+units > policy['shared_units_24h'] or buyer+units > policy['buyer_units_24h']):
-                        raise AdmissionDenied('The rolling 24-hour model work allowance is exhausted')
+                self.check_capacity(con, actor, kind, units, policy)
             ident = 'operation_' + uuid4().hex
             from saqr.model_service.lifecycle import execution_owner
             owner = None if queued else execution_owner(self.database.path)

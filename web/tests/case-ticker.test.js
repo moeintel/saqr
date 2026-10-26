@@ -12,34 +12,27 @@ const item=(extra={})=>({id:'case-a',title:'Laboratory equipment',category:'Lab 
 const records=count=>Array.from({length:count},(_,i)=>item({id:`case-${i}`,title:`Saved case ${i}`}));
 const ids=view=>[...view.markup.matchAll(/data-case="([^"]*)"/g)].map(m=>m[1]);
 
-test('zero through many cases show at most five and disclose the exact remaining count',()=>{
+test('zero through many cases expose every loaded record without mutating input',()=>{
  for(const count of [0,1,5,6,30]) {
   const saved=records(count),before=JSON.stringify(saved),view=currentCaseView(saved);
-  assert.equal(ids(view).length,Math.min(count,5));assert.equal(view.count,count);
-  assert.equal(view.moreHidden,count<=5);assert.equal(view.expanded,false);
-  if(count>5)assert.equal(view.moreText,`Show more (${count-5})`);
+  assert.equal(ids(view).length,count);assert.equal(view.count,count);
+  assert.equal(view.moreHidden,undefined);assert.equal(view.expanded,undefined);
+  assert.equal(view.moreText,undefined);
   if(!count)assert.match(view.markup,/No saved cases yet/);
   assert.equal(JSON.stringify(saved),before);
  }
 });
-test('Show more and Show less preserve saved order and current-case selection',()=>{
- const saved=records(10),expanded=currentCaseView(saved,{expanded:true,currentId:'case-8'});
- assert.equal(ids(expanded).length,10);assert.equal(expanded.moreText,'Show less');assert.equal(expanded.expanded,true);
- assert.deepEqual(ids(expanded),saved.map(c=>c.id));assert.match(expanded.markup,/data-case="case-8"[^>]*aria-current="page"/);
- const collapsed=currentCaseView(saved,{currentId:'case-8'});
- assert.deepEqual(ids(collapsed),saved.slice(0,5).map(c=>c.id));assert.equal(collapsed.expanded,false);
- assert.match(source,/data-current-cases-more[\s\S]*?state\.currentCasesExpanded=!state\.currentCasesExpanded;renderDesk\(\);\$\("command-case-list-more"\)\?\.focus\(\{preventScroll:true\}\)/);
-});
-test('refresh retains requested expansion while five or fewer hide the unneeded control',()=>{
- const expanded=currentCaseView(records(12),{expanded:true});assert.equal(ids(expanded).length,12);assert.equal(expanded.moreText,'Show less');
- const small=currentCaseView(records(4),{expanded:true});assert.equal(ids(small).length,4);assert.equal(small.moreHidden,true);assert.equal(small.expanded,false);
+test('all loaded cases preserve saved order and current-case selection',()=>{
+ const saved=records(10),view=currentCaseView(saved,{currentId:'case-8'});
+ assert.deepEqual(ids(view),saved.map(c=>c.id));assert.match(view.markup,/data-case="case-8"[^>]*aria-current="page"/);
+ assert.doesNotMatch(source,/data-current-cases-more|currentCasesExpanded/);
 });
 test('relocated case navigation retains real statuses and escaped titles and IDs',()=>{
  const saved=[item(),item({id:'b',status:'stopped'}),item({id:'c',run:{status:'waiting',stage:'outreach'}}),item({id:'d',run:{status:'running',stage:'research'}}),item({id:'e',run:{status:'blocked',stage:'brief'}}),item({id:'case-" onclick="bad()',title:'<script>bad</script>'})];
  const view=currentCaseView(saved,{expanded:true});
  for(const record of saved){assert.ok(view.markup.includes(escapeHtml(currentTitle(record))));assert.ok(view.markup.includes(escapeHtml(workState(record).label)));}
  assert.equal(ids(view).length,saved.length);assert.doesNotMatch(view.markup,/<script>| onclick="|inert|aria-hidden="true"/);
- assert.equal(currentCaseView(saved,{expanded:true,error:'offline'}).moreText,'Show less');
+ assert.equal(currentCaseView(saved,{error:'offline'}).count,saved.length);
 });
 test('New sourcing request remains visible on Command, specialist and portfolio pages',()=>{
  const nodes={},node=id=>nodes[id]??={setAttribute(){},hidden:false};
@@ -48,10 +41,11 @@ test('New sourcing request remains visible on Command, specialist and portfolio 
  for(const page of ['desk','case','cases','suppliers','quotations','knowledge','usage','about']){state.page=page;context.render();assert.equal(node('new-request').hidden,false);}
  assert.match(source,/\$\("new-request"\)\.addEventListener\("click", \(\) => \{ if \(!state.busy\) \$\("request-dialog"\)\.showModal\(\); \}\)/);
 });
-test('Current cases has accessible disclosure in Command and is absent from shared navigation',()=>{
+test('Current cases is a visible navigation list and is absent from the sidebar',()=>{
  const nav=renderWorkspaceNavigation(),html=renderSourcingDesk(records(10));
  assert.doesNotMatch(nav,/Current cases|id="case-list"|id="case-list-more"|case-list-motion/);
- assert.match(html,/id="command-case-list-more"[^>]*aria-controls="command-current-cases"[^>]*aria-expanded="false"/);
+ assert.doesNotMatch(html,/id="command-case-list-more"/);
+ assert.match(html,/id="command-current-cases" aria-label="Saved sourcing cases"/);
  assert.doesNotMatch(source,/bindSidebarCaseMotion|sidebarCaseMotion|toggleSidebarCases/);
  assert.doesNotMatch(navigation,/api\.|fetch\(|setInterval|setTimeout|requestAnimationFrame|persist|savePreference|\.sort\(/);
  assert.ok(html.indexOf('Recent activity')<html.indexOf('aria-label="Current cases"'));

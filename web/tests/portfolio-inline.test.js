@@ -9,10 +9,12 @@ const caseItem={id:'case-one',case_id:'case-one',title:'Recorded need',display_r
 const c={id:'case-one',title:'Recorded need',display_reference:'PR-032',description:'Original buyer wording.',category_version:1,requirements:{requirements:[]},suppliers:[],evidence:[],active_requirement_version:1};
 const payload={summary:{counts:{},data_class:'recorded'},data:{items:[caseItem],total:1}};
 
-test('rows retain stable references and category names below artwork; one fold opens inline',()=>{
+test('rows retain stable references and category names below artwork; selection opens a separate record view',()=>{
  const html=renderPortfolioWorkspace('cases',payload,{expanded:{id:'case-one',caseData:c},roles:['buyer']});
  assert.match(html,/PR-032/);assert.match(html,/src="\/src\/assets\/categories\/category-01.png" alt=""><small>Technology/);
- assert.match(html,/data-portfolio-record="case-one" aria-expanded="true"/);
+ assert.match(html,/data-portfolio-record="case-one" aria-current="true"/);
+ assert.doesNotMatch(html,/aria-expanded|portfolio-fold-case-one|⌃|⌄/);
+ assert.ok(html.indexOf('portfolio-selected-record')>html.indexOf('</article>'));
  assert.match(html,/Original buyer wording/);assert.match(html,/data-category-assignment/);
  assert.equal((html.match(/id="portfolio-case-slot"/g)||[]).length,1);
  assert.doesNotMatch(html,/data-case="case-one"|<iframe/);
@@ -31,10 +33,10 @@ const expansion=app.slice(app.indexOf('async function expandPortfolioRecord('),a
 function harness(fetcher,can=true){
  const state={page:'cases',openEpoch:1,dirty:false,portfolioData:{items:[caseItem,{...caseItem,id:'case-two',case_id:'case-two'}]}};
  let renders=0;
- const context={state,canNavigate:()=>can,inlinePortfolioCase:()=>false,PORTFOLIO_PAGES:new Set(['cases']),renderPortfolioPage:()=>renders++,api:{getCase:fetcher}};
+ const context={state,canNavigate:()=>can,inlinePortfolioCase:()=>false,PORTFOLIO_PAGES:new Set(['cases']),renderPortfolioPage:()=>renders++,api:{getCase:fetcher},$:()=>({focus(){},scrollIntoView(){}})};
  vm.runInNewContext(expansion+'this.expand=expandPortfolioRecord;',context);return {state,expand:context.expand,renders:()=>renders};
 }
-test('declining navigation preserves the existing fold and makes no read',async()=>{
+test('declining navigation preserves the existing selection and makes no read',async()=>{
  const h=harness(()=>{throw Error('Unexpected read');},false);h.state.dirty=true;h.state.portfolioExpanded={id:'old',draft:'Retain me'};
  await h.expand('case-one');assert.equal(h.state.portfolioExpanded.draft,'Retain me');assert.equal(h.state.dirty,true);assert.equal(h.renders(),0);
 });
@@ -43,7 +45,7 @@ test('late row reads cannot overwrite the newly selected record',async()=>{
  const first=h.expand('case-one');await h.expand('case-two');release({id:'case-one'});await first;
  assert.equal(h.state.portfolioExpanded.id,'case-two');assert.equal(h.state.portfolioExpanded.caseData.id,'case-two');assert.equal(h.state.portfolioExpanded.loading,false);
 });
-test('read failures keep the row open with an honest error',async()=>{
+test('read failures keep the selected record with an honest error',async()=>{
  const h=harness(()=>Promise.reject(Error('No case grant')));await h.expand('case-one');assert.equal(h.state.portfolioExpanded.error,'No case grant');assert.equal(h.state.portfolioExpanded.loading,false);
 });
 test('Settings has the reviewed hierarchy, contextual help and real category controls',()=>{
@@ -67,4 +69,9 @@ test('category actions open the existing controlled Settings dialog',async()=>{
  vm.runInNewContext('let settingsDialogContext;'+open+action+'this.action=handleSettingsAction;',context);
  await context.action({dataset:{settingsAction:'category-edit',id:'shared'}});
  assert.equal(dialog.open,true);assert.match(dialog.innerHTML,/value="Shared category"/);assert.match(dialog.innerHTML,/data-settings-form="category"/);assert.doesNotMatch(dialog.innerHTML,/category-remove/);
+});
+
+test('selecting the current record does not collapse it or discard its draft',async()=>{
+ const h=harness(()=>{throw Error('Unexpected read');});h.state.portfolioExpanded={id:'case-one',caseData:c};h.state.dirty=true;
+ await h.expand('case-one');assert.equal(h.state.portfolioExpanded.caseData,c);assert.equal(h.state.dirty,true);assert.equal(h.renders(),0);
 });

@@ -271,8 +271,8 @@ test("portfolio workspaces preserve source context and controlled empty states",
   }, {supplierView:'cases'});
   assert.match(supplierHtml, /Case-linked supplier record/);
   assert.match(supplierHtml, /data-portfolio-record="supplier-1"/);
-  assert.match(supplierHtml, /aria-controls="portfolio-fold-supplier-1"/);
-  assert.match(supplierHtml, /aria-expanded="false"/);
+  assert.match(supplierHtml, /data-portfolio-record="supplier-1" aria-current="false"/);
+  assert.doesNotMatch(supplierHtml, /aria-expanded|portfolio-fold-supplier-1/);
   assert.doesNotMatch(supplierHtml, /AI confidence|savings/i);
 
   const emptyHtml = renderPortfolioWorkspace("knowledge", {
@@ -558,7 +558,8 @@ test("case motion connects buyer outcome, supplier field and commercial outcome"
   assert.match(html, /BUYER OUTCOME/);
   assert.match(html, /SUPPLIER FIELD/);
   assert.match(html, /COMMERCIAL OUTCOME/);
-  assert.match(html, /Show detail/);
+  assert.doesNotMatch(html, /Show detail|Hide detail|toggle-workflow/);
+  assert.match(html, /class="workflow-detail"/);
   assert.doesNotMatch(html, /replay-journey|Replay recorded journey/);
   assert.match(html, /does not expose hidden reasoning/);
 });
@@ -583,7 +584,7 @@ test("case records expose direct paths to ACC, activity, agents and permitted kn
     interventions: [{ response: "retrieve", reason: "Missing current terms", created_at: "2026-10-06T12:00:00Z" }],
     reusable_knowledge: [{ supplier_name: "Northstar", claim_key: "lead_time", value: 9, observed_at: "2026-10-06T11:00:00Z", fresh: true }],
   }), "desk", null, { workflowExpanded: false, motion: {}, person: "mira", health: {} });
-  assert.match(html, /<details[^>]*id="case-workflow-detail"/);
+  assert.match(html, /<section data-record-section[^>]*id="case-workflow-detail"/);
   assert.match(html, /id="case-workflow"/);
   assert.match(html, /data-action="open-acc"/);
   assert.match(html, /data-action="open-activity"/);

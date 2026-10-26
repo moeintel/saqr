@@ -200,6 +200,9 @@ class ResearchFlow:
         prior = self.database.fetch_one('SELECT * FROM market_research WHERE case_id=?', (case_id,))
         if prior and prior['request_key'] == payload['request_key']:
             return research_view(self.repository, case_id)
+        if self.model.kind == 'live':
+            from saqr.model_service.readiness import require_assistance
+            require_assistance(self.repository, self.model, case_id, actor=principal_id, task='research_intake')
         if not prior:
             self.start(case_id, {'goal': payload['message'] if len(payload['message']) >= 10 else 'Research: ' + payload['message'],
                 'location': '', 'mode': 'overview', 'depth': 'standard', 'request_key': new_id('draft'),

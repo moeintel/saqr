@@ -16,7 +16,8 @@ test('badge setup signals distinguish configured, not configured and unknown; sa
   assert.equal(badgeConnections().model.state, 'Status unavailable');
   assert.equal(badgeConnections({model_configured:false}).model.state, 'Not set up');
   const configured = badgeConnections({model_configured:true, search:{configured:true}, mailbox:'sandbox', external_actions:'disabled'});
-  assert.equal(configured.model.state, 'Configured');
+  assert.equal(configured.model.state, 'Provider set up');
+  assert.equal(configured.model.tone, 'limited');
   assert.equal(configured.search.state, 'Configured');
   assert.equal(configured.mailbox.state, 'Test only');
   assert.match(configured.mailbox.text, /cannot send to real suppliers/);
@@ -52,7 +53,7 @@ test('Command presents one set of five specialists before the map in visual and 
     }
     if (view.agent) {
       assert.match(aboveMap, new RegExp(`data-focus-agent="${view.agent}"`));
-      assert.match(aboveMap, /aria-label="Collapse agent workspace"/);
+      assert.match(aboveMap, /aria-label="Return to Command"/);
     }
     assert.match(html.slice(dashboard), /data-action="expand-map"/);
     assert.match(html.slice(0,specialists), /data-action="new-request"/);
@@ -374,7 +375,7 @@ test('plug opens a local popout with its count and setup states, without navigat
   assert.match(popout,/id="badge-popout-heading"[^>]*>Connections/);
   assert.match(popout,new RegExp(`class="badge-mode-hint">${['research','outreach'].includes(agent.stage)?2:1}<`));
   assert.doesNotMatch(popout,/<details|<summary/);
-  assert.match(popout,/Configured/);
+  assert.match(popout,/Provider set up/);
   if(agent.stage==='research')assert.match(popout,/Not set up/);
   if(agent.stage==='outreach')assert.match(popout,/Test only/);
   assert.doesNotMatch(popout,/data-badge-settings|data-case=|data-badge-authority|href=/);

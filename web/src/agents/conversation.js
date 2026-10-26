@@ -22,8 +22,23 @@ export function renderMessage(stage,values,body,{buyer=false,label='',metadata='
 export function renderPending(label=replyWork,stage='research',values={}) {
   return `<article class="conversation-turn specialist-message agent-thinking" role="status" aria-live="polite">${replyIdentity(stage,values)}<div class="chat-content"><div class="chat-bubble agent-typing"><span class="typing-dots" aria-hidden="true"><i></i><i></i><i></i></span><strong>${e(label)}</strong></div></div></article>`;
 }
-export function renderChatInput({id,placeholder,disabled=false,value=''}) {
-  return `<div class="chat-input-shell"><textarea id="${e(id)}" name="message" required minlength="3" maxlength="4000" rows="1" placeholder="${e(placeholder)}" ${disabled?'disabled':''}>${e(value)}</textarea><button class="chat-send" type="submit" aria-label="Send message" title="Send message" ${disabled?'disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>`;
+export function renderChatInput({id,placeholder,disabled=false,sendDisabled=disabled,value=''}) {
+  return `<div class="chat-input-shell"><textarea id="${e(id)}" name="message" required minlength="3" maxlength="4000" rows="1" placeholder="${e(placeholder)}" ${disabled?'disabled':''}>${e(value)}</textarea><button class="chat-send" type="submit" aria-label="Send message" title="${sendDisabled?'Resolve AI setup before sending':'Send message'}" ${disabled||sendDisabled?'disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button></div>`;
+}
+
+export function renderAssistanceStatus(status) {
+  if(status?.can_send)return `<div class="ai-assistance-status is-checked"><span title="Local setup checks passed. Availability, current permission and allowance are checked again when you send.">${e(status.label)}</span><button type="button" class="text-button" data-ai-setup>Review AI setup</button></div>`;
+  const first=status?.blockers?.[0];
+  return `<div class="ai-assistance-status" role="status"><strong>${e(first?.title||'AI status needs checking')}</strong><p>${e(first?.detail||'Check this case’s AI setup before sending. You can keep writing your draft.')}</p><button type="button" class="text-button" data-ai-setup>Review AI setup${status?.blockers?.length>1?` · ${status.blockers.length} items`:''}</button><small>Your draft stays here. Checking setup sends nothing.</small></div>`;
+}
+
+// Keep historical error records exact; translate known setup failures for the reader.
+export function conversationFailure(turn) {
+  const error=String(turn.error||'');
+  if(error.includes('SAQR_MODEL_INPUT_AED_PER_MILLION')||error.includes('SAQR_MODEL_OUTPUT_AED_PER_MILLION'))return 'AI prices were missing when this message was submitted. Your message is saved; no request was sent to the AI service.';
+  if(error.includes('No current permission names this case data'))return 'This case did not have current approval for the receiving AI service. Your message is saved; no request was sent.';
+  if(error.includes('draining'))return 'AI work was paused when this message was submitted. Your message is saved.';
+  return `Reply unavailable. ${turn.model?.not_sent?'The request was not sent.':'Check saved usage before retrying; an unanswered request may still have a charge.'} Your message is saved.`;
 }
 export function renderConversationHeading(stage) {
   const id=`${stage}-conversation-help`;

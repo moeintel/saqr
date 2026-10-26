@@ -3,6 +3,7 @@ import pytest
 
 from conftest import create_case
 from saqr.model_service.service import ModelResponse
+from saqr.model_service.readiness import AssistanceBlocked
 from saqr.storage.database import json_text
 from saqr.workflows.agent_conversation import converse
 
@@ -28,14 +29,14 @@ def test_conversation_blocks_unbounded_adapter_before_call_and_retry(repository,
                                 (json_text({**mandate, 'operating_budget': budget}), case))
     model = CostedModel()
     payload = {'message': 'Review the current brief.', 'request_key': 'budget-guard'}
-    turn = converse(repository, model, case, 'brief', payload)
-    assert turn['status'] == 'failed'
-    assert 'operating budget' in turn['error']
-    assert turn['model']['cost'] == '0'
+    for _ in range(2):
+        with pytest.raises(AssistanceBlocked) as error:
+            converse(repository, model, case, 'brief', payload)
+        assert 'model_setup' in {block['code'] for block in error.value.status['blockers']}
     assert model.calls == 0
-    assert converse(repository, model, case, 'brief', payload)['id'] == turn['id']
-    assert model.calls == 0
-    assert len(repository.database.fetch_all('SELECT id FROM model_calls WHERE case_id=?', (case,))) == 1
+    assert repository.database.fetch_all('SELECT id FROM model_calls WHERE case_id=?', (case,)) == []
+    assert repository.database.fetch_all('SELECT id FROM agent_conversations WHERE case_id=?', (case,)) == []
+
 
 
 def test_intake_draft_and_offer_extraction_do_not_call_unbounded_model(client):

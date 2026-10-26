@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { renderIntroduction, shouldShowIntroduction } from '../src/introduction.js';
-import {resolveAgentGuide} from '../src/agents/guide.js';
+import {resolveAgentGuide,renderAgentGuide} from '../src/agents/guide-view.js';
 
 const params = query => new URLSearchParams(query);
 test('normal entry shows introduction, with an explicit last-workspace opt-out', () => {
@@ -38,7 +38,7 @@ function navigation({confirm = false, updatePreferences} = {}) {
     window:{matchMedia:()=>({matches:false}),scrollTo(){},confirm:()=>confirm},
     history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],createSavedSearchController,
     api:{updatePreferences:async changes=>{calls.push(changes);return updatePreferences ? updatePreferences(changes) : {values:changes};}},
-    renderIntroduction,resolveAgentGuide,URL,URLSearchParams,location:new URL('http://saqr.local/?view=about'),setTimeout:()=>1,clearTimeout(){},calls,
+    renderIntroduction,resolveAgentGuide,renderAgentGuide,URL,URLSearchParams,location:new URL('http://saqr.local/?view=about'),setTimeout:()=>1,clearTimeout(){},calls,
   });
   const source = readFileSync(new URL('../src/app.js',import.meta.url),'utf8')
     .replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');

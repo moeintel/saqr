@@ -34,7 +34,7 @@ test('new arrivals animate once; opening a conversation or refreshing saved hist
 });
 test('pending and failed bubbles keep honest state and source/stale checks remain actionable',()=>{
  const html=renderPending('Preparing a reply','outreach');assert.match(html,/role="status"/);assert.match(html,/chat-bubble agent-typing/);assert.equal((html.match(/<i><\/i>/g)||[]).length,3);
- const failed=renderAgentConversation({...data,agent_conversations:[{agent:'brief',message:'Help',status:'failed',error:'Connection <failed>'}]},'brief');assert.match(failed,/message-failed/);assert.match(failed,/Connection &lt;failed&gt;/);assert.doesNotMatch(failed,/typing-dots/);
+ const failed=renderAgentConversation({...data,agent_conversations:[{agent:'brief',message:'Help',status:'failed',error:'Connection <failed>'}]},'brief');assert.match(failed,/message-failed/);assert.match(failed,/Check saved usage before retrying/);assert.doesNotMatch(failed,/typing-dots/);
  const saved=renderAgentConversation({...data,evidence:[{id:'e'}],agent_conversations:[{agent:'brief',message:'Help',reply:'Saved',status:'succeeded',source_ids:['e','d'],is_stale:true}]},'brief');assert.match(saved,/data-evidence="e"/);assert.match(saved,/data-document="d"/);assert.match(saved,/Earlier context/);
  assert.doesNotMatch(renderMessage('brief',{},formatReply('<svg onload=x>')) ,/<svg onload/);
 });
