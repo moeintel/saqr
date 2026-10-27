@@ -1,0 +1,41 @@
+{
+  "as_of_utc": "2026-10-27T22:11:15.330877+00:00",
+  "pending_paths_scanned": 883,
+  "blocking_findings": 0,
+  "secret_signature_hits": [],
+  "database_archive_pdf_payloads": [],
+  "changed_or_new_symlinks": [],
+  "deployment_ci_container_paths": [],
+  "protected_files": 9,
+  "protected_exact": true,
+  "locked_reader_exact": true,
+  "active_source_manifest_files": 120,
+  "active_source_hashes_exact": true,
+  "active_staged_whitespace_exit": 0,
+  "full_staged_whitespace": {
+    "exit": 2,
+    "findings": 480,
+    "files": 33,
+    "all_preserved_history": true,
+    "active_paths_flagged": 0,
+    "preserved_bytes_left_unchanged": true
+  },
+  "credential_literal_review": {
+    "matches_reviewed": 34,
+    "unclassified_values": 0,
+    "classification": "Fixture/dummy credentials, placeholders, approval prose; no matched values copied into this report"
+  },
+  "documentation_allowlist_review": {
+    "entries": 172,
+    "private_runtime_targets": 0,
+    "sandbox_mailbox_source_is_code": true
+  },
+  "production_debug_instrumentation_added": 0,
+  "raw_runtime_body_json_fields_found": 0,
+  "earlier_synthetic_trace_metadata_paths": 17,
+  "native_store_and_env_ignored": true,
+  "actual_tracked_runtime_contents": "Only existing empty .gitkeep files; no native data",
+  "native_or_source_mutations_by_auditor": false,
+  "commit_push_or_remote_action_by_auditor": false,
+  "staged_diff_sha256_before_audit_artifacts": "a9dd7c651e3a8d955d90729ec14b2bcf533f3e94d08d317d51ebe196a8055498"
+}
