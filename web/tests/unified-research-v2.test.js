@@ -15,7 +15,7 @@ test('public-disabled does not become searched-zero and empty suppliers never cl
 test('one-start form and native payload expose the confirmed source mode and five-option proposal',()=>{
  const view=readFileSync(new URL('../src/agents/research.js',import.meta.url),'utf8');
  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
- assert.match(view,/name="source_mode"/);assert.match(view,/state\?\.target_supplier_count\?\?5/);
+ assert.match(view,/name="source_mode"/);assert.match(view,/state\?\.target_supplier_count\?\?\(data.goal_first\?'':5\)/);
  assert.match(view,/Private records stay local/);assert.match(app,/source_mode:data\.get\('source_mode'\)/);
 });
 

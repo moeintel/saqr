@@ -8,7 +8,7 @@ export const workspaceLinks = [
   ['suppliers-nav','Suppliers','/?view=suppliers'],
   ['quotations-nav','Quotations','/?view=quotations'],
   ['knowledge-nav','Evidence & knowledge','/?view=knowledge'],
-  ['new-request','New sourcing request','/?view=desk&request=new'],
+  ['new-request','New sourcing case','/?view=desk&request=new'],
   ['settings-nav','Settings','/?view=settings&workspace=personal&section=appearance'],
   ['usage-analyst-nav','Usage Analyst','/?view=usage'],
   ['introduction-nav','About','/?view=about'],
@@ -39,8 +39,8 @@ export function renderWorkspaceNavigation({project=false}={}) {
           <button id="quotations-nav" type="button" data-portfolio-page="quotations" aria-label="Quotations" title="Quotations"><span class="nav-icon" data-saqr-icon="quotations" aria-hidden="true"></span><span class="nav-copy"><strong>Quotations</strong><small>Replies and revisions</small></span></button>
           <button id="knowledge-nav" type="button" data-portfolio-page="knowledge" aria-label="Evidence & knowledge" title="Evidence & knowledge"><span class="nav-icon" data-saqr-icon="evidence" aria-hidden="true"></span><span class="nav-copy"><strong>Evidence &amp; knowledge</strong><small>Permitted observations</small></span></button>
         </nav>
-        <button id="new-request" class="button button-primary sidebar-new-request" type="button" aria-label="New sourcing request" title="New sourcing request">
-          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-copy">New sourcing request</span>
+        <button id="new-request" class="button button-primary sidebar-new-request" type="button" aria-label="New sourcing case" title="New sourcing case">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-copy">New sourcing case</span>
         </button>
         <nav class="utility-nav" aria-label="Saqr tools">
           <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
@@ -79,8 +79,11 @@ export function renderWorkspaceHeader(options={}) {
 }
 export function workspaceHeading(state,commandHeading={}) {
   const agent=state.agentName;
+  if (state.page==='brief-entry') return {eyebrow:'Saqr / Sourcing Brief',title:'Sourcing Brief Agent',description:'Start a conversation. Your first message opens a sourcing case.'};
+  if (state.page==='case'&&state.current?.goal_first&&['desk','agent-brief'].includes(state.tab)) return {eyebrow:'Saqr / Sourcing Brief',title:'Sourcing Brief Agent',description:`${state.current.display_reference||'Saved case'} · Your request, working brief and decisions.`};
   if (agent) return {eyebrow:'Saqr / Command',title:agent,description:state.current?currentTitle(state.current):'Your saved conversations, sources and current work.'};
   if (state.page==='unavailable') return {eyebrow:'Saqr / Saved record',title:'Record unavailable',description:'The requested destination could not be opened. Open Command to browse your saved cases.'};
+  if (state.page==='case'&&state.current?.goal_first) return {eyebrow:'Saqr / Cases',title:'Sourcing workspace',description:'One saved goal · working brief · buyer decisions.'};
   if (state.page==='case') return {eyebrow:'Saqr / Cases',title:currentTitle(state.current||{}),description:'Saved case · existing evidence, current state and buyer authority.'};
   if (state.page==='settings') {
     return {eyebrow:'Saqr / Settings',title:'Settings',description:'Your workspace, connected services and research controls.'};

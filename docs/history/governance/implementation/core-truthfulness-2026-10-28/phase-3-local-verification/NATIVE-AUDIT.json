@@ -1,0 +1,39 @@
+{
+  "tables_compared": 104,
+  "domain_tables_exact": 102,
+  "domain_changes": 0,
+  "prior_runtime_journal_rows_exact": 116,
+  "appended_runtime_versions": [
+    117,
+    118,
+    119,
+    120,
+    121
+  ],
+  "appended_states": [
+    "draining",
+    "draining",
+    "draining",
+    "draining",
+    "accepting"
+  ],
+  "runtime_policy_and_config_exact": true,
+  "receipts_exact": 179,
+  "runtime_sources_exact": 160,
+  "protected_artifacts_exact": 9,
+  "cases": 40,
+  "model_calls": 218,
+  "budget_rows": 251,
+  "provider_approvals": 18,
+  "integrity": "ok",
+  "foreign_key_errors": 0,
+  "new_native_case_or_model": false,
+  "migration": false,
+  "configuration_version": 12,
+  "runtime_version": 121,
+  "live_actions": "disabled",
+  "backup_and_restore_copy": "verified",
+  "genuine_owner_exits": 3,
+  "only_mutable_control_row_changed": true,
+  "verification_note": "The first comparison allowed only runtime_control and flagged legitimate append-only runtime_control_versions entries. The corrected check verifies all 116 prior rows byte-exact and exactly five authorized drain/shutdown/resume snapshots with unchanged policy; the entire operating configuration table is exact. Native resume required current Release Owner and zero active/uncertain work/leases. No domain/history/usage deviation occurred."
+}

@@ -1,0 +1,121 @@
+import {escapeHtml as e} from '../comparisons/table.js';
+import {AGENTS,renderAgentHeader} from '../agents/workspace.js';
+import {formatReply,renderMessage,renderChatInput} from '../agents/conversation.js';
+
+const shown = value => value === null ? 'Not decided' : typeof value === 'object' ? JSON.stringify(value) : String(value);
+const errorLine = '<p class="form-error" role="alert" hidden></p>';
+const actions = {check_availability:'check availability',check_affordability:'check affordability',lookup_records:'check saved records',explore_records:'explore saved records',qualify_supplier:'check supplier fit',compare_offers:'compare offers'};
+
+export const chatText = formatReply;
+
+function source(fact) {
+  return `<button type="button" class="text-button goal-source" data-goal-source="${e(fact.id)}" aria-label="Source for ${e(fact.label)}">Source</button>`;
+}
+
+export function renderBriefAiStep(data,task,statement=null,formId='goal-ai-form') {
+  const status=task==='intake'?data.brief_assistance:data.ai_assistance;
+  const review=status?.permission_review, prepare=task==='intake';
+  const label=prepare?(['stale','fallback'].includes(data.goal_first.preparations?.[0]?.status)?'Prepare another proposal':'Prepare my brief'):'Reply to this message';
+  const target=prepare?'data-goal-action="prepare"':`data-goal-reply="${e(statement.id)}"`;
+  if(status?.can_send) return `<div class="brief-chat-next"><button type="button" class="button button-primary" ${target}>${label}</button></div>`;
+  const blockers=status?.blockers||[];
+  const onlyPermission=blockers.length>0&&blockers.every(b=>b.code==='provider_permission');
+  if(onlyPermission&&review?.can_approve) {
+    return `<section class="brief-ai-review" aria-label="Review AI use"><h3>${prepare?'Prepare this brief with AI?':'Use AI for this reply?'}</h3><p class="brief-consent-context">${e(review.provider)} · ${e(review.model)} · This snapshot · 1 hour</p>
+      <form id="${e(formId)}" data-task="${e(task)}" data-source-digest="${e(review.source_digest)}" data-provider-binding="${e(review.provider_binding)}" ${statement?`data-statement="${e(statement.id)}"`:''}>
+        <details class="brief-review-data"><summary>Review the data and approval note</summary><p>${prepare?'Your original request, saved context, working facts and selected document passages.':'Your request, current brief, saved conversation and permitted case records.'} This case contains ${data.documents?.length||0} documents, ${data.suppliers?.length||0} suppliers, ${data.quotations?.length||0} offers and ${data.evidence?.length||0} evidence records. Changed data needs a fresh review.</p><label>Approval note<textarea name="reason" minlength="30" maxlength="2000" rows="3" required>${e(`Current case request, brief and saved context for ${prepare?'working brief preparation':'one advisory reply'} through ${review.provider}; exact current snapshot only for one hour. No supplier contact, purchase or new collection is authorized.`)}</textarea></label></details>
+        <label class="goal-check brief-ai-consent"><input type="checkbox" name="terms" required><span>I have authority to share this data and have reviewed this service’s terms for this use.</span></label>
+        <div class="brief-inline-choices"><button type="submit" class="button button-primary">${prepare?'Allow and prepare brief':'Allow and reply'}</button>${prepare?'<button type="button" class="text-button" data-goal-action="add-fact">Shape it myself</button>':''}</div><small class="brief-inline-help">Only this ${prepare?'preparation':'reply'}. No supplier contact or purchase.</small>${errorLine}
+      </form></section>`;
+  }
+  return `<section class="brief-ai-review brief-ai-blocked" role="status"><h3>${prepare?'Your request is saved':'Your message is saved'}</h3>${blockers.length?blockers.map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join(''):'<p>AI setup could not be checked. Your wording is retained.</p>'}${onlyPermission&&!review?.can_approve?'<p>A Data Owner with access to this case must review this use.</p>':''}<button type="button" class="text-button" data-goal-action="refresh-ai">Check again</button></section>`;
+}
+
+function reviewedOutcome(outcome,onWork,caseId) {
+  if(['failed','stale','fallback'].includes(outcome?.status))onWork('Saved result needs attention',caseId,true);
+  return outcome;
+}
+function replyBody(turn) {
+  if(!turn.error)return chatText(turn.reply||'Reply pending. Your message is saved.');
+  const invalid=/invalid JSON|invalid reply/i.test(turn.error);
+  return `<p>${invalid?'The AI reply could not be read safely.':'This reply did not complete.'} Your message and confirmed requirements are saved.</p><details class="brief-review-data"><summary>What happened?</summary><p>${e(turn.error)}</p><p>No answer was applied and no retry starts automatically. Any unknown usage remains recorded.</p></details>`;
+}
+
+export async function completeBriefAiStep(api,data,reviewed,isCurrent=()=>true,onWork=()=>{}) {
+  const {task,sourceDigest,providerBinding,statementId,reason,terms,requestKey}=reviewed;
+  if(!['intake','agent_conversation'].includes(task)||terms!==true||!isCurrent()
+    ||!/^[a-f0-9]{64}$/.test(sourceDigest||'')||!/^[a-f0-9]{64}$/.test(providerBinding||'')
+    ||typeof reason!=='string'||reason.trim().length<30||typeof requestKey!=='string'||!requestKey)throw new Error('Review this case and use before allowing AI.');
+  const statement=task==='agent_conversation'?data.goal_first.statements.find(s=>s.id===statementId):null;
+  if(task==='agent_conversation'&&!statement)throw new Error('The saved message changed. Review the current conversation.');
+  onWork('Saving your reviewed AI approval',data.id);
+  await api.approveProviderData(data.id,{tasks:[task],hours:1,reason:reason.trim(),terms_confirmed:true,
+    expected_source_digest:sourceDigest,expected_provider_binding:providerBinding});
+  onWork('Approval saved · checking current case',data.id);
+  const fresh=await api.getCase(data.id),status=task==='intake'?fresh.brief_assistance:fresh.ai_assistance;
+  if(!isCurrent()||fresh.id!==data.id||status?.permission_review?.source_digest!==sourceDigest||status?.permission_review?.provider_binding!==providerBinding||status?.permission_review?.task!==task) {
+    throw new Error('Case data or receiving service changed. Review the current snapshot before continuing.');
+  }
+  if(!status.can_send||fresh.goal_first?.control_state!=='active'||fresh.goal_first?.input_state!=='ready') {
+    throw new Error(status?.blockers?.[0]?.detail||'This action is currently blocked. Your saved wording is retained.');
+  }
+  if(task==='intake'){onWork('Preparing your working brief',data.id);return reviewedOutcome(await api.prepareGoal(data.id,{request_key:requestKey+':prepare',
+    expected_draft_version:fresh.goal_first.draft_version,expected_input_version:fresh.goal_first.input_version}),onWork,data.id);}
+  if(!fresh.goal_first.statements.some(s=>s.id===statement.id&&s.body===statement.body))throw new Error('The saved message changed. Review the current conversation.');
+  onWork('Preparing your reply',data.id);
+  return reviewedOutcome(await api.converse(data.id,'brief',{request_key:'context-reply:'+statement.id,message:statement.body}),onWork,data.id);
+}
+
+function confirmation(g,current,candidates,disabled) {
+  const needed=candidates.some(f=>f.state!=='confirmed')||candidates.length!==current.length;
+  if(!candidates.length||!needed)return '';
+  return `<section class="goal-decision brief-confirmation"><span class="eyebrow">YOUR REVIEW · WORKING v${g.draft_version}</span><h3>Does this capture what the supplier must provide?</h3><p>Only the checked requirements become the confirmed set.</p><form id="goal-confirm-form">${candidates.map(f=>`<label class="goal-check"><input type="checkbox" name="fact" value="${e(f.id)}" checked ${disabled?'disabled':''}><span><strong>${e(f.label)}</strong><span>${e(shown(f.value))}${f.requirement.unit?' '+e(f.requirement.unit):''}</span></span></label>`).join('')}${current.length?`<details class="brief-review-data"><summary>Current confirmed requirements</summary><p>${current.map(r=>`${e(r.label)}: ${e(shown(r.value))}`).join('; ')}</p></details>`:''}<details class="brief-review-data"><summary>Add a review note</summary><label>Reason<input name="note" required minlength="3" maxlength="500" value="Reviewed the shown purchasing constraints"></label></details><button class="button button-primary" type="submit" ${disabled?'disabled':''}>Confirm these requirements</button>${errorLine}</form></section>`;
+}
+
+function briefSummary(g,facts) {
+  const known=facts.filter(f=>f.state!=='unknown'&&f.role!=='research_instruction');
+  const unknown=facts.filter(f=>f.state==='unknown');
+  return `<div class="brief-summary"><h3>${g.confirmed_requirement_version?'Your sourcing brief':'Here’s your working brief'}</h3><dl class="brief-summary-facts">${known.map(f=>`<div><dt>${e(f.label)}<small>${f.role==='supplier_requirement'?(f.state==='confirmed'?'Confirmed requirement':'Proposed requirement'):'Buyer context'}</small></dt><dd>${e(shown(f.value))}${f.requirement?.unit?' '+e(f.requirement.unit):''}</dd></div>`).join('')}</dl>${unknown.length?`<p class="brief-undecided"><strong>Still undecided</strong> ${unknown.map(f=>e(f.label)).join(' · ')}. These details stay open.</p>`:''}${g.confirmed_requirement_version?`<p class="brief-confirmed-state">✓ Requirements confirmed · v${g.confirmed_requirement_version}</p>`:''}</div>`;
+}
+
+function details(data,facts,stopped,paused,status) {
+  const g=data.goal_first,canControl=g.permissions?.can_control!==false;
+  return `<header><h2>Brief &amp; case details</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close case details">×</button></header><div class="brief-details-body"><section><h3>Brief details &amp; sources</h3>${facts.length?`<dl class="goal-facts">${facts.map(f=>`<div><dt><button type="button" class="text-button" data-goal-fact="${e(f.id)}" aria-label="Edit ${e(f.label)}" ${stopped?'disabled':''}>${e(f.label)}</button><small>${e(f.state)}</small></dt><dd>${e(shown(f.value))}</dd><dd>${source(f)}</dd></div>`).join('')}</dl>`:'<p>Your brief will appear after preparation. You can also add details yourself.</p>'}<button class="text-button" type="button" data-goal-action="add-fact" ${stopped?'disabled':''}>Add a fact or requirement</button><button type="button" class="text-button" data-goal-action="prepare" ${stopped||paused||g.input_state!=='ready'||g.preparations?.[0]?.status==='pending'?'disabled':''}>Prepare a revised proposal</button></section>
+      <section><h3>Case controls</h3><p class="small-note"><strong>${e(status.label)}</strong> ${e(status.detail)}</p><dl class="goal-limits"><div><dt>Authority</dt><dd>${e(g.authority_state==='unconfigured'?'Not set':g.authority_state)}</dd></div><div><dt>Operating allowance</dt><dd>AED ${e(data.operating_budget?.remaining_aed||'0')}</dd></div><div><dt>Purchase budget</dt><dd>${e(shown(g.facts.find(f=>f.key==='purchase_budget')?.value??null))}</dd></div></dl><div class="goal-form-actions"><button class="text-button" type="button" data-goal-action="limits" ${stopped||!canControl?'disabled':''}>Edit working limits</button><button class="text-button" type="button" data-goal-action="${paused?'resume':'pause'}" ${stopped||!g.controls?.pause?'disabled':''}>${paused?'Resume':'Pause'} work</button><button class="text-button" type="button" data-goal-action="stop" ${stopped||!canControl?'disabled':''}>Stop case</button></div></section>
+      <section><h3>Continue sourcing</h3><p>Research is a separate next step. Review its scope and finite limits before it can start.</p><div class="goal-form-actions"><button type="button" class="text-button" data-goal-action="scope" ${stopped||paused||!canControl||g.input_state!=='ready'?'disabled':''}>Review research scope</button><button type="button" class="text-button" data-goal-view="suppliers">Suppliers (${data.suppliers?.length||0})</button><button type="button" class="text-button" data-goal-view="decision">Offers (${data.quotations?.length||0})</button><button type="button" class="text-button" data-goal-view="evidence">Evidence (${data.evidence?.length||0})</button></div><details><summary>Your sourcing team</summary><nav class="goal-specialists" aria-label="Specialist tools for this case">${AGENTS.map(a=>`<button type="button" class="text-button" data-goal-view="agent-${e(a.stage)}">${e(a.name)}</button>`).join('')}</nav></details><details><summary>Case history</summary><ol class="goal-history">${(data.activity||[]).slice(0,7).map(a=>`<li>${e(a.event_type.replaceAll('_',' '))}<small>${e(a.created_at)}</small></li>`).join('')}</ol></details></section></div>`;
+}
+
+export function renderBriefDetails(data,status) {
+  const g=data.goal_first,facts=g.facts.filter(f=>!(f.key==='goal'&&f.value===g.original_goal));
+  return details(data,facts,data.status==='stopped'||g.permissions?.can_operate===false,g.control_state==='paused',status);
+}
+
+export function renderBriefChat(data,status,{preferences={},health={}}={}) {
+  const message=(body,options={})=>renderMessage('brief',preferences,body,options);
+  const g=data.goal_first,stopped=data.status==='stopped'||g.permissions?.can_operate===false,paused=g.control_state==='paused';
+  const facts=g.facts.filter(f=>!(f.key==='goal'&&f.value===g.original_goal));
+  const candidates=facts.filter(f=>f.role==='supplier_requirement'&&f.requirement&&f.state!=='unknown');
+  const preparation=g.preparations?.[0],prepared=preparation?.status==='succeeded';
+  const turns=data.agent_conversations?.filter(t=>t.agent==='brief')||[],used=new Set();
+  const conversations=g.statements.map(statement=>{const turn=turns.find(t=>!used.has(t.id)&&t.message===statement.body);if(turn)used.add(turn.id);return {statement,turn};});
+  // A manual edit's exact statement is already represented by its sourced
+  // fact. Keep it inspectable through Source without inventing a chat request.
+  const represented=new Set(g.facts.flatMap(f=>(f.sources||[]).filter(s=>s.kind==='statement').map(s=>s.id)));
+  const visibleConversations=conversations.filter(({statement,turn})=>turn||!represented.has(statement.id));
+  const pending=visibleConversations.filter(({statement,turn})=>!turn&&(!prepared||Date.parse(statement.created_at)>Date.parse(preparation.created_at))).at(-1)?.statement;
+  const q=Object.hasOwn(g,'next_question_id')?g.questions.find(q=>q.id===g.next_question_id):g.questions.find(q=>q.status==='open');
+  return `<div class="content-limit agent-workspace agent-brief goal-workspace brief-chat-workspace" data-goal-workspace data-case-id="${e(data.id)}">${renderAgentHeader(data,'brief',preferences,health,{inlineBrief:true})}<section class="goal-main specialist-conversation" aria-label="Sourcing conversation and work"><div id="goal-thread-scroll" class="goal-chat-thread" role="log" aria-label="Brief conversation"><div class="goal-intro"><h2 id="goal-workspace-heading" class="sr-only">Sourcing Brief conversation</h2>${stopped||paused||['partial','blocked','needs_review'].includes(status.status)?`<div class="goal-progress" role="status"><strong>${e(status.label)}</strong><p>${e(status.detail)}</p></div>`:''}</div>
+    ${message(chatText(g.original_goal),{buyer:true,key:'goal:'+data.id})}
+    ${prepared||facts.length?message(briefSummary(g,facts),{key:'brief:'+g.draft_version}):''}
+    ${preparation?.status==='stale'?`<section class="goal-decision" role="status"><h3>That proposal wasn’t applied.</h3><p>Your saved request and confirmed requirements remain unchanged.</p><details><summary>Preparation details</summary><p>${e(preparation.error||'The native validation or current-state check did not permit this proposal.')}</p></details></section>`:''}
+    ${!stopped&&!paused&&g.input_state==='ready'&&!prepared&&!g.pending_preparation?renderBriefAiStep(data,'intake'):''}
+    ${g.pending_preparation?`<section class="goal-decision"><h3>Preparation needs recovery</h3><p>${g.pending_preparation.owner_exited?'The prior owner has exited. Review native recovery; original usage stays recorded.':'The prior owner has not proven exit. Saved context and usage remain; no request will replay.'}</p><button class="text-button" type="button" data-goal-action="recover" ${g.pending_preparation.can_recover?'':'disabled'}>Review interrupted preparation</button></section>`:''}
+    ${g.input_state!=='ready'?`<section class="goal-decision"><h3>Finish adding your documents</h3><p>Retry failed uploads, or explicitly continue without them.</p><form id="goal-inputs-form">${(data.documents||[]).map(d=>`<div class="goal-check"><label><input type="checkbox" name="document" value="${e(d.id)}" checked><span>${e(d.filename)}<small>${e(d.extraction_status)}</small></span></label>${d.extraction_status==='extracted'?'':`<label><input type="checkbox" name="skip" value="${e(d.id)}"> Skip unreadable file</label>`}</div>`).join('')}<label>Add or retry files<input name="files" type="file" multiple></label><label>Files that could not upload<input name="failed_uploads" placeholder="One filename per line"></label><label class="goal-check"><input type="checkbox" name="continue_without_failed" value="1">Continue without the listed failed or skipped files</label><button class="button button-primary" type="submit">Use these documents</button>${errorLine}</form></section>`:''}
+    ${preparation?.status==='fallback'&&!data.brief_assistance?.blockers?.some(b=>b.code==='provider_permission')?`<div class="brief-preparation-error" role="status"><strong>The last preparation did not produce a usable brief.</strong><p>Your saved request and earlier work are retained.</p><details><summary>Preparation details</summary><p>${e(preparation.error||preparation.result?.notice||'Review the current setup before another deliberate attempt.')}</p></details></div>`:''}
+    ${confirmation(g,data.requirements?.requirements||[],candidates,stopped||paused||g.permissions?.can_control===false)}
+    ${q?`<section class="goal-decision"><h3>${e(q.text)}</h3><details class="brief-review-data"><summary>Why this detail?</summary><p>${e(q.reason)}</p></details><small>Needed to ${q.blocks.map(a=>e(actions[a]||a.replaceAll('_',' '))).join(' · ')}.</small><form id="goal-answer-form" data-question="${e(q.id)}" data-version="${q.version}"><label class="sr-only" for="goal-answer">Your answer</label><textarea id="goal-answer" name="answer" rows="2" required maxlength="2000" placeholder="Your answer…" ${stopped?'disabled':''}></textarea><div class="goal-form-actions"><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Save answer</button>${q.deferrable?`<button class="text-button" type="submit" name="defer" value="1" formnovalidate ${stopped?'disabled':''}>Not decided</button>`:''}</div>${errorLine}</form></section>`:''}
+    <section class="goal-conversation" aria-label="Case conversation">${visibleConversations.map(({statement,turn})=>`${message(chatText(statement.body),{buyer:true,key:statement.id})}${turn?message(replyBody(turn),{key:turn.id,status:turn.error?'error':'',metadata:`${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes</button>`:''}`}):''}`).join('')}</section>
+    ${prepared&&pending&&!stopped&&!paused?renderBriefAiStep(data,'agent_conversation',pending):''}
+    <div class="brief-chat-working" role="status" aria-live="polite" hidden></div>
+    </div><form id="goal-chat-form" class="goal-composer agent-composer-dock"><label class="sr-only" for="goal-message">Message Sourcing Brief Agent</label>${renderChatInput({id:'goal-message',placeholder:'Message Sourcing Brief Agent…',disabled:stopped||paused})}<span class="brief-inline-help">Enter to send · Shift+Enter for a new line</span>${errorLine}</form></section></div>`;
+}

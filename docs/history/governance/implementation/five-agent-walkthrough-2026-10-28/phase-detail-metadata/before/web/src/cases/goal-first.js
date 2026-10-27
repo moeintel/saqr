@@ -1,0 +1,281 @@
+import {renderBriefChat,renderBriefDetails,renderBriefAiStep,completeBriefAiStep,updateRequirementReview,confirmationIsCurrent} from './brief-chat.js';
+import {escapeHtml as e} from '../comparisons/table.js';
+import {authorityPayload} from './authority.js';
+
+const key = () => crypto.randomUUID();
+const names = {edit_brief:'Edit brief',parse_attachment:'Read attachment',summarize_attachment:'Summarize attachment',lookup_records:'Check saved records',explore_records:'Explore saved records',check_availability:'Check availability',check_affordability:'Check affordability',qualify_supplier:'Check supplier fit',draft_outreach:'Prepare outreach',compare_offers:'Compare offers',save_candidates:'Save reviewed candidates'};
+const shown = value => value === null ? 'Not decided' : typeof value === 'object' ? JSON.stringify(value) : String(value);
+const errorLine = '<p class="form-error" role="alert" hidden></p>';
+const patchFacts = g => g.facts.map(f => ({...f,state:f.state==='confirmed'?'proposed':f.state}));
+const patchQuestions = (g, facts) => g.questions.filter(q => ['open','deferred'].includes(q.status) && facts.some(f=>f.key===q.fact_key&&f.state==='unknown')).map(({id,fact_key,text,reason,kind,blocks,deferrable})=>({id,fact_key,text,reason,kind,blocks,deferrable}));
+
+// Passive evaluation timestamps do not represent a changed case or remount editors.
+export const goalProjectionSignature = projection => JSON.stringify(projection,(key,value)=>key==='evaluated_at'?undefined:value);
+
+export const goalResearchSignature = research => JSON.stringify(research?.report
+  ? {...research,report:{...research.report,request:{...research.report.request,as_of:undefined}}}
+  : research);
+
+export function goalStatus(data) {
+  const g=data.goal_first;
+  if(g.progress)return g.progress;
+  if(data.status==='stopped')return {status:'stopped',label:'Stopped',detail:'Saved work remains available.'};
+  if(g.control_state==='paused')return {status:'paused',label:'Paused',detail:'Resume when you are ready.'};
+  if(g.input_state!=='ready')return {status:'preparing_context',label:'Inputs need attention',detail:'Settle the selected files before preparing work.'};
+  if(g.preparations?.[0]?.status==='pending')return {status:'preparing_context',label:'Preparation pending',detail:'An interrupted or uncertain request needs recovery; it is never replayed automatically.'};
+  if(g.questions.some(q=>q.status==='open'))return {status:'waiting_for_answer',label:'Waiting for your answer',detail:'The next material question is below.'};
+  if(g.facts.some(f=>f.role==='supplier_requirement'&&f.state==='proposed'))return {status:'needs_confirmation',label:'Requirements need review',detail:'Review the exact constraints before confirming.'};
+  return {status:'blocked',label:'Saved · ready to shape',detail:g.preparations?.[0]?.result?.notice||'Prepare the working brief or add a requirement directly.'};
+}
+
+export {renderGoalEntry} from './sourcing-entry.js';
+
+export function renderGoalWorkspace(data,options={}) {
+  return renderBriefChat(data,goalStatus(data),options);
+}
+
+export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,isBusy,isDirty,setBusy,onClean,onCreated,onEditing,onWork=()=>{}}) {
+  const editor=document.createElement('section');
+  editor.id='goal-case-editor';
+  editor.className='goal-dialog goal-inline-editor';editor.hidden=true;editor.tabIndex=-1;editor.setAttribute('role','region');editor.setAttribute('aria-label','Sourcing case details');
+  let editorReturn=null,editorOwnsDirty=false,editorScroll=null;
+  function showEditor(inChat=false){
+    const main=document.querySelector('[data-goal-workspace] .goal-main');
+    if(!main)return;
+    const thread=main.querySelector('#goal-thread-scroll'),composer=main.querySelector('#goal-chat-form');
+    if(!thread)return;
+    if(editor.hidden){editorReturn=document.activeElement;if(thread)editorScroll={top:thread.scrollTop,atEnd:thread.scrollHeight-thread.scrollTop-thread.clientHeight<30};}
+    // Switch views without replacing the chat or its unsent inputs.
+    thread.after(editor);thread.hidden=!inChat;if(composer)composer.hidden=true;
+    editor.hidden=false;editor.className='goal-dialog goal-inline-editor'+(inChat?' goal-chat-editor':'');main.dataset.goalView=inChat?'edit':'details';
+    const back=editor.querySelector('header [data-goal-editor-close]');
+    if(back){back.className='text-button goal-view-back';back.textContent=inChat?'Cancel edit':'← Back to chat';back.setAttribute('aria-label',inChat?'Cancel brief edit':'Back to chat');}
+    editorOwnsDirty=Boolean(editor.querySelector('form'));
+    for(const form of main.querySelectorAll('form'))if(!editor.contains(form))form.inert=editorOwnsDirty;
+    onEditing?.(editorOwnsDirty);
+    const details=main.closest('[data-goal-workspace]')?.querySelector('[data-goal-action="details"]');
+    if(inChat)details?.removeAttribute('aria-current');else details?.setAttribute('aria-current','page');
+    editor.scrollTop=0;editor.focus({preventScroll:true});
+  }
+  function closeEditor(){
+    if(editor.hidden)return;
+    const main=editor.closest('.goal-main'),thread=main?.querySelector('#goal-thread-scroll'),composer=main?.querySelector('#goal-chat-form');
+    editor.hidden=true;if(thread)thread.hidden=false;if(composer)composer.hidden=false;
+    if(main)main.dataset.goalView='chat';
+    for(const form of main?.querySelectorAll('form')||[])form.inert=false;
+    if(editorOwnsDirty)onClean?.();editorOwnsDirty=false;
+    document.querySelector('[data-goal-action="details"]')?.removeAttribute('aria-current');
+    if(thread&&editorScroll)thread.scrollTop=editorScroll.atEnd?thread.scrollHeight:editorScroll.top;
+    if(editorReturn?.isConnected)editorReturn.focus({preventScroll:true});
+  }
+
+  let startKey=key(),savedId=null,entrySignature=null,uploadResults=[],activeFact=null,editorBasis=null;
+  const fileKeys=new Map();
+  const fail=(error,root)=>{const target=root.querySelector('.form-error');if(target){target.hidden=false;target.textContent=error.message+(error.status===409?' Your wording is kept. Review the latest saved state before applying it.':'');if(error.status===409&&root.tagName==='FORM'){const review=document.createElement('button');review.type='button';review.className='text-button';review.dataset.goalConflict='';review.textContent='Review latest saved state';target.append(document.createElement('br'),review);}}else onError(error);};
+  const payload=(g,request_key=key())=>({request_key,expected_draft_version:g.draft_version});
+  const requestKey=form=>{const signature=JSON.stringify([...new FormData(form)].map(([name,value])=>[name,typeof value==='string'?value:[value.name,value.size,value.lastModified]]));if(form.dataset.requestSignature!==signature){form.dataset.requestSignature=signature;form.dataset.requestKey=key();}return form.dataset.requestKey||(form.dataset.requestKey=key());};
+  const current=()=>getCase();
+  async function reviewConflict(form){
+    const id=current().id;
+    if(editor.contains(form)){
+      const fresh=await api.getCase(id),fact=activeFact?fresh.goal_first.facts.find(f=>f.id===activeFact.id):null;
+      const area=form.querySelector('.form-error');area.textContent=`Current saved draft v${fresh.goal_first.draft_version}${fact?`: ${fact.label}: ${shown(fact.value)}`:''}. Your entered values are still above.`;
+      const rebase=document.createElement('button');rebase.type='button';rebase.className='text-button';rebase.textContent='Use my edit with this reviewed version';
+      rebase.onclick=()=>{editorBasis=fresh;delete form.dataset.requestKey;delete form.dataset.requestSignature;area.textContent='Latest version selected. Review your values and save again.';};area.append(document.createElement('br'),rebase);return;
+    }
+    const values=[...new FormData(form)],formId=form.id,question=form.dataset.question;
+    await refresh();
+    const target=document.getElementById(formId);
+    if(!target||question&&target.dataset.question!==question){
+      editor.innerHTML='<header><h2>Your unsaved wording</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close saved wording">×</button></header><p>The question changed. Review the current case before using this wording.</p><textarea readonly rows="6"></textarea>';
+      editor.querySelector('textarea').value=values.map(([name,value])=>`${name}: ${value}`).join('\n');showEditor();return;
+    }
+    for(const field of target.elements){if(!field.name||field.type==='file')continue;const saved=values.filter(([name])=>name===field.name).map(([,value])=>value);if(field.type==='checkbox'||field.type==='radio')field.checked=saved.includes(field.value);else if(saved.length)field.value=saved[0];}
+    if(formId==='goal-confirm-form')updateRequirementReview(target,current());
+    target.dataset.unsaved='true';target.dispatchEvent(new Event('input',{bubbles:true}));
+    const area=target.querySelector('.form-error');area.hidden=false;area.textContent='Latest state loaded. Your wording is kept; review the updated question or constraint set before submitting again.';
+  }
+  async function prepare(){const data=current(),g=data.goal_first;onWork('Preparing your working brief',data.id);const outcome=await api.prepareGoal(data.id,{...payload(g),expected_input_version:g.input_version});if(['failed','fallback','stale'].includes(outcome?.status))onWork('Saved result needs attention',data.id,true);await refresh();}
+  async function upload(files,id){
+    if(files.length>8)throw new Error('Choose at most 8 files.');
+    const results=[];
+    for(const [i,file] of [...files].entries()){
+      if(file.size>25*1024*1024){results.push({file,error:'File exceeds 25 MB'});continue;}
+      const identity=JSON.stringify([id,file.name,file.size,file.lastModified]);if(!fileKeys.has(identity))fileKeys.set(identity,key());
+      try{const doc=await api.uploadDocument(id,file,{request_key:fileKeys.get(identity)});results.push({file,doc});}
+      catch(error){results.push({file,error:error.message});}
+    }
+    return results;
+  }
+  async function start(goal,files=[],stage=null){
+    if(files.length>8||[...files].some(file=>file.size>25*1024*1024))throw new Error('Choose up to 8 documents, no larger than 25 MB each.');
+    const signature=JSON.stringify([goal,[...files].map(f=>[f.name,f.size,f.lastModified])]);
+    if(entrySignature!==signature){if(savedId)throw new Error('The previous case is saved. Open it to finish its inputs before starting another.');startKey=key();entrySignature=signature;}
+    onWork('Saving your first message');
+    const created=await api.createSourcing({goal,request_key:startKey,has_initial_attachments:files.length>0,initial_attachment_count:files.length});
+    savedId=created.id;onWork('Case saved · opening your conversation',created.id);
+    await openCase(created.id,stage?`agent-${stage}`:'agent-brief',false);
+    onCreated?.(created.id);
+    savedId=null;entrySignature=null;startKey=key();
+    if(files.length){
+      uploadResults=await upload(files,created.id);await refresh();
+      if(uploadResults.some(r=>r.error||r.doc?.extraction_status!=='extracted')){
+        const form=document.getElementById('goal-inputs-form');
+        if(form){form.elements.failed_uploads.value=uploadResults.filter(r=>r.error).map(r=>r.file.name).join('\n');const summary=document.createElement('p');summary.className='form-error';summary.setAttribute('role','alert');summary.textContent=uploadResults.filter(r=>r.error).map(r=>`${r.file.name}: ${r.error}`).join(' · ');form.prepend(summary);}
+        notice('Case saved. Review failed inputs before preparing.');return;
+      }
+      const g=current().goal_first;
+      await api.finalizeGoalInputs(created.id,{...payload(g),expected_input_version:g.input_version,document_ids:uploadResults.map(r=>r.doc.id)});
+      await refresh();
+    }
+    // Missing local permission is a review step, not a failed model attempt.
+    if(current().brief_assistance?.can_send===true)await prepare();
+    else await refresh();
+    savedId=null;entrySignature=null;startKey=key();uploadResults=[];
+
+  }
+  function editFact(fact=null){
+    activeFact=fact;editorBasis=structuredClone(current());
+    editor.innerHTML=`<form id="goal-fact-form"><header><h2>${fact?'Edit brief detail':'Add to your brief'}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Cancel brief edit">×</button></header><input type="hidden" name="key" value="${e(fact?.key||'fact_'+key().replaceAll('-','').slice(0,16))}"><label>Detail name<input name="label" required maxlength="160" value="${e(fact?.label||'')}" placeholder="For example, guest count or dietary options"></label><label>Detail<input name="value" maxlength="2000" value="${e(fact?.value===null?'':shown(fact?.value??''))}" placeholder="What does the supplier need to provide?"></label><label>Use this as<select name="role">${[['supplier_requirement','Supplier requirement'],['buyer_fact','Buyer context'],['buyer_unknown','Unknown buyer context'],['research_instruction','Research instruction']].map(([v,l])=>`<option value="${v}" ${fact?.role===v?'selected':''}>${l}</option>`).join('')}</select></label><label class="goal-check goal-fact-supplier" ${fact&&fact.role!=='supplier_requirement'?'hidden':''}><input type="checkbox" name="mandatory" ${fact?.requirement?.mandatory!==false?'checked':''}>Must-have supplier requirement</label><label class="goal-check"><input type="checkbox" name="unknown" ${fact?.state==='unknown'?'checked':''}>Not decided yet</label><section class="goal-fact-options"><h3>Detail options</h3><div class="goal-form-grid" data-goal-known><label>Value type<select name="value_type"><option value="text">Text</option><option value="number" ${typeof fact?.value==='number'?'selected':''}>Number</option><option value="boolean" ${typeof fact?.value==='boolean'?'selected':''}>True / false</option></select></label><label class="goal-fact-supplier-rule">Matching rule<select name="operator">${['equals','contains','lte','gte','true'].map(v=>`<option value="${v}" ${fact?.requirement?.operator===v?'selected':''}>${{equals:'Equals',contains:'Contains',lte:'At most',gte:'At least',true:'Required true'}[v]}</option>`).join('')}</select></label></div><label data-goal-unknown>Answer needed for<select name="blocks">${Object.entries(names).filter(([a])=>!['edit_brief','parse_attachment','summarize_attachment'].includes(a)).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label><label>Additional context<textarea name="statement" rows="2" maxlength="4000"></textarea></label></section><p class="small-note">Saved to the working brief. You confirm the purchasing requirements separately.</p><div class="goal-form-actions"><button class="button button-primary" type="submit">Save to brief</button><button class="text-button" type="button" data-goal-editor-close>Cancel edit</button>${fact?'<button class="text-button" type="button" data-goal-remove-fact>Remove detail</button>':''}</div>${errorLine}</form>`;
+    showEditor(true);updateFactFields();editor.scrollIntoView?.({block:'nearest'});editor.querySelector('input:not([type=hidden])').focus();
+  }
+  function clean(form){delete form.dataset.unsaved;onClean?.();}
+  function updateFactFields(){
+    const form=editor.querySelector('#goal-fact-form');if(!form)return;
+    const supplier=form.elements.role.value==='supplier_requirement',unknown=form.elements.unknown.checked;
+    for(const node of editor.querySelectorAll('.goal-fact-supplier,.goal-fact-supplier-rule'))node.hidden=!supplier||unknown;
+    const known=editor.querySelector('[data-goal-known]'),question=editor.querySelector('[data-goal-unknown]');
+    if(known)known.hidden=unknown;if(question)question.hidden=!unknown;
+  }
+  editor.addEventListener('change',event=>{if(['role','unknown'].includes(event.target.name))updateFactFields();});
+  editor.addEventListener('click',async event=>{
+    event.stopPropagation();
+    if(event.target.closest('[data-goal-conflict]')){try{await reviewConflict(event.target.closest('form'));}catch(error){fail(error,editor);}return;}
+    if(event.target.closest('[data-goal-editor-close]')){closeEditor();return;}
+    if(event.target.closest('[data-goal-action],[data-goal-view],[data-goal-fact],[data-goal-source]')){await click(event);return;}
+    if(event.target.closest('[data-goal-remove-fact]')){
+      const data=editorBasis||current(),g=data.goal_first,facts=patchFacts(g).filter(f=>f.id!==activeFact.id);
+      try{await api.patchGoal(data.id,{...payload(g),facts,questions:patchQuestions(g,facts)});closeEditor();await refresh();}catch(error){fail(error,editor);}
+    }
+  });
+  editor.addEventListener('submit',async event=>{
+    event.stopPropagation();
+    event.preventDefault();
+    if(event.target.id==='goal-ai-editor-form'){await submit(event);return;}
+    if(isBusy())return;setBusy(true);
+    try {
+    const form=event.target,data=editorBasis||current(),g=data.goal_first;
+    if(form.id==='goal-scope-form'){
+      const values=new FormData(form);
+      try{await api.confirmGoalResearchScope(data.id,{...payload(g,requestKey(form)),expected_native_requirement_version:data.active_requirement_version,goal:String(values.get('goal')).trim(),location:String(values.get('location')).trim(),source_mode:values.get('source_mode'),max_requests:Number(values.get('max_requests')),minutes:Number(values.get('minutes'))});closeEditor();await refresh();}catch(error){fail(error,form);}return;
+    }
+    if(form.id==='goal-recovery-form'){
+      try{await api.recoverGoalPreparation(data.id,{...payload(g,requestKey(form)),preparation_id:g.pending_preparation.id,reason:String(new FormData(form).get('reason')).trim()});closeEditor();await refresh();}catch(error){fail(error,form);}return;
+    }
+    if(form.id==='goal-limits-form'){
+      try{await api.reviseAuthority(data.id,authorityPayload(form,data));closeEditor();await refresh();}catch(error){fail(error,form);}return;
+    }
+    if(form.id!=='goal-fact-form')return;
+    const values=new FormData(form),unknown=values.has('unknown'),type=values.get('value_type'),raw=String(values.get('value')).trim();
+    let value=unknown?null:type==='number'?Number(raw):type==='boolean'?(raw==='true'?true:raw==='false'?false:undefined):raw;
+    if(!unknown&&(raw===''||value===undefined||(typeof value==='number'&&!Number.isFinite(value)))){fail(new Error('Enter a valid value or choose Not decided.'),form);return;}
+    const label=String(values.get('label')).trim(),factKey=String(values.get('key')).trim(),selectedRole=String(values.get('role')),role=selectedRole==='buyer_unknown'&&!unknown?'buyer_fact':selectedRole;
+    const message=`${label}: ${unknown?'Not decided':raw}${values.get('statement')?'\n'+values.get('statement'):''}`;
+    try{
+      const receipt=await api.goalStatement(data.id,{...payload(g,requestKey(form)+':statement'),message});
+      const fact={id:activeFact?.id||null,key:factKey,label,role,value,state:unknown?'unknown':'proposed',origin:'buyer_statement',sources:[{kind:'statement',id:receipt.statement_id,passage:unknown?`${label}: Not decided`:raw,page:null}],requirement:role==='supplier_requirement'&&!unknown?{key:factKey,label,value,mandatory:values.has('mandatory'),operator:values.get('operator'),value_type:type}:null};
+      const previous=patchFacts(g),facts=previous.some(f=>f.key===factKey)?previous.map(f=>f.key===factKey?fact:f):[...previous,fact];
+      const questions=patchQuestions(g,facts).filter(q=>q.fact_key!==factKey);
+      if(unknown)questions.push({fact_key:factKey,text:`What is ${label.toLowerCase()}?`,reason:`Needed to ${String(names[values.get('blocks')]).toLowerCase()}.`,blocks:[values.get('blocks')],deferrable:['check_affordability','check_availability'].includes(values.get('blocks'))});
+      await api.patchGoal(data.id,{request_key:requestKey(form)+':patch',expected_draft_version:receipt.draft_version,facts,questions});
+      closeEditor();await refresh();
+    }catch(error){fail(error,form);}
+    }finally{setBusy(false);}
+  });
+  async function submit(event){
+    const form=event.target;if(!form.id.startsWith('goal-'))return false;event.preventDefault();
+    const data=current(),g=data.goal_first,values=new FormData(form),rk=requestKey(form),base=payload(g,rk);
+    await run(event.submitter,form,async()=>{
+      const workLabel={'goal-confirm-form':'Saving your requirement review','goal-answer-form':'Saving your answer','goal-inputs-form':'Settling your documents'}[form.id];
+      if(workLabel)onWork(workLabel,data.id);
+      if(['goal-ai-form','goal-ai-editor-form'].includes(form.id)){
+        await completeBriefAiStep(api,data,{task:form.dataset.task,sourceDigest:form.dataset.sourceDigest,
+          providerBinding:form.dataset.providerBinding,statementId:form.dataset.statement,
+          reason:String(values.get('reason')),terms:values.get('terms')==='on',requestKey:rk},()=>current()?.id===data.id,onWork);
+      }else if(form.id==='goal-answer-form'){
+        const defer=event.submitter?.name==='defer',answer=defer?'Not decided':String(values.get('answer')).trim();
+        const value=/^-?\d+(?:\.\d+)?$/.test(answer)?Number(answer):answer;
+        await api.answerGoal(data.id,form.dataset.question,{...base,expected_question_version:Number(form.dataset.version),answer,...(defer?{defer:true}:{value})});
+      }else if(form.id==='goal-confirm-form'){
+        if(!confirmationIsCurrent(form,data))throw Object.assign(new Error('The brief changed. Review the latest saved version before confirming.'),{status:409});
+        const proposal={...base,request_key:rk+':decision',expected_confirmed_requirement_version:g.confirmed_requirement_version,expected_native_requirement_version:data.active_requirement_version,selected_fact_ids:values.getAll('fact')};
+        if(!proposal.selected_fact_ids.length)throw new Error('Select the constraints you want to confirm.');
+        const decision=await api.proposeGoalConfirmation(data.id,proposal);
+        onWork('Confirming the reviewed requirements',data.id);
+        await api.confirmGoal(data.id,{...proposal,request_key:rk+':confirm',decision_id:decision.decision_id,expected_decision_version:decision.decision_version,correction_note:String(values.get('note')).trim()});
+
+      }else if(form.id==='goal-chat-form'){
+        const message=String(values.get('message')).trim();
+        onWork('Saving your message',data.id);
+        const saved=await api.goalStatement(data.id,{...base,request_key:rk+':context',message});
+        onWork('Message saved · checking AI availability',data.id);
+        const fresh=await api.getCase(data.id);
+        if(fresh.ai_assistance?.can_send===true&&fresh.goal_first.control_state==='active'&&fresh.goal_first.input_state==='ready'){onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{request_key:'context-reply:'+saved.statement_id,message});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);}
+      }else if(form.id==='goal-inputs-form'){
+        const files=[...form.elements.files.files];
+        const results=files.length?await upload(files,data.id):[];
+        if(results.some(r=>r.error)){throw new Error('Some uploads failed. Their filenames must be explicitly recorded before continuing.');}
+        const fresh=await api.getCase(data.id),fg=fresh.goal_first;
+        await api.finalizeGoalInputs(data.id,{request_key:rk,expected_draft_version:fg.draft_version,expected_input_version:fg.input_version,document_ids:[...new Set([...values.getAll('document'),...results.map(r=>r.doc.id)])],skipped_document_ids:values.getAll('skip'),failed_uploads:String(values.get('failed_uploads')||'').split('\n').map(x=>x.trim()).filter(x=>x&&!results.some(r=>r.doc&&r.file.name===x)),continue_without_failed:values.has('continue_without_failed')});
+      }
+      onWork('Loading the saved result',data.id);clean(form);await refresh();
+    });return true;
+  }
+  function reviewLimits(){
+    const data=current();if(!data?.goal_first||isBusy?.()||isDirty?.())return false;
+    editorBasis=structuredClone(data);activeFact=null;
+    editor.innerHTML=`<form id="goal-limits-form"><header><h2>Working limits</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close limits">×</button></header><p>Review the exact permitted work and finite operating allowance. Purchase budget is separate.</p><label class="goal-check"><input name="allowed_action" type="checkbox" value="draft_rfq" ${(data.mandate.allowed_actions||[]).includes('draft_rfq')?'checked':''}>Prepare quotation drafts</label><label class="goal-check"><input name="allowed_action" type="checkbox" value="compare_offers" ${(data.mandate.allowed_actions||[]).includes('compare_offers')?'checked':''}>Compare offers</label><label>Operating allowance · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(data.mandate.operating_budget||'0')}"></label><label>Qualified suppliers · target<input name="minimum_qualified_suppliers" type="number" min="1" max="20" required value="${data.completion.minimum_qualified_suppliers??''}"></label><label>Comparable offers · target<input name="minimum_comparable_quotes" type="number" min="1" max="20" required value="${data.completion.minimum_comparable_quotes??''}"></label><input type="hidden" name="max_follow_ups" value="0"><input type="hidden" name="max_negotiation_rounds" value="0"><label>Reason<input name="reason" required minlength="3" maxlength="500"></label><button class="button button-primary" type="submit">Save reviewed limits</button>${errorLine}</form>`;showEditor();return true;
+  }
+  function reviewPreparation(data){
+    editor.innerHTML='<header><h2>Review AI preparation</h2><button type="button" class="text-button" data-goal-editor-close>← Back to chat</button></header>'+renderBriefAiStep(data,'intake',null,'goal-ai-editor-form');
+    showEditor();
+  }
+  async function click(event){
+    if(event.target.closest('[data-goal-conflict]')){await reviewConflict(event.target.closest('form'));return true;}
+    const button=event.target.closest('[data-goal-action],[data-goal-view],[data-goal-fact],[data-goal-source],[data-goal-proposal],[data-goal-reply]');if(!button)return false;
+    const data=current(),g=data.goal_first;
+    if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalSource||button.dataset.goalProposal||['details','add-fact','limits','scope','recover','review-prepare'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
+    if(button.dataset.goalAction==='ai-status'){editor.innerHTML=`<header><h2>AI assistance</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close AI status">×</button></header><p>${e((data.ai_assistance||data.brief_assistance)?.label||'Current case setup')}</p>${(data.ai_assistance?.blockers||[]).map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join('')}<p>Each preparation or reply checks current data permission, allowance and runtime capacity. Review a pending request in the conversation to continue it.</p>`;showEditor();return true;}
+    if(button.dataset.goalAction==='details'){editor.innerHTML=renderBriefDetails(data,goalStatus(data));showEditor();return true;}
+    if(button.dataset.goalReply){const statement=g.statements.find(s=>s.id===button.dataset.goalReply);await run(button,null,async()=>{onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{message:statement.body,request_key:'context-reply:'+statement.id});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);await refresh();});return true;}
+    if(button.dataset.goalView){await openCase(data.id,button.dataset.goalView);return true;}
+    if(button.dataset.goalFact){editFact(g.facts.find(f=>f.id===button.dataset.goalFact));return true;}
+    if(button.dataset.goalSource){const fact=g.facts.find(f=>f.id===button.dataset.goalSource);editor.innerHTML=`<header><h2>Source for ${e(fact.label)}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close source">×</button></header>${fact.sources.map(s=>`<article><span class="eyebrow">${e(({goal:'Your original request',statement:'Your saved message',document:'Selected document'})[s.kind]||s.kind)}${s.page?' · page '+e(s.page):''}</span><blockquote>${e(s.passage)}</blockquote><section class="brief-review-data"><h4>Source details</h4><p>${e(s.kind)} · ${e(s.id)}</p></section></article>`).join('')}`;showEditor();return true;}
+    if(button.dataset.goalProposal){const turn=data.agent_conversations.find(t=>t.id===button.dataset.goalProposal);editor.innerHTML=`<header><h2>Proposed brief changes</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close proposal">×</button></header><p>Review these proposed facts before applying. Confirmed requirements stay unchanged.</p><ul>${turn.model.proposed_patch.facts.map(f=>`<li>${e(f.label)}: ${e(shown(f.value))}</li>`).join('')}</ul><button type="button" class="button button-primary" id="goal-apply-proposal">Apply to working brief</button>${errorLine}`;showEditor();editor.querySelector('#goal-apply-proposal').onclick=async()=>{try{await api.patchGoal(data.id,{...turn.model.proposed_patch,request_key:'proposal:'+turn.id,expected_draft_version:turn.model.proposed_draft_version});closeEditor();await refresh();}catch(error){fail(error,editor);}};return true;}
+    if(button.dataset.goalAction==='add-fact'){editFact();return true;}
+    if(button.dataset.goalAction==='review-prepare'){
+      reviewPreparation(data);return true;
+    }
+    if(button.dataset.goalAction==='scope'){
+      editorBasis=structuredClone(data);activeFact=null;
+      editor.innerHTML=`<form id="goal-scope-form"><header><h2>Confirm research scope</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close research scope">×</button></header><p>Review this exact saved-record check. Supplier requirements stay separate; date and purchase budget can remain unknown.</p><label>Research goal<textarea name="goal" required minlength="10" maxlength="4000" rows="3">${e(g.original_goal.length<=4000?g.original_goal:'')}</textarea></label><label>Research area<input name="location" required minlength="2" maxlength="160" value="${e(g.context_fields?.research_area?.value??'')}" placeholder="City or delivery area"></label>${g.context_fields?.research_area?.status==='conflict'?'<p class="small-note" role="status">Your saved location details disagree. Review them before choosing the research area.</p>':''}<label>Sources<select name="source_mode"><option value="case">This case only</option><option value="saved">Permitted saved records and local index</option></select></label><div class="goal-form-grid"><label>Requests · maximum<input type="number" name="max_requests" min="4" max="40" value="12" required></label><label>Minutes · maximum<input type="number" name="minutes" min="1" max="15" value="5" required></label></div><p class="small-note">No new public collection or supplier contact. These bounds add no operating money; native source, model and spending controls still apply.</p><button class="button button-primary" type="submit">Confirm scope & check records</button>${errorLine}</form>`;showEditor();return true;
+    }
+    if(button.dataset.goalAction==='recover'){
+      editorBasis=structuredClone(data);activeFact=null;
+      editor.innerHTML=`<form id="goal-recovery-form"><header><h2>Review interrupted preparation</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close recovery">×</button></header><p>The prior execution owner has exited. This retires the unavailable proposal. Original usage and uncertain charges remain recorded; no model request is replayed.</p><label>Recovery reason<textarea name="reason" minlength="10" maxlength="500" required rows="3"></textarea></label><button class="button button-primary" type="submit">Retire interrupted preparation</button>${errorLine}</form>`;showEditor();return true;
+    }
+    if(button.dataset.goalAction==='limits')return reviewLimits();
+    await run(button,null,async()=>{
+      if(button.dataset.goalAction==='prepare'){
+        if(data.brief_assistance?.can_send===true)await prepare();
+        else {reviewPreparation(data);return;}
+      }
+      else if(button.dataset.goalAction==='refresh-ai'){await refresh();return;}
+      else if(['pause','resume'].includes(button.dataset.goalAction))await api.controlGoal(data.id,{...payload(g),action:button.dataset.goalAction,reason:'Buyer requested '+button.dataset.goalAction});
+      else if(button.dataset.goalAction==='stop')await api.stop(data.id,'Buyer stopped this sourcing case');
+      await refresh();
+    });return true;
+  }
+  const change=event=>{if(event.target.name==='fact'&&event.target.form?.id==='goal-confirm-form')updateRequirementReview(event.target.form,current());};
+  return {start,submit,click,change,closeEditor,reviewLimits,clear(){closeEditor();editor.innerHTML='';startKey=key();savedId=null;entrySignature=null;uploadResults=[];activeFact=null;editorBasis=null;fileKeys.clear();}};
+}

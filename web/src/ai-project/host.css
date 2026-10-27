@@ -20,7 +20,16 @@
   #main-content .sourcing-tabs button :is(strong,span) { font-size:inherit; letter-spacing:0; text-transform:none; overflow-wrap:anywhere; }
   #main-content :is(.sourcing-navigation,.implementation-navigation,.production-navigation) .proposal-index-heading { font-size:calc(13px + var(--viewer-step))!important; }
   .reduced-motion .sourcing-workspace * { scroll-behavior:auto!important; transition:none!important; }
-  body.global-view { min-width:1200px; }
+  body.global-view { min-width:0; }
   html { scroll-behavior:auto!important; }
   #main-content :is(.sourcing-tabs,.sourcing-tabs *, .sourcing-download,.sourcing-download *, .proposal-contents,.proposal-contents *) { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+  /* Host controls share the app's form face; approved document/page type is untouched. */
+  body.global-view .project-frame #main-content :is(input,select,textarea),
+  body.global-view .project-frame #workspace-header .workspace-controls :is(button,a),
+  body.global-view .project-appearance :is(input,select,textarea,button,label,legend) {
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:calc(13px + var(--viewer-step,0px)*.5);
+    line-height:1.5;
+  }
+  body.global-view .project-appearance .pa-header>button { font-size:22px;line-height:1; }
 }

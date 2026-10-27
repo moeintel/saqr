@@ -1,0 +1,38 @@
+{
+  "date": "2026-10-27",
+  "backend": {
+    "passed": 2050,
+    "warnings": 3,
+    "runtime_backend_changed_after_full_run": false
+  },
+  "web": {
+    "passed": 775,
+    "syntax": "passed",
+    "build": "passed"
+  },
+  "documentation": {
+    "passed": 23,
+    "warnings": 1
+  },
+  "protected_authority_files": 9,
+  "predecessor_hashes": "exact",
+  "bounded_source_files": 22,
+  "live_actions": "disabled",
+  "trial_model_requests": 4,
+  "trial_ceiling": 4,
+  "provider_usage": "unknown_preserved",
+  "provider_format_reliability": "pending",
+  "native_snapshot": "NATIVE-AUDIT.json",
+  "browser": "Codex in-app browser only",
+  "browser_geometry": {
+    "viewport": [
+      1175,
+      867
+    ],
+    "composer_count": 1,
+    "composer_visible": true,
+    "open_dialogs": 0,
+    "horizontal_overflow": false,
+    "closed_details_aria_expanded": "false"
+  }
+}

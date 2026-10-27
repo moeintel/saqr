@@ -209,10 +209,11 @@ class AccessService:
         access_level: str,
         *,
         granted_by: str,
+        connection=None,
     ) -> None:
         if access_level not in CASE_LEVEL_PERMISSIONS:
             raise ValueError("Unknown case access level")
-        self.database.execute(
+        (connection.execute if connection is not None else self.database.execute)(
             """INSERT INTO case_access(
                 principal_id,case_id,access_level,granted_by,granted_at
             ) VALUES (?,?,?,?,?)

@@ -1,0 +1,7 @@
+# Compact reader index repair
+
+The compact desktop index now participates in normal block flow when the existing renderer places it inside .sourcing-panels. This corrects the fixed index that overlaid the Supporting navigation and first A4 page at the parent's 1205px native browser viewport. The same existing rule covers the dedicated Master and historical companion rails so block-mode navigation cannot keep a fixed overlay.
+
+The product diff changes only one screen-only selector at 900–1299px. Position/size/margin/scroll declarations, header tiles, A4 pages, content, paginator, artwork and print/export code are unchanged. Exact source predecessor, isolated diff and hashes are saved. Existing project layout/content-preservation/consolidation/reference/appearance/shell tests pass 37/37. Parent owns final rendered verification; no browser/native action was performed by this worker.
+
+Preservation capture: the exact CSS predecessor was recorded before editing. The attempted broader historical input capture encountered 12 absent old paths; they were not restored or rewritten. PRESERVATION-NOTE.json records them, and PRESERVED-SHA256.json observes the 190 present document/reader/artwork/export inputs after the selector-only edit. The isolated source diff and untouched file scope establish this phase's preservation; this record does not claim a pre-edit hash for missing resources or new approval of their historical state.

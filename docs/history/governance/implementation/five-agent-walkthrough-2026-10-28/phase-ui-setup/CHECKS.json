@@ -1,0 +1,20 @@
+{
+  "focused_tests": 32,
+  "failures": 0,
+  "test_files": [
+    "web/tests/ai-assistance-setup.test.js",
+    "web/tests/conversation-design.test.js",
+    "web/tests/research-experience.test.js"
+  ],
+  "syntax": "web/src/agents/ai-setup.js passed",
+  "native_api_calls": 0,
+  "browser_interactions": 0,
+  "new_files": [
+    "web/src/agents/ai-setup.css"
+  ],
+  "root_integration_hooks": [
+    "poll retains visible #agent-ai-setup-view",
+    "link /src/agents/ai-setup.css after conversation.css",
+    "retain main composer dirty intent after setup refresh"
+  ]
+}

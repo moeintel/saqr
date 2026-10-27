@@ -24,20 +24,12 @@ export function mountProjectReferenceViews(root,{preferences=()=>({})}={}) {
     const values=preferences();
     // Earlier explanation/architecture URLs now open the same complete guide.
     const key=guideRoute.group+':'+JSON.stringify(values.agent_personas||{});if(key===guideKey)return;
-    guideHost.innerHTML=renderAgentGuide({...guideRoute,mode:'explanation'});
+    guideHost.innerHTML=renderAgentGuide({...guideRoute,mode:'explanation',combined:true});
     guideHost.querySelector('.agent-guide').classList.add('project-agent-combined');
     guideHost.querySelector('.agent-guide-breadcrumb')?.remove();
-    guideHost.querySelector('.agent-guide-modes').remove();
     guideHost.querySelector('.agent-guide-roles').remove();
     guideNavigation.innerHTML=renderProjectAgentNavigation(guideRoute,values);
     const reading=guideHost.querySelector('.agent-guide-reading');
-    const architectureSource=document.createElement('template');
-    architectureSource.innerHTML=renderAgentGuide({...guideRoute,mode:'architecture'});
-    const architecture=architectureSource.content.querySelector('.agent-guide-architecture');
-    const overview=document.createElement('div'),explanation=document.createElement('div');
-    overview.className='project-agent-overview';explanation.className='project-agent-explanation';
-    explanation.append(reading.querySelector('[aria-labelledby="agent-guide-purpose"]'),reading.querySelector('[aria-labelledby="agent-guide-outputs"]'),reading.querySelector('.agent-guide-authority'),architecture.querySelector('.agent-guide-return'));
-    overview.append(explanation,architecture);reading.prepend(overview);
     reading.prepend(guideHost.querySelector('.agent-guide-heading'));
     // The existing reader paginates these blocks; original guide sources stay exact.
     for(const section of reading.querySelectorAll(':scope > section'))section.classList.add('body-chapter');

@@ -7,16 +7,18 @@ import {renderAgentMethod,renderAgentSetup} from '../src/agents/conversation.js'
 import {renderResearch} from '../src/agents/research.js';
 import {openWorkSection} from '../src/agents/working-sheet.js';
 const data={id:'case',title:'Photography <brief>',description:'Two photographers',status:'active',updated_at:'2026-10-11T08:00:00Z',suppliers:[],documents:[],evidence:[],questions:[],activity:[],requirements:{requirements:[]},mandate:{allowed_actions:[]}};
-test('all five agents group work by case and put unused cases in a closed inline picker',()=>{
+test('all five agents separate case work from a fixed complete existing-case selection view',()=>{
  for(const {stage} of AGENTS){
   const cases=[{...data,conversation_activity:{[stage]:{status:'succeeded',updated_at:data.updated_at}}},{...data,id:'stopped',status:'stopped',agent_activity:{[stage]:{status:'stopped'}}},{...data,id:'other'},{...data,id:'scenario',data_label:'illustrative_scenario'}];
-  const html=renderAgentLobby(cases,stage),work=html.slice(html.indexOf('<div class="agent-saved-cases">'));
-  assert.match(html,/<h3>Your work with this agent<\/h3>/);assert.match(html,/id="agent-existing-case-slot"[^>]+ hidden/);
+  const html=renderAgentLobby(cases,stage),selection=renderAgentLobby(cases,stage,{}, {},{entry:'cases'});
+  assert.match(html,/<h3>Your work with this agent<\/h3>/);assert.doesNotMatch(html,/id="agent-existing-case-slot"/);
   assert.match(html,/<dt>cases<\/dt><dd>2<\/dd>/);assert.match(html,/<dt>need you<\/dt><dd>0<\/dd>/);
-  assert.match(work,/data-case="case"/);assert.match(work,/data-case="stopped"/);assert.doesNotMatch(work,/data-case="other"/);
-  for(const id of ['case','stopped','other'])assert.equal((html.match(new RegExp(`data-case="${id}"`,'g'))||[]).length,1);
-  assert.match(html,/Photography &lt;brief&gt;/);assert.match(html,/data-agent-existing=/);assert.match(html,/>\+ Start a task/);
-  assert.doesNotMatch(html,/Work journal|Continue a case|data-case="scenario"|role="tab"|agent-direct-form/);
+  for(const id of ['case','stopped'])assert.equal((html.match(new RegExp(`data-case="${id}"`,'g'))||[]).length,1);
+  assert.doesNotMatch(html,/data-case="other"/);
+  for(const id of ['case','stopped','other'])assert.equal((selection.match(new RegExp(`data-case="${id}"`,'g'))||[]).length,1);
+  assert.match(selection,/id="agent-existing-case-slot"[^>]*>/);assert.doesNotMatch(selection,/id="agent-existing-case-slot"[^>]* hidden|id="agent-direct-form"|agent-saved-cases|data-case="scenario"/);
+  assert.match(selection,/Photography &lt;brief&gt;/);assert.match(selection,/data-agent-existing=/);assert.match(selection,/>\+ New /);
+  assert.doesNotMatch(selection,/Close case picker|<details|aria-expanded="true"/);
  }
 });
 
@@ -96,10 +98,10 @@ test('new-conversation guidance stays in contextual help and required inputs and
  for(const {stage} of AGENTS){
   const html=renderAgentNewConversation(stage);
   assert.ok(html.includes(`aria-describedby="${stage}-start-help"`));
-  assert.match(html,/role="tooltip">[\s\S]*Your request is saved as a case/);
+  assert.match(html,/role="tooltip">[\s\S]*Your first message opens/);
   assert.doesNotMatch(html,/<p class="small-note agent-start-note">|<p>Turn your brief/);
   assert.match(html,/name="description" required minlength="10"/);assert.match(html,/class="form-error" role="alert" hidden/);
-  assert.match(html,/type="submit" class="button button-primary">Start task/);
+  assert.match(html,/type="submit" class="chat-send" aria-label="Start /);if(stage!=='brief')assert.doesNotMatch(html,/Start a sourcing case|New sourcing case/);
  }
 });
 test('tools come before setup and technical architecture, with saved history last',()=>{
@@ -190,7 +192,7 @@ test('case rows retain factual area, time, one action and escaped titles',()=>{
  for(const {stage} of AGENTS){
   const html=renderAgentLobby([{...data,jurisdiction:'Abu Dhabi <area>',conversation_activity:{[stage]:{status:'succeeded',updated_at:'2026-10-11T09:00:00Z'}}},{...data,id:'other'}],stage);
   assert.match(html,/Abu Dhabi &lt;area&gt;/);assert.match(html,/datetime="2026-10-11T09:00:00.000Z"/);assert.match(html,/11 Oct, 13:00/);
-  assert.equal((html.match(/data-case="case"/g)||[]).length,1);assert.equal((html.match(/data-case="other"/g)||[]).length,1);
+  assert.equal((html.match(/data-case="case"/g)||[]).length,1);assert.equal((html.match(/data-case="other"/g)||[]).length,0);
   assert.match(html,/Continue case: Photography &lt;brief&gt;/);assert.doesNotMatch(html,/<brief>|Invalid Date/);
  }
 });
@@ -252,7 +254,7 @@ test('an inspected saved job checks current context again when the case refreshe
 });
 
 
-test('new conversation expands below the unchanged specialist hero for all five roles',()=>{
+test('new-entry route retains the same compact composer and specialist hero for all five roles',()=>{
  for(const {stage} of AGENTS){
   const closed=renderAgentLobby([],stage),open=renderAgentLobby([],stage,{}, {},{entry:'new'});
   const masthead=html=>html.slice(html.indexOf('<div class="agent-lobby-masthead">'),html.indexOf('<div id="agent-new-conversation-slot">')).replace(/saqr-family-\d+/g,'saqr-family');
@@ -260,11 +262,11 @@ test('new conversation expands below the unchanged specialist hero for all five 
   assert.equal((open.match(/class="agent-lobby-sheet"/g)||[]).length,1);
   assert.ok(open.indexOf('class="agent-lobby-sheet"')<open.indexOf('id="agent-new-conversation-slot"'));
   assert.ok(open.indexOf('class="agent-lobby-sheet"')>open.indexOf('class="agent-desk-connections"'));
-  assert.doesNotMatch(closed,/id="agent-direct-form"/);
+  assert.equal((closed.match(/id="agent-direct-form"/g)||[]).length,1);
   assert.equal((open.match(/id="agent-direct-form"/g)||[]).length,1);
   assert.ok(open.indexOf('id="agent-new-conversation-slot"')>open.indexOf('class="agent-desk-connections"'));
-  assert.ok(open.indexOf('id="agent-direct-form"')<open.indexOf('class="agent-conversation-toolbar"'));
-  assert.match(open,/aria-label="Close new conversation"/);
+  assert.doesNotMatch(open,/agent-conversation-toolbar|agent-dashboard-grid/);
+  assert.doesNotMatch(open,/aria-label="Close new conversation"/);
   assert.match(renderAgentNewConversation(stage),/name="description" required minlength="10"/);
   assert.doesNotMatch(open,/Task details|name="title"|name="jurisdiction"/);
   const connections=open.slice(open.indexOf('<aside class="agent-desk-connections"'),open.indexOf('</aside>'));
@@ -287,18 +289,14 @@ test('saved outputs move inside their case and retain all original output IDs',(
  }
 });
 
-test('case work and inline picker expose every loaded case without a disclosure',()=>{
+test('the fixed case selection exposes every loaded case once without a disclosure',()=>{
  for(const {stage} of AGENTS){
-  const records=Array.from({length:8},(_,i)=>({...data,id:`case-${i}`,conversation_activity:{[stage]:{status:'succeeded',updated_at:data.updated_at}},agent_jobs:[{id:`job-${i}`,agent:stage,status:'complete',updated_at:data.updated_at}]}));
-  const existing=records.map(item=>({...item,id:'existing-'+item.id,conversation_activity:{},agent_jobs:[]}));
-  const html=renderAgentLobby([...records,...existing],stage);
-  for(const kind of ['work','available']){
-   assert.doesNotMatch(html,/data-agent-more|Show more|Show less/);
-   const start=html.indexOf(`id="${stage}-${kind}-records"`),end=html.indexOf('</ul>',start),section=html.slice(start,end);
-   assert.equal((section.match(/data-agent-record-index=/g)||[]).length,8);
-   assert.doesNotMatch(section,/<li[^>]*hidden/);
-  }
-  assert.doesNotMatch(renderAgentLobby(existing.slice(0,5),stage),/data-agent-more=/);
+  const records=Array.from({length:8},(_,i)=>({...data,id:`case-${i}`,conversation_activity:{[stage]:{status:'succeeded',updated_at:data.updated_at}}}));
+  const existing=records.map(item=>({...item,id:'existing-'+item.id,conversation_activity:{}}));
+  const html=renderAgentLobby([...records,...existing],stage,{}, {},{entry:'cases'});
+  assert.equal((html.match(/data-agent-record-index=/g)||[]).length,16);
+  for(const record of [...records,...existing])assert.equal((html.match(new RegExp(`data-case="${record.id}"`,'g'))||[]).length,1);
+  assert.doesNotMatch(html,/data-agent-more|Show more|Show less|<details|<li[^>]*hidden|id="agent-direct-form"/);
  }
 });
 

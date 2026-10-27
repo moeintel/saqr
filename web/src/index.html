@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="/src/agents/workspace.css?v=20261015-shared-shell" />
     <link rel="stylesheet" href="/src/agents/working-sheet.css?v=20261011-icon-placement" />
     <link rel="stylesheet" href="/src/agents/conversation.css?v=20261011-working-sheet" />
+    <link rel="stylesheet" href="/src/agents/ai-setup.css" />
     <link rel="stylesheet" href="/src/agents/badges.css?v=20261017-command-final" />
     <link rel="stylesheet" href="/src/introduction.css?v=20261015-shared-shell" />
     <link rel="stylesheet" href="/src/components/usage-analyst.css?v=20261015-sidebar-usage" />
@@ -26,6 +27,8 @@
     <link rel="stylesheet" href="/src/settings-center.css" />
     <link rel="stylesheet" href="/src/portfolio.css" />
     <link rel="stylesheet" href="/src/agents/guide.css" />
+    <link rel="stylesheet" href="/src/cases/goal-first.css" />
+    <link rel="stylesheet" href="/src/app-consistency.css" />
   </head>
   <body class="editorial-v2">
     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
@@ -41,12 +44,13 @@
           </button>
         </div>
         <div id="refresh-notice" class="refresh-notice" hidden>
-          <span>The saved case changed. Your edits are still here.</span
+          <span>The saved case changed. Your current view is preserved.</span
           ><button class="text-button" id="refresh-state" type="button">
             Refresh saved state
           </button>
         </div>
         <section id="introduction-workspace" aria-label="About Saqr" hidden></section>
+        <section id="sourcing-entry-workspace" class="brief-entry" aria-labelledby="brief-entry-heading" hidden></section>
         <section id="desk-workspace" class="desk-workspace">
           <div class="desk-loading" role="status">Opening your Saqr workspace…</div>
         </section>

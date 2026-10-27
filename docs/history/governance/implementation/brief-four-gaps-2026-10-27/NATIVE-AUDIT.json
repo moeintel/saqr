@@ -1,0 +1,169 @@
+{
+  "reference": "PR-037",
+  "case_id": "case_43580f230c424539",
+  "state": {
+    "draft_version": 7,
+    "confirmed_requirement_version": 3,
+    "control_state": "active",
+    "input_state": "ready"
+  },
+  "records": {
+    "suppliers": 0,
+    "quotations": 0,
+    "evidence": 0,
+    "documents": 0,
+    "market_research": 0,
+    "sourcing_preparations": 1,
+    "agent_conversations": 1
+  },
+  "calls": [
+    {
+      "id": "model_bf540c5e00694032",
+      "status": "interrupted",
+      "prompt_version": "goal-first-brief-v4",
+      "latency_ms": 43569,
+      "usage_state": "reported",
+      "input_units": 1499,
+      "output_units": 3523,
+      "provider_total_units": 5022,
+      "error": "interrupted"
+    },
+    {
+      "id": "model_2ee4633c08214e6d",
+      "status": "succeeded",
+      "prompt_version": "goal-first-brief-conversation-v3",
+      "latency_ms": 5200,
+      "usage_state": "reported",
+      "input_units": 3293,
+      "output_units": 642,
+      "provider_total_units": 3935,
+      "error": null
+    }
+  ],
+  "reported_input_tokens": 4792,
+  "reported_output_tokens": 4165,
+  "reported_total_tokens": 8957,
+  "incomplete_usage_calls": 0,
+  "trial_ceiling": 4,
+  "trial_used": 2,
+  "trial_closed": true,
+  "config": {
+    "id": "config_3c206b715dae49ec",
+    "version": 12,
+    "json_sha256": "2f7ae54abb4958e78a84be5f55f489af3a475902154c05ff3f631acf1522463b"
+  },
+  "runtime": {
+    "version": 104,
+    "state": "accepting",
+    "policy_version": 1
+  },
+  "runtime_source_pins": 160,
+  "active_or_uncertain_operations": 0,
+  "live_gates": {
+    "public_read": false,
+    "collection": false,
+    "live_approved": false,
+    "automatic_discovery": false,
+    "search": false,
+    "mailbox": false,
+    "external_actions": "disabled"
+  },
+  "preservation": {
+    "cases": {
+      "baseline_rows": 36,
+      "exact": 36,
+      "lifecycle_only": []
+    },
+    "working_briefs": {
+      "baseline_rows": 10,
+      "exact": 10,
+      "lifecycle_only": []
+    },
+    "working_brief_versions": {
+      "baseline_rows": 35,
+      "exact": 35,
+      "lifecycle_only": []
+    },
+    "model_calls": {
+      "baseline_rows": 213,
+      "exact": 212,
+      "lifecycle_only": [
+        {
+          "id": "model_2f7d2bad9d7b4bdf",
+          "fields": [
+            "status",
+            "error",
+            "interrupted_at"
+          ],
+          "before_status": "returned",
+          "after_status": "interrupted"
+        }
+      ]
+    },
+    "budget_reservations": {
+      "baseline_rows": 246,
+      "exact": 246,
+      "lifecycle_only": []
+    },
+    "operating_config_versions": {
+      "baseline_rows": 12,
+      "exact": 12,
+      "lifecycle_only": []
+    },
+    "principals": {
+      "baseline_rows": 2,
+      "exact": 2,
+      "lifecycle_only": []
+    },
+    "case_access": {
+      "baseline_rows": 36,
+      "exact": 36,
+      "lifecycle_only": []
+    },
+    "prior_receipts_exact": 175,
+    "calls": [
+      {
+        "id": "model_bf540c5e00694032",
+        "status": "interrupted",
+        "latency_ms": 43569,
+        "usage_state": "reported",
+        "input_units": 1499,
+        "output_units": 3523,
+        "error": "interrupted"
+      },
+      {
+        "id": "model_2ee4633c08214e6d",
+        "status": "succeeded",
+        "latency_ms": 5200,
+        "usage_state": "reported",
+        "input_units": 3293,
+        "output_units": 642,
+        "error": null
+      }
+    ],
+    "workspace_roles": {
+      "baseline_rows": 11,
+      "exact": 11
+    },
+    "directory_records": {
+      "baseline_rows": 2438,
+      "exact": 2438
+    },
+    "directory_grants": {
+      "baseline_rows": 0,
+      "exact": 0
+    },
+    "directory_references": {
+      "baseline_rows": 1203,
+      "exact": 1203
+    },
+    "directory_versions": {
+      "baseline_rows": 2438,
+      "exact": 2438
+    }
+  },
+  "operational_note": "The existing owner-exit recovery changed one prior returned model row, and the new returned preparation row, to interrupted at their true process exit. Completed preparation records, accepted requirements, quantities, charges and receipt bytes are unchanged. No retry or monetary reconciliation followed.",
+  "observer": "not installed in current services",
+  "local_reloads": 2,
+  "migration": "none"
+}

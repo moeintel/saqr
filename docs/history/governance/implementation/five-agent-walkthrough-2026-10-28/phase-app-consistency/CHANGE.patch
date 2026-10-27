@@ -1,0 +1,117 @@
+--- a/web/src/index.html
++++ b/web/src/index.html
+@@ -28,6 +28,7 @@
+     <link rel="stylesheet" href="/src/portfolio.css" />
+     <link rel="stylesheet" href="/src/agents/guide.css" />
+     <link rel="stylesheet" href="/src/cases/goal-first.css" />
++    <link rel="stylesheet" href="/src/app-consistency.css" />
+   </head>
+   <body class="editorial-v2">
+     <a class="skip-link" href="#workspace">Skip to sourcing workspace</a>
+--- /dev/null
++++ b/web/src/app-consistency.css
+@@ -0,0 +1,88 @@
++/* Screen-only consistency: keep the existing theme, fixed views and print assets. */
++@media screen {
++  :root {
++    --saqr-ui-font:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
++    --saqr-form-size:calc(13px + var(--reading-step,0px)*.5);
++  }
++
++  #workspace #workspace-content :is(input,select,textarea) {
++    font-family:var(--saqr-ui-font)!important;
++    font-size:var(--saqr-form-size)!important;
++    line-height:1.5!important;
++  }
++  #workspace #workspace-content :is(label,legend),
++  #workspace #workspace-content form :is(p:not(.small-note),li),
++  #workspace #workspace-content form button:not(.chat-send):not(.icon-button):not(.agent-help-trigger) {
++    font-family:var(--saqr-ui-font);
++    font-size:var(--saqr-form-size);
++    line-height:1.5;
++  }
++  #workspace-header .workspace-controls :is(button,a) { font-family:var(--saqr-ui-font); }
++  #workspace #workspace-content .settings-redesign { --settings-font:var(--saqr-ui-font); }
++
++  /* The specialist header and everything beneath it share one centered width. */
++  #workspace #workspace-content #command-agent-panel { width:100%;max-width:56rem;margin-inline:auto; }
++  #workspace #workspace-content #command-agent-panel .agent-lobby-masthead { position:static;top:auto;z-index:auto; }
++  #workspace #workspace-content .agent-conversation-lobby {
++    --agent-portrait-width:80px;--agent-portrait-height:94px;
++    --agent-portrait-overhang:12px;--agent-portrait-shift:5px;
++  }
++  #workspace #workspace-content .agent-lobby-head {
++    --agent-head-padding-y:8px;min-height:110px;
++    grid-template-columns:minmax(0,1fr) var(--agent-portrait-width) 200px;
++  }
++  #workspace #workspace-content .agent-lobby-heading { margin-bottom:6px; }
++  #workspace #workspace-content .agent-lobby-head .workspace-role { margin-bottom:5px; }
++  #workspace #workspace-content .agent-lobby-summary { display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px; }
++  #workspace #workspace-content .agent-lobby-metrics { margin:0;gap:10px; }
++  #workspace #workspace-content .agent-lobby-actions { margin:0; }
++
++  /* Long conversations and results belong to the page, not nested vertical panes. */
++  #workspace #workspace-content .agent-open-case-slot,
++  #workspace #workspace-content .agent-open-case-slot #case-workspace,
++  #workspace #workspace-content .agent-open-case-slot #case-workspace .case-layout,
++  #workspace #workspace-content .agent-open-case-slot #tab-content,
++  #workspace #workspace-content #tab-content .agent-workspace,
++  #workspace #workspace-content #tab-content:has(>.goal-case-return)>.agent-workspace {
++    height:auto!important;max-height:none;min-height:0;
++  }
++  #workspace #workspace-content #tab-content .agent-workspace { grid-template-rows:auto auto auto!important; }
++  #workspace #workspace-content .agent-focus-layout { overflow:visible;align-items:start; }
++  #workspace #workspace-content #tab-content .agent-workspace .specialist-conversation {
++    display:flex;flex-direction:column;height:auto!important;min-height:28rem;
++  }
++  #workspace #workspace-content :is(#research-conversation-scroll,#agent-conversation-scroll,.goal-chat-thread,.brief-entry-thread) {
++    flex:1;height:auto;max-height:none!important;overflow:visible!important;overscroll-behavior:auto;
++  }
++  #workspace #workspace-content .agent-composer-dock { margin-top:auto; }
++  #workspace #workspace-content :is(.agent-work-column,.agent-work-column.agent-sheet,.sheet-viewport) {
++    height:auto;max-height:none;overflow:visible;overscroll-behavior:auto;
++  }
++  #workspace #workspace-content .sheet-viewport>:is(#agent-work-content,#research-work-content),
++  #workspace #workspace-content .sheet-view { height:auto;min-height:0; }
++  #workspace #workspace-content :is(.goal-main,#sourcing-entry-workspace) { height:auto!important;max-height:none; }
++  #workspace #workspace-content #sourcing-entry-workspace { min-height:28rem; }
++  #workspace #workspace-content .goal-inline-editor { flex:none;height:auto;min-height:0;max-height:none;overflow:visible!important; }
++  #workspace #workspace-content :is(.agent-workspace pre,.agent-source pre,.command-case-panel .command-current-list) { height:auto;max-height:none;overflow:visible; }
++  #workspace #workspace-content :is(.supplier-table-scroll,.internal-directory pre) { max-height:none;overflow-x:auto;overflow-y:visible; }
++
++  /* Manual facts are quiet chat cards. Required controls stay visible. */
++  #workspace #workspace-content .goal-chat-editor {
++    width:100%;max-width:40rem;margin:16px auto;padding:14px 16px;
++    height:auto;min-height:0;max-height:none;overflow:visible;
++    border:1px solid var(--line);border-radius:4px;background:var(--white);box-shadow:none;
++  }
++  #workspace #workspace-content .goal-chat-editor header { gap:12px;margin-bottom:0; }
++  #workspace #workspace-content .goal-chat-editor header h2 { font-size:16px!important;line-height:1.4; }
++  #workspace #workspace-content .goal-chat-editor form { gap:10px; }
++  #workspace #workspace-content .goal-chat-editor label { margin:0;gap:4px; }
++  #workspace #workspace-content .goal-chat-editor :is(input:not([type=checkbox]),select,textarea) { padding:7px 9px; }
++  #workspace #workspace-content .goal-chat-editor .goal-check { gap:8px; }
++  #workspace #workspace-content .goal-chat-editor .goal-fact-options { margin:0;padding:4px 0;gap:8px; }
++  #workspace #workspace-content .goal-chat-editor .goal-fact-options h3 { margin:0;font-size:13px;line-height:1.4; }
++  #workspace #workspace-content .goal-chat-editor .small-note { margin:0;font-size:11.5px;line-height:1.5; }
++  #workspace #workspace-content .goal-chat-editor .goal-form-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px; }
++
++  /* Natural flow must never expose another fixed view or an inactive control. */
++  #workspace #workspace-content :is(.agent-open-case-slot,.specialist-conversation,.goal-chat-thread,.goal-composer,.goal-inline-editor,.sheet-view,.sheet-inspection,.ai-setup-view)[hidden] { display:none!important; }
++}
+--- a/web/src/ai-project/host.css
++++ b/web/src/ai-project/host.css
+@@ -23,4 +23,13 @@
+   body.global-view { min-width:0; }
+   html { scroll-behavior:auto!important; }
+   #main-content :is(.sourcing-tabs,.sourcing-tabs *, .sourcing-download,.sourcing-download *, .proposal-contents,.proposal-contents *) { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
++  /* Host controls share the app's form face; approved document/page type is untouched. */
++  body.global-view .project-frame #main-content :is(input,select,textarea),
++  body.global-view .project-frame #workspace-header .workspace-controls :is(button,a),
++  body.global-view .project-appearance :is(input,select,textarea,button,label,legend) {
++    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
++    font-size:calc(13px + var(--viewer-step,0px)*.5);
++    line-height:1.5;
++  }
++  body.global-view .project-appearance .pa-header>button { font-size:22px;line-height:1; }
+ }

@@ -1,0 +1,44 @@
+{
+  "backend": {
+    "passed": 2177,
+    "failed": 0,
+    "warnings": 3,
+    "duration_seconds": 776.25,
+    "log": "/tmp/saqr-core-final-backend.log"
+  },
+  "frontend": {
+    "passed": 800,
+    "failed": 0,
+    "syntax": "passed",
+    "build": "passed",
+    "log": "/tmp/saqr-phase2-web.log"
+  },
+  "focused_documentation": {
+    "passed": 25,
+    "failed": 0,
+    "duration_seconds": 6.63,
+    "final_exact_metadata_recheck": "passed",
+    "log": "/tmp/saqr-core-final-documentation.log"
+  },
+  "new_backend_regression_cases": 31,
+  "independent_auditors": 3,
+  "native": {
+    "runtime": 121,
+    "configuration": 12,
+    "schema": "034",
+    "domain_tables_exact": 102,
+    "prior_runtime_snapshots_exact": 116,
+    "appended_runtime_versions": [
+      117,
+      118,
+      119,
+      120,
+      121
+    ],
+    "receipts_exact": 179,
+    "source_pins_exact": 160,
+    "protected_artifacts_exact": 9,
+    "new_case_or_model_request": false,
+    "all_live_actions": "disabled"
+  }
+}

@@ -1,0 +1,243 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFileSync} from 'node:fs';
+import {chatText,renderBriefAiStep,completeBriefAiStep,requirementChanges,renderRequirementChanges,renderBriefDetails,updateRequirementReview} from '../src/cases/brief-chat.js';
+import {bindGoalFirst,renderGoalWorkspace} from '../src/cases/goal-first.js';
+
+const digest='a'.repeat(64),binding='b'.repeat(64);
+const review=task=>({provider:'model.example',model:'fixture',provider_binding:binding,source_digest:digest,task,can_approve:true});
+const status=task=>({can_send:true,blockers:[],permission_review:review(task)});
+function example() {return {id:'case-one',status:'active',requirements:{requirements:[]},documents:[],suppliers:[],quotations:[],evidence:[],activity:[],agent_conversations:[],
+  mandate:{allowed_actions:[],operating_budget:'0'},completion:{},brief_assistance:status('intake'),ai_assistance:status('agent_conversation'),
+  goal_first:{original_goal:'Twelve office chairs',draft_version:3,input_version:1,confirmed_requirement_version:null,authority_state:'unconfigured',control_state:'active',input_state:'ready',
+    facts:[],questions:[],preparations:[],statements:[{id:'statement-one',body:'Keep the date undecided.',created_at:'2026-10-27T12:00:01Z'}]}};}
+const consent=(task='intake')=>({task,sourceDigest:digest,providerBinding:binding,statementId:'statement-one',reason:'Reviewed authored fixture data for this single finite AI action.',terms:true,requestKey:'one-explicit-intent'});
+function apiFor(data,change=()=>{}) {
+  const calls=[];
+  return {calls,async approveProviderData(id,body){calls.push(['approval',id,body]);},async getCase(id){calls.push(['read',id]);const fresh=structuredClone(data);change(fresh);return fresh;},
+    async prepareGoal(id,body){calls.push(['prepare',id,body]);return {status:'succeeded'};},async converse(id,agent,body){calls.push(['reply',id,agent,body]);return {reply:'Recorded reply'};}};
+}
+test('one explicit inline action approves exactly one task and snapshot before one accounted preparation',async()=>{
+  const data=example(),api=apiFor(data);await completeBriefAiStep(api,data,consent());
+  assert.deepEqual(api.calls.map(x=>x[0]),['approval','read','prepare']);
+  assert.deepEqual(api.calls[0][2],{tasks:['intake'],hours:1,reason:consent().reason,terms_confirmed:true,expected_source_digest:digest,expected_provider_binding:binding});
+  assert.deepEqual(api.calls[2][2],{request_key:'one-explicit-intent:prepare',expected_draft_version:3,expected_input_version:1});
+});
+test('reply uses the exact saved statement and a stable native reply key',async()=>{
+  const data=example(),api=apiFor(data);await completeBriefAiStep(api,data,consent('agent_conversation'));
+  assert.deepEqual(api.calls.map(x=>x[0]),['approval','read','reply']);
+  assert.deepEqual(api.calls.at(-1),['reply','case-one','brief',{request_key:'context-reply:statement-one',message:'Keep the date undecided.'}]);
+});
+for(const [name,change] of Object.entries({
+  'source changed':d=>d.brief_assistance.permission_review.source_digest='c'.repeat(64),
+  'service changed':d=>d.brief_assistance.permission_review.provider_binding='c'.repeat(64),
+  'task changed':d=>d.brief_assistance.permission_review.task='rfq',
+  'case changed':d=>d.id='another-case',
+  'case paused':d=>d.goal_first.control_state='paused',
+  'inputs unsettled':d=>d.goal_first.input_state='awaiting_inputs',
+  'native capacity blocked':d=>{d.brief_assistance.can_send=false;d.brief_assistance.blockers=[{detail:'Uncertain execution is still reserved.'}];},
+}))test(`inline continuation sends nothing when ${name}`,async()=>{
+  const data=example(),api=apiFor(data,change);await assert.rejects(completeBriefAiStep(api,data,consent()));
+  assert.deepEqual(api.calls.map(x=>x[0]),['approval','read']);
+});
+test('consent, complete native identities and selected-case custody are required before approval',async()=>{
+  for(const changes of [{terms:false},{task:'purchase'},{sourceDigest:null},{providerBinding:null},{requestKey:''}]) {
+    const data=example(),api=apiFor(data);await assert.rejects(completeBriefAiStep(api,data,{...consent(),...changes}));assert.deepEqual(api.calls,[]);
+  }
+  const data=example(),api=apiFor(data);await assert.rejects(completeBriefAiStep(api,data,consent(),()=>false));assert.deepEqual(api.calls,[]);
+});
+test('lost case custody after approval and changed saved messages cannot dispatch',async()=>{
+  const data=example(),api=apiFor(data);let checks=0;
+  await assert.rejects(completeBriefAiStep(api,data,consent(),()=>++checks===1));assert.deepEqual(api.calls.map(x=>x[0]),['approval','read']);
+  const changed=apiFor(data,d=>d.goal_first.statements[0].body='Different message');
+  await assert.rejects(completeBriefAiStep(changed,data,consent('agent_conversation')));assert.deepEqual(changed.calls.map(x=>x[0]),['approval','read']);
+});
+test('approval failures and uncertain transport failures never retry',async()=>{
+  const data=example(),denied=apiFor(data);denied.approveProviderData=async()=>{throw new Error('Authority revoked');};
+  await assert.rejects(completeBriefAiStep(denied,data,consent()),/revoked/);assert.deepEqual(denied.calls,[]);
+  const api=apiFor(data);let sends=0;api.prepareGoal=async()=>{sends++;throw new Error('Outcome uncertain');};
+  await assert.rejects(completeBriefAiStep(api,data,consent()),/uncertain/);assert.equal(sends,1);
+});
+test('permission is an inline review and other blockers cannot be reduced to consent',()=>{
+  const data=example();data.brief_assistance={...status('intake'),can_send:false,blockers:[{code:'provider_permission'}]};
+  let html=renderBriefAiStep(data,'intake');assert.match(html,/Allow and prepare brief/);assert.match(html,/name="terms" required/);assert.match(html,/1 hour/);assert.doesNotMatch(html,/<dialog|data-ai-setup/);
+  data.brief_assistance.blockers.push({code:'runtime',title:'Dispatch held',detail:'An uncertain request needs recovery.'});
+  html=renderBriefAiStep(data,'intake');assert.match(html,/uncertain request needs recovery/);assert.doesNotMatch(html,/id="goal-ai-form"/);
+  data.brief_assistance.blockers=[{code:'provider_permission'}];data.brief_assistance.permission_review.can_approve=false;
+  assert.doesNotMatch(renderBriefAiStep(data,'intake'),/id="goal-ai-form"/);
+});
+test('one-column Brief uses a same-canvas details destination and keeps confirmation visible',()=>{
+  const data=example();data.goal_first.facts=[{id:'f',key:'ergonomic',label:'Ergonomic',value:true,role:'supplier_requirement',state:'proposed',sources:[],requirement:{mandatory:true}}];
+  data.goal_first.preparations=[{status:'succeeded',created_at:'2026-10-27T12:00:00Z'}];
+  const html=renderGoalWorkspace(data);assert.doesNotMatch(html,/<aside|Reply setup|Save context|goal-research-next/);
+  assert.match(html,/data-goal-action="details" aria-controls="goal-case-editor"/);
+  assert.doesNotMatch(html,/<details|<summary|aria-expanded=/);
+  assert.match(html,/id="goal-confirm-form"/);assert.match(html,/Confirm these requirements/);
+  assert.equal((html.match(/id="goal-chat-form"/g)||[]).length,1);
+});
+test('actual assistant lists render readably while arbitrary HTML remains escaped',()=>{
+  assert.equal(chatText('- One\n- Two'),'<ul><li>One</li><li>Two</li></ul>');
+  assert.match(chatText('<script>x</script>\n\nSecond paragraph'),/&lt;script&gt;/);
+  assert.doesNotMatch(chatText('- <img src=x onerror=alert(1)>'),/<img/);
+});
+test('a rejected preparation stays visible and only offers a deliberate new proposal',()=>{
+  const data=example();data.goal_first.preparations=[{status:'stale',error:'Native validation withheld the proposal.'}];
+  const html=renderGoalWorkspace(data);assert.match(html,/That proposal wasn’t applied/);assert.match(html,/Native validation withheld/);
+  assert.match(html,/Review another attempt/);assert.doesNotMatch(html,/Here’s your working brief|Requirements confirmed/);
+});
+test('busy state keeps the conversation accessible and retains the inline editor form hold',()=>{
+  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+  const fn=app.slice(app.indexOf('function setGoalBusy('),app.indexOf('const readPreference',app.indexOf('function setGoalBusy(')));
+  const form={},editorForm={},editor={querySelector:()=>true,contains:f=>f===editorForm};
+  const tab={inert:true,setAttribute(name,value){this[name]=value;},querySelector:()=>editor,querySelectorAll:()=>[form,editorForm]};
+  let active=false;const work={begin:()=>{active=true;},finish:()=>{active=false;},sync:()=>{}};
+  const context={state:{current:{goal_first:{}}},$:()=>tab,currentBriefWork:()=>work,briefWork:work};vm.runInNewContext(fn+'this.busy=setGoalBusy',context);
+  context.busy(true);assert.equal(tab.inert,false);assert.equal(form.inert,true);assert.equal(active,true);
+  context.busy(false);assert.equal(form.inert,true);assert.equal(editorForm.inert,false);assert.equal(active,false);
+});
+test('the editable detail role and matching controls are visible without an expander',()=>{
+  const source=readFileSync(new URL('../src/cases/goal-first.js',import.meta.url),'utf8');
+  const editor=source.slice(source.indexOf('function editFact('),source.indexOf('function clean('));
+  assert.ok(editor.indexOf('name="role"')<editor.indexOf('Matching &amp; context'));
+  assert.match(editor,/goal-fact-supplier/);assert.match(source,/options.hidden=event.target.value!==\'supplier_requirement\'/);
+});
+test('manual source statements do not create an unrequested AI reply while real conversations remain visible',()=>{
+  const data=example();data.goal_first.facts=[{id:'fact',key:'chairs',label:'Chairs',value:'chairs',state:'proposed',role:'buyer_fact',sources:[{kind:'statement',id:'statement-one',passage:'Keep the date undecided.'}]}];
+  data.goal_first.preparations=[{status:'succeeded',created_at:'2026-10-27T12:00:00Z'}];
+  let html=renderGoalWorkspace(data);assert.doesNotMatch(html,/Reply to this message|Keep the date undecided\./);
+  data.agent_conversations=[{id:'turn',agent:'brief',message:'Keep the date undecided.',reply:'Actual saved reply.'}];
+  html=renderGoalWorkspace(data);assert.match(html,/Keep the date undecided\./);assert.match(html,/Actual saved reply/);
+});
+test('a saved failed response keeps exact diagnostics visible without an expander',()=>{
+  const data=example();data.agent_conversations=[{id:'failed',agent:'brief',message:'Keep the date undecided.',status:'failed',error:'Configured model returned invalid JSON in its final answer'}];
+  const html=renderGoalWorkspace(data);assert.match(html,/The AI reply could not be read safely/);assert.match(html,/What happened/);assert.match(html,/Configured model returned invalid JSON/);assert.match(html,/no retry starts automatically/);assert.doesNotMatch(html,/<details|<summary/);
+});
+test('a completed API request that records failure marks the work trail as needing attention',async()=>{
+  const data=example(),api=apiFor(data),events=[];api.converse=async()=>({status:'failed',error:'invalid JSON'});
+  await completeBriefAiStep(api,data,consent('agent_conversation'),()=>true,(...args)=>events.push(args));
+  assert.deepEqual(events.at(-1),['Saved result needs attention',data.id,true]);
+});
+test('a failed first-message creation stops the work clock before any case exists',()=>{
+  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+  const fn=app.slice(app.indexOf('function setGoalBusy('),app.indexOf('const readPreference',app.indexOf('function setGoalBusy(')));
+  let stopped=false;const tab={setAttribute(){}};
+  const context={state:{current:null},$:()=>tab,briefWork:{finish:()=>{stopped=true;}}};
+  vm.runInNewContext(fn+'this.busy=setGoalBusy',context);context.busy(false);assert.equal(stopped,true);
+});
+test('temporary work feedback restores native attention rather than painting a failed reply as saved',()=>{
+  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+  const fn=app.slice(app.indexOf('let briefWork=null;'),app.indexOf('const stepBriefWork=',app.indexOf('let briefWork=null;')));
+  let render;const label={innerHTML:'Reply needs attention',dataset:{workState:'attention'}};
+  const root={dataset:{},querySelector:()=>null,closest:()=>null};
+  const tab={querySelector:selector=>selector==='.brief-chat-working'?root:label};
+  const context={state:{current:{id:'a'}},$:()=>tab,createBriefWork:options=>(render=options.render,{}),renderBriefWork:()=>'<p>Work</p>',escape:s=>s};
+  vm.runInNewContext(fn+'currentBriefWork();',context);
+  render({caseId:'a',active:true,failed:false,steps:['Preparing your reply'],elapsed:1});assert.equal(label.dataset.workState,'working');
+  render({caseId:'a',active:false,failed:true,steps:['Preparing your reply'],elapsed:2});assert.equal(label.dataset.workState,'attention');assert.equal(label.innerHTML,'Reply needs attention');
+});
+test('a second operation can begin with no stages after the prior work trail was closed',()=>{
+  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+  const fn=app.slice(app.indexOf('let briefWork=null;'),app.indexOf('const stepBriefWork=',app.indexOf('let briefWork=null;')));
+  let render,html='<details></details>';
+  const root={dataset:{},querySelector:()=>html?{open:false}:null,closest:()=>null,set innerHTML(value){html=value;}};
+  const label={innerHTML:'Saved to this case',dataset:{workState:'saved'}},tab={querySelector:selector=>selector==='.brief-chat-working'?root:label};
+  const context={state:{current:{id:'a'}},$:()=>tab,createBriefWork:options=>(render=options.render,{}),renderBriefWork:()=>'',escape:s=>s};
+  vm.runInNewContext(fn+'currentBriefWork();',context);
+  assert.doesNotThrow(()=>render({caseId:'a',active:true,failed:false,steps:[],elapsed:0}));assert.equal(root.hidden,true);assert.equal(label.innerHTML,'Saved to this case');
+});
+test('a failed preparation leads with its outcome and requires deliberate review before another attempt',()=>{
+  const data=example();data.goal_first.preparations=[{status:'fallback',error:'Configured model output exceeded its response budget'}];
+  data.brief_assistance={...status('intake'),can_send:false,blockers:[{code:'provider_permission'}]};
+  const html=renderGoalWorkspace(data);assert.match(html,/The last preparation did not produce a usable brief/);assert.match(html,/Configured model output exceeded its response budget/);assert.match(html,/data-goal-action="review-prepare"/);assert.match(html,/Your request and usage are saved/);assert.doesNotMatch(html,/Allow and prepare brief|id="goal-ai-form"|<details|<dialog/);
+  assert.ok(html.indexOf('The last preparation')<html.indexOf('Review another attempt'));
+});
+
+test('mixed headings, paragraphs and list types form separate safe semantic blocks',()=>{
+  assert.equal(chatText('Confirmed requirements:\n- Vegetarian options\n- On-site service\nBuyer context:\n1. 30 people\n2. Abu Dhabi\n\nDone.'),'<p>Confirmed requirements:</p><ul><li>Vegetarian options</li><li>On-site service</li></ul><p>Buyer context:</p><ol><li>30 people</li><li>Abu Dhabi</li></ol><p>Done.</p>');
+  assert.equal(chatText('Heading\r\n- One\r\n\r\n**Next**\n• <script>alert(1)</script>'),'<p>Heading</p><ul><li>One</li></ul><p><strong>Next</strong></p><ul><li>&lt;script&gt;alert(1)&lt;/script&gt;</li></ul>');
+  assert.equal(chatText('A\nB\n\n- One\n1. Two'),'<p>A<br>B</p><ul><li>One</li></ul><ol><li>Two</li></ol>');
+});
+
+test('exact requirement keys identify additions, changed rules and removals rather than similar labels',()=>{
+  const current=[{key:'capacity',label:'Capacity',value:20,mandatory:true,operator:'gte',unit:'people'}, {key:'removed',label:'Same label',value:true,mandatory:true}];
+  const candidates=[{id:'f1',key:'capacity',requirement:{...current[0],value:30,mandatory:false,tolerance:1}}, {id:'f2',key:'added',requirement:{key:'added',label:'Same label',value:true,mandatory:true}}];
+  const changes=requirementChanges(current,candidates);
+  assert.deepEqual(changes.changed[0].fields,['value','mandatory','tolerance']);assert.equal(changes.added[0].key,'added');assert.equal(changes.removed[0].key,'removed');
+  const html=renderRequirementChanges(current,candidates);assert.match(html,/Before<\/span> 20/);assert.match(html,/After<\/span> 30/);assert.match(html,/data-requirement-change="removed"/);
+  const unselected=requirementChanges(current,candidates,['f2']);assert.deepEqual(unselected.removed.map(r=>r.key),['capacity','removed']);assert.equal(unselected.changed.length,0);
+});
+
+test('review includes metadata changes, escapes content and ignores JSON property order',()=>{
+  const rule={key:'a',label:'<img src=x>',value:{a:1,b:2},mandatory:true,operator:'equals'};
+  const candidate={id:'fact',key:'a',requirement:{...rule,value:{b:2,a:1}}};
+  assert.equal(requirementChanges([rule],[candidate]).unchanged,1);
+  candidate.requirement.source_note='<script>unsafe</script>';
+  candidate.requirement.valid_until='2027-01-01';
+  const html=renderRequirementChanges([rule],[candidate]);assert.match(html,/Source note/);assert.match(html,/Valid until/);assert.doesNotMatch(html,/<script|<img/);
+});
+
+test('checkbox review tracks the selected set and refuses a changed displayed version',()=>{
+  const data=example();data.active_requirement_version=1;
+  data.goal_first.facts=[{id:'f',key:'service',role:'supplier_requirement',state:'proposed',requirement:{key:'service',label:'Service',value:true,mandatory:true}}];
+  const output={},button={},error={},empty={};let selected=[];
+  const form={dataset:{draftVersion:'3',nativeVersion:'1',confirmedVersion:''},querySelectorAll:()=>selected,
+    querySelector:s=>s==='[data-confirmation-diff]'?output:s==='button[type="submit"]'?button:s==='[data-confirmation-empty]'?empty:error};
+  updateRequirementReview(form,data);assert.equal(button.disabled,true);assert.equal(empty.hidden,false);
+  selected=[{value:'f'}];updateRequirementReview(form,data);assert.equal(button.disabled,false);assert.equal(empty.hidden,true);assert.match(output.innerHTML,/Service/);
+  data.goal_first.draft_version=4;updateRequirementReview(form,data);assert.equal(button.disabled,true);assert.equal(error.hidden,false);assert.match(error.textContent,/brief changed/);
+});
+
+test('case controls consume the native resolved budget without guessing by label',()=>{
+  const data=example();data.goal_first.context_fields={purchase_budget:{status:'known',value:1500,fact_ids:['budget-fact']}};
+  assert.match(renderBriefDetails(data,{label:'Saved',detail:''}),/Purchase budget<\/dt><dd>1500/);
+  data.goal_first.context_fields.purchase_budget={status:'conflict',value:null,fact_ids:['one','two']};
+  assert.match(renderBriefDetails(data,{label:'Saved',detail:''}),/Purchase budget<\/dt><dd>Needs review/);
+});
+
+function fixedView(t) {
+  const previous=globalThis.document;t.after(()=>{globalThis.document=previous;});
+  const files=[{name:'unsent.txt'}],draft={value:'An unsent follow-up',files},composer={hidden:false,draft},chatForm={};
+  const editorForm={},nav={attributes:{},setAttribute(k,v){this.attributes[k]=v;},removeAttribute(k){delete this.attributes[k];}};
+  const back={setAttribute(){}};let restored=0,cleaned=0;const holds=[],mounts=[];
+  const thread={hidden:false,scrollTop:37,scrollHeight:600,clientHeight:120,after(node){mounts.push(node);}};
+  const main={dataset:{},querySelector:s=>s==='#goal-thread-scroll'?thread:s==='#goal-chat-form'?composer:null,
+    querySelectorAll:()=>[chatForm,editorForm],closest:()=>({querySelector:()=>nav})};
+  const editor={hidden:true,innerHTML:'',setAttribute(){},addEventListener(){},focus(){},
+    querySelector(s){return s==='form'?this.innerHTML.includes('<form')?editorForm:null:s==='header [data-goal-editor-close]'?back:null;},
+    contains:form=>form===editorForm,closest:()=>main};
+  globalThis.document={activeElement:{isConnected:true,focus(){restored++;}},createElement:()=>editor,
+    querySelector:s=>s==='[data-goal-workspace] .goal-main'?main:s==='[data-goal-action="details"]'?nav:null};
+  const data=example(),controller=bindGoalFirst({api:new Proxy({},{get(){throw new Error('View navigation cannot dispatch a native action');}}),getCase:()=>data,
+    isDirty:()=>false,isBusy:()=>false,onEditing:value=>holds.push(value),onClean:()=>cleaned++});
+  return {controller,thread,composer,draft,files,editor,editorForm,chatForm,main,nav,back,holds,mounts,restored:()=>restored,cleaned:()=>cleaned};
+}
+
+test('case details replace the chat view and restore the same unsent input, files and reading position',async t=>{
+  const view=fixedView(t),button={dataset:{goalAction:'details'}};
+  await view.controller.click({target:{closest:s=>s==='[data-goal-conflict]'?null:button}});
+  assert.equal(view.thread.hidden,true);assert.equal(view.composer.hidden,true);assert.equal(view.editor.hidden,false);
+  assert.equal(view.main.dataset.goalView,'details');assert.equal(view.nav.attributes['aria-current'],'page');
+  assert.equal(view.mounts[0],view.editor);assert.equal(view.back.textContent,'← Back to chat');
+  view.thread.scrollTop=0;view.controller.closeEditor();
+  assert.equal(view.thread.hidden,false);assert.equal(view.composer.hidden,false);assert.equal(view.editor.hidden,true);
+  assert.equal(view.main.dataset.goalView,'chat');assert.equal(view.nav.attributes['aria-current'],undefined);
+  assert.equal(view.thread.scrollTop,37);assert.equal(view.composer.draft,view.draft);assert.equal(view.draft.files,view.files);
+  assert.equal(view.draft.value,'An unsent follow-up');assert.equal(view.restored(),1);
+});
+
+test('editing in the fixed details view retains the existing form hold until returning to chat',t=>{
+  const view=fixedView(t);assert.equal(view.controller.reviewLimits(),true);
+  assert.equal(view.chatForm.inert,true);assert.equal(view.editorForm.inert,undefined);assert.deepEqual(view.holds,[true]);
+  assert.equal(view.composer.hidden,true);assert.match(view.editor.innerHTML,/Save reviewed limits/);
+  view.controller.closeEditor();assert.equal(view.chatForm.inert,false);assert.equal(view.cleaned(),1);assert.equal(view.composer.hidden,false);
+});
+
+test('required approval and confirmation notes, errors, history and team use visible sections',()=>{
+  const data=example();data.brief_assistance={...status('intake'),can_send:false,blockers:[{code:'provider_permission'}]};
+  const approval=renderBriefAiStep(data,'intake'),details=renderBriefDetails(data,{label:'Saved',detail:''});
+  assert.match(approval,/name="reason"[\s\S]*required/);assert.match(approval,/reviewed this service’s terms/);
+  assert.match(details,/Your sourcing team/);assert.match(details,/Case history/);
+  for(const html of [approval,details,renderGoalWorkspace(data)])assert.doesNotMatch(html,/<details|<summary/);
+  const source=readFileSync(new URL('../src/cases/goal-first.js',import.meta.url),'utf8');assert.doesNotMatch(source,/<details|<summary|aria-expanded/);
+});

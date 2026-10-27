@@ -1,0 +1,87 @@
+--- before/web/src/cases/goal-first.js
++++ after/web/src/cases/goal-first.js
+@@ -228,11 +228,15 @@
+     editorBasis=structuredClone(data);activeFact=null;
+     editor.innerHTML=`<form id="goal-limits-form"><header><h2>Working limits</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close limits">×</button></header><p>Review the exact permitted work and finite operating allowance. Purchase budget is separate.</p><label class="goal-check"><input name="allowed_action" type="checkbox" value="draft_rfq" ${(data.mandate.allowed_actions||[]).includes('draft_rfq')?'checked':''}>Prepare quotation drafts</label><label class="goal-check"><input name="allowed_action" type="checkbox" value="compare_offers" ${(data.mandate.allowed_actions||[]).includes('compare_offers')?'checked':''}>Compare offers</label><label>Operating allowance · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(data.mandate.operating_budget||'0')}"></label><label>Qualified suppliers · target<input name="minimum_qualified_suppliers" type="number" min="1" max="20" required value="${data.completion.minimum_qualified_suppliers??''}"></label><label>Comparable offers · target<input name="minimum_comparable_quotes" type="number" min="1" max="20" required value="${data.completion.minimum_comparable_quotes??''}"></label><input type="hidden" name="max_follow_ups" value="0"><input type="hidden" name="max_negotiation_rounds" value="0"><label>Reason<input name="reason" required minlength="3" maxlength="500"></label><button class="button button-primary" type="submit">Save reviewed limits</button>${errorLine}</form>`;showEditor();return true;
+   }
++  function reviewPreparation(data){
++    editor.innerHTML='<header><h2>Review AI preparation</h2><button type="button" class="text-button" data-goal-editor-close>← Back to chat</button></header>'+renderBriefAiStep(data,'intake',null,'goal-ai-editor-form');
++    showEditor();
++  }
+   async function click(event){
+     if(event.target.closest('[data-goal-conflict]')){await reviewConflict(event.target.closest('form'));return true;}
+     const button=event.target.closest('[data-goal-action],[data-goal-view],[data-goal-fact],[data-goal-source],[data-goal-proposal],[data-goal-reply]');if(!button)return false;
+     const data=current(),g=data.goal_first;
+-    if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalSource||button.dataset.goalProposal||['details','add-fact','limits','scope','recover'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
++    if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalSource||button.dataset.goalProposal||['details','add-fact','limits','scope','recover','review-prepare'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
+     if(button.dataset.goalAction==='ai-status'){editor.innerHTML=`<header><h2>AI assistance</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close AI status">×</button></header><p>${e((data.ai_assistance||data.brief_assistance)?.label||'Current case setup')}</p>${(data.ai_assistance?.blockers||[]).map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join('')}<p>Each preparation or reply checks current data permission, allowance and runtime capacity. Review a pending request in the conversation to continue it.</p>`;showEditor();return true;}
+     if(button.dataset.goalAction==='details'){editor.innerHTML=renderBriefDetails(data,goalStatus(data));showEditor();return true;}
+     if(button.dataset.goalReply){const statement=g.statements.find(s=>s.id===button.dataset.goalReply);await run(button,null,async()=>{onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{message:statement.body,request_key:'context-reply:'+statement.id});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);await refresh();});return true;}
+@@ -242,7 +246,7 @@
+     if(button.dataset.goalProposal){const turn=data.agent_conversations.find(t=>t.id===button.dataset.goalProposal);editor.innerHTML=`<header><h2>Proposed brief changes</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close proposal">×</button></header><p>Review these proposed facts before applying. Confirmed requirements stay unchanged.</p><ul>${turn.model.proposed_patch.facts.map(f=>`<li>${e(f.label)}: ${e(shown(f.value))}</li>`).join('')}</ul><button type="button" class="button button-primary" id="goal-apply-proposal">Apply to working brief</button>${errorLine}`;showEditor();editor.querySelector('#goal-apply-proposal').onclick=async()=>{try{await api.patchGoal(data.id,{...turn.model.proposed_patch,request_key:'proposal:'+turn.id,expected_draft_version:turn.model.proposed_draft_version});closeEditor();await refresh();}catch(error){fail(error,editor);}};return true;}
+     if(button.dataset.goalAction==='add-fact'){editFact();return true;}
+     if(button.dataset.goalAction==='review-prepare'){
+-      editor.innerHTML=renderBriefAiStep(data,'intake',null,'goal-ai-editor-form');showEditor();return true;
++      reviewPreparation(data);return true;
+     }
+     if(button.dataset.goalAction==='scope'){
+       editorBasis=structuredClone(data);activeFact=null;
+@@ -256,7 +260,7 @@
+     await run(button,null,async()=>{
+       if(button.dataset.goalAction==='prepare'){
+         if(data.brief_assistance?.can_send===true)await prepare();
+-        else {editor.innerHTML=renderBriefAiStep(data,'intake',null,'goal-ai-editor-form');showEditor();return;}
++        else {reviewPreparation(data);return;}
+       }
+       else if(button.dataset.goalAction==='refresh-ai'){await refresh();return;}
+       else if(['pause','resume'].includes(button.dataset.goalAction))await api.controlGoal(data.id,{...payload(g),action:button.dataset.goalAction,reason:'Buyer requested '+button.dataset.goalAction});
+--- before/web/tests/brief-chat.test.js
++++ after/web/tests/brief-chat.test.js
+@@ -195,11 +195,11 @@
+   assert.match(renderBriefDetails(data,{label:'Saved',detail:''}),/Purchase budget<\/dt><dd>Needs review/);
+ });
+ 
+-function fixedView(t) {
++function fixedView(t,{dirty=false}={}) {
+   const previous=globalThis.document;t.after(()=>{globalThis.document=previous;});
+   const files=[{name:'unsent.txt'}],draft={value:'An unsent follow-up',files},composer={hidden:false,draft},chatForm={};
+   const editorForm={},nav={attributes:{},setAttribute(k,v){this.attributes[k]=v;},removeAttribute(k){delete this.attributes[k];}};
+-  const back={setAttribute(){}};let restored=0,cleaned=0;const holds=[],mounts=[];
++  const back={setAttribute(){}};let restored=0,cleaned=0;const holds=[],mounts=[],notices=[];
+   const thread={hidden:false,scrollTop:37,scrollHeight:600,clientHeight:120,after(node){mounts.push(node);}};
+   const main={dataset:{},querySelector:s=>s==='#goal-thread-scroll'?thread:s==='#goal-chat-form'?composer:null,
+     querySelectorAll:()=>[chatForm,editorForm],closest:()=>({querySelector:()=>nav})};
+@@ -209,8 +209,8 @@
+   globalThis.document={activeElement:{isConnected:true,focus(){restored++;}},createElement:()=>editor,
+     querySelector:s=>s==='[data-goal-workspace] .goal-main'?main:s==='[data-goal-action="details"]'?nav:null};
+   const data=example(),controller=bindGoalFirst({api:new Proxy({},{get(){throw new Error('View navigation cannot dispatch a native action');}}),getCase:()=>data,
+-    isDirty:()=>false,isBusy:()=>false,onEditing:value=>holds.push(value),onClean:()=>cleaned++});
+-  return {controller,thread,composer,draft,files,editor,editorForm,chatForm,main,nav,back,holds,mounts,restored:()=>restored,cleaned:()=>cleaned};
++    isDirty:()=>dirty,isBusy:()=>false,notice:message=>notices.push(message),run:async(_button,_form,operation)=>operation(),onEditing:value=>holds.push(value),onClean:()=>cleaned++});
++  return {data,controller,thread,composer,draft,files,editor,editorForm,chatForm,main,nav,back,holds,mounts,notices,setDirty:value=>dirty=value,restored:()=>restored,cleaned:()=>cleaned};
+ }
+ 
+ test('case details replace the chat view and restore the same unsent input, files and reading position',async t=>{
+@@ -241,3 +241,22 @@
+   for(const html of [approval,details,renderGoalWorkspace(data)])assert.doesNotMatch(html,/<details|<summary/);
+   const source=readFileSync(new URL('../src/cases/goal-first.js',import.meta.url),'utf8');assert.doesNotMatch(source,/<details|<summary|aria-expanded/);
+ });
++
++test('reviewing another preparation cannot hide an unsent chat edit or start native work',async t=>{
++  const view=fixedView(t,{dirty:true}),button={dataset:{goalAction:'review-prepare'}};
++  const event={target:{closest:s=>s==='[data-goal-conflict]'?null:button}};
++  await view.controller.click(event);assert.equal(view.editor.hidden,true);assert.equal(view.composer.hidden,false);
++  assert.equal(view.notices.length,1);assert.match(view.notices[0],/Save your current wording/);assert.equal(view.draft.value,'An unsent follow-up');
++  view.setDirty(false);await view.controller.click(event);
++  assert.equal(view.editor.hidden,false);assert.match(view.editor.innerHTML,/Review AI preparation/);assert.match(view.editor.innerHTML,/data-goal-editor-close/);
++  view.controller.closeEditor();assert.equal(view.composer.hidden,false);assert.equal(view.draft.value,'An unsent follow-up');
++});
++
++test('a blocked preparation opens the same review destination with an explicit route back to chat',async t=>{
++  const view=fixedView(t),button={dataset:{goalAction:'prepare'}};
++  view.data.brief_assistance={...status('intake'),can_send:false,blockers:[{code:'provider_permission'}]};
++  await view.controller.click({target:{closest:s=>s==='[data-goal-conflict]'?null:button}});
++  assert.equal(view.editor.hidden,false);assert.match(view.editor.innerHTML,/id="goal-ai-editor-form"/);
++  assert.match(view.editor.innerHTML,/data-goal-editor-close/);assert.equal(view.back.textContent,'← Back to chat');
++  view.controller.closeEditor();assert.equal(view.composer.hidden,false);assert.equal(view.draft.value,'An unsent follow-up');
++});

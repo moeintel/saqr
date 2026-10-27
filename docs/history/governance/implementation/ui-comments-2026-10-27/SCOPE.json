@@ -1,0 +1,79 @@
+{
+  "date": "2026-10-27",
+  "authorization": "Seven direct browser comments from the user in this chat",
+  "scope": [
+    "Inset shared agent lobby body 98% to 94%; compact persistent direct-entry composer; focus without expanding",
+    "Sidebar label New sourcing request to New sourcing case",
+    "Shared combined read-only agent guide across About, Settings and AI Project; preserve role content and style lock",
+    "Compact one-line portfolio rows, coherent metric/search/filter layout for Cases, Suppliers, Quotations and Evidence",
+    "Existing Data Owner responsibility for the exact active local moe account, without other roles or case/record grants"
+  ],
+  "required_synchronization": [
+    "Current architecture, implementation status, runbook; shared guide renderer; focused tests"
+  ],
+  "excluded": [
+    "Locked proposals and exports",
+    "Brand and architecture style locks",
+    "New model inference, research or collection",
+    "Supplier delivery, purchases and wider deployment",
+    "Backend role-policy changes or permission bypass",
+    "Reviewer assignment, other principals, case grants and directory sharing",
+    "Service restart"
+  ],
+  "before_sha256": {
+    "docs/architecture.md": "9fea8b0fae7ba848225e763da5ad2d127d2af4306358a39c7116902d19adfcca",
+    "docs/implementation-status.md": "99be18712059bdb3f2ef3bb8b15de8a00aecdcad986fb2d62fe270a7df0de4b5",
+    "docs/runbook.md": "7b7dd4aefde7746ff2ee2128d70839490a6d58fde0a1c750236a8deb3a9e365d",
+    "web/src/agents/guide-view.js": "506cca1cdd1c719feb05ae662d418f564e57bcdd5f00afa256180e24f9478789",
+    "web/src/agents/guide.css": "f51e95a3b897a8500a1a2aed32fedd821d565c25317da4beb2ac5d1436cd929c",
+    "web/src/agents/workspace.css": "9c069f00db13666e4ef2ee4ccdb555a2b7b40b1b79ef15e1758d160d53a0660f",
+    "web/src/agents/workspace.js": "79d950374c776c86f41b05a87780100d94556d8e6d2d180b4829626592c22944",
+    "web/src/ai-project/project-reference-views.css": "f86ed6ded2c207ae1e38071243995aa06897bfae8f291f986e8b817cac807c8a",
+    "web/src/ai-project/project-reference-views.js": "0671d4eebe813ae13203b312a3c7b5560f6819288c6200c26a78a56e2f303520",
+    "web/src/app.js": "2b5ccbd3657ed005d832a0c4f7f2a3d31ae0cd553ac811d3b6873163d025efb3",
+    "web/src/components/workspace-shell.js": "be639346df0af31cd3ca25f53d40c86624878256fa97b2082c4780c82a9f502a",
+    "web/src/directory.js": "77f9eb44211adaf602a1778323c8703a07390f3a70f49d352067c5b6d5782334",
+    "web/src/portfolio.css": "fac0382e9eb5a8e61c389cefdd4002edd3ec95e6996a3195c9ab69cad4077586",
+    "web/src/portfolio.js": "6fe6b0bc82f42ed75be8f04f4507856bec522dd1e7cc68629b0ed605691fabed",
+    "web/src/settings-center.js": "d32a438f14539b2a57610389b2bbef67b88870e1c4302f626c2eb112c6c0096b",
+    "web/tests/agent-badges.test.js": "7d5e861766d366f6d3b354e9455c71153c28bd5be439615a113ff107fac6d47f",
+    "web/tests/agent-guide.test.js": "bf6d07a6f6f08f03d45f90ea9519abeb1bb0117153b07d743d113ba20ab718fd",
+    "web/tests/conversation-lobby.test.js": "6f37e126099af7d2eb3d2f4a78d24b787937c48a68c67e56637187fbab62a2f1",
+    "web/tests/inline-agent-panel.test.js": "5477486acd6d95a614fac77edcd6214b5f32af36c4ee93956ac0ed2eb6419c4b",
+    "web/tests/settings-experience.test.js": "5ee24bc906ed1b5bac24eb1cdce33f4286fb07c306f9eadd64cd8abff37769d4",
+    "web/tests/visible-sections.test.js": "6fbcc8da9ffa187b5e44d19b470f2773ee64467ec4686941ad93bfddf029bd29"
+  },
+  "implementation_notes": [
+    "No native role-policy change: existing AccessService assignment plus native CLI audit for the exact active local Moe account.",
+    "Moe retains Buyer, Operator and Release Owner; Data Owner added; fourteen existing owner-level case grants unchanged.",
+    "No independent Reviewer duty, case/directory grant, dataset permission or provider-processing approval was created.",
+    "Actual product changes are in web/src; the separate verification harness uses constructed records and no API."
+  ],
+  "verification": {
+    "web_check": "passed",
+    "web_tests": {
+      "passed": 727,
+      "failed": 0
+    },
+    "web_build": "passed",
+    "backend_suite": {
+      "passed": 1925,
+      "failed": 0,
+      "warnings": 3,
+      "seconds": 658.14
+    },
+    "desktop_widths": [
+      1200,
+      1301
+    ],
+    "actual_native_checks": [
+      "Sidebar New sourcing case",
+      "Start focuses the mounted composer; no new AX nodes or panel",
+      "Moe Research overview opens under native authorization",
+      "About combined guide and AI Project Agents reader both render shared content"
+    ],
+    "intentional_boundary": "Existing 1200 CSS pixel desktop minimum retained; phone/tablet work remains deferred.",
+    "diff_check": "passed",
+    "protected_inputs": "Master v2.9, source lock, brand lock, style lock and both pinned reference assets unchanged"
+  }
+}

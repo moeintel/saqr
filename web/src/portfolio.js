@@ -12,10 +12,12 @@ const dateTime = (value) => {
   const parsed = new Date(value);
   return Number.isNaN(parsed.getTime())
     ? "Recorded time unavailable"
-    : new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(parsed);
+    : new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone:"Asia/Dubai" }).format(parsed);
 };
 
 function stateLabel(item) {
+  const checkId=item.run?.state?.goal_check?.id;
+  if(item.execution?.state==='queued'&&item.run?.status==='queued'&&typeof checkId==='string'&&checkId&&!['queued','running'].includes(item.agent_activity?.research?.status))return 'Check queued';
   return item.execution?.label || item.execution?.state?.replaceAll("_", " ") || "Not started";
 }
 
@@ -33,7 +35,7 @@ function selected(value, current) {
 
 function portfolioFilters(options) {
   return `<form class="portfolio-filters" aria-label="Portfolio filters">
-    <label>Data<select name="data_class"><option value="recorded"${selected("recorded", options.dataClass)}>Recorded records</option><option value="fixture"${selected("fixture", options.dataClass)}>Labelled fixture</option></select></label>
+    <label>Records<select name="data_class"><option value="recorded"${selected("recorded", options.dataClass)}>Workspace records</option><option value="fixture"${selected("fixture", options.dataClass)}>Labelled fixture</option></select></label>
     <label>Region<select name="region"><option value=""${selected("", options.region)}>All regions</option><option value="abu_dhabi"${selected("abu_dhabi", options.region)}>Abu Dhabi</option><option value="dubai"${selected("dubai", options.region)}>Dubai</option><option value="sharjah"${selected("sharjah", options.region)}>Sharjah</option><option value="ajman"${selected("ajman", options.region)}>Ajman</option><option value="umm_al_quwain"${selected("umm_al_quwain", options.region)}>Umm Al Quwain</option><option value="ras_al_khaimah"${selected("ras_al_khaimah", options.region)}>Ras Al Khaimah</option><option value="fujairah"${selected("fujairah", options.region)}>Fujairah</option></select></label>
     <label>Stage<select name="stage"><option value=""${selected("", options.stage)}>All stages</option><option value="brief"${selected("brief", options.stage)}>Brief</option><option value="research"${selected("research", options.stage)}>Research</option><option value="qualification"${selected("qualification", options.stage)}>Qualification</option><option value="outreach"${selected("outreach", options.stage)}>Outreach &amp; negotiation</option><option value="comparison"${selected("comparison", options.stage)}>Comparison</option></select></label>
     <label>State<select name="state"><option value=""${selected("", options.state)}>All states</option><option value="needs_buyer"${selected("needs_buyer", options.state)}>Needs buyer</option><option value="running"${selected("running", options.state)}>Case processing</option><option value="queued"${selected("queued", options.state)}>Queued</option><option value="waiting"${selected("waiting", options.state)}>Waiting</option><option value="blocked"${selected("blocked", options.state)}>Blocked</option><option value="ready"${selected("ready", options.state)}>Decision ready</option><option value="recorded"${selected("recorded", options.state)}>Recorded</option><option value="not_started"${selected("not_started", options.state)}>Not started</option><option value="stopped"${selected("stopped", options.state)}>Stopped</option></select></label>
@@ -44,12 +46,12 @@ function compactCounts(summary, data, page) {
   const counts = summary?.counts || {};
   const pageCounts = data?.counts || {};
   const values = page === "cases"
-    ? [["Cases", counts.cases], ["Processing", counts.processing_cases], ["Needs buyer", counts.needs_buyer_cases], ["Unmapped", counts.unmapped_cases]]
+    ? [["Cases", counts.cases], ["Processing", counts.processing_cases], ["Needs buyer", counts.needs_buyer_cases], ["Area unresolved", counts.unmapped_cases]]
     : page === "suppliers"
       ? [["Supplier records", pageCounts.supplier_records], ["Cases", counts.cases], ["Needs buyer", counts.needs_buyer_cases], ["Current quotations", counts.current_quotations]]
       : page === "quotations"
         ? [["Current quotations", pageCounts.quotations], ["Replies to review", pageCounts.replies_needing_review], ["Cases", counts.cases], ["Supplier records", counts.supplier_records]]
-        : [["Permitted observations", pageCounts.permitted_observations], ["Cases", counts.cases], ["Supplier records", counts.supplier_records], ["Unmapped", counts.unmapped_cases]];
+        : [["Permitted observations", pageCounts.permitted_observations], ["Cases", counts.cases], ["Supplier records", counts.supplier_records], ["Area unresolved", counts.unmapped_cases]];
   return `<dl class="portfolio-counts">${values.map(([label, value]) => `<div><dt>${e(label)}</dt><dd>${value ?? "—"}</dd></div>`).join("")}</dl>`;
 }
 
@@ -84,7 +86,7 @@ function recordDetail(page,item,expanded,options) {
 }
 function portfolioRows(page,items,options) {
  return items.map(item=>{const cols=recordColumns(page,item),open=options.expanded?.id===item.id;
- return `<article class="portfolio-record" data-record-id="${e(item.id)}"><button class="portfolio-row" type="button" data-portfolio-record="${e(item.id)}" aria-current="${open?'true':'false'}"><span class="portfolio-reference">${e(ref(item))}</span>${page==='suppliers'?`<span class="portfolio-supplier-logo">${item.logo_url?`<img src="${e(item.logo_url)}" alt="">`:`<span>${e(initials(item.name))}</span>`}</span>`:categoryMark(item)}<span class="portfolio-record-title"><strong>${e(cols[0])}</strong><small>${e(cols[1])}</small></span><span class="portfolio-record-next">${e(cols[2])}</span><span class="portfolio-record-status">${e(cols[3])}</span><time>${e(dateTime(item.updated_at||item.sort_time||item.created_at))}</time><i aria-hidden="true">→</i></button></article>`;}).join('');
+ return `<article class="portfolio-record" data-record-id="${e(item.id)}"><button class="portfolio-row" type="button" data-portfolio-record="${e(item.id)}" aria-current="${open?'true':'false'}" aria-label="${e([ref(item),item.category_metadata?.name||item.category_name||item.category||'Unassigned',...cols,dateTime(item.updated_at||item.sort_time||item.created_at)].join(' · '))}" title="${e([ref(item),item.category_metadata?.name||item.category_name||item.category||'Unassigned',...cols].join(' · '))}"><span class="portfolio-reference">${e(ref(item))}</span>${page==='suppliers'?`<span class="portfolio-supplier-logo">${item.logo_url?`<img src="${e(item.logo_url)}" alt="">`:`<span>${e(initials(item.name))}</span>`}</span>`:categoryMark(item)}<span class="portfolio-record-title"><strong>${e(cols[0])}</strong><small>${e(cols[1])}</small></span><span class="portfolio-record-next">${e(cols[2])}</span><span class="portfolio-record-status">${e(cols[3])}</span><time datetime="${e(item.updated_at||item.sort_time||item.created_at||'')}" title="UAE time">${e(dateTime(item.updated_at||item.sort_time||item.created_at))}</time><i aria-hidden="true">→</i></button></article>`;}).join('');
 }
 
 export function renderPortfolioWorkspace(page, payload, options = {}) {
@@ -99,14 +101,15 @@ export function renderPortfolioWorkspace(page, payload, options = {}) {
   const detail=current?`<section class="portfolio-selected-record" aria-labelledby="portfolio-record-heading"><h2 id="portfolio-record-heading" tabindex="-1">${e(ref(current))} · ${e(recordColumns(page,current)[0])}</h2>${recordDetail(page,current,options.expanded,options)}</section>`:'';
   return `<div class="portfolio-workspace" data-page="${e(page)}" data-search-active="${Boolean(normalizeSearchQuery(options.searchState?.query))}">
     ${supplierTabs}
+    <header class="portfolio-dashboard-head"><div><span class="eyebrow">${summary?.data_class==='fixture'?'LABELLED FIXTURE':'YOUR WORKSPACE'}</span><h2>${({cases:'Case overview',suppliers:'Suppliers in cases',quotations:'Quotations & replies',knowledge:'Evidence overview'})[page]}</h2><p>${({cases:'See what needs your decision and continue the current brief.',suppliers:'Follow supplier records, qualification and current offers.',quotations:'Review recorded terms and supplier replies in their case.',knowledge:'Trace saved observations to their sources and current scope.'})[page]}</p></div></header>
     ${renderSavedSearch(options.searchState || {query:"",scope:searchDefaults(),status:"idle",groups:[]})}
-    ${environmentBar(summary, options.error)}
-    ${portfolioFilters(options)}
-    <label class="portfolio-category-filter">Category<select data-portfolio-category><option value="">All categories</option>${(options.categories||[]).map(c=>`<option value="${e(c.id)}" ${options.categoryId===c.id?'selected':''}>${e(c.name)}${c.archived_at?' · Archived':''}</option>`).join('')}</select></label>
-    ${options.loading && !data ? '<p role="status">Loading the current workspace…</p>' : `
     ${compactCounts(summary, data, page)}
+    <div class="portfolio-controls">${portfolioFilters(options)}
+    <label class="portfolio-category-filter">Category<select data-portfolio-category><option value="">All categories</option>${(options.categories||[]).map(c=>`<option value="${e(c.id)}" ${options.categoryId===c.id?'selected':''}>${e(c.name)}${c.archived_at?' · Archived':''}</option>`).join('')}</select></label></div>
+    ${environmentBar(summary, options.error)}
+    ${options.loading && !data ? '<p role="status">Loading the current workspace…</p>' : `
     <section class="portfolio-list"><header><div><span class="eyebrow">${summary?.data_class === "fixture" ? "LABELLED FIXTURE" : "RECORDED WORKSPACE"}</span><h2>${data?.total ?? 0} ${page === "knowledge" ? "observations" : page} in this view</h2></div><span>Updated ${e(dateTime(data?.as_of))}</span></header>
-      <div class="portfolio-table-head" aria-hidden="true"><span>Reference</span><span>${page==='suppliers'?'Logo':'Category'}</span><span>${page==='cases'?'Sourcing case':page==='suppliers'?'Supplier':page==='quotations'?'Quotation':'Observation'}</span><span>${page==='cases'?'Next step':'Context'}</span><span>Status</span><span>Updated</span><span></span></div>${rows || `<div class="portfolio-empty"><h3>${page==='suppliers'?'No suppliers linked to your cases in this view.':`No recorded ${e(page)} match this view.`}</h3><p>${page==='suppliers'?'Your saved directory suppliers are available in Directory.':'Change the search or open a sourcing case. Missing data is not replaced with demo content.'}</p></div>`}
+      <div class="portfolio-table-head" aria-hidden="true"><span>Reference</span><span>${page==='suppliers'?'Logo':'Category'}</span><span>${page==='cases'?'Sourcing case':page==='suppliers'?'Supplier':page==='quotations'?'Quotation':'Observation'}</span><span>${page==='cases'?'Next step':'Context'}</span><span>Status</span><span>Updated</span><span></span></div>${rows || `<div class="portfolio-empty"><h3>${page==='suppliers'?'No suppliers linked to your cases in this view.':`No recorded ${e(page==='knowledge'?'observations':page)} match this view.`}</h3><p>${page==='suppliers'?'Your saved directory suppliers are available in Directory.':'Change the search or open a sourcing case. Missing data is not replaced with demo content.'}</p></div>`}
       ${options.pageNotice ? `<p class="portfolio-page-notice" role="status">${e(options.pageNotice)}</p>` : ""}
       ${data?.next_cursor ? `<div class="portfolio-pagination"><span>${items.length} of ${data.total} records shown</span><button type="button" data-action="portfolio-more">Load next 50</button></div>` : ""}
     </section>`}

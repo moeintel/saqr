@@ -60,6 +60,9 @@ class CaseFlow:
     def generate_draft(self, case_id: str, payload: dict[str, Any]) -> dict[str, Any]:
         """Create narrative only. No requirement, evidence, quote or message is modified."""
         case = self.repository.require_case(case_id)
+        from saqr.storage.working_brief import workspace, full_context_fingerprint, require_goal_open
+        goal_mode = workspace(self.repository.database, case_id)
+        goal_basis = full_context_fingerprint(self.repository, case_id) if goal_mode else None
         if case["status"] == "stopped":
             raise ValueError("Stopped cases cannot generate drafts")
         surface, supplier_id = payload["surface"], payload.get("supplier_id")
@@ -123,6 +126,10 @@ class CaseFlow:
         draft_id, now = new_id("draft"), utc_now()
         execution_owner_id = self.model.execution_owner_id
         with self.repository.database.transaction() as connection:
+            if goal_mode:
+                require_goal_open(self.repository, case_id, connection)
+                if full_context_fingerprint(self.repository, case_id) != goal_basis:
+                    raise ValueError('Goal inputs changed before draft preparation')
             prior = connection.execute(
                 "SELECT id FROM generation_drafts WHERE case_id=? AND request_key=?",
                 (case_id, payload["request_key"]),
@@ -197,7 +204,16 @@ class CaseFlow:
                     "The model returned invalid wording or unsupported source references. Accepted text is unchanged."
                 )
             metadata = model_attribution(response)
-            self.repository.database.execute(
+            if goal_mode:
+                with self.repository.database.transaction() as connection:
+                    require_goal_open(self.repository, case_id, connection)
+                    if full_context_fingerprint(self.repository, case_id) != goal_basis:
+                        raise ValueError('Case inputs or controls changed; late draft was not published')
+                    connection.execute(
+                        "UPDATE generation_drafts SET body=?,source_ids_json=?,model_json=?,status='proposed',updated_at=? WHERE id=? AND status='generating'",
+                        (body, json_text(cited), json_text(metadata), utc_now(), draft_id))
+            else:
+                self.repository.database.execute(
                 "UPDATE generation_drafts SET body=?,source_ids_json=?,model_json=?,status='proposed',updated_at=? WHERE id=? AND status='generating'",
                 (body, json_text(cited), json_text(metadata), utc_now(), draft_id),
             )
@@ -677,6 +693,13 @@ class CaseFlow:
     def enqueue(self, case_id: str) -> dict[str, Any]:
         from saqr.controls.operations import RuntimeControl, actor_for, timestamp as observation_time
         case = self.repository.require_case(case_id)
+        from saqr.storage.working_brief import workspace
+        if workspace(self.repository.database, case_id):
+            from saqr.workflows.goal_runner import queue_check
+            actor = actor_for(self.repository, case_id)
+            with self.repository.database.transaction() as con:
+                queue_check(self.repository, con, case_id, actor)
+            return self.repository.get_case_view(case_id)['run']
         if case["status"] == "stopped":
             raise ValueError("The buyer stopped this case")
         now = utc_now()
@@ -713,6 +736,9 @@ class CaseFlow:
         expected_context: str | None = None,
     ) -> str:
         case = self.repository.require_case(case_id)
+        from saqr.storage.working_brief import workspace
+        if workspace(self.repository.database, case_id):
+            raise PermissionError('Supplier dispatch remains disabled for goal-first cases')
         supplier = self.repository.require_supplier(case_id, supplier_id)
         authority = validate_action(
             action_type=action_type, mandate=case["mandate"], recipient=supplier["name"]
@@ -760,6 +786,10 @@ class CaseFlow:
         return key
 
     def advance(self, case_id: str) -> dict[str, Any]:
+        from saqr.storage.working_brief import workspace
+        if workspace(self.repository.database, case_id):
+            from saqr.workflows.goal_runner import GoalRunner
+            return GoalRunner(self).advance(case_id)
         from saqr.controls.operations import RuntimeControl, actor_for, acting_as
         runtime=RuntimeControl(self.repository.database)
         if runtime.control()['state']!='accepting':return {'status':'draining'}

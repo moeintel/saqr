@@ -1,0 +1,384 @@
+--- before/web/src/agents/workspace.js
++++ after/web/src/agents/workspace.js
+@@ -14,6 +14,8 @@
+   { stage: "outreach", name: "Outreach & Negotiation Agent", job: "Interpret correspondence and propose clarification or negotiation questions.", documents: "Supplier replies, RFQs and statements of work" },
+   { stage: "comparison", name: "Commercial Intelligence Agent", job: "Read the offer, check its arithmetic and conditions, and identify questions before a commercial decision.", documents: "Commercial offers, price schedules and revised quotations" },
+ ];
++
++export const AGENT_TASKS={brief:'New sourcing case',research:'New research task',qualification:'New supplier review',outreach:'New outreach task',comparison:'New offer review'};
+ 
+ const requestIsActive=turn=>turn.status==='pending'&&Date.now()-Date.parse(turn.created_at)<120000;
+ const conversationTime=value=>{const date=new Date(value);return Number.isNaN(date.valueOf())?'Time unavailable':date.toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Dubai'});};
+@@ -102,7 +104,7 @@
+ }
+ export function renderAgentSavedCases(cases,stage) {
+   const records=agentCaseWork(cases,stage);
+-  return `<section class="agent-conversation-group agent-case-work"><header class="agent-desk-section-head"><div>${renderFamilyIcon('cases',{size:19})}<h3>Your work with this agent</h3>${agentHelp(`${stage}-work-help`,'About your work with this agent','Each case appears once. Its conversations, current work, sources and saved outputs stay together. Opening a case makes no AI request.')}</div><span>${records.length} case${records.length===1?'':'s'}</span></header>${records.length?`<div class="agent-work-list-head" aria-hidden="true"><span></span><span>Case</span><span>Next step</span><span>Status</span><span>Updated</span><span></span></div><ul id="${stage}-work-records" class="agent-work-case-list" aria-label="Your cases with this agent">${records.map((record,index)=>agentCaseRow(record,stage,index)).join('')}</ul>`:'<p class="agent-conversation-empty">No cases with this agent yet. Start a new sourcing case or choose an existing one.</p>'}</section><p id="agent-conversation-no-match" class="agent-conversation-empty" hidden>No matching case.</p>`;
++  return `<section class="agent-conversation-group agent-case-work"><header class="agent-desk-section-head"><div>${renderFamilyIcon('cases',{size:19})}<h3>Your work with this agent</h3>${agentHelp(`${stage}-work-help`,'About your work with this agent','Each case appears once. Its conversations, current work, sources and saved outputs stay together. Opening a case makes no AI request.')}</div><span>${records.length} case${records.length===1?'':'s'}</span></header>${records.length?`<div class="agent-work-list-head" aria-hidden="true"><span></span><span>Case</span><span>Next step</span><span>Status</span><span>Updated</span><span></span></div><ul id="${stage}-work-records" class="agent-work-case-list" aria-label="Your cases with this agent">${records.map((record,index)=>agentCaseRow(record,stage,index)).join('')}</ul>`:`<p class="agent-conversation-empty">${stage==='brief'?'No cases with this agent yet. Start a new sourcing case or choose an existing one.':'No tasks with this agent yet. Start a specialist task or choose an existing case.'}</p>`}</section><p id="agent-conversation-no-match" class="agent-conversation-empty" hidden>No matching case.</p>`;
+ }
+ function renderAgentCasePicker(cases,stage) {
+   const linked=new Set(agentCaseWork(cases,stage).map(record=>record.item.id));
+@@ -131,9 +133,9 @@
+   const agent=AGENTS.find(item=>item.stage===stage);if(!agent)return '';
+   const work=agentCaseWork(cases,stage);
+   const goalEntry=health.goal_first_entry===true;
+-  const starter=goalEntry?'':renderAgentNewConversation(stage);
++  const starter=goalEntry&&stage==='brief'?'':renderAgentNewConversation(stage);
+   const body=caseOpen?'<div id="agent-new-conversation-slot" hidden></div><div id="agent-existing-case-slot" hidden></div><div id="agent-open-case-slot" class="agent-open-case-slot"></div>':`<div id="agent-new-conversation-slot">${starter}</div>${renderAgentCasePicker(cases,stage)}${goalEntry&&stage==='brief'&&entry==='new'?'':`<div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a case in your work" aria-label="Find a case in your work"></label><span>Updated · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(cases,stage)}</div></div>`}`;
+-  return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>cases</dt><dd>${work.length}</dd></div><div><dt>need you</dt><dd>${work.filter(record=>record.state.tone==='attention').length}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${goalEntry?'brief':stage}" aria-controls="${goalEntry?'sourcing-entry-workspace':caseOpen?'agent-new-conversation-slot':'agent-start-message'}">${goalEntry?'+ New sourcing case':'+ Start a task'}</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="agent-existing-case-slot" aria-expanded="false">Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
++  return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>cases</dt><dd>${work.length}</dd></div><div><dt>need you</dt><dd>${work.filter(record=>record.state.tone==='attention').length}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${stage}" aria-controls="${goalEntry&&stage==='brief'?'sourcing-entry-workspace':caseOpen?'agent-new-conversation-slot':'agent-start-message'}">+ ${AGENT_TASKS[stage]}</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="agent-existing-case-slot" aria-expanded="false">Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
+ }
+ export function renderAgentPanel(cases, stage, values={}, caseOpen=false,entry='lobby',health={}) {
+   const agent=AGENTS.find(item=>item.stage===stage);
+@@ -142,14 +144,14 @@
+ }
+ const startHelp=stage=>{
+   const agent=AGENTS.find(item=>item.stage===stage);
+-  return agentHelp(`${stage}-start-help`,'About starting a task',`${agent.job} Your request is saved as a case. You confirm the important decisions. ${stage==='research'?'Review the goal before any search starts.':'Suggestions stay separate from confirmed purchasing decisions.'}`);
++  return agentHelp(`${stage}-start-help`,'About starting a task',`${agent.job} ${stage==='brief'?'Your first message opens a sourcing case.':'Your first message opens a task with this specialist, backed by the shared case record. Use an existing case to continue related work.'} You confirm the important decisions. ${stage==='research'?'Review the goal before any search starts.':'Suggestions stay separate from confirmed purchasing decisions.'}`);
+ };
+ function renderAgentStartControls(stage) {
+-  return `<form id="agent-direct-form" data-agent="${stage}" class="agent-form agent-composer agent-intent-composer"><label class="sr-only" for="agent-start-message">${startQuestions[stage]}</label><div class="chat-input-shell agent-start-shell"><textarea id="agent-start-message" name="description" required minlength="10" maxlength="4000" rows="1" placeholder="${startQuestions[stage]} Start with what you know."></textarea><button type="submit" class="chat-send" aria-label="Start a sourcing case" title="Start a sourcing case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg><span class="sr-only">Start case</span></button></div><p class="form-error" role="alert" hidden></p></form><div class="agent-starters" aria-label="Example requests">${AGENT_PROMPTS[stage].map(text=>`<button type="button" data-agent-example="${e(text)}">${e(text)}</button>`).join('')}</div>`;
++  return `<form id="agent-direct-form" data-agent="${stage}" class="agent-form agent-composer agent-intent-composer"><label class="sr-only" for="agent-start-message">${startQuestions[stage]}</label><div class="chat-input-shell agent-start-shell"><textarea id="agent-start-message" name="description" required minlength="10" maxlength="4000" rows="1" placeholder="${startQuestions[stage]} Start with what you know."></textarea><button type="submit" class="chat-send" aria-label="${stage==='brief'?'Start a sourcing case':'Start '+AGENT_TASKS[stage].slice(4).toLowerCase()}" title="Send your request to this agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg><span class="sr-only">${stage==='brief'?'Start case':'Start task'}</span></button></div><p class="form-error" role="alert" hidden></p></form><div class="agent-starters" aria-label="Example requests">${AGENT_PROMPTS[stage].map(text=>`<button type="button" data-agent-example="${e(text)}">${e(text)}</button>`).join('')}</div>`;
+ }
+ export function renderAgentNewConversation(stage) {
+   if(!AGENTS.some(agent=>agent.stage===stage))return '';
+-  return `<section class="agent-launcher agent-new-conversation agent-start-stable" aria-labelledby="agent-composer-heading"><header><h3 id="agent-composer-heading">New sourcing case</h3>${startHelp(stage)}</header>${renderAgentStartControls(stage)}</section>`;
++  return `<section class="agent-launcher agent-new-conversation agent-start-stable" aria-labelledby="agent-composer-heading"><header><h3 id="agent-composer-heading">${e(startQuestions[stage])}</h3>${startHelp(stage)}</header>${renderAgentStartControls(stage)}</section>`;
+ }
+ export function renderAgentHeader(data, stage, values={}, health={}, {inlineBrief=false}={}) {
+   const agent=AGENTS.find(item=>item.stage===stage), r=data.research;
+--- before/web/tests/agent-navigation.test.js
++++ after/web/tests/agent-navigation.test.js
+@@ -2,11 +2,11 @@
+ import assert from 'node:assert/strict';
+ import vm from 'node:vm';
+ import {readFileSync} from 'node:fs';
+-import {AGENTS,renderAgentLobby,agentCaseWork} from '../src/agents/workspace.js';
++import {AGENTS,AGENT_TASKS,renderAgentLobby,agentCaseWork} from '../src/agents/workspace.js';
+ const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+ function harness(nodes={},extra={}){
+  const ctx=vm.createContext({document:{activeElement:null,documentElement:{dataset:{}},getElementById:id=>nodes[id]},window:{scrollTo(){}},history:{state:{}},localStorage:{getItem:()=>null},AGENTS,...extra});
+- vm.runInContext(source+'\nthis.h={state,syncSourcingEntry,parkSourcingEntry,openNewSourcing,inlineAgentCase,mountAgentCase,activateAgentWorkspace,navigateAiSetup,openCase};',ctx);return ctx;
++ vm.runInContext(source+'\nthis.h={state,syncSourcingEntry,parkSourcingEntry,openNewSourcing,inlineAgentCase,mountAgentCase,activateAgentWorkspace,navigateAiSetup,openCase,startAgentTask};',ctx);return ctx;
+ }
+ function parent(){return {children:[],append(node){node.parentElement?.children.splice(node.parentElement.children.indexOf(node),1);this.children.push(node);node.parentElement=this;}};}
+ 
+@@ -40,8 +40,8 @@
+  assert.deepEqual(JSON.parse(JSON.stringify(calls)),AGENTS.filter(a=>a.stage!=='brief').map(a=>['same-case','agent-'+a.stage]));
+ });
+ 
+-test('all new-case buttons target Brief in the same panel while existing-case selectors retain their specialist',()=>{
+- for(const {stage} of AGENTS){const html=renderAgentLobby([],stage,{}, {goal_first_entry:true});assert.match(html,/data-agent-new="brief"/);assert.match(html,new RegExp(`data-agent-existing="${stage}"`));assert.match(html,/id="agent-new-conversation-slot"/);assert.doesNotMatch(html,/<dialog|target="_blank"/);}
++test('role-specific task actions and existing-case selectors retain their specialist',()=>{
++ for(const {stage} of AGENTS){const html=renderAgentLobby([],stage,{}, {goal_first_entry:true});assert.match(html,new RegExp(`data-agent-new="${stage}"`));assert.ok(html.includes(AGENT_TASKS[stage]));if(stage!=='brief')assert.doesNotMatch(html,/New sourcing case|Start a sourcing case/);assert.match(html,new RegExp(`data-agent-existing="${stage}"`));assert.match(html,/id="agent-new-conversation-slot"/);assert.doesNotMatch(html,/<dialog|target="_blank"/);}
+  const newBrief=renderAgentLobby([],'brief',{}, {goal_first_entry:true},{entry:'new'});assert.match(newBrief,/id="agent-start-heading"/);assert.doesNotMatch(newBrief,/id="agent-conversation-search"|agent-saved-cases/);
+ });
+ 
+@@ -71,3 +71,19 @@
+  }
+  for(const record of [base,{...base,latest_activity:{event_type:'case_created',detail:{}}},{...base,latest_activity:{event_type:'sourcing_goal_saved',detail:{mode:'unknown'}}}])assert.equal(agentCaseWork([record],'brief').length,0);
+ });
++
++
++test('active goal-first entry preserves each specialist direct task without redirecting to Brief or sending before permission',async()=>{
++ for(const {stage} of AGENTS.filter(a=>a.stage!=='brief')){
++  const sent=[],message='Please help with this specialist task.',field={value:''},composer={elements:{message:field},dataset:{}},nodes={'research-prepare-form':composer,'agent-conversation-form':composer};
++  const c=harness(nodes,{FormData:class{constructor(f){this.f=f;}get(k){return this.f.values[k];}},api:{createCase:async payload=>{sent.push(payload);return{id:'created'};},converse:()=>{throw Error('No provider permission');},prepareResearch:()=>{throw Error('No provider permission');}}});
++  vm.runInContext("openCase=async(id,tab)=>{state.current={id,ai_assistance:{can_send:false},research_assistance:{can_send:false}};state.page='case';state.tab=tab;};goalFirst={start:()=>{throw Error('Must not redirect specialist task to Brief');}};toast=()=>{};sizeChatInput=()=>{};clearResearchPending=()=>{};showError=e=>{throw e;};",c);
++  c.h.state.health={goal_first_entry:true};const button={isConnected:true,disabled:false};await c.h.startAgentTask({dataset:{agent:stage},values:{description:message},reset(){}},button);
++  assert.equal(sent.length,1);assert.equal(sent[0].entry_agent,stage);assert.equal(sent[0].mandate.purchase_authority,false);assert.equal(c.h.state.tab,'agent-'+stage);assert.equal(field.value,message);assert.equal(c.h.state.busy,false);assert.equal(button.disabled,false);
++ }
++});
++
++test('Brief alone uses goal-first creation from its first task message',async()=>{
++ const calls=[];const c=harness({}, {calls,FormData:class{get(k){return k==='description'?'New sourcing need':null;}}});
++ vm.runInContext("goalFirst={start:async(...args)=>calls.push(args)};setGoalBusy=value=>state.busy=value;",c);c.h.state.health={goal_first_entry:true};await c.h.startAgentTask({dataset:{agent:'brief'}},{isConnected:true});assert.equal(calls.length,1);assert.equal(calls[0][2],'brief');assert.equal(c.h.state.busy,false);
++});
+--- before/web/tests/brief-entry.test.js
++++ after/web/tests/brief-entry.test.js
+@@ -27,12 +27,12 @@
+   assert.doesNotMatch(html,/data-entry-case=|Create sourcing brief|brief-entry-recent/);
+ });
+ 
+-test('all specialist new-case actions lead to Brief while existing-case access stays local',()=>{
++test('Brief creates sourcing cases while specialists keep their own task entry',()=>{
+   for(const {stage} of AGENTS){
+     const html=renderAgentLobby([],stage,{}, {goal_first_entry:true});
+-    assert.match(html,/data-agent-new="brief"/);
++    assert.match(html,new RegExp(`data-agent-new="${stage}"`));
+     assert.match(html,new RegExp(`data-agent-existing="${stage}"`));
+-    assert.doesNotMatch(html,/id="agent-direct-form"|Start a task/);
++    if(stage==='brief')assert.doesNotMatch(html,/id="agent-direct-form"/);else {assert.match(html,/id="agent-direct-form"/);assert.doesNotMatch(html,/New sourcing case|Start a sourcing case/);}
+   }
+   assert.match(renderAgentLobby([],'research'),/id="agent-direct-form"/);
+ });
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -40,7 +40,9 @@
+ 
+ ## Sourcing Brief entry consistency · 27 October
+ 
+-All goal-first new-case actions resolve to the same persistent Sourcing Brief chat (`?view=desk&agent=brief&entry=new`). The first message creates the case; there is no separate create-brief form or action. The request and optional File objects remain mounted during ordinary navigation and background Command refresh. Entry creation keeps the native request receipt/key and upload settlement barrier; the saved case opens directly at `agent-brief`, without a launch dialog or nested Command agent lobby. Ordinary Brief selection keeps the shared specialist lobby and its saved cases; New sourcing opens the chat. Other new-mode specialists also open in the same standalone case shell; legacy embedding stays unchanged.
++All goal-first new-case actions resolve to the same persistent Sourcing Brief chat (`?view=desk&agent=brief&entry=new`). The first message creates the case; there is no separate create-brief form or action. The request and optional File objects remain mounted during ordinary navigation and background Command refresh. Entry creation keeps the native request receipt/key and upload settlement barrier; the saved case opens directly at `agent-brief` inside the shared specialist canvas, without a launch dialog. Ordinary Brief selection keeps the shared specialist lobby and its saved cases; New sourcing opens the chat. Saved cases retain the same inline specialist canvas for all five roles. Non-Brief specialists expose their own task chat and existing-case entry, not a New sourcing case action.
++
++The specialist entry correction preserves Master v2.9’s direct-entry requirement: Research, Qualification, Outreach & Negotiation and Commercial Intelligence each have their own new-task action and chat. First Send reuses the native direct-agent case contract with `entry_agent` set to that role; existing-case selection retains the original case and versions. These direct tasks retain the existing case contract and native requirements/authority/data-permission checks; they are not implicitly converted into goal-first Brief cases. Brief alone presents New sourcing case. A saved task is not an executed research, qualification, message or commercial result.
+ 
+ The fresh-case UX successor uses one conversation column and one persistent Send composer. The shared agent canvas now also mounts the unsaved first-message host and goal-first saved cases. New sourcing remains inside Brief’s panel with its specialist header and five-role navigation; the original form node is parked before panel replacement, preserving draft text and file selections through polling and same-tab navigation. Selecting New sourcing again focuses that draft. Brief’s case list includes a native saved goal before model work exists, labelled Request saved from exact goal-save/check metadata; this creates no work or authority. Legacy overview links normalize goal-first cases to Brief; specialist switches keep the case identity. AI setup uses native same-tab Settings or the actual inline limits editor, with existing navigation guards. Its shared specialist header, portrait, safe message renderer and composer match the other agents. The **Brief & case details** control opens the single inline region for editable facts, exact sources, limits, pause/stop, history and same-case specialists. Closing it restores the chat reading position. Brief facts appear as a readable summary; native exact requirement confirmation remains in the conversation. Research scope is a deliberate secondary action, rather than an expanded prompt competing with Brief preparation. Partial/errors/paused/stopped states remain explicit; no supplier count becomes readiness.
+ 
+@@ -97,9 +99,11 @@
+ | Commercial controls | Mandatory conditions, exact decimal arithmetic, comparable terms, authority and budgets | `agents/`, `controls/`, `language/` |
+ | ACC | Assess current context, select the smallest justified response, record the intervention | `context/` |
+ 
+-Qualification, commercial comparison and ACC choices are deterministic native code. Outreach dispatch uses authoritative requirement templates; generated prose is not silently sent. Research and language interpretation call Model Service where their contracts permit it.
++Qualification, commercial comparison and ACC choices are deterministic native code. ACC is invoked at defined boundaries: controlled message queueing, research validation/repair, the explicit controller endpoint and the study policies. Ordinary advisory chat and goal-first Brief preparation use native source/version/permission/accounting guards; they do not emit an ACC intervention for every reply. The controller is rule-based, not a learned optimizer, and its independent benefit remains unmeasured. Outreach dispatch uses authoritative requirement templates; generated prose is not silently sent. Research and language interpretation call Model Service where their contracts permit it.
+ 
+ The five roles are logical responsibilities, not five independently deployed model servers. Current workers do not prove simultaneous five-agent execution. Compose starts the API and case worker by default, with explicit optional research/collection/retrieval profiles sharing the same pinned image. Actual target-host supervision remains unvalidated.
++
++Specialist conversation is advisory. Its native publication checks validate the reply contract, allowed source identities, current case inputs and permissions; they do not establish claim-by-claim factual support for every sentence. Research has a separate material-claim review and completion contract. A successful chat reply is neither a research handover nor independent evidence of answer quality, and it cannot silently confirm requirements or release a commercial action.
+ 
+ ## Source and privacy boundary
+ 
+@@ -117,9 +121,9 @@
+ 
+ The last Saved-only test completed review of 26/26 material statements and returned Partial: two public proposals, two local leads and no available handover. Existing offline tests cover commercial gates, versions, access, recovery and sandbox behavior. Neither result establishes independent sourcing quality, five suitable suppliers, a live complete buyer journey or production availability.
+ 
+-## Planned additions to this architecture
++## Built controls and remaining delivery evidence
+ 
+-The [audited course plan](reviews/2026-10-23-course-plan-self-audit/plan.html) keeps existing interfaces and tracks implementation plus remaining evidence for: language/source acceptance checks and independent data; joined full-case timing/cost; shared admission limits; readiness and drain; versioned target-host restore/recovery; runnable matched experimental arms; independent retrieval evaluation; and a separately bounded two-GPU class comparison. A plan or proposal is not implementation permission for every future slice.
++The [audited course plan](reviews/2026-10-23-course-plan-self-audit/plan.html) and its execution record retain the existing interfaces. Shared admission, readiness/drain, new interval accounting, four executable study policies and fixture restore/recovery are implemented and locally checked. Independent data and language/source quality, full system cost, target-host/image recovery and load evidence, the actual matched experiment, independent retrieval evaluation and the separately bounded two-GPU class comparison remain outstanding. A plan or proposal is not implementation permission for every future slice.
+ 
+ Do not add a new role, router, service, ledger or framework unless a reviewed requirement cannot be met in the existing owner. Learned ACC and model tuning remain later work. Live supplier communication and wider deployment have separate gates.
+ 
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -1,6 +1,10 @@
+ # Saqr implementation status
+ 
+-Current account · 27 October 2026. [Master v2.9](reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md) defines the approved proposal; this page reports implementation evidence. Targets are not measured results.
++Current account · 28 October 2026. [Master v2.9](reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md) defines the approved proposal; this page reports implementation evidence. Targets are not measured results.
++
++## Core alignment and specialist entry · 28 October
++
++A current-source audit against locked Master v2.9 traced the five roles, shared case/Model Service, deterministic business controls, ACC, source/access/accounting gates and assessment boundaries. It found the newer UI had redirected all specialist starts through Brief, contrary to the Master’s direct-entry use case. The role-specific task chats now retain their own native direct-agent entry and existing-case paths; only Brief advertises New sourcing case. Current architecture/runbook/shared guide wording is synchronized, including the stale standalone-shell description and built-versus-pending control summary. [Core audit, evidence and remaining limits](history/governance/implementation/core-truthfulness-2026-10-28/REPORT.md). [Exact UI successor and checks](history/governance/implementation/specialist-entry-actions-2026-10-28/REPORT.md). Independent quality, experiments, full cost, model attestation and target-host evidence remain outstanding; this correction grants no execution authority.
+ 
+ ## Course software execution · 24 October
+ 
+@@ -85,6 +89,7 @@
+ | Commercial Intelligence | Same-currency decimal totals, preference/lifecycle controls and current-source decision package | Independent usable-package/support results and measured buyer benefit |
+ | Access and settings | Native roles/case grants, local username login, OIDC path, versioned configuration | Target-host identity/TLS/secret operation and team ownership policy |
+ | Data sent to model providers | Shared Model Service checks current actor, exact case-source digest, receiving service, task and finite Data Owner permission before dispatch and publication | Actual source/provider terms and current native approval; no permission is inferred from case access |
++| ACC | Transparent assessment/response rules and intervention records at defined workflow points; four executable study policies | No per-reply ACC guarantee, learned controller or independent benefit result; the 240-run study remains pending |
+ | Usage and recovery | Durable actions, receipts, shared admission, observed queue/source/model/workflow/wait intervals and case accounting in Usage Analyst | Older timing gaps, actual supplier response time and full host/source/reviewer costs |
+ | Deployment | Local readiness, durable drain, bounded shutdown, common-image worker profiles and fixture migration/receipt-restore rehearsal | Actual image build, target-host identity/TLS, resource/load evidence and deployment rehearsal |
+ | Academic | Permission/reviewer/run registry, four executable study policies, native tool/Model Service accounting and distinct refresh/ACC behavior tests | Permitted grouped cases, independent labels, calibration/freeze and actual held-out runs |
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -87,7 +87,7 @@
+ 
+ Target-host restore and rollback rehearsal is still pending; existing local fixture checks do not establish it.
+ 
+-**Agent navigation:** New sourcing opens the first-message composer inside the Brief agent panel. Other specialist new-case controls lead to Brief in that same canvas; existing-case links keep the selected role and case. Your cases returns to Brief’s saved-work list, including a new native goal labelled Request saved before any AI work exists. Agent switching and Back/Forward retain the unsent entry node and selected files. Internal AI setup opens native same-tab Settings or the inline limits editor; opening these controls grants no permission or execution.
++**Agent navigation:** New sourcing opens the first-message composer inside the Brief agent panel. The other four specialists offer their own new-task chat and an existing-case option. First Send uses that specialist’s native direct-agent case contract, retaining its role; it does not redirect to Brief. Existing-case links keep the selected role and case. Brief alone advertises case creation. Saving a task or selecting a case starts no collection, supplier send or purchase; native data, requirements, authority and execution checks remain binding. Your cases returns to Brief’s saved-work list, including a new native goal labelled Request saved before any AI work exists. Agent switching and Back/Forward retain the unsent entry node and selected files. Internal AI setup opens native same-tab Settings or the inline limits editor; opening these controls grants no permission or execution.
+ 
+ **Completed Brief marked interrupted:** current preparation saves its terminal model outcome atomically with the native working result. During normal receipt recovery, an older missing acknowledgement can be corrected only when the saved preparation, exact command/version/success audit and original verified returned receipt match the same case, operation, actor, owner, role and task, and the original execution owner has exited. The correction appends a native audit entry preserving the previous status/error/interruption time. Original quantities, unknown usage, financial reservations, timestamps and receipt files stay intact. Usage Analyst → Inspect call explains this verified correction. This is application completion evidence, not billing evidence, supplier qualification or permission to retry. Pending, stale, failed, mismatched and unproven outcomes retain their existing recovery path. Never repair these labels with blanket SQL updates or invented totals.
+ 
+--- before/web/src/agents/guide-content.js
++++ after/web/src/agents/guide-content.js
+@@ -8,7 +8,7 @@
+     method: [['Sourcing Brief', 'Clarifies what you need and records the requirements you confirm.'], ['Market Research', 'Finds possible suppliers in permitted sources and explains the evidence behind each lead.'], ['Qualification', 'Checks each supplier against the confirmed requirements. Missing evidence stays unknown.'], ['Outreach & Negotiation', 'Prepares supplier questions and offer discussions within your instructions. Live correspondence remains a separate release step.'], ['Commercial Intelligence', 'Checks offer details, calculates comparable costs and explains the available choice.']],
+     returns: [['Unclear need', 'Return to you before changing a material requirement.'], ['Missing supplier fact', 'Save a specific question for Outreach; use the recorded answer when work continues.'], ['Changed offer or evidence', 'Repeat the affected checks before relying on an earlier result.']],
+     boundary: 'You approve material requirement changes, exceptions and commercial commitments. Saqr cannot award, sign, pay or purchase on your behalf.',
+-    built: 'The five roles share saved cases, evidence, permissions and usage records. They are responsibilities within one system; the diagram does not mean five model services run at once.',
++    built: 'The five roles share saved cases, evidence, permissions and usage records. They are responsibilities within one system; the diagram does not mean five model services run at once. Context control uses transparent rules at defined workflow boundaries; an ordinary chat reply is not evidence of an ACC intervention or measured controller benefit.',
+     pending: 'Independent quality testing, real supplier confirmations and checks on the machine chosen for deployment remain outstanding. Live Outlook correspondence is planned work.',
+     start: ['Your purchasing goal', 'One saved case. Proposed facts, confirmed requirements and operating authority stay distinct.'],
+     steps: [
+@@ -30,7 +30,7 @@
+     method: [['Read the request', 'Use the buyer’s words and any permitted supporting documents.'], ['Identify missing decisions', 'Ask about details that would materially change the purchase.'], ['Prepare the brief', 'Propose clear requirements, deliverables and supplier questions.'], ['Buyer confirms', 'Save the confirmed version before dependent sourcing work.']],
+     returns: [['Material ambiguity', 'Ask the buyer; a model suggestion cannot become a confirmed fact.'], ['Changed requirement', 'Save the new confirmed version and repeat the checks that depend on it.']],
+     boundary: 'The buyer confirms the purchasing need and authority. Interpreted wording cannot silently change either.',
+-    built: 'New sourcing stays in one Brief conversation: the first Send creates the case, with optional documents. The unsaved composer and saved case remain in the shared agent panel, retaining its header and five-role navigation. Unsent wording and selected files survive panel refresh and same-tab navigation. Your cases includes a newly saved goal before AI preparation, labelled Request saved without claiming completed work. Other specialists create new cases through Brief and open existing cases in their own role. AI setup links use native same-tab Settings or inline working limits. The shared specialist header, portrait, messages and composer match the other agents. Exact AI-use review and its explicit prepare/reply action appear as compact inline choices. A subtle work trail shows real save/approval/check/request/result events and elapsed time, without simulated model reasoning. Brief & case details opens sources, manual edits, working limits and other specialist tools in one inline region; the main chat has one persistent Send composer. Confirmation shows additions, changes and removals for the exact checked requirements before saving. Known unambiguous location and purchase-budget context carries into later controls; conflicting values require review and create no authority. Mixed text and lists remain readable in the same chat. Confirmation stays explicit, and a rejected proposal remains visible. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. New goal-first Brief requests use streamed IFM complete JSON records with an exact end marker and explicit terminal usage reporting; the full strict contract is still validated locally, with a finite 120-second deadline and a 4096-token output ceiling. Usage stays unknown if the provider omits totals; earlier unknown reservations are preserved. Completed Brief preparation and its terminal model outcome save together. An older restart label can be corrected only from the exact committed preparation, command/version/audit, verified original usage receipt and exited execution owner. The original interruption history, usage and charges remain recorded; this grants no retry or sourcing authority. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage.',
++    built: 'New sourcing stays in one Brief conversation: the first Send creates the case, with optional documents. The unsaved composer and saved case remain in the shared agent panel, retaining its header and five-role navigation. Unsent wording and selected files survive panel refresh and same-tab navigation. Your cases includes a newly saved goal before AI preparation, labelled Request saved without claiming completed work. Brief alone advertises New sourcing case. Other specialists offer their own task chat and existing-case entry, retaining their expertise and the shared case controls. A direct task uses the existing native direct-agent case contract; it does not force the buyer through Brief or authorize execution. AI setup links use native same-tab Settings or inline working limits. The shared specialist header, portrait, messages and composer match the other agents. Exact AI-use review and its explicit prepare/reply action appear as compact inline choices. A subtle work trail shows real save/approval/check/request/result events and elapsed time, without simulated model reasoning. Brief & case details opens sources, manual edits, working limits and other specialist tools in one inline region; the main chat has one persistent Send composer. Confirmation shows additions, changes and removals for the exact checked requirements before saving. Known unambiguous location and purchase-budget context carries into later controls; conflicting values require review and create no authority. Mixed text and lists remain readable in the same chat. Confirmation stays explicit, and a rejected proposal remains visible. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. New goal-first Brief requests use streamed IFM complete JSON records with an exact end marker and explicit terminal usage reporting; the full strict contract is still validated locally, with a finite 120-second deadline and a 4096-token output ceiling. Usage stays unknown if the provider omits totals; earlier unknown reservations are preserved. Completed Brief preparation and its terminal model outcome save together. An older restart label can be corrected only from the exact committed preparation, command/version/audit, verified original usage receipt and exited execution owner. The original interruption history, usage and charges remain recorded; this grants no retry or sourcing authority. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage.',
+     pending: 'Accuracy across independently reviewed, varied purchasing documents remains to be established.',
+     start: ['A purchasing request', 'Buyer wording and permitted supporting documents.'],
+     steps: [
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -695,6 +695,44 @@
+     target.scrollIntoView({block:'start',behavior:motionIsReduced()?'auto':'smooth'});
+   }
+   $(sourcingEntryOpen()?'goal-input':inlineAgentCase() ? "agent-heading" : state.agentEntry==='new' ? "agent-start-message" : "agent-start-heading")?.focus({preventScroll:true});
++}
++async function startAgentTask(form,button) {
++  const values=new FormData(form);
++  if(state.busy)return;state.busy=true;button.disabled=true;
++  const message=String(values.get('description')||'').trim(),stage=form.dataset.agent;
++  if(stage==='brief'&&state.health?.goal_first_entry){return goalFirst.start(message,[],'brief').catch(error=>showError(error,form)).finally(()=>{setGoalBusy(false);if(button.isConnected)button.disabled=false;});}
++  let createdId=null,firstRequestKey=null;
++  return api.createCase({title:String(values.get('title')||'').trim()||message.slice(0,100),auto_title:!String(values.get('title')||'').trim(),description:message,entry_agent:stage,category:'Unclassified purchasing need',jurisdiction:String(values.get('jurisdiction')||'').trim()||'Unconfirmed',language:'en',requirements:[],unresolved_questions:['Confirm purchasing requirements before conclusions about supplier fit.'],mandate:{allowed_actions:['compare_offers','draft_rfq'],allowed_recipients:[],max_follow_ups:0,max_negotiation_rounds:0,purchase_authority:false},completion:{minimum_qualified_suppliers:1,minimum_comparable_quotes:1}})
++    .then(async created=>{
++      createdId=created.id;
++      delete state.agentStartDrafts[stage]; form.reset();
++      await openCase(created.id,`agent-${stage}`,false);
++      const readiness=stage==='research'?state.current.research_assistance:state.current.ai_assistance;
++      if(readiness?.can_send!==true){
++        const composer=$(stage==='research'?'research-prepare-form':'agent-conversation-form');
++        if(composer){composer.elements.message.value=message;composer.dataset.unsaved='true';state.dirty=true;sizeChatInput(composer.elements.message);}
++        toast('Task saved. Review AI setup before sending; your wording is kept.');return;
++      }
++      firstRequestKey=crypto.randomUUID();
++      toast('Task saved. Preparing the first reply…');
++      if(stage==='research') {
++        if(state.health?.model_configured)showResearchPending('Interpreting your research request',message);
++        $('research-prepare-form')?.querySelectorAll('button,input,textarea').forEach(node=>node.disabled=true);
++        await api.prepareResearch(created.id,{message,region_suggestion:'',max_requests:12,minutes:5,request_key:firstRequestKey});
++      } else {
++        state.current.agent_conversations=[...(state.current.agent_conversations||[]),{agent:stage,message,status:'pending',created_at:new Date().toISOString()}];renderCase();
++        await api.converse(created.id,stage,{message,request_key:firstRequestKey});
++      }
++      await refreshCurrent();toast('Conversation saved. Review suggestions and use the agent tools when needed.');
++    })
++    .catch(async error=>{
++      if(createdId&&state.current?.id===createdId&&state.page==='case'){
++        await refreshCurrent().catch(()=>{});
++        const composer=$(stage==='research'?'research-prepare-form':'agent-conversation-form');
++        if(composer){composer.elements.message.value=message;composer.dataset.unsaved='true';if(firstRequestKey)composer.dataset.requestKey=firstRequestKey;state.dirty=true;sizeChatInput(composer.elements.message);}
++      }
++      showError(error,form.isConnected?form:null);
++    }).finally(()=>{state.busy=false;clearResearchPending();if(button.isConnected)button.disabled=false;});
+ }
+ function toggleAgentStart(stage) {
+   const slot=$('agent-new-conversation-slot'),panel=$('command-agent-panel');
+@@ -2741,7 +2779,7 @@
+     if(control.dataset.agentConversations) {await openAgentConversations(control.dataset.agentConversations);return;}
+     if(control.hasAttribute('data-agent-roster')) {await showAgentRoster();return;}
+     if(control.dataset.agentNew) {
+-      if(state.health?.goal_first_entry){openNewSourcing();return;}
++      if(control.dataset.agentNew==='brief'&&state.health?.goal_first_entry){openNewSourcing();return;}
+       if(inlineAgentCase())await openAgentConversations(control.dataset.agentNew);
+       toggleAgentStart(control.dataset.agentNew);return;
+     }
+@@ -2829,44 +2867,7 @@
+   $("desk-workspace").addEventListener("submit", (event) => {
+     if (event.target.closest("#case-workspace")) return;
+     if (handleSavedSearchSubmit(event)) return;
+-    if(event.target.id==='agent-direct-form') {
+-      event.preventDefault();const form=event.target,values=new FormData(form),button=event.submitter;
+-      if(state.busy)return;state.busy=true;button.disabled=true;
+-      const message=String(values.get('description')||'').trim(),stage=form.dataset.agent;
+-      if(state.health?.goal_first_entry){goalFirst.start(message,[],'brief').catch(error=>showError(error,form)).finally(()=>{setGoalBusy(false);if(button.isConnected)button.disabled=false;});return;}
+-      let createdId=null,firstRequestKey=null;
+-      api.createCase({title:String(values.get('title')||'').trim()||message.slice(0,100),auto_title:!String(values.get('title')||'').trim(),description:message,entry_agent:stage,category:'Unclassified purchasing need',jurisdiction:String(values.get('jurisdiction')||'').trim()||'Unconfirmed',language:'en',requirements:[],unresolved_questions:['Confirm purchasing requirements before conclusions about supplier fit.'],mandate:{allowed_actions:['compare_offers','draft_rfq'],allowed_recipients:[],max_follow_ups:0,max_negotiation_rounds:0,purchase_authority:false},completion:{minimum_qualified_suppliers:1,minimum_comparable_quotes:1}})
+-        .then(async created=>{
+-          createdId=created.id;
+-          delete state.agentStartDrafts[stage]; form.reset();
+-          await openCase(created.id,`agent-${stage}`,false);
+-          const readiness=stage==='research'?state.current.research_assistance:state.current.ai_assistance;
+-          if(readiness?.can_send!==true){
+-            const composer=$(stage==='research'?'research-prepare-form':'agent-conversation-form');
+-            if(composer){composer.elements.message.value=message;composer.dataset.unsaved='true';state.dirty=true;sizeChatInput(composer.elements.message);}
+-            toast('Task saved. Review AI setup before sending; your wording is kept.');return;
+-          }
+-          firstRequestKey=crypto.randomUUID();
+-          toast('Task saved. Preparing the first reply…');
+-          if(stage==='research') {
+-            if(state.health?.model_configured)showResearchPending('Interpreting your research request',message);
+-            $('research-prepare-form')?.querySelectorAll('button,input,textarea').forEach(node=>node.disabled=true);
+-            await api.prepareResearch(created.id,{message,region_suggestion:'',max_requests:12,minutes:5,request_key:firstRequestKey});
+-          } else {
+-            state.current.agent_conversations=[...(state.current.agent_conversations||[]),{agent:stage,message,status:'pending',created_at:new Date().toISOString()}];renderCase();
+-            await api.converse(created.id,stage,{message,request_key:firstRequestKey});
+-          }
+-          await refreshCurrent();toast('Conversation saved. Review suggestions and use the agent tools when needed.');
+-        })
+-        .catch(async error=>{
+-          if(createdId&&state.current?.id===createdId&&state.page==='case'){
+-            await refreshCurrent().catch(()=>{});
+-            const composer=$(stage==='research'?'research-prepare-form':'agent-conversation-form');
+-            if(composer){composer.elements.message.value=message;composer.dataset.unsaved='true';if(firstRequestKey)composer.dataset.requestKey=firstRequestKey;state.dirty=true;sizeChatInput(composer.elements.message);}
+-          }
+-          showError(error,form.isConnected?form:null);
+-        }).finally(()=>{state.busy=false;clearResearchPending();if(button.isConnected)button.disabled=false;});return;
+-    }
++    if(event.target.id==='agent-direct-form') {event.preventDefault();startAgentTask(event.target,event.submitter);return;}
+   });
+   $("tab-content").addEventListener("keydown",event=>{if(event.key==='Escape'&&!$('research-inline-inspection')?.hidden&&$('research-inline-inspection')){event.preventDefault();closeResearchInspection();}});
+   $("tab-content").addEventListener("keydown",event=>{if(event.key==='Escape'&&$('agent-inline-inspection')&&!$('agent-inline-inspection').hidden){event.preventDefault();closeAgentSource();}});
+--- before/web/tests/conversation-lobby.test.js
++++ after/web/tests/conversation-lobby.test.js
+@@ -15,7 +15,7 @@
+   assert.match(html,/<dt>cases<\/dt><dd>2<\/dd>/);assert.match(html,/<dt>need you<\/dt><dd>0<\/dd>/);
+   assert.match(work,/data-case="case"/);assert.match(work,/data-case="stopped"/);assert.doesNotMatch(work,/data-case="other"/);
+   for(const id of ['case','stopped','other'])assert.equal((html.match(new RegExp(`data-case="${id}"`,'g'))||[]).length,1);
+-  assert.match(html,/Photography &lt;brief&gt;/);assert.match(html,/data-agent-existing=/);assert.match(html,/>\+ Start a task/);
++  assert.match(html,/Photography &lt;brief&gt;/);assert.match(html,/data-agent-existing=/);assert.match(html,/>\+ New /);
+   assert.doesNotMatch(html,/Work journal|Continue a case|data-case="scenario"|role="tab"/);
+  }
+ });
+@@ -96,10 +96,10 @@
+  for(const {stage} of AGENTS){
+   const html=renderAgentNewConversation(stage);
+   assert.ok(html.includes(`aria-describedby="${stage}-start-help"`));
+-  assert.match(html,/role="tooltip">[\s\S]*Your request is saved as a case/);
++  assert.match(html,/role="tooltip">[\s\S]*Your first message opens/);
+   assert.doesNotMatch(html,/<p class="small-note agent-start-note">|<p>Turn your brief/);
+   assert.match(html,/name="description" required minlength="10"/);assert.match(html,/class="form-error" role="alert" hidden/);
+-  assert.match(html,/type="submit" class="chat-send" aria-label="Start a sourcing case"/);
++  assert.match(html,/type="submit" class="chat-send" aria-label="Start /);if(stage!=='brief')assert.doesNotMatch(html,/Start a sourcing case|New sourcing case/);
+  }
+ });
+ test('tools come before setup and technical architecture, with saved history last',()=>{
+--- before/web/tests/browser-comments.test.js
++++ after/web/tests/browser-comments.test.js
+@@ -29,7 +29,7 @@
+     for(const entry of ['lobby','new']){
+       const html=renderAgentPanel([],stage,{},false,entry);
+       assert.equal((html.match(/id="agent-start-message"/g)||[]).length,1);
+-      assert.match(html,/rows="1"/);assert.match(html,/aria-label="Start a sourcing case"/);
++      assert.match(html,/rows="1"/);assert.match(html,/aria-label="Start /);if(stage!=='brief')assert.doesNotMatch(html,/Start a sourcing case|New sourcing case/);
+       assert.doesNotMatch(html,/Close new conversation|Try a starting point/);
+     }
+     const saved=renderAgentPanel([],stage,{},true,'lobby');assert.doesNotMatch(saved,/id="agent-start-message"/);assert.match(saved,/aria-controls="agent-new-conversation-slot"/);
+--- before/web/tests/agent-conversations.test.js
++++ after/web/tests/agent-conversations.test.js
+@@ -9,7 +9,7 @@
+ import {PERSONAS,personaFor,personaDialog,agentAvatar} from '../src/agents/personas.js';
+ const data={id:'case',description:'Two photographers for five hours',jurisdiction:'Unconfirmed',status:'active',requirements:{requirements:[]},suppliers:[],evidence:[],documents:[]};
+ test('each agent expands a natural-language workspace inside Command with one roster',()=>{
+- for(const agent of AGENTS){const html=renderWorkspaceHeader()+renderSourcingDesk([],{agent:agent.stage});assert.match(html,/agent-conversation-lobby/);assert.match(html,/Start a task/);assert.match(html,/command-map-canvas/);assert.match(html,/command-agent-panel/);assert.match(html,/aria-controls="command-agent-panel" aria-expanded="true"/);assert.doesNotMatch(html,/agent-workspace-nav/);assert.equal((html.match(/class="badge-launch"/g)||[]).length,5);assert.equal((html.match(/<h1/g)||[]).length,1);assert.match(html,/class="avatar-edit-icon"/);}
++ for(const agent of AGENTS){const html=renderWorkspaceHeader()+renderSourcingDesk([],{agent:agent.stage});assert.match(html,/agent-conversation-lobby/);assert.match(html,/\+ New /);assert.match(html,/command-map-canvas/);assert.match(html,/command-agent-panel/);assert.match(html,/aria-controls="command-agent-panel" aria-expanded="true"/);assert.doesNotMatch(html,/agent-workspace-nav/);assert.equal((html.match(/class="badge-launch"/g)||[]).length,5);assert.equal((html.match(/<h1/g)||[]).length,1);assert.match(html,/class="avatar-edit-icon"/);}
+  assert.match(renderSourcingDesk([]),/command-map-canvas/);
+ });
+ test('saved conversation escapes content, retains failed turns and identifies earlier context',()=>{
+@@ -132,15 +132,15 @@
+ 
+ test('a new agent task opts into first-reply titling while an explicit title is preserved',()=>{
+  const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
+- const start=source.indexOf('  $("desk-workspace").addEventListener("submit", (event) => {');
+- const end=source.indexOf('  $("tab-content").addEventListener("keydown"',start);
++ const start=source.indexOf('async function startAgentTask(');
++ const end=source.indexOf('function toggleAgentStart(',start);
+  for(const {stage} of AGENTS)for(const title of ['', 'My chosen title']){
+   let submit,payload;
+   const ctx=vm.createContext({$:()=>({addEventListener:(_name,handler)=>submit=handler}),state:{busy:false},handleSavedSearchSubmit:()=>false,
+    FormData:class{get(name){return {title,description:'i need 20 laptops 2 mouses and 2 keyboard',jurisdiction:''}[name];}},
+    api:{createCase:value=>{payload=value;return {then:()=>({catch:()=>({finally:()=>{}})})};}}});
+   vm.runInContext(source.slice(start,end),ctx);
+-  submit({preventDefault(){},submitter:{disabled:false},target:{id:'agent-direct-form',dataset:{agent:stage},closest:()=>null}});
++  ctx.startAgentTask({id:'agent-direct-form',dataset:{agent:stage}},{disabled:false});
+   assert.equal(payload.auto_title,!title);assert.equal(payload.entry_agent,stage);
+   assert.equal(payload.description,'i need 20 laptops 2 mouses and 2 keyboard');
+   assert.equal(payload.title,title||payload.description);
+--- before/web/tests/agent-workspaces.test.js
++++ after/web/tests/agent-workspaces.test.js
+@@ -31,7 +31,7 @@
+   assert.match(renderAgentSavedCases([{...data,conversation_activity:{research:{status:'succeeded'}}}],'research'),/data-case="case" data-view="agent-research"/);
+   assert.doesNotMatch(renderAgentNewConversation('research'),/option value="case"/);
+   assert.match(renderAgentNewConversation('research'),/agent-direct-form/);
+-  assert.match(renderAgentNewConversation('research'),/Your request is saved as a case/);
++  assert.match(renderAgentNewConversation('research'),/shared case record/);
+ });
+ 
+ test('each live agent dashboard retains its task controls, examples and saved-case continuation', () => {

@@ -55,7 +55,7 @@ test('missing case data is explicit and saved titles and IDs remain inert in bot
 });
 test('new-request handoff opens only the existing dialog on the allowlisted empty Command route',()=>{
  for(const [url,expected] of [['view=desk&request=new',true],['view=desk&request=new&case=recorded',false],['view=settings&request=new',false],['view=desk&request=research',false],['request=new',false]])assert.equal(requestHandoff(new URLSearchParams(url)),expected);
- const source=read('app.js');assert.match(source,/if\(requestHandoff\(params\)&&!state.busy\) \$\("request-dialog"\)\.showModal\(\)/);
+ const source=read('app.js');assert.match(source,/if\(requestHandoff\(params\)&&!state.busy\)\s*openNewSourcing\(\)/);
 });
 test('measured header height stays scoped to the app frame and updates when text wraps',()=>{
  let height=117,callback,observed;const properties={};const header={getBoundingClientRect:()=>({height})},app={style:{setProperty:(k,v)=>properties[k]=v}};

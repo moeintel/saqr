@@ -1,0 +1,68 @@
+# Saqr implementation status
+
+Current account · 24 October 2026. [Master v2.9](reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md) defines the approved proposal; this page reports implementation evidence. Targets are not measured results.
+
+## Course software execution · 24 October
+
+The [execution successor](reviews/2026-10-24-course-runtime-completion/index.html) implements the approved software work: shared model/collection/cache admission, durable drain and local readiness, current-source summaries, future case timing/accounting, four executable study policies and an isolated migration/restore rehearsal. The same 30-slice plan now records 15 bounded software/baseline slices complete, four partial, nine requiring resources, one prepared and one verifying existing retrieval controls. **The adopted course work is not all implemented and independently validated.**
+
+The original 98-topic mapping, all 80 personal concept values and 24 saved choices are preserved. Its four-part component coverage was audited on 24 October: five rows move from 50% to 75%; the previous percentage baseline remains exact in History. Complete here means a bounded software slice; it does not establish independent task quality or deployment. The [preceding audit](reviews/2026-10-24-course-implementation-audit/index.html) remains dated evidence. Its nine previously open implementation slices are superseded by the current execution record rather than silently rewritten.
+
+Historical files and independent reviewer/labels remain deferred by Abu Jafar. Actual GPU access and its finite run envelope, exact served K2 revision, target-host/image validation and accepted source/provider terms still require real resources. The software execution record describes its original pre-upgrade snapshot; the later local upgrade is recorded below. Neither publication nor the upgrade performed a new model-generation request, acquisition, supplier exchange, purchase or GPU experiment.
+
+## Local instance · 24 October
+
+The separately approved controlled upgrade verified a coordinated backup and restore, migrated the stopped local database from 029 to `030_runtime_controls`, activated operating configuration 11 and restarted the API, research and retrieval services. Local dispatch resumed after explicit Release Owner approval. Collection and case-delivery workers stayed stopped; live collection, supplier messages and purchases remain disabled. [Sanitized instance record](governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json).
+
+An authenticated request to the remote provider's model listing succeeded and listed the configured K2 model. No generation request was sent. Current provider-data permission, actual processing terms, the exact served revision and inference quality remain separate requirements. This local upgrade does not establish target-host readiness or independent sourcing quality.
+
+## Current evidence
+
+The 27 October interface audit replaces content disclosures and five-row “show more” gates with visible sections across the native app. Existing tabs, permission checks and confirmation controls remain in place; historical source bytes, course-map choices and proposal exports are preserved. This is an interface change and grants no operating authority.
+
+The 26 October Desk presentation update aligns the regional map with the workspace theme, places activity and cases below it, and keeps the whole map visible through 150% zoom. Assignment markers reuse personal agent portraits. This changes presentation only; recorded execution state and operating permissions are unchanged.
+
+The navigation repair serves the course map and its published source/assets on the app's origin and restores compatibility URLs for existing PDFs and project sources. Source responses use the existing authenticated API boundary. Historical records, export bytes, course coverage and saved choices are preserved; this source change does not restart the running local instance or establish container/target-host validation.
+
+The five-agent guide is integrated into About, with one explanation and one architecture view for the team and each specialist. Settings uses the same guide. The six maps use the locked 21 October architecture style, and the AI project entry opens the app page in the same tab. This is a presentation change; collection, supplier messaging, purchases, permissions and research results are unchanged. [Bounded approval](governance/implementation/native-five-agent-guide-2026-10-24/APPROVAL.json).
+
+The [last bounded Saved-only research test](governance/implementation/draft-records-2026-10-23/MEASURED_RESULT.json) passed functional validation: **26/26 material statements supported by complete, current model review**. It returned **Partial** with two public proposals and two local leads. Handover was unavailable. This does not establish independent human agreement, five suitable suppliers, qualification, availability, commercial terms or a complete live case.
+
+That trial recorded 1,808 backend and 618 web checks. The later [Production alignment](governance/implementation/production-v2.6-alignment-2026-10-23/FINAL_AUDIT.json) records 623 web checks plus syntax/build. These are dated code checks. The whole-system audit records any fresh checks separately; counts do not establish product quality.
+
+## Capability and evidence
+
+| Area | Built and locally checked | Still missing |
+|---|---|---|
+| Brief | Request interpretation, confirmed requirements, source-aware drafts/revisions and current-source summary contract | Independent varied-document accuracy and summary acceptance |
+| Research | Local saved/private/public checkpoint, finite public collection capability, hybrid/TinyBERT local trial, evidence-linked report and complete review | Independent relevance/coverage; five suitable suppliers; qualification/handover in the final trial |
+| Qualification | Mandatory pass/fail/unknown conditions tied to current evidence | Real supplier confirmations and independent condition accuracy |
+| Outreach | RFQ/clarification drafting, sandbox delivery, follow-up limits, reconciliation | Live Outlook integration, approved recipients and a bounded live rehearsal; later stage |
+| Commercial Intelligence | Same-currency decimal totals, preference/lifecycle controls and current-source decision package | Independent usable-package/support results and measured buyer benefit |
+| Access and settings | Native roles/case grants, local username login, OIDC path, versioned configuration | Target-host identity/TLS/secret operation and team ownership policy |
+| Data sent to model providers | Shared Model Service checks current actor, exact case-source digest, receiving service, task and finite Data Owner permission before dispatch and publication | Actual source/provider terms and current native approval; no permission is inferred from case access |
+| Usage and recovery | Durable actions, receipts, shared admission, observed queue/source/model/workflow/wait intervals and case accounting in Usage Analyst | Older timing gaps, actual supplier response time and full host/source/reviewer costs |
+| Deployment | Local readiness, durable drain, bounded shutdown, common-image worker profiles and fixture migration/receipt-restore rehearsal | Actual image build, target-host identity/TLS, resource/load evidence and deployment rehearsal |
+| Academic | Permission/reviewer/run registry, four executable study policies, native tool/Model Service accounting and distinct refresh/ACC behavior tests | Permitted grouped cases, independent labels, calibration/freeze and actual held-out runs |
+
+The [five-role acceptance matrix](reviews/2026-10-23-whole-system-audit/index.html#roles) names source paths, current tests and open proof. Test selection is evidence, not a claim that every behavior is exhaustively covered.
+
+## Authority and scope
+
+- Master: **v2.9**. It is the intended AI in Production submission, not a faculty-approved submission.
+- Production: Master v2.9 is the single active proposal. The former eleven-section companion is frozen in [History](history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md); the [checklist](assessments/ai_in_production/requirements-checklist.md) maps the supplied requirements directly to the Master. Applied NLP remains an independent language/data study sharing Saqr infrastructure.
+- Academic/default scope: event photography in Abu Dhabi, English. The separate local research pilot serves Dubai; this does not silently alter the academic study.
+- Local retrieval: hybrid and TinyBERT were enabled by separate trial approval. Checked-in examples remain BM25/off. Independent promotion is pending.
+- The 616 private Needs review suppliers and 2,414 imported records/grants were unchanged in the last trial. No new crawling, messages, purchases or executed handover occurred in it.
+
+## Concrete remaining course work
+
+Use the existing [10-workstream, 30-slice plan](reviews/2026-10-23-course-plan-self-audit/plan.html), not another competing backlog. F0 establishes all-five-role acceptance; N01/N02 complete language contracts and independent data; B01–B05 cover measurement, shared limits, readiness, recovery and executable study; V02 evaluates retrieval independently; G01 tests on two class GPUs before any adoption.
+
+The 40-episode split and 240 main runs remain unchanged. The separate GPU test is not part of those runs. Hardware, source permissions, reviewer availability, target host and finite budget require explicit decisions before dependent execution. Unspent capacity in an old trial is not new trial authority.
+
+## Historical evidence
+
+The [old status page](archive/2026-10-23-before-whole-system-cleanup/docs/implementation-status.md) retains its earlier tables and exact hashes as history. The [methods/results page](assessments/ai_in_production/methods-and-results.md) separates old zero-model replay from the later real-model functional result. No locked proposal or prior export is rewritten by this status cleanup.
+
+The 26 October AI assistance repair adds case-specific setup checks before chat admission, an explicit existing-permission review UI and editable draft retention. Missing pricing is reported as setup rather than exhausted budget. Known local blockers create no new chat turn or model-call record; existing failed attempts and uncertain accounting remain intact. This is software behavior, not a new provider-data approval, dispatch resumption or model trial.

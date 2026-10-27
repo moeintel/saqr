@@ -1,0 +1,3 @@
+# Visible advisory outcomes and recorded usage
+
+The native Qualification answer was rejected for an unsupported citation after reported provider completion. Before: chat said generic Reply unavailable and suppressed all failed-turn metadata, leaving the real reason and reported usage invisible. After: that known validation failure is explained plainly in chat; terminal advisory turns display exact native input/output units when present, or explicit unreported/not-sent state. No guessed totals, altered historical error, retry, provider action or relaxed validator. User authorization covers remaining UX/usage friction in the fresh five-agent test.

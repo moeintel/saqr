@@ -115,10 +115,13 @@ function statusIcon(label){
 }
 
 
+const savedWorkTarget=(agent,unavailable=false)=>agent.current?.item?.id&&!unavailable&&agent.current.item.data_label!=='illustrative_scenario'
+ ? `data-case="${e(agent.current.item.id)}" data-view="agent-${agent.stage}"`
+ : `data-agent-existing="${agent.stage}"`;
+
 export function renderAgentBadge(agent,{preferences={},health={},selected=false,unavailable=false,figuresUnavailable=unavailable,detail=null,record=null}={},job=''){
  const work=badgeWork(agent,unavailable),connection=badgeConnectionSummary(agent.stage,health);
- const info=kind=>`data-agent-info="${kind}" data-info-agent="${agent.stage}" aria-controls="command-agent-details" aria-expanded="${detail?.stage===agent.stage&&detail.kind===kind}"`;
- const open=`data-desk-agent="${agent.stage}" aria-controls="command-agent-panel" aria-expanded="${selected}" aria-current="${selected}"`;
+ const open=`data-desk-agent="${agent.stage}" aria-controls="command-agent-panel" aria-current="${selected}"`;
  const stamp=agent.current?.step.updated_at||agent.current?.item.updated_at;
  const mode=modeName(work.mode);
  const index=stages.indexOf(agent.stage),step=['Define','Explore','Qualify','Engage','Decide'][index];
@@ -126,7 +129,7 @@ export function renderAgentBadge(agent,{preferences={},health={},selected=false,
  <span class="compact-id" aria-label="Specialist ${agentDisplayNumber(agent.stage)}"><i aria-hidden="true"></i><b>${String(agentDisplayNumber(agent.stage)).padStart(2,'0')}</b></span><span class="number-icon" aria-hidden="true">${renderOrbitRole(index,agent.stage)}</span>
  <div class="compact-face">${agentAvatar(agent.stage,preferences,'compact-photo')}</div>${avatarEdit(agent.stage,agent.name)}
  <div class="badge-name-stack"><h2 class="compact-title" title="${e(job)}">${step}</h2><div class="badge-metric-caption">${renderBadgeMetrics(agent,record,figuresUnavailable)}<p class="badge-caption">${e(agent.name).replace(/ Agent$/, ' <span>Agent</span>')}</p></div></div>
- <div class="badge-detail-row"><button type="button" class="badge-work" ${info('work')} title="${e(work.task)}" aria-label="Inspect ${e(agent.name)} work: ${e(work.label)}. ${e(work.task)}"><strong class="work-label">${statusIcon(work.label)}<span>${work.label}</span></strong></button><button type="button" class="badge-autonomy" data-badge-popout="autonomy" data-info-agent="${agent.stage}" aria-controls="agent-badge-popout" aria-haspopup="dialog" aria-expanded="false" aria-label="${e(agent.name)} autonomy level: ${mode}. Commercial commitments stay with you. Inspect case-specific working limits."><span class="autonomy-value"><span class="autonomy-dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${work.mode!==null&&work.mode>=i?'on':''}"></i>`).join('')}</span></span></button></div>
+ <div class="badge-detail-row"><button type="button" class="badge-work" ${savedWorkTarget(agent,unavailable)} title="${e(work.task)}" aria-label="Inspect ${e(agent.name)} work: ${e(work.label)}. ${e(work.task)}"><strong class="work-label">${statusIcon(work.label)}<span>${work.label}</span></strong></button><button type="button" class="badge-autonomy" data-badge-popout="autonomy" data-info-agent="${agent.stage}" aria-controls="agent-badge-popout" aria-haspopup="dialog" aria-expanded="false" aria-label="${e(agent.name)} autonomy level: ${mode}. Commercial commitments stay with you. Inspect case-specific working limits."><span class="autonomy-value"><span class="autonomy-dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${work.mode!==null&&work.mode>=i?'on':''}"></i>`).join('')}</span></span></button></div>
  <div class="badge-tools" aria-label="${e(agent.name)} connections"><button type="button" data-badge-popout="connections" data-info-agent="${agent.stage}" aria-controls="agent-badge-popout" aria-haspopup="dialog" aria-expanded="false" aria-label="Inspect ${e(agent.name)} connections: ${e(connection.title)}">${connection.html}</button></div>
  <span class="badge-rail-state">${statusIcon(work.label)}<span>${e(work.label)}</span></span>
  <button type="button" class="badge-launch" ${open} aria-label="${selected?'Current':'Open'} ${e(agent.name)} workspace"></button></article>`;
@@ -152,7 +155,7 @@ export function renderAgentContext(agent,{health={},unavailable=false,detail=nul
  if(!agent)return '';
  const work=badgeWork(agent,unavailable),item=unavailable?null:agent.current?.item;
  const connections=badgeConnections(health);
- const button=(kind,text)=>`<button type="button" data-agent-info="${kind}" data-info-agent="${agent.stage}" data-info-case="${e(item?.id||'')}" aria-controls="command-agent-details" aria-expanded="${detail?.stage===agent.stage&&detail.kind===kind}">${text} →</button>`;
+ const button=(kind,text)=>`<button type="button" ${kind==='work'?savedWorkTarget(agent,unavailable):`data-badge-popout="${kind}" data-info-agent="${agent.stage}" data-info-case="${e(item?.id||'')}" aria-haspopup="dialog" aria-controls="agent-badge-popout" aria-expanded="false"`}>${text} →</button>`;
  const stamp=agent.current?.step.updated_at||item?.updated_at;
  return `<section class="workspace-context" aria-label="Selected agent information"><article><h3>${renderFamilyIcon('saved',{size:20})}Saved work</h3><strong>${unavailable?'Saved work unavailable.':item?e(work.task):'No saved task yet.'}</strong><p>${unavailable?'Retry loading saved cases.':item?`${e(currentTitle(item))}<br>Saved ${e(savedTime(stamp))} UAE · ${agent.assignments.length} ${agent.assignments.length===1?'case':'cases'}`:'Start with your request above. Figures stay empty until work is saved.'}</p>${button('work','View saved work')}${savedCases}</article><article><h3>${renderFamilyIcon('locked',{size:20})}Working limits</h3><strong>${modeName(work.mode)} <small>· ${item?'latest saved case':'depends on the case'}</small></strong><p>${descriptions[agent.stage]}</p>${button('autonomy','Review case limits')}</article><article><h3>${renderFamilyIcon('connections',{size:20})}Connection setup</h3><strong>${tools[agent.stage].map(key=>{const c=connections[key];return `${c.short} <span class="connection-state ${c.tone}">${c.state==='Configured'?'set up':c.state.toLowerCase()}</span>`;}).join(' · ')}</strong><p>Setup is shown here. Availability is checked when used.</p>${button('connections','Inspect connections')}</article></section>`;
 }

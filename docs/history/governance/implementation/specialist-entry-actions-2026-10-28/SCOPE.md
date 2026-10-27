@@ -1,0 +1,13 @@
+# Specialist entry actions · 28 October 2026
+
+The user corrects the preceding navigation repair: case creation belongs to Brief; other agents should expose their own expertise. This explicitly authorizes the bounded UI correction without another approval request.
+
+Before: all four non-Brief agent headers advertise New sourcing case and send the user to Brief. Their empty state repeats that invitation. Older flag-off lobbies also advertise direct case creation for those roles.
+
+After: Brief retains New sourcing case. Market Research offers New research task; Qualification offers New supplier review; Outreach & Negotiation offers New outreach task; Commercial Intelligence offers New offer review. Master v2.9 §1/§3.1/Appendix A require direct entry through any specialist. Each non-Brief primary action therefore focuses that role's own task chat in the same panel, with a separate existing-case option. First Send reuses the existing native direct-agent case/permission/accounting path and retains the chosen role. It must not redirect to Brief just because goal-first case entry is enabled. Only Brief says New sourcing case; task record creation remains an implementation detail. The global case-creation entry remains routed to Brief. No operation starts merely from choosing a case.
+
+Required synchronization: agent header/empty/chooser rendering, focused route/template tests, current architecture/status/runbook and the shared About/Settings/AI Project guide. Preserve exact predecessors and earlier delivery reports. No new navigation controller, backend behavior, native history/permission/allowance change, case creation, model request, research, supplier messaging, purchases, external sharing, export/PDF, service restart or deployment is authorized by this UI test.
+
+Verify all four role actions and their selected-case routes inside Codex, plus Brief case entry. Run focused tests, full web syntax/tests/build and applicable documentation-route checks. Existing native usage, receipts, approvals, history and live-action gates must remain exact.
+
+The initial chooser-only concept is retained in CONCEPT-v1.md. The user subsequently requested a core/proposal truthfulness audit; reading the locked Master showed that existing-case-only entry would omit its direct specialist use case. The final bounded correction restores the existing role-specific start path, not a new backend capability. Native testing remains read-only/zero-model; direct-task creation is covered offline with mocks/fixtures. Required representations also include app.js routing, its direct task handler and affected current lobby tests.

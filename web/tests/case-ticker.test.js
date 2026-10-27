@@ -36,10 +36,12 @@ test('relocated case navigation retains real statuses and escaped titles and IDs
 });
 test('New sourcing request remains visible on Command, specialist and portfolio pages',()=>{
  const nodes={},node=id=>nodes[id]??={setAttribute(){},hidden:false};
- const state={page:'desk'},context={state,PORTFOLIO_PAGES:['cases','suppliers','quotations','knowledge'],inlineAgentCase:()=>false,inlinePortfolioCase:()=>false,$:node};
+ const state={page:'desk'},context={state,PORTFOLIO_PAGES:['cases','suppliers','quotations','knowledge'],inlineAgentCase:()=>false,inlinePortfolioCase:()=>false,sourcingEntryOpen:()=>false,$:node};
  vm.runInNewContext(navigation+'\nthis.render=renderNavigation;',context);
  for(const page of ['desk','case','cases','suppliers','quotations','knowledge','usage','about']){state.page=page;context.render();assert.equal(node('new-request').hidden,false);}
- assert.match(source,/\$\("new-request"\)\.addEventListener\("click", \(\) => \{ if \(!state.busy\) \$\("request-dialog"\)\.showModal\(\); \}\)/);
+ assert.match(source,/new-request[^\n]*addEventListener[^\n]*openNewSourcing/);
+ assert.match(source,/if\(!state.health\?\.goal_first_entry\)\{\$\('request-dialog'\)\.showModal\(\);return;\}/);
+ assert.match(source,/state.deskAgent='brief';state.agentEntry='new'/);
 });
 test('Current cases is a visible navigation list and is absent from the sidebar',()=>{
  const nav=renderWorkspaceNavigation(),html=renderSourcingDesk(records(10));

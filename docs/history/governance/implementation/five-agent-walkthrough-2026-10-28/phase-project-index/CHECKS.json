@@ -1,0 +1,10 @@
+{
+  "command": "node --test web/tests/project-body-layout.test.js web/tests/project-body-text-preservation.test.js web/tests/project-consolidation.test.js web/tests/project-reference-views.test.js web/tests/project-appearance.test.js web/tests/workspace-shell.test.js",
+  "tests": 37,
+  "passed": 37,
+  "failed": 0,
+  "product_diff": "Only the compact screen navigation selector is extended; all declarations retained.",
+  "preservation_present": 190,
+  "preservation_absent_historical_paths": 12,
+  "browser": "Parent owns final Codex viewport/overlap verification."
+}

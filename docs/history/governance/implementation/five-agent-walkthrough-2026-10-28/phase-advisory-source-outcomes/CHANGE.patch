@@ -1,0 +1,156 @@
+--- before/web/src/agents/conversation.js
++++ after/web/src/agents/conversation.js
+@@ -37,10 +37,10 @@
+ // Keep historical error records exact; translate known setup failures for the reader.
+ export function conversationFailure(turn) {
+-  const error=String(turn.error||'');
+-  if(error.includes('SAQR_MODEL_INPUT_AED_PER_MILLION')||error.includes('SAQR_MODEL_OUTPUT_AED_PER_MILLION'))return 'AI prices were missing when this message was submitted. Your message is saved; no request was sent to the AI service.';
+-  if(error.includes('No current permission names this case data'))return 'This case did not have current approval for the receiving AI service. Your message is saved; no request was sent.';
++  const error=String(turn.error||''),notSent=turn.model?.not_sent===true;
++  if(error.includes('SAQR_MODEL_INPUT_AED_PER_MILLION')||error.includes('SAQR_MODEL_OUTPUT_AED_PER_MILLION'))return 'AI prices were missing when this message was submitted. '+(notSent?'Your message is saved; no request was sent to the AI service.':'Your message and recorded usage are saved. Check the saved outcome before trying again.');
++  if(error.includes('No current permission names this case data'))return notSent?'This case did not have current approval for the receiving AI service. Your message is saved; no request was sent.':'Current AI data permission did not permit publication of this reply. Your message and recorded usage are saved; no retry was started.';
+   if(error.includes('reply cited an unavailable source'))return 'The answer’s source references did not pass validation, so it was withheld. Your message and usage are saved; no case facts changed.';
+   if(error.includes('draining'))return 'AI work was paused when this message was submitted. Your message is saved.';
+-  return `Reply unavailable. ${turn.model?.not_sent?'The request was not sent.':'Check saved usage before retrying; an unanswered request may still have a charge.'} Your message is saved.`;
++  return `Reply unavailable. ${notSent?'The request was not sent.':'Check saved usage before retrying; an unanswered request may still have a charge.'} Your message is saved.`;
+ }
+ export function renderConversationHeading(stage) {
+--- before/web/src/agents/workspace.js
++++ after/web/src/agents/workspace.js
+@@ -172,8 +172,22 @@
+   return `<header class="agent-heading agent-focus-heading">${workspacePortrait(stage,values)}<div class="workspace-copy"><span class="workspace-role">${e(agent.name)}</span><h2 id="agent-heading" tabindex="-1">${e(title)}</h2><span class="agent-heading-state" data-work-state="${active?'working':attention?'attention':'saved'}"><i aria-hidden="true"></i>${stopped?'Saved case · work stopped':active?e(stage==='research'?researchWork:replyWork):attention?(stage==='research'&&r?.status==='needs_detail'?'Your input will help':stage==='research'?'Research needs attention':'Reply needs attention'):'Saved to this case'}</span></div>${renderK2Brand(health,{stage,values})}<button type="button" class="agent-connection-pill" ${tools}>${connection}</button></header><div class="agent-brief-strip">${strip||`<span>${e(stage==='research'?r?.state?.location||'Area not confirmed':data.jurisdiction||'Area not confirmed')} · ${briefState}</span><button type="button" class="text-button" data-view="desk">Case overview →</button>`}</div>`;
+ }
++function advisorySource(data,id) {
++  if(!data?.goal_first)return null;
++  if(id===data.id&&typeof data.goal_first.original_goal==='string')return {title:'Your original request',passage:data.goal_first.original_goal};
++  const statement=(data.goal_first.statements||[]).find(item=>item.id===id);
++  return statement&&typeof statement.body==='string'?{title:'Your saved message',passage:statement.body}:null;
++}
++export function renderAdvisorySource(data,id) {
++  const source=advisorySource(data,id);if(!source)return null;
++  return `<span class="eyebrow">BUYER CONTEXT SOURCE</span><h2>${e(source.title)}</h2><div class="source-passage"><blockquote>${e(source.passage)}</blockquote></div><p class="small-note">Retained buyer wording describes the request. It does not establish supplier capability, commercial terms or permission to act.</p>`;
++}
++function conversationSource(data,id,index) {
++  const attribute=(data.evidence||[]).some(item=>item.id===id)?'data-evidence':(data.documents||[]).some(item=>item.id===id)?'data-document':advisorySource(data,id)?'data-advisory-source':null;
++  return attribute?`<button class="text-button" type="button" ${attribute}="${e(id)}">Source ${index+1} ↗</button>`:`<span class="small-note">Source ${index+1} · unavailable in the current view</span>`;
++}
+ function replyMetadata(turn) {
+   const model=turn.model?.model_id||turn.model?.label||'Language assistance';
+   const modelName=/k2/i.test(model)?'K2 Horizon':model;
+-  const usage=turn.model?.not_sent?'No provider request':Number.isSafeInteger(turn.model?.input_units)&&turn.model.input_units>=0&&Number.isSafeInteger(turn.model?.output_units)&&turn.model.output_units>=0?`${turn.model.input_units.toLocaleString('en')} in · ${turn.model.output_units.toLocaleString('en')} out`:'Usage not reported';
++  const usage=turn.model?.not_sent===true?'No provider request':Number.isSafeInteger(turn.model?.input_units)&&turn.model.input_units>=0&&Number.isSafeInteger(turn.model?.output_units)&&turn.model.output_units>=0?`${turn.model.input_units.toLocaleString('en')} in · ${turn.model.output_units.toLocaleString('en')} out`:'Usage not reported';
+   return `<span class="chat-usage">${e(usage)}</span><time datetime="${e(turn.created_at||'')}" title="${e(conversationTime(turn.created_at))}">${e(conversationTime(turn.created_at))}</time><span class="chat-model" title="${e(model)}">${e(modelName)}</span>`;
+ }
+@@ -188,5 +202,5 @@
+     const buyer=renderMessage(stage,values,formatReply(turn.message),{buyer:true,label:'You'+(supplier?' · '+supplier:''),metadata:supplier?`<span>About ${e(supplier)}</span>`:'',key:key+'-buyer'});
+     if(turn.status==='pending'&&requestIsActive(turn)&&!stopped)return buyer+renderPending(replyWork,stage,values);
+-    const body=turn.status==='pending'?'<p class="small-note">This saved request has no current reply. Check the case before sending it again.</p>':turn.status==='failed'?`<p class="inline-error">${e(conversationFailure(turn))}</p>`:`${formatReply(turn.reply)}${(turn.source_ids||[]).length?`<div class="chat-sources">${turn.source_ids.map((id,index)=>`<button class="text-button" type="button" ${(data.evidence||[]).some(item=>item.id===id)?'data-evidence':'data-document'}="${e(id)}">Source ${index+1} ↗</button>`).join('')}</div>`:''}${turn.is_stale?'<small>Earlier context · review current records before relying on this reply.</small>':''}`;
++    const body=turn.status==='pending'?'<p class="small-note">This saved request has no current reply. Check the case before sending it again.</p>':turn.status==='failed'?`<p class="inline-error">${e(conversationFailure(turn))}</p>`:`${formatReply(turn.reply)}${(turn.source_ids||[]).length?`<div class="chat-sources">${turn.source_ids.map((id,index)=>conversationSource(data,id,index)).join('')}</div>`:''}${turn.is_stale?'<small>Earlier context · review current records before relying on this reply.</small>':''}`;
+     return buyer+renderMessage(stage,values,body,{key:key+'-'+turn.status,status:turn.status==='failed'?'failed':turn.status==='pending'?'interrupted':'',metadata:turn.status!=='pending'?replyMetadata(turn):''});
+   }).join('');
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -18,5 +18,5 @@
+ import { mountAuthGate, signOut, removePrivateOverlays } from './auth.js?v=20261020-local-login';
+ import { researchSource, researchActivity, researchAllowance, researchPending, syncResearchPlan } from "./agents/research.js?v=20261011-icon-placement";
+-import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentNewConversation, renderSavedJob } from "./agents/workspace.js?v=20261017-command-final";
++import { AGENTS, reviewedOffer, renderAgentPanel, renderAgentNewConversation, renderSavedJob, renderAdvisorySource } from "./agents/workspace.js?v=20261017-command-final";
+ import { createMapExperience } from "./cases/map-experience.js?v=20261011-shorter-map";
+ import { renderSourcingDesk, sourcingDeskHeading, agentPortfolio, SCENARIO_CASES } from "./cases/desk.js?v=20261017-command-final";
+@@ -2407,4 +2413,9 @@
+       state.dirty = false; await refreshCurrent(); toast("Candidate and source saved. Qualification still needs checking.");
+     }); return;
++  }
++  if(button.dataset.advisorySource) {
++    const source=renderAdvisorySource(state.current,button.dataset.advisorySource);
++    if(source)openSource(source,button);else toast('This source is unavailable in the current case view. Refresh the saved state before reviewing it.');
++    return;
+   }
+   if (button.dataset.evidence) {
+--- /dev/null
++++ after/web/tests/advisory-source-outcomes.test.js
+@@ -0,0 +1,66 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import vm from 'node:vm';
++import {readFileSync} from 'node:fs';
++import {conversationFailure} from '../src/agents/conversation.js';
++import {renderAdvisorySource,renderAgentConversation} from '../src/agents/workspace.js';
++
++const permissionError='No current permission names this case data, task and receiving model service';
++const data={id:'case-one',description:'Original request',status:'active',suppliers:[],evidence:[{id:'evidence-one'}],documents:[{id:'document-one'}],
++  ai_assistance:{can_send:true},goal_first:{original_goal:'We need <chairs> & delivery.',statements:[{id:'statement-one',body:'Please include <assembly> & installation.'}]}};
++const turn={id:'turn-one',agent:'qualification',message:'Which evidence is missing?',reply:'Here is the retained context.',source_ids:[],status:'succeeded',created_at:'2026-10-28T00:00:00Z',model:{input_units:1200,output_units:300}};
++
++test('a permission failure after provider completion preserves reported usage without claiming it was unsent',()=>{
++  const failed={...turn,status:'failed',error:permissionError};
++  const before=JSON.stringify(failed),html=renderAgentConversation({...data,agent_conversations:[failed]},'qualification');
++  assert.match(html,/permission did not permit publication/);assert.match(html,/1,200 in · 300 out/);assert.match(html,/no retry was started/);
++  assert.doesNotMatch(html,/no request was sent|No provider request|The request was not sent/);assert.equal(JSON.stringify(failed),before);
++});
++
++test('only exact native not_sent true permits an unsent claim',()=>{
++  assert.match(conversationFailure({error:permissionError,model:{not_sent:true}}),/no request was sent/);
++  for(const model of [{},{not_sent:false},{not_sent:'true'}]){
++    const html=renderAgentConversation({...data,agent_conversations:[{...turn,status:'failed',error:permissionError,model}]},'qualification');
++    assert.match(html,/permission did not permit publication/);assert.match(html,/Usage not reported/);assert.doesNotMatch(html,/no request was sent|No provider request/);
++  }
++});
++
++test('price and generic failure wording also require native unsent proof',()=>{
++  const price='SAQR_MODEL_INPUT_AED_PER_MILLION is missing';
++  assert.match(conversationFailure({error:price,model:{not_sent:true}}),/no request was sent/);
++  assert.doesNotMatch(conversationFailure({error:price,model:{}}),/no request was sent/);
++  assert.match(conversationFailure({error:'Unknown',model:{not_sent:true}}),/The request was not sent/);
++  assert.doesNotMatch(conversationFailure({error:'Unknown',model:{not_sent:'true'}}),/The request was not sent/);
++});
++
++test('exact original-goal and statement citations retain their own source kind rather than becoming document requests',()=>{
++  const html=renderAgentConversation({...data,agent_conversations:[{...turn,source_ids:['case-one','statement-one','evidence-one','document-one']}]},'qualification');
++  assert.match(html,/data-advisory-source="case-one"/);assert.match(html,/data-advisory-source="statement-one"/);
++  assert.match(html,/data-evidence="evidence-one"/);assert.match(html,/data-document="document-one"/);
++  assert.doesNotMatch(html,/data-document="(?:case-one|statement-one)"/);
++});
++
++test('retained buyer source passages are escaped and explicitly distinguish buyer context from supplier facts',()=>{
++  const goal=renderAdvisorySource(data,'case-one'),statement=renderAdvisorySource(data,'statement-one');
++  assert.match(goal,/Your original request/);assert.match(goal,/We need &lt;chairs&gt; &amp; delivery\./);
++  assert.match(statement,/Your saved message/);assert.match(statement,/include &lt;assembly&gt; &amp; installation/);
++  for(const html of [goal,statement]){assert.doesNotMatch(html,/<chairs>|<assembly>|<script|<dialog|<details/);assert.match(html,/does not establish supplier capability, commercial terms or permission to act/);}
++});
++
++test('unknown, removed, cross-case and non-goal source IDs are unavailable without guessed references',()=>{
++  for(const [view,id] of [[data,'unknown'],[{...data,goal_first:{...data.goal_first,statements:[]}},'statement-one'],[{...data,id:'different-case',goal_first:{original_goal:'Other case',statements:[]}},'case-one'],[{...data,goal_first:null},'case-one'],[null,'case-one']])assert.equal(renderAdvisorySource(view,id),null);
++  const html=renderAgentConversation({...data,agent_conversations:[{...turn,source_ids:['unknown'],is_stale:true}]},'qualification');
++  assert.match(html,/Source 1 · unavailable in the current view/);assert.match(html,/Earlier context/);assert.doesNotMatch(html,/data-document="unknown"|data-advisory-source="unknown"/);
++});
++
++test('advisory source clicks use the existing inline inspector and perform no API request',async()=>{
++  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8'),start=app.indexOf('  if(button.dataset.advisorySource)'),end=app.indexOf('  if (button.dataset.evidence)',start);
++  assert.ok(start>=0&&end>start);
++  const opened=[],notices=[],state={current:data},context={state,renderAdvisorySource,openSource:(html,button)=>opened.push({html,button}),toast:text=>notices.push(text),api:new Proxy({},{get(){throw Error('Source review cannot dispatch an API action');}})};
++  vm.runInNewContext('async function click(button){'+app.slice(start,end)+'}this.click=click;',context);
++  for(const id of ['case-one','statement-one'])await context.click({dataset:{advisorySource:id}});
++  assert.equal(opened.length,2);assert.match(opened[0].html,/Your original request/);assert.match(opened[1].html,/Your saved message/);
++  state.current={...data,goal_first:{...data.goal_first,statements:[]}};await context.click({dataset:{advisorySource:'statement-one'}});
++  state.current=null;await context.click({dataset:{advisorySource:'case-one'}});
++  assert.equal(opened.length,2);assert.equal(notices.length,2);assert.ok(notices.every(text=>/unavailable in the current case view/.test(text)));
++});
+--- before/web/tests/all-agent-experience.test.js
++++ after/web/tests/all-agent-experience.test.js
+@@ -39,5 +39,5 @@
+  const unavailable=renderAgentConversation(data,'brief',{model_configured:false});assert.match(unavailable,/class="chat-send"[^>]*disabled/);assert.doesNotMatch(unavailable,/name="message"[^>]*disabled/);
+  const full=renderAgentConversation({...data,agent_conversations:Array.from({length:20},()=>turn())},'brief',{});assert.match(full,/20 \/ 20/);assert.match(full,/name="message"[^>]*disabled/);
+- const cited=renderAgentConversation({...data,evidence:[{id:'evidence'}],agent_conversations:[turn('succeeded',{source_ids:['evidence','document'],is_stale:true})]},'brief',{});assert.match(cited,/data-evidence="evidence"/);assert.match(cited,/data-document="document"/);assert.match(cited,/Earlier context/);
++ const cited=renderAgentConversation({...data,evidence:[{id:'evidence'}],documents:[{id:'document'}],agent_conversations:[turn('succeeded',{source_ids:['evidence','document'],is_stale:true})]},'brief',{});assert.match(cited,/data-evidence="evidence"/);assert.match(cited,/data-document="document"/);assert.match(cited,/Earlier context/);
+ });
+ test('generic source inspection and reading position survive refresh without a modal or lost source',()=>{
+--- before/web/tests/conversation-design.test.js
++++ after/web/tests/conversation-design.test.js
+@@ -36,5 +36,5 @@
+  const html=renderPending('Preparing a reply','outreach');assert.match(html,/role="status"/);assert.match(html,/chat-bubble agent-typing/);assert.equal((html.match(/<i><\/i>/g)||[]).length,3);
+  const failed=renderAgentConversation({...data,agent_conversations:[{agent:'brief',message:'Help',status:'failed',error:'Connection <failed>'}]},'brief');assert.match(failed,/message-failed/);assert.match(failed,/Check saved usage before retrying/);assert.doesNotMatch(failed,/typing-dots/);
+- const saved=renderAgentConversation({...data,evidence:[{id:'e'}],agent_conversations:[{agent:'brief',message:'Help',reply:'Saved',status:'succeeded',source_ids:['e','d'],is_stale:true}]},'brief');assert.match(saved,/data-evidence="e"/);assert.match(saved,/data-document="d"/);assert.match(saved,/Earlier context/);
++ const saved=renderAgentConversation({...data,evidence:[{id:'e'}],documents:[{id:'d'}],agent_conversations:[{agent:'brief',message:'Help',reply:'Saved',status:'succeeded',source_ids:['e','d'],is_stale:true}]},'brief');assert.match(saved,/data-evidence="e"/);assert.match(saved,/data-document="d"/);assert.match(saved,/Earlier context/);
+  assert.doesNotMatch(renderMessage('brief',{},formatReply('<svg onload=x>')) ,/<svg onload/);
+ });

@@ -1,0 +1,9 @@
+# Same-canvas chat repairs · completed source checkpoint
+
+The specialist AI setup review uses the existing exact consent/data/allowance contract in the same agent canvas. Failed Brief preparation leads with its retained outcome and deliberate review/manual choices; opening a review does not execute a retry. Visible review/editor states survive automatic polling. The retained REVIEW-PREPARE-AUDIT and guard patch own their separate before/after proof and remain unchanged.
+
+Subsequent authorized phases refined this canvas: Add/edit detail stays at the end of the Brief conversation; fixed details/source destinations restore focus and page position; newer editing blocks asynchronous replacement; required decisions and exact diagnostics remain visible without accordions. Native permission, expected-version, source, accounting and buyer-confirmation controls are unchanged. The checkpoint-to-current diff includes those related successors rather than claiming they were all present in the first phase.
+
+Existing evidence is recorded in CHECKS.json: original 47-test run and 54-test review/prepare-guard follow-up, followed by the coordinated final software suites. The original numeric-only outcome checks did not prove native string-count captions; that later defect and correction are owned by the advisory-token-caption successor. No new test run was performed while finalizing these artifacts. Current status and the root walkthrough report own actual native partial outcomes; source/software checks do not establish independent five-role quality.
+
+Exact predecessor hashes were verified. Current source hashes and the before-to-current diff are retained; shared files include related successor changes. Root owns any final report/screen-count refresh after this snapshot. No application code, native state, model request, service operation, permission/allowance, live action, deployment or export was changed by artifact finalization.

@@ -1,0 +1,29 @@
+{
+  "status": "passed: source implemented, audited and verified; native migration/restart/activation excluded",
+  "source_sha256": {
+    "backend/migrations/034_goal_first_controls.sql": "400962bb735b21d66444b2bd0a0794d0138bd1032c22a8dd170f19a360d9fc44",
+    "backend/src/saqr/workflows/goal_runner.py": "b4566c595df84dd851a61c04f6dedcc8df582ba923b3b74a8a742be8e78645fc",
+    "backend/src/saqr/workflows/action_readiness.py": "999493d2e4dc083341bed236439a5ab46536658da170ed102e70d505a05da3f5",
+    "backend/src/saqr/workflows/market_research.py": "3c932bb0212a4eb5db63adf8a4f3519c0cfefdeb4fe822e280ed62408a6ec99c",
+    "backend/src/saqr/workflows/case_flow.py": "22b73a0465ed46b0aa29f811b09e269a851098b3a9b723d4b766553bec957818",
+    "backend/src/saqr/storage/working_brief.py": "7d31010e8ac9fe6ec33e8de8310cab7246e9be006e0f0ce8698926488d08eda2",
+    "backend/src/saqr/storage/repository.py": "7aeaf677797aa0b1953ce9c3ad5776899a4ac8c9f20d586d3d7d74994357ebb5",
+    "backend/src/saqr/controls/budget.py": "a859be2dc900b9c3c9fc5c54955b90066d673fe986d04a7714bae080748d51cb",
+    "backend/src/saqr/controls/provider_data.py": "4710f0dfaf4aff6f20502e91daa44e3e4a4cc57ad882fb8d674a6b5fb3c447c0",
+    "backend/src/saqr/workflows/research_report.py": "626068376c81674592b3283142c4a1a94d0db720f06e6ad81ad61478e9f3b064",
+    "backend/src/saqr/api/goal_first.py": "d7e0bd201400b82844f0e2ec6582059df0207f9d57753c57f991ae0eea6d01e6",
+    "tests/integration/test_goal_first_workflow.py": "0a9c7b0cd45b8a3f09c7c81985fffcc69a794282ac371948e98b3fb5d8f35ef7",
+    "tests/integration/test_brief_draft_commands.py": "c0ca765aab610819a8fced4e7dfa2458da4bdc0c8a7ac1f180b8bbe1a826fc1e"
+  },
+  "native_migration": false,
+  "native_restart": false,
+  "feature_activation": false,
+  "final_gate": {
+    "backend_passed": 2017,
+    "backend_warnings": 3,
+    "web_passed": 739,
+    "syntax": "passed",
+    "build": "passed",
+    "diff_check": "passed"
+  }
+}

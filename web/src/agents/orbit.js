@@ -95,10 +95,10 @@ export function mountAgentOrbit(scope){
  };
  let hovered=board.querySelector('.staff-badge:hover')?.dataset.agentStage;
  let focused=board.querySelector('.staff-badge:focus-within')?.dataset.agentStage;
- const selected=()=>board.querySelector('.staff-badge:has(.badge-launch[aria-expanded=true])')?.dataset.agentStage;
+ const selected=()=>board.querySelector('.staff-badge:has(.badge-launch[aria-current=true])')?.dataset.agentStage;
  const syncSelection=()=>focusRole(hovered||focused||selected());
  const selectionObserver=new MutationObserver(syncSelection);
- selectionObserver.observe(board,{attributes:true,attributeFilter:['aria-expanded'],subtree:true});
+ selectionObserver.observe(board,{attributes:true,attributeFilter:['aria-current'],subtree:true});
  const enter=event=>{
   const stage=event.target.closest('.staff-badge')?.dataset.agentStage;
   if(event.type==='focusin')focused=stage;else hovered=stage;

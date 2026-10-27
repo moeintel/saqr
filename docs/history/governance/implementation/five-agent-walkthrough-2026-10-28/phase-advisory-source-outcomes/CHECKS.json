@@ -1,0 +1,20 @@
+{
+  "commands": [
+    "node --check web/src/app.js",
+    "node --check web/src/agents/workspace.js",
+    "node --check web/src/agents/conversation.js",
+    "node --test web/tests/advisory-source-outcomes.test.js web/tests/agent-conversations.test.js web/tests/agent-workspaces.test.js web/tests/ai-assistance-setup.test.js web/tests/all-agent-experience.test.js web/tests/conversation-design.test.js"
+  ],
+  "exit_code": 0,
+  "tests_passed": 66,
+  "tests_failed": 0,
+  "new_focused_tests": 7,
+  "protected_files_exact": 9,
+  "native_calls": 0,
+  "native_mutations": 0,
+  "model_requests": 0,
+  "restart_by_agent": false,
+  "app_peer_hunks_excluded_from_owned_patch": 5,
+  "note": "app.js full source hash is a coordinated snapshot; the patch includes only this phase import and exact advisory-source handler.",
+  "fixture_synchronization": "Two positive citation fixtures now include their exact visible document IDs; unavailable-reference behavior remains unchanged."
+}

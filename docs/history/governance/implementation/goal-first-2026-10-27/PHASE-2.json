@@ -1,0 +1,15 @@
+{
+  "status": "entry/context gate passed; feature remains inactive",
+  "passed": 50,
+  "warnings": 1,
+  "seconds": 7.31,
+  "source_sha256": {
+    "backend/migrations/032_goal_first_entry.sql": "5d481365520f89c48d93cede14711ffc699779731ded943728af6a089a6af643",
+    "backend/src/saqr/storage/goal_first.py": "39d43f205ec2e6bc12b5953a0bfff5c0380c2ff3237cf2f476410ca399ffa8c7",
+    "backend/src/saqr/workflows/goal_first.py": "84ee30686557b3280729497d4c11a94f362b3448e077b8429a279e84930af2ce",
+    "backend/src/saqr/api/goal_first.py": "4564a2eefbee2b38b19d7e8b1d992f014da372c2a6e4b9159ac08d4f77d4eb5a",
+    "backend/src/saqr/api/app.py": "8dd5eb17a2e4902a7514cf15aaac3f8502f244699cdbb9db82b29e155d31090e",
+    "backend/src/saqr/contracts/goal_first.py": "91e4f9e84a71d787e377fdf1198a454c03c7ef6373cdd400d4e0d7064ab1cba1"
+  },
+  "native_migration": false
+}

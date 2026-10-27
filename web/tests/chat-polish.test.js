@@ -14,7 +14,7 @@ function key(changes={},formId='agent-conversation-form') {
  return {event,form,button,result:()=>({sent,prevented})};
 }
 test('Enter submits every chat composer once through the existing validated submit path',()=>{
- for(const id of ['agent-direct-form','agent-conversation-form','research-prepare-form']){const k=key({},id);assert.equal(sendOnEnter(k.event),true);assert.deepEqual(k.result(),{sent:1,prevented:1});}
+ for(const id of ['agent-direct-form','agent-conversation-form','research-prepare-form','goal-start-form','goal-chat-form']){const k=key({},id);assert.equal(sendOnEnter(k.event),true);assert.deepEqual(k.result(),{sent:1,prevented:1});}
 });
 test('newline, input composition, shortcuts, non-chat fields and held Enter do not send',()=>{
  for(const changes of [{shiftKey:true},{isComposing:true},{keyCode:229},{ctrlKey:true},{metaKey:true},{repeat:true},{key:'a'}]){const k=key(changes);sendOnEnter(k.event);assert.equal(k.result().sent,0);}

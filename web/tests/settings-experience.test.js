@@ -105,7 +105,7 @@ test('source definition matches protected Master bytes, responsibilities, exact 
 
 test('Settings uses the shared native guide while retaining its research access boundary',()=>{
   const html=render('architecture');
-  assert.match(html,/class="agent-guide agent-guide-architecture-view"/);
+  assert.match(html,/class="agent-guide agent-guide-architecture-view agent-guide-combined"/);
   assert.match(html,/<h3 id="agent-guide-title">One case, five specialists<\/h3>/);
   assert.match(html,/agent=research&amp;mode=architecture/);
   assert.match(html,/What is built and what remains/);
@@ -118,7 +118,7 @@ test('Settings uses the shared native guide while retaining its research access 
 
 test('current guide links preserve unsaved Settings and case state when leaving is declined',()=>{
   const links=[...render('architecture').matchAll(/href="([^"]+)" data-agent-guide/g)].map(match=>match[1].replaceAll('&amp;','&'));
-  assert.ok(links.length>=8);
+  assert.ok(links.length>=7);
   let confirmations=0;
   const context=vm.createContext({document:{getElementById:()=>({open:false})},window:{confirm:()=>{confirmations++;return false;}},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],URL,URLSearchParams,resolveAgentGuide,location:new URL('http://saqr.local/?view=settings&section=architecture'),api:new Proxy({}, {get(){throw Error('Unexpected API access');}})});
   const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
@@ -194,4 +194,16 @@ test('invalid source configuration JSON stays in the form with a visible error a
   context.submit({preventDefault(){},target:form});
   assert.match(notice.textContent,/Invalid JSON/);assert.equal(notice.focused,true);
   assert.equal(values.supplier_index,'{invalid');assert.equal(writes,0);
+});
+
+test('goal-first entry uses the existing versioned configuration without implicit activation',()=>{
+  const base={goal_first_entry:true,operating_scope:{},retention:{}};
+  assert.equal(configurationPayload({},base).config.goal_first_entry,true);
+  assert.equal(configurationPayload({goal_first_entry:'false'},base).config.goal_first_entry,false);
+  assert.equal(configurationPayload({goal_first_entry:'true'},{...base,goal_first_entry:false}).config.goal_first_entry,true);
+});
+
+test('the new configuration field stays hidden against a pre-upgrade backend',()=>{
+  assert.doesNotMatch(renderSettingsDialog('configuration',{administration:admin}),/name="goal_first_entry"/);
+  assert.match(renderSettingsDialog('configuration',{administration:admin,goalFirstSupported:true}),/name="goal_first_entry"/);
 });

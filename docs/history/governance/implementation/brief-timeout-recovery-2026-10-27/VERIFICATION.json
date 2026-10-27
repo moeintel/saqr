@@ -1,0 +1,86 @@
+{
+  "as_of_dubai": "2026-10-27T16:37:41+04:00",
+  "native_runtime": {
+    "version": 72,
+    "state": "accepting"
+  },
+  "config_version": 12,
+  "config_unchanged": true,
+  "live_actions_disabled": true,
+  "prior_model_rows_exact": 201,
+  "prior_budget_rows_exact": 234,
+  "original_task_budget_rows_exact": 231,
+  "backup_quick_check": "ok",
+  "old_call_receipt_and_unknown_usage_unchanged": true,
+  "old_conservative_units_retained": 17741,
+  "uncertain_execution_operations": 0,
+  "writer_leases": 0,
+  "case": "PR-031",
+  "draft_version": 5,
+  "confirmed_requirement_version": 2,
+  "confirmed_supplier_constraints": 2,
+  "date_and_budget": "unknown/null",
+  "research_or_supplier_actions": 0,
+  "users_real_auditor_case_unchanged": true,
+  "new_model_requests": [
+    {
+      "id": "model_c0fc751206994aa9",
+      "status": "returned",
+      "latency_ms": 4591,
+      "input_units": 1803,
+      "output_units": 3271,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "provider_outcome": "response",
+      "usage_state": "reported",
+      "usage_receipt_sha256": "16fea276c6e810f7ec6e6a39ce36a1db09baa4235ddf2d3baafcd94c9999d7db"
+    },
+    {
+      "id": "model_f959c50432124de2",
+      "status": "succeeded",
+      "latency_ms": 1273,
+      "input_units": 3522,
+      "output_units": 201,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "provider_outcome": "response",
+      "usage_state": "reported",
+      "usage_receipt_sha256": "39c63f570ca44ff4f582ce4feff96ec10f4f325bbf7aa02cae91c1b1ddd4f789"
+    }
+  ],
+  "total_repair_requests": 5,
+  "six_request_envelope_unused": 1,
+  "services": {
+    "api": {
+      "pid": 74889,
+      "log": "api.log"
+    },
+    "research": {
+      "pid": 74890,
+      "log": "research.log"
+    },
+    "retrieval": {
+      "pid": 74891,
+      "log": "retrieval.log"
+    }
+  },
+  "native_state_check_settled_without_dispatch": true,
+  "backend_tests": 2048,
+  "backend_exit": 0,
+  "focused_tests": 65,
+  "frontend_tests": 747,
+  "frontend_failed": 0,
+  "syntax": "passed",
+  "build": "passed",
+  "document_publication_tests": 23,
+  "protected_authority_files_exact": 9,
+  "browser": {
+    "creation_inside_chat": true,
+    "open_dialogs": 0,
+    "horizontal_overflow": false,
+    "composer_visible": true,
+    "reload_preserved_original_goal_confirmation_and_reply": true,
+    "screenshots": "/Users/moe/.codex/visualizations/2026/10/27/saqr-brief-timeout-recovery"
+  },
+  "final_native_audit_repeated_after_browser_reload": true
+}

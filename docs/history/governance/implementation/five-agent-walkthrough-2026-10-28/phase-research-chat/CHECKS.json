@@ -1,0 +1,74 @@
+{
+  "artifact_finalization_only": true,
+  "new_test_runs_by_finalizer": 0,
+  "phase_associated_existing_evidence": [
+    {
+      "log": "/tmp/saqr-five-research-chat.log",
+      "sha256": "5c32df3fadf159f05a9ed769661d81c210d19dd9fc21de0817a58746edcb684c",
+      "scope": "Phase-associated Research reason rendering tests",
+      "command": null,
+      "command_note": "The exact shell invocation was not retained in this phase log; no invocation is reconstructed.",
+      "format": "Node TAP",
+      "tests": 11,
+      "passed": 11,
+      "failed": 0
+    }
+  ],
+  "coordinated_final_verification": [
+    {
+      "log": "/tmp/saqr-five-backend-final.log",
+      "sha256": "150a342f9669612482c268e1e4185ec30af367b51633f7a4d023cfaa3e9c9af5",
+      "scope": "Coordinated final offline backend suite; not an isolated phase run",
+      "command": null,
+      "command_note": "The exact shell invocation was not retained in this phase log; no invocation is reconstructed.",
+      "format": "pytest",
+      "passed": 2197,
+      "summary": "2197 passed, 3 warnings in 780.82s (0:13:00)"
+    },
+    {
+      "log": "/tmp/saqr-publish-web.log",
+      "sha256": "a1bd42a91bfe245df6dd92027efad391b89b6275312d844d7e457b8d601e5b8b",
+      "scope": "Coordinated final frontend suite; not an isolated phase run",
+      "command": null,
+      "command_note": "The exact shell invocation was not retained in this phase log; no invocation is reconstructed.",
+      "format": "Node TAP",
+      "tests": 868,
+      "passed": 868,
+      "failed": 0
+    },
+    {
+      "log": "/tmp/saqr-publish-docs.log",
+      "sha256": "00819d1642e1895403c520593cacf9ad99afe8c2a782eba1d5a77b2c564bd22b",
+      "scope": "Coordinated final documentation navigation suite",
+      "command": null,
+      "command_note": "The exact shell invocation was not retained in this phase log; no invocation is reconstructed.",
+      "format": "pytest",
+      "passed": 25,
+      "summary": "25 passed, 1 warning in 6.18s"
+    },
+    {
+      "log": "/tmp/saqr-publish-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99",
+      "scope": "Coordinated syntax/build verification; root reports passed",
+      "result": "passed",
+      "output_marker": "npm check script output retained"
+    },
+    {
+      "log": "/tmp/saqr-publish-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "scope": "Coordinated syntax/build verification; root reports passed",
+      "result": "passed",
+      "output_marker": "Built Saqr web assets"
+    }
+  ],
+  "diff_scope": "Exact preserved checkpoint to current coordinated source; shared files include separately authorized successor changes.",
+  "before_files_verified": 2,
+  "changed_files": [
+    "web/src/agents/research.js",
+    "web/tests/research-experience.test.js"
+  ],
+  "application_code_edits_by_finalizer": 0,
+  "native_mutations_by_finalizer": 0,
+  "model_requests_by_finalizer": 0,
+  "quality_limit": "Software checks do not prove independent task quality, acceptance or a successful native five-role outcome. Root status/report own native evidence."
+}

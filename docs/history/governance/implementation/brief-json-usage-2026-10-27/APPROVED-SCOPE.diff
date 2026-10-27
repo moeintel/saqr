@@ -1,0 +1,527 @@
+--- /dev/null
++++ after/backend/src/saqr/model_service/providers/brief_records.py
+@@ -0,0 +1,94 @@
++"""Declared Brief records: complete strict rows, then the unchanged native schema."""
++from copy import deepcopy
++from jsonschema import Draft202012Validator, ValidationError
++from referencing import Registry
++
++
++def _parts(schema):
++    props=schema.get('properties',{})
++    advisory='reply' in props
++    if advisory:
++        patch=props.get('proposed_patch',{})
++        choices=patch.get('anyOf',[])
++        proposal=next((v for v in choices if v.get('type')=='object' and 'facts' in v.get('properties',{})),{})
++        fields=proposal.get('properties',{})
++        if set(props)-{'reply','source_ids','proposed_patch','conversation_title'} or not {'reply','source_ids','proposed_patch'}<=set(props):
++            raise ValueError('Brief records require the exact native advisory contract')
++    else:
++        fields=props
++        if set(props)!={'facts','questions'}:raise ValueError('Brief records require the exact native preparation contract')
++    if any(fields.get(k,{}).get('type')!='array' for k in ['facts','questions']):
++        raise ValueError('Brief records require native fact and question arrays')
++    return advisory,props,fields
++
++
++def wire_schema(schema):
++    advisory,props,fields=_parts(schema)
++    def row(kind,values):
++        return {'type':'object','properties':{'record':{'const':kind},**deepcopy(values)},
++                'required':['record',*values],'additionalProperties':False}
++    rows=[row('fact',{'fact':fields['facts']['items']}),row('question',{'question':fields['questions']['items']}),row('end',{})]
++    if advisory:
++        rows.extend([row('reply',{k:props[k] for k in ['reply','source_ids']}),row('proposal',{'present':{'type':'boolean'}})])
++        if 'conversation_title' in props:rows.append(row('title',{'title':props['conversation_title']}))
++    return {'anyOf':rows,'$defs':deepcopy(schema.get('$defs',{}))}
++
++
++def instruction(schema):
++    advisory,props,_=_parts(schema)
++    common=('Return compact JSON RECORDS: exactly one complete JSON object per line. No outer object/array, Markdown fences, blank lines or prose outside records. '
++        'Escape line breaks inside JSON strings as \\n. Never emit raw line breaks within a string. '
++        'A fact row is {"record":"fact","fact":<one complete native fact>}; a question row is {"record":"question","question":<one complete native question>}. '
++        'Copy exact native source IDs and source passages. Preserve every required native field; never invent IDs or evidence. '
++        'Last row MUST be exactly {"record":"end"}, with no count. '
++        'Saqr accepts nothing until every row and the entire assembled original native schema validate. ')
++    if advisory:
++        common+=('First row MUST be {"record":"reply","reply":"your helpful answer","source_ids":[]}. '
++            'Then exactly one {"record":"proposal","present":false} when no brief change is proposed, or present=true followed by the full proposed fact/question rows. '
++            'With present=false emit no fact/question rows. A complete proposal replaces the proposed_patch value only; the buyer still reviews it. ')
++        if 'conversation_title' in props:common+='Include exactly one {"record":"title","title":"short case title"} before end. '
++    else:common+='Emit all proposed fact rows, then any question rows, then end. Fact/question id must be null; native commands assign identities. '
++    return common+'Each line must match this row schema: '
++
++
++def decode_records(text,schema,*,loads):
++    advisory,props,_=_parts(schema)
++    lines=text.strip().split('\n')
++    if not 1<=len(lines)<=65:raise ValidationError('Brief record batch is incomplete or exceeds its bound')
++    validator=Draft202012Validator(wire_schema(schema),registry=Registry())
++    records=[]
++    for line in lines:
++        row=loads(line);validator.validate(row);records.append(row)
++    if records[-1]!={'record':'end'} or any(r['record']=='end' for r in records[:-1]):
++        raise ValidationError('Brief records require exactly one final end marker')
++    result={'facts':[],'questions':[]};reply=None;proposal=None;title=None;keys=set();questions=set();question_seen=False
++    if advisory and (not records or records[0]['record']!='reply'):
++        raise ValidationError('Brief advisory requires its reply first')
++    for row in records[:-1]:
++        kind=row['record']
++        if kind=='reply':
++            if reply is not None:raise ValidationError('Duplicate Brief reply')
++            reply={k:row[k] for k in ['reply','source_ids']}
++        elif kind=='proposal':
++            if proposal is not None:raise ValidationError('Duplicate Brief proposal presence')
++            proposal=row['present']
++        elif kind=='title':
++            if title is not None:raise ValidationError('Duplicate Brief title')
++            title=row['title']
++        elif kind=='fact':
++            fact=row['fact'];key=fact['key']
++            if key in keys or question_seen or advisory and proposal is not True:
++                raise ValidationError('Duplicate, out-of-order or undeclared Brief fact')
++            keys.add(key);result['facts'].append(fact)
++        elif kind=='question':
++            question_seen=True;question=row['question'];key=question['fact_key']
++            if key in questions or advisory and proposal is not True:
++                raise ValidationError('Duplicate or undeclared Brief question')
++            questions.add(key);result['questions'].append(question)
++    if advisory:
++        if reply is None or proposal is None:raise ValidationError('Missing Brief reply or proposal presence')
++        result={**reply,'proposed_patch':result if proposal else None}
++        if 'conversation_title' in props:
++            if title is None:raise ValidationError('Missing Brief title')
++            result['conversation_title']=title
++    return result
+--- before/backend/src/saqr/model_service/providers/openai_compatible.py
++++ after/backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -15,7 +15,7 @@
+ from saqr.model_service.providers.transport import bounded_urlopen, MAX_SUCCESS_BYTES
+ 
+ from saqr.model_service.service import ModelRequest, ModelResponse, ModelUnavailable
+-from saqr.model_service.providers import draft_records
++from saqr.model_service.providers import draft_records, brief_records
+ 
+ 
+ def _ifm_schema(value):
+@@ -161,8 +161,18 @@
+         return bool(self.research_protocol) and (
+             request.task in {'research_plan','research_review'} or
+             request.agent == 'brief' and (
+-                request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2'} or
+-                request.task == 'agent_conversation' and request.prompt_version == 'goal-first-brief-conversation-v1'))
++                request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4'} or
++                request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v1','goal-first-brief-conversation-v2','goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1'}))
++
++    def _brief_json_request(self, request):
++        return bool(self.research_protocol) and request.agent == 'brief' and (
++            request.task == 'intake' and request.prompt_version == 'goal-first-brief-v3' or
++            request.task == 'agent_conversation' and request.prompt_version == 'goal-first-brief-conversation-v2')
++
++    def _brief_records_request(self, request):
++        return bool(self.research_protocol) and request.agent == 'brief' and (
++            request.task == 'intake' and request.prompt_version == 'goal-first-brief-v4' or
++            request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1'})
+ 
+     def request_body(self, request):
+         body = {
+@@ -239,9 +249,21 @@
+                 except (SchemaError,ValueError) as exc:
+                     raise ModelUnavailable('The local response contract is invalid; no model request was sent.',attribution={'not_sent':True}) from exc
+                 body['stream']=True
+-                # Keep the full schema local; do not constrain the hosted
+-                # reasoning/answer decoder with either JSON format mode.
+-                body.pop('response_format')
++                if self._brief_records_request(request):
++                    try:
++                        body['messages'][0]['content']=brief_records.instruction(request.response_schema)+json.dumps(brief_records.wire_schema(request.response_schema),separators=(',',':'))
++                    except (ValueError,KeyError,TypeError) as exc:
++                        raise ModelUnavailable('Invalid native Brief record contract; no request was sent.',attribution={'not_sent':True}) from exc
++                    body['stream_options']={'include_usage':True}
++                    body.pop('response_format')
++                elif self._brief_json_request(request):
++                    # Constrain final-answer syntax, not the recursive native
++                    # schema or reasoning channel. Request the terminal usage
++                    # event explicitly; absent totals still remain unknown.
++                    body['response_format']={'type':'json_object'}
++                    body['stream_options']={'include_usage':True}
++                else:
++                    body.pop('response_format')
+             else:
+                 body['response_format']={'type':'json_schema','json_schema':{
+                     'name':'saqr_response','strict':True,'schema':schema}}
+@@ -374,11 +396,13 @@
+                         raw = raw.partition(found[0])[2]
+                         # Explicit records-v1 envelope observed at the IFM final
+                         # boundary. Strip no body prose, Markdown or JSON bytes.
+-                        if request.response_schema.get(draft_records.KEY)==draft_records.VERSION and raw.startswith(' **\n\n'):
++                        if (request.response_schema.get(draft_records.KEY)==draft_records.VERSION or self._brief_records_request(request)) and raw.startswith(' **\n\n'):
+                             raw=raw[len(' **\n\n'):]
+             if not isinstance(raw, str):
+                 raise TypeError('Response content must be text')
+-            if request.response_schema.get(draft_records.KEY)==draft_records.VERSION:
++            if self._brief_records_request(request):
++                content=brief_records.decode_records(raw,request.response_schema,loads=lambda line:json.loads(line,object_pairs_hook=_unique_object,parse_constant=_invalid_constant))
++            elif request.response_schema.get(draft_records.KEY)==draft_records.VERSION:
+                 content=draft_records.decode_records(raw,request.response_schema,
+                     loads=lambda line:json.loads(line,object_pairs_hook=_unique_object,parse_constant=_invalid_constant))
+             elif request.response_schema.get(REVIEW_LINES_KEY)==REVIEW_ALIAS_VERSION:
+--- before/backend/src/saqr/workflows/agent_conversation.py
++++ after/backend/src/saqr/workflows/agent_conversation.py
+@@ -97,7 +97,7 @@
+         schema['$defs'] = proposal.pop('$defs', {})
+         schema['properties'] = {**schema['properties'], 'proposed_patch': {'anyOf': [proposal, {'type': 'null'}]}}
+         request = replace(request, response_schema=schema,
+-            prompt_version='goal-first-brief-conversation-v1',reasoning_effort='low',max_output_tokens=4096,timeout_seconds=120,
++            prompt_version='goal-first-brief-conversation-v3',reasoning_effort='low',max_output_tokens=4096,timeout_seconds=120,
+             prompt=request.prompt +
+             '\nFor this goal-first case, a concrete brief amendment belongs only in proposed_patch (otherwise null). '
+             'Quote the original goal using source kind goal and this case ID, or a retained buyer_statement using kind statement and its native ID. '
+--- before/backend/src/saqr/workflows/goal_first.py
++++ after/backend/src/saqr/workflows/goal_first.py
+@@ -116,7 +116,7 @@
+                            'An undecided budget blocks only check_affordability; an undecided event date blocks only check_availability. '
+                            'These optional clarifications may be deferred; they do not block record exploration or qualification by themselves. '
+                            'Use proposed or unknown state only. Return the full proposed fact set and questions for review.\n' + json_text(context),
+-                    response_schema=PreparationProposal.model_json_schema(), prompt_version='goal-first-brief-v2',
++                    response_schema=PreparationProposal.model_json_schema(), prompt_version='goal-first-brief-v4',
+                     max_output_tokens=4096, timeout_seconds=120, reasoning_effort='low')
+                 require_assistance(self.repository, self.model, case_id, actor=actor, task='intake', request=request)
+             except (ValueError, PermissionError, KeyError) as exc:
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -54,7 +54,9 @@
+ 
+ IFM receives goal-first Brief preparation (`goal-first-brief-v2`, retaining v1 transport compatibility) and Brief advisory conversation (`goal-first-brief-conversation-v1`) through the existing bounded streamed transport. Their full recursive JSON-value contracts remain in the system prompt and are strictly validated locally, rather than imposed on the hosted decoder. Other providers, legacy intake/conversations and the existing research wire retain their behavior. Draft rule source_evidence_id remains null; exact native provenance belongs to Fact.sources, preventing a case or document identity from masquerading as an evidence-table pointer. Advisory Brief conversation has low reasoning and a finite 4096-token ceiling; native request-cost, capacity, data and accounting guards recheck the complete request. No partial, malformed, extra-field or guessed-source proposal is accepted.
+ 
+-The preparation successor is `goal-first-brief-v2`: model-facing fact/question IDs must be null, while native commands assign/preserve identities. Text values must be verbatim portions of their exact cited passages; labels may explain them. Existing native command/provenance validation is unchanged. The preparation application catch now retains its actual validation reason instead of replacing every failure with an input-change claim. Earlier rejected attempts remain exact; advisory conversation v1 and legacy wires stay unchanged. This constrains output and improves failure diagnosis without repairing or importing rejected prose.
++The identity/provenance preparation successor was `goal-first-brief-v2`: model-facing fact/question IDs must be null, while native commands assign/preserve identities. Text values must be verbatim portions of their exact cited passages; labels may explain them. Existing native command/provenance validation is unchanged. The preparation application catch now retains its actual validation reason instead of replacing every failure with an input-change claim. Earlier rejected attempts remain exact; advisory conversation v1 and legacy wires stay unchanged. This constrains output and improves failure diagnosis without repairing or importing rejected prose.
++
++The first JSON/usage candidate (preparation v3/advisory v2) explicitly requested JSON syntax mode and terminal streamed usage. Its actual preparation reported tokens but reached the unchanged output limit without an accepted answer; that rejected attempt remains recorded. The final successor is preparation `goal-first-brief-v4` and advisory `goal-first-brief-conversation-v3`, including its exact `-title-v1` variant. Only those exact IFM Brief versions declare one complete JSON record per fact/question/reply/proposal-presence/title, followed by an exact end marker. `model_service/providers/brief_records.py` rejects malformed, duplicate, missing, unknown, partial or out-of-order records, assembles only the declared canonical fields and then validates the entire unchanged original schema. Native source, identity, buyer-review and permission checks remain authoritative. No malformed-byte repair or inferred record exists. The hosted decoder receives no JSON format mode for this wire; `stream_options.include_usage` remains true. Accounting captures the terminal usage-only event before answer validation. Reported totals survive a rejected answer; omitted/interrupted totals remain unknown. Legacy Brief versions, research records and other-role/provider wires remain unchanged. [Exact successor scope and verification](history/governance/implementation/brief-json-usage-2026-10-27/REPORT.md).
+ 
+ New goal-first Brief preparation and advisory conversation have a finite 120-second total request deadline, low reasoning and a 4096-token output ceiling. Legacy/other-role requests retain their existing deadlines. The kill-and-reap transport closes its own HTTP connection at the deadline; it does not accept partial answers or automatically retry. Prior attempts retain their original deadlines and unknown usage.
+ 
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -21,6 +21,10 @@
+ First-message **Send** creates a case inside Sourcing Brief chat; the native UI check created PR-031. The [initial repair](history/governance/implementation/brief-ai-setup-2026-10-27/REPORT.md) addressed IFM request-format rejection and invalid proposed evidence pointers, then retained a reasoning timeout with unknown usage. The [recovery successor](history/governance/implementation/brief-timeout-recovery-2026-10-27/REPORT.md) completed the Brief example: actual preparation in 4.591 seconds, exact confirmation of two supplier constraints, and an actual advisory reply in 1.273 seconds, both new requests reporting usage. The original chat message, confirmed version and reply survived reload. Budget/date remain unknown; no research, supplier message or purchase ran.
+ 
+ Recovery used reviewed IFM client-disconnect documentation, the exact retained request/receipt and kill-and-reap transport, and proven original-owner exit. It is a documented-contract cancellation inference, not an observed HTTP 499 or provider billing record. Existing native recovery released execution capacity only; unknown usage, the full 17,741-unit reservation, all 201 prior model rows and all 234 prior budget rows remain exact. Native dispatch resumed at **version 72**, configuration **12** unchanged, all live gates disabled. Future goal-first Brief preparation/advisory requests have a finite 120-second deadline and unchanged 4096-token ceiling; earlier attempts and other-role deadlines stay unchanged. **2,048 backend and 747 web tests, syntax/build and 23 documentation checks passed.** These functional checks establish neither independent quality nor production readiness. No support contact was required.
++
++## Brief JSON and usage successor · 27 October
++
++The user requested autonomous repair of malformed replies and missing usage, followed by a fresh one-chat example. The [successor record](history/governance/implementation/brief-json-usage-2026-10-27/REPORT.md) owns its exact scope, activation, observed provider results and verification. The first JSON-mode candidate returned reported usage but exhausted its output limit and was withheld. New preparation v4/advisory v3 use complete declared JSON records and a terminal streaming usage event; complete local/native validation, unchanged 120-second/4096-token bounds and accounting remain binding. Prior unknowns and failed attempts remain historical evidence. No independent quality, retrospective token totals or live-action authority follows from this software change. The fresh PR-036 walkthrough completed preparation, exact confirmation of two supplier requirements, a summary and the formerly failing two-bullet pattern. All five attempts (including two rejected candidates) reported usage: 12,001 input and 11,803 output tokens. Final runtime is accepting at version 92, configuration 12 unchanged, with 160 matching source pins and all live gates disabled. **2,095 backend, 777 web and 23 documentation tests pass.** All 241 prior budget rows, 35 prior cases, nine prior working briefs and original observed/unknown usage remain preserved; two model rows retain only true-owner-exit lifecycle changes. The temporary final-only observer is disabled.
+ 
+ ## Fresh Brief chat walkthrough · 27 October
+ 
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -76,6 +76,8 @@
+ 
+ A Data Owner can approve the current case snapshot for the named receiving service and task in that review. Review actual data and provider terms, enter the reason and choose a finite expiry. The server rejects a changed source snapshot or service. Changed case records, revoked access and expiry require a new review. Saving approval does not send the draft, increase the case allowance or reopen dispatch. Spending remains in Case limits; dispatch remains in Operations. New goal-first Brief contracts use the existing IFM streamed transport and complete local validation; a terminal request-format rejection is retained as a failed attempt, not retried automatically. If prices are missing, an administrator must record verified input/output AED rates using the existing process configuration; never guess prices or substitute zero for unknown. Backend changes require the separately authorized controlled reload above.
+ 
++New goal-first Brief preparation v4 and advisory v3 use complete declared JSON records and explicitly request terminal streamed usage. The earlier JSON-mode candidate reached its output limit and remains rejected; it is not the current wire. Local complete-schema/native validation remains mandatory. In Usage Analyst, inspect observed input/output totals and the immutable receipt for that exact attempt; a requested usage chunk is not proof that one arrived. A missing chunk or interruption retains unknown usage and its conservative reservation. Earlier unknown attempts require exact provider evidence for reconciliation, never a later request’s totals, a dashboard aggregate, elapsed time or an estimate substituted as observed usage. No malformed answer is patched or silently retried. [JSON/usage repair](history/governance/implementation/brief-json-usage-2026-10-27/REPORT.md).
++
+ ## Backup and recovery
+ 
+ 1. Coordinate all writers for the affected instance: API, case/research/collection/retrieval workers and any authorized job. Record active/uncertain work before stopping. Use the native Release Owner drain control in Settings → Operations. New dispatch closes across processes; stopping a process does not cancel remote work.
+--- /dev/null
++++ after/tests/unit/test_brief_records.py
+@@ -0,0 +1,145 @@
++"""Offline exact Brief wire checks; no model, private case or runtime database."""
++from copy import deepcopy
++from io import BytesIO
++import json
++import pytest
++from jsonschema import ValidationError
++from saqr.model_service.providers import brief_records,openai_compatible as module
++from saqr.model_service.service import ModelRequest,ModelUnavailable
++from saqr.workflows.goal_first import PreparationProposal,PreparationFact,PreparationQuestion,BriefProposal
++
++
++def fact():
++    return PreparationFact.model_validate(dict(key='service',label='Service',role='buyer_fact',value='breakfast catering',origin='buyer_statement',sources=[dict(kind='goal',id='case-example',passage='breakfast catering')])).model_dump(mode='json')
++
++
++def schema(advisory=False,title=False):
++    if not advisory:return PreparationProposal.model_json_schema()
++    proposal=BriefProposal.model_json_schema();defs=proposal.pop('$defs',{})
++    fields={'reply':{'type':'string'},'source_ids':{'type':'array','items':{'type':'string'}},'proposed_patch':{'anyOf':[proposal,{'type':'null'}]}}
++    if title:fields['conversation_title']={'type':'string','minLength':3,'maxLength':100}
++    return {'type':'object','properties':fields,'required':list(fields),'additionalProperties':False,'$defs':defs}
++
++
++def wire(*rows):return '\n'.join(json.dumps(row,ensure_ascii=False) for row in rows)
++
++def decode(text,s):return brief_records.decode_records(text,s,loads=lambda text:json.loads(text,object_pairs_hook=module._unique_object,parse_constant=module._invalid_constant))
++
++
++def test_preparation_is_lossless_and_validates_the_entire_original_schema():
++    s=schema();before=deepcopy(s);f=fact()
++    q=PreparationQuestion.model_validate(dict(fact_key='budget',text='What budget?',reason='Needed for affordability.',blocks=['check_affordability'],deferrable=True)).model_dump(mode='json')
++    result=decode(wire({'record':'fact','fact':f},{'record':'question','question':q},{'record':'end'}),s)
++    assert result=={'facts':[f],'questions':[q]};module._local_response_schema(s).validate(result);assert s==before
++
++
++@pytest.mark.parametrize('title',[False,True])
++@pytest.mark.parametrize('proposed',[False,True])
++def test_advisory_preserves_reply_sources_optional_complete_patch_and_title(title,proposed):
++    s=schema(True,title);rows=[{'record':'reply','reply':'Two choices:\n- Budget\n- Date.','source_ids':['case-example']},{'record':'proposal','present':proposed}]
++    if proposed:rows.append({'record':'fact','fact':fact()})
++    if title:rows.append({'record':'title','title':'Breakfast catering for thirty'})
++    result=decode(wire(*rows,{'record':'end'}),s);module._local_response_schema(s).validate(result)
++    assert result['proposed_patch']==({'facts':[fact()],'questions':[]} if proposed else None)
++    assert result['reply']==rows[0]['reply'] and result['source_ids']==['case-example']
++
++
++@pytest.mark.parametrize('rows',[
++    [],[{'record':'fact','fact':fact()}],
++    [{'record':'end'},{'record':'end'}],
++    [{'record':'fact','fact':fact()},{'record':'fact','fact':fact()},{'record':'end'}],
++    [{'record':'fact','fact':{**fact(),'id':'invented'}},{'record':'end'}],
++    [{'record':'fact','fact':{**fact(),'approve_purchase':True}},{'record':'end'}],
++    [{'record':'unknown'},{'record':'end'}],
++    [{'record':'end','count':0}],
++    [{'record':'reply','reply':'not a fact','source_ids':[]},{'record':'end'}],
++])
++def test_incomplete_duplicate_unknown_or_invalid_native_records_fail_whole_preparation(rows):
++    with pytest.raises((ValueError,ValidationError)):decode(wire(*rows),schema())
++
++
++@pytest.mark.parametrize('raw',[
++    '{"record":"end","record":"end"}',
++    '{"record":"fact","fact":NaN}\n{"record":"end"}',
++    '```json\n{"record":"end"}\n```',
++    '{"record":"end"}\ntrailing prose',
++    '[{"record":"end"}]',
++])
++def test_malformed_json_nonfinite_and_undeclared_envelopes_are_never_repaired(raw):
++    with pytest.raises((ValueError,ValidationError)):decode(raw,schema())
++
++
++@pytest.mark.parametrize('rows',[
++    [{'record':'reply','reply':'Hello','source_ids':[]},{'record':'end'}],
++    [{'record':'proposal','present':False},{'record':'reply','reply':'Hello','source_ids':[]},{'record':'end'}],
++    [{'record':'reply','reply':'Hello','source_ids':[]},{'record':'proposal','present':False},{'record':'proposal','present':True},{'record':'end'}],
++    [{'record':'reply','reply':'Hello','source_ids':[]},{'record':'proposal','present':False},{'record':'fact','fact':fact()},{'record':'end'}],
++])
++def test_advisory_needs_exact_reply_and_proposal_presence_before_any_patch(rows):
++    with pytest.raises(ValidationError):decode(wire(*rows),schema(True))
++
++
++def test_title_is_required_exactly_when_requested():
++    rows=[{'record':'reply','reply':'Hello','source_ids':[]},{'record':'proposal','present':False}]
++    with pytest.raises(ValidationError):decode(wire(*rows,{'record':'end'}),schema(True,True))
++    with pytest.raises(ValidationError):decode(wire(*rows,{'record':'title','title':'Extra title'},{'record':'end'}),schema(True))
++
++
++@pytest.mark.parametrize(('task','version','advisory','title'),[
++    ('intake','goal-first-brief-v4',False,False),
++    ('agent_conversation','goal-first-brief-conversation-v3',True,False),
++    ('agent_conversation','goal-first-brief-conversation-v3-title-v1',True,True),
++])
++def test_current_ifm_wire_retains_usage_and_validates_assembled_content(monkeypatch,task,version,advisory,title):
++    s=schema(advisory,title);rows=[{'record':'fact','fact':fact()}] if not advisory else [{'record':'reply','reply':'- Budget\n- Date','source_ids':[]},{'record':'proposal','present':False}]
++    if title:rows.append({'record':'title','title':'A clear breakfast brief'})
++    raw=wire(*rows,{'record':'end'});captured=[];sent=[]
++    class Response(BytesIO):status=200;headers={}
++    def transport(req,**kwargs):
++        sent.append(json.loads(req.data));return Response(json.dumps({'choices':[{'message':{'content':raw},'finish_reason':'stop'}],'usage':{'prompt_tokens':12,'completion_tokens':20,'total_tokens':32}}).encode())
++    monkeypatch.setattr(module,'urlopen',transport)
++    provider=module.OpenAICompatibleProvider(base_url='https://fixture.invalid',api_key='offline',model_id='IFM/K2-Horizon-375B-A23B')
++    request=ModelRequest(task,'Authored fixture data',s,agent='brief',prompt_version=version,max_output_tokens=4096,timeout_seconds=120,reasoning_effort='low')
++    result=provider._complete(request,capture_usage=lambda value,**kwargs:captured.append(value))
++    assert len(sent)==len(captured)==1;body=sent[0]
++    assert body['stream_options']=={'include_usage':True} and body['stream'] is True and 'response_format' not in body
++    assert body['messages'][1]['content']==request.prompt and body['max_tokens']==4096
++    assert result.input_units==12 and result.output_units==20;module._local_response_schema(s).validate(result.content)
++
++
++@pytest.mark.parametrize('raw',[
++    '{"record":"end"}\ntrailing text',
++    '{"record":"fact","fact":}\n{"record":"end"}',
++    '{"record":"end","count":0}',
++])
++def test_invalid_records_keep_observed_usage_with_one_transport_and_no_repair(monkeypatch,raw):
++    sent=[];captured=[]
++    class Response(BytesIO):status=200;headers={}
++    def transport(req,**kwargs):
++        sent.append(True);return Response(json.dumps({'choices':[{'message':{'content':raw},'finish_reason':'stop'}],'usage':{'prompt_tokens':22,'completion_tokens':33,'total_tokens':55}}).encode())
++    monkeypatch.setattr(module,'urlopen',transport)
++    provider=module.OpenAICompatibleProvider(base_url='https://fixture.invalid',api_key='offline',model_id='IFM/K2-Horizon-375B-A23B')
++    with pytest.raises(ModelUnavailable) as failed:
++        provider._complete(ModelRequest('intake','Fixture',schema(),agent='brief',prompt_version='goal-first-brief-v4'),capture_usage=lambda value,**kwargs:captured.append(value))
++    assert len(sent)==len(captured)==1
++    assert failed.value.attribution['input_units']==22 and failed.value.attribution['output_units']==33
++
++
++def test_record_contract_preflight_is_proven_unsent(monkeypatch):
++    sent=[];monkeypatch.setattr(module,'urlopen',lambda *a,**k:sent.append(True))
++    provider=module.OpenAICompatibleProvider(base_url='https://fixture.invalid',api_key='offline',model_id='IFM/K2-Horizon-375B-A23B')
++    with pytest.raises(ModelUnavailable) as failed:
++        provider.request_body(ModelRequest('intake','Fixture',{'type':'object'},agent='brief',prompt_version='goal-first-brief-v4'))
++    assert failed.value.attribution['not_sent'] and not sent
++
++
++def test_declared_ifm_post_think_record_frame_is_exact_and_never_searches_reasoning(monkeypatch):
++    observed=[]
++    class Response(BytesIO):status=200;headers={}
++    provider=module.OpenAICompatibleProvider(base_url='https://fixture.invalid',api_key='offline',model_id='IFM/K2-Horizon-375B-A23B')
++    raw='private reasoning</ifm|think_faster> **\n\n'+wire({'record':'fact','fact':fact()},{'record':'end'})
++    def send(req,**kwargs):
++        observed.append(True);return Response(json.dumps({'choices':[{'message':{'reasoning_content':raw},'finish_reason':'stop'}],'usage':{'prompt_tokens':9,'completion_tokens':17}}).encode())
++    monkeypatch.setattr(module,'urlopen',send)
++    result=provider._complete(ModelRequest('intake','Fixture',schema(),agent='brief',prompt_version='goal-first-brief-v4'),capture_usage=lambda *a,**k:None)
++    assert result.content['facts']==[fact()] and len(observed)==1
+--- before/tests/unit/test_goal_first_ifm_transport.py
++++ after/tests/unit/test_goal_first_ifm_transport.py
+@@ -73,7 +73,7 @@
+     enable(client);case=create(client)
+     repo=client.app.state.repository
+     brief,_=conversation_request(repo,case['id'],'brief','Explain the proposed brief',None)
+-    assert brief.prompt_version=='goal-first-brief-conversation-v1'
++    assert brief.prompt_version=='goal-first-brief-conversation-v3'
+     assert brief.reasoning_effort=='low' and brief.max_output_tokens==4096 and brief.timeout_seconds==120
+     assert 'proposed_patch' in brief.response_schema['properties']
+     qualification,_=conversation_request(repo,case['id'],'qualification','Explain the proposed brief',None)
+@@ -98,7 +98,7 @@
+     assert all(repeated.json()[key]==first.json()[key] for key in ('id','status','result'))
+     assert len(requests)==1 and requests[0].timeout_seconds==120
+     assert requests[0].max_output_tokens==4096 and requests[0].reasoning_effort=='low'
+-    assert requests[0].prompt_version=='goal-first-brief-v2'
++    assert requests[0].prompt_version=='goal-first-brief-v4'
+     assert 'verbatim within its cited passage' in requests[0].prompt
+     assert 'fact.id and question.id to null' in requests[0].prompt
+ 
+@@ -182,3 +182,68 @@
+     with pytest.raises(ValidationError):BriefProposal.model_validate({'facts':[fact]})
+     schema=BriefProposal.model_json_schema()
+     assert schema['$defs']['BriefRule']['properties']['source_evidence_id']['type']=='null'
++
++
++@pytest.mark.parametrize(('task','version'),[
++    ('intake','goal-first-brief-v3'),('agent_conversation','goal-first-brief-conversation-v2')])
++def test_current_brief_requests_constrain_json_syntax_and_request_terminal_usage(task,version):
++    req=request(task,prompt_version=version);body=provider().request_body(req)
++    assert body['stream'] is True
++    assert body['response_format']=={'type':'json_object'}
++    assert body['stream_options']=={'include_usage':True}
++    assert json.loads(body['messages'][0]['content'].split(': ',1)[1])==req.response_schema
++    assert body['messages'][1]['content']==req.prompt
++    assert body['max_tokens']==4096 and req.timeout_seconds==120
++
++
++@pytest.mark.parametrize(('task','agent','version'),[
++    ('intake','brief','goal-first-brief-v2'),
++    ('agent_conversation','brief','goal-first-brief-conversation-v1'),
++    ('research_plan','research','goal-first-brief-v3'),
++    ('research_review','research','goal-first-brief-conversation-v2'),
++    ('agent_conversation','qualification','goal-first-brief-conversation-v2')])
++def test_brief_json_usage_options_do_not_escape_the_exact_version_and_role(task,agent,version):
++    body=provider().request_body(request(task,agent=agent,prompt_version=version))
++    assert 'stream_options' not in body
++    if agent=='brief' or task.startswith('research_'):assert 'response_format' not in body
++    else:assert body['response_format']['type']=='json_schema'
++
++
++@pytest.mark.parametrize('content,accepted',[
++    ('{"facts":[],"questions":[]}',True),
++    ('{"facts":[],"questions":[],"approve_purchase":true}',False),
++    ('{"facts":[],"facts":[],"questions":[]}',False),
++    ('{"facts":[],"questions":[],}',False),
++    ('{"facts":null,"questions":[]}',False),
++])
++def test_stream_usage_is_captured_once_before_strict_final_answer_validation(monkeypatch,content,accepted):
++    from saqr.model_service.providers.transport import read_stream
++    sent=[];captured=[]
++    class Stream(BytesIO):status=200;headers={'x-request-id':'fixture-request'}
++    class Response(BytesIO):status=200;headers={'x-request-id':'fixture-request'}
++    events=[{'id':'fixture-response','model':'fixture-model','choices':[{'index':0,'delta':{'content':content},'finish_reason':'stop'}],'usage':None},
++        {'id':'fixture-response','model':'fixture-model','choices':[],
++         'usage':{'prompt_tokens':31,'completion_tokens':47,'total_tokens':78,'completion_tokens_details':{'reasoning_tokens':9},'prompt_tokens_details':{'cached_tokens':4}}}]
++    def transport(http_request,**kwargs):
++        sent.append(json.loads(http_request.data))
++        raw=b''.join(b'data: '+json.dumps(event).encode()+b'\n\n' for event in events)+b'data: [DONE]\n\n'
++        payload=read_stream(Stream(raw),lambda _:None)
++        return Response(json.dumps(payload).encode())
++    monkeypatch.setattr(module,'urlopen',transport)
++    run=lambda:provider()._complete(request(prompt_version='goal-first-brief-v3'),capture_usage=lambda value,**kwargs:captured.append(value))
++    if accepted:
++        result=run();assert result.input_units==31 and result.output_units==47
++    else:
++        with pytest.raises(ModelUnavailable) as failed:run()
++        assert failed.value.attribution['input_units']==31 and failed.value.attribution['output_units']==47
++    assert len(sent)==len(captured)==1
++    assert captured[0]['provider_total_units']==78 and captured[0]['reasoning_units']==9 and captured[0]['cached_input_units']==4
++
++
++def test_requested_but_unreported_usage_stays_unknown(monkeypatch):
++    class Response(BytesIO):status=200;headers={}
++    monkeypatch.setattr(module,'urlopen',lambda *args,**kwargs:Response(b'{"choices":[{"message":{"content":"{\\"facts\\":[],\\"questions\\":[]}"},"finish_reason":"stop"}]}'))
++    captured=[]
++    result=provider()._complete(request(prompt_version='goal-first-brief-v3'),capture_usage=lambda value,**kwargs:captured.append(value))
++    assert result.input_units is None and result.output_units is None
++    assert captured[0]['provider_total_units'] is None
+--- before/web/src/agents/guide-content.js
++++ after/web/src/agents/guide-content.js
+@@ -30,7 +30,7 @@
+     method: [['Read the request', 'Use the buyer’s words and any permitted supporting documents.'], ['Identify missing decisions', 'Ask about details that would materially change the purchase.'], ['Prepare the brief', 'Propose clear requirements, deliverables and supplier questions.'], ['Buyer confirms', 'Save the confirmed version before dependent sourcing work.']],
+     returns: [['Material ambiguity', 'Ask the buyer; a model suggestion cannot become a confirmed fact.'], ['Changed requirement', 'Save the new confirmed version and repeat the checks that depend on it.']],
+     boundary: 'The buyer confirms the purchasing need and authority. Interpreted wording cannot silently change either.',
+-    built: 'New sourcing stays in one Brief conversation: the first Send creates the case, with optional documents. The shared specialist header, portrait, messages and composer match the other agents. Exact AI-use review and its explicit prepare/reply action appear as compact inline choices. A subtle work trail shows real save/approval/check/request/result events and elapsed time, without simulated model reasoning. Brief & case details opens sources, manual edits, working limits and other specialist tools in one inline region; the main chat has one persistent Send composer. Confirmation stays explicit, and a rejected proposal remains visible. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. Goal-first Brief uses bounded streamed IFM responses with the full strict contract validated locally, a finite 120-second deadline and a 4096-token output ceiling. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage.',
++    built: 'New sourcing stays in one Brief conversation: the first Send creates the case, with optional documents. The shared specialist header, portrait, messages and composer match the other agents. Exact AI-use review and its explicit prepare/reply action appear as compact inline choices. A subtle work trail shows real save/approval/check/request/result events and elapsed time, without simulated model reasoning. Brief & case details opens sources, manual edits, working limits and other specialist tools in one inline region; the main chat has one persistent Send composer. Confirmation stays explicit, and a rejected proposal remains visible. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. New goal-first Brief requests use streamed IFM complete JSON records with an exact end marker and explicit terminal usage reporting; the full strict contract is still validated locally, with a finite 120-second deadline and a 4096-token output ceiling. Usage stays unknown if the provider omits totals; earlier unknown reservations are preserved. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage.',
+     pending: 'Accuracy across independently reviewed, varied purchasing documents remains to be established.',
+     start: ['A purchasing request', 'Buyer wording and permitted supporting documents.'],
+     steps: [
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -82,12 +82,13 @@
+   if(root.dataset.stamp!==stamp){
+     const wasOpen=root.querySelector('details')?.open;
+     root.innerHTML=content;root.dataset.stamp=stamp;
+-    if(work.active&&wasOpen===false)root.querySelector('details').open=false;
++    const trail=root.querySelector('details');
++    if(work.active&&wasOpen===false&&trail)trail.open=false;
+     if(follow)thread.scrollTop=thread.scrollHeight;
+   }
+   else {const elapsed=root.querySelector('time');if(elapsed)elapsed.textContent=work.elapsed+'s';}
+   const label=$('tab-content')?.querySelector('.agent-heading-state');
+-  if(label&&work.active){label.dataset.restingLabel??=label.innerHTML;label.dataset.restingState??=label.dataset.workState;label.dataset.workState='working';label.innerHTML='<i aria-hidden="true"></i>'+escape(work.steps.at(-1));}
++  if(label&&work.active&&work.steps.length){label.dataset.restingLabel??=label.innerHTML;label.dataset.restingState??=label.dataset.workState;label.dataset.workState='working';label.innerHTML='<i aria-hidden="true"></i>'+escape(work.steps.at(-1));}
+   else if(label?.dataset.restingLabel){label.innerHTML=label.dataset.restingLabel;delete label.dataset.restingLabel;label.dataset.workState=label.dataset.restingState||'saved';delete label.dataset.restingState;}
+ }});}
+ const stepBriefWork=(label,caseId,failed=false)=>{currentBriefWork().step(label,caseId);if(failed)currentBriefWork().fail();};
+--- before/web/src/cases/brief-chat.js
++++ after/web/src/cases/brief-chat.js
+@@ -111,7 +111,7 @@
+     ${!stopped&&!paused&&g.input_state==='ready'&&!prepared&&!g.pending_preparation?renderBriefAiStep(data,'intake'):''}
+     ${g.pending_preparation?`<section class="goal-decision"><h3>Preparation needs recovery</h3><p>${g.pending_preparation.owner_exited?'The prior owner has exited. Review native recovery; original usage stays recorded.':'The prior owner has not proven exit. Saved context and usage remain; no request will replay.'}</p><button class="text-button" type="button" data-goal-action="recover" ${g.pending_preparation.can_recover?'':'disabled'}>Review interrupted preparation</button></section>`:''}
+     ${g.input_state!=='ready'?`<section class="goal-decision"><h3>Finish adding your documents</h3><p>Retry failed uploads, or explicitly continue without them.</p><form id="goal-inputs-form">${(data.documents||[]).map(d=>`<div class="goal-check"><label><input type="checkbox" name="document" value="${e(d.id)}" checked><span>${e(d.filename)}<small>${e(d.extraction_status)}</small></span></label>${d.extraction_status==='extracted'?'':`<label><input type="checkbox" name="skip" value="${e(d.id)}"> Skip unreadable file</label>`}</div>`).join('')}<label>Add or retry files<input name="files" type="file" multiple></label><label>Files that could not upload<input name="failed_uploads" placeholder="One filename per line"></label><label class="goal-check"><input type="checkbox" name="continue_without_failed" value="1">Continue without the listed failed or skipped files</label><button class="button button-primary" type="submit">Use these documents</button>${errorLine}</form></section>`:''}
+-    ${preparation?.status==='fallback'&&!data.brief_assistance?.blockers?.some(b=>b.code==='provider_permission')?`<div class="brief-preparation-error" role="status"><strong>The last preparation did not produce a usable brief.</strong><p>Your saved request and earlier work are retained.</p><details><summary>Preparation details</summary><p>${e(preparation.error||preparation.result?.notice||'Review the current setup before another deliberate attempt.')}</p></details></div>`:''}
++    ${preparation?.status==='fallback'?`<div class="brief-preparation-error" role="status"><strong>The last preparation did not produce a usable brief.</strong><p>Your saved request and earlier work are retained.</p><details><summary>Preparation details</summary><p>${e(preparation.error||preparation.result?.notice||'Review the current setup before another deliberate attempt.')}</p></details></div>`:''}
+     ${confirmation(g,data.requirements?.requirements||[],candidates,stopped||paused||g.permissions?.can_control===false)}
+     ${q?`<section class="goal-decision"><h3>${e(q.text)}</h3><details class="brief-review-data"><summary>Why this detail?</summary><p>${e(q.reason)}</p></details><small>Needed to ${q.blocks.map(a=>e(actions[a]||a.replaceAll('_',' '))).join(' · ')}.</small><form id="goal-answer-form" data-question="${e(q.id)}" data-version="${q.version}"><label class="sr-only" for="goal-answer">Your answer</label><textarea id="goal-answer" name="answer" rows="2" required maxlength="2000" placeholder="Your answer…" ${stopped?'disabled':''}></textarea><div class="goal-form-actions"><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Save answer</button>${q.deferrable?`<button class="text-button" type="submit" name="defer" value="1" formnovalidate ${stopped?'disabled':''}>Not decided</button>`:''}</div>${errorLine}</form></section>`:''}
+     <section class="goal-conversation" aria-label="Case conversation">${visibleConversations.map(({statement,turn})=>`${message(chatText(statement.body),{buyer:true,key:statement.id})}${turn?message(replyBody(turn),{key:turn.id,status:turn.error?'error':'',metadata:`${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes</button>`:''}`}):''}`).join('')}</section>
+--- before/web/tests/brief-chat.test.js
++++ after/web/tests/brief-chat.test.js
+@@ -135,3 +135,18 @@
+   render({caseId:'a',active:true,failed:false,steps:['Preparing your reply'],elapsed:1});assert.equal(label.dataset.workState,'working');
+   render({caseId:'a',active:false,failed:true,steps:['Preparing your reply'],elapsed:2});assert.equal(label.dataset.workState,'attention');assert.equal(label.innerHTML,'Reply needs attention');
+ });
++test('a second operation can begin with no stages after the prior work trail was closed',()=>{
++  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
++  const fn=app.slice(app.indexOf('let briefWork=null;'),app.indexOf('const stepBriefWork=',app.indexOf('let briefWork=null;')));
++  let render,html='<details></details>';
++  const root={dataset:{},querySelector:()=>html?{open:false}:null,closest:()=>null,set innerHTML(value){html=value;}};
++  const label={innerHTML:'Saved to this case',dataset:{workState:'saved'}},tab={querySelector:selector=>selector==='.brief-chat-working'?root:label};
++  const context={state:{current:{id:'a'}},$:()=>tab,createBriefWork:options=>(render=options.render,{}),renderBriefWork:()=>'',escape:s=>s};
++  vm.runInNewContext(fn+'currentBriefWork();',context);
++  assert.doesNotThrow(()=>render({caseId:'a',active:true,failed:false,steps:[],elapsed:0}));assert.equal(root.hidden,true);assert.equal(label.innerHTML,'Saved to this case');
++});
++test('a fresh permission review never suppresses the previous failed preparation notice',()=>{
++  const data=example();data.goal_first.preparations=[{status:'fallback',error:'Configured model output exceeded its response budget'}];
++  data.brief_assistance={...status('intake'),can_send:false,blockers:[{code:'provider_permission'}]};
++  const html=renderGoalWorkspace(data);assert.match(html,/The last preparation did not produce a usable brief/);assert.match(html,/Configured model output exceeded its response budget/);assert.match(html,/Allow and prepare brief/);
++});

@@ -38,7 +38,7 @@ test('failed replies, unavailable models, source citations and the existing allo
  const failed=renderAgentConversation({...data,agent_conversations:[turn('failed',{error:'Timeout <error>'})]},'brief',{});assert.match(failed,/Reply unavailable\. Check saved usage before retrying/);assert.match(failed,/Your message is saved/);
  const unavailable=renderAgentConversation(data,'brief',{model_configured:false});assert.match(unavailable,/class="chat-send"[^>]*disabled/);assert.doesNotMatch(unavailable,/name="message"[^>]*disabled/);
  const full=renderAgentConversation({...data,agent_conversations:Array.from({length:20},()=>turn())},'brief',{});assert.match(full,/20 \/ 20/);assert.match(full,/name="message"[^>]*disabled/);
- const cited=renderAgentConversation({...data,evidence:[{id:'evidence'}],agent_conversations:[turn('succeeded',{source_ids:['evidence','document'],is_stale:true})]},'brief',{});assert.match(cited,/data-evidence="evidence"/);assert.match(cited,/data-document="document"/);assert.match(cited,/Earlier context/);
+ const cited=renderAgentConversation({...data,evidence:[{id:'evidence'}],documents:[{id:'document'}],agent_conversations:[turn('succeeded',{source_ids:['evidence','document'],is_stale:true})]},'brief',{});assert.match(cited,/data-evidence="evidence"/);assert.match(cited,/data-document="document"/);assert.match(cited,/Earlier context/);
 });
 test('generic source inspection and reading position survive refresh without a modal or lost source',()=>{
  const conversation={scrollTop:55,scrollHeight:1000,clientHeight:300},work={scrollTop:120},heading={setAttribute(){},focus(){}};

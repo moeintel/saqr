@@ -6,14 +6,16 @@ import {escapeHtml as e} from '../comparisons/table.js?v=20261009-integration-re
 // Escaping precedes the small formatting subset: model HTML is never executable.
 const inline=text=>e(text).replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/`([^`\n]+)`/g,'<code>$1</code>');
 export function formatReply(text) {
-  return String(text||'').split(/\n\s*\n/).map(block=>{
-    const lines=block.split('\n');
-    if(lines.every(line=>/^\s*(?:[-•]|\d+[.)])\s+/.test(line))) {
-      const tag=/^\s*\d+[.)]\s+/.test(lines[0])?'ol':'ul';
-      return `<${tag}>${lines.map(line=>`<li>${inline(line.replace(/^\s*(?:[-•]|\d+[.)])\s+/,''))}</li>`).join('')}</${tag}>`;
-    }
-    return `<p>${lines.map(line=>inline(line.replace(/^#{1,4}\s+/,''))).join('<br>')}</p>`;
-  }).join('');
+  const blocks=[];let tag=null,lines=[];
+  const flush=()=>{if(lines.length)blocks.push(tag==='p'?`<p>${lines.join('<br>')}</p>`:`<${tag}>${lines.map(line=>`<li>${line}</li>`).join('')}</${tag}>`);lines=[];tag=null;};
+  for(const line of String(text||'').replace(/\r\n?/g,'\n').split('\n')) {
+    if(!line.trim()){flush();continue;}
+    const item=line.match(/^\s*(?:([-•])|(\d+)[.)])\s+(.*)$/);
+    const next=item?(item[2]?'ol':'ul'):'p';
+    if(next!==tag)flush();
+    tag=next;lines.push(inline(item?item[3]:line.replace(/^#{1,4}\s+/,'')));
+  }
+  flush();return blocks.join('');
 }
 // body and metadata are internally rendered HTML; model text must pass through formatReply.
 export function renderMessage(stage,values,body,{buyer=false,label='',metadata='',key='',status=''}={}) {
@@ -34,11 +36,12 @@ export function renderAssistanceStatus(status) {
 
 // Keep historical error records exact; translate known setup failures for the reader.
 export function conversationFailure(turn) {
-  const error=String(turn.error||'');
-  if(error.includes('SAQR_MODEL_INPUT_AED_PER_MILLION')||error.includes('SAQR_MODEL_OUTPUT_AED_PER_MILLION'))return 'AI prices were missing when this message was submitted. Your message is saved; no request was sent to the AI service.';
-  if(error.includes('No current permission names this case data'))return 'This case did not have current approval for the receiving AI service. Your message is saved; no request was sent.';
+  const error=String(turn.error||''),notSent=turn.model?.not_sent===true;
+  if(error.includes('SAQR_MODEL_INPUT_AED_PER_MILLION')||error.includes('SAQR_MODEL_OUTPUT_AED_PER_MILLION'))return 'AI prices were missing when this message was submitted. '+(notSent?'Your message is saved; no request was sent to the AI service.':'Your message and recorded usage are saved. Check the saved outcome before trying again.');
+  if(error.includes('No current permission names this case data'))return notSent?'This case did not have current approval for the receiving AI service. Your message is saved; no request was sent.':'Current AI data permission did not permit publication of this reply. Your message and recorded usage are saved; no retry was started.';
+  if(error.includes('reply cited an unavailable source'))return 'The answer’s source references did not pass validation, so it was withheld. Your message and usage are saved; no case facts changed.';
   if(error.includes('draining'))return 'AI work was paused when this message was submitted. Your message is saved.';
-  return `Reply unavailable. ${turn.model?.not_sent?'The request was not sent.':'Check saved usage before retrying; an unanswered request may still have a charge.'} Your message is saved.`;
+  return `Reply unavailable. ${notSent?'The request was not sent.':'Check saved usage before retrying; an unanswered request may still have a charge.'} Your message is saved.`;
 }
 export function renderConversationHeading(stage) {
   const id=`${stage}-conversation-help`;
@@ -61,7 +64,7 @@ export function markMessageArrivals(pane,previous=null) {
 export function sendOnEnter(event, busy=false) {
   if(event.key!=='Enter'||event.shiftKey||event.ctrlKey||event.metaKey||event.altKey||event.isComposing||event.keyCode===229)return false;
   const input=event.target,form=input?.form;
-  if(input?.tagName!=='TEXTAREA'||!['agent-direct-form','agent-conversation-form','research-prepare-form'].includes(form?.id))return false;
+  if(input?.tagName!=='TEXTAREA'||!['agent-direct-form','agent-conversation-form','research-prepare-form','goal-start-form','goal-chat-form'].includes(form?.id))return false;
   event.preventDefault();
   const button=form.querySelector('button[type="submit"]');
   if(busy||event.repeat||input.disabled||!button||button.disabled)return false;
@@ -181,7 +184,7 @@ const architectureRows={
 const workIcons={get file(){return workSymbol('sources');},get plug(){return workSymbol('connection');},get shield(){return workSymbol('authority');},get search(){return workSymbol('inspect');},get settings(){return workSymbol('setup');},arrow:'<span aria-hidden="true">→</span>'};
 export function renderAgentMethod(stage,{visual=false}={}) {
  const identity=agentIdentity[stage];if(!identity)return '';
- return `<section id="agent-method-${stage}" data-agent-stage="${stage}" class="agent-method${visual?' agent-method-workspace':''}"><header class="agent-section-heading"><span class="agent-overline">Purpose &amp; method</span><h3>${workSymbol('method')}How it works</h3><p>${e(identity.strength)}</p></header><figure class="agent-architecture"><figcaption>Shared technical architecture</figcaption><div class="agent-method-path"><span><strong>Case &amp; evidence</strong><small>Current records</small></span><i aria-hidden="true">→</i><span><strong>Model Service</strong><small>AI proposes</small></span><i aria-hidden="true">→</i><span><strong>Code checks</strong><small>Access &amp; limits</small></span></div><div class="agent-method-return">Context checked · ACC when needed · outcomes saved to the same case</div></figure><ol class="agent-architecture-steps">${architectureRows[stage].map(([title,business,technical],index)=>`<li><div class="agent-business-step"><span class="agent-step-number">${String(index+1).padStart(2,'0')}</span><h4>${e(title)}</h4><p>${e(business)}</p></div><div class="agent-system-copy"><span>How Saqr does it</span><p>${e(technical)}</p></div></li>`).join('')}</ol><p class="agent-method-boundary">${e(identity.boundary)}</p><p class="agent-method-note">AI handles language and reasoning. Software checks access and allowance before a request and validates actions before execution. This diagram describes the shared pattern, not a fixed sequence of tool calls.</p><p class="agent-method-source">Locked Master Proposal v1.7${stage==='research'?' · Market Research core v1.2':''} · Local checks do not establish live quality.</p></section>`;
+ return `<section id="agent-method-${stage}" data-agent-stage="${stage}" class="agent-method${visual?' agent-method-workspace':''}"><header class="agent-section-heading"><span class="agent-overline">Purpose &amp; method</span><h3>${workSymbol('method')}How it works</h3><p>${e(identity.strength)}</p></header><figure class="agent-architecture"><figcaption>Shared technical architecture</figcaption><div class="agent-method-path"><span><strong>Case &amp; evidence</strong><small>Current records</small></span><i aria-hidden="true">→</i><span><strong>Model Service</strong><small>AI proposes</small></span><i aria-hidden="true">→</i><span><strong>Code checks</strong><small>Access &amp; limits</small></span></div><div class="agent-method-return">Context checked · ACC when needed · outcomes saved to the same case</div></figure><ol class="agent-architecture-steps">${architectureRows[stage].map(([title,business,technical],index)=>`<li><div class="agent-business-step"><span class="agent-step-number">${String(index+1).padStart(2,'0')}</span><h4>${e(title)}</h4><p>${e(business)}</p></div><div class="agent-system-copy"><span>How Saqr does it</span><p>${e(technical)}</p></div></li>`).join('')}</ol><p class="agent-method-boundary">${e(identity.boundary)}</p><p class="agent-method-note">AI handles language and reasoning. Software checks access and allowance before a request and validates actions before execution. This diagram describes the shared pattern, not a fixed sequence of tool calls.</p><p class="agent-method-source">Active Master v2.9 · Current implementation guide · Local checks do not establish live quality.</p></section>`;
 }
 export function renderAgentSetup(data,stage,health={},controls='') {
  const connections=badgeConnections(health);

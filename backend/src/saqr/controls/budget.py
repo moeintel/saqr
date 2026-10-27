@@ -78,6 +78,8 @@ def reconcile(repository, case_id, reservation_id, actual_aed, evidence_id, note
             raise ValueError('Attach reviewed billing evidence from this case before reconciling')
         connection.execute("UPDATE budget_reservations SET status='settled',charged_aed=?,settled_at=? WHERE id=?", (str(actual),utc_now(),reservation_id))
         repository._audit(connection,case_id,'buyer','budget_reconciled',{'reservation_id':reservation_id,'previous_status':row['status'],'previous_charge_aed':row['charged_aed'],'actual_aed':str(actual),'billing_evidence_id':evidence_id,'note':note})
+        from saqr.workflows.goal_runner import source_changed
+        source_changed(repository, connection, case_id)
 
 
 def reconcile_legacy(repository, case_id, actual_aed, evidence_id, note):
@@ -98,3 +100,5 @@ def reconcile_legacy(repository, case_id, actual_aed, evidence_id, note):
         for row in research:
             connection.execute('UPDATE research_actions SET budget_reservation_id=? WHERE id=?', (baseline,row['id']))
         repository._audit(connection,case_id,'buyer','legacy_budget_reconciled',{'reservation_id':baseline,'actual_aed':str(actual),'billing_evidence_id':evidence_id,'note':note,'model_calls':[r['id'] for r in models],'research_actions':[r['id'] for r in research]})
+        from saqr.workflows.goal_runner import source_changed
+        source_changed(repository, connection, case_id)

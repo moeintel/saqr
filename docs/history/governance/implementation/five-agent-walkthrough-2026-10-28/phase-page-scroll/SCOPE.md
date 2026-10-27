@@ -1,0 +1,13 @@
+# Document reading position in fixed views
+
+The user's autonomous one-chat/no-popout/natural-page-flow UX authorization covers this regression repair. The parent explicitly delegates only the Brief showEditor/closeEditor block and generic/Research source inspector open/close handling. Exact source predecessors are preserved before edits. Other workers own separate lower fact-editor and advisory-source areas of the same files; this phase does not edit those areas.
+
+Before: opening fixed details or source inspection captures and resets only inner pane scrollTop. The final natural-flow CSS removes those scroll regions, so hiding a long thread/work region can clamp the document scroll position; Back cannot recover the previous reading point. Focus with preventScroll can also leave the newly shown heading outside the viewport.
+
+After: retain existing inner-scroll behavior for compatibility and additionally capture the document scrollY at explicit opening. Reveal the selected fixed-view heading just below the global workspace header. Back restores the original document reading position after the mounted original content is shown. Inline fact edits keep the thread visible and retain their own existing focus behavior. Passive refresh remounts do not overwrite the original return position or jump the page.
+
+Required representations: the two narrowly changed source blocks, a new meaningful behavior-test file exercising actual controller/inspection functions, this review/checkpoint, and current architecture/runbook synchronization by the parent. No source/permission/native/model/live action, accounting, limit, case identity, window/tab navigation, retained form/file or provider behavior changes. Parent owns Codex browser verification and integrated checks.
+
+Approved parent follow-up: generic source Back resolves a disconnected trigger using only the exact current-panel data-agent-job, data-evidence, data-document or data-advisory-source identity, with no guessed fallback. Add actual stale/remount behavior tests. Raise the app header-control font selector specificity by the existing #workspace ancestor so its shared system-sans face applies consistently with AI Project. Preserve separate before-focus-chrome predecessors; no other cleanup is included.
+
+Full-suite integration found the existing working-sheet inline-source behavioral test supplied an empty window mock. Authorized test-only follow-up: preserve every existing inner-scroll/draft/focus assertion, supply a stateful window.scrollY/scrollTo mock, simulate document clamping while the work view is hidden, and assert document restoration for generic and Research sources. No product source changes.

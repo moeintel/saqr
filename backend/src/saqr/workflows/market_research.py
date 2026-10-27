@@ -214,6 +214,13 @@ class ResearchFlow:
             if row['requirement_version'] != case['active_requirement_version']:
                 raise ValueError('Review the changed brief and start a current plan first')
             state = read_json(row['state_json'], {})
+            from saqr.storage.working_brief import workspace
+            now = datetime.now(UTC)
+            goal_mode = workspace(self.database, case_id, connection)
+            if goal_mode:
+                state['remaining_seconds'] = min(state['remaining_seconds'], max(0,
+                    (datetime.fromisoformat(state['deadline']) - now).total_seconds()))
+            deadline = state['deadline'] if goal_mode else (now + timedelta(seconds=state['remaining_seconds'])).isoformat()
             messages = state.get('conversation', [])
             if len(messages) >= 24: raise ValueError('Review the saved goal directly; this conversation has reached its reading limit')
             if not messages:
@@ -224,7 +231,7 @@ class ResearchFlow:
             state.pop('_retry_model',None)
             state.update(conversation=messages, confirmed_case_area=case['jurisdiction'], region_suggestion=payload.get('region_suggestion',''),
                 pending={'action':'intake', 'task':'research_intake'},
-                deadline=(datetime.now(UTC) + timedelta(seconds=state['remaining_seconds'])).isoformat())
+                deadline=deadline)
             available = not self.model.kind == "unavailable"
             if not available: state['pending'] = None
             connection.execute("UPDATE market_research SET request_key=?,status=?,reason=?,state_json=?,updated_at=? WHERE case_id=?",
@@ -299,12 +306,20 @@ class ResearchFlow:
         self.repository.audit(case_id, 'Market Research Agent', 'market_search_completed', audit_result)
         return result
 
-    def start(self, case_id, payload, principal_id=None):
+    def start(self, case_id, payload, principal_id=None, *, _connection=None):
         from saqr.controls.operations import RuntimeControl,ACTOR
         RuntimeControl(self.database).require_accepting()
         current_actor=ACTOR.get()
         if principal_id is None and current_actor and not current_actor.startswith('fixture:'):principal_id=current_actor
         case = self.repository.require_case(case_id)
+        from saqr.storage.working_brief import workspace
+        goal_mode = workspace(self.database, case_id)
+        if goal_mode:
+            from saqr.controls.operations import actor_for
+            principal_id = actor_for(self.repository, case_id, principal_id)
+            if goal_mode['control_state'] != 'active' or goal_mode['input_state'] != 'ready':
+                raise ValueError('Resume the case and settle selected inputs before research')
+            payload = {**payload, 'automatic_public': False}
         if case['status'] == 'stopped': raise ValueError('Stopped cases cannot start research')
         goal, location = payload['goal'].strip(), payload.get('location', '').strip()
         mode = payload.get('mode', 'suppliers')
@@ -325,9 +340,16 @@ class ResearchFlow:
             raise ValueError('Money limits need configured AED prices. Use the visible request and time limits until prices are configured.')
         now = utc_now()
         saved_sources, historical_suppliers = ([],[]) if payload.get('_intake_only') or source_mode=='public' or mode=='suppliers' and 'source_mode' in payload and getattr(self.search,'local',False) else prepare_records(self.repository, case_id, goal, principal_id,scope=directory_scope(case,payload),include_directory=mode!='suppliers' and source_mode!='case',this_case_only=source_mode=='case',include_saved=source_mode!='private')
-        with self.database.transaction() as connection:
+        from contextlib import nullcontext
+        with (nullcontext(_connection) if _connection is not None else self.database.transaction()) as connection:
             RuntimeControl(self.database).require_accepting(connection)
             current = connection.execute('SELECT status,active_requirement_version FROM cases WHERE id=?', (case_id,)).fetchone()
+            if goal_mode:
+                latest_goal = workspace(self.database, case_id, connection)
+                actor_for(self.repository, case_id, principal_id)
+                if (latest_goal['draft_version'] != goal_mode['draft_version'] or latest_goal['control_version'] != goal_mode['control_version']
+                        or latest_goal['input_version'] != goal_mode['input_version'] or latest_goal['input_state'] != 'ready' or latest_goal['control_state'] != 'active'):
+                    raise ValueError('Goal inputs or controls changed while preparing research scope')
             if current['status'] == 'stopped' or current['active_requirement_version'] != case['active_requirement_version']:
                 raise ValueError('The case changed while preparing research. Review its current brief.')
             prior = connection.execute('SELECT * FROM market_research WHERE case_id=?', (case_id,)).fetchone()
@@ -387,7 +409,7 @@ class ResearchFlow:
                 reason = 'Internal records reviewed. External search is not connected; wider market coverage and current supplier suitability remain unconfirmed.'
             elif self.model.kind == "unavailable":
                 status, reason = 'unavailable', 'The research model is not connected. You can still review saved suppliers and sources.'
-            if mode=='suppliers' and 'source_mode' in payload and getattr(self.search,'local',False):
+            if mode=='suppliers' and 'source_mode' in payload and (getattr(self.search,'local',False) or goal_mode):
                 from saqr.workflows.unified_research import initialize
                 if payload.get('contract_version')=='request-candidate-v1' or case['data_label']!='development_fixture':
                     state['request_facts_policy']=order_rules.REQUEST_FACTS_POLICY
@@ -401,12 +423,13 @@ class ResearchFlow:
                     'receipt_current':False,'public_search_completed':False}
                 state['pending']={'action':'search','query':goal,'url':'','required_first_search':True}
                 status,reason='queued','Searching permitted local information first; no discovery-planning model call has run.'
+            if goal_mode: state['goal_control_version'] = goal_mode['control_version']
             connection.execute('''INSERT INTO market_research(case_id,request_key,requirement_version,status,reason,state_json,created_at,updated_at)
                 VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(case_id) DO UPDATE SET request_key=excluded.request_key,requirement_version=excluded.requirement_version,
                 status=excluded.status,reason=excluded.reason,state_json=excluded.state_json,lease_token=NULL,lease_until=NULL,updated_at=excluded.updated_at''',
                 (case_id, payload['request_key'], case['active_requirement_version'], status, reason, json_text(state), now, now))
             self.repository._audit(connection, case_id, 'buyer', 'research_started', {'request_key': payload['request_key'], 'limits': limits, 'depth': payload['depth'], 'provisional': state['provisional']})
-        return research_view(self.repository, case_id)
+        return {'case_id': case_id, 'status': status, 'request_key': payload['request_key']} if _connection is not None else research_view(self.repository, case_id)
 
     def control(self, case_id, payload):
         case = self.repository.require_case(case_id)
@@ -415,6 +438,12 @@ class ResearchFlow:
             row = connection.execute('SELECT * FROM market_research WHERE case_id=?', (case_id,)).fetchone()
             if not row: raise ValueError('Start an investigation first')
             state = read_json(row['state_json'], {})
+            from saqr.storage.working_brief import workspace
+            goal_mode = workspace(self.database, case_id, connection)
+            if goal_mode and action == 'resume':
+                if goal_mode['control_state'] != 'active' or goal_mode['input_state'] != 'ready' or state['deadline'] <= utc_now():
+                    raise ValueError('Resume the sourcing case, settle inputs and review the original research deadline first')
+                state['goal_control_version'] = goal_mode['control_version']
             state['remaining_seconds']=saved_active_seconds(row,state)
             status, reason = row['status'], row['reason']
             if case['status'] == 'stopped': raise ValueError('The case is stopped; research cannot continue')
@@ -437,8 +466,16 @@ class ResearchFlow:
                     if limits['max_cost_aed'] is not None and money < Decimal(limits['max_cost_aed']): raise ValueError('The money allowance cannot be reduced here')
                     limits['max_cost_aed'] = str(money)
                 limits.update(max_requests=requests, max_model_units=requests * self.model_units_per_request, max_tool_credits=requests * 2)
-                state['remaining_seconds'] += payload.get('additional_minutes', 0) * 60
-                if status in ACTIVE: state['deadline'] = (datetime.fromisoformat(state['deadline']) + timedelta(minutes=payload.get('additional_minutes', 0))).isoformat()
+                additional = payload.get('additional_minutes', 0) * 60
+                if goal_mode:
+                    now = datetime.now(UTC)
+                    deadline = datetime.fromisoformat(state['deadline'])
+                    state['remaining_seconds'] = min(state['remaining_seconds'], max(0, (deadline - now).total_seconds()))
+                    if additional:
+                        state['deadline'] = (max(deadline, now) + timedelta(seconds=additional)).isoformat()
+                elif status in ACTIVE:
+                    state['deadline'] = (datetime.fromisoformat(state['deadline']) + timedelta(seconds=additional)).isoformat()
+                state['remaining_seconds'] += additional
                 reason = 'Allowance updated by the buyer. Earlier usage is retained; continue explicitly when paused.'
             else:
                 if status not in {'needs_review', 'paused', 'limit', 'failed', 'unavailable', 'needs_detail', 'ready_for_qualification', 'answer_ready', 'diminishing_returns', 'no_candidates', 'internal_only'}: raise ValueError('This investigation cannot be resumed from its current state')
@@ -454,7 +491,7 @@ class ResearchFlow:
                         state['order'].update(stage='search_local',receipt_current=False,public_search_completed=False)
                         state['review']=None;state.pop('retrieval_assessment',None)
                 elif (isinstance(self.search, DisabledSearchAdapter) and not state.get('directory_actor_id')) or self.model.kind=='unavailable':raise ValueError('Connect search and the research model before continuing')
-                if not state.get('unified'):state['deadline'] = (datetime.now(UTC) + timedelta(seconds=state['remaining_seconds'])).isoformat()
+                if not state.get('unified') and not goal_mode:state['deadline'] = (datetime.now(UTC) + timedelta(seconds=state['remaining_seconds'])).isoformat()
                 state['scope'] = 'internal_only' if isinstance(self.search,DisabledSearchAdapter) else state['scope']
                 # Explicit resume may repair one exact known received review-format
                 # failure; no inferred JSON, source changes or uncertain retry.
@@ -530,6 +567,16 @@ class ResearchFlow:
             case = connection.execute('SELECT status,active_requirement_version,title,data_label FROM cases WHERE id=?', (case_id,)).fetchone()
             status, reason = None, None
             stored_state=read_json(row['state_json'],{})
+            from saqr.storage.working_brief import workspace
+            goal_mode = workspace(self.database, case_id, connection)
+            if goal_mode:
+                from saqr.workflows.goal_runner import research_block
+                block = research_block(self.repository, case_id, stored_state.get('directory_actor_id'), stored_state)
+                if block:
+                    stored_state['goal_waiting_question'] = block['code'] == 'buyer_question'
+                    goal_status = 'paused' if block['code'] in {'buyer_question', 'case_paused'} else 'needs_review'
+                    connection.execute('UPDATE market_research SET status=?,reason=?,state_json=? WHERE case_id=?', (goal_status, block['detail'], json_text(stored_state), case_id))
+                    return {'status': goal_status, 'reason': block['detail']}
             if case['status'] == 'stopped': status, reason = 'stopped', 'The buyer stopped the case.'
             elif case['active_requirement_version'] != row['requirement_version']: status, reason = 'changed', 'The brief changed. Start a current investigation after reviewing the new requirements.'
             elif (stored_state.get('pending') or {}).get('action')!='intake' and not stored_state.get('unified') and stored_state.get('private_processing')!='local-only-v2' and case['data_label']!='development_fixture':
@@ -597,6 +644,15 @@ class ResearchFlow:
         credits = 0 if (kind=='search' and isinstance(self.search,DisabledSearchAdapter) and state.get('directory_actor_id')) or getattr(self.search, 'local', False) or self.reader is not None and kind in {'read','map'} else {'search': 1, 'read': 2, 'map': 5}.get(kind, 0)
         action_input = {**(pending or {'task': 'research_plan'}), 'requirement_version': version,
                         'scope_hash':(state.get('order') or {}).get('confirmed_scope_hash')}
+        if goal_mode:
+            action_input['goal_control_version'] = goal_mode['control_version']
+            action_input['goal_input_version'] = goal_mode['input_version']
+            if request:
+                from saqr.model_service.readiness import require_assistance, AssistanceBlocked
+                try:
+                    require_assistance(self.repository, self.model, case_id, actor=state.get('directory_actor_id'), task=request.task, request=request)
+                except AssistanceBlocked as exc:
+                    return self._stop_before_dispatch(case_id, token, 'needs_review', str(exc))
         local_checkpoint=kind=='search' and order_rules.applies(state)
         if local_checkpoint:credits=0
         if request:
@@ -923,6 +979,13 @@ class ResearchFlow:
                 if order_rules.applies(state) and (result.get('retrieval') and result['retrieval']['context_binding']!=order_rules.binding(self.database,state,connection) or kind!='search' and (pending or {}).get('action')!='intake' and not order_rules.receipt(self.database,case_id,state,connection)):
                     state=latest;status,reason='needs_review','Local information changed during search. Results remain in history; explicitly resume for a fresh query.'
                 current = connection.execute('SELECT status,active_requirement_version FROM cases WHERE id=?', (case_id,)).fetchone()
+                from saqr.storage.working_brief import workspace
+                latest_goal = workspace(self.database, case_id, connection)
+                if latest_goal and (latest_goal['control_state'] != 'active' or latest_goal['input_state'] != 'ready'
+                                    or latest_goal['control_version'] != action_input.get('goal_control_version')
+                                    or latest_goal['input_version'] != action_input.get('goal_input_version')):
+                    state = latest
+                    status, reason = ('paused' if latest_goal['control_state'] == 'paused' else 'needs_review'), 'Case controls or selected inputs changed; late output remains in action history only.'
                 if getattr(self.search,'local',False) and self.search.index.configuration(connection)[0] != state.get('index_config_id'):
                     state=latest;status,reason='changed','Research configuration changed; late evidence retained in action history only.'
                 if reviewing and (state['deadline']<=utc_now() or state.get('model_binding')!=self._model_binding()
@@ -947,6 +1010,8 @@ class ResearchFlow:
                 connection.execute('UPDATE market_research SET status=?,reason=?,state_json=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE case_id=? AND lease_token=?',
                                    (status, reason, json_text(state), utc_now(), case_id, token))
                 self.repository._audit(connection, case_id, 'Market Research Agent', 'research_action_saved', {'action_id': action_id, 'kind': kind, 'status': status})
+                from saqr.workflows.goal_runner import source_changed
+                source_changed(self.repository, connection, case_id, state.get('directory_actor_id'))
         if fresh and intake and status in {'needs_detail', 'prepared'}:
             self.repository.save_automatic_title(case_id, automatic_title, 'research', case['title'])
         if status == 'failed' and result.get('error_type') in {'ValueError', 'ValidationError', 'EvidenceRuleError'}:
@@ -980,6 +1045,13 @@ class ResearchFlow:
                 (datetime.fromisoformat(latest['deadline'])-datetime.now(UTC)).total_seconds()))
             current = connection.execute('SELECT status,active_requirement_version FROM cases WHERE id=?', (case_id,)).fetchone()
             research_version = connection.execute('SELECT requirement_version FROM market_research WHERE case_id=?', (case_id,)).fetchone()[0]
+            from saqr.storage.working_brief import workspace
+            goal_mode = workspace(self.database, case_id, connection)
+            if goal_mode and (goal_mode['control_state'] != 'active' or goal_mode['input_state'] != 'ready'
+                              or goal_mode['control_version'] != action_input.get('goal_control_version')
+                              or goal_mode['input_version'] != action_input.get('goal_input_version')):
+                connection.execute("UPDATE market_research SET status='paused',reason='The sourcing case was paused or its inputs changed before dispatch.',lease_token=NULL,lease_until=NULL WHERE case_id=? AND lease_token=?", (case_id, token))
+                return None
             if current['status'] == 'stopped' or current['active_requirement_version'] != research_version:
                 connection.execute("UPDATE market_research SET status=?,reason='Case changed before execution. Review the current state.',state_json=?,lease_token=NULL,lease_until=NULL WHERE case_id=? AND lease_token=?", ('stopped' if current['status'] == 'stopped' else 'changed',json_text(latest),case_id,token)); return None
             try:

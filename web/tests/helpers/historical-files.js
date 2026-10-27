@@ -17,6 +17,35 @@ const setupPredecessors=JSON.parse(gunzipSync(setupPacked));
 const containers=new Map(),payloads=new Map();
 // These formerly unchanged inputs now have a navigation successor.
 const retainedInputs={
+  "web/tests/working-sheet.test.js": {"file":"docs/history/governance/implementation/five-agent-walkthrough-2026-10-28/phase-page-scroll/before-working-sheet/web/tests/working-sheet.test.js","sha256":"53a462580eb6bbaf57b174e81336a909597146bfb0167998a51fad4706a0fddf"},
+  'web/tests/research-experience.test.js': {file: 'docs/history/governance/implementation/five-agent-walkthrough-2026-10-28/phase-research-chat/before/web/tests/research-experience.test.js', sha256: '4bee287792e16e96a13290200c0c707e572bbcd5e2bedf66559bd557792f8f92'},
+  // Advisory citation guidance has a tested successor; dated approvals keep exact inputs.
+  'tests/integration/test_agent_conversations.py': {file: 'docs/history/governance/implementation/five-agent-walkthrough-2026-10-28/phase-citation-guidance/before/tests/integration/test_agent_conversations.py', sha256: 'fc2eb6d98394c08c3e374496d31457eb35d02f06830d61c12d93253d7eeed5b5'},
+  "web/tests/agent-orbit.test.js": {file: "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-navigation/before/web/tests/agent-orbit.test.js", sha256: "34f012580b03d46e3ba0c8750099e01845c23fadf40cc1b46324b0c8b2d9aa5c"},
+  // Current navigation uses selection rather than expansion; dated approvals retain exact predecessor bytes.
+  "web/src/agents/orbit.css": {file: "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-navigation/before/web/src/agents/orbit.css", sha256: "4194d4018485d30f83fb683b10e21f0922931197afef3f90509df63c0d21e529"},
+  "web/src/agents/orbit.js": {file: "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-navigation/before/web/src/agents/orbit.js", sha256: "3db82ed9d78f63df2780533e1dfad68367b796e97111dbf5cec048bc966ddc71"},
+  "web/src/agents/badges.css": {file: "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-navigation/before/web/src/agents/badges.css", sha256: "55f943207a43be0b8e7b04e10cd226ea0c58762c31ef93a631a6461b2ca07cfa"},
+  // Inline navigation extends the current DOM harness; dated evidence keeps its original input.
+  'web/tests/search-review-fixes.test.js': {file: 'docs/history/governance/implementation/agent-inline-navigation-2026-10-27/before/web/tests/search-review-fixes.test.js', sha256: 'abbf0b48474835b78164091a3c81af557b000a2039138c9ba3b1e99ca11af776'},
+  'web/tests/usage-analyst.test.js': {file: 'docs/history/governance/implementation/brief-completion-lifecycle-2026-10-27/before/web/tests/usage-analyst.test.js', sha256: '0a7bcc453e9287ee12e6be9e921cc9df38ac1c448e999711e9921e797471a034'},
+  // Completed Brief accounting has an approved successor; dated audits retain their exact inputs.
+  'backend/src/saqr/storage/model_usage.py': {file: 'docs/history/governance/implementation/brief-completion-lifecycle-2026-10-27/before/backend/src/saqr/storage/model_usage.py', sha256: 'fcecb4693e557b283c8c944c7de34d6fe72989f3f8411125e597942751b78c4e'},
+  'backend/src/saqr/model_service/receipts.py': {file: 'docs/history/governance/implementation/brief-completion-lifecycle-2026-10-27/before/backend/src/saqr/model_service/receipts.py', sha256: '824aac02dd9c08b9323225b0edac55691d0ace6a0b8ad208e1a9b190df605e56'},
+  // Compact desktop successors preserve the exact inputs of dated reader audits.
+  'web/src/ai-project/host.css': {file: 'docs/history/governance/implementation/brief-four-gaps-2026-10-27/before/web/src/ai-project/host.css', sha256: '42616d9656f5636cd948dbf43ec4a0d07a923a1cf30c19d6e097337ab92df859'},
+  'web/src/ai-project/viewer-shell.css': {file: 'docs/history/governance/implementation/brief-four-gaps-2026-10-27/before/web/src/ai-project/viewer-shell.css', sha256: 'f0c7e4e74b36d17e2365fa0d5928d2fd86e7dd2f7331481338b6d69d4fa79738'},
+
+  // Chat keyboard coverage has an approved goal-first successor; preserve the dated input.
+  "web/tests/chat-polish.test.js": {
+  "file": "docs/history/governance/implementation/brief-ai-setup-2026-10-27/before-chat-entry/web/tests/chat-polish.test.js",
+  "sha256": "449144b12abca8ba7b127a85b03ce3be472e376b4df626b81effde4d06007adf"
+},
+  // The approved Brief transport successor preserves this exact dated provider input.
+  "backend/src/saqr/model_service/providers/openai_compatible.py": {
+  "file": "docs/history/governance/implementation/brief-ai-setup-2026-10-27/before/backend/src/saqr/model_service/providers/openai_compatible.py",
+  "sha256": "1bb202f39548144372a95d014ec69f0e0882075402f5dc1804f4a56313900244"
+},
   "web/tests/map-experience.test.js": {
     "file": "web/tests/fixtures/map-experience-test-before-printed-map.js",
     "sha256": "b2dfdea5b0e99118d3431580b8be42877f3829c6387a4864759b2bf7892cbdc6"
@@ -147,7 +176,18 @@ const retainedInputs={
   "web/src/components/workspace-shell.js": {
     "file": "docs/history/reviews/2026-10-24-native-five-agent-guide/proposed-files/web/src/components/workspace-shell.js",
     "sha256": "a710faebe2ba175895d40e6e5bd118b5d1a7db7f33562ecd33ed1f5ea6458fdd"
-  }
+  },
+  // Exact pre-goal-first inputs for dated evidence; current behavior is tested directly.
+  "backend/src/saqr/contracts/schemas.py": {"file": "docs/history/governance/implementation/goal-first-2026-10-27/before/backend/src/saqr/contracts/schemas.py", "sha256": "c0d721ed0063681d3beb0938bd561ef0114079d631a468c87f3800ec74f50ae5"},
+  "backend/src/saqr/controls/budget.py": {"file": "docs/history/governance/implementation/goal-first-2026-10-27/before/backend/src/saqr/controls/budget.py", "sha256": "f8bb65344859c2248deafce032395d766a4f251d8de639d1b5bb67446d0b7b5b"},
+  "backend/src/saqr/controls/access.py": {"file": "docs/history/governance/implementation/goal-first-2026-10-27/before/backend/src/saqr/controls/access.py", "sha256": "855649b53c627b15b937f96d50dd347f20e060a0045ab8aa511848f1734491cc"},
+  "backend/src/saqr/controls/settings.py": {"file": "docs/history/governance/implementation/goal-first-2026-10-27/before/backend/src/saqr/controls/settings.py", "sha256": "aeef1599c7402051ea7b7078ae0670efa444e7fc06adaaf33babd45620518307"},
+  "backend/src/saqr/workflows/case_flow.py": {"file": "docs/history/governance/implementation/goal-first-2026-10-27/before/backend/src/saqr/workflows/case_flow.py", "sha256": "4f8e8acaa595df483f6fc110672a7e055d4b7bdbf82bbcc3a8132b122b64d547"},
+  "web/src/index.html": {"file": "docs/history/governance/implementation/goal-first-2026-10-27/before/web/src/index.html", "sha256": "0fd8c9f91d51ef477b41cb13d3e52d4d0df9fc9e6a238cacb5290b2cd4648ff2"},
+  "web/src/agents/guide-content.js": {"file": "docs/history/reviews/2026-10-24-native-five-agent-guide/proposed-files/web/src/agents/guide-content.js", "sha256": "f67b23a71218a1a9215799c6859dab0f9f5862746395be30de9e093d85bbfc98"},
+  "backend/src/saqr/workflows/research_report.py": {"file": "docs/history/governance/implementation/goal-first-2026-10-27/before/backend/src/saqr/workflows/research_report.py", "sha256": "cfdc0f68aaf748b8d7c8c625849f6a69738aff4e25d1cb2490a61d1e35a801d3"},
+  "web/tests/unified-research-v2.test.js": {"file": "docs/history/governance/implementation/goal-first-2026-10-27/before/web/tests/unified-research-v2.test.js", "sha256": "adfd50b582dd887a497f2a9a4602d4e9c1359bfb0c3a9b141defa1169b8ea23c"},
+  "backend/src/saqr/controls/local_accounts.py": {"file": "docs/history/governance/implementation/goal-first-local-2026-10-27/before/backend/src/saqr/controls/local_accounts.py", "sha256": "3ddbc6a5407bbcc99a4b18c8aefbad45b3a616fff054c1a56127570a9be66cd8"}
 };
 
 function source(index){

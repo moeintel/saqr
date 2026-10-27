@@ -1,0 +1,107 @@
+{
+  "as_of_dubai": "2026-10-27T15:55:38+04:00",
+  "backend_tests": 2046,
+  "backend_exit": 0,
+  "frontend_tests": 747,
+  "frontend_failed": 0,
+  "syntax": "passed",
+  "build": "passed",
+  "protected_files_exact": 9,
+  "config_id": "config_3c206b715dae49ec",
+  "config_version": 12,
+  "config_unchanged": true,
+  "live_actions_disabled": true,
+  "native_runtime": {
+    "version": 68,
+    "state": "draining"
+  },
+  "original_budget_rows_exact": 231,
+  "actual_model_requests": [
+    {
+      "id": "model_73f2c50ea37345ec",
+      "case_id": "case_c18f28f0d59c48de",
+      "status": "failed",
+      "latency_ms": 847,
+      "input_units": null,
+      "output_units": null,
+      "finish_reason": null,
+      "http_status": 400,
+      "provider_outcome": "request_format_rejected",
+      "usage_state": "unknown"
+    },
+    {
+      "id": "model_a65f4f4ae6a24fc4",
+      "case_id": "case_75d53c2ae01c40a4",
+      "status": "interrupted",
+      "latency_ms": 2982,
+      "input_units": 1787,
+      "output_units": 2843,
+      "finish_reason": "stop",
+      "http_status": 200,
+      "provider_outcome": "response",
+      "usage_state": "reported"
+    },
+    {
+      "id": "model_b4d3d2a3ee74436b",
+      "case_id": "case_75d53c2ae01c40a4",
+      "status": "failed",
+      "latency_ms": 35014,
+      "input_units": null,
+      "output_units": null,
+      "finish_reason": null,
+      "http_status": 200,
+      "provider_outcome": "timeout_generating_reasoning",
+      "usage_state": "unknown"
+    }
+  ],
+  "uncertain_operation": [
+    {
+      "id": "operation_764def3720cf40e380502470e7a70f21",
+      "case_id": "case_75d53c2ae01c40a4",
+      "attempt_id": "model_b4d3d2a3ee74436b",
+      "state": "uncertain"
+    }
+  ],
+  "chat_first_message_created_case": "PR-031",
+  "ai_end_to_end": "NOT COMPLETE: authenticated IFM views expose no exact timeout completion record; provider confirmation remains required",
+  "provider_status_reads": "Three GET endpoints returned HTTP 404; no model retry was made",
+  "services": {
+    "api": {
+      "pid": 59207,
+      "log": "api.log"
+    },
+    "research": {
+      "pid": 59208,
+      "log": "research.log"
+    },
+    "retrieval": {
+      "pid": 59209,
+      "log": "retrieval.log"
+    }
+  },
+  "screenshots_root": "/Users/moe/.codex/visualizations/2026/10/27/saqr-brief-chat-ai-repair/",
+  "document_publication_tests": 23,
+  "browser": {
+    "entry_primary_action": "Send",
+    "first_message_saved_case": "PR-031",
+    "open_dialogs": 0,
+    "horizontal_overflow": false,
+    "composer_inside_viewport": true,
+    "enter_sends_shift_enter_newline": true
+  },
+  "source_files_reviewed": 23,
+  "provider_dashboard_review": {
+    "signed_in": true,
+    "browser": "Codex in-app browser",
+    "views_reviewed": [
+      "Dashboard",
+      "Settings",
+      "API Keys management"
+    ],
+    "exact_request_record_available": false,
+    "account_or_credential_changes": false,
+    "additional_model_requests": 0,
+    "native_recovery_or_restart": false,
+    "checked_at": "2026-10-27T15:55:38+04:00"
+  }
+}

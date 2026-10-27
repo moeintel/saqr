@@ -138,7 +138,7 @@ def test_role_guidance_uses_the_next_two_material_questions_and_keeps_authority(
         before = repository.get_case_view(case)
         turn = converse(repository, model, case, role, {'message': 'Events companies', 'request_key': role+'-guidance'})
         request = model.requests[-1]
-        assert request.prompt_version == 'agent-conversation-v2'
+        assert request.prompt_version == 'agent-conversation-v3'
         assert ROLE_GUIDANCE[role] in request.prompt
         assert 'at most two short questions' in request.prompt
         assert 'repeat details already supplied' in request.prompt
@@ -180,3 +180,24 @@ def test_case_list_exposes_chat_metadata_without_message_content_or_new_model_ca
     assert 'Private reply marker' not in str(summaries)
     assert 'Unique conversation message marker' not in str(summaries)
     assert model.calls == calls
+
+
+def test_conversation_prompt_names_exact_citation_allowlist_without_widening_it(repository):
+    import json
+    from saqr.workflows.agent_conversation import conversation_request
+    case = create_case(repository)
+    request, allowed = conversation_request(repository, case, 'qualification', 'What evidence is missing?', None)
+    payload = json.loads(request.prompt.split('\n', 1)[1])
+    assert payload['case']['allowed_citation_ids'] == sorted(allowed) == []
+    assert 'empty source_ids array' in request.prompt
+    assert 'working fact ID' in request.prompt
+    assert 'do not establish supplier capability' in request.prompt
+    assert request.max_output_tokens == 1024
+    assert request.timeout_seconds == 35
+    assert request.prompt_version == 'agent-conversation-v3'
+    # Invalid citations are still rejected, never repaired or removed.
+    model = ReplayModelService({'agent_conversation': {'reply': 'Unsupported', 'source_ids': [case]}})
+    turn = converse(repository, model, case, 'qualification', {'message': 'Explain the missing evidence', 'request_key': 'invalid-citation'})
+    assert turn['status'] == 'failed'
+    assert 'unavailable source' in turn['error']
+    assert not turn['reply']

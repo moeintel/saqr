@@ -276,3 +276,13 @@ test('pagination clears the old inspector and read errors retain honest unavaila
  await h.handleUsageClick(h.control({usageAction:'next'}));assert.equal(h.state.usageOffset,12);assert.equal(h.state.usageSelected,null);
  api.modelUsage=async()=>{throw Error('Offline');};await h.handleUsageClick(h.control({usageAction:'refresh'}));assert.equal(h.state.usageData,null);assert.equal(h.state.usageLoading,false);assert.match(h.nodes['secondary-workspace'].innerHTML,/Usage records are unavailable/);assert.equal(h.document.activeElement.dataset.usageAction,'refresh');
 });
+
+test('verified Brief completion explains the retained interruption history without a failed badge',()=>{
+ const changed=structuredClone(data),saved={...call,status:'succeeded',error:null,input_units:120,output_units:45,usage_state:'reported',interrupted_at:'2026-10-27T12:00:00Z',application_recovery:'saved_preparation_and_verified_receipt'};
+ changed.calls=[saved];changed.selected=saved;changed.lineage=[saved];changed.totals={...changed.totals,calls:1,failed:0,reported:1,unknown:0,partial:0};
+ const html=renderUsageAnalyst({data:changed,selectedId:saved.id});
+ assert.match(html,/Completion was verified from the saved preparation and its original usage receipt/);
+ assert.match(html,/earlier interruption entry remains in history/);
+ assert.doesNotMatch(html,/owning process ended before this work finished|<span class="failed">/);
+ assert.match(html,/<span class="completed">Completed<\/span>/);
+});

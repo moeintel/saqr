@@ -1,0 +1,14 @@
+{
+  "commands": [
+    "node --check web/src/app.js",
+    "node --test web/tests/refresh-edit-custody.test.js web/tests/refresh-navigation.test.js web/tests/ai-assistance-setup.test.js web/tests/agent-navigation.test.js web/tests/portfolio-navigation.test.js"
+  ],
+  "exit_code": 0,
+  "tests_passed": 45,
+  "tests_failed": 0,
+  "new_focused_tests": 4,
+  "native_calls_by_agent": 0,
+  "native_writes": 0,
+  "model_requests": 0,
+  "restart": false
+}

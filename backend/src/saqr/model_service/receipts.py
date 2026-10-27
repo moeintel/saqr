@@ -149,6 +149,7 @@ class UsageReceipts:
                     expected = self.repository.database.fetch_all("SELECT id FROM model_calls WHERE accounting_version=2 AND usage_receipt_sha256 IS NOT NULL")
                     if any(row['id'] not in verified_ids for row in expected):
                         raise AccountingUnavailable('A saved usage receipt is missing from the archive')
+                self._recover_applied_briefs()
                 from saqr.storage.model_usage import recover_interrupted, recover_pending_work
                 recover_interrupted(self.repository)
                 missing = self.repository.database.fetch_one('''SELECT COUNT(*) n FROM model_calls
@@ -167,3 +168,47 @@ class UsageReceipts:
             if isinstance(exc, AccountingUnavailable):
                 raise
             raise AccountingUnavailable('Usage accounting recovery failed; review required') from exc
+
+    def _recover_applied_briefs(self):
+        """Correct old missing acknowledgements, with original receipts and exit proof.
+
+        The receipt lock is held. Ordinary recovery reads no extra receipt unless
+        a completed Brief has exact native application evidence and an exited owner.
+        """
+        from saqr.model_service.lifecycle import owner_has_exited
+        from saqr.storage.model_usage import brief_completion_proof
+        db = self.repository.database
+        if not db.fetch_one("SELECT name FROM sqlite_master WHERE type='table' AND name='sourcing_preparations'"):
+            return  # Existing predecessor-schema accounting remains compatible.
+        candidates = db.fetch_all("""SELECT * FROM model_calls WHERE status IN ('returned','interrupted')
+            AND origin='case_assistance' AND agent='brief' AND task='intake'
+            AND (error IS NULL OR (status='interrupted' AND error='interrupted'))""")
+        for row in candidates:
+            if not self.repository.allows_case(row['case_id']):
+                continue
+            with db.read_snapshot() as con:
+                proof = brief_completion_proof(con, row)
+            if not proof or not owner_has_exited(db.path, row['execution_owner_id']):
+                continue
+            if not re.fullmatch(r'model_[a-zA-Z0-9_]+', row['id']):
+                raise AccountingUnavailable('Invalid preparation attempt identity')
+            path = self.path / (row['id'] + '.json')
+            raw = path.read_bytes()
+            receipt, digest = json.loads(raw), hashlib.sha256(raw).hexdigest()
+            if (receipt.get('attempt_id') != row['id'] or receipt.get('status') != 'returned'
+                    or digest != row['usage_receipt_sha256']):
+                raise AccountingUnavailable('Completed preparation lacks its original returned receipt')
+            self.apply(receipt, digest)  # Full original metadata/fingerprint verification; no usage rewrite.
+            with db.transaction() as con:
+                current = dict(con.execute('SELECT * FROM model_calls WHERE id=?', (row['id'],)).fetchone())
+                if (current['status'] not in {'returned', 'interrupted'} or current['error'] not in (None, 'interrupted')
+                        or not brief_completion_proof(con, current)):
+                    continue
+                if (current['usage_receipt_sha256'] != digest or current['request_fingerprint'] != receipt['request_fingerprint']
+                        or not owner_has_exited(db.path, current['execution_owner_id'])):
+                    raise AccountingUnavailable('Preparation recovery basis changed')
+                con.execute("UPDATE model_calls SET status='succeeded',error=NULL WHERE id=?", (row['id'],))
+                self.repository._audit(con, row['case_id'], 'Model Service', 'brief_model_outcome_recovered',
+                    dict(attempt_id=row['id'], **proof, previous_status=current['status'], previous_error=current['error'],
+                         previous_interrupted_at=current['interrupted_at'], status='succeeded',
+                         basis='saved_preparation_and_verified_receipt', execution_owner_id=current['execution_owner_id']))

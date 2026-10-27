@@ -1,0 +1,9 @@
+# Local goal-first activation · bounded successor
+
+User authorization: “Finish the pending local backup, migration, restart and goal-first activation autonomously. Keep all live actions disabled and show the updated app inside Codex browser.” This supersedes the previous operational exclusions only for this local upgrade. No new role grants, general administration, paid inference, live acquisition, correspondence, purchases, private external sharing or wider deployment.
+
+Before: migrations 030, active configuration 11, goal-first false, runtime drained. Moe has Buyer, Data Owner, Operator and Release Owner, without Workspace Administrator/config:draft. The first maintenance preflight rejected config:draft before changing drain or processes. Existing owner activation permits research settings only; it cannot change the goal-first flag.
+
+After: extend that existing CLI with activate-goal-first, taking only a strict enable/disable value, current configuration ID and reason. Verify OS ownership and current schema; require current Operator and Release Owner permissions, drained native state and no active/uncertain capacity or leases. Create and validate a version through the existing service. At activation's write boundary recheck the current identity, roles, drain, CAS and that every configuration field except goal_first_entry is unchanged, with every external live gate disabled. Audit the specific local goal-first activation. Grant no role, case or record access.
+
+Required representations: the two existing controls modules, focused synthetic command tests, backend CLI reference and current runbook/architecture/status. Operational evidence is sanitized here; all native backups/configuration/receipts stay in an owned private directory outside Git. Earlier delivered source and protected locks remain preserved. No optional UI/navigation/proposal/branding change.

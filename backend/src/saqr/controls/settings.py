@@ -120,6 +120,10 @@ class SettingsService:
             return self.default_session_minutes
         return OperatingConfigInput.model_validate(read_json(row["config_json"])).session_minutes
 
+    def goal_first_enabled(self) -> bool:
+        row = self.database.fetch_one("SELECT config_json FROM operating_config_versions WHERE status='active' ORDER BY version DESC LIMIT 1")
+        return bool(row and OperatingConfigInput.model_validate(read_json(row['config_json'])).goal_first_entry)
+
     def ensure_initial_config(self, principal_id: str) -> None:
         now = utc_now()
         with self.database.transaction() as connection:
@@ -244,7 +248,8 @@ class SettingsService:
         )
         return self.configuration(config_id)
 
-    def activate(self, config_id: str, principal_id: str, *, expected_active_id: str | None = None, local_owner: bool = False) -> dict[str, Any]:
+    def activate(self, config_id: str, principal_id: str, *, expected_active_id: str | None = None, local_owner: bool = False, goal_first_only: bool = False) -> dict[str, Any]:
+        if goal_first_only and not local_owner:raise PermissionError('Goal-first maintenance requires the local OS-owner boundary')
         current = self.configuration(config_id)
         if current["status"] != "validated" or not current["validation"]["valid"]:
             raise ValueError("Validate this configuration successfully before activation")
@@ -259,6 +264,11 @@ class SettingsService:
                 require_current_schema(self.database,connection=connection)
                 if not connection.execute("SELECT 1 FROM principals p JOIN local_credentials l ON l.principal_id=p.id WHERE p.id=? AND p.issuer=? AND p.status='active'",(principal_id,LOCAL_ISSUER)).fetchone():
                     raise ValueError('Local account changed before activation')
+                if goal_first_only:
+                    from saqr.controls.local_accounts import require_goal_first_activation
+                    active=connection.execute("SELECT config_json FROM operating_config_versions WHERE status='active' ORDER BY rowid DESC LIMIT 1").fetchone()
+                    if not active:raise ValueError('An active configuration is required')
+                    require_goal_first_activation(self.database,principal_id,OperatingConfigInput.model_validate(read_json(active['config_json'])),OperatingConfigInput.model_validate(current['config']),connection)
             from saqr.storage.supplier_index import SupplierIndex
             index_config = OperatingConfigInput.model_validate(current['config']).integrations.supplier_index
             # An activated source list replaces the prior access set atomically.
@@ -278,5 +288,5 @@ class SettingsService:
             )
             if local_owner:
                 from saqr.controls.local_accounts import LocalAccounts
-                LocalAccounts._audit(connection,principal_id,'local_research_activated',f'Local OS owner; previous={expected_active_id}; configuration={config_id}; no role, case or directory grants')
+                LocalAccounts._audit(connection,principal_id,'local_goal_first_activated' if goal_first_only else 'local_research_activated',f'Local OS owner; previous={expected_active_id}; configuration={config_id}; no role, case or directory grants')
         return self.configuration(config_id)

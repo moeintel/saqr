@@ -1,0 +1,38 @@
+{
+  "native_migration": "034_goal_first_controls",
+  "operating_configuration": 12,
+  "goal_first_entry": true,
+  "runtime": "accepting",
+  "critical_native_tables_unchanged": [
+    "cases",
+    "requirement_versions",
+    "authority_versions",
+    "workspace_roles",
+    "case_access",
+    "directory_grants",
+    "local_credentials",
+    "budget_reservations",
+    "model_calls",
+    "index_sources"
+  ],
+  "migration_old_tables_preserved": 96,
+  "cases_preserved": 26,
+  "model_calls": 198,
+  "new_model_calls": 0,
+  "uncertain_charge_reservations_preserved": 46,
+  "case_runs_created": 0,
+  "legacy_cases_enrolled": 0,
+  "outbox_items": 0,
+  "all_live_gates_disabled": true,
+  "local_readiness": true,
+  "remote_provider": "not probed",
+  "new_roles_or_grants": false,
+  "services": [
+    "api",
+    "research",
+    "retrieval"
+  ],
+  "collection_and_case_delivery_workers": "stopped",
+  "codex_browser_native_url": "http://127.0.0.1:4310/?view=desk",
+  "goal_first_entry_opened_without_creating_a_case": true
+}

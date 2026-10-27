@@ -199,6 +199,8 @@ def create_app(
             return ('config:draft',None)
         if path == "/api/cases":
             return ("cases:create" if method == "POST" else "cases:list", None)
+        if path == '/api/sourcing-tasks':
+            return 'cases:create', None
         if path.startswith("/api/portfolio") or path == "/api/search":
             return "cases:list", None
         if path in {"/api/authority-template", "/api/intake/interpret"}:
@@ -260,6 +262,8 @@ def create_app(
             case_id, suffix = match.group(1), match.group(2) or ""
             if suffix.startswith('provider-data') and method!='GET':
                 return 'data:approve',case_id
+            if suffix in {'working-brief/decisions', 'working-brief/confirm', 'working-brief/control', 'working-brief/research-scope', 'working-brief/recover-preparation'} and method != 'GET':
+                return 'case:control',case_id
             if method == "GET":
                 return "case:view", case_id
             if suffix.startswith('operating-budget/') or suffix in {"authority", "requirements", "category", "stop", "agents/research/start", "agents/research/prepare", "agents/research/control"}:
@@ -362,6 +366,10 @@ def create_app(
 
         request.state.principal = principal
         request.state.permission = permission
+        from saqr.api.goal_first import guarded_goal_action
+        goal_block = guarded_goal_action(database, request.method, path)
+        if goal_block:
+            return JSONResponse(status_code=409, content={'code': 'goal_action_blocked', 'detail': goal_block})
         if request.method not in {"GET", "HEAD", "OPTIONS"} or permission in {
             "recovery:run", "admin:manage", "release:activate"
         }:
@@ -654,6 +662,7 @@ def create_app(
             "mailbox": "sandbox",
             "search": {"provider": getattr(flow.search, "provider", type(flow.search).__name__), "configured": type(flow.search).__name__ != "DisabledSearchAdapter"},
             "external_actions": "disabled",
+            "goal_first_entry": settings.goal_first_enabled(),
             "research_categories": catalogue.names(),
             "validated_scope": {
                 "category": declared_scope["category"],
@@ -1254,6 +1263,10 @@ def create_app(
         view = repository.get_case_view(case_id)
         view['ai_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id)
         view['research_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id, task='research_intake')
+        from saqr.workflows.goal_runner import GoalRunner
+        view['goal_first'] = GoalRunner(flow).project(case_id, request.state.principal.id, view)
+        if view['goal_first'] is not None:
+            view['brief_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id, task='intake')
         return view
 
     @app.put("/api/cases/{case_id}/requirements")
@@ -1271,8 +1284,9 @@ def create_app(
 
     @app.post("/api/cases/{case_id}/documents", status_code=201)
     async def upload_document(
-        case_id: str, repository: Repo, file: UploadFile = File(...),
+        case_id: str, repository: Repo, request: Request, file: UploadFile = File(...),
         agent: Stage | None = Query(default=None), supplier_id: str | None = Query(default=None),
+        request_key: str | None = Query(default=None, min_length=3, max_length=160),
     ) -> dict[str, Any]:
         if repository.require_case(case_id)["status"] == "stopped":
             raise ValueError("Stopped cases cannot upload documents")
@@ -1308,10 +1322,30 @@ def create_app(
             text, pages = '', []
             status = f'unreadable: {type(exc).__name__}. Upload a valid text-bearing document.'
         now = utc_now()
-        repository.database.execute(
+        with repository.database.transaction() as con:
+            current_actor = access.get_principal(request.state.principal.id)
+            if not access.permits(current_actor, 'case:operate', case_id)[0]:
+                destination.unlink(missing_ok=True)
+                raise PermissionError('Case access changed during upload')
+            if con.execute('SELECT status FROM cases WHERE id=?', (case_id,)).fetchone()[0] == 'stopped':
+                destination.unlink(missing_ok=True)
+                raise ValueError('The buyer stopped this case during upload')
+            if request_key:
+                prior = con.execute('SELECT * FROM documents WHERE case_id=? AND upload_request_key=?', (case_id, request_key)).fetchone()
+                if prior:
+                    destination.unlink(missing_ok=True)
+                    if (prior['sha256'] != digest.hexdigest() or prior['filename'] != (file.filename or safe_name)
+                            or prior['media_type'] != (file.content_type or 'application/octet-stream')
+                            or prior['agent'] != agent or prior['supplier_id'] != supplier_id):
+                        from saqr.storage.working_brief import BriefConflict
+                        raise BriefConflict('This upload key belongs to a different file or destination')
+                    return {'id': prior['id'], 'filename': prior['filename'], 'sha256': prior['sha256'],
+                            'extraction_status': prior['extraction_status'], 'text_preview': prior['extracted_text'][:800],
+                            'agent': prior['agent'], 'supplier_id': prior['supplier_id'], 'page_count': len(read_json(prior['pages_json'], []))}
+            con.execute(
             """INSERT INTO documents(
-                id,case_id,filename,media_type,storage_path,sha256,extracted_text,extraction_status,created_at,pages_json,agent,supplier_id
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)""",
+                id,case_id,filename,media_type,storage_path,sha256,extracted_text,extraction_status,created_at,pages_json,agent,supplier_id,upload_request_key
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (
                 document_id,
                 case_id,
@@ -1322,16 +1356,17 @@ def create_app(
                 text,
                 status,
                 now,
-                json_text(pages), agent, supplier_id,
+                json_text(pages), agent, supplier_id, request_key,
             ),
         )
-        repository.audit(
-            case_id,
-            "buyer",
-            "document_uploaded",
-            {"document_id": document_id, "filename": file.filename, "status": status},
-        )
-        repository.wake_run(case_id)
+            repository._audit(con, case_id, request.state.principal.id, 'document_uploaded',
+                              {'document_id': document_id, 'filename': file.filename, 'status': status})
+            from saqr.storage.working_brief import workspace
+            goal_state = workspace(repository.database, case_id, con)
+            if goal_state:
+                con.execute("UPDATE working_briefs SET input_state='awaiting_inputs',input_version=input_version+1,updated_at=? WHERE case_id=?", (utc_now(), case_id))
+        if not goal_state:
+            repository.wake_run(case_id)
         return {
             "id": document_id,
             "filename": file.filename,
@@ -1369,7 +1404,11 @@ def create_app(
 
     @app.post('/api/cases/{case_id}/agents/research/start')
     def start_research(case_id: str, payload: ResearchStart, background_tasks: BackgroundTasks, workflow: Flow, request: Request):
-        result = workflow.research.start(case_id, payload.model_dump(), principal_id=request.state.principal.id)
+        body = payload.model_dump()
+        from saqr.storage.working_brief import workspace
+        if workspace(database, case_id):
+            body['automatic_public'] = False
+        result = workflow.research.start(case_id, body, principal_id=request.state.principal.id)
         if result['status'] in {'queued', 'running'}:
             background_tasks.add_task(workflow.research.drive, case_id)
         return result
@@ -1561,6 +1600,8 @@ def create_app(
     def run_recovery(repository: Repo) -> dict[str, Any]:
         return recover(repository, app.state.mailbox)
 
+    from saqr.api.goal_first import install_goal_first_routes
+    install_goal_first_routes(app)
     from saqr.api.documentation import install_documentation_routes
     web_files = StaticFiles(directory=static_path) if static_path.exists() else None
     install_documentation_routes(

@@ -1,0 +1,7 @@
+# Truthful Settings connection setup labels
+
+The parent explicitly authorizes correcting the native browser copy defect under the user's autonomous truthfulness/UI audit. Before: Workspace status and Connected services map integration.active to Available/Unavailable; native administration_snapshot actually defines model.active as model.configured and discovery.active as adapter class presence. No current service probe or use permission follows. The connected-service subtitle also says Runtime adapter available.
+
+After: label the same setup state Configured/Not configured, with an explicit configured boolean taking precedence when supplied, otherwise retaining the existing native adapter-presence signal. Match status tone and subtitle to that setup state. Retain Replay only/Replay disabled and Sandbox only; distinguish configuration from permission and quality in contextual copy. No actual saved-data availability labels are changed.
+
+Affected representations: shared Settings connection helper, the two existing card surfaces and their short related contextual wording, focused existing/new tests and this checkpoint. No backend/API contract, native reads/permissions/state, probe, operation, accounting, model request, live collection, supplier message, purchase, sharing, restart or deployment change. Exact predecessors are preserved before editing; parent owns browser verification/current documentation sync.

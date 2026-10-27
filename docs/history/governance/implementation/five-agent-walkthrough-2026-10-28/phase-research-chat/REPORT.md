@@ -1,0 +1,5 @@
+# Research blocking reason in chat · completed source checkpoint
+
+A retained native terminal/paused/changed Research reason appears as one escaped assistant status message in the existing conversation. A pre-dispatch block therefore explains the actual saved reason where the buyer is reading, rather than relying on the secondary work pane. Stored conversation, native status, original deadlines/allowances and accounting remain unchanged. No retry, expander, supplier contact or execution authority is introduced.
+
+CHECKS.json records the existing 11-test phase-associated rendering run and final coordinated verification. Later intake/readiness/deadline repairs are separate backend successors and remain subject to their own native guards; this rendering phase does not imply that a blocked native investigation completed. Exact before bytes, current hashes and checkpoint-to-current diff are retained. No additional test, source edit, native/model operation, runtime change or live effect was performed during artifact finalization.

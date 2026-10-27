@@ -1,0 +1,28 @@
+/* Outer desktop geometry is shared with the app in components/workspace-shell.css. */
+@media screen { .project-frame { min-width:1200px; } }
+
+/* Desktop correction: fit the real viewport rather than forcing a 1200px canvas. */
+@media screen and (min-width:961px) {
+  body.global-view { min-width:0; }
+  .project-frame { min-width:0; max-width:100%; }
+  #main-content .project-a4-sheet-body > h2[data-proposal-level="2"] { padding-inline:0; width:100%; min-width:0; }
+}
+
+/* Reference destinations share the existing desktop tile grid. */
+@media screen { .sourcing-workspace[data-project-square-shell="a4"] .sourcing-header .sourcing-header-details > .sourcing-header-actions:has(.project-reference-links) .sourcing-tabs { display:contents!important; } }
+.sourcing-header-actions .project-reference-links { display:contents; }
+.sourcing-header-actions .project-reference-tile {
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  width:64px; height:64px; min-width:0; padding:4px 2px; gap:2px;
+  border:1px solid color-mix(in srgb,var(--sourcing-rule) 76%,var(--sourcing-accent) 24%);
+  border-radius:3px; background:color-mix(in srgb,var(--paper-strong,#fbf9f4) 92%,var(--sourcing-accent) 8%);
+  color:var(--sourcing-body,#2b2d2f); font:400 11px/1.2 var(--sans,system-ui,sans-serif);
+  text-align:center; text-decoration:none;
+}
+.sourcing-header-actions .project-reference-tile:first-child { grid-column:2; grid-row:2; }
+.sourcing-header-actions .project-reference-tile:last-child { grid-column:3; grid-row:2; }
+.sourcing-header-actions .project-reference-tile span { color:var(--sourcing-muted,#6d6b67); font-size:11px; }
+.sourcing-header-actions .project-reference-tile strong { font-weight:600; }
+.sourcing-header-actions .project-reference-tile:hover { border-color:var(--sourcing-accent,#742d3e); background:color-mix(in srgb,var(--paper-strong,#fbf9f4) 82%,var(--sourcing-accent) 18%); }
+.sourcing-header-actions .project-reference-tile:focus-visible { outline:2px solid var(--sourcing-accent,#742d3e); outline-offset:3px; }
+@media print { .project-reference-links { display:none!important; } }

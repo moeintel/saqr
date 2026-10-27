@@ -1,0 +1,580 @@
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -85,10 +85,7 @@
+   const content=renderBriefWork(work),stamp=JSON.stringify([work.steps,work.active,work.failed]);
+   const thread=root.closest('.goal-chat-thread'),follow=thread&&thread.scrollHeight-thread.scrollTop-thread.clientHeight<64;
+   if(root.dataset.stamp!==stamp){
+-    const wasOpen=root.querySelector('details')?.open;
+     root.innerHTML=content;root.dataset.stamp=stamp;
+-    const trail=root.querySelector('details');
+-    if(work.active&&wasOpen===false&&trail)trail.open=false;
+     if(follow)thread.scrollTop=thread.scrollHeight;
+   }
+   else {const elapsed=root.querySelector('time');if(elapsed)elapsed.textContent=work.elapsed+'s';}
+@@ -694,7 +691,7 @@
+   if(panel&&(reveal||top<headerBottom||top>window.innerHeight/2||(inlineAgentCase()&&rect.bottom>window.innerHeight))) {
+     target.scrollIntoView({block:'start',behavior:motionIsReduced()?'auto':'smooth'});
+   }
+-  $(sourcingEntryOpen()?'goal-input':inlineAgentCase() ? "agent-heading" : state.agentEntry==='new' ? "agent-start-message" : "agent-start-heading")?.focus({preventScroll:true});
++  $(sourcingEntryOpen()?'goal-input':inlineAgentCase() ? "agent-heading" : state.agentEntry==='cases' ? 'agent-existing-case-search' : state.agentEntry==='new' ? "agent-start-message" : "agent-start-heading")?.focus({preventScroll:true});
+ }
+ async function startAgentTask(form,button) {
+   const values=new FormData(form);
+@@ -738,23 +735,19 @@
+   const slot=$('agent-new-conversation-slot'),panel=$('command-agent-panel');
+   if(!slot||stage!==state.deskAgent||inlineAgentCase())return;
+   if(!$('agent-start-message')&&!canNavigate())return;
+-  saveAgentStartDraft();
+-  state.agentEntry='new';panel.dataset.entry='new';
+-  const picker=$('agent-existing-case-slot');
+-  if(picker)picker.hidden=true;
+-  panel.querySelector('.agent-lobby-actions [data-agent-existing]')?.setAttribute('aria-expanded','false');
+-  if(!$('agent-start-message'))slot.innerHTML=renderAgentNewConversation(stage);
++  saveAgentStartDraft();const fromCases=state.agentEntry==='cases';
++  state.agentEntry='new';
++  if(fromCases)renderDeskAgent();
++  else {
++    panel.dataset.entry='new';slot.hidden=false;
++    if(!$('agent-start-message'))slot.innerHTML=renderAgentNewConversation(stage);
++  }
+   restoreAgentStartDraft();updateUrl('push');
+   $('agent-start-message')?.focus({preventScroll:true});
+ }
+-function toggleAgentPicker(stage) {
+-  const picker=$('agent-existing-case-slot'),panel=$('command-agent-panel');
+-  if(!picker||stage!==state.deskAgent||inlineAgentCase()||!canNavigate())return;
+-  saveAgentStartDraft();state.agentEntry='lobby';panel.dataset.entry='lobby';
+-  picker.hidden=!picker.hidden;
+-  const trigger=panel.querySelector('.agent-lobby-actions [data-agent-existing]');
+-  trigger?.setAttribute('aria-expanded',String(!picker.hidden));
+-  (!picker.hidden?$('agent-existing-case-search'):trigger)?.focus({preventScroll:true});
++async function toggleAgentPicker(stage) {
++  if(stage!==state.deskAgent)return;
++  return openAgentConversations(stage,{entry:'cases'});
+ }
+ function syncAgentCanvas() {
+   syncSourcingEntry();
+@@ -764,7 +757,6 @@
+   if(frame){frame.dataset.agentView=expanded?'workspace':'roster';if(!frame.dataset.agentMotion)syncAgentNetwork(frame);}
+   for(const button of desk.querySelectorAll('.staff-badge [data-desk-agent]')) {
+     const selected=button.dataset.deskAgent===state.deskAgent;
+-    button.setAttribute('aria-expanded',String(selected&&expanded));
+     const name=AGENTS.find(agent=>agent.stage===button.dataset.deskAgent).name;
+     button.setAttribute('aria-current',String(selected&&expanded));
+     button.setAttribute('aria-label',`${selected?(expanded?'Current':'Resume'):'Open'} ${name} workspace`);
+@@ -779,13 +771,14 @@
+   $('agent-roster-heading')?.focus({preventScroll:true});
+   if(!transition)desk.querySelector('.command-specialists')?.scrollIntoView({block:'start',behavior:motionIsReduced()?'auto':'smooth'});
+ }
+-async function openAgentConversations(stage,{reveal=false}={}) {
++async function openAgentConversations(stage,{reveal=false,entry='lobby'}={}) {
+   if(!canNavigate())return;
+   saveAgentStartDraft();const epoch=++state.openEpoch;
+   const transition=stage!==state.deskAgent?await foldAgentWorkspace({target:stage}):null;
+   try {
+     if(epoch!==state.openEpoch)return;
+-    state.deskAgent=stage;state.agentEntry='lobby';state.agentRosterVisible=false;state.agentBadgeDetail=null;
++    if(entry==='cases')state.deskMode='recorded';
++    state.deskAgent=stage;state.agentEntry=entry;state.agentRosterVisible=false;state.agentBadgeDetail=null;
+     state.current=null;state.supplier=null;state.dirty=false;
+     showPage('desk');renderDeskAgent();updateUrl('push');await transition?.open();
+     if(epoch===state.openEpoch)focusAgentWorkspace({reveal:reveal&&!transition});
+@@ -942,8 +935,7 @@
+   if(source==='badge'&&state.deskMode==='recorded'&&!state.agentRosterVisible&&AGENTS.some(agent=>agent.stage===state.deskAgent))source='strip';
+   if(stage===state.deskAgent) {
+     if(state.agentRosterVisible){const transition=await foldAgentWorkspace({target:stage});try{state.agentRosterVisible=false;syncAgentCanvas();await transition?.open();focusAgentWorkspace({reveal:!transition});}finally{transition?.cancel();}return;}
+-    if(source==='badge')collapseAgentWorkspace();
+-    else if(source==='map')focusAgentWorkspace({reveal:true});
++    if(source==='map')focusAgentWorkspace({reveal:true});
+     return;
+   }
+   if(source==='badge')return openAgentConversations(stage,{reveal:true});
+@@ -1219,7 +1211,7 @@
+       if (state.deskMode !== "recorded") params.set("mode", state.deskMode);
+       if (state.deskRegion !== "all") params.set("map_region", state.deskRegion);
+       if (state.deskAgent !== "all") params.set("agent", state.deskAgent);
+-      if (state.deskAgent !== "all" && state.agentEntry === "new") params.set("entry","new");
++      if (state.deskAgent !== "all" && ["new","cases"].includes(state.agentEntry)) params.set("entry",state.agentEntry);
+       if (state.deskCase !== "all") params.set("selected_case", state.deskCase);
+       if (state.filter !== "All") params.set("map_state", state.filter);
+     }
+@@ -1282,7 +1274,7 @@
+   const legacyMap=params.get('view')==='desk' && /^[A-Z]/.test(params.get('region')||'');
+   state.deskRegion=params.get('map_region')||(legacyMap?params.get('region'):null)||'all';
+   state.agentRosterVisible=false;
+-  state.deskAgent=params.get('agent')||'all';state.agentEntry=params.get('entry')==='new'?'new':'lobby';
++  state.deskAgent=params.get('agent')||'all';state.agentEntry=['new','cases'].includes(params.get('entry'))?params.get('entry'):'lobby';
+   state.deskCase=params.get('selected_case')||'all';
+   state.filter=validDeskFilter(params.get('map_state')||(params.get('view')==='desk'?params.get('state'):null));
+   restoreSearch(params.get('q')||'',{data_class:params.get('data_class')||'recorded',region:legacyMap?null:params.get('region'),stage:params.get('stage'),state:params.get('view')==='desk'&&['All','Needs you','In progress','Ready','Waiting'].includes(params.get('state'))?null:params.get('state')});
+@@ -2784,8 +2776,7 @@
+       toggleAgentStart(control.dataset.agentNew);return;
+     }
+     if(control.dataset.agentExisting) {
+-      if(inlineAgentCase())await openAgentConversations(control.dataset.agentExisting);
+-      toggleAgentPicker(control.dataset.agentExisting);return;
++      await openAgentConversations(control.dataset.agentExisting,{entry:'cases'});return;
+     }
+     if (control.dataset.agentInfo) {
+       const stage=control.dataset.infoAgent;
+@@ -3032,7 +3023,7 @@
+     if (state.busy) return;
+     const changed = goalProjectionSignature(fresh.goal_first)!==goalProjectionSignature(state.current.goal_first) || JSON.stringify(fresh.ai_assistance)!==JSON.stringify(state.current.ai_assistance) || JSON.stringify(fresh.research_assistance)!==JSON.stringify(state.current.research_assistance) || JSON.stringify(fresh.agent_conversations) !== JSON.stringify(state.current.agent_conversations) || (state.current.goal_first?goalResearchSignature(fresh.research)!==goalResearchSignature(state.current.research):JSON.stringify(fresh.research)!==JSON.stringify(state.current.research)) || fresh.context_fingerprint !== state.current.context_fingerprint || JSON.stringify(fresh.run) !== JSON.stringify(state.current.run) || fresh.latest_decision_package?.id !== state.current.latest_decision_package?.id || JSON.stringify(fresh.drafts) !== JSON.stringify(state.current.drafts) || JSON.stringify(fresh.messages) !== JSON.stringify(state.current.messages) || JSON.stringify(fresh.quotations) !== JSON.stringify(state.current.quotations);
+     if (!changed) return;
+-    if (state.dirty) { $("refresh-notice").hidden = false; return; }
++    if (state.dirty || (state.current.goal_first && $("goal-case-editor")?.hidden === false)) { $("refresh-notice").hidden = false; return; }
+     const view = captureView(); state.motion = observedMotion(state.current, fresh);
+     state.current = { ...fresh, reusable_knowledge: state.current.reusable_knowledge };
+     renderCase(); restoreView(view); await refreshCases({ silent: true }); setTimeout(() => (state.motion = {}), 1800);
+--- before/web/src/agents/workspace.js
++++ after/web/src/agents/workspace.js
+@@ -107,9 +107,8 @@
+   return `<section class="agent-conversation-group agent-case-work"><header class="agent-desk-section-head"><div>${renderFamilyIcon('cases',{size:19})}<h3>Your work with this agent</h3>${agentHelp(`${stage}-work-help`,'About your work with this agent','Each case appears once. Its conversations, current work, sources and saved outputs stay together. Opening a case makes no AI request.')}</div><span>${records.length} case${records.length===1?'':'s'}</span></header>${records.length?`<div class="agent-work-list-head" aria-hidden="true"><span></span><span>Case</span><span>Next step</span><span>Status</span><span>Updated</span><span></span></div><ul id="${stage}-work-records" class="agent-work-case-list" aria-label="Your cases with this agent">${records.map((record,index)=>agentCaseRow(record,stage,index)).join('')}</ul>`:`<p class="agent-conversation-empty">${stage==='brief'?'No cases with this agent yet. Start a new sourcing case or choose an existing one.':'No tasks with this agent yet. Start a specialist task or choose an existing case.'}</p>`}</section><p id="agent-conversation-no-match" class="agent-conversation-empty" hidden>No matching case.</p>`;
+ }
+ function renderAgentCasePicker(cases,stage) {
+-  const linked=new Set(agentCaseWork(cases,stage).map(record=>record.item.id));
+-  const available=[...new Map(cases.filter(item=>item.data_label!=='illustrative_scenario'&&!linked.has(item.id)).map(item=>[item.id,item])).values()].sort((a,b)=>recordStamp(b.updated_at)-recordStamp(a.updated_at));
+-  return `<section id="agent-existing-case-slot" class="agent-case-picker" aria-labelledby="agent-case-picker-heading" hidden><header class="agent-desk-section-head"><div><h3 id="agent-case-picker-heading">Choose an existing case</h3>${agentHelp(`${stage}-picker-help`,'About choosing a case','Bring this specialist into a saved case. Cases already in Your work with this agent stay in that list.')}</div><button type="button" class="agent-new-close" data-agent-existing="${stage}" aria-label="Close case picker">Close <span aria-hidden="true">×</span></button></header><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-existing-case-search" type="search" placeholder="Find an existing case" aria-label="Find an existing case"></label><section class="agent-conversation-group"><ul id="${stage}-available-records" class="agent-record-list agent-case-list">${available.map((item,index)=>{const title=item.title||item.description,helpId=`${stage}-available-${index}-help`;return `<li class="saved-search-help agent-record-help" data-agent-record-index="${index}" data-conversation-title="${e(title+' '+caseReference(item))}"><button type="button" data-case="${e(item.id)}" data-view="agent-${stage}" aria-label="${item.status==='stopped'?'Review saved case':'Open with this agent'}: ${e(title)}" aria-describedby="${helpId}"><i class="agent-record-bullet" aria-hidden="true"></i><span class="agent-record-title">${e(title)}</span>${item.status==='stopped'?'<span class="agent-record-state">Stopped</span>':''}<span class="agent-record-arrow" aria-hidden="true">›</span></button><span id="${helpId}" class="saved-search-hint" role="tooltip">${e(caseReference(item)+' · '+(item.jurisdiction||'Area to confirm')+recordLabel(item))}</span></li>`;}).join('')}</ul></section>${available.length?'':'<p class="agent-conversation-empty">All saved cases are already in your work with this agent.</p>'}<p id="agent-picker-no-match" class="agent-conversation-empty" hidden>No matching case.</p></section>`;
++  const available=[...new Map(cases.filter(item=>item.data_label!=='illustrative_scenario').map(item=>[item.id,item])).values()].sort((a,b)=>recordStamp(b.updated_at)-recordStamp(a.updated_at));
++  return `<section id="agent-existing-case-slot" class="agent-case-picker" aria-labelledby="agent-case-picker-heading"><header class="agent-desk-section-head"><div><h3 id="agent-case-picker-heading">Choose an existing case</h3>${agentHelp(`${stage}-picker-help`,'About choosing a case','Choose any saved case, including work already linked to this specialist. Opening a case starts no AI request or sourcing action.')}</div></header><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-existing-case-search" type="search" placeholder="Find an existing case" aria-label="Find an existing case"></label><section class="agent-conversation-group"><ul id="${stage}-available-records" class="agent-record-list agent-case-list">${available.map((item,index)=>{const title=item.title||item.description,helpId=`${stage}-available-${index}-help`;return `<li class="saved-search-help agent-record-help" data-agent-record-index="${index}" data-conversation-title="${e(title+' '+caseReference(item))}"><button type="button" data-case="${e(item.id)}" data-view="agent-${stage}" aria-label="${item.status==='stopped'?'Review saved case':'Open with this agent'}: ${e(title)}" aria-describedby="${helpId}"><i class="agent-record-bullet" aria-hidden="true"></i><span class="agent-record-title">${e(title)}</span>${item.status==='stopped'?'<span class="agent-record-state">Stopped</span>':''}<span class="agent-record-arrow" aria-hidden="true">›</span></button><span id="${helpId}" class="saved-search-hint" role="tooltip">${e(caseReference(item)+' · '+(item.jurisdiction||'Area to confirm')+recordLabel(item))}</span></li>`;}).join('')}</ul></section>${available.length?'':'<p class="agent-conversation-empty">No saved cases yet. Start a task with this specialist when you are ready.</p>'}<p id="agent-picker-no-match" class="agent-conversation-empty" hidden>No matching case.</p></section>`;
+ }
+ export function renderSavedJob(data,jobId) {
+   const job=(data.agent_jobs||[]).find(item=>item.id===jobId);
+@@ -134,13 +133,13 @@
+   const work=agentCaseWork(cases,stage);
+   const goalEntry=health.goal_first_entry===true;
+   const starter=goalEntry&&stage==='brief'?'':renderAgentNewConversation(stage);
+-  const body=caseOpen?'<div id="agent-new-conversation-slot" hidden></div><div id="agent-existing-case-slot" hidden></div><div id="agent-open-case-slot" class="agent-open-case-slot"></div>':`<div id="agent-new-conversation-slot">${starter}</div>${renderAgentCasePicker(cases,stage)}${goalEntry&&stage==='brief'&&entry==='new'?'':`<div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a case in your work" aria-label="Find a case in your work"></label><span>Updated · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(cases,stage)}</div></div>`}`;
+-  return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>cases</dt><dd>${work.length}</dd></div><div><dt>need you</dt><dd>${work.filter(record=>record.state.tone==='attention').length}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${stage}" aria-controls="${goalEntry&&stage==='brief'?'sourcing-entry-workspace':caseOpen?'agent-new-conversation-slot':'agent-start-message'}">+ ${AGENT_TASKS[stage]}</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="agent-existing-case-slot" aria-expanded="false">Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
++  const body=caseOpen?'<div id="agent-new-conversation-slot" hidden></div><div id="agent-open-case-slot" class="agent-open-case-slot"></div>':entry==='cases'?`<div id="agent-new-conversation-slot" hidden></div>${renderAgentCasePicker(cases,stage)}`:`<div id="agent-new-conversation-slot">${starter}</div>${entry==='new'?'':`<div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a case in your work" aria-label="Find a case in your work"></label><span>Updated · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(cases,stage)}</div></div>`}`;
++  return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>cases</dt><dd>${work.length}</dd></div><div><dt>need you</dt><dd>${work.filter(record=>record.state.tone==='attention').length}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${stage}" aria-controls="${goalEntry&&stage==='brief'?'sourcing-entry-workspace':caseOpen?'agent-new-conversation-slot':'agent-start-message'}">+ ${AGENT_TASKS[stage]}</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="command-agent-content" ${entry==='cases'?'aria-current="page"':''}>Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
+ }
+ export function renderAgentPanel(cases, stage, values={}, caseOpen=false,entry='lobby',health={}) {
+   const agent=AGENTS.find(item=>item.stage===stage);
+   const controls=`<header class="command-agent-panel-head"><span class="agent-panel-label">Specialist workspace</span><button type="button" class="agent-roster-back" data-agent-roster aria-label="Show full five-agent board"><svg class="agent-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg> Full agents view</button>${caseOpen?`<button type="button" class="agent-conversations-back" data-agent-conversations="${stage}">← Your work</button>`:''}<button class="agent-command-back" type="button" data-desk-agent="all" aria-label="Return to Command"><svg class="agent-back-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg><span>Command</span></button></header>`;
+-  return `<section id="command-agent-panel" class="command-agent-panel" data-agent-stage="${agent?.stage||''}" data-entry="${caseOpen?'case':entry==='new'?'new':'lobby'}" ${agent?'':'hidden'} aria-label="Agent workspace">${agent?`<div id="command-agent-content">${renderAgentLobby(cases,stage,values,health,{entry,controls,caseOpen})}</div><div class="workspace-support"><div id="command-agent-context"></div><section id="command-agent-details" class="badge-details workspace-inspector" aria-live="polite" hidden></section></div>`:''}</section>`;
++  return `<section id="command-agent-panel" class="command-agent-panel" data-agent-stage="${agent?.stage||''}" data-entry="${caseOpen?'case':['new','cases'].includes(entry)?entry:'lobby'}" ${agent?'':'hidden'} aria-label="Agent workspace">${agent?`<div id="command-agent-content">${renderAgentLobby(cases,stage,values,health,{entry,controls,caseOpen})}</div><div class="workspace-support"><div id="command-agent-context"></div><section id="command-agent-details" class="badge-details workspace-inspector" aria-live="polite" hidden></section></div>`:''}</section>`;
+ }
+ const startHelp=stage=>{
+   const agent=AGENTS.find(item=>item.stage===stage);
+@@ -166,7 +165,7 @@
+   const connected=health.search?.configured??Boolean(health.search?.provider&&health.search.provider!=='unconfigured');
+   const connection=stage==='research'?(health.search?.provider==='replay'?'Development replay':connected?'Web search set up':'Saved records available'):health.model_configured?'AI assistance set up':'Saved records available';
+   const tools=inlineBrief?`data-goal-action="ai-status"`:'data-action="research-connections"';
+-  const strip=inlineBrief?`<span>Working v${data.goal_first.draft_version}${data.goal_first.confirmed_requirement_version?` · requirements v${data.goal_first.confirmed_requirement_version}`:' · Requirements not confirmed'}</span><button type="button" class="text-button" data-goal-action="details" aria-controls="goal-case-editor" aria-expanded="false">Brief &amp; case details</button>`:null;
++  const strip=inlineBrief?`<span>Working v${data.goal_first.draft_version}${data.goal_first.confirmed_requirement_version?` · requirements v${data.goal_first.confirmed_requirement_version}`:' · Requirements not confirmed'}</span><button type="button" class="text-button" data-goal-action="details" aria-controls="goal-case-editor">Case details</button>`:null;
+   return `<header class="agent-heading agent-focus-heading">${workspacePortrait(stage,values)}<div class="workspace-copy"><span class="workspace-role">${e(agent.name)}</span><h2 id="agent-heading" tabindex="-1">${e(title)}</h2><span class="agent-heading-state" data-work-state="${active?'working':attention?'attention':'saved'}"><i aria-hidden="true"></i>${stopped?'Saved case · work stopped':active?e(stage==='research'?researchWork:replyWork):attention?(stage==='research'&&r?.status==='needs_detail'?'Your input will help':stage==='research'?'Research needs attention':'Reply needs attention'):'Saved to this case'}</span></div>${renderK2Brand(health,{stage,values})}<button type="button" class="agent-connection-pill" ${tools}>${connection}</button></header><div class="agent-brief-strip">${strip||`<span>${e(stage==='research'?r?.state?.location||'Area not confirmed':data.jurisdiction||'Area not confirmed')} · Brief v${e(data.active_requirement_version||data.requirements?.version||1)}</span><button type="button" class="text-button" data-view="desk">Case overview →</button>`}</div>`;
+ }
+ function replyMetadata(turn) {
+--- before/web/src/agents/badges.js
++++ after/web/src/agents/badges.js
+@@ -115,10 +115,13 @@
+ }
+ 
+ 
++const savedWorkTarget=(agent,unavailable=false)=>agent.current?.item?.id&&!unavailable&&agent.current.item.data_label!=='illustrative_scenario'
++ ? `data-case="${e(agent.current.item.id)}" data-view="agent-${agent.stage}"`
++ : `data-agent-existing="${agent.stage}"`;
++
+ export function renderAgentBadge(agent,{preferences={},health={},selected=false,unavailable=false,figuresUnavailable=unavailable,detail=null,record=null}={},job=''){
+  const work=badgeWork(agent,unavailable),connection=badgeConnectionSummary(agent.stage,health);
+- const info=kind=>`data-agent-info="${kind}" data-info-agent="${agent.stage}" aria-controls="command-agent-details" aria-expanded="${detail?.stage===agent.stage&&detail.kind===kind}"`;
+- const open=`data-desk-agent="${agent.stage}" aria-controls="command-agent-panel" aria-expanded="${selected}" aria-current="${selected}"`;
++ const open=`data-desk-agent="${agent.stage}" aria-controls="command-agent-panel" aria-current="${selected}"`;
+  const stamp=agent.current?.step.updated_at||agent.current?.item.updated_at;
+  const mode=modeName(work.mode);
+  const index=stages.indexOf(agent.stage),step=['Define','Explore','Qualify','Engage','Decide'][index];
+@@ -126,7 +129,7 @@
+  <span class="compact-id" aria-label="Specialist ${agentDisplayNumber(agent.stage)}"><i aria-hidden="true"></i><b>${String(agentDisplayNumber(agent.stage)).padStart(2,'0')}</b></span><span class="number-icon" aria-hidden="true">${renderOrbitRole(index,agent.stage)}</span>
+  <div class="compact-face">${agentAvatar(agent.stage,preferences,'compact-photo')}</div>${avatarEdit(agent.stage,agent.name)}
+  <div class="badge-name-stack"><h2 class="compact-title" title="${e(job)}">${step}</h2><div class="badge-metric-caption">${renderBadgeMetrics(agent,record,figuresUnavailable)}<p class="badge-caption">${e(agent.name).replace(/ Agent$/, ' <span>Agent</span>')}</p></div></div>
+- <div class="badge-detail-row"><button type="button" class="badge-work" ${info('work')} title="${e(work.task)}" aria-label="Inspect ${e(agent.name)} work: ${e(work.label)}. ${e(work.task)}"><strong class="work-label">${statusIcon(work.label)}<span>${work.label}</span></strong></button><button type="button" class="badge-autonomy" data-badge-popout="autonomy" data-info-agent="${agent.stage}" aria-controls="agent-badge-popout" aria-haspopup="dialog" aria-expanded="false" aria-label="${e(agent.name)} autonomy level: ${mode}. Commercial commitments stay with you. Inspect case-specific working limits."><span class="autonomy-value"><span class="autonomy-dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${work.mode!==null&&work.mode>=i?'on':''}"></i>`).join('')}</span></span></button></div>
++ <div class="badge-detail-row"><button type="button" class="badge-work" ${savedWorkTarget(agent,unavailable)} title="${e(work.task)}" aria-label="Inspect ${e(agent.name)} work: ${e(work.label)}. ${e(work.task)}"><strong class="work-label">${statusIcon(work.label)}<span>${work.label}</span></strong></button><button type="button" class="badge-autonomy" data-badge-popout="autonomy" data-info-agent="${agent.stage}" aria-controls="agent-badge-popout" aria-haspopup="dialog" aria-expanded="false" aria-label="${e(agent.name)} autonomy level: ${mode}. Commercial commitments stay with you. Inspect case-specific working limits."><span class="autonomy-value"><span class="autonomy-dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${work.mode!==null&&work.mode>=i?'on':''}"></i>`).join('')}</span></span></button></div>
+  <div class="badge-tools" aria-label="${e(agent.name)} connections"><button type="button" data-badge-popout="connections" data-info-agent="${agent.stage}" aria-controls="agent-badge-popout" aria-haspopup="dialog" aria-expanded="false" aria-label="Inspect ${e(agent.name)} connections: ${e(connection.title)}">${connection.html}</button></div>
+  <span class="badge-rail-state">${statusIcon(work.label)}<span>${e(work.label)}</span></span>
+  <button type="button" class="badge-launch" ${open} aria-label="${selected?'Current':'Open'} ${e(agent.name)} workspace"></button></article>`;
+@@ -152,7 +155,7 @@
+  if(!agent)return '';
+  const work=badgeWork(agent,unavailable),item=unavailable?null:agent.current?.item;
+  const connections=badgeConnections(health);
+- const button=(kind,text)=>`<button type="button" data-agent-info="${kind}" data-info-agent="${agent.stage}" data-info-case="${e(item?.id||'')}" aria-controls="command-agent-details" aria-expanded="${detail?.stage===agent.stage&&detail.kind===kind}">${text} →</button>`;
++ const button=(kind,text)=>`<button type="button" ${kind==='work'?savedWorkTarget(agent,unavailable):`data-badge-popout="${kind}" data-info-agent="${agent.stage}" data-info-case="${e(item?.id||'')}" aria-haspopup="dialog" aria-controls="agent-badge-popout" aria-expanded="false"`}>${text} →</button>`;
+  const stamp=agent.current?.step.updated_at||item?.updated_at;
+  return `<section class="workspace-context" aria-label="Selected agent information"><article><h3>${renderFamilyIcon('saved',{size:20})}Saved work</h3><strong>${unavailable?'Saved work unavailable.':item?e(work.task):'No saved task yet.'}</strong><p>${unavailable?'Retry loading saved cases.':item?`${e(currentTitle(item))}<br>Saved ${e(savedTime(stamp))} UAE · ${agent.assignments.length} ${agent.assignments.length===1?'case':'cases'}`:'Start with your request above. Figures stay empty until work is saved.'}</p>${button('work','View saved work')}${savedCases}</article><article><h3>${renderFamilyIcon('locked',{size:20})}Working limits</h3><strong>${modeName(work.mode)} <small>· ${item?'latest saved case':'depends on the case'}</small></strong><p>${descriptions[agent.stage]}</p>${button('autonomy','Review case limits')}</article><article><h3>${renderFamilyIcon('connections',{size:20})}Connection setup</h3><strong>${tools[agent.stage].map(key=>{const c=connections[key];return `${c.short} <span class="connection-state ${c.tone}">${c.state==='Configured'?'set up':c.state.toLowerCase()}</span>`;}).join(' · ')}</strong><p>Setup is shown here. Availability is checked when used.</p>${button('connections','Inspect connections')}</article></section>`;
+ }
+--- before/web/tests/agent-navigation.test.js
++++ after/web/tests/agent-navigation.test.js
+@@ -6,7 +6,7 @@
+ const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+ function harness(nodes={},extra={}){
+  const ctx=vm.createContext({document:{activeElement:null,documentElement:{dataset:{}},getElementById:id=>nodes[id]},window:{scrollTo(){}},history:{state:{}},localStorage:{getItem:()=>null},AGENTS,...extra});
+- vm.runInContext(source+'\nthis.h={state,syncSourcingEntry,parkSourcingEntry,openNewSourcing,inlineAgentCase,mountAgentCase,activateAgentWorkspace,navigateAiSetup,openCase,startAgentTask};',ctx);return ctx;
++ vm.runInContext(source+'\nthis.h={state,syncSourcingEntry,parkSourcingEntry,openNewSourcing,inlineAgentCase,mountAgentCase,activateAgentWorkspace,navigateAiSetup,openCase,startAgentTask,poll,openAgentConversations};',ctx);return ctx;
+ }
+ function parent(){return {children:[],append(node){node.parentElement?.children.splice(node.parentElement.children.indexOf(node),1);this.children.push(node);node.parentElement=this;}};}
+ 
+@@ -87,3 +87,19 @@
+  const calls=[];const c=harness({}, {calls,FormData:class{get(k){return k==='description'?'New sourcing need':null;}}});
+  vm.runInContext("goalFirst={start:async(...args)=>calls.push(args)};setGoalBusy=value=>state.busy=value;",c);c.h.state.health={goal_first_entry:true};await c.h.startAgentTask({dataset:{agent:'brief'}},{isConnected:true});assert.equal(calls.length,1);assert.equal(calls[0][2],'brief');assert.equal(c.h.state.busy,false);
+ });
++
++
++test('a changed poll retains the read-only case-details destination without inventing an unsaved edit',async()=>{
++ const notice={hidden:true},current={id:'saved',goal_first:{draft_version:1},ai_assistance:{can_send:true}};
++ const c=harness({'goal-case-editor':{hidden:false},'refresh-notice':notice},{api:{getCase:async()=>({...current,ai_assistance:{can_send:false}})},goalProjectionSignature:JSON.stringify,goalResearchSignature:JSON.stringify});
++ vm.runInContext("sharedSearchVisible=()=>false;renderCase=()=>{throw Error('Must not replace the open read-only destination');};",c);
++ Object.assign(c.h.state,{session:{authenticated:true},page:'case',current,dirty:false,busy:false});
++ await c.h.poll();assert.equal(c.h.state.current,current);assert.equal(c.h.state.dirty,false);assert.equal(notice.hidden,false);assert.equal(c.h.state.pollFailures,0);
++});
++
++test('existing-case selection is a guarded fixed destination with its own history state and retained draft',async()=>{
++ const calls=[],saved={fields:[{name:'description',value:'Keep this exact task'}]},c=harness({}, {calls,saved});
++ vm.runInContext("canNavigate=()=>true;saveAgentStartDraft=()=>{state.agentStartDrafts.brief=saved;};showPage=page=>state.page=page;renderDeskAgent=()=>calls.push(['render',state.agentEntry]);updateUrl=()=>calls.push(['url',state.agentEntry]);focusAgentWorkspace=()=>calls.push(['focus',state.agentEntry]);",c);
++ Object.assign(c.h.state,{page:'desk',deskMode:'scenario',deskAgent:'brief',agentEntry:'new'});
++ await c.h.openAgentConversations('brief',{entry:'cases'});assert.equal(c.h.state.deskMode,'recorded');assert.equal(c.h.state.agentEntry,'cases');assert.equal(c.h.state.agentStartDrafts.brief,saved);assert.deepEqual(JSON.parse(JSON.stringify(calls)),[['render','cases'],['url','cases'],['focus','cases']]);
++});
+--- before/web/tests/agent-badges.test.js
++++ after/web/tests/agent-badges.test.js
+@@ -68,11 +68,11 @@
+   const agents=agentPortfolio(cases);
+   for(const selected of agents) {
+     const html=agents.map(agent=>renderAgentBadge(agent,{selected:agent.stage===selected.stage,record:cases[0]})).join('');
+-    assert.equal((html.match(/class="badge-launch"[^>]*aria-expanded="true"/g)||[]).length,1);
++    assert.equal((html.match(/class="badge-launch"[^>]*aria-current="true"/g)||[]).length,1);
+     const chosen=renderAgentBadge(selected,{selected:true,record:cases[0]});
+     const closed=renderAgentBadge(selected,{selected:false,record:cases[0]});
+     const stableIds=html=>html.replace(/saqr-family-\d+/g,'saqr-family-ID');
+-    assert.equal(stableIds(chosen.replace('aria-expanded="true"','aria-expanded="false"').replace('aria-current="true"','aria-current="false"').replace('aria-label="Current','aria-label="Open')),stableIds(closed));
++    assert.equal(stableIds(chosen.replace('aria-current="true"','aria-current="false"').replace('aria-label="Current','aria-label="Open')),stableIds(closed));
+     for(const selector of ['badge-metrics','badge-work','badge-autonomy','connection-plug','avatar-edit-icon']) assert.equal((html.match(new RegExp(`class="${selector}"`,'g'))||[]).length,5);
+     assert.match(chosen,new RegExp(`class="badge-launch"[^>]*aria-label="Current ${selected.name.replace('&','&amp;')} workspace"`));
+     assert.doesNotMatch(chosen,/<article[^>]*(?:role="button"|tabindex=)/,'the badge keeps a single native workspace button and independent controls');
+@@ -343,7 +343,7 @@
+  assert.match(html,/latest saved case/);assert.match(html,/Prepare only/);
+  assert.match(html,/Web <span class="connection-state limited">not set up/);
+  assert.match(html,/data-info-case="saved"/);
+- for(const kind of ['work','autonomy','connections'])assert.match(html,new RegExp(`data-agent-info="${kind}"`));
++ assert.match(html,/data-case="saved" data-view="agent-research"/);for(const kind of ['autonomy','connections'])assert.match(html,new RegExp(`data-badge-popout="${kind}"`));assert.doesNotMatch(html,/data-agent-info=/);
+  assert.doesNotMatch(html,/L[012] ·|type="checkbox"|data-badge-authority/);
+  const unknown=renderAgentContext({...agent,current:null,assignments:[]});
+  assert.match(unknown,/No saved task yet/);assert.match(unknown,/Set per case/);
+--- before/web/tests/conversation-lobby.test.js
++++ after/web/tests/conversation-lobby.test.js
+@@ -7,16 +7,18 @@
+ import {renderResearch} from '../src/agents/research.js';
+ import {openWorkSection} from '../src/agents/working-sheet.js';
+ const data={id:'case',title:'Photography <brief>',description:'Two photographers',status:'active',updated_at:'2026-10-11T08:00:00Z',suppliers:[],documents:[],evidence:[],questions:[],activity:[],requirements:{requirements:[]},mandate:{allowed_actions:[]}};
+-test('all five agents group work by case and put unused cases in a closed inline picker',()=>{
++test('all five agents separate case work from a fixed complete existing-case selection view',()=>{
+  for(const {stage} of AGENTS){
+   const cases=[{...data,conversation_activity:{[stage]:{status:'succeeded',updated_at:data.updated_at}}},{...data,id:'stopped',status:'stopped',agent_activity:{[stage]:{status:'stopped'}}},{...data,id:'other'},{...data,id:'scenario',data_label:'illustrative_scenario'}];
+-  const html=renderAgentLobby(cases,stage),work=html.slice(html.indexOf('<div class="agent-saved-cases">'));
+-  assert.match(html,/<h3>Your work with this agent<\/h3>/);assert.match(html,/id="agent-existing-case-slot"[^>]+ hidden/);
++  const html=renderAgentLobby(cases,stage),selection=renderAgentLobby(cases,stage,{}, {},{entry:'cases'});
++  assert.match(html,/<h3>Your work with this agent<\/h3>/);assert.doesNotMatch(html,/id="agent-existing-case-slot"/);
+   assert.match(html,/<dt>cases<\/dt><dd>2<\/dd>/);assert.match(html,/<dt>need you<\/dt><dd>0<\/dd>/);
+-  assert.match(work,/data-case="case"/);assert.match(work,/data-case="stopped"/);assert.doesNotMatch(work,/data-case="other"/);
+-  for(const id of ['case','stopped','other'])assert.equal((html.match(new RegExp(`data-case="${id}"`,'g'))||[]).length,1);
+-  assert.match(html,/Photography &lt;brief&gt;/);assert.match(html,/data-agent-existing=/);assert.match(html,/>\+ New /);
+-  assert.doesNotMatch(html,/Work journal|Continue a case|data-case="scenario"|role="tab"/);
++  for(const id of ['case','stopped'])assert.equal((html.match(new RegExp(`data-case="${id}"`,'g'))||[]).length,1);
++  assert.doesNotMatch(html,/data-case="other"/);
++  for(const id of ['case','stopped','other'])assert.equal((selection.match(new RegExp(`data-case="${id}"`,'g'))||[]).length,1);
++  assert.match(selection,/id="agent-existing-case-slot"[^>]*>/);assert.doesNotMatch(selection,/id="agent-existing-case-slot"[^>]* hidden|id="agent-direct-form"|agent-saved-cases|data-case="scenario"/);
++  assert.match(selection,/Photography &lt;brief&gt;/);assert.match(selection,/data-agent-existing=/);assert.match(selection,/>\+ New /);
++  assert.doesNotMatch(selection,/Close case picker|<details|aria-expanded="true"/);
+  }
+ });
+ 
+@@ -190,7 +192,7 @@
+  for(const {stage} of AGENTS){
+   const html=renderAgentLobby([{...data,jurisdiction:'Abu Dhabi <area>',conversation_activity:{[stage]:{status:'succeeded',updated_at:'2026-10-11T09:00:00Z'}}},{...data,id:'other'}],stage);
+   assert.match(html,/Abu Dhabi &lt;area&gt;/);assert.match(html,/datetime="2026-10-11T09:00:00.000Z"/);assert.match(html,/11 Oct, 13:00/);
+-  assert.equal((html.match(/data-case="case"/g)||[]).length,1);assert.equal((html.match(/data-case="other"/g)||[]).length,1);
++  assert.equal((html.match(/data-case="case"/g)||[]).length,1);assert.equal((html.match(/data-case="other"/g)||[]).length,0);
+   assert.match(html,/Continue case: Photography &lt;brief&gt;/);assert.doesNotMatch(html,/<brief>|Invalid Date/);
+  }
+ });
+@@ -263,7 +265,7 @@
+   assert.equal((closed.match(/id="agent-direct-form"/g)||[]).length,1);
+   assert.equal((open.match(/id="agent-direct-form"/g)||[]).length,1);
+   assert.ok(open.indexOf('id="agent-new-conversation-slot"')>open.indexOf('class="agent-desk-connections"'));
+-  assert.ok(open.indexOf('id="agent-direct-form"')<open.indexOf('class="agent-conversation-toolbar"'));
++  assert.doesNotMatch(open,/agent-conversation-toolbar|agent-dashboard-grid/);
+   assert.doesNotMatch(open,/aria-label="Close new conversation"/);
+   assert.match(renderAgentNewConversation(stage),/name="description" required minlength="10"/);
+   assert.doesNotMatch(open,/Task details|name="title"|name="jurisdiction"/);
+@@ -287,18 +289,14 @@
+  }
+ });
+ 
+-test('case work and inline picker expose every loaded case without a disclosure',()=>{
+- for(const {stage} of AGENTS){
+-  const records=Array.from({length:8},(_,i)=>({...data,id:`case-${i}`,conversation_activity:{[stage]:{status:'succeeded',updated_at:data.updated_at}},agent_jobs:[{id:`job-${i}`,agent:stage,status:'complete',updated_at:data.updated_at}]}));
+-  const existing=records.map(item=>({...item,id:'existing-'+item.id,conversation_activity:{},agent_jobs:[]}));
+-  const html=renderAgentLobby([...records,...existing],stage);
+-  for(const kind of ['work','available']){
+-   assert.doesNotMatch(html,/data-agent-more|Show more|Show less/);
+-   const start=html.indexOf(`id="${stage}-${kind}-records"`),end=html.indexOf('</ul>',start),section=html.slice(start,end);
+-   assert.equal((section.match(/data-agent-record-index=/g)||[]).length,8);
+-   assert.doesNotMatch(section,/<li[^>]*hidden/);
+-  }
+-  assert.doesNotMatch(renderAgentLobby(existing.slice(0,5),stage),/data-agent-more=/);
++test('the fixed case selection exposes every loaded case once without a disclosure',()=>{
++ for(const {stage} of AGENTS){
++  const records=Array.from({length:8},(_,i)=>({...data,id:`case-${i}`,conversation_activity:{[stage]:{status:'succeeded',updated_at:data.updated_at}}}));
++  const existing=records.map(item=>({...item,id:'existing-'+item.id,conversation_activity:{}}));
++  const html=renderAgentLobby([...records,...existing],stage,{}, {},{entry:'cases'});
++  assert.equal((html.match(/data-agent-record-index=/g)||[]).length,16);
++  for(const record of [...records,...existing])assert.equal((html.match(new RegExp(`data-case="${record.id}"`,'g'))||[]).length,1);
++  assert.doesNotMatch(html,/data-agent-more|Show more|Show less|<details|<li[^>]*hidden|id="agent-direct-form"/);
+  }
+ });
+ 
+--- before/web/tests/inline-agent-panel.test.js
++++ after/web/tests/inline-agent-panel.test.js
+@@ -108,16 +108,12 @@
+   }
+ });
+ 
+-test('opening the case picker preserves the stable composer draft and restores focus',()=>{
+-  const focus=[],attributes={},picker={hidden:true},trigger={setAttribute:(key,value)=>attributes[key]=value,focus:()=>focus.push('trigger')};
+-  const panel={dataset:{},querySelector:()=>trigger},search={focus:()=>focus.push('search')};
+-  const ctx=harness({'agent-existing-case-slot':picker,'command-agent-panel':panel,'agent-existing-case-search':search},{focus});
+-  vm.runInContext("canNavigate=()=>true;saveAgentStartDraft=()=>{state.agentStartDrafts.brief={fields:[{name:'description',value:'Unsent request'}]};};",ctx);
+-  Object.assign(ctx.h.state,{page:'desk',deskAgent:'brief',agentEntry:'new'});
+-  ctx.h.toggleAgentPicker('research');assert.equal(picker.hidden,true);
+-  ctx.h.toggleAgentPicker('brief');assert.equal(picker.hidden,false);assert.equal(attributes['aria-expanded'],'true');
+-  assert.equal(ctx.h.state.agentStartDrafts.brief.fields[0].value,'Unsent request');assert.equal(ctx.h.state.agentEntry,'lobby');
+-  ctx.h.toggleAgentPicker('brief');assert.equal(picker.hidden,true);assert.deepEqual(focus,['search','trigger']);
++test('existing-case selection replaces Brief entry through its guarded stable view route',async()=>{
++ const calls=[],ctx=harness({}, {calls});
++ vm.runInContext("openAgentConversations=async(stage,options)=>calls.push([stage,options]);",ctx);
++ Object.assign(ctx.h.state,{page:'desk',deskAgent:'brief',agentEntry:'new'});
++ await ctx.h.toggleAgentPicker('research');assert.equal(calls.length,0);
++ await ctx.h.toggleAgentPicker('brief');assert.deepEqual(JSON.parse(JSON.stringify(calls)),[['brief',{entry:'cases'}]]);
+ });
+ 
+ test('opening a case moves its existing node below the shared hero without creating another host',()=>{
+@@ -373,7 +369,7 @@
+  await ctx.h.activateAgentWorkspace('research','badge');
+  assert.equal(frame.dataset.agentView,'workspace');assert.equal(ctx.h.state.agentRosterVisible,false);
+  assert.equal(ctx.h.state.current,record);assert.equal(ctx.h.state.agentEntry,'new');assert.equal(ctx.h.state.dirty,true);assert.equal(ctx.h.state.openEpoch,epoch);
+- assert.equal(content.input.value,'Unsaved message remains mounted');assert.equal(attributes['aria-expanded'],'true');assert.equal(attributes['aria-current'],'true');assert.match(attributes['aria-label'],/^Current Market Research Agent/);
++ assert.equal(content.input.value,'Unsaved message remains mounted');assert.equal(attributes['aria-expanded'],undefined);assert.equal(attributes['aria-current'],'true');assert.match(attributes['aria-label'],/^Current Market Research Agent/);
+ });
+ 
+ test('the canvas keeps the selected role while revealing the roster and never opens an empty scenario workspace',()=>{
+--- before/web/src/agents/guide-content.js
++++ after/web/src/agents/guide-content.js
+@@ -30,7 +30,7 @@
+     method: [['Read the request', 'Use the buyer’s words and any permitted supporting documents.'], ['Identify missing decisions', 'Ask about details that would materially change the purchase.'], ['Prepare the brief', 'Propose clear requirements, deliverables and supplier questions.'], ['Buyer confirms', 'Save the confirmed version before dependent sourcing work.']],
+     returns: [['Material ambiguity', 'Ask the buyer; a model suggestion cannot become a confirmed fact.'], ['Changed requirement', 'Save the new confirmed version and repeat the checks that depend on it.']],
+     boundary: 'The buyer confirms the purchasing need and authority. Interpreted wording cannot silently change either.',
+-    built: 'New sourcing stays in one Brief conversation: the first Send creates the case, with optional documents. The unsaved composer and saved case remain in the shared agent panel, retaining its header and five-role navigation. Unsent wording and selected files survive panel refresh and same-tab navigation. Your cases includes a newly saved goal before AI preparation, labelled Request saved without claiming completed work. Brief alone advertises New sourcing case. Other specialists offer their own task chat and existing-case entry, retaining their expertise and the shared case controls. A direct task uses the existing native direct-agent case contract; it does not force the buyer through Brief or authorize execution. AI setup links use native same-tab Settings or inline working limits. The shared specialist header, portrait, messages and composer match the other agents. Exact AI-use review and its explicit prepare/reply action appear as compact inline choices. A subtle work trail shows real save/approval/check/request/result events and elapsed time, without simulated model reasoning. Brief & case details opens sources, manual edits, working limits and other specialist tools in one inline region; the main chat has one persistent Send composer. Confirmation shows additions, changes and removals for the exact checked requirements before saving. Known unambiguous location and purchase-budget context carries into later controls; conflicting values require review and create no authority. Mixed text and lists remain readable in the same chat. Confirmation stays explicit, and a rejected proposal remains visible. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. New goal-first Brief requests use streamed IFM complete JSON records with an exact end marker and explicit terminal usage reporting; the full strict contract is still validated locally, with a finite 120-second deadline and a 4096-token output ceiling. Usage stays unknown if the provider omits totals; earlier unknown reservations are preserved. Completed Brief preparation and its terminal model outcome save together. An older restart label can be corrected only from the exact committed preparation, command/version/audit, verified original usage receipt and exited execution owner. The original interruption history, usage and charges remain recorded; this grants no retry or sourcing authority. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage.',
++    built: 'New sourcing stays in one Brief conversation: the first Send creates the case, with optional documents. The unsaved composer and saved case remain in the shared agent panel, retaining its header and five-role navigation. Unsent wording and selected files survive panel refresh and same-tab navigation. Your cases includes a newly saved goal before AI preparation, labelled Request saved without claiming completed work. Brief alone advertises New sourcing case. Other specialists offer their own task chat and existing-case entry, retaining their expertise and the shared case controls. A direct task uses the existing native direct-agent case contract; it does not force the buyer through Brief or authorize execution. AI setup links use native same-tab Settings or inline working limits. The shared specialist header, portrait, messages and composer match the other agents. Exact AI-use review and its explicit prepare/reply action appear as compact inline choices. A subtle work trail shows real save/approval/check/request/result events and elapsed time, without simulated model reasoning. Case details is a fixed view in the same canvas for sources, manual edits, working limits and specialist tools; Back to chat restores the same thread, composer and scroll position. Review data, errors and observed work steps stay visible without accordion expanders. Use an existing case replaces the chat with a complete saved-case selection view, including already linked cases, while retaining the unsent Brief draft and selected files. The main chat has one persistent Send composer. Confirmation shows additions, changes and removals for the exact checked requirements before saving. Known unambiguous location and purchase-budget context carries into later controls; conflicting values require review and create no authority. Mixed text and lists remain readable in the same chat. Confirmation stays explicit, and a rejected proposal remains visible. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. New goal-first Brief requests use streamed IFM complete JSON records with an exact end marker and explicit terminal usage reporting; the full strict contract is still validated locally, with a finite 120-second deadline and a 4096-token output ceiling. Usage stays unknown if the provider omits totals; earlier unknown reservations are preserved. Completed Brief preparation and its terminal model outcome save together. An older restart label can be corrected only from the exact committed preparation, command/version/audit, verified original usage receipt and exited execution owner. The original interruption history, usage and charges remain recorded; this grants no retry or sourcing authority. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage.',
+     pending: 'Accuracy across independently reviewed, varied purchasing documents remains to be established.',
+     start: ['A purchasing request', 'Buyer wording and permitted supporting documents.'],
+     steps: [
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -4,7 +4,7 @@
+ 
+ ## Core alignment and specialist entry · 28 October
+ 
+-A current-source audit against locked Master v2.9 traced the five roles, shared case/Model Service, deterministic business controls, ACC, source/access/accounting gates and assessment boundaries. It found the newer UI had redirected all specialist starts through Brief, contrary to the Master’s direct-entry use case. The role-specific task chats now retain their own native direct-agent entry and existing-case paths; only Brief advertises New sourcing case. Current architecture/runbook/shared guide wording is synchronized, including the stale standalone-shell description and built-versus-pending control summary. [Core audit, evidence and remaining limits](history/governance/implementation/core-truthfulness-2026-10-28/REPORT.md). [Exact UI successor and checks](history/governance/implementation/specialist-entry-actions-2026-10-28/REPORT.md). Independent quality, experiments, full cost, model attestation and target-host evidence remain outstanding; this correction grants no execution authority.
++A current-source audit against locked Master v2.9 traced the five roles, shared case/Model Service, deterministic business controls, ACC, source/access/accounting gates and assessment boundaries. It found the newer UI had redirected all specialist starts through Brief, contrary to the Master’s direct-entry use case. The role-specific task chats now retain their own native direct-agent entry and existing-case paths; only Brief advertises New sourcing case. The parallel successor also replaces expanding Brief details and case picking with fixed views, removes Brief accordions, corrects obsolete Method authority labels, closes missing-proof readiness and legacy late-publication gaps, and narrowly restores read-only report links. Current architecture/runbook/shared guide wording is synchronized, including the stale standalone-shell description, exact advisory/ACC boundaries and built-versus-pending control summary. [Core audit, evidence and remaining limits](history/governance/implementation/core-truthfulness-2026-10-28/REPORT.md). [Exact UI successor and checks](history/governance/implementation/specialist-entry-actions-2026-10-28/REPORT.md). Independent quality, experiments, full cost, model attestation and target-host evidence remain outstanding; this correction grants no execution authority.
+ 
+ ## Course software execution · 24 October
+ 
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -1,6 +1,6 @@
+ # Saqr operating and recovery runbook
+ 
+-Current source account · 24 October 2026. [Status](implementation-status.md) reports measured evidence; [Master v2.9](reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md) defines the approved proposal. This guide does not authorize a new live action or trial.
++Current source account · 28 October 2026. [Status](implementation-status.md) reports measured evidence; [Master v2.9](reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md) defines the approved proposal. This guide does not authorize a new live action or trial.
+ 
+ ## Inspect before starting
+ 
+@@ -29,9 +29,9 @@
+ 
+ The CLI's explicit-job and queue flags determine admission; review `worker.py` before changing service wiring. Compose starts API and case worker by default; explicit research, collection and retrieval profiles reuse the same selected image. Local readiness/drain and isolated failure/restore checks exist in source. An actual built image and target-host supervision/resource rehearsal are still release gates.
+ 
+-## Interface and guide navigation · 27 October
++## Interface and guide navigation · 28 October
+ 
+-The sidebar action is **New sourcing case**. Legacy specialist lobbies keep a compact composer mounted; **Start a task** focuses that field without expanding the panel. Submitting still uses the existing direct-entry case and current AI-setup checks. Opening/focusing a field sends nothing. Cases, case-linked suppliers, quotations and evidence share compact dashboards and one-line records; full values remain available through accessible labels, hover text and the selected record. Saved search retains its separate result-only mode. The private supplier directory retains its current access, review, source and pagination controls.
++The sidebar action is **New sourcing case**. Each specialist keeps its own task composer in the shared agent canvas; its New task action focuses that field without expanding another panel. Submitting still uses the existing direct-entry case and current AI-setup checks. Opening/focusing a field sends nothing. Cases, case-linked suppliers, quotations and evidence share compact dashboards and one-line records; full values remain available through accessible labels, hover text and the selected record. Saved search retains its separate result-only mode. The private supplier directory retains its current access, review, source and pagination controls.
+ 
+ About, Settings and AI Project render the same combined specialist explanation and complete architecture. They remain read-only. The existing desktop minimum is 1200 CSS pixels; this update does not reopen phone/tablet work.
+ 
+@@ -41,7 +41,7 @@
+ 
+ A local OS owner with explicit rollout approval can use the bounded `saqr-account activate-goal-first` command described in the [backend guide](../backend/README.md#bounded-local-goal-first-activation). It changes only the entry flag, preserving all native roles, grants, source settings and charges. Current Operator and Release Owner responsibilities, current configuration CAS, drained dispatch, no active/uncertain capacity or writer leases, and every live gate disabled are rechecked at activation. This is a narrow local alternative when the account has no general configuration-drafting responsibility; it grants none. It does not resume dispatch.
+ 
+-**Sourcing Brief entry:** every new-case action opens Sourcing Brief directly. Type the first chat message, optionally attach up to eight documents (25 MB each), then press **Send**. That message creates the case within Brief chat. One saved case opens in that same agent. No launch modal or nested specialist dashboard is required. The request and selected files stay mounted when navigating away and back within this browser session. Closing/reloading a tab does not persist unsaved entry content. Missing AI permission opens a compact review choice before preparation; other setup failures remain visible with manual editing available. Brief detail/source/limit editors open inline; save or cancel the current edit before opening another. Proposed requirements still need exact buyer confirmation. Existing setup dialogs and native permission gates remain in force. [UI verification](history/governance/implementation/brief-entry-consistency-2026-10-27/REPORT.md).
++**Sourcing Brief entry:** every new-case action opens Sourcing Brief directly. Type the first chat message, optionally attach up to eight documents (25 MB each), then press **Send**. That message creates the case within Brief chat. One saved case opens in that same agent. The existing agent header, navigation and chat stay in one canvas. The request and selected files stay mounted when navigating away and back within this browser session. Closing/reloading a tab does not persist unsaved entry content. Missing AI permission opens a compact review choice before preparation; other setup failures remain visible with manual editing available. Brief detail/source/limit tools use fixed views in that same canvas; save or cancel the current edit before opening another. Proposed requirements still need exact buyer confirmation. Existing setup dialogs and native permission gates remain in force. [UI verification](history/governance/implementation/brief-entry-consistency-2026-10-27/REPORT.md).
+ 
+ The [fresh-chat successor](history/governance/implementation/brief-fresh-chat-2026-10-27/REPORT.md) keeps this in one chat column with the same agent header, portrait and composer as the other specialists. Selecting Brief normally shows its saved-case lobby; New sourcing opens the first-message chat. **Send** always saves the message first; missing AI permission appears as a review card in the chat. Review the exact data/service/task and consent before **Allow and prepare brief** or **Allow and reply**. That explicit action saves a one-hour current-snapshot permission and runs only the named action after native checks. Changed data/service, lost access, unsettled files, pause and capacity holds stop continuation without replay. Preparation is not attempted merely to discover missing local permission. Errors and rejected proposals stay visible; malformed replies are withheld with a plain-language notice and exact details. The work trail shows actual saving, approval, checking, request and saved-result events with elapsed time, without simulated reasoning. An uncertain or failed result never triggers a retry. A **Brief & case details** control opens sources, manual edits and case controls in the same inline region; save/cancel one edit before another. Existing specialist/legacy setup dialogs retain their path. No permission, allowance or live gate is broadened by the combined explicit action.
+ 
+@@ -87,7 +87,9 @@
+ 
+ Target-host restore and rollback rehearsal is still pending; existing local fixture checks do not establish it.
+ 
+-**Agent navigation:** New sourcing opens the first-message composer inside the Brief agent panel. The other four specialists offer their own new-task chat and an existing-case option. First Send uses that specialist’s native direct-agent case contract, retaining its role; it does not redirect to Brief. Existing-case links keep the selected role and case. Brief alone advertises case creation. Saving a task or selecting a case starts no collection, supplier send or purchase; native data, requirements, authority and execution checks remain binding. Your cases returns to Brief’s saved-work list, including a new native goal labelled Request saved before any AI work exists. Agent switching and Back/Forward retain the unsent entry node and selected files. Internal AI setup opens native same-tab Settings or the inline limits editor; opening these controls grants no permission or execution.
++**Agent navigation:** New sourcing opens the first-message composer inside the Brief agent panel. The other four specialists offer their own new-task chat and an existing-case option. First Send uses that specialist’s native direct-agent case contract, retaining its role; it does not redirect to Brief. Existing-case selection replaces the chat with a fixed same-panel view containing all saved cases, including already linked ones; it does not expand a picker over the composer. Existing-case links keep the selected role and case. Case details replaces the Brief thread in the same canvas, and Back to chat restores its existing composer and scroll position. Required decisions, errors and review data stay visible without accordions. Brief alone advertises case creation. Saving a task or selecting a case starts no collection, supplier send or purchase; native data, requirements, authority and execution checks remain binding. Your cases returns to Brief’s saved-work list, including a new native goal labelled Request saved before any AI work exists. Agent switching and Back/Forward retain the unsent entry node and selected files. Internal AI setup opens native same-tab Settings or the inline limits editor; opening these controls grants no permission or execution.
++
++**Completed request with reply withheld:** if current operating access, Stop or exact provider-data permission changes before final legacy chat publication, the reply is withheld. The completed model outcome, immutable receipt, reported or unknown usage and original conservative charge remain recorded. This notice starts no retry and releases no uncertain allowance. Ordinary historical stale-context advice remains visibly separate from current case conclusions.
+ 
+ **Completed Brief marked interrupted:** current preparation saves its terminal model outcome atomically with the native working result. During normal receipt recovery, an older missing acknowledgement can be corrected only when the saved preparation, exact command/version/success audit and original verified returned receipt match the same case, operation, actor, owner, role and task, and the original execution owner has exited. The correction appends a native audit entry preserving the previous status/error/interruption time. Original quantities, unknown usage, financial reservations, timestamps and receipt files stay intact. Usage Analyst → Inspect call explains this verified correction. This is application completion evidence, not billing evidence, supplier qualification or permission to retry. Pending, stale, failed, mismatched and unproven outcomes retain their existing recovery path. Never repair these labels with blanket SQL updates or invented totals.
+ 
+--- before/web/src/agents/workspace.css
++++ after/web/src/agents/workspace.css
+@@ -554,3 +554,6 @@
+ html[data-visual-style] #tab-content .agent-workspace .agent-work-column :is(.agent-setup-note,.agent-method-note){font:400 calc(9.5px + var(--reading-step,0px)*.5)/1.75 SaqrIntroSans,Arial,sans-serif;margin:10px 0 0;color:var(--muted)}
+ html[data-visual-style] #tab-content .agent-workspace .agent-work-column .agent-method-source{font:400 calc(8px + var(--reading-step,0px)*.5)/1.6 SaqrIntroSans,Arial,sans-serif;margin:0;padding-top:15px;color:var(--muted)}
+ html[data-visual-style] #tab-content .agent-workspace .agent-work-column .agent-method-boundary{font:500 calc(10.5px + var(--reading-step,0px)*.5)/1.7 SaqrIntroSans,Arial,sans-serif;margin:0;color:var(--body)}
++
++/* New-task chat and saved-case selection are distinct views in one canvas. */
++.command-agent-panel[data-entry=new] .agent-conversation-toolbar,.command-agent-panel[data-entry=new] .agent-dashboard-grid{display:none}
+--- before/web/tests/agent-conversations.test.js
++++ after/web/tests/agent-conversations.test.js
+@@ -8,8 +8,8 @@
+ import {renderResearch} from '../src/agents/research.js';
+ import {PERSONAS,personaFor,personaDialog,agentAvatar} from '../src/agents/personas.js';
+ const data={id:'case',description:'Two photographers for five hours',jurisdiction:'Unconfirmed',status:'active',requirements:{requirements:[]},suppliers:[],evidence:[],documents:[]};
+-test('each agent expands a natural-language workspace inside Command with one roster',()=>{
+- for(const agent of AGENTS){const html=renderWorkspaceHeader()+renderSourcingDesk([],{agent:agent.stage});assert.match(html,/agent-conversation-lobby/);assert.match(html,/\+ New /);assert.match(html,/command-map-canvas/);assert.match(html,/command-agent-panel/);assert.match(html,/aria-controls="command-agent-panel" aria-expanded="true"/);assert.doesNotMatch(html,/agent-workspace-nav/);assert.equal((html.match(/class="badge-launch"/g)||[]).length,5);assert.equal((html.match(/<h1/g)||[]).length,1);assert.match(html,/class="avatar-edit-icon"/);}
++test('each agent selects its natural-language workspace inside Command with one roster',()=>{
++ for(const agent of AGENTS){const html=renderWorkspaceHeader()+renderSourcingDesk([],{agent:agent.stage});assert.match(html,/agent-conversation-lobby/);assert.match(html,/\+ New /);assert.match(html,/command-map-canvas/);assert.match(html,/command-agent-panel/);assert.match(html,/aria-controls="command-agent-panel" aria-current="true"/);assert.doesNotMatch(html,/agent-workspace-nav/);assert.equal((html.match(/class="badge-launch"/g)||[]).length,5);assert.equal((html.match(/<h1/g)||[]).length,1);assert.match(html,/class="avatar-edit-icon"/);}
+  assert.match(renderSourcingDesk([]),/command-map-canvas/);
+ });
+ test('saved conversation escapes content, retains failed turns and identifies earlier context',()=>{
+--- before/web/src/agents/orbit.js
++++ after/web/src/agents/orbit.js
+@@ -95,10 +95,10 @@
+  };
+  let hovered=board.querySelector('.staff-badge:hover')?.dataset.agentStage;
+  let focused=board.querySelector('.staff-badge:focus-within')?.dataset.agentStage;
+- const selected=()=>board.querySelector('.staff-badge:has(.badge-launch[aria-expanded=true])')?.dataset.agentStage;
++ const selected=()=>board.querySelector('.staff-badge:has(.badge-launch[aria-current=true])')?.dataset.agentStage;
+  const syncSelection=()=>focusRole(hovered||focused||selected());
+  const selectionObserver=new MutationObserver(syncSelection);
+- selectionObserver.observe(board,{attributes:true,attributeFilter:['aria-expanded'],subtree:true});
++ selectionObserver.observe(board,{attributes:true,attributeFilter:['aria-current'],subtree:true});
+  const enter=event=>{
+   const stage=event.target.closest('.staff-badge')?.dataset.agentStage;
+   if(event.type==='focusin')focused=stage;else hovered=stage;
+--- before/web/src/agents/orbit.css
++++ after/web/src/agents/orbit.css
+@@ -102,7 +102,7 @@
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-photo>span{display:grid;place-items:center;width:100%;height:100%;font-size:30px}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-name-stack{position:absolute;left:60px;top:4px;width:92px;height:84px;display:grid;grid-template-rows:28px 20px 34px;align-content:start;gap:1px;padding:0;box-sizing:border-box;pointer-events:none;z-index:3}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .compact-title{position:relative;margin:0;padding:0 32px 0 0;box-sizing:border-box;align-self:center;min-height:0;color:var(--badge-stat-ink);opacity:.35;font:400 15px/1.15 BadgeLilita,Arial,sans-serif;text-transform:uppercase;letter-spacing:0;overflow-wrap:normal;word-break:normal;hyphens:none;text-align:left}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is(:hover,:focus-within,:has(.badge-launch[aria-expanded=true])) :is(.compact-id b,.compact-title,.metric-value){color:var(--agent-active-ink);opacity:1}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is(:hover,:focus-within,:has(.badge-launch[aria-current=true])) :is(.compact-id b,.compact-title,.metric-value){color:var(--agent-active-ink);opacity:1}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metric-caption{position:static;display:contents}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge button{border:0!important;background:transparent!important;box-shadow:none!important;border-radius:0!important;margin:0!important;padding:0!important;min-height:0!important;font-family:SaqrIntroSans,Arial,sans-serif;cursor:pointer}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-metrics{grid-row:3;--metric-extra-digits:max(0,calc(var(--metric-digits,1) - 1));position:relative;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:repeat(2,12px);align-items:baseline;align-self:end;gap:0;width:75px;min-height:13.5px!important;padding:0!important;color:var(--ink);text-align:left;pointer-events:auto;z-index:3}
+@@ -131,7 +131,7 @@
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-plug,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .connection-plug svg{display:flex;width:11px;height:11px;flex:none;color:inherit;--saqr-icon-ink:currentColor;--saqr-icon-accent:currentColor}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-launch{position:absolute;inset:0;display:block;width:156px;height:108px;z-index:2;outline-offset:4px}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-launch::before,html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .badge-launch::after{display:none!important}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is(:hover,:focus-within,:has(.badge-launch[aria-expanded=true]))::before{opacity:1}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge:is(:hover,:focus-within,:has(.badge-launch[aria-current=true]))::before{opacity:1}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit .staff-badge button:focus-visible{outline:1px solid var(--badge-stat-ink)!important;outline-offset:3px}
+ /* Feedback follows the icon silhouette, without a hover tile or movement. */
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit :is(.avatar-edit-icon,.badge-tools>button,.badge-autonomy),html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit :is(.avatar-edit-icon,.badge-tools>button,.badge-autonomy) svg{animation:none!important;transition:none!important;transform:none!important}
+@@ -279,9 +279,9 @@
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-motion] .staff-badge.is-transfer-active{border-color:color-mix(in srgb,var(--agent-active-ink) 58%,var(--line))!important}
+ .agent-orbit .badge-rail-state{display:none}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .staff-badge{width:100%;height:56px;zoom:1;border:1px solid color-mix(in srgb,var(--badge-stat-ink) 14%,var(--line))!important;border-radius:6px!important}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .staff-badge:is(:hover,:focus-within,:has(.badge-launch[aria-expanded=true])){border-color:color-mix(in srgb,var(--agent-active-ink) 58%,var(--line))!important;box-shadow:0 4px 12px -10px var(--agent-active-ink),inset 0 1px 0 color-mix(in srgb,var(--white) 45%,transparent)!important}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .staff-badge:is(:hover,:focus-within,:has(.badge-launch[aria-current=true])){border-color:color-mix(in srgb,var(--agent-active-ink) 58%,var(--line))!important;box-shadow:0 4px 12px -10px var(--agent-active-ink),inset 0 1px 0 color-mix(in srgb,var(--white) 45%,transparent)!important}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .staff-badge::after{content:"";display:block!important;position:absolute;left:50%;bottom:-9px;width:18px;height:2px;transform:translateX(-50%);border-radius:2px;background:var(--agent-active-ink);opacity:0;pointer-events:none}
+-html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .staff-badge:has(.badge-launch[aria-expanded=true])::after{opacity:.8}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .staff-badge:has(.badge-launch[aria-current=true])::after{opacity:.8}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace]>.agent-orbit :is(.compact-id i,.number-icon,.badge-metric-caption,.badge-detail-row,.badge-tools,.avatar-edit-icon){display:none!important}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .compact-id b{left:44px;top:8px;width:17px;font-size:14px}
+ html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=workspace] .compact-face{left:4px;width:34px;height:44px}
+--- before/web/tests/agent-orbit.test.js
++++ after/web/tests/agent-orbit.test.js
+@@ -89,10 +89,10 @@
+ test('live selected specialist drives the falcon after tab changes, pointer exit and collapse',()=>{
+  const listeners=new Map(),styles=new Map(),classes=new Set();
+  let selected='comparison',selectionChanged,selectionDisconnected=false;
+- const board={classList:{toggle(name,on){if(on)classes.add(name);else classes.delete(name);}},style:{setProperty:(name,value)=>styles.set(name,value)},querySelector:selector=>selector.includes('.badge-launch[aria-expanded=true]')&&selected?{dataset:{agentStage:selected}}:null,querySelectorAll:()=>[],addEventListener:(name,handler)=>listeners.set(name,handler),removeEventListener:()=>{}};
++ const board={classList:{toggle(name,on){if(on)classes.add(name);else classes.delete(name);}},style:{setProperty:(name,value)=>styles.set(name,value)},querySelector:selector=>selector.includes('.badge-launch[aria-current=true]')&&selected?{dataset:{agentStage:selected}}:null,querySelectorAll:()=>[],addEventListener:(name,handler)=>listeners.set(name,handler),removeEventListener:()=>{}};
+  const viewport={clientWidth:968,querySelector:()=>board},scope={querySelector:()=>viewport},previous=globalThis.ResizeObserver,previousSelectionObserver=globalThis.MutationObserver;
+  globalThis.ResizeObserver=class{observe(){}disconnect(){}};
+- globalThis.MutationObserver=class{constructor(callback){selectionChanged=callback;}observe(node,options){assert.equal(node,board);assert.deepEqual(options.attributeFilter,['aria-expanded']);assert.equal(options.subtree,true);}disconnect(){selectionDisconnected=true;}};
++ globalThis.MutationObserver=class{constructor(callback){selectionChanged=callback;}observe(node,options){assert.equal(node,board);assert.deepEqual(options.attributeFilter,['aria-current']);assert.equal(options.subtree,true);}disconnect(){selectionDisconnected=true;}};
+  try{
+   const cleanup=mountAgentOrbit(scope);
+   assert.equal(styles.get('--active-color'),'var(--role-comparison)');assert.ok(classes.has('has-focus'));
+--- before/web/src/agents/badges.css
++++ after/web/src/agents/badges.css
+@@ -57,12 +57,12 @@
+ .connection-value{display:flex;align-items:center;gap:5px}.connection-plug{height:15px;width:15px;flex:none;color:var(--body)}
+ .command-specialists .badge-tools>button:hover,.command-specialists .badge-autonomy:hover strong{color:var(--badge-stat-ink)}
+ .command-specialists .badge-launch{display:inline-flex;align-items:center;justify-content:flex-end;border:0!important;background:transparent!important;border-radius:0!important;width:auto;padding:3px 0;margin:0;min-height:24px;min-width:20px;gap:4px;font:500 14px/1.4 SaqrIntroSans,Arial,sans-serif;color:var(--muted)}
+-.command-specialists .badge-launch>span{white-space:nowrap}.command-specialists .badge-launch[aria-expanded=true],.staff-badge:has(.badge-launch[aria-expanded=true]) .compact-title{color:var(--badge-name-ink,var(--badge-stat-ink))}
++.command-specialists .badge-launch>span{white-space:nowrap}.command-specialists .badge-launch[aria-current=true],.staff-badge:has(.badge-launch[aria-current=true]) .compact-title{color:var(--badge-name-ink,var(--badge-stat-ink))}
+ 
+-.command-specialists .staff-badge:has(.badge-launch[aria-expanded=true]){background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--badge-stat-ink) 10%,transparent),transparent 78%)!important;box-shadow:0 17px 30px -22px color-mix(in srgb,var(--badge-stat-ink) 55%,transparent)!important;border-radius:7px!important}
+-.command-specialists .staff-badge:has(.badge-launch[aria-expanded=true])::after{content:'';position:absolute;bottom:-5px;left:29%;right:auto;width:42%;height:2px;background:color-mix(in srgb,var(--badge-stat-ink) 65%,transparent);border-radius:2px;box-shadow:0 2px 12px color-mix(in srgb,var(--badge-stat-ink) 30%,transparent)}
+-.command-specialists .badge-launch[aria-expanded=true]::before{content:'';height:5px;width:5px;border-radius:50%;background:currentColor;flex:none}
+-.command-specialists .badge-launch[aria-expanded=true]{color:var(--badge-stat-ink)}
++.command-specialists .staff-badge:has(.badge-launch[aria-current=true]){background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--badge-stat-ink) 10%,transparent),transparent 78%)!important;box-shadow:0 17px 30px -22px color-mix(in srgb,var(--badge-stat-ink) 55%,transparent)!important;border-radius:7px!important}
++.command-specialists .staff-badge:has(.badge-launch[aria-current=true])::after{content:'';position:absolute;bottom:-5px;left:29%;right:auto;width:42%;height:2px;background:color-mix(in srgb,var(--badge-stat-ink) 65%,transparent);border-radius:2px;box-shadow:0 2px 12px color-mix(in srgb,var(--badge-stat-ink) 30%,transparent)}
++.command-specialists .badge-launch[aria-current=true]::before{content:'';height:5px;width:5px;border-radius:50%;background:currentColor;flex:none}
++.command-specialists .badge-launch[aria-current=true]{color:var(--badge-stat-ink)}
+ /* One workspace button covers free badge space; inspectors and avatar remain independent. */
+ .command-specialists .badge-launch::after{content:'';position:absolute;inset:0;z-index:2;cursor:pointer}
+ .command-specialists .compact-face{z-index:3}
+@@ -159,7 +159,7 @@
+ @media(prefers-reduced-motion:no-preference){html:not(.reduced-motion) .command-specialists .staff-badge{transition:transform .2s cubic-bezier(.2,.75,.3,1),box-shadow .2s,background .2s}html:not(.reduced-motion) .command-specialists .staff-badge:has(.badge-launch:is(:hover,:focus-visible)){transform:perspective(700px) translateY(-4px) rotateX(1.6deg)}html:not(.reduced-motion) .command-specialists .staff-badge:has(.badge-launch:active){transform:perspective(700px) translateY(1px) scale(.985)}}
+ 
+ /* The moving underline means selected, never executing. */
+-@media(prefers-reduced-motion:no-preference){html:not(.reduced-motion)[data-visual-style][data-appearance] .editorial-v2 .command-specialists .staff-badge:has(.badge-launch[aria-expanded=true])::after{animation:badge-selection-drift 4.2s ease-in-out infinite!important}}
++@media(prefers-reduced-motion:no-preference){html:not(.reduced-motion)[data-visual-style][data-appearance] .editorial-v2 .command-specialists .staff-badge:has(.badge-launch[aria-current=true])::after{animation:badge-selection-drift 4.2s ease-in-out infinite!important}}
+ @keyframes badge-selection-drift{0%,100%{transform:translateX(-22%)}50%{transform:translateX(22%)}}
+ html.reduced-motion .command-specialists .staff-badge::after{animation:none!important;transform:none!important}
+ @media(prefers-reduced-motion:reduce){.command-specialists .staff-badge::after{animation:none!important;transform:none!important}}
+--- before/web/tests/helpers/historical-files.js
++++ after/web/tests/helpers/historical-files.js
+@@ -17,6 +17,11 @@
+ const containers=new Map(),payloads=new Map();
+ // These formerly unchanged inputs now have a navigation successor.
+ const retainedInputs={
++  "web/tests/agent-orbit.test.js": {file: "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-navigation/before/web/tests/agent-orbit.test.js", sha256: "34f012580b03d46e3ba0c8750099e01845c23fadf40cc1b46324b0c8b2d9aa5c"},
++  // Current navigation uses selection rather than expansion; dated approvals retain exact predecessor bytes.
++  "web/src/agents/orbit.css": {file: "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-navigation/before/web/src/agents/orbit.css", sha256: "4194d4018485d30f83fb683b10e21f0922931197afef3f90509df63c0d21e529"},
++  "web/src/agents/orbit.js": {file: "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-navigation/before/web/src/agents/orbit.js", sha256: "3db82ed9d78f63df2780533e1dfad68367b796e97111dbf5cec048bc966ddc71"},
++  "web/src/agents/badges.css": {file: "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-navigation/before/web/src/agents/badges.css", sha256: "55f943207a43be0b8e7b04e10cd226ea0c58762c31ef93a631a6461b2ca07cfa"},
+   // Inline navigation extends the current DOM harness; dated evidence keeps its original input.
+   'web/tests/search-review-fixes.test.js': {file: 'docs/history/governance/implementation/agent-inline-navigation-2026-10-27/before/web/tests/search-review-fixes.test.js', sha256: 'abbf0b48474835b78164091a3c81af557b000a2039138c9ba3b1e99ca11af776'},
+   'web/tests/usage-analyst.test.js': {file: 'docs/history/governance/implementation/brief-completion-lifecycle-2026-10-27/before/web/tests/usage-analyst.test.js', sha256: '0a7bcc453e9287ee12e6be9e921cc9df38ac1c448e999711e9921e797471a034'},
+--- before/web/src/index.html
++++ after/web/src/index.html
+@@ -42,7 +42,7 @@
+           </button>
+         </div>
+         <div id="refresh-notice" class="refresh-notice" hidden>
+-          <span>The saved case changed. Your edits are still here.</span
++          <span>The saved case changed. Your current view is preserved.</span
+           ><button class="text-button" id="refresh-state" type="button">
+             Refresh saved state
+           </button>
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -103,7 +103,7 @@
+ 
+ The five roles are logical responsibilities, not five independently deployed model servers. Current workers do not prove simultaneous five-agent execution. Compose starts the API and case worker by default, with explicit optional research/collection/retrieval profiles sharing the same pinned image. Actual target-host supervision remains unvalidated.
+ 
+-Specialist conversation is advisory. Its native publication checks validate the reply contract, allowed source identities, current case inputs and permissions; they do not establish claim-by-claim factual support for every sentence. Research has a separate material-claim review and completion contract. A successful chat reply is neither a research handover nor independent evidence of answer quality, and it cannot silently confirm requirements or release a commercial action.
++Specialist conversation is advisory. Its native publication checks validate the reply contract, allowed source identities, current case inputs and permissions; they do not establish claim-by-claim factual support for every sentence. Research has a separate material-claim review and completion contract. A successful chat reply is neither a research handover nor independent evidence of answer quality, and it cannot silently confirm requirements or release a commercial action. Final legacy reply publication rechecks the original actor’s current operating rights, Stop and exact live provider-data permission under the same native write lock as publication. A completed reply withheld at that boundary retains the model outcome, immutable receipt, reported or unknown usage and original charge; ordinary historical stale context remains separately reviewable. Passive research readiness requires explicit current window/accounting proof where applicable; missing or null proof cannot grant eligibility.
+ 
+ ## Source and privacy boundary
+ 

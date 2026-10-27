@@ -1,0 +1,3 @@
+# Brief detail input in chat
+
+Latest user steering explicitly asks for subtle Add to brief inside chat, no popout, retained theme and controls. Before: Add/edit detail replaces the whole chat with a full fixed editor. After: the same editor is a compact card at the end of the retained conversation, temporarily taking the composer position; Cancel restores the exact composer. The thread stays visible. Matching and unanswered-question controls display only when applicable, with no disclosure/accordion. All existing native fact/source/type/operator/confirmation controls and dirty guards remain. No new API or model action.

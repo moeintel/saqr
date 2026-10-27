@@ -1,0 +1,21 @@
+{
+  "checks": [
+    {
+      "command": "cd backend && uv run pytest ../tests/integration/test_goal_research_intake.py ../tests/integration/test_goal_first_workflow.py ../tests/integration/test_research_conversation.py ../tests/integration/test_action_readiness.py -q",
+      "passed": 76,
+      "failed": 0,
+      "duration_seconds": 19.36
+    },
+    {
+      "command": "cd backend && uv run pytest ../tests/integration/test_goal_research_intake.py -q",
+      "passed": 13,
+      "failed": 0,
+      "duration_seconds": 5.35
+    }
+  ],
+  "warning": "Pre-existing Starlette/httpx deprecation",
+  "new_tests": 13,
+  "actual_network_model_calls": 0,
+  "native_instance_writes": 0,
+  "full_suite_and_native_activation": "Root coordinates after current source phases."
+}

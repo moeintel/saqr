@@ -1,0 +1,9 @@
+# Rendered app screen audit · 28 October 2026
+
+The Codex in-app browser audit inspected 47 rendered screen states, recorded in BROWSER-SCREENS.json. Coverage includes all eighteen Settings sections, separate Usage Analyst, Cases/Suppliers/Quotations/Evidence, Command, all five task entries and saved-agent workspaces, About/team/individual specialist guides, and the five AI Project destinations. Main desktop viewport: 1205 × 1100.
+
+No checked main screen had horizontal page overflow, visible native details/summary content expanders or nested vertical chat/findings scrollers. Native textareas/pickers and protected document readers retain their intended mechanics. Shared form controls measured 13px; selected agent maximum width 896px, compact header about 128px, new Brief chat minimum 448px and portfolio rows 44px. Supporting index no longer overlaps the document. Actual final Qualification copy refers to confirmed requirements and shows 1,965 in / 976 out; empty Outreach shows Not started.
+
+These are specific rendered-route and measured layout checks. The full route/source matrix is separate. Not every possible role/permission, dialog, data-volume or error state was opened. An actual source-guide link click and later chat/form submissions left state unchanged while direct in-tab navigation/read inspection succeeded. Earlier fresh-case creation, exact confirmations and the two model attempts are native facts, but there is no successful post-reload all-five send flow. Offline interaction regressions do not substitute for that result.
+
+All browser work remained inside Codex. The original app tab is left on the synthetic Qualification chat with its true failure and known usage visible; no PC browser was opened. The screenshot is retained locally in the Codex preview workspace, not uploaded with private runtime records.

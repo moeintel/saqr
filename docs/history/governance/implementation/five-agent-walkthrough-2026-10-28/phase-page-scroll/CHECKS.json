@@ -1,0 +1,32 @@
+{
+  "before": {
+    "tests": 3,
+    "passed": 0,
+    "failed": 3,
+    "reason": "Actual fixed-view handlers did not reveal their heading or record document scroll; each first document-scroll assertion failed."
+  },
+  "focus_followup_before": {
+    "tests": 8,
+    "passed": 3,
+    "failed": 5,
+    "reason": "Generic source Back did not resolve disconnected exact trigger identities or query an unavailable exact identity."
+  },
+  "after": {
+    "focused_command": "node --test web/tests/page-scroll-navigation.test.js web/tests/brief-chat.test.js web/tests/research-experience.test.js web/tests/agent-navigation.test.js web/tests/goal-refresh-navigation.test.js web/tests/workspace-shell.test.js",
+    "tests": 85,
+    "passed": 85,
+    "failed": 0
+  },
+  "syntax": [
+    "node --check web/src/app.js",
+    "node --check web/src/cases/goal-first.js"
+  ],
+  "browser": "Parent owns final Codex rendered verification. No browser or native service interaction by this worker.",
+  "working_sheet_followup": {
+    "command": "node --test web/tests/working-sheet.test.js web/tests/page-scroll-navigation.test.js web/tests/research-experience.test.js",
+    "tests": 27,
+    "passed": 27,
+    "failed": 0,
+    "scope": "Stateful scrollTo/scrollY test mock plus explicit page restoration assertions; original inner-scroll/content/focus assertions retained."
+  }
+}

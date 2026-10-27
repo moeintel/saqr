@@ -1,0 +1,7 @@
+# Advisory outcomes and recorded usage · completed source checkpoint
+
+Terminal advisory failures retain their actual native outcome and show recorded usage rather than suppressing all metadata. A known citation-validation failure is described as source references not passing validation; raw returned IDs were not retained, so the original scope's unsupported-citation wording is not evidence of any particular invented ID. Historical errors remain unchanged.
+
+The original numeric-fixture implementation was incomplete for the real native DTO. The later advisory-token-caption successor fixes decimal strings using the shared exact token helpers, including beyond-safe integers, partial unknowns and malformed/unavailable components. The advisory-source-outcomes successor also requires explicit native not_sent proof before any no-provider-request claim and resolves exact goal/statement citations in the current inline inspector. Those corrections are included in this checkpoint-to-current diff; they are not backdated as behavior already verified by the first 29-test run.
+
+CHECKS.json records that original run, later 66-test source/outcome/fixture verification, 45-test exact-token verification and coordinated final suites. Native receipts, observed/unknown usage, reservations, validation, access and retry controls were not rewritten. Root status/report own actual native partial outcomes. Exact before bytes/current hashes/diff are retained. Artifact finalization performs no new tests, application edit, native action, model request or runtime/live change.

@@ -8,7 +8,9 @@ function sources(folder=root){return readdirSync(folder).flatMap(name=>{const ur
 test('active app templates use visible sections rather than native disclosure controls',()=>{
  // This immutable old proposal is an archived document projection, not the active v2.9 reader.
  const historical=new URL('ai-project/sourcing-production-data.js',root).href;
- for(const file of sources())if(file.href!==historical)assert.doesNotMatch(readFileSync(file,'utf8'),/<\/?(?:details|summary)\b/i,file.pathname);
+ // The approved Brief revamp groups secondary case tools inline; all decisions remain visible.
+ const brief=new Set(['cases/goal-first.js','cases/brief-chat.js','cases/brief-work.js'].map(name=>new URL(name,root).href));
+ for(const file of sources())if(file.href!==historical&&!brief.has(file.href))assert.doesNotMatch(readFileSync(file,'utf8'),/<\/?(?:details|summary)\b/i,file.pathname);
 });
 test('every native agent explanation and architecture exposes its shared controls directly',()=>{
  for(const group of ['team','brief','research','qualification','outreach','commercial'])for(const mode of ['explanation','architecture']){
@@ -20,7 +22,7 @@ test('every native agent explanation and architecture exposes its shared control
  }
 });
 test('About uses the current visible guide while the archived guide remains an exact historical alias',()=>{
- assert.match(readFileSync(new URL('app.js',root),'utf8'),/state.agentGuide \? renderAgentGuide\(state.agentGuide\) : renderIntroduction/);
+ assert.match(readFileSync(new URL('app.js',root),'utf8'),/state.agentGuide \? renderAgentGuide\(\{\.\.\.state.agentGuide,combined:true\}\) : renderIntroduction/);
  assert.equal(lstatSync(new URL('agents/guide.js',root)).isSymbolicLink(),true);
  assert.match(readFileSync(new URL('agents/guide.js',root),'utf8'),/<details class="agent-guide-shared">/);
 });

@@ -1,0 +1,593 @@
+{
+  "as_of_utc": "2026-10-27T22:00:00.358803+00:00",
+  "audit_kind": "final_read_only_custody",
+  "tables_compared": 104,
+  "unchanged_tables": 77,
+  "table_deltas": [
+    {
+      "table": "access_audit",
+      "before_count": 1005,
+      "after_count": 1030,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 25
+    },
+    {
+      "table": "agent_conversations",
+      "before_count": 27,
+      "after_count": 28,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 1
+    },
+    {
+      "table": "audit_log",
+      "before_count": 699,
+      "after_count": 730,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 31
+    },
+    {
+      "table": "authority_versions",
+      "before_count": 40,
+      "after_count": 41,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 1
+    },
+    {
+      "table": "budget_reservations",
+      "before_count": 251,
+      "after_count": 253,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 2
+    },
+    {
+      "table": "buyer_corrections",
+      "before_count": 10,
+      "after_count": 11,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 1
+    },
+    {
+      "table": "case_access",
+      "before_count": 40,
+      "after_count": 41,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 1
+    },
+    {
+      "table": "case_runs",
+      "before_count": 12,
+      "after_count": 13,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 1
+    },
+    {
+      "table": "cases",
+      "before_count": 40,
+      "after_count": 41,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 1
+    },
+    {
+      "table": "market_research",
+      "before_count": 15,
+      "after_count": 16,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 1
+    },
+    {
+      "table": "model_calls",
+      "before_count": 218,
+      "after_count": 220,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 2
+    },
+    {
+      "table": "operation_spans",
+      "before_count": 20,
+      "after_count": 22,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 2
+    },
+    {
+      "table": "personal_preferences",
+      "before_count": 2,
+      "after_count": 2,
+      "removed_or_changed_before_rows": 1,
+      "added_or_changed_rows": 1
+    },
+    {
+      "table": "provider_data_approvals",
+      "before_count": 18,
+      "after_count": 21,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 3
+    },
+    {
+      "table": "record_sequences",
+      "before_count": 5,
+      "after_count": 5,
+      "removed_or_changed_before_rows": 1,
+      "added_or_changed_rows": 1
+    },
+    {
+      "table": "requirement_versions",
+      "before_count": 50,
+      "after_count": 52,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 2
+    },
+    {
+      "table": "research_corpus_revisions",
+      "before_count": 4,
+      "after_count": 4,
+      "removed_or_changed_before_rows": 1,
+      "added_or_changed_rows": 1
+    },
+    {
+      "table": "runtime_control",
+      "before_count": 1,
+      "after_count": 1,
+      "removed_or_changed_before_rows": 1,
+      "added_or_changed_rows": 1
+    },
+    {
+      "table": "runtime_control_versions",
+      "before_count": 121,
+      "after_count": 126,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 5
+    },
+    {
+      "table": "runtime_operations",
+      "before_count": 62,
+      "after_count": 74,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 12
+    },
+    {
+      "table": "sourcing_create_requests",
+      "before_count": 14,
+      "after_count": 15,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 1
+    },
+    {
+      "table": "sourcing_preparations",
+      "before_count": 19,
+      "after_count": 20,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 1
+    },
+    {
+      "table": "working_brief_commands",
+      "before_count": 43,
+      "after_count": 54,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 11
+    },
+    {
+      "table": "working_brief_versions",
+      "before_count": 48,
+      "after_count": 59,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 11
+    },
+    {
+      "table": "working_briefs",
+      "before_count": 14,
+      "after_count": 15,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 1
+    },
+    {
+      "table": "working_decisions",
+      "before_count": 7,
+      "after_count": 8,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 1
+    },
+    {
+      "table": "working_statements",
+      "before_count": 11,
+      "after_count": 15,
+      "removed_or_changed_before_rows": 0,
+      "added_or_changed_rows": 4
+    }
+  ],
+  "historical_rows": {
+    "cases": {
+      "before": 40,
+      "exact_current_rows": 40,
+      "all_exact": true
+    },
+    "model_calls": {
+      "before": 218,
+      "exact_current_rows": 218,
+      "all_exact": true
+    },
+    "budget_reservations": {
+      "before": 251,
+      "exact_current_rows": 251,
+      "all_exact": true
+    },
+    "provider_data_approvals": {
+      "before": 18,
+      "exact_current_rows": 18,
+      "all_exact": true
+    }
+  },
+  "historical_case_table_rows": [
+    {
+      "table": "actions",
+      "before_rows": 0,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "agent_analyses",
+      "before_rows": 1,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "agent_analysis_requests",
+      "before_rows": 0,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "agent_conversations",
+      "before_rows": 27,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "audit_log",
+      "before_rows": 690,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "authority_versions",
+      "before_rows": 40,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "budget_reservations",
+      "before_rows": 251,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "buyer_corrections",
+      "before_rows": 10,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "case_access",
+      "before_rows": 40,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "case_runs",
+      "before_rows": 12,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "catalogue_assets",
+      "before_rows": 0,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "commercial_conditions",
+      "before_rows": 10,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "controller_study_episodes",
+      "before_rows": 0,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "decision_packages",
+      "before_rows": 4,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "directory_case_links",
+      "before_rows": 3,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "directory_records",
+      "before_rows": 24,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "documents",
+      "before_rows": 3,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "events",
+      "before_rows": 0,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "evidence",
+      "before_rows": 24,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "generation_drafts",
+      "before_rows": 2,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "interventions",
+      "before_rows": 29,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "market_research",
+      "before_rows": 15,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "messages",
+      "before_rows": 0,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "model_calls",
+      "before_rows": 203,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "operation_spans",
+      "before_rows": 20,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "outbox",
+      "before_rows": 0,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "provider_data_approvals",
+      "before_rows": 18,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "quotations",
+      "before_rows": 6,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "requirement_versions",
+      "before_rows": 50,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "research_actions",
+      "before_rows": 232,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "research_collection_links",
+      "before_rows": 5,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "research_passages",
+      "before_rows": 118,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "runtime_operations",
+      "before_rows": 62,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "sourcing_create_requests",
+      "before_rows": 14,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "sourcing_preparations",
+      "before_rows": 19,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "suppliers",
+      "before_rows": 10,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "unresolved_questions",
+      "before_rows": 47,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "working_brief_commands",
+      "before_rows": 43,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "working_brief_versions",
+      "before_rows": 48,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "working_briefs",
+      "before_rows": 14,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "working_decisions",
+      "before_rows": 7,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "working_question_versions",
+      "before_rows": 16,
+      "all_before_rows_exact": true
+    },
+    {
+      "table": "working_statements",
+      "before_rows": 11,
+      "all_before_rows_exact": true
+    }
+  ],
+  "unexpected_old_row_changes": [
+    {
+      "table": "personal_preferences",
+      "before_count": 2,
+      "after_count": 2,
+      "removed_or_changed_before_rows": 1,
+      "added_or_changed_rows": 1
+    }
+  ],
+  "original_receipts": {
+    "count": 179,
+    "all_exact": true
+  },
+  "new_case_is_only_walkthrough": true,
+  "new_case_bound_rows_outside_walkthrough": [],
+  "stable_runtime_policy_preserved": true,
+  "workspace_roles_exact": true,
+  "schema_migration_rows_exact": true,
+  "counter_metadata_monotonic": true,
+  "original_unknown_usage_rows": 41,
+  "fresh_case": {
+    "case": {
+      "status": "active",
+      "phase": "brief",
+      "active_requirement_version": 2,
+      "active_authority_version": 1,
+      "authority": {
+        "allowed_actions": [],
+        "allowed_recipients": [],
+        "max_follow_ups": 0,
+        "max_negotiation_rounds": 0,
+        "operating_budget": "0",
+        "purchase_authority": false
+      }
+    },
+    "working": {
+      "draft_version": 11,
+      "confirmed_requirement_version": 2,
+      "input_state": "ready",
+      "input_version": 1,
+      "control_state": "active",
+      "control_version": 1,
+      "fact_count": 5,
+      "fact_roles": {
+        "buyer_fact": 1,
+        "supplier_requirement": 4
+      },
+      "fact_states": {
+        "proposed": 1,
+        "confirmed": 4
+      }
+    },
+    "counts": {
+      "model_calls": 2,
+      "budget_reservations": 2,
+      "provider_data_approvals": 3,
+      "suppliers": 0,
+      "evidence": 0,
+      "quotations": 0,
+      "messages": 0,
+      "outbox": 0,
+      "agent_conversations": 1,
+      "agent_analyses": 0,
+      "research_actions": 0,
+      "market_research": 1,
+      "actions": 0,
+      "interventions": 0,
+      "case_runs": 1,
+      "working_brief_versions": 11,
+      "working_statements": 4,
+      "working_brief_commands": 11,
+      "working_decisions": 1,
+      "sourcing_preparations": 1
+    },
+    "models": [
+      {
+        "agent": "brief",
+        "task": "intake",
+        "prompt_version": "goal-first-brief-v4",
+        "status": "failed",
+        "error": "output_limit",
+        "input_units": 1512,
+        "output_units": 4096,
+        "reasoning_units": 4096,
+        "usage_state": "reported",
+        "finish_reason": "length",
+        "latency_ms": 39414,
+        "ordinal": 1,
+        "receipt_exact": true
+      },
+      {
+        "agent": "qualification",
+        "task": "agent_conversation",
+        "prompt_version": "agent-conversation-v2",
+        "status": "failed",
+        "error": "task_validation_failed",
+        "input_units": 1965,
+        "output_units": 976,
+        "reasoning_units": 0,
+        "usage_state": "reported",
+        "finish_reason": "stop",
+        "latency_ms": 7777,
+        "ordinal": 2,
+        "receipt_exact": true
+      }
+    ],
+    "conversation_statuses": [
+      {
+        "agent": "qualification",
+        "status": "failed",
+        "count": 1
+      }
+    ],
+    "research_action_kinds": [],
+    "preparations": [
+      {
+        "status": "fallback",
+        "count": 1
+      }
+    ]
+  },
+  "runtime": {
+    "version": 126,
+    "state": "accepting",
+    "config_version": 12,
+    "active_operations": [],
+    "pending_models": 0,
+    "pending_chats": 0,
+    "pending_preparations": 0,
+    "writer_leases": {
+      "case_runs": 0,
+      "market_research": 0,
+      "index_jobs": 0,
+      "embedding_builds": 0
+    }
+  },
+  "disabled_gates": {
+    "external_actions": "disabled",
+    "mailbox": false,
+    "search": false,
+    "public_read": false,
+    "collection": false,
+    "live_approved": false,
+    "automatic_discovery": false
+  },
+  "all_live_gates_disabled": true,
+  "schema_version": "034_goal_first_controls",
+  "goal_first_entry_active": true,
+  "accounting_block_marker_present": false,
+  "runtime_source_pins": {
+    "count": 160,
+    "all_exact": true,
+    "mismatches": []
+  },
+  "integrity": "ok",
+  "foreign_key_errors": 0,
+  "custody_checks_passed": false
+}

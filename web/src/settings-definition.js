@@ -67,6 +67,7 @@ export function configurationPayload(values, base = {}) {
   return {
     reason: values.reason,
     config: {...base,
+      ...(Object.hasOwn(values,'goal_first_entry')?{goal_first_entry:values.goal_first_entry==='true'}:{}),
       ...(values.retrieval?{retrieval:JSON.parse(values.retrieval)}:{}),
       integrations: {...base.integrations,...(values.supplier_index?{supplier_index:JSON.parse(values.supplier_index)}:{})},
       operating_scope: {...base.operating_scope, category: values.category, jurisdiction: values.jurisdiction, primary_language:'en'},

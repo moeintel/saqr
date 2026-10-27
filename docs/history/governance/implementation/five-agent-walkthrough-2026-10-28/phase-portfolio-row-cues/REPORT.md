@@ -1,0 +1,11 @@
+# Compact primary title and exact queue cue · executed 28 October 2026
+
+A read-only canonical trace confirmed that generic Queued represented a real durable current-state-check intent. Lack of an active operation does not invalidate that pending intent: queue_check commits it with the input mutation, while the operation is acquired later by GoalRunner.advance. Current native queue/state/stage/control/readiness were not modified.
+
+The existing portfolio API already exposes run.state.goal_check.id. The row now says **Check queued** only with queued native execution/run, that nonempty native check identity and no active independent Research. Ordinary queued jobs, missing/incomplete check identities and queued/running independent Research retain their canonical label. State/filter/count/processing/stage semantics are unchanged; no backend change or test-edition mutation was needed. The next-step projection remains unchanged because queue intent and independent Research review are distinct facts.
+
+At compact desktop widths, the secondary location text and gap competed with the primary title. A final equally-specific <=1350px rule now hides only that secondary visual text, overcoming the older display-inline rule. The primary title gains the freed space;44px single-line rows remain. Full title/location remain in existing row aria-label/title, and normal wider layouts retain secondary text. No table redesign, theme or saved preference changed.
+
+**Self-audit:** source syntax and 27 related frontend checks passed, including three new focused tests for exact queued-check proof, genuine queued/Research cases, unchanged state/stage, complete accessible title/location and compact selector precedence. Exact predecessor copies/hashes, owned diff and resulting source hashes are retained. Root owns final all-web checks/build and Codex viewport proof.
+
+No native write, model request, job execution, service restart, permission/allowance change, collection, supplier message, purchase, sharing, deployment, export, commit or protected proposal/lock/history edit was performed. The native read-only audit retained only status/queue proof for reasoning; no private runtime record or buyer wording was copied into this checkpoint.

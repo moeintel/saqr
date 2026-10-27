@@ -1,0 +1,7 @@
+# Research language intake · bounded circular-gate correction
+
+Root delegated this concrete native finding under the user’s autonomous all-five-agent walkthrough and core refactor. Before: goal-first research_block mapped pending language intake to explore_records and required the research scope it was meant to help interpret. The fresh native Prepare saved the buyer message but stopped before any model/action with “Confirm the exact research scope and finite limits first.”
+
+After: only pending intake uses common native actor/Stop/Pause/settled-input/finite-window/accounting guards, without discovery-specific goal/scope/index prerequisites. All non-intake lookup, planning, review and handoff retain existing deterministic readiness, source policy and index-first rules. Model Service/provider-data, exact native research allowance, shared admission, request/version/late-publication checks remain authoritative. No Start, search, retry, provider transport/model/output/deadline limit or new capability is added.
+
+Owned files: backend/src/saqr/workflows/goal_runner.py and new tests/integration/test_goal_research_intake.py. Exact predecessor and new-file absence are recorded here. Root owns inline blocked-reason UI, shared documentation, controlled runtime activation and the native walkthrough. This source/test phase performs no native mutation, actual provider call, live collection, supplier message, purchase, permission change, restart or deployment.
