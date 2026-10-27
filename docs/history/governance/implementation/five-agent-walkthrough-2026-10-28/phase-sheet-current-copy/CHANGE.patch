@@ -1,0 +1,71 @@
+--- a/web/src/agents/working-sheet.js
++++ b/web/src/agents/working-sheet.js
+@@ -44,7 +44,8 @@
+   } else if(stage==='qualification') {
+     const checks=(data.qualifications||[]).filter(q=>!q.is_stale);
+     const gates=checks.flatMap(q=>(q.gates||[]).map(g=>({...g,supplier:q.supplier_name})));
+-    summary=gates.length?'Each saved check follows the confirmed requirement. Missing evidence stays unknown.':'Confirm the brief and review supplier evidence before checking fit.';
++    const confirmed=data.goal_first?data.goal_first.confirmed_requirement_version!=null:requirements.length>0;
++    summary=gates.length?'Each saved check follows the confirmed requirement. Missing evidence stays unknown.':confirmed?'Review supplier evidence against your confirmed requirements before checking fit.':'Confirm the brief and review supplier evidence before checking fit.';
+     metrics=gates.length?[[gates.filter(g=>g.status==='pass').length,'meets'],[gates.filter(g=>g.status==='fail').length,'fails'],[gates.filter(g=>g.status==='unknown').length,'unknown']]:[[suppliers.length,'suppliers'],[requirements.length,'requirements'],[(data.evidence||[]).length,'sources']];
+     rows=gates.slice(0,3).map(g=>row(g.label,g.supplier,{pass:'Meets',fail:'Fails',unknown:'Unknown'}[g.status]||'Unknown',g.evidence_id?`data-evidence="${e(g.evidence_id)}"`:`data-agent-section="${tools(stage)}"`,g.status==='pass'?'verified':g.status==='fail'?'authority':'review'));
+     label='Review supplier checks';note='A failed must-have condition blocks fit. Earlier checks stay in the saved case.';
+@@ -52,11 +53,12 @@
+   } else if(stage==='outreach') {
+     const messages=(data.messages||[]).filter(m=>!supplierId||m.supplier_id===supplierId);
+     const open=messages.filter(m=>m.direction==='inbound'&&m.status==='needs_review');
++    const savedWording=(data.drafts||[]).some(d=>['rfq','clarification'].includes(d.surface)&&['proposed','applied'].includes(d.status)&&(!supplierId||d.supplier_id===supplierId));
+     summary=suppliers.length?'Keep supplier questions, replies and open terms together. Review wording before a permitted send.':'Add a supplier to prepare questions and keep its correspondence in this case.';
+     metrics=[[suppliers.length,'suppliers'],[messages.length,'messages'],[open.length,'replies to review']];
+     rows=messages.slice(-3).reverse().map(m=>row(m.subject,m.direction==='inbound'?'Supplier reply':'Outgoing message',m.status==='needs_review'?'Needs review':m.status||'Saved',`data-agent-section="${tools(stage)}"`,'message'));
+     label=suppliers.length?'Review correspondence':'Add a supplier';note='Drafting sends nothing. Purchases and commercial commitments stay with you.';
+-    status=open.length?'Needs review':'Saved';
++    status=open.length?'Needs review':messages.length||savedWording?'Saved':'Not started';
+   } else if(stage==='comparison') {
+     const all=(data.agent_analyses||[]).filter(a=>a.agent==='comparison');
+     const latest=all.filter(a=>!a.is_stale&&a.body?.offer&&a.body?.assessment).at(-1);
+--- a/web/tests/working-sheet.test.js
++++ b/web/tests/working-sheet.test.js
+@@ -2,7 +2,7 @@
+ import assert from 'node:assert/strict';
+ import {readFileSync} from 'node:fs';
+ import vm from 'node:vm';
+-import {sheetModel,renderWorkingSheet,openWorkSection,workSymbol} from '../src/agents/working-sheet.js';
++import {sheetModel,renderWorkingSheet,renderSheetHeader,openWorkSection,workSymbol} from '../src/agents/working-sheet.js';
+ import {renderTab} from '../src/cases/workspace.js';
+ 
+ const data={id:'c',title:'UI test',description:'Two photographers for five hours each',category:'Media',status:'active',active_requirement_version:2,requirements:{requirements:[]},suppliers:[],documents:[],evidence:[],messages:[],questions:[],activity:[],generation_drafts:[],agent_analyses:[],mandate:{allowed_actions:[]}};
+@@ -28,6 +28,33 @@
+  assert.deepEqual(qualification.metrics,[[0,'meets'],[1,'fails'],[1,'unknown']]);assert.equal(qualification.status,'Blocked');assert.doesNotMatch(qualification.rows.join(''),/Old pass/);assert.match(qualification.rows[0],/data-evidence="e1"/);
+  const research=sheetModel({...data,research:{is_stale:true,status:'ready_for_qualification',state:{candidates:[{name:'Studio',source_id:'s1',summary:'A supplier statement',source_type:'page'}],sources:[{id:'s1'}]},usage:{requests:6}}},'research');
+  assert.equal(research.status,'Earlier context');assert.equal(research.label,'Review goal and details');assert.match(research.rows[0],/Supplier stated/);assert.match(research.rows[0],/data-research-source="s1"/);
++});
++test('Qualification asks for confirmation only when the native brief is unconfirmed',()=>{
++ const requirements=[{key:'seat',label:'Seat height',mandatory:true,value:44}],record={...data,requirements:{requirements}};
++ assert.match(sheetModel({...record,goal_first:{confirmed_requirement_version:2}},'qualification').summary,/Review supplier evidence against your confirmed requirements/);
++ assert.match(renderWorkingSheet({...record,goal_first:{confirmed_requirement_version:2}},'qualification'),/class="sheet-summary">Review supplier evidence against your confirmed requirements/);
++ assert.doesNotMatch(sheetModel({...record,goal_first:{confirmed_requirement_version:2}},'qualification').summary,/Confirm the brief/);
++ assert.match(sheetModel({...record,goal_first:{confirmed_requirement_version:null}},'qualification').summary,/Confirm the brief/);
++ assert.match(sheetModel(record,'qualification').summary,/Review supplier evidence against your confirmed requirements/);
++ assert.match(sheetModel(data,'qualification').summary,/Confirm the brief/);
++});
++test('empty Outreach is not saved work and actual messages or selected saved wording retain their state',()=>{
++ assert.equal(sheetModel(data,'outreach').status,'Not started');
++ assert.match(renderSheetHeader(data,'outreach'),/>Not started<\/span>/);
++ assert.equal(sheetModel({...data,suppliers:[{id:'supplier-one'}]},'outreach').status,'Not started');
++ const message={supplier_id:'supplier-one',subject:'Saved terms',direction:'outbound',status:'saved'};
++ assert.equal(sheetModel({...data,messages:[message]},'outreach').status,'Saved');
++ assert.match(renderSheetHeader({...data,messages:[message]},'outreach'),/>Saved<\/span>/);
++ assert.equal(sheetModel({...data,messages:[message]},'outreach','supplier-two').status,'Not started');
++ assert.equal(sheetModel({...data,messages:[{...message,direction:'inbound',status:'needs_review'}]},'outreach').status,'Needs review');
++ for(const status of ['proposed','applied'])for(const surface of ['rfq','clarification']){
++  const record={...data,drafts:[{surface,status,supplier_id:'supplier-one',body:'Saved unsent wording'}]};
++  assert.equal(sheetModel(record,'outreach','supplier-one').status,'Saved');
++  assert.equal(sheetModel(record,'outreach','supplier-two').status,'Not started');
++ }
++ for(const status of ['failed','generating','discarded'])assert.equal(sheetModel({...data,drafts:[{surface:'rfq',status,body:'Earlier wording'}]},'outreach').status,'Not started');
++ assert.equal(sheetModel({...data,drafts:[{surface:'brief',status:'proposed',body:'Unrelated wording'}]},'outreach').status,'Not started');
++ assert.equal(sheetModel({...data,status:'stopped'},'outreach').status,'Stopped');
+ });
+ test('commercial summaries retain original source locations and do not adopt assumptions as supplier currency',()=>{
+  const analysis={id:'a',agent:'comparison',body:{offer:{currency:null,buyer_assumptions:{currency:'AED'},lines:[{description:'Photography',quoted_total:2000,source:{page:2,excerpt:'2 photographers'}}]},assessment:{questions:['Confirm currency'],commercial_action:'HOLD'}}};

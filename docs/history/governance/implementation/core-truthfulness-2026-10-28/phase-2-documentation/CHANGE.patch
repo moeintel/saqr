@@ -1,0 +1,114 @@
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -1,6 +1,6 @@
+ # Saqr architecture
+ 
+-Current source account · 27 October 2026. Proposal: [Master v2.9](reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md). Implementation evidence: [current status](implementation-status.md). This describes existing behavior and explicitly marks planned work.
++Current source account · 28 October 2026. Proposal: [Master v2.9](reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md). Implementation evidence: [current status](implementation-status.md). This describes existing behavior and explicitly marks planned work.
+ 
+ ## One case, five roles, buyer authority
+ 
+@@ -56,9 +56,9 @@
+ 
+ ## Goal-first Brief model transport · 27 October
+ 
+-IFM receives goal-first Brief preparation (`goal-first-brief-v2`, retaining v1 transport compatibility) and Brief advisory conversation (`goal-first-brief-conversation-v1`) through the existing bounded streamed transport. Their full recursive JSON-value contracts remain in the system prompt and are strictly validated locally, rather than imposed on the hosted decoder. Other providers, legacy intake/conversations and the existing research wire retain their behavior. Draft rule source_evidence_id remains null; exact native provenance belongs to Fact.sources, preventing a case or document identity from masquerading as an evidence-table pointer. Advisory Brief conversation has low reasoning and a finite 4096-token ceiling; native request-cost, capacity, data and accounting guards recheck the complete request. No partial, malformed, extra-field or guessed-source proposal is accepted.
++Current IFM goal-first Brief requests use preparation `goal-first-brief-v4` and advisory conversation `goal-first-brief-conversation-v3`, including its exact title variant, through the bounded streamed record transport described below. The full recursive JSON-value contracts remain in the system prompt and are strictly validated locally, rather than imposed on the hosted decoder. Other providers, legacy intake/conversations and the existing research wire retain their behavior. Draft rule source_evidence_id remains null; exact native provenance belongs to Fact.sources, preventing a case or document identity from masquerading as an evidence-table pointer. Advisory Brief conversation has low reasoning and a finite 4096-token ceiling; native request-cost, capacity, data and accounting guards recheck the complete request. No partial, malformed, extra-field or guessed-source proposal is accepted.
+ 
+-The identity/provenance preparation successor was `goal-first-brief-v2`: model-facing fact/question IDs must be null, while native commands assign/preserve identities. Text values must be verbatim portions of their exact cited passages; labels may explain them. Existing native command/provenance validation is unchanged. The preparation application catch now retains its actual validation reason instead of replacing every failure with an input-change claim. Earlier rejected attempts remain exact; advisory conversation v1 and legacy wires stay unchanged. This constrains output and improves failure diagnosis without repairing or importing rejected prose.
++The earlier identity/provenance preparation successor was `goal-first-brief-v2`: model-facing fact/question IDs must be null, while native commands assign/preserve identities. Text values must be verbatim portions of their exact cited passages; labels may explain them. Existing native command/provenance validation is unchanged. The preparation application catch retains its actual validation reason instead of replacing every failure with an input-change claim. Earlier rejected attempts remain exact; that step left advisory conversation v1 and legacy wires unchanged. These constraints survive in the current successor without repairing or importing rejected prose.
+ 
+ The first JSON/usage candidate (preparation v3/advisory v2) explicitly requested JSON syntax mode and terminal streamed usage. Its actual preparation reported tokens but reached the unchanged output limit without an accepted answer; that rejected attempt remains recorded. The final successor is preparation `goal-first-brief-v4` and advisory `goal-first-brief-conversation-v3`, including its exact `-title-v1` variant. Only those exact IFM Brief versions declare one complete JSON record per fact/question/reply/proposal-presence/title, followed by an exact end marker. `model_service/providers/brief_records.py` rejects malformed, duplicate, missing, unknown, partial or out-of-order records, assembles only the declared canonical fields and then validates the entire unchanged original schema. Native source, identity, buyer-review and permission checks remain authoritative. No malformed-byte repair or inferred record exists. The hosted decoder receives no JSON format mode for this wire; `stream_options.include_usage` remains true. Accounting captures the terminal usage-only event before answer validation. Reported totals survive a rejected answer; omitted/interrupted totals remain unknown. Legacy Brief versions, research records and other-role/provider wires remain unchanged. [Exact successor scope and verification](history/governance/implementation/brief-json-usage-2026-10-27/REPORT.md).
+ 
+--- before/backend/src/saqr/api/documentation-files.json
++++ after/backend/src/saqr/api/documentation-files.json
+@@ -53,12 +53,35 @@
+   "docs/governance/implementation/keyed-quote-repair-2026-10-22/OBSERVED_FAILURE.json": "docs/history/governance/implementation/keyed-quote-repair-2026-10-22/OBSERVED_FAILURE.json",
+   "docs/governance/implementation/keyed-quote-repair-2026-10-22/RECOVERY_VERIFICATION_2026-10-23.json": "docs/history/governance/implementation/keyed-quote-repair-2026-10-22/RECOVERY_VERIFICATION_2026-10-23.json",
+   "docs/governance/implementation/keyed-quote-repair-2026-10-22/VERIFICATION.json": "docs/history/governance/implementation/keyed-quote-repair-2026-10-22/VERIFICATION.json",
++  "docs/governance/implementation/native-five-agent-guide-2026-10-24/APPROVAL.json": "docs/history/governance/implementation/native-five-agent-guide-2026-10-24/APPROVAL.json",
++  "docs/governance/implementation/production-v2.6-alignment-2026-10-23/FINAL_AUDIT.json": "docs/history/governance/implementation/production-v2.6-alignment-2026-10-23/FINAL_AUDIT.json",
+   "docs/governance/implementation/request-candidate-contract-2026-10-23/MEASURED_RESULT.json": "docs/history/governance/implementation/request-candidate-contract-2026-10-23/MEASURED_RESULT.json",
+   "docs/governance/implementation/source-truth-reconciliation-2026-10-24/FINAL_AUDIT.json": "docs/history/governance/implementation/source-truth-reconciliation-2026-10-24/FINAL_AUDIT.json",
+   "docs/governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json": "docs/history/governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json",
++  "docs/governance/implementation/ui-comments-2026-10-27/SCOPE.json": "docs/history/governance/implementation/ui-comments-2026-10-27/SCOPE.json",
+   "docs/governance/reference-v2.9/APPROVAL.json": "docs/history/governance/reference-v2.9/APPROVAL.json",
+   "docs/governance/reference-v2.9/SOURCE_LOCK.json": "docs/history/governance/reference-v2.9/SOURCE_LOCK.json",
+   "docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md": "docs/history/course-proposals/ai-in-production/2026-10-24/proposal-draft.md",
++  "docs/history/governance/implementation/agent-inline-navigation-2026-10-27/REPORT.md": "docs/history/governance/implementation/agent-inline-navigation-2026-10-27/REPORT.md",
++  "docs/history/governance/implementation/brief-ai-setup-2026-10-27/REPORT.md": "docs/history/governance/implementation/brief-ai-setup-2026-10-27/REPORT.md",
++  "docs/history/governance/implementation/brief-completion-lifecycle-2026-10-27/REPORT.md": "docs/history/governance/implementation/brief-completion-lifecycle-2026-10-27/REPORT.md",
++  "docs/history/governance/implementation/brief-entry-consistency-2026-10-27/REPORT.md": "docs/history/governance/implementation/brief-entry-consistency-2026-10-27/REPORT.md",
++  "docs/history/governance/implementation/brief-four-gaps-2026-10-27/REPORT.md": "docs/history/governance/implementation/brief-four-gaps-2026-10-27/REPORT.md",
++  "docs/history/governance/implementation/brief-fresh-chat-2026-10-27/REPORT.md": "docs/history/governance/implementation/brief-fresh-chat-2026-10-27/REPORT.md",
++  "docs/history/governance/implementation/brief-json-usage-2026-10-27/REPORT.md": "docs/history/governance/implementation/brief-json-usage-2026-10-27/REPORT.md",
++  "docs/history/governance/implementation/brief-timeout-recovery-2026-10-27/REPORT.md": "docs/history/governance/implementation/brief-timeout-recovery-2026-10-27/REPORT.md",
++  "docs/history/governance/implementation/core-truthfulness-2026-10-28/REFERENCE.json": "docs/history/governance/implementation/core-truthfulness-2026-10-28/REFERENCE.json",
++  "docs/history/governance/implementation/core-truthfulness-2026-10-28/REPORT.md": "docs/history/governance/implementation/core-truthfulness-2026-10-28/REPORT.md",
++  "docs/history/governance/implementation/core-truthfulness-2026-10-28/SCOPE.md": "docs/history/governance/implementation/core-truthfulness-2026-10-28/SCOPE.md",
++  "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-documentation/CHECKS.json": "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-documentation/CHECKS.json",
++  "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-documentation/REPORT.md": "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-documentation/REPORT.md",
++  "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-documentation/SCOPE.md": "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-documentation/SCOPE.md",
++  "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/BEFORE-SHA256.json": "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/BEFORE-SHA256.json",
++  "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/BROWSER-AUDIT.json": "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/BROWSER-AUDIT.json",
++  "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/NATIVE-AUDIT.json": "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/NATIVE-AUDIT.json",
++  "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/REPORT.md": "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/REPORT.md",
++  "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/SCOPE.md": "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/SCOPE.md",
++  "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/SOURCE-SHA256.json": "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/SOURCE-SHA256.json",
+   "docs/history/prototypes/five-agents-concepts.html": "docs/history/prototypes/five-agents-concepts.html",
+   "docs/implementation-status.md": "docs/implementation-status.md",
+   "docs/reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md": "docs/reference/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md",
+--- before/tests/integration/test_documentation_navigation.py
++++ after/tests/integration/test_documentation_navigation.py
+@@ -2,6 +2,8 @@
+ 
+ from pathlib import Path
+ import json
++import posixpath
++import re
+ from html.parser import HTMLParser
+ from urllib.parse import urljoin, urlsplit
+ 
+@@ -129,9 +131,42 @@
+     )
+     with _reader(tmp_path, auth_settings=settings) as client:
+         assert client.get("/api/documentation/course-map.html").status_code == 401
++        assert client.get("/api/documentation/docs/history/governance/implementation/core-truthfulness-2026-10-28/REPORT.md").status_code == 401
+         assert client.get("/course-map.html").status_code == 401
+         for path in ("/docs", "/redoc", "/openapi.json"):
+             assert client.get(path).status_code == 404
++
++
++@pytest.mark.parametrize("tree", ["src", "dist"])
++def test_current_report_links_publish_exact_files_without_opening_checkpoint_trees(tmp_path, tree):
++    targets = {}
++    for source in ("docs/architecture.md", "docs/implementation-status.md", "docs/runbook.md"):
++        for href in re.findall(r"\]\(([^)]+)\)", (ROOT / source).read_text()):
++            parsed = urlsplit(href)
++            if parsed.scheme or parsed.netloc or not parsed.path:
++                continue
++            name = posixpath.normpath(str(Path(source).parent / parsed.path))
++            if "/governance/implementation/" in name and (
++                Path(name).name in {"REPORT.md", "SCOPE.md"} or name.endswith(".json")
++            ):
++                targets[name] = (ROOT / name).read_bytes()
++    assert len(targets) >= 15
++    app = create_app(database_path=tmp_path / "fixture.db", document_path=tmp_path / "documents",
++                     mailbox_path=tmp_path / "mailbox", web_path=ROOT / "web" / tree)
++    with TestClient(app) as client:
++        for name, expected in targets.items():
++            for prefix in ("/", "/api/documentation/"):
++                response = client.get(prefix + name)
++                assert response.status_code == 200, name
++                assert response.content == expected, name
++        for name in (
++            "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/before/web/src/app.js",
++            "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-documentation/before/docs/architecture.md",
++            "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/CHANGE.patch",
++            "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/",
++            "var/saqr.db", "var/model-usage-receipts/",
++        ):
++            assert client.get("/api/documentation/" + name).status_code == 404, name
+ 
+ 
+ def test_native_course_map_opens_without_a_session_and_preserves_source_records(tmp_path):

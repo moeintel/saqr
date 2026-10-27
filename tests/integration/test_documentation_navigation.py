@@ -2,6 +2,8 @@
 
 from pathlib import Path
 import json
+import posixpath
+import re
 from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit
 
@@ -129,9 +131,42 @@ def test_document_sources_require_identity_and_production_hides_api_schema(tmp_p
     )
     with _reader(tmp_path, auth_settings=settings) as client:
         assert client.get("/api/documentation/course-map.html").status_code == 401
+        assert client.get("/api/documentation/docs/history/governance/implementation/core-truthfulness-2026-10-28/REPORT.md").status_code == 401
         assert client.get("/course-map.html").status_code == 401
         for path in ("/docs", "/redoc", "/openapi.json"):
             assert client.get(path).status_code == 404
+
+
+@pytest.mark.parametrize("tree", ["src", "dist"])
+def test_current_report_links_publish_exact_files_without_opening_checkpoint_trees(tmp_path, tree):
+    targets = {}
+    for source in ("docs/architecture.md", "docs/implementation-status.md", "docs/runbook.md"):
+        for href in re.findall(r"\]\(([^)]+)\)", (ROOT / source).read_text()):
+            parsed = urlsplit(href)
+            if parsed.scheme or parsed.netloc or not parsed.path:
+                continue
+            name = posixpath.normpath(str(Path(source).parent / parsed.path))
+            if "/governance/implementation/" in name and (
+                Path(name).name in {"REPORT.md", "SCOPE.md"} or name.endswith(".json")
+            ):
+                targets[name] = (ROOT / name).read_bytes()
+    assert len(targets) >= 15
+    app = create_app(database_path=tmp_path / "fixture.db", document_path=tmp_path / "documents",
+                     mailbox_path=tmp_path / "mailbox", web_path=ROOT / "web" / tree)
+    with TestClient(app) as client:
+        for name, expected in targets.items():
+            for prefix in ("/", "/api/documentation/"):
+                response = client.get(prefix + name)
+                assert response.status_code == 200, name
+                assert response.content == expected, name
+        for name in (
+            "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/before/web/src/app.js",
+            "docs/history/governance/implementation/core-truthfulness-2026-10-28/phase-2-documentation/before/docs/architecture.md",
+            "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/CHANGE.patch",
+            "docs/history/governance/implementation/specialist-entry-actions-2026-10-28/",
+            "var/saqr.db", "var/model-usage-receipts/",
+        ):
+            assert client.get("/api/documentation/" + name).status_code == 404, name
 
 
 def test_native_course_map_opens_without_a_session_and_preserves_source_records(tmp_path):
@@ -254,7 +289,6 @@ def test_preserved_mind_map_module_keeps_exact_script_and_mime(tmp_path, tree):
 
 @pytest.mark.parametrize("tree", ["src", "dist"])
 @pytest.mark.parametrize("path, expected_hash", [
-    ('agents/guide-content.js', 'f67b23a71218a1a9215799c6859dab0f9f5862746395be30de9e093d85bbfc98'),
     ('agents/guide-architecture.js', '796d5823f0cff026962e52b771b47f7960e57d0190dc45466a09e00cd853732c'),
     ('ai-project/sourcing-reference-appendix.js', 'bc4dd4e92e69ed8213c4c1721ae97a3a54223f804177d0c45d65005dfb86e5e1'),
     ('agents/guide.js', 'b9bb8fc34a7f264e424df51fc3c8aaecf0591be3bebcfc8a324f0904c14697b7'),
@@ -272,3 +306,22 @@ def test_preserved_runtime_modules_keep_exact_script_and_mime(tmp_path, tree, pa
             assert response.status_code == 200
             assert sha256(response.content).hexdigest() == expected_hash
             assert response.headers['content-type'].split(';')[0] == 'text/javascript'
+
+
+@pytest.mark.parametrize("tree", ["src", "dist"])
+def test_current_guide_is_served_without_rewriting_its_historical_original(tmp_path, tree):
+    from hashlib import sha256
+    historical = ROOT / 'docs/history/reviews/2026-10-24-native-five-agent-guide/proposed-files/web/src/agents/guide-content.js'
+    assert sha256(historical.read_bytes()).hexdigest() == 'f67b23a71218a1a9215799c6859dab0f9f5862746395be30de9e093d85bbfc98'
+    current = ROOT / 'web/src/agents/guide-content.js'
+    assert not current.is_symlink()
+    assert b'Goal-first source implementation' in current.read_bytes()
+    app = create_app(database_path=tmp_path/'fixture.db',document_path=tmp_path/'documents',
+        mailbox_path=tmp_path/'mailbox',web_path=ROOT/'web'/tree)
+    with TestClient(app) as client:
+        for url in ('/src/agents/guide-content.js','/web/src/agents/guide-content.js',
+                    '/api/documentation/web/src/agents/guide-content.js'):
+            response=client.get(url)
+            assert response.status_code==200
+            assert response.content==current.read_bytes()
+            assert response.headers['content-type'].split(';')[0]=='text/javascript'

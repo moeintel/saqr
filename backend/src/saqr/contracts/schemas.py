@@ -84,6 +84,7 @@ class ReleaseControlInput(StrictInput):
 
 class OperatingConfigInput(StrictInput):
     operating_scope: OperatingScopeInput
+    goal_first_entry: bool = Field(default=False, strict=True)
     retrieval: RetrievalControl = Field(default_factory=RetrievalControl)
     session_minutes: int = Field(default=480, ge=15, le=1440)
     retention: RetentionInput = Field(default_factory=RetentionInput)

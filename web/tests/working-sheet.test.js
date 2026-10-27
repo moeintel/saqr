@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {sheetModel,renderWorkingSheet,openWorkSection,workSymbol} from '../src/agents/working-sheet.js';
+import {sheetModel,renderWorkingSheet,renderSheetHeader,openWorkSection,workSymbol} from '../src/agents/working-sheet.js';
 import {renderTab} from '../src/cases/workspace.js';
 
 const data={id:'c',title:'UI test',description:'Two photographers for five hours each',category:'Media',status:'active',active_requirement_version:2,requirements:{requirements:[]},suppliers:[],documents:[],evidence:[],messages:[],questions:[],activity:[],generation_drafts:[],agent_analyses:[],mandate:{allowed_actions:[]}};
@@ -28,6 +28,33 @@ test('summaries use saved requirements, current checks and actual sources withou
  assert.deepEqual(qualification.metrics,[[0,'meets'],[1,'fails'],[1,'unknown']]);assert.equal(qualification.status,'Blocked');assert.doesNotMatch(qualification.rows.join(''),/Old pass/);assert.match(qualification.rows[0],/data-evidence="e1"/);
  const research=sheetModel({...data,research:{is_stale:true,status:'ready_for_qualification',state:{candidates:[{name:'Studio',source_id:'s1',summary:'A supplier statement',source_type:'page'}],sources:[{id:'s1'}]},usage:{requests:6}}},'research');
  assert.equal(research.status,'Earlier context');assert.equal(research.label,'Review goal and details');assert.match(research.rows[0],/Supplier stated/);assert.match(research.rows[0],/data-research-source="s1"/);
+});
+test('Qualification asks for confirmation only when the native brief is unconfirmed',()=>{
+ const requirements=[{key:'seat',label:'Seat height',mandatory:true,value:44}],record={...data,requirements:{requirements}};
+ assert.match(sheetModel({...record,goal_first:{confirmed_requirement_version:2}},'qualification').summary,/Review supplier evidence against your confirmed requirements/);
+ assert.match(renderWorkingSheet({...record,goal_first:{confirmed_requirement_version:2}},'qualification'),/class="sheet-summary">Review supplier evidence against your confirmed requirements/);
+ assert.doesNotMatch(sheetModel({...record,goal_first:{confirmed_requirement_version:2}},'qualification').summary,/Confirm the brief/);
+ assert.match(sheetModel({...record,goal_first:{confirmed_requirement_version:null}},'qualification').summary,/Confirm the brief/);
+ assert.match(sheetModel(record,'qualification').summary,/Review supplier evidence against your confirmed requirements/);
+ assert.match(sheetModel(data,'qualification').summary,/Confirm the brief/);
+});
+test('empty Outreach is not saved work and actual messages or selected saved wording retain their state',()=>{
+ assert.equal(sheetModel(data,'outreach').status,'Not started');
+ assert.match(renderSheetHeader(data,'outreach'),/>Not started<\/span>/);
+ assert.equal(sheetModel({...data,suppliers:[{id:'supplier-one'}]},'outreach').status,'Not started');
+ const message={supplier_id:'supplier-one',subject:'Saved terms',direction:'outbound',status:'saved'};
+ assert.equal(sheetModel({...data,messages:[message]},'outreach').status,'Saved');
+ assert.match(renderSheetHeader({...data,messages:[message]},'outreach'),/>Saved<\/span>/);
+ assert.equal(sheetModel({...data,messages:[message]},'outreach','supplier-two').status,'Not started');
+ assert.equal(sheetModel({...data,messages:[{...message,direction:'inbound',status:'needs_review'}]},'outreach').status,'Needs review');
+ for(const status of ['proposed','applied'])for(const surface of ['rfq','clarification']){
+  const record={...data,drafts:[{surface,status,supplier_id:'supplier-one',body:'Saved unsent wording'}]};
+  assert.equal(sheetModel(record,'outreach','supplier-one').status,'Saved');
+  assert.equal(sheetModel(record,'outreach','supplier-two').status,'Not started');
+ }
+ for(const status of ['failed','generating','discarded'])assert.equal(sheetModel({...data,drafts:[{surface:'rfq',status,body:'Earlier wording'}]},'outreach').status,'Not started');
+ assert.equal(sheetModel({...data,drafts:[{surface:'brief',status:'proposed',body:'Unrelated wording'}]},'outreach').status,'Not started');
+ assert.equal(sheetModel({...data,status:'stopped'},'outreach').status,'Stopped');
 });
 test('commercial summaries retain original source locations and do not adopt assumptions as supplier currency',()=>{
  const analysis={id:'a',agent:'comparison',body:{offer:{currency:null,buyer_assumptions:{currency:'AED'},lines:[{description:'Photography',quoted_total:2000,source:{page:2,excerpt:'2 photographers'}}]},assessment:{questions:['Confirm currency'],commercial_action:'HOLD'}}};
@@ -77,11 +104,13 @@ test('inline sources preserve the review position before hiding a long work view
   'research-inline-inspection':{hidden:true,dataset:{},querySelector:()=>heading},'research-inspection-content':{innerHTML:''},
   'tab-content':{querySelector:()=>trigger},
  };
- const ctx=vm.createContext({document:{getElementById:id=>nodes[id]},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],researchSource:()=>'<h2>Retained source</h2>',CSS:{escape:value=>value}});
+ const window={scrollY:1400,scrollTo(_x,y){this.scrollY=y;}};
+ const ctx=vm.createContext({document:{getElementById:id=>nodes[id]},window,history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],researchSource:()=>'<h2>Retained source</h2>',CSS:{escape:value=>value}});
  vm.runInContext(source+'\nthis.h={state,openSource,closeAgentSource,openResearchInspection,closeResearchInspection};',ctx);
- ctx.h.openSource('<h2>Offer source</h2>',trigger);assert.equal(agentScroll.scrollTop,0);ctx.h.closeAgentSource();assert.equal(agentScroll.scrollTop,230);assert.equal(trigger.focused,true);
+ ctx.h.openSource('<h2>Offer source</h2>',trigger);assert.equal(agentScroll.scrollTop,0);window.scrollY=40;ctx.h.closeAgentSource();assert.equal(agentScroll.scrollTop,230);assert.equal(trigger.focused,true);assert.equal(window.scrollY,1400);
  ctx.h.state.current={research:{state:{sources:[{id:'s1'}]}}};
- assert.equal(ctx.h.openResearchInspection('s1',null),true);assert.equal(researchScroll.scrollTop,0);ctx.h.closeResearchInspection();assert.equal(researchScroll.scrollTop,180);assert.equal(researchContent.hidden,false);
+ window.scrollY=900;
+ assert.equal(ctx.h.openResearchInspection('s1',null),true);assert.equal(researchScroll.scrollTop,0);window.scrollY=60;ctx.h.closeResearchInspection();assert.equal(researchScroll.scrollTop,180);assert.equal(researchContent.hidden,false);assert.equal(window.scrollY,900);
 });
 
 test('research sheet explains the saved draft and pending final review',()=>{

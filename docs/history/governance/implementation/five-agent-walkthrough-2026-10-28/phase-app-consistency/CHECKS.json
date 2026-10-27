@@ -1,0 +1,18 @@
+{
+  "focused_command": "node --test web/tests/sidebar-layout.test.js web/tests/workspace-shell.test.js web/tests/workspace-appearance.test.js web/tests/project-appearance.test.js web/tests/project-body-layout.test.js web/tests/conversation-design.test.js web/tests/research-experience.test.js",
+  "tests": 52,
+  "passed": 52,
+  "failed": 0,
+  "scope": "Existing layout, shared shell, typography preferences, project reader, conversation and research behavior contracts. No implementation-mirroring tests added for reversible CSS.",
+  "browser": "Parent reported in Codex: panel 896px; header 127.6px; actual nested vertical scroll containers 0; no horizontal document overflow. Subsequent masthead/compact-card source follow-up requires parent final rendered check.",
+  "css_delimiters": {
+    "web/src/app-consistency.css": {
+      "balanced_braces": true,
+      "balanced_parentheses": true
+    },
+    "web/src/ai-project/host.css": {
+      "balanced_braces": true,
+      "balanced_parentheses": true
+    }
+  }
+}

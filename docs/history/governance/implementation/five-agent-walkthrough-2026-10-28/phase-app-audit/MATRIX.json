@@ -1,0 +1,362 @@
+{
+  "date": "2026-10-28",
+  "audit_kind": "Independent read-only current source/route audit; native browser proof belongs to root",
+  "native_writes": 0,
+  "model_requests": 0,
+  "settings_sections_checked": 18,
+  "surfaces": [
+    {
+      "surface": "Command",
+      "route": "/?view=desk",
+      "sources": [
+        "cases/desk.js",
+        "app.js",
+        "agents/badges.js"
+      ],
+      "assessment": "Shared shell and full saved-case navigation. Specialist selection is navigation; native Profile menu is an intended dropdown. Optional full-map and avatar/connection controls are distinct utilities, not sourcing chat creation."
+    },
+    {
+      "surface": "brief new task",
+      "route": "/?view=desk&agent=brief&entry=new",
+      "sources": [
+        "agents/workspace.js",
+        "cases/sourcing-entry.js"
+      ],
+      "assessment": "Role-specific task entry in the shared panel; Brief owns New sourcing case. Root owns subtle Brief in-chat editing. No native submission performed by this audit."
+    },
+    {
+      "surface": "brief saved case",
+      "route": "/?case=<saved-case>&view=agent-brief",
+      "sources": [
+        "cases/brief-chat.js",
+        "cases/goal-first.js"
+      ],
+      "assessment": "Shared case identity and access remain native. CSS owner addresses nested conversation/findings scrolling. Read-only editor polling hold was separately corrected in integration."
+    },
+    {
+      "surface": "research new task",
+      "route": "/?view=desk&agent=research&entry=new",
+      "sources": [
+        "agents/workspace.js",
+        "app.js"
+      ],
+      "assessment": "Role-specific task entry in the shared panel; Brief owns New sourcing case. Root owns subtle Brief in-chat editing. No native submission performed by this audit."
+    },
+    {
+      "surface": "research saved case",
+      "route": "/?case=<saved-case>&view=agent-research",
+      "sources": [
+        "agents/workspace.js",
+        "agents/research.js",
+        "agents/conversation.js"
+      ],
+      "assessment": "Shared case identity and access remain native. CSS owner addresses nested conversation/findings scrolling. Read-only editor polling hold was separately corrected in integration."
+    },
+    {
+      "surface": "qualification new task",
+      "route": "/?view=desk&agent=qualification&entry=new",
+      "sources": [
+        "agents/workspace.js",
+        "app.js"
+      ],
+      "assessment": "Role-specific task entry in the shared panel; Brief owns New sourcing case. Root owns subtle Brief in-chat editing. No native submission performed by this audit."
+    },
+    {
+      "surface": "qualification saved case",
+      "route": "/?case=<saved-case>&view=agent-qualification",
+      "sources": [
+        "agents/workspace.js",
+        "agents/research.js",
+        "agents/conversation.js"
+      ],
+      "assessment": "Shared case identity and access remain native. CSS owner addresses nested conversation/findings scrolling. Read-only editor polling hold was separately corrected in integration."
+    },
+    {
+      "surface": "outreach new task",
+      "route": "/?view=desk&agent=outreach&entry=new",
+      "sources": [
+        "agents/workspace.js",
+        "app.js"
+      ],
+      "assessment": "Role-specific task entry in the shared panel; Brief owns New sourcing case. Root owns subtle Brief in-chat editing. No native submission performed by this audit."
+    },
+    {
+      "surface": "outreach saved case",
+      "route": "/?case=<saved-case>&view=agent-outreach",
+      "sources": [
+        "agents/workspace.js",
+        "agents/research.js",
+        "agents/conversation.js"
+      ],
+      "assessment": "Shared case identity and access remain native. CSS owner addresses nested conversation/findings scrolling. Read-only editor polling hold was separately corrected in integration."
+    },
+    {
+      "surface": "comparison new task",
+      "route": "/?view=desk&agent=comparison&entry=new",
+      "sources": [
+        "agents/workspace.js",
+        "app.js"
+      ],
+      "assessment": "Role-specific task entry in the shared panel; Brief owns New sourcing case. Root owns subtle Brief in-chat editing. No native submission performed by this audit."
+    },
+    {
+      "surface": "comparison saved case",
+      "route": "/?case=<saved-case>&view=agent-comparison",
+      "sources": [
+        "agents/workspace.js",
+        "agents/research.js",
+        "agents/conversation.js"
+      ],
+      "assessment": "Shared case identity and access remain native. CSS owner addresses nested conversation/findings scrolling. Read-only editor polling hold was separately corrected in integration."
+    },
+    {
+      "surface": "cases",
+      "route": "/?view=cases",
+      "sources": [
+        "portfolio.js",
+        "directory.js",
+        "app.js"
+      ],
+      "assessment": "Selected record is a fixed section with aria-current, not a row accordion. Suppliers distinguishes directory and used-in-cases records; native record/source rights remain authoritative. Selected portfolio record URL/history custody is a reproduced issue assigned to this auditor for bounded repair."
+    },
+    {
+      "surface": "suppliers",
+      "route": "/?view=suppliers",
+      "sources": [
+        "portfolio.js",
+        "directory.js",
+        "app.js"
+      ],
+      "assessment": "Selected record is a fixed section with aria-current, not a row accordion. Suppliers distinguishes directory and used-in-cases records; native record/source rights remain authoritative. Selected portfolio record URL/history custody is a reproduced issue assigned to this auditor for bounded repair."
+    },
+    {
+      "surface": "quotations",
+      "route": "/?view=quotations",
+      "sources": [
+        "portfolio.js",
+        "directory.js",
+        "app.js"
+      ],
+      "assessment": "Selected record is a fixed section with aria-current, not a row accordion. Suppliers distinguishes directory and used-in-cases records; native record/source rights remain authoritative. Selected portfolio record URL/history custody is a reproduced issue assigned to this auditor for bounded repair."
+    },
+    {
+      "surface": "knowledge",
+      "route": "/?view=knowledge",
+      "sources": [
+        "portfolio.js",
+        "directory.js",
+        "app.js"
+      ],
+      "assessment": "Selected record is a fixed section with aria-current, not a row accordion. Suppliers distinguishes directory and used-in-cases records; native record/source rights remain authoritative. Selected portfolio record URL/history custody is a reproduced issue assigned to this auditor for bounded repair."
+    },
+    {
+      "surface": "Settings: Appearance",
+      "route": "/?view=settings&workspace=personal&section=appearance",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Brand & logo",
+      "route": "/?view=settings&workspace=personal&section=branding",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Comfort & companion",
+      "route": "/?view=settings&workspace=personal&section=comfort",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Profile & start page",
+      "route": "/?view=settings&workspace=personal&section=profile",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Workspace status",
+      "route": "/?view=settings&workspace=administration&section=overview",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Categories & artwork",
+      "route": "/?view=settings&workspace=administration&section=categories",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: People & access",
+      "route": "/?view=settings&workspace=administration&section=people",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Scope & policy",
+      "route": "/?view=settings&workspace=administration&section=scope",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Connected services",
+      "route": "/?view=settings&workspace=administration&section=integrations",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Activity & recovery",
+      "route": "/?view=settings&workspace=administration&section=operations",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Usage & costs",
+      "route": "/?view=settings&workspace=administration&section=usage",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Routes to global Usage Analyst. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Versions & release",
+      "route": "/?view=settings&workspace=administration&section=release",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Research overview",
+      "route": "/?view=settings&workspace=academic&section=research",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Agents & architecture",
+      "route": "/?view=settings&workspace=academic&section=architecture",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Datasets & review",
+      "route": "/?view=settings&workspace=academic&section=datasets",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Experiments",
+      "route": "/?view=settings&workspace=academic&section=runs",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Findings & limitations",
+      "route": "/?view=settings&workspace=academic&section=results",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Settings: Reference library",
+      "route": "/?view=settings&workspace=academic&section=sources",
+      "sources": [
+        "settings-definition.js",
+        "settings-center.js",
+        "app.js"
+      ],
+      "assessment": "Uses shared Settings shell, section navigation, native role visibility and visible required state. Configuration/category/person/dataset/reviewer/run dialogs are explicit edit/review flows, kept outside this chat-navigation correction; they do not grant execution just by opening."
+    },
+    {
+      "surface": "Usage Analyst",
+      "route": "/?view=usage",
+      "sources": [
+        "components/usage-analyst.js",
+        "components/usage-analyst.css"
+      ],
+      "assessment": "Accounting/history surface, independent from model dispatch. No usage/model/native state was changed by this audit."
+    },
+    {
+      "surface": "About and six role guides",
+      "route": "/?view=about&section=agents&agent=<team-or-role>&mode=<explanation-or-architecture>",
+      "sources": [
+        "agents/guide-view.js",
+        "agents/guide-content.js",
+        "agents/guide.css"
+      ],
+      "assessment": "Fixed anchor navigation and visible support/status sections. Shared current guide source also feeds Settings and AI Project; no accordion container found in current guide renderer."
+    },
+    {
+      "surface": "AI Project workspace, proposal/course map and six role guides",
+      "route": "/src/ai-project/index.html#view=projects&project=<section>",
+      "sources": [
+        "ai-project/boot.js",
+        "ai-project/project-reference-views.js",
+        "ai-project/project-body.css"
+      ],
+      "assessment": "Shared sidebar/profile/appearance navigation and the same role-guide renderer. Physical locked document pages, dense tables and map canvases retain necessary horizontal panning; these are distinct from nested chat/findings scrolling. Canonical reader/proposal/export bytes excluded from changes."
+    }
+  ]
+}

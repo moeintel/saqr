@@ -248,6 +248,51 @@ def activate_research(database, username, config, *, expected_config_id, reason)
     return service.activate(draft['id'],row['id'],expected_active_id=expected_config_id,local_owner=True)
 
 
+def require_goal_first_activation(database, principal_id, previous, candidate, connection):
+    """Narrow local maintenance boundary; never general configuration drafting."""
+    access=AccessService(database);principal=access.get_principal(principal_id)
+    if any(not access.permits(principal,p)[0] for p in ('config:validate','release:activate')):
+        raise PermissionError('Current Operator and Release Owner responsibilities are required')
+    old,new=previous.model_dump(mode='json'),candidate.model_dump(mode='json')
+    for value in (old,new):value.pop('goal_first_entry')
+    if old!=new:raise ValueError('This owner command changes only the goal-first entry flag')
+    index=candidate.integrations.supplier_index
+    if (candidate.integrations.search.enabled or candidate.integrations.mailbox.enabled
+            or candidate.release.external_actions!='disabled' or index.public_read
+            or index.collection or index.live_approved or index.automatic_discovery.enabled):
+        raise ValueError('Keep every external live-action gate disabled')
+    control=connection.execute('SELECT state FROM runtime_control WHERE id=1').fetchone()
+    if not control or control['state']!='draining':raise ValueError('Drain local dispatch before activation')
+    if connection.execute("SELECT 1 FROM runtime_operations WHERE state IN ('running','uncertain') AND kind!='case_queue'").fetchone():
+        raise ValueError('Retain and review in-flight or uncertain capacity before activation')
+    if any(connection.execute(f'SELECT 1 FROM {t} WHERE lease_token IS NOT NULL').fetchone()
+           for t in ('case_runs','market_research','index_jobs','embedding_builds')):
+        raise ValueError('Native writer leases must settle before activation')
+
+
+def activate_goal_first(database, username, enabled, *, expected_config_id, reason):
+    """OS-owned local store plus current native responsibilities; no grants."""
+    from saqr.contracts.schemas import OperatingConfigInput
+    from saqr.controls.settings import SettingsService
+    owner_database(database.path);require_current_schema(database)
+    if type(enabled) is not bool:raise ValueError('Choose a Boolean goal-first entry value')
+    if not isinstance(reason,str) or not 20<=len(reason.strip())<=1000:
+        raise ValueError('Record the explicit local activation reason (20–1000 characters)')
+    row=database.fetch_one("SELECT p.id FROM principals p JOIN local_credentials l ON l.principal_id=p.id WHERE l.username_key=? AND p.issuer=? AND p.status='active'",(username_key(username),LOCAL_ISSUER))
+    if not row:raise ValueError('An active local account was not found')
+    with database.read_snapshot() as con:
+        active=con.execute("SELECT id,config_json FROM operating_config_versions WHERE status='active' ORDER BY rowid DESC LIMIT 1").fetchone()
+        if not active or active['id']!=expected_config_id:raise ValueError('Active configuration changed; review a fresh activation')
+        previous=OperatingConfigInput.model_validate(json.loads(active['config_json']))
+        candidate=previous.model_copy(update={'goal_first_entry':enabled})
+        require_goal_first_activation(database,row['id'],previous,candidate,con)
+    service=SettingsService(database,previous.operating_scope.model_dump(),previous.session_minutes)
+    draft=service.create_draft(row['id'],candidate,f'Local OS owner uid={os.getuid()}: {reason.strip()}')
+    reviewed=service.validate(draft['id'],row['id'])
+    if not reviewed['validation']['valid']:raise ValueError('Goal-first configuration rejected: '+'; '.join(reviewed['validation']['errors']))
+    return service.activate(draft['id'],row['id'],expected_active_id=expected_config_id,local_owner=True,goal_first_only=True)
+
+
 def require_import_session(connection, authorization, principal_id):
     if not isinstance(authorization,dict) or set(authorization)!={'principal_id','credential_version','session_hash'} or authorization['principal_id']!=principal_id:
         raise PermissionError('A current personal sign-in is required for import')
@@ -314,16 +359,23 @@ def require_current_schema(database, *, connection=None):
 
 def main():
     parser=argparse.ArgumentParser(description='Manage the single local Saqr account without email.')
-    parser.add_argument('action',choices=['init','reset-password','roles','grant-operator','revoke-operator','activate-research'])
+    parser.add_argument('action',choices=['init','reset-password','roles','grant-operator','revoke-operator','activate-research','activate-goal-first'])
     parser.add_argument('--username',required=True)
     parser.add_argument('--database',default=os.getenv('SAQR_DATABASE_PATH',str(Path(__file__).parents[4]/'var/saqr.db')))
     parser.add_argument('--config')
     parser.add_argument('--expected-config-id')
     parser.add_argument('--reason')
+    parser.add_argument('--enabled',choices=['true','false'])
     args=parser.parse_args()
     try:
         username_key(args.username)
         db=Database(owner_database(args.database))
+        if args.action=='activate-goal-first':
+            if args.enabled is None or not args.expected_config_id or not args.reason:
+                raise ValueError('Provide --enabled, --expected-config-id and --reason')
+            result=activate_goal_first(db,args.username,args.enabled=='true',expected_config_id=args.expected_config_id,reason=args.reason)
+            print(json.dumps({'id':result['id'],'status':result['status'],'version':result['version'],'goal_first_entry':result['config']['goal_first_entry']}))
+            return
         if args.action=='activate-research':
             if not args.config or not args.expected_config_id or not args.reason:raise ValueError('Supply the reviewed private config, expected active ID and activation reason.')
             path=Path(args.config).absolute()
@@ -353,8 +405,8 @@ def main():
         print(f'Local account {args.username}: {args.action} completed. Account ID: {ident}.')
     except getpass.GetPassWarning:
         parser.exit(1,'A hidden password prompt is unavailable. Use a private interactive terminal.')
-    except (ValueError,EOFError,KeyboardInterrupt) as exc:
-        parser.exit(1,str(exc) if isinstance(exc,ValueError) else 'Setup cancelled. No password was printed.')
+    except (ValueError,PermissionError,EOFError,KeyboardInterrupt) as exc:
+        parser.exit(1,str(exc) if isinstance(exc,(ValueError,PermissionError)) else 'Setup cancelled. No password was printed.')
 
 
 if __name__=='__main__':main()

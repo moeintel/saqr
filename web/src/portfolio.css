@@ -2,7 +2,7 @@
 html[data-visual-style] .portfolio-list{background:transparent;border:0;box-shadow:none}
 .portfolio-table-head,.portfolio-record>.portfolio-row{display:grid;grid-template-columns:78px 96px minmax(150px,1.4fr) minmax(120px,1fr) minmax(100px,.7fr) 106px 16px;align-items:center;gap:14px;padding:12px 10px}
 .portfolio-table-head{font:500 10px/1.4 Inter,Arial,sans-serif;color:var(--muted);border-bottom:1px solid var(--line)}
-html[data-visual-style] .portfolio-record>.portfolio-row{width:100%;min-height:82px;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;color:var(--ink);font:400 12px/1.5 Inter,Arial,sans-serif;text-align:left;cursor:pointer}
+html[data-visual-style] .portfolio-record>.portfolio-row{width:100%;min-height:44px;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;color:var(--ink);font:400 12px/1.5 Inter,Arial,sans-serif;text-align:left;cursor:pointer}
 html[data-visual-style] .portfolio-record>.portfolio-row:is(:hover,[aria-current=true]){background:color-mix(in srgb,var(--teal) 4%,var(--paper))}
 .portfolio-record>.portfolio-row>span{min-width:0}.portfolio-reference{font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
 .portfolio-category{display:grid;justify-items:center;gap:4px;text-align:center}.portfolio-category img{width:38px;height:38px;object-fit:contain}.portfolio-row .portfolio-category small{font:400 9px/1.3 Inter,Arial,sans-serif;white-space:normal;color:var(--muted)}
@@ -14,6 +14,47 @@ html[data-visual-style] .portfolio-record>.portfolio-row:is(:hover,[aria-current
 .editorial-v2 #portfolio-case-slot #case-workspace.case-refresh:not(.agent-mode){min-width:0;max-width:100%;width:100%}
 html[data-visual-style] .portfolio-record .portfolio-row small{text-transform:none;letter-spacing:0}
 html[data-visual-style] .portfolio-record>.portfolio-row>span{overflow-wrap:anywhere}
+
+/* One editorial dashboard and one physical line per saved record. */
+.portfolio-dashboard-head{margin:0 0 20px;padding:0;border:0}
+.portfolio-dashboard-head>div{min-width:0;flex:1}
+.portfolio-dashboard-head h2{margin:5px 0;font:600 21px/1.25 SaqrIntroSans,system-ui,sans-serif}
+.portfolio-dashboard-head p{margin:0;color:var(--muted);font-size:12px;max-width:56ch}
+.portfolio-workspace>.portfolio-counts,.supplier-dashboard-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 20px;border:0;padding:0}
+html[data-visual-style] :is(.portfolio-workspace,.supplier-directory) .portfolio-counts>div{min-width:0;padding:13px 16px;border:1px solid var(--line);border-radius:4px;background:var(--white);box-shadow:none}
+.portfolio-counts dt{font-size:10px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.portfolio-counts dd{margin:4px 0 0;font-size:25px;line-height:1.2;color:var(--ink);font-weight:600}
+.portfolio-controls{display:flex;gap:16px;align-items:center;border-block:1px solid var(--line);margin-bottom:12px}
+.portfolio-controls .portfolio-filters{flex:1;display:flex;gap:16px;padding:10px 0;margin:0;border:0;min-width:0}
+.portfolio-controls .portfolio-filters label{flex:1;min-width:0;border:0;padding:0;margin:0;font-size:9px;letter-spacing:.06em}
+.portfolio-controls .portfolio-filters label+label{padding:0;border:0}
+.portfolio-controls .portfolio-filters select{width:100%;font-size:11px;min-height:28px;padding:4px 16px 4px 0}
+.portfolio-controls .portfolio-category-filter{flex:0 1 165px;display:grid;gap:4px;margin:0;padding:10px 0;color:var(--muted);font-size:9px;letter-spacing:.06em;text-transform:uppercase}
+.portfolio-controls .portfolio-category-filter select{min-width:0;width:100%;min-height:28px;padding:4px 18px 4px 0;border:0;background:transparent;border-radius:0;color:var(--ink);font-size:11px;text-transform:none;letter-spacing:0}
+.portfolio-workspace>.portfolio-status{padding:0;margin:0 0 10px;border:0;font-size:10px}
+.portfolio-workspace>.portfolio-status span,.portfolio-workspace>.portfolio-status p{font-size:10px}
+.portfolio-workspace .portfolio-list>header{padding:10px 0 12px;margin:0;border-bottom:1px solid var(--line)}
+.portfolio-list>header .eyebrow{display:none}
+.portfolio-list>header h2{margin:0;font-size:13px}
+.portfolio-list>header>span{font-size:10px}
+.portfolio-table-head,.portfolio-record>.portfolio-row{grid-template-columns:64px 124px minmax(160px,1.7fr) minmax(110px,1fr) minmax(80px,.6fr) 116px 14px;gap:12px;padding:10px 8px}
+html[data-visual-style] .portfolio-record>.portfolio-row>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;display:block}
+html[data-visual-style] .portfolio-row>.portfolio-category{display:flex;align-items:center;gap:7px;justify-content:start;text-align:left}
+.portfolio-row .portfolio-category img,.portfolio-row .portfolio-supplier-logo img{height:21px;width:21px;flex:none}
+.portfolio-row .portfolio-category small{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10px;line-height:1.4}
+html[data-visual-style] .portfolio-row>.portfolio-record-title{display:flex;align-items:baseline;gap:9px}
+.portfolio-row .portfolio-record-title strong{flex:1;min-width:0;font-size:12px;font-weight:500;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.portfolio-row .portfolio-record-title small{flex:0 1 85px;min-width:0;margin:0;font-size:10px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.portfolio-row .portfolio-record-next,.portfolio-row .portfolio-record-status{font-size:10px;line-height:1.5}
+.portfolio-row time{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.portfolio-row .portfolio-supplier-logo>span{height:23px;width:23px;border-radius:3px;font-size:10px}
+.portfolio-record>.portfolio-row:focus-visible{outline:2px solid var(--workspace-brand-accent,#742d3e);outline-offset:-2px}
+.portfolio-record>.portfolio-row:hover{padding-left:8px}
+.portfolio-workspace[data-search-active=true]>.portfolio-controls{display:none}
+.supplier-directory-summary{padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.supplier-directory .supplier-dashboard-counts{margin-bottom:18px}
+.supplier-directory .supplier-search{padding:12px 0;margin:0 0 18px;border-block:1px solid var(--line);gap:12px}
+@media(max-width:1100px){.portfolio-table-head,.portfolio-record>.portfolio-row{grid-template-columns:58px 100px minmax(140px,1.5fr) minmax(90px,1fr) 85px 103px 12px;gap:8px}.portfolio-row .portfolio-record-title small{display:none}}
 
 html[data-visual-style] .portfolio-row .portfolio-category small{color:color-mix(in srgb,var(--category-accent,var(--teal)) 55%,var(--muted))}.portfolio-category>span{color:var(--category-accent,var(--teal))}
 
@@ -44,3 +85,32 @@ html[data-page=suppliers] #workspace-title{color:#173b57}
 .supplier-row-preview{display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:70;width:max-content;max-width:min(620px,calc(100vw - 48px));max-height:40vh;overflow:hidden;padding:12px 15px;border:1px solid var(--supplier-rule);border-left:3px solid var(--supplier-action);background:var(--supplier-surface);color:var(--supplier-ink);font:12px/1.6 ui-sans-serif,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none}.supplier-row-open>button:focus-visible+.supplier-row-preview,.supplier-row-open>button:hover+.supplier-row-preview{display:block}
 
 .supplier-directory table td:nth-last-child(-n+2),.supplier-directory table th:nth-last-child(-n+2){padding-left:6px;padding-right:6px}
+
+/* Keep search a direct child so its established result-only mode stays intact. */
+#workspace-content .portfolio-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,440px);column-gap:24px;min-width:0;align-content:start}
+.portfolio-workspace>*{grid-column:1/-1;min-width:0}
+.portfolio-workspace>.portfolio-dashboard-head{grid-column:1;display:block;margin:0 0 20px}
+#workspace-content .portfolio-workspace>.saved-search-root{grid-column:2;align-self:start;margin:0 0 20px}
+#workspace-content .portfolio-workspace>.saved-search-root .page-toolbar{display:block;margin:0}
+#workspace-content .portfolio-workspace>.saved-search-root .portfolio-search{width:100%;max-width:none;min-width:0}
+#workspace-content .portfolio-workspace[data-search-active=true]>.saved-search-root{grid-column:1/-1}
+#workspace-content .portfolio-workspace[data-search-active=true]{display:block}
+
+html[data-visual-style] .portfolio-record>.portfolio-row>.portfolio-record-title{display:flex;align-items:baseline;gap:9px}
+html[data-visual-style] .portfolio-record>.portfolio-row>.portfolio-category{display:flex;align-items:center;gap:7px;justify-content:start}
+html[data-visual-style] .portfolio-record>.portfolio-row .portfolio-record-title small{display:inline;flex:0 1 85px;margin:0;white-space:nowrap}
+html[data-visual-style] .portfolio-record>.portfolio-row .portfolio-record-title strong{min-width:0;white-space:nowrap}
+
+/* Fit the desktop Codex panel; long record values retain their full accessible label. */
+@media screen and (max-width:1199px){
+  .portfolio-table-head,.portfolio-record>.portfolio-row{grid-template-columns:54px 86px minmax(0,1.7fr) minmax(0,1fr) 76px 78px 12px;gap:8px}
+  #workspace-content .portfolio-workspace{grid-template-columns:minmax(0,1fr) minmax(240px,1fr);column-gap:18px}
+  .portfolio-controls,.portfolio-controls .portfolio-filters{gap:10px}
+  .portfolio-controls .portfolio-category-filter{flex-basis:130px}
+  .supplier-search{flex-wrap:wrap}
+}
+
+/* Prioritize the case title in compact desktop rows; its full context stays in the row label. */
+@media screen and (max-width:1350px){
+  html[data-visual-style] .portfolio-record>.portfolio-row .portfolio-record-title small{display:none}
+}

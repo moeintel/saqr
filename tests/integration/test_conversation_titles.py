@@ -39,7 +39,7 @@ def test_first_success_titles_each_agent_once_without_an_extra_model_call(reposi
     assert saved['status'] == 'succeeded'
     assert len(model.calls) == 1
     request = model.calls[0]
-    assert request.prompt_version == 'agent-conversation-v2-title-v1'
+    assert request.prompt_version == 'agent-conversation-v3-title-v1'
     assert 'Rephrase the intent rather than copying or truncating' in request.prompt
     assert 'Keep important quantities and product names accurate' in request.prompt
     assert json.loads(request.prompt.split('\n', 1)[1])['buyer_message'] == MESSAGE

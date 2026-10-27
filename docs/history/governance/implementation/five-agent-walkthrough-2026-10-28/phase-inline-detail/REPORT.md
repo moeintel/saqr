@@ -1,0 +1,7 @@
+# Brief detail input inside chat · completed source checkpoint
+
+Add/edit detail uses a compact card after the retained Brief conversation instead of a popout or replacement full-page form. It temporarily takes the composer position, retains the thread and restores the exact composer on Cancel. Matching/unknown-answer controls are visible only when applicable; no disclosure is introduced. Save still records an exact buyer statement and versioned proposed fact, with separate explicit requirement confirmation.
+
+Related successors preserve existing matching metadata (unit, weight, tolerance and validity), require deliberate source attribution when it exists, reject incompatible tolerance changes, and protect current editing/page position across asynchronous refresh and source inspection. The diff is checkpoint-to-current and includes those authorized refinements; it is not represented as an isolated first-phase diff.
+
+CHECKS.json records existing 46-test in-chat evidence, 38-test metadata evidence and final coordinated verification. The focused metadata tests prove exact local round trips and explicit source choice, not independent extraction quality or native supplier suitability. Exact before hashes, current hashes and diff are retained. Root owns final browser evidence. No new application edit, native/model request, runtime operation or live effect was made during artifact finalization.

@@ -1,0 +1,12 @@
+--- a/web/src/ai-project/project-body.css
++++ b/web/src/ai-project/project-body.css
+@@ -649,7 +649,8 @@
+ @media screen and (min-width:900px) and (max-width:1299px){
+  body.global-view #main-content .sourcing-workspace{min-width:0!important;width:100%!important;max-width:100%!important}
+  body.global-view #main-content .sourcing-workspace .sourcing-panels{display:block!important;width:100%!important;min-width:0!important}
+- body.global-view #main-content .sourcing-workspace>.sourcing-navigation{position:static!important;inset:auto!important;width:100%!important;max-height:180px!important;margin:12px 0!important;overflow:auto!important}
++ body.global-view #main-content .sourcing-workspace>.sourcing-navigation,
++ body.global-view #main-content .sourcing-workspace .sourcing-panels>:is(.sourcing-navigation,.implementation-navigation,.production-navigation){position:static!important;inset:auto!important;width:100%!important;max-height:180px!important;margin:12px 0!important;overflow:auto!important}
+  body.global-view #main-content .sourcing-workspace :is(#sourcing-panel-implementation,#sourcing-panel-nlp-proposal,#sourcing-panel-appendix){width:100%!important;max-width:100%;overflow:auto}
+  body.global-view #main-content .sourcing-workspace .sourcing-title-block>h1{max-width:100%!important;overflow-wrap:anywhere}
+ }

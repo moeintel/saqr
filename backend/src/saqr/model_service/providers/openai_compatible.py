@@ -15,7 +15,7 @@ _DEFAULT_URLOPEN = urlopen
 from saqr.model_service.providers.transport import bounded_urlopen, MAX_SUCCESS_BYTES
 
 from saqr.model_service.service import ModelRequest, ModelResponse, ModelUnavailable
-from saqr.model_service.providers import draft_records
+from saqr.model_service.providers import draft_records, brief_records
 
 
 def _ifm_schema(value):
@@ -154,6 +154,26 @@ class OpenAICompatibleProvider:
     def complete(self, request: ModelRequest) -> ModelResponse:
         raise ModelUnavailable('Provider transport requires the accounted Model Service')
 
+    def _local_schema_request(self, request):
+        # These full contracts use JSON values/recursive definitions that the
+        # hosted decoder can reject. Keep the complete schema and validation
+        # local, using the same bounded stream transport as research.
+        return bool(self.research_protocol) and (
+            request.task in {'research_plan','research_review'} or
+            request.agent == 'brief' and (
+                request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4'} or
+                request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v1','goal-first-brief-conversation-v2','goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1'}))
+
+    def _brief_json_request(self, request):
+        return bool(self.research_protocol) and request.agent == 'brief' and (
+            request.task == 'intake' and request.prompt_version == 'goal-first-brief-v3' or
+            request.task == 'agent_conversation' and request.prompt_version == 'goal-first-brief-conversation-v2')
+
+    def _brief_records_request(self, request):
+        return bool(self.research_protocol) and request.agent == 'brief' and (
+            request.task == 'intake' and request.prompt_version == 'goal-first-brief-v4' or
+            request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1'})
+
     def request_body(self, request):
         body = {
             "model": self.model_id,
@@ -224,14 +244,26 @@ class OpenAICompatibleProvider:
             schema=_ifm_schema(request.response_schema)
             if _schema_vocabulary(schema)>5000:
                 raise ModelUnavailable('The structured response exceeds the IFM schema vocabulary allowance; narrow the request before dispatch.',attribution={'not_sent':True})
-            if request.task in {'research_plan','research_review'}:
+            if self._local_schema_request(request):
                 try:_local_response_schema(request.response_schema)
                 except (SchemaError,ValueError) as exc:
                     raise ModelUnavailable('The local response contract is invalid; no model request was sent.',attribution={'not_sent':True}) from exc
                 body['stream']=True
-                # Keep the full schema local; do not constrain the hosted
-                # reasoning/answer decoder with either JSON format mode.
-                body.pop('response_format')
+                if self._brief_records_request(request):
+                    try:
+                        body['messages'][0]['content']=brief_records.instruction(request.response_schema)+json.dumps(brief_records.wire_schema(request.response_schema),separators=(',',':'))
+                    except (ValueError,KeyError,TypeError) as exc:
+                        raise ModelUnavailable('Invalid native Brief record contract; no request was sent.',attribution={'not_sent':True}) from exc
+                    body['stream_options']={'include_usage':True}
+                    body.pop('response_format')
+                elif self._brief_json_request(request):
+                    # Constrain final-answer syntax, not the recursive native
+                    # schema or reasoning channel. Request the terminal usage
+                    # event explicitly; absent totals still remain unknown.
+                    body['response_format']={'type':'json_object'}
+                    body['stream_options']={'include_usage':True}
+                else:
+                    body.pop('response_format')
             else:
                 body['response_format']={'type':'json_schema','json_schema':{
                     'name':'saqr_response','strict':True,'schema':schema}}
@@ -364,11 +396,13 @@ class OpenAICompatibleProvider:
                         raw = raw.partition(found[0])[2]
                         # Explicit records-v1 envelope observed at the IFM final
                         # boundary. Strip no body prose, Markdown or JSON bytes.
-                        if request.response_schema.get(draft_records.KEY)==draft_records.VERSION and raw.startswith(' **\n\n'):
+                        if (request.response_schema.get(draft_records.KEY)==draft_records.VERSION or self._brief_records_request(request)) and raw.startswith(' **\n\n'):
                             raw=raw[len(' **\n\n'):]
             if not isinstance(raw, str):
                 raise TypeError('Response content must be text')
-            if request.response_schema.get(draft_records.KEY)==draft_records.VERSION:
+            if self._brief_records_request(request):
+                content=brief_records.decode_records(raw,request.response_schema,loads=lambda line:json.loads(line,object_pairs_hook=_unique_object,parse_constant=_invalid_constant))
+            elif request.response_schema.get(draft_records.KEY)==draft_records.VERSION:
                 content=draft_records.decode_records(raw,request.response_schema,
                     loads=lambda line:json.loads(line,object_pairs_hook=_unique_object,parse_constant=_invalid_constant))
             elif request.response_schema.get(REVIEW_LINES_KEY)==REVIEW_ALIAS_VERSION:
@@ -380,10 +414,10 @@ class OpenAICompatibleProvider:
                 content = json.loads(fenced[1] if fenced else raw,object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
             if not isinstance(content, dict):
                 raise TypeError('Structured response must be an object')
-            if self.research_protocol and request.task in {'research_plan','research_review'}:
+            if self._local_schema_request(request):
                 _local_response_schema(request.response_schema).validate(content)
         except json.JSONDecodeError as exc:
-            if self.research_protocol and request.task in {'research_plan','research_review'}:
+            if self._local_schema_request(request):
                 error=failure('Configured model returned invalid JSON in its final answer')
                 error.attribution['response_json_failed']=True
                 raise error from exc

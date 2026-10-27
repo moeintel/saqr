@@ -1,0 +1,47 @@
+[
+  {
+    "family": "Sidebar/Command New sourcing case",
+    "result": "one existing Brief panel; no new tab",
+    "evidence": "native browser and routing behavior tests"
+  },
+  {
+    "family": "All five specialist New case controls",
+    "result": "Brief first-message composer in the shared agent canvas",
+    "evidence": "native browser; exact rendered links and controller tests"
+  },
+  {
+    "family": "All five saved-case specialist views",
+    "result": "same durable case in the existing panel",
+    "evidence": "native browser, same-case mounting and badge-switch tests"
+  },
+  {
+    "family": "Your cases / Continue case",
+    "result": "Brief local list includes native saved goals before AI preparation",
+    "evidence": "PR-040 native goal save, list presence and Continue link; exact metadata regression test"
+  },
+  {
+    "family": "Existing-case picker",
+    "result": "selected case opens with the selected specialist",
+    "evidence": "Outreach picker -> original PR-039; all-five role templates and picker regression coverage"
+  },
+  {
+    "family": "Back/Forward and draft preservation",
+    "result": "same entry form node, retained unsent wording/files",
+    "evidence": "native browser text and history checks; node/file identity regression test"
+  },
+  {
+    "family": "AI setup Operations / integrations / spending limits",
+    "result": "native same-tab Settings or existing inline limits editor; no window.open",
+    "evidence": "all destination behavior tests and actual read-only setup UI; current case only had a data-approval blocker, so other blocker destinations were not activated in the native UI"
+  },
+  {
+    "family": "Legacy case overview links",
+    "result": "goal-first overview resolves to its inline Brief; legacy/portfolio semantics preserved",
+    "evidence": "controller test, native direct route/Continue links, full missing/revoked-record regressions"
+  },
+  {
+    "family": "Native published documentation and resource links",
+    "result": "23 route checks passed; external company/resource readers retained",
+    "evidence": "documentation-route checks and source link audit; no external source collection or supplier site visit"
+  }
+]

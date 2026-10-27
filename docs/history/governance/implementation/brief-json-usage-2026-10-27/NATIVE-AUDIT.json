@@ -1,0 +1,166 @@
+{
+  "reference": "PR-036",
+  "state": {
+    "draft_version": 6,
+    "confirmed_requirement_version": 2,
+    "control_state": "active",
+    "input_state": "ready"
+  },
+  "records": {
+    "suppliers": 0,
+    "quotations": 0,
+    "evidence": 0,
+    "documents": 0,
+    "sourcing_preparations": 3,
+    "agent_conversations": 2
+  },
+  "calls": [
+    {
+      "id": "model_531a7cbca5ae4a02",
+      "status": "failed",
+      "prompt_version": "goal-first-brief-v3",
+      "latency_ms": 50196,
+      "input_units": 1662,
+      "output_units": 4096,
+      "provider_total_units": 5758,
+      "usage_state": "reported",
+      "reasoning_units": 0,
+      "usage_flags_json": "[\"reasoning_present_but_reported_zero\"]",
+      "finish_reason": "length",
+      "http_status": 200,
+      "error": "output_limit"
+    },
+    {
+      "id": "model_94fc898397f64323",
+      "status": "failed",
+      "prompt_version": "goal-first-brief-v4",
+      "latency_ms": 33956,
+      "input_units": 1663,
+      "output_units": 3087,
+      "provider_total_units": 4750,
+      "usage_state": "reported",
+      "reasoning_units": null,
+      "usage_flags_json": "[]",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "error": "invalid_json"
+    },
+    {
+      "id": "model_2f7d2bad9d7b4bdf",
+      "status": "returned",
+      "prompt_version": "goal-first-brief-v4",
+      "latency_ms": 33359,
+      "input_units": 1663,
+      "output_units": 3367,
+      "provider_total_units": 5030,
+      "usage_state": "reported",
+      "reasoning_units": null,
+      "usage_flags_json": "[]",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "id": "model_e788ce8a12494cfa",
+      "status": "succeeded",
+      "prompt_version": "goal-first-brief-conversation-v3",
+      "latency_ms": 6156,
+      "input_units": 3435,
+      "output_units": 522,
+      "provider_total_units": 3957,
+      "usage_state": "reported",
+      "reasoning_units": null,
+      "usage_flags_json": "[]",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "error": null
+    },
+    {
+      "id": "model_0f0fd89756204a83",
+      "status": "succeeded",
+      "prompt_version": "goal-first-brief-conversation-v3",
+      "latency_ms": 2240,
+      "input_units": 3578,
+      "output_units": 731,
+      "provider_total_units": 4309,
+      "usage_state": "reported",
+      "reasoning_units": 731,
+      "usage_flags_json": "[]",
+      "finish_reason": "stop",
+      "http_status": 200,
+      "error": null
+    }
+  ],
+  "reported_input_tokens": 12001,
+  "reported_output_tokens": 11803,
+  "reported_total_tokens": 23804,
+  "incomplete_usage_calls": 0,
+  "trial_ceiling": 6,
+  "actual_trial_calls": 5,
+  "budgets": {
+    "baseline": 241,
+    "exact": 241,
+    "differences": []
+  },
+  "prior_models": {
+    "baseline": 208,
+    "exact": 206,
+    "differences": [
+      {
+        "id": "model_25087eacebaf42ce",
+        "fields": [
+          "status",
+          "error",
+          "interrupted_at"
+        ]
+      },
+      {
+        "id": "model_52ebe821e0304a1a",
+        "fields": [
+          "status",
+          "error",
+          "interrupted_at"
+        ]
+      }
+    ]
+  },
+  "prior_cases": {
+    "baseline": 35,
+    "exact": 35,
+    "differences": []
+  },
+  "prior_briefs": {
+    "baseline": 9,
+    "exact": 9,
+    "differences": []
+  },
+  "old_receipts_byte_exact": 169,
+  "config": {
+    "id": "config_3c206b715dae49ec",
+    "version": 12,
+    "json_sha256": "2f7ae54abb4958e78a84be5f55f489af3a475902154c05ff3f631acf1522463b"
+  },
+  "live_gates": {
+    "public_read": false,
+    "collection": false,
+    "live_approved": false,
+    "automatic_discovery": false,
+    "search": false,
+    "mailbox": false,
+    "external_actions": "disabled"
+  },
+  "runtime": {
+    "version": 92,
+    "state": "accepting",
+    "policy_version": 1
+  },
+  "runtime_source_pins": 160,
+  "services_alive": {
+    "api": true,
+    "research": true,
+    "retrieval": true
+  },
+  "observer": "disabled",
+  "verified_final_captures": 1,
+  "active_or_uncertain_operations": 0
+}

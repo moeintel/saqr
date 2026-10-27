@@ -1,0 +1,87 @@
+--- before/web/src/agents/conversation.js
++++ current/web/src/agents/conversation.js
+@@ -37,9 +37,10 @@
+ // Keep historical error records exact; translate known setup failures for the reader.
+ export function conversationFailure(turn) {
+-  const error=String(turn.error||'');
+-  if(error.includes('SAQR_MODEL_INPUT_AED_PER_MILLION')||error.includes('SAQR_MODEL_OUTPUT_AED_PER_MILLION'))return 'AI prices were missing when this message was submitted. Your message is saved; no request was sent to the AI service.';
+-  if(error.includes('No current permission names this case data'))return 'This case did not have current approval for the receiving AI service. Your message is saved; no request was sent.';
++  const error=String(turn.error||''),notSent=turn.model?.not_sent===true;
++  if(error.includes('SAQR_MODEL_INPUT_AED_PER_MILLION')||error.includes('SAQR_MODEL_OUTPUT_AED_PER_MILLION'))return 'AI prices were missing when this message was submitted. '+(notSent?'Your message is saved; no request was sent to the AI service.':'Your message and recorded usage are saved. Check the saved outcome before trying again.');
++  if(error.includes('No current permission names this case data'))return notSent?'This case did not have current approval for the receiving AI service. Your message is saved; no request was sent.':'Current AI data permission did not permit publication of this reply. Your message and recorded usage are saved; no retry was started.';
++  if(error.includes('reply cited an unavailable source'))return 'The answer’s source references did not pass validation, so it was withheld. Your message and usage are saved; no case facts changed.';
+   if(error.includes('draining'))return 'AI work was paused when this message was submitted. Your message is saved.';
+-  return `Reply unavailable. ${turn.model?.not_sent?'The request was not sent.':'Check saved usage before retrying; an unanswered request may still have a charge.'} Your message is saved.`;
++  return `Reply unavailable. ${notSent?'The request was not sent.':'Check saved usage before retrying; an unanswered request may still have a charge.'} Your message is saved.`;
+ }
+ export function renderConversationHeading(stage) {
+--- before/web/src/agents/workspace.js
++++ current/web/src/agents/workspace.js
+@@ -4,4 +4,5 @@
+ import {researchActionLabel} from './research.js?v=20261011-icon-placement';
+ import {renderK2Brand} from '../components/k2-brand.js?v=20261011-working-sheet';
++import {tokenDigits,formatTokens} from '../components/token-counts.js';
+ import {formatReply, renderPending, renderMessage, renderChatInput, renderConversationHeading, replyWork, renderAgentMethod, renderAgentSetup, renderWorkNavigation, renderAssistanceStatus, conversationFailure} from './conversation.js?v=20261011-icon-placement';
+ import { agentAvatar, avatarEdit } from './personas.js?v=20261017-command-final';
+@@ -172,8 +173,32 @@
+   return `<header class="agent-heading agent-focus-heading">${workspacePortrait(stage,values)}<div class="workspace-copy"><span class="workspace-role">${e(agent.name)}</span><h2 id="agent-heading" tabindex="-1">${e(title)}</h2><span class="agent-heading-state" data-work-state="${active?'working':attention?'attention':'saved'}"><i aria-hidden="true"></i>${stopped?'Saved case · work stopped':active?e(stage==='research'?researchWork:replyWork):attention?(stage==='research'&&r?.status==='needs_detail'?'Your input will help':stage==='research'?'Research needs attention':'Reply needs attention'):'Saved to this case'}</span></div>${renderK2Brand(health,{stage,values})}<button type="button" class="agent-connection-pill" ${tools}>${connection}</button></header><div class="agent-brief-strip">${strip||`<span>${e(stage==='research'?r?.state?.location||'Area not confirmed':data.jurisdiction||'Area not confirmed')} · ${briefState}</span><button type="button" class="text-button" data-view="desk">Case overview →</button>`}</div>`;
+ }
++function advisorySource(data,id) {
++  if(!data?.goal_first)return null;
++  if(id===data.id&&typeof data.goal_first.original_goal==='string')return {title:'Your original request',passage:data.goal_first.original_goal};
++  const statement=(data.goal_first.statements||[]).find(item=>item.id===id);
++  return statement&&typeof statement.body==='string'?{title:'Your saved message',passage:statement.body}:null;
++}
++export function renderAdvisorySource(data,id) {
++  const source=advisorySource(data,id);if(!source)return null;
++  return `<span class="eyebrow">BUYER CONTEXT SOURCE</span><h2>${e(source.title)}</h2><div class="source-passage"><blockquote>${e(source.passage)}</blockquote></div><p class="small-note">Retained buyer wording describes the request. It does not establish supplier capability, commercial terms or permission to act.</p>`;
++}
++function conversationSource(data,id,index) {
++  const attribute=(data.evidence||[]).some(item=>item.id===id)?'data-evidence':(data.documents||[]).some(item=>item.id===id)?'data-document':advisorySource(data,id)?'data-advisory-source':null;
++  return attribute?`<button class="text-button" type="button" ${attribute}="${e(id)}">Source ${index+1} ↗</button>`:`<span class="small-note">Source ${index+1} · unavailable in the current view</span>`;
++}
++function replyUsage(model) {
++  if(model?.not_sent===true)return 'No provider request';
++  if(model?.input_units==null&&model?.output_units==null)return 'Usage not reported';
++  const component=(value,name,direction)=>{
++    try {const digits=tokenDigits(value);return digits===null?`${name} not reported`:`${formatTokens(digits)} ${direction}`;}
++    catch {return `${name} unavailable`;}
++  };
++  return component(model?.input_units,'Input','in')+' · '+component(model?.output_units,'Output','out');
++}
+ function replyMetadata(turn) {
+   const model=turn.model?.model_id||turn.model?.label||'Language assistance';
+   const modelName=/k2/i.test(model)?'K2 Horizon':model;
+-  return `<time datetime="${e(turn.created_at||'')}" title="${e(conversationTime(turn.created_at))}">${e(conversationTime(turn.created_at))}</time><span class="chat-model" title="${e(model)}">${e(modelName)}</span>`;
++  const usage=replyUsage(turn.model);
++  return `<span class="chat-usage">${e(usage)}</span><time datetime="${e(turn.created_at||'')}" title="${e(conversationTime(turn.created_at))}">${e(conversationTime(turn.created_at))}</time><span class="chat-model" title="${e(model)}">${e(modelName)}</span>`;
+ }
+ export function renderAgentConversation(data,stage,health={},supplierId=null,values={}) {
+@@ -187,6 +212,6 @@
+     const buyer=renderMessage(stage,values,formatReply(turn.message),{buyer:true,label:'You'+(supplier?' · '+supplier:''),metadata:supplier?`<span>About ${e(supplier)}</span>`:'',key:key+'-buyer'});
+     if(turn.status==='pending'&&requestIsActive(turn)&&!stopped)return buyer+renderPending(replyWork,stage,values);
+-    const body=turn.status==='pending'?'<p class="small-note">This saved request has no current reply. Check the case before sending it again.</p>':turn.status==='failed'?`<p class="inline-error">${e(conversationFailure(turn))}</p>`:`${formatReply(turn.reply)}${(turn.source_ids||[]).length?`<div class="chat-sources">${turn.source_ids.map((id,index)=>`<button class="text-button" type="button" ${(data.evidence||[]).some(item=>item.id===id)?'data-evidence':'data-document'}="${e(id)}">Source ${index+1} ↗</button>`).join('')}</div>`:''}${turn.is_stale?'<small>Earlier context · review current records before relying on this reply.</small>':''}`;
+-    return buyer+renderMessage(stage,values,body,{key:key+'-'+turn.status,status:turn.status==='failed'?'failed':turn.status==='pending'?'interrupted':'',metadata:!['pending','failed'].includes(turn.status)?replyMetadata(turn):''});
++    const body=turn.status==='pending'?'<p class="small-note">This saved request has no current reply. Check the case before sending it again.</p>':turn.status==='failed'?`<p class="inline-error">${e(conversationFailure(turn))}</p>`:`${formatReply(turn.reply)}${(turn.source_ids||[]).length?`<div class="chat-sources">${turn.source_ids.map((id,index)=>conversationSource(data,id,index)).join('')}</div>`:''}${turn.is_stale?'<small>Earlier context · review current records before relying on this reply.</small>':''}`;
++    return buyer+renderMessage(stage,values,body,{key:key+'-'+turn.status,status:turn.status==='failed'?'failed':turn.status==='pending'?'interrupted':'',metadata:turn.status!=='pending'?replyMetadata(turn):''});
+   }).join('');
+   return `<section class="specialist-conversation" aria-label="Agent conversation">${renderConversationHeading(stage)}<div id="agent-conversation-scroll" class="conversation-messages" role="region" aria-label="Saved conversation" tabindex="0">${turns.length?messages:`${renderMessage(stage,values,formatReply(data.description),{buyer:true,label:'Your saved request',key:stage+'-saved-request'})}<div class="conversation-empty"><h3>${e(startQuestions[stage])}</h3><p>Add what you know, ask a question, or use the work beside this conversation.</p></div>`}<div id="agent-pending" hidden></div></div><div class="agent-composer-dock">${renderAssistanceStatus(readiness)}<form id="agent-conversation-form" data-agent="${stage}" data-supplier="${e(supplierId||'')}" class="agent-composer"><label class="sr-only" for="specialist-message">Message ${e(AGENTS.find(a=>a.stage===stage).name)}</label>${renderChatInput({id:'specialist-message',placeholder:setupBlocked?'Write a draft while setup is reviewed…':'Message this agent…',disabled:blocked,sendDisabled:blocked||setupBlocked})}<div class="agent-composer-footer"><span>${pending?'Request in progress':stopped?'Saved conversation · work stopped':''}</span><span class="message-budget">${turns.length} / 20</span></div><p class="form-error" role="alert" hidden></p></form></div></section>`;
+--- before/web/tests/agent-conversations.test.js
++++ current/web/tests/agent-conversations.test.js
+@@ -147,2 +147,16 @@
+  }
+ });
++
++
++test('withheld source replies explain the outcome and retain exact recorded usage in chat',()=>{
++ const turn={agent:'qualification',id:'turn',message:'What evidence is missing?',status:'failed',error:'The reply cited an unavailable source. Your message is saved; no case facts were changed.',model:{input_units:1965,output_units:976,model_id:'fixture'},created_at:'2026-10-28T00:00:00Z'};
++ const before=JSON.stringify(turn);
++ const html=renderAgentConversation({...data,agent_conversations:[turn]},'qualification');
++ assert.match(html,/source references did not pass validation/);assert.match(html,/1,965 in · 976 out/);
++ assert.doesNotMatch(html,/unanswered request may still have a charge|<details|<summary/);
++ assert.equal(JSON.stringify(turn),before);
++ const unknown=renderAgentConversation({...data,agent_conversations:[{...turn,model:{}}]},'qualification');
++ assert.match(unknown,/Usage not reported/);assert.doesNotMatch(unknown,/0 in|0 out/);
++ const unsent=renderAgentConversation({...data,agent_conversations:[{...turn,model:{not_sent:true}}]},'qualification');
++ assert.match(unsent,/No provider request/);
++});

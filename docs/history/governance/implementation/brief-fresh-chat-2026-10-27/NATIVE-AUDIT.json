@@ -1,0 +1,198 @@
+{
+  "case_reference": "PR-033",
+  "working_state": {
+    "draft_version": 7,
+    "confirmed_requirement_version": 2,
+    "control_state": "active",
+    "input_state": "ready"
+  },
+  "record_counts": {
+    "suppliers": 0,
+    "quotations": 0,
+    "evidence": 0,
+    "documents": 0,
+    "agent_conversations": 2,
+    "sourcing_preparations": 2
+  },
+  "calls": [
+    {
+      "id": "model_2290c994e2bb40aa",
+      "status": "interrupted",
+      "prompt_version": "goal-first-brief-v1",
+      "latency_ms": 27407,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage_state": "unknown",
+      "input_units": null,
+      "output_units": null,
+      "error": "interrupted",
+      "budget_reservation_id": "budget_92edb573841f40b0"
+    },
+    {
+      "id": "model_25087eacebaf42ce",
+      "status": "returned",
+      "prompt_version": "goal-first-brief-v2",
+      "latency_ms": 25506,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage_state": "unknown",
+      "input_units": null,
+      "output_units": null,
+      "error": null,
+      "budget_reservation_id": "budget_cbbd0475dab34455"
+    },
+    {
+      "id": "model_d97c6221714a4b7d",
+      "status": "succeeded",
+      "prompt_version": "goal-first-brief-conversation-v1",
+      "latency_ms": 4217,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage_state": "unknown",
+      "input_units": null,
+      "output_units": null,
+      "error": null,
+      "budget_reservation_id": "budget_9c772affd3894885"
+    },
+    {
+      "id": "model_4b68b0fd6bba4dc8",
+      "status": "failed",
+      "prompt_version": "goal-first-brief-conversation-v1",
+      "latency_ms": 2004,
+      "http_status": 200,
+      "finish_reason": "stop",
+      "usage_state": "unknown",
+      "input_units": null,
+      "output_units": null,
+      "error": "invalid_json",
+      "budget_reservation_id": "budget_bb6a12098e7c42b4"
+    }
+  ],
+  "operations": [
+    {
+      "kind": "model",
+      "state": "completed",
+      "reserved_units": 11436,
+      "actual_units": null
+    },
+    {
+      "kind": "case_queue",
+      "state": "completed",
+      "reserved_units": 0,
+      "actual_units": "0"
+    },
+    {
+      "kind": "model",
+      "state": "completed",
+      "reserved_units": 11665,
+      "actual_units": null
+    },
+    {
+      "kind": "case_queue",
+      "state": "completed",
+      "reserved_units": 0,
+      "actual_units": "0"
+    },
+    {
+      "kind": "case_queue",
+      "state": "completed",
+      "reserved_units": 0,
+      "actual_units": "0"
+    },
+    {
+      "kind": "case_queue",
+      "state": "completed",
+      "reserved_units": 0,
+      "actual_units": "0"
+    },
+    {
+      "kind": "case_queue",
+      "state": "completed",
+      "reserved_units": 0,
+      "actual_units": "0"
+    },
+    {
+      "kind": "case_queue",
+      "state": "completed",
+      "reserved_units": 0,
+      "actual_units": "0"
+    },
+    {
+      "kind": "model",
+      "state": "completed",
+      "reserved_units": 18674,
+      "actual_units": null
+    },
+    {
+      "kind": "case_queue",
+      "state": "completed",
+      "reserved_units": 0,
+      "actual_units": "0"
+    },
+    {
+      "kind": "model",
+      "state": "failed",
+      "reserved_units": 19364,
+      "actual_units": null
+    }
+  ],
+  "budget_baseline": {
+    "baseline_count": 236,
+    "unchanged_count": 236,
+    "differences": []
+  },
+  "model_baseline": {
+    "baseline_count": 203,
+    "unchanged_count": 202,
+    "differences": [
+      {
+        "id": "model_c0fc751206994aa9",
+        "fields": [
+          "status",
+          "error",
+          "interrupted_at"
+        ]
+      }
+    ]
+  },
+  "case_baseline": {
+    "baseline_count": 31,
+    "unchanged_count": 31,
+    "differences": []
+  },
+  "brief_baseline": {
+    "baseline_count": 5,
+    "unchanged_count": 5,
+    "differences": []
+  },
+  "config": {
+    "id": "config_3c206b715dae49ec",
+    "version": 12,
+    "sha256": "2f7ae54abb4958e78a84be5f55f489af3a475902154c05ff3f631acf1522463b",
+    "goal_first_entry": true
+  },
+  "live_gates": {
+    "search": false,
+    "mailbox": false,
+    "public_read": false,
+    "collection": false,
+    "live_approved": false,
+    "automatic_discovery": false,
+    "external_actions": "disabled"
+  },
+  "runtime": {
+    "version": 77,
+    "state": "accepting",
+    "policy_version": 1
+  },
+  "source_pins": {
+    "count": 159,
+    "mismatched": []
+  },
+  "services_alive": {
+    "api": true,
+    "research": true,
+    "retrieval": true
+  },
+  "active_execution_count": 0
+}

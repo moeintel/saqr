@@ -57,12 +57,12 @@ html[data-appearance=dark]{--role-brief:#8fbfc5;--role-research:#d0a17e;--role-q
 .connection-value{display:flex;align-items:center;gap:5px}.connection-plug{height:15px;width:15px;flex:none;color:var(--body)}
 .command-specialists .badge-tools>button:hover,.command-specialists .badge-autonomy:hover strong{color:var(--badge-stat-ink)}
 .command-specialists .badge-launch{display:inline-flex;align-items:center;justify-content:flex-end;border:0!important;background:transparent!important;border-radius:0!important;width:auto;padding:3px 0;margin:0;min-height:24px;min-width:20px;gap:4px;font:500 14px/1.4 SaqrIntroSans,Arial,sans-serif;color:var(--muted)}
-.command-specialists .badge-launch>span{white-space:nowrap}.command-specialists .badge-launch[aria-expanded=true],.staff-badge:has(.badge-launch[aria-expanded=true]) .compact-title{color:var(--badge-name-ink,var(--badge-stat-ink))}
+.command-specialists .badge-launch>span{white-space:nowrap}.command-specialists .badge-launch[aria-current=true],.staff-badge:has(.badge-launch[aria-current=true]) .compact-title{color:var(--badge-name-ink,var(--badge-stat-ink))}
 
-.command-specialists .staff-badge:has(.badge-launch[aria-expanded=true]){background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--badge-stat-ink) 10%,transparent),transparent 78%)!important;box-shadow:0 17px 30px -22px color-mix(in srgb,var(--badge-stat-ink) 55%,transparent)!important;border-radius:7px!important}
-.command-specialists .staff-badge:has(.badge-launch[aria-expanded=true])::after{content:'';position:absolute;bottom:-5px;left:29%;right:auto;width:42%;height:2px;background:color-mix(in srgb,var(--badge-stat-ink) 65%,transparent);border-radius:2px;box-shadow:0 2px 12px color-mix(in srgb,var(--badge-stat-ink) 30%,transparent)}
-.command-specialists .badge-launch[aria-expanded=true]::before{content:'';height:5px;width:5px;border-radius:50%;background:currentColor;flex:none}
-.command-specialists .badge-launch[aria-expanded=true]{color:var(--badge-stat-ink)}
+.command-specialists .staff-badge:has(.badge-launch[aria-current=true]){background:radial-gradient(ellipse at 50% 75%,color-mix(in srgb,var(--badge-stat-ink) 10%,transparent),transparent 78%)!important;box-shadow:0 17px 30px -22px color-mix(in srgb,var(--badge-stat-ink) 55%,transparent)!important;border-radius:7px!important}
+.command-specialists .staff-badge:has(.badge-launch[aria-current=true])::after{content:'';position:absolute;bottom:-5px;left:29%;right:auto;width:42%;height:2px;background:color-mix(in srgb,var(--badge-stat-ink) 65%,transparent);border-radius:2px;box-shadow:0 2px 12px color-mix(in srgb,var(--badge-stat-ink) 30%,transparent)}
+.command-specialists .badge-launch[aria-current=true]::before{content:'';height:5px;width:5px;border-radius:50%;background:currentColor;flex:none}
+.command-specialists .badge-launch[aria-current=true]{color:var(--badge-stat-ink)}
 /* One workspace button covers free badge space; inspectors and avatar remain independent. */
 .command-specialists .badge-launch::after{content:'';position:absolute;inset:0;z-index:2;cursor:pointer}
 .command-specialists .compact-face{z-index:3}
@@ -159,7 +159,7 @@ html[data-appearance=dark] .command-specialists .autonomy-dots i.on{background:c
 @media(prefers-reduced-motion:no-preference){html:not(.reduced-motion) .command-specialists .staff-badge{transition:transform .2s cubic-bezier(.2,.75,.3,1),box-shadow .2s,background .2s}html:not(.reduced-motion) .command-specialists .staff-badge:has(.badge-launch:is(:hover,:focus-visible)){transform:perspective(700px) translateY(-4px) rotateX(1.6deg)}html:not(.reduced-motion) .command-specialists .staff-badge:has(.badge-launch:active){transform:perspective(700px) translateY(1px) scale(.985)}}
 
 /* The moving underline means selected, never executing. */
-@media(prefers-reduced-motion:no-preference){html:not(.reduced-motion)[data-visual-style][data-appearance] .editorial-v2 .command-specialists .staff-badge:has(.badge-launch[aria-expanded=true])::after{animation:badge-selection-drift 4.2s ease-in-out infinite!important}}
+@media(prefers-reduced-motion:no-preference){html:not(.reduced-motion)[data-visual-style][data-appearance] .editorial-v2 .command-specialists .staff-badge:has(.badge-launch[aria-current=true])::after{animation:badge-selection-drift 4.2s ease-in-out infinite!important}}
 @keyframes badge-selection-drift{0%,100%{transform:translateX(-22%)}50%{transform:translateX(22%)}}
 html.reduced-motion .command-specialists .staff-badge::after{animation:none!important;transform:none!important}
 @media(prefers-reduced-motion:reduce){.command-specialists .staff-badge::after{animation:none!important;transform:none!important}}

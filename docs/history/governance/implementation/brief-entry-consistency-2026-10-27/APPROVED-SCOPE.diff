@@ -1,0 +1,757 @@
+--- before/docs/architecture.md
++++ docs/architecture.md
+@@ -14,7 +14,7 @@
+ 
+ The Desk map uses the workspace palette and a faint border, with Recent activity and Current cases below it. Its canvas grows through 150% zoom to keep the whole map visible; higher zoom retains panning. Compact and expanded views share the camera and use the saved agent portraits for recorded assignments, without implying that a specialist is currently executing.
+ 
+-The 27 October browser-comment update keeps a compact direct-entry composer mounted in each specialist lobby. Start focuses that same field without unfolding or replacing it; typed drafts stay in place. The body is inset to 94% beneath the masthead. The sidebar uses “New sourcing case.” Portfolio dashboards place recorded metrics above one compact filter row, with full-value accessible labels and single-line records. Saved search retains its direct-child host and existing result-only mode. The supplier directory separately shows permitted total, needs-review, filtered and loaded counts; none is qualification.
++The 27 October browser-comment update keeps a compact direct-entry composer mounted in legacy specialist lobbies. The subsequent approved Sourcing Brief revamp supersedes that starter for goal-first entry, as described below. Start focuses that same field without unfolding or replacing it; typed drafts stay in place. The body is inset to 94% beneath the masthead. The sidebar uses “New sourcing case.” Portfolio dashboards place recorded metrics above one compact filter row, with full-value accessible labels and single-line records. Saved search retains its direct-child host and existing result-only mode. The supplier directory separately shows permitted total, needs-review, filtered and loaded counts; none is qualification.
+ 
+ Within the selected workspace, record sections, filters, research evidence and recovery controls remain visible under headings. Tabs organise distinct views; content does not require an expand/collapse step. Case and agent lists show every already-loaded permitted record, with search retained. Portfolio rows open a selected-record section after the list; selecting the same record keeps its contents and drafts in place. Reads retain their access checks and reject stale responses. Source links scroll to the visible section without remounting edited forms. About, Settings and AI Project share the current `agents/guide-view.js` renderer; the original guide alias remains frozen history.
+ 
+@@ -37,6 +37,14 @@
+ Working/model context and provider-data permission bind all input changes. Commercial staleness binds applicable supplier constraints and dependent questions, preserving unrelated buyer context as context. Monotonic control versions prevent a pause/resume round trip from admitting late output. Native publication checks reject stale inputs, revoked access and changed permission. Interrupted preparation requires the original OS owner-exit proof before retirement; it never replays uncertain work or clears usage. Legacy requirements, permissions, accounting, recovery and queue paths remain authoritative for legacy cases.
+ 
+ The local OS-owner CLI can change only that entry flag under current Operator/Release Owner responsibility, exact active-configuration CAS and a drained, live-actions-disabled maintenance boundary. Role/grant changes and general administration remain separate. The existing reviewed operating configuration owns `goal_first_entry`; no second flag framework or automatic conversion exists. New-mode external collection, supplier dispatch (including sandbox send), purchases, private sharing and deployment stay disabled. [Scope, checkpoints and delivery evidence](history/governance/implementation/goal-first-2026-10-27/FINAL-REPORT.md). Software and synthetic browser checks do not establish independent quality or runtime readiness.
++
++## Sourcing Brief entry consistency · 27 October
++
++All goal-first new-case actions and the Brief specialist entry resolve to the same persistent Sourcing Brief page (`?view=desk&agent=brief&entry=new`). The request and optional File objects remain mounted during ordinary navigation and background Command refresh. Entry creation keeps the native request receipt/key and upload settlement barrier; the saved case opens directly at `agent-brief`, without a launch dialog or nested Command agent lobby. Other new-mode specialists also open in the same standalone case shell; legacy embedding stays unchanged.
++
++The exact original request appears once, separate from versioned proposed requirements. A failed/unavailable preparation shows an explicit notice with manual editing and setup choices; it does not display a research-scope prompt as the primary next step. Research remains available in a secondary inline section. Brief facts use compact cards, case controls use grouped buttons, and team/history are labelled secondary sections. Fact edits, exact provenance, scope, recovery and limits share one inline region. Opening an edit holds automatic replacement; cancellation discards that edit explicitly, and conflicts preserve wording for a reviewed rebase. No model, spending, evidence or authority gate changes.
++
++[Preserved predecessor, review and verification](history/governance/implementation/brief-entry-consistency-2026-10-27/REPORT.md).
+ 
+ ## Shared operation and source controls
+ 
+--- before/docs/implementation-status.md
++++ docs/implementation-status.md
+@@ -15,6 +15,10 @@
+ The separately approved controlled upgrade verified a coordinated backup and restore, migrated the stopped local database from 029 to `030_runtime_controls`, activated operating configuration 11 and restarted the API, research and retrieval services. Local dispatch resumed after explicit Release Owner approval. Collection and case-delivery workers stayed stopped; live collection, supplier messages and purchases remain disabled. [Sanitized instance record](governance/implementation/summary-guide-publication-2026-10-24/LOCAL_INSTANCE_STATUS.json).
+ 
+ An authenticated request to the remote provider's model listing succeeded and listed the configured K2 model. No generation request was sent. Current provider-data permission, actual processing terms, the exact served revision and inference quality remain separate requirements. This local upgrade does not establish target-host readiness or independent sourcing quality.
++
++## Sourcing Brief UI review · 27 October
++
++The approved follow-up consolidates goal-first new sourcing inside Sourcing Brief, replaces scattered text links with grouped controls, moves case detail tools inline, and makes unavailable preparation visible. The original request no longer appears as both a full-page heading and duplicate sidebar fact. Native example cases are explicitly labelled UX examples; they establish functional UI behavior only. No independent usability or extraction-quality claim follows. [Exact changes, native walkthrough and checks](history/governance/implementation/brief-entry-consistency-2026-10-27/REPORT.md).
+ 
+ ## Goal-first implementation · 27 October
+ 
+--- before/docs/runbook.md
++++ docs/runbook.md
+@@ -31,7 +31,7 @@
+ 
+ ## Interface and guide navigation · 27 October
+ 
+-The sidebar action is **New sourcing case**. Each specialist lobby keeps a compact composer mounted; **Start a task** focuses that field without expanding the panel. Submitting still uses the existing direct-entry case and current AI-setup checks. Opening/focusing a field sends nothing. Cases, case-linked suppliers, quotations and evidence share compact dashboards and one-line records; full values remain available through accessible labels, hover text and the selected record. Saved search retains its separate result-only mode. The private supplier directory retains its current access, review, source and pagination controls.
++The sidebar action is **New sourcing case**. Legacy specialist lobbies keep a compact composer mounted; **Start a task** focuses that field without expanding the panel. Submitting still uses the existing direct-entry case and current AI-setup checks. Opening/focusing a field sends nothing. Cases, case-linked suppliers, quotations and evidence share compact dashboards and one-line records; full values remain available through accessible labels, hover text and the selected record. Saved search retains its separate result-only mode. The private supplier directory retains its current access, review, source and pagination controls.
+ 
+ About, Settings and AI Project render the same combined specialist explanation and complete architecture. They remain read-only. The existing desktop minimum is 1200 CSS pixels; this update does not reopen phone/tablet work.
+ 
+@@ -40,6 +40,8 @@
+ The new entry is controlled by `goal_first_entry` in the existing versioned operating configuration, with checked-in default **false**. The local instance is on migration **034**, configuration **12**, with entry active after the separately approved 27 October backup, restore rehearsal and restart; [exact rollout](history/governance/implementation/goal-first-local-2026-10-27/LOCAL-ROLLOUT-REPORT.md). Settings → Scope & policy can prepare that field for the normal review/validation/Release Owner activation path. Editing source, passing tests or checking provider reachability cannot activate it. Existing cases keep their stored mode; disabling new entry does not hide saved new-mode cases.
+ 
+ A local OS owner with explicit rollout approval can use the bounded `saqr-account activate-goal-first` command described in the [backend guide](../backend/README.md#bounded-local-goal-first-activation). It changes only the entry flag, preserving all native roles, grants, source settings and charges. Current Operator and Release Owner responsibilities, current configuration CAS, drained dispatch, no active/uncertain capacity or writer leases, and every live gate disabled are rechecked at activation. This is a narrow local alternative when the account has no general configuration-drafting responsibility; it grants none. It does not resume dispatch.
++
++**Sourcing Brief entry:** every new-case action opens Sourcing Brief directly. Describe the request, optionally attach up to eight documents (25 MB each), then select **Create sourcing brief**. One saved case opens in that same agent. No launch modal or nested specialist dashboard is required. The request and selected files stay mounted when navigating away and back within this browser session. Closing/reloading a tab does not persist unsaved entry content. A preparation-unavailable notice offers manual brief editing and AI setup without claiming that a proposal was generated. Brief detail/source/limit editors open inline; save or cancel the current edit before opening another. Proposed requirements still need exact buyer confirmation. Existing setup dialogs and native permission gates remain in force. [UI verification](history/governance/implementation/brief-entry-consistency-2026-10-27/REPORT.md).
+ 
+ For a goal-first case:
+ 
+--- before/web/package.json
++++ web/package.json
+@@ -5,7 +5,7 @@
+   "type": "module",
+   "scripts": {
+     "build": "node scripts/build.mjs",
+-    "check": "node --check src/app.js && node --check src/auth.js && node --check src/components/usage-analyst.js && node --check src/introduction.js && node --check src/agents/personas.js && node --check src/agents/badges.js && node --check src/agents/orbit.js && node --check src/agents/role-drawings.js && node --check src/agents/working-sheet.js && node --check src/agents/workspace.js && node --check src/agents/research.js && node --check src/agents/conversation.js && node --check src/agents/ai-setup.js && node --check src/api.js && node --check src/directory.js && node --check src/portfolio.js && node --check src/settings-center.js && node --check src/cases/authority.js && node --check src/cases/desk.js && node --check src/cases/map-experience.js && node --check src/cases/presentation.js && node --check src/cases/workspace.js && node --check src/requests/form.js && node --check src/comparisons/table.js && node --check src/components/k2-brand.js && node --check src/components/k2-action.js && node --check src/components/assistant-presence.js && node --check src/components/source-inspector.js && node --check src/components/workflow-view.js && node --check src/components/workspace-appearance.js && node --check src/ai-project/project-appearance.js && node --check src/ai-project/boot.js && node --check src/ai-project/navigation.js && node --check src/icon-library/icons.js && node --check src/icon-library/library.js && node --check src/icon-library/motion.js && node --check src/icon-library/application.js && node --check src/components/workspace-controls.js && node --check src/components/workspace-shell.js && node --check src/components/saved-search.js && node --check src/agents/guide-view.js && node --check src/agents/guide-content.js && node --check src/agents/guide-architecture.js && node --check src/cases/goal-first.js",
++    "check": "node --check src/app.js && node --check src/auth.js && node --check src/components/usage-analyst.js && node --check src/introduction.js && node --check src/agents/personas.js && node --check src/agents/badges.js && node --check src/agents/orbit.js && node --check src/agents/role-drawings.js && node --check src/agents/working-sheet.js && node --check src/agents/workspace.js && node --check src/agents/research.js && node --check src/agents/conversation.js && node --check src/agents/ai-setup.js && node --check src/api.js && node --check src/directory.js && node --check src/portfolio.js && node --check src/settings-center.js && node --check src/cases/authority.js && node --check src/cases/desk.js && node --check src/cases/map-experience.js && node --check src/cases/presentation.js && node --check src/cases/workspace.js && node --check src/requests/form.js && node --check src/comparisons/table.js && node --check src/components/k2-brand.js && node --check src/components/k2-action.js && node --check src/components/assistant-presence.js && node --check src/components/source-inspector.js && node --check src/components/workflow-view.js && node --check src/components/workspace-appearance.js && node --check src/ai-project/project-appearance.js && node --check src/ai-project/boot.js && node --check src/ai-project/navigation.js && node --check src/icon-library/icons.js && node --check src/icon-library/library.js && node --check src/icon-library/motion.js && node --check src/icon-library/application.js && node --check src/components/workspace-controls.js && node --check src/components/workspace-shell.js && node --check src/components/saved-search.js && node --check src/agents/guide-view.js && node --check src/agents/guide-content.js && node --check src/agents/guide-architecture.js && node --check src/cases/goal-first.js && node --check src/cases/sourcing-entry.js",
+     "test": "node --test tests/*.test.js"
+   }
+ }
+--- before/web/src/agents/guide-content.js
++++ web/src/agents/guide-content.js
+@@ -30,7 +30,7 @@
+     method: [['Read the request', 'Use the buyer’s words and any permitted supporting documents.'], ['Identify missing decisions', 'Ask about details that would materially change the purchase.'], ['Prepare the brief', 'Propose clear requirements, deliverables and supplier questions.'], ['Buyer confirms', 'Save the confirmed version before dependent sourcing work.']],
+     returns: [['Material ambiguity', 'Ask the buyer; a model suggestion cannot become a confirmed fact.'], ['Changed requirement', 'Save the new confirmed version and repeat the checks that depend on it.']],
+     boundary: 'The buyer confirms the purchasing need and authority. Interpreted wording cannot silently change either.',
+-    built: 'Goal-first source implementation adds one durable goal, settled optional files, versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider.',
++    built: 'New sourcing opens directly in Sourcing Brief: one request, optional documents and one saved case. Brief details, provenance and working limits open inline. Grouped controls keep editing, sources and buyer decisions together. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider.',
+     pending: 'Accuracy across independently reviewed, varied purchasing documents remains to be established.',
+     start: ['A purchasing request', 'Buyer wording and permitted supporting documents.'],
+     steps: [
+--- before/web/src/agents/workspace.js
++++ web/src/agents/workspace.js
+@@ -101,7 +101,7 @@
+ }
+ export function renderAgentSavedCases(cases,stage) {
+   const records=agentCaseWork(cases,stage);
+-  return `<section class="agent-conversation-group agent-case-work"><header class="agent-desk-section-head"><div>${renderFamilyIcon('cases',{size:19})}<h3>Your work with this agent</h3>${agentHelp(`${stage}-work-help`,'About your work with this agent','Each case appears once. Its conversations, current work, sources and saved outputs stay together. Opening a case makes no AI request.')}</div><span>${records.length} case${records.length===1?'':'s'}</span></header>${records.length?`<div class="agent-work-list-head" aria-hidden="true"><span></span><span>Case</span><span>Next step</span><span>Status</span><span>Updated</span><span></span></div><ul id="${stage}-work-records" class="agent-work-case-list" aria-label="Your cases with this agent">${records.map((record,index)=>agentCaseRow(record,stage,index)).join('')}</ul>`:'<p class="agent-conversation-empty">No work with this agent yet. Start a task or use an existing case.</p>'}</section><p id="agent-conversation-no-match" class="agent-conversation-empty" hidden>No matching case.</p>`;
++  return `<section class="agent-conversation-group agent-case-work"><header class="agent-desk-section-head"><div>${renderFamilyIcon('cases',{size:19})}<h3>Your work with this agent</h3>${agentHelp(`${stage}-work-help`,'About your work with this agent','Each case appears once. Its conversations, current work, sources and saved outputs stay together. Opening a case makes no AI request.')}</div><span>${records.length} case${records.length===1?'':'s'}</span></header>${records.length?`<div class="agent-work-list-head" aria-hidden="true"><span></span><span>Case</span><span>Next step</span><span>Status</span><span>Updated</span><span></span></div><ul id="${stage}-work-records" class="agent-work-case-list" aria-label="Your cases with this agent">${records.map((record,index)=>agentCaseRow(record,stage,index)).join('')}</ul>`:'<p class="agent-conversation-empty">No cases with this agent yet. Start a new sourcing case or choose an existing one.</p>'}</section><p id="agent-conversation-no-match" class="agent-conversation-empty" hidden>No matching case.</p>`;
+ }
+ function renderAgentCasePicker(cases,stage) {
+   const linked=new Set(agentCaseWork(cases,stage).map(record=>record.item.id));
+@@ -129,8 +129,10 @@
+ export function renderAgentLobby(cases,stage,values={},health={},{entry='lobby',controls='',caseOpen=false}={}) {
+   const agent=AGENTS.find(item=>item.stage===stage);if(!agent)return '';
+   const work=agentCaseWork(cases,stage);
+-  const body=caseOpen?'<div id="agent-new-conversation-slot" hidden></div><div id="agent-existing-case-slot" hidden></div><div id="agent-open-case-slot" class="agent-open-case-slot"></div>':`<div id="agent-new-conversation-slot">${renderAgentNewConversation(stage)}</div>${renderAgentCasePicker(cases,stage)}<div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a case in your work" aria-label="Find a case in your work"></label><span>Updated · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(cases,stage)}</div></div>`;
+-  return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>cases</dt><dd>${work.length}</dd></div><div><dt>need you</dt><dd>${work.filter(record=>record.state.tone==='attention').length}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${stage}" aria-controls="${caseOpen?'agent-new-conversation-slot':'agent-start-message'}">+ Start a task</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="agent-existing-case-slot" aria-expanded="false">Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
++  const goalEntry=health.goal_first_entry===true;
++  const starter=goalEntry?'':renderAgentNewConversation(stage);
++  const body=caseOpen?'<div id="agent-new-conversation-slot" hidden></div><div id="agent-existing-case-slot" hidden></div><div id="agent-open-case-slot" class="agent-open-case-slot"></div>':`<div id="agent-new-conversation-slot">${starter}</div>${renderAgentCasePicker(cases,stage)}<div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a case in your work" aria-label="Find a case in your work"></label><span>Updated · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(cases,stage)}</div></div>`;
++  return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>cases</dt><dd>${work.length}</dd></div><div><dt>need you</dt><dd>${work.filter(record=>record.state.tone==='attention').length}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${goalEntry?'brief':stage}" aria-controls="${goalEntry?'sourcing-entry-workspace':caseOpen?'agent-new-conversation-slot':'agent-start-message'}">${goalEntry?'+ New sourcing case':'+ Start a task'}</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="agent-existing-case-slot" aria-expanded="false">Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
+ }
+ export function renderAgentPanel(cases, stage, values={}, caseOpen=false,entry='lobby',health={}) {
+   const agent=AGENTS.find(item=>item.stage===stage);
+--- before/web/src/app.js
++++ web/src/app.js
+@@ -1,5 +1,6 @@
+ import {bindAiSetup} from './agents/ai-setup.js';
+ import {bindGoalFirst,renderGoalWorkspace,goalStatus,goalProjectionSignature,goalResearchSignature} from './cases/goal-first.js';
++import {renderGoalEntry,renderRecentSourcing} from './cases/sourcing-entry.js';
+ import {directoryPayload} from './directory.js';
+ import {mountAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js?v=20261017-command-final';
+ import {createSavedSearchController,renderSearchResults,searchDefaults,normalizeSearchQuery,validateRecordTarget,recordTargetFromParams} from './components/saved-search.js?v=20261017-command-final';
+@@ -50,7 +51,24 @@
+ let restoringSettingsHistory = false;
+ let conversationPresentation={key:null,messages:null};
+ let goalFirst;
+-function openNewSourcing(){if(state.busy)return;if(state.health?.goal_first_entry)goalFirst.open();else $('request-dialog').showModal();}
++function sourcingEntryOpen(){return state.page==='desk'&&state.deskMode==='recorded'&&state.deskAgent==='brief'&&!state.agentRosterVisible&&state.health?.goal_first_entry===true;}
++function syncSourcingEntry(){
++  const host=$('sourcing-entry-workspace');if(!host)return;
++  const active=sourcingEntryOpen();host.hidden=!active;document.documentElement.dataset.briefEntry=String(active);
++  if(active){
++    if(!host.childElementCount)host.innerHTML=renderGoalEntry(state.preferences?.values);
++    host.querySelector('[data-entry-recent]').innerHTML=renderRecentSourcing(state.cases);
++    $('desk-workspace').hidden=true;
++  }else if(state.page==='desk')$('desk-workspace').hidden=false;
++}
++function openNewSourcing(){
++  if(state.busy)return;
++  if(!state.health?.goal_first_entry){$('request-dialog').showModal();return;}
++  if(!canNavigate())return;
++  ++state.openEpoch;saveAgentStartDraft();state.current=null;state.supplier=null;state.dirty=false;
++  state.deskMode='recorded';state.deskAgent='brief';state.agentEntry='new';state.agentRosterVisible=false;state.agentBadgeDetail=null;
++  showPage('desk');renderDeskAgent();updateUrl('push');window.scrollTo(0,0);$('goal-input')?.focus({preventScroll:true});
++}
+ function setGoalBusy(value){state.busy=value;if($('tab-content')){$('tab-content').inert=Boolean(value&&state.current?.goal_first);$('tab-content').setAttribute('aria-busy',String(Boolean(value&&state.current?.goal_first)));}}
+ const readPreference = (key) => {
+   try { return localStorage.getItem(key); }
+@@ -98,6 +116,7 @@
+ let aiSetup;
+ function clearAuthenticatedScreen() {
+   goalFirst?.clear();
++  if($('sourcing-entry-workspace'))$('sourcing-entry-workspace').replaceChildren();
+   if(authenticationEnded)return;
+   authenticationEnded=true;invalidateAuthentication();clearInterval(pollTimer);clearTimeout(deskLeaseTimer);clearTimeout(toastTimer);
+   aiSetup?.destroy();removePrivateOverlays(document);conversationPresentation={key:null,messages:null};
+@@ -325,13 +344,14 @@
+   const stage=state.page==='case'&&state.tab.startsWith('agent-')?state.tab.slice(6):state.page==='desk'?state.deskAgent:null;
+   const agentName=AGENTS.find(agent=>agent.stage===stage)?.name;
+   const command=sourcingDeskHeading(state.cases,{mode:state.deskMode,summary:state.commandSummary,loadError:state.loadError});
+-  const headerState=inlinePortfolioCase()?{...state,page:state.portfolioContext.page,current:null}:state.page==='desk'||inlineAgentCase()?{...state,page:'desk',current:null,agentName:null}:{...state,agentName};
++  const headerState=sourcingEntryOpen()?{...state,page:'brief-entry',current:null,agentName:null}:inlinePortfolioCase()?{...state,page:state.portfolioContext.page,current:null}:state.page==='desk'||inlineAgentCase()?{...state,page:'desk',current:null,agentName:null}:{...state,agentName};
+   syncWorkspaceHeader(document,workspaceHeading(headerState,command));
+ }
+ 
+ function renderNavigation() {
++  $('new-request')?.setAttribute('aria-current',sourcingEntryOpen()?'page':'false');
+   $("introduction-nav")?.setAttribute("aria-current", state.page === "about" ? "page" : "false");
+-  $("sourcing-desk").setAttribute("aria-current", state.page === "desk" || inlineAgentCase() ? "page" : "false");
++  $("sourcing-desk").setAttribute("aria-current", !sourcingEntryOpen()&&(state.page === "desk" || inlineAgentCase()) ? "page" : "false");
+   for (const page of PORTFOLIO_PAGES) {
+     $(`${page}-nav`).setAttribute("aria-current", (state.page === page || inlinePortfolioCase()&&state.portfolioContext.page===page) ? "page" : "false");
+   }
+@@ -602,7 +622,7 @@
+ 
+ function inlinePortfolioCase() {return state.page==='case'&&Boolean(state.portfolioContext);}
+ function inlineAgentCase() {
+-  return !state.portfolioContext && state.page === "case" && state.tab.startsWith("agent-");
++  return !state.current?.goal_first && !state.portfolioContext && state.page === "case" && state.tab.startsWith("agent-");
+ }
+ function saveAgentStartDraft() {
+   const launcher = $("desk-workspace").querySelector(".agent-launcher");
+@@ -627,6 +647,7 @@
+   if (inlineAgentCase()) ($('agent-open-case-slot')||$("command-agent-content")).append($("case-workspace"));
+ }
+ function focusAgentWorkspace({reveal=false}={}) {
++  if(sourcingEntryOpen()){window.scrollTo(0,0);$('goal-input')?.focus({preventScroll:true});return;}
+   const panel=$('command-agent-panel');
+   const target=panel?.closest?.('.agent-orbit-viewport[data-agent-view=workspace]')||panel;
+   const rect=target?.getBoundingClientRect();
+@@ -660,6 +681,7 @@
+   (!picker.hidden?$('agent-existing-case-search'):trigger)?.focus({preventScroll:true});
+ }
+ function syncAgentCanvas() {
++  syncSourcingEntry();
+   const desk=$('desk-workspace');
+   const expanded=state.deskMode==='recorded'&&AGENTS.some(agent=>agent.stage===state.deskAgent)&&!state.agentRosterVisible;
+   const frame=desk.querySelector('.agent-orbit-viewport');
+@@ -882,6 +904,7 @@
+   host.querySelector(picker?'#agent-picker-no-match':'#agent-conversation-no-match').hidden=!query||matches>0;
+ }
+ function renderDeskAgent() {
++  if(!$('command-agent-panel')){renderDesk();return;}
+   saveAgentStartDraft();
+   // Move the existing case node before replacing the panel so its listeners survive.
+   $("workspace-content").append($("case-workspace"));
+@@ -1014,6 +1037,7 @@
+   }
+ }
+ function renderCase() {
++  goalFirst?.closeEditor();
+   $('case-workspace').classList.toggle('goal-mode',Boolean(state.current.goal_first));
+   $('tab-content').inert=Boolean(state.current.goal_first&&state.busy);
+   $('tab-content').setAttribute('aria-busy',String(Boolean(state.current.goal_first&&state.busy)));
+@@ -1021,15 +1045,23 @@
+   $("case-workspace").classList.toggle("case-refresh", !state.tab.startsWith("agent-"));
+   renderHeader();
+   $("case-journey").innerHTML = renderCaseJourney(state.current, state.motion, state.preferences?.values);
++  $('tab-current-specialist')?.remove();
++  if(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief'){
++    const names={research:'Research',qualification:'Qualification',outreach:'Outreach',comparison:'Commercial'};
++    $('tab-agent-brief').insertAdjacentHTML('afterend',`<button id="tab-current-specialist" type="button" role="tab" aria-controls="tab-content" data-tab="${escape(state.tab)}">${names[state.tab.slice(6)]}</button>`);
++  }
+   $("case-tabs").querySelectorAll("[data-tab]").forEach((button) => {
+-    const selected = button.dataset.tab === state.tab || (button.dataset.tab === "agent-brief" && state.tab.startsWith("agent-"));
++    const goal=Boolean(state.current.goal_first);
++    if(button.id==='tab-desk')button.hidden=goal;
++    if(button.id==='tab-agent-brief')button.textContent=goal?'Sourcing Brief':'Agents';
++    const selected = button.dataset.tab === state.tab || (button.dataset.tab === "agent-brief" && (goal?state.tab==='desk':state.tab.startsWith("agent-")));
+     button.setAttribute("aria-selected", String(selected));
+     button.tabIndex = selected ? 0 : -1;
+   });
+   $("tab-content").setAttribute("aria-labelledby", state.tab.startsWith("agent-") ? "agent-heading" : `tab-${state.tab}`);
+   if(state.current.goal_first&&['desk','agent-brief'].includes(state.tab))$('tab-content').setAttribute('aria-labelledby','goal-workspace-heading');
+   $("tab-content").innerHTML = state.current.goal_first&&['desk','agent-brief'].includes(state.tab)?renderGoalWorkspace(state.current):renderTab(state.current, state.tab, state.supplier, { motion: state.motion, person: state.person, preferences: state.preferences?.values, health: {...state.health, ai_assistance:state.tab==='agent-research'?state.current.research_assistance:state.current.ai_assistance, regionSuggestion: state.deskRegion === "all" ? "" : state.deskRegion} });
+-  if(state.current.goal_first&&state.tab.startsWith('agent-'))$('tab-content').insertAdjacentHTML('afterbegin','<div class="goal-case-return"><button type="button" class="text-button" data-goal-view="desk">← Sourcing workspace</button><span>Same sourcing case · specialist tools</span></div>');
++  if(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief')$('tab-content').insertAdjacentHTML('afterbegin','<div class="goal-case-return"><button type="button" class="text-button" data-goal-view="agent-brief">← Sourcing Brief</button><span>Same sourcing case · specialist tools</span></div>');
+   restoreOfferReviewForm();
+   const conversation=$("research-conversation-scroll")||$("agent-conversation-scroll");
+   if(conversation) {
+@@ -1062,6 +1094,7 @@
+   $("desk-workspace").hidden = page !== "desk" && !embedded;
+   $("case-workspace").hidden = page !== "case";
+   $("secondary-workspace").hidden = !inPortfolio && !["settings", "usage", "unavailable", ...PORTFOLIO_PAGES].includes(page);
++  syncSourcingEntry();
+   if(inPortfolio){renderPortfolioPage();$('portfolio-case-slot')?.append($('case-workspace'));}
+   renderNavigation();
+   updateWorkspaceHeader();
+@@ -2531,7 +2564,31 @@
+     onAuthorityTemplate:async()=>{const [template,categories]=await Promise.all([api.authorityTemplate(),api.categories()]);return {...template,categories};},
+     onCreate: createCase,
+   });
+-  goalFirst=bindGoalFirst({api,getCase:()=>state.current,openCase,refresh:refreshCurrent,run:mutation,notice:toast,onError:showError,isBusy:()=>state.busy,isDirty:()=>state.dirty,setBusy:setGoalBusy,onClean:()=>{state.dirty=false;}});
++  goalFirst=bindGoalFirst({api,getCase:()=>state.current,openCase,refresh:refreshCurrent,run:mutation,notice:toast,onError:showError,isBusy:()=>state.busy,isDirty:()=>state.dirty,setBusy:setGoalBusy,onClean:()=>{state.dirty=false;},onEditing:editable=>{if(editable){state.dirty=true;state.editEpoch+=1;}},onCreated:()=>{
++    const form=$('goal-start-form');if(form){form.reset();form.querySelector('.form-error').hidden=true;form.querySelector('[data-entry-files]').textContent='';}
++    delete state.agentStartDrafts.brief;
++  }});
++  $('sourcing-entry-workspace').addEventListener('click',event=>{
++    const button=event.target.closest('button');if(!button)return;
++    if(button.hasAttribute('data-entry-command')){$('sourcing-desk').click();return;}
++    if(button.hasAttribute('data-entry-cases')){$('cases-nav').click();return;}
++    if(button.dataset.entryCase){openCase(button.dataset.entryCase,'agent-brief').catch(showError);return;}
++    if(button.dataset.entryExample){$('goal-input').value=button.dataset.entryExample;$('goal-input').focus();}
++  });
++  $('sourcing-entry-workspace').addEventListener('change',event=>{
++    if(event.target.name!=='files')return;
++    const files=[...event.target.files];$('sourcing-entry-workspace').querySelector('[data-entry-files]').textContent=files.map(f=>f.name).join(' · ');
++  });
++  $('sourcing-entry-workspace').addEventListener('submit',async event=>{
++    event.preventDefault();if(state.busy)return;
++    const form=event.target,button=event.submitter,files=[...form.elements.files.files],error=form.querySelector('.form-error');
++    error.hidden=true;
++    if(files.length>8||files.some(f=>f.size>25*1024*1024)){error.textContent='Choose up to 8 documents, no larger than 25 MB each.';error.hidden=false;return;}
++    setGoalBusy(true);button.disabled=true;button.textContent='Saving your brief…';form.setAttribute('aria-busy','true');
++    try{await goalFirst.start(form.elements.goal.value.trim(),files,'brief');}
++    catch(failure){if(state.page==='case'&&state.current?.goal_first)showError(failure,$('tab-content'));else{error.textContent=failure.message;error.hidden=false;}}
++    finally{setGoalBusy(false);button.disabled=false;button.textContent='Create sourcing brief →';form.setAttribute('aria-busy','false');}
++  });
+   $("sourcing-desk").addEventListener("click", () => openDesk());
+   for (const page of PORTFOLIO_PAGES) {
+     $(`${page}-nav`).addEventListener("click", () => openPortfolio(page));
+@@ -2624,6 +2681,7 @@
+     if(control.dataset.agentConversations) {await openAgentConversations(control.dataset.agentConversations);return;}
+     if(control.hasAttribute('data-agent-roster')) {await showAgentRoster();return;}
+     if(control.dataset.agentNew) {
++      if(state.health?.goal_first_entry){openNewSourcing();return;}
+       if(inlineAgentCase())await openAgentConversations(control.dataset.agentNew);
+       toggleAgentStart(control.dataset.agentNew);return;
+     }
+@@ -2715,7 +2773,7 @@
+       event.preventDefault();const form=event.target,values=new FormData(form),button=event.submitter;
+       if(state.busy)return;state.busy=true;button.disabled=true;
+       const message=String(values.get('description')||'').trim(),stage=form.dataset.agent;
+-      if(state.health?.goal_first_entry){goalFirst.start(message,[],stage).catch(error=>showError(error,form)).finally(()=>{setGoalBusy(false);if(button.isConnected)button.disabled=false;});return;}
++      if(state.health?.goal_first_entry){goalFirst.start(message,[],'brief').catch(error=>showError(error,form)).finally(()=>{setGoalBusy(false);if(button.isConnected)button.disabled=false;});return;}
+       let createdId=null,firstRequestKey=null;
+       api.createCase({title:String(values.get('title')||'').trim()||message.slice(0,100),auto_title:!String(values.get('title')||'').trim(),description:message,entry_agent:stage,category:'Unclassified purchasing need',jurisdiction:String(values.get('jurisdiction')||'').trim()||'Unconfirmed',language:'en',requirements:[],unresolved_questions:['Confirm purchasing requirements before conclusions about supplier fit.'],mandate:{allowed_actions:['compare_offers','draft_rfq'],allowed_recipients:[],max_follow_ups:0,max_negotiation_rounds:0,purchase_authority:false},completion:{minimum_qualified_suppliers:1,minimum_comparable_quotes:1}})
+         .then(async created=>{
+@@ -2858,7 +2916,7 @@
+     }
+     else { applyDeskParams(params); openDesk(false); }
+   });
+-  window.addEventListener("beforeunload", (event) => { if (state.dirty || state.settingsDirty) { event.preventDefault(); event.returnValue = ""; } });
++  window.addEventListener("beforeunload", (event) => { if (state.dirty || state.settingsDirty || $("goal-input")?.value.trim() || $("goal-start-form")?.elements.files.files.length) { event.preventDefault(); event.returnValue = ""; } });
+   document.addEventListener("visibilitychange", () => {
+     if (!document.hidden) { state.nextPollAt = 0; poll(); }
+   });
+--- before/web/src/cases/goal-first.css
++++ web/src/cases/goal-first.css
+@@ -23,3 +23,27 @@
+   .goal-composer>div{flex-wrap:wrap;justify-content:flex-end;gap:8px}
+   .goal-composer>div>.small-note{flex-basis:100%}
+ }
++
++/* Sourcing Brief: one canvas, grouped controls and inline details. */
++.brief-entry{max-width:860px;margin:0 auto;padding:26px 40px 48px;color:var(--body);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
++.brief-entry-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:34px;gap:16px}.brief-entry-top>span{font:10px ui-monospace,monospace;letter-spacing:1px;color:var(--muted)}
++.brief-entry-intro{text-align:center;margin:0 auto 24px;max-width:620px}.brief-entry-agent{display:flex;gap:10px;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--ink)}.brief-entry-avatar{width:42px!important;height:42px!important;object-fit:contain;object-position:top}.brief-entry-intro h2{font-size:32px!important;line-height:1.25;letter-spacing:-1px;color:var(--ink);margin:14px 0 10px}.brief-entry-intro p{font-size:14px;color:var(--muted);margin:0;line-height:1.6}
++.brief-entry-form{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:20px;box-shadow:0 3px 12px #173b5705}.brief-entry-form:focus-within{border-color:var(--burgundy)}.brief-entry-form textarea{width:100%;box-sizing:border-box;min-height:120px;max-height:220px;border:0;resize:vertical;background:transparent;font:16px/1.65 system-ui,sans-serif;color:var(--body);padding:0}.brief-entry-form textarea:focus{outline:0}.brief-entry-form .goal-entry-footer{margin:16px 0 0;gap:12px}.brief-entry-form .button-primary{border-radius:5px;background:#742d3e;color:#fbf9f4;border-color:#742d3e;white-space:nowrap;min-height:40px}.brief-entry .goal-file-label{display:flex!important;align-items:center;gap:8px;border:1px solid var(--line);border-radius:5px;padding:8px 10px;font-size:12px}.brief-entry .goal-file-label input{max-width:150px;font-size:10px!important;width:auto}.brief-entry-files{font-size:11px;color:var(--muted);overflow-wrap:anywhere;margin:10px 0 0}.brief-entry-files:empty{display:none}
++.brief-entry-examples{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:18px 0}.brief-entry-examples>span{font-size:11px;color:var(--muted);margin-right:4px}.brief-entry-examples button{background:transparent;border:1px solid var(--line);border-radius:5px;padding:8px 10px;color:var(--ink);font-size:12px;cursor:pointer}.brief-entry-examples button span{padding-left:8px;color:var(--muted)}.brief-entry-note{font-size:11px!important;color:var(--muted);text-align:center;line-height:1.6;margin:18px 0 36px}
++.brief-entry-recent{max-width:700px;margin:auto}.brief-entry-recent header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.brief-entry-recent h3{font-size:13px!important;color:var(--ink);margin:0}.brief-entry-case{display:flex;justify-content:space-between;gap:16px;width:100%;border:1px solid var(--line);background:var(--white);color:var(--ink);border-radius:5px;padding:12px 14px;margin:6px 0;text-align:left;font-size:12px;cursor:pointer}.brief-entry-case>span:first-child{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
++.brief-entry :focus-visible{outline:2px solid #742d3e;outline-offset:3px}.brief-entry button:hover,.brief-entry .goal-file-label:hover{border-color:var(--ink)}
++.goal-workspace .text-button,.goal-dialog .text-button,.brief-entry .text-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--goal-line,var(--line));border-radius:5px;padding:8px 10px!important;background:var(--goal-surface,var(--white));font:500 12px/1.4 system-ui,sans-serif;color:var(--goal-navy,var(--ink));text-decoration:none!important;min-height:32px;cursor:pointer}
++.goal-workspace .text-button:hover,.goal-dialog .text-button:hover{border-color:var(--goal-navy)}
++.goal-workspace .text-button:disabled{cursor:default}.goal-workspace{gap:24px;grid-template-columns:minmax(0,1fr) 260px}.goal-main{min-width:0}.goal-intro{padding:4px 0 16px;border:0}.goal-intro h2{margin:8px 0 14px!important;font-size:24px!important}.goal-progress{padding:10px 12px;border-radius:5px;background:transparent;font-size:12px}.goal-progress p{font-size:12px}.goal-original-request{padding:16px 18px;background:var(--goal-surface);border:1px solid var(--goal-line);border-radius:6px;margin:0 0 18px}.goal-original-request p{font-size:14px;line-height:1.65;margin:8px 0;white-space:pre-wrap;overflow-wrap:anywhere}.goal-original-request .goal-source{font-size:10px;min-height:24px;padding:4px 8px!important}
++.goal-preparation-notice{padding:16px 18px;background:var(--goal-surface);border:1px solid var(--goal-line);border-radius:6px;border-left:3px solid #89651f;font-size:13px;margin:16px 0}.goal-preparation-notice>p{color:var(--goal-muted);font-size:12px;line-height:1.6;margin:6px 0}.goal-workspace .button-primary{font-size:12px;min-height:36px;border-radius:5px}
++.goal-research-next{font-size:12px;margin:18px 0}.goal-research-next summary{cursor:pointer;color:var(--goal-navy);font-weight:600;padding:12px 0}.goal-research-next .goal-decision{margin:0 0 14px;padding:16px;border-radius:5px}.goal-research-next .goal-decision h3{font-size:15px!important}.goal-research-next .goal-decision p{font-size:12px}
++.goal-side{display:grid;gap:14px}.goal-side>section{padding:16px!important;border:1px solid var(--goal-line);border-radius:6px;background:var(--goal-surface);margin:0}.goal-side h3{font-size:14px!important;margin-bottom:10px}.goal-side .small-note{font-size:11px}.goal-facts>div{border:1px solid var(--goal-line);border-radius:4px;padding:10px;margin:10px 0;background:var(--goal-paper)}.goal-facts dt{display:block}.goal-facts dt .text-button{padding:0!important;min-height:0;border:0;background:transparent;justify-content:flex-start}.goal-facts dt small{display:inline-block;background:var(--goal-surface);padding:2px 5px;margin-top:5px;font-size:9px}.goal-facts dd{font-size:12px;line-height:1.6}.goal-facts .goal-source{padding:3px 7px!important;min-height:24px;font-size:10px}.goal-empty{background:var(--goal-paper);padding:12px;border-radius:4px;font-size:12px}.goal-empty strong{color:var(--goal-navy)}.goal-empty p{font-size:12px;margin:6px 0 0;line-height:1.6}.goal-side section>button{width:100%;margin-top:8px}
++.goal-control-actions{display:grid;gap:8px;margin-top:14px}.goal-control-actions>.text-button{width:100%}.goal-control-actions .goal-form-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}.goal-control-actions [data-goal-action=stop]{color:#742d3e}.goal-team-card summary,.goal-history-card summary{font-size:12px;font-weight:600;color:var(--goal-navy);cursor:pointer}.goal-specialists{margin-top:12px;gap:6px}.goal-specialists .text-button{text-align:left;justify-content:space-between;font-size:11px}.goal-history{margin-bottom:0}.goal-outputs{padding:18px 0}.goal-outputs .goal-notice{display:none}.goal-composer{border-radius:6px;margin:18px 0}.goal-composer .text-button{font-size:10px;padding:6px 8px!important;min-height:28px}.goal-message{border:0;background:var(--goal-surface);border-radius:6px;padding:14px 16px;margin:12px 0}.goal-reply{border:0;padding:14px;background:var(--goal-paper);border-radius:4px}
++.goal-inline-editor{width:100%;max-width:100%;max-height:none;box-sizing:border-box;border:1px solid var(--goal-action);margin:10px 0 20px;padding:20px;overflow:visible;border-radius:6px}.goal-inline-editor[hidden]{display:none!important}.goal-inline-editor header h2{font-size:20px!important}.goal-inline-editor header .icon-button{flex:none}.goal-inline-editor>form>label{font-size:12px}.goal-inline-editor .goal-form-grid{gap:12px}
++html[data-brief-entry=true] body,html[data-brief-entry=true] #app.workspace-frame{min-width:0!important}html[data-brief-entry=true] #workspace{padding-inline:0}html[data-brief-entry=true] #workspace-header{min-height:100px;padding:20px 28px}
++@media screen and (min-width:900px) and (max-width:1199px){.goal-workspace{grid-template-columns:minmax(0,1fr) 230px;gap:18px}.goal-side{display:grid}.brief-entry{padding-inline:30px}}
++.brief-entry-intro h2{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-weight:600!important}.brief-entry #goal-input{height:112px;min-height:112px!important;max-height:112px;resize:none}.brief-entry .goal-file-label{position:relative;display:inline-flex!important;flex-direction:row!important;justify-content:center;width:auto!important;min-height:36px;padding:8px 12px!important;box-sizing:border-box;margin:0!important;overflow:hidden}.brief-entry .goal-file-label input{position:absolute;inset:0;width:100%!important;height:100%;max-width:none;opacity:0;cursor:pointer}.brief-entry .goal-file-label:focus-within{outline:2px solid #742d3e;outline-offset:3px}.brief-entry-top{margin-bottom:24px}.brief-entry-recent{margin-top:28px}
++#case-workspace.goal-mode .case-header{display:none!important}.goal-fact-options{border:1px solid var(--goal-line);border-radius:5px;padding:10px 12px;margin:14px 0}.goal-fact-options summary{font-size:12px;color:var(--goal-navy);font-weight:600;cursor:pointer}.goal-fact-options label{display:grid;gap:6px;margin:12px 0;font-size:12px}
++.goal-inline-editor form .goal-check{display:flex!important;align-items:center!important;gap:9px;margin:12px 0!important;padding:0!important}.goal-inline-editor input[type=checkbox]{width:16px!important;height:16px;flex:0 0 16px;margin:0!important}.goal-inline-editor{scroll-margin-top:calc(var(--workspace-header-height,117px) + 20px)}
++.goal-original-request summary{font-size:12px;color:var(--goal-navy);font-weight:600;cursor:pointer}.goal-original-request:not([open]){padding:12px 16px}.goal-preparation-compact{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:11px;padding:10px 12px}.goal-preparation-compact .goal-form-actions{margin:0;flex:none}.goal-preparation-compact .text-button{font-size:10px;min-height:28px}.goal-workspace #goal-confirm-form .goal-check{display:flex!important;flex-direction:row!important;align-items:flex-start;gap:10px}.goal-workspace #goal-confirm-form input[type=checkbox]{width:16px!important;flex:0 0 16px}.goal-facts dt .text-button::after{content:'✎';margin-left:auto;color:var(--goal-muted);padding-left:8px}.goal-facts dt .text-button{width:100%}
++.brief-entry-case>small{font:10px/1.5 ui-monospace,monospace;color:var(--muted);flex:none}.brief-entry-case>span:nth-child(2){flex:1;min-width:0;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+--- before/web/src/cases/goal-first.js
++++ web/src/cases/goal-first.js
+@@ -6,7 +6,7 @@
+ const names = {edit_brief:'Edit brief',parse_attachment:'Read attachment',summarize_attachment:'Summarize attachment',lookup_records:'Check saved records',explore_records:'Explore saved records',check_availability:'Check availability',check_affordability:'Check affordability',qualify_supplier:'Check supplier fit',draft_outreach:'Prepare outreach',compare_offers:'Compare offers',save_candidates:'Save reviewed candidates'};
+ const shown = value => value === null ? 'Not decided' : typeof value === 'object' ? JSON.stringify(value) : String(value);
+ const errorLine = '<p class="form-error" role="alert" hidden></p>';
+-const sourceButton = fact => `<button class="text-button goal-source" type="button" data-goal-source="${e(fact.id)}">${e(fact.sources?.[0]?.kind || 'Source')} ↗</button>`;
++const sourceButton = fact => `<button class="text-button goal-source" type="button" data-goal-source="${e(fact.id)}">View source</button>`;
+ const patchFacts = g => g.facts.map(f => ({...f,state:f.state==='confirmed'?'proposed':f.state}));
+ const patchQuestions = (g, facts) => g.questions.filter(q => ['open','deferred'].includes(q.status) && facts.some(f=>f.key===q.fact_key&&f.state==='unknown')).map(({id,fact_key,text,reason,kind,blocks,deferrable})=>({id,fact_key,text,reason,kind,blocks,deferrable}));
+ 
+@@ -29,9 +29,7 @@
+   return {status:'blocked',label:'Saved · ready to shape',detail:g.preparations?.[0]?.result?.notice||'Prepare the working brief or add a requirement directly.'};
+ }
+ 
+-export function renderGoalEntry() {
+-  return `<form id="goal-start-form"><header><div><span class="eyebrow">NEW SOURCING CASE</span><h2 id="goal-dialog-title">What are you sourcing?</h2><p>Start with the outcome. Build the detail as you go.</p></div><button type="button" class="icon-button" data-goal-close aria-label="Close new sourcing case">×</button></header><label class="sr-only" for="goal-input">Your sourcing goal</label><textarea id="goal-input" name="goal" required minlength="3" maxlength="10000" rows="4" placeholder="I need catering for a 200-person breakfast in Abu Dhabi…"></textarea><div class="goal-entry-footer"><label class="goal-file-label">＋ Add context<input name="files" type="file" multiple aria-label="Optional sourcing documents"></label><button class="button button-primary" type="submit">Start sourcing →</button></div><p class="small-note">Up to 8 optional files · 25 MB each</p>${errorLine}</form>`;
+-}
++export {renderGoalEntry} from './sourcing-entry.js';
+ 
+ export function renderGoalWorkspace(data) {
+   const g=data.goal_first, status=goalStatus(data), stopped=data.status==='stopped'||g.permissions?.can_operate===false, paused=g.control_state==='paused', canControl=g.permissions?.can_control!==false;
+@@ -41,25 +39,48 @@
+   const needsConfirmation=candidates.some(f=>f.state!=='confirmed')||candidates.length!==current.length;
+   const turns=data.agent_conversations?.filter(t=>t.agent==='brief')||[];
+   const preparation=g.preparations?.[0];
+-  return `<div class="goal-workspace" data-goal-workspace data-case-id="${e(data.id)}"><section class="goal-main" aria-label="Sourcing conversation and work"><div class="goal-intro"><span class="eyebrow">YOUR SOURCING GOAL</span><h2 id="goal-workspace-heading">${e(g.original_goal)}</h2><div class="goal-progress" role="status" data-status="${e(status.status)}"><span class="goal-status-dot"></span><div><strong>${e(status.label)}</strong><p>${e(status.detail)}</p></div></div></div>
++  const facts=g.facts.filter(f=>!(f.key==='goal'&&f.value===g.original_goal));
++  const preparationUnavailable=preparation?.status==='fallback';
++  const requestBody=`<p>${e(g.original_goal)}</p>${g.facts.find(f=>f.key==='goal'&&f.value===g.original_goal)?sourceButton(g.facts.find(f=>f.key==='goal'&&f.value===g.original_goal)):''}`;
++  return `<div class="goal-workspace" data-goal-workspace data-case-id="${e(data.id)}"><section class="goal-main" aria-label="Sourcing conversation and work"><div class="goal-intro"><span class="eyebrow">SOURCING BRIEF · WORKING v${g.draft_version}</span><h2 id="goal-workspace-heading">${candidates.length?'Review your sourcing brief':'Shape your sourcing brief'}</h2>${!(preparationUnavailable&&status.status==='needs_confirmation'&&!candidates.length)?`<div class="goal-progress" role="status" data-status="${e(status.status)}"><span class="goal-status-dot"></span><div><strong>${e(status.label)}</strong><p>${e(status.detail)}</p></div></div>`:''}</div>
++    ${facts.length||g.statements.length?`<details class="goal-original-request"><summary>Your original request</summary>${requestBody}</details>`:`<article class="goal-original-request"><span class="eyebrow">YOUR REQUEST</span>${requestBody}</article>`}
++    ${preparationUnavailable?`<section class="goal-preparation-notice ${candidates.length?'goal-preparation-compact':''}" role="status"><strong>${candidates.length?'AI preparation is unavailable. Your manual brief is saved.':'Your request is saved. AI preparation is unavailable.'}</strong>${!candidates.length?'<p>Add requirements directly, or review AI setup to prepare a proposal.</p>':''}<div class="goal-form-actions">${!candidates.length?`<button class="button button-primary" type="button" data-goal-action="add-fact" ${stopped?'disabled':''}>Add a requirement</button>`:''}<button class="text-button" type="button" data-ai-setup data-ai-task="intake">Review AI setup</button></div></section>`:''}
+     ${g.pending_preparation?`<section class="goal-decision"><span class="eyebrow">RECOVERY</span><h3>Preparation needs review</h3><p>${g.pending_preparation.owner_exited?'The previous execution owner has exited. A recovery owner can retire the unavailable proposal.':'The previous execution owner has not proven exit. Saved context and usage are retained; no request will replay.'}</p><button class="text-button" type="button" data-goal-action="recover" ${g.pending_preparation.can_recover?'':'disabled'}>Review recovery →</button></section>`:''}
+     ${g.input_state!=='ready'?`<section class="goal-decision goal-inputs"><span class="eyebrow">SELECTED INPUTS</span><h3>Finish adding your context</h3><p>Uploaded files stay saved. Retry failed uploads, or explicitly continue without them.</p><form id="goal-inputs-form">${(data.documents||[]).map(d=>`<div class="goal-check"><label><input type="checkbox" name="document" value="${e(d.id)}" checked><span>${e(d.filename)}<small>${e(d.extraction_status)}</small></span></label>${d.extraction_status==='extracted'?'':`<label><input type="checkbox" name="skip" value="${e(d.id)}"> Skip unreadable file</label>`}</div>`).join('')}<label>Add or retry files<input name="files" type="file" multiple></label><label>Files that could not upload<input name="failed_uploads" placeholder="One filename per line" value=""></label><label class="goal-check"><input type="checkbox" name="continue_without_failed">Continue without the listed failed or skipped files</label><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Settle selected inputs</button>${errorLine}</form></section>`:''}
+     ${q?`<section class="goal-decision"><span class="eyebrow">NEXT QUESTION</span><h3>${e(q.text)}</h3><p>${e(q.reason)}</p><p class="small-note">Needed for: ${q.blocks.map(a=>e(names[a]||a)).join(' · ')}</p><form id="goal-answer-form" data-question="${e(q.id)}" data-version="${q.version}"><label class="sr-only" for="goal-answer">Your answer</label><textarea id="goal-answer" name="answer" rows="2" required maxlength="2000" placeholder="Your answer…" ${stopped?'disabled':''}></textarea><div class="goal-form-actions"><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Save answer</button>${q.deferrable?`<button class="text-button" type="submit" name="defer" value="1" formnovalidate ${stopped?'disabled':''}>Not decided</button>`:''}</div>${errorLine}</form></section>`:''}
+     ${candidates.length&&needsConfirmation?`<section class="goal-decision"><span class="eyebrow">BUYER DECISION · WORKING v${g.draft_version}</span><h3>Confirm the purchasing constraints</h3><p class="small-note">Only the checked constraints below become the confirmed set. Existing confirmed requirements remain unchanged until you confirm.</p><form id="goal-confirm-form">${candidates.map(f=>`<label class="goal-check"><input type="checkbox" name="fact" value="${e(f.id)}" checked ${stopped?'disabled':''}><span><strong>${e(f.label)}</strong><span>${e(shown(f.value))}${f.requirement.unit?' '+e(f.requirement.unit):''}</span></span></label>`).join('')}${current.length?`<p class="small-note">Current confirmed set: ${current.map(r=>`${e(r.label)}: ${e(shown(r.value))}`).join('; ')}</p>`:'<p class="small-note">No confirmed purchasing requirements yet.</p>'}<label>Reason<input name="note" required minlength="3" maxlength="500" value="Reviewed the shown purchasing constraints"></label><button class="button button-primary" type="submit" ${stopped||!canControl?'disabled':''}>Confirm these requirements</button>${errorLine}</form></section>`:''}
+-    ${g.research_scope&&!g.research_scope.confirmed&&status.status!=='ready'?`<section class="goal-decision"><span class="eyebrow">BOUNDED NEXT ACTION</span><h3>Explore your saved records</h3><p class="small-note">Review the query, service area and finite limits. No new public collection or supplier contact.</p><button class="button button-primary" type="button" data-goal-action="scope" ${stopped||paused||!canControl||g.input_state!=='ready'?'disabled':''}>Review research scope →</button></section>`:''}
++    ${g.research_scope&&!g.research_scope.confirmed&&status.status!=='ready'?`<details class="goal-research-next" ${candidates.length&&!preparationUnavailable?'open':''}><summary>Next: explore saved supplier records</summary><section class="goal-decision"><span class="eyebrow">BOUNDED NEXT ACTION</span><h3>Explore your saved records</h3><p class="small-note">Review the query, service area and finite limits. No new public collection or supplier contact.</p><button class="button button-primary" type="button" data-goal-action="scope" ${stopped||paused||!canControl||g.input_state!=='ready'?'disabled':''}>Review research scope →</button></section></details>`:''}
+     <section class="goal-conversation" aria-label="Case conversation">${g.statements.map(s=>{const turn=turns.find(t=>t.message===s.body);return `<article class="goal-message"><span class="eyebrow">YOU · SAVED CONTEXT</span><p>${e(s.body)}</p>${!turn?`<button type="button" class="text-button" data-goal-reply="${e(s.id)}" ${stopped||paused||data.ai_assistance?.can_send!==true?'disabled':''}>Ask Brief Agent →</button>`:''}${turn?`<div class="goal-reply"><strong>Sourcing Brief Agent</strong><p>${e(turn.reply||turn.error||'Reply pending. Saved context is retained.')}</p>${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes →</button>`:''}</div>`:''}</article>`;}).join('')}</section>
+-    <form id="goal-chat-form" class="goal-composer"><label for="goal-message">Add context or ask your sourcing team</label><textarea id="goal-message" name="message" rows="2" maxlength="4000" required placeholder="Add a requirement, explain a trade-off, or ask a question…" ${stopped?'disabled':''}></textarea><div><span class="small-note">Context is saved first. Replies are suggestions.</span><button type="button" class="text-button" data-ai-setup data-ai-task="agent_conversation">Reply setup</button><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Send ↑</button></div>${errorLine}</form>
++    <form id="goal-chat-form" class="goal-composer"><label for="goal-message">Message Sourcing Brief Agent</label><textarea id="goal-message" name="message" rows="2" maxlength="4000" required placeholder="Add a requirement, explain a trade-off, or ask a question…" ${stopped?'disabled':''}></textarea><div><span class="small-note">Context is saved first. Replies are suggestions.</span><button type="button" class="text-button" data-ai-setup data-ai-task="agent_conversation">Reply setup</button><button class="button button-primary" type="submit" ${stopped?'disabled':''}>${data.ai_assistance?.can_send===true?'Send message ↑':'Save context ↑'}</button></div>${errorLine}</form>
+     <section class="goal-outputs" aria-label="Saved sourcing results"><h3>Work in this case</h3><div class="goal-result-links"><button type="button" data-goal-view="suppliers">${data.suppliers?.length||0} suppliers</button><button type="button" data-goal-view="decision">${data.quotations?.length||0} offers</button><button type="button" data-goal-view="evidence">${data.evidence?.length||0} evidence records</button></div>${g.readiness?.length?`<ul class="goal-work-list">${g.readiness.filter(a=>a.eligible&&!['edit_brief','parse_attachment','summarize_attachment'].includes(a.action)).slice(0,3).map(a=>`<li><span>${e(names[a.action]||a.action)}</span><small>${a.eligible?'Eligible for current-state check':e(a.blockers[0]?.detail||'Needs review')}</small></li>`).join('')}</ul>`:''}<div class="goal-form-actions"><button type="button" class="text-button" data-goal-action="prepare" ${stopped||paused||g.input_state!=='ready'||preparation?.status==='pending'?'disabled':''}>${g.facts.length?'Prepare a revised proposal':'Prepare working brief'} →</button><button type="button" class="text-button" data-ai-setup data-ai-task="intake">AI setup</button></div>${preparation?.status==='fallback'?`<p class="goal-notice">${e(preparation.result.notice)}</p>`:''}</section>
+ </section>
+-    <aside class="goal-side" aria-label="Working brief and case controls"><section><div class="goal-section-heading"><h3>Working brief</h3><span class="goal-meta">v${g.draft_version}</span></div><p class="small-note">${g.confirmed_requirement_version?`Confirmed requirements v${g.confirmed_requirement_version}`:'No confirmed requirements'}</p>${g.facts.length?`<dl class="goal-facts">${g.facts.map(f=>`<div><dt><button type="button" class="text-button" data-goal-fact="${e(f.id)}" ${stopped?'disabled':''}>${e(f.label)}</button><small>${e(f.state)}</small></dt><dd>${e(shown(f.value))}</dd><dd>${sourceButton(f)}</dd></div>`).join('')}</dl>`:'<p class="goal-empty">Your goal is saved. Add a constraint directly or prepare a proposal from your context.</p>'}<button type="button" class="text-button" data-goal-action="add-fact" ${stopped?'disabled':''}>＋ Add a fact or constraint</button></section>
+-    <section><h3>Limits & control</h3><dl class="goal-limits"><div><dt>Authority</dt><dd>${e(g.authority_state)}</dd></div><div><dt>Operating allowance</dt><dd>AED ${e(data.operating_budget?.remaining_aed||'0')}</dd></div><div><dt>Purchase budget</dt><dd>${e(shown(g.facts.find(f=>f.key==='purchase_budget')?.value??null))}</dd></div></dl><button class="text-button" type="button" data-goal-action="limits" ${stopped||!canControl?'disabled':''}>Review working limits →</button><div class="goal-form-actions"><button type="button" class="text-button" data-goal-action="${paused?'resume':'pause'}" ${stopped||!g.controls?.pause?'disabled':''}>${paused?'Resume':'Pause'} work</button><button type="button" class="text-button" data-goal-action="stop" ${stopped||!canControl?'disabled':''}>Stop case</button></div></section>
+-    <section><h3>Your specialists</h3><nav class="goal-specialists" aria-label="Specialist tools for this case">${AGENTS.map(a=>`<button class="text-button" type="button" data-goal-view="agent-${e(a.stage)}"><span>${e(a.name)}</span><span aria-hidden="true">↗</span></button>`).join('')}</nav></section><section><h3>History</h3><ol class="goal-history">${(data.activity||[]).slice(0,7).map(a=>`<li>${e(a.event_type.replaceAll('_',' '))}<small>${e(a.created_at)}</small></li>`).join('')}</ol></section></aside></div>`;
++    <aside class="goal-side" aria-label="Working brief and case controls"><section><div class="goal-section-heading"><h3>Working brief</h3><span class="goal-meta">v${g.draft_version}</span></div><p class="small-note">${g.confirmed_requirement_version?`Confirmed requirements v${g.confirmed_requirement_version}`:'No confirmed requirements'}</p>${facts.length?`<dl class="goal-facts">${facts.map(f=>`<div><dt><button type="button" class="text-button" data-goal-fact="${e(f.id)}" aria-label="Edit ${e(f.label)}" ${stopped?'disabled':''}>${e(f.label)}</button><small>${e(f.state)}</small></dt><dd>${e(shown(f.value))}</dd><dd>${sourceButton(f)}</dd></div>`).join('')}</dl>`:'<div class="goal-empty"><strong>Build your brief here</strong><p>Requirements and decisions will appear here as you add or review them.</p></div>'}<button type="button" class="text-button" data-goal-action="add-fact" ${stopped?'disabled':''}>＋ Add a fact or constraint</button></section>
++    <section class="goal-control-card"><h3>Case controls</h3><dl class="goal-limits"><div><dt>Authority</dt><dd>${e(g.authority_state==='unconfigured'?'Not set':g.authority_state)}</dd></div><div><dt>Operating allowance</dt><dd>AED ${e(data.operating_budget?.remaining_aed||'0')}</dd></div><div><dt>Purchase budget</dt><dd>${e(shown(g.facts.find(f=>f.key==='purchase_budget')?.value??null))}</dd></div></dl><div class="goal-control-actions"><button class="text-button" type="button" data-goal-action="limits" ${stopped||!canControl?'disabled':''}>Edit working limits</button><div class="goal-form-actions"><button type="button" class="text-button" data-goal-action="${paused?'resume':'pause'}" ${stopped||!g.controls?.pause?'disabled':''}>${paused?'Resume':'Pause'} work</button><button type="button" class="text-button" data-goal-action="stop" ${stopped||!canControl?'disabled':''}>Stop case</button></div></div></section>
++    <section class="goal-team-card"><details><summary>Your sourcing team</summary><nav class="goal-specialists" aria-label="Specialist tools for this case">${AGENTS.map(a=>`<button class="text-button" type="button" data-goal-view="agent-${e(a.stage)}"><span>${e(a.name)}</span><span aria-hidden="true">↗</span></button>`).join('')}</nav></details></section><section class="goal-history-card"><details><summary>Case history</summary><ol class="goal-history">${(data.activity||[]).slice(0,7).map(a=>`<li>${e(a.event_type.replaceAll('_',' '))}<small>${e(a.created_at)}</small></li>`).join('')}</ol></details></section></aside></div>`;
+ }
+ 
+-export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,isBusy,isDirty,setBusy,onClean}) {
+-  const entry=document.createElement('dialog'),editor=document.createElement('dialog');
+-  entry.className='goal-dialog';editor.className='goal-dialog';entry.setAttribute('aria-labelledby','goal-dialog-title');editor.setAttribute('aria-label','Sourcing case details');
+-  document.body.append(entry,editor);
++export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,isBusy,isDirty,setBusy,onClean,onCreated,onEditing}) {
++  const editor=document.createElement('section');
++  editor.className='goal-dialog goal-inline-editor';editor.hidden=true;editor.tabIndex=-1;editor.setAttribute('role','region');editor.setAttribute('aria-label','Sourcing case details');
++  let editorReturn=null,editorOwnsDirty=false;
++  function showEditor(){
++    editorReturn=document.activeElement;
++    const main=document.querySelector('[data-goal-workspace] .goal-main');
++    if(!main)return;
++    main.querySelector('.goal-intro').after(editor);editor.hidden=false;
++    editorOwnsDirty=Boolean(editor.querySelector('form'));
++    for(const form of main.querySelectorAll('form'))if(!editor.contains(form))form.inert=editorOwnsDirty;
++    onEditing?.(editorOwnsDirty);
++    editor.scrollIntoView({block:'nearest'});editor.focus({preventScroll:true});
++  }
++  function closeEditor(){
++    if(editor.hidden)return;
++    editor.hidden=true;
++    for(const form of editor.closest('.goal-main')?.querySelectorAll('form')||[])form.inert=false;
++    if(editorOwnsDirty)onClean?.();editorOwnsDirty=false;
++    if(editorReturn?.isConnected)editorReturn.focus({preventScroll:true});
++  }
++
+   let startKey=key(),savedId=null,entrySignature=null,uploadResults=[],activeFact=null,editorBasis=null;
+   const fileKeys=new Map();
+   const fail=(error,root)=>{const target=root.querySelector('.form-error');if(target){target.hidden=false;target.textContent=error.message+(error.status===409?' Your wording is kept. Review the latest saved state before applying it.':'');if(error.status===409&&root.tagName==='FORM'){const review=document.createElement('button');review.type='button';review.className='text-button';review.dataset.goalConflict='';review.textContent='Review latest saved state';target.append(document.createElement('br'),review);}}else onError(error);};
+@@ -79,7 +100,7 @@
+     const target=document.getElementById(formId);
+     if(!target||question&&target.dataset.question!==question){
+       editor.innerHTML='<header><h2>Your unsaved wording</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close saved wording">×</button></header><p>The question changed. Review the current case before using this wording.</p><textarea readonly rows="6"></textarea>';
+-      editor.querySelector('textarea').value=values.map(([name,value])=>`${name}: ${value}`).join('\n');editor.showModal();return;
++      editor.querySelector('textarea').value=values.map(([name,value])=>`${name}: ${value}`).join('\n');showEditor();return;
+     }
+     for(const field of target.elements){if(!field.name||field.type==='file')continue;const saved=values.filter(([name])=>name===field.name).map(([,value])=>value);if(field.type==='checkbox'||field.type==='radio')field.checked=saved.includes(field.value);else if(saved.length)field.value=saved[0];}
+     target.dataset.unsaved='true';target.dispatchEvent(new Event('input',{bubbles:true}));
+@@ -98,12 +119,14 @@
+     return results;
+   }
+   async function start(goal,files=[],stage=null){
++    if(files.length>8||[...files].some(file=>file.size>25*1024*1024))throw new Error('Choose up to 8 documents, no larger than 25 MB each.');
+     const signature=JSON.stringify([goal,[...files].map(f=>[f.name,f.size,f.lastModified])]);
+     if(entrySignature!==signature){if(savedId)throw new Error('The previous case is saved. Open it to finish its inputs before starting another.');startKey=key();entrySignature=signature;}
+     const created=await api.createSourcing({goal,request_key:startKey,has_initial_attachments:files.length>0,initial_attachment_count:files.length});
+     savedId=created.id;
+-    if(entry.open)entry.close();
+-    await openCase(created.id,'desk',false);
++    await openCase(created.id,stage?`agent-${stage}`:'agent-brief',false);
++    onCreated?.(created.id);
++    savedId=null;entrySignature=null;startKey=key();
+     if(files.length){
+       uploadResults=await upload(files,created.id);await refresh();
+       if(uploadResults.some(r=>r.error||r.doc?.extraction_status!=='extracted')){
+@@ -117,43 +140,37 @@
+     }
+     await prepare();
+     savedId=null;entrySignature=null;startKey=key();uploadResults=[];
+-    if(stage)await openCase(created.id,`agent-${stage}`,false);
+-  }
+-  function open(){if(savedId){savedId=null;entrySignature=null;startKey=key();}entry.innerHTML=renderGoalEntry();entry.showModal();entry.querySelector('textarea').focus();}
+-  entry.addEventListener('click',event=>{if(event.target.closest('[data-goal-close]')&&!isBusy())entry.close();});
+-  entry.addEventListener('cancel',event=>{if(isBusy())event.preventDefault();});
+-  entry.addEventListener('submit',async event=>{
+-    event.preventDefault();if(isBusy())return;const form=event.target,goal=form.elements.goal.value.trim(),files=[...form.elements.files.files];
+-    if(files.length>8){fail(new Error('Choose at most 8 files.'),form);return;}
+-    setBusy(true);const button=event.submitter;button.disabled=true;
+-    try{await start(goal,files);}catch(error){fail(error,entry.open?form:document.querySelector('[data-goal-workspace]')||form);}
+-    finally{setBusy(false);button.disabled=false;}
+-  });
++
++  }
+   function editFact(fact=null){
+     activeFact=fact;editorBasis=structuredClone(current());
+-    editor.innerHTML=`<form id="goal-fact-form"><header><h2>${fact?'Edit working fact':'Add a fact or constraint'}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close working fact">×</button></header><label>Label<input name="label" required maxlength="160" value="${e(fact?.label||'')}"></label><label>Stable key<input name="key" required maxlength="80" pattern="[a-zA-Z0-9_.-]+" value="${e(fact?.key||'')}" ${fact?'readonly':''}></label><label>Role<select name="role">${[['supplier_requirement','Supplier requirement'],['buyer_fact','Buyer context'],['buyer_unknown','Unknown buyer context'],['research_instruction','Research instruction']].map(([v,l])=>`<option value="${v}" ${fact?.role===v?'selected':''}>${l}</option>`).join('')}</select></label><label>Value<input name="value" maxlength="2000" value="${e(fact?.value===null?'':shown(fact?.value??''))}"></label><div class="goal-form-grid"><label>Value type<select name="value_type"><option value="text">Text</option><option value="number" ${typeof fact?.value==='number'?'selected':''}>Number</option><option value="boolean" ${typeof fact?.value==='boolean'?'selected':''}>True / false</option></select></label><label>Rule<select name="operator">${['equals','contains','lte','gte','true'].map(v=>`<option value="${v}" ${fact?.requirement?.operator===v?'selected':''}>${{equals:'Equals',contains:'Contains',lte:'At most',gte:'At least',true:'Required true'}[v]}</option>`).join('')}</select></label></div><label class="goal-check"><input type="checkbox" name="mandatory" ${fact?.requirement?.mandatory!==false?'checked':''}>Mandatory supplier condition</label><label class="goal-check"><input type="checkbox" name="unknown" ${fact?.state==='unknown'?'checked':''}>Not decided</label><label>Action that needs this answer<select name="blocks">${Object.entries(names).filter(([a])=>!['edit_brief','parse_attachment','summarize_attachment'].includes(a)).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label><label>Your statement<textarea name="statement" rows="2" maxlength="4000" placeholder="Optional extra context. The entered label and value are also recorded as your statement."></textarea></label><p class="small-note">This saves a working proposal. Confirmed requirements and authority change only through their explicit commands.</p><button class="button button-primary" type="submit">Save working fact</button>${fact?'<button class="text-button" type="button" data-goal-remove-fact>Remove from working brief</button>':''}${errorLine}</form>`;
+-    editor.showModal();editor.querySelector('input').focus();
++    editor.innerHTML=`<form id="goal-fact-form"><header><h2>${fact?'Edit brief detail':'Add to your brief'}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Cancel brief edit">×</button></header><input type="hidden" name="key" value="${e(fact?.key||'fact_'+key().replaceAll('-','').slice(0,16))}"><label>Requirement or fact<input name="label" required maxlength="160" value="${e(fact?.label||'')}" placeholder="For example, guest count or dietary options"></label><label>Detail<input name="value" maxlength="2000" value="${e(fact?.value===null?'':shown(fact?.value??''))}" placeholder="What does the supplier need to provide?"></label><label class="goal-check"><input type="checkbox" name="mandatory" ${fact?.requirement?.mandatory!==false?'checked':''}>Must-have supplier requirement</label><label class="goal-check"><input type="checkbox" name="unknown" ${fact?.state==='unknown'?'checked':''}>Not decided yet</label><details class="goal-fact-options"><summary>More options</summary><label>Use this as<select name="role">${[['supplier_requirement','Supplier requirement'],['buyer_fact','Buyer context'],['buyer_unknown','Unknown buyer context'],['research_instruction','Research instruction']].map(([v,l])=>`<option value="${v}" ${fact?.role===v?'selected':''}>${l}</option>`).join('')}</select></label><div class="goal-form-grid"><label>Value type<select name="value_type"><option value="text">Text</option><option value="number" ${typeof fact?.value==='number'?'selected':''}>Number</option><option value="boolean" ${typeof fact?.value==='boolean'?'selected':''}>True / false</option></select></label><label>Matching rule<select name="operator">${['equals','contains','lte','gte','true'].map(v=>`<option value="${v}" ${fact?.requirement?.operator===v?'selected':''}>${{equals:'Equals',contains:'Contains',lte:'At most',gte:'At least',true:'Required true'}[v]}</option>`).join('')}</select></label></div><label>Answer needed for<select name="blocks">${Object.entries(names).filter(([a])=>!['edit_brief','parse_attachment','summarize_attachment'].includes(a)).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label><label>Additional context<textarea name="statement" rows="2" maxlength="4000"></textarea></label></details><p class="small-note">Saved to the working brief. You confirm the purchasing requirements separately.</p><div class="goal-form-actions"><button class="button button-primary" type="submit">Save to brief</button><button class="text-button" type="button" data-goal-editor-close>Cancel edit</button>${fact?'<button class="text-button" type="button" data-goal-remove-fact>Remove detail</button>':''}</div>${errorLine}</form>`;
++    showEditor();editor.querySelector('input:not([type=hidden])').focus();
+   }
+   function clean(form){delete form.dataset.unsaved;onClean?.();}
+   editor.addEventListener('click',async event=>{
++    event.stopPropagation();
+     if(event.target.closest('[data-goal-conflict]')){try{await reviewConflict(event.target.closest('form'));}catch(error){fail(error,editor);}return;}
+-    if(event.target.closest('[data-goal-editor-close]')){editor.close();return;}
++    if(event.target.closest('[data-goal-editor-close]')){closeEditor();return;}
+     if(event.target.closest('[data-goal-remove-fact]')){
+       const data=editorBasis||current(),g=data.goal_first,facts=patchFacts(g).filter(f=>f.id!==activeFact.id);
+-      try{await api.patchGoal(data.id,{...payload(g),facts,questions:patchQuestions(g,facts)});editor.close();await refresh();}catch(error){fail(error,editor);}
++      try{await api.patchGoal(data.id,{...payload(g),facts,questions:patchQuestions(g,facts)});closeEditor();await refresh();}catch(error){fail(error,editor);}
+     }
+   });
+   editor.addEventListener('submit',async event=>{
+-    event.preventDefault();const form=event.target,data=editorBasis||current(),g=data.goal_first;
++    event.stopPropagation();
++    event.preventDefault();if(isBusy())return;setBusy(true);
++    try {
++    const form=event.target,data=editorBasis||current(),g=data.goal_first;
+     if(form.id==='goal-scope-form'){
+       const values=new FormData(form);
+-      try{await api.confirmGoalResearchScope(data.id,{...payload(g,requestKey(form)),expected_native_requirement_version:data.active_requirement_version,goal:String(values.get('goal')).trim(),location:String(values.get('location')).trim(),source_mode:values.get('source_mode'),max_requests:Number(values.get('max_requests')),minutes:Number(values.get('minutes'))});editor.close();await refresh();}catch(error){fail(error,form);}return;
++      try{await api.confirmGoalResearchScope(data.id,{...payload(g,requestKey(form)),expected_native_requirement_version:data.active_requirement_version,goal:String(values.get('goal')).trim(),location:String(values.get('location')).trim(),source_mode:values.get('source_mode'),max_requests:Number(values.get('max_requests')),minutes:Number(values.get('minutes'))});closeEditor();await refresh();}catch(error){fail(error,form);}return;
+     }
+     if(form.id==='goal-recovery-form'){
+-      try{await api.recoverGoalPreparation(data.id,{...payload(g,requestKey(form)),preparation_id:g.pending_preparation.id,reason:String(new FormData(form).get('reason')).trim()});editor.close();await refresh();}catch(error){fail(error,form);}return;
++      try{await api.recoverGoalPreparation(data.id,{...payload(g,requestKey(form)),preparation_id:g.pending_preparation.id,reason:String(new FormData(form).get('reason')).trim()});closeEditor();await refresh();}catch(error){fail(error,form);}return;
+     }
+     if(form.id==='goal-limits-form'){
+-      try{await api.reviseAuthority(data.id,authorityPayload(form,data));editor.close();await refresh();}catch(error){fail(error,form);}return;
++      try{await api.reviseAuthority(data.id,authorityPayload(form,data));closeEditor();await refresh();}catch(error){fail(error,form);}return;
+     }
+     if(form.id!=='goal-fact-form')return;
+     const values=new FormData(form),unknown=values.has('unknown'),type=values.get('value_type'),raw=String(values.get('value')).trim();
+@@ -168,8 +185,9 @@
+       const questions=patchQuestions(g,facts).filter(q=>q.fact_key!==factKey);
+       if(unknown)questions.push({fact_key:factKey,text:`What is ${label.toLowerCase()}?`,reason:`Needed to ${String(names[values.get('blocks')]).toLowerCase()}.`,blocks:[values.get('blocks')],deferrable:['check_affordability','check_availability'].includes(values.get('blocks'))});
+       await api.patchGoal(data.id,{request_key:requestKey(form)+':patch',expected_draft_version:receipt.draft_version,facts,questions});
+-      editor.close();await refresh();
++      closeEditor();await refresh();
+     }catch(error){fail(error,form);}
++    }finally{setBusy(false);}
+   });
+   async function submit(event){
+     const form=event.target;if(!form.id.startsWith('goal-'))return false;event.preventDefault();
+@@ -205,24 +223,24 @@
+     if(event.target.closest('[data-goal-conflict]')){await reviewConflict(event.target.closest('form'));return true;}
+     const button=event.target.closest('[data-goal-action],[data-goal-view],[data-goal-fact],[data-goal-source],[data-goal-proposal],[data-goal-reply]');if(!button)return false;
+     const data=current(),g=data.goal_first;
+-    if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalProposal||['add-fact','limits','scope','recover'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
++    if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalSource||button.dataset.goalProposal||['add-fact','limits','scope','recover'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
+     if(button.dataset.goalReply){const statement=g.statements.find(s=>s.id===button.dataset.goalReply);await run(button,null,async()=>{await api.converse(data.id,'brief',{message:statement.body,request_key:'context-reply:'+statement.id});await refresh();});return true;}
+     if(button.dataset.goalView){await openCase(data.id,button.dataset.goalView);return true;}
+     if(button.dataset.goalFact){editFact(g.facts.find(f=>f.id===button.dataset.goalFact));return true;}
+-    if(button.dataset.goalSource){const fact=g.facts.find(f=>f.id===button.dataset.goalSource);editor.innerHTML=`<header><h2>Fact provenance</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close source">×</button></header>${fact.sources.map(s=>`<article><span class="eyebrow">${e(s.kind)} · ${e(s.id)}${s.page?' / '+e(s.page):''}</span><blockquote>${e(s.passage)}</blockquote></article>`).join('')}`;editor.showModal();return true;}
+-    if(button.dataset.goalProposal){const turn=data.agent_conversations.find(t=>t.id===button.dataset.goalProposal);editor.innerHTML=`<header><h2>Proposed brief changes</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close proposal">×</button></header><p>Review these proposed facts before applying. Confirmed requirements stay unchanged.</p><ul>${turn.model.proposed_patch.facts.map(f=>`<li>${e(f.label)}: ${e(shown(f.value))}</li>`).join('')}</ul><button type="button" class="button button-primary" id="goal-apply-proposal">Apply to working brief</button>${errorLine}`;editor.showModal();editor.querySelector('#goal-apply-proposal').onclick=async()=>{try{await api.patchGoal(data.id,{...turn.model.proposed_patch,request_key:'proposal:'+turn.id,expected_draft_version:turn.model.proposed_draft_version});editor.close();await refresh();}catch(error){fail(error,editor);}};return true;}
++    if(button.dataset.goalSource){const fact=g.facts.find(f=>f.id===button.dataset.goalSource);editor.innerHTML=`<header><h2>Fact provenance</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close source">×</button></header>${fact.sources.map(s=>`<article><span class="eyebrow">${e(s.kind)} · ${e(s.id)}${s.page?' / '+e(s.page):''}</span><blockquote>${e(s.passage)}</blockquote></article>`).join('')}`;showEditor();return true;}
++    if(button.dataset.goalProposal){const turn=data.agent_conversations.find(t=>t.id===button.dataset.goalProposal);editor.innerHTML=`<header><h2>Proposed brief changes</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close proposal">×</button></header><p>Review these proposed facts before applying. Confirmed requirements stay unchanged.</p><ul>${turn.model.proposed_patch.facts.map(f=>`<li>${e(f.label)}: ${e(shown(f.value))}</li>`).join('')}</ul><button type="button" class="button button-primary" id="goal-apply-proposal">Apply to working brief</button>${errorLine}`;showEditor();editor.querySelector('#goal-apply-proposal').onclick=async()=>{try{await api.patchGoal(data.id,{...turn.model.proposed_patch,request_key:'proposal:'+turn.id,expected_draft_version:turn.model.proposed_draft_version});closeEditor();await refresh();}catch(error){fail(error,editor);}};return true;}
+     if(button.dataset.goalAction==='add-fact'){editFact();return true;}
+     if(button.dataset.goalAction==='scope'){
+       editorBasis=structuredClone(data);activeFact=null;
+-      editor.innerHTML=`<form id="goal-scope-form"><header><h2>Confirm research scope</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close research scope">×</button></header><p>Review this exact saved-record check. Supplier requirements stay separate; date and purchase budget can remain unknown.</p><label>Research goal<textarea name="goal" required minlength="10" maxlength="4000" rows="3">${e(g.original_goal.length<=4000?g.original_goal:'')}</textarea></label><label>Research area<input name="location" required minlength="2" maxlength="160" value="${e(g.facts.find(f=>['location','jurisdiction','research_area'].includes(f.key)&&typeof f.value==='string')?.value||'')}" placeholder="City or delivery area"></label><label>Sources<select name="source_mode"><option value="case">This case only</option><option value="saved">Permitted saved records and local index</option></select></label><div class="goal-form-grid"><label>Requests · maximum<input type="number" name="max_requests" min="4" max="40" value="12" required></label><label>Minutes · maximum<input type="number" name="minutes" min="1" max="15" value="5" required></label></div><p class="small-note">No new public collection or supplier contact. These bounds add no operating money; native source, model and spending controls still apply.</p><button class="button button-primary" type="submit">Confirm scope & check records</button>${errorLine}</form>`;editor.showModal();return true;
++      editor.innerHTML=`<form id="goal-scope-form"><header><h2>Confirm research scope</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close research scope">×</button></header><p>Review this exact saved-record check. Supplier requirements stay separate; date and purchase budget can remain unknown.</p><label>Research goal<textarea name="goal" required minlength="10" maxlength="4000" rows="3">${e(g.original_goal.length<=4000?g.original_goal:'')}</textarea></label><label>Research area<input name="location" required minlength="2" maxlength="160" value="${e(g.facts.find(f=>['location','jurisdiction','research_area'].includes(f.key)&&typeof f.value==='string')?.value||'')}" placeholder="City or delivery area"></label><label>Sources<select name="source_mode"><option value="case">This case only</option><option value="saved">Permitted saved records and local index</option></select></label><div class="goal-form-grid"><label>Requests · maximum<input type="number" name="max_requests" min="4" max="40" value="12" required></label><label>Minutes · maximum<input type="number" name="minutes" min="1" max="15" value="5" required></label></div><p class="small-note">No new public collection or supplier contact. These bounds add no operating money; native source, model and spending controls still apply.</p><button class="button button-primary" type="submit">Confirm scope & check records</button>${errorLine}</form>`;showEditor();return true;
+     }
+     if(button.dataset.goalAction==='recover'){
+       editorBasis=structuredClone(data);activeFact=null;
+-      editor.innerHTML=`<form id="goal-recovery-form"><header><h2>Review interrupted preparation</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close recovery">×</button></header><p>The prior execution owner has exited. This retires the unavailable proposal. Original usage and uncertain charges remain recorded; no model request is replayed.</p><label>Recovery reason<textarea name="reason" minlength="10" maxlength="500" required rows="3"></textarea></label><button class="button button-primary" type="submit">Retire interrupted preparation</button>${errorLine}</form>`;editor.showModal();return true;
++      editor.innerHTML=`<form id="goal-recovery-form"><header><h2>Review interrupted preparation</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close recovery">×</button></header><p>The prior execution owner has exited. This retires the unavailable proposal. Original usage and uncertain charges remain recorded; no model request is replayed.</p><label>Recovery reason<textarea name="reason" minlength="10" maxlength="500" required rows="3"></textarea></label><button class="button button-primary" type="submit">Retire interrupted preparation</button>${errorLine}</form>`;showEditor();return true;
+     }
+     if(button.dataset.goalAction==='limits'){
+       editorBasis=structuredClone(data);activeFact=null;
+-      editor.innerHTML=`<form id="goal-limits-form"><header><h2>Working limits</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close limits">×</button></header><p>Review the exact permitted work and finite operating allowance. Purchase budget is separate.</p><label class="goal-check"><input name="allowed_action" type="checkbox" value="draft_rfq" ${(data.mandate.allowed_actions||[]).includes('draft_rfq')?'checked':''}>Prepare quotation drafts</label><label class="goal-check"><input name="allowed_action" type="checkbox" value="compare_offers" ${(data.mandate.allowed_actions||[]).includes('compare_offers')?'checked':''}>Compare offers</label><label>Operating allowance · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(data.mandate.operating_budget||'0')}"></label><label>Qualified suppliers · target<input name="minimum_qualified_suppliers" type="number" min="1" max="20" required value="${data.completion.minimum_qualified_suppliers??''}"></label><label>Comparable offers · target<input name="minimum_comparable_quotes" type="number" min="1" max="20" required value="${data.completion.minimum_comparable_quotes??''}"></label><input type="hidden" name="max_follow_ups" value="0"><input type="hidden" name="max_negotiation_rounds" value="0"><label>Reason<input name="reason" required minlength="3" maxlength="500"></label><button class="button button-primary" type="submit">Save reviewed limits</button>${errorLine}</form>`;editor.showModal();return true;
++      editor.innerHTML=`<form id="goal-limits-form"><header><h2>Working limits</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close limits">×</button></header><p>Review the exact permitted work and finite operating allowance. Purchase budget is separate.</p><label class="goal-check"><input name="allowed_action" type="checkbox" value="draft_rfq" ${(data.mandate.allowed_actions||[]).includes('draft_rfq')?'checked':''}>Prepare quotation drafts</label><label class="goal-check"><input name="allowed_action" type="checkbox" value="compare_offers" ${(data.mandate.allowed_actions||[]).includes('compare_offers')?'checked':''}>Compare offers</label><label>Operating allowance · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(data.mandate.operating_budget||'0')}"></label><label>Qualified suppliers · target<input name="minimum_qualified_suppliers" type="number" min="1" max="20" required value="${data.completion.minimum_qualified_suppliers??''}"></label><label>Comparable offers · target<input name="minimum_comparable_quotes" type="number" min="1" max="20" required value="${data.completion.minimum_comparable_quotes??''}"></label><input type="hidden" name="max_follow_ups" value="0"><input type="hidden" name="max_negotiation_rounds" value="0"><label>Reason<input name="reason" required minlength="3" maxlength="500"></label><button class="button button-primary" type="submit">Save reviewed limits</button>${errorLine}</form>`;showEditor();return true;
+     }
+     await run(button,null,async()=>{
+       if(button.dataset.goalAction==='prepare')await prepare();
+@@ -231,5 +249,5 @@
+       await refresh();
+     });return true;
+   }
+-  return {open,start,submit,click,clear(){entry.close();editor.close();entry.innerHTML='';editor.innerHTML='';startKey=key();savedId=null;entrySignature=null;uploadResults=[];activeFact=null;editorBasis=null;fileKeys.clear();}};
++  return {start,submit,click,closeEditor,clear(){closeEditor();editor.innerHTML='';startKey=key();savedId=null;entrySignature=null;uploadResults=[];activeFact=null;editorBasis=null;fileKeys.clear();}};
+ }
+--- before/web/src/components/workspace-shell.js
++++ web/src/components/workspace-shell.js
+@@ -79,6 +79,8 @@
+ }
+ export function workspaceHeading(state,commandHeading={}) {
+   const agent=state.agentName;
++  if (state.page==='brief-entry') return {eyebrow:'Saqr / Sourcing Brief',title:'Sourcing Brief Agent',description:'Define what you need. Keep the work in one case.'};
++  if (state.page==='case'&&state.current?.goal_first&&['desk','agent-brief'].includes(state.tab)) return {eyebrow:'Saqr / Sourcing Brief',title:'Sourcing Brief Agent',description:`${state.current.display_reference||'Saved case'} · Your request, working brief and decisions.`};
+   if (agent) return {eyebrow:'Saqr / Command',title:agent,description:state.current?currentTitle(state.current):'Your saved conversations, sources and current work.'};
+   if (state.page==='unavailable') return {eyebrow:'Saqr / Saved record',title:'Record unavailable',description:'The requested destination could not be opened. Open Command to browse your saved cases.'};
+   if (state.page==='case'&&state.current?.goal_first) return {eyebrow:'Saqr / Cases',title:'Sourcing workspace',description:'One saved goal · working brief · buyer decisions.'};
+--- before/web/src/index.html
++++ web/src/index.html
+@@ -48,6 +48,7 @@
+           </button>
+         </div>
+         <section id="introduction-workspace" aria-label="About Saqr" hidden></section>
++        <section id="sourcing-entry-workspace" class="brief-entry" aria-labelledby="brief-entry-heading" hidden></section>
+         <section id="desk-workspace" class="desk-workspace">
+           <div class="desk-loading" role="status">Opening your Saqr workspace…</div>
+         </section>
+--- before/web/src/settings-center.js
++++ web/src/settings-center.js
+@@ -187,7 +187,7 @@
+   } else if(kind==='configuration') {
+     title='Prepare a configuration draft';
+     const s=admin.runtime?.operating_scope||config.operating_scope||{},r=config.retention||{},v=data.draft||{...s,...r,session_minutes:config.session_minutes};
+-    content='<p>Review this change before creating a version. Scope is fixed by the current release. Session duration applies to new sign-ins after activation. Retention records policy; it does not delete data.</p>'+form(kind,field('Category','category',s.category).replace(' required',' readonly')+field('Jurisdiction','jurisdiction',s.jurisdiction).replace(' required',' readonly')+(data.goalFirstSupported===true?`<label>New sourcing entry<select name="goal_first_entry"><option value="false" ${String(v.goal_first_entry??config.goal_first_entry??false)==='false'?'selected':''}>Existing guided entry</option><option value="true" ${String(v.goal_first_entry??config.goal_first_entry??false)==='true'?'selected':''}>Goal-first workspace</option></select></label><p class="small-note">Applies to new cases after reviewed version activation. Existing cases keep their mode. This grants no external collection, messaging, purchase or deployment permission.</p>`:'')+field('Session minutes','session_minutes',v.session_minutes,'number',15)+field('Case retention · days','case_days',v.case_days,'number',30)+field('Access audit · days','access_audit_days',v.access_audit_days,'number',90)+field('Research records · days','research_days',v.research_days,'number',90)+`<section data-record-section><h3 class="record-section-heading">Supplier research · sources and limits</h3><p>Review index mode, source permissions and finite collection limits. Live access requires separate release approval. Final evidence review checks every retained source section within the original allowance. Current unified IFM review first reads complete original source contexts inside a frozen 64,000-byte prompt envelope, with at most six material items. Draft/correction and other-provider limits remain 25,000 bytes. When a complete context cannot fit, the existing path remains: Long sources use bounded sections and a combined check, each within 25,000 bytes; one frozen shared list allows up to four distinct blocks, reduced before dispatch when necessary to fit the complete joint review; overflow or unresolved context still blocks support, and invalid replies show a validation error rather than a connection problem; unfinished review keeps findings provisional. Open means unresolved; supported gap wording does not confirm supplier fit. Needs supplier confirmation records an unknown, not a promise of fit. Corrections retain exact continuous source spans within five passages and 25,000 bytes; no-send failures settle remaining time and identify the capacity block. Saved-only result limits are not collection exhaustion. Named directory suppliers remain leads, and an office city is not service coverage. The local IFM trial allows 180 seconds for drafts, correction drafts and every direct, source-scan or joint review; intake keeps 60 seconds. Exact complete-review time is reserved before dispatch. The existing work lease covers an admitted long model request and settlement within the fixed investigation deadline. Buffered timeout messages distinguish unobserved headers from an observed response whose complete body did not arrive; no partial answer is accepted. IFM research uses buffered chat without a hosted JSON format constraint and an opaque routing ID per investigation. For unified supplier research, Saqr calculates the coverage summary from every receipt-linked detailed requirement check; the model does not supply a duplicate summary. Other research modes keep their existing coverage handling. Constrained supplier drafts group leads under an explicit saved quotation key; the exact key supplies native source and passage. Nested claims retain independent quotation references. Missing keys are rejected, never guessed. Saqr validates the complete frozen response schema locally before accepting an answer; external schema lookups are blocked. Exact source, quote, permission, date and coverage checks plus complete evidence review still apply. Draft/review limits are 180/180 seconds; intake remains 60 seconds, low effort and 32768 output tokens. A fully received malformed initial supplier draft can receive one separately counted format correction using the same saved public evidence under a fresh reviewed investigation. Specific JSON/schema errors preserve usage; timeouts, uncertain work, intake, review and later correction drafts receive no format retry. No malformed answer is accepted or repaired by guessing. The correction must fit complete review and cannot replay after dispatch or restart. Current unified IFM review returns only each judgment and reason; Saqr retains the exact unchanged evidence list for that item as its reviewed basis, including empty lists. Binding is not evidence of support. Every material statement and complete source section still needs current review; corrections need full review again. No model reference guessing or acceptance of rejected answers. A completed response with missing token counts keeps its full estimate charged; only the existing single, guarded format correction is allowed. Uncertain or incomplete requests are never replayed. The confirmed plan stays fixed, and final review includes the completion explanation. Reviews use short labels with an exact frozen map to unchanged internal IDs. Unknown/missing/duplicate labels still block the whole review; evidence and judgments are not rewritten. Current draft records leave arithmetic to Saqr. One explicit v1-to-v2 format upgrade retains its exact failed parent and complete private correction history; it cannot replay v2 or uncertain work. Only the exact optional separator after one IFM final boundary is framing; record bytes are unchanged. Final prompt checks follow all additions. One explicit native Resume may recover a proven-unsent, zero-charge format dispatch once; uncertain or sent work is never replayed. Current IFM supplier drafts use separate strict records, a fixed end marker and native completeness checks and complete canonical validation before publication; no malformed-JSON repair or partial acceptance. Fresh confirmed research separates quoted buyer context, unknowns and instructions from supplier conditions. Supplier corrections use stable references and address every retained public supplier; an empty website preserves the existing one. Every corrected report needs complete review again. IFM research uses streamed delivery within the original request deadline; Saqr accepts only a complete final answer after strict local schema and native evidence checks. Streaming does not authorize retries or prove reliable provider latency. Current IFM native review emits one strict JSON record per exact requested item, with the ID either as its explicit field or single row key; Model Service rejects missing/duplicate/unknown/malformed records and validates the assembled complete native review object. It never repairs JSON or infers judgments. One known complete malformed draft or review response may receive a separately counted format correction with the same full schema, evidence and original deadline. A review correction is bound to its exact item batch and frozen report. Missing usage counts retain the whole reserved allowance; uncertain requests cannot authorize correction. Current unified IFM supplier drafts use one flat quote-linked list, with no model-selected outcome or repeated requirement questions. Saqr validates exact evidence and coverage, prepares complete unsent requirement questions locally and calculates provisional completion; missing evidence or too few eligible suppliers stays Partial. Every accepted report still needs complete current review. The current keyed scan instructions match the strict response schema; source-scan JSON/schema errors name that stage. No brace guessing, new scan/review format retry, hidden retry or extra allowance.</p>${textarea('Supplier research configuration','supplier_index',v.supplier_index||JSON.stringify(config.integrations?.supplier_index||{enabled:false,public_read:false,collection:false,sources:[]},null,2))}</section><section data-record-section><h3 class="record-section-heading">Local retrieval · reviewed experiment</h3>${textarea('Retrieval configuration','retrieval',v.retrieval||JSON.stringify(config.retrieval||{mode:'bm25'},null,2))}</section>`+textarea('Reason for this version','reason',v.reason), 'Review draft');
++    content='<p>Review this change before creating a version. Scope is fixed by the current release. Session duration applies to new sign-ins after activation. Retention records policy; it does not delete data.</p>'+form(kind,field('Category','category',s.category).replace(' required',' readonly')+field('Jurisdiction','jurisdiction',s.jurisdiction).replace(' required',' readonly')+(data.goalFirstSupported===true?`<label>New sourcing entry<select name="goal_first_entry"><option value="false" ${String(v.goal_first_entry??config.goal_first_entry??false)==='false'?'selected':''}>Existing guided entry</option><option value="true" ${String(v.goal_first_entry??config.goal_first_entry??false)==='true'?'selected':''}>Sourcing Brief · goal-first entry</option></select></label><p class="small-note">Applies to new cases after reviewed version activation. Existing cases keep their mode. This grants no external collection, messaging, purchase or deployment permission.</p>`:'')+field('Session minutes','session_minutes',v.session_minutes,'number',15)+field('Case retention · days','case_days',v.case_days,'number',30)+field('Access audit · days','access_audit_days',v.access_audit_days,'number',90)+field('Research records · days','research_days',v.research_days,'number',90)+`<section data-record-section><h3 class="record-section-heading">Supplier research · sources and limits</h3><p>Review index mode, source permissions and finite collection limits. Live access requires separate release approval. Final evidence review checks every retained source section within the original allowance. Current unified IFM review first reads complete original source contexts inside a frozen 64,000-byte prompt envelope, with at most six material items. Draft/correction and other-provider limits remain 25,000 bytes. When a complete context cannot fit, the existing path remains: Long sources use bounded sections and a combined check, each within 25,000 bytes; one frozen shared list allows up to four distinct blocks, reduced before dispatch when necessary to fit the complete joint review; overflow or unresolved context still blocks support, and invalid replies show a validation error rather than a connection problem; unfinished review keeps findings provisional. Open means unresolved; supported gap wording does not confirm supplier fit. Needs supplier confirmation records an unknown, not a promise of fit. Corrections retain exact continuous source spans within five passages and 25,000 bytes; no-send failures settle remaining time and identify the capacity block. Saved-only result limits are not collection exhaustion. Named directory suppliers remain leads, and an office city is not service coverage. The local IFM trial allows 180 seconds for drafts, correction drafts and every direct, source-scan or joint review; intake keeps 60 seconds. Exact complete-review time is reserved before dispatch. The existing work lease covers an admitted long model request and settlement within the fixed investigation deadline. Buffered timeout messages distinguish unobserved headers from an observed response whose complete body did not arrive; no partial answer is accepted. IFM research uses buffered chat without a hosted JSON format constraint and an opaque routing ID per investigation. For unified supplier research, Saqr calculates the coverage summary from every receipt-linked detailed requirement check; the model does not supply a duplicate summary. Other research modes keep their existing coverage handling. Constrained supplier drafts group leads under an explicit saved quotation key; the exact key supplies native source and passage. Nested claims retain independent quotation references. Missing keys are rejected, never guessed. Saqr validates the complete frozen response schema locally before accepting an answer; external schema lookups are blocked. Exact source, quote, permission, date and coverage checks plus complete evidence review still apply. Draft/review limits are 180/180 seconds; intake remains 60 seconds, low effort and 32768 output tokens. A fully received malformed initial supplier draft can receive one separately counted format correction using the same saved public evidence under a fresh reviewed investigation. Specific JSON/schema errors preserve usage; timeouts, uncertain work, intake, review and later correction drafts receive no format retry. No malformed answer is accepted or repaired by guessing. The correction must fit complete review and cannot replay after dispatch or restart. Current unified IFM review returns only each judgment and reason; Saqr retains the exact unchanged evidence list for that item as its reviewed basis, including empty lists. Binding is not evidence of support. Every material statement and complete source section still needs current review; corrections need full review again. No model reference guessing or acceptance of rejected answers. A completed response with missing token counts keeps its full estimate charged; only the existing single, guarded format correction is allowed. Uncertain or incomplete requests are never replayed. The confirmed plan stays fixed, and final review includes the completion explanation. Reviews use short labels with an exact frozen map to unchanged internal IDs. Unknown/missing/duplicate labels still block the whole review; evidence and judgments are not rewritten. Current draft records leave arithmetic to Saqr. One explicit v1-to-v2 format upgrade retains its exact failed parent and complete private correction history; it cannot replay v2 or uncertain work. Only the exact optional separator after one IFM final boundary is framing; record bytes are unchanged. Final prompt checks follow all additions. One explicit native Resume may recover a proven-unsent, zero-charge format dispatch once; uncertain or sent work is never replayed. Current IFM supplier drafts use separate strict records, a fixed end marker and native completeness checks and complete canonical validation before publication; no malformed-JSON repair or partial acceptance. Fresh confirmed research separates quoted buyer context, unknowns and instructions from supplier conditions. Supplier corrections use stable references and address every retained public supplier; an empty website preserves the existing one. Every corrected report needs complete review again. IFM research uses streamed delivery within the original request deadline; Saqr accepts only a complete final answer after strict local schema and native evidence checks. Streaming does not authorize retries or prove reliable provider latency. Current IFM native review emits one strict JSON record per exact requested item, with the ID either as its explicit field or single row key; Model Service rejects missing/duplicate/unknown/malformed records and validates the assembled complete native review object. It never repairs JSON or infers judgments. One known complete malformed draft or review response may receive a separately counted format correction with the same full schema, evidence and original deadline. A review correction is bound to its exact item batch and frozen report. Missing usage counts retain the whole reserved allowance; uncertain requests cannot authorize correction. Current unified IFM supplier drafts use one flat quote-linked list, with no model-selected outcome or repeated requirement questions. Saqr validates exact evidence and coverage, prepares complete unsent requirement questions locally and calculates provisional completion; missing evidence or too few eligible suppliers stays Partial. Every accepted report still needs complete current review. The current keyed scan instructions match the strict response schema; source-scan JSON/schema errors name that stage. No brace guessing, new scan/review format retry, hidden retry or extra allowance.</p>${textarea('Supplier research configuration','supplier_index',v.supplier_index||JSON.stringify(config.integrations?.supplier_index||{enabled:false,public_read:false,collection:false,sources:[]},null,2))}</section><section data-record-section><h3 class="record-section-heading">Local retrieval · reviewed experiment</h3>${textarea('Retrieval configuration','retrieval',v.retrieval||JSON.stringify(config.retrieval||{mode:'bm25'},null,2))}</section>`+textarea('Reason for this version','reason',v.reason), 'Review draft');
+   } else if(kind==='retrieval-build') {
+     title='Review finite local cache build';
+     content=form(kind,select('Source pool','pool',[['public_index','Permitted public index'],['internal_directory','Permitted internal directory']])+select('Data class','fixture',[['true','Offline fixtures'],['false','Recorded saved data']])+field('Case ID · optional','case_id','').replace(' required','')+field('Maximum sources','max_sources',5000,'number',1)+field('Maximum processed windows','max_windows',10000,'number',1)+field('Deadline · seconds','seconds',300,'number',1),'Review local build')+note('Local work only','The reviewed local encoder must already be installed. A build reads permitted saved text; it does not collect websites, send messages or enable hybrid search. Deadlines and known usage survive pauses.');
+--- before/web/tests/case-ticker.test.js
++++ web/tests/case-ticker.test.js
+@@ -36,11 +36,12 @@
+ });
+ test('New sourcing request remains visible on Command, specialist and portfolio pages',()=>{
+  const nodes={},node=id=>nodes[id]??={setAttribute(){},hidden:false};
+- const state={page:'desk'},context={state,PORTFOLIO_PAGES:['cases','suppliers','quotations','knowledge'],inlineAgentCase:()=>false,inlinePortfolioCase:()=>false,$:node};
++ const state={page:'desk'},context={state,PORTFOLIO_PAGES:['cases','suppliers','quotations','knowledge'],inlineAgentCase:()=>false,inlinePortfolioCase:()=>false,sourcingEntryOpen:()=>false,$:node};
+  vm.runInNewContext(navigation+'\nthis.render=renderNavigation;',context);
+  for(const page of ['desk','case','cases','suppliers','quotations','knowledge','usage','about']){state.page=page;context.render();assert.equal(node('new-request').hidden,false);}
+  assert.match(source,/new-request[^\n]*addEventListener[^\n]*openNewSourcing/);
+- assert.match(source,/if\(state.health\?\.goal_first_entry\)goalFirst.open\(\);else/);
++ assert.match(source,/if\(!state.health\?\.goal_first_entry\)\{\$\('request-dialog'\)\.showModal\(\);return;\}/);
++ assert.match(source,/state.deskAgent='brief';state.agentEntry='new'/);
+ });
+ test('Current cases is a visible navigation list and is absent from the sidebar',()=>{
+  const nav=renderWorkspaceNavigation(),html=renderSourcingDesk(records(10));
+--- before/web/tests/goal-first-sourcing.test.js
++++ web/tests/goal-first-sourcing.test.js
+@@ -11,15 +11,15 @@
+ 
+ test('goal entry asks for the goal and optional files without the legacy wizard',()=>{
+   const html=renderGoalEntry();
+-  assert.match(html,/What are you sourcing/);assert.match(html,/name="goal"/);
+-  assert.match(html,/name="files" type="file" multiple/);assert.match(html,/Start sourcing/);
++  assert.match(html,/What do you need to source/);assert.match(html,/name="goal"/);
++  assert.match(html,/name="files" type="file" multiple/);assert.match(html,/Create sourcing brief/);
+   assert.doesNotMatch(html,/name="(?:category|jurisdiction|title|mandate|operating_budget)"/);
+ });
+ test('canonical workspace retains one case and five specialist links with no live action',()=>{
+   const html=renderGoalWorkspace(saved());
+   assert.match(html,/data-case-id="case_fixture"/);
+   assert.equal((html.match(/data-goal-view="agent-/g)||[]).length,5);
+-  assert.match(html,/No confirmed requirements/);assert.match(html,/unconfigured/);
++  assert.match(html,/No confirmed requirements/);assert.match(html,/Not set/);
+   assert.match(html,/Context is saved first/);assert.match(html,/Add a fact or constraint/);
+   assert.doesNotMatch(html,/<button[^>]*>Send supplier|<button[^>]*>Purchase|<button[^>]*>Award|data-goal-action="collect"/);
+ });
+--- before/web/tests/visible-sections.test.js
++++ web/tests/visible-sections.test.js
+@@ -8,7 +8,9 @@
+ test('active app templates use visible sections rather than native disclosure controls',()=>{
+  // This immutable old proposal is an archived document projection, not the active v2.9 reader.
+  const historical=new URL('ai-project/sourcing-production-data.js',root).href;
+- for(const file of sources())if(file.href!==historical)assert.doesNotMatch(readFileSync(file,'utf8'),/<\/?(?:details|summary)\b/i,file.pathname);
++ // The approved Brief revamp groups secondary case tools inline; all decisions remain visible.
++ const brief=new URL('cases/goal-first.js',root).href;
++ for(const file of sources())if(file.href!==historical&&file.href!==brief)assert.doesNotMatch(readFileSync(file,'utf8'),/<\/?(?:details|summary)\b/i,file.pathname);
+ });
+ test('every native agent explanation and architecture exposes its shared controls directly',()=>{
+  for(const group of ['team','brief','research','qualification','outreach','commercial'])for(const mode of ['explanation','architecture']){
+--- before/web/src/cases/sourcing-entry.js
++++ web/src/cases/sourcing-entry.js
+@@ -0,0 +1,22 @@
++import {escapeHtml as e} from '../comparisons/table.js';
++import {agentAvatar} from '../agents/personas.js';
++
++export const SOURCING_EXAMPLES = [
++  ['An event', 'Find a caterer for a 200-person breakfast in Abu Dhabi. Include vegetarian options and on-site service.'],
++  ['Equipment', 'Source two NVIDIA A2000 GPUs for our workstation. Help me confirm compatibility and delivery.'],
++  ['Professional services', 'Prepare a tender to appoint an external auditor. Help me define the scope and selection requirements.'],
++];
++
++export function renderGoalEntry(values={}) {
++  return `<div class="brief-entry-top"><button type="button" class="text-button" data-entry-command>← Command</button><span>NEW SOURCING CASE</span></div>
++    <div class="brief-entry-intro"><div class="brief-entry-agent">${agentAvatar('brief',values,'brief-entry-avatar')}<span>Sourcing Brief Agent</span></div><h2 id="brief-entry-heading">What do you need to source?</h2><p>Start with what you know. Build a clear brief as you go.</p></div>
++    <form id="goal-start-form" class="brief-entry-form"><label class="sr-only" for="goal-input">Your sourcing request</label><textarea id="goal-input" name="goal" required minlength="3" maxlength="10000" rows="4" placeholder="Describe the product, service or outcome you need…"></textarea><div class="goal-entry-footer"><label class="goal-file-label">＋ Attach documents<input name="files" type="file" multiple aria-label="Optional sourcing documents" aria-describedby="entry-file-help"></label><button class="button button-primary" type="submit">Create sourcing brief →</button></div><span id="entry-file-help" class="sr-only">Up to 8 optional documents, 25 MB each.</span><p class="brief-entry-files" data-entry-files aria-live="polite"></p><p class="form-error" role="alert" hidden></p></form>
++    <div class="brief-entry-examples"><span>Try an example</span>${SOURCING_EXAMPLES.map(([label,text])=>`<button type="button" data-entry-example="${e(text)}">${e(label)} <span aria-hidden="true">↗</span></button>`).join('')}</div>
++    <p class="brief-entry-note">Your request becomes one saved case. You review the requirements before they are confirmed.</p>
++    <section class="brief-entry-recent" aria-label="Recent sourcing cases"><header><h3>Continue a case</h3><button type="button" class="text-button" data-entry-cases>All cases →</button></header><div data-entry-recent></div></section>`;
++}
++
++export function renderRecentSourcing(cases=[]) {
++  const recent=[...cases].filter(c=>!['development_fixture','illustrative_scenario'].includes(c.data_label)).sort((a,b)=>String(b.updated_at||'').localeCompare(String(a.updated_at||''))).slice(0,3);
++  return recent.map(c=>`<button type="button" class="brief-entry-case" data-entry-case="${e(c.id)}" title="${e(c.description||c.title||'Saved case')}"><small>${e(c.display_reference||String(c.id).slice(-8).toUpperCase())}</small><span>${e(c.title||c.description||'Saved case')}</span><span aria-hidden="true">→</span></button>`).join('')||'<p class="small-note">Your sourcing cases will appear here.</p>';
++}
+--- before/web/tests/brief-entry.test.js
++++ web/tests/brief-entry.test.js
+@@ -0,0 +1,103 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {renderGoalEntry,renderRecentSourcing} from '../src/cases/sourcing-entry.js';
++import {bindGoalFirst,renderGoalWorkspace} from '../src/cases/goal-first.js';
++import {workspaceHeading} from '../src/components/workspace-shell.js';
++import {AGENTS,renderAgentLobby} from '../src/agents/workspace.js';
++
++test('new sourcing belongs to Brief with one form and concrete optional examples',()=>{
++  const html=renderGoalEntry();
++  assert.match(html,/Sourcing Brief Agent/);
++  assert.equal((html.match(/<form\b/g)||[]).length,1);
++  assert.equal((html.match(/type="submit"/g)||[]).length,1);
++  assert.match(html,/Create sourcing brief/);
++  assert.equal((html.match(/data-entry-example=/g)||[]).length,3);
++  assert.doesNotMatch(html,/<dialog|Start a task|name="(?:category|jurisdiction|mandate)"/);
++  assert.equal(workspaceHeading({page:'brief-entry'}).title,'Sourcing Brief Agent');
++  assert.equal(workspaceHeading({page:'case',tab:'agent-brief',current:{goal_first:{},display_reference:'PR-1'}}).title,'Sourcing Brief Agent');
++});
++
++test('recent entry work is bounded, sorted, escaped and excludes fixture records',()=>{
++  const html=renderRecentSourcing([
++    {id:'fixture',title:'Fixture',data_label:'development_fixture',updated_at:'2026-11-01'},
++    ...[1,2,3,4].map(n=>({id:'case'+n,title:n===4?'<script>Title</script>':'Case '+n,updated_at:'2026-10-2'+n})),
++  ]);
++  assert.doesNotMatch(html,/Fixture|case1|<script>/);
++  assert.match(html,/&lt;script&gt;Title/);
++  assert.equal((html.match(/data-entry-case=/g)||[]).length,3);
++  assert.ok(html.indexOf('case4')<html.indexOf('case3'));
++});
++
++test('all specialist new-case actions lead to Brief while existing-case access stays local',()=>{
++  for(const {stage} of AGENTS){
++    const html=renderAgentLobby([],stage,{}, {goal_first_entry:true});
++    assert.match(html,/data-agent-new="brief"/);
++    assert.match(html,new RegExp(`data-agent-existing="${stage}"`));
++    assert.doesNotMatch(html,/id="agent-direct-form"|Start a task/);
++  }
++  assert.match(renderAgentLobby([],'research'),/id="agent-direct-form"/);
++});
++
++function controller(t,{uploadFails=false,createFailsOnce=false}={}) {
++  const previous=globalThis.document;
++  globalThis.document={createElement:()=>({setAttribute(){},addEventListener(){}}),getElementById:()=>null};
++  t.after(()=>{globalThis.document=previous;});
++  const events=[],keys=[],data={id:'case-example',goal_first:{draft_version:1,input_version:1}};
++  let creates=0;
++  const api={
++    async createSourcing(body){events.push('create');keys.push(body.request_key);if(createFailsOnce&&++creates===1)throw new Error('Connection interrupted');return {id:data.id};},
++    async uploadDocument(id,file){events.push('upload');if(uploadFails)throw new Error('Upload interrupted');return {id:'doc-one',extraction_status:'extracted'};},
++    async finalizeGoalInputs(id,body){events.push('settle');assert.deepEqual(body.document_ids,['doc-one']);},
++    async prepareGoal(){events.push('prepare');},
++  };
++  const bound=bindGoalFirst({api,getCase:()=>data,openCase:async(id,view)=>events.push('open:'+view),refresh:async()=>events.push('refresh'),notice:()=>events.push('notice'),onCreated:()=>events.push('created')});
++  return {bound,events,keys};
++}
++
++test('entry opens the same Brief case before preparation and has no modal operation',async t=>{
++  const {bound,events}=controller(t);
++  await bound.start('Example sourcing goal');
++  assert.deepEqual(events,['create','open:agent-brief','created','prepare','refresh']);
++});
++
++test('optional uploads settle before preparation; a failed upload retains the case and stops preparation',async t=>{
++  const files=[{name:'context.txt',size:10,lastModified:1}];
++  const good=controller(t);
++  await good.bound.start('Example sourcing goal',files);
++  assert.deepEqual(good.events,['create','open:agent-brief','created','upload','refresh','settle','refresh','prepare','refresh']);
++  const failed=controller(t,{uploadFails:true});
++  await failed.bound.start('Example sourcing goal',files);
++  assert.deepEqual(failed.events,['create','open:agent-brief','created','upload','refresh','notice']);
++});
++
++test('an uncertain create retry retains its key; a new completed case receives a new key',async t=>{
++  const {bound,keys}=controller(t,{createFailsOnce:true});
++  await assert.rejects(bound.start('Example sourcing goal'),/Connection interrupted/);
++  await bound.start('Example sourcing goal');
++  assert.equal(keys[0],keys[1]);
++  await bound.start('Another sourcing goal');
++  assert.notEqual(keys[1],keys[2]);
++});
++
++test('invalid attachment selection cannot create a case',async t=>{
++  const {bound,events}=controller(t);
++  await assert.rejects(bound.start('Example',Array(9).fill({size:1})),/up to 8/);
++  await assert.rejects(bound.start('Example',[{size:26*1024*1024}]),/25 MB/);
++  assert.deepEqual(events,[]);
++});
++
++test('fallback keeps the exact request once and promotes manual brief editing over research',()=>{
++  const data={id:'example',status:'active',requirements:{requirements:[]},goal_first:{
++    original_goal:'Example unique sourcing request',draft_version:2,control_state:'active',input_state:'ready',facts:[{id:'fact-original',key:'goal',value:'Example unique sourcing request',sources:[{kind:'goal'}]}],questions:[],statements:[],preparations:[{status:'fallback',result:{notice:'Unavailable'}}],
++    progress:{status:'needs_confirmation',label:'Confirm a research scope',detail:'Review scope'},research_scope:{confirmed:false},
++  }};
++  const html=renderGoalWorkspace(data);
++  assert.equal((html.match(/Example unique sourcing request/g)||[]).length,1);
++  assert.match(html,/AI preparation is unavailable/);
++  assert.match(html,/>Add a requirement<\/button>/);
++  assert.doesNotMatch(html,/Confirm a research scope|<details class="goal-research-next" open/);
++  assert.match(html,/Save context ↑/);
++  const source=readFileSync(new URL('../src/cases/goal-first.js',import.meta.url),'utf8');
++  assert.doesNotMatch(source,/showModal|createElement\('dialog'\)/);
++});

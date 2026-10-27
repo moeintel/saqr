@@ -1,0 +1,68 @@
+{
+  "browser": "Codex in-app browser",
+  "existingTabs": 2,
+  "newTabsOrWindows": 0,
+  "nativeSendOrUpload": 0,
+  "checks": [
+    {
+      "accordions": 0,
+      "check": "fixed_outreach_case_selection",
+      "focus": "agent-existing-case-search",
+      "records": 28,
+      "route": "?view=desk&agent=outreach&entry=cases",
+      "visibleTextareas": 0
+    },
+    {
+      "check": "outreach_draft_after_fixed_selection",
+      "retained": true,
+      "route": "?view=desk&agent=outreach&entry=new",
+      "visibleComposers": 1
+    },
+    {
+      "accordions": 0,
+      "check": "brief_fixed_case_selection",
+      "parkedDraftPreserved": true,
+      "records": 28,
+      "route": "?view=desk&agent=brief&entry=cases",
+      "visibleComposers": 0
+    },
+    {
+      "check": "brief_back_forward_draft",
+      "retained": true,
+      "route": "?view=desk&agent=brief&entry=new",
+      "visibleComposers": 1
+    },
+    {
+      "accordions": 0,
+      "check": "saved_brief_fixed_details",
+      "composerHidden": true,
+      "editorVisible": true,
+      "horizontalOverflow": false,
+      "threadHidden": true,
+      "visibleDialogs": 0
+    },
+    {
+      "accordions": 0,
+      "check": "saved_brief_back_to_chat",
+      "composerVisible": true,
+      "editorHidden": true,
+      "threadVisible": true,
+      "visibleComposers": 1
+    },
+    {
+      "check": "selected_specialist_does_not_collapse",
+      "navHasExpansion": false,
+      "sameSavedCase": true,
+      "visibleComposer": true,
+      "workspaceVisible": true
+    }
+  ],
+  "final": {
+    "accordions": 0,
+    "changedTextAreas": 0,
+    "horizontalOverflow": false,
+    "route": "?case=existing-record&view=agent-brief",
+    "visibleComposers": 1,
+    "visibleDialogs": 0
+  }
+}

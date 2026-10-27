@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: new sourcing belongs to Brief with one form and concrete optional examples
+ok 1 - new sourcing belongs to Brief with one form and concrete optional examples
+  ---
+  duration_ms: 0.532542
+  type: 'test'
+  ...
+# Subtest: examples only draft a first chat message and never create a case by themselves
+ok 2 - examples only draft a first chat message and never create a case by themselves
+  ---
+  duration_ms: 0.093833
+  type: 'test'
+  ...
+# Subtest: all specialist new-case actions lead to Brief while existing-case access stays local
+ok 3 - all specialist new-case actions lead to Brief while existing-case access stays local
+  ---
+  duration_ms: 0.810875
+  type: 'test'
+  ...
+# Subtest: entry opens the same Brief case before preparation and has no modal operation
+ok 4 - entry opens the same Brief case before preparation and has no modal operation
+  ---
+  duration_ms: 1.206041
+  type: 'test'
+  ...
+# Subtest: optional uploads settle before preparation; a failed upload retains the case and stops preparation
+ok 5 - optional uploads settle before preparation; a failed upload retains the case and stops preparation
+  ---
+  duration_ms: 0.324125
+  type: 'test'
+  ...
+# Subtest: an uncertain create retry retains its key; a new completed case receives a new key
+ok 6 - an uncertain create retry retains its key; a new completed case receives a new key
+  ---
+  duration_ms: 0.44925
+  type: 'test'
+  ...
+# Subtest: invalid attachment selection cannot create a case
+ok 7 - invalid attachment selection cannot create a case
+  ---
+  duration_ms: 0.162709
+  type: 'test'
+  ...
+# Subtest: fallback keeps the exact request once and promotes manual brief editing over research
+ok 8 - fallback keeps the exact request once and promotes manual brief editing over research
+  ---
+  duration_ms: 0.42625
+  type: 'test'
+  ...
+# Subtest: goal entry asks for the goal and optional files without the legacy wizard
+ok 9 - goal entry asks for the goal and optional files without the legacy wizard
+  ---
+  duration_ms: 0.50075
+  type: 'test'
+  ...
+# Subtest: canonical workspace retains one case and five specialist links with no live action
+ok 10 - canonical workspace retains one case and five specialist links with no live action
+  ---
+  duration_ms: 0.345209
+  type: 'test'
+  ...
+# Subtest: states come from backend projection and count alone cannot become ready
+ok 11 - states come from backend projection and count alone cannot become ready
+  ---
+  duration_ms: 0.1385
+  type: 'test'
+  ...
+# Subtest: one material question is visible and deferral is only offered where allowed
+ok 12 - one material question is visible and deferral is only offered where allowed
+  ---
+  duration_ms: 0.066459
+  type: 'test'
+  ...
+# Subtest: untrusted goal, reply and provenance values render as text
+ok 13 - untrusted goal, reply and provenance values render as text
+  ---
+  duration_ms: 0.085083
+  type: 'test'
+  ...
+# Subtest: selected input recovery is visible before preparation and stopped edits disable
+ok 14 - selected input recovery is visible before preparation and stopped edits disable
+  ---
+  duration_ms: 0.049417
+  type: 'test'
+  ...
+# Subtest: recovery requires proven owner exit and current recovery control
+ok 15 - recovery requires proven owner exit and current recovery control
+  ---
+  duration_ms: 0.116458
+  type: 'test'
+  ...
+# Subtest: research scope is a compact review action and current permission disables editing
+ok 16 - research scope is a compact review action and current permission disables editing
+  ---
+  duration_ms: 0.198917
+  type: 'test'
+  ...
+# Subtest: passive readiness timestamps cannot remount an unchanged working editor
+ok 17 - passive readiness timestamps cannot remount an unchanged working editor
+  ---
+  duration_ms: 0.24525
+  type: 'test'
+  ...
+# Subtest: report read time cannot replace a goal editor, while changed source expiry still does
+ok 18 - report read time cannot replace a goal editor, while changed source expiry still does
+  ---
+  duration_ms: 0.226291
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 45.268208

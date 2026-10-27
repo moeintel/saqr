@@ -1,0 +1,7 @@
+# Exact permitted advisory citations · completed source checkpoint
+
+The generic advisory prompt now exposes the native validator's exact permitted citation IDs and explains that requirement/fact/supplier/offer-review IDs are not interchangeable evidence. Unsupported advice may use an empty source list. Generic prompt identity advances from v2 to v3, including its title variant. Goal-first Brief retains its separate v4 preparation/v3 advisory wire; response validation, token/time/turn limits, source permissions, accounting and buyer authority are not relaxed.
+
+The native rejected Qualification attempt proved citation validation withheld publication after reported provider completion. Raw returned IDs were not retained; no particular invented ID or precise list defect is asserted. The final UI therefore says source references failed validation. Frontend goal/statement reference resolution and exact token captions are separate later successors, not a widened native citation allowlist.
+
+CHECKS.json records existing phase-associated 19-test citation evidence, the later 57-test compatibility run and coordinated final offline verification. These records establish software behavior, not an accepted native sourcing answer or independent quality. Exact before bytes, current source hashes and checkpoint-to-current diff include subsequent related guard/version tests. Artifact finalization performed no new tests, backend/source edits, model/native action or runtime change.

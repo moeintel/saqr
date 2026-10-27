@@ -1,0 +1,24 @@
+{
+  "before": {
+    "command": "node --test web/tests/research-experience.test.js",
+    "tests": 14,
+    "passed": 11,
+    "failed": 3
+  },
+  "after": {
+    "command": "node --test web/tests/research-experience.test.js web/tests/agent-workspaces.test.js web/tests/page-scroll-navigation.test.js web/tests/working-sheet.test.js",
+    "tests": 48,
+    "passed": 48,
+    "failed": 0
+  },
+  "check": {
+    "command": "cd web && npm run check",
+    "exit_code": 0
+  },
+  "build": {
+    "command": "cd web && npm run build",
+    "exit_code": 0
+  },
+  "native_timestamp": "data.research.state.deadline displayed exactly with escaping; no client-clock expiry/ready judgment",
+  "browser": "Parent owns post-restart native/Codex verification; this worker made no native request or restart."
+}

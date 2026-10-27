@@ -1,0 +1,300 @@
+{
+  "head": "d3e3e7c4ed270766fba7ed8e350a6177c45d87c8",
+  "audited_baseline": "84a13f2248bb1620f632b11afa68a5fc97035617",
+  "source_files": {
+    "backend/migrations/031_goal_first_foundation.sql": {
+      "sha256": "a5412ced07f7841d0a40c32310501dddfa0dc2c17bdb1ecd8ed6dd00c759dd0e",
+      "type": "regular"
+    },
+    "backend/migrations/032_goal_first_entry.sql": {
+      "sha256": "5d481365520f89c48d93cede14711ffc699779731ded943728af6a089a6af643",
+      "type": "regular"
+    },
+    "backend/migrations/033_goal_first_statements.sql": {
+      "sha256": "78f9dcd032799000eee0dca0f5700106ca62382518e3c9b890a78f93594a4b6b",
+      "type": "regular"
+    },
+    "backend/migrations/034_goal_first_controls.sql": {
+      "sha256": "400962bb735b21d66444b2bd0a0794d0138bd1032c22a8dd170f19a360d9fc44",
+      "type": "regular"
+    },
+    "backend/src/saqr/api/app.py": {
+      "sha256": "6bee0c8b09283dcdc184db20b40417191ce107765425dd2b7362e97bab0c84b0",
+      "type": "regular"
+    },
+    "backend/src/saqr/api/documentation-files.json": {
+      "sha256": "a33f59390f527336ca9ba614a59240db7862451f1c00dbd8c7420358d6a45607",
+      "type": "regular"
+    },
+    "backend/src/saqr/api/goal_first.py": {
+      "sha256": "d7e0bd201400b82844f0e2ec6582059df0207f9d57753c57f991ae0eea6d01e6",
+      "type": "regular"
+    },
+    "backend/src/saqr/contracts/goal_first.py": {
+      "sha256": "f491c64d6f7086a5cc4c4b0aeb9285c4a51bb746da49a4d7dcd3eadf9d335a04",
+      "type": "regular"
+    },
+    "backend/src/saqr/contracts/schemas.py": {
+      "sha256": "95fa70548e3bf0a9c9e4c2c79915b628676efa86542a2b8aec7fa5e3c589f68b",
+      "type": "regular"
+    },
+    "backend/src/saqr/controls/access.py": {
+      "sha256": "ff61b047f9e855465d6edcdab4ce41e7d9503c3d8de22044fbfe925484b1f9f8",
+      "type": "regular"
+    },
+    "backend/src/saqr/controls/budget.py": {
+      "sha256": "a859be2dc900b9c3c9fc5c54955b90066d673fe986d04a7714bae080748d51cb",
+      "type": "regular"
+    },
+    "backend/src/saqr/controls/provider_data.py": {
+      "sha256": "4710f0dfaf4aff6f20502e91daa44e3e4a4cc57ad882fb8d674a6b5fb3c447c0",
+      "type": "regular"
+    },
+    "backend/src/saqr/controls/settings.py": {
+      "sha256": "c174a0759190b42662ce464c2dab14a19eead66fd4c5995a3fc22d72ec9faa1c",
+      "type": "regular"
+    },
+    "backend/src/saqr/storage/goal_first.py": {
+      "sha256": "dec6b2a9b2edf683312ef272310f76d3489a0523266596a988066ccf88957fcf",
+      "type": "regular"
+    },
+    "backend/src/saqr/storage/repository.py": {
+      "sha256": "7aeaf677797aa0b1953ce9c3ad5776899a4ac8c9f20d586d3d7d74994357ebb5",
+      "type": "regular"
+    },
+    "backend/src/saqr/storage/working_brief.py": {
+      "sha256": "7d31010e8ac9fe6ec33e8de8310cab7246e9be006e0f0ce8698926488d08eda2",
+      "type": "regular"
+    },
+    "backend/src/saqr/workflows/action_readiness.py": {
+      "sha256": "999493d2e4dc083341bed236439a5ab46536658da170ed102e70d505a05da3f5",
+      "type": "regular"
+    },
+    "backend/src/saqr/workflows/agent_conversation.py": {
+      "sha256": "4605d4270545baa0aaa71c3e33867f998d0733e82523b774ab9df122a6d5cee3",
+      "type": "regular"
+    },
+    "backend/src/saqr/workflows/case_flow.py": {
+      "sha256": "22b73a0465ed46b0aa29f811b09e269a851098b3a9b723d4b766553bec957818",
+      "type": "regular"
+    },
+    "backend/src/saqr/workflows/goal_first.py": {
+      "sha256": "672acfd420feb219f07a1dc6622e0d91629bd68c9c7bb03d073bec6f7a11dc00",
+      "type": "regular"
+    },
+    "backend/src/saqr/workflows/goal_runner.py": {
+      "sha256": "b4566c595df84dd851a61c04f6dedcc8df582ba923b3b74a8a742be8e78645fc",
+      "type": "regular"
+    },
+    "backend/src/saqr/workflows/market_research.py": {
+      "sha256": "3c932bb0212a4eb5db63adf8a4f3519c0cfefdeb4fe822e280ed62408a6ec99c",
+      "type": "regular"
+    },
+    "backend/src/saqr/workflows/research_report.py": {
+      "sha256": "626068376c81674592b3283142c4a1a94d0db720f06e6ad81ad61478e9f3b064",
+      "type": "regular"
+    },
+    "docs/architecture.md": {
+      "sha256": "0b27c1d486137032c9358e247d38b7b30cc73d44e5fd2b77a9873df745018e1e",
+      "type": "regular"
+    },
+    "docs/implementation-status.md": {
+      "sha256": "ab932c1ff08ef96aaf137e2fab3ef287923b72ea75661922faa1b24a5578cf04",
+      "type": "regular"
+    },
+    "docs/runbook.md": {
+      "sha256": "59779adae431d4b9b50cd997685acd4c9a61499439c17985a54cf7842c2e0034",
+      "type": "regular"
+    },
+    "tests/integration/test_action_readiness.py": {
+      "sha256": "e24470a8aacece1e675d170febfd0876a253f0fe3f9e8b4911befa9d969db90a",
+      "type": "regular"
+    },
+    "tests/integration/test_brief_draft_commands.py": {
+      "sha256": "c0ca765aab610819a8fced4e7dfa2458da4bdc0c8a7ac1f180b8bbe1a826fc1e",
+      "type": "regular"
+    },
+    "tests/integration/test_documentation_navigation.py": {
+      "sha256": "35ebb98e050cf1568c72eb0ea111bbfedf65b9d4ec1eb423962c3853a041e7fd",
+      "type": "regular"
+    },
+    "tests/integration/test_goal_first_intake.py": {
+      "sha256": "0a61a4b35cf48c94d2d8d7a5f2f6d54f2fb29e954b1ecd0888abede273d4f128",
+      "type": "regular"
+    },
+    "tests/integration/test_goal_first_migration.py": {
+      "sha256": "ae5365311c547f37b9c13e65503917e803235c0cb14370522eb1e490b8136ec8",
+      "type": "regular"
+    },
+    "tests/integration/test_goal_first_workflow.py": {
+      "sha256": "0a9c7b0cd45b8a3f09c7c81985fffcc69a794282ac371948e98b3fb5d8f35ef7",
+      "type": "regular"
+    },
+    "web/package.json": {
+      "sha256": "70f7fb57f6a2f393d3474ee7e5216ba050468d65dc0bdbde2dc264b1ea13226f",
+      "type": "regular"
+    },
+    "web/src/agents/ai-setup.js": {
+      "sha256": "2567603e06a48991cff36730cc9dd1f233fa8b9ba80485014dfce1d97077f54a",
+      "type": "regular"
+    },
+    "web/src/agents/guide-content.js": {
+      "sha256": "fb33da7ba3b7295b5be0710f9508874aaae83dad374b3407b1eef84d004908c6",
+      "type": "regular"
+    },
+    "web/src/agents/guide-view.js": {
+      "sha256": "8e667cba0fbf22ac320b3eadbfbd24445086b3ddeefd89ccebdc7e2a6897730f",
+      "type": "regular"
+    },
+    "web/src/agents/guide.css": {
+      "sha256": "2ef4e9c99a866aa37e481d4e4e313099e2a817c70146766294c2c8253dd64516",
+      "type": "regular"
+    },
+    "web/src/agents/research-report.js": {
+      "sha256": "89f0f79d227bbe17e50350d3a059b08fa89760d234317de1b1bee6bd1532d0ce",
+      "type": "regular"
+    },
+    "web/src/agents/research.js": {
+      "sha256": "dc67d5fe1cd4b414744acc99304c8c2e3b5eda86f57599009dbf7eec78108721",
+      "type": "regular"
+    },
+    "web/src/agents/workspace.css": {
+      "sha256": "eeca15dfae0a7040df30c46dc36b303fba134d11165e710995a6ae98af03b263",
+      "type": "regular"
+    },
+    "web/src/agents/workspace.js": {
+      "sha256": "a789d8f2598544ded47af9fad30e805d0ef71d33d6d090bee750a0b9abbf8146",
+      "type": "regular"
+    },
+    "web/src/ai-project/project-reference-views.js": {
+      "sha256": "6dbfa07eab4c5d17008b4e98bd031c9b26fb4d9988dd54b914ab9062220bb162",
+      "type": "regular"
+    },
+    "web/src/api.js": {
+      "sha256": "78d67292cc46318ac663877eb7fa2fae345fa1660a2993e5e82631a7bb1642be",
+      "type": "regular"
+    },
+    "web/src/app.js": {
+      "sha256": "ac414b3bff1713fd5c53cf8a859a53c3c555cdc0eba43a6ac4b628d86fd43b05",
+      "type": "regular"
+    },
+    "web/src/cases/goal-first.css": {
+      "sha256": "a94a996300ae3f26fb3267769e8ddcc0f1d190c39fa85d32cb004ce33962835a",
+      "type": "regular"
+    },
+    "web/src/cases/goal-first.js": {
+      "sha256": "8db2851324ff6cfc135e40615a5f2cb06d024082ea8e7e89aeddf64e27a9095e",
+      "type": "regular"
+    },
+    "web/src/components/workspace-shell.js": {
+      "sha256": "066dfe5ebf9efb73bb7ba8b7e9d425d0da9f113663f7cb8564c55df5ac35a154",
+      "type": "regular"
+    },
+    "web/src/directory.js": {
+      "sha256": "fbf22445ef7e67ad57c5578350e55107c74835d55255612820f028ba97073bbd",
+      "type": "regular"
+    },
+    "web/src/index.html": {
+      "sha256": "0fa7431388b9a78887af00013411b7e2660f959ada861de87d37e24a09cb71a8",
+      "type": "regular"
+    },
+    "web/src/portfolio.css": {
+      "sha256": "69f39ab32f17549506ad663582afa848d5bf36b9930cde5d4d192a5cacd45e8c",
+      "type": "regular"
+    },
+    "web/src/portfolio.js": {
+      "sha256": "ee6cc601a61ecbe00fd7de21469b4bb31df0c422aff877cedcd439dd90bc7a2c",
+      "type": "regular"
+    },
+    "web/src/settings-center.js": {
+      "sha256": "dea295cb241ac710b2b07a98ed42133d04df089ca16515f5b17fadf795691b7e",
+      "type": "regular"
+    },
+    "web/src/settings-definition.js": {
+      "sha256": "f7d4ab03cdaeab7c17acee4bca806512ec9bde78b5968bfff20d7a6a4ac2adeb",
+      "type": "regular"
+    },
+    "web/tests/agent-badges.test.js": {
+      "sha256": "0535739642affffb301937274a518bc34714c9116e61a50373e3c97e16f138c2",
+      "type": "regular"
+    },
+    "web/tests/agent-guide.test.js": {
+      "sha256": "3add4ca1d1fa622f45a42a15be5b23082a7f0190017e9a8456bcc1e9af21ef41",
+      "type": "regular"
+    },
+    "web/tests/browser-comments.test.js": {
+      "sha256": "0f34a1452d9c733e6495b5ca103bee646f41000467395a9d9cf6e60bab78f6fd",
+      "type": "regular"
+    },
+    "web/tests/case-ticker.test.js": {
+      "sha256": "a506669a6a204f4e93b2b0665ffae340af51a97682238993c36c6e50090393e6",
+      "type": "regular"
+    },
+    "web/tests/conversation-lobby.test.js": {
+      "sha256": "030e80ed4a9a1f3e9f9ec7c4196a71a894ef4e66b32d3c8d68da1d1249beb5d7",
+      "type": "regular"
+    },
+    "web/tests/goal-first-sourcing.test.js": {
+      "sha256": "f9036a34b896046a00f2dc2fbb796ab6b3e18ac50b9eaac8391a61057e350be6",
+      "type": "regular"
+    },
+    "web/tests/helpers/historical-files.js": {
+      "sha256": "054163bf83d1e6b6232cd9206e729383a095bb19c201c254cbc8319b4559ef9e",
+      "type": "regular"
+    },
+    "web/tests/inline-agent-panel.test.js": {
+      "sha256": "092111372c72abcddf006926f5264cffa4e9f3ab4c4cc36e373dad600dd84bef",
+      "type": "regular"
+    },
+    "web/tests/master-map-alignment.test.js": {
+      "sha256": "e8847bfa2938762ae8b3626ad79613d32a3575efe15ef1a715bcc0b775687266",
+      "type": "regular"
+    },
+    "web/tests/settings-experience.test.js": {
+      "sha256": "914fef58aefa42e03a6a366567a48b76bae8caa0b776c8f005409752fca68eb2",
+      "type": "regular"
+    },
+    "web/tests/unified-research-v2.test.js": {
+      "sha256": "ac5d0b11f1aebd5eb466335154745def52750becdb1d305cb20368ad51a059fc",
+      "type": "regular"
+    },
+    "web/tests/visible-sections.test.js": {
+      "sha256": "6f5d715fb99e7307ddc39585122de1ed93fa9343d0971ca8f9499117b782d567",
+      "type": "regular"
+    },
+    "web/tests/workspace-shell.test.js": {
+      "sha256": "c0c1e83b85c16e972e0951a2fe4b406262fbea1bef82dcd728465ecbace35129",
+      "type": "regular"
+    }
+  },
+  "preexisting_approved_work": [
+    " M docs/architecture.md",
+    " M docs/implementation-status.md",
+    " M docs/runbook.md",
+    " M web/src/agents/guide-view.js",
+    " M web/src/agents/guide.css",
+    " M web/src/agents/workspace.css",
+    " M web/src/agents/workspace.js",
+    " M web/src/ai-project/project-reference-views.js",
+    " M web/src/app.js",
+    " M web/src/components/workspace-shell.js",
+    " M web/src/directory.js",
+    " M web/src/portfolio.css",
+    " M web/src/portfolio.js",
+    " M web/src/settings-center.js",
+    " M web/tests/agent-badges.test.js",
+    " M web/tests/agent-guide.test.js",
+    " M web/tests/conversation-lobby.test.js",
+    " M web/tests/inline-agent-panel.test.js",
+    " M web/tests/settings-experience.test.js",
+    " M web/tests/visible-sections.test.js",
+    "?? docs/history/governance/implementation/ui-comments-2026-10-27/",
+    "?? web/tests/browser-comments.test.js"
+  ],
+  "exclusions": [
+    "No native runtime data, credentials, mailbox contents or databases",
+    "No deployment, live actions or provider inference",
+    "Protected sources verified independently"
+  ],
+  "verification": "VERIFICATION.json"
+}

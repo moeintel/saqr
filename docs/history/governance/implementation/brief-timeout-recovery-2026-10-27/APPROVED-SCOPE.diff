@@ -1,0 +1,159 @@
+--- before/backend/src/saqr/workflows/goal_first.py
++++ backend/src/saqr/workflows/goal_first.py
+@@ -100,7 +100,7 @@
+                            'These optional clarifications may be deferred; they do not block record exploration or qualification by themselves. '
+                            'Use proposed or unknown state only. Return the full proposed fact set and questions for review.\n' + json_text(context),
+                     response_schema=BriefProposal.model_json_schema(), prompt_version='goal-first-brief-v1',
+-                    max_output_tokens=4096, timeout_seconds=35, reasoning_effort='low')
++                    max_output_tokens=4096, timeout_seconds=120, reasoning_effort='low')
+                 require_assistance(self.repository, self.model, case_id, actor=actor, task='intake', request=request)
+             except (ValueError, PermissionError, KeyError) as exc:
+                 preparation_error = str(exc)
+--- before/backend/src/saqr/workflows/agent_conversation.py
++++ backend/src/saqr/workflows/agent_conversation.py
+@@ -97,7 +97,7 @@
+         schema['$defs'] = proposal.pop('$defs', {})
+         schema['properties'] = {**schema['properties'], 'proposed_patch': {'anyOf': [proposal, {'type': 'null'}]}}
+         request = replace(request, response_schema=schema,
+-            prompt_version='goal-first-brief-conversation-v1',reasoning_effort='low',max_output_tokens=4096,
++            prompt_version='goal-first-brief-conversation-v1',reasoning_effort='low',max_output_tokens=4096,timeout_seconds=120,
+             prompt=request.prompt +
+             '\nFor this goal-first case, a concrete brief amendment belongs only in proposed_patch (otherwise null). '
+             'Quote the original goal using source kind goal and this case ID, or a retained buyer_statement using kind statement and its native ID. '
+--- before/tests/unit/test_goal_first_ifm_transport.py
++++ tests/unit/test_goal_first_ifm_transport.py
+@@ -13,7 +13,7 @@
+     values=dict(task=task, prompt='Exact authored source context',
+         response_schema=BriefProposal.model_json_schema(), agent='brief',
+         prompt_version='goal-first-brief-v1' if task=='intake' else 'goal-first-brief-conversation-v1',
+-        reasoning_effort='low',max_output_tokens=4096,timeout_seconds=35)
++        reasoning_effort='low',max_output_tokens=4096,timeout_seconds=120)
+     return ModelRequest(**(values|changes))
+ 
+ 
+@@ -74,11 +74,66 @@
+     repo=client.app.state.repository
+     brief,_=conversation_request(repo,case['id'],'brief','Explain the proposed brief',None)
+     assert brief.prompt_version=='goal-first-brief-conversation-v1'
+-    assert brief.reasoning_effort=='low' and brief.max_output_tokens==4096
++    assert brief.reasoning_effort=='low' and brief.max_output_tokens==4096 and brief.timeout_seconds==120
+     assert 'proposed_patch' in brief.response_schema['properties']
+     qualification,_=conversation_request(repo,case['id'],'qualification','Explain the proposed brief',None)
+     assert qualification.prompt_version=='agent-conversation-v2'
+-    assert qualification.max_output_tokens==1024
++    assert qualification.max_output_tokens==1024 and qualification.timeout_seconds==35
++
++
++def test_native_preparation_has_a_finite_deadline_without_adding_an_automatic_retry(client):
++    from test_goal_first_intake import enable,create,prepare,model_proposal
++    from saqr.model_service.service import ReplayModelService,accounted_model
++    enable(client);case=create(client);requests=[]
++    class ObservedReplay(ReplayModelService):
++        def complete(self,req):
++            requests.append(req)
++            return super().complete(req)
++    client.app.state.flow.model=accounted_model(ObservedReplay({'intake':model_proposal(case['id'])}),client.app.state.repository)
++    first=prepare(client,case['id'])
++    assert first.status_code==200 and first.json()['status']=='succeeded'
++    repeated=client.post(f"/api/cases/{case['id']}/working-brief/prepare",json={
++        'request_key':'prepare-one','expected_draft_version':1,'expected_input_version':1})
++    assert repeated.status_code==200
++    assert all(repeated.json()[key]==first.json()[key] for key in ('id','status','result'))
++    assert len(requests)==1 and requests[0].timeout_seconds==120
++    assert requests[0].max_output_tokens==4096 and requests[0].reasoning_effort=='low'
++
++
++def test_total_deadline_reaps_http_child_and_closes_the_exact_stream(monkeypatch):
++    from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
++    import subprocess,threading,time
++    from urllib.request import Request
++    from saqr.model_service.providers.transport import bounded_urlopen,ModelTransportTimeout
++    disconnected=threading.Event();children=[];received=[]
++    class Handler(BaseHTTPRequestHandler):
++        def log_message(self,*args):pass
++        def do_POST(self):
++            received.append(json.loads(self.rfile.read(int(self.headers['Content-Length']))))
++            self.send_response(200);self.send_header('Content-Type','text/event-stream')
++            self.send_header('x-request-id','fixture-exact-disconnect');self.end_headers()
++            event=b'data: {"id":"chatcmpl-fixture-exact-disconnect","choices":[{"index":0,"delta":{"reasoning_content":"x"}}]}\n\n'
++            try:
++                while not disconnected.is_set():
++                    self.wfile.write(event);self.wfile.flush();time.sleep(.01)
++            except (BrokenPipeError,ConnectionResetError):disconnected.set()
++    server=ThreadingHTTPServer(('127.0.0.1',0),Handler);server.daemon_threads=True
++    thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
++    real_popen=subprocess.Popen
++    def observed_child(*args,**kwargs):
++        child=real_popen(*args,**kwargs);children.append(child);return child
++    monkeypatch.setattr(subprocess,'Popen',observed_child)
++    try:
++        with pytest.raises(ModelTransportTimeout) as error:
++            bounded_urlopen(Request(f'http://127.0.0.1:{server.server_port}/v1/chat/completions',
++                data=b'{"stream":true}'),timeout=1)
++        assert received==[{'stream':True}] and len(children)==1 and children[0].poll() is not None
++        assert disconnected.wait(3)
++        assert error.value.progress['provider_request_id']=='fixture-exact-disconnect'
++        assert error.value.progress['partial_response']['id']=='chatcmpl-fixture-exact-disconnect'
++        assert error.value.progress['phase']=='generating_reasoning'
++    finally:
++        disconnected.set();server.shutdown();server.server_close();thread.join(3)
+ 
+ 
+ def test_external_schema_reference_is_rejected_before_transport(monkeypatch):
+--- before/docs/architecture.md
++++ docs/architecture.md
+@@ -50,7 +50,9 @@
+ 
+ IFM receives goal-first Brief preparation (`goal-first-brief-v1`) and Brief advisory conversation (`goal-first-brief-conversation-v1`) through the existing bounded streamed transport. Their full recursive JSON-value contracts remain in the system prompt and are strictly validated locally, rather than imposed on the hosted decoder. Other providers, legacy intake/conversations and the existing research wire retain their behavior. Draft rule source_evidence_id remains null; exact native provenance belongs to Fact.sources, preventing a case or document identity from masquerading as an evidence-table pointer. Advisory Brief conversation has low reasoning and a finite 4096-token ceiling; native request-cost, capacity, data and accounting guards recheck the complete request. No partial, malformed, extra-field or guessed-source proposal is accepted.
+ 
+-The native setup and actual-provider walkthrough are recorded in the [bounded repair report](history/governance/implementation/brief-ai-setup-2026-10-27/REPORT.md). Exact per-case service/task/source permission remains separate from model configuration; no blanket approval or live sourcing authority follows.
++New goal-first Brief preparation and advisory conversation have a finite 120-second total request deadline, low reasoning and a 4096-token output ceiling. Legacy/other-role requests retain their existing deadlines. The kill-and-reap transport closes its own HTTP connection at the deadline; it does not accept partial answers or automatically retry. Prior attempts retain their original deadlines and unknown usage.
++
++The native setup and earlier actual-provider walkthrough are recorded in the [bounded repair report](history/governance/implementation/brief-ai-setup-2026-10-27/REPORT.md), followed by the [timeout/recovery successor](history/governance/implementation/brief-timeout-recovery-2026-10-27/REPORT.md). Exact per-case service/task/source permission remains separate from model configuration; no blanket approval or live sourcing authority follows.
+ 
+ ## Shared operation and source controls
+ 
+--- before/docs/runbook.md
++++ docs/runbook.md
+@@ -118,6 +118,8 @@
+ 
+ Use authenticated `GET /api/runtime-operations` to inspect queued/running/uncertain IDs for currently permitted cases and worker jobs. Permission filtering precedes the 100-row display limit. Capacity reconciliation uses `POST /api/runtime-operations/{id}/reconcile` with a reason and, when model completion is unreported, `completion_evidence_id`. That existing case evidence must be supported billing evidence with value `{"model_call_id":"<exact native call ID>","provider_completed":true}`. It confirms completion, not token totals or price; unknown usage stays reserved and case charges require their own reconciliation. Scoped case recovery cannot change another case's reservation.
+ 
++For the separately reviewed 27 October IFM Brief timeout, the [Errors contract](https://docs.ifm.ai/docs/errors.md) classifies client disconnection before completion as request_cancelled (499), eligible to retry. The [recovery record](history/governance/implementation/brief-timeout-recovery-2026-10-27/REPORT.md) binds that contract to the exact request/response/fingerprint, reviewed kill-and-reap transport and actual owner exit. This is a documented-contract cancellation inference; no HTTP 499 or zero usage was observed. It uses the existing case-evidence and native recovery checks, preserves all unknown reservations and grants no automatic retry or generalized provider-cancellation assumption. Elapsed time, process exit or dashboard totals alone remain insufficient. New goal-first Brief preparation/advisory requests have a finite 120-second total deadline; earlier attempts and other-role deadlines stay unchanged.
++
+ The fixture-only command `PYTHONPATH=backend/src backend/.venv/bin/python scripts/rehearse_course_runtime.py --output /tmp/saqr-rehearsal.json` upgrades a constructed predecessor schema, restores to a new isolated directory and refuses replacing newer accounting history. It also reads the upgraded fixture using exact predecessor source with the model disabled and confirms later calls/charges survive. Its child preparation refuses directories containing existing files. It validates no real target host, container image or released-binary rollback.
+ 
+ Shared admission defaults and immutable policy history are visible in Operations. A policy change is a separate native Release Owner action with an expected version and reason. Pre-case external intake without a data permission is blocked; direct intake remains usable. Real supplier messages, purchases, new collection, confidential/provider processing and GPU runs remain separately controlled.
+--- before/docs/implementation-status.md
++++ docs/implementation-status.md
+@@ -18,7 +18,9 @@
+ 
+ ## Brief chat and AI setup repair · 27 October
+ 
+-First-message **Send** now creates a case inside Sourcing Brief chat; the native UI check created PR-031. The source repair addresses IFM request-format rejection and invalid proposed evidence pointers while keeping full strict local validation. **2,046 backend and 747 web checks pass.** The actual provider walkthrough remains **incomplete**: a later request timed out while reasoning without final output/usage. Native dispatch is deliberately held at **draining version 68**, with unknown usage/capacity preserved. The existing IFM account is now signed in; its available dashboard, settings and key-management views expose aggregate usage but no exact request-completion record. Exact provider completion evidence remains pending; no retry followed. [Complete scope, receipts, source changes, software checks and remaining action](history/governance/implementation/brief-ai-setup-2026-10-27/REPORT.md). Operating configuration 12 and all live-action exclusions remain unchanged. These checks supply no independent quality or production-readiness claim.
++First-message **Send** creates a case inside Sourcing Brief chat; the native UI check created PR-031. The [initial repair](history/governance/implementation/brief-ai-setup-2026-10-27/REPORT.md) addressed IFM request-format rejection and invalid proposed evidence pointers, then retained a reasoning timeout with unknown usage. The [recovery successor](history/governance/implementation/brief-timeout-recovery-2026-10-27/REPORT.md) completed the Brief example: actual preparation in 4.591 seconds, exact confirmation of two supplier constraints, and an actual advisory reply in 1.273 seconds, both new requests reporting usage. The original chat message, confirmed version and reply survived reload. Budget/date remain unknown; no research, supplier message or purchase ran.
++
++Recovery used reviewed IFM client-disconnect documentation, the exact retained request/receipt and kill-and-reap transport, and proven original-owner exit. It is a documented-contract cancellation inference, not an observed HTTP 499 or provider billing record. Existing native recovery released execution capacity only; unknown usage, the full 17,741-unit reservation, all 201 prior model rows and all 234 prior budget rows remain exact. Native dispatch resumed at **version 72**, configuration **12** unchanged, all live gates disabled. Future goal-first Brief preparation/advisory requests have a finite 120-second deadline and unchanged 4096-token ceiling; earlier attempts and other-role deadlines stay unchanged. **2,048 backend and 747 web tests, syntax/build and 23 documentation checks passed.** These functional checks establish neither independent quality nor production readiness. No support contact was required.
+ 
+ ## Sourcing Brief UI review · 27 October
+ 
+@@ -28,7 +30,7 @@
+ 
+ The five source phases are implemented: additive draft/provenance and strict atomic commands; durable goal-first creation and upload settlement; one sourcing workspace with exact decisions and five same-case specialists; action-specific native continuation, staleness and controls; compatibility, default-off configuration and documentation. [Final delivery report and exact verification](history/governance/implementation/goal-first-2026-10-27/FINAL-REPORT.md) owns the test counts, phase checkpoints, browser coverage and remaining work.
+ 
+-The plan's audited baseline was reconciled with HEAD `d3e3e7c4ed270766fba7ed8e350a6177c45d87c8`, retaining newer case-specific AI readiness and admission. Existing approved UI work remains. The standing source/offline-test approval is recorded separately from operational authority. No live or paid generation trial ran.
++The plan's audited baseline was reconciled with HEAD `d3e3e7c4ed270766fba7ed8e350a6177c45d87c8`, retaining newer case-specific AI readiness and admission. Existing approved UI work remains. The standing source/offline-test approval is recorded separately from operational authority. The source-phase verification ran no provider generation trial; the later separately requested Brief trials are recorded above.
+ 
+ **Local operation completed · 27 October:** a restricted coordinated backup and isolated restore rehearsal passed; migrations 031–034 preserved all prior values, and goal-first entry is active in operating configuration 12. The same API, research and retrieval services restarted on loopback. Collection and case/delivery workers remain stopped. All 26 existing cases, native roles/grants and 46 uncertain charge reservations were preserved; no historical case was enrolled or woken, and no model request ran. [Exact rollout record](history/governance/implementation/goal-first-local-2026-10-27/LOCAL-ROLLOUT-REPORT.md). Independent extraction/relevance/decision-quality evidence, actual provider/source terms and target-host readiness remain outstanding. Live collection, supplier messages, purchases, private external sharing and deployment remain excluded.
+ 
+--- before/web/src/agents/guide-content.js
++++ web/src/agents/guide-content.js
+@@ -30,7 +30,7 @@
+     method: [['Read the request', 'Use the buyer’s words and any permitted supporting documents.'], ['Identify missing decisions', 'Ask about details that would materially change the purchase.'], ['Prepare the brief', 'Propose clear requirements, deliverables and supplier questions.'], ['Buyer confirms', 'Save the confirmed version before dependent sourcing work.']],
+     returns: [['Material ambiguity', 'Ask the buyer; a model suggestion cannot become a confirmed fact.'], ['Changed requirement', 'Save the new confirmed version and repeat the checks that depend on it.']],
+     boundary: 'The buyer confirms the purchasing need and authority. Interpreted wording cannot silently change either.',
+-    built: 'New sourcing starts inside Brief chat: the first Send creates one saved case, with optional documents. Brief details, provenance and working limits open inline. Grouped controls keep editing, sources and buyer decisions together. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. Goal-first Brief uses bounded streamed IFM responses with the full strict contract validated locally; malformed or partial output cannot become a brief.',
++    built: 'New sourcing starts inside Brief chat: the first Send creates one saved case, with optional documents. Brief details, provenance and working limits open inline. Grouped controls keep editing, sources and buyer decisions together. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. Goal-first Brief uses bounded streamed IFM responses with the full strict contract validated locally, a finite 120-second deadline and a 4096-token output ceiling. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage.',
+     pending: 'Accuracy across independently reviewed, varied purchasing documents remains to be established.',
+     start: ['A purchasing request', 'Buyer wording and permitted supporting documents.'],
+     steps: [

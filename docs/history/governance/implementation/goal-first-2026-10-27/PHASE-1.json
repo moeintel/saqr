@@ -1,0 +1,21 @@
+{
+  "status": "foundation gate passed; inactive",
+  "tests": {
+    "passed": 80,
+    "warnings": 1,
+    "seconds": 35.67
+  },
+  "source_sha256": {
+    "backend/migrations/031_goal_first_foundation.sql": "a5412ced07f7841d0a40c32310501dddfa0dc2c17bdb1ecd8ed6dd00c759dd0e",
+    "backend/src/saqr/contracts/goal_first.py": "2efc4e139577bf5f1a856dc22896b10d82c02bdf3c1d6a275410000a8fb01edb",
+    "backend/src/saqr/storage/working_brief.py": "db6249cd645fbf6af4c91d1238751bd809107e8aa13e190a33dfa1330430a92a",
+    "backend/src/saqr/workflows/action_readiness.py": "3444014cd975c77fcf45676de4f3f5f3a39772539f9de7d100cc47f71110c8f0",
+    "backend/src/saqr/storage/repository.py": "36e31f3231eb256166c827a8043de32c998834fb6cfb7bad1b7a72a76fa1dc47",
+    "backend/src/saqr/controls/provider_data.py": "4216a3131c5f6dd16d31eb73134b099f493d2e7bc06ae48bbccee22f8d0132aa",
+    "tests/integration/test_brief_draft_commands.py": "9eb56044f72c25e97942e0aa06f802980403106d26749d925ed3630c91e6ca16",
+    "tests/integration/test_action_readiness.py": "e24470a8aacece1e675d170febfd0876a253f0fe3f9e8b4911befa9d969db90a",
+    "tests/integration/test_goal_first_migration.py": "ae5365311c547f37b9c13e65503917e803235c0cb14370522eb1e490b8136ec8"
+  },
+  "runtime_migration": false,
+  "ui_promotion": false
+}

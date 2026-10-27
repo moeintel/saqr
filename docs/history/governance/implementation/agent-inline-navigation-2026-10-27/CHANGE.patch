@@ -1,0 +1,409 @@
+--- before/web/src/app.js
++++ web/src/app.js
+@@ -53,21 +53,26 @@
+ let conversationPresentation={key:null,messages:null};
+ let goalFirst;
+ function sourcingEntryOpen(){return state.page==='desk'&&state.deskMode==='recorded'&&state.deskAgent==='brief'&&state.agentEntry==='new'&&!state.agentRosterVisible&&state.health?.goal_first_entry===true;}
++function parkSourcingEntry(){
++  const host=$('sourcing-entry-workspace'),home=$('workspace-content');
++  if(host&&home&&host.parentElement!==home)home.append(host);
++}
+ function syncSourcingEntry(){
+   const host=$('sourcing-entry-workspace');if(!host)return;
+   const active=sourcingEntryOpen();host.hidden=!active;document.documentElement.dataset.briefEntry=String(active);
+   if(active){
+     if(!host.childElementCount)host.innerHTML=renderGoalEntry(state.preferences?.values);
+-    $('desk-workspace').hidden=true;
+-  }else if(state.page==='desk')$('desk-workspace').hidden=false;
++    $('agent-new-conversation-slot')?.append(host);
++  }else parkSourcingEntry();
+ }
+ function openNewSourcing(){
+   if(state.busy)return;
++  if(sourcingEntryOpen()){$('goal-input')?.focus({preventScroll:true});return;}
+   if(!state.health?.goal_first_entry){$('request-dialog').showModal();return;}
+   if(!canNavigate())return;
+   ++state.openEpoch;saveAgentStartDraft();state.current=null;state.supplier=null;state.dirty=false;
+   state.deskMode='recorded';state.deskAgent='brief';state.agentEntry='new';state.agentRosterVisible=false;state.agentBadgeDetail=null;
+-  showPage('desk');renderDeskAgent();updateUrl('push');window.scrollTo(0,0);$('goal-input')?.focus({preventScroll:true});
++  showPage('desk');renderDeskAgent();updateUrl('push');focusAgentWorkspace({reveal:true});
+ }
+ let briefWork=null;
+ function currentBriefWork(){return briefWork??=createBriefWork({render:work=>{
+@@ -148,6 +153,7 @@
+ let authenticationEnded=false;
+ let aiSetup;
+ function clearAuthenticatedScreen() {
++  parkSourcingEntry();
+   goalFirst?.clear();
+   if($('sourcing-entry-workspace'))$('sourcing-entry-workspace').replaceChildren();
+   if(authenticationEnded)return;
+@@ -377,7 +383,7 @@
+   const stage=state.page==='case'&&state.tab.startsWith('agent-')?state.tab.slice(6):state.page==='desk'?state.deskAgent:null;
+   const agentName=AGENTS.find(agent=>agent.stage===stage)?.name;
+   const command=sourcingDeskHeading(state.cases,{mode:state.deskMode,summary:state.commandSummary,loadError:state.loadError});
+-  const headerState=sourcingEntryOpen()?{...state,page:'brief-entry',current:null,agentName:null}:inlinePortfolioCase()?{...state,page:state.portfolioContext.page,current:null}:state.page==='desk'||inlineAgentCase()?{...state,page:'desk',current:null,agentName:null}:{...state,agentName};
++  const headerState=inlinePortfolioCase()?{...state,page:state.portfolioContext.page,current:null}:state.page==='desk'||inlineAgentCase()?{...state,page:'desk',current:null,agentName:null}:{...state,agentName};
+   syncWorkspaceHeader(document,workspaceHeading(headerState,command));
+ }
+ 
+@@ -655,7 +661,7 @@
+ 
+ function inlinePortfolioCase() {return state.page==='case'&&Boolean(state.portfolioContext);}
+ function inlineAgentCase() {
+-  return !state.current?.goal_first && !state.portfolioContext && state.page === "case" && state.tab.startsWith("agent-");
++  return !state.portfolioContext && state.page === "case" && state.tab.startsWith("agent-");
+ }
+ function saveAgentStartDraft() {
+   const launcher = $("desk-workspace").querySelector(".agent-launcher");
+@@ -680,7 +686,6 @@
+   if (inlineAgentCase()) ($('agent-open-case-slot')||$("command-agent-content")).append($("case-workspace"));
+ }
+ function focusAgentWorkspace({reveal=false}={}) {
+-  if(sourcingEntryOpen()){window.scrollTo(0,0);$('goal-input')?.focus({preventScroll:true});return;}
+   const panel=$('command-agent-panel');
+   const target=panel?.closest?.('.agent-orbit-viewport[data-agent-view=workspace]')||panel;
+   const rect=target?.getBoundingClientRect();
+@@ -689,7 +694,7 @@
+   if(panel&&(reveal||top<headerBottom||top>window.innerHeight/2||(inlineAgentCase()&&rect.bottom>window.innerHeight))) {
+     target.scrollIntoView({block:'start',behavior:motionIsReduced()?'auto':'smooth'});
+   }
+-  $(inlineAgentCase() ? "agent-heading" : state.agentEntry==='new' ? "agent-start-message" : "agent-start-heading")?.focus({preventScroll:true});
++  $(sourcingEntryOpen()?'goal-input':inlineAgentCase() ? "agent-heading" : state.agentEntry==='new' ? "agent-start-message" : "agent-start-heading")?.focus({preventScroll:true});
+ }
+ function toggleAgentStart(stage) {
+   const slot=$('agent-new-conversation-slot'),panel=$('command-agent-panel');
+@@ -938,6 +943,7 @@
+ }
+ function renderDeskAgent() {
+   if(!$('command-agent-panel')){renderDesk();return;}
++  parkSourcingEntry();
+   saveAgentStartDraft();
+   // Move the existing case node before replacing the panel so its listeners survive.
+   $("workspace-content").append($("case-workspace"));
+@@ -948,7 +954,7 @@
+   $("desk-workspace").querySelector(".command-home").dataset.searchActive=String(sharedSearchVisible() && getSavedSearch().active());
+   document.documentElement.dataset.researchFocus = String(state.deskAgent === "research");
+   document.documentElement.dataset.agentFocus = String(AGENTS.some(agent=>agent.stage===state.deskAgent));
+-  restoreAgentStartDraft(); mountAgentCase(); renderBadgeDetails(); updateWorkspaceHeader();
++  restoreAgentStartDraft(); mountAgentCase(); renderBadgeDetails(); renderNavigation(); updateWorkspaceHeader();
+   if (sharedSearchVisible() && getSavedSearch().active()) getSavedSearch().submit();
+ }
+ function renderDesk({ playFalcon = false } = {}) {
+@@ -965,6 +971,7 @@
+   const caseFocus=active?.dataset.case?`${active.closest('#command-current-cases')?'#command-current-cases ':active.closest('.command-recent-activity')?'.command-recent-activity ':''}button[data-case="${CSS.escape(active.dataset.case)}"]`:null;
+   const focusKey = active?.form?.id && active.name ? `#${CSS.escape(active.form.id)} [name="${CSS.escape(active.name)}"]` : active?.id ? `#${CSS.escape(active.id)}` : active?.dataset.settingKey ? `[data-setting-key="${CSS.escape(active.dataset.settingKey)}"][data-setting-value="${CSS.escape(active.dataset.settingValue)}"]` : caseFocus ? caseFocus : active?.dataset.deskCase ? `[data-desk-case="${CSS.escape(active.dataset.deskCase)}"]` : active?.dataset.deskRegion ? `[data-desk-region="${CSS.escape(active.dataset.deskRegion)}"]` : active?.dataset.deskAgent ? `button[data-desk-agent="${CSS.escape(active.dataset.deskAgent)}"]` : active?.dataset.filter ? `[data-filter="${CSS.escape(active.dataset.filter)}"]` : null;
+   saveAgentStartDraft();
++  parkSourcingEntry();
+   $("workspace-content").append($("case-workspace"));
+   const cases = state.deskMode === "recorded" && state.commandSummary
+     ? state.commandSummary.items
+@@ -1140,6 +1147,16 @@
+   if (state.preferences?.values && ["desk", "cases", "suppliers", "quotations", "knowledge", "settings"].includes(destination) && state.preferences.values.last_workspace !== destination) {
+     persistPreferences({ last_workspace: destination }).catch(() => { toast('Your last workspace could not be saved.'); });
+   }
++}
++async function navigateAiSetup(destination) {
++  const id=state.current?.id;if(!id)return;
++  if(destination==='budget'){
++    const goal=Boolean(state.current.goal_first);
++    await openCase(id,goal?'agent-brief':'authority');
++    if(goal&&state.current?.id===id&&state.tab==='agent-brief'&&!state.dirty)goalFirst.reviewLimits();
++    return;
++  }
++  await openSettings('administration',true,id,destination==='operations'?'operations':'integrations');
+ }
+ function updateUrl(mode = "replace") {
+   const params = new URLSearchParams();
+@@ -1957,6 +1974,7 @@
+   const sameCase = state.current?.id === id;
+   state.current = { ...data, reusable_knowledge: knowledge.candidates };
+   state.tab = aliases[requested] || requested;
++  if(data.goal_first&&state.tab==='desk'&&!state.portfolioContext)state.tab='agent-brief';
+   if (!TABS.includes(state.tab)) state.tab = "desk";
+   state.supplier = supplierId || (sameCase ? state.supplier : null);
+   try {
+@@ -2616,7 +2634,7 @@
+   $('sourcing-entry-workspace').addEventListener('click',event=>{
+     const button=event.target.closest('button');if(!button)return;
+     if(button.hasAttribute('data-entry-command')){$('sourcing-desk').click();return;}
+-    if(button.hasAttribute('data-entry-cases')){$('cases-nav').click();return;}
++    if(button.hasAttribute('data-entry-cases')){openAgentConversations('brief');return;}
+     if(button.dataset.entryCase){openCase(button.dataset.entryCase,'agent-brief').catch(showError);return;}
+     if(button.dataset.entryExample){$('goal-input').value=button.dataset.entryExample;$('goal-input').focus();}
+   });
+@@ -2645,10 +2663,7 @@
+     if(inlinePortfolioCase()) {if(!canNavigate())return;const page=state.portfolioContext.page;state.portfolioContext=null;state.current=null;state.dirty=false;$('workspace-content').append($('case-workspace'));showPage(page);await refreshPortfolio({preserve:false});updateUrl('replace');return;}
+     openDesk();
+   });
+-  aiSetup=bindAiSetup({api,getCase:()=>state.current,getTask:()=>state.tab==='agent-research'?'research_intake':state.current?.goal_first&&state.tab==='desk'?'intake':'agent_conversation',refresh:refreshAiSetup,onError:showError,navigate:destination=>{
+-    const url=destination==='budget'?`/?case=${encodeURIComponent(state.current.id)}&view=authority`:`/?view=settings&workspace=administration&section=${destination==='operations'?'operations':'integrations'}`;
+-    window.open(url,'_blank','noopener');
+-  }});
++  aiSetup=bindAiSetup({api,getCase:()=>state.current,getTask:()=>state.tab==='agent-research'?'research_intake':state.current?.goal_first&&state.tab==='desk'?'intake':'agent_conversation',refresh:refreshAiSetup,onError:showError,navigate:navigateAiSetup});
+   $("new-request").addEventListener("click", openNewSourcing);
+   $("load-demo").addEventListener("click", (event) => loadDemo(event.currentTarget));
+   $("secondary-workspace").addEventListener("click", async (event) => {
+--- before/web/src/agents/workspace.js
++++ web/src/agents/workspace.js
+@@ -79,14 +79,15 @@
+     const chat=item.conversation_activity?.[stage],activity=item.agent_activity?.[stage]||item.run?.steps?.[stage];
+     const entry=item.agent_entries?.[stage],handover=entry?.handovers?.at(-1);
+     const jobs=(item.agent_jobs||[]).filter(job=>job.agent===stage).sort((a,b)=>recordStamp(b.updated_at)-recordStamp(a.updated_at));
+-    if(!chat&&!jobs.length&&!hasRoleWork(activity)&&!handover&&(!entry?.first||entry.first.kind==='unknown'))return [];
++    const savedGoal=stage==='brief'&&((item.latest_activity?.event_type==='sourcing_goal_saved'&&item.latest_activity.detail?.mode==='goal_first_v1')||Boolean(item.run?.state?.goal_check?.id));
++    if(!savedGoal&&!chat&&!jobs.length&&!hasRoleWork(activity)&&!handover&&(!entry?.first||entry.first.kind==='unknown'))return [];
+     const events=[];
+     if(hasRoleWork(activity))events.push({...activityState(activity.status),stamp:activity.updated_at||item.updated_at});
+     if(chat)events.push({...conversationState(item,stage,now),...(chat.is_current===false?{label:'Review earlier context',tone:'attention',status:'changed'}:{status:chat.status}),stamp:chat.updated_at||item.updated_at});
+     if(jobs.length)events.push({...activityState(jobs[0].is_current===false?'changed':jobs[0].status),stamp:jobs[0].updated_at});
+     if(handoverReady(item,stage))events.push({...conversationState(item,stage,now),label:handover.requirement_version&&handover.requirement_version!==item.active_requirement_version?'Review earlier handover':'Handover ready',stamp:handover.created_at||item.updated_at});
+     events.sort((a,b)=>recordStamp(b.stamp)-recordStamp(a.stamp));
+-    const state=item.status==='stopped'?{label:'Work stopped',tone:'saved',status:'stopped'}:events[0]||{label:'Ready to continue',tone:'saved'};
++    const state=item.status==='stopped'?{label:'Work stopped',tone:'saved',status:'stopped'}:events[0]||(savedGoal?{label:'Request saved',tone:'saved',status:'saved_goal'}:{label:'Ready to continue',tone:'saved'});
+     const next=state.status==='stopped'?'Review saved work':state.tone==='working'?'View progress':state.status==='needs_detail'?'Answer question':state.status==='changed'?'Review context':state.tone==='attention'?'Review needed':nextCaseAction[stage];
+     return [{item,jobs,state,next,stamp:events[0]?.stamp||item.updated_at}];
+   }).sort((a,b)=>({attention:0,working:1,saved:2}[a.state.tone]-{attention:0,working:1,saved:2}[b.state.tone])||recordStamp(b.stamp)-recordStamp(a.stamp)||String(a.item.id).localeCompare(String(b.item.id)));
+@@ -131,7 +132,7 @@
+   const work=agentCaseWork(cases,stage);
+   const goalEntry=health.goal_first_entry===true;
+   const starter=goalEntry?'':renderAgentNewConversation(stage);
+-  const body=caseOpen?'<div id="agent-new-conversation-slot" hidden></div><div id="agent-existing-case-slot" hidden></div><div id="agent-open-case-slot" class="agent-open-case-slot"></div>':`<div id="agent-new-conversation-slot">${starter}</div>${renderAgentCasePicker(cases,stage)}<div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a case in your work" aria-label="Find a case in your work"></label><span>Updated · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(cases,stage)}</div></div>`;
++  const body=caseOpen?'<div id="agent-new-conversation-slot" hidden></div><div id="agent-existing-case-slot" hidden></div><div id="agent-open-case-slot" class="agent-open-case-slot"></div>':`<div id="agent-new-conversation-slot">${starter}</div>${renderAgentCasePicker(cases,stage)}${goalEntry&&stage==='brief'&&entry==='new'?'':`<div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a case in your work" aria-label="Find a case in your work"></label><span>Updated · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(cases,stage)}</div></div>`}`;
+   return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>cases</dt><dd>${work.length}</dd></div><div><dt>need you</dt><dd>${work.filter(record=>record.state.tone==='attention').length}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${goalEntry?'brief':stage}" aria-controls="${goalEntry?'sourcing-entry-workspace':caseOpen?'agent-new-conversation-slot':'agent-start-message'}">${goalEntry?'+ New sourcing case':'+ Start a task'}</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="agent-existing-case-slot" aria-expanded="false">Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
+ }
+ export function renderAgentPanel(cases, stage, values={}, caseOpen=false,entry='lobby',health={}) {
+--- before/web/src/cases/sourcing-entry.js
++++ web/src/cases/sourcing-entry.js
+@@ -1,5 +1,4 @@
+ import {escapeHtml as e} from '../comparisons/table.js';
+-import {agentAvatar} from '../agents/personas.js';
+ 
+ export const SOURCING_EXAMPLES = [
+   ['An event', 'Find a caterer for a 200-person breakfast in Abu Dhabi. Include vegetarian options and on-site service.'],
+@@ -9,6 +8,6 @@
+ 
+ export function renderGoalEntry(values={}) {
+   return `<div class="brief-chat-top"><span>New conversation</span><button type="button" class="text-button" data-entry-cases>Your cases</button></div>
+-    <section class="brief-entry-thread" role="log" aria-label="Sourcing Brief conversation"><article class="brief-entry-welcome">${agentAvatar('brief',values,'brief-entry-avatar')}<div><span class="brief-chat-author">Sourcing Brief Agent</span><h2 id="brief-entry-heading">Tell me what you need to source.</h2><p>A product, a service or an outcome. Start with what you know.</p></div></article><div class="brief-entry-examples" aria-label="Example messages">${SOURCING_EXAMPLES.map(([label,text])=>`<button type="button" data-entry-example="${e(text)}">${e(label)}</button>`).join('')}</div></section>
++    <section class="brief-entry-thread" role="log" aria-label="Sourcing Brief conversation"><article class="brief-entry-welcome"><div><span class="brief-chat-author">Sourcing Brief Agent</span><h2 id="brief-entry-heading">Tell me what you need to source.</h2><p>A product, a service or an outcome. Start with what you know.</p></div></article><div class="brief-entry-examples" aria-label="Example messages">${SOURCING_EXAMPLES.map(([label,text])=>`<button type="button" data-entry-example="${e(text)}">${e(label)}</button>`).join('')}</div></section>
+     <form id="goal-start-form" class="brief-entry-form brief-chat-composer"><label class="sr-only" for="goal-input">Message Sourcing Brief Agent</label><textarea id="goal-input" name="goal" aria-describedby="brief-keyboard-help" required minlength="3" maxlength="10000" rows="2" placeholder="Message Sourcing Brief Agent…"></textarea><div class="goal-entry-footer"><label class="goal-file-label">＋ Attach<input name="files" type="file" multiple aria-label="Optional sourcing documents" aria-describedby="entry-file-help"></label><button class="button button-primary brief-chat-send" type="submit" aria-label="Send request">Send <span aria-hidden="true">↑</span></button></div><span id="brief-keyboard-help" class="sr-only">Enter sends your message. Shift+Enter adds a new line.</span><span id="entry-file-help" class="sr-only">Up to 8 optional documents, 25 MB each. Sending your first message creates a sourcing case.</span><p class="brief-entry-files" data-entry-files aria-live="polite"></p><p class="form-error" role="alert" hidden></p></form>`;
+ }
+--- before/web/src/cases/goal-first.js
++++ web/src/cases/goal-first.js
+@@ -215,6 +215,11 @@
+       onWork('Loading the saved result',data.id);clean(form);await refresh();
+     });return true;
+   }
++  function reviewLimits(){
++    const data=current();if(!data?.goal_first||isBusy?.()||isDirty?.())return false;
++    editorBasis=structuredClone(data);activeFact=null;
++    editor.innerHTML=`<form id="goal-limits-form"><header><h2>Working limits</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close limits">×</button></header><p>Review the exact permitted work and finite operating allowance. Purchase budget is separate.</p><label class="goal-check"><input name="allowed_action" type="checkbox" value="draft_rfq" ${(data.mandate.allowed_actions||[]).includes('draft_rfq')?'checked':''}>Prepare quotation drafts</label><label class="goal-check"><input name="allowed_action" type="checkbox" value="compare_offers" ${(data.mandate.allowed_actions||[]).includes('compare_offers')?'checked':''}>Compare offers</label><label>Operating allowance · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(data.mandate.operating_budget||'0')}"></label><label>Qualified suppliers · target<input name="minimum_qualified_suppliers" type="number" min="1" max="20" required value="${data.completion.minimum_qualified_suppliers??''}"></label><label>Comparable offers · target<input name="minimum_comparable_quotes" type="number" min="1" max="20" required value="${data.completion.minimum_comparable_quotes??''}"></label><input type="hidden" name="max_follow_ups" value="0"><input type="hidden" name="max_negotiation_rounds" value="0"><label>Reason<input name="reason" required minlength="3" maxlength="500"></label><button class="button button-primary" type="submit">Save reviewed limits</button>${errorLine}</form>`;showEditor();return true;
++  }
+   async function click(event){
+     if(event.target.closest('[data-goal-conflict]')){await reviewConflict(event.target.closest('form'));return true;}
+     const button=event.target.closest('[data-goal-action],[data-goal-view],[data-goal-fact],[data-goal-source],[data-goal-proposal],[data-goal-reply]');if(!button)return false;
+@@ -236,10 +241,7 @@
+       editorBasis=structuredClone(data);activeFact=null;
+       editor.innerHTML=`<form id="goal-recovery-form"><header><h2>Review interrupted preparation</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close recovery">×</button></header><p>The prior execution owner has exited. This retires the unavailable proposal. Original usage and uncertain charges remain recorded; no model request is replayed.</p><label>Recovery reason<textarea name="reason" minlength="10" maxlength="500" required rows="3"></textarea></label><button class="button button-primary" type="submit">Retire interrupted preparation</button>${errorLine}</form>`;showEditor();return true;
+     }
+-    if(button.dataset.goalAction==='limits'){
+-      editorBasis=structuredClone(data);activeFact=null;
+-      editor.innerHTML=`<form id="goal-limits-form"><header><h2>Working limits</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close limits">×</button></header><p>Review the exact permitted work and finite operating allowance. Purchase budget is separate.</p><label class="goal-check"><input name="allowed_action" type="checkbox" value="draft_rfq" ${(data.mandate.allowed_actions||[]).includes('draft_rfq')?'checked':''}>Prepare quotation drafts</label><label class="goal-check"><input name="allowed_action" type="checkbox" value="compare_offers" ${(data.mandate.allowed_actions||[]).includes('compare_offers')?'checked':''}>Compare offers</label><label>Operating allowance · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(data.mandate.operating_budget||'0')}"></label><label>Qualified suppliers · target<input name="minimum_qualified_suppliers" type="number" min="1" max="20" required value="${data.completion.minimum_qualified_suppliers??''}"></label><label>Comparable offers · target<input name="minimum_comparable_quotes" type="number" min="1" max="20" required value="${data.completion.minimum_comparable_quotes??''}"></label><input type="hidden" name="max_follow_ups" value="0"><input type="hidden" name="max_negotiation_rounds" value="0"><label>Reason<input name="reason" required minlength="3" maxlength="500"></label><button class="button button-primary" type="submit">Save reviewed limits</button>${errorLine}</form>`;showEditor();return true;
+-    }
++    if(button.dataset.goalAction==='limits')return reviewLimits();
+     await run(button,null,async()=>{
+       if(button.dataset.goalAction==='prepare'){
+         if(data.brief_assistance?.can_send===true)await prepare();
+@@ -252,5 +254,5 @@
+     });return true;
+   }
+   const change=event=>{if(event.target.name==='fact'&&event.target.form?.id==='goal-confirm-form')updateRequirementReview(event.target.form,current());};
+-  return {start,submit,click,change,closeEditor,clear(){closeEditor();editor.innerHTML='';startKey=key();savedId=null;entrySignature=null;uploadResults=[];activeFact=null;editorBasis=null;fileKeys.clear();}};
++  return {start,submit,click,change,closeEditor,reviewLimits,clear(){closeEditor();editor.innerHTML='';startKey=key();savedId=null;entrySignature=null;uploadResults=[];activeFact=null;editorBasis=null;fileKeys.clear();}};
+ }
+--- before/web/src/cases/goal-first.css
++++ web/src/cases/goal-first.css
+@@ -152,17 +152,17 @@
+ .goal-fact-options {padding:8px 0}.goal-fact-options[open] {display:grid;gap:12px}
+ .goal-case-return {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+ .goal-case-return span {color:var(--muted);font-size:11px}
+-/* Entry uses the same width, reading rhythm and docked composer as a saved case. */
+-#sourcing-entry-workspace {width:min(100%,860px);height:calc(100dvh - 170px);min-height:450px;margin:0 auto;display:flex;flex-direction:column;padding:12px 14px 0;box-sizing:border-box}
++/* New and saved Brief conversations stay inside the same specialist canvas. */
++#sourcing-entry-workspace {width:100%;height:500px;min-height:360px;margin:0;display:flex;flex-direction:column;padding:12px 0 0;box-sizing:border-box}
+ #sourcing-entry-workspace[hidden] {display:none!important}
+ .brief-chat-top {display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--goal-muted);padding:0 0 16px;border-bottom:1px solid var(--goal-line)}
+ .brief-chat-top .text-button {border:0;background:transparent;color:var(--goal-navy);font-size:12px;text-decoration:none;padding:6px 0}
+-.brief-entry-thread {flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:30px 36px}
++.brief-entry-thread {flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-start;padding:26px 12px;overflow:auto}
+ .brief-entry-welcome {display:flex;align-items:center;gap:18px}
+ .brief-entry-avatar {width:58px;height:68px;object-fit:contain;align-self:center}
+-.brief-entry-welcome h2 {color:var(--goal-navy);font-size:26px;line-height:1.3;letter-spacing:-.5px;margin:5px 0 10px}
++.brief-entry-welcome h2 {color:var(--goal-navy);font-size:18px;line-height:1.4;margin:5px 0 10px}
+ .brief-entry-welcome p {font-size:14px;line-height:1.6;color:var(--goal-muted);margin:0}
+-.brief-entry-examples {display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0 76px}
++.brief-entry-examples {display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 0}
+ .brief-entry-examples button {border:1px solid var(--goal-line);background:transparent;border-radius:4px;color:var(--goal-navy);padding:8px 12px;font-size:12px}
+ .brief-entry-examples button:hover {background:var(--goal-surface);border-color:var(--goal-action)}
+ .brief-entry-form {flex:none;display:grid;gap:6px;border:1px solid var(--goal-line);border-radius:6px;background:var(--goal-surface);padding:12px 14px;margin-bottom:12px}
+@@ -178,6 +178,14 @@
+ @media (max-width:1250px) {
+   .goal-workspace {height:calc(100dvh - 210px)}
+   .brief-entry-thread {padding:25px 16px}
+-  .brief-entry-welcome h2 {font-size:24px}
++  .brief-entry-welcome h2 {font-size:18px}
+ }
++.agent-open-case-slot #case-workspace.goal-mode #tab-content {padding:0!important}
++html[data-visual-style] .editorial-v2 .agent-open-case-slot #tab-content .agent-workspace.brief-chat-workspace {height:100%;min-height:0;grid-template-rows:auto auto minmax(0,1fr)}
++html[data-visual-style] .agent-open-case-slot #tab-content .brief-chat-workspace .goal-main {display:flex;flex-direction:column;padding:12px 0 0;border:0;background:transparent}
++.agent-open-case-slot .brief-chat-workspace .goal-chat-thread {padding:0 8px 16px}
++.agent-open-case-slot .brief-chat-workspace .goal-composer {padding:10px 0 0}
++.agent-open-case-slot #tab-content:has(>.goal-case-return) {display:flex;flex-direction:column}
++.agent-open-case-slot #tab-content>.goal-case-return {flex:none}
++html[data-visual-style] .agent-open-case-slot #tab-content:has(>.goal-case-return)>.agent-workspace {flex:1;min-height:0;height:0!important}
+ .brief-change-counts{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 8px!important;color:var(--goal-muted);font-size:11px!important}
+--- before/web/tests/helpers/historical-files.js
++++ web/tests/helpers/historical-files.js
+@@ -17,6 +17,8 @@
+ const containers=new Map(),payloads=new Map();
+ // These formerly unchanged inputs now have a navigation successor.
+ const retainedInputs={
++  // Inline navigation extends the current DOM harness; dated evidence keeps its original input.
++  'web/tests/search-review-fixes.test.js': {file: 'docs/history/governance/implementation/agent-inline-navigation-2026-10-27/before/web/tests/search-review-fixes.test.js', sha256: 'abbf0b48474835b78164091a3c81af557b000a2039138c9ba3b1e99ca11af776'},
+   'web/tests/usage-analyst.test.js': {file: 'docs/history/governance/implementation/brief-completion-lifecycle-2026-10-27/before/web/tests/usage-analyst.test.js', sha256: '0a7bcc453e9287ee12e6be9e921cc9df38ac1c448e999711e9921e797471a034'},
+   // Completed Brief accounting has an approved successor; dated audits retain their exact inputs.
+   'backend/src/saqr/storage/model_usage.py': {file: 'docs/history/governance/implementation/brief-completion-lifecycle-2026-10-27/before/backend/src/saqr/storage/model_usage.py', sha256: 'fcecb4693e557b283c8c944c7de34d6fe72989f3f8411125e597942751b78c4e'},
+--- before/docs/architecture.md
++++ docs/architecture.md
+@@ -42,7 +42,7 @@
+ 
+ All goal-first new-case actions resolve to the same persistent Sourcing Brief chat (`?view=desk&agent=brief&entry=new`). The first message creates the case; there is no separate create-brief form or action. The request and optional File objects remain mounted during ordinary navigation and background Command refresh. Entry creation keeps the native request receipt/key and upload settlement barrier; the saved case opens directly at `agent-brief`, without a launch dialog or nested Command agent lobby. Ordinary Brief selection keeps the shared specialist lobby and its saved cases; New sourcing opens the chat. Other new-mode specialists also open in the same standalone case shell; legacy embedding stays unchanged.
+ 
+-The fresh-case UX successor uses one conversation column and one persistent Send composer. Its shared specialist header, portrait, safe message renderer and composer match the other agents. The **Brief & case details** control opens the single inline region for editable facts, exact sources, limits, pause/stop, history and same-case specialists. Closing it restores the chat reading position. Brief facts appear as a readable summary; native exact requirement confirmation remains in the conversation. Research scope is a deliberate secondary action, rather than an expanded prompt competing with Brief preparation. Partial/errors/paused/stopped states remain explicit; no supplier count becomes readiness.
++The fresh-case UX successor uses one conversation column and one persistent Send composer. The shared agent canvas now also mounts the unsaved first-message host and goal-first saved cases. New sourcing remains inside Brief’s panel with its specialist header and five-role navigation; the original form node is parked before panel replacement, preserving draft text and file selections through polling and same-tab navigation. Selecting New sourcing again focuses that draft. Brief’s case list includes a native saved goal before model work exists, labelled Request saved from exact goal-save/check metadata; this creates no work or authority. Legacy overview links normalize goal-first cases to Brief; specialist switches keep the case identity. AI setup uses native same-tab Settings or the actual inline limits editor, with existing navigation guards. Its shared specialist header, portrait, safe message renderer and composer match the other agents. The **Brief & case details** control opens the single inline region for editable facts, exact sources, limits, pause/stop, history and same-case specialists. Closing it restores the chat reading position. Brief facts appear as a readable summary; native exact requirement confirmation remains in the conversation. Research scope is a deliberate secondary action, rather than an expanded prompt competing with Brief preparation. Partial/errors/paused/stopped states remain explicit; no supplier count becomes readiness.
+ 
+ Missing data permission is an inline review step, not a failed preparation. Initial creation checks local setup before asking for synthesis. The Data Owner's **Allow and prepare brief** or **Allow and reply** action names one current snapshot, service, task and one-hour duration, saves the existing native approval, rechecks current case/service/source/control/input state, then invokes exactly that requested accounted action. No pure approval is treated as execution intent. Changed data, revoked rights, held capacity and uncertain work still block; there is no automatic retry. Legacy/other-role AI setup retains its existing dialog. Consent, notes and exact confirmation are compact inline choices. Busy state holds forms while keeping the conversation readable. A short work trail advances only at observed frontend save/approval/state-check/request/result boundaries; its elapsed clock invents no model reasoning or token stream. It stays with this browser operation, not a durable execution log. Completed steps collapse; failed native outcomes retain an attention label and exact diagnostics behind a disclosure. [Fresh walkthrough, preserved sources and verification](history/governance/implementation/brief-fresh-chat-2026-10-27/REPORT.md).
+ 
+--- before/docs/implementation-status.md
++++ docs/implementation-status.md
+@@ -25,6 +25,10 @@
+ ## Brief JSON and usage successor · 27 October
+ 
+ The user requested autonomous repair of malformed replies and missing usage, followed by a fresh one-chat example. The [successor record](history/governance/implementation/brief-json-usage-2026-10-27/REPORT.md) owns its exact scope, activation, observed provider results and verification. The first JSON-mode candidate returned reported usage but exhausted its output limit and was withheld. New preparation v4/advisory v3 use complete declared JSON records and a terminal streaming usage event; complete local/native validation, unchanged 120-second/4096-token bounds and accounting remain binding. Prior unknowns and failed attempts remain historical evidence. No independent quality, retrospective token totals or live-action authority follows from this software change. The fresh PR-036 walkthrough completed preparation, exact confirmation of two supplier requirements, a summary and the formerly failing two-bullet pattern. All five attempts (including two rejected candidates) reported usage: 12,001 input and 11,803 output tokens. Final runtime is accepting at version 92, configuration 12 unchanged, with 160 matching source pins and all live gates disabled. **2,095 backend, 777 web and 23 documentation tests pass.** All 241 prior budget rows, 35 prior cases, nine prior working briefs and original observed/unknown usage remain preserved; two model rows retain only true-owner-exit lifecycle changes. The temporary final-only observer is disabled.
++
++## Inline agent navigation · 27 October
++
++The detached first-message page and goal-first saved-case exclusion from the shared agent canvas have been replaced by inline Brief creation and same-case specialist navigation. Internal AI setup destinations use native same-tab Settings/limits; draft text and files survive panel replacement. [Scope, link audit and browser verification](history/governance/implementation/agent-inline-navigation-2026-10-27/REPORT.md) records all five agent routes, preserved drafts/history, same-panel PR-040 creation and saved-request Continue, 792 web/23 documentation checks, and zero new model requests. No model/accounting, runtime, source permission or live-action gate changes.
+ 
+ ## Brief completion lifecycle · 27 October
+ 
+--- before/docs/runbook.md
++++ docs/runbook.md
+@@ -87,6 +87,8 @@
+ 
+ Target-host restore and rollback rehearsal is still pending; existing local fixture checks do not establish it.
+ 
++**Agent navigation:** New sourcing opens the first-message composer inside the Brief agent panel. Other specialist new-case controls lead to Brief in that same canvas; existing-case links keep the selected role and case. Your cases returns to Brief’s saved-work list, including a new native goal labelled Request saved before any AI work exists. Agent switching and Back/Forward retain the unsent entry node and selected files. Internal AI setup opens native same-tab Settings or the inline limits editor; opening these controls grants no permission or execution.
++
+ **Completed Brief marked interrupted:** current preparation saves its terminal model outcome atomically with the native working result. During normal receipt recovery, an older missing acknowledgement can be corrected only when the saved preparation, exact command/version/success audit and original verified returned receipt match the same case, operation, actor, owner, role and task, and the original execution owner has exited. The correction appends a native audit entry preserving the previous status/error/interruption time. Original quantities, unknown usage, financial reservations, timestamps and receipt files stay intact. Usage Analyst → Inspect call explains this verified correction. This is application completion evidence, not billing evidence, supplier qualification or permission to retry. Pending, stale, failed, mismatched and unproven outcomes retain their existing recovery path. Never repair these labels with blanket SQL updates or invented totals.
+ 
+ ## Failure handling
+--- before/web/src/agents/guide-content.js
++++ web/src/agents/guide-content.js
+@@ -30,7 +30,7 @@
+     method: [['Read the request', 'Use the buyer’s words and any permitted supporting documents.'], ['Identify missing decisions', 'Ask about details that would materially change the purchase.'], ['Prepare the brief', 'Propose clear requirements, deliverables and supplier questions.'], ['Buyer confirms', 'Save the confirmed version before dependent sourcing work.']],
+     returns: [['Material ambiguity', 'Ask the buyer; a model suggestion cannot become a confirmed fact.'], ['Changed requirement', 'Save the new confirmed version and repeat the checks that depend on it.']],
+     boundary: 'The buyer confirms the purchasing need and authority. Interpreted wording cannot silently change either.',
+-    built: 'New sourcing stays in one Brief conversation: the first Send creates the case, with optional documents. The shared specialist header, portrait, messages and composer match the other agents. Exact AI-use review and its explicit prepare/reply action appear as compact inline choices. A subtle work trail shows real save/approval/check/request/result events and elapsed time, without simulated model reasoning. Brief & case details opens sources, manual edits, working limits and other specialist tools in one inline region; the main chat has one persistent Send composer. Confirmation shows additions, changes and removals for the exact checked requirements before saving. Known unambiguous location and purchase-budget context carries into later controls; conflicting values require review and create no authority. Mixed text and lists remain readable in the same chat. Confirmation stays explicit, and a rejected proposal remains visible. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. New goal-first Brief requests use streamed IFM complete JSON records with an exact end marker and explicit terminal usage reporting; the full strict contract is still validated locally, with a finite 120-second deadline and a 4096-token output ceiling. Usage stays unknown if the provider omits totals; earlier unknown reservations are preserved. Completed Brief preparation and its terminal model outcome save together. An older restart label can be corrected only from the exact committed preparation, command/version/audit, verified original usage receipt and exited execution owner. The original interruption history, usage and charges remain recorded; this grants no retry or sourcing authority. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage.',
++    built: 'New sourcing stays in one Brief conversation: the first Send creates the case, with optional documents. The unsaved composer and saved case remain in the shared agent panel, retaining its header and five-role navigation. Unsent wording and selected files survive panel refresh and same-tab navigation. Your cases includes a newly saved goal before AI preparation, labelled Request saved without claiming completed work. Other specialists create new cases through Brief and open existing cases in their own role. AI setup links use native same-tab Settings or inline working limits. The shared specialist header, portrait, messages and composer match the other agents. Exact AI-use review and its explicit prepare/reply action appear as compact inline choices. A subtle work trail shows real save/approval/check/request/result events and elapsed time, without simulated model reasoning. Brief & case details opens sources, manual edits, working limits and other specialist tools in one inline region; the main chat has one persistent Send composer. Confirmation shows additions, changes and removals for the exact checked requirements before saving. Known unambiguous location and purchase-budget context carries into later controls; conflicting values require review and create no authority. Mixed text and lists remain readable in the same chat. Confirmation stays explicit, and a rejected proposal remains visible. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. New goal-first Brief requests use streamed IFM complete JSON records with an exact end marker and explicit terminal usage reporting; the full strict contract is still validated locally, with a finite 120-second deadline and a 4096-token output ceiling. Usage stays unknown if the provider omits totals; earlier unknown reservations are preserved. Completed Brief preparation and its terminal model outcome save together. An older restart label can be corrected only from the exact committed preparation, command/version/audit, verified original usage receipt and exited execution owner. The original interruption history, usage and charges remain recorded; this grants no retry or sourcing authority. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage.',
+     pending: 'Accuracy across independently reviewed, varied purchasing documents remains to be established.',
+     start: ['A purchasing request', 'Buyer wording and permitted supporting documents.'],
+     steps: [
+--- before/web/tests/search-review-fixes.test.js
++++ web/tests/search-review-fixes.test.js
+@@ -19,7 +19,7 @@
+ function navigationHarness(read=async()=>loaded){
+   const nodes=new Map();let focused=null;
+   const node=id=>{
+-    if(!nodes.has(id))nodes.set(id,{id,hidden:false,open:false,innerHTML:'',textContent:'',dataset:{},setAttribute(){},contains(){return false;},close(){this.open=false;},focus(){focused=id;},querySelector(selector){return selector==='[data-record-unavailable]'?node('unavailable-heading'):selector==='span'?node(id+'-span'):null;}});
++    if(!nodes.has(id))nodes.set(id,{id,hidden:false,open:false,innerHTML:'',textContent:'',dataset:{},append(child){child.parentElement=this;},setAttribute(){},contains(){return false;},close(){this.open=false;},focus(){focused=id;},querySelector(selector){return selector==='[data-record-unavailable]'?node('unavailable-heading'):selector==='span'?node(id+'-span'):null;}});
+     return nodes.get(id);
+   };
+   const location={href:'http://localhost/?case=c2&supplier=s2&quotation=missing&view=suppliers'};
+--- /dev/null
++++ web/tests/agent-navigation.test.js
+@@ -0,0 +1,73 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import vm from 'node:vm';
++import {readFileSync} from 'node:fs';
++import {AGENTS,renderAgentLobby,agentCaseWork} from '../src/agents/workspace.js';
++const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
++function harness(nodes={},extra={}){
++ const ctx=vm.createContext({document:{activeElement:null,documentElement:{dataset:{}},getElementById:id=>nodes[id]},window:{scrollTo(){}},history:{state:{}},localStorage:{getItem:()=>null},AGENTS,...extra});
++ vm.runInContext(source+'\nthis.h={state,syncSourcingEntry,parkSourcingEntry,openNewSourcing,inlineAgentCase,mountAgentCase,activateAgentWorkspace,navigateAiSetup,openCase};',ctx);return ctx;
++}
++function parent(){return {children:[],append(node){node.parentElement?.children.splice(node.parentElement.children.indexOf(node),1);this.children.push(node);node.parentElement=this;}};}
++
++test('the same first-message node and selected files survive panel replacement and agent/history navigation',()=>{
++ const home=parent(),slot=parent(),desk={hidden:false},input={value:'Unsent office chair request'},files=[{name:'brief.txt'}];
++ const host={childElementCount:1,input,files};home.append(host);
++ const nodes={'workspace-content':home,'sourcing-entry-workspace':host,'agent-new-conversation-slot':slot,'desk-workspace':desk};const c=harness(nodes);
++ Object.assign(c.h.state,{page:'desk',deskMode:'recorded',deskAgent:'brief',agentEntry:'new',agentRosterVisible:false,health:{goal_first_entry:true}});
++ c.h.syncSourcingEntry();assert.equal(host.parentElement,slot);assert.equal(host.hidden,false);assert.equal(desk.hidden,false);
++ c.h.parkSourcingEntry();const replacement=parent();nodes['agent-new-conversation-slot']=replacement;
++ c.h.syncSourcingEntry();assert.equal(host.parentElement,replacement);assert.equal(host.input,input);assert.equal(host.files,files);
++ c.h.state.deskAgent='research';c.h.syncSourcingEntry();assert.equal(host.parentElement,home);assert.equal(host.hidden,true);
++ c.h.state.deskAgent='brief';c.h.syncSourcingEntry();assert.equal(host.parentElement,replacement);assert.equal(host.input.value,'Unsent office chair request');assert.equal(host.files[0].name,'brief.txt');
++});
++
++test('reselecting New sourcing focuses the existing draft without pushing history or clearing context',()=>{
++ let focused=0;const c=harness({'goal-input':{focus:()=>focused++}});
++ Object.assign(c.h.state,{page:'desk',deskMode:'recorded',deskAgent:'brief',agentEntry:'new',health:{goal_first_entry:true},current:null});
++ const epoch=c.h.state.openEpoch;c.h.openNewSourcing();assert.equal(focused,1);assert.equal(c.h.state.openEpoch,epoch);
++});
++
++test('all five goal-first conversations mount the original case node in the existing agent panel',()=>{
++ const node={id:'saved'},mounted=[];const c=harness({'case-workspace':node,'agent-open-case-slot':{append:n=>mounted.push(n)}});
++ for(const {stage} of AGENTS){Object.assign(c.h.state,{page:'case',tab:'agent-'+stage,current:{id:'same-case',goal_first:{}}});assert.equal(c.h.inlineAgentCase(),true);c.h.mountAgentCase();}
++ assert.equal(mounted.length,5);assert.ok(mounted.every(n=>n===node));c.h.state.portfolioContext={page:'cases'};assert.equal(c.h.inlineAgentCase(),false);
++});
++
++test('switching specialist badges keeps the goal-first case identity without opening another window',async()=>{
++ const calls=[];const c=harness({}, {calls});vm.runInContext("openCase=async(id,tab)=>calls.push([id,tab]);",c);
++ for(const {stage} of AGENTS.filter(a=>a.stage!=='brief')){Object.assign(c.h.state,{page:'case',tab:'agent-brief',deskAgent:'brief',deskMode:'recorded',current:{id:'same-case',goal_first:{}}});await c.h.activateAgentWorkspace(stage,'badge');}
++ assert.deepEqual(JSON.parse(JSON.stringify(calls)),AGENTS.filter(a=>a.stage!=='brief').map(a=>['same-case','agent-'+a.stage]));
++});
++
++test('all new-case buttons target Brief in the same panel while existing-case selectors retain their specialist',()=>{
++ for(const {stage} of AGENTS){const html=renderAgentLobby([],stage,{}, {goal_first_entry:true});assert.match(html,/data-agent-new="brief"/);assert.match(html,new RegExp(`data-agent-existing="${stage}"`));assert.match(html,/id="agent-new-conversation-slot"/);assert.doesNotMatch(html,/<dialog|target="_blank"/);}
++ const newBrief=renderAgentLobby([],'brief',{}, {goal_first_entry:true},{entry:'new'});assert.match(newBrief,/id="agent-start-heading"/);assert.doesNotMatch(newBrief,/id="agent-conversation-search"|agent-saved-cases/);
++});
++
++test('AI setup destinations use same-tab native settings and the actual goal-first limits editor',async()=>{
++ const calls=[];const c=harness({}, {calls});vm.runInContext("openCase=async(id,tab)=>{calls.push(['case',id,tab]);state.tab=tab;};openSettings=async(...args)=>calls.push(['settings',...args]);goalFirst={reviewLimits:()=>calls.push(['inline-limits'])};",c);
++ c.h.state.current={id:'saved-case',goal_first:{}};c.h.state.dirty=false;await c.h.navigateAiSetup('budget');await c.h.navigateAiSetup('integrations');await c.h.navigateAiSetup('operations');
++ assert.deepEqual(JSON.parse(JSON.stringify(calls)),[['case','saved-case','agent-brief'],['inline-limits'],['settings','administration',true,'saved-case','integrations'],['settings','administration',true,'saved-case','operations']]);
++ calls.length=0;c.h.state.current={id:'legacy'};await c.h.navigateAiSetup('budget');assert.deepEqual(JSON.parse(JSON.stringify(calls)),[['case','legacy','authority']]);
++});
++
++test('cancelled navigation never opens the limits editor over unsaved work',async()=>{
++ let opened=0;const c=harness({}, {called:()=>opened++});vm.runInContext('openCase=async()=>{};goalFirst={reviewLimits:called};',c);Object.assign(c.h.state,{current:{id:'saved',goal_first:{}},tab:'agent-research',dirty:true});await c.h.navigateAiSetup('budget');assert.equal(opened,0);
++});
++
++test('legacy overview links normalize a goal-first case to its same-canvas Brief conversation',async()=>{
++ const nodes={'workspace-title':{setAttribute(){}}};const c=harness(nodes,{api:{getCase:async id=>({id,goal_first:{}}),getKnowledge:async()=>({candidates:[]})}});
++ vm.runInContext("canNavigate=()=>true;showPage=page=>state.page=page;renderCase=()=>{};updateUrl=()=>{};refreshCases=async()=>{};focusAgentWorkspace=()=>{};",c);
++ await c.h.openCase('saved-case','desk');assert.equal(c.h.state.tab,'agent-brief');assert.equal(c.h.inlineAgentCase(),true);assert.equal(c.h.state.current.id,'saved-case');
++});
++
++
++test('a native saved goal stays linked from Brief before AI work without inventing a run or legacy assignment',()=>{
++ const base={id:'saved-goal',title:'Office chairs',status:'active',updated_at:'2026-10-27T18:00:00Z'};
++ for(const proof of [{latest_activity:{event_type:'sourcing_goal_saved',detail:{mode:'goal_first_v1'}}},{run:{status:'queued',stage:'brief',steps:{},state:{goal_check:{id:'native-check'}}}}]){
++  const record={...base,...proof};const work=agentCaseWork([record],'brief');assert.equal(work.length,1);assert.equal(work[0].state.label,'Request saved');assert.equal(work[0].state.tone,'saved');assert.equal(work[0].next,'Continue brief');
++  for(const role of AGENTS.filter(a=>a.stage!=='brief'))assert.equal(agentCaseWork([record],role.stage).length,0);
++ }
++ for(const record of [base,{...base,latest_activity:{event_type:'case_created',detail:{}}},{...base,latest_activity:{event_type:'sourcing_goal_saved',detail:{mode:'unknown'}}}])assert.equal(agentCaseWork([record],'brief').length,0);
++});

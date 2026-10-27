@@ -57,7 +57,7 @@ test('research architecture preserves both search methods, actual ordering, opti
 
 test('Settings shares the same architecture content while keeping existing role permissions',()=>{
   const allowed=renderSettingsCenter({section:'architecture',roles:['data_owner'],academic:{}});
-  assert.ok(allowed.includes(renderAgentGuide({group:'team',mode:'architecture',headingLevel:3})));
+  assert.ok(allowed.includes(renderAgentGuide({group:'team',mode:'architecture',headingLevel:3,combined:true})));
   for(const roles of [[],['buyer'],['operator'],['workspace_admin']]){
     const denied=renderSettingsCenter({section:'architecture',roles});assert.match(denied,/Permission required/);assert.doesNotMatch(denied,/agent-guide-title/);
   }

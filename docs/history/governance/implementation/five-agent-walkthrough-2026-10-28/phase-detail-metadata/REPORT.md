@@ -1,0 +1,5 @@
+# Detail metadata audit and repair
+
+Manual fact revisions now preserve the complete prior requirement metadata before replacing the edited key, label, value, requirement status, rule and type. Units, weighting, numeric tolerance and validity no longer vanish silently. A source-attributed requirement requires an explicit inline choice: retain the recorded attribution after reviewing its applicability, or replace it with the new buyer statement while keeping earlier versions. Incompatible numeric tolerance is rejected before any statement or patch write. Unknown/context roles still remove their supplier requirement intentionally.
+
+The focused round-trip regression verifies changed values with exact retained metadata, source-choice enforcement, deliberate source replacement, unchanged originals and incompatible tolerance rejection. The complete current Brief/inline suite passed. Concurrent page-scroll changes in the shared file are separately audited in phase-page-scroll; the exact predecessor remains preserved here. No native or model action occurred during this repair.

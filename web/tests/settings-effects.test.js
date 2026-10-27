@@ -56,12 +56,24 @@ test('system reduced motion remains effective when the personal switch is off',(
   h.state.preferences.values.assistant='rami';h.applyPersonalSettings();assert.equal(h.state.person,'rami');
 });
 
-test('connection screens distinguish replay and sandbox from a live adapter',()=>{
+test('connection screens distinguish replay and sandbox from provider configuration',()=>{
   const administration={integrations:{model:{configured:true,active:true},search:{provider:'replay',active:true},mailbox:{provider:'sandbox',active:false}},permissions:[]};
   const html=renderSettingsCenter({active:'administration',section:'integrations',roles:['workspace_admin'],administration});
   assert.match(html,/Replay only/);assert.match(html,/Recorded fixtures only/);
   assert.match(html,/Sandbox only/);assert.match(html,/Local correspondence only/);
-  assert.match(html,/Available/);assert.doesNotMatch(html,/Setup required/);
+  assert.match(html,/>Configured</);assert.doesNotMatch(html,/>Available<|>Unavailable<|Runtime adapter available/);
+});
+
+test('Settings connection cards describe setup without claiming a service probe or permission',()=>{
+  for(const section of ['overview','integrations']){
+    const administration={integrations:{model:{configured:true,active:true},search:{provider:'supplier_index',active:true},mailbox:{provider:'sandbox',active:false}},operations:{external_actions:'disabled'},permissions:[]};
+    const html=renderSettingsCenter({active:'administration',section,roles:['workspace_admin'],administration});
+    assert.ok((html.match(/class="tag ready">Configured</g)||[]).length>=2,section);
+    assert.match(html,/Sandbox only/);assert.doesNotMatch(html,/>Available<|>Unavailable<|Runtime adapter available/);
+    administration.integrations.model={configured:false,active:true};administration.integrations.search.active=false;
+    const unconfigured=renderSettingsCenter({active:'administration',section,roles:['workspace_admin'],administration});
+    assert.ok((unconfigured.match(/class="tag pending">Not configured</g)||[]).length>=2,section);
+  }
 });
 
 test('boot cache applies saved reading size and reduced motion before the first paint',()=>{

@@ -1,0 +1,11 @@
+{
+  "command": "cd backend && uv run pytest ../tests/integration/test_goal_research_deadline.py ../tests/integration/test_goal_research_intake.py ../tests/integration/test_goal_first_workflow.py ../tests/integration/test_research_conversation.py ../tests/integration/test_market_research_loop.py -q",
+  "passed": 59,
+  "failed": 0,
+  "duration_seconds": 31.48,
+  "new_tests": 6,
+  "warning": "Pre-existing Starlette/httpx deprecation",
+  "native_writes": false,
+  "actual_provider_requests": 0,
+  "full_suite_and_activation": "Root coordinates final checks/local reload after source phases."
+}

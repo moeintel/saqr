@@ -1,0 +1,60 @@
+{
+  "browser": "Codex in-app browser",
+  "tab_count": 2,
+  "new_tabs_created": 0,
+  "native_message_submissions": 0,
+  "stages": [
+    {
+      "focus": "agent-start-message",
+      "localCreateCaseControl": false,
+      "primary": "+ New outreach task",
+      "stage": "outreach",
+      "url": "http://127.0.0.1:4310/?view=desk&agent=outreach&entry=new",
+      "existing_case_view": "agent-outreach",
+      "same_existing_case_id": true
+    },
+    {
+      "focus": "agent-start-message",
+      "localCreateCaseControl": false,
+      "primary": "+ New research task",
+      "stage": "research",
+      "url": "http://127.0.0.1:4310/?view=desk&agent=research&entry=new",
+      "existing_case_view": "agent-research",
+      "same_existing_case_id": true
+    },
+    {
+      "focus": "agent-start-message",
+      "localCreateCaseControl": false,
+      "primary": "+ New supplier review",
+      "stage": "qualification",
+      "url": "http://127.0.0.1:4310/?view=desk&agent=qualification&entry=new",
+      "existing_case_view": "agent-qualification",
+      "same_existing_case_id": true
+    },
+    {
+      "focus": "agent-start-message",
+      "localCreateCaseControl": false,
+      "primary": "+ New offer review",
+      "stage": "comparison",
+      "url": "http://127.0.0.1:4310/?view=desk&agent=comparison&entry=new",
+      "existing_case_view": "agent-comparison",
+      "same_existing_case_id": true
+    },
+    {
+      "dialogs": 0,
+      "focus": "goal-input",
+      "primary": "+ New sourcing case",
+      "stage": "brief",
+      "url": "http://127.0.0.1:4310/?view=desk&agent=brief&entry=new",
+      "visibleComposers": 1
+    }
+  ],
+  "final_ui": {
+    "horizontalOverflow": false,
+    "url": "http://127.0.0.1:4310/?view=desk&agent=outreach&entry=new",
+    "visibleComposers": 1,
+    "visibleDialogs": 0
+  },
+  "screenshot": "/Users/moe/.codex/visualizations/2026/10/28/saqr-specialist-actions/outreach-task.png",
+  "brief_screenshot": "/Users/moe/.codex/visualizations/2026/10/28/saqr-specialist-actions/brief-chat.png"
+}

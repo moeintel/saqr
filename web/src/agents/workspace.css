@@ -483,7 +483,7 @@ html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .age
 /* New work unfolds beneath a stable masthead rather than replacing the specialist. */
 .agent-lobby-masthead{position:sticky;top:var(--workspace-header-height,117px);z-index:8;background:var(--paper)}
 .agent-lobby-masthead .agent-lobby-head{margin-bottom:0}
-.agent-lobby-sheet{position:relative;box-sizing:border-box;width:98%;min-width:0;margin:-1px auto 0;padding:0 12px 18px;border:1px solid var(--agent-edge);border-top:0;border-radius:0 0 7px 7px;background:var(--agent-surface);box-shadow:none}
+.agent-lobby-sheet{position:relative;box-sizing:border-box;width:94%;min-width:0;margin:-1px auto 0;padding:0 12px 18px;border:1px solid var(--agent-edge);border-top:0;border-radius:0 0 7px 7px;background:var(--agent-surface);box-shadow:none}
 .agent-conversation-toolbar{padding-top:12px}
 html[data-visual-style] .editorial-v2 .command-agent-panel .agent-new-conversation{display:block;grid-template-columns:none;background:transparent;border:0;border-radius:0;box-shadow:none;gap:0;padding:14px 0 16px;border-bottom:1px solid var(--line);margin:0;min-width:0}
 .agent-new-conversation>header{display:flex;align-items:center;gap:8px;margin-bottom:9px}
@@ -496,7 +496,18 @@ html[data-visual-style] .editorial-v2 .agent-new-conversation .agent-composer-fo
 html[data-visual-style] .editorial-v2 .agent-new-conversation :is(.agent-composer textarea,.agent-starters button){font-size:var(--agent-text-size)}
 .agent-new-conversation button:focus-visible{outline:1px solid var(--agent-detail-accent);outline-offset:3px}
 @keyframes agent-composer-reveal{from{opacity:0;transform:translateY(-5px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
-@media(prefers-reduced-motion:no-preference){html:not(.reduced-motion)[data-visual-style] .editorial-v2 .agent-new-conversation{animation:agent-composer-reveal .28s cubic-bezier(.2,.7,.2,1)!important}}
+/* A persistent, compact composer: Start focuses it; it never unfolds the list. */
+html[data-visual-style] .editorial-v2 .command-agent-panel .agent-start-stable{padding:12px 0;margin:0;animation:none!important}
+.agent-start-stable>header{margin:0 0 7px}
+html[data-visual-style] .editorial-v2 .agent-start-stable h3{font-size:11px;font-weight:500;letter-spacing:.025em;color:var(--muted)}
+html[data-visual-style] .editorial-v2 .agent-start-stable .agent-start-shell{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 14px;border:1px solid var(--agent-edge);border-radius:7px;background:var(--white);box-shadow:none}
+html[data-visual-style] .editorial-v2 .agent-start-stable .agent-start-shell:focus-within{border-color:var(--workspace-brand-accent);outline:2px solid color-mix(in srgb,var(--workspace-brand-accent) 15%,transparent);outline-offset:2px}
+html[data-visual-style] .editorial-v2 .agent-start-stable textarea{flex:1;min-height:26px;max-height:132px;height:26px;padding:2px 0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;outline:none;resize:none;font:400 var(--agent-text-size)/1.6 SaqrIntroSans,Arial,sans-serif}
+.agent-start-stable .chat-send{position:static;display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-height:30px;padding:6px;border:0;border-radius:5px;background:var(--workspace-brand-accent);color:var(--paper)}
+.agent-start-stable .chat-send svg{width:18px;height:18px}
+.command-agent-panel .agent-start-stable .agent-starters{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px!important}
+html[data-visual-style] .editorial-v2 .agent-start-stable .agent-starters button{padding:4px 8px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--muted);font:400 var(--agent-meta-size)/1.5 SaqrIntroSans,Arial,sans-serif;text-align:left}
+html[data-visual-style] .editorial-v2 .agent-start-stable .agent-starters button:hover{border-color:var(--agent-detail-accent);color:var(--ink)}
 
 .agent-conversations-back{font:500 calc(10px + var(--reading-step,0px)*.5)/1.5 SaqrIntroSans,Arial,sans-serif;color:var(--muted);background:none;border:0;padding:5px 0;cursor:pointer}.agent-conversations-back:hover{color:var(--workspace-brand-accent)}
 /* Familiar buyer identity and printed agent replies. */
@@ -543,3 +554,6 @@ html[data-visual-style] #tab-content .agent-workspace .agent-work-column .agent-
 html[data-visual-style] #tab-content .agent-workspace .agent-work-column :is(.agent-setup-note,.agent-method-note){font:400 calc(9.5px + var(--reading-step,0px)*.5)/1.75 SaqrIntroSans,Arial,sans-serif;margin:10px 0 0;color:var(--muted)}
 html[data-visual-style] #tab-content .agent-workspace .agent-work-column .agent-method-source{font:400 calc(8px + var(--reading-step,0px)*.5)/1.6 SaqrIntroSans,Arial,sans-serif;margin:0;padding-top:15px;color:var(--muted)}
 html[data-visual-style] #tab-content .agent-workspace .agent-work-column .agent-method-boundary{font:500 calc(10.5px + var(--reading-step,0px)*.5)/1.7 SaqrIntroSans,Arial,sans-serif;margin:0;color:var(--body)}
+
+/* New-task chat and saved-case selection are distinct views in one canvas. */
+.command-agent-panel[data-entry=new] .agent-conversation-toolbar,.command-agent-panel[data-entry=new] .agent-dashboard-grid{display:none}

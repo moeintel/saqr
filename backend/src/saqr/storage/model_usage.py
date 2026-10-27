@@ -126,6 +126,70 @@ def record_outcome(repository, case_id, data, status, error=None):
        data.get('budget_reservation_id'),data.get('agent'),data.get('task'),data.get('requested_by'),dispatch,fields['usage_state'],fields['usage_flags_json'],utc_now(),utc_now()))
 
 
+def brief_completion_proof(connection, attempt):
+    """Exact committed application evidence; no inference from tokens or a reply."""
+    if (attempt['origin'] != 'case_assistance' or attempt['agent'] != 'brief' or attempt['task'] != 'intake'
+            or attempt['scope_key'] != attempt['case_id'] or attempt['accounting_version'] != 2
+            or not attempt['request_fingerprint'] or not attempt['usage_receipt_sha256']):
+        return None
+    preparation = connection.execute('SELECT * FROM sourcing_preparations WHERE id=? AND case_id=?',
+                                    (attempt['operation_key'], attempt['case_id'])).fetchone()
+    if (not preparation or preparation['status'] != 'succeeded'
+            or preparation['actor_id'] != attempt['requested_by']
+            or not preparation['owner_id'] or preparation['owner_id'] != attempt['execution_owner_id']):
+        return None
+    command_key = 'prepared:' + preparation['id']
+    command = connection.execute('''SELECT result_json FROM working_brief_commands
+        WHERE case_id=? AND actor_id=? AND request_key=? AND kind='patch' ''',
+        (attempt['case_id'], preparation['actor_id'], command_key)).fetchone()
+    try:
+        result = read_json(preparation['result_json'], {})
+        committed = read_json(command['result_json'], {}) if command else {}
+        version = result.get('draft_version')
+        if type(version) is not int or version < 2 or committed.get('draft_version') != version:
+            return None
+    except (ValueError, TypeError, AttributeError):
+        return None
+    if not connection.execute('SELECT 1 FROM working_brief_versions WHERE case_id=? AND version=? AND created_by=?',
+                              (attempt['case_id'], version, preparation['actor_id'])).fetchone():
+        return None
+    if not connection.execute('''SELECT 1 FROM audit_log WHERE case_id=? AND actor=? AND event_type='sourcing_prepared'
+        AND json_extract(detail_json,'$.id')=? AND json_extract(detail_json,'$.status')='succeeded' ''',
+        (attempt['case_id'], preparation['actor_id'], preparation['id'])).fetchone():
+        return None
+    return dict(preparation_id=preparation['id'], command_request_key=command_key, draft_version=version,
+                usage_receipt_sha256=attempt['usage_receipt_sha256'])
+
+
+def finish_preparation_attempt(repository, connection, case_id, preparation_id, status):
+    """Called in the preparation transaction. Never rewrite receipt/usage fields."""
+    from saqr.model_service.receipts import AccountingUnavailable
+    rows = connection.execute("SELECT * FROM model_calls WHERE case_id=? AND operation_key=? AND origin='case_assistance'",
+                              (case_id, preparation_id)).fetchall()
+    if not rows and status != 'succeeded':
+        return  # Setup can fail before a model attempt exists.
+    if len(rows) != 1:
+        raise AccountingUnavailable('Preparation has no unique admitted model attempt')
+    row = dict(rows[0])
+    preparation = connection.execute('SELECT actor_id,owner_id,status FROM sourcing_preparations WHERE id=? AND case_id=?',
+                                     (preparation_id, case_id)).fetchone()
+    if (not preparation or preparation['status'] != status or row['scope_key'] != case_id
+            or row['agent'] != 'brief' or row['task'] != 'intake'
+            or row['requested_by'] != preparation['actor_id'] or row['execution_owner_id'] != preparation['owner_id']):
+        raise AccountingUnavailable('Preparation attempt identity does not match its native work')
+    if status == 'succeeded' and (row['status'] != 'returned' or row['error'] is not None
+                                or not brief_completion_proof(connection, row)):
+        raise AccountingUnavailable('Preparation completion lacks its exact native application proof')
+    if row['status'] != 'returned':
+        return  # A provider failure keeps its original terminal error and accounting.
+    target = 'succeeded' if status == 'succeeded' else 'failed'
+    connection.execute("UPDATE model_calls SET status=?,error=COALESCE(error,?) WHERE id=? AND status='returned'",
+                       (target, None if target == 'succeeded' else 'task_validation_failed', row['id']))
+    repository._audit(connection, case_id, 'Model Service', 'brief_model_outcome_recorded',
+                      dict(attempt_id=row['id'], preparation_id=preparation_id, previous_status=row['status'],
+                           status=target, basis='atomic_preparation_result'))
+
+
 def recover_interrupted(repository):
     """Called under the receipt lock, after replay; never infer usage or resend."""
     from saqr.model_service.lifecycle import owner_has_exited
@@ -237,6 +301,7 @@ def usage_view(repository, *, principal_id=None, development=False, case_id=None
     fields+=',m.accounting_version,m.request_fingerprint,m.provider_request_id,m.provider_response_id,m.http_status,m.provider_outcome,m.usage_receipt_sha256,m.interrupted_at'
     fields+=",(m.status IN ('running','returned') AND m.execution_owner_id IS NULL) recovery_unconfirmed"
     fields+=" ,(SELECT json_extract(a.detail_json,'$.basis') FROM audit_log a WHERE a.id='usage_attribution_'||m.id AND a.event_type='usage_agent_recovered') agent_attribution"
+    fields+=" ,(SELECT json_extract(a.detail_json,'$.basis') FROM audit_log a WHERE a.case_id=m.case_id AND a.event_type='brief_model_outcome_recovered' AND json_extract(a.detail_json,'$.attempt_id')=m.id ORDER BY a.rowid DESC LIMIT 1) application_recovery"
     sums=sums.replace('m.status',effective_status)
     fields=fields.replace('m.status,',effective_status+' status,')
     with repository.database.read_snapshot():

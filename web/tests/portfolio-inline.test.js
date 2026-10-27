@@ -33,7 +33,7 @@ const expansion=app.slice(app.indexOf('async function expandPortfolioRecord('),a
 function harness(fetcher,can=true){
  const state={page:'cases',openEpoch:1,dirty:false,portfolioData:{items:[caseItem,{...caseItem,id:'case-two',case_id:'case-two'}]}};
  let renders=0;
- const context={state,canNavigate:()=>can,inlinePortfolioCase:()=>false,PORTFOLIO_PAGES:new Set(['cases']),renderPortfolioPage:()=>renders++,api:{getCase:fetcher},$:()=>({focus(){},scrollIntoView(){}})};
+ const context={state,canNavigate:()=>can,inlinePortfolioCase:()=>false,PORTFOLIO_PAGES:new Set(['cases']),renderPortfolioPage:()=>renders++,updateUrl(){},api:{getCase:fetcher},$:()=>({focus(){},scrollIntoView(){}})};
  vm.runInNewContext(expansion+'this.expand=expandPortfolioRecord;',context);return {state,expand:context.expand,renders:()=>renders};
 }
 test('declining navigation preserves the existing selection and makes no read',async()=>{

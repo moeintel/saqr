@@ -1,0 +1,44 @@
+{
+  "backend": {
+    "command": "cd backend && uv run pytest",
+    "passed": 2017,
+    "failed": 0,
+    "warnings": 3,
+    "seconds": 682.62,
+    "log": "backend-full-tests.log"
+  },
+  "web": {
+    "check": "passed",
+    "test_passed": 739,
+    "test_failed": 0,
+    "build": "passed",
+    "seconds_tests": 2.337273333,
+    "logs": [
+      "web-syntax.log",
+      "web-full-tests.log",
+      "web-build.log"
+    ]
+  },
+  "warning_scope": [
+    "Existing Starlette/httpx deprecation",
+    "Existing tld codecs.open deprecation",
+    "Existing local transport runpy warning"
+  ],
+  "runtime": {
+    "native_migration": false,
+    "native_restart": false,
+    "native_feature_activation": false,
+    "paid_or_live_tests": false,
+    "external_collection": false,
+    "supplier_messages": false,
+    "purchases": false,
+    "private_external_sharing": false,
+    "deployment": false
+  },
+  "log_sha256": {
+    "backend-full-tests.log": "763847ee85e8b81123594eb2816393f4314e3018bc12362c5e232ae8714daf5c",
+    "web-full-tests.log": "0528f029381d7bfe033d7b64e1ac7bced82c4d053046f52bfc3d2abdd18b3514",
+    "web-syntax.log": "9ffe7df9bf93abd9705913a5cb0e861e1a749ec6bf1e21ed684fc7d33c2b143f",
+    "web-build.log": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+  }
+}

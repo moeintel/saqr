@@ -1,0 +1,17 @@
+{
+  "before": {
+    "command": "node --test web/tests/working-sheet.test.js",
+    "tests": 10,
+    "passed": 8,
+    "failed": 2
+  },
+  "after": {
+    "command": "node --test web/tests/working-sheet.test.js web/tests/agent-workspaces.test.js web/tests/research-experience.test.js",
+    "tests": 42,
+    "passed": 42,
+    "failed": 0
+  },
+  "syntax": "node --check web/src/agents/working-sheet.js",
+  "native_evidence": "Parent observed confirmed_requirement_version2 with four requirements and empty Outreach. Read-only repository.py:1160 and k2-action.js confirm native saved wording is data.drafts with surface/status/supplier identity.",
+  "browser": "Parent owns final saved-page verification; no native/browser operations by this worker."
+}

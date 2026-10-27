@@ -1,0 +1,19 @@
+--- a/web/tests/working-sheet.test.js
++++ b/web/tests/working-sheet.test.js
+@@ -77,11 +77,13 @@
+   'research-inline-inspection':{hidden:true,dataset:{},querySelector:()=>heading},'research-inspection-content':{innerHTML:''},
+   'tab-content':{querySelector:()=>trigger},
+  };
+- const ctx=vm.createContext({document:{getElementById:id=>nodes[id]},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],researchSource:()=>'<h2>Retained source</h2>',CSS:{escape:value=>value}});
++ const window={scrollY:1400,scrollTo(_x,y){this.scrollY=y;}};
++ const ctx=vm.createContext({document:{getElementById:id=>nodes[id]},window,history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],researchSource:()=>'<h2>Retained source</h2>',CSS:{escape:value=>value}});
+  vm.runInContext(source+'\nthis.h={state,openSource,closeAgentSource,openResearchInspection,closeResearchInspection};',ctx);
+- ctx.h.openSource('<h2>Offer source</h2>',trigger);assert.equal(agentScroll.scrollTop,0);ctx.h.closeAgentSource();assert.equal(agentScroll.scrollTop,230);assert.equal(trigger.focused,true);
++ ctx.h.openSource('<h2>Offer source</h2>',trigger);assert.equal(agentScroll.scrollTop,0);window.scrollY=40;ctx.h.closeAgentSource();assert.equal(agentScroll.scrollTop,230);assert.equal(trigger.focused,true);assert.equal(window.scrollY,1400);
+  ctx.h.state.current={research:{state:{sources:[{id:'s1'}]}}};
+- assert.equal(ctx.h.openResearchInspection('s1',null),true);assert.equal(researchScroll.scrollTop,0);ctx.h.closeResearchInspection();assert.equal(researchScroll.scrollTop,180);assert.equal(researchContent.hidden,false);
++ window.scrollY=900;
++ assert.equal(ctx.h.openResearchInspection('s1',null),true);assert.equal(researchScroll.scrollTop,0);window.scrollY=60;ctx.h.closeResearchInspection();assert.equal(researchScroll.scrollTop,180);assert.equal(researchContent.hidden,false);assert.equal(window.scrollY,900);
+ });
+ 
+ test('research sheet explains the saved draft and pending final review',()=>{

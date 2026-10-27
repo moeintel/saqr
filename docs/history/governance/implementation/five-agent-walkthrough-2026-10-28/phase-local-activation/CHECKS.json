@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "backend_exit": 0,
+    "backend_passed": 2197,
+    "web_exit": 0,
+    "web_passed": 857,
+    "build_exit": 0,
+    "syntax_exit": 0,
+    "log_sha256": {
+      "saqr-five-backend-final.log": "150a342f9669612482c268e1e4185ec30af367b51633f7a4d023cfaa3e9c9af5",
+      "saqr-five-final-web.log": "37506d3b4930bf7265ea22aab1aeae804f156c26d1080e2e06e7a46dbc4e22c8",
+      "saqr-five-final-build.log": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "saqr-five-final-check.log": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "native_schema_change": false
+  },
+  "before": {
+    "runtime": 121,
+    "state": "accepting",
+    "active_operations": 0,
+    "writer_leases": {
+      "case_runs": 0,
+      "market_research": 0,
+      "index_jobs": 0,
+      "embedding_builds": 0
+    },
+    "config": 12,
+    "models": 220,
+    "cases": 41,
+    "budgets": 253,
+    "provider_approvals": 21,
+    "all_live_gates": "disabled"
+  },
+  "owner_exit": {
+    "genuine_exited_owner_locks": 3,
+    "backup_integrity": "ok",
+    "restore_copy_integrity": "ok",
+    "foreign_key_errors": 0,
+    "previous_source_hashes_exact": 160,
+    "schema_change": false
+  },
+  "after": {
+    "runtime": 126,
+    "state": "accepting",
+    "active_operations": 0,
+    "writer_leases": {
+      "case_runs": 0,
+      "market_research": 0,
+      "index_jobs": 0,
+      "embedding_builds": 0
+    },
+    "config": 12,
+    "models": 220,
+    "cases": 41,
+    "budgets": 253,
+    "provider_approvals": 21,
+    "all_live_gates": "disabled"
+  },
+  "source_manifest_sha256": "4968018d436f41fc36ca387071c17bd2ceb704bfc44af2f9f56e11bb12214ae4",
+  "http_health": 200
+}

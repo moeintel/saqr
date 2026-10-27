@@ -1,0 +1,336 @@
+--- before/web/src/cases/brief-chat.js
++++ after/web/src/cases/brief-chat.js
+@@ -23,7 +23,7 @@
+   if(onlyPermission&&review?.can_approve) {
+     return `<section class="brief-ai-review" aria-label="Review AI use"><h3>${prepare?'Prepare this brief with AI?':'Use AI for this reply?'}</h3><p class="brief-consent-context">${e(review.provider)} · ${e(review.model)} · This snapshot · 1 hour</p>
+       <form id="${e(formId)}" data-task="${e(task)}" data-source-digest="${e(review.source_digest)}" data-provider-binding="${e(review.provider_binding)}" ${statement?`data-statement="${e(statement.id)}"`:''}>
+-        <details class="brief-review-data"><summary>Review the data and approval note</summary><p>${prepare?'Your original request, saved context, working facts and selected document passages.':'Your request, current brief, saved conversation and permitted case records.'} This case contains ${data.documents?.length||0} documents, ${data.suppliers?.length||0} suppliers, ${data.quotations?.length||0} offers and ${data.evidence?.length||0} evidence records. Changed data needs a fresh review.</p><label>Approval note<textarea name="reason" minlength="30" maxlength="2000" rows="3" required>${e(`Current case request, brief and saved context for ${prepare?'working brief preparation':'one advisory reply'} through ${review.provider}; exact current snapshot only for one hour. No supplier contact, purchase or new collection is authorized.`)}</textarea></label></details>
++        <section class="brief-review-data"><h4>Review the data and approval note</h4><p>${prepare?'Your original request, saved context, working facts and selected document passages.':'Your request, current brief, saved conversation and permitted case records.'} This case contains ${data.documents?.length||0} documents, ${data.suppliers?.length||0} suppliers, ${data.quotations?.length||0} offers and ${data.evidence?.length||0} evidence records. Changed data needs a fresh review.</p><label>Approval note<textarea name="reason" minlength="30" maxlength="2000" rows="3" required>${e(`Current case request, brief and saved context for ${prepare?'working brief preparation':'one advisory reply'} through ${review.provider}; exact current snapshot only for one hour. No supplier contact, purchase or new collection is authorized.`)}</textarea></label></section>
+         <label class="goal-check brief-ai-consent"><input type="checkbox" name="terms" required><span>I have authority to share this data and have reviewed this service’s terms for this use.</span></label>
+         <div class="brief-inline-choices"><button type="submit" class="button button-primary">${prepare?'Allow and prepare brief':'Allow and reply'}</button>${prepare?'<button type="button" class="text-button" data-goal-action="add-fact">Shape it myself</button>':''}</div><small class="brief-inline-help">Only this ${prepare?'preparation':'reply'}. No supplier contact or purchase.</small>${errorLine}
+       </form></section>`;
+@@ -38,7 +38,7 @@
+ function replyBody(turn) {
+   if(!turn.error)return chatText(turn.reply||'Reply pending. Your message is saved.');
+   const invalid=/invalid JSON|invalid reply/i.test(turn.error);
+-  return `<p>${invalid?'The AI reply could not be read safely.':'This reply did not complete.'} Your message and confirmed requirements are saved.</p><details class="brief-review-data"><summary>What happened?</summary><p>${e(turn.error)}</p><p>No answer was applied and no retry starts automatically. Any unknown usage remains recorded.</p></details>`;
++  return `<p>${invalid?'The AI reply could not be read safely.':'This reply did not complete.'} Your message and confirmed requirements are saved.</p><section class="brief-review-data"><h4>What happened?</h4><p>${e(turn.error)}</p><p>No answer was applied and no retry starts automatically. Any unknown usage remains recorded.</p></section>`;
+ }
+ 
+ export async function completeBriefAiStep(api,data,reviewed,isCurrent=()=>true,onWork=()=>{}) {
+@@ -106,7 +106,7 @@
+ function confirmation(g,current,candidates,disabled,nativeVersion) {
+   const needed=candidates.some(f=>f.state!=='confirmed')||candidates.length!==current.length;
+   if(!candidates.length||!needed)return '';
+-  return `<section class="goal-decision brief-confirmation"><span class="eyebrow">YOUR REVIEW · WORKING v${g.draft_version}${g.confirmed_requirement_version?' · CONFIRMED v'+g.confirmed_requirement_version:''}</span><h3>Does this capture what the supplier must provide?</h3><p>Only the checked requirements become the confirmed set.</p><form id="goal-confirm-form" data-draft-version="${g.draft_version}" data-native-version="${nativeVersion}" data-confirmed-version="${g.confirmed_requirement_version??''}">${candidates.map(f=>`<label class="goal-check"><input type="checkbox" name="fact" value="${e(f.id)}" checked ${disabled?'disabled':''}><span><strong>${e(f.label)}</strong><span>${e(shown(f.value))}${f.requirement.unit?' '+e(f.requirement.unit):''}</span></span></label>`).join('')}<div data-confirmation-diff aria-live="polite">${renderRequirementChanges(current,candidates)}</div><p data-confirmation-empty class="small-note" hidden>Select at least one requirement to confirm.</p><button type="button" class="text-button" data-goal-conflict data-stale-review hidden>Review latest saved state</button><details class="brief-review-data"><summary>Add a review note</summary><label>Reason<input name="note" required minlength="3" maxlength="500" value="Reviewed the shown purchasing constraints"></label></details><button class="button button-primary" type="submit" ${disabled?'disabled':''}>Confirm these requirements</button>${errorLine}</form></section>`;
++  return `<section class="goal-decision brief-confirmation"><span class="eyebrow">YOUR REVIEW · WORKING v${g.draft_version}${g.confirmed_requirement_version?' · CONFIRMED v'+g.confirmed_requirement_version:''}</span><h3>Does this capture what the supplier must provide?</h3><p>Only the checked requirements become the confirmed set.</p><form id="goal-confirm-form" data-draft-version="${g.draft_version}" data-native-version="${nativeVersion}" data-confirmed-version="${g.confirmed_requirement_version??''}">${candidates.map(f=>`<label class="goal-check"><input type="checkbox" name="fact" value="${e(f.id)}" checked ${disabled?'disabled':''}><span><strong>${e(f.label)}</strong><span>${e(shown(f.value))}${f.requirement.unit?' '+e(f.requirement.unit):''}</span></span></label>`).join('')}<div data-confirmation-diff aria-live="polite">${renderRequirementChanges(current,candidates)}</div><p data-confirmation-empty class="small-note" hidden>Select at least one requirement to confirm.</p><button type="button" class="text-button" data-goal-conflict data-stale-review hidden>Review latest saved state</button><section class="brief-review-data"><h4>Add a review note</h4><label>Reason<input name="note" required minlength="3" maxlength="500" value="Reviewed the shown purchasing constraints"></label></section><button class="button button-primary" type="submit" ${disabled?'disabled':''}>Confirm these requirements</button>${errorLine}</form></section>`;
+ }
+ 
+ function briefSummary(g,facts) {
+@@ -119,7 +119,7 @@
+   const g=data.goal_first,canControl=g.permissions?.can_control!==false;
+   return `<header><h2>Brief &amp; case details</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close case details">×</button></header><div class="brief-details-body"><section><h3>Brief details &amp; sources</h3>${facts.length?`<dl class="goal-facts">${facts.map(f=>`<div><dt><button type="button" class="text-button" data-goal-fact="${e(f.id)}" aria-label="Edit ${e(f.label)}" ${stopped?'disabled':''}>${e(f.label)}</button><small>${e(f.state)}</small></dt><dd>${e(shown(f.value))}</dd><dd>${source(f)}</dd></div>`).join('')}</dl>`:'<p>Your brief will appear after preparation. You can also add details yourself.</p>'}<button class="text-button" type="button" data-goal-action="add-fact" ${stopped?'disabled':''}>Add a fact or requirement</button><button type="button" class="text-button" data-goal-action="prepare" ${stopped||paused||g.input_state!=='ready'||g.preparations?.[0]?.status==='pending'?'disabled':''}>Prepare a revised proposal</button></section>
+       <section><h3>Case controls</h3><p class="small-note"><strong>${e(status.label)}</strong> ${e(status.detail)}</p><dl class="goal-limits"><div><dt>Authority</dt><dd>${e(g.authority_state==='unconfigured'?'Not set':g.authority_state)}</dd></div><div><dt>Operating allowance</dt><dd>AED ${e(data.operating_budget?.remaining_aed||'0')}</dd></div><div><dt>Purchase budget</dt><dd>${e(g.context_fields?.purchase_budget?.status==='conflict'?'Needs review':shown(g.context_fields?.purchase_budget?.value??null))}</dd></div></dl><div class="goal-form-actions"><button class="text-button" type="button" data-goal-action="limits" ${stopped||!canControl?'disabled':''}>Edit working limits</button><button class="text-button" type="button" data-goal-action="${paused?'resume':'pause'}" ${stopped||!g.controls?.pause?'disabled':''}>${paused?'Resume':'Pause'} work</button><button class="text-button" type="button" data-goal-action="stop" ${stopped||!canControl?'disabled':''}>Stop case</button></div></section>
+-      <section><h3>Continue sourcing</h3><p>Research is a separate next step. Review its scope and finite limits before it can start.</p><div class="goal-form-actions"><button type="button" class="text-button" data-goal-action="scope" ${stopped||paused||!canControl||g.input_state!=='ready'?'disabled':''}>Review research scope</button><button type="button" class="text-button" data-goal-view="suppliers">Suppliers (${data.suppliers?.length||0})</button><button type="button" class="text-button" data-goal-view="decision">Offers (${data.quotations?.length||0})</button><button type="button" class="text-button" data-goal-view="evidence">Evidence (${data.evidence?.length||0})</button></div><details><summary>Your sourcing team</summary><nav class="goal-specialists" aria-label="Specialist tools for this case">${AGENTS.map(a=>`<button type="button" class="text-button" data-goal-view="agent-${e(a.stage)}">${e(a.name)}</button>`).join('')}</nav></details><details><summary>Case history</summary><ol class="goal-history">${(data.activity||[]).slice(0,7).map(a=>`<li>${e(a.event_type.replaceAll('_',' '))}<small>${e(a.created_at)}</small></li>`).join('')}</ol></details></section></div>`;
++      <section><h3>Continue sourcing</h3><p>Research is a separate next step. Review its scope and finite limits before it can start.</p><div class="goal-form-actions"><button type="button" class="text-button" data-goal-action="scope" ${stopped||paused||!canControl||g.input_state!=='ready'?'disabled':''}>Review research scope</button><button type="button" class="text-button" data-goal-view="suppliers">Suppliers (${data.suppliers?.length||0})</button><button type="button" class="text-button" data-goal-view="decision">Offers (${data.quotations?.length||0})</button><button type="button" class="text-button" data-goal-view="evidence">Evidence (${data.evidence?.length||0})</button></div><section class="brief-review-data"><h4>Your sourcing team</h4><nav class="goal-specialists" aria-label="Specialist tools for this case">${AGENTS.map(a=>`<button type="button" class="text-button" data-goal-view="agent-${e(a.stage)}">${e(a.name)}</button>`).join('')}</nav></section><section class="brief-review-data"><h4>Case history</h4><ol class="goal-history">${(data.activity||[]).slice(0,7).map(a=>`<li>${e(a.event_type.replaceAll('_',' '))}<small>${e(a.created_at)}</small></li>`).join('')}</ol></section></section></div>`;
+ }
+ 
+ export function renderBriefDetails(data,status) {
+@@ -144,13 +144,13 @@
+   return `<div class="content-limit agent-workspace agent-brief goal-workspace brief-chat-workspace" data-goal-workspace data-case-id="${e(data.id)}">${renderAgentHeader(data,'brief',preferences,health,{inlineBrief:true})}<section class="goal-main specialist-conversation" aria-label="Sourcing conversation and work"><div id="goal-thread-scroll" class="goal-chat-thread" role="log" aria-label="Brief conversation"><div class="goal-intro"><h2 id="goal-workspace-heading" class="sr-only">Sourcing Brief conversation</h2>${stopped||paused||['partial','blocked','needs_review'].includes(status.status)?`<div class="goal-progress" role="status"><strong>${e(status.label)}</strong><p>${e(status.detail)}</p></div>`:''}</div>
+     ${message(chatText(g.original_goal),{buyer:true,key:'goal:'+data.id})}
+     ${prepared||facts.length?message(briefSummary(g,facts),{key:'brief:'+g.draft_version}):''}
+-    ${preparation?.status==='stale'?`<section class="goal-decision" role="status"><h3>That proposal wasn’t applied.</h3><p>Your saved request and confirmed requirements remain unchanged.</p><details><summary>Preparation details</summary><p>${e(preparation.error||'The native validation or current-state check did not permit this proposal.')}</p></details></section>`:''}
++    ${preparation?.status==='stale'?`<section class="goal-decision" role="status"><h3>That proposal wasn’t applied.</h3><p>Your saved request and confirmed requirements remain unchanged.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||'The native validation or current-state check did not permit this proposal.')}</p></section></section>`:''}
+     ${!stopped&&!paused&&g.input_state==='ready'&&!prepared&&!g.pending_preparation?renderBriefAiStep(data,'intake'):''}
+     ${g.pending_preparation?`<section class="goal-decision"><h3>Preparation needs recovery</h3><p>${g.pending_preparation.owner_exited?'The prior owner has exited. Review native recovery; original usage stays recorded.':'The prior owner has not proven exit. Saved context and usage remain; no request will replay.'}</p><button class="text-button" type="button" data-goal-action="recover" ${g.pending_preparation.can_recover?'':'disabled'}>Review interrupted preparation</button></section>`:''}
+     ${g.input_state!=='ready'?`<section class="goal-decision"><h3>Finish adding your documents</h3><p>Retry failed uploads, or explicitly continue without them.</p><form id="goal-inputs-form">${(data.documents||[]).map(d=>`<div class="goal-check"><label><input type="checkbox" name="document" value="${e(d.id)}" checked><span>${e(d.filename)}<small>${e(d.extraction_status)}</small></span></label>${d.extraction_status==='extracted'?'':`<label><input type="checkbox" name="skip" value="${e(d.id)}"> Skip unreadable file</label>`}</div>`).join('')}<label>Add or retry files<input name="files" type="file" multiple></label><label>Files that could not upload<input name="failed_uploads" placeholder="One filename per line"></label><label class="goal-check"><input type="checkbox" name="continue_without_failed" value="1">Continue without the listed failed or skipped files</label><button class="button button-primary" type="submit">Use these documents</button>${errorLine}</form></section>`:''}
+-    ${preparation?.status==='fallback'?`<div class="brief-preparation-error" role="status"><strong>The last preparation did not produce a usable brief.</strong><p>Your saved request and earlier work are retained.</p><details><summary>Preparation details</summary><p>${e(preparation.error||preparation.result?.notice||'Review the current setup before another deliberate attempt.')}</p></details></div>`:''}
++    ${preparation?.status==='fallback'?`<div class="brief-preparation-error" role="status"><strong>The last preparation did not produce a usable brief.</strong><p>Your saved request and earlier work are retained.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||preparation.result?.notice||'Review the current setup before another deliberate attempt.')}</p></section></div>`:''}
+     ${confirmation(g,data.requirements?.requirements||[],candidates,stopped||paused||g.permissions?.can_control===false,data.active_requirement_version)}
+-    ${q?`<section class="goal-decision"><h3>${e(q.text)}</h3><details class="brief-review-data"><summary>Why this detail?</summary><p>${e(q.reason)}</p></details><small>Needed to ${q.blocks.map(a=>e(actions[a]||a.replaceAll('_',' '))).join(' · ')}.</small><form id="goal-answer-form" data-question="${e(q.id)}" data-version="${q.version}"><label class="sr-only" for="goal-answer">Your answer</label><textarea id="goal-answer" name="answer" rows="2" required maxlength="2000" placeholder="Your answer…" ${stopped?'disabled':''}></textarea><div class="goal-form-actions"><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Save answer</button>${q.deferrable?`<button class="text-button" type="submit" name="defer" value="1" formnovalidate ${stopped?'disabled':''}>Not decided</button>`:''}</div>${errorLine}</form></section>`:''}
++    ${q?`<section class="goal-decision"><h3>${e(q.text)}</h3><section class="brief-review-data"><h4>Why this detail?</h4><p>${e(q.reason)}</p></section><small>Needed to ${q.blocks.map(a=>e(actions[a]||a.replaceAll('_',' '))).join(' · ')}.</small><form id="goal-answer-form" data-question="${e(q.id)}" data-version="${q.version}"><label class="sr-only" for="goal-answer">Your answer</label><textarea id="goal-answer" name="answer" rows="2" required maxlength="2000" placeholder="Your answer…" ${stopped?'disabled':''}></textarea><div class="goal-form-actions"><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Save answer</button>${q.deferrable?`<button class="text-button" type="submit" name="defer" value="1" formnovalidate ${stopped?'disabled':''}>Not decided</button>`:''}</div>${errorLine}</form></section>`:''}
+     <section class="goal-conversation" aria-label="Case conversation">${visibleConversations.map(({statement,turn})=>`${message(chatText(statement.body),{buyer:true,key:statement.id})}${turn?message(replyBody(turn),{key:turn.id,status:turn.error?'error':'',metadata:`${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes</button>`:''}`}):''}`).join('')}</section>
+     ${prepared&&pending&&!stopped&&!paused?renderBriefAiStep(data,'agent_conversation',pending):''}
+     <div class="brief-chat-working" role="status" aria-live="polite" hidden></div>
+--- before/web/src/cases/goal-first.js
++++ after/web/src/cases/goal-first.js
+@@ -40,23 +40,31 @@
+   editor.className='goal-dialog goal-inline-editor';editor.hidden=true;editor.tabIndex=-1;editor.setAttribute('role','region');editor.setAttribute('aria-label','Sourcing case details');
+   let editorReturn=null,editorOwnsDirty=false,editorScroll=null;
+   function showEditor(){
+-    if(editor.hidden){editorReturn=document.activeElement;const thread=document.querySelector('#goal-thread-scroll');if(thread)editorScroll={top:thread.scrollTop,atEnd:thread.scrollHeight-thread.scrollTop-thread.clientHeight<30};}
+     const main=document.querySelector('[data-goal-workspace] .goal-main');
+     if(!main)return;
+-    main.querySelector('.goal-intro').after(editor);editor.hidden=false;
++    const thread=main.querySelector('#goal-thread-scroll'),composer=main.querySelector('#goal-chat-form');
++    if(!thread)return;
++    if(editor.hidden){editorReturn=document.activeElement;if(thread)editorScroll={top:thread.scrollTop,atEnd:thread.scrollHeight-thread.scrollTop-thread.clientHeight<30};}
++    // Switch views without replacing the chat or its unsent inputs.
++    thread.after(editor);thread.hidden=true;if(composer)composer.hidden=true;
++    editor.hidden=false;main.dataset.goalView='details';
++    const back=editor.querySelector('header [data-goal-editor-close]');
++    if(back){back.className='text-button goal-view-back';back.textContent='← Back to chat';back.setAttribute('aria-label','Back to chat');}
+     editorOwnsDirty=Boolean(editor.querySelector('form'));
+     for(const form of main.querySelectorAll('form'))if(!editor.contains(form))form.inert=editorOwnsDirty;
+     onEditing?.(editorOwnsDirty);
+-    main.closest('[data-goal-workspace]')?.querySelector('[data-goal-action="details"]')?.setAttribute('aria-expanded','true');
+-    editor.scrollIntoView({block:'nearest'});editor.focus({preventScroll:true});
++    main.closest('[data-goal-workspace]')?.querySelector('[data-goal-action="details"]')?.setAttribute('aria-current','page');
++    editor.scrollTop=0;editor.focus({preventScroll:true});
+   }
+   function closeEditor(){
+     if(editor.hidden)return;
+-    editor.hidden=true;
+-    for(const form of editor.closest('.goal-main')?.querySelectorAll('form')||[])form.inert=false;
++    const main=editor.closest('.goal-main'),thread=main?.querySelector('#goal-thread-scroll'),composer=main?.querySelector('#goal-chat-form');
++    editor.hidden=true;if(thread)thread.hidden=false;if(composer)composer.hidden=false;
++    if(main)main.dataset.goalView='chat';
++    for(const form of main?.querySelectorAll('form')||[])form.inert=false;
+     if(editorOwnsDirty)onClean?.();editorOwnsDirty=false;
+-    document.querySelector('[data-goal-action="details"]')?.setAttribute('aria-expanded','false');
+-    const thread=document.querySelector('#goal-thread-scroll');if(thread&&editorScroll)thread.scrollTop=editorScroll.atEnd?thread.scrollHeight:editorScroll.top;
++    document.querySelector('[data-goal-action="details"]')?.removeAttribute('aria-current');
++    if(thread&&editorScroll)thread.scrollTop=editorScroll.atEnd?thread.scrollHeight:editorScroll.top;
+     if(editorReturn?.isConnected)editorReturn.focus({preventScroll:true});
+   }
+ 
+@@ -127,7 +135,7 @@
+   }
+   function editFact(fact=null){
+     activeFact=fact;editorBasis=structuredClone(current());
+-    editor.innerHTML=`<form id="goal-fact-form"><header><h2>${fact?'Edit brief detail':'Add to your brief'}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Cancel brief edit">×</button></header><input type="hidden" name="key" value="${e(fact?.key||'fact_'+key().replaceAll('-','').slice(0,16))}"><label>Detail name<input name="label" required maxlength="160" value="${e(fact?.label||'')}" placeholder="For example, guest count or dietary options"></label><label>Detail<input name="value" maxlength="2000" value="${e(fact?.value===null?'':shown(fact?.value??''))}" placeholder="What does the supplier need to provide?"></label><label>Use this as<select name="role">${[['supplier_requirement','Supplier requirement'],['buyer_fact','Buyer context'],['buyer_unknown','Unknown buyer context'],['research_instruction','Research instruction']].map(([v,l])=>`<option value="${v}" ${fact?.role===v?'selected':''}>${l}</option>`).join('')}</select></label><label class="goal-check goal-fact-supplier" ${fact&&fact.role!=='supplier_requirement'?'hidden':''}><input type="checkbox" name="mandatory" ${fact?.requirement?.mandatory!==false?'checked':''}>Must-have supplier requirement</label><label class="goal-check"><input type="checkbox" name="unknown" ${fact?.state==='unknown'?'checked':''}>Not decided yet</label><details class="goal-fact-options"><summary>More options</summary><div class="goal-form-grid"><label>Value type<select name="value_type"><option value="text">Text</option><option value="number" ${typeof fact?.value==='number'?'selected':''}>Number</option><option value="boolean" ${typeof fact?.value==='boolean'?'selected':''}>True / false</option></select></label><label>Matching rule<select name="operator">${['equals','contains','lte','gte','true'].map(v=>`<option value="${v}" ${fact?.requirement?.operator===v?'selected':''}>${{equals:'Equals',contains:'Contains',lte:'At most',gte:'At least',true:'Required true'}[v]}</option>`).join('')}</select></label></div><label>Answer needed for<select name="blocks">${Object.entries(names).filter(([a])=>!['edit_brief','parse_attachment','summarize_attachment'].includes(a)).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label><label>Additional context<textarea name="statement" rows="2" maxlength="4000"></textarea></label></details><p class="small-note">Saved to the working brief. You confirm the purchasing requirements separately.</p><div class="goal-form-actions"><button class="button button-primary" type="submit">Save to brief</button><button class="text-button" type="button" data-goal-editor-close>Cancel edit</button>${fact?'<button class="text-button" type="button" data-goal-remove-fact>Remove detail</button>':''}</div>${errorLine}</form>`;
++    editor.innerHTML=`<form id="goal-fact-form"><header><h2>${fact?'Edit brief detail':'Add to your brief'}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Cancel brief edit">×</button></header><input type="hidden" name="key" value="${e(fact?.key||'fact_'+key().replaceAll('-','').slice(0,16))}"><label>Detail name<input name="label" required maxlength="160" value="${e(fact?.label||'')}" placeholder="For example, guest count or dietary options"></label><label>Detail<input name="value" maxlength="2000" value="${e(fact?.value===null?'':shown(fact?.value??''))}" placeholder="What does the supplier need to provide?"></label><label>Use this as<select name="role">${[['supplier_requirement','Supplier requirement'],['buyer_fact','Buyer context'],['buyer_unknown','Unknown buyer context'],['research_instruction','Research instruction']].map(([v,l])=>`<option value="${v}" ${fact?.role===v?'selected':''}>${l}</option>`).join('')}</select></label><label class="goal-check goal-fact-supplier" ${fact&&fact.role!=='supplier_requirement'?'hidden':''}><input type="checkbox" name="mandatory" ${fact?.requirement?.mandatory!==false?'checked':''}>Must-have supplier requirement</label><label class="goal-check"><input type="checkbox" name="unknown" ${fact?.state==='unknown'?'checked':''}>Not decided yet</label><section class="goal-fact-options"><h3>Matching &amp; context</h3><div class="goal-form-grid"><label>Value type<select name="value_type"><option value="text">Text</option><option value="number" ${typeof fact?.value==='number'?'selected':''}>Number</option><option value="boolean" ${typeof fact?.value==='boolean'?'selected':''}>True / false</option></select></label><label>Matching rule<select name="operator">${['equals','contains','lte','gte','true'].map(v=>`<option value="${v}" ${fact?.requirement?.operator===v?'selected':''}>${{equals:'Equals',contains:'Contains',lte:'At most',gte:'At least',true:'Required true'}[v]}</option>`).join('')}</select></label></div><label>Answer needed for<select name="blocks">${Object.entries(names).filter(([a])=>!['edit_brief','parse_attachment','summarize_attachment'].includes(a)).map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select></label><label>Additional context<textarea name="statement" rows="2" maxlength="4000"></textarea></label></section><p class="small-note">Saved to the working brief. You confirm the purchasing requirements separately.</p><div class="goal-form-actions"><button class="button button-primary" type="submit">Save to brief</button><button class="text-button" type="button" data-goal-editor-close>Cancel edit</button>${fact?'<button class="text-button" type="button" data-goal-remove-fact>Remove detail</button>':''}</div>${errorLine}</form>`;
+     showEditor();editor.querySelector('input:not([type=hidden])').focus();
+   }
+   function clean(form){delete form.dataset.unsaved;onClean?.();}
+@@ -226,11 +234,11 @@
+     const data=current(),g=data.goal_first;
+     if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalSource||button.dataset.goalProposal||['details','add-fact','limits','scope','recover'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
+     if(button.dataset.goalAction==='ai-status'){editor.innerHTML=`<header><h2>AI assistance</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close AI status">×</button></header><p>${e((data.ai_assistance||data.brief_assistance)?.label||'Current case setup')}</p>${(data.ai_assistance?.blockers||[]).map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join('')}<p>Each preparation or reply checks current data permission, allowance and runtime capacity. Review a pending request in the conversation to continue it.</p>`;showEditor();return true;}
+-    if(button.dataset.goalAction==='details'){if(!editor.hidden){closeEditor();return true;}editor.innerHTML=renderBriefDetails(data,goalStatus(data));showEditor();return true;}
++    if(button.dataset.goalAction==='details'){editor.innerHTML=renderBriefDetails(data,goalStatus(data));showEditor();return true;}
+     if(button.dataset.goalReply){const statement=g.statements.find(s=>s.id===button.dataset.goalReply);await run(button,null,async()=>{onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{message:statement.body,request_key:'context-reply:'+statement.id});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);await refresh();});return true;}
+     if(button.dataset.goalView){await openCase(data.id,button.dataset.goalView);return true;}
+     if(button.dataset.goalFact){editFact(g.facts.find(f=>f.id===button.dataset.goalFact));return true;}
+-    if(button.dataset.goalSource){const fact=g.facts.find(f=>f.id===button.dataset.goalSource);editor.innerHTML=`<header><h2>Source for ${e(fact.label)}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close source">×</button></header>${fact.sources.map(s=>`<article><span class="eyebrow">${e(({goal:'Your original request',statement:'Your saved message',document:'Selected document'})[s.kind]||s.kind)}${s.page?' · page '+e(s.page):''}</span><blockquote>${e(s.passage)}</blockquote><details><summary>Source details</summary><p>${e(s.kind)} · ${e(s.id)}</p></details></article>`).join('')}`;showEditor();return true;}
++    if(button.dataset.goalSource){const fact=g.facts.find(f=>f.id===button.dataset.goalSource);editor.innerHTML=`<header><h2>Source for ${e(fact.label)}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close source">×</button></header>${fact.sources.map(s=>`<article><span class="eyebrow">${e(({goal:'Your original request',statement:'Your saved message',document:'Selected document'})[s.kind]||s.kind)}${s.page?' · page '+e(s.page):''}</span><blockquote>${e(s.passage)}</blockquote><section class="brief-review-data"><h4>Source details</h4><p>${e(s.kind)} · ${e(s.id)}</p></section></article>`).join('')}`;showEditor();return true;}
+     if(button.dataset.goalProposal){const turn=data.agent_conversations.find(t=>t.id===button.dataset.goalProposal);editor.innerHTML=`<header><h2>Proposed brief changes</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close proposal">×</button></header><p>Review these proposed facts before applying. Confirmed requirements stay unchanged.</p><ul>${turn.model.proposed_patch.facts.map(f=>`<li>${e(f.label)}: ${e(shown(f.value))}</li>`).join('')}</ul><button type="button" class="button button-primary" id="goal-apply-proposal">Apply to working brief</button>${errorLine}`;showEditor();editor.querySelector('#goal-apply-proposal').onclick=async()=>{try{await api.patchGoal(data.id,{...turn.model.proposed_patch,request_key:'proposal:'+turn.id,expected_draft_version:turn.model.proposed_draft_version});closeEditor();await refresh();}catch(error){fail(error,editor);}};return true;}
+     if(button.dataset.goalAction==='add-fact'){editFact();return true;}
+     if(button.dataset.goalAction==='scope'){
+--- before/web/src/cases/goal-first.css
++++ after/web/src/cases/goal-first.css
+@@ -76,15 +76,13 @@
+ .brief-ai-review .button,.goal-decision .button {justify-self:start}
+ .brief-inline-help {font-size:11px;line-height:1.5;color:var(--goal-muted)}
+ .brief-review-data {font-size:12px;margin:2px 0}
+-.goal-workspace summary {cursor:pointer;color:var(--goal-navy);font-weight:550;line-height:1.5}
+-.brief-review-data summary {font-size:12px;padding:5px 0}
+-.brief-review-data[open] {padding-bottom:8px}
++.brief-review-data h4 {font-size:12px;color:var(--goal-navy);font-weight:550;line-height:1.5;margin:8px 0 4px}
+ .brief-review-data p {font-size:12px}
+ .brief-chat-next {margin:16px 0}
+ .goal-workspace .small-note {font-size:12px;color:var(--goal-muted)}
+ .goal-workspace .text-button {border:1px solid var(--goal-line);border-radius:4px;background:transparent;color:var(--goal-navy);padding:7px 10px;min-height:32px;text-decoration:none;line-height:1.4;font-size:12px;font-family:inherit}
+ .goal-workspace .text-button:hover:not(:disabled) {background:var(--goal-surface);border-color:var(--goal-action)}
+-.goal-workspace button:focus-visible,.goal-workspace summary:focus-visible,.goal-workspace input:focus-visible,.goal-workspace textarea:focus-visible {outline:2px solid var(--goal-action);outline-offset:3px}
++.goal-workspace button:focus-visible,.goal-workspace input:focus-visible,.goal-workspace textarea:focus-visible {outline:2px solid var(--goal-action);outline-offset:3px}
+ .goal-workspace button:disabled {opacity:.5;cursor:default}
+ .goal-workspace .button-primary {background:var(--goal-action);color:#fff;border:1px solid var(--goal-action);border-radius:4px;padding:9px 14px;font-weight:600}
+ .brief-confirmation {margin:20px 0}
+@@ -93,7 +91,7 @@
+ .brief-details-body {padding:8px 0 4px}
+ .brief-details-body>section {padding:16px 0;border-bottom:1px solid var(--goal-line)}
+ .brief-details-body>section:last-child {border:0}
+-.brief-details-body>section>details {margin-top:14px}
++.brief-details-body>section>.brief-review-data {margin-top:14px}
+ .brief-details-body p {font-size:12px}
+ .brief-details-body .text-button {margin:4px 4px 0 0}
+ .goal-facts {margin:0 0 10px;display:grid;gap:0}
+@@ -117,11 +115,9 @@
+ .goal-composer .chat-send {width:32px;height:32px;min-width:32px;padding:7px;border:0;border-radius:5px;background:var(--goal-action);color:white;display:grid;place-items:center}
+ .goal-composer .chat-send svg {width:18px;height:18px}
+ .brief-chat-working {color:var(--goal-muted);font-size:12px;margin:12px 0 0 42px;max-width:660px}
+-.brief-chat-working[hidden],.goal-inline-editor[hidden] {display:none!important}
++.brief-chat-working[hidden],.goal-inline-editor[hidden],.goal-chat-thread[hidden],.goal-composer[hidden] {display:none!important}
+ .brief-work-trail {font-size:11px;padding:5px 0}
+-.goal-workspace .brief-work-trail summary {display:flex;align-items:center;gap:8px;color:var(--goal-muted);font-weight:500;font-size:12px;list-style:none}
+-.brief-work-trail summary::-webkit-details-marker {display:none}
+-.brief-work-trail summary:after {content:'⌄';font-size:12px}
++.brief-work-status {display:flex;align-items:center;gap:8px;color:var(--goal-muted);font-weight:500;font-size:12px}
+ .brief-work-trail time {font:10px ui-monospace,monospace;margin-left:auto}
+ .brief-work-trail ol {padding:6px 0 0 21px;margin:0;font-size:11px;line-height:1.9;color:var(--goal-muted)}
+ .brief-work-trail li[aria-current=step] {color:var(--goal-navy)}
+@@ -130,8 +126,9 @@
+ @keyframes brief-work-pulse {50% {opacity:.35}}
+ @media (prefers-reduced-motion:reduce) {.brief-work-dot[data-active=true] {animation:none}}
+ .goal-dialog {background:var(--goal-surface);color:var(--goal-ink)}
+-.goal-inline-editor {display:block;margin:0 0 18px;padding:20px;border:1px solid var(--goal-line);border-left:3px solid var(--goal-action);border-radius:5px;max-width:100%;width:100%;position:static;box-shadow:none;box-sizing:border-box}
++.goal-inline-editor {display:block;flex:1;min-height:0;overflow:auto;scrollbar-width:thin;margin:0;padding:16px;border:1px solid var(--goal-line);border-radius:4px;max-width:100%;width:100%;position:static;box-shadow:none;box-sizing:border-box}
+ .goal-inline-editor header {display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:12px}
++.goal-view-back {flex:none}
+ .goal-inline-editor h2 {font-size:18px!important;line-height:1.4;margin:0!important}
+ .goal-inline-editor .icon-button {min-width:30px;min-height:30px;border:1px solid var(--goal-line);background:transparent;color:var(--goal-navy);border-radius:4px;font-size:19px}
+ .goal-inline-editor p,.goal-inline-editor label {font-size:13px;line-height:1.6}
+@@ -149,7 +146,7 @@
+ .brief-rule-change dd>span{display:block;color:var(--goal-muted);font-size:10px}
+ .goal-inline-editor article+.goal-inline-editor article {margin-top:12px}
+ .goal-inline-editor .eyebrow {font:10px/1.6 ui-monospace,monospace;color:var(--goal-muted);overflow-wrap:anywhere}
+-.goal-fact-options {padding:8px 0}.goal-fact-options[open] {display:grid;gap:12px}
++.goal-fact-options {padding:8px 0;display:grid;gap:12px}
+ .goal-case-return {display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+ .goal-case-return span {color:var(--muted);font-size:11px}
+ /* New and saved Brief conversations stay inside the same specialist canvas. */
+--- before/web/src/cases/brief-work.js
++++ after/web/src/cases/brief-work.js
+@@ -22,5 +22,5 @@
+   if(!work?.steps.length)return '';
+   const summary=work.active?work.steps.at(-1):work.failed?'Step needs attention':'Saved';
+   const steps=work.active?work.steps.slice(-3):work.steps;
+-  return `<details class="brief-work-trail" ${work.active?'open':''}><summary><span class="brief-work-dot" ${work.active?'data-active="true"':''} aria-hidden="true"></span><span data-brief-work-label>${e(summary)}</span><time aria-label="Elapsed time">${work.elapsed}s</time></summary><ol aria-label="Work steps">${steps.map((label,i)=>`<li ${work.active&&i===steps.length-1?'aria-current="step"':''}>${e(label)}</li>`).join('')}</ol></details>`;
++  return `<section class="brief-work-trail" aria-label="Application work"><div class="brief-work-status"><span class="brief-work-dot" ${work.active?'data-active="true"':''} aria-hidden="true"></span><span data-brief-work-label>${e(summary)}</span><time aria-label="Elapsed time">${work.elapsed}s</time></div><ol aria-label="Work steps">${steps.map((label,i)=>`<li ${work.active&&i===steps.length-1?'aria-current="step"':''}>${e(label)}</li>`).join('')}</ol></section>`;
+ }
+--- before/web/src/agents/conversation.js
++++ after/web/src/agents/conversation.js
+@@ -183,7 +183,7 @@
+ const workIcons={get file(){return workSymbol('sources');},get plug(){return workSymbol('connection');},get shield(){return workSymbol('authority');},get search(){return workSymbol('inspect');},get settings(){return workSymbol('setup');},arrow:'<span aria-hidden="true">→</span>'};
+ export function renderAgentMethod(stage,{visual=false}={}) {
+  const identity=agentIdentity[stage];if(!identity)return '';
+- return `<section id="agent-method-${stage}" data-agent-stage="${stage}" class="agent-method${visual?' agent-method-workspace':''}"><header class="agent-section-heading"><span class="agent-overline">Purpose &amp; method</span><h3>${workSymbol('method')}How it works</h3><p>${e(identity.strength)}</p></header><figure class="agent-architecture"><figcaption>Shared technical architecture</figcaption><div class="agent-method-path"><span><strong>Case &amp; evidence</strong><small>Current records</small></span><i aria-hidden="true">→</i><span><strong>Model Service</strong><small>AI proposes</small></span><i aria-hidden="true">→</i><span><strong>Code checks</strong><small>Access &amp; limits</small></span></div><div class="agent-method-return">Context checked · ACC when needed · outcomes saved to the same case</div></figure><ol class="agent-architecture-steps">${architectureRows[stage].map(([title,business,technical],index)=>`<li><div class="agent-business-step"><span class="agent-step-number">${String(index+1).padStart(2,'0')}</span><h4>${e(title)}</h4><p>${e(business)}</p></div><div class="agent-system-copy"><span>How Saqr does it</span><p>${e(technical)}</p></div></li>`).join('')}</ol><p class="agent-method-boundary">${e(identity.boundary)}</p><p class="agent-method-note">AI handles language and reasoning. Software checks access and allowance before a request and validates actions before execution. This diagram describes the shared pattern, not a fixed sequence of tool calls.</p><p class="agent-method-source">Locked Master Proposal v1.7${stage==='research'?' · Market Research core v1.2':''} · Local checks do not establish live quality.</p></section>`;
++ return `<section id="agent-method-${stage}" data-agent-stage="${stage}" class="agent-method${visual?' agent-method-workspace':''}"><header class="agent-section-heading"><span class="agent-overline">Purpose &amp; method</span><h3>${workSymbol('method')}How it works</h3><p>${e(identity.strength)}</p></header><figure class="agent-architecture"><figcaption>Shared technical architecture</figcaption><div class="agent-method-path"><span><strong>Case &amp; evidence</strong><small>Current records</small></span><i aria-hidden="true">→</i><span><strong>Model Service</strong><small>AI proposes</small></span><i aria-hidden="true">→</i><span><strong>Code checks</strong><small>Access &amp; limits</small></span></div><div class="agent-method-return">Context checked · ACC when needed · outcomes saved to the same case</div></figure><ol class="agent-architecture-steps">${architectureRows[stage].map(([title,business,technical],index)=>`<li><div class="agent-business-step"><span class="agent-step-number">${String(index+1).padStart(2,'0')}</span><h4>${e(title)}</h4><p>${e(business)}</p></div><div class="agent-system-copy"><span>How Saqr does it</span><p>${e(technical)}</p></div></li>`).join('')}</ol><p class="agent-method-boundary">${e(identity.boundary)}</p><p class="agent-method-note">AI handles language and reasoning. Software checks access and allowance before a request and validates actions before execution. This diagram describes the shared pattern, not a fixed sequence of tool calls.</p><p class="agent-method-source">Active Master v2.9 · Current implementation guide · Local checks do not establish live quality.</p></section>`;
+ }
+ export function renderAgentSetup(data,stage,health={},controls='') {
+  const connections=badgeConnections(health);
+--- before/web/tests/brief-chat.test.js
++++ after/web/tests/brief-chat.test.js
+@@ -3,7 +3,7 @@
+ import vm from 'node:vm';
+ import {readFileSync} from 'node:fs';
+ import {chatText,renderBriefAiStep,completeBriefAiStep,requirementChanges,renderRequirementChanges,renderBriefDetails,updateRequirementReview} from '../src/cases/brief-chat.js';
+-import {renderGoalWorkspace} from '../src/cases/goal-first.js';
++import {bindGoalFirst,renderGoalWorkspace} from '../src/cases/goal-first.js';
+ 
+ const digest='a'.repeat(64),binding='b'.repeat(64);
+ const review=task=>({provider:'model.example',model:'fixture',provider_binding:binding,source_digest:digest,task,can_approve:true});
+@@ -67,11 +67,12 @@
+   data.brief_assistance.blockers=[{code:'provider_permission'}];data.brief_assistance.permission_review.can_approve=false;
+   assert.doesNotMatch(renderBriefAiStep(data,'intake'),/id="goal-ai-form"/);
+ });
+-test('one-column Brief keeps secondary controls closed and explicit confirmation visible',()=>{
++test('one-column Brief uses a same-canvas details destination and keeps confirmation visible',()=>{
+   const data=example();data.goal_first.facts=[{id:'f',key:'ergonomic',label:'Ergonomic',value:true,role:'supplier_requirement',state:'proposed',sources:[],requirement:{mandatory:true}}];
+   data.goal_first.preparations=[{status:'succeeded',created_at:'2026-10-27T12:00:00Z'}];
+   const html=renderGoalWorkspace(data);assert.doesNotMatch(html,/<aside|Reply setup|Save context|goal-research-next/);
+-  assert.match(html,/data-goal-action="details" aria-controls="goal-case-editor" aria-expanded="false"/);
++  assert.match(html,/data-goal-action="details" aria-controls="goal-case-editor"/);
++  assert.doesNotMatch(html,/<details|<summary|aria-expanded=/);
+   assert.match(html,/id="goal-confirm-form"/);assert.match(html,/Confirm these requirements/);
+   assert.equal((html.match(/id="goal-chat-form"/g)||[]).length,1);
+ });
+@@ -95,10 +96,10 @@
+   context.busy(true);assert.equal(tab.inert,false);assert.equal(form.inert,true);assert.equal(active,true);
+   context.busy(false);assert.equal(form.inert,true);assert.equal(editorForm.inert,false);assert.equal(active,false);
+ });
+-test('the editable detail role is visible before advanced options and supplier-only controls follow it',()=>{
++test('the editable detail role and matching controls are visible without an expander',()=>{
+   const source=readFileSync(new URL('../src/cases/goal-first.js',import.meta.url),'utf8');
+   const editor=source.slice(source.indexOf('function editFact('),source.indexOf('function clean('));
+-  assert.ok(editor.indexOf('name="role"')<editor.indexOf('More options'));
++  assert.ok(editor.indexOf('name="role"')<editor.indexOf('Matching &amp; context'));
+   assert.match(editor,/goal-fact-supplier/);assert.match(source,/options.hidden=event.target.value!==\'supplier_requirement\'/);
+ });
+ test('manual source statements do not create an unrequested AI reply while real conversations remain visible',()=>{
+@@ -108,9 +109,9 @@
+   data.agent_conversations=[{id:'turn',agent:'brief',message:'Keep the date undecided.',reply:'Actual saved reply.'}];
+   html=renderGoalWorkspace(data);assert.match(html,/Keep the date undecided\./);assert.match(html,/Actual saved reply/);
+ });
+-test('a saved failed response is presented gently with exact diagnostics behind one inline choice',()=>{
++test('a saved failed response keeps exact diagnostics visible without an expander',()=>{
+   const data=example();data.agent_conversations=[{id:'failed',agent:'brief',message:'Keep the date undecided.',status:'failed',error:'Configured model returned invalid JSON in its final answer'}];
+-  const html=renderGoalWorkspace(data);assert.match(html,/The AI reply could not be read safely/);assert.match(html,/What happened/);assert.match(html,/Configured model returned invalid JSON/);assert.match(html,/no retry starts automatically/);
++  const html=renderGoalWorkspace(data);assert.match(html,/The AI reply could not be read safely/);assert.match(html,/What happened/);assert.match(html,/Configured model returned invalid JSON/);assert.match(html,/no retry starts automatically/);assert.doesNotMatch(html,/<details|<summary/);
+ });
+ test('a completed API request that records failure marks the work trail as needing attention',async()=>{
+   const data=example(),api=apiFor(data),events=[];api.converse=async()=>({status:'failed',error:'invalid JSON'});
+@@ -192,3 +193,50 @@
+   data.goal_first.context_fields.purchase_budget={status:'conflict',value:null,fact_ids:['one','two']};
+   assert.match(renderBriefDetails(data,{label:'Saved',detail:''}),/Purchase budget<\/dt><dd>Needs review/);
+ });
++
++function fixedView(t) {
++  const previous=globalThis.document;t.after(()=>{globalThis.document=previous;});
++  const files=[{name:'unsent.txt'}],draft={value:'An unsent follow-up',files},composer={hidden:false,draft},chatForm={};
++  const editorForm={},nav={attributes:{},setAttribute(k,v){this.attributes[k]=v;},removeAttribute(k){delete this.attributes[k];}};
++  const back={setAttribute(){}};let restored=0,cleaned=0;const holds=[],mounts=[];
++  const thread={hidden:false,scrollTop:37,scrollHeight:600,clientHeight:120,after(node){mounts.push(node);}};
++  const main={dataset:{},querySelector:s=>s==='#goal-thread-scroll'?thread:s==='#goal-chat-form'?composer:null,
++    querySelectorAll:()=>[chatForm,editorForm],closest:()=>({querySelector:()=>nav})};
++  const editor={hidden:true,innerHTML:'',setAttribute(){},addEventListener(){},focus(){},
++    querySelector(s){return s==='form'?this.innerHTML.includes('<form')?editorForm:null:s==='header [data-goal-editor-close]'?back:null;},
++    contains:form=>form===editorForm,closest:()=>main};
++  globalThis.document={activeElement:{isConnected:true,focus(){restored++;}},createElement:()=>editor,
++    querySelector:s=>s==='[data-goal-workspace] .goal-main'?main:s==='[data-goal-action="details"]'?nav:null};
++  const data=example(),controller=bindGoalFirst({api:new Proxy({},{get(){throw new Error('View navigation cannot dispatch a native action');}}),getCase:()=>data,
++    isDirty:()=>false,isBusy:()=>false,onEditing:value=>holds.push(value),onClean:()=>cleaned++});
++  return {controller,thread,composer,draft,files,editor,editorForm,chatForm,main,nav,back,holds,mounts,restored:()=>restored,cleaned:()=>cleaned};
++}
++
++test('case details replace the chat view and restore the same unsent input, files and reading position',async t=>{
++  const view=fixedView(t),button={dataset:{goalAction:'details'}};
++  await view.controller.click({target:{closest:s=>s==='[data-goal-conflict]'?null:button}});
++  assert.equal(view.thread.hidden,true);assert.equal(view.composer.hidden,true);assert.equal(view.editor.hidden,false);
++  assert.equal(view.main.dataset.goalView,'details');assert.equal(view.nav.attributes['aria-current'],'page');
++  assert.equal(view.mounts[0],view.editor);assert.equal(view.back.textContent,'← Back to chat');
++  view.thread.scrollTop=0;view.controller.closeEditor();
++  assert.equal(view.thread.hidden,false);assert.equal(view.composer.hidden,false);assert.equal(view.editor.hidden,true);
++  assert.equal(view.main.dataset.goalView,'chat');assert.equal(view.nav.attributes['aria-current'],undefined);
++  assert.equal(view.thread.scrollTop,37);assert.equal(view.composer.draft,view.draft);assert.equal(view.draft.files,view.files);
++  assert.equal(view.draft.value,'An unsent follow-up');assert.equal(view.restored(),1);
++});
++
++test('editing in the fixed details view retains the existing form hold until returning to chat',t=>{
++  const view=fixedView(t);assert.equal(view.controller.reviewLimits(),true);
++  assert.equal(view.chatForm.inert,true);assert.equal(view.editorForm.inert,undefined);assert.deepEqual(view.holds,[true]);
++  assert.equal(view.composer.hidden,true);assert.match(view.editor.innerHTML,/Save reviewed limits/);
++  view.controller.closeEditor();assert.equal(view.chatForm.inert,false);assert.equal(view.cleaned(),1);assert.equal(view.composer.hidden,false);
++});
++
++test('required approval and confirmation notes, errors, history and team use visible sections',()=>{
++  const data=example();data.brief_assistance={...status('intake'),can_send:false,blockers:[{code:'provider_permission'}]};
++  const approval=renderBriefAiStep(data,'intake'),details=renderBriefDetails(data,{label:'Saved',detail:''});
++  assert.match(approval,/name="reason"[\s\S]*required/);assert.match(approval,/reviewed this service’s terms/);
++  assert.match(details,/Your sourcing team/);assert.match(details,/Case history/);
++  for(const html of [approval,details,renderGoalWorkspace(data)])assert.doesNotMatch(html,/<details|<summary/);
++  const source=readFileSync(new URL('../src/cases/goal-first.js',import.meta.url),'utf8');assert.doesNotMatch(source,/<details|<summary|aria-expanded/);
++});
+--- before/web/tests/brief-work.test.js
++++ after/web/tests/brief-work.test.js
+@@ -18,7 +18,7 @@
+ });
+ test('work labels remain escaped and active work has an accessible current stage',()=>{
+   const html=renderBriefWork({active:true,elapsed:9,steps:['Saved','Checking <img src=x onerror=x>']});
+-  assert.match(html,/aria-current="step"/);assert.match(html,/aria-label="Elapsed time"/);assert.match(html,/&lt;img/);assert.doesNotMatch(html,/<img/);
++  assert.match(html,/aria-current="step"/);assert.match(html,/aria-label="Elapsed time"/);assert.match(html,/&lt;img/);assert.doesNotMatch(html,/<img|<details|<summary/);assert.match(html,/class="brief-work-status"/);
+ });
+ test('real approval, fresh-state check and one dispatch advance only at their awaited boundaries',async()=>{
+   const digest='a'.repeat(64),binding='b'.repeat(64),steps=[];let approve,read,reply;
+--- before/web/tests/agent-workspaces.test.js
++++ after/web/tests/agent-workspaces.test.js
+@@ -4,8 +4,17 @@
+ import { renderTab } from '../src/cases/workspace.js';
+ import { readFileSync } from 'node:fs';
+ import { createHash } from 'node:crypto';
++import {renderAgentMethod} from '../src/agents/conversation.js';
+ 
+ const data = {id:'case',title:'Photography',description:'Photograph a two-day conference',category:'event photography services',jurisdiction:'Abu Dhabi, UAE',status:'active',active_requirement_version:1,requirements:{requirements:[]},requirement_versions:[],suppliers:[],documents:[],evidence:[],quotations:[],questions:[],activity:[],generation_drafts:[],agent_analyses:[]};
++
++test('every specialist method names the active proposal and keeps quality claims bounded',()=>{
++  for(const {stage} of AGENTS){
++    const html=renderAgentMethod(stage);
++    assert.match(html,/Active Master v2\.9/);assert.match(html,/Local checks do not establish live quality/);
++    assert.doesNotMatch(html,/Master Proposal v1\.7|Market Research core v1\.2/);
++  }
++});
+ 
+ test('five specialist workspaces expose their own jobs; only commercial uses the offer-upload journey', () => {
+   assert.equal(AGENTS.length,5);

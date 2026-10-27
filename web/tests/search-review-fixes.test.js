@@ -19,7 +19,7 @@ const loaded={id:'c2',suppliers:[{id:'s2'}],quotations:[],messages:[],evidence:[
 function navigationHarness(read=async()=>loaded){
   const nodes=new Map();let focused=null;
   const node=id=>{
-    if(!nodes.has(id))nodes.set(id,{id,hidden:false,open:false,innerHTML:'',textContent:'',dataset:{},setAttribute(){},contains(){return false;},close(){this.open=false;},focus(){focused=id;},querySelector(selector){return selector==='[data-record-unavailable]'?node('unavailable-heading'):selector==='span'?node(id+'-span'):null;}});
+    if(!nodes.has(id))nodes.set(id,{id,hidden:false,open:false,innerHTML:'',textContent:'',dataset:{},append(child){child.parentElement=this;},setAttribute(){},contains(){return false;},close(){this.open=false;},focus(){focused=id;},querySelector(selector){return selector==='[data-record-unavailable]'?node('unavailable-heading'):selector==='span'?node(id+'-span'):null;}});
     return nodes.get(id);
   };
   const location={href:'http://localhost/?case=c2&supplier=s2&quotation=missing&view=suppliers'};

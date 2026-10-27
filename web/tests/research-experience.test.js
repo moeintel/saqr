@@ -2,11 +2,41 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
-import {renderResearch,researchReply,researchStep,researchPending,researchActionLabel} from '../src/agents/research.js';
+import {renderResearch,researchReply,researchStep,researchPending,researchActionLabel,researchAllowance,syncResearchPlan} from '../src/agents/research.js';
 import {renderAgentHeader} from '../src/agents/workspace.js';
 const data={id:'case',title:'Event companies',description:'event companies',category:'Unclassified purchasing need',jurisdiction:'Unconfirmed',status:'active',requirements:{requirements:[]},suppliers:[],activity:[]};
 const health={model_configured:true,search:{configured:false,provider:'unconfigured'}};
 const research=(status='needs_detail',changes={})=>({status,reason:'Saved research state',request_key:'request',usage:{requests:1},actions:[],state:{goal:'Find event companies',location:'',limits:{max_requests:12},initial_minutes:5,remaining_seconds:300,conversation:[{role:'buyer',text:'event companies'},{role:'saqr',text:'What type of event service?\n\nWhich city?'}],intake:{known_details:[{label:'Buyer request',value:'event companies'}],questions:['What type of event service?','Which city?'],unknowns:['Event service','City']},sources:[],candidates:[],findings:[],...changes}});
+test('goal-first research explains its exact native deadline without renewing limits or claiming checkpoint time is available',()=>{
+ const deadline='2026-10-28T23:15:00.123456+00:00',record={...data,goal_first:{},research:research('needs_detail',{deadline})};
+ const html=renderResearch(record,health);
+ assert.match(html,/12 total case requests \/ 5 initial minutes/);assert.match(html,/original research window continues while waiting/);
+ assert.match(html,/A reply does not renew this deadline/);assert.ok(html.includes(`<time datetime="${deadline}">${deadline}</time>`));
+ assert.match(html,/data-research-detail="allowance"/);assert.doesNotMatch(html,/Waiting for your reply uses no research time|minutes available at last pause|5 minute trial allowance/);
+ const allowance=researchAllowance(record);assert.ok(allowance.includes(`<time datetime="${deadline}">${deadline}</time>`));assert.match(allowance,/id="research-allowance-form"/);
+ assert.match(allowance,/name="additional_minutes"/);assert.match(allowance,/Confirm allowance increase/);
+ const legacy=renderResearch({...data,research:record.research},health);
+ assert.match(legacy,/Waiting for your reply uses no research time/);assert.match(legacy,/5 minutes available at last pause\/checkpoint/);
+ assert.doesNotMatch(researchAllowance({...data,research:record.research}),/Research window deadline/);
+});
+test('goal-first deadline display uses only native timestamp bytes and leaves a missing deadline unknown',()=>{
+ for(const deadline of ['2000-01-01T00:00:00+00:00','2100-01-01T00:00:00+00:00']){
+  const html=renderResearch({...data,goal_first:{},research:research('needs_detail',{deadline})},health);
+  assert.ok(html.includes(`<time datetime="${deadline}">${deadline}</time>`));assert.doesNotMatch(html,/deadline has expired|deadline is open|minutes available at last pause/);
+ }
+ const missing=renderResearch({...data,goal_first:{},research:research()},health);
+ assert.match(missing,/Research window deadline: Not recorded/);
+ const unsafe=renderResearch({...data,goal_first:{},research:research('needs_detail',{deadline:'<script>unsafe</script>'})},health);
+ assert.doesNotMatch(unsafe,/<script>/);assert.match(unsafe,/&lt;script&gt;unsafe&lt;\/script&gt;/);
+});
+test('editing a goal-first plan retains initial-limit labels while the legacy summary stays unchanged',()=>{
+ for(const goal of [true,false]){
+  const outputs={},fields={location:'Abu Dhabi',depth:'standard',max_requests:'12',minutes:'5',source_mode:'saved'};
+  const form={id:'research-start-form',dataset:goal?{researchWindow:'goal-first'}:{},elements:{namedItem:name=>({value:fields[name]})},querySelector:selector=>outputs[selector]??=( {})};
+  syncResearchPlan(form);
+  assert.equal(outputs['[data-research-plan-summary]'].textContent,goal?'Abu Dhabi · standard depth · 12 total case requests / 5 initial minutes':'Abu Dhabi · standard depth · 12 requests / 5 minutes');
+ }
+});
 test('a short request has a stable conversation and useful summary without blank coverage',()=>{
  const html=renderResearch({...data,research:research()},health);
  for(const id of ['research-conversation-scroll','research-prepare-form','research-work-scroll','research-inline-inspection'])assert.ok(html.includes(`id="${id}"`));
@@ -73,4 +103,20 @@ test('final review is a recorded evidence check rather than another planning act
  const action={kind:'model',status:'running',input:{task:'research_review'},result:{}};
  assert.equal(researchActionLabel(action),'Checking final evidence');
  assert.match(researchStep(action),/Checking final evidence/);
+});
+
+
+test('pre-dispatch Research blocks remain visible in the chat without fabricated replies or expanders',()=>{
+ const record=research('needs_review',{conversation:[{role:'buyer',text:'Prepare a chair research brief'}]});
+ record.reason='Confirm the exact research scope and finite limits first. <script>unsafe</script>';
+ const before=JSON.stringify(record);
+ const html=renderResearch({...data,research:record},health);
+ const chat=html.slice(html.indexOf('id="research-conversation-scroll"'),html.indexOf('id="research-pending"'));
+ assert.match(chat,/Confirm the exact research scope and finite limits first/);
+ assert.match(chat,/&lt;script&gt;unsafe&lt;\/script&gt;/);
+ assert.match(chat,/saved work and usage remain/);
+ assert.doesNotMatch(chat,/<details|<summary|<dialog|data-research-control|<script>/);
+ assert.equal(JSON.stringify(record),before);
+ const active=renderResearch({...data,research:research('running')},health);
+ assert.doesNotMatch(active.slice(active.indexOf('id="research-conversation-scroll"'),active.indexOf('id="research-pending"')),/saved work and usage remain/);
 });

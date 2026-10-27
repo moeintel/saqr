@@ -1,11 +1,44 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AGENTS, renderAgentNewConversation, renderAgentWorkspace, renderAgentPanel, renderAgentSavedCases, renderAgentConversation } from '../src/agents/workspace.js';
+import { AGENTS, renderAgentNewConversation, renderAgentWorkspace, renderAgentPanel, renderAgentSavedCases, renderAgentConversation, renderAgentHeader } from '../src/agents/workspace.js';
 import { renderTab } from '../src/cases/workspace.js';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import {renderAgentMethod} from '../src/agents/conversation.js';
 
 const data = {id:'case',title:'Photography',description:'Photograph a two-day conference',category:'event photography services',jurisdiction:'Abu Dhabi, UAE',status:'active',active_requirement_version:1,requirements:{requirements:[]},requirement_versions:[],suppliers:[],documents:[],evidence:[],quotations:[],questions:[],activity:[],generation_drafts:[],agent_analyses:[]};
+
+test('every specialist method names the active proposal and keeps quality claims bounded',()=>{
+  for(const {stage} of AGENTS){
+    const html=renderAgentMethod(stage);
+    assert.match(html,/Active Master v2\.9/);assert.match(html,/Local checks do not establish live quality/);
+    assert.doesNotMatch(html,/Master Proposal v1\.7|Market Research core v1\.2/);
+  }
+});
+
+test('goal-first specialist headers distinguish working drafts from confirmed requirements',()=>{
+  const record={...data,goal_first:{draft_version:4,confirmed_requirement_version:null}};
+  for(const {stage} of AGENTS){
+    const html=renderAgentHeader(record,stage);
+    assert.match(html,/Working v4 · Requirements not confirmed/);assert.doesNotMatch(html,/Brief v1/);
+  }
+});
+
+test('confirmed goal-first headers report current native requirements and retain recorded fallback',()=>{
+  for(const {stage} of AGENTS){
+    const confirmed={...data,active_requirement_version:3,goal_first:{draft_version:7,confirmed_requirement_version:2}};
+    assert.match(renderAgentHeader(confirmed,stage),/Requirements v3/);assert.doesNotMatch(renderAgentHeader(confirmed,stage),/Requirements not confirmed|Brief v1/);
+    const fallback={...confirmed,active_requirement_version:null,requirements:{requirements:[]}};
+    assert.match(renderAgentHeader(fallback,stage),/Requirements v2/);
+  }
+});
+
+test('legacy specialist header version labels remain unchanged',()=>{
+  for(const {stage} of AGENTS){
+    assert.match(renderAgentHeader({...data,active_requirement_version:5},stage),/Brief v5/);
+    assert.doesNotMatch(renderAgentHeader(data,stage),/Working v|Requirements not confirmed/);
+  }
+});
 
 test('five specialist workspaces expose their own jobs; only commercial uses the offer-upload journey', () => {
   assert.equal(AGENTS.length,5);
@@ -31,7 +64,7 @@ test('agents start a new task separately from visible saved-case choices', () =>
   assert.match(renderAgentSavedCases([{...data,conversation_activity:{research:{status:'succeeded'}}}],'research'),/data-case="case" data-view="agent-research"/);
   assert.doesNotMatch(renderAgentNewConversation('research'),/option value="case"/);
   assert.match(renderAgentNewConversation('research'),/agent-direct-form/);
-  assert.match(renderAgentNewConversation('research'),/Your request is saved as a case/);
+  assert.match(renderAgentNewConversation('research'),/shared case record/);
 });
 
 test('each live agent dashboard retains its task controls, examples and saved-case continuation', () => {

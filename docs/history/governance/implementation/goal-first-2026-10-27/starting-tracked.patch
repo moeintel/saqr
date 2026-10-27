@@ -1,0 +1,644 @@
+diff --git a/docs/architecture.md b/docs/architecture.md
+index 834c72ba..44c4e1bb 100644
+--- a/docs/architecture.md
++++ b/docs/architecture.md
+@@ -14,11 +14,13 @@ Evidence gaps return to research or controlled questions. Buyer ambiguity return
+ 
+ The Desk map uses the workspace palette and a faint border, with Recent activity and Current cases below it. Its canvas grows through 150% zoom to keep the whole map visible; higher zoom retains panning. Compact and expanded views share the camera and use the saved agent portraits for recorded assignments, without implying that a specialist is currently executing.
+ 
++The 27 October browser-comment update keeps a compact direct-entry composer mounted in each specialist lobby. Start focuses that same field without unfolding or replacing it; typed drafts stay in place. The body is inset to 94% beneath the masthead. The sidebar uses “New sourcing case.” Portfolio dashboards place recorded metrics above one compact filter row, with full-value accessible labels and single-line records. Saved search retains its direct-child host and existing result-only mode. The supplier directory separately shows permitted total, needs-review, filtered and loaded counts; none is qualification.
++
+ Within the selected workspace, record sections, filters, research evidence and recovery controls remain visible under headings. Tabs organise distinct views; content does not require an expand/collapse step. Case and agent lists show every already-loaded permitted record, with search retained. Portfolio rows open a selected-record section after the list; selecting the same record keeps its contents and drafts in place. Reads retain their access checks and reject stale responses. Source links scroll to the visible section without remounting edited forms. About, Settings and AI Project share the current `agents/guide-view.js` renderer; the original guide alias remains frozen history.
+ 
+ The project tabs share one full-width header. Project Proposal, Applied NLP and the Supporting Appendix use fixed A4 reading pages with the same typography, margins and folios; each reader opens its own contents index on direct entry. These UI projections preserve the approved document wording and existing PDF exports.
+ 
+-**AI Project → SAQR’s Agents** presents the shared five-agent guide inside the project workspace. Its portrait badges sit in the project header, replacing the general introduction on this panel; each badge opens the explanation and architecture together and retains keyboard focus. **AI Project → Course map** mounts a static reading bundle built from the original table, stylesheet and topic identities, with the original artwork. This course view opens without a session; workspace and documentation APIs retain their sign-in controls. The build reproduces the bundle from the preserved source files, retaining all 98 topics, recorded choices, named coverage parts, evidence notes and column-width controls. Course map uses the full reading width without a right document index; its native reader uses the app’s body and heading sizes while preserving the original table layout. Its compact topic selector and Previous/Next controls replace the separate week-number strip; concept images sit below their titles. The original 98-topic order, table and note bodies, and week links within the table remain unchanged. Direct project routes and browser history keep both sections inside AI Project. The original About → Five agents route (`?view=about&section=agents`) and standalone `/course-map.html` remain available. The team and each specialist have Explanation and Architecture views. Settings reuses the same renderer while retaining its existing research permissions. All six maps follow the [locked architecture composition](design/architecture-style/index.html): one vertical flow, large headings, selective borders, meaningful branches and visible return routes. Technical component names have plain explanations. The original [standalone five-agent predecessor](history/prototypes/five-agents-concepts.html) is preserved history; the native guide is the current explanation. [Approval and verification](governance/implementation/native-five-agent-guide-2026-10-24/APPROVAL.json).
++**AI Project → SAQR’s Agents** presents the shared five-agent guide inside the project workspace. Its portrait badges sit in the project header, replacing the general introduction on this panel; each badge opens the explanation and architecture together and retains keyboard focus. **AI Project → Course map** mounts a static reading bundle built from the original table, stylesheet and topic identities, with the original artwork. This course view opens without a session; workspace and documentation APIs retain their sign-in controls. The build reproduces the bundle from the preserved source files, retaining all 98 topics, recorded choices, named coverage parts, evidence notes and column-width controls. Course map uses the full reading width without a right document index; its native reader uses the app’s body and heading sizes while preserving the original table layout. Its compact topic selector and Previous/Next controls replace the separate week-number strip; concept images sit below their titles. The original 98-topic order, table and note bodies, and week links within the table remain unchanged. Direct project routes and browser history keep both sections inside AI Project. The original About → Five agents route (`?view=about&section=agents`) and standalone `/course-map.html` remain available. The team and each specialist now use one shared combined explanation and architecture layout in About, Settings and AI Project. The shared renderer composes the same role content and complete vertical map; project navigation and its existing A4 reader remain in place. Earlier explanation/architecture URLs still resolve to the selected role. Settings reuses the same renderer while retaining its existing research permissions. All six maps follow the [locked architecture composition](design/architecture-style/index.html): one vertical flow, large headings, selective borders, meaningful branches and visible return routes. Technical component names have plain explanations. The original [standalone five-agent predecessor](history/prototypes/five-agents-concepts.html) is preserved history; the native guide is the current explanation. [Approval and verification](governance/implementation/native-five-agent-guide-2026-10-24/APPROVAL.json).
+ 
+ ## Shared operation and source controls
+ 
+diff --git a/docs/implementation-status.md b/docs/implementation-status.md
+index e63e6f46..4011c488 100644
+--- a/docs/implementation-status.md
++++ b/docs/implementation-status.md
+@@ -18,6 +18,8 @@ An authenticated request to the remote provider's model listing succeeded and li
+ 
+ ## Current evidence
+ 
++The 27 October browser-comment update implements narrower specialist lobby bodies, a persistent compact case composer, “New sourcing case” wording, one shared combined agent-guide layout and compact recorded dashboards with single-line rows. The existing Data Owner responsibility was added to Moe after explicit user instruction; all fourteen existing case-owner grants and the other responsibilities remain unchanged. Native Research access was verified. [Scope, preserved sources and verification](governance/implementation/ui-comments-2026-10-27/SCOPE.json). This is an interface and account-responsibility update; no model request, research, collection, supplier delivery, purchase, dataset approval or service restart was performed.
++
+ The 27 October interface audit replaces content disclosures and five-row “show more” gates with visible sections across the native app. Existing tabs, permission checks and confirmation controls remain in place; historical source bytes, course-map choices and proposal exports are preserved. This is an interface change and grants no operating authority.
+ 
+ The 26 October Desk presentation update aligns the regional map with the workspace theme, places activity and cases below it, and keeps the whole map visible through 150% zoom. Assignment markers reuse personal agent portraits. This changes presentation only; recorded execution state and operating permissions are unchanged.
+diff --git a/docs/runbook.md b/docs/runbook.md
+index a6402989..7bd7b76d 100644
+--- a/docs/runbook.md
++++ b/docs/runbook.md
+@@ -29,6 +29,12 @@ From the repository root, `just setup` prepares the environment and `just dev` s
+ 
+ The CLI's explicit-job and queue flags determine admission; review `worker.py` before changing service wiring. Compose starts API and case worker by default; explicit research, collection and retrieval profiles reuse the same selected image. Local readiness/drain and isolated failure/restore checks exist in source. An actual built image and target-host supervision/resource rehearsal are still release gates.
+ 
++## Interface and guide navigation · 27 October
++
++The sidebar action is **New sourcing case**. Each specialist lobby keeps a compact composer mounted; **Start a task** focuses that field without expanding the panel. Submitting still uses the existing direct-entry case and current AI-setup checks. Opening/focusing a field sends nothing. Cases, case-linked suppliers, quotations and evidence share compact dashboards and one-line records; full values remain available through accessible labels, hover text and the selected record. Saved search retains its separate result-only mode. The private supplier directory retains its current access, review, source and pagination controls.
++
++About, Settings and AI Project render the same combined specialist explanation and complete architecture. They remain read-only. The existing desktop minimum is 1200 CSS pixels; this update does not reopen phone/tablet work.
++
+ ## Identity and configuration
+ 
+ - **Local username mode:** loopback-only, single process, existing personal account/session. OS-owner TTY setup/reset only; never enter passwords in command arguments, environment, chat or logs. No copied case/Operator grants.
+@@ -38,6 +44,8 @@ The CLI's explicit-job and queue flags determine admission; review `worker.py` b
+ 
+ ## Confidential data and model services
+ 
++The personal Moe account now holds the existing Data Owner responsibility under the explicit 27 October user instruction. This permits its native research reads and data-owner controls; it grants no dataset/provider approval by itself, assigns no independent Reviewer duty and changes no case or directory grants. Other accounts retain their own role checks.
++
+ Permission to open a case does not approve sending its contents to an external model service. Market Research has a local-only private-context boundary; generic AI writing/chat can include case evidence in provider requests. The shared Model Service now requires a current Data Owner record for the exact case-source digest, receiving service and task, with a finite expiry and explicit terms/use statement. Use the native case provider-data endpoint as a Data Owner with current case access. Source, actor, task, recipient and expiry are checked again before dispatch and publication. This records the responsible human’s permission; software does not certify provider terms. No real approval has been entered by this implementation.
+ 
+ In a specialist conversation, use **Review AI setup** to inspect all current local blockers. Known setup failures stop before a new chat turn is saved; the typed draft stays editable. A provider setting alone is shown as **Provider set up**. **Setup checked** means local checks passed, not that a provider was contacted or that a reply is guaranteed.
+diff --git a/web/src/agents/guide-view.js b/web/src/agents/guide-view.js
+index 2ea63217..8cc7c283 100644
+--- a/web/src/agents/guide-view.js
++++ b/web/src/agents/guide-view.js
+@@ -14,15 +14,18 @@ export function renderAgentGuide(options = {}) {
+   const item=agentGuide[group],level=options.headingLevel===3?3:2;
+   const heading=(depth,title,id='')=>`<h${level+depth}${id?` id="${id}"`:''}>${escape(title)}</h${level+depth}>`;
+   const pairs=rows=>`<dl class="agent-guide-pairs">${rows.map(([name,text])=>`<div><dt>${escape(name)}</dt><dd>${escape(text)}</dd></div>`).join('')}</dl>`;
+-  const architecture=()=>{
++  const returnNotice=()=>`<aside class="agent-guide-return" aria-labelledby="agent-guide-return-title">${heading(2,'When work returns','agent-guide-return-title')}<p>${escape(item.loop)}</p></aside>`;
++  const authority=()=>`<section class="agent-guide-authority" aria-labelledby="agent-guide-authority">${heading(1,'The buyer decides','agent-guide-authority')}<p>${escape(item.boundary)}</p></section>`;
++  const architecture=(withReturn=true)=>{
+     const titles={team:'From purchasing need to buyer decision',brief:'From request to confirmed brief',qualification:'From supplier evidence to checked requirements',outreach:'From supplier question to recorded answer',commercial:'From quotations to an explained comparison'};
+     const map=group==='research'?researchArchitecture:{
+       title:titles[group],subtitle:'One main flow. Decisions and unanswered questions stay visible.',input:item.start,
+       stages:item.steps.map(([label,title,text],index)=>({title:`${index+1}. ${title}`,text,label:group==='team'?label:'',frame:index===0?'check':group==='outreach'&&index===2?'optional':'',note:group==='outreach'&&index===2?'Live supplier messages disabled':''})),output:item.result,
+     };
+     const stage=part=>part.branches?`<li class="agent-guide-branch-stage"><div class="agent-guide-branches" role="group" aria-label="Two local search methods">${part.branches.map(branch=>`<div class="agent-guide-branch agent-guide-branch-${branch.tone}">${heading(2,branch.title)}<p>${escape(branch.text)}</p></div>`).join('')}</div></li>`:`<li class="agent-guide-stage${part.frame?' agent-guide-stage-'+part.frame:''}">${part.label?`<span class="agent-guide-stage-label">${escape(part.label)}</span>`:''}${heading(2,part.title)}<p>${escape(part.text)}</p>${part.detail?`<p class="agent-guide-stage-detail">${escape(part.detail)}</p>`:''}${part.note?`<p class="agent-guide-stage-note">${escape(part.note)}</p>`:''}</li>`;
+-    return `<section class="agent-guide-architecture" aria-labelledby="agent-guide-map-title"><header class="agent-guide-map-heading">${heading(1,map.title,'agent-guide-map-title')}<p>${escape(map.subtitle)}</p></header><figure class="agent-guide-map" aria-labelledby="agent-guide-map-title" aria-describedby="agent-guide-map-caption"><div class="agent-guide-start">${heading(2,map.input[0])}<p>${escape(map.input[1])}</p>${map.inputNote?`<p class="agent-guide-map-meta">${escape(map.inputNote)}</p>`:''}</div><ol class="agent-guide-stages">${map.stages.map(stage).join('')}</ol><div class="agent-guide-result">${heading(2,map.output[0])}<p>${escape(map.output[1])}</p>${map.outputNote?`<p class="agent-guide-stage-detail">${escape(map.outputNote)}</p>`:''}</div><div class="agent-guide-throughout"><span class="agent-guide-map-meta">Applies throughout</span><p>Access · source dates · saved progress · original limits · buyer authority</p></div><figcaption id="agent-guide-map-caption">Read from top to bottom. Stages can repeat when information changes.${group==='research'?' The two search methods are combined; their placement does not imply simultaneous execution.':''}</figcaption></figure><aside class="agent-guide-return" aria-labelledby="agent-guide-return-title">${heading(2,'When work returns','agent-guide-return-title')}<p>${escape(item.loop)}</p></aside></section>`;
++    return `<section class="agent-guide-architecture" aria-labelledby="agent-guide-map-title"><header class="agent-guide-map-heading">${heading(1,map.title,'agent-guide-map-title')}<p>${escape(map.subtitle)}</p></header><figure class="agent-guide-map" aria-labelledby="agent-guide-map-title" aria-describedby="agent-guide-map-caption"><div class="agent-guide-start">${heading(2,map.input[0])}<p>${escape(map.input[1])}</p>${map.inputNote?`<p class="agent-guide-map-meta">${escape(map.inputNote)}</p>`:''}</div><ol class="agent-guide-stages">${map.stages.map(stage).join('')}</ol><div class="agent-guide-result">${heading(2,map.output[0])}<p>${escape(map.output[1])}</p>${map.outputNote?`<p class="agent-guide-stage-detail">${escape(map.outputNote)}</p>`:''}</div><div class="agent-guide-throughout"><span class="agent-guide-map-meta">Applies throughout</span><p>Access · source dates · saved progress · original limits · buyer authority</p></div><figcaption id="agent-guide-map-caption">Read from top to bottom. Stages can repeat when information changes.${group==='research'?' The two search methods are combined; their placement does not imply simultaneous execution.':''}</figcaption></figure>${withReturn?returnNotice():''}</section>`;
+   };
+   const explanation=()=>`<section aria-labelledby="agent-guide-purpose">${heading(1,'What this covers','agent-guide-purpose')}<p>${escape(item.purpose)}</p></section><section aria-labelledby="agent-guide-outputs">${heading(1,'What you receive','agent-guide-outputs')}<ul>${item.outputs.map(text=>`<li>${escape(text)}</li>`).join('')}</ul></section><section aria-labelledby="agent-guide-method">${heading(1,'How it works','agent-guide-method')}${pairs(item.method)}</section><section aria-labelledby="agent-guide-questions">${heading(1,'When an answer is missing or changes','agent-guide-questions')}${pairs(item.returns)}</section><section aria-labelledby="agent-guide-example">${heading(1,'Example','agent-guide-example')}<p>${escape(item.example)}</p></section>`;
+-  return `<article class="agent-guide agent-guide-${mode==='architecture'?'architecture-view':'explanation-view'}" aria-labelledby="agent-guide-title"><nav class="agent-guide-breadcrumb" aria-label="About Saqr"><a href="/?view=about" data-agent-guide>About Saqr</a><span aria-hidden="true">/</span><span>Five agents</span></nav><nav class="agent-guide-roles" aria-label="Choose a specialist">${Object.entries(agentGuide).map(([id,role])=>`<a href="${escape(agentGuideUrl(id,mode))}" data-agent-guide${id===group?' aria-current="page"':''}>${escape(role.name)}</a>`).join('')}</nav><header class="agent-guide-heading"><p class="agent-guide-eyebrow">${group==='team'?'Shared sourcing case':'Specialist responsibility'}</p>${heading(0,item.title,'agent-guide-title')}<p>${escape(item.summary)}</p></header><nav class="agent-guide-modes" aria-label="Guide view">${[['explanation','Explanation'],['architecture','Architecture']].map(([value,label])=>`<a href="${escape(agentGuideUrl(group,value))}" data-agent-guide${mode===value?' aria-current="page"':''}>${label}</a>`).join('')}</nav><div class="agent-guide-reading">${mode==='architecture'?architecture():explanation()}<section class="agent-guide-authority" aria-labelledby="agent-guide-authority">${heading(1,'The buyer decides','agent-guide-authority')}<p>${escape(item.boundary)}</p></section><section aria-labelledby="agent-guide-status">${heading(1,'What is built and what remains','agent-guide-status')}<p><strong>Built:</strong> ${escape(item.built)}</p><p><strong>Still to establish:</strong> ${escape(item.pending)}</p></section><section data-record-section class="agent-guide-shared"><h3 class="record-section-heading">Shared support and technical terms</h3>${heading(1,'The same case throughout')}<p>Requirements, evidence, supplier questions, offers and earlier versions stay together. Current access, source dates and buyer instructions are checked before affected work continues.</p>${heading(1,'One shared Model Service')}<p>Language interpretation and permitted reasoning use the shared Model Service. Sending case data to an external provider requires current approval for that data, task and receiving service. Code checks permission, limits, calculations and allowed actions.</p>${heading(1,'Context checks')}<p>Where connected, the Adaptive Context Controller (ACC) checks whether the working information needs attention. It can continue, retrieve relevant evidence, rebuild the working context, revise the proposed action, ask for clarification, refer a decision to a person or stop. The workflow still checks whether an action is allowed. Not every current path calls this controller.</p>${item.searchDetail?`${heading(1,'Local search methods')}<p>${escape(item.searchDetail)}</p>`:''}<p>This guide explains the current build. It starts no collection, model request, message or purchase.</p></section></div></article>`;
++  const overview=()=>`<div class="project-agent-overview"><div class="project-agent-explanation"><section aria-labelledby="agent-guide-purpose">${heading(1,'What this covers','agent-guide-purpose')}<p>${escape(item.purpose)}</p></section><section aria-labelledby="agent-guide-outputs">${heading(1,'What you receive','agent-guide-outputs')}<ul>${item.outputs.map(text=>`<li>${escape(text)}</li>`).join('')}</ul></section>${authority()}${returnNotice()}</div>${architecture(false)}</div><section aria-labelledby="agent-guide-method">${heading(1,'How it works','agent-guide-method')}${pairs(item.method)}</section><section aria-labelledby="agent-guide-questions">${heading(1,'When an answer is missing or changes','agent-guide-questions')}${pairs(item.returns)}</section><section aria-labelledby="agent-guide-example">${heading(1,'Example','agent-guide-example')}<p>${escape(item.example)}</p></section>`;
++  return `<article class="agent-guide agent-guide-${mode==='architecture'?'architecture-view':'explanation-view'}${options.combined?' agent-guide-combined':''}" aria-labelledby="agent-guide-title"><nav class="agent-guide-breadcrumb" aria-label="About Saqr"><a href="/?view=about" data-agent-guide>About Saqr</a><span aria-hidden="true">/</span><span>Five agents</span></nav><nav class="agent-guide-roles" aria-label="Choose a specialist">${Object.entries(agentGuide).map(([id,role])=>`<a href="${escape(agentGuideUrl(id,mode))}" data-agent-guide${id===group?' aria-current="page"':''}>${escape(role.name)}</a>`).join('')}</nav><header class="agent-guide-heading"><p class="agent-guide-eyebrow">${group==='team'?'Shared sourcing case':'Specialist responsibility'}</p>${heading(0,item.title,'agent-guide-title')}<p>${escape(item.summary)}</p></header>${options.combined?'':`<nav class="agent-guide-modes" aria-label="Guide view">${[['explanation','Explanation'],['architecture','Architecture']].map(([value,label])=>`<a href="${escape(agentGuideUrl(group,value))}" data-agent-guide${mode===value?' aria-current="page"':''}>${label}</a>`).join('')}</nav>`}<div class="agent-guide-reading">${options.combined?overview():mode==='architecture'?architecture():explanation()}${options.combined?'':authority()}<section aria-labelledby="agent-guide-status">${heading(1,'What is built and what remains','agent-guide-status')}<p><strong>Built:</strong> ${escape(item.built)}</p><p><strong>Still to establish:</strong> ${escape(item.pending)}</p></section><section data-record-section class="agent-guide-shared"><h3 class="record-section-heading">Shared support and technical terms</h3>${heading(1,'The same case throughout')}<p>Requirements, evidence, supplier questions, offers and earlier versions stay together. Current access, source dates and buyer instructions are checked before affected work continues.</p>${heading(1,'One shared Model Service')}<p>Language interpretation and permitted reasoning use the shared Model Service. Sending case data to an external provider requires current approval for that data, task and receiving service. Code checks permission, limits, calculations and allowed actions.</p>${heading(1,'Context checks')}<p>Where connected, the Adaptive Context Controller (ACC) checks whether the working information needs attention. It can continue, retrieve relevant evidence, rebuild the working context, revise the proposed action, ask for clarification, refer a decision to a person or stop. The workflow still checks whether an action is allowed. Not every current path calls this controller.</p>${item.searchDetail?`${heading(1,'Local search methods')}<p>${escape(item.searchDetail)}</p>`:''}<p>This guide explains the current build. It starts no collection, model request, message or purchase.</p></section></div></article>`;
+ }
+diff --git a/web/src/agents/guide.css b/web/src/agents/guide.css
+index 31ecfa20..a9597fdb 100644
+--- a/web/src/agents/guide.css
++++ b/web/src/agents/guide.css
+@@ -42,4 +42,38 @@
+ @media(max-width:1000px){.agent-guide-roles{gap:4px}.agent-guide-roles a{font-size:13px}.agent-guide-pairs>div{grid-template-columns:160px minmax(0,1fr);gap:18px}}
+ @media(prefers-reduced-motion:reduce){.agent-guide *{scroll-behavior:auto!important}}
+ 
++/* About, Settings and AI Project use the same composed guide and content. */
++.agent-guide-combined{max-width:1120px;font-size:14px}
++.agent-guide-combined .agent-guide-heading{padding:24px 0 22px}
++.agent-guide-combined .agent-guide-heading :is(h2,h3){font-size:27px;margin:4px 0 8px}
++.agent-guide-combined .agent-guide-heading>p:last-child{font-size:15px;max-width:80ch}
++.agent-guide-combined .agent-guide-reading{max-width:none;margin-inline:0}
++.agent-guide-combined .project-agent-overview{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:start;margin-bottom:28px}
++.agent-guide-combined .project-agent-overview>*{min-width:0}
++.agent-guide-combined .project-agent-explanation>section{margin:0 0 22px}
++.agent-guide-combined .project-agent-explanation :is(h3,h4){font-size:18px;margin:0 0 9px}
++.agent-guide-combined .project-agent-explanation ul{margin:8px 0;padding-left:20px}
++.agent-guide-combined .project-agent-explanation .agent-guide-authority{padding:8px 0 8px 14px;border-left-width:2px}
++.agent-guide-combined .project-agent-explanation .agent-guide-return{padding:0}
++.agent-guide-combined .project-agent-explanation .agent-guide-return p{font-size:14px}
++.agent-guide-combined .agent-guide-map-heading{padding:0 0 12px}
++.agent-guide-combined .agent-guide-map-heading :is(h3,h4){font-size:19px;margin:0 0 6px}
++.agent-guide-combined .agent-guide-map-heading>p{font-size:13px}
++.agent-guide-combined .agent-guide-map{padding:22px 20px 16px;border-radius:4px}
++.agent-guide-combined .agent-guide-map :is(h4,h5){font-size:17px;line-height:1.3;margin:0 0 6px}
++.agent-guide-combined .agent-guide-map p{font-size:14px;line-height:1.5}
++.agent-guide-combined .agent-guide-map :is(.agent-guide-map-meta,.agent-guide-stage-note,.agent-guide-stage-label){font-size:10px;line-height:1.5}
++.agent-guide-combined .agent-guide-stages>li{margin:28px 0 0;padding:8px;min-height:0}
++.agent-guide-combined :is(.agent-guide-stages>li,.agent-guide-result)::before{height:12px;top:-22px}
++.agent-guide-combined :is(.agent-guide-stages>li,.agent-guide-result)::after{width:6px;height:6px;left:calc(50% - 2.5px);top:-14px}
++.agent-guide-combined .agent-guide-branches{gap:12px}
++.agent-guide-combined .agent-guide-branch{padding:14px 10px;min-height:0;border-radius:4px}
++.agent-guide-combined .agent-guide-map .agent-guide-stage-detail{font-size:12px}
++.agent-guide-combined .agent-guide-result{padding:16px;margin:28px 0 16px;border-radius:4px}
++.agent-guide-combined .agent-guide-throughout{padding-top:12px}
++.agent-guide-combined .agent-guide-map .agent-guide-throughout p,.agent-guide-combined .agent-guide-map figcaption{font-size:11px}
++.agent-guide-combined .agent-guide-reading>section{max-width:none;margin-inline:0}
++.agent-guide-combined .agent-guide-reading>section>h3,.agent-guide-combined .agent-guide-reading>section>h4{font-size:20px}
++@media(max-width:960px){.agent-guide-combined .project-agent-overview{grid-template-columns:1fr}}
++
+ @media(max-width:1000px){.agent-guide-map{padding-left:30px;padding-right:30px}.agent-guide-map h4,.agent-guide-map h5{font-size:27px}.agent-guide-map p{font-size:20px}}
+diff --git a/web/src/agents/workspace.css b/web/src/agents/workspace.css
+index a133929d..72e9cdc0 100644
+--- a/web/src/agents/workspace.css
++++ b/web/src/agents/workspace.css
+@@ -483,7 +483,7 @@ html[data-visual-style] .agent-open-case-slot #tab-content .agent-workspace .age
+ /* New work unfolds beneath a stable masthead rather than replacing the specialist. */
+ .agent-lobby-masthead{position:sticky;top:var(--workspace-header-height,117px);z-index:8;background:var(--paper)}
+ .agent-lobby-masthead .agent-lobby-head{margin-bottom:0}
+-.agent-lobby-sheet{position:relative;box-sizing:border-box;width:98%;min-width:0;margin:-1px auto 0;padding:0 12px 18px;border:1px solid var(--agent-edge);border-top:0;border-radius:0 0 7px 7px;background:var(--agent-surface);box-shadow:none}
++.agent-lobby-sheet{position:relative;box-sizing:border-box;width:94%;min-width:0;margin:-1px auto 0;padding:0 12px 18px;border:1px solid var(--agent-edge);border-top:0;border-radius:0 0 7px 7px;background:var(--agent-surface);box-shadow:none}
+ .agent-conversation-toolbar{padding-top:12px}
+ html[data-visual-style] .editorial-v2 .command-agent-panel .agent-new-conversation{display:block;grid-template-columns:none;background:transparent;border:0;border-radius:0;box-shadow:none;gap:0;padding:14px 0 16px;border-bottom:1px solid var(--line);margin:0;min-width:0}
+ .agent-new-conversation>header{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+@@ -496,7 +496,18 @@ html[data-visual-style] .editorial-v2 .agent-new-conversation .agent-composer-fo
+ html[data-visual-style] .editorial-v2 .agent-new-conversation :is(.agent-composer textarea,.agent-starters button){font-size:var(--agent-text-size)}
+ .agent-new-conversation button:focus-visible{outline:1px solid var(--agent-detail-accent);outline-offset:3px}
+ @keyframes agent-composer-reveal{from{opacity:0;transform:translateY(-5px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+-@media(prefers-reduced-motion:no-preference){html:not(.reduced-motion)[data-visual-style] .editorial-v2 .agent-new-conversation{animation:agent-composer-reveal .28s cubic-bezier(.2,.7,.2,1)!important}}
++/* A persistent, compact composer: Start focuses it; it never unfolds the list. */
++html[data-visual-style] .editorial-v2 .command-agent-panel .agent-start-stable{padding:12px 0;margin:0;animation:none!important}
++.agent-start-stable>header{margin:0 0 7px}
++html[data-visual-style] .editorial-v2 .agent-start-stable h3{font-size:11px;font-weight:500;letter-spacing:.025em;color:var(--muted)}
++html[data-visual-style] .editorial-v2 .agent-start-stable .agent-start-shell{display:flex;align-items:center;gap:12px;padding:8px 10px 8px 14px;border:1px solid var(--agent-edge);border-radius:7px;background:var(--white);box-shadow:none}
++html[data-visual-style] .editorial-v2 .agent-start-stable .agent-start-shell:focus-within{border-color:var(--workspace-brand-accent);outline:2px solid color-mix(in srgb,var(--workspace-brand-accent) 15%,transparent);outline-offset:2px}
++html[data-visual-style] .editorial-v2 .agent-start-stable textarea{flex:1;min-height:26px;max-height:132px;height:26px;padding:2px 0;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;outline:none;resize:none;font:400 var(--agent-text-size)/1.6 SaqrIntroSans,Arial,sans-serif}
++.agent-start-stable .chat-send{position:static;display:grid;place-items:center;flex:0 0 30px;width:30px;height:30px;min-height:30px;padding:6px;border:0;border-radius:5px;background:var(--workspace-brand-accent);color:var(--paper)}
++.agent-start-stable .chat-send svg{width:18px;height:18px}
++.command-agent-panel .agent-start-stable .agent-starters{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px!important}
++html[data-visual-style] .editorial-v2 .agent-start-stable .agent-starters button{padding:4px 8px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--muted);font:400 var(--agent-meta-size)/1.5 SaqrIntroSans,Arial,sans-serif;text-align:left}
++html[data-visual-style] .editorial-v2 .agent-start-stable .agent-starters button:hover{border-color:var(--agent-detail-accent);color:var(--ink)}
+ 
+ .agent-conversations-back{font:500 calc(10px + var(--reading-step,0px)*.5)/1.5 SaqrIntroSans,Arial,sans-serif;color:var(--muted);background:none;border:0;padding:5px 0;cursor:pointer}.agent-conversations-back:hover{color:var(--workspace-brand-accent)}
+ /* Familiar buyer identity and printed agent replies. */
+diff --git a/web/src/agents/workspace.js b/web/src/agents/workspace.js
+index 1b646e4b..8c7874a9 100644
+--- a/web/src/agents/workspace.js
++++ b/web/src/agents/workspace.js
+@@ -129,8 +129,8 @@ function renderSpecialistConnections(stage,health={}) {
+ export function renderAgentLobby(cases,stage,values={},health={},{entry='lobby',controls='',caseOpen=false}={}) {
+   const agent=AGENTS.find(item=>item.stage===stage);if(!agent)return '';
+   const work=agentCaseWork(cases,stage);
+-  const body=caseOpen?'<div id="agent-new-conversation-slot" hidden></div><div id="agent-existing-case-slot" hidden></div><div id="agent-open-case-slot" class="agent-open-case-slot"></div>':`<div id="agent-new-conversation-slot">${entry==='new'?renderAgentNewConversation(stage):''}</div>${renderAgentCasePicker(cases,stage)}<div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a case in your work" aria-label="Find a case in your work"></label><span>Updated · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(cases,stage)}</div></div>`;
+-  return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>cases</dt><dd>${work.length}</dd></div><div><dt>need you</dt><dd>${work.filter(record=>record.state.tone==='attention').length}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${stage}" aria-controls="agent-new-conversation-slot" aria-expanded="${!caseOpen&&entry==='new'}">+ Start a task</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="agent-existing-case-slot" aria-expanded="false">Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
++  const body=caseOpen?'<div id="agent-new-conversation-slot" hidden></div><div id="agent-existing-case-slot" hidden></div><div id="agent-open-case-slot" class="agent-open-case-slot"></div>':`<div id="agent-new-conversation-slot">${renderAgentNewConversation(stage)}</div>${renderAgentCasePicker(cases,stage)}<div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a case in your work" aria-label="Find a case in your work"></label><span>Updated · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(cases,stage)}</div></div>`;
++  return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>cases</dt><dd>${work.length}</dd></div><div><dt>need you</dt><dd>${work.filter(record=>record.state.tone==='attention').length}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${stage}" aria-controls="${caseOpen?'agent-new-conversation-slot':'agent-start-message'}">+ Start a task</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="agent-existing-case-slot" aria-expanded="false">Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
+ }
+ export function renderAgentPanel(cases, stage, values={}, caseOpen=false,entry='lobby',health={}) {
+   const agent=AGENTS.find(item=>item.stage===stage);
+@@ -142,11 +142,11 @@ const startHelp=stage=>{
+   return agentHelp(`${stage}-start-help`,'About starting a task',`${agent.job} Your request is saved as a case. You confirm the important decisions. ${stage==='research'?'Review the goal before any search starts.':'Suggestions stay separate from confirmed purchasing decisions.'}`);
+ };
+ function renderAgentStartControls(stage) {
+-  return `<form id="agent-direct-form" data-agent="${stage}" class="agent-form agent-composer"><label class="sr-only" for="agent-start-message">What do you need help with?</label><textarea id="agent-start-message" name="description" required minlength="10" maxlength="4000" rows="3" placeholder="Describe it in your own words. Start with what you know."></textarea><div class="agent-composer-footer"><button type="submit" class="button button-primary">Start task →</button></div><p class="form-error" role="alert" hidden></p></form><div class="agent-starters" aria-label="Example requests"><span class="starter-caption">Try a starting point</span>${AGENT_PROMPTS[stage].map(text=>`<button class="text-button" type="button" data-agent-example="${e(text)}">${e(text)}</button>`).join('')}</div>`;
++  return `<form id="agent-direct-form" data-agent="${stage}" class="agent-form agent-composer agent-intent-composer"><label class="sr-only" for="agent-start-message">${startQuestions[stage]}</label><div class="chat-input-shell agent-start-shell"><textarea id="agent-start-message" name="description" required minlength="10" maxlength="4000" rows="1" placeholder="${startQuestions[stage]} Start with what you know."></textarea><button type="submit" class="chat-send" aria-label="Start a sourcing case" title="Start a sourcing case"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg><span class="sr-only">Start case</span></button></div><p class="form-error" role="alert" hidden></p></form><div class="agent-starters" aria-label="Example requests">${AGENT_PROMPTS[stage].map(text=>`<button type="button" data-agent-example="${e(text)}">${e(text)}</button>`).join('')}</div>`;
+ }
+ export function renderAgentNewConversation(stage) {
+   if(!AGENTS.some(agent=>agent.stage===stage))return '';
+-  return `<section class="agent-launcher agent-new-conversation" aria-labelledby="agent-composer-heading"><header><h3 id="agent-composer-heading" tabindex="-1">${startQuestions[stage]}</h3>${startHelp(stage)}<button type="button" class="agent-new-close" data-agent-new="${stage}" aria-label="Close new conversation">Close <span aria-hidden="true">×</span></button></header>${renderAgentStartControls(stage)}</section>`;
++  return `<section class="agent-launcher agent-new-conversation agent-start-stable" aria-labelledby="agent-composer-heading"><header><h3 id="agent-composer-heading">New sourcing case</h3>${startHelp(stage)}</header>${renderAgentStartControls(stage)}</section>`;
+ }
+ export function renderAgentHeader(data, stage, values={}, health={}) {
+   const agent=AGENTS.find(item=>item.stage===stage), r=data.research;
+diff --git a/web/src/ai-project/project-reference-views.js b/web/src/ai-project/project-reference-views.js
+index 3ed72744..49904070 100644
+--- a/web/src/ai-project/project-reference-views.js
++++ b/web/src/ai-project/project-reference-views.js
+@@ -24,20 +24,12 @@ export function mountProjectReferenceViews(root,{preferences=()=>({})}={}) {
+     const values=preferences();
+     // Earlier explanation/architecture URLs now open the same complete guide.
+     const key=guideRoute.group+':'+JSON.stringify(values.agent_personas||{});if(key===guideKey)return;
+-    guideHost.innerHTML=renderAgentGuide({...guideRoute,mode:'explanation'});
++    guideHost.innerHTML=renderAgentGuide({...guideRoute,mode:'explanation',combined:true});
+     guideHost.querySelector('.agent-guide').classList.add('project-agent-combined');
+     guideHost.querySelector('.agent-guide-breadcrumb')?.remove();
+-    guideHost.querySelector('.agent-guide-modes').remove();
+     guideHost.querySelector('.agent-guide-roles').remove();
+     guideNavigation.innerHTML=renderProjectAgentNavigation(guideRoute,values);
+     const reading=guideHost.querySelector('.agent-guide-reading');
+-    const architectureSource=document.createElement('template');
+-    architectureSource.innerHTML=renderAgentGuide({...guideRoute,mode:'architecture'});
+-    const architecture=architectureSource.content.querySelector('.agent-guide-architecture');
+-    const overview=document.createElement('div'),explanation=document.createElement('div');
+-    overview.className='project-agent-overview';explanation.className='project-agent-explanation';
+-    explanation.append(reading.querySelector('[aria-labelledby="agent-guide-purpose"]'),reading.querySelector('[aria-labelledby="agent-guide-outputs"]'),reading.querySelector('.agent-guide-authority'),architecture.querySelector('.agent-guide-return'));
+-    overview.append(explanation,architecture);reading.prepend(overview);
+     reading.prepend(guideHost.querySelector('.agent-guide-heading'));
+     // The existing reader paginates these blocks; original guide sources stay exact.
+     for(const section of reading.querySelectorAll(':scope > section'))section.classList.add('body-chapter');
+diff --git a/web/src/app.js b/web/src/app.js
+index 1a765334..1637e7c6 100644
+--- a/web/src/app.js
++++ b/web/src/app.js
+@@ -634,28 +634,21 @@ function focusAgentWorkspace({reveal=false}={}) {
+ }
+ function toggleAgentStart(stage) {
+   const slot=$('agent-new-conversation-slot'),panel=$('command-agent-panel');
+-  if(!slot||stage!==state.deskAgent||inlineAgentCase()||!canNavigate())return;
++  if(!slot||stage!==state.deskAgent||inlineAgentCase())return;
++  if(!$('agent-start-message')&&!canNavigate())return;
+   saveAgentStartDraft();
+-  state.agentEntry=state.agentEntry==='new'?'lobby':'new';
+-  panel.dataset.entry=state.agentEntry;
+-  if(state.agentEntry==='new') {
+-    const picker=$('agent-existing-case-slot');
+-    if(picker)picker.hidden=true;
+-    panel.querySelector('.agent-lobby-actions [data-agent-existing]')?.setAttribute('aria-expanded','false');
+-    const masthead=panel.querySelector('.agent-lobby-masthead');
+-    const overlap=(masthead?.getBoundingClientRect().bottom||0)-slot.getBoundingClientRect().top;
+-    if(overlap>0)window.scrollBy(0,-overlap);
+-  }
+-  slot.innerHTML=state.agentEntry==='new'?renderAgentNewConversation(stage):'';
+-  const trigger=panel.querySelector('.agent-lobby-summary [data-agent-new]');
+-  trigger?.setAttribute('aria-expanded',String(state.agentEntry==='new'));
++  state.agentEntry='new';panel.dataset.entry='new';
++  const picker=$('agent-existing-case-slot');
++  if(picker)picker.hidden=true;
++  panel.querySelector('.agent-lobby-actions [data-agent-existing]')?.setAttribute('aria-expanded','false');
++  if(!$('agent-start-message'))slot.innerHTML=renderAgentNewConversation(stage);
+   restoreAgentStartDraft();updateUrl('push');
+-  (state.agentEntry==='new'?$('agent-start-message'):trigger)?.focus({preventScroll:true});
++  $('agent-start-message')?.focus({preventScroll:true});
+ }
+ function toggleAgentPicker(stage) {
+   const picker=$('agent-existing-case-slot'),panel=$('command-agent-panel');
+   if(!picker||stage!==state.deskAgent||inlineAgentCase()||!canNavigate())return;
+-  if(state.agentEntry==='new')toggleAgentStart(stage);
++  saveAgentStartDraft();state.agentEntry='lobby';panel.dataset.entry='lobby';
+   picker.hidden=!picker.hidden;
+   const trigger=panel.querySelector('.agent-lobby-actions [data-agent-existing]');
+   trigger?.setAttribute('aria-expanded',String(!picker.hidden));
+@@ -1125,7 +1118,7 @@ function openIntroduction(navigate = true, guide = null) {
+   const guideParams = new URLSearchParams(location.search);
+   state.agentGuide = guide || (!navigate && guideParams.get('section') === 'agents' ? resolveAgentGuide(guideParams) : null);
+   showPage('about');
+-  $('introduction-workspace').innerHTML = state.agentGuide ? renderAgentGuide(state.agentGuide) : renderIntroduction({principal:state.session?.principal,appearance:document.documentElement.dataset.appearance});
++  $('introduction-workspace').innerHTML = state.agentGuide ? renderAgentGuide({...state.agentGuide,combined:true}) : renderIntroduction({principal:state.session?.principal,appearance:document.documentElement.dataset.appearance});
+   syncWorkspaceAppearance();
+   updateUrl(navigate ? 'push' : 'replace');
+   window.scrollTo(0, 0);
+diff --git a/web/src/components/workspace-shell.js b/web/src/components/workspace-shell.js
+index d8728e05..a5bb904d 100644
+--- a/web/src/components/workspace-shell.js
++++ b/web/src/components/workspace-shell.js
+@@ -8,7 +8,7 @@ export const workspaceLinks = [
+   ['suppliers-nav','Suppliers','/?view=suppliers'],
+   ['quotations-nav','Quotations','/?view=quotations'],
+   ['knowledge-nav','Evidence & knowledge','/?view=knowledge'],
+-  ['new-request','New sourcing request','/?view=desk&request=new'],
++  ['new-request','New sourcing case','/?view=desk&request=new'],
+   ['settings-nav','Settings','/?view=settings&workspace=personal&section=appearance'],
+   ['usage-analyst-nav','Usage Analyst','/?view=usage'],
+   ['introduction-nav','About','/?view=about'],
+@@ -39,8 +39,8 @@ export function renderWorkspaceNavigation({project=false}={}) {
+           <button id="quotations-nav" type="button" data-portfolio-page="quotations" aria-label="Quotations" title="Quotations"><span class="nav-icon" data-saqr-icon="quotations" aria-hidden="true"></span><span class="nav-copy"><strong>Quotations</strong><small>Replies and revisions</small></span></button>
+           <button id="knowledge-nav" type="button" data-portfolio-page="knowledge" aria-label="Evidence & knowledge" title="Evidence & knowledge"><span class="nav-icon" data-saqr-icon="evidence" aria-hidden="true"></span><span class="nav-copy"><strong>Evidence &amp; knowledge</strong><small>Permitted observations</small></span></button>
+         </nav>
+-        <button id="new-request" class="button button-primary sidebar-new-request" type="button" aria-label="New sourcing request" title="New sourcing request">
+-          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-copy">New sourcing request</span>
++        <button id="new-request" class="button button-primary sidebar-new-request" type="button" aria-label="New sourcing case" title="New sourcing case">
++          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="nav-copy">New sourcing case</span>
+         </button>
+         <nav class="utility-nav" aria-label="Saqr tools">
+           <button id="settings-nav" type="button" aria-label="Settings" title="Settings"><span class="nav-icon" data-saqr-icon="settings" aria-hidden="true"></span><span class="nav-copy">Settings<small>Personal · admin · academic</small></span></button>
+diff --git a/web/src/directory.js b/web/src/directory.js
+index 0e4a1ba8..4465d32e 100644
+--- a/web/src/directory.js
++++ b/web/src/directory.js
+@@ -82,6 +82,7 @@ export function renderSupplierDirectory(d=directoryDefaults(),{principal,cases=[
+  return `<section class="internal-directory supplier-directory" aria-label="Private supplier directory" aria-busy="${Boolean(d.loading)}">
+  <header class="supplier-directory-summary"><h2>${count??'—'} <span>suppliers</span></h2>${ready?`<button type="button" class="supplier-review" data-directory-action="needs-review" data-needs-review="true" ${d.editing||d.loading||d.busy?'disabled':''}>${summary.needs_review} Needs review</button><span class="supplier-access">${summary.private_to_you?'Private to you':'Only records you can access'}</span>`:''}${d.dataClass==='fixture'?'<strong class="supplier-fixture">FICTIONAL FIXTURES</strong>':''}</header>
+  ${d.notice?`<p role="status">${e(d.notice)}</p>`:''}
++ <dl class="portfolio-counts supplier-dashboard-counts">${[['Saved suppliers',count],['Needs review',ready?summary.needs_review:null],['In this view',ready?d.total:null],['Loaded',ready?d.items.length:null]].map(([label,n])=>`<div><dt>${e(label)}</dt><dd>${n??'—'}</dd></div>`).join('')}</dl>
+  <form class="directory-filter supplier-search" data-directory-filter><input type="hidden" name="kind" value="Suppliers"><label>Search saved supplier details<input id="supplier-directory-query" type="search" name="query" maxlength="200" value="${e(d.query)}" placeholder="Name, supplier number, category or city" ${d.editing||d.loading?'disabled':''}></label><label>Review<select name="review" ${d.editing||d.loading?'disabled':''}><option value="all" ${d.review==='all'?'selected':''}>All suppliers</option><option value="needs_review" ${d.review==='needs_review'?'selected':''}>Needs review</option></select></label><label>Rows per page<select name="page_size" data-directory-page-size ${d.editing||d.loading?'disabled':''}>${[25,50,100].map(n=>`<option value="${n}" ${pageSize===n?'selected':''}>${n}</option>`).join('')}</select></label><button type="submit" ${d.editing||d.loading?'disabled':''}>Search</button><button type="button" data-directory-action="clear" ${d.editing||d.loading?'disabled':''}>Clear</button>${canWrite(principal)?`<button type="button" data-directory-action="new" ${d.editing||d.loading?'disabled':''}>Add supplier</button>`:''}</form>
+  ${d.error||(!d.loading&&d.loaded&&!valid)?`<div role="alert" class="directory-error"><p>${e(d.error||'Supplier totals are unavailable.')}</p><button data-directory-action="load">Retry</button></div>`:!ready?'<p role="status">Loading suppliers…</p>':d.editing?editForm(d,d.dataClass):`
+  <div class="supplier-list-layout ${d.selected?'has-detail':''}"><section class="supplier-directory-list" aria-label="Saved suppliers"><header><strong>${e(d.query?`${d.total} search ${d.total===1?'match':'matches'}`:d.review==='needs_review'?'Suppliers marked Needs review':'All suppliers')}</strong><span>${d.total?`${d.offset+1}–${Math.min(d.offset+d.items.length,d.total)} of ${d.total}`:'No matches'}</span></header>
+diff --git a/web/src/portfolio.css b/web/src/portfolio.css
+index 90cb5fa5..ea617d1d 100644
+--- a/web/src/portfolio.css
++++ b/web/src/portfolio.css
+@@ -2,7 +2,7 @@
+ html[data-visual-style] .portfolio-list{background:transparent;border:0;box-shadow:none}
+ .portfolio-table-head,.portfolio-record>.portfolio-row{display:grid;grid-template-columns:78px 96px minmax(150px,1.4fr) minmax(120px,1fr) minmax(100px,.7fr) 106px 16px;align-items:center;gap:14px;padding:12px 10px}
+ .portfolio-table-head{font:500 10px/1.4 Inter,Arial,sans-serif;color:var(--muted);border-bottom:1px solid var(--line)}
+-html[data-visual-style] .portfolio-record>.portfolio-row{width:100%;min-height:82px;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;color:var(--ink);font:400 12px/1.5 Inter,Arial,sans-serif;text-align:left;cursor:pointer}
++html[data-visual-style] .portfolio-record>.portfolio-row{width:100%;min-height:44px;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none;color:var(--ink);font:400 12px/1.5 Inter,Arial,sans-serif;text-align:left;cursor:pointer}
+ html[data-visual-style] .portfolio-record>.portfolio-row:is(:hover,[aria-current=true]){background:color-mix(in srgb,var(--teal) 4%,var(--paper))}
+ .portfolio-record>.portfolio-row>span{min-width:0}.portfolio-reference{font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+ .portfolio-category{display:grid;justify-items:center;gap:4px;text-align:center}.portfolio-category img{width:38px;height:38px;object-fit:contain}.portfolio-row .portfolio-category small{font:400 9px/1.3 Inter,Arial,sans-serif;white-space:normal;color:var(--muted)}
+@@ -15,6 +15,47 @@ html[data-visual-style] .portfolio-record>.portfolio-row:is(:hover,[aria-current
+ html[data-visual-style] .portfolio-record .portfolio-row small{text-transform:none;letter-spacing:0}
+ html[data-visual-style] .portfolio-record>.portfolio-row>span{overflow-wrap:anywhere}
+ 
++/* One editorial dashboard and one physical line per saved record. */
++.portfolio-dashboard-head{margin:0 0 20px;padding:0;border:0}
++.portfolio-dashboard-head>div{min-width:0;flex:1}
++.portfolio-dashboard-head h2{margin:5px 0;font:600 21px/1.25 SaqrIntroSans,system-ui,sans-serif}
++.portfolio-dashboard-head p{margin:0;color:var(--muted);font-size:12px;max-width:56ch}
++.portfolio-workspace>.portfolio-counts,.supplier-dashboard-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 20px;border:0;padding:0}
++html[data-visual-style] :is(.portfolio-workspace,.supplier-directory) .portfolio-counts>div{min-width:0;padding:13px 16px;border:1px solid var(--line);border-radius:4px;background:var(--white);box-shadow:none}
++.portfolio-counts dt{font-size:10px;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
++.portfolio-counts dd{margin:4px 0 0;font-size:25px;line-height:1.2;color:var(--ink);font-weight:600}
++.portfolio-controls{display:flex;gap:16px;align-items:center;border-block:1px solid var(--line);margin-bottom:12px}
++.portfolio-controls .portfolio-filters{flex:1;display:flex;gap:16px;padding:10px 0;margin:0;border:0;min-width:0}
++.portfolio-controls .portfolio-filters label{flex:1;min-width:0;border:0;padding:0;margin:0;font-size:9px;letter-spacing:.06em}
++.portfolio-controls .portfolio-filters label+label{padding:0;border:0}
++.portfolio-controls .portfolio-filters select{width:100%;font-size:11px;min-height:28px;padding:4px 16px 4px 0}
++.portfolio-controls .portfolio-category-filter{flex:0 1 165px;display:grid;gap:4px;margin:0;padding:10px 0;color:var(--muted);font-size:9px;letter-spacing:.06em;text-transform:uppercase}
++.portfolio-controls .portfolio-category-filter select{min-width:0;width:100%;min-height:28px;padding:4px 18px 4px 0;border:0;background:transparent;border-radius:0;color:var(--ink);font-size:11px;text-transform:none;letter-spacing:0}
++.portfolio-workspace>.portfolio-status{padding:0;margin:0 0 10px;border:0;font-size:10px}
++.portfolio-workspace>.portfolio-status span,.portfolio-workspace>.portfolio-status p{font-size:10px}
++.portfolio-workspace .portfolio-list>header{padding:10px 0 12px;margin:0;border-bottom:1px solid var(--line)}
++.portfolio-list>header .eyebrow{display:none}
++.portfolio-list>header h2{margin:0;font-size:13px}
++.portfolio-list>header>span{font-size:10px}
++.portfolio-table-head,.portfolio-record>.portfolio-row{grid-template-columns:64px 124px minmax(160px,1.7fr) minmax(110px,1fr) minmax(80px,.6fr) 116px 14px;gap:12px;padding:10px 8px}
++html[data-visual-style] .portfolio-record>.portfolio-row>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal;display:block}
++html[data-visual-style] .portfolio-row>.portfolio-category{display:flex;align-items:center;gap:7px;justify-content:start;text-align:left}
++.portfolio-row .portfolio-category img,.portfolio-row .portfolio-supplier-logo img{height:21px;width:21px;flex:none}
++.portfolio-row .portfolio-category small{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:10px;line-height:1.4}
++html[data-visual-style] .portfolio-row>.portfolio-record-title{display:flex;align-items:baseline;gap:9px}
++.portfolio-row .portfolio-record-title strong{flex:1;min-width:0;font-size:12px;font-weight:500;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++.portfolio-row .portfolio-record-title small{flex:0 1 85px;min-width:0;margin:0;font-size:10px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++.portfolio-row .portfolio-record-next,.portfolio-row .portfolio-record-status{font-size:10px;line-height:1.5}
++.portfolio-row time{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
++.portfolio-row .portfolio-supplier-logo>span{height:23px;width:23px;border-radius:3px;font-size:10px}
++.portfolio-record>.portfolio-row:focus-visible{outline:2px solid var(--workspace-brand-accent,#742d3e);outline-offset:-2px}
++.portfolio-record>.portfolio-row:hover{padding-left:8px}
++.portfolio-workspace[data-search-active=true]>.portfolio-controls{display:none}
++.supplier-directory-summary{padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:18px}
++.supplier-directory .supplier-dashboard-counts{margin-bottom:18px}
++.supplier-directory .supplier-search{padding:12px 0;margin:0 0 18px;border-block:1px solid var(--line);gap:12px}
++@media(max-width:1100px){.portfolio-table-head,.portfolio-record>.portfolio-row{grid-template-columns:58px 100px minmax(140px,1.5fr) minmax(90px,1fr) 85px 103px 12px;gap:8px}.portfolio-row .portfolio-record-title small{display:none}}
++
+ html[data-visual-style] .portfolio-row .portfolio-category small{color:color-mix(in srgb,var(--category-accent,var(--teal)) 55%,var(--muted))}.portfolio-category>span{color:var(--category-accent,var(--teal))}
+ 
+ .portfolio-workspace[data-search-active=true]>.portfolio-category-filter{display:none}
+@@ -44,3 +85,18 @@ html[data-page=suppliers] #workspace-title{color:#173b57}
+ .supplier-row-preview{display:none;position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:70;width:max-content;max-width:min(620px,calc(100vw - 48px));max-height:40vh;overflow:hidden;padding:12px 15px;border:1px solid var(--supplier-rule);border-left:3px solid var(--supplier-action);background:var(--supplier-surface);color:var(--supplier-ink);font:12px/1.6 ui-sans-serif,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none}.supplier-row-open>button:focus-visible+.supplier-row-preview,.supplier-row-open>button:hover+.supplier-row-preview{display:block}
+ 
+ .supplier-directory table td:nth-last-child(-n+2),.supplier-directory table th:nth-last-child(-n+2){padding-left:6px;padding-right:6px}
++
++/* Keep search a direct child so its established result-only mode stays intact. */
++#workspace-content .portfolio-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,440px);column-gap:24px;min-width:0;align-content:start}
++.portfolio-workspace>*{grid-column:1/-1;min-width:0}
++.portfolio-workspace>.portfolio-dashboard-head{grid-column:1;display:block;margin:0 0 20px}
++#workspace-content .portfolio-workspace>.saved-search-root{grid-column:2;align-self:start;margin:0 0 20px}
++#workspace-content .portfolio-workspace>.saved-search-root .page-toolbar{display:block;margin:0}
++#workspace-content .portfolio-workspace>.saved-search-root .portfolio-search{width:100%;max-width:none;min-width:0}
++#workspace-content .portfolio-workspace[data-search-active=true]>.saved-search-root{grid-column:1/-1}
++#workspace-content .portfolio-workspace[data-search-active=true]{display:block}
++
++html[data-visual-style] .portfolio-record>.portfolio-row>.portfolio-record-title{display:flex;align-items:baseline;gap:9px}
++html[data-visual-style] .portfolio-record>.portfolio-row>.portfolio-category{display:flex;align-items:center;gap:7px;justify-content:start}
++html[data-visual-style] .portfolio-record>.portfolio-row .portfolio-record-title small{display:inline;flex:0 1 85px;margin:0;white-space:nowrap}
++html[data-visual-style] .portfolio-record>.portfolio-row .portfolio-record-title strong{min-width:0;white-space:nowrap}
+diff --git a/web/src/portfolio.js b/web/src/portfolio.js
+index e1369dd6..bf85f7f7 100644
+--- a/web/src/portfolio.js
++++ b/web/src/portfolio.js
+@@ -12,7 +12,7 @@ const dateTime = (value) => {
+   const parsed = new Date(value);
+   return Number.isNaN(parsed.getTime())
+     ? "Recorded time unavailable"
+-    : new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(parsed);
++    : new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone:"Asia/Dubai" }).format(parsed);
+ };
+ 
+ function stateLabel(item) {
+@@ -33,7 +33,7 @@ function selected(value, current) {
+ 
+ function portfolioFilters(options) {
+   return `<form class="portfolio-filters" aria-label="Portfolio filters">
+-    <label>Data<select name="data_class"><option value="recorded"${selected("recorded", options.dataClass)}>Recorded records</option><option value="fixture"${selected("fixture", options.dataClass)}>Labelled fixture</option></select></label>
++    <label>Records<select name="data_class"><option value="recorded"${selected("recorded", options.dataClass)}>Workspace records</option><option value="fixture"${selected("fixture", options.dataClass)}>Labelled fixture</option></select></label>
+     <label>Region<select name="region"><option value=""${selected("", options.region)}>All regions</option><option value="abu_dhabi"${selected("abu_dhabi", options.region)}>Abu Dhabi</option><option value="dubai"${selected("dubai", options.region)}>Dubai</option><option value="sharjah"${selected("sharjah", options.region)}>Sharjah</option><option value="ajman"${selected("ajman", options.region)}>Ajman</option><option value="umm_al_quwain"${selected("umm_al_quwain", options.region)}>Umm Al Quwain</option><option value="ras_al_khaimah"${selected("ras_al_khaimah", options.region)}>Ras Al Khaimah</option><option value="fujairah"${selected("fujairah", options.region)}>Fujairah</option></select></label>
+     <label>Stage<select name="stage"><option value=""${selected("", options.stage)}>All stages</option><option value="brief"${selected("brief", options.stage)}>Brief</option><option value="research"${selected("research", options.stage)}>Research</option><option value="qualification"${selected("qualification", options.stage)}>Qualification</option><option value="outreach"${selected("outreach", options.stage)}>Outreach &amp; negotiation</option><option value="comparison"${selected("comparison", options.stage)}>Comparison</option></select></label>
+     <label>State<select name="state"><option value=""${selected("", options.state)}>All states</option><option value="needs_buyer"${selected("needs_buyer", options.state)}>Needs buyer</option><option value="running"${selected("running", options.state)}>Case processing</option><option value="queued"${selected("queued", options.state)}>Queued</option><option value="waiting"${selected("waiting", options.state)}>Waiting</option><option value="blocked"${selected("blocked", options.state)}>Blocked</option><option value="ready"${selected("ready", options.state)}>Decision ready</option><option value="recorded"${selected("recorded", options.state)}>Recorded</option><option value="not_started"${selected("not_started", options.state)}>Not started</option><option value="stopped"${selected("stopped", options.state)}>Stopped</option></select></label>
+@@ -44,12 +44,12 @@ function compactCounts(summary, data, page) {
+   const counts = summary?.counts || {};
+   const pageCounts = data?.counts || {};
+   const values = page === "cases"
+-    ? [["Cases", counts.cases], ["Processing", counts.processing_cases], ["Needs buyer", counts.needs_buyer_cases], ["Unmapped", counts.unmapped_cases]]
++    ? [["Cases", counts.cases], ["Processing", counts.processing_cases], ["Needs buyer", counts.needs_buyer_cases], ["Area unresolved", counts.unmapped_cases]]
+     : page === "suppliers"
+       ? [["Supplier records", pageCounts.supplier_records], ["Cases", counts.cases], ["Needs buyer", counts.needs_buyer_cases], ["Current quotations", counts.current_quotations]]
+       : page === "quotations"
+         ? [["Current quotations", pageCounts.quotations], ["Replies to review", pageCounts.replies_needing_review], ["Cases", counts.cases], ["Supplier records", counts.supplier_records]]
+-        : [["Permitted observations", pageCounts.permitted_observations], ["Cases", counts.cases], ["Supplier records", counts.supplier_records], ["Unmapped", counts.unmapped_cases]];
++        : [["Permitted observations", pageCounts.permitted_observations], ["Cases", counts.cases], ["Supplier records", counts.supplier_records], ["Area unresolved", counts.unmapped_cases]];
+   return `<dl class="portfolio-counts">${values.map(([label, value]) => `<div><dt>${e(label)}</dt><dd>${value ?? "—"}</dd></div>`).join("")}</dl>`;
+ }
+ 
+@@ -84,7 +84,7 @@ function recordDetail(page,item,expanded,options) {
+ }
+ function portfolioRows(page,items,options) {
+  return items.map(item=>{const cols=recordColumns(page,item),open=options.expanded?.id===item.id;
+- return `<article class="portfolio-record" data-record-id="${e(item.id)}"><button class="portfolio-row" type="button" data-portfolio-record="${e(item.id)}" aria-current="${open?'true':'false'}"><span class="portfolio-reference">${e(ref(item))}</span>${page==='suppliers'?`<span class="portfolio-supplier-logo">${item.logo_url?`<img src="${e(item.logo_url)}" alt="">`:`<span>${e(initials(item.name))}</span>`}</span>`:categoryMark(item)}<span class="portfolio-record-title"><strong>${e(cols[0])}</strong><small>${e(cols[1])}</small></span><span class="portfolio-record-next">${e(cols[2])}</span><span class="portfolio-record-status">${e(cols[3])}</span><time>${e(dateTime(item.updated_at||item.sort_time||item.created_at))}</time><i aria-hidden="true">→</i></button></article>`;}).join('');
++ return `<article class="portfolio-record" data-record-id="${e(item.id)}"><button class="portfolio-row" type="button" data-portfolio-record="${e(item.id)}" aria-current="${open?'true':'false'}" aria-label="${e([ref(item),item.category_metadata?.name||item.category_name||item.category||'Unassigned',...cols,dateTime(item.updated_at||item.sort_time||item.created_at)].join(' · '))}" title="${e([ref(item),item.category_metadata?.name||item.category_name||item.category||'Unassigned',...cols].join(' · '))}"><span class="portfolio-reference">${e(ref(item))}</span>${page==='suppliers'?`<span class="portfolio-supplier-logo">${item.logo_url?`<img src="${e(item.logo_url)}" alt="">`:`<span>${e(initials(item.name))}</span>`}</span>`:categoryMark(item)}<span class="portfolio-record-title"><strong>${e(cols[0])}</strong><small>${e(cols[1])}</small></span><span class="portfolio-record-next">${e(cols[2])}</span><span class="portfolio-record-status">${e(cols[3])}</span><time datetime="${e(item.updated_at||item.sort_time||item.created_at||'')}" title="UAE time">${e(dateTime(item.updated_at||item.sort_time||item.created_at))}</time><i aria-hidden="true">→</i></button></article>`;}).join('');
+ }
+ 
+ export function renderPortfolioWorkspace(page, payload, options = {}) {
+@@ -99,12 +99,13 @@ export function renderPortfolioWorkspace(page, payload, options = {}) {
+   const detail=current?`<section class="portfolio-selected-record" aria-labelledby="portfolio-record-heading"><h2 id="portfolio-record-heading" tabindex="-1">${e(ref(current))} · ${e(recordColumns(page,current)[0])}</h2>${recordDetail(page,current,options.expanded,options)}</section>`:'';
+   return `<div class="portfolio-workspace" data-page="${e(page)}" data-search-active="${Boolean(normalizeSearchQuery(options.searchState?.query))}">
+     ${supplierTabs}
++    <header class="portfolio-dashboard-head"><div><span class="eyebrow">${summary?.data_class==='fixture'?'LABELLED FIXTURE':'YOUR WORKSPACE'}</span><h2>${({cases:'Case overview',suppliers:'Suppliers in cases',quotations:'Quotations & replies',knowledge:'Evidence overview'})[page]}</h2><p>${({cases:'See what needs your decision and continue the current brief.',suppliers:'Follow supplier records, qualification and current offers.',quotations:'Review recorded terms and supplier replies in their case.',knowledge:'Trace saved observations to their sources and current scope.'})[page]}</p></div></header>
+     ${renderSavedSearch(options.searchState || {query:"",scope:searchDefaults(),status:"idle",groups:[]})}
++    ${compactCounts(summary, data, page)}
++    <div class="portfolio-controls">${portfolioFilters(options)}
++    <label class="portfolio-category-filter">Category<select data-portfolio-category><option value="">All categories</option>${(options.categories||[]).map(c=>`<option value="${e(c.id)}" ${options.categoryId===c.id?'selected':''}>${e(c.name)}${c.archived_at?' · Archived':''}</option>`).join('')}</select></label></div>
+     ${environmentBar(summary, options.error)}
+-    ${portfolioFilters(options)}
+-    <label class="portfolio-category-filter">Category<select data-portfolio-category><option value="">All categories</option>${(options.categories||[]).map(c=>`<option value="${e(c.id)}" ${options.categoryId===c.id?'selected':''}>${e(c.name)}${c.archived_at?' · Archived':''}</option>`).join('')}</select></label>
+     ${options.loading && !data ? '<p role="status">Loading the current workspace…</p>' : `
+-    ${compactCounts(summary, data, page)}
+     <section class="portfolio-list"><header><div><span class="eyebrow">${summary?.data_class === "fixture" ? "LABELLED FIXTURE" : "RECORDED WORKSPACE"}</span><h2>${data?.total ?? 0} ${page === "knowledge" ? "observations" : page} in this view</h2></div><span>Updated ${e(dateTime(data?.as_of))}</span></header>
+       <div class="portfolio-table-head" aria-hidden="true"><span>Reference</span><span>${page==='suppliers'?'Logo':'Category'}</span><span>${page==='cases'?'Sourcing case':page==='suppliers'?'Supplier':page==='quotations'?'Quotation':'Observation'}</span><span>${page==='cases'?'Next step':'Context'}</span><span>Status</span><span>Updated</span><span></span></div>${rows || `<div class="portfolio-empty"><h3>${page==='suppliers'?'No suppliers linked to your cases in this view.':`No recorded ${e(page)} match this view.`}</h3><p>${page==='suppliers'?'Your saved directory suppliers are available in Directory.':'Change the search or open a sourcing case. Missing data is not replaced with demo content.'}</p></div>`}
+       ${options.pageNotice ? `<p class="portfolio-page-notice" role="status">${e(options.pageNotice)}</p>` : ""}
+diff --git a/web/src/settings-center.js b/web/src/settings-center.js
+index 6c325645..626cf46c 100644
+--- a/web/src/settings-center.js
++++ b/web/src/settings-center.js
+@@ -122,7 +122,7 @@ function research(academic) {
+   return grid(`<div class="research-title"><h2>Autonomous Supply Market Research and Commercial Sourcing</h2><p>Saqr is the complete product. Academic contributions remain independently bounded.</p></div>`+section('Three academic contributions','Fall projects run concurrently; the individual capstone is later.',`<div class="track-list">${(academic.tracks||[]).map((t,i)=>`<article class="track-row"><span class="track-number">0${i+1}</span><div><h3>${e(t.title)}</h3><p>${e(t.contribution)}</p><small>${e(t.limit)}</small></div>${tag(label(t.status),'blue')}</article>`).join('')}</div>`)+section('Working research question','Exact wording from the locked Master Proposal.',body(`<p class="question">${e(architecture.question)}</p><p class="small-note">Adaptive Executive Control for LLM Agents Under Context Interference</p>`))+note('Research claims follow evidence','Development fixture findings, local replay checks and prepared protocols have different claim limits. No faculty approval or demonstrated controller advantage is implied.','blue'),rail('Project authority','<p>One durable sourcing case, five specialists, source-linked evidence, context assessment and controlled execution.</p>'+link('Explore architecture','architecture'))+rail('Current evidence',link('Results & limitations','results')+'<p>Inspect measured findings and studies that have not run.</p>')+rail('Sharing boundary',`<p>${e(academic.sharing)}</p><small>Professor inspection remains inside the authenticated workspace.</small>`));
+ }
+ function architecturePage() {
+-  return renderAgentGuide({group:'team',mode:'architecture',headingLevel:3});
++  return renderAgentGuide({group:'team',mode:'architecture',headingLevel:3,combined:true});
+ }
+ 
+ function datasets(academic,roles) {
+diff --git a/web/tests/agent-badges.test.js b/web/tests/agent-badges.test.js
+index d814b376..f05ef69f 100644
+--- a/web/tests/agent-badges.test.js
++++ b/web/tests/agent-badges.test.js
+@@ -353,12 +353,12 @@ test('below-chat context identifies saved work, keeps uncertainty and uses exist
+  assert.match(email,/test only/);
+ });
+ 
+-test('focused research opens visible conversations before a new-request composer',()=>{
++test('focused research keeps a stable composer above visible saved conversations',()=>{
+  const html=renderSourcingDesk(cases,{agent:'research',mode:'recorded',launchCases:cases});
+  assert.match(html,/agent-conversation-lobby/);assert.match(html,/data-agent-new="research"/);
+- assert.doesNotMatch(html,/agent-launch-form|agent-direct-form|<select id="agent-saved-case"/);
++ assert.doesNotMatch(html,/agent-launch-form|<select id="agent-saved-case"/);
+  const fresh=renderSourcingDesk(cases,{agent:'research',agentEntry:'new',mode:'recorded',launchCases:cases});
+- assert.match(fresh,/agent-direct-form/);assert.match(fresh,/Try a starting point/);
++ assert.match(fresh,/agent-direct-form/);assert.match(fresh,/aria-label="Example requests"/);
+  const inCase=renderSourcingDesk(cases,{agent:'research',mode:'recorded',agentCase:true,launchCases:cases});
+  assert.match(inCase,/agent-conversation-lobby/);assert.match(inCase,/id="agent-open-case-slot"/);assert.doesNotMatch(inCase,/agent-direct-form/);
+  assert.match(inCase,/data-agent-conversations="research"/);
+diff --git a/web/tests/agent-guide.test.js b/web/tests/agent-guide.test.js
+index 713bb770..2b7235bf 100644
+--- a/web/tests/agent-guide.test.js
++++ b/web/tests/agent-guide.test.js
+@@ -57,7 +57,7 @@ test('research architecture preserves both search methods, actual ordering, opti
+ 
+ test('Settings shares the same architecture content while keeping existing role permissions',()=>{
+   const allowed=renderSettingsCenter({section:'architecture',roles:['data_owner'],academic:{}});
+-  assert.ok(allowed.includes(renderAgentGuide({group:'team',mode:'architecture',headingLevel:3})));
++  assert.ok(allowed.includes(renderAgentGuide({group:'team',mode:'architecture',headingLevel:3,combined:true})));
+   for(const roles of [[],['buyer'],['operator'],['workspace_admin']]){
+     const denied=renderSettingsCenter({section:'architecture',roles});assert.match(denied,/Permission required/);assert.doesNotMatch(denied,/agent-guide-title/);
+   }
+diff --git a/web/tests/conversation-lobby.test.js b/web/tests/conversation-lobby.test.js
+index bb4eb4d0..e9313029 100644
+--- a/web/tests/conversation-lobby.test.js
++++ b/web/tests/conversation-lobby.test.js
+@@ -16,7 +16,7 @@ test('all five agents group work by case and put unused cases in a closed inline
+   assert.match(work,/data-case="case"/);assert.match(work,/data-case="stopped"/);assert.doesNotMatch(work,/data-case="other"/);
+   for(const id of ['case','stopped','other'])assert.equal((html.match(new RegExp(`data-case="${id}"`,'g'))||[]).length,1);
+   assert.match(html,/Photography &lt;brief&gt;/);assert.match(html,/data-agent-existing=/);assert.match(html,/>\+ Start a task/);
+-  assert.doesNotMatch(html,/Work journal|Continue a case|data-case="scenario"|role="tab"|agent-direct-form/);
++  assert.doesNotMatch(html,/Work journal|Continue a case|data-case="scenario"|role="tab"/);
+  }
+ });
+ 
+@@ -99,7 +99,7 @@ test('new-conversation guidance stays in contextual help and required inputs and
+   assert.match(html,/role="tooltip">[\s\S]*Your request is saved as a case/);
+   assert.doesNotMatch(html,/<p class="small-note agent-start-note">|<p>Turn your brief/);
+   assert.match(html,/name="description" required minlength="10"/);assert.match(html,/class="form-error" role="alert" hidden/);
+-  assert.match(html,/type="submit" class="button button-primary">Start task/);
++  assert.match(html,/type="submit" class="chat-send" aria-label="Start a sourcing case"/);
+  }
+ });
+ test('tools come before setup and technical architecture, with saved history last',()=>{
+@@ -252,7 +252,7 @@ test('an inspected saved job checks current context again when the case refreshe
+ });
+ 
+ 
+-test('new conversation expands below the unchanged specialist hero for all five roles',()=>{
++test('new-entry route retains the same compact composer and specialist hero for all five roles',()=>{
+  for(const {stage} of AGENTS){
+   const closed=renderAgentLobby([],stage),open=renderAgentLobby([],stage,{}, {},{entry:'new'});
+   const masthead=html=>html.slice(html.indexOf('<div class="agent-lobby-masthead">'),html.indexOf('<div id="agent-new-conversation-slot">')).replace(/saqr-family-\d+/g,'saqr-family');
+@@ -260,11 +260,11 @@ test('new conversation expands below the unchanged specialist hero for all five
+   assert.equal((open.match(/class="agent-lobby-sheet"/g)||[]).length,1);
+   assert.ok(open.indexOf('class="agent-lobby-sheet"')<open.indexOf('id="agent-new-conversation-slot"'));
+   assert.ok(open.indexOf('class="agent-lobby-sheet"')>open.indexOf('class="agent-desk-connections"'));
+-  assert.doesNotMatch(closed,/id="agent-direct-form"/);
++  assert.equal((closed.match(/id="agent-direct-form"/g)||[]).length,1);
+   assert.equal((open.match(/id="agent-direct-form"/g)||[]).length,1);
+   assert.ok(open.indexOf('id="agent-new-conversation-slot"')>open.indexOf('class="agent-desk-connections"'));
+   assert.ok(open.indexOf('id="agent-direct-form"')<open.indexOf('class="agent-conversation-toolbar"'));
+-  assert.match(open,/aria-label="Close new conversation"/);
++  assert.doesNotMatch(open,/aria-label="Close new conversation"/);
+   assert.match(renderAgentNewConversation(stage),/name="description" required minlength="10"/);
+   assert.doesNotMatch(open,/Task details|name="title"|name="jurisdiction"/);
+   const connections=open.slice(open.indexOf('<aside class="agent-desk-connections"'),open.indexOf('</aside>'));
+diff --git a/web/tests/inline-agent-panel.test.js b/web/tests/inline-agent-panel.test.js
+index 2022ba8f..838124c6 100644
+--- a/web/tests/inline-agent-panel.test.js
++++ b/web/tests/inline-agent-panel.test.js
+@@ -28,7 +28,7 @@ test('each agent expands inside the shared agents canvas with one collapse actio
+       assert.match(panel,/aria-label="Show full five-agent board"/);assert.match(panel,/> Full agents view<\/button>/);
+       if(caseOpen)assert.match(panel,new RegExp(`data-agent-conversations="${stage}"`));
+       else assert.match(panel,/data-agent-roster/);
+-      if(entry==='new')assert.match(panel,/aria-label="Close new conversation"/);
++      if(!caseOpen){assert.equal((panel.match(/id="agent-direct-form"/g)||[]).length,1);assert.match(panel,/aria-controls="agent-start-message"/);assert.doesNotMatch(panel,/Close new conversation/);}
+     }
+   }
+ });
+@@ -108,11 +108,11 @@ test('the simplified start form restores its unsent request for each specialist'
+   }
+ });
+ 
+-test('opening the case picker closes the start form, preserves its draft and restores focus',()=>{
++test('opening the case picker preserves the stable composer draft and restores focus',()=>{
+   const focus=[],attributes={},picker={hidden:true},trigger={setAttribute:(key,value)=>attributes[key]=value,focus:()=>focus.push('trigger')};
+-  const panel={querySelector:()=>trigger},search={focus:()=>focus.push('search')};
++  const panel={dataset:{},querySelector:()=>trigger},search={focus:()=>focus.push('search')};
+   const ctx=harness({'agent-existing-case-slot':picker,'command-agent-panel':panel,'agent-existing-case-search':search},{focus});
+-  vm.runInContext("canNavigate=()=>true;toggleAgentStart=()=>{state.agentStartDrafts.brief={fields:[{name:'description',value:'Unsent request'}]};state.agentEntry='lobby';};",ctx);
++  vm.runInContext("canNavigate=()=>true;saveAgentStartDraft=()=>{state.agentStartDrafts.brief={fields:[{name:'description',value:'Unsent request'}]};};",ctx);
+   Object.assign(ctx.h.state,{page:'desk',deskAgent:'brief',agentEntry:'new'});
+   ctx.h.toggleAgentPicker('research');assert.equal(picker.hidden,true);
+   ctx.h.toggleAgentPicker('brief');assert.equal(picker.hidden,false);assert.equal(attributes['aria-expanded'],'true');
+@@ -313,19 +313,16 @@ test('collapse returns to visible saved-search results when the roster is hidden
+ });
+ 
+ 
+-test('new-conversation toggle only replaces the composer slot and restores draft and focus without scrolling',()=>{
+- const events=[],slot={innerHTML:'',getBoundingClientRect:()=>({top:400})},input={focus:options=>events.push(['input',options])};
+- const trigger={setAttribute:(name,value)=>events.push([name,value]),focus:options=>events.push(['trigger',options])};
+- const panel={dataset:{entry:'lobby'},querySelector:s=>s==='.agent-lobby-masthead'?{getBoundingClientRect:()=>({bottom:400})}:s.includes('data-agent-existing')?null:trigger};
+- const ctx=harness({'agent-new-conversation-slot':slot,'command-agent-panel':panel,'agent-start-message':input},{events,renderAgentNewConversation:stage=>`FORM ${stage}`});
+- vm.runInContext("canNavigate=()=>true;saveAgentStartDraft=()=>events.push('save');restoreAgentStartDraft=()=>events.push('restore');updateUrl=()=>events.push('url');renderDeskAgent=()=>{throw Error('Header must stay mounted');};focusAgentWorkspace=()=>{throw Error('Must not scroll');};",ctx);
++test('Start focuses the same mounted composer and retains its draft without scrolling or unfolding',()=>{
++ const events=[],slot={innerHTML:'retained composer'},input={value:'Keep my purchasing need',focus:options=>events.push(['focus',options])};
++ const panel={dataset:{entry:'lobby'},querySelector:()=>null};
++ const ctx=harness({'agent-new-conversation-slot':slot,'command-agent-panel':panel,'agent-start-message':input},{events,renderAgentNewConversation:()=>{throw Error('Composer must not remount');}});
++ vm.runInContext("canNavigate=()=>true;saveAgentStartDraft=()=>events.push('save');restoreAgentStartDraft=()=>events.push('restore');updateUrl=()=>events.push('url');",ctx);
+  Object.assign(ctx.h.state,{page:'desk',deskAgent:'research',agentEntry:'lobby'});
+  ctx.h.toggleAgentStart('brief');assert.equal(events.length,0);
+- ctx.h.toggleAgentStart('research');assert.equal(slot.innerHTML,'FORM research');assert.equal(panel.dataset.entry,'new');assert.equal(ctx.h.state.agentEntry,'new');
+- assert.deepEqual(events.slice(0,4),['save',['aria-expanded','true'],'restore','url']);
+- assert.equal(events[4][0],'input');assert.equal(events[4][1].preventScroll,true);
+- events.length=0;ctx.h.toggleAgentStart('research');assert.equal(slot.innerHTML,'');assert.equal(panel.dataset.entry,'lobby');assert.equal(events[4][0],'trigger');
+- vm.runInContext('canNavigate=()=>false;',ctx);events.length=0;ctx.h.toggleAgentStart('research');assert.equal(events.length,0);
++ for(let i=0;i<2;i++){ctx.h.toggleAgentStart('research');assert.equal(slot.innerHTML,'retained composer');assert.equal(input.value,'Keep my purchasing need');assert.equal(ctx.h.state.agentEntry,'new');}
++ assert.deepEqual(events.slice(0,3),['save','restore','url']);assert.equal(events[3][1].preventScroll,true);
++ vm.runInContext('canNavigate=()=>{throw Error("Focusing an existing draft must not ask to discard it");};',ctx);events.length=0;ctx.h.toggleAgentStart('research');assert.equal(events.at(-1)[0],'focus');assert.equal(input.value,'Keep my purchasing need');
+ });
+ 
+ test('going up to the roster preserves the workspace, selected case and unsent composer',async()=>{
+@@ -342,13 +339,13 @@ test('going up to the roster preserves the workspace, selected case and unsent c
+ });
+ 
+ 
+-test('new composer corrects sticky overlap while keeping the masthead visually in place',()=>{
++test('the focus action never scrolls the stable composer or moves the masthead',()=>{
+  let correction;
+- const slot={getBoundingClientRect:()=>({top:230}),innerHTML:''},panel={dataset:{},querySelector:s=>s==='.agent-lobby-masthead'?{getBoundingClientRect:()=>({bottom:358})}:null};
++ const slot={innerHTML:'',getBoundingClientRect:()=>({top:230})},panel={dataset:{},querySelector:()=>null};
+  const ctx=harness({'agent-new-conversation-slot':slot,'command-agent-panel':panel},{window:{scrollBy:(x,y)=>correction=[x,y]},renderAgentNewConversation:()=>'<form></form>'});
+  vm.runInContext('canNavigate=()=>true;saveAgentStartDraft=()=>{};restoreAgentStartDraft=()=>{};updateUrl=()=>{};',ctx);
+  ctx.h.state.deskAgent='research';ctx.h.toggleAgentStart('research');
+- assert.deepEqual(correction,[0,-128]);assert.equal(slot.innerHTML,'<form></form>');
++ assert.equal(correction,undefined);assert.equal(slot.innerHTML,'<form></form>');
+ });
+ 
+ test('search filters every loaded case and clearing it restores all cases',()=>{
+diff --git a/web/tests/settings-experience.test.js b/web/tests/settings-experience.test.js
+index 98b75422..e481d4e1 100644
+--- a/web/tests/settings-experience.test.js
++++ b/web/tests/settings-experience.test.js
+@@ -105,7 +105,7 @@ test('source definition matches protected Master bytes, responsibilities, exact
+ 
+ test('Settings uses the shared native guide while retaining its research access boundary',()=>{
+   const html=render('architecture');
+-  assert.match(html,/class="agent-guide agent-guide-architecture-view"/);
++  assert.match(html,/class="agent-guide agent-guide-architecture-view agent-guide-combined"/);
+   assert.match(html,/<h3 id="agent-guide-title">One case, five specialists<\/h3>/);
+   assert.match(html,/agent=research&amp;mode=architecture/);
+   assert.match(html,/What is built and what remains/);
+@@ -118,7 +118,7 @@ test('Settings uses the shared native guide while retaining its research access
+ 
+ test('current guide links preserve unsaved Settings and case state when leaving is declined',()=>{
+   const links=[...render('architecture').matchAll(/href="([^"]+)" data-agent-guide/g)].map(match=>match[1].replaceAll('&amp;','&'));
+-  assert.ok(links.length>=8);
++  assert.ok(links.length>=7);
+   let confirmations=0;
+   const context=vm.createContext({document:{getElementById:()=>({open:false})},window:{confirm:()=>{confirmations++;return false;}},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],URL,URLSearchParams,resolveAgentGuide,location:new URL('http://saqr.local/?view=settings&section=architecture'),api:new Proxy({}, {get(){throw Error('Unexpected API access');}})});
+   const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+diff --git a/web/tests/visible-sections.test.js b/web/tests/visible-sections.test.js
+index 00aac668..910b23c5 100644
+--- a/web/tests/visible-sections.test.js
++++ b/web/tests/visible-sections.test.js
+@@ -20,7 +20,7 @@ test('every native agent explanation and architecture exposes its shared control
+  }
+ });
+ test('About uses the current visible guide while the archived guide remains an exact historical alias',()=>{
+- assert.match(readFileSync(new URL('app.js',root),'utf8'),/state.agentGuide \? renderAgentGuide\(state.agentGuide\) : renderIntroduction/);
++ assert.match(readFileSync(new URL('app.js',root),'utf8'),/state.agentGuide \? renderAgentGuide\(\{\.\.\.state.agentGuide,combined:true\}\) : renderIntroduction/);
+  assert.equal(lstatSync(new URL('agents/guide.js',root)).isSymbolicLink(),true);
+  assert.match(readFileSync(new URL('agents/guide.js',root),'utf8'),/<details class="agent-guide-shared">/);
+ });

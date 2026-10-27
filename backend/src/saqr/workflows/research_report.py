@@ -132,11 +132,12 @@ def assemble(row,database=None):
         add(source)
     ready=row['status']=='ready_for_qualification' and reviewed and not question_error and screen_current
     public_candidates=[c for c in state.get('candidates',[]) if c['source_id'] in by_id and public_source(by_id[c['source_id']]) and screening.handover_allowed(state,by_id[c['source_id']],c)]
-    target=state.get('target_supplier_count') or 5
+    target=state.get('target_supplier_count') if 'goal_control_version' in state else state.get('target_supplier_count') or 5
     correction=state.get('evidence_correction') or {}
     correction_blocked=bool(correction and correction.get('status')!='corrected' and row['status'] not in {'queued','running'})
-    status='Ready' if ready and len(public_candidates)>=target and not any(s['origin']!='public' for s in suppliers) else 'Blocked' if correction_blocked or row['status'] in {'needs_review','failed','changed','unavailable'} else 'Partial'
-    reasons=[f"{len(public_candidates)} public candidate(s) against {target} requested; {sum(s['origin']!='public' for s in suppliers)} saved local lead(s).",review_message]
+    status='Ready' if ready and bool(public_candidates) and (target is None or len(public_candidates)>=target) and not any(s['origin']!='public' for s in suppliers) else 'Blocked' if correction_blocked or row['status'] in {'needs_review','failed','changed','unavailable'} else 'Partial'
+    count_basis=f"against {target} requested" if target is not None else "with no requested supplier count"
+    reasons=[f"{len(public_candidates)} public candidate(s) {count_basis}; {sum(s['origin']!='public' for s in suppliers)} saved local lead(s).",review_message]
     unresolved=sum(c['status']!='supported' for c in requirements)
     reasons.append(f'{unresolved} tracked requirement(s) remain unresolved or unreviewed. Prepared questions are unsent.')
     if row['status'] in {'needs_review','failed','changed','unavailable','limit','needs_detail','paused','stopped'}:

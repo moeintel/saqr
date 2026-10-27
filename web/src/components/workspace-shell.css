@@ -96,5 +96,5 @@
   .project-frame .project-contextbar a{color:var(--frame-ink)}
   .project-frame .workspace-controls-notice{font:400 12px/1.5 Inter,Arial,sans-serif;color:var(--frame-muted)}
 }
-@media screen and (min-width:1200px){body.editorial-v2,body.global-view,#app.workspace-frame{min-width:0}}
+@media screen{body.editorial-v2,body.global-view,#app.workspace-frame{min-width:0}}
 @media print{#workspace-header,#workspace-navigation,.project-contextbar{display:none!important}#app.workspace-frame{display:block}#workspace-content{padding:0} .project-frame #workspace-content{--header-h:0px}}

@@ -25,6 +25,10 @@ The root [`.env.example`](../.env.example) lists supported process inputs. In a 
 
 Category, jurisdiction and language defaults come from [`config/current-scope.json`](../config/current-scope.json); active native configuration supplies the reviewed operating scope. They are not environment overrides. Use the [runbook](../docs/runbook.md) for activation, identity, stopping and recovery.
 
+## Bounded local goal-first activation
+
+For the OS owner of an existing private local store, `saqr-account activate-goal-first --username moe --database /absolute/private/saqr.db --enabled true --expected-config-id <current-id> --reason <reviewed-reason>` changes only the entry flag through versioned draft, validation and activation. It requires the current schema, a drained instance with no active/uncertain capacity or writer leases, and the local account's existing Operator and Release Owner responsibilities. Every live source, mailbox and external-action gate must remain disabled. It grants no Workspace Administrator role, case access, data approval, allowance or dispatch resume. Use `--enabled false` for the same bounded entry rollback. General configuration changes retain their existing Workspace Administrator path. The [runbook](../docs/runbook.md) owns backup, restore and restart ordering.
+
 ## Entry points
 
 | Entry point | What it runs |

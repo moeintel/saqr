@@ -1,0 +1,55 @@
+{
+  "status": "workspace gate passed in isolated synthetic app; native feature stays off",
+  "backend": {
+    "passed": 62,
+    "warnings": 1,
+    "seconds": 15.59
+  },
+  "web": {
+    "passed": 6
+  },
+  "browser": {
+    "real_controls": [
+      "goal entry",
+      "sourced manual fact",
+      "exact confirmation/reload",
+      "unknown budget deferral",
+      "two-tab conflict/retained text/explicit rebase",
+      "five same-case specialist links and return",
+      "selected files/unreadable skip/settlement",
+      "finite limits",
+      "offline saved context",
+      "source viewer/Escape",
+      "keyboard send",
+      "fact removal"
+    ],
+    "minimum_desktop": {
+      "width": 1200,
+      "height": 900,
+      "horizontal_overflow": false,
+      "composer_bottom": 772.984375
+    },
+    "browser_errors": [],
+    "evidence": "/Users/moe/.codex/visualizations/2026/10/27/saqr-goal-first-qa"
+  },
+  "source_sha256": {
+    "backend/migrations/033_goal_first_statements.sql": "78f9dcd032799000eee0dca0f5700106ca62382518e3c9b890a78f93594a4b6b",
+    "backend/src/saqr/contracts/goal_first.py": "95f74c0ff6de5d0c32a11fb87339628fb6c052a1c563aebc89ffbc3cc65f2c35",
+    "backend/src/saqr/storage/working_brief.py": "bdac42b56fa89162617f255e311dc4f051d45e71393a849b190048a1254860a4",
+    "backend/src/saqr/storage/goal_first.py": "dec6b2a9b2edf683312ef272310f76d3489a0523266596a988066ccf88957fcf",
+    "backend/src/saqr/workflows/goal_first.py": "9f2fa62715e6d1066ba7981a6aab98879508d73ed6610049d785dbded9cfbefb",
+    "backend/src/saqr/workflows/agent_conversation.py": "e178a89fd904bbf98afef2b6c673d07d9d4113688616b6f874fb8ab5d8485127",
+    "backend/src/saqr/api/goal_first.py": "1d161d623897fe42d691ad75899eb555e69ec81c8104e21ea6c735e6b453d22b",
+    "web/src/cases/goal-first.js": "13772529ad872cd0244d2dc34cf69d182db0142ca98e8143d4d5a8d95e336991",
+    "web/src/cases/goal-first.css": "2f41c76916405fd5ab19597b9c303eabb7a97e11a681e9d95027874ea4976560",
+    "web/src/app.js": "a46e47431e9d8eda3cc4ef4159bb34c57fdb5e55adf57b96818783f9608abc89",
+    "web/src/api.js": "b1a22996dc01bb7f728e03f47918351b88bed25bbed813e199808ff9873f5216",
+    "web/src/agents/ai-setup.js": "8ed62311ac9ec97dc1d9ed56527a9ac098dac13a5b3678a91bc363fc122b3881",
+    "web/src/index.html": "0fa7431388b9a78887af00013411b7e2660f959ada861de87d37e24a09cb71a8",
+    "web/package.json": "70f7fb57f6a2f393d3474ee7e5216ba050468d65dc0bdbde2dc264b1ea13226f",
+    "web/tests/goal-first-sourcing.test.js": "3e0f0b89b073b1b0136d564f785a6d418bd43a28c28d7b30a963f8f3dc790f09",
+    "tests/integration/test_goal_first_intake.py": "fe083818ef549d736d79c9a4561d5d8df79b95ccb133d55644f24974c3afbbd2"
+  },
+  "runtime_migration": false,
+  "native_restart": false
+}

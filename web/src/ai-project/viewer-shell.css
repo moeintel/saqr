@@ -1,5 +1,5 @@
 /* Outer desktop geometry is shared with the app in components/workspace-shell.css. */
-@media screen { .project-frame { min-width:1200px; } }
+@media screen { .project-frame { min-width:0; max-width:100%; } }
 
 /* Desktop correction: fit the real viewport rather than forcing a 1200px canvas. */
 @media screen and (min-width:961px) {

@@ -8,8 +8,8 @@ import {renderAgentConversation,renderAgentHeader,renderAgentPanel,AGENTS} from 
 import {renderResearch} from '../src/agents/research.js';
 import {PERSONAS,personaFor,personaDialog,agentAvatar} from '../src/agents/personas.js';
 const data={id:'case',description:'Two photographers for five hours',jurisdiction:'Unconfirmed',status:'active',requirements:{requirements:[]},suppliers:[],evidence:[],documents:[]};
-test('each agent expands a natural-language workspace inside Command with one roster',()=>{
- for(const agent of AGENTS){const html=renderWorkspaceHeader()+renderSourcingDesk([],{agent:agent.stage});assert.match(html,/agent-conversation-lobby/);assert.match(html,/Start a task/);assert.match(html,/command-map-canvas/);assert.match(html,/command-agent-panel/);assert.match(html,/aria-controls="command-agent-panel" aria-expanded="true"/);assert.doesNotMatch(html,/agent-workspace-nav/);assert.equal((html.match(/class="badge-launch"/g)||[]).length,5);assert.equal((html.match(/<h1/g)||[]).length,1);assert.match(html,/class="avatar-edit-icon"/);}
+test('each agent selects its natural-language workspace inside Command with one roster',()=>{
+ for(const agent of AGENTS){const html=renderWorkspaceHeader()+renderSourcingDesk([],{agent:agent.stage});assert.match(html,/agent-conversation-lobby/);assert.match(html,/\+ New /);assert.match(html,/command-map-canvas/);assert.match(html,/command-agent-panel/);assert.match(html,/aria-controls="command-agent-panel" aria-current="true"/);assert.doesNotMatch(html,/agent-workspace-nav/);assert.equal((html.match(/class="badge-launch"/g)||[]).length,5);assert.equal((html.match(/<h1/g)||[]).length,1);assert.match(html,/class="avatar-edit-icon"/);}
  assert.match(renderSourcingDesk([]),/command-map-canvas/);
 });
 test('saved conversation escapes content, retains failed turns and identifies earlier context',()=>{
@@ -132,17 +132,31 @@ test('all five case conversations keep one accessible heading and the existing c
 
 test('a new agent task opts into first-reply titling while an explicit title is preserved',()=>{
  const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
- const start=source.indexOf('  $("desk-workspace").addEventListener("submit", (event) => {');
- const end=source.indexOf('  $("tab-content").addEventListener("keydown"',start);
+ const start=source.indexOf('async function startAgentTask(');
+ const end=source.indexOf('function toggleAgentStart(',start);
  for(const {stage} of AGENTS)for(const title of ['', 'My chosen title']){
   let submit,payload;
   const ctx=vm.createContext({$:()=>({addEventListener:(_name,handler)=>submit=handler}),state:{busy:false},handleSavedSearchSubmit:()=>false,
    FormData:class{get(name){return {title,description:'i need 20 laptops 2 mouses and 2 keyboard',jurisdiction:''}[name];}},
    api:{createCase:value=>{payload=value;return {then:()=>({catch:()=>({finally:()=>{}})})};}}});
   vm.runInContext(source.slice(start,end),ctx);
-  submit({preventDefault(){},submitter:{disabled:false},target:{id:'agent-direct-form',dataset:{agent:stage},closest:()=>null}});
+  ctx.startAgentTask({id:'agent-direct-form',dataset:{agent:stage}},{disabled:false});
   assert.equal(payload.auto_title,!title);assert.equal(payload.entry_agent,stage);
   assert.equal(payload.description,'i need 20 laptops 2 mouses and 2 keyboard');
   assert.equal(payload.title,title||payload.description);
  }
+});
+
+
+test('withheld source replies explain the outcome and retain exact recorded usage in chat',()=>{
+ const turn={agent:'qualification',id:'turn',message:'What evidence is missing?',status:'failed',error:'The reply cited an unavailable source. Your message is saved; no case facts were changed.',model:{input_units:1965,output_units:976,model_id:'fixture'},created_at:'2026-10-28T00:00:00Z'};
+ const before=JSON.stringify(turn);
+ const html=renderAgentConversation({...data,agent_conversations:[turn]},'qualification');
+ assert.match(html,/source references did not pass validation/);assert.match(html,/1,965 in · 976 out/);
+ assert.doesNotMatch(html,/unanswered request may still have a charge|<details|<summary/);
+ assert.equal(JSON.stringify(turn),before);
+ const unknown=renderAgentConversation({...data,agent_conversations:[{...turn,model:{}}]},'qualification');
+ assert.match(unknown,/Usage not reported/);assert.doesNotMatch(unknown,/0 in|0 out/);
+ const unsent=renderAgentConversation({...data,agent_conversations:[{...turn,model:{not_sent:true}}]},'qualification');
+ assert.match(unsent,/No provider request/);
 });

@@ -1,0 +1,18 @@
+{
+  "before": {
+    "command": "node --test web/tests/settings-effects.test.js",
+    "tests": 9,
+    "passed": 7,
+    "failed": 2,
+    "reason": "Both connection status render checks reproduced Available labels and did not respect explicit configured=false."
+  },
+  "after": {
+    "command": "node --test web/tests/settings-effects.test.js web/tests/settings-experience.test.js web/tests/workspace-shell.test.js",
+    "tests": 37,
+    "passed": 37,
+    "failed": 0
+  },
+  "syntax": "node --check web/src/settings-center.js",
+  "native_evidence": "Read-only source inspection of backend/src/saqr/api/app.py administration_snapshot: model.active equals model.configured; search.active checks adapter class presence. No current reachability probe is represented.",
+  "browser": "Parent owns actual native page verification. No native/browser operation by this worker."
+}

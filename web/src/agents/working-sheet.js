@@ -44,7 +44,8 @@ export function sheetModel(data,stage,supplierId=null) {
   } else if(stage==='qualification') {
     const checks=(data.qualifications||[]).filter(q=>!q.is_stale);
     const gates=checks.flatMap(q=>(q.gates||[]).map(g=>({...g,supplier:q.supplier_name})));
-    summary=gates.length?'Each saved check follows the confirmed requirement. Missing evidence stays unknown.':'Confirm the brief and review supplier evidence before checking fit.';
+    const confirmed=data.goal_first?data.goal_first.confirmed_requirement_version!=null:requirements.length>0;
+    summary=gates.length?'Each saved check follows the confirmed requirement. Missing evidence stays unknown.':confirmed?'Review supplier evidence against your confirmed requirements before checking fit.':'Confirm the brief and review supplier evidence before checking fit.';
     metrics=gates.length?[[gates.filter(g=>g.status==='pass').length,'meets'],[gates.filter(g=>g.status==='fail').length,'fails'],[gates.filter(g=>g.status==='unknown').length,'unknown']]:[[suppliers.length,'suppliers'],[requirements.length,'requirements'],[(data.evidence||[]).length,'sources']];
     rows=gates.slice(0,3).map(g=>row(g.label,g.supplier,{pass:'Meets',fail:'Fails',unknown:'Unknown'}[g.status]||'Unknown',g.evidence_id?`data-evidence="${e(g.evidence_id)}"`:`data-agent-section="${tools(stage)}"`,g.status==='pass'?'verified':g.status==='fail'?'authority':'review'));
     label='Review supplier checks';note='A failed must-have condition blocks fit. Earlier checks stay in the saved case.';
@@ -52,11 +53,12 @@ export function sheetModel(data,stage,supplierId=null) {
   } else if(stage==='outreach') {
     const messages=(data.messages||[]).filter(m=>!supplierId||m.supplier_id===supplierId);
     const open=messages.filter(m=>m.direction==='inbound'&&m.status==='needs_review');
+    const savedWording=(data.drafts||[]).some(d=>['rfq','clarification'].includes(d.surface)&&['proposed','applied'].includes(d.status)&&(!supplierId||d.supplier_id===supplierId));
     summary=suppliers.length?'Keep supplier questions, replies and open terms together. Review wording before a permitted send.':'Add a supplier to prepare questions and keep its correspondence in this case.';
     metrics=[[suppliers.length,'suppliers'],[messages.length,'messages'],[open.length,'replies to review']];
     rows=messages.slice(-3).reverse().map(m=>row(m.subject,m.direction==='inbound'?'Supplier reply':'Outgoing message',m.status==='needs_review'?'Needs review':m.status||'Saved',`data-agent-section="${tools(stage)}"`,'message'));
     label=suppliers.length?'Review correspondence':'Add a supplier';note='Drafting sends nothing. Purchases and commercial commitments stay with you.';
-    status=open.length?'Needs review':'Saved';
+    status=open.length?'Needs review':messages.length||savedWording?'Saved':'Not started';
   } else if(stage==='comparison') {
     const all=(data.agent_analyses||[]).filter(a=>a.agent==='comparison');
     const latest=all.filter(a=>!a.is_stale&&a.body?.offer&&a.body?.assessment).at(-1);

@@ -1,0 +1,110 @@
+"""Goal-first routes use native authentication, case rights and command validation."""
+from fastapi import BackgroundTasks, HTTPException, Request
+
+from saqr.contracts.goal_first import Answer, Confirm, ConfirmationProposal, DraftPatch, Prepare, SettleInputs, SourcingCreate, Statement, GoalControl, ResearchScope, PreparationRecovery
+from saqr.storage.goal_first import SourcingEntry
+from saqr.storage.working_brief import BriefConflict, WorkingBrief, workspace
+from saqr.workflows.goal_first import GoalPreparation
+
+
+def guarded_goal_action(database, method, path):
+    """Old endpoints cannot bypass the strict new-mode state/command boundary."""
+    if method in {'GET', 'HEAD', 'OPTIONS'}:
+        return None
+    parts = path.split('/')
+    if len(parts) < 5 or parts[1:3] != ['api', 'cases']:
+        return None
+    case_id, suffix = parts[3], '/'.join(parts[4:])
+    state = workspace(database, case_id)
+    if not state:
+        return None
+    if suffix == 'requirements' or suffix.startswith('questions/'):
+        return 'Use the version-bound working-brief commands for this goal-first case.'
+    if suffix in {'messages', 'agents/research/collection-jobs'}:
+        return 'Supplier dispatch and external collection remain disabled.'
+    local = (suffix.startswith(('working-brief', 'documents', 'provider-data', 'operating-budget/'))
+             or suffix in {'authority', 'stop', 'category'})
+    if not local and (state['input_state'] != 'ready' or state['control_state'] != 'active'):
+        return 'Settle selected inputs and resume this case before starting work.'
+    if suffix in {'qualify', 'compare', 'controller'}:
+        current = database.fetch_one('SELECT active_requirement_version FROM cases WHERE id=?', (case_id,))
+        if state['confirmed_requirement_version'] is None or state['confirmed_requirement_version'] != current['active_requirement_version']:
+            return 'Confirm the current working constraints before this action.'
+    return None
+
+
+def install_goal_first_routes(app):
+    repository = app.state.repository
+    from saqr.workflows.goal_runner import GoalRunner
+
+    def drive(case_id):
+        # The native worker owns continuing recovery; each wake is finite too.
+        for _ in range(4):
+            if app.state.flow.advance(case_id).get('status') != 'queued':
+                break
+
+    def kick(background, case_id, result):
+        background.add_task(drive, case_id)
+        return result
+
+    @app.exception_handler(BriefConflict)
+    async def conflict(request, error):
+        from fastapi.responses import JSONResponse
+        return JSONResponse(status_code=409, content={'code': 'brief_conflict', 'detail': str(error)})
+
+    @app.get('/api/sourcing-capabilities')
+    def capabilities():
+        return {'goal_first_entry': app.state.settings.goal_first_enabled(), 'external_actions': 'disabled'}
+
+    @app.post('/api/sourcing-tasks', status_code=201)
+    def create(payload: SourcingCreate, request: Request):
+        if not app.state.settings.goal_first_enabled():
+            raise HTTPException(status_code=409, detail='Goal-first entry is not active. Existing cases remain available.')
+        ident = SourcingEntry(repository).create(payload, request.state.principal.id)
+        view = repository.get_case_view(ident)
+        view['goal_first'] = SourcingEntry(repository).projection(ident)
+        return view
+
+    @app.get('/api/cases/{case_id}/working-brief')
+    def projection(case_id: str, request: Request):
+        return GoalRunner(app.state.flow).project(case_id, request.state.principal.id)
+
+    @app.patch('/api/cases/{case_id}/working-brief')
+    def patch(case_id: str, payload: DraftPatch, request: Request, background: BackgroundTasks):
+        return kick(background, case_id, WorkingBrief(repository).patch(case_id, payload, request.state.principal.id))
+
+    @app.post('/api/cases/{case_id}/working-brief/statements')
+    def statement(case_id: str, payload: Statement, request: Request, background: BackgroundTasks):
+        return kick(background, case_id, WorkingBrief(repository).statement(case_id, payload, request.state.principal.id))
+
+    @app.post('/api/cases/{case_id}/working-brief/questions/{question_id}/answer')
+    def answer(case_id: str, question_id: str, payload: Answer, request: Request, background: BackgroundTasks):
+        return kick(background, case_id, WorkingBrief(repository).answer(case_id, question_id, payload, request.state.principal.id))
+
+    @app.post('/api/cases/{case_id}/working-brief/decisions')
+    def decision(case_id: str, payload: ConfirmationProposal, request: Request):
+        return WorkingBrief(repository).propose_confirmation(case_id, payload, request.state.principal.id)
+
+    @app.post('/api/cases/{case_id}/working-brief/confirm')
+    def confirm(case_id: str, payload: Confirm, request: Request, background: BackgroundTasks):
+        return kick(background, case_id, WorkingBrief(repository).confirm(case_id, payload, request.state.principal.id))
+
+    @app.post('/api/cases/{case_id}/working-brief/inputs/finalize')
+    def finalize(case_id: str, payload: SettleInputs, request: Request, background: BackgroundTasks):
+        return kick(background, case_id, SourcingEntry(repository).settle(case_id, payload, request.state.principal.id))
+
+    @app.post('/api/cases/{case_id}/working-brief/prepare')
+    def prepare(case_id: str, payload: Prepare, request: Request, background: BackgroundTasks):
+        return kick(background, case_id, GoalPreparation(repository, app.state.flow.model).prepare(case_id, payload, request.state.principal.id))
+
+    @app.post('/api/cases/{case_id}/working-brief/control')
+    def control(case_id: str, payload: GoalControl, request: Request, background: BackgroundTasks):
+        return kick(background, case_id, GoalRunner(app.state.flow).control(case_id, payload, request.state.principal.id))
+
+    @app.post('/api/cases/{case_id}/working-brief/research-scope')
+    def scope(case_id: str, payload: ResearchScope, request: Request, background: BackgroundTasks):
+        return kick(background, case_id, GoalRunner(app.state.flow).scope(case_id, payload, request.state.principal.id))
+
+    @app.post('/api/cases/{case_id}/working-brief/recover-preparation')
+    def recover_preparation(case_id: str, payload: PreparationRecovery, request: Request, background: BackgroundTasks):
+        return kick(background, case_id, GoalRunner(app.state.flow).recover_preparation(case_id, payload, request.state.principal.id))

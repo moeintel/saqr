@@ -42,4 +42,38 @@
 @media(max-width:1000px){.agent-guide-roles{gap:4px}.agent-guide-roles a{font-size:13px}.agent-guide-pairs>div{grid-template-columns:160px minmax(0,1fr);gap:18px}}
 @media(prefers-reduced-motion:reduce){.agent-guide *{scroll-behavior:auto!important}}
 
+/* About, Settings and AI Project use the same composed guide and content. */
+.agent-guide-combined{max-width:1120px;font-size:14px}
+.agent-guide-combined .agent-guide-heading{padding:24px 0 22px}
+.agent-guide-combined .agent-guide-heading :is(h2,h3){font-size:27px;margin:4px 0 8px}
+.agent-guide-combined .agent-guide-heading>p:last-child{font-size:15px;max-width:80ch}
+.agent-guide-combined .agent-guide-reading{max-width:none;margin-inline:0}
+.agent-guide-combined .project-agent-overview{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px;align-items:start;margin-bottom:28px}
+.agent-guide-combined .project-agent-overview>*{min-width:0}
+.agent-guide-combined .project-agent-explanation>section{margin:0 0 22px}
+.agent-guide-combined .project-agent-explanation :is(h3,h4){font-size:18px;margin:0 0 9px}
+.agent-guide-combined .project-agent-explanation ul{margin:8px 0;padding-left:20px}
+.agent-guide-combined .project-agent-explanation .agent-guide-authority{padding:8px 0 8px 14px;border-left-width:2px}
+.agent-guide-combined .project-agent-explanation .agent-guide-return{padding:0}
+.agent-guide-combined .project-agent-explanation .agent-guide-return p{font-size:14px}
+.agent-guide-combined .agent-guide-map-heading{padding:0 0 12px}
+.agent-guide-combined .agent-guide-map-heading :is(h3,h4){font-size:19px;margin:0 0 6px}
+.agent-guide-combined .agent-guide-map-heading>p{font-size:13px}
+.agent-guide-combined .agent-guide-map{padding:22px 20px 16px;border-radius:4px}
+.agent-guide-combined .agent-guide-map :is(h4,h5){font-size:17px;line-height:1.3;margin:0 0 6px}
+.agent-guide-combined .agent-guide-map p{font-size:14px;line-height:1.5}
+.agent-guide-combined .agent-guide-map :is(.agent-guide-map-meta,.agent-guide-stage-note,.agent-guide-stage-label){font-size:10px;line-height:1.5}
+.agent-guide-combined .agent-guide-stages>li{margin:28px 0 0;padding:8px;min-height:0}
+.agent-guide-combined :is(.agent-guide-stages>li,.agent-guide-result)::before{height:12px;top:-22px}
+.agent-guide-combined :is(.agent-guide-stages>li,.agent-guide-result)::after{width:6px;height:6px;left:calc(50% - 2.5px);top:-14px}
+.agent-guide-combined .agent-guide-branches{gap:12px}
+.agent-guide-combined .agent-guide-branch{padding:14px 10px;min-height:0;border-radius:4px}
+.agent-guide-combined .agent-guide-map .agent-guide-stage-detail{font-size:12px}
+.agent-guide-combined .agent-guide-result{padding:16px;margin:28px 0 16px;border-radius:4px}
+.agent-guide-combined .agent-guide-throughout{padding-top:12px}
+.agent-guide-combined .agent-guide-map .agent-guide-throughout p,.agent-guide-combined .agent-guide-map figcaption{font-size:11px}
+.agent-guide-combined .agent-guide-reading>section{max-width:none;margin-inline:0}
+.agent-guide-combined .agent-guide-reading>section>h3,.agent-guide-combined .agent-guide-reading>section>h4{font-size:20px}
+@media(max-width:960px){.agent-guide-combined .project-agent-overview{grid-template-columns:1fr}}
+
 @media(max-width:1000px){.agent-guide-map{padding-left:30px;padding-right:30px}.agent-guide-map h4,.agent-guide-map h5{font-size:27px}.agent-guide-map p{font-size:20px}}

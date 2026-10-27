@@ -1,0 +1,26 @@
+/* Document controls retain their own reading preferences and print layout. */
+:root { --header-h:0px; --dock-h:0px; }
+.ai-project-edition { color:inherit; font:inherit; text-align:right; }
+.ai-project-load-error { padding:32px; color:#963d1d; }
+@media print { .skip-link { display:none!important; } :root { --header-h:0px; } }
+@media screen {
+  :root { --viewer-step:0px; }
+  html[data-viewer-text-scale="large"] { --viewer-step:2px; }
+  html[data-viewer-text-scale="larger"] { --viewer-step:4px; }
+  #main-content .sourcing-header-actions { grid-template-columns:repeat(3,calc(72px + var(--viewer-step)*6)); grid-template-rows:repeat(2,calc(72px + var(--viewer-step)*6)); width:calc(236px + var(--viewer-step)*18); height:auto; }
+  #main-content .sourcing-header-actions::after { left:calc(251px + var(--viewer-step)*18); }
+  /* The copied square navigation has fixed !important tracks; resize only its controls. */
+  #main-content .sourcing-tabs { grid-template-columns:repeat(3,calc(72px + var(--viewer-step)*6))!important; grid-template-rows:repeat(2,calc(72px + var(--viewer-step)*6))!important; }
+  #main-content .sourcing-tabs button { width:calc(72px + var(--viewer-step)*6); height:calc(72px + var(--viewer-step)*6); min-height:72px; font-family:var(--sans); line-height:1.3; letter-spacing:0; text-transform:none; padding:5px 2px; }
+  #main-content .sourcing-header-byline { grid-template-columns:repeat(4,minmax(0,1fr)) auto; }
+  #main-content .sourcing-header-byline>.sourcing-download { grid-column:5; gap:12px; width:auto; }
+  #main-content .sourcing-download .sourcing-button { flex:0 0 auto; width:auto; padding-inline:4px; }
+  #main-content :is(.sourcing-tabs button,.sourcing-download .sourcing-button),
+  #main-content :is(.sourcing-navigation,.implementation-navigation,.production-navigation) .proposal-contents a { font-size:calc(12px + var(--viewer-step))!important; min-height:27px!important; }
+  #main-content .sourcing-tabs button :is(strong,span) { font-size:inherit; letter-spacing:0; text-transform:none; overflow-wrap:anywhere; }
+  #main-content :is(.sourcing-navigation,.implementation-navigation,.production-navigation) .proposal-index-heading { font-size:calc(13px + var(--viewer-step))!important; }
+  .reduced-motion .sourcing-workspace * { scroll-behavior:auto!important; transition:none!important; }
+  body.global-view { min-width:1200px; }
+  html { scroll-behavior:auto!important; }
+  #main-content :is(.sourcing-tabs,.sourcing-tabs *, .sourcing-download,.sourcing-download *, .proposal-contents,.proposal-contents *) { animation:none!important; transition:none!important; scroll-behavior:auto!important; }
+}

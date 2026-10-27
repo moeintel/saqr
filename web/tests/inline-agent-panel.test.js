@@ -28,7 +28,7 @@ test('each agent expands inside the shared agents canvas with one collapse actio
       assert.match(panel,/aria-label="Show full five-agent board"/);assert.match(panel,/> Full agents view<\/button>/);
       if(caseOpen)assert.match(panel,new RegExp(`data-agent-conversations="${stage}"`));
       else assert.match(panel,/data-agent-roster/);
-      if(entry==='new')assert.match(panel,/aria-label="Close new conversation"/);
+      if(!caseOpen){assert.equal((panel.match(/id="agent-direct-form"/g)||[]).length,1);assert.match(panel,/aria-controls="agent-start-message"/);assert.doesNotMatch(panel,/Close new conversation/);}
     }
   }
 });
@@ -108,16 +108,12 @@ test('the simplified start form restores its unsent request for each specialist'
   }
 });
 
-test('opening the case picker closes the start form, preserves its draft and restores focus',()=>{
-  const focus=[],attributes={},picker={hidden:true},trigger={setAttribute:(key,value)=>attributes[key]=value,focus:()=>focus.push('trigger')};
-  const panel={querySelector:()=>trigger},search={focus:()=>focus.push('search')};
-  const ctx=harness({'agent-existing-case-slot':picker,'command-agent-panel':panel,'agent-existing-case-search':search},{focus});
-  vm.runInContext("canNavigate=()=>true;toggleAgentStart=()=>{state.agentStartDrafts.brief={fields:[{name:'description',value:'Unsent request'}]};state.agentEntry='lobby';};",ctx);
-  Object.assign(ctx.h.state,{page:'desk',deskAgent:'brief',agentEntry:'new'});
-  ctx.h.toggleAgentPicker('research');assert.equal(picker.hidden,true);
-  ctx.h.toggleAgentPicker('brief');assert.equal(picker.hidden,false);assert.equal(attributes['aria-expanded'],'true');
-  assert.equal(ctx.h.state.agentStartDrafts.brief.fields[0].value,'Unsent request');assert.equal(ctx.h.state.agentEntry,'lobby');
-  ctx.h.toggleAgentPicker('brief');assert.equal(picker.hidden,true);assert.deepEqual(focus,['search','trigger']);
+test('existing-case selection replaces Brief entry through its guarded stable view route',async()=>{
+ const calls=[],ctx=harness({}, {calls});
+ vm.runInContext("openAgentConversations=async(stage,options)=>calls.push([stage,options]);",ctx);
+ Object.assign(ctx.h.state,{page:'desk',deskAgent:'brief',agentEntry:'new'});
+ await ctx.h.toggleAgentPicker('research');assert.equal(calls.length,0);
+ await ctx.h.toggleAgentPicker('brief');assert.deepEqual(JSON.parse(JSON.stringify(calls)),[['brief',{entry:'cases'}]]);
 });
 
 test('opening a case moves its existing node below the shared hero without creating another host',()=>{
@@ -313,19 +309,16 @@ test('collapse returns to visible saved-search results when the roster is hidden
 });
 
 
-test('new-conversation toggle only replaces the composer slot and restores draft and focus without scrolling',()=>{
- const events=[],slot={innerHTML:'',getBoundingClientRect:()=>({top:400})},input={focus:options=>events.push(['input',options])};
- const trigger={setAttribute:(name,value)=>events.push([name,value]),focus:options=>events.push(['trigger',options])};
- const panel={dataset:{entry:'lobby'},querySelector:s=>s==='.agent-lobby-masthead'?{getBoundingClientRect:()=>({bottom:400})}:s.includes('data-agent-existing')?null:trigger};
- const ctx=harness({'agent-new-conversation-slot':slot,'command-agent-panel':panel,'agent-start-message':input},{events,renderAgentNewConversation:stage=>`FORM ${stage}`});
- vm.runInContext("canNavigate=()=>true;saveAgentStartDraft=()=>events.push('save');restoreAgentStartDraft=()=>events.push('restore');updateUrl=()=>events.push('url');renderDeskAgent=()=>{throw Error('Header must stay mounted');};focusAgentWorkspace=()=>{throw Error('Must not scroll');};",ctx);
+test('Start focuses the same mounted composer and retains its draft without scrolling or unfolding',()=>{
+ const events=[],slot={innerHTML:'retained composer'},input={value:'Keep my purchasing need',focus:options=>events.push(['focus',options])};
+ const panel={dataset:{entry:'lobby'},querySelector:()=>null};
+ const ctx=harness({'agent-new-conversation-slot':slot,'command-agent-panel':panel,'agent-start-message':input},{events,renderAgentNewConversation:()=>{throw Error('Composer must not remount');}});
+ vm.runInContext("canNavigate=()=>true;saveAgentStartDraft=()=>events.push('save');restoreAgentStartDraft=()=>events.push('restore');updateUrl=()=>events.push('url');",ctx);
  Object.assign(ctx.h.state,{page:'desk',deskAgent:'research',agentEntry:'lobby'});
  ctx.h.toggleAgentStart('brief');assert.equal(events.length,0);
- ctx.h.toggleAgentStart('research');assert.equal(slot.innerHTML,'FORM research');assert.equal(panel.dataset.entry,'new');assert.equal(ctx.h.state.agentEntry,'new');
- assert.deepEqual(events.slice(0,4),['save',['aria-expanded','true'],'restore','url']);
- assert.equal(events[4][0],'input');assert.equal(events[4][1].preventScroll,true);
- events.length=0;ctx.h.toggleAgentStart('research');assert.equal(slot.innerHTML,'');assert.equal(panel.dataset.entry,'lobby');assert.equal(events[4][0],'trigger');
- vm.runInContext('canNavigate=()=>false;',ctx);events.length=0;ctx.h.toggleAgentStart('research');assert.equal(events.length,0);
+ for(let i=0;i<2;i++){ctx.h.toggleAgentStart('research');assert.equal(slot.innerHTML,'retained composer');assert.equal(input.value,'Keep my purchasing need');assert.equal(ctx.h.state.agentEntry,'new');}
+ assert.deepEqual(events.slice(0,3),['save','restore','url']);assert.equal(events[3][1].preventScroll,true);
+ vm.runInContext('canNavigate=()=>{throw Error("Focusing an existing draft must not ask to discard it");};',ctx);events.length=0;ctx.h.toggleAgentStart('research');assert.equal(events.at(-1)[0],'focus');assert.equal(input.value,'Keep my purchasing need');
 });
 
 test('going up to the roster preserves the workspace, selected case and unsent composer',async()=>{
@@ -342,13 +335,13 @@ test('going up to the roster preserves the workspace, selected case and unsent c
 });
 
 
-test('new composer corrects sticky overlap while keeping the masthead visually in place',()=>{
+test('the focus action never scrolls the stable composer or moves the masthead',()=>{
  let correction;
- const slot={getBoundingClientRect:()=>({top:230}),innerHTML:''},panel={dataset:{},querySelector:s=>s==='.agent-lobby-masthead'?{getBoundingClientRect:()=>({bottom:358})}:null};
+ const slot={innerHTML:'',getBoundingClientRect:()=>({top:230})},panel={dataset:{},querySelector:()=>null};
  const ctx=harness({'agent-new-conversation-slot':slot,'command-agent-panel':panel},{window:{scrollBy:(x,y)=>correction=[x,y]},renderAgentNewConversation:()=>'<form></form>'});
  vm.runInContext('canNavigate=()=>true;saveAgentStartDraft=()=>{};restoreAgentStartDraft=()=>{};updateUrl=()=>{};',ctx);
  ctx.h.state.deskAgent='research';ctx.h.toggleAgentStart('research');
- assert.deepEqual(correction,[0,-128]);assert.equal(slot.innerHTML,'<form></form>');
+ assert.equal(correction,undefined);assert.equal(slot.innerHTML,'<form></form>');
 });
 
 test('search filters every loaded case and clearing it restores all cases',()=>{
@@ -376,7 +369,7 @@ test('resuming a specialist from the roster preserves the mounted draft, selecte
  await ctx.h.activateAgentWorkspace('research','badge');
  assert.equal(frame.dataset.agentView,'workspace');assert.equal(ctx.h.state.agentRosterVisible,false);
  assert.equal(ctx.h.state.current,record);assert.equal(ctx.h.state.agentEntry,'new');assert.equal(ctx.h.state.dirty,true);assert.equal(ctx.h.state.openEpoch,epoch);
- assert.equal(content.input.value,'Unsaved message remains mounted');assert.equal(attributes['aria-expanded'],'true');assert.equal(attributes['aria-current'],'true');assert.match(attributes['aria-label'],/^Current Market Research Agent/);
+ assert.equal(content.input.value,'Unsaved message remains mounted');assert.equal(attributes['aria-expanded'],undefined);assert.equal(attributes['aria-current'],'true');assert.match(attributes['aria-label'],/^Current Market Research Agent/);
 });
 
 test('the canvas keeps the selected role while revealing the roster and never opens an empty scenario workspace',()=>{

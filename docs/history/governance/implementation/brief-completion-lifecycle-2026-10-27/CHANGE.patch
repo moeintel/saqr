@@ -1,0 +1,456 @@
+--- before/backend/src/saqr/workflows/goal_first.py
++++ backend/src/saqr/workflows/goal_first.py
+@@ -8,6 +8,7 @@
+ from saqr.controls.provider_data import ProviderDataPermissions
+ from saqr.storage.database import json_digest, json_text, read_json, utc_now
+ from saqr.storage.goal_first import SourcingEntry
++from saqr.storage.model_usage import finish_preparation_attempt
+ from saqr.storage.repository import new_id
+ from saqr.storage.working_brief import BriefConflict, WorkingBrief, workspace, full_context_fingerprint
+ 
+@@ -176,4 +177,5 @@
+                 con.execute('RELEASE SAVEPOINT preparation_result')
+                 con.execute("UPDATE sourcing_preparations SET status='stale',error=?,updated_at=? WHERE id=?", (str(exc)[:500],utc_now(), ident))
+                 status, result = 'stale', {'notice': 'The preparation was not applied. Review current inputs and controls.'}
++            finish_preparation_attempt(self.repository, con, case_id, ident, status)
+         return {'id': ident, 'status': status, 'result': result}
+--- before/backend/src/saqr/storage/model_usage.py
++++ backend/src/saqr/storage/model_usage.py
+@@ -124,6 +124,70 @@
+       ('model_'+uuid4().hex[:16],case_id,data.get('provider','not_recorded'),data.get('model_id') or 'not_configured',
+        data.get('model_version'),data.get('prompt_version','unknown'),status,data.get('latency_ms'),fields['input_units'],fields['output_units'],data.get('cost'),utc_now(),
+        data.get('budget_reservation_id'),data.get('agent'),data.get('task'),data.get('requested_by'),dispatch,fields['usage_state'],fields['usage_flags_json'],utc_now(),utc_now()))
++
++
++def brief_completion_proof(connection, attempt):
++    """Exact committed application evidence; no inference from tokens or a reply."""
++    if (attempt['origin'] != 'case_assistance' or attempt['agent'] != 'brief' or attempt['task'] != 'intake'
++            or attempt['scope_key'] != attempt['case_id'] or attempt['accounting_version'] != 2
++            or not attempt['request_fingerprint'] or not attempt['usage_receipt_sha256']):
++        return None
++    preparation = connection.execute('SELECT * FROM sourcing_preparations WHERE id=? AND case_id=?',
++                                    (attempt['operation_key'], attempt['case_id'])).fetchone()
++    if (not preparation or preparation['status'] != 'succeeded'
++            or preparation['actor_id'] != attempt['requested_by']
++            or not preparation['owner_id'] or preparation['owner_id'] != attempt['execution_owner_id']):
++        return None
++    command_key = 'prepared:' + preparation['id']
++    command = connection.execute('''SELECT result_json FROM working_brief_commands
++        WHERE case_id=? AND actor_id=? AND request_key=? AND kind='patch' ''',
++        (attempt['case_id'], preparation['actor_id'], command_key)).fetchone()
++    try:
++        result = read_json(preparation['result_json'], {})
++        committed = read_json(command['result_json'], {}) if command else {}
++        version = result.get('draft_version')
++        if type(version) is not int or version < 2 or committed.get('draft_version') != version:
++            return None
++    except (ValueError, TypeError, AttributeError):
++        return None
++    if not connection.execute('SELECT 1 FROM working_brief_versions WHERE case_id=? AND version=? AND created_by=?',
++                              (attempt['case_id'], version, preparation['actor_id'])).fetchone():
++        return None
++    if not connection.execute('''SELECT 1 FROM audit_log WHERE case_id=? AND actor=? AND event_type='sourcing_prepared'
++        AND json_extract(detail_json,'$.id')=? AND json_extract(detail_json,'$.status')='succeeded' ''',
++        (attempt['case_id'], preparation['actor_id'], preparation['id'])).fetchone():
++        return None
++    return dict(preparation_id=preparation['id'], command_request_key=command_key, draft_version=version,
++                usage_receipt_sha256=attempt['usage_receipt_sha256'])
++
++
++def finish_preparation_attempt(repository, connection, case_id, preparation_id, status):
++    """Called in the preparation transaction. Never rewrite receipt/usage fields."""
++    from saqr.model_service.receipts import AccountingUnavailable
++    rows = connection.execute("SELECT * FROM model_calls WHERE case_id=? AND operation_key=? AND origin='case_assistance'",
++                              (case_id, preparation_id)).fetchall()
++    if not rows and status != 'succeeded':
++        return  # Setup can fail before a model attempt exists.
++    if len(rows) != 1:
++        raise AccountingUnavailable('Preparation has no unique admitted model attempt')
++    row = dict(rows[0])
++    preparation = connection.execute('SELECT actor_id,owner_id,status FROM sourcing_preparations WHERE id=? AND case_id=?',
++                                     (preparation_id, case_id)).fetchone()
++    if (not preparation or preparation['status'] != status or row['scope_key'] != case_id
++            or row['agent'] != 'brief' or row['task'] != 'intake'
++            or row['requested_by'] != preparation['actor_id'] or row['execution_owner_id'] != preparation['owner_id']):
++        raise AccountingUnavailable('Preparation attempt identity does not match its native work')
++    if status == 'succeeded' and (row['status'] != 'returned' or row['error'] is not None
++                                or not brief_completion_proof(connection, row)):
++        raise AccountingUnavailable('Preparation completion lacks its exact native application proof')
++    if row['status'] != 'returned':
++        return  # A provider failure keeps its original terminal error and accounting.
++    target = 'succeeded' if status == 'succeeded' else 'failed'
++    connection.execute("UPDATE model_calls SET status=?,error=COALESCE(error,?) WHERE id=? AND status='returned'",
++                       (target, None if target == 'succeeded' else 'task_validation_failed', row['id']))
++    repository._audit(connection, case_id, 'Model Service', 'brief_model_outcome_recorded',
++                      dict(attempt_id=row['id'], preparation_id=preparation_id, previous_status=row['status'],
++                           status=target, basis='atomic_preparation_result'))
+ 
+ 
+ def recover_interrupted(repository):
+@@ -237,6 +301,7 @@
+     fields+=',m.accounting_version,m.request_fingerprint,m.provider_request_id,m.provider_response_id,m.http_status,m.provider_outcome,m.usage_receipt_sha256,m.interrupted_at'
+     fields+=",(m.status IN ('running','returned') AND m.execution_owner_id IS NULL) recovery_unconfirmed"
+     fields+=" ,(SELECT json_extract(a.detail_json,'$.basis') FROM audit_log a WHERE a.id='usage_attribution_'||m.id AND a.event_type='usage_agent_recovered') agent_attribution"
++    fields+=" ,(SELECT json_extract(a.detail_json,'$.basis') FROM audit_log a WHERE a.case_id=m.case_id AND a.event_type='brief_model_outcome_recovered' AND json_extract(a.detail_json,'$.attempt_id')=m.id ORDER BY a.rowid DESC LIMIT 1) application_recovery"
+     sums=sums.replace('m.status',effective_status)
+     fields=fields.replace('m.status,',effective_status+' status,')
+     with repository.database.read_snapshot():
+--- before/backend/src/saqr/model_service/receipts.py
++++ backend/src/saqr/model_service/receipts.py
+@@ -149,6 +149,7 @@
+                     expected = self.repository.database.fetch_all("SELECT id FROM model_calls WHERE accounting_version=2 AND usage_receipt_sha256 IS NOT NULL")
+                     if any(row['id'] not in verified_ids for row in expected):
+                         raise AccountingUnavailable('A saved usage receipt is missing from the archive')
++                self._recover_applied_briefs()
+                 from saqr.storage.model_usage import recover_interrupted, recover_pending_work
+                 recover_interrupted(self.repository)
+                 missing = self.repository.database.fetch_one('''SELECT COUNT(*) n FROM model_calls
+@@ -167,3 +168,47 @@
+             if isinstance(exc, AccountingUnavailable):
+                 raise
+             raise AccountingUnavailable('Usage accounting recovery failed; review required') from exc
++
++    def _recover_applied_briefs(self):
++        """Correct old missing acknowledgements, with original receipts and exit proof.
++
++        The receipt lock is held. Ordinary recovery reads no extra receipt unless
++        a completed Brief has exact native application evidence and an exited owner.
++        """
++        from saqr.model_service.lifecycle import owner_has_exited
++        from saqr.storage.model_usage import brief_completion_proof
++        db = self.repository.database
++        if not db.fetch_one("SELECT name FROM sqlite_master WHERE type='table' AND name='sourcing_preparations'"):
++            return  # Existing predecessor-schema accounting remains compatible.
++        candidates = db.fetch_all("""SELECT * FROM model_calls WHERE status IN ('returned','interrupted')
++            AND origin='case_assistance' AND agent='brief' AND task='intake'
++            AND (error IS NULL OR (status='interrupted' AND error='interrupted'))""")
++        for row in candidates:
++            if not self.repository.allows_case(row['case_id']):
++                continue
++            with db.read_snapshot() as con:
++                proof = brief_completion_proof(con, row)
++            if not proof or not owner_has_exited(db.path, row['execution_owner_id']):
++                continue
++            if not re.fullmatch(r'model_[a-zA-Z0-9_]+', row['id']):
++                raise AccountingUnavailable('Invalid preparation attempt identity')
++            path = self.path / (row['id'] + '.json')
++            raw = path.read_bytes()
++            receipt, digest = json.loads(raw), hashlib.sha256(raw).hexdigest()
++            if (receipt.get('attempt_id') != row['id'] or receipt.get('status') != 'returned'
++                    or digest != row['usage_receipt_sha256']):
++                raise AccountingUnavailable('Completed preparation lacks its original returned receipt')
++            self.apply(receipt, digest)  # Full original metadata/fingerprint verification; no usage rewrite.
++            with db.transaction() as con:
++                current = dict(con.execute('SELECT * FROM model_calls WHERE id=?', (row['id'],)).fetchone())
++                if (current['status'] not in {'returned', 'interrupted'} or current['error'] not in (None, 'interrupted')
++                        or not brief_completion_proof(con, current)):
++                    continue
++                if (current['usage_receipt_sha256'] != digest or current['request_fingerprint'] != receipt['request_fingerprint']
++                        or not owner_has_exited(db.path, current['execution_owner_id'])):
++                    raise AccountingUnavailable('Preparation recovery basis changed')
++                con.execute("UPDATE model_calls SET status='succeeded',error=NULL WHERE id=?", (row['id'],))
++                self.repository._audit(con, row['case_id'], 'Model Service', 'brief_model_outcome_recovered',
++                    dict(attempt_id=row['id'], **proof, previous_status=current['status'], previous_error=current['error'],
++                         previous_interrupted_at=current['interrupted_at'], status='succeeded',
++                         basis='saved_preparation_and_verified_receipt', execution_owner_id=current['execution_owner_id']))
+--- before/web/src/components/usage-analyst.js
++++ web/src/components/usage-analyst.js
+@@ -25,7 +25,7 @@
+ 
+ function trend(daily){if(!daily.length)return '<p class="ua-muted">No recorded calls in this view.</p>';const points=daily.slice(-90);const max=Math.max(...points.map(x=>x.calls),1);const start=Date.parse(points[0].day),end=Date.parse(points.at(-1).day);const coords=points.map(x=>[35+(Date.parse(x.day)-start)/Math.max(end-start,86400000)*535,125-x.calls/max*100]);const path=coords.map((x,i)=>(i?'L':'M')+x.join(',')).join(' ');return `<svg class="ua-trend" viewBox="0 0 610 155" role="img" aria-label="Daily recorded AI calls, UTC dates"><path d="M35 25H575M35 75H575M35 125H575" class="ua-grid"/><text x="2" y="29">${max}</text><text x="12" y="129">0</text><path d="${path} L${coords.at(-1)[0]},125 L35,125Z" class="ua-area"/><path d="${path}" class="ua-line"/>${coords.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3"><title>${e(points[i].day)} · ${points[i].calls} calls</title></circle>`).join('')}<text x="35" y="150">${e(points[0].day)}</text><text x="575" y="150" text-anchor="end">${e(points.at(-1).day)}</text></svg><small class="ua-muted">UTC dates${daily.length>90?' · latest 90 recorded dates':''}. All selected calls remain in the totals.</small>`}
+ 
+-function callDetail(call,lineage){const failed=call.status==='failed'||call.status==='interrupted',known=call.usage_state==='reported';return `<aside class="ua-call" aria-label="One call detail"><header><h2>One call</h2><button data-usage-action="close-call" aria-label="Close call detail">×</button></header><p class="ua-call-ref">${call.case_id?'Case '+e(shortId(call.case_id)):'Before a case'} <span>/</span> Call ${e(shortId(call.id))}</p><h3 id="usage-call-title" tabindex="-1">${e(tasks[call.task]||call.task||'Earlier model call')}</h3>${recoveryNote(call)?`<p class="ua-recovery-note">${e(recoveryNote(call))}</p>`:''}<div class="ua-statuses"><span class="${failed?'failed':'completed'}">${e(outcome(call.status))}</span><span>${known?'Reported data':call.usage_state==='partial'?'Partial data':'Usage unknown'}</span></div><section><h4>What was used?</h4><div class="ua-used">${glyph('sources',32)}<div><strong>${formatTokens(call.input_units)}</strong><span>Input tokens</span></div></div><div class="ua-used">${glyph('saved',32)}<div><strong>${formatTokens(call.output_units)}</strong><span>Output tokens</span></div></div>${!known?'<p class="ua-call-note">Missing usage is unknown. The call may have used more tokens than were returned.</p>':''}</section><section><h4>What happened?</h4><p>${e(call.interrupted_at?'The owning process ended before this work finished. Recorded usage is preserved.':call.recovery_unconfirmed?'The saved request has no execution owner. Its outcome needs review before retrying.':call.error==='timeout'?'The response timed out.':call.finish_reason==='length'?'The reply reached its output limit.':call.error==='task_validation_failed'?'The reply failed the task’s existing quality checks.':failed?'The request did not complete successfully.':'This is the recorded request outcome.')}</p><small>${e(date(call.created_at))} · UAE time${call.latency_ms!=null?' · '+number(call.latency_ms)+' ms':''}</small></section><section><h4>Then what?</h4>${lineage.length>1?`<ol class="ua-lineage">${lineage.map((r,i)=>`<li><button data-usage-call="${e(r.id)}" ${r.id===call.id?'aria-current="true"':''}><b>${i+1}</b><span>Call ${e(shortId(r.id))}<strong>${e(outcome(r.status))}</strong></span><span>↗</span></button></li>`).join('')}</ol><p class="ua-call-note">Every linked attempt stays counted. Related calls may be outside the current date or outcome filter.</p>`:'<p>No explicit retry link was saved for this call.</p>'}</section><section data-record-section><h3 class="record-section-heading">Token breakdown &amp; model</h3><p>Reasoning: ${formatTokens(call.reasoning_units)}<br>Cached input: ${formatTokens(call.cached_input_units)}<br>Provider total: ${formatTokens(call.provider_total_units)}</p><p>Reasoning and cached input are subsets, not extra tokens added again.</p>${call.accounting_version===2?`<p>Usage receipt: ${call.usage_receipt_sha256?'Saved':call.interrupted_at?'Response not observed; interruption confirmed':'Pending recovery or response'}<br>HTTP status: ${e(call.http_status??'Not reported')}<br>Provider request ID: ${e(call.provider_request_id||'Not reported')}<br>Provider response ID: ${e(call.provider_response_id||'Not reported')}</p>`:''}<p>${e(call.provider)} · ${e(call.model_version||call.model_id)}<br>Category at call time: ${e(call.category||'Not recorded')}<br>Requirement version: ${e(call.requirement_version??'Not recorded')}</p>${call.flags?.length?`<p class="ua-call-note">Usage report flags: ${call.flags.map(x=>e(x.replaceAll('_',' '))).join('; ')}.</p>`:''}</section>${call.case_id?`<button class="ua-open-case" data-usage-open-case="${e(call.case_id)}">Open case <span>↗</span></button>`:''}</aside>`}
++function callDetail(call,lineage){const failed=call.status==='failed'||call.status==='interrupted',known=call.usage_state==='reported';return `<aside class="ua-call" aria-label="One call detail"><header><h2>One call</h2><button data-usage-action="close-call" aria-label="Close call detail">×</button></header><p class="ua-call-ref">${call.case_id?'Case '+e(shortId(call.case_id)):'Before a case'} <span>/</span> Call ${e(shortId(call.id))}</p><h3 id="usage-call-title" tabindex="-1">${e(tasks[call.task]||call.task||'Earlier model call')}</h3>${recoveryNote(call)?`<p class="ua-recovery-note">${e(recoveryNote(call))}</p>`:''}<div class="ua-statuses"><span class="${failed?'failed':'completed'}">${e(outcome(call.status))}</span><span>${known?'Reported data':call.usage_state==='partial'?'Partial data':'Usage unknown'}</span></div><section><h4>What was used?</h4><div class="ua-used">${glyph('sources',32)}<div><strong>${formatTokens(call.input_units)}</strong><span>Input tokens</span></div></div><div class="ua-used">${glyph('saved',32)}<div><strong>${formatTokens(call.output_units)}</strong><span>Output tokens</span></div></div>${!known?'<p class="ua-call-note">Missing usage is unknown. The call may have used more tokens than were returned.</p>':''}</section><section><h4>What happened?</h4><p>${e(call.application_recovery==='saved_preparation_and_verified_receipt'?'Completion was verified from the saved preparation and its original usage receipt. The earlier interruption entry remains in history; usage and charges were not changed.':call.interrupted_at?'The owning process ended before this work finished. Recorded usage is preserved.':call.recovery_unconfirmed?'The saved request has no execution owner. Its outcome needs review before retrying.':call.error==='timeout'?'The response timed out.':call.finish_reason==='length'?'The reply reached its output limit.':call.error==='task_validation_failed'?'The reply failed the task’s existing quality checks.':failed?'The request did not complete successfully.':'This is the recorded request outcome.')}</p><small>${e(date(call.created_at))} · UAE time${call.latency_ms!=null?' · '+number(call.latency_ms)+' ms':''}</small></section><section><h4>Then what?</h4>${lineage.length>1?`<ol class="ua-lineage">${lineage.map((r,i)=>`<li><button data-usage-call="${e(r.id)}" ${r.id===call.id?'aria-current="true"':''}><b>${i+1}</b><span>Call ${e(shortId(r.id))}<strong>${e(outcome(r.status))}</strong></span><span>↗</span></button></li>`).join('')}</ol><p class="ua-call-note">Every linked attempt stays counted. Related calls may be outside the current date or outcome filter.</p>`:'<p>No explicit retry link was saved for this call.</p>'}</section><section data-record-section><h3 class="record-section-heading">Token breakdown &amp; model</h3><p>Reasoning: ${formatTokens(call.reasoning_units)}<br>Cached input: ${formatTokens(call.cached_input_units)}<br>Provider total: ${formatTokens(call.provider_total_units)}</p><p>Reasoning and cached input are subsets, not extra tokens added again.</p>${call.accounting_version===2?`<p>Usage receipt: ${call.usage_receipt_sha256?'Saved':call.interrupted_at?'Response not observed; interruption confirmed':'Pending recovery or response'}<br>HTTP status: ${e(call.http_status??'Not reported')}<br>Provider request ID: ${e(call.provider_request_id||'Not reported')}<br>Provider response ID: ${e(call.provider_response_id||'Not reported')}</p>`:''}<p>${e(call.provider)} · ${e(call.model_version||call.model_id)}<br>Category at call time: ${e(call.category||'Not recorded')}<br>Requirement version: ${e(call.requirement_version??'Not recorded')}</p>${call.flags?.length?`<p class="ua-call-note">Usage report flags: ${call.flags.map(x=>e(x.replaceAll('_',' '))).join('; ')}.</p>`:''}</section>${call.case_id?`<button class="ua-open-case" data-usage-open-case="${e(call.case_id)}">Open case <span>↗</span></button>`:''}</aside>`}
+ 
+ // A saved default reply is not a user selection. Only an explicit ID opens details.
+ export function findUsageCall(data,id) {
+--- before/web/tests/usage-analyst.test.js
++++ web/tests/usage-analyst.test.js
+@@ -276,3 +276,13 @@
+  await h.handleUsageClick(h.control({usageAction:'next'}));assert.equal(h.state.usageOffset,12);assert.equal(h.state.usageSelected,null);
+  api.modelUsage=async()=>{throw Error('Offline');};await h.handleUsageClick(h.control({usageAction:'refresh'}));assert.equal(h.state.usageData,null);assert.equal(h.state.usageLoading,false);assert.match(h.nodes['secondary-workspace'].innerHTML,/Usage records are unavailable/);assert.equal(h.document.activeElement.dataset.usageAction,'refresh');
+ });
++
++test('verified Brief completion explains the retained interruption history without a failed badge',()=>{
++ const changed=structuredClone(data),saved={...call,status:'succeeded',error:null,input_units:120,output_units:45,usage_state:'reported',interrupted_at:'2026-10-27T12:00:00Z',application_recovery:'saved_preparation_and_verified_receipt'};
++ changed.calls=[saved];changed.selected=saved;changed.lineage=[saved];changed.totals={...changed.totals,calls:1,failed:0,reported:1,unknown:0,partial:0};
++ const html=renderUsageAnalyst({data:changed,selectedId:saved.id});
++ assert.match(html,/Completion was verified from the saved preparation and its original usage receipt/);
++ assert.match(html,/earlier interruption entry remains in history/);
++ assert.doesNotMatch(html,/owning process ended before this work finished|<span class="failed">/);
++ assert.match(html,/<span class="completed">Completed<\/span>/);
++});
+--- before/docs/architecture.md
++++ docs/architecture.md
+@@ -111,7 +111,7 @@
+ 
+ ## Actions, accounting and failure
+ 
+-Actions and model calls retain original identity, version, allowance, deadline and known/uncertain usage. Proven-unsent work is distinct from an unknown remote outcome. No automatic allowance reset or blind retry is permitted. Outbox reconciliation precedes another send. A process health response is not a readiness guarantee or remote cancellation proof.
++Actions and model calls retain original identity, version, allowance, deadline and known/uncertain usage. Goal-first Brief preparation now commits its terminal model application outcome in the same transaction as the prepared working version and command/audit receipt. Provider return alone does not establish application completion. Receipt recovery can correct an older missing acknowledgement only from exact case/operation/agent/task/actor/owner linkage, the committed preparation/command/version/success audit, a verified original returned receipt and real original-owner exit. It appends the previous classification and completion proof to native audit history, changing only current status/error; original usage, charges, receipt bytes, timestamps and interruption history remain. Missing or conflicting proof cannot establish completion. Other-role recovery and all pending/unknown/paid-work gates remain unchanged. Proven-unsent work is distinct from an unknown remote outcome. No automatic allowance reset or blind retry is permitted. Outbox reconciliation precedes another send. A process health response is not a readiness guarantee or remote cancellation proof.
+ 
+ ## What the current evidence proves
+ 
+--- before/docs/runbook.md
++++ docs/runbook.md
+@@ -87,6 +87,8 @@
+ 
+ Target-host restore and rollback rehearsal is still pending; existing local fixture checks do not establish it.
+ 
++**Completed Brief marked interrupted:** current preparation saves its terminal model outcome atomically with the native working result. During normal receipt recovery, an older missing acknowledgement can be corrected only when the saved preparation, exact command/version/success audit and original verified returned receipt match the same case, operation, actor, owner, role and task, and the original execution owner has exited. The correction appends a native audit entry preserving the previous status/error/interruption time. Original quantities, unknown usage, financial reservations, timestamps and receipt files stay intact. Usage Analyst → Inspect call explains this verified correction. This is application completion evidence, not billing evidence, supplier qualification or permission to retry. Pending, stale, failed, mismatched and unproven outcomes retain their existing recovery path. Never repair these labels with blanket SQL updates or invented totals.
++
+ ## Failure handling
+ 
+ | Symptom | Meaning and next action |
+--- before/docs/implementation-status.md
++++ docs/implementation-status.md
+@@ -25,6 +25,10 @@
+ ## Brief JSON and usage successor · 27 October
+ 
+ The user requested autonomous repair of malformed replies and missing usage, followed by a fresh one-chat example. The [successor record](history/governance/implementation/brief-json-usage-2026-10-27/REPORT.md) owns its exact scope, activation, observed provider results and verification. The first JSON-mode candidate returned reported usage but exhausted its output limit and was withheld. New preparation v4/advisory v3 use complete declared JSON records and a terminal streaming usage event; complete local/native validation, unchanged 120-second/4096-token bounds and accounting remain binding. Prior unknowns and failed attempts remain historical evidence. No independent quality, retrospective token totals or live-action authority follows from this software change. The fresh PR-036 walkthrough completed preparation, exact confirmation of two supplier requirements, a summary and the formerly failing two-bullet pattern. All five attempts (including two rejected candidates) reported usage: 12,001 input and 11,803 output tokens. Final runtime is accepting at version 92, configuration 12 unchanged, with 160 matching source pins and all live gates disabled. **2,095 backend, 777 web and 23 documentation tests pass.** All 241 prior budget rows, 35 prior cases, nine prior working briefs and original observed/unknown usage remain preserved; two model rows retain only true-owner-exit lifecycle changes. The temporary final-only observer is disabled.
++
++## Brief completion lifecycle · 27 October
++
++The authorized successor records a preparation’s terminal model outcome atomically with its native application. Older restart misclassifications can be corrected only from exact saved application/command/version/audit evidence, an original verified returned usage receipt and real owner exit. Native correction history retains the prior classification; all usage, unknowns, charges, reservations and receipt bytes remain unchanged. The existing Usage Analyst explains corrected calls. [Scope, native correction and restart walkthrough evidence](history/governance/implementation/brief-completion-lifecycle-2026-10-27/REPORT.md) records six exactly proven historical corrections, preserved unknowns/history, two restricted local reloads and fresh PR-039: two completed calls with 7,475 reported tokens unchanged after real restart. This changes no live-action permission, provider protocol, schema, source/price allowance or authoritative requirement.
+ 
+ ## Four audited Brief UX gaps · 27 October
+ 
+--- before/web/src/agents/guide-content.js
++++ web/src/agents/guide-content.js
+@@ -30,7 +30,7 @@
+     method: [['Read the request', 'Use the buyer’s words and any permitted supporting documents.'], ['Identify missing decisions', 'Ask about details that would materially change the purchase.'], ['Prepare the brief', 'Propose clear requirements, deliverables and supplier questions.'], ['Buyer confirms', 'Save the confirmed version before dependent sourcing work.']],
+     returns: [['Material ambiguity', 'Ask the buyer; a model suggestion cannot become a confirmed fact.'], ['Changed requirement', 'Save the new confirmed version and repeat the checks that depend on it.']],
+     boundary: 'The buyer confirms the purchasing need and authority. Interpreted wording cannot silently change either.',
+-    built: 'New sourcing stays in one Brief conversation: the first Send creates the case, with optional documents. The shared specialist header, portrait, messages and composer match the other agents. Exact AI-use review and its explicit prepare/reply action appear as compact inline choices. A subtle work trail shows real save/approval/check/request/result events and elapsed time, without simulated model reasoning. Brief & case details opens sources, manual edits, working limits and other specialist tools in one inline region; the main chat has one persistent Send composer. Confirmation shows additions, changes and removals for the exact checked requirements before saving. Known unambiguous location and purchase-budget context carries into later controls; conflicting values require review and create no authority. Mixed text and lists remain readable in the same chat. Confirmation stays explicit, and a rejected proposal remains visible. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. New goal-first Brief requests use streamed IFM complete JSON records with an exact end marker and explicit terminal usage reporting; the full strict contract is still validated locally, with a finite 120-second deadline and a 4096-token output ceiling. Usage stays unknown if the provider omits totals; earlier unknown reservations are preserved. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage.',
++    built: 'New sourcing stays in one Brief conversation: the first Send creates the case, with optional documents. The shared specialist header, portrait, messages and composer match the other agents. Exact AI-use review and its explicit prepare/reply action appear as compact inline choices. A subtle work trail shows real save/approval/check/request/result events and elapsed time, without simulated model reasoning. Brief & case details opens sources, manual edits, working limits and other specialist tools in one inline region; the main chat has one persistent Send composer. Confirmation shows additions, changes and removals for the exact checked requirements before saving. Known unambiguous location and purchase-budget context carries into later controls; conflicting values require review and create no authority. Mixed text and lists remain readable in the same chat. Confirmation stays explicit, and a rejected proposal remains visible. Goal-first source implementation retains versioned proposed facts and exact buyer confirmation. The local instance was upgraded and entry activated on 27 October; the checked-in default remains off. Legacy cases retain their path. AI proposals use the existing accounted Model Service and current permission for the exact data, task and provider. New goal-first Brief requests use streamed IFM complete JSON records with an exact end marker and explicit terminal usage reporting; the full strict contract is still validated locally, with a finite 120-second deadline and a 4096-token output ceiling. Usage stays unknown if the provider omits totals; earlier unknown reservations are preserved. Completed Brief preparation and its terminal model outcome save together. An older restart label can be corrected only from the exact committed preparation, command/version/audit, verified original usage receipt and exited execution owner. The original interruption history, usage and charges remain recorded; this grants no retry or sourcing authority. Malformed or partial output cannot become a brief; timeout never automatically retries or clears unknown usage.',
+     pending: 'Accuracy across independently reviewed, varied purchasing documents remains to be established.',
+     start: ['A purchasing request', 'Buyer wording and permitted supporting documents.'],
+     steps: [
+--- before/web/tests/helpers/historical-files.js
++++ web/tests/helpers/historical-files.js
+@@ -17,6 +17,10 @@
+ const containers=new Map(),payloads=new Map();
+ // These formerly unchanged inputs now have a navigation successor.
+ const retainedInputs={
++  'web/tests/usage-analyst.test.js': {file: 'docs/history/governance/implementation/brief-completion-lifecycle-2026-10-27/before/web/tests/usage-analyst.test.js', sha256: '0a7bcc453e9287ee12e6be9e921cc9df38ac1c448e999711e9921e797471a034'},
++  // Completed Brief accounting has an approved successor; dated audits retain their exact inputs.
++  'backend/src/saqr/storage/model_usage.py': {file: 'docs/history/governance/implementation/brief-completion-lifecycle-2026-10-27/before/backend/src/saqr/storage/model_usage.py', sha256: 'fcecb4693e557b283c8c944c7de34d6fe72989f3f8411125e597942751b78c4e'},
++  'backend/src/saqr/model_service/receipts.py': {file: 'docs/history/governance/implementation/brief-completion-lifecycle-2026-10-27/before/backend/src/saqr/model_service/receipts.py', sha256: '824aac02dd9c08b9323225b0edac55691d0ace6a0b8ad208e1a9b190df605e56'},
+   // Compact desktop successors preserve the exact inputs of dated reader audits.
+   'web/src/ai-project/host.css': {file: 'docs/history/governance/implementation/brief-four-gaps-2026-10-27/before/web/src/ai-project/host.css', sha256: '42616d9656f5636cd948dbf43ec4a0d07a923a1cf30c19d6e097337ab92df859'},
+   'web/src/ai-project/viewer-shell.css': {file: 'docs/history/governance/implementation/brief-four-gaps-2026-10-27/before/web/src/ai-project/viewer-shell.css', sha256: 'f0c7e4e74b36d17e2365fa0d5928d2fd86e7dd2f7331481338b6d69d4fa79738'},
+--- before/web/tests/master-map-alignment.test.js
++++ web/tests/master-map-alignment.test.js
+@@ -20,7 +20,7 @@
+ const hash=b=>createHash('sha256').update(b).digest('hex');
+ // The dated map retains its original source cutoff after navigation-only guide updates.
+ const goalFirstBefore=['backend/src/saqr/workflows/case_flow.py','backend/src/saqr/controls/access.py','backend/src/saqr/storage/repository.py','backend/src/saqr/workflows/research_report.py'];
+-const mapCutoffBytes=name=>name==='backend/src/saqr/model_service/providers/openai_compatible.py'?read('docs/history/governance/implementation/brief-ai-setup-2026-10-27/before/'+name):goalFirstBefore.includes(name)?read('docs/history/governance/implementation/goal-first-2026-10-27/before/'+name):['web/src/comparisons/table.js','web/src/components/usage-analyst.js','backend/src/saqr/model_service/service.py','backend/src/saqr/controls/provider_data.py','backend/src/saqr/controls/operations.py','backend/src/saqr/api/app.py'].includes(name)?beforeAiSetup(name):read(['docs/architecture.md','docs/runbook.md'].includes(name)?'docs/history/reviews/2026-10-25-ai-project-integration/before/'+name:['AGENTS.md','docs/implementation-status.md'].includes(name)?'docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/'+name:name);
++const mapCutoffBytes=name=>['backend/src/saqr/storage/model_usage.py','backend/src/saqr/model_service/receipts.py'].includes(name)?read('docs/history/governance/implementation/brief-completion-lifecycle-2026-10-27/before/'+name):name==='backend/src/saqr/model_service/providers/openai_compatible.py'?read('docs/history/governance/implementation/brief-ai-setup-2026-10-27/before/'+name):goalFirstBefore.includes(name)?read('docs/history/governance/implementation/goal-first-2026-10-27/before/'+name):['web/src/comparisons/table.js','web/src/components/usage-analyst.js','backend/src/saqr/model_service/service.py','backend/src/saqr/controls/provider_data.py','backend/src/saqr/controls/operations.py','backend/src/saqr/api/app.py'].includes(name)?beforeAiSetup(name):read(['docs/architecture.md','docs/runbook.md'].includes(name)?'docs/history/reviews/2026-10-25-ai-project-integration/before/'+name:['AGENTS.md','docs/implementation-status.md'].includes(name)?'docs/governance/implementation/master-editorial-v2.8-2026-10-25/before/'+name:name);
+ const gov='docs/governance/implementation/master-map-alignment-2026-10-24/';
+ test('historical Master/map alignment retains exact approved successors and locked sources',()=>{
+  const scope=json(gov+'SCOPE.json');
+--- /dev/null
++++ tests/integration/test_brief_completion_lifecycle.py
+@@ -0,0 +1,201 @@
++"""Completed Brief applications survive real owner exit; usage/history stay exact."""
++import json
++import sqlite3
++import subprocess
++import sys
++from concurrent.futures import ThreadPoolExecutor
++
++import pytest
++
++from test_goal_first_intake import enable, create, prepare, model_proposal
++from saqr.model_service.lifecycle import owner_has_exited
++from saqr.model_service.receipts import UsageReceipts, AccountingUnavailable
++from saqr.model_service.service import ReplayModelService, accounted_model
++from saqr.storage.database import json_text, read_json, utc_now
++from saqr.storage.model_usage import recover_interrupted, usage_view
++from saqr.storage.working_brief import WorkingBrief
++
++
++CHILD = '''
++import json,sys,os
++from dataclasses import replace
++from saqr.storage.database import Database
++from saqr.storage.repository import CaseRepository
++from saqr.model_service.service import ReplayModelService
++from saqr.workflows.goal_first import GoalPreparation
++import saqr.workflows.goal_first as workflow
++repo=CaseRepository(Database(sys.argv[1]));ident,actor,mode=sys.argv[2:5]
++class Replay(ReplayModelService):
++    def complete(self,request):
++        response=super().complete(request)
++        return replace(response,input_units=None,output_units=None) if mode=='unknown' else response
++model=Replay({'intake':json.loads(sys.argv[5])})
++if mode=='crash':
++    workflow.finish_preparation_attempt=lambda *args:os._exit(19)
++result=GoalPreparation(repo,model).prepare(ident,dict(request_key='child-prepare',expected_draft_version=1,expected_input_version=1),actor)
++assert result['status']=='succeeded',result
++if mode in {'historical','unknown'}:
++    # Construct the exact old missing-ack state in this isolated fixture only.
++    repo.database.execute("UPDATE model_calls SET status='returned' WHERE case_id=?",(ident,))
++    repo.database.execute("DELETE FROM audit_log WHERE case_id=? AND event_type='brief_model_outcome_recorded'",(ident,))
++print(json.dumps(result))
++'''
++
++
++def child_preparation(client, mode='historical'):
++    actor=enable(client);ident=create(client)['id'];repo=client.app.state.repository
++    child=subprocess.run([sys.executable,'-c',CHILD,str(repo.database.path),ident,actor,mode,
++                          json.dumps(model_proposal(ident))],capture_output=True,text=True,timeout=30)
++    assert child.returncode==(19 if mode=='crash' else 0),child.stderr+child.stdout
++    row=repo.database.fetch_one('SELECT * FROM model_calls WHERE case_id=?',(ident,))
++    assert owner_has_exited(repo.database.path,row['execution_owner_id'])
++    return repo,ident,row
++
++
++def audit_rows(repo):
++    return repo.database.fetch_all('SELECT * FROM audit_log ORDER BY rowid')
++
++
++def test_new_completion_is_atomic_and_survives_real_process_restart(client):
++    repo,ident,before=child_preparation(client,'current')
++    assert before['status']=='succeeded' and before['error'] is None
++    receipt=UsageReceipts(repo).path/(before['id']+'.json');raw=receipt.read_bytes()
++    state=WorkingBrief(repo).projection(ident)
++    # Independent process performs the same startup accounting recovery.
++    program='from saqr.storage.database import Database;from saqr.storage.repository import CaseRepository;from saqr.model_service.receipts import UsageReceipts;import sys;UsageReceipts(CaseRepository(Database(sys.argv[1]))).recover()'
++    subprocess.run([sys.executable,'-c',program,str(repo.database.path)],check=True,timeout=30)
++    assert repo.database.fetch_one('SELECT * FROM model_calls WHERE id=?',(before['id'],))==before
++    assert receipt.read_bytes()==raw and WorkingBrief(repo).projection(ident)==state
++    assert not repo.database.fetch_all("SELECT * FROM audit_log WHERE event_type='brief_model_outcome_recovered'")
++
++
++@pytest.mark.parametrize('old_status',['returned','interrupted'])
++def test_exact_committed_preparation_recovers_only_status_with_full_history(client,old_status):
++    repo,ident,row=child_preparation(client)
++    if old_status=='interrupted':recover_interrupted(repo)
++    before=repo.database.fetch_one('SELECT * FROM model_calls WHERE id=?',(row['id'],));old_audits=audit_rows(repo)
++    receipt=UsageReceipts(repo).path/(row['id']+'.json');raw=receipt.read_bytes();state=WorkingBrief(repo).projection(ident)
++    UsageReceipts(repo).recover();UsageReceipts(repo).recover(pending_only=True)
++    after=repo.database.fetch_one('SELECT * FROM model_calls WHERE id=?',(row['id'],))
++    assert after=={**before,'status':'succeeded','error':None}
++    assert receipt.read_bytes()==raw and WorkingBrief(repo).projection(ident)==state
++    current={r['id']:r for r in audit_rows(repo)}
++    assert all(current[r['id']]==r for r in old_audits)
++    events=repo.database.fetch_all("SELECT * FROM audit_log WHERE event_type='brief_model_outcome_recovered'")
++    assert len(events)==1
++    proof=read_json(events[0]['detail_json'])
++    assert proof['attempt_id']==row['id'] and proof['previous_status']==old_status
++    assert proof['previous_error']==before['error'] and proof['previous_interrupted_at']==before['interrupted_at']
++    assert proof['usage_receipt_sha256']==before['usage_receipt_sha256']
++    assert proof['draft_version']==2 and proof['command_request_key']=='prepared:'+row['operation_key']
++    # This constructed historical fixture is exposed to the same ledger projection,
++    # with no network provider or change to its receipt/quantities.
++    repo.database.execute("UPDATE model_calls SET dispatch_state='attempted' WHERE id=?",(row['id'],))
++    view=usage_view(repo,days=0,call_id=row['id'])
++    assert view['totals']['failed']==0 and view['totals']['calls']==1
++    assert view['selected']['application_recovery']=='saved_preparation_and_verified_receipt'
++
++
++@pytest.mark.parametrize('damage', ['pending','fallback','stale','missing_command','wrong_command_version',
++                                   'missing_version','wrong_actor','wrong_owner','wrong_scope','wrong_agent',
++                                   'wrong_task','missing_success_audit','failed_attempt'])
++def test_missing_or_conflicting_application_proof_cannot_claim_completion(client,damage):
++    repo,ident,row=child_preparation(client);db=repo.database
++    if damage in {'pending','fallback','stale'}:db.execute('UPDATE sourcing_preparations SET status=? WHERE id=?',(damage,row['operation_key']))
++    if damage=='missing_command':db.execute('DELETE FROM working_brief_commands WHERE case_id=?',(ident,))
++    if damage=='wrong_command_version':db.execute("UPDATE working_brief_commands SET result_json=? WHERE case_id=?",(json_text({'draft_version':999}),ident))
++    if damage=='missing_version':db.execute("UPDATE working_brief_versions SET created_by='different-actor' WHERE case_id=? AND version=2",(ident,))
++    if damage=='wrong_actor':db.execute("UPDATE model_calls SET requested_by='different-actor' WHERE id=?",(row['id'],))
++    if damage=='wrong_owner':db.execute("UPDATE sourcing_preparations SET owner_id='different-owner' WHERE id=?",(row['operation_key'],))
++    if damage=='wrong_scope':db.execute("UPDATE model_calls SET scope_key='another-case' WHERE id=?",(row['id'],))
++    if damage=='wrong_agent':db.execute("UPDATE model_calls SET agent='research' WHERE id=?",(row['id'],))
++    if damage=='wrong_task':db.execute("UPDATE model_calls SET task='agent_conversation' WHERE id=?",(row['id'],))
++    if damage=='missing_success_audit':db.execute("DELETE FROM audit_log WHERE case_id=? AND event_type='sourcing_prepared'",(ident,))
++    if damage=='failed_attempt':db.execute("UPDATE model_calls SET status='failed',error='task_validation_failed' WHERE id=?",(row['id'],))
++    UsageReceipts(repo).recover()
++    assert db.fetch_one('SELECT status FROM model_calls WHERE id=?',(row['id'],))['status']!='succeeded'
++    assert db.fetch_all("SELECT * FROM audit_log WHERE event_type='brief_model_outcome_recovered'")==[]
++
++
++def test_correction_preserves_unknown_usage_positive_hold_and_all_receipt_bytes(client):
++    repo,ident,row=child_preparation(client,'unknown');db=repo.database
++    db.execute("INSERT INTO budget_reservations(id,case_id,operation_key,kind,status,reserved_aed,charged_aed,created_at) VALUES ('old-hold',?,'old-hold','intake','uncertain','2.300','2.300',?)",(ident,utc_now()))
++    db.execute("UPDATE model_calls SET budget_reservation_id='old-hold' WHERE id=?",(row['id'],))
++    before=db.fetch_one('SELECT * FROM model_calls WHERE id=?',(row['id'],));budgets=db.fetch_all('SELECT * FROM budget_reservations')
++    UsageReceipts(repo).recover()
++    after=db.fetch_one('SELECT * FROM model_calls WHERE id=?',(row['id'],))
++    assert after=={**before,'status':'succeeded','error':None}
++    assert after['usage_state']=='unknown' and after['input_units'] is None and after['output_units'] is None
++    assert db.fetch_all('SELECT * FROM budget_reservations')==budgets
++
++
++def test_missing_original_receipt_blocks_correction_instead_of_inventing_completion(client):
++    repo,ident,row=child_preparation(client);path=UsageReceipts(repo).path/(row['id']+'.json');path.unlink()
++    with pytest.raises(AccountingUnavailable):UsageReceipts(repo).recover()
++    assert repo.database.fetch_one('SELECT status FROM model_calls WHERE id=?',(row['id'],))['status']=='returned'
++    assert (UsageReceipts(repo).path/'.blocked').exists()
++
++
++def test_scoped_recovery_does_not_read_or_correct_another_cases_preparation(client,monkeypatch):
++    repo,ident,row=child_preparation(client)
++    def private(*args):raise AssertionError('Private preparation must not be read')
++    monkeypatch.setattr('saqr.storage.model_usage.brief_completion_proof',private)
++    UsageReceipts(repo.scoped(set())).recover()
++    assert repo.database.fetch_one('SELECT * FROM model_calls WHERE id=?',(row['id'],))==row
++
++
++def test_parallel_startups_append_one_correction_and_do_not_dispatch(client):
++    repo,ident,row=child_preparation(client)
++    program='from saqr.storage.database import Database;from saqr.storage.repository import CaseRepository;from saqr.model_service.receipts import UsageReceipts;import sys;UsageReceipts(CaseRepository(Database(sys.argv[1]))).recover()'
++    def recover():return subprocess.run([sys.executable,'-c',program,str(repo.database.path)],capture_output=True,text=True,timeout=30)
++    with ThreadPoolExecutor(max_workers=2) as pool:results=list(pool.map(lambda _:recover(),range(2)))
++    assert all(p.returncode==0 for p in results),[p.stderr for p in results]
++    assert repo.database.fetch_one("SELECT count(*) n FROM audit_log WHERE event_type='brief_model_outcome_recovered'")['n']==1
++    assert repo.database.fetch_one('SELECT count(*) n FROM model_calls')['n']==1
++
++
++def test_crash_during_application_transaction_has_no_committed_success(client):
++    repo,ident,row=child_preparation(client,'crash')
++    assert row['status']=='returned'  # Provider receipt exists; application did not commit.
++    assert WorkingBrief(repo).projection(ident)['draft_version']==1
++    assert repo.database.fetch_one('SELECT status FROM sourcing_preparations WHERE id=?',(row['operation_key'],))['status']=='pending'
++    UsageReceipts(repo).recover()
++    assert repo.database.fetch_one('SELECT status FROM model_calls WHERE id=?',(row['id'],))['status']=='interrupted'
++    assert not repo.database.fetch_all("SELECT * FROM audit_log WHERE event_type='brief_model_outcome_recovered'")
++    assert prepare(client,ident,key='another-key').status_code==409
++    assert repo.database.fetch_one('SELECT count(*) n FROM model_calls')['n']==1
++
++
++def test_failure_writing_terminal_audit_rolls_back_application_and_acknowledgement(client,monkeypatch):
++    enable(client);ident=create(client)['id'];repo=client.app.state.repository
++    client.app.state.flow.model=accounted_model(ReplayModelService({'intake':model_proposal(ident)}),repo)
++    audit=repo._audit
++    def fail(con,case,actor,event,detail):
++        if event=='brief_model_outcome_recorded':raise sqlite3.OperationalError('Offline simulated disk failure')
++        return audit(con,case,actor,event,detail)
++    monkeypatch.setattr(repo,'_audit',fail)
++    with pytest.raises(sqlite3.OperationalError):prepare(client,ident)
++    assert WorkingBrief(repo).projection(ident)['draft_version']==1
++    assert repo.database.fetch_one('SELECT status FROM sourcing_preparations WHERE case_id=?',(ident,))['status']=='pending'
++    row=repo.database.fetch_one('SELECT * FROM model_calls WHERE case_id=?',(ident,))
++    assert row['status']=='returned' and row['usage_receipt_sha256']
++    assert repo.database.fetch_all('SELECT * FROM working_brief_commands WHERE case_id=?',(ident,))==[]
++
++
++def test_pending_recovery_reverifies_the_original_receipt_before_correcting_status(client):
++    repo,ident,row=child_preparation(client);receipt=UsageReceipts(repo).path/(row['id']+'.json')
++    altered=read_json(receipt.read_text());altered['fields']['input_units']=999
++    receipt.write_text(json_text(altered))
++    before=repo.database.fetch_one('SELECT * FROM model_calls WHERE id=?',(row['id'],))
++    with pytest.raises(AccountingUnavailable):UsageReceipts(repo).recover(pending_only=True)
++    assert repo.database.fetch_one('SELECT * FROM model_calls WHERE id=?',(row['id'],))==before
++    assert not repo.database.fetch_all("SELECT * FROM audit_log WHERE event_type='brief_model_outcome_recovered'")
++
++
++def test_historical_correction_cannot_commit_without_its_audit(client,monkeypatch):
++    repo,ident,row=child_preparation(client);recover_interrupted(repo)
++    before=repo.database.fetch_one('SELECT * FROM model_calls WHERE id=?',(row['id'],))
++    def fail(*args):raise sqlite3.OperationalError('Offline simulated correction audit failure')
++    monkeypatch.setattr(repo,'_audit',fail)
++    with pytest.raises(AccountingUnavailable):UsageReceipts(repo).recover()
++    assert repo.database.fetch_one('SELECT * FROM model_calls WHERE id=?',(row['id'],))==before

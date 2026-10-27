@@ -19,6 +19,16 @@ def source_digest(repository, case_id):
     # prose and usage are excluded: they do not change permission for the inputs.
     for table in ('requirement_versions','evidence','quotations','documents','messages','unresolved_questions'):
         records[table]=repository.database.fetch_all(f'SELECT * FROM {table} WHERE case_id=? ORDER BY id',(case_id,))
+        if table == 'documents':
+            for document in records[table]:
+                document.pop('upload_request_key', None)  # Transport deduplication is not source material.
+    from saqr.storage.working_brief import workspace
+    if workspace(repository.database, case_id) is not None:
+        tables = ['working_briefs','working_brief_versions','working_question_versions','working_decisions']
+        if repository.database.fetch_one("SELECT name FROM sqlite_master WHERE type='table' AND name='working_statements'"):
+            tables.append('working_statements')
+        for table in tables:
+            records[table] = repository.database.fetch_all(f'SELECT * FROM {table} WHERE case_id=? ORDER BY rowid', (case_id,))
     return json_digest({'case':fields,'records':records,'time_sensitive_context':repository.context_fingerprint(case_id)})
 
 
@@ -51,6 +61,8 @@ class ProviderDataPermissions:
             con.execute('INSERT INTO provider_data_approvals VALUES (?,?,?,?,?,?,?,?,?,NULL)',
                         (ident,case_id,provider_binding,json_text(sorted(set(tasks))),digest,approved_by,reason,expires,timestamp()))
             self.repository._audit(con,case_id,approved_by,'provider_data_approved',{'approval_id':ident,'provider_binding':provider_binding,'tasks':tasks,'source_digest':digest,'expires_at':expires})
+            from saqr.workflows.goal_runner import source_changed
+            source_changed(self.repository, con, case_id, approved_by)
         return {'id':ident,'case_id':case_id,'tasks':tasks,'source_digest':digest,'expires_at':expires}
 
     def revoke(self, ident, actor):
@@ -64,6 +76,8 @@ class ProviderDataPermissions:
                 raise PermissionError('Current Data Owner and case access are required')
             con.execute('UPDATE provider_data_approvals SET revoked_at=? WHERE id=?',(timestamp(),ident))
             self.repository._audit(con,row['case_id'],actor,'provider_data_revoked',{'approval_id':ident})
+            from saqr.workflows.goal_runner import source_changed
+            source_changed(self.repository, con, row['case_id'], actor)
 
     def require(self, request, binding):
         if not request.case_id:

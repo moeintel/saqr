@@ -1,0 +1,28 @@
+{
+  "checks": [
+    {
+      "command": "cd backend && uv run pytest ../tests/integration/test_action_readiness.py ../tests/integration/test_goal_first_workflow.py -q",
+      "passed": 54,
+      "failed": 0,
+      "duration_seconds": 7.67
+    },
+    {
+      "command": "cd backend && uv run pytest ../tests/integration/test_conversation_publication.py ../tests/integration/test_agent_conversations.py ../tests/integration/test_ai_assistance_readiness.py ../tests/integration/test_goal_first_intake.py -q",
+      "passed": 57,
+      "failed": 0,
+      "duration_seconds": 31.3
+    }
+  ],
+  "warning": "Pre-existing Starlette/httpx deprecation warning",
+  "new_test_cases": 29,
+  "native_state_touched": false,
+  "caller_audit": "GoalRunner.snapshot supplies explicit native booleans. save_candidates retains its completed-review/original-window boundary. Final legacy reply publication keeps ordinary historical stale context but checks original actor/Stop and live data permission under one write lock. Model outcome, receipts, reported or unknown usage and conservative budget remain exact on withholding.",
+  "full_suite": "Root coordinates after all phase fixes.",
+  "final_self_audit": {
+    "passed": 53,
+    "failed": 0,
+    "duration_seconds": 5.44,
+    "log": "/tmp/saqr-core-phase2-self-audit.log",
+    "scope": "Readiness, reported/unknown late-publication preservation, ordinary legacy stale-context, terminal Stop, revoked actor and monotonic pause/resume"
+  }
+}

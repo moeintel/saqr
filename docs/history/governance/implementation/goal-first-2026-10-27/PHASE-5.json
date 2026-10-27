@@ -1,0 +1,29 @@
+{
+  "status": "passed: source implemented, audited and verified; native migration/restart/activation excluded",
+  "source_sha256": {
+    "backend/src/saqr/api/documentation-files.json": "a33f59390f527336ca9ba614a59240db7862451f1c00dbd8c7420358d6a45607",
+    "tests/integration/test_documentation_navigation.py": "35ebb98e050cf1568c72eb0ea111bbfedf65b9d4ec1eb423962c3853a041e7fd",
+    "web/src/agents/guide-content.js": "fb33da7ba3b7295b5be0710f9508874aaae83dad374b3407b1eef84d004908c6",
+    "web/src/settings-center.js": "dea295cb241ac710b2b07a98ed42133d04df089ca16515f5b17fadf795691b7e",
+    "web/src/settings-definition.js": "f7d4ab03cdaeab7c17acee4bca806512ec9bde78b5968bfff20d7a6a4ac2adeb",
+    "web/src/app.js": "ac414b3bff1713fd5c53cf8a859a53c3c555cdc0eba43a6ac4b628d86fd43b05",
+    "web/src/cases/goal-first.js": "8db2851324ff6cfc135e40615a5f2cb06d024082ea8e7e89aeddf64e27a9095e",
+    "web/src/cases/goal-first.css": "a94a996300ae3f26fb3267769e8ddcc0f1d190c39fa85d32cb004ce33962835a",
+    "web/tests/goal-first-sourcing.test.js": "f9036a34b896046a00f2dc2fbb796ab6b3e18ac50b9eaac8391a61057e350be6",
+    "web/tests/helpers/historical-files.js": "054163bf83d1e6b6232cd9206e729383a095bb19c201c254cbc8319b4559ef9e",
+    "docs/architecture.md": "0b27c1d486137032c9358e247d38b7b30cc73d44e5fd2b77a9873df745018e1e",
+    "docs/implementation-status.md": "ab932c1ff08ef96aaf137e2fab3ef287923b72ea75661922faa1b24a5578cf04",
+    "docs/runbook.md": "59779adae431d4b9b50cd997685acd4c9a61499439c17985a54cf7842c2e0034"
+  },
+  "native_migration": false,
+  "native_restart": false,
+  "feature_activation": false,
+  "final_gate": {
+    "backend_passed": 2017,
+    "backend_warnings": 3,
+    "web_passed": 739,
+    "syntax": "passed",
+    "build": "passed",
+    "diff_check": "passed"
+  }
+}

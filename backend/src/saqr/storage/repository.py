@@ -8,6 +8,7 @@ import hashlib
 import json
 import re
 import unicodedata
+from contextlib import nullcontext
 from urllib.parse import urlsplit
 from datetime import UTC, datetime
 from typing import Any
@@ -130,11 +131,12 @@ class CaseRepository:
         entry_agent: str | None = None,
         auto_title: bool = False,
         category_id: str | None = None,
+        _connection=None,
     ) -> str:
         case_id = new_id("case")
         now = utc_now()
         requirement_id = new_id("req")
-        with self.database.transaction() as connection:
+        with (nullcontext(_connection) if _connection is not None else self.database.transaction()) as connection:
             has_catalogue = connection.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='categories'").fetchone()
             if category_id and not has_catalogue:
                 raise ValueError('Category metadata requires the current schema')
@@ -1250,6 +1252,8 @@ class CaseRepository:
                 connection, case_id, "buyer", "authority_revised",
                 {"version": version, "previous_version": expected_version, "reason": reason.strip()},
             )
+            from saqr.workflows.goal_runner import source_changed
+            source_changed(self, connection, case_id)
         self.wake_run(case_id)
         return version
 
@@ -1314,101 +1318,103 @@ class CaseRepository:
         }
 
     def revise_requirements(
-        self,
-        case_id: str,
-        requirements: list[dict[str, Any]],
-        unresolved: list[str] | None,
-        note: str,
-        expected_version: int | None = None,
+        self, case_id, requirements, unresolved, note, expected_version=None,
     ) -> int:
-        case = self.require_case(case_id)
-        now = utc_now()
+        self.require_case(case_id)
         with self.database.transaction() as connection:
-            self._validate_requirement_sources(connection, case_id, requirements)
-            case = dict(
-                connection.execute(
-                    "SELECT * FROM cases WHERE id=?", (case_id,)
-                ).fetchone()
-            )
-            if case["status"] == "stopped":
-                raise ValueError("Stopped cases cannot be changed")
-            if (
-                expected_version is not None
-                and expected_version != case["active_requirement_version"]
-            ):
-                raise ValueError(
-                    "The brief changed in another session. Reload before saving."
-                )
-            next_version = int(case["active_requirement_version"]) + 1
-            current_questions = [
-                row[0]
-                for row in connection.execute(
-                    "SELECT question FROM unresolved_questions WHERE case_id=? AND supplier_id IS NULL AND status='open'",
-                    (case_id,),
-                )
-            ]
-            if unresolved is None:
-                unresolved = current_questions
-            else:
-                for question in current_questions:
-                    if question not in unresolved:
-                        connection.execute(
-                            "UPDATE unresolved_questions SET status='resolved',resolved_at=? WHERE case_id=? AND supplier_id IS NULL AND question=? AND status='open'",
-                            (now, case_id, question),
-                        )
-                for question in unresolved:
-                    if question not in current_questions:
-                        connection.execute(
-                            "INSERT INTO unresolved_questions(id,case_id,question,materiality,status,created_at) VALUES (?,?,?,'material','open',?)",
-                            (new_id("question"), case_id, question, now),
-                        )
-            previous = connection.execute(
-                "SELECT requirements_json FROM requirement_versions WHERE case_id=? AND version=?",
-                (case_id, case["active_requirement_version"]),
-            ).fetchone()
-            connection.execute(
-                """INSERT INTO requirement_versions(
-                    id,case_id,version,requirements_json,unresolved_json,created_by,correction_note,created_at
-                ) VALUES (?,?,?,?,?,?,?,?)""",
-                (
-                    new_id("req"),
-                    case_id,
-                    next_version,
-                    json_text(requirements),
-                    json_text(unresolved),
-                    "buyer",
-                    note,
-                    now,
-                ),
-            )
-            connection.execute(
-                """UPDATE cases
-                   SET active_requirement_version=?, status='active', phase='brief', updated_at=?
-                   WHERE id=?""",
-                (next_version, now, case_id),
-            )
-            connection.execute(
-                """INSERT INTO buyer_corrections(
-                    id,case_id,field_path,old_value_json,new_value_json,reason,created_at
-                ) VALUES (?,?,?,?,?,?,?)""",
-                (
-                    new_id("correction"),
-                    case_id,
-                    "requirements",
-                    previous[0] if previous else "[]",
-                    json_text(requirements),
-                    note,
-                    now,
-                ),
-            )
-            self._audit(
-                connection,
-                case_id,
-                "buyer",
-                "requirements_revised",
-                {"version": next_version, "note": note},
-            )
+            version = self.write_requirement_revision(connection, case_id, requirements, unresolved,
+                                                       note, expected_version)
         self.wake_run(case_id)
+        return version
+
+    def write_requirement_revision(self, connection, case_id, requirements, unresolved,
+                                   note, expected_version=None, *, actor="buyer") -> int:
+        """Native mutation shared by legacy revision and atomic goal-first confirmation."""
+        now = utc_now()
+        self._validate_requirement_sources(connection, case_id, requirements)
+        case = dict(
+            connection.execute(
+                "SELECT * FROM cases WHERE id=?", (case_id,)
+            ).fetchone()
+        )
+        if case["status"] == "stopped":
+            raise ValueError("Stopped cases cannot be changed")
+        if (
+            expected_version is not None
+            and expected_version != case["active_requirement_version"]
+        ):
+            raise ValueError(
+                "The brief changed in another session. Reload before saving."
+            )
+        next_version = int(case["active_requirement_version"]) + 1
+        current_questions = [
+            row[0]
+            for row in connection.execute(
+                "SELECT question FROM unresolved_questions WHERE case_id=? AND supplier_id IS NULL AND status='open'",
+                (case_id,),
+            )
+        ]
+        if unresolved is None:
+            unresolved = current_questions
+        else:
+            for question in current_questions:
+                if question not in unresolved:
+                    connection.execute(
+                        "UPDATE unresolved_questions SET status='resolved',resolved_at=? WHERE case_id=? AND supplier_id IS NULL AND question=? AND status='open'",
+                        (now, case_id, question),
+                    )
+            for question in unresolved:
+                if question not in current_questions:
+                    connection.execute(
+                        "INSERT INTO unresolved_questions(id,case_id,question,materiality,status,created_at) VALUES (?,?,?,'material','open',?)",
+                        (new_id("question"), case_id, question, now),
+                    )
+        previous = connection.execute(
+            "SELECT requirements_json FROM requirement_versions WHERE case_id=? AND version=?",
+            (case_id, case["active_requirement_version"]),
+        ).fetchone()
+        connection.execute(
+            """INSERT INTO requirement_versions(
+                id,case_id,version,requirements_json,unresolved_json,created_by,correction_note,created_at
+            ) VALUES (?,?,?,?,?,?,?,?)""",
+            (
+                new_id("req"),
+                case_id,
+                next_version,
+                json_text(requirements),
+                json_text(unresolved),
+                actor,
+                note,
+                now,
+            ),
+        )
+        connection.execute(
+            """UPDATE cases
+               SET active_requirement_version=?, status='active', phase='brief', updated_at=?
+               WHERE id=?""",
+            (next_version, now, case_id),
+        )
+        connection.execute(
+            """INSERT INTO buyer_corrections(
+                id,case_id,field_path,old_value_json,new_value_json,reason,created_at
+            ) VALUES (?,?,?,?,?,?,?)""",
+            (
+                new_id("correction"),
+                case_id,
+                "requirements",
+                previous[0] if previous else "[]",
+                json_text(requirements),
+                note,
+                now,
+            ),
+        )
+        self._audit(
+            connection,
+            case_id,
+            actor,
+            "requirements_revised",
+            {"version": next_version, "note": note},
+        )
         return next_version
 
     def add_supplier(
@@ -1474,11 +1480,15 @@ class CaseRepository:
             "supplier_added",
             {"supplier_id": supplier_id},
         )
+        from saqr.workflows.goal_runner import source_changed
+        source_changed(self, connection, case_id)
         return supplier_id
 
     def record_qualification(self, case_id: str, rows: list[dict[str, Any]], fingerprint: str) -> None:
         now = utc_now()
         with self.database.transaction() as connection:
+            from saqr.storage.working_brief import require_goal_open
+            require_goal_open(self, case_id, connection)
             if self.context_fingerprint(case_id) != fingerprint or self.require_case(case_id)["status"] == "stopped":
                 raise ValueError("Case changed while checking suppliers. Check again.")
             for row in rows:
@@ -1598,6 +1608,8 @@ class CaseRepository:
             "evidence_recorded",
             {"evidence_id": evidence_id},
         )
+        from saqr.workflows.goal_runner import source_changed
+        source_changed(self, connection, case_id)
         return evidence_id
 
     def evidence(
@@ -1733,6 +1745,8 @@ class CaseRepository:
                     "revision": revision,
                 },
             )
+            from saqr.workflows.goal_runner import source_changed
+            source_changed(self, connection, case_id)
         self.wake_run(case_id)
         return quotation_id, revision
 
@@ -1893,6 +1907,8 @@ class CaseRepository:
         now = utc_now()
         fingerprint = self.context_fingerprint(case_id)
         with self.database.transaction() as connection:
+            from saqr.storage.working_brief import require_goal_open
+            require_goal_open(self, case_id, connection)
             if (
                 connection.execute(
                     "SELECT status FROM cases WHERE id=?", (case_id,)
@@ -1997,9 +2013,18 @@ class CaseRepository:
         # Never revive old work when an amendment restores the same authority values.
         if case["active_authority_version"] > 1:
             inputs["authority_version"] = case["active_authority_version"]
+        from saqr.storage.working_brief import commercial_binding
+        working = commercial_binding(self.database, case_id)
+        if working is not None:
+            inputs['working_brief'] = working
+            mapped = {row['question_id'] for row in self.database.fetch_all('SELECT DISTINCT question_id FROM working_question_versions WHERE case_id=?', (case_id,))}
+            inputs['questions'] = [q for q in inputs['questions'] if q['id'] not in mapped]
         return json_digest(inputs)
 
     def wake_run(self, case_id: str) -> None:
+        from saqr.storage.working_brief import workspace
+        if workspace(self.database, case_id):
+            return  # Goal mutations commit their intent atomically, before an optional wake.
         self.database.execute(
             """UPDATE case_runs SET status='queued',reason='Case inputs changed. A current-state check is queued.',next_due_at=NULL,updated_at=?
             WHERE case_id=? AND status NOT IN ('running','stopped')

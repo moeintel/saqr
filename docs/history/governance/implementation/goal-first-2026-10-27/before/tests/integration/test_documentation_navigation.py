@@ -1,0 +1,274 @@
+"""Documentation links use exact saved files without publishing private runtime state."""
+
+from pathlib import Path
+import json
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urlsplit
+
+import pytest
+from fastapi import HTTPException
+from fastapi.testclient import TestClient
+
+from saqr.api.app import create_app
+from saqr.api.documentation import PUBLISHED_FILES, _published_file
+from saqr.controls.identity import AuthSettings
+
+
+ROOT = Path(__file__).parents[2]
+
+
+def test_v29_native_reader_links_and_pdf_publish_exact_files(tmp_path):
+    reader = json.loads((ROOT / "web/src/ai-project/PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.json").read_text())
+    class Targets(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.paths = set()
+        def handle_starttag(self, tag, attributes):
+            for key, value in attributes:
+                if key in {"href", "src"} and value:
+                    url = urlsplit(value)
+                    if url.path and not url.scheme and not url.netloc:
+                        self.paths.add(url.path)
+    targets = Targets()
+    targets.feed("".join(reader["pages"]))
+    assert len(reader["pages"]) == 50
+    assert len(targets.paths) > 20
+    record = json.loads((ROOT / "docs/exports/reference-v2.9/EXPORT.json").read_text())
+    pdf_url = "/src/ai-project/proposal-pdfs/reference-v2.9/" + Path(record["pdf"]).name
+    with _reader(tmp_path) as client:
+        for path in targets.paths:
+            assert client.get(path).status_code == 200, path
+        response = client.get(pdf_url)
+        assert response.status_code == 200
+        assert response.content == (ROOT / record["pdf"]).read_bytes()
+        assert client.get("/api/documentation/" + record["source_lock"]).status_code == 200
+
+
+def _reader(tmp_path, **overrides):
+    return TestClient(create_app(
+        database_path=tmp_path / "fixture.db", document_path=tmp_path / "documents",
+        mailbox_path=tmp_path / "mailbox", web_path=ROOT / "web/src", **overrides,
+    ))
+
+
+def test_all_published_map_and_reader_targets_are_exact_read_only_files(tmp_path):
+    with _reader(tmp_path) as client:
+        for name, physical in PUBLISHED_FILES.items():
+            response = client.get("/api/documentation/" + name)
+            assert response.status_code == 200, name
+            assert response.content == (ROOT / physical).read_bytes(), name
+            assert response.headers["cache-control"] == "no-store"
+        response = client.get("/course-map.html")
+        assert response.status_code == 200
+        assert response.content == (ROOT / "course-map.html").read_bytes()
+        class MapLinks(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.targets = set()
+            def handle_starttag(self, tag, attributes):
+                for key, value in attributes:
+                    if key in {"href", "src"} and value:
+                        parsed = urlsplit(value)
+                        if parsed.path and not parsed.scheme and not parsed.netloc:
+                            self.targets.add(value)
+        links = MapLinks()
+        links.feed(response.text)
+        assert links.targets
+        for target in links.targets:
+            url = urljoin("http://testserver/api/documentation/course-map.html", target)
+            assert client.get(url).status_code == 200, target
+        for name in ("review.css", "view.js", "column-resize.js", "assets/course-topic-icons-v1.png"):
+            response = client.get("/docs/reviews/2026-10-22-combined-course-plan/" + name + "?v=test")
+            assert response.status_code == 200, name
+        assert client.get("/web/src/assets/fonts/Introduction-Inter.woff2").status_code == 200
+
+
+def test_legacy_reader_urls_use_the_existing_static_tree(tmp_path):
+    with _reader(tmp_path) as client:
+        for filename in (
+            "autonomous-market-research-and-supplier-sourcing-full.pdf",
+            "harness-executive-control-nlp.pdf", "harness-executive-control-production.pdf",
+            "harness-executive-control-capstone.pdf",
+        ):
+            response = client.get("/proposal-pdfs/" + filename)
+            assert response.status_code == 200
+            assert response.content == (ROOT / "web/src/ai-project/proposal-pdfs" / filename).read_bytes()
+        for name in (
+            "PROJECTS/REQUIREMENTS/SAQR_MASTER_PROPOSAL_V2_7_2026-10-24.md",
+            "COURSES/APPLIED_NLP/SYLLABUS/MAAI7601_Applied_Natural_Language_Processing_Fall_2026-27.pdf",
+        ):
+            response = client.get("/" + name)
+            assert response.status_code == 200
+            assert response.content == (ROOT / "web/src/ai-project" / name).read_bytes()
+
+
+def test_private_unlisted_and_traversal_paths_are_not_served(tmp_path):
+    with _reader(tmp_path) as client:
+        for name in (".env", "var/saqr.db", "backend/.venv/pyvenv.cfg", "docs/history/", "docs/", "../.env", "docs/%2e%2e/%2e%2e/.env"):
+            assert client.get("/api/documentation/" + name).status_code == 404, name
+        assert client.get("/docs/history/instructions/AGENTS_2026-10-24.md").status_code == 404
+        assert client.get("/proposal-pdfs/../.env").status_code == 404
+        assert client.get("/PROJECTS/../../.env").status_code == 404
+
+
+def test_published_file_cannot_be_replaced_with_a_symlink(tmp_path, monkeypatch):
+    import saqr.api.documentation as documentation
+    monkeypatch.setattr(documentation, "PUBLISHED_FILES", {"saved.md": "saved.md"})
+    (tmp_path / "private.md").write_text("private")
+    (tmp_path / "saved.md").symlink_to(tmp_path / "private.md")
+    with pytest.raises(HTTPException) as error:
+        _published_file(tmp_path, "saved.md")
+    assert error.value.status_code == 404
+
+
+def test_document_sources_require_identity_and_production_hides_api_schema(tmp_path):
+    settings = AuthSettings(
+        environment="production", mode="oidc", issuer="https://issuer.example",
+        client_id="fixture", client_secret="fixture-secret",
+        redirect_uri="https://saqr.example/api/auth/callback", cookie_secure=True,
+    )
+    with _reader(tmp_path, auth_settings=settings) as client:
+        assert client.get("/api/documentation/course-map.html").status_code == 401
+        assert client.get("/course-map.html").status_code == 401
+        for path in ("/docs", "/redoc", "/openapi.json"):
+            assert client.get(path).status_code == 404
+
+
+def test_native_course_map_opens_without_a_session_and_preserves_source_records(tmp_path):
+    settings = AuthSettings(
+        environment="production", mode="oidc", issuer="https://issuer.example",
+        client_id="fixture", client_secret="fixture-secret",
+        redirect_uri="https://saqr.example/api/auth/callback", cookie_secure=True,
+    )
+    with _reader(tmp_path, auth_settings=settings) as client:
+        response = client.get("/src/ai-project/assets/course-map/content.json")
+        assert response.status_code == 200
+        bundle = response.json()
+        assert bundle["html"] == (ROOT / "course-map.html").read_text()
+        edition = ROOT / "docs/reviews/2026-10-22-combined-course-plan"
+        assert bundle["css"] == (edition / "review.css").read_text()
+        record = json.loads((ROOT / "docs/course-map/2026-10-24/map.json").read_text())
+        assert bundle["topicIds"] == [row["id"] for row in record["rows"]]
+        assert len(bundle["topicIds"]) == 98
+        image = client.get("/src/ai-project/assets/course-map/topic-icons.png")
+        assert image.status_code == 200
+        assert image.content == (edition / "assets/course-topic-icons-v1.png").read_bytes()
+        assert client.get("/web/src/assets/fonts/Introduction-Inter.woff2").status_code == 200
+        # Publishing this static course view does not expose workspace or source APIs.
+        for path in ("/api/cases", "/api/settings", "/api/documentation/docs/course-map/2026-10-24/map.json"):
+            assert client.get(path).status_code == 401
+
+
+def test_api_reference_links_open_the_working_schema_under_unchanged_csp(tmp_path):
+    with _reader(tmp_path) as client:
+        schema = client.get("/openapi.json").json()
+        for path in ("/docs", "/docs/", "/redoc", "/redoc/"):
+            response = client.get(path)
+            assert response.status_code == 200
+            assert response.json() == schema
+            assert "script-src 'self';" in response.headers["content-security-policy"]
+
+
+def test_duplicate_asset_urls_keep_exact_bytes_and_static_http_semantics(tmp_path):
+    aliases = {name: target for name, target in PUBLISHED_FILES.items()
+               if name.startswith("web/src/") and name != target}
+    assert aliases
+    with _reader(tmp_path) as client:
+        for name, target in aliases.items():
+            original = ROOT / target
+            assert not original.is_symlink()
+            assert (ROOT / name).is_symlink()
+            assert (ROOT / name).read_bytes() == original.read_bytes()
+            paths = [name.removeprefix("web"), "/" + name]
+            if name.startswith("web/src/ai-project/proposal-pdfs/"):
+                paths.append(name.removeprefix("web/src/ai-project"))
+            if name.startswith("web/src/assets/"):
+                paths.append(name.removeprefix("web/src"))
+            for path in paths:
+                response = client.get(path)
+                assert response.status_code == 200, path
+                assert response.content == original.read_bytes(), path
+            path = paths[0]
+            head = client.head(path)
+            assert head.status_code == 200 and not head.content
+            assert int(head.headers["content-length"]) == original.stat().st_size
+            assert client.get(path, headers={"If-None-Match": head.headers["etag"]}).status_code == 304
+            assert client.get(path, headers={"If-Modified-Since": head.headers["last-modified"]}).status_code == 304
+            partial = client.get(path, headers={"Range": "bytes=0-15"})
+            assert partial.status_code == 206
+            assert partial.content == original.read_bytes()[:16]
+            assert partial.headers["content-range"] == f"bytes 0-15/{original.stat().st_size}"
+
+
+@pytest.mark.parametrize("tree", ["src", "dist"])
+def test_asset_aliases_use_only_allowlisted_regular_originals(tmp_path, monkeypatch, tree):
+    from fastapi import FastAPI
+    from fastapi.staticfiles import StaticFiles
+    import saqr.api.documentation as documentation
+    root = tmp_path / "repository"
+    original = root / "docs/export.pdf"
+    original.parent.mkdir(parents=True)
+    original.write_bytes(b"%PDF-preserved-original")
+    web = root / "web" / tree
+    web.mkdir(parents=True)
+    (web / "export.pdf").symlink_to("../../docs/export.pdf")
+    private = root / "private.pdf"
+    private.write_bytes(b"private")
+    (web / "unlisted.pdf").symlink_to(private)
+    monkeypatch.setattr(documentation, "PUBLISHED_FILES", {"web/src/export.pdf": "docs/export.pdf"})
+    app = FastAPI()
+    files = StaticFiles(directory=web)
+    documentation.install_documentation_routes(app, root, web, api_reference=False, static_files=files)
+    app.mount("/src", files)
+    with TestClient(app) as client:
+        assert client.get("/src/export.pdf").content == original.read_bytes()
+        assert client.get("/web/src/export.pdf").content == original.read_bytes()
+        assert client.get("/src/unlisted.pdf").status_code == 404
+        assert client.get("/web/src/unlisted.pdf").status_code == 404
+        # Retargeting a publishing alias cannot expose a private file.
+        (web / "export.pdf").unlink()
+        (web / "export.pdf").symlink_to(private)
+        assert client.get("/src/export.pdf").content == original.read_bytes()
+        # The canonical target itself may never become a symlink.
+        original.unlink()
+        original.symlink_to(private)
+        for path in ("/src/export.pdf", "/web/src/export.pdf", "/api/documentation/web/src/export.pdf"):
+            assert client.get(path).status_code == 404, path
+
+
+@pytest.mark.parametrize("tree", ["src", "dist"])
+def test_preserved_mind_map_module_keeps_exact_script_and_mime(tmp_path, tree):
+    from hashlib import sha256
+    app = create_app(
+        database_path=tmp_path / "fixture.db", document_path=tmp_path / "documents",
+        mailbox_path=tmp_path / "mailbox", web_path=ROOT / "web" / tree,
+    )
+    path = "ai-project/STUDYBOOK/APP/ai-brain/mind-map-data.js"
+    with TestClient(app) as client:
+        for url in ("/src/" + path, "/web/src/" + path, "/api/documentation/web/src/" + path):
+            response = client.get(url)
+            assert response.status_code == 200
+            assert sha256(response.content).hexdigest() == '96a8483cdd5ecf7da8bd9e4f8b5e4417dead594cdb15efea970eb94a1b82c60f'
+            assert response.headers['content-type'].split(';')[0] == 'text/javascript'
+
+
+@pytest.mark.parametrize("tree", ["src", "dist"])
+@pytest.mark.parametrize("path, expected_hash", [
+    ('agents/guide-content.js', 'f67b23a71218a1a9215799c6859dab0f9f5862746395be30de9e093d85bbfc98'),
+    ('agents/guide-architecture.js', '796d5823f0cff026962e52b771b47f7960e57d0190dc45466a09e00cd853732c'),
+    ('ai-project/sourcing-reference-appendix.js', 'bc4dd4e92e69ed8213c4c1721ae97a3a54223f804177d0c45d65005dfb86e5e1'),
+    ('agents/guide.js', 'b9bb8fc34a7f264e424df51fc3c8aaecf0591be3bebcfc8a324f0904c14697b7'),
+    ('introduction.js', '3ea44103a0306e751dd07a05e837e1374f6167adf7919a1ca64130a00f15328f'),
+])
+def test_preserved_runtime_modules_keep_exact_script_and_mime(tmp_path, tree, path, expected_hash):
+    from hashlib import sha256
+    app = create_app(
+        database_path=tmp_path / "fixture.db", document_path=tmp_path / "documents",
+        mailbox_path=tmp_path / "mailbox", web_path=ROOT / "web" / tree,
+    )
+    with TestClient(app) as client:
+        for url in ("/src/" + path, "/web/src/" + path, "/api/documentation/web/src/" + path):
+            response = client.get(url)
+            assert response.status_code == 200
+            assert sha256(response.content).hexdigest() == expected_hash
+            assert response.headers['content-type'].split(';')[0] == 'text/javascript'

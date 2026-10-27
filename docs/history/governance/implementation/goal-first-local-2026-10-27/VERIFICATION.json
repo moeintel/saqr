@@ -1,0 +1,51 @@
+{
+  "status": "complete",
+  "backend_tests": {
+    "passed": 2032,
+    "failed": 0,
+    "warnings": 3,
+    "seconds": 659.59
+  },
+  "owner_command_tests": {
+    "passed": 22,
+    "failed": 0
+  },
+  "web_tests": {
+    "passed": 739,
+    "failed": 0
+  },
+  "syntax": "passed",
+  "build": "passed",
+  "final_guide_publication_tests": {
+    "passed": 23,
+    "failed": 0
+  },
+  "native_readiness": {
+    "ready": true,
+    "store": true,
+    "accounting": true,
+    "identity": true,
+    "dispatch": true,
+    "ownership": true,
+    "provider": "not_probed",
+    "remote_readiness": "unknown"
+  },
+  "local_rollout": {
+    "backup_restore_verified": true,
+    "migration": "034",
+    "configuration": 12,
+    "goal_first_entry": true,
+    "native_url": "http://127.0.0.1:4310/?view=desk",
+    "new_model_calls": 0,
+    "all_live_action_gates_disabled": true,
+    "all_existing_business_access_and_accounting_rows_preserved": true
+  },
+  "logs": {
+    "backend-tests.log": "9a652fd91831c851675ccaf2e9324c93976e1147d75e0e8a45704d875b7f4f20",
+    "owner-command-tests.log": "a8cf7b4b49162f0e8211828d4d49590f6d1e9d08b5b707b30110dddc56c0c035",
+    "web-check.log": "9ffe7df9bf93abd9705913a5cb0e861e1a749ec6bf1e21ed684fc7d33c2b143f",
+    "web-tests.log": "ea36a8bfa32a5342777cfc04e1eefb3a377b0850663b388879ebafdaf0e0b732",
+    "web-build.log": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+    "guide-publication-tests.log": "2d459d35b6ad42c88d6430a0c166dca0e6cc91033836cd7df0e5629c9750c595"
+  }
+}

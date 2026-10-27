@@ -89,10 +89,10 @@ test('pointer exit restores the focused specialist color and cleanup removes the
 test('live selected specialist drives the falcon after tab changes, pointer exit and collapse',()=>{
  const listeners=new Map(),styles=new Map(),classes=new Set();
  let selected='comparison',selectionChanged,selectionDisconnected=false;
- const board={classList:{toggle(name,on){if(on)classes.add(name);else classes.delete(name);}},style:{setProperty:(name,value)=>styles.set(name,value)},querySelector:selector=>selector.includes('.badge-launch[aria-expanded=true]')&&selected?{dataset:{agentStage:selected}}:null,querySelectorAll:()=>[],addEventListener:(name,handler)=>listeners.set(name,handler),removeEventListener:()=>{}};
+ const board={classList:{toggle(name,on){if(on)classes.add(name);else classes.delete(name);}},style:{setProperty:(name,value)=>styles.set(name,value)},querySelector:selector=>selector.includes('.badge-launch[aria-current=true]')&&selected?{dataset:{agentStage:selected}}:null,querySelectorAll:()=>[],addEventListener:(name,handler)=>listeners.set(name,handler),removeEventListener:()=>{}};
  const viewport={clientWidth:968,querySelector:()=>board},scope={querySelector:()=>viewport},previous=globalThis.ResizeObserver,previousSelectionObserver=globalThis.MutationObserver;
  globalThis.ResizeObserver=class{observe(){}disconnect(){}};
- globalThis.MutationObserver=class{constructor(callback){selectionChanged=callback;}observe(node,options){assert.equal(node,board);assert.deepEqual(options.attributeFilter,['aria-expanded']);assert.equal(options.subtree,true);}disconnect(){selectionDisconnected=true;}};
+ globalThis.MutationObserver=class{constructor(callback){selectionChanged=callback;}observe(node,options){assert.equal(node,board);assert.deepEqual(options.attributeFilter,['aria-current']);assert.equal(options.subtree,true);}disconnect(){selectionDisconnected=true;}};
  try{
   const cleanup=mountAgentOrbit(scope);
   assert.equal(styles.get('--active-color'),'var(--role-comparison)');assert.ok(classes.has('has-focus'));

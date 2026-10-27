@@ -1,0 +1,7 @@
+# Settings connection setup truthfulness
+
+The Workspace status connection cards and Connected services rows now say Configured/Not configured. The native administration contract defines Model Service active from configured state and discovery active from adapter presence; these values do not report a current reachability probe or permission to execute. The shared UI helper uses explicit configured when present and otherwise the native adapter-presence signal. Tag tone and the short Runtime adapter configured subtitle follow the same setup value.
+
+Replay only/Replay disabled, Sandbox only and their fixture/local-correspondence caveats remain. The overview's existing Model Service configuration stat is retained, with its caveat now saying configuration does not establish task quality. The Connections contextual note says configuration and permitted use are separate. Actual saved-data availability labels remain untouched.
+
+Exact predecessors, isolated source/test diff and hashes are recorded. Two render checks failed before implementation. Existing/new Settings and shared-shell tests pass 37/37 after; syntax passes. Tests cover both card surfaces, replay/sandbox boundaries and explicit configured=false despite active=true. No backend/API/native state, probe, permission, accounting, model request, collection, supplier action, purchase, sharing, restart or deployment change. Parent owns final Codex browser verification and current documentation synchronization.

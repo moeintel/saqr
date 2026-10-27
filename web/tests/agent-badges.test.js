@@ -68,11 +68,11 @@ test('opening one workspace selects exactly its badge without changing figures, 
   const agents=agentPortfolio(cases);
   for(const selected of agents) {
     const html=agents.map(agent=>renderAgentBadge(agent,{selected:agent.stage===selected.stage,record:cases[0]})).join('');
-    assert.equal((html.match(/class="badge-launch"[^>]*aria-expanded="true"/g)||[]).length,1);
+    assert.equal((html.match(/class="badge-launch"[^>]*aria-current="true"/g)||[]).length,1);
     const chosen=renderAgentBadge(selected,{selected:true,record:cases[0]});
     const closed=renderAgentBadge(selected,{selected:false,record:cases[0]});
     const stableIds=html=>html.replace(/saqr-family-\d+/g,'saqr-family-ID');
-    assert.equal(stableIds(chosen.replace('aria-expanded="true"','aria-expanded="false"').replace('aria-current="true"','aria-current="false"').replace('aria-label="Current','aria-label="Open')),stableIds(closed));
+    assert.equal(stableIds(chosen.replace('aria-current="true"','aria-current="false"').replace('aria-label="Current','aria-label="Open')),stableIds(closed));
     for(const selector of ['badge-metrics','badge-work','badge-autonomy','connection-plug','avatar-edit-icon']) assert.equal((html.match(new RegExp(`class="${selector}"`,'g'))||[]).length,5);
     assert.match(chosen,new RegExp(`class="badge-launch"[^>]*aria-label="Current ${selected.name.replace('&','&amp;')} workspace"`));
     assert.doesNotMatch(chosen,/<article[^>]*(?:role="button"|tabindex=)/,'the badge keeps a single native workspace button and independent controls');
@@ -343,7 +343,7 @@ test('below-chat context identifies saved work, keeps uncertainty and uses exist
  assert.match(html,/latest saved case/);assert.match(html,/Prepare only/);
  assert.match(html,/Web <span class="connection-state limited">not set up/);
  assert.match(html,/data-info-case="saved"/);
- for(const kind of ['work','autonomy','connections'])assert.match(html,new RegExp(`data-agent-info="${kind}"`));
+ assert.match(html,/data-case="saved" data-view="agent-research"/);for(const kind of ['autonomy','connections'])assert.match(html,new RegExp(`data-badge-popout="${kind}"`));assert.doesNotMatch(html,/data-agent-info=/);
  assert.doesNotMatch(html,/L[012] ·|type="checkbox"|data-badge-authority/);
  const unknown=renderAgentContext({...agent,current:null,assignments:[]});
  assert.match(unknown,/No saved task yet/);assert.match(unknown,/Set per case/);
@@ -353,12 +353,12 @@ test('below-chat context identifies saved work, keeps uncertainty and uses exist
  assert.match(email,/test only/);
 });
 
-test('focused research opens visible conversations before a new-request composer',()=>{
+test('focused research keeps a stable composer above visible saved conversations',()=>{
  const html=renderSourcingDesk(cases,{agent:'research',mode:'recorded',launchCases:cases});
  assert.match(html,/agent-conversation-lobby/);assert.match(html,/data-agent-new="research"/);
- assert.doesNotMatch(html,/agent-launch-form|agent-direct-form|<select id="agent-saved-case"/);
+ assert.doesNotMatch(html,/agent-launch-form|<select id="agent-saved-case"/);
  const fresh=renderSourcingDesk(cases,{agent:'research',agentEntry:'new',mode:'recorded',launchCases:cases});
- assert.match(fresh,/agent-direct-form/);assert.match(fresh,/Try a starting point/);
+ assert.match(fresh,/agent-direct-form/);assert.match(fresh,/aria-label="Example requests"/);
  const inCase=renderSourcingDesk(cases,{agent:'research',mode:'recorded',agentCase:true,launchCases:cases});
  assert.match(inCase,/agent-conversation-lobby/);assert.match(inCase,/id="agent-open-case-slot"/);assert.doesNotMatch(inCase,/agent-direct-form/);
  assert.match(inCase,/data-agent-conversations="research"/);

@@ -1,0 +1,24 @@
+{
+  "backend_full": {
+    "passed": 2146,
+    "warnings": 3,
+    "seconds": 776.33,
+    "command": "cd backend && uv run pytest"
+  },
+  "backend_focused": {
+    "passed": 90,
+    "new_lifecycle_regressions": 24
+  },
+  "web_syntax": "passed",
+  "web_full": {
+    "passed": 783,
+    "failed": 0
+  },
+  "web_build": "passed",
+  "protected_authority_hashes": 9,
+  "no_new_test_environment_network_provider": true,
+  "documentation_routes_final": {
+    "passed": 23,
+    "warnings": 1
+  }
+}

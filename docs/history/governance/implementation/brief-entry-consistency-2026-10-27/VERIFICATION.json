@@ -1,0 +1,50 @@
+{
+  "web_tests": {
+    "passed": 747,
+    "failed": 0
+  },
+  "syntax": "passed",
+  "build": "passed",
+  "documentation_tests": {
+    "passed": 23,
+    "failed": 0,
+    "existing_deprecation_warnings": 1
+  },
+  "native": {
+    "example_cases": [
+      "PR-028",
+      "PR-029"
+    ],
+    "model_calls": 0,
+    "working_draft_version": 5,
+    "confirmed_requirement_version": null,
+    "configuration_version": 12,
+    "all_live_gates_disabled": true
+  },
+  "browser": {
+    "surface": "Codex in-app browser",
+    "entry_forms": 1,
+    "open_dialogs": 0,
+    "horizontal_overflow": false,
+    "draft_survives_navigation": true,
+    "same_case_specialist_return": true,
+    "manual_fact_save_and_cancel": true,
+    "context_survives_reload": true
+  },
+  "protected_files_exact": 9,
+  "source_dist_match": [
+    "app.js",
+    "cases/goal-first.js",
+    "cases/goal-first.css",
+    "cases/sourcing-entry.js",
+    "agents/workspace.js",
+    "agents/guide-content.js",
+    "components/workspace-shell.js",
+    "index.html",
+    "settings-center.js"
+  ],
+  "screenshots": [
+    "/Users/moe/.codex/visualizations/2026/10/27/saqr-brief-entry-consistency/after-entry.png",
+    "/Users/moe/.codex/visualizations/2026/10/27/saqr-brief-entry-consistency/after-brief.png"
+  ]
+}

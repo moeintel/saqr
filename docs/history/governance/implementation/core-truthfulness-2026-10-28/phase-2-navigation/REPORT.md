@@ -1,0 +1,11 @@
+# Phase 2 · stable navigation and no expanders
+
+Executed under the user's explicit autonomous refactor, parallel audit and no-expanders instructions. Before/after and affected representations are in SCOPE.md; exact sources are retained in before/ and hash-verified.
+
+- Existing-case selection replaces the chat in the same canvas, has its own entry=cases history route, contains linked and unlinked saved cases exactly once and retains the selected expert. New-task returns to that expert's chat and preserves the parked Brief draft/files. Explicit saved-case selection exits illustrative mode; ordinary scenario browsing retains its prior behavior.
+- Selected specialist badges use aria-current and never collapse the current working form. Orbit selection, observer and both active stylesheets follow that selection state. Work buttons open saved native work or fixed case selection rather than unfolding another inspector. Valid avatar/profile/connection/metrics/autonomy popup semantics remain accessible.
+- New-task view hides saved-work browsing so the chat stays the active path. Re-selecting New task focuses the same mounted composer and retains its draft rather than resetting it.
+- Read-only Brief details stay open when polling observes changed native state; the existing refresh notice reports updates without falsely marking a read-only view dirty. Required native action guards still recheck current rights/state. Observed work steps no longer preserve accordion state.
+- Current status/runbook/shared guide describe fixed views, own specialist tasks and retained chat. Dated snapshot tests continue hashing exact immutable predecessor bytes via the existing historical-input helper; no approved history or expected protected bytes were changed.
+
+Self-audit caught the selected-role observer/styles dependency, a scenario fallback that hid native case selection, and the read-only detail polling interruption. Each was corrected with focused behavioral tests and an independent source review. Final focused navigation/badge/orbit suite: 53 passed. Full frontend: 800 passed; syntax and build passed. Browser and controlled native activation proof are coordinated by root in the final report. No new model request, case, permission, allowance or live action occurs through this source-only phase.

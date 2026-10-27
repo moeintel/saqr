@@ -1,0 +1,57 @@
+{
+  "date": "2026-10-28",
+  "kind": "software and rendered-screen checks; native success distinct",
+  "backend": {
+    "passed": 2197,
+    "failed": 0,
+    "warnings": 3,
+    "exit_code": 0
+  },
+  "frontend": {
+    "passed": 868,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "documentation_navigation": {
+    "passed": 25,
+    "failed": 0,
+    "warnings": 1,
+    "exit_code": 0
+  },
+  "syntax_exit_code": 0,
+  "build_exit_code": 0,
+  "rendered_screen_states": 47,
+  "full_five_agent_native_success": false,
+  "actual_model_attempts": 2,
+  "actual_reported_tokens": 8549,
+  "runtime_version": 126,
+  "config_version": 12,
+  "schema": "034_goal_first_controls",
+  "all_live_actions": "disabled",
+  "log_sha256": {
+    "backend": "150a342f9669612482c268e1e4185ec30af367b51633f7a4d023cfaa3e9c9af5",
+    "frontend": "a1bd42a91bfe245df6dd92027efad391b89b6275312d844d7e457b8d601e5b8b",
+    "syntax": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99",
+    "build": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+    "documentation": "00819d1642e1895403c520593cacf9ad99afe8c2a782eba1d5a77b2c564bd22b"
+  },
+  "active_staged_diff_check": {
+    "exit_code": 0,
+    "scope": [
+      "backend",
+      "web",
+      "tests",
+      "docs/architecture.md",
+      "docs/implementation-status.md",
+      "docs/runbook.md"
+    ]
+  },
+  "preserved_history_diff_check": {
+    "raw_exit_code": 2,
+    "findings": 480,
+    "paths": 33,
+    "active_paths": 0,
+    "reason": "Exact unified patch blank-context lines and preserved before/log bytes; historical artifacts retained, not normalized.",
+    "log_sha256": "f052f669553c45c5048ef537ed8201d80d2292cc5f416dbe8c4a8d7e9de16511"
+  }
+}
