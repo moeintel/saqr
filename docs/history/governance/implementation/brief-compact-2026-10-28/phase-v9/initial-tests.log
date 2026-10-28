@@ -1,0 +1,44 @@
+...F.................................................................... [ 27%]
+........................................................................ [ 54%]
+....................................ss.................................. [ 81%]
+.................................................                        [100%]
+=================================== FAILURES ===================================
+_ test_native_v9_preflight_permission_and_receipt_fingerprint_bind_medium_once _
+
+client = <starlette.testclient.TestClient object at 0x10c299400>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10bd339b0>
+
+    def test_native_v9_preflight_permission_and_receipt_fingerprint_bind_medium_once(client,monkeypatch):
+        from test_brief_preparation_bound import setup_preparation
+        from test_goal_first_intake import prepare
+        case,repo,sent=setup_preparation(client,monkeypatch,'IFM/K2-Horizon-375B-A23B')
+        checked=[];check=goal_first.require_assistance
+        def observed(*args,**kwargs):
+            checked.append(kwargs['request']);return check(*args,**kwargs)
+        monkeypatch.setattr(goal_first,'require_assistance',observed)
+        result=prepare(client,case['id']);assert result.json()['status']=='succeeded',result.text
+        assert len(sent)==len(checked)==1
+        request=checked[0];body,timeout=sent[0]
+        assert request.prompt_version=='goal-first-brief-v9' and request.reasoning_effort=='medium'
+        assert body['chat_template_kwargs']=={'reasoning_effort':'medium'} and body['max_tokens']==32768 and timeout==120
+        model=client.app.state.flow.model;row=repo.database.fetch_one('SELECT * FROM model_calls')
+        assert row['prompt_version']=='goal-first-brief-v9' and row['usage_state']=='reported' and row['usage_receipt_sha256']
+        assert row['request_fingerprint']==json_digest([model.binding_id,body])
+        original_high=deepcopy(body);original_high['chat_template_kwargs']={'reasoning_effort':'high'}
+        assert row['request_fingerprint']!=json_digest([model.binding_id,original_high])
+        budget=repo.database.fetch_one('SELECT * FROM budget_reservations')
+        assert budget['status']=='settled'
+>       again=prepare(client,case['id']);assert again.json()['id']==result.json()['id'] and len(sent)==1
+                                                ^^^^^^^^^^^^^^^^^^
+E       KeyError: 'id'
+
+../tests/unit/test_brief_medium_candidate.py:72: KeyError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/unit/test_brief_medium_candidate.py::test_native_v9_preflight_permission_and_receipt_fingerprint_bind_medium_once
+1 failed, 262 passed, 2 skipped, 1 warning in 72.95s (0:01:12)

@@ -1,0 +1,38 @@
+{
+  "existing_case": "PR-044",
+  "native_mutations": false,
+  "checked_in_codex": [
+    "Compact grouped exact summary",
+    "16px case heading",
+    "Exact source in same canvas with Back",
+    "Requirement editor in chat; canceled without save",
+    "New sourcing entry in same canvas"
+  ],
+  "measured_rows": {
+    "before_heights_px": [
+      62.09375,
+      62.09375,
+      62.09375,
+      62.09375,
+      62.09375,
+      62.09375,
+      78.59375
+    ],
+    "after_height_px": 32.5,
+    "count": 7,
+    "before_width_px": 434.875,
+    "after_width_px": 722.398
+  },
+  "new_entry": {
+    "dialogs": 0,
+    "expanders": 0,
+    "nested_scroll_panes": 0,
+    "horizontal_overflow": false
+  },
+  "screenshots": {
+    "chat-before.png": "d4e86dd4770866c239cf08936216ee4572f38ca6331693f11a86c772c5c62bf0",
+    "existing-chat-after.png": "70fbb3d2068e0229a6fce6ac63815ac2657a513b79a9901d35fe1fb54f79ef61",
+    "new-entry-after.png": "e113d5ac58a9b7763cf3e92fdd7acece64e1069bf3d44a370657b1ef80c0cc30"
+  },
+  "limitations": "Screenshots remain private. Fresh native v8 preparation, confirmation and reply pending activation; no latency improvement claimed yet."
+}

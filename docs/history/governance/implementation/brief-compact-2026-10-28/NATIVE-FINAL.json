@@ -1,0 +1,182 @@
+{
+  "active_or_uncertain": 0,
+  "actual_task_calls": 3,
+  "all43_unknown_rows_exact": true,
+  "all_original_cases_exact": 44,
+  "all_original_receipts_exact": true,
+  "configuration": 12,
+  "current_budgets": 274,
+  "current_models": 241,
+  "custody_pass": true,
+  "exact_v8_failure_retained": true,
+  "financial_reconciliation": false,
+  "genuine_current_service_owners": 3,
+  "live_actions": "disabled",
+  "max_task_calls": 4,
+  "native_writes": false,
+  "new_followup_model_rows": 2,
+  "old_case_scoped_tables_exact": 43,
+  "only_known_completion_billing_evidence": true,
+  "original_baseline": {
+    "budgets": 271,
+    "cases": 44,
+    "models": 238,
+    "receipt_catalog": 200,
+    "runtime": 174,
+    "unknown": 42
+  },
+  "queued_operations": 0,
+  "queued_or_running_jobs": {
+    "embedding_builds": 0,
+    "index_jobs": 0,
+    "market_research": 0
+  },
+  "reasoning_anomaly_flags": [
+    [],
+    [],
+    []
+  ],
+  "recovery_baseline": {
+    "budgets": 272,
+    "models": 239,
+    "receipt_catalog": 201,
+    "runtime": 180,
+    "unknown": 43
+  },
+  "reserved_unknown_units_retained": 40957,
+  "runtime": 186,
+  "schema": "034_goal_first_controls",
+  "source_pins_exact": 160,
+  "task_statuses": {
+    "failed": 1,
+    "succeeded": 2
+  },
+  "task_usage_states": {
+    "reported": 2,
+    "unknown": 1
+  },
+  "writer_leases": {
+    "case_runs": 0,
+    "embedding_builds": 0,
+    "index_jobs": 0,
+    "market_research": 0
+  },
+  "case_reference": "PR-045",
+  "case_id": "case_a5e340bf344c4fb0",
+  "working_version": 5,
+  "confirmed_version": 2,
+  "current_receipt_catalog": 203,
+  "manual_role_or_value_corrections": 0,
+  "confirmed_requirements": [
+    {
+      "key": "purchase_quantity",
+      "label": "Purchase quantity of desks",
+      "mandatory": true,
+      "operator": "equals",
+      "source_evidence_id": null,
+      "source_note": null,
+      "tolerance": null,
+      "unit": "desks",
+      "valid_until": null,
+      "value": 4,
+      "value_type": "number",
+      "weight": null
+    },
+    {
+      "key": "product_service_specification",
+      "label": "Product/service specification",
+      "mandatory": true,
+      "operator": "equals",
+      "source_evidence_id": null,
+      "source_note": null,
+      "tolerance": null,
+      "unit": null,
+      "valid_until": null,
+      "value": "electric height-adjustable desks",
+      "value_type": "text",
+      "weight": null
+    },
+    {
+      "key": "per_desk_load_capacity_kg",
+      "label": "Per-desk minimum load capacity",
+      "mandatory": true,
+      "operator": "gte",
+      "source_evidence_id": null,
+      "source_note": null,
+      "tolerance": null,
+      "unit": "kg",
+      "valid_until": null,
+      "value": 80,
+      "value_type": "number",
+      "weight": null
+    },
+    {
+      "key": "included_services",
+      "label": "Included delivery and assembly services",
+      "mandatory": true,
+      "operator": "equals",
+      "source_evidence_id": null,
+      "source_note": null,
+      "tolerance": null,
+      "unit": null,
+      "valid_until": null,
+      "value": "delivery and assembly must be included",
+      "value_type": "text",
+      "weight": null
+    }
+  ],
+  "actual_attempts": [
+    {
+      "id": "model_9fd93b0f90724b17",
+      "prompt_version": "goal-first-brief-v8",
+      "status": "failed",
+      "latency_ms": 120014,
+      "usage_state": "unknown",
+      "input_units": null,
+      "output_units": null,
+      "reasoning_units": null,
+      "finish_reason": null,
+      "usage_receipt_sha256": "a083dbc7fa67749daba2286942cb9885f78da9da5322b3c25b25763176d58dae"
+    },
+    {
+      "id": "model_76eaecc590a44c28",
+      "prompt_version": "goal-first-brief-v9",
+      "status": "succeeded",
+      "latency_ms": 54905,
+      "usage_state": "reported",
+      "input_units": 1872,
+      "output_units": 4380,
+      "reasoning_units": null,
+      "finish_reason": "stop",
+      "usage_receipt_sha256": "0f2666c873b218022b329aa5cc34865abec2fff92671421becf3e221d7adcaab"
+    },
+    {
+      "id": "model_d4ef0e130bf14753",
+      "prompt_version": "goal-first-brief-conversation-v7",
+      "status": "succeeded",
+      "latency_ms": 1900,
+      "usage_state": "reported",
+      "input_units": 3192,
+      "output_units": 707,
+      "reasoning_units": 611,
+      "finish_reason": "stop",
+      "usage_receipt_sha256": "c9db2deb157cb1a0d97ccaa0988e4575ecb565fd8cfa565d82f0613b331d5d65"
+    }
+  ],
+  "successful_reported_totals": {
+    "input": 5064,
+    "output": 5087,
+    "total": 10151,
+    "excludes_unknown_v8": true
+  },
+  "advisory": {
+    "status": "succeeded",
+    "citation_count": 2,
+    "reply": "From your original request: buy 4 electric height-adjustable desks for a training office in Ajman; each desk must support at least 80 kg, and delivery plus assembly must be included.\n\nYour purchase budget is AED 6,000 including VAT; no supplier price is recorded, and the delivery date stays undecided.",
+    "format_limit": "Requested two bullets; actual response was two plain paragraphs."
+  },
+  "custody_verifier_sha256": "523b482a148a5f05e6d877a2085e54be3c0913cb431c11bbf2e9990d8bb21cdf",
+  "snapshot_sha256": "ed92f3fd420dfaa03086a1570d3dee98bd6597604f8dffcb1198d49cfeac8d49",
+  "private_summary_sha256": "c39dfd890ee96c353ae6361c96dd4b071fc818cea67918efff3149ff644f8f64",
+  "independent_review": "Core-controls agent reviewed final snapshot, model/budget/receipt/version history and compact confirmation without mutation; no blocking finding."
+}

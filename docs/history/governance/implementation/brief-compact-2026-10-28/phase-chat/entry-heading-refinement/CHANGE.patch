@@ -1,0 +1,12 @@
+--- before/web/src/app-consistency.css
++++ after/web/src/app-consistency.css
+@@ -90,6 +90,9 @@
+     background:color-mix(in srgb,var(--goal-surface) 78%,var(--goal-paper));
+     font:400 var(--goal-copy-size)/1.6 var(--saqr-ui-font);box-shadow:none;
+   }
++  #workspace #workspace-content #sourcing-entry-workspace .brief-entry-welcome h2 {
++    font-size:calc(16px + var(--reading-step,0px)*.5);line-height:1.4;font-weight:600;
++  }
+   #workspace #workspace-content .brief-chat-workspace .goal-chat-thread { padding:0 0 10px; }
+   #workspace #workspace-content .brief-chat-workspace .chat-bubble :is(p,li) {
+     font-family:var(--saqr-ui-font);font-size:var(--goal-copy-size);line-height:1.6;margin-bottom:6px;

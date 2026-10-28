@@ -1,0 +1,21 @@
+# Compact Brief preparation v8 — backend execution and self-audit
+
+Implemented the reviewed, bounded successor in two existing product files. The current preparation version is `goal-first-brief-v8`; its transport remains canonical JSON with terminal usage and complete local/native validation. Earlier exact versions, Brief advisory v7, other specialists and the replaceable Model Service are unchanged. No new wire or native role classifier was added.
+
+The provider-facing schema removes only nonbinding `title`/`default` annotations, preserving real property names and every constraint. Actual defaults still apply through the unchanged native PreparationProposal/Fact/Rule/Question contracts. The prompt requests compact JSON, optional-default omission and shortest complete contiguous supporting excerpts, retaining qualifiers, units, operators and modality. All material conditions and linked questions remain required; brevity grants no truncation authority.
+
+Semantic guidance explicitly distinguishes requested purchase units/product/service/staffing/duration from supplier-search counts, existing inventory, forecasts, buyer budget and operating authority. It retains preferences as nonmandatory, explicit lower/upper/range bounds and linked questions for uncertain/conflicting quantities. Facts remain proposed; exact version-bound buyer review/confirmation is still required. There is no deterministic role rewriting or automatic confirmation. Existing exact native sources/values/pages, late-output controls, identities, permissions, high effort, IFM 32,768-token/120-second limits, other-provider/replay defaults, pricing, admission, usage/receipts and no-retry behavior are unchanged.
+
+## Measured offline evidence
+
+Final focused checks: **259 passed, two retained inapplicable preparation-title skips**, across ten modules in 66.30 seconds. The 42 new compact cases cover equivalent schema acceptance, default application, legitimate fields named title/default, exact historical v7 wire, short-quote provenance/value/page rejection, atomic publication, proposed-only native facts and explicit confirmation. Authored service/range/preference/context/unknown fixtures exercise contract preservation; they do not measure model classification accuracy. Existing lifecycle, usage, malformed/length/no-replay and historical record-format tests also passed.
+
+The equivalent provider-facing schema shrinks from 4,296 to 3,270 serialized bytes. A constructed response retaining all nine facts and its question shrinks from 6,259 to 2,835 bytes when optional defaults and repeated whole-goal quotes are omitted. Explicit semantic instructions add 1,414 prefix bytes, so prefix plus schema grows 388 bytes overall. This phase does **not** claim a smaller total input request or a measured native speedup.
+
+The earlier synthetic v7 proposal had nine facts/6,135 normalized bytes and nine identical 345-character goal passages. Its retained usage anomaly indicates reasoning was present despite reported zero reasoning. The 10,722 reported output tokens cannot be described as all visible JSON, and no raw response was retained. The 78,450 ms latency has no proven single cause. A fresh bounded native trial is required to measure improvement and actual model classification.
+
+The first run had two new-test errors: an assumption that the existing rule contract rejects unknown metadata, and an assumption that a factory-created list has a schema default annotation. Correcting those assumptions preserved the existing native semantics; no product workaround was introduced. Earlier failing and intermediate logs are retained.
+
+## Custody and remaining work
+
+BEFORE.json/before preserve all six affected predecessor files. AFTER.json and CHANGE.patch bind the two product files, four current-version fixture updates and the new test module. All hashes were verified; active source/test diff whitespace check exited zero. Parent owns current guide/status synchronization, mandatory full checks, local activation, fresh real UI trial and publication. No native/provider/browser action, restart, recovery, new allowance, collection, supplier message, purchase, private sharing or deployment was executed by this agent. Software/constructed checks do not establish independent quality, provider reliability, external billing, model revision or release readiness.

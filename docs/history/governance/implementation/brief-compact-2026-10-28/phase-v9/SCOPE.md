@@ -1,0 +1,15 @@
+# Preparation v9 — bounded local medium-effort experiment
+
+The user explicitly requests autonomous performance/classification repair and fresh local testing. Root reviewed a one-variable local task-profile candidate after actual v8 timeout, and explicitly delegated this exact source/test phase. No new permission question is required.
+
+Before: preparation v8 uses high on IFM, same32,768output/120seconds, compact canonical schema and explicit semantic prompt. Its first native synthetic request reached the120-second deadline during generating_reasoning, HTTP200 with no finish or final usage. That failed request/unknown use must remain exact. V7's earlier78,450ms success and this v8 failure do not establish final-JSON volume as the latency cause.
+
+After: current preparation becomes goal-first-brief-v9 and selects medium through the existing replaceable Model Service/provider preparation-effort property for IFM only. V8 prompt/schema bytes are identical. No DTO, decoder, source/value/schema relaxation, lower cap, longer deadline, model/provider change or hidden retry is added. Exact earlier requests/wires carry their original effort; Brief advisory, other specialists and research protocols retain their existing profiles. Other providers/replay retain low/4,096/120.
+
+Model-specific IFM guidance recommends high for ordinary use and reserves lower efforts for reasoning research; the API accepts medium for K2. This candidate is an explicitly bounded local synthetic experiment, not a general production-quality or deployment promotion. Root owns genuine recovery/activation, one reviewed new preparation and one advisory within the task's four-total-call ceiling (one call spent), native permissions/allowance gates, and measured acceptance. Uncertain v8 usage/charges cannot be guessed, reset, bypassed or automatically retried because the source setting changed.
+
+Owned representations: provider preparation property plus exact v9 transport gates; GoalPreparation version only; current-constructor fixture updates and dedicated profile/fingerprint/compatibility tests. Exact v8 source/tests are preserved in before/, and the full prior backend phase source/check/diff edition is pinned in before/checkpoint-v8. Parent coordinates current architecture/runbook/native guide/status, full checks, local activation, bounded trial and publication.
+
+Conceptual diff: preparation_effort high→medium only for new IFM preparation construction; prompt_version v8→v9; exact v9 canonical/local gate additions. Native source/context/provenance/value/page/identity/default checks, buyer proposal/confirmation, data permissions, shared admission/reservation, accounting/receipts, unknowns/history,120-second/32,768 limits, old wires and all live-action gates remain unchanged.
+
+Exclusions: no native/provider/browser call, restart/recovery, new allowance, live collection, supplier message, purchase, private external sharing, deployment, new general experiment framework or routing. Offline fixtures establish software behavior only; measured task latency/classification and broader reliability remain separate.

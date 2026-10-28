@@ -1,0 +1,38 @@
+{
+  "sealed_at_utc": "2026-10-28T05:22:43.555587+00:00",
+  "focused_passed": 192,
+  "focused_exit": 0,
+  "web_passed": 993,
+  "web_exit": 0,
+  "syntax_exit": 0,
+  "build_exit": 0,
+  "scoped_diff_exit": 0,
+  "new_behavior_tests": 1,
+  "new_test_purpose": "Verify complete exact fact value/unit preservation, mixed confirmed/proposed/context semantics, unknown decisions and escaping after summary regrouping; no CSS-mirroring tests.",
+  "source_dist_exact": {
+    "web/src/cases/brief-chat.js": true,
+    "web/src/cases/goal-first.css": true,
+    "web/src/app-consistency.css": true
+  },
+  "logs": {
+    "focused": {
+      "path": "/tmp/saqr-brief-compact-focused.log",
+      "sha256": "0942382b962c851166bb5685d3afdbe4b431563e28f6d8c93a4ea627cec64eb9"
+    },
+    "check": {
+      "path": "/tmp/saqr-brief-compact-heading-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "web": {
+      "path": "/tmp/saqr-brief-compact-heading-web.log",
+      "sha256": "3cb97c9fffcd71f6df2bb3689d9bcbae90b4b8d9915b571fe21b05a9a9c3991a"
+    },
+    "build": {
+      "path": "/tmp/saqr-brief-compact-heading-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    }
+  },
+  "native_visual": "Root measured summary width722px versus435px and all7rows32.5px versus6x62.09px+78.59px, with all values visible and no overflow. Root owns remaining actual-state checks and compact heading confirmation.",
+  "backend": "No backend change or backend/provider/native/browser/runtime action by this agent.",
+  "heading_refinement": "Only existing Brief case-context h2 changed from23px to16px plus reading-step,1.4 line-height and600 weight. Prior sealed phase edition and exact CSS preserved under heading-refinement/before; no added tests."
+}

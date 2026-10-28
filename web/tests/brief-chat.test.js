@@ -76,6 +76,94 @@ test('one-column Brief uses a same-canvas details destination and keeps confirma
   assert.match(html,/id="goal-confirm-form"/);assert.match(html,/Confirm these requirements/);
   assert.equal((html.match(/id="goal-chat-form"/g)||[]).length,1);
 });
+test('grouped Brief summary preserves exact values, mixed requirement states and open buyer decisions',()=>{
+  const data=example(),longValue='Exact buyer wording '+('with a long unbroken value '.repeat(12))+'<script>unsafe</script>';
+  data.goal_first.confirmed_requirement_version=2;
+  data.goal_first.facts=[
+    {id:'confirmed',label:'Warranty <confirmed>',value:false,role:'supplier_requirement',state:'confirmed',requirement:{mandatory:true}},
+    {id:'proposed',label:'Seat width',value:0,role:'supplier_requirement',state:'proposed',requirement:{unit:'cm',mandatory:true}},
+    {id:'context',label:'Buyer’s exact context',value:longValue,role:'buyer_fact',state:'proposed'},
+    {id:'unknown',label:'Delivery <date>',value:null,role:'buyer_fact',state:'unknown'},
+    {id:'instruction',label:'Research instruction',value:'Separate research-only instruction',role:'research_instruction',state:'proposed'},
+  ];
+  const before=JSON.stringify(data),html=renderGoalWorkspace(data);
+  const groups=new Map([...html.matchAll(/<section class="brief-summary-group" aria-label="([^"]+)">([\s\S]*?)<\/section>/g)].map(match=>[match[1],match[2]]));
+  const choices=new Map([...html.matchAll(/<label class="goal-check"><input[^>]*value="([^"]+)"[^>]*>([\s\S]*?)<\/label>/g)].map(match=>[match[1],match[2]]));
+  assert.match(choices.get('confirmed'),/Warranty &lt;confirmed&gt;/);assert.match(choices.get('confirmed'),/>No /);assert.match(choices.get('confirmed'),/Confirmed/);
+  assert.doesNotMatch(choices.get('confirmed'),/Seat width|Buyer’s exact context/);
+  assert.match(choices.get('proposed'),/Seat width/);assert.match(choices.get('proposed'),/>0 cm /);assert.match(choices.get('proposed'),/Proposed/);
+  assert.ok(groups.get('Buyer context').includes(longValue.replaceAll('<','&lt;').replaceAll('>','&gt;')));
+  assert.doesNotMatch([...groups.values()].join(''),/<script>|Separate research-only instruction|Delivery &lt;date&gt;/);
+  assert.match(html,/Still undecided<\/strong> Delivery &lt;date&gt;/);assert.match(html,/Requirements confirmed · v2/);
+  assert.equal(JSON.stringify(data),before);
+});
+test('confirmed summary and pending selection expose exact bounds and preferences without deriving rules from labels',()=>{
+  const data=example();
+  data.goal_first.facts=[
+    {id:'capacity',key:'capacity',label:'Load capacity',value:80,role:'supplier_requirement',state:'proposed',requirement:{operator:'gte',unit:'kg',mandatory:true}},
+    {id:'limit',key:'limit',label:'Noise',value:0,role:'supplier_requirement',state:'proposed',requirement:{operator:'lte',unit:'dB',mandatory:true}},
+    {id:'included',key:'included',label:'Certification',value:'ISO <script>unsafe</script> & CE',role:'supplier_requirement',state:'proposed',requirement:{operator:'contains',mandatory:false}},
+    {id:'optional',key:'optional',label:'Assembly service',value:false,role:'supplier_requirement',state:'proposed',requirement:{operator:'equals',mandatory:false}},
+    {id:'neutral',key:'neutral',label:'At least two accessories',value:2,role:'supplier_requirement',state:'proposed',requirement:{operator:'equals',unit:'pieces',mandatory:true}},
+  ];
+  const before=JSON.stringify(data),html=renderGoalWorkspace(data),confirmed=structuredClone(data);
+  confirmed.goal_first.facts.forEach(f=>f.state='confirmed');confirmed.goal_first.confirmed_requirement_version=2;
+  confirmed.requirements.requirements=confirmed.goal_first.facts.map(f=>({key:f.key,...f.requirement}));
+  const saved=renderGoalWorkspace(confirmed);assert.doesNotMatch(saved,/id="goal-confirm-form"/);
+  const summary=saved.match(/<section class="brief-summary-group" aria-label="Confirmed requirements">([\s\S]*?)<\/section>/)?.[1];assert.ok(summary);
+  const rows=new Map([...summary.matchAll(/<div><dt>([\s\S]*?)<\/dt><dd>([\s\S]*?)<\/dd><\/div>/g)].map(match=>[match[1],match[2]]));
+  const form=html.match(/<form id="goal-confirm-form"[\s\S]*?<\/form>/)?.[0];assert.ok(form);
+  const choices=new Map([...form.matchAll(/<label class="goal-check"><input[^>]*value="([^"]+)"[^>]*>([\s\S]*?)<\/label>/g)].map(match=>[match[1],match[2]]));
+  for(const [id,label,value,preference] of [
+    ['capacity','Load capacity','At least 80 kg',false],['limit','Noise','At most 0 dB',false],
+    ['included','Certification','Includes ISO &lt;script&gt;unsafe&lt;/script&gt; &amp; CE',true],
+    ['optional','Assembly service','No',true],['neutral','At least two accessories','2 pieces',false],
+  ])for(const output of [rows.get(label),choices.get(id)]){
+    assert.ok(output.includes(value),`${id} retains its rule, value and unit`);
+    assert.equal(output.includes('Preference'),preference,`${id} retains its mandatory flag`);
+    assert.doesNotMatch(output,/<script>/);
+    if(id==='neutral')assert.doesNotMatch(output,/At least 2 pieces/);
+  }
+  assert.equal(JSON.stringify(data),before);
+});
+test('one compact review in the Brief reply preserves exact diff, original choice order and disabled-state guards',()=>{
+  for(const mode of ['active','paused','stopped','read-only','control-denied']){
+    const data=example();data.active_requirement_version=7;data.goal_first.confirmed_requirement_version=2;
+    if(mode==='paused')data.goal_first.control_state='paused';
+    if(mode==='stopped')data.status='stopped';
+    if(mode==='read-only')data.goal_first.permissions={can_operate:false,can_control:false};
+    if(mode==='control-denied')data.goal_first.permissions={can_control:false};
+    data.requirements.requirements=[
+      {key:'capacity',label:'Load capacity',value:80,operator:'gte',unit:'kg',mandatory:true},
+      {key:'width',label:'Seat width',value:45,operator:'lte',unit:'cm',mandatory:true,tolerance:0,source_note:'Earlier exact note'},
+      {key:'removed',label:'Earlier material condition',value:true,mandatory:true},
+    ];
+    data.goal_first.facts=[
+      {id:'new',key:'certification',label:'Certification',value:'Exact certificate',role:'supplier_requirement',state:'proposed',requirement:{key:'certification',label:'Certification',value:'Exact certificate',operator:'contains',mandatory:false}},
+      {id:'kept',key:'capacity',label:'Load capacity',value:80,role:'supplier_requirement',state:'confirmed',requirement:{...data.requirements.requirements[0]}},
+      {id:'changed',key:'width',label:'Seat width',value:50,role:'supplier_requirement',state:'proposed',requirement:{key:'width',label:'Seat width',value:50,operator:'gte',unit:'cm',mandatory:false,tolerance:1,source_note:'Current <exact> note'}},
+      {id:'buyer',label:'Buyer context',value:'The exact office context stays visible.',role:'buyer_fact',state:'proposed'},
+      {id:'unknown',label:'Delivery date',value:null,role:'buyer_fact',state:'unknown'},
+    ];
+    const before=JSON.stringify(data),html=renderGoalWorkspace(data),start=html.indexOf('<div class="brief-summary">');
+    assert.equal((html.match(/id="goal-confirm-form"/g)||[]).length,1);
+    assert.equal((html.match(/class="brief-requirement-choices"/g)||[]).length,1);
+    assert.equal(html.split('Certification').length-1,2,'one selectable description plus its exact added-rule diff');
+    assert.ok(html.indexOf('id="goal-confirm-form"',start)<html.indexOf('</article>',start));
+    const form=html.match(/<form id="goal-confirm-form"[\s\S]*?<\/form>/)?.[0];assert.ok(form);
+    const choices=[...form.matchAll(/<input type="checkbox" name="fact" value="([^"]+)" checked ([^>]*)>/g)];
+    assert.deepEqual(choices.map(match=>match[1]),['new','kept','changed']);
+    assert.ok(choices.every(match=>match[2].includes('disabled')===(mode!=='active')));
+    assert.match(form,/data-draft-version="3" data-native-version="7" data-confirmed-version="2"/);
+    assert.match(form,/data-confirmation-diff aria-live="polite"/);
+    for(const kind of ['added','changed','removed'])assert.ok(form.includes(`data-requirement-change="${kind}"`));
+    for(const text of ['Matching rule','Tolerance','Source note','Earlier exact note','Current &lt;exact&gt; note','Earlier material condition'])assert.ok(form.includes(text),text);
+    assert.match(form,/name="note" required minlength="3" maxlength="500"/);
+    assert.equal(/type="submit" disabled/.test(form),mode!=='active');
+    assert.match(html,/The exact office context stays visible\./);assert.match(html,/Still undecided<\/strong> Delivery date/);
+    assert.doesNotMatch(html,/<details|<summary|<dialog/);assert.equal(JSON.stringify(data),before);
+  }
+});
 test('actual assistant lists render readably while arbitrary HTML remains escaped',()=>{
   assert.equal(chatText('- One\n- Two'),'<ul><li>One</li><li>Two</li></ul>');
   assert.match(chatText('<script>x</script>\n\nSecond paragraph'),/&lt;script&gt;/);

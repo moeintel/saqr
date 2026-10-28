@@ -83,6 +83,38 @@
   #workspace #workspace-content .goal-chat-editor .small-note { margin:0;font-size:11.5px;line-height:1.5; }
   #workspace #workspace-content .goal-chat-editor .goal-form-grid { grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px; }
 
+  /* Brief uses one quiet frame and the same readable scale throughout its work. */
+  #workspace #workspace-content #sourcing-entry-workspace,
+  html[data-visual-style] #workspace #workspace-content #tab-content .brief-chat-workspace .goal-main {
+    box-sizing:border-box;padding:12px 14px;border:1px solid var(--goal-line);border-radius:4px;
+    background:color-mix(in srgb,var(--goal-surface) 78%,var(--goal-paper));
+    font:400 var(--goal-copy-size)/1.6 var(--saqr-ui-font);box-shadow:none;
+  }
+  #workspace #workspace-content #sourcing-entry-workspace .brief-entry-welcome h2 {
+    font-size:calc(16px + var(--reading-step,0px)*.5);line-height:1.4;font-weight:600;
+  }
+  #workspace #workspace-content .brief-chat-workspace .goal-chat-thread { padding:0 0 10px; }
+  #workspace #workspace-content .brief-chat-workspace .chat-bubble :is(p,li) {
+    font-family:var(--saqr-ui-font);font-size:var(--goal-copy-size);line-height:1.6;margin-bottom:6px;
+  }
+  #workspace #workspace-content .brief-chat-workspace .chat-bubble h3 {
+    font:600 var(--goal-heading-size)/1.4 var(--saqr-ui-font);margin:0 0 8px;
+  }
+  #workspace #workspace-content .brief-chat-workspace .chat-caption {
+    font-family:var(--saqr-ui-font);font-size:var(--goal-meta-size);line-height:1.5;
+  }
+  #workspace #workspace-content .brief-chat-workspace .chat-content:has(>.chat-bubble>.brief-summary) { width:100%; }
+  #workspace #workspace-content .brief-chat-workspace .chat-bubble:has(>.brief-summary) { width:100%; }
+  #workspace #workspace-content .brief-chat-workspace .brief-summary-group {
+    padding:0;border:0;background:none;
+  }
+  #workspace #workspace-content .brief-chat-workspace .brief-summary-group h4 {
+    font:600 var(--goal-meta-size)/1.5 var(--saqr-ui-font);margin:0 0 3px;
+  }
+  #workspace #workspace-content .brief-chat-workspace .goal-chat-editor {
+    margin:12px auto;padding:10px 0;border:0;border-top:1px solid var(--goal-line);border-radius:0;background:none;
+  }
+
   /* Natural flow must never expose another fixed view or an inactive control. */
   #workspace #workspace-content :is(.agent-open-case-slot,.specialist-conversation,.goal-chat-thread,.goal-composer,.goal-inline-editor,.sheet-view,.sheet-inspection,.ai-setup-view)[hidden] { display:none!important; }
 }

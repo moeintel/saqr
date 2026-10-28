@@ -1,0 +1,3 @@
+# Native rule-metadata wording precision
+
+Root approved removing one existing blanket extra-field rejection claim from the current architecture explanation. Top-level/fact contracts remain strict, while the unchanged native RequirementInput ignores unknown metadata without granting authority. Remove only “extra-field” from the sentence asserting rejection of partial/malformed/guessed-source proposals. No source, schema, native behavior, guide or runbook change. Preserve the preceding architecture/proof edition; scoped whitespace check suffices for this copy-only correction. No frontend rebuild is required.
