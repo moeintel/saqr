@@ -1,0 +1,23 @@
+{
+  "documentation_tests": {
+    "exit": 0,
+    "passed": 25,
+    "warnings": 1,
+    "log_sha256": "1b82176dbc66a83e7d0180488627277bcd90238ae034b8ef241599870f843e11"
+  },
+  "focused_preflight": {
+    "exit": 0,
+    "passed": 78,
+    "skipped": 2
+  },
+  "application_source_diff": [],
+  "runtime_restart": false,
+  "schema_migration": false,
+  "new_native_allowlist_entries": false,
+  "report_sha256": "2fabf649230368c9dbeb68363a345c4c4f72b989fd34bc9ec92f8bd343761e3e",
+  "native_proof_sha256": "1833aa0f03bb28296bf9d19e9973e4397cb4131db52ca5c1293e6c2d2bd3c9b9",
+  "browser_proof_sha256": "37f8bd839b1e7ea28b61454f33ddf20affa0839f8286581d7a26115c89c916ac",
+  "status_sha256": "5a391bd81cd43ca6e97029b07727d19ac31c398df1800ee5894459baf75894c9",
+  "native_verification": "2actualcalls, bothv7succeeded/reported/settled; exact oldcase/model/budget/unknown/receipt/source preservation passed",
+  "full_suite_statement": "No full-suite rerun; application source remains exact PR96 edition with its prior full-suite results."
+}

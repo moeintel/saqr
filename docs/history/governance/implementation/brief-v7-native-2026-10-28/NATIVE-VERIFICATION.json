@@ -1,0 +1,286 @@
+{
+  "captured_at": "2026-10-28T04:55:24.689705+00:00",
+  "case_label": "PR-044 authored synthetic electric desks",
+  "case_id": "case_57df7f9c43464beb",
+  "source_base_commit": "1677d1b82d3dd32e8fdd4f03d0e5ad7733c8149c",
+  "native_outcome": "Preparation v7 and Brief advisory v7 both succeeded in one fresh case. Buyer review explicitly changed quantity and desk type from proposed buyer context to supplier requirements before confirming four requirements.",
+  "actual_calls": 2,
+  "trial_ceiling": 4,
+  "automatic_retries": 0,
+  "model_results": [
+    {
+      "id": "model_ba0c2e80b52949b9",
+      "task": "intake",
+      "agent": "brief",
+      "prompt_version": "goal-first-brief-v7",
+      "status": "succeeded",
+      "latency_ms": 78450,
+      "timeout_seconds": 120,
+      "input_units": 1692,
+      "output_units": 10722,
+      "provider_total_units": 12414,
+      "usage_state": "reported",
+      "finish_reason": "stop",
+      "reasoning_units": 0,
+      "cached_input_units": null,
+      "cost": null,
+      "usage_receipt_sha256": "39b84719d8255afe8a6821b65354f70eaa25657a2757d7074d4f04ba5b431fda"
+    },
+    {
+      "id": "model_0a5f2a0fd75a4f4b",
+      "task": "agent_conversation",
+      "agent": "brief",
+      "prompt_version": "goal-first-brief-conversation-v7",
+      "status": "succeeded",
+      "latency_ms": 4757,
+      "timeout_seconds": 120,
+      "input_units": 2851,
+      "output_units": 402,
+      "provider_total_units": 3253,
+      "usage_state": "reported",
+      "finish_reason": "stop",
+      "reasoning_units": 0,
+      "cached_input_units": null,
+      "cost": null,
+      "usage_receipt_sha256": "73eff58bd9886432183f327cade3a78a4a9ad290e5b394a41c1d9713659931e4"
+    }
+  ],
+  "reported_token_totals": {
+    "input": 4543,
+    "output": 11124,
+    "total": 15667,
+    "unknown_new_usage_rows": 0
+  },
+  "versions": {
+    "original_preparation_draft": 2,
+    "current_working_brief": 9,
+    "confirmed_requirements": 3,
+    "active_case_requirements": 3
+  },
+  "confirmed_requirements": [
+    {
+      "key": "desk_quantity",
+      "label": "Number of desks",
+      "role": "supplier_requirement",
+      "state": "confirmed",
+      "value": 4,
+      "requirement": {
+        "key": "desk_quantity",
+        "label": "Number of desks",
+        "mandatory": true,
+        "operator": "equals",
+        "source_evidence_id": null,
+        "source_note": null,
+        "tolerance": null,
+        "unit": null,
+        "valid_until": null,
+        "value": 4,
+        "value_type": "number",
+        "weight": null
+      }
+    },
+    {
+      "key": "desk_type",
+      "label": "Desk type",
+      "role": "supplier_requirement",
+      "state": "confirmed",
+      "value": "electric height-adjustable desks",
+      "requirement": {
+        "key": "desk_type",
+        "label": "Desk type",
+        "mandatory": true,
+        "operator": "equals",
+        "source_evidence_id": null,
+        "source_note": null,
+        "tolerance": null,
+        "unit": null,
+        "valid_until": null,
+        "value": "electric height-adjustable desks",
+        "value_type": "text",
+        "weight": null
+      }
+    },
+    {
+      "key": "load_capacity",
+      "label": "At least 80 kg",
+      "role": "supplier_requirement",
+      "state": "confirmed",
+      "value": 80,
+      "requirement": {
+        "key": "load_capacity",
+        "label": "At least 80 kg",
+        "mandatory": true,
+        "operator": "gte",
+        "source_evidence_id": null,
+        "source_note": null,
+        "tolerance": null,
+        "unit": "kg",
+        "valid_until": null,
+        "value": 80,
+        "value_type": "number",
+        "weight": null
+      }
+    },
+    {
+      "key": "delivery_assembly",
+      "label": "Delivery and assembly included",
+      "role": "supplier_requirement",
+      "state": "confirmed",
+      "value": "delivery and assembly must be included",
+      "requirement": {
+        "key": "delivery_assembly",
+        "label": "Delivery and assembly included",
+        "mandatory": true,
+        "operator": "equals",
+        "source_evidence_id": null,
+        "source_note": null,
+        "tolerance": null,
+        "unit": null,
+        "valid_until": null,
+        "value": "delivery and assembly must be included",
+        "value_type": "text",
+        "weight": null
+      }
+    }
+  ],
+  "buyer_classification_review": {
+    "initial_roles": {
+      "desk_quantity": "buyer_fact",
+      "desk_type": "buyer_fact"
+    },
+    "explicit_native_role_corrections": 2,
+    "earlier_preparation_version_preserved": true,
+    "meaning": "Proposals require buyer review. This observation is not an independent classifier-quality finding."
+  },
+  "buyer_unknowns": [
+    {
+      "key": "delivery_date",
+      "label": "Delivery date",
+      "value": null,
+      "state": "unknown"
+    }
+  ],
+  "budget_reservations": [
+    {
+      "id": "budget_193b956e53784c19",
+      "kind": "intake",
+      "status": "settled",
+      "reserved_aed": "0",
+      "charged_aed": "0",
+      "settled_at": "2026-10-28T04:48:38+00:00"
+    },
+    {
+      "id": "budget_f7ef404e61b746b8",
+      "kind": "agent_conversation",
+      "status": "settled",
+      "reserved_aed": "0",
+      "charged_aed": "0",
+      "settled_at": "2026-10-28T04:52:16+00:00"
+    }
+  ],
+  "configured_application_rates_aed_per_million": {
+    "input": "0",
+    "output": "0"
+  },
+  "pricing_note": "Rates were read from unchanged local configuration and agree with the two settled native application reservations. Native model provider-cost fields remain null; no provider invoice or independent external billing was observed. A zero configured application charge is not a free-provider claim.",
+  "citation_bindings": [
+    {
+      "source_id": "case_57df7f9c43464beb",
+      "kind": "goal",
+      "label": "Original sourcing goal",
+      "binding": "Exact fresh case original goal; buyer context, not supplier evidence."
+    },
+    {
+      "source_id": "statement_0b825330f6a24625",
+      "kind": "statement",
+      "labels": [
+        "Desk type"
+      ],
+      "fact_keys": [
+        "desk_type"
+      ],
+      "exact_saved_value": "Desk type: electric height-adjustable desks",
+      "binding": "Exact retained buyer statement; not a requirement-key alias or supplier evidence."
+    },
+    {
+      "source_id": "statement_ef0f13fb980d4665",
+      "kind": "statement",
+      "labels": [
+        "Number of desks"
+      ],
+      "fact_keys": [
+        "desk_quantity"
+      ],
+      "exact_saved_value": "Number of desks: 4",
+      "binding": "Exact retained buyer statement; not a requirement-key alias or supplier evidence."
+    }
+  ],
+  "no_business_execution_counts": {
+    "suppliers": 0,
+    "evidence": 0,
+    "documents": 0,
+    "messages": 0,
+    "quotations": 0,
+    "outbox": 0,
+    "market_research": 0,
+    "research_actions": 0,
+    "agent_analyses": 0
+  },
+  "custody": {
+    "active_or_uncertain": 0,
+    "all_live_gates": "disabled",
+    "all_old_case_scoped_tables_exact": 43,
+    "baseline_budgets": 269,
+    "baseline_models": 236,
+    "baseline_receipt_catalog_exact": 198,
+    "baseline_unknown_exact": 42,
+    "configuration": 12,
+    "current_budgets": 271,
+    "current_models": 238,
+    "custody_pass": true,
+    "max_actual_calls": 4,
+    "native_writes": false,
+    "new_actual_calls": 2,
+    "new_model_rows": 2,
+    "new_statuses": {
+      "succeeded": 2
+    },
+    "new_supplier_or_live_business_work": 0,
+    "new_usage_states": {
+      "reported": 2
+    },
+    "original_cases_exact": 43,
+    "queued_operations": 0,
+    "queued_or_running_jobs": {
+      "embedding_builds": 0,
+      "index_jobs": 0,
+      "market_research": 0
+    },
+    "runtime": 174,
+    "schema": "034_goal_first_controls",
+    "source_pins_exact": 160,
+    "writer_leases": {
+      "case_runs": 0,
+      "embedding_builds": 0,
+      "index_jobs": 0,
+      "market_research": 0
+    }
+  },
+  "evidence_sha256": {
+    "SUMMARY.json": "5c0f067482309b29d4bab2d57030bf1323f38c463641cf5ca9449f0920a6fc6f",
+    "MODEL-PRESERVATION.json": "df82c78aa8e17e51bf20b33ae1676feac8efbe8296275ee3ec45ace0e819f842",
+    "BUDGET-PRESERVATION.json": "6430dc650f3c4cd166bb419fdb75cf201ef66f7e6ad80b4df40c724601222328",
+    "NEW-MODEL-ROWS.json": "9adb44702d6b7db3561c92f7ca80f422c92fc741d55077e32bd86b87c8f1a326",
+    "NEW-BUDGET-ROWS.json": "dc7790a13f0dbc888adb4b7b0ac0d1e701435b69ce9f9773c813e6ad939f41a2",
+    "OLD-CASE-SCOPE.json": "fa2eb47e392baebb6061989ab2aa1ad87dabdc784a5acf71e4fa8b3d5def5011",
+    "INTEGRITY.json": "e3ae23722606b2fff96144ea9ca73628c314603ccbde4d1aa7eda5b2f062a691",
+    "PRICE-CONFIG-OBSERVATION.json": "913ead5abbf4433736194372c9cfa212edfa3b55c93bbd3d27835a6cb36fe695"
+  },
+  "baseline_anchor_sha256": "3f5dcffba6245b50c52e16bac8c07768532dc2295012b19c5ede80ac0f2b46e3",
+  "limitations": [
+    "This is one authored functional trial, not independent sourcing or usability quality evidence.",
+    "Native model-call latency differs from end-to-end UI elapsed time; report the recorded milliseconds as such.",
+    "No supplier search, collection, supplier message, purchase, private external sharing, deployment, recovery or restart occurred.",
+    "Buyer budget/date context is not an operating allowance or supplier capability. All prior unknown usage remains unknown."
+  ]
+}

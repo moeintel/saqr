@@ -1,0 +1,29 @@
+{
+  "case_id": "case_57df7f9c43464beb",
+  "browser": "Existing Codex in-app browser tab; no new or external window",
+  "actual_checks": [
+    "First-message Send created the fresh case inside Sourcing Brief.",
+    "Approval note and consent checkbox retained input; preparation ran once and returned a complete validated proposal with reported usage.",
+    "Existing in-chat editor promoted requested quantity and desk type to supplier requirements; four requirements were confirmed, with earlier proposal/review retained.",
+    "Advisory v7 returned the requested two-bullet summary with exact quantities, unknown date, budget-versus-price distinction and visible reported usage.",
+    "Source 1 opened the exact original request; Source 2 the saved desk-type statement; Source 3 the saved quantity statement. All stayed in the same canvas.",
+    "Back from citations retained the exact unsent note; it was then cleared.",
+    "Reload retained working v9, requirements v3, saved reply, all three citation buttons and both usage displays."
+  ],
+  "final_dom": {
+    "composer_empty": true,
+    "dirty_nodes": 0,
+    "visible_dialogs": 0,
+    "visible_content_expanders": 0,
+    "nested_vertical_scrollers": 0,
+    "horizontal_overflow": false
+  },
+  "screenshots_retained_privately": {
+    "final-brief-header.png": "9fb46694289c1ce90ffee6e2abc38de6afde4c610cec865ea52281c49575d7df",
+    "final-brief-v7-chat.png": "e62e9a26cee5e0b3e308177990f0f696bd3e9bfea18bd120a96e7efa88e02e4b",
+    "preparation-progress.png": "256d41c4d7b58bfb6fa0adfddba1a901bbdba06b45f2682a6e47580907ca01d5",
+    "preparation-result.png": "4f2fb04e8e04c37846892310033753dea1296cfa4f3e910c84b1573a10f6946b"
+  },
+  "automation_notes": "Two exact-text locator attempts found no match and sent no input; native accessible controls/observed select resolved them. The rendered role control is correctly wrapped by a label. These tool locator mismatches are not application input failures.",
+  "actions_excluded": "No supplier discovery, collection, messages, purchase, private business sharing or deployment."
+}
