@@ -1,0 +1,37 @@
+{
+  "user_authority": "Latest request explicitly authorizes a fresh Brief v7 native test and fixes for failures, autonomously, in one Codex chat with live actions disabled. Prior bounded test is complete and grants no reuse.",
+  "base_commit": "1677d1b82d3dd32e8fdd4f03d0e5ad7733c8149c",
+  "phases": [
+    "Inspect current source, controls and private read-only custody baseline.",
+    "Create one authored synthetic case through Brief first message; test v7 preparation, buyer confirmation, v7 advice, exact citation and usage, draft/refresh custody.",
+    "Fix only observed failures, verify changed code if needed, independently audit native results and report exact outcomes."
+  ],
+  "trial_ceiling": {
+    "max_actual_model_calls": 4,
+    "target_calls": 2,
+    "per_call_output_tokens": 32768,
+    "per_call_timeout_seconds": 120,
+    "provider": "Existing configured IFM K2 through native Model Service",
+    "data": "Only newly authored synthetic desk case; no uploads, private saved suppliers or business records",
+    "retries": "No hidden retry, no retry on uncertain outcome. Any additional attempt requires diagnosed known completion and root-reviewed repair within this ceiling."
+  },
+  "representations": {
+    "required": [
+      "Native case, explicit case-specific AI permission and exact receipts/history",
+      "New dated execution record and implementation-status successor"
+    ],
+    "conditional": [
+      "Only source/tests directly needed for observed failure; synchronize architecture/runbook/guide only if behavior changes"
+    ]
+  },
+  "exclusions": [
+    "Collection and supplier discovery",
+    "Supplier messages and purchases",
+    "Private external sharing and deployment",
+    "Proposal/brand/style/export changes",
+    "Old allowance resets or historical usage edits"
+  ],
+  "before_sha256": {
+    "docs/implementation-status.md": "1c21d533e0fe23fe41a2d5b80534d7415ec49929baf891dc55412b181ecbedf8"
+  }
+}

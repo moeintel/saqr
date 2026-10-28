@@ -1,0 +1,10 @@
+{
+  "command": "cd backend && uv run pytest ../tests/unit/test_provider_effort.py ../tests/integration/test_brief_preparation_usage.py ../tests/unit/test_brief_chat_contract.py -q",
+  "exit": 0,
+  "passed": 78,
+  "skipped": 2,
+  "skip_reason": "Preparation has no display-title derivative; inapplicable matrix combinations.",
+  "warnings": 1,
+  "log_sha256": "f5b66558ba9f449b18f31c236a4a8c7bc9c47b6de0df783935f8d73d4eab5ede",
+  "source_change": "None; source is merged PR96 baseline. Focused verification precedes actual v7 test."
+}

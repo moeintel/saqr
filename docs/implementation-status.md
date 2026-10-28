@@ -2,6 +2,16 @@
 
 Current account · 28 October 2026. [Master v2.9](reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md) defines the approved proposal; this page reports implementation evidence. Targets are not measured results.
 
+## Latest Brief v7 native test · 28 October
+
+Fresh synthetic **PR-044** completed both current Brief preparation v7 and advisory v7 on their first attempts inside one Codex chat canvas. Native model latency was **78.450 seconds / 4.757 seconds**, respectively. Both calls reported usage and settled their native reservations: **4,543 input + 11,124 output = 15,667 tokens**. No application source change, retry, recovery, migration or restart was needed. The earlier five-agent walkthrough's v6-only Brief limitation is superseded by this new bounded test; its original results remain preserved.
+
+Buyer review corrected quantity and desk type from proposed context to mandatory supplier requirements using the existing in-chat editor. Four requirements were confirmed at **working v9 / requirements v3**, preserving the original proposal and first confirmation. This is a possible extraction-quality weakness, not a claim of perfect model classification. All three exact citations opened in the same canvas; Back retained the unsent draft, and reload preserved the reply, requirements and usage. The final checked state had no dialog, content expander, nested scroller, horizontal overflow or false dirty marker.
+
+The private read-only audit preserved all 43 original cases, 236 model rows, 269 budget rows, 198 receipt entries and 42 unknown-usage rows exactly. Final totals are 238 model / 271 budget rows, with runtime 174 / configuration 12 / schema 034 and all 160 served source pins unchanged. All live gates remain disabled, with no active/uncertain operations, queued work or writer leases. The four-call test ceiling used two calls; remaining capacity grants no new authority.
+
+Focused checks passed **78 tests with two inapplicable skips**. Exact native, browser, final documentation and review evidence is retained as repository artifacts under `docs/history/governance/implementation/brief-v7-native-2026-10-28/REPORT.md`. The current application source retains PR #96's full-suite verification; this successor does not claim another full-suite run. Preparation latency, role-classification quality, independent evaluation and external billing remain limitations. No supplier discovery, messaging, purchase, private business sharing or deployment ran.
+
 
 ## Five-agent reliability and completed native chat flow · 28 October
 
