@@ -3,6 +3,7 @@ import {renderWorkingSheet,renderSheetHeader,sheetBack} from './working-sheet.js
 import {formatReply as researchReply, renderPending as researchPending, renderMessage, renderChatInput, renderConversationHeading, renderAgentMethod, renderAgentSetup, renderWorkNavigation, renderAssistanceStatus} from './conversation.js?v=20261011-icon-placement';
 import { escapeHtml as e } from '../comparisons/table.js?v=20261009-buyer-context-2';
 import { renderResearchMethods, renderResearchOrder } from './research-methods.js?v=20261009-research-methods';
+import {formatTokens} from '../components/token-counts.js';
 
 const stateNames = { prepared:'Ready to review', answer_ready:'Answer ready', internal_only:'Internal records only', needs_review:'Evidence needs review', queued:'Queued', running:'Researching', paused:'Paused', limit:'Allowance reached', unavailable:'Connection needed', failed:'Action needs review', changed:'Brief changed', needs_detail:'A detail from you will help', ready_for_qualification:'Findings ready', diminishing_returns:'Partial research result', no_candidates:'No supported candidates found', stopped:'Stopped' };
 const control = (action, text, primary=false) => `<button type="button" class="button ${primary?'button-primary':'button-secondary'}" data-research-control="${action}">${text}</button>`;
@@ -19,6 +20,19 @@ export function researchStep(action) {
   const label=researchActionLabel(action);
   const status={running:'In progress',completed:'Saved',interrupted:'Interrupted · usage retained',failed:'Needs review'}[action.status]||action.status;
   return `<li data-step-state="${e(action.status)}"><i class="research-step-symbol" aria-hidden="true">${action.status==='completed'?'✓':action.status==='running'?'':action.status==='interrupted'?'Ⅱ':'!'}</i><div><strong>${label}</strong><p>${e(action.input?.query||action.input?.url||action.result?.decision?.rationale||(action.input?.task==='research_intake'?'Interpreting the details you provided.':'Preparing the next research action.'))}</p><small>${e(status)} · <time>${e(shortDate(action.started_at))}</time></small></div></li>`;
+}
+
+export function renderResearchAttemptUsage(data) {
+  const research=data.research,actions=research?.actions||[];
+  if(['queued','running'].includes(research?.status)||actions.some(action=>action.status==='running'))return '';
+  const action=actions.findLast(item=>item.kind==='model'),model=action?.result?.model;
+  if(typeof data.id!=='string'||!data.id||typeof action?.id!=='string'||!action.id||action.case_id!==data.id||typeof action.model_call_id!=='string'||!action.model_call_id||action.model_call_id!==model?.attempt_id||!['completed','failed','interrupted'].includes(action.status))return '';
+  const component=(value,name,direction)=>{
+    if(value==null)return `${name} not reported`;
+    try{return `${formatTokens(value)} ${direction}`;}catch{return `${name} unavailable`;}
+  };
+  const usage=model.not_sent===true?'No provider request':model.input_units==null&&model.output_units==null?'Usage not reported':`${component(model.input_units,'Input','in')} · ${component(model.output_units,'Output','out')}`;
+  return `<p class="chat-caption" data-research-attempt="${e(action.id)}"><span>Latest Research attempt</span><span class="chat-usage">${e(usage)}</span></p>`;
 }
 
 
@@ -57,14 +71,14 @@ export function renderResearch(data, health={}, values={}) {
     <div id="research-conversation-scroll" class="conversation-messages" role="region" aria-label="Saved research conversation" tabindex="0">
       ${turns.length?turns.map((message,index)=>renderMessage('research',values,researchReply(message.text),{buyer:message.role==='buyer',key:`research-${index}-${message.role}`})).join(''):'<div class="conversation-empty"><h3>Start with what you know.</h3><p>Tell me what you want to research. I’ll ask only what changes the next useful step.</p></div>'}
       ${state?.findings?.length?renderMessage('research',values,`<h3>What the research shows</h3>${state.findings.map(f=>`<p>${e(f.statement)} <button type="button" class="text-button" data-research-source="${e(f.source_id)}">Source →</button></p>`).join('')}<small>Recorded findings · supplier statements still need appropriate checks.</small>${findingsReadOnly||research.is_stale?'<small>Earlier context · review current records.</small>':''}`,{label:'Saved research',key:'research-findings-'+research.request_key}):''}
-      ${attention}<div id="research-pending" hidden>${researchPending('Interpreting your research request','research',values)}</div>
+      ${attention}${renderResearchAttemptUsage(data)}<div id="research-pending" hidden>${researchPending('Interpreting your research request','research',values)}</div>
     </div>
     <div class="agent-composer-dock">${renderAssistanceStatus(data.research_assistance)}${conversationReadOnly?'<p class="research-readonly">Saved conversation · earlier findings remain available for review.</p>':`<form id="research-prepare-form" class="agent-composer">
       <label class="sr-only" for="research-message">${turns.length?'Your reply or a correction':'What do you want to research?'}</label>
       ${renderChatInput({id:'research-message',placeholder:'Add a detail or ask about the research…',disabled:composerBlocked,sendDisabled:composerBlocked||setupBlocked,value:!turns.length?goal:''})}
       <div class="agent-composer-footer"><span>${active||inFlight?'Request in progress · pause research before changing the goal.':''}</span></div>
       <input name="region_suggestion" type="hidden" value="${e(health.regionSuggestion||state?.region_suggestion||'')}">
-      <section data-record-section id="research-interpretation-allowance" class="agent-task-details"><h3 class="record-section-heading">${data.goal_first?'Case research limits':'Reply allowance'} · ${limitSummary}</h3><div class="agent-fields"><label>Case request limit<input name="max_requests" type="number" min="4" max="${state?200:40}" value="${state?.limits?.max_requests||16}" ${state?'readonly':''}></label><label>Initial minutes<input name="minutes" type="number" min="1" max="15" value="${state?.initial_minutes||15}" ${state?'readonly':''}></label></div><p class="small-note">Each interpretation is one model request. No web search starts until you review the goal and press Start research.${data.goal_first?'':' Waiting for your reply uses no research time.'}</p>${researchWindowContext(data)}${data.goal_first&&state?'<button type="button" class="text-button" data-research-detail="allowance">Review allowance →</button>':''}</section>
+      <section data-record-section id="research-interpretation-allowance" class="agent-task-details"><h3 class="record-section-heading">${data.goal_first?'Case research limits':'Reply allowance'}</h3><div class="agent-fields"><label>Case request limit<input name="max_requests" type="number" min="4" max="${state?200:40}" value="${state?.limits?.max_requests||16}" ${state?'readonly':''}></label><label>Initial minutes<input name="minutes" type="number" min="1" max="15" value="${state?.initial_minutes||15}" ${state?'readonly':''}></label></div><p class="small-note">Each interpretation is one model request. No web search starts until you review the goal and press Start research.${data.goal_first?'':' Waiting for your reply uses no research time.'}</p>${researchWindowContext(data)}${data.goal_first&&state?'<button type="button" class="text-button" data-research-detail="allowance">Review allowance →</button>':''}</section>
       ${!health.model_configured?'<p class="small-note research-model-note">AI is not connected. Set the goal and area directly in the research plan.</p>':''}<p class="form-error" role="alert" hidden></p></form>`}</div>
   </section>`;
   const requirements=data.requirements?.requirements||[];

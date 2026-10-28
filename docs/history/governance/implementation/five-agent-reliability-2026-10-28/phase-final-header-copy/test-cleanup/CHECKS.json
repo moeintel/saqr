@@ -1,0 +1,31 @@
+{
+  "sealed_at_utc": "2026-10-28T02:27:48.255971+00:00",
+  "web_passed": 992,
+  "web_exit": 0,
+  "syntax_exit": 0,
+  "build_exit": 0,
+  "new_behavior_tests": 0,
+  "retained_assertion": "Existing routine lobby guidance test expects the corrected singular needs you; all other pre-existing assertions remain.",
+  "source_sha256": "f2b88a9abe7227818a54036e11ea045b8815186bd762b883f301fbf559da5392",
+  "dist_sha256": "f2b88a9abe7227818a54036e11ea045b8815186bd762b883f301fbf559da5392",
+  "source_dist_exact": true,
+  "test_sha256": "b7a542a8ddc8cceb5ba37417b87c898e15ce0ebfe11b626dcd92d28c97b8f5ae",
+  "logs": {
+    "check": {
+      "path": "/tmp/saqr-final-header-copy-cleanup-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "web": {
+      "path": "/tmp/saqr-final-header-copy-cleanup-web.log",
+      "sha256": "c06edbdfe883d653a541af5ee9b5f88652890158c910b25975763ca0bb34306d"
+    },
+    "build": {
+      "path": "/tmp/saqr-final-header-copy-cleanup-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    }
+  },
+  "diff_check_exit": 0,
+  "prior_result": "The preceding995web/60focused edition is preserved under test-cleanup/before/phase/CHECKS.json with its exact tests/logs; it is historical, not the final test count.",
+  "cleanup_reason": "Root final review required removal of three reversible low-impact implementation-mirroring copy tests. Product bytes were unchanged.",
+  "backend_native": "No backend edit or backend suite; parent backend2549 remains applicable. No browser/native/provider/runtime/model operation by this agent."
+}

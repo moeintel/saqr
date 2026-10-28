@@ -1,0 +1,17 @@
+{
+  "affected_files": [
+    "web/src/agents/research.js",
+    "web/tests/research-attempt-usage.test.js"
+  ],
+  "after": "Render one standalone Latest Research attempt caption from the latest model action, guarded by exact action.case_id == current case and model_call_id == result.model.attempt_id. Use existing chat-caption style and shared exact token formatter, preserve unknown/partial/native not_sent distinctions, suppress historical captions while queued/running work exists, and never infer association from chat message position.",
+  "authorization": "Root authorized a minimal UI-only Research per-attempt usage caption under the user missing-usage/consistency request, after confirming the existing action projection proves exact linkage.",
+  "before": "Research chat displays outcome and aggregate estimated action units but no separate actual model input/output caption when a failed attempt never appended an assistant turn.",
+  "exclusions": [
+    "No native/provider/browser/restart action",
+    "No backend query, projection or transport change",
+    "No new CSS, view, dialog or expander",
+    "No usage settlement, request retry, source permission or allowance change",
+    "No inferred fallback to older action data when latest binding is absent or invalid"
+  ],
+  "required_sync": "Root owns final status/report wording; no canonical or backend representation change."
+}

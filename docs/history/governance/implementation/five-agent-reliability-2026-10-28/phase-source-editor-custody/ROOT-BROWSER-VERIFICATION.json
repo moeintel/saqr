@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-10-28T00:39:51.312376+00:00",
+  "browser": "Codex in-app browser",
+  "tab_reused": true,
+  "case": "PR-043 synthetic whiteboard case",
+  "actual_ui_checks": [
+    "Cases row opens its recorded details inline; Review brief returns to the same saved case in the same tab.",
+    "Selected portfolio/case view survives page reload.",
+    "Typed an unsaved Working limits Reason; AI assistance set up showed the save/close notice and retained the exact form text.",
+    "Back to chat closed the test form without saving limits.",
+    "Typed a chat draft, opened inline AI status, returned with exact draft and unsaved marker preserved.",
+    "Cleared the chat draft; its unsaved marker disappeared.",
+    "Command navigation succeeded in the same tab without a false leave-page prompt."
+  ],
+  "visible_dialogs_during_inline_status": 0,
+  "native_model_calls": 0,
+  "saved_limits_or_requirements": false,
+  "source_sha256": {
+    "web/src/app.js": "776aacd882350ee2615ee59ae7e6f5e9c045232bb9304e99a8dcb513b89418e5",
+    "web/src/cases/goal-first.js": "9d6eb89f630e813865931b6256cc710997e36277634b011b3d80eace8035bdaf"
+  },
+  "limits": "Delayed-response races are covered by deferred behavioral tests, not claimed as real-provider/browser network observations. The actual active-form guard was checked before and remained unchanged by the final focused-view intent hook."
+}

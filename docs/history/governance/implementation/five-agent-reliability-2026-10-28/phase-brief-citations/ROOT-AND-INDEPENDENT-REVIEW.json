@@ -1,0 +1,27 @@
+{
+  "reviewed_at": "2026-10-28T00:01:31.425260+00:00",
+  "independent_reviewer": "audit_core_controls",
+  "findings": [],
+  "checks": [
+    "Exact native source-kind routing; unknown and near-match IDs stay unavailable.",
+    "Escaped passages and attributes; no new API or access bypass.",
+    "Existing Brief fixed editor precedes dialog fallback; other agents unchanged.",
+    "Chat/composer/files remain mounted; draft/scroll/focus preserved; open edits protected.",
+    "Button-only event selector unchanged; no new window, dialog or expander."
+  ],
+  "codex_browser": {
+    "case": "PR-042",
+    "same_tab_and_case": true,
+    "source_buttons": 3,
+    "opened_original_goal": true,
+    "opened_both_saved_statements": true,
+    "draft_preserved_on_each_back": true,
+    "unsent_test_draft_cleared": true,
+    "visible_dialogs": 0,
+    "brief_expanders": 0,
+    "chat_overflow_y": "visible",
+    "actual_model_requests_from_this_check": 0,
+    "visual": "Inline source screenshot visually inspected; same theme and bounded workspace."
+  },
+  "private_screenshot_sha256": "ef3281b1dcd2e8784cc06fd9c4ba082d1b7af5f878cc8ef3e5cc0fd9f5c2c25c"
+}

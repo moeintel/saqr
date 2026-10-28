@@ -1,0 +1,327 @@
+--- before/web/src/agents/ai-setup.js
++++ after/web/src/agents/ai-setup.js
+@@ -12,13 +12,13 @@
+     <p class="form-error" role="alert" hidden></p><footer><button type="button" class="text-button" data-ai-refresh>Check again</button><span>Nothing is sent or resumed automatically.</span></footer>`;
+ }
+ 
+-export function bindAiSetup({api, getCase, getTask, refresh, navigate, onError}) {
++export function bindAiSetup({api, getCase, getTask, getViewVersion=()=>null, refresh, navigate, onError}) {
+   const view=document.createElement('section');
+   view.id='agent-ai-setup-view';view.className='ai-setup-view sheet-view';view.hidden=true;
+   view.setAttribute('data-sheet-view','');view.setAttribute('role','region');view.setAttribute('aria-labelledby','ai-setup-title');
+   let review=null,caseId=null,opener=null,busy=false,epoch=0,disposed=false,taskOverride=null,placement=null,formDraft=null;
+   const selectedTask=()=>taskOverride||getTask();
+-  const fail=error=>{if(disposed)return;if(view.hidden&&getCase()?.id===caseId){try{mount();}catch{onError(error);return;}}const n=view.querySelector('.form-error');if(n){n.textContent=error.message;n.hidden=false;}else onError(error);};
++  const fail=error=>{if(disposed)return;const n=!view.hidden&&view.querySelector('.form-error');if(n){n.textContent=error.message;n.hidden=false;}else onError(error);};
+   const captureDraft=()=>{
+     const form=view.querySelector('#ai-permission-form');
+     return form&&review&&caseId?{caseId,task:review.task,digest:review.source_digest,binding:review.provider_binding,
+@@ -46,32 +46,38 @@
+     for(const [button,value] of navigation){if(value===null)button.removeAttribute('aria-current');else button.setAttribute('aria-current',value);}
+     viewport.scrollTop=scrollTop;placement=null;
+   }
++  function returnToWork(preserveDraft=true){
++    formDraft=preserveDraft?(captureDraft()||formDraft):null;epoch++;review=null;caseId=null;restorePlacement();
++    if(opener?.isConnected)opener.focus({preventScroll:true});else document.querySelector('[data-ai-setup]')?.focus({preventScroll:true});
++  }
+   function close(){
+     if(busy)return false;
+-    formDraft=captureDraft()||formDraft;epoch++;review=null;caseId=null;restorePlacement();
+-    if(opener?.isConnected)opener.focus({preventScroll:true});else document.querySelector('[data-ai-setup]')?.focus({preventScroll:true});
++    returnToWork();
+     return true;
+   }
+   async function load(){
+     const id=getCase()?.id;if(disposed||!id)return;
+-    const generation=++epoch,task=selectedTask();
+-    const data=await api.getCase(id);
+-    if(disposed||generation!==epoch||getCase()?.id!==id||selectedTask()!==task)return;
+-    const status=task==='research_intake'?data.research_assistance:task==='intake'?data.brief_assistance:data.ai_assistance;
+-    if(!status)throw new Error('AI setup checks are not available from this server yet. The updated API must be loaded before sending.');
+-    const draft=captureDraft()||formDraft;caseId=id;review=status.permission_review;
+-    view.innerHTML=renderAiSetup(status,data.title);
+-    const form=view.querySelector('#ai-permission-form');
+-    if(form&&draft&&draft.caseId===id&&draft.task===review?.task&&draft.digest===review.source_digest&&draft.binding===review.provider_binding){
+-      form.elements.hours.value=draft.hours;form.elements.reason.value=draft.reason;form.elements.terms.checked=draft.terms;
+-    }else formDraft=null;
+-    mount();
++    const generation=++epoch,task=selectedTask(),version=getViewVersion();
++    const current=()=>!disposed&&generation===epoch&&getCase()?.id===id&&selectedTask()===task&&getViewVersion()===version;
++    try{
++      const data=await api.getCase(id);
++      if(!current())return;
++      const status=task==='research_intake'?data.research_assistance:task==='intake'?data.brief_assistance:data.ai_assistance;
++      if(!status)throw new Error('AI setup checks are not available from this server yet. The updated API must be loaded before sending.');
++      const draft=captureDraft()||formDraft;caseId=id;review=status.permission_review;
++      view.innerHTML=renderAiSetup(status,data.title);
++      const form=view.querySelector('#ai-permission-form');
++      if(form&&draft&&draft.caseId===id&&draft.task===review?.task&&draft.digest===review.source_digest&&draft.binding===review.provider_binding){
++        form.elements.hours.value=draft.hours;form.elements.reason.value=draft.reason;form.elements.terms.checked=draft.terms;
++      }else formDraft=null;
++      mount();
++    }catch(error){if(current())onError(error);}
+   }
+   const open=event=>{
+     const control=event.target.closest('[data-ai-setup]');
+     if(disposed||!control||busy)return;
+     if(view.hidden)placement=null;
+-    opener=control;taskOverride=control.dataset?.aiTask||null;load().catch(error=>{if(!disposed)onError(error);});
++    opener=control;taskOverride=control.dataset?.aiTask||null;load();
+   };
+   document.addEventListener('click',open);
+   // This explicit permission review has its own custody; it is not a case edit.
+@@ -81,20 +87,21 @@
+     if(button.hasAttribute('data-ai-close')){close();return;}
+     if(button.hasAttribute('data-ai-refresh')){
+       if(view.querySelector('[name="reason"]')?.value){fail(new Error('Return to work to keep this review, or finish its approval before checking again.'));return;}
+-      try{restorePlacement();await refresh();await load();}catch(error){fail(error);}
++      const id=caseId,task=selectedTask(),version=getViewVersion();returnToWork();
++      try{await refresh();}catch(error){if(!disposed&&getCase()?.id===id&&selectedTask()===task&&getViewVersion()===version)fail(error);}
+     }
+     if(button.dataset.aiDestination){close();navigate(button.dataset.aiDestination);}
+   });
+   view.addEventListener('submit',async event=>{
+     event.preventDefault();event.stopPropagation();if(busy||!review||!caseId||view.hidden)return;
+     if(getCase()?.id!==caseId||selectedTask()!==review.task){fail(new Error('The selected case or use changed. Reopen AI setup.'));return;}
+-    const form=event.target,fields=new FormData(form),id=caseId,approvedReview=review,task=selectedTask();
++    const form=event.target,fields=new FormData(form),id=caseId,approvedReview=review,task=selectedTask(),version=getViewVersion();
+     if(!form.reportValidity())return;
+     busy=true;const controls=[...view.querySelectorAll('input,select,textarea,button')];controls.forEach(n=>n.disabled=true);
+     try{
+       await api.approveProviderData(id,{tasks:[approvedReview.task],hours:Number(fields.get('hours')),reason:fields.get('reason').trim(),terms_confirmed:fields.get('terms')==='on',expected_source_digest:approvedReview.source_digest,expected_provider_binding:approvedReview.provider_binding});
+-      if(!disposed&&getCase()?.id===id&&selectedTask()===task){formDraft=null;restorePlacement();await refresh();await load();}
+-    }catch(error){fail(error);}finally{busy=false;controls.forEach(n=>n.disabled=false);}
++      if(!disposed&&getCase()?.id===id&&selectedTask()===task&&getViewVersion()===version){returnToWork(false);await refresh();}
++    }catch(error){if(!disposed&&getCase()?.id===id&&selectedTask()===task&&getViewVersion()===version)fail(error);}finally{busy=false;controls.forEach(n=>n.disabled=false);}
+   });
+   return {isOpen:()=>!view.hidden&&Boolean(view.isConnected),close,
+     destroy(){disposed=true;epoch++;review=null;caseId=null;opener=null;formDraft=null;document.removeEventListener('click',open);restorePlacement();view.remove();}};
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -2215,7 +2215,7 @@
+     $("tab-content").querySelector(selector)?.focus({ preventScroll: true });
+   }
+ }
+-async function refreshCurrent({ preserve = true } = {}) {
++async function refreshCurrent({ preserve = true, isCurrent = () => true } = {}) {
+   if (!state.current) return false;
+   const caseId = state.current.id, epoch = state.openEpoch, editEpoch=state.editEpoch;
+   const view = preserve ? captureView() : null;
+@@ -2226,6 +2226,7 @@
+     if(copy)copy.textContent='Your newer edits are kept. Refresh the saved state after finishing them.';
+     notice.hidden=false;return false;
+   }
++  if(!isCurrent())return false;
+   state.current = { ...data, reusable_knowledge: knowledge.candidates };
+   if(inlinePortfolioCase())state.portfolioExpanded.caseData=data;
+   if(data.goal_first&&state.tab==='desk'&&!state.portfolioContext){state.tab='agent-brief';showPage('case');}
+@@ -2233,10 +2234,13 @@
+ }
+ async function refreshAiSetup() {
+   const otherEdits=[...$("tab-content").querySelectorAll('[data-unsaved="true"]')].some(node=>!['agent-conversation-form','research-prepare-form'].includes(node.id));
+-  if(otherEdits){toast('AI setup checked. Save your other edits before refreshing the case.');return;}
+-  if(await refreshCurrent()===false)return;
++  if(otherEdits){toast('AI setup checked. Save your other edits before refreshing the case.');return false;}
++  const version=aiSetupViewVersion();
++  if(await refreshCurrent({isCurrent:()=>aiSetupViewVersion()===version})===false)return false;
+   state.dirty=Boolean($("tab-content").querySelector('#agent-conversation-form[data-unsaved="true"],#research-prepare-form[data-unsaved="true"]'));
+-}
++  return true;
++}
++function aiSetupViewVersion(){return `${state.openEpoch}:${state.editEpoch}:${sourceReadIntent}:${state.tab}`;}
+ async function mutation(button, container, operation) {
+   if (state.busy) return;
+   const unsaved = [...$("tab-content").querySelectorAll('[data-unsaved="true"]')];
+@@ -2375,8 +2379,13 @@
+   if($("research-selected-count")) $("research-selected-count").textContent=count?`${count} ${count===1?'company':'companies'} selected`:'Select companies to keep for qualification.';
+ }
+ // A pending transport request is visible; private model reasoning is never displayed.
++let researchPendingCaptions=[];
+ function showResearchPending(label, message='') {
+   const host=$('research-pending');if(!host)return;
++  for(const node of $('research-conversation-scroll').querySelectorAll('[data-research-attempt]')){
++    if(!researchPendingCaptions.some(([saved])=>saved===node))researchPendingCaptions.push([node,node.hidden]);
++    node.hidden=true;
++  }
+   const values=state.preferences?.values;
+   host.innerHTML=(message?renderMessage('research',values,formatReply(message),{buyer:true,label:'You · sending',status:'sending'}):'')+researchPending(label,'research',values);
+   host.querySelectorAll?.('.conversation-turn').forEach(node=>node.dataset.messageArrival='true');
+@@ -2387,6 +2396,8 @@
+ function clearResearchPending() {
+   const host=$('research-pending');if(host)host.hidden=true;
+   $('research-conversation-scroll')?.removeAttribute('aria-busy');
++  for(const [node,hidden] of researchPendingCaptions)if(node.isConnected)node.hidden=hidden;
++  researchPendingCaptions=[];
+ }
+ function openResearchInspection(source, detail, focus=true) {
+   const panel=$('research-inline-inspection');if(!panel)return false;
+@@ -2813,7 +2824,7 @@
+     if(inlinePortfolioCase()) {if(!canNavigate())return;const page=state.portfolioContext.page;state.portfolioContext=null;state.current=null;state.dirty=false;$('workspace-content').append($('case-workspace'));showPage(page);await refreshPortfolio({preserve:false});updateUrl('replace');return;}
+     openDesk();
+   });
+-  aiSetup=bindAiSetup({api,getCase:()=>state.current,getTask:()=>state.tab==='agent-research'?'research_intake':state.current?.goal_first&&state.tab==='desk'?'intake':'agent_conversation',refresh:refreshAiSetup,onError:showError,navigate:navigateAiSetup});
++  aiSetup=bindAiSetup({api,getCase:()=>state.current,getTask:()=>state.tab==='agent-research'?'research_intake':state.current?.goal_first&&state.tab==='desk'?'intake':'agent_conversation',getViewVersion:aiSetupViewVersion,refresh:refreshAiSetup,onError:showError,navigate:navigateAiSetup});
+   $("new-request").addEventListener("click", openNewSourcing);
+   $("load-demo").addEventListener("click", (event) => loadDemo(event.currentTarget));
+   $("secondary-workspace").addEventListener("click", async (event) => {
+--- before/web/tests/ai-assistance-setup.test.js
++++ after/web/tests/ai-assistance-setup.test.js
+@@ -87,12 +87,12 @@
+   }finally{globalThis.document=previous;}
+ });
+ 
+-function fixedSetup(t,{research=false}={}) {
++function fixedSetup(t,{research=false,allowErrors=false}={}) {
+   const previousDocument=globalThis.document,previousFormData=globalThis.FormData;
+   t.after(()=>{globalThis.document=previousDocument;globalThis.FormData=previousFormData;});
+   let selected={...data,title:'Constructed case',ai_assistance:{...blocked,permission_review:{...blocked.permission_review,source_digest:'a'.repeat(64),provider_binding:'b'.repeat(64)}}};
+   selected.research_assistance={...selected.ai_assistance,permission_review:{...selected.ai_assistance.permission_review,task:'research_intake'}};
+-  let task=research?'research_intake':'agent_conversation',listener,form=null,focuses=0,refreshes=0;const actions=[],handlers={};
++  let task=research?'research_intake':'agent_conversation',listener,form=null,focuses=0,refreshes=0,version=0,refreshOperation=async()=>{};const actions=[],handlers={},errors=[];
+   const chatDraft={value:'Keep the unsent message',files:[{name:'unsent.txt'}]},error={hidden:true},heading={focus(){focuses++;}};
+   const trigger={dataset:{},isConnected:true,focus(){focuses++;}},nav={value:'page',getAttribute(){return this.value;},setAttribute(_k,v){this.value=v;},removeAttribute(){this.value=null;}};
+   const content={hidden:false},inspection={hidden:false},viewport={scrollTop:85,append(node){node.isConnected=true;}};
+@@ -105,10 +105,11 @@
+     addEventListener:(_type,handler)=>listener=handler,removeEventListener:()=>listener=null};
+   globalThis.FormData=class {constructor(form){this.form=form;}get(name){const field=this.form.elements[name];return name==='terms'?(field.checked?'on':null):field.value;}};
+   const api={async getCase(id){actions.push(['read',id]);return structuredClone(selected);},async approveProviderData(id,body){actions.push(['approval',id,body]);selected.ai_assistance={...selected.ai_assistance,can_send:true,blockers:[]};selected.research_assistance={...selected.research_assistance,can_send:true,blockers:[]};}};
+-  const binding=bindAiSetup({api,getCase:()=>selected,getTask:()=>task,refresh:async()=>{refreshes++;},navigate:destination=>actions.push(['navigate',destination]),onError:error=>assert.fail(error.message)});
++  const binding=bindAiSetup({api,getCase:()=>selected,getTask:()=>task,getViewVersion:()=>version,refresh:async()=>{refreshes++;return refreshOperation();},navigate:destination=>actions.push(['navigate',destination]),onError:error=>{errors.push(error);if(!allowErrors)assert.fail(error.message);}});
+   const flush=()=>new Promise(resolve=>setImmediate(resolve));
+-  return {api,binding,actions,view,chatDraft,content,inspection,viewport,pane,nav,error,handlers,
++  return {api,binding,actions,view,chatDraft,content,inspection,viewport,pane,nav,error,handlers,errors,
+     get form(){return form;},get selected(){return selected;},set selected(value){selected=value;},setTask:value=>task=value,
++    interact(){version++;},setRefresh:operation=>refreshOperation=operation,
+     refreshes:()=>refreshes,focuses:()=>focuses,async open(){listener({target:{closest:()=>trigger}});await flush();},
+     async submit(){await handlers.submit({target:form,preventDefault(){},stopPropagation(){}});},flush};
+ }
+@@ -135,8 +136,8 @@
+   const h=fixedSetup(t);await h.open();h.form.elements.reason.value='Reviewed the exact fixture case for one advisory use.';h.form.elements.terms.checked=true;
+   await h.submit();const approval=h.actions.find(a=>a[0]==='approval');
+   assert.deepEqual(approval,['approval','fixture-case',{tasks:['agent_conversation'],hours:1,reason:'Reviewed the exact fixture case for one advisory use.',terms_confirmed:true,expected_source_digest:'a'.repeat(64),expected_provider_binding:'b'.repeat(64)}]);
+-  assert.equal(h.refreshes(),1);assert.equal(h.binding.isOpen(),true);assert.equal(h.form,null);assert.equal(h.chatDraft.value,'Keep the unsent message');
+-  assert.deepEqual(h.actions.map(a=>a[0]),['read','approval','read']);
++  assert.equal(h.refreshes(),1);assert.equal(h.binding.isOpen(),false);assert.equal(h.content.hidden,false);assert.equal(h.chatDraft.value,'Keep the unsent message');
++  assert.deepEqual(h.actions.map(a=>a[0]),['read','approval']);
+ });
+ 
+ test('a case or task change withholds late setup reads and prevents stale approval submission',async t=>{
+@@ -173,3 +174,55 @@
+   await h.open();h.binding.close();assert.equal(h.pane.dataset.sheetView,'agent-current-work');
+   assert.equal(h.viewport.scrollTop,17);assert.equal(h.inspection.hidden,true);assert.equal(h.content.hidden,false);
+ });
++
++for(const outcome of ['success','error'])test(`typing before the initial setup ${outcome} response keeps chat ownership`,async t=>{
++  const h=fixedSetup(t);let resolve,reject;h.api.getCase=()=>new Promise((ok,no)=>{resolve=ok;reject=no;});
++  await h.open();h.chatDraft.value='Typed while setup was loading';h.interact();
++  if(outcome==='success')resolve(structuredClone(h.selected));else reject(new Error('A stale setup read failed'));
++  await h.flush();assert.equal(h.binding.isOpen(),false);assert.equal(h.view.html,undefined);
++  assert.equal(h.content.hidden,false);assert.equal(h.chatDraft.value,'Typed while setup was loading');assert.equal(h.focuses(),0);
++});
++
++test('Back retires a delayed setup read while preserving exact approval wording for a deliberate reopen',async t=>{
++  const h=fixedSetup(t);await h.open();h.form.elements.reason.value='Keep this exact reviewed scope';h.form.elements.terms.checked=true;h.form.elements.hours.value='8';
++  let resolve;h.api.getCase=()=>new Promise(ok=>resolve=ok);await h.open();h.binding.close();resolve(structuredClone(h.selected));await h.flush();
++  assert.equal(h.binding.isOpen(),false);assert.equal(h.content.hidden,false);
++  h.api.getCase=async()=>structuredClone(h.selected);await h.open();
++  assert.equal(h.form.elements.reason.value,'Keep this exact reviewed scope');assert.equal(h.form.elements.terms.checked,true);assert.equal(h.form.elements.hours.value,'8');
++});
++
++test('setup fields typed during a same-scope read remain exact after that read completes',async t=>{
++  const h=fixedSetup(t);await h.open();let resolve;h.api.getCase=()=>new Promise(ok=>resolve=ok);await h.open();
++  h.form.elements.reason.value='Review written while checking this same exact scope';h.form.elements.terms.checked=true;h.form.elements.hours.value='24';
++  resolve(structuredClone(h.selected));await h.flush();assert.equal(h.binding.isOpen(),true);
++  assert.equal(h.form.elements.reason.value,'Review written while checking this same exact scope');assert.equal(h.form.elements.terms.checked,true);assert.equal(h.form.elements.hours.value,'24');
++});
++
++for(const outcome of ['success','error'])test(`approval returns once and cannot reclaim chat after a delayed refresh ${outcome}`,async t=>{
++  const h=fixedSetup(t);await h.open();h.form.elements.reason.value='Reviewed this exact case, receiving service and use.';h.form.elements.terms.checked=true;
++  let resolve,reject;h.setRefresh(()=>new Promise((ok,no)=>{resolve=ok;reject=no;}));const pending=h.submit();await h.flush();
++  assert.equal(h.binding.isOpen(),false);assert.equal(h.content.hidden,false);const focusCount=h.focuses();
++  h.chatDraft.value='Typed after approval returned to work';h.interact();
++  if(outcome==='success')resolve(false);else reject(new Error('A stale refresh failed'));
++  await pending;assert.equal(h.binding.isOpen(),false);assert.equal(h.content.hidden,false);assert.equal(h.focuses(),focusCount);
++  assert.equal(h.chatDraft.value,'Typed after approval returned to work');assert.deepEqual(h.actions.map(a=>a[0]),['read','approval']);assert.equal(h.errors.length,0);
++});
++
++test('Check again returns to work once without another setup read or focus theft',async t=>{
++  const h=fixedSetup(t);await h.open();let finish;h.setRefresh(()=>new Promise(ok=>finish=ok));
++  const pending=h.handlers.click({target:{closest:()=>({hasAttribute:name=>name==='data-ai-refresh',dataset:{}})},stopPropagation(){}});await h.flush();
++  assert.equal(h.binding.isOpen(),false);const focusCount=h.focuses();h.chatDraft.value='A newer message';h.interact();finish();await pending;
++  assert.equal(h.focuses(),focusCount);assert.equal(h.chatDraft.value,'A newer message');assert.deepEqual(h.actions,[['read','fixture-case']]);
++});
++
++test('a current failed approval still keeps its reason, terms and hours visible without retry',async t=>{
++  const h=fixedSetup(t);await h.open();let attempts=0;h.api.approveProviderData=async()=>{attempts++;throw new Error('Approval could not be confirmed');};
++  h.form.elements.reason.value='Exact review preserved on failed save';h.form.elements.terms.checked=true;h.form.elements.hours.value='8';await h.submit();
++  assert.equal(h.form.elements.reason.value,'Exact review preserved on failed save');assert.equal(h.form.elements.terms.checked,true);assert.equal(h.form.elements.hours.value,'8');
++  assert.equal(h.binding.isOpen(),true);assert.equal(h.error.textContent,'Approval could not be confirmed');assert.equal(attempts,1);
++});
++
++test('a same-case role or source interaction retires an initial setup read even with the same task',async t=>{
++  const h=fixedSetup(t);let resolve;h.api.getCase=()=>new Promise(ok=>resolve=ok);await h.open();h.interact();resolve(structuredClone(h.selected));await h.flush();
++  assert.equal(h.binding.isOpen(),false);assert.equal(h.focuses(),0);assert.equal(h.view.html,undefined);
++});
+--- before/web/tests/final-interaction-custody.test.js
++++ after/web/tests/final-interaction-custody.test.js
+@@ -0,0 +1,49 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import vm from 'node:vm';
++
++const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
++function harness(){
++  const captions=[],pending={hidden:true,querySelectorAll:()=>[]},chat={scrollTop:0,scrollHeight:300,attributes:{},querySelectorAll:()=>captions,
++    setAttribute(name,value){this.attributes[name]=value;},removeAttribute(name){delete this.attributes[name];}};
++  const nodes={'research-pending':pending,'research-conversation-scroll':chat,'tab-content':{querySelectorAll:()=>[],querySelector:()=>null},'refresh-notice':{hidden:true,querySelector:()=>null}};
++  const activity={redraws:0},api={getCase:async()=>({id:'case-one'}),getKnowledge:async()=>({candidates:[]})};
++  const context=vm.createContext({document:{getElementById:id=>nodes[id]},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],api,
++    renderMessage:(_role,_values,body)=>`<div>You · sending: ${body}</div>`,formatReply:value=>value,researchPending:()=>'<p>Working</p>',activity});
++  vm.runInContext(app+'\ncaptureView=()=>null;restoreView=()=>{};renderCase=()=>activity.redraws++;updateUrl=()=>{};refreshCases=async()=>{};setPendingHeading=()=>{};inlinePortfolioCase=()=>false;this.h={state,refreshAiSetup,showResearchPending,clearResearchPending,sourceIntent:()=>sourceReadIntent+=1};',context);
++  context.h.state.current={id:'case-one'};context.h.state.tab='agent-research';
++  return {...context.h,captions,pending,chat,nodes,api,activity};
++}
++
++for(const interaction of ['typing','source','role'])test(`setup refresh refuses to redraw newer ${interaction} work after the native read`,async()=>{
++  const h=harness();let resolve;h.api.getCase=()=>new Promise(ok=>resolve=ok);const pending=h.refreshAiSetup();
++  if(interaction==='typing')h.state.editEpoch++;else if(interaction==='source')h.sourceIntent();else h.state.tab='agent-qualification';
++  resolve({id:'case-one',title:'Saved state'});assert.equal(await pending,false);assert.equal(h.activity.redraws,0);assert.equal(h.state.current.title,undefined);
++});
++
++test('setup refresh still applies current saved state without changing stored drafts or starting work',async()=>{
++  const h=harness();assert.equal(await h.refreshAiSetup(),true);assert.equal(h.activity.redraws,1);assert.equal(h.state.current.id,'case-one');
++});
++
++test('optimistic Research sending immediately hides the prior usage and restores the same node on failure',()=>{
++  const h=harness(),caption={hidden:false,isConnected:true,dataset:{researchAttempt:'saved-model-action'},textContent:'974 in · 32,768 out'};h.captions.push(caption);
++  h.showResearchPending('Interpreting your research request','A fresh request');assert.equal(caption.hidden,true);assert.equal(h.pending.hidden,false);
++  assert.match(h.pending.innerHTML,/You · sending: A fresh request/);assert.equal(h.chat.attributes['aria-busy'],'true');
++  h.clearResearchPending();assert.equal(caption.hidden,false);assert.equal(caption.textContent,'974 in · 32,768 out');assert.equal(h.pending.hidden,true);assert.equal(h.chat.attributes['aria-busy'],undefined);
++});
++
++test('pending cleanup never changes a newly rendered attempt caption or a disconnected historical node',()=>{
++  const h=harness(),old={hidden:false,isConnected:true},replacement={hidden:true,isConnected:true};h.captions.push(old);h.showResearchPending('Sending');
++  old.isConnected=false;h.captions.splice(0,1,replacement);h.clearResearchPending();assert.equal(old.hidden,true);assert.equal(replacement.hidden,true);
++});
++
++test('repeated optimistic labels preserve original caption visibility and cleanup releases its identity',()=>{
++  const h=harness(),visible={hidden:false,isConnected:true},alreadyHidden={hidden:true,isConnected:true};h.captions.push(visible,alreadyHidden);
++  h.showResearchPending('Sending');h.showResearchPending('Still sending');h.clearResearchPending();assert.equal(visible.hidden,false);assert.equal(alreadyHidden.hidden,true);
++  visible.hidden=true;h.showResearchPending('Next request');h.clearResearchPending();assert.equal(visible.hidden,true);
++});
++
++test('no mounted Research pending region leaves existing captions unchanged',()=>{
++  const h=harness(),caption={hidden:false,isConnected:true};h.captions.push(caption);delete h.nodes['research-pending'];h.showResearchPending('Sending');assert.equal(caption.hidden,false);
++});
+--- before/web/tests/refresh-edit-custody.test.js
++++ after/web/tests/refresh-edit-custody.test.js
+@@ -10,7 +10,7 @@
+   const field={value:'Earlier wording'},current={id:'case-one',ai_assistance:{can_send:false,label:'Earlier checked AI state'}};
+   const state={current,openEpoch:4,editEpoch:2,dirty:false,tab:'agent-brief',portfolioContext:null};
+   const tab={querySelectorAll:()=>[],querySelector:()=>null};
+-  const context={state,captureView:()=>({message:field.value}),renderCase:()=>renders++,restoreView:view=>{restores++;field.value=view.message;},
++  const context={state,sourceReadIntent:0,captureView:()=>({message:field.value}),renderCase:()=>renders++,restoreView:view=>{restores++;field.value=view.message;},
+     api:{getCase:()=>new Promise(resolve=>release=resolve),getKnowledge:async()=>({candidates:[]})},inlinePortfolioCase:()=>false,
+     updateUrl:mode=>updates.push(mode),refreshCases:async()=>caseRefreshes++,showPage:page=>state.page=page,toast(){},
+     $:id=>id==='refresh-notice'?notice:tab};

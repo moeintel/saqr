@@ -1,0 +1,30 @@
+{
+  "date": "2026-10-28",
+  "scope": "Independent cross-review of the two source changes before native activation",
+  "brief_bound": {
+    "reviewer": "audit_core_controls",
+    "actionable_findings": 0,
+    "verified": [
+      "Same full finite output bound reaches readiness, cost reservation, capacity and provider request",
+      "Provider-family selection remains behind Model Service",
+      "120-second kill-and-reap deadline remains",
+      "Generic/replay, legacy v4 and advisory compatibility remain",
+      "Strict records, provenance and late-publication/accounting checks remain"
+    ],
+    "limitation": "A larger output ceiling does not guarantee completion within the deadline"
+  },
+  "citation_contract": {
+    "reviewer": "audit_proposal_claims",
+    "actionable_findings": 0,
+    "verified": [
+      "Exact current native citation pool is not expanded",
+      "Complete substantive validation rejects malformed, duplicate and extra data",
+      "Requested optional title metadata keeps its existing fallback",
+      "Failure accounting retains original attribution, usage, receipts and charges",
+      "Brief schema/wire and late permission/source/version publication guards remain"
+    ]
+  },
+  "native_mutations": 0,
+  "provider_calls": 0,
+  "independent_research_quality_evidence": false
+}

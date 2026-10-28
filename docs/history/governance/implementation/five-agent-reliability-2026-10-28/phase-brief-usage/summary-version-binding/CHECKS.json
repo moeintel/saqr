@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-28",
+  "command": "cd web && node --test tests/brief-usage.test.js tests/advisory-token-caption.test.js tests/brief-chat.test.js tests/brief-entry.test.js",
+  "passed": 66,
+  "failed": 0,
+  "new_version_binding_cases": 3,
+  "log": "/tmp/saqr-brief-usage-web-focused.log",
+  "log_sha256": "ea511054ce5f182cd57f0499c56828ae7485ea4f9a1e9a427f084dd38f0f92c4",
+  "node_check_exit_code": 0,
+  "git_diff_check_exit_code": 0,
+  "predecessor_hashes_matched": 6,
+  "backend_source_or_tests_changed": false,
+  "self_review": "Exact current/preparation draft-version equality is required before metadata may attach to the summary. Changed/missing versions keep only a separate compact history caption with original time and counts."
+}

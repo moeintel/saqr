@@ -1,0 +1,31 @@
+{
+  "date": "2026-10-28",
+  "command": "cd backend && uv run pytest ../tests/unit/test_research_intake_shallow.py ../tests/unit/test_research_intake_json.py ../tests/integration/test_research_intake_json_flow.py ../tests/integration/test_request_candidate_contract.py ../tests/integration/test_conversation_titles.py ../tests/integration/test_goal_first_intake.py -q",
+  "final": {
+    "passed": 135,
+    "failed": 0,
+    "warnings": 1,
+    "elapsed_seconds": 37.97
+  },
+  "new_focused_cases": 40,
+  "intermediate": {
+    "passed": 134,
+    "failed": 1,
+    "cause": "The coordinated market_research typed_facts gate did not yet include v4; exact nonverbatim-value regression caught it. Core then added v4/title and the entire focused edition passed."
+  },
+  "scoped_git_diff_check_exit_code": 0,
+  "predecessors_verified": 6,
+  "logs": {
+    "before_gate": {
+      "file": "focused-before-gate.log",
+      "sha256": "0d03b08de3c660dacbc3eb50d0377e0e99145ef869098e2740283353ff93db91"
+    },
+    "final": {
+      "file": "focused-final.log",
+      "sha256": "81085008b667c97649e2e151bf50747ead98e1b566f11884b882888bcac5a88c"
+    }
+  },
+  "shared_gate_owner": "Core agent owns market_research.py v4/title selector and separate future failure accounting. No edit to that file by this agent.",
+  "full_suites_by_this_agent": false,
+  "native_or_provider_actions": false
+}

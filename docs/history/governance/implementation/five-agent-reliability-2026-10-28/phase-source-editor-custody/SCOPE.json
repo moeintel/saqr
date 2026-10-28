@@ -1,0 +1,26 @@
+{
+  "affected_files": [
+    "web/src/app.js",
+    "web/src/cases/goal-first.js",
+    "web/tests/source-editor-custody.test.js",
+    "web/tests/brief-citations.test.js"
+  ],
+  "after": [
+    "Read-only AI status retains the existing active editor form and notice; an unsent chat draft remains inspectable without replacement.",
+    "The existing single native document API read is bound to captured case ID, navigation epoch and exact requested document ID; that ID must remain projected/current, returned ID must match, and stale success/error cannot publish."
+  ],
+  "authorization": "Root authorized both concrete read-only audit findings under the user autonomous one-chat UX and retained-controls request.",
+  "before": [
+    "Brief AI-status pill replaces any currently open fact/limits/approval form without its dirty hold.",
+    "Document-source API completion or error can publish into a different case/route after navigation."
+  ],
+  "excluded": [
+    "No native/browser/provider/restart action",
+    "No extra source permission request or inferred access",
+    "No change to model retries, controls or source truth",
+    "No canNavigate/confirm bypass or new dialog/expander/theme",
+    "No broad event delegation selector change"
+  ],
+  "fixture_sync": "The existing isolated openSource fixture includes the new content-free source intent state and asserts passive refresh does not advance it; production behavior is not weakened for a test.",
+  "required_sync": "Root owns final report/status; no current guide/proposal/backend/helper change by this phase."
+}

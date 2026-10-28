@@ -73,11 +73,11 @@ def test_native_brief_conversation_keeps_its_wire_and_other_roles_keep_their_bou
     enable(client);case=create(client)
     repo=client.app.state.repository
     brief,_=conversation_request(repo,case['id'],'brief','Explain the proposed brief',None)
-    assert brief.prompt_version=='goal-first-brief-conversation-v3'
+    assert brief.prompt_version=='goal-first-brief-conversation-v7'
     assert brief.reasoning_effort=='low' and brief.max_output_tokens==4096 and brief.timeout_seconds==120
-    assert 'proposed_patch' in brief.response_schema['properties']
+    assert set(brief.response_schema['properties'])=={'reply','source_ids'}
     qualification,_=conversation_request(repo,case['id'],'qualification','Explain the proposed brief',None)
-    assert qualification.prompt_version=='agent-conversation-v3'
+    assert qualification.prompt_version=='agent-conversation-v7'
     assert 'allowed_citation_ids' in qualification.prompt
     assert qualification.max_output_tokens==1024 and qualification.timeout_seconds==35
 
@@ -99,7 +99,7 @@ def test_native_preparation_has_a_finite_deadline_without_adding_an_automatic_re
     assert all(repeated.json()[key]==first.json()[key] for key in ('id','status','result'))
     assert len(requests)==1 and requests[0].timeout_seconds==120
     assert requests[0].max_output_tokens==4096 and requests[0].reasoning_effort=='low'
-    assert requests[0].prompt_version=='goal-first-brief-v4'
+    assert requests[0].prompt_version=='goal-first-brief-v7'
     assert 'verbatim within its cited passage' in requests[0].prompt
     assert 'fact.id and question.id to null' in requests[0].prompt
 

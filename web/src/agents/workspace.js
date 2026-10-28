@@ -132,10 +132,11 @@ function renderSpecialistConnections(stage,health={}) {
 export function renderAgentLobby(cases,stage,values={},health={},{entry='lobby',controls='',caseOpen=false}={}) {
   const agent=AGENTS.find(item=>item.stage===stage);if(!agent)return '';
   const work=agentCaseWork(cases,stage);
+  const attention=work.filter(record=>record.state.tone==='attention').length;
   const goalEntry=health.goal_first_entry===true;
   const starter=goalEntry&&stage==='brief'?'':renderAgentNewConversation(stage);
   const body=caseOpen?'<div id="agent-new-conversation-slot" hidden></div><div id="agent-open-case-slot" class="agent-open-case-slot"></div>':entry==='cases'?`<div id="agent-new-conversation-slot" hidden></div>${renderAgentCasePicker(cases,stage)}`:`<div id="agent-new-conversation-slot">${starter}</div>${entry==='new'?'':`<div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a case in your work" aria-label="Find a case in your work"></label><span>Updated · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(cases,stage)}</div></div>`}`;
-  return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>cases</dt><dd>${work.length}</dd></div><div><dt>need you</dt><dd>${work.filter(record=>record.state.tone==='attention').length}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${stage}" aria-controls="${goalEntry&&stage==='brief'?'sourcing-entry-workspace':caseOpen?'agent-new-conversation-slot':'agent-start-message'}">+ ${AGENT_TASKS[stage]}</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="command-agent-content" ${entry==='cases'?'aria-current="page"':''}>Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
+  return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>${work.length===1?'case':'cases'}</dt><dd>${work.length}</dd></div><div><dt>${attention===1?'needs you':'need you'}</dt><dd>${attention}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${stage}" aria-controls="${goalEntry&&stage==='brief'?'sourcing-entry-workspace':caseOpen?'agent-new-conversation-slot':'agent-start-message'}">+ ${AGENT_TASKS[stage]}</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="command-agent-content" ${entry==='cases'?'aria-current="page"':''}>Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
 }
 export function renderAgentPanel(cases, stage, values={}, caseOpen=false,entry='lobby',health={}) {
   const agent=AGENTS.find(item=>item.stage===stage);
@@ -186,7 +187,10 @@ function conversationSource(data,id,index) {
   const attribute=(data.evidence||[]).some(item=>item.id===id)?'data-evidence':(data.documents||[]).some(item=>item.id===id)?'data-document':advisorySource(data,id)?'data-advisory-source':null;
   return attribute?`<button class="text-button" type="button" ${attribute}="${e(id)}">Source ${index+1} ↗</button>`:`<span class="small-note">Source ${index+1} · unavailable in the current view</span>`;
 }
-function replyUsage(model) {
+export function renderConversationSources(data,ids=[]) {
+  return ids.length?`<div class="chat-sources">${ids.map((id,index)=>conversationSource(data,id,index)).join('')}</div>`:'';
+}
+export function replyUsage(model) {
   if(model?.not_sent===true)return 'No provider request';
   if(model?.input_units==null&&model?.output_units==null)return 'Usage not reported';
   const component=(value,name,direction)=>{
@@ -195,10 +199,10 @@ function replyUsage(model) {
   };
   return component(model?.input_units,'Input','in')+' · '+component(model?.output_units,'Output','out');
 }
-function replyMetadata(turn) {
+export function replyMetadata(turn,{missingUsage='Usage not reported'}={}) {
   const model=turn.model?.model_id||turn.model?.label||'Language assistance';
   const modelName=/k2/i.test(model)?'K2 Horizon':model;
-  const usage=replyUsage(turn.model);
+  const usage=turn.model?replyUsage(turn.model):missingUsage;
   return `<span class="chat-usage">${e(usage)}</span><time datetime="${e(turn.created_at||'')}" title="${e(conversationTime(turn.created_at))}">${e(conversationTime(turn.created_at))}</time><span class="chat-model" title="${e(model)}">${e(modelName)}</span>`;
 }
 export function renderAgentConversation(data,stage,health={},supplierId=null,values={}) {
@@ -211,7 +215,7 @@ export function renderAgentConversation(data,stage,health={},supplierId=null,val
     const supplier=turn.supplier_id?(data.suppliers.find(s=>s.id===turn.supplier_id)?.name||'Supplier'):'';
     const buyer=renderMessage(stage,values,formatReply(turn.message),{buyer:true,label:'You'+(supplier?' · '+supplier:''),metadata:supplier?`<span>About ${e(supplier)}</span>`:'',key:key+'-buyer'});
     if(turn.status==='pending'&&requestIsActive(turn)&&!stopped)return buyer+renderPending(replyWork,stage,values);
-    const body=turn.status==='pending'?'<p class="small-note">This saved request has no current reply. Check the case before sending it again.</p>':turn.status==='failed'?`<p class="inline-error">${e(conversationFailure(turn))}</p>`:`${formatReply(turn.reply)}${(turn.source_ids||[]).length?`<div class="chat-sources">${turn.source_ids.map((id,index)=>conversationSource(data,id,index)).join('')}</div>`:''}${turn.is_stale?'<small>Earlier context · review current records before relying on this reply.</small>':''}`;
+    const body=turn.status==='pending'?'<p class="small-note">This saved request has no current reply. Check the case before sending it again.</p>':turn.status==='failed'?`<p class="inline-error">${e(conversationFailure(turn))}</p>`:`${formatReply(turn.reply)}${renderConversationSources(data,turn.source_ids||[])}${turn.is_stale?'<small>Earlier context · review current records before relying on this reply.</small>':''}`;
     return buyer+renderMessage(stage,values,body,{key:key+'-'+turn.status,status:turn.status==='failed'?'failed':turn.status==='pending'?'interrupted':'',metadata:turn.status!=='pending'?replyMetadata(turn):''});
   }).join('');
   return `<section class="specialist-conversation" aria-label="Agent conversation">${renderConversationHeading(stage)}<div id="agent-conversation-scroll" class="conversation-messages" role="region" aria-label="Saved conversation" tabindex="0">${turns.length?messages:`${renderMessage(stage,values,formatReply(data.description),{buyer:true,label:'Your saved request',key:stage+'-saved-request'})}<div class="conversation-empty"><h3>${e(startQuestions[stage])}</h3><p>Add what you know, ask a question, or use the work beside this conversation.</p></div>`}<div id="agent-pending" hidden></div></div><div class="agent-composer-dock">${renderAssistanceStatus(readiness)}<form id="agent-conversation-form" data-agent="${stage}" data-supplier="${e(supplierId||'')}" class="agent-composer"><label class="sr-only" for="specialist-message">Message ${e(AGENTS.find(a=>a.stage===stage).name)}</label>${renderChatInput({id:'specialist-message',placeholder:setupBlocked?'Write a draft while setup is reviewed…':'Message this agent…',disabled:blocked,sendDisabled:blocked||setupBlocked})}<div class="agent-composer-footer"><span>${pending?'Request in progress':stopped?'Saved conversation · work stopped':''}</span><span class="message-budget">${turns.length} / 20</span></div><p class="form-error" role="alert" hidden></p></form></div></section>`;

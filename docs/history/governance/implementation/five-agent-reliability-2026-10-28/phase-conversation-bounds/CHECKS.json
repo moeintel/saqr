@@ -1,0 +1,47 @@
+{
+  "scope": "Offline source/test implementation only; no provider or native operations",
+  "initial_bound_and_goal_intake_run": {
+    "passed": 80,
+    "failed": 0,
+    "seconds": "41.30",
+    "note": "Before adding the atomic capacity-race test"
+  },
+  "combined_compatibility_run": {
+    "passed": 242,
+    "failed": 1,
+    "seconds": "103.24",
+    "log": "focused-tests.log",
+    "note": "Only the original nested-write race fixture failed; product source unchanged, fixture corrected at actual post-commit boundary"
+  },
+  "corrected_race_targeted_run": {
+    "passed": 4,
+    "failed": 0,
+    "seconds": "1.04",
+    "note": "One corrected race regression plus three helper cases"
+  },
+  "final_profile_module_run": {
+    "passed": 58,
+    "failed": 0,
+    "seconds": "27.98",
+    "log": "focused-final-tests.log",
+    "new_profile_cases": 55,
+    "helper_cases": 3
+  },
+  "warning": "Existing Starlette/httpx TestClient deprecation",
+  "python_ast_parse": {
+    "exit_code": 0,
+    "paths": 10
+  },
+  "active_scoped_git_diff_check": {
+    "exit_code": 0
+  },
+  "before_exact": true,
+  "before_paths": 9,
+  "after_exact": true,
+  "after_paths": 10,
+  "before_manifest_sha256": "73345347588823d759b199c4c339cebf4e28d248d49c99c654bb732dbbb3a162",
+  "after_manifest_sha256": "68c7ab4e0818eef8b1afe971b04ecf9158cf0f909e5ba43578f554e1d88695d8",
+  "patch_sha256": "50c359b2c7259da8d056a41844c2083a66821be290231b1a3a8c277f446c9619",
+  "full_suite": "Parent coordinates after frozen integration; not claimed here",
+  "native_activation_or_walkthrough": "None in this phase; parent coordinates separately"
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-10-28",
+  "scope": "Final preparation-v6, Brief-advisory-v4 and generic-advisory-v4 source contracts before advisory-v4 native activation",
+  "reviewers": ["audit_core_controls", "audit_proposal_claims"],
+  "actionable_findings": 0,
+  "verified": [
+    "Final frozen phase source hashes match",
+    "Exact title derivative is routed only when requested; native title fallback remains separate",
+    "Prompt and schema share the same exact current citation pool",
+    "Empty citations remain valid for unsupported general advice; unknown and duplicate citations are rejected",
+    "Brief advisory retains 4096 output tokens, 120 seconds and low reasoning effort; generic advice retains 1024 output tokens and 35 seconds",
+    "Complete schema and output cap reach admission, cost and capacity checks",
+    "Proposed changes are never applied automatically; native publication guards remain"
+  ],
+  "earlier_review": "INDEPENDENT-REVIEW.json covers the initial finite-bound and generic-citation phase only, before the later Brief wire successors.",
+  "native_mutations": 0,
+  "provider_calls": 0,
+  "independent_research_quality_evidence": false
+}

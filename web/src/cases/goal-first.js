@@ -45,16 +45,17 @@ export function renderGoalWorkspace(data,options={}) {
   return renderBriefChat(data,goalStatus(data),options);
 }
 
-export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,isBusy,isDirty,setBusy,onClean,onCreated,onEditing,onWork=()=>{}}) {
+export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,isBusy,isDirty,setBusy,onClean,onCreated,onEditing,onWork=()=>{},onSourceIntent=()=>{}}) {
   const editor=document.createElement('section');
   editor.id='goal-case-editor';
   editor.className='goal-dialog goal-inline-editor';editor.hidden=true;editor.tabIndex=-1;editor.setAttribute('role','region');editor.setAttribute('aria-label','Sourcing case details');
   let editorReturn=null,editorOwnsDirty=false,editorScroll=null;
-  function showEditor(inChat=false){
+  function showEditor(inChat=false,focus=true){
     const main=document.querySelector('[data-goal-workspace] .goal-main');
     if(!main)return;
     const thread=main.querySelector('#goal-thread-scroll'),composer=main.querySelector('#goal-chat-form');
     if(!thread)return;
+    if(focus)onSourceIntent();
     if(editor.hidden){editorReturn=document.activeElement;if(thread)editorScroll={top:thread.scrollTop,atEnd:thread.scrollHeight-thread.scrollTop-thread.clientHeight<30,pageY:globalThis.window?.scrollY};}
     // Switch views without replacing the chat or its unsent inputs.
     thread.after(editor);thread.hidden=!inChat;if(composer)composer.hidden=true;
@@ -66,14 +67,15 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     onEditing?.(editorOwnsDirty);
     const details=main.closest('[data-goal-workspace]')?.querySelector('[data-goal-action="details"]');
     if(inChat)details?.removeAttribute('aria-current');else details?.setAttribute('aria-current','page');
-    editor.scrollTop=0;editor.focus({preventScroll:true});
-    if(!inChat){
+    if(focus){editor.scrollTop=0;editor.focus({preventScroll:true});}
+    if(focus&&!inChat){
       const top=editor.getBoundingClientRect?.().top,headerBottom=document.querySelector('#workspace-header')?.getBoundingClientRect?.().bottom||0;
       if(Number.isFinite(top))globalThis.window?.scrollTo(0,Math.max(0,(globalThis.window?.scrollY||0)+top-headerBottom-12));
     }
   }
   function closeEditor(){
     if(editor.hidden)return;
+    onSourceIntent();
     const main=editor.closest('.goal-main'),thread=main?.querySelector('#goal-thread-scroll'),composer=main?.querySelector('#goal-chat-form');
     editor.hidden=true;if(thread)thread.hidden=false;if(composer)composer.hidden=false;
     if(main)main.dataset.goalView='chat';
@@ -83,6 +85,13 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     if(thread&&editorScroll)thread.scrollTop=editorScroll.atEnd?thread.scrollHeight:editorScroll.top;
     if(Number.isFinite(editorScroll?.pageY))globalThis.window?.scrollTo(0,editorScroll.pageY);
     if(editorReturn?.isConnected)editorReturn.focus({preventScroll:true});
+  }
+  function inspectSource(html,trigger,focus=true){
+    if(!document.querySelector('[data-goal-workspace] .goal-main'))return false;
+    if(!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before reviewing this source.');return true;}
+    editor.innerHTML=`<header><button type="button" class="text-button" data-goal-editor-close aria-label="Back to chat">← Back to chat</button></header>${html}`;
+    showEditor(false,focus);if(focus&&trigger)editorReturn=trigger;
+    return true;
   }
 
   let startKey=key(),savedId=null,entrySignature=null,uploadResults=[],activeFact=null,editorBasis=null;
@@ -168,7 +177,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     event.stopPropagation();
     if(event.target.closest('[data-goal-conflict]')){try{await reviewConflict(event.target.closest('form'));}catch(error){fail(error,editor);}return;}
     if(event.target.closest('[data-goal-editor-close]')){closeEditor();return;}
-    if(event.target.closest('[data-goal-action],[data-goal-view],[data-goal-fact],[data-goal-source]')){await click(event);return;}
+    if(event.target.closest('button[data-goal-action],button[data-goal-view],button[data-goal-fact],button[data-goal-source]')){await click(event);return;}
     if(event.target.closest('[data-goal-remove-fact]')){
       const data=editorBasis||current(),g=data.goal_first,facts=patchFacts(g).filter(f=>f.id!==activeFact.id);
       try{await api.patchGoal(data.id,{...payload(g),facts,questions:patchQuestions(g,facts)});closeEditor();await refresh();}catch(error){fail(error,editor);}
@@ -261,8 +270,9 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
   }
   async function click(event){
     if(event.target.closest('[data-goal-conflict]')){await reviewConflict(event.target.closest('form'));return true;}
-    const button=event.target.closest('[data-goal-action],[data-goal-view],[data-goal-fact],[data-goal-source],[data-goal-proposal],[data-goal-reply]');if(!button)return false;
+    const button=event.target.closest('button[data-goal-action],button[data-goal-view],button[data-goal-fact],button[data-goal-source],button[data-goal-proposal],button[data-goal-reply]');if(!button)return false;
     const data=current(),g=data.goal_first;
+    if(button.dataset.goalAction==='ai-status'&&!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before reviewing AI status.');return true;}
     if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalSource||button.dataset.goalProposal||['details','add-fact','limits','scope','recover','review-prepare'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
     if(button.dataset.goalAction==='ai-status'){editor.innerHTML=`<header><h2>AI assistance</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close AI status">×</button></header><p>${e((data.ai_assistance||data.brief_assistance)?.label||'Current case setup')}</p>${(data.ai_assistance?.blockers||[]).map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join('')}<p>Each preparation or reply checks current data permission, allowance and runtime capacity. Review a pending request in the conversation to continue it.</p>`;showEditor();return true;}
     if(button.dataset.goalAction==='details'){editor.innerHTML=renderBriefDetails(data,goalStatus(data));showEditor();return true;}
@@ -296,5 +306,5 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     });return true;
   }
   const change=event=>{if(event.target.name==='fact'&&event.target.form?.id==='goal-confirm-form')updateRequirementReview(event.target.form,current());};
-  return {start,submit,click,change,closeEditor,reviewLimits,clear(){closeEditor();editor.innerHTML='';startKey=key();savedId=null;entrySignature=null;uploadResults=[];activeFact=null;editorBasis=null;fileKeys.clear();}};
+  return {start,submit,click,change,closeEditor,inspectSource,reviewLimits,clear(){closeEditor();editor.innerHTML='';startKey=key();savedId=null;entrySignature=null;uploadResults=[];activeFact=null;editorBasis=null;fileKeys.clear();}};
 }

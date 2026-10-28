@@ -1,0 +1,43 @@
+{
+  "activated_at": "2026-10-28T01:52:12.085189+00:00",
+  "baseline_runtime": 162,
+  "stopped_runtime": 166,
+  "readiness_runtime": 167,
+  "runtime": 168,
+  "state": "accepting",
+  "config": 12,
+  "schema": "034_goal_first_controls",
+  "source_pins": 160,
+  "model_rows_preserved": 231,
+  "budget_rows_preserved": 264,
+  "receipt_catalog_entries_preserved": 193,
+  "model_linked_receipt_files_preserved": 192,
+  "unknown_usage_rows_preserved": 42,
+  "backup_and_restore_integrity": "ok",
+  "genuine_prior_owner_exits": 3,
+  "services_verified": 3,
+  "records_exact_before_resume": true,
+  "live_actions": "disabled",
+  "schema_or_configuration_change": false,
+  "provider_probe": false,
+  "software_checks": {
+    "backend_passed": 2514,
+    "web_passed": 975,
+    "documentation_passed": 25,
+    "syntax_exit": 0,
+    "build_exit": 0
+  },
+  "proof_sha256": {
+    "EXECUTION-REVIEW.json": "71c32d6fa87acc3b2a0006079d9ef351f690f872daf2344d3ed832d85cd5866b",
+    "CHECKS.json": "ec3e56fe0aa93e5d4fb95806ba0f60b9ae73cacce06c493d9fb7e550136545fa",
+    "STOPPED.json": "bf7e17a35eaf09d117f810c890aa4194984bf68337849c1a15da4342525e6710",
+    "activation-backup/INTEGRITY.json": "9665008848ef5c2871f81e4512b2072602ce36d1f36b88cd9103685cc563b695",
+    "POST-START-READINESS.json": "02fd44523bfba512a68fc14a93d5bb3050b0daf20b5024917d38ffbeae85146e",
+    "RESUMED.json": "a4aa6a8f9bdf02aa3da40b16d944552816b1340f55c000333297dd390eefbd94",
+    "runtime-source-manifest.json": "69408aa913faa4f54e505e8159b10c929b6e6b5f435ef504010b033739165bdd",
+    "baseline/BASELINE.json": "dbc0dca729e41d7256913943d3a0c22a4784dcdee6564a503eabb090341b6d38",
+    "baseline/RECEIPTS.json": "03bfbfb8e292c815512a8b4ac57d8680f6816214b553be4fb5307608d57bf607"
+  },
+  "trial_complete": false,
+  "scope": "Completed historical local activation milestone only. Subsequent model outcomes and explicit window changes are recorded separately; local health does not prove provider completion or reliability."
+}

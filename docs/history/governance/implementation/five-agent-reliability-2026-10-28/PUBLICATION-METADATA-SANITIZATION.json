@@ -1,0 +1,23 @@
+{
+  "purpose": "Remove three absolute private custody locations from new publication metadata; retain all observed results and evidence hashes. Original editions retained privately. No source or native behavior change.",
+  "changes": [
+    {
+      "file": "LOCAL-ACTIVATION.json",
+      "removed_field": "private_evidence_root",
+      "before_sha256": "94ac41e651dd795a86ae4a5df9e0946a252d55d5e11baee52eb9424a772543e0",
+      "after_sha256": "6ad8170981266a50eb2a874496069a840b66737cd4828d4c2046fe560cd5b5cc"
+    },
+    {
+      "file": "LOCAL-ACTIVATION-V6.json",
+      "removed_field": "private_evidence_root",
+      "before_sha256": "4ad33b3c99d967f20d60f4e3f95b4cd92d8b6a15785f986843044145e7ec4976",
+      "after_sha256": "97449211197f5a0271aeec0ae5179cabc068e173d2e2fb2be41177afcd9a96ae"
+    },
+    {
+      "file": "phase-connection-labels/ROOT-VISUAL-CHECK.json",
+      "removed_field": "screenshot_private_path",
+      "before_sha256": "5d04d2cd8da10326f338019b600148e390717dff60933f0bb66a8eaa123038b0",
+      "after_sha256": "9821e0753b90c6678c8c0436334a993261cac2793313fb20e3af6845da7431de"
+    }
+  ]
+}

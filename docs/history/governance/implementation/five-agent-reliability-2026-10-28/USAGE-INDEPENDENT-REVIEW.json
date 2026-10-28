@@ -1,0 +1,13 @@
+{
+  "reviewer": "audit_core_controls",
+  "read_only_review": true,
+  "backend_mapping": "Exact case, scope, origin, operation, task and agent; one row only; unchanged native count bounds and unsent proof",
+  "finding": "An earlier successful preparation caption could appear inside a later manually revised summary",
+  "resolution": "Attach the caption to the summary only when saved preparation result and current draft versions match exactly; otherwise retain a separate compact earlier-preparation line",
+  "regressions": ["changed draft version", "empty saved result", "missing saved result"],
+  "independent_resolution_review": "resolved",
+  "remaining_concrete_issues": 0,
+  "health_recovery_review": "No additional blocker; fresh authenticated native runtime status proves configuration only, never provider readiness",
+  "native_writes": 0,
+  "provider_calls": 0
+}

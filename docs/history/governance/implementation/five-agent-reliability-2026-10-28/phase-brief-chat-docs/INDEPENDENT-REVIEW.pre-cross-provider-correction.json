@@ -1,0 +1,20 @@
+{
+  "date": "2026-10-28",
+  "mode": "independent read-only review; only this separate review artifact written",
+  "representation_hashes": {
+    "docs/architecture.md": "6034847f0e31b5b41dcbb60b24bc358768bedd563bfc5c421a6278db9e6795d1",
+    "docs/runbook.md": "b5554f64735c2f4567e2edb974725d4d7f058e57aebd38e9510b0b083bae2a8b",
+    "web/src/agents/guide-content.js": "4e4a18921e5ed7e1af9e1577c5204a49b75822656234655103b856acd54d6386"
+  },
+  "verification_scope_sha256": "f787a20ff5a32e8081fe02bcabe02a27d99da11fc072b5e54247a277ddc14aba",
+  "reviewed": [
+    "architecture, runbook and shared guide explicitly remove proposed_patch from ordinary Brief v6, including null",
+    "structured changes remain the existing explicit Prepare a revised proposal path inside the same conversation, with buyer confirmation",
+    "predecessors exactly match the prior phase current-source manifest; no dated source was rewritten",
+    "the retained v5 cap failure is described as 4030 input /32768 output /32768 reasoning with no final answer, without claiming a proven cause",
+    "nine retained requests plus five deliberate new requests fit the revised 14 overall /8 whiteboard plan; native allowances and holds remain unchanged",
+    "failure, pending or uncertainty stops dependent dispatch; no automatic replay or replacement case bypass"
+  ],
+  "actionable_findings": [],
+  "limits": "This review is not a full-suite result, runtime readiness proof, provider reliability claim or completed five-agent trial. Core final test/source freeze and root checks/activation remain separate."
+}

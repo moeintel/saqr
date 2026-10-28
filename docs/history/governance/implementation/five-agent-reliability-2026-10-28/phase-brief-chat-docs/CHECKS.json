@@ -1,0 +1,19 @@
+{
+  "web": {
+    "passed": 957,
+    "failed": 0,
+    "log_sha256": "71760ebb845a74aa78ae8dac4b0c44938b2a62e707d669efc006e373cbd0cf84"
+  },
+  "syntax": 0,
+  "build": 0,
+  "backend_documentation": {
+    "passed": 25,
+    "failed": 0,
+    "warnings": 1,
+    "seconds": 8.18,
+    "log_sha256": "cb0df0b400189480a3d0c2fd5b276bbffb817ec9c57f988b5066f01737af20fa"
+  },
+  "built_shared_guide_matches": true,
+  "native_changes": false,
+  "invocation_note": "Initial proof script referenced a nonexistent dist/src path and exited without writing; corrected to actual dist/agents output."
+}

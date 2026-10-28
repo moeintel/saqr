@@ -1,0 +1,35 @@
+{
+  "backend_exit": 0,
+  "web_exit": 0,
+  "web_syntax_exit": 0,
+  "build_exit": 0,
+  "docs_exit": 0,
+  "backend_passed": 2429,
+  "web_passed": 957,
+  "docs_passed": 25,
+  "backend_seconds": 908.23,
+  "warnings": 3,
+  "logs": {
+    "backend": {
+      "path": "/tmp/saqr-brief-chat-v6-backend-full.log",
+      "sha256": "f119c094fbd767fb25b5be2400661475c188b9b2a9e05c876a8879d7e2b1d1f3"
+    },
+    "web": {
+      "path": "/tmp/saqr-brief-v6-web.log",
+      "sha256": "71760ebb845a74aa78ae8dac4b0c44938b2a62e707d669efc006e373cbd0cf84"
+    },
+    "syntax": {
+      "path": "/tmp/saqr-brief-v6-web-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "build": {
+      "path": "/tmp/saqr-brief-v6-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "docs": {
+      "path": "/tmp/saqr-brief-v6-docs.log",
+      "sha256": "cb0df0b400189480a3d0c2fd5b276bbffb817ec9c57f988b5066f01737af20fa"
+    }
+  },
+  "scope": "Frozen Briefv6 compact-contract successor plus all earlier source/UI fixes. Final architecture wording correction is also covered by the full backend suite. Native outcomes recorded separately."
+}

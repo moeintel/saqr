@@ -1,0 +1,11 @@
+# Research intake / generic advisory guide synchronization · executed
+
+Independently reviewed the core agent’s frozen Research intake v3-fact-roles/title and generic advisory v5/title successors; no actionable contract regression was found. Architecture, runbook and the shared native agent guide now describe their exact role/task/provider/version selection, canonical JSON syntax, terminal usage, unchanged finite bounds and native validation. Brief preparation v6/advisory v4 and Research draft/review protocols remain unchanged.
+
+Research retains its builder’s low reasoning with the existing IFM 32,768-output-token / 60-second allowance (generic/replay 1,800 / 30); required detail roles and exact buyer value/passages still apply to retained v2 and new v3. Generic advisory retains 1,024 / 35, selects low only in its exact new IFM branch and validates the complete substantive reply/citation contract. Only requested display-title metadata retains its dedicated native fallback. Unknown/duplicate sources, unexpected fields and malformed answers remain rejected. Missing usage stays unknown. No source permission, allowance reset, automatic retry or native action follows from changing a transport.
+
+The current guides make no claim that this identifies the unretained body/cause of the earlier HTTP error or proves reliable provider output. Actual native results and release/evaluation limits remain owned by implementation-status and root’s final report. [INDEPENDENT-REVIEW.json](INDEPENDENT-REVIEW.json) records the bounded source/test review separately from core’s own test executions.
+
+Focused synchronization checks passed **11 frontend guide/document tests** and **25 backend document-navigation tests**, with one existing Starlette warning. Guide syntax, build, scoped diff and all three predecessor hashes pass. Exact commands/log hashes, final source hashes and the checkpoint-to-final patch are retained here. No extra full suite was run by this agent.
+
+Only the three approved current representations changed. No root report/status, production contract/test, native/browser/provider operation, restart, live collection, supplier contact, purchase, private sharing, deployment, proposal/method/assessment/lock revision or export was performed by this agent.

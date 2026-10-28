@@ -1,0 +1,47 @@
+{
+  "case": "PR-043 synthetic whiteboard example",
+  "observed_before_v6": true,
+  "runtime": 156,
+  "native_changes": false,
+  "outcomes": [
+    {
+      "id": "model_a0ead51a71474347",
+      "task": "intake",
+      "agent": "brief",
+      "prompt_version": "goal-first-brief-v6",
+      "status": "succeeded",
+      "usage_state": "reported",
+      "input_units": 1715,
+      "output_units": 4040,
+      "reasoning_units": null,
+      "usage_receipt_sha256": "54859b7d3709a37e7dbb448183b8aedd130919eb600d4c4786f8c58418630785"
+    },
+    {
+      "id": "model_7004210e33024e9e",
+      "task": "agent_conversation",
+      "agent": "brief",
+      "prompt_version": "goal-first-brief-conversation-v4",
+      "status": "failed",
+      "usage_state": "reported",
+      "input_units": 3953,
+      "output_units": 4096,
+      "reasoning_units": 4096,
+      "usage_receipt_sha256": "feb43269f697fef57503a8012295029d8fefc5d79bfa0f28f7bb6d36d1fa1493"
+    },
+    {
+      "id": "model_7bdbc328651248be",
+      "task": "agent_conversation",
+      "agent": "brief",
+      "prompt_version": "goal-first-brief-conversation-v5",
+      "status": "failed",
+      "usage_state": "reported",
+      "input_units": 4030,
+      "output_units": 32768,
+      "reasoning_units": 32768,
+      "usage_receipt_sha256": "0c96e827707b888d4597d8c3b2a864037f62037f3576960eec1f3c1ec0c31bce"
+    }
+  ],
+  "conclusion": "A larger cap alone failed: v4 exhausted4096 and v5 exhausted32768 output, both entirely reported as reasoning. No final answer applied. Cause not established. Existing preparation and confirmed requirements preserved; new chat-only contract is independently reviewed before one deliberate successor attempt.",
+  "unknown_usage_reinterpreted": false,
+  "live_actions": "disabled"
+}

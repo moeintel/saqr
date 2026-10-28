@@ -1,0 +1,34 @@
+{
+  "backend_exit": 0,
+  "web_exit": 0,
+  "web_syntax_exit": 0,
+  "build_exit": 0,
+  "docs_exit": 0,
+  "backend_passed": 2290,
+  "web_passed": 900,
+  "docs_passed": 25,
+  "backend_seconds": 805.28,
+  "logs": {
+    "backend": {
+      "path": "/tmp/saqr-reliability-advisory-v4-backend.log",
+      "sha256": "eb943a11b2be638a88ca86822c7144a07b2326411a4e6055877a2add06026d0e"
+    },
+    "syntax": {
+      "path": "/tmp/saqr-reliability-advisory-v4-web-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "build": {
+      "path": "/tmp/saqr-reliability-advisory-v4-web-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "docs": {
+      "path": "/tmp/saqr-advisory-sync-docs.log",
+      "sha256": "e916104efefde912c1c6bb6cde618e247979e580cbbfba5986fdf894397b8334"
+    }
+  },
+  "web_result": {
+    "path": "docs/history/governance/implementation/five-agent-reliability-2026-10-28/FINAL-WEB-RESULT.json",
+    "sha256": "92d29ae15bcc7b0b967b0164892b5455b40e3f6bcbf2ebf9fe0fc726d450e3fe",
+    "capture": "Exact terminal TAP summary from completed tool result; full web output was truncated."
+  }
+}

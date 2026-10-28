@@ -1,0 +1,84 @@
+{
+  "reviewer": "audit_proposal_claims",
+  "scope": "Independent exact proof and arithmetic review before final active report/status synchronization. Parent independently reviewed and approved the written final documents before freeze.",
+  "findings": [],
+  "proofs": [
+    {
+      "proof_label": "SUMMARY.json",
+      "sha256": "2bdfc7921a4e76ec59fa9268baed6cafe5a96312731c4e8dc1afaf69a7884ece",
+      "exact_executed_proof_match": true
+    },
+    {
+      "proof_label": "PRESERVATION.json",
+      "sha256": "e0815b336b2f74a525ae69b4dd590cfd814a56ba7fd6e53679b42cc3822aee9a",
+      "exact_executed_proof_match": true
+    },
+    {
+      "proof_label": "RECEIPT-PRESERVATION.json",
+      "sha256": "93445a63b829da378499ad097fe6ab7cf3ca04446f35a5a862960b70fe2e8c9a",
+      "exact_executed_proof_match": true
+    },
+    {
+      "proof_label": "CONTROLS.json",
+      "sha256": "5a54f85f66a7438408827a17dc1fa4f8f16990c924502cd2d35cea21affd0d95",
+      "exact_executed_proof_match": true
+    },
+    {
+      "proof_label": "FRESH-MODEL-USAGE.json",
+      "sha256": "fc3904f2ddd00ae17df4067380baaa0290a89032357c03281efee9aec4210a13",
+      "exact_executed_proof_match": true
+    },
+    {
+      "proof_label": "FRESH-BUDGETS.json",
+      "sha256": "4fa7b937b34e189f4947e25835afd66b4858ae7c6b517aa20d8d7bbcef7703af",
+      "exact_executed_proof_match": true
+    },
+    {
+      "proof_label": "CONVERSATIONS.json",
+      "sha256": "c67aa3100d10193fde5237587b817e5f918a52c75e9ced3ddf1de09d174ec287",
+      "exact_executed_proof_match": true
+    },
+    {
+      "proof_label": "NATIVE-OUTCOMES.json",
+      "sha256": "660c5d1f79ef3fe2b7b2099d11f4e2938df76084f5754c75ebcd46eb929b79cd",
+      "exact_executed_proof_match": true
+    },
+    {
+      "proof_label": "SNAPSHOT-INTEGRITY.json",
+      "sha256": "a3c9f31e1ec3b3992d2debe5afef7c6aacd98ba865ff675b11b60a273760ffa0",
+      "exact_executed_proof_match": true
+    },
+    {
+      "proof_label": "latest-successor-custody-summary",
+      "sha256": "f31dac1d4140ca39727cc6715cd2f132dd20f0109531a2d806dad4d17ee1714a",
+      "exact_executed_proof_match": true
+    }
+  ],
+  "final_native_projection_sha256": "022bf41c7b671fde9932c616635fcdcd8a31713b1cbbdfbe6834d0353fa77014",
+  "final_browser_projection_sha256": "d4958300eac09a865635d53b182345276ed497373fbc14bb7a3b3d3660718dea",
+  "reported_subtotal": {
+    "input": 37920,
+    "output": 152773,
+    "sum": 190693,
+    "unknown_attempts_excluded": 1
+  },
+  "fresh_case": {
+    "attempts": 10,
+    "succeeded": 6,
+    "failed": 4,
+    "reported": 10,
+    "input": 25250,
+    "output": 112583
+  },
+  "latest_original_unknown_rows_preserved": 42,
+  "limitations_retained": [
+    "Research prepared; search not started",
+    "No supplier-backed qualification or real quotation evaluation",
+    "Outreach wording remains chat only; zero supplier messages/outbox",
+    "No native preparation-v7 or Brief-chat-v7 success claim",
+    "Prior high-effort failure prevents causal guarantee",
+    "Two diagnostic uncertain budgets remain held",
+    "Configured charges are not provider invoice evidence",
+    "Source publication pending final delivery; deployment disabled"
+  ]
+}

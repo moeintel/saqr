@@ -145,8 +145,12 @@ class OpenAICompatibleProvider:
         self.api_key = api_key
         self.model_id = model_id
         self.timeout_seconds = timeout_seconds
+        self.brief_preparation_output_tokens = 32768 if model_id.casefold().startswith('ifm/k2-horizon') else 4096
+        self.brief_preparation_reasoning_effort = 'high' if model_id.casefold().startswith('ifm/k2-horizon') else 'low'
+        self.conversation_profile = ({'max_output_tokens': 32768, 'timeout_seconds': 120, 'reasoning_effort': 'high'}
+            if model_id.casefold().startswith('ifm/k2-horizon') else {})
         self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,'review_timeout_seconds':180,'direct_review_prompt_bytes':64000,
-            'units_per_request':48000,'reasoning_effort':'high','draft_reasoning_effort':'low',
+            'units_per_request':48000,'reasoning_effort':'high','intake_reasoning_effort':'high','draft_reasoning_effort':'low',
             'review_reasoning_effort':'low','streaming':True,'session_routing':True,
             'response_format':'none','schema_validation':'local','draft_wire_format':draft_records.VERSION,'review_wire_format':REVIEW_ALIAS_VERSION,'constrained':True}
             if model_id.casefold().startswith('ifm/k2-horizon') else {})
@@ -160,18 +164,36 @@ class OpenAICompatibleProvider:
         # local, using the same bounded stream transport as research.
         return bool(self.research_protocol) and (
             request.task in {'research_plan','research_review'} or
+            self._research_intake_json_request(request) or
+            self._research_intake_schema_request(request) or
+            self._generic_advisory_json_request(request) or
             request.agent == 'brief' and (
-                request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4'} or
-                request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v1','goal-first-brief-conversation-v2','goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1'}))
+                request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4','goal-first-brief-v5','goal-first-brief-v6','goal-first-brief-v7'} or
+                request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v1','goal-first-brief-conversation-v2','goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1'}))
+
+    def _research_intake_json_request(self, request):
+        return bool(self.research_protocol) and request.task == 'research_intake' and request.agent == 'research' and request.prompt_version in {
+            'research-intake-v3-fact-roles', 'research-intake-v3-fact-roles-title-v1'}
+
+    def _research_intake_schema_request(self, request):
+        return bool(self.research_protocol) and request.task == 'research_intake' and request.agent == 'research' and request.prompt_version in {
+            'research-intake-v4-fact-roles', 'research-intake-v4-fact-roles-title-v1',
+            'research-intake-v5-fact-roles', 'research-intake-v5-fact-roles-title-v1'}
+
+    def _generic_advisory_json_request(self, request):
+        return bool(self.research_protocol) and request.task == 'agent_conversation' and request.agent in {
+            'brief', 'qualification', 'outreach', 'comparison'} and request.prompt_version in {
+            'agent-conversation-v5', 'agent-conversation-v5-title-v1', 'agent-conversation-v6', 'agent-conversation-v6-title-v1',
+            'agent-conversation-v7', 'agent-conversation-v7-title-v1'}
 
     def _brief_json_request(self, request):
         return bool(self.research_protocol) and request.agent == 'brief' and (
-            request.task == 'intake' and request.prompt_version == 'goal-first-brief-v3' or
-            request.task == 'agent_conversation' and request.prompt_version == 'goal-first-brief-conversation-v2')
+            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7'} or
+            request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v2','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1'})
 
     def _brief_records_request(self, request):
         return bool(self.research_protocol) and request.agent == 'brief' and (
-            request.task == 'intake' and request.prompt_version == 'goal-first-brief-v4' or
+            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v4','goal-first-brief-v5'} or
             request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1'})
 
     def request_body(self, request):
@@ -256,12 +278,22 @@ class OpenAICompatibleProvider:
                         raise ModelUnavailable('Invalid native Brief record contract; no request was sent.',attribution={'not_sent':True}) from exc
                     body['stream_options']={'include_usage':True}
                     body.pop('response_format')
-                elif self._brief_json_request(request):
+                elif self._research_intake_schema_request(request):
+                    body['response_format']={'type':'json_schema','json_schema':{
+                        'name':'saqr_response','strict':True,'schema':schema}}
+                    body['stream_options']={'include_usage':True}
+                elif self._brief_json_request(request) or self._research_intake_json_request(request) or self._generic_advisory_json_request(request):
                     # Constrain final-answer syntax, not the recursive native
                     # schema or reasoning channel. Request the terminal usage
                     # event explicitly; absent totals still remain unknown.
                     body['response_format']={'type':'json_object'}
                     body['stream_options']={'include_usage':True}
+                    if self._generic_advisory_json_request(request) and request.prompt_version in {
+                            'agent-conversation-v5','agent-conversation-v5-title-v1',
+                            'agent-conversation-v6','agent-conversation-v6-title-v1'}:
+                        # Preserve the exact predecessor wire; new requests
+                        # already bind their supported effort before admission.
+                        body['chat_template_kwargs']={'reasoning_effort':'low'}
                 else:
                     body.pop('response_format')
             else:
@@ -415,7 +447,13 @@ class OpenAICompatibleProvider:
             if not isinstance(content, dict):
                 raise TypeError('Structured response must be an object')
             if self._local_schema_request(request):
-                _local_response_schema(request.response_schema).validate(content)
+                schema, substantive = request.response_schema, content
+                if self._generic_advisory_json_request(request) and 'conversation_title' in schema.get('properties', {}):
+                    # Requested display metadata retains its dedicated native fallback.
+                    schema = {**schema, 'properties': {k: v for k, v in schema['properties'].items() if k != 'conversation_title'},
+                              'required': [k for k in schema.get('required', []) if k != 'conversation_title']}
+                    substantive = {k: v for k, v in content.items() if k != 'conversation_title'}
+                _local_response_schema(schema).validate(substantive)
         except json.JSONDecodeError as exc:
             if self._local_schema_request(request):
                 error=failure('Configured model returned invalid JSON in its final answer')

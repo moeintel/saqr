@@ -1,0 +1,34 @@
+{
+  "backend_exit": 0,
+  "web_exit": 0,
+  "web_syntax_exit": 0,
+  "build_exit": 0,
+  "docs_exit": 0,
+  "backend_passed": 2403,
+  "web_passed": 957,
+  "docs_passed": 25,
+  "backend_seconds": 892.46,
+  "logs": {
+    "backend": {
+      "path": "/tmp/saqr-final-conversation-backend.log",
+      "sha256": "11f8a05069270954297db3f01b0ff007eeb1a0ceeee44f018cf6b65264114bc4"
+    },
+    "web": {
+      "path": "/tmp/saqr-source-editor-web.log",
+      "sha256": "ea6d4b410fab0cd028adb393e764844d1abe14bb832c179322ec0da7e2afd2a7"
+    },
+    "syntax": {
+      "path": "/tmp/saqr-source-editor-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "build": {
+      "path": "/tmp/saqr-source-editor-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "docs": {
+      "path": "/tmp/saqr-conversation-docs-backend.log",
+      "sha256": "4947f5d3e12d5fd327c26e970b50cda6a75a2bc28351049bf6a97d67a4be3c65"
+    }
+  },
+  "scope": "Full frozen conversation profile and source/editor custody candidate. Existing warnings retained. Later report-only changes receive focused documentation validation."
+}

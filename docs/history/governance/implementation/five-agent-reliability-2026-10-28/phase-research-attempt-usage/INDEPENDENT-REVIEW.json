@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-28",
+  "mode": "independent read-only source/test review; separate review artifact only",
+  "source_test_hashes": {
+    "web/src/agents/research.js": "f7883b08b7c6d4609b876c792540a9a951fc80fc7c5574b48ec65232610f3d55",
+    "web/tests/research-attempt-usage.test.js": "55774888d0f4541acf5e33917de562f5459faf9b9518efedbea3bbe550d0d96a"
+  },
+  "reviewed": [
+    "standalone caption describes latest native model action rather than attaching old counts to a current message or interpretation summary",
+    "same current case ID, nonempty action identity and exact model_call_id/result.model.attempt_id are required",
+    "latest invalid or withheld attribution never falls back to an older model action; later source reads do not replace model identity",
+    "queued/running Research or running actions suppress historical terminal usage",
+    "shared exact token formatter accepts native decimal strings without Number conversion; unknown/partial/malformed/zero components remain distinct",
+    "only native boolean not_sent=true permits No provider request",
+    "escaped action identifier and caption text expose no raw provider metadata",
+    "one existing caption row/style, same composer and no query/control/CSS/backend change"
+  ],
+  "test_review": "18 focused cases cover native failed-attempt string counts, latest identity, cross-case/invalid/withheld data, active states, partial/unknown/not_sent proof, beyond-JS-safe exact digits and malformed quantities/escaping. Source owner owns executions; no duplicate suite by reviewer.",
+  "actionable_findings": [],
+  "limits": "No native case read/browser/model request or accounting reconciliation by reviewer. Fullweb historic-input registry checks and actual UI observation remain separately owned."
+}

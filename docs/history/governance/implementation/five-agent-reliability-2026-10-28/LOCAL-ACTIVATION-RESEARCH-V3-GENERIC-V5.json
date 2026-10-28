@@ -1,0 +1,49 @@
+{
+  "date": "2026-10-28",
+  "runtime": 150,
+  "configuration": 12,
+  "schema": "034_goal_first_controls",
+  "schema_migration": false,
+  "state": "accepting",
+  "in_flight": 0,
+  "live_actions": "disabled",
+  "source_pins_verified": 160,
+  "services": [
+    "api",
+    "research",
+    "retrieval"
+  ],
+  "backup_restore_integrity": "passed",
+  "original_owner_exit_proofs_preserved": 3,
+  "model_rows_preserved": 226,
+  "budget_rows_preserved": 259,
+  "receipt_files_preserved": 188,
+  "unknown_usage_rows_preserved": 42,
+  "terminal_http400_capacity_reconciled": 1,
+  "new_native_billing_completion_evidence": 1,
+  "unknown_usage_inference": false,
+  "reservation_retained_units": 14552,
+  "original_research_row_preserved": true,
+  "original_research_deadline": "2026-10-27T23:59:29.578345+00:00",
+  "native_wake_effect": "Existing case current-state check was queued through the native evidence API; no case-delivery worker was started.",
+  "automatic_model_retries": 0,
+  "checks": {
+    "backend": 2348,
+    "web": 911,
+    "documentation": 25,
+    "syntax": "passed",
+    "build": "passed"
+  },
+  "limits": "Local activation and capacity recovery only. No collection, supplier message, purchase, private external sharing, deployment, price inference or allowance reset.",
+  "private_proof_hashes": {
+    "EXECUTION-REVIEW.json": "489e25311fd69a19f0289a596a9ce0a3666eba3b09efc95e4569df3cf8412d15",
+    "ROOT-HELPER-REVIEW.json": "3aeedfc7382ac75144b8ada0c1c3d9ed383f3468669be21c09b70dc0f94c88fb",
+    "STOPPED.json": "b6aaac53af128c59c6d6ff031c1550fe8c31e787758824da36c81890dcd36a9c",
+    "RECOVERY-EVIDENCE.json": "654d69429eb9fb2d0e248f21bd7613e215fd52f17ce4711d2b68f7bda2c6abcc",
+    "NATIVE-WAKE-EFFECTS.json": "058e31c2f61d4ad5794c6e14f504390965193369b0b889e5ed4a7602367f3f3d",
+    "RECOVERY.json": "c7d2224f15d5b740c925062090ff03ae2b74928ad3d17b33cd708974b38d2439",
+    "STARTED.json": "8be187a8ffa41c2df316f7e691f35d179a607e11073a699f72f7111a46a76b30",
+    "POST-START-READINESS.json": "2a77c94f997aac921d2c3c8cbebc1e587f9f8a7d15d36071ecb03c8995fc09e0",
+    "RESUMED.json": "25c9ffd686b102d367f96631268f022d1f9447659d6e8ac6b046ecbaa3967a1b"
+  }
+}

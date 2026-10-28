@@ -1,0 +1,38 @@
+{
+  "focused_passed": 60,
+  "focused_exit": 0,
+  "web_passed": 995,
+  "web_exit": 0,
+  "syntax_exit": 0,
+  "build_exit": 0,
+  "new_behavior_tests": 3,
+  "source_sha256": "f2b88a9abe7227818a54036e11ea045b8815186bd762b883f301fbf559da5392",
+  "dist_sha256": "f2b88a9abe7227818a54036e11ea045b8815186bd762b883f301fbf559da5392",
+  "source_dist_exact": true,
+  "logs": {
+    "focused": {
+      "path": "/tmp/saqr-final-header-copy-focused.log",
+      "sha256": "100d7d77cd0de0a0badba64bbc506a397cbec600d3e9d09b6174982cd0cc6631"
+    },
+    "check": {
+      "path": "/tmp/saqr-final-header-copy-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "web": {
+      "path": "/tmp/saqr-final-header-copy-web.log",
+      "sha256": "f6e7a1c204a2b2bf3e84ddfe7a7a7918aa34348049ffa57756dacfc3df1ac059"
+    },
+    "build": {
+      "path": "/tmp/saqr-final-header-copy-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "initial_stale_assertion": {
+      "path": "/tmp/saqr-final-header-copy-focused-initial.log",
+      "sha256": "53160ff66f95261e76605937c9075f23d4ca69bebb34b9e9cc430cc5751e167b"
+    }
+  },
+  "diff_check_exit": 0,
+  "initial_failure": "First focused59/60 failed one existing assertion expecting 1 need you. Updated only that exact expected copy to needs you, preserving all other assertions; final60/60 passes.",
+  "self_review": "Rechecked exact diff versus preserved predecessor: one cached existing attention count; conditional labels in same metric structure. Counts/classes/controls unchanged; all five roles and selected-case/lobby headers covered for0/1/2, inputs unchanged.",
+  "backend_native": "No backend edit or backend suite; parent backend2549 remains applicable. No browser/native/provider/runtime/model operation by this agent."
+}

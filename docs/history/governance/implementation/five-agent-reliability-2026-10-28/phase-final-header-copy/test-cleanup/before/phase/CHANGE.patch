@@ -1,0 +1,42 @@
+--- before/web/src/agents/workspace.js
++++ after/web/src/agents/workspace.js
+@@ -132,10 +132,11 @@
+ export function renderAgentLobby(cases,stage,values={},health={},{entry='lobby',controls='',caseOpen=false}={}) {
+   const agent=AGENTS.find(item=>item.stage===stage);if(!agent)return '';
+   const work=agentCaseWork(cases,stage);
++  const attention=work.filter(record=>record.state.tone==='attention').length;
+   const goalEntry=health.goal_first_entry===true;
+   const starter=goalEntry&&stage==='brief'?'':renderAgentNewConversation(stage);
+   const body=caseOpen?'<div id="agent-new-conversation-slot" hidden></div><div id="agent-open-case-slot" class="agent-open-case-slot"></div>':entry==='cases'?`<div id="agent-new-conversation-slot" hidden></div>${renderAgentCasePicker(cases,stage)}`:`<div id="agent-new-conversation-slot">${starter}</div>${entry==='new'?'':`<div class="agent-conversation-toolbar"><label class="agent-conversation-search">${renderFamilyIcon('search',{size:18})}<input id="agent-conversation-search" type="search" placeholder="Find a case in your work" aria-label="Find a case in your work"></label><span>Updated · UAE time</span></div><div class="agent-dashboard-grid"><div class="agent-saved-cases">${renderAgentSavedCases(cases,stage)}</div></div>`}`;
+-  return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>cases</dt><dd>${work.length}</dd></div><div><dt>need you</dt><dd>${work.filter(record=>record.state.tone==='attention').length}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${stage}" aria-controls="${goalEntry&&stage==='brief'?'sourcing-entry-workspace':caseOpen?'agent-new-conversation-slot':'agent-start-message'}">+ ${AGENT_TASKS[stage]}</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="command-agent-content" ${entry==='cases'?'aria-current="page"':''}>Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
++  return `<section class="agent-conversation-lobby" data-agent-stage="${stage}" aria-label="${e(agent.name)} dashboard"><div class="agent-lobby-masthead">${controls}<header class="agent-lobby-head"><div class="agent-lobby-title"><span class="workspace-role"><span class="agent-rail-number">${String(agentDisplayNumber(stage)).padStart(2,'0')}</span>Sourcing specialist · ${stepNames[stage]}</span><div class="agent-lobby-heading"><h2 id="agent-start-heading" tabindex="-1">${e(agent.name)}</h2>${agentHelp(`${stage}-purpose-help`,`About ${agent.name}`,agent.job)}</div><div class="agent-lobby-summary"><dl class="agent-lobby-metrics"><div><dt>${work.length===1?'case':'cases'}</dt><dd>${work.length}</dd></div><div><dt>${attention===1?'needs you':'need you'}</dt><dd>${attention}</dd></div><div><dt>working</dt><dd>${work.filter(record=>record.state.tone==='working').length}</dd></div></dl><div class="agent-lobby-actions"><button class="button button-primary" type="button" data-agent-new="${stage}" aria-controls="${goalEntry&&stage==='brief'?'sourcing-entry-workspace':caseOpen?'agent-new-conversation-slot':'agent-start-message'}">+ ${AGENT_TASKS[stage]}</button><button type="button" class="agent-existing-trigger" data-agent-existing="${stage}" aria-controls="command-agent-content" ${entry==='cases'?'aria-current="page"':''}>Use an existing case</button></div></div></div>${workspacePortrait(stage,values)}${renderSpecialistConnections(stage,health)}</header></div><div class="agent-lobby-sheet">${body}</div></section>`;
+ }
+ export function renderAgentPanel(cases, stage, values={}, caseOpen=false,entry='lobby',health={}) {
+   const agent=AGENTS.find(item=>item.stage===stage);
+--- before/web/tests/conversation-lobby.test.js
++++ after/web/tests/conversation-lobby.test.js
+@@ -7,6 +7,15 @@
+ import {renderResearch} from '../src/agents/research.js';
+ import {openWorkSection} from '../src/agents/working-sheet.js';
+ const data={id:'case',title:'Photography <brief>',description:'Two photographers',status:'active',updated_at:'2026-10-11T08:00:00Z',suppliers:[],documents:[],evidence:[],questions:[],activity:[],requirements:{requirements:[]},mandate:{allowed_actions:[]}};
++for(const count of [0,1,2])test(`shared agent header uses truthful singular/plural labels for ${count} cases and attention items`,()=>{
++ for(const {stage} of AGENTS)for(const caseOpen of [false,true]){
++  const cases=Array.from({length:count},(_,index)=>({...data,id:`case-${index}`,conversation_activity:{[stage]:{status:'failed',updated_at:data.updated_at}}}));
++  const before=JSON.stringify(cases),html=renderAgentLobby(cases,stage,{}, {},{caseOpen});
++  const metrics=html.match(/<dl class="agent-lobby-metrics">([\s\S]*?)<\/dl>/)?.[1];assert.ok(metrics);
++  assert.equal(metrics,`<div><dt>${count===1?'case':'cases'}</dt><dd>${count}</dd></div><div><dt>${count===1?'needs you':'need you'}</dt><dd>${count}</dd></div><div><dt>working</dt><dd>0</dd></div>`);
++  assert.equal(JSON.stringify(cases),before);
++ }
++});
+ test('all five agents separate case work from a fixed complete existing-case selection view',()=>{
+  for(const {stage} of AGENTS){
+   const cases=[{...data,conversation_activity:{[stage]:{status:'succeeded',updated_at:data.updated_at}}},{...data,id:'stopped',status:'stopped',agent_activity:{[stage]:{status:'stopped'}}},{...data,id:'other'},{...data,id:'scenario',data_label:'illustrative_scenario'}];
+@@ -90,7 +99,7 @@
+   assert.match(html,/class="saved-search-help agent-context-help"/);
+   const visible=html.replace(/<span id="[^"]+" class="saved-search-hint" role="tooltip">[\s\S]*?<\/span>/g,'');
+   assert.doesNotMatch(visible,/Opening saved work makes no AI request|Setup is checked when used|Chat replies are counted separately|Bring this specialist into a saved case/);
+-  assert.match(visible,/AI assistance[\s\S]*Provider set up/);assert.match(visible,/Reply needs attention/);assert.match(visible,/<dt>need you<\/dt><dd>1<\/dd>/);
++  assert.match(visible,/AI assistance[\s\S]*Provider set up/);assert.match(visible,/Reply needs attention/);assert.match(visible,/<dt>needs you<\/dt><dd>1<\/dd>/);
+   assert.match(html,/Connections do not grant permission to act/);assert.ok(html.includes(agent.documents.replaceAll('&','&amp;')));
+  }
+ });

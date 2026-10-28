@@ -1,0 +1,13 @@
+# Research intake shallow-schema v4 successor
+
+Standing autonomous repair authorization and root's bounded delegation cover only this versioned correction after the retained v3 interpretation exhausted 32,768 output tokens entirely as reasoning with no final answer. The native attempt, receipt, usage and charges remain exact; this phase makes no causal claim or runtime change.
+
+Before: research-intake-v3-fact-roles/title sends canonical JSON-object syntax with the full native schema in the system prompt. The single nonrecursive ResearchDetail definition requires role and permits four roles but retains the invalid nonbinding default unclassified. Existing IFM work bounds are 32,768 output tokens /60 seconds /low reasoning.
+
+After: exact research-intake-v4-fact-roles/title inlines only ResearchDetail, removes only nonbinding title/default annotations, retains every constraint and requires the four exact roles. Exact IFM task/role/version selects streamed json_schema with terminal usage and complete local schema validation. Other tasks and prior exact v2/v3 transports retain their behavior; other providers retain their original JSON-object transport and work bounds. The same original category/location/value/passages, data permission, accounting, finite window, cost, capacity, deadline and native buyer/source checks remain binding. No malformed-byte repair, guessed field, fallback, extra provider call or retry is introduced.
+
+Official IFM documentation advertises JSON-schema output and streaming and recommends shallow schemas; the prior v2 request received HTTP200 with these field constraints. Public documentation does not enumerate every supported schema keyword or guarantee the exact streamed usage combination. This successor is therefore a bounded, unproven provider hypothesis. No no-thinking switch, higher output bound, changed sampling or extra allowance is included.
+
+Owned representations: backend/src/saqr/workflows/research_intake.py; backend/src/saqr/model_service/providers/openai_compatible.py; focused Research contract/transport/title tests listed in BEFORE.json; new tests/unit/test_research_intake_shallow.py. Core separately owns the exact v4/title typed-fact selector in market_research.py and its future-branch accounting correction. Root owns current guide/status/report synchronization, full checks, activation and any native trial/reconciliation.
+
+Preserve exact prior source bytes and original unknown usage/history. No native/provider/browser action, restart, collection, supplier contact, purchase, private sharing, deployment, locked proposal/method/assessment/source change or export by this agent. Focused offline tests and source/diff integrity proof will follow.

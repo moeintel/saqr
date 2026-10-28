@@ -1,0 +1,40 @@
+{
+  "focused_passed": 101,
+  "focused_exit": 0,
+  "web_passed": 992,
+  "web_exit": 0,
+  "syntax_exit": 0,
+  "build_exit": 0,
+  "new_behavior_tests": 17,
+  "scoped_diff_check_exit": 0,
+  "source_dist_exact": {
+    "app.js": true,
+    "agents/ai-setup.js": true,
+    "agents/guide-content.js": true
+  },
+  "logs": {
+    "focused": {
+      "path": "/tmp/saqr-final-interaction-focused.log",
+      "sha256": "d152c5b9de218dd70818c117bb222badca6fe97933a872c81d753d1a0c70a5dd"
+    },
+    "check": {
+      "path": "/tmp/saqr-final-interaction-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "web": {
+      "path": "/tmp/saqr-final-interaction-web.log",
+      "sha256": "827b49783fc32f1cd9eb086dff8b130e90d2a8f120d7b58829cd611f38d91c22"
+    },
+    "build": {
+      "path": "/tmp/saqr-final-interaction-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "initial_fixture_failure": {
+      "path": "/tmp/saqr-final-interaction-web-initial-failure.log",
+      "sha256": "b67292d86b68737f1ef0dfa0edc626ea81b9e36e419275a0132b2770cdd5527d"
+    }
+  },
+  "initial_failure": "First full run991/992: isolated refresh-edit VM lacked existing sourceReadIntent global. Saved predecessor, added sourceReadIntent:0; original editor/dirty assertions preserved. Final992/992 passes.",
+  "independent_review": "Core reviewed final app83d4a47d and ai-setup3a4762df; no concrete finding. No duplicate execution by reviewer.",
+  "backend_native": "No backend change, provider call, native mutation, browser action or restart by this agent. Root owns actual Codex verification and backend suite."
+}

@@ -1,0 +1,58 @@
+..............................................................F......... [ 53%]
+...............................................................          [100%]
+=================================== FAILURES ===================================
+_ test_v4_native_intake_preserves_role_quotes_usage_and_never_starts_discovery[nonverbatim_value] _
+
+client = <starlette.testclient.TestClient object at 0x10c0fdf90>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10bf4be70>
+fault = 'nonverbatim_value'
+
+    @pytest.mark.parametrize('fault', [None, 'nonverbatim_value', 'unquoted_passage', 'missing_role'])
+    def test_v4_native_intake_preserves_role_quotes_usage_and_never_starts_discovery(client, monkeypatch, fault):
+        enable(client)
+        case = create(client)['id']
+        repository = client.app.state.repository
+        repository.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?", (case,))
+        for name in ('SAQR_MODEL_INPUT_AED_PER_MILLION', 'SAQR_MODEL_OUTPUT_AED_PER_MILLION'):
+            monkeypatch.setenv(name, '0')
+        answer = deepcopy(INTAKE)
+        if fault == 'nonverbatim_value': answer['known_details'][0]['value'] = 'three photographers'
+        elif fault == 'unquoted_passage':
+            answer['known_details'][0].update(value='three photographers', passage='three photographers')
+        elif fault == 'missing_role': del answer['known_details'][0]['role']
+        sent = []
+        class Response(BytesIO): status = 200; headers = {}
+        def transport(http_request, *, timeout):
+            body = json.loads(http_request.data)
+            sent.append((body, timeout))
+            events = [{'choices': [{'index': 0, 'delta': {'content': json.dumps(answer)}, 'finish_reason': 'stop'}]},
+                {'choices': [], 'usage': {'prompt_tokens': 31, 'completion_tokens': 47, 'total_tokens': 78,
+                    'completion_tokens_details': {'reasoning_tokens': 9}}}]
+            wire = ''.join('data: ' + json.dumps(event) + '\n\n' for event in events) + 'data: [DONE]\n\n'
+            return Response(json.dumps(read_stream(Response(wire.encode()), lambda _: None)).encode())
+        monkeypatch.setattr(module, 'urlopen', transport)
+        provider = module.OpenAICompatibleProvider(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B')
+        client.app.state.flow.model = AccountedModelService(repository, provider)
+        client.app.state.flow.search = NoDiscovery()
+        payload = {'message': MESSAGE, 'request_key': 'v4-native-intake', 'max_requests': 4, 'minutes': 2}
+        url = f'/api/cases/{case}/agents/research/prepare'
+        result = client.post(url, json=payload)
+        assert result.status_code == 200, result.text
+        research = result.json()
+>       assert research['status'] == ('prepared' if fault is None else 'failed'), result.text
+E       AssertionError: {"case_id":"case_a9a20e72537b4a64","request_key":"v4-native-intake","requirement_version":1,"status":"prepared","reason":"Your research goal is ready for review. No search has started.","created_at":"2026-10-28T01:22:48+00:00","updated_at":"2026-10-28T01:22:48+00:00","state":{"candidates":[],"capabilities":{"index_search":false,"internal_directory":true,"public_read":false},"category_group":"","confirmed_case_area":"","conversation":[{"at":"2026-10-28T01:22:48+00:00","role":"buyer","text":"Find two photographers for five hours each for a university event in Abu Dhabi."},{"role":"saqr","text":"Review the research goal and area below, then start when ready."}],"coverage":[],"deadline":"2026-10-28T01:24:48.431277+00:00","depth":"standard","directory_actor_id":"principal_development_owner","directory_invalidated":false,"discovery_mode":"replay","draft_changed":false,"findings":[],"gaps":[],"goal":"Find two photographers for five hours each for a university event in Abu Dhabi.","goal_control_version":1,"historical_suppliers":[],"index_config_id":null,"initial_minutes":2,"intake":{"category_group":"Marketing & Media","goal":"Find two photographers for five hours each for a university event in Abu Dhabi.","known_details":[{"label":"Crew","passage":"two photographers","role":"supplier_requirement","value":"three photographers"}],"location":"Abu Dhabi","mode":"suppliers","questions":[],"specific_purchase":"Event photography","unknowns":["Event date","Budget"]},"intake_proposal":{"category_group":"Marketing & Media","goal":"Find two photographers for five hours each for a university event in Abu Dhabi.","location":"Abu Dhabi","mode":"suppliers","source_mode":"all","specific_purchase":"Event photography"},"language":"en","limits":{"max_cost_aed":null,"max_model_units":192000,"max_requests":4,"max_tool_credits":8},"links":[],"location":"","mandatory_keys":[],"mode":"overview","open_points":[],"pending":null,"phase":"research","plan":[],"plan_history":[],"price_rates":["0","0","0"],"private_processing":null,"provisional":true,"region_suggestion":"","remaining_seconds":119.630741,"repair_cycles":0,"requirement_version":1,"review":null,"scope":"offline_replay","source_mode":"all","source_policy":{"answer_purpose":"","digest":"196001fa1494dc4f4ef257135b378f6cbd31ca88291a9a24e9508b3c4feefa78","rules":[],"version":"research-sources-v5-2026-10-18"},"sources":[],"specific_purchase":"","supplier_questions":[],"target_supplier_count":null,"collection_links":[],"source_checks":[],"review_current":false,"review_fingerprint":"60938608eac7931d4489ff6985ada6bdb1a60d65e3412d2e4f4df4747cf84ff7"},"actions":[{"id":"research_action_08fe244f5d2740ae","case_id":"case_a9a20e72537b4a64","request_key":"v4-native-intake","kind":"model","status":"completed","reserved_units":37634,"charged_units":78,"reserved_credits":0,"charged_credits":0,"cost_aed":"0.000000","usage_state":"reported","started_at":"2026-10-28T01:22:48+00:00","finished_at":"2026-10-28T01:22:48+00:00","budget_reservation_id":"budget_f33eb8c097334b2f","model_call_id":"model_a395162c1cb848bb","input":{"action":"intake","goal_control_version":1,"goal_input_version":1,"prompt_hash":"9aee908da100701c807034bd944c58a9cfe306a4b828bdb962f3844048bfdb01","prompt_version":"research-intake-v4-fact-roles","requirement_version":1,"scope_hash":null,"source_ids":[],"task":"research_intake"},"result":{"decision":{},"model":{"attempt_id":"model_a395162c1cb848bb","budget_reservation_id":"budget_f33eb8c097334b2f","cached_input_units":null,"cost":null,"cost_aed":null,"finish_reason":"stop","input_units":"31","label":"Powered by K2","latency_ms":6,"model_id":"IFM/K2-Horizon-375B-A23B","model_version":null,"output_units":"47","provider":"openai_compatible","provider_total_units":"78","reasoning_accounting_anomaly":false,"reasoning_units":"9"}}}],"usage":{"requests":1,"model_units":78,"tool_credits":0,"cost_aed":"0.000000","estimated":false},"is_stale":false}
+E       assert 'prepared' == 'failed'
+E         
+E         - failed
+E         + prepared
+
+../tests/integration/test_research_intake_json_flow.py:48: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/integration/test_research_intake_json_flow.py::test_v4_native_intake_preserves_role_quotes_usage_and_never_starts_discovery[nonverbatim_value]
+1 failed, 134 passed, 1 warning in 37.71s

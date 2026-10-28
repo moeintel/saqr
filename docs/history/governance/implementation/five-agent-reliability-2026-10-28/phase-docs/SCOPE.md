@@ -1,0 +1,3 @@
+# Reliability behavior synchronization
+
+Required synchronization for the user-authorized Brief ceiling and generic citation-contract repairs. Preserve exact predecessor guides and native shared guide; update only the task-specific bound, complete exact citation validation and measured successor evidence. Required representations: architecture, runbook, implementation status, shared About/Settings/AI Project agent guide. No proposal revision, export generation, unrelated guide redesign or live operating authority follows. Root owns these four sources; native trial results remain pending until measured.

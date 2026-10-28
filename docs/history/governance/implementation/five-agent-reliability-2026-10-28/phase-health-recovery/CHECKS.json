@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-28",
+  "focused": {
+    "command": "cd web && node --test tests/runtime-health-recovery.test.js tests/agent-navigation.test.js tests/portfolio-navigation.test.js tests/refresh-edit-custody.test.js",
+    "passed": 44,
+    "failed": 0,
+    "new_recovery_cases": 15,
+    "log": "/tmp/saqr-health-recovery-focused.log",
+    "log_sha256": "b6e047e58ea3851f078dd44fdef3d3f8c30e100a99815f005e11a8a71ac4825f"
+  },
+  "syntax": {
+    "node_check": [
+      "web/src/app.js",
+      "web/tests/runtime-health-recovery.test.js"
+    ],
+    "exit_code": 0
+  },
+  "diff_check_exit_code": 0,
+  "predecessor_hashes_matched": 1,
+  "self_review": {
+    "dedicated_native_runtime_status_required": true,
+    "ordinary_poll_additional_health_requests": 0,
+    "case_unchanged_does_not_block_status_recovery": true,
+    "request_sequence_and_authentication_guards": true,
+    "existing_poll_eligibility_backoff_and_dirty_custody_preserved": true,
+    "provider_inference_readiness_claimed": false,
+    "native_or_browser_actions": false
+  }
+}

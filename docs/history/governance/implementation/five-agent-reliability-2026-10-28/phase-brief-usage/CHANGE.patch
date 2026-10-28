@@ -1,0 +1,317 @@
+--- a/backend/src/saqr/storage/goal_first.py
++++ b/backend/src/saqr/storage/goal_first.py
+@@ -3,6 +3,7 @@
+ from saqr.controls.access import AccessService
+ from saqr.controls.operations import actor_for
+ from saqr.storage.database import json_digest, json_text, read_json, utc_now
++from saqr.storage.token_counts import token_count_strings
+ from saqr.storage.working_brief import BriefConflict, WorkingBrief, workspace
+ 
+ 
+@@ -88,4 +89,15 @@
+         state['preparations'] = self.database.fetch_all('SELECT id,status,error,result_json,created_at FROM sourcing_preparations WHERE case_id=? ORDER BY rowid DESC LIMIT 10', (case_id,))
+         for item in state['preparations']:
+             item['result'] = read_json(item.pop('result_json'))
++            attempts = self.database.fetch_all('''SELECT id,model_id,prompt_version,status,dispatch_state,usage_state,
++                input_units,output_units,reasoning_units,cached_input_units,provider_total_units
++                FROM model_calls WHERE case_id=? AND scope_key=? AND origin='case_assistance'
++                AND operation_key=? AND task='intake' AND agent='brief' LIMIT 2''', (case_id, case_id, item['id']))
++            item['model'] = None
++            if len(attempts) == 1:
++                model = attempts[0]
++                model['attempt_id'] = model.pop('id')
++                if model.pop('dispatch_state') == 'not_sent':
++                    model['not_sent'] = True
++                item['model'] = token_count_strings(model)
+         return state
+--- a/web/src/cases/brief-chat.js
++++ b/web/src/cases/brief-chat.js
+@@ -1,5 +1,5 @@
+ import {escapeHtml as e} from '../comparisons/table.js';
+-import {AGENTS,renderAgentHeader} from '../agents/workspace.js';
++import {AGENTS,renderAgentHeader,replyMetadata} from '../agents/workspace.js';
+ import {formatReply,renderMessage,renderChatInput} from '../agents/conversation.js';
+ 
+ const shown = value => value === null ? 'Not decided' : typeof value === 'object' ? JSON.stringify(value) : String(value);
+@@ -39,6 +39,9 @@
+   if(!turn.error)return chatText(turn.reply||'Reply pending. Your message is saved.');
+   const invalid=/invalid JSON|invalid reply/i.test(turn.error);
+   return `<p>${invalid?'The AI reply could not be read safely.':'This reply did not complete.'} Your message and confirmed requirements are saved.</p><section class="brief-review-data"><h4>What happened?</h4><p>${e(turn.error)}</p><p>No answer was applied and no retry starts automatically. Any unknown usage remains recorded.</p></section>`;
++}
++function preparationMetadata(preparation) {
++  return replyMetadata(preparation,{missingUsage:'Usage unavailable · no exact model attempt linked'});
+ }
+ 
+ export async function completeBriefAiStep(api,data,reviewed,isCurrent=()=>true,onWork=()=>{}) {
+@@ -133,6 +136,9 @@
+   const facts=g.facts.filter(f=>!(f.key==='goal'&&f.value===g.original_goal));
+   const candidates=facts.filter(f=>f.role==='supplier_requirement'&&f.requirement&&f.state!=='unknown');
+   const preparation=g.preparations?.[0],prepared=preparation?.status==='succeeded';
++  const preparationMatchesSummary=prepared&&preparation.result?.draft_version===g.draft_version;
++  const preparationLabels={succeeded:'Proposal saved',fallback:'No usable proposal',stale:'Proposal not applied',failed:'Preparation failed'};
++  const priorPreparations=(g.preparations||[]).filter((p,index)=>(index>0||prepared&&!preparationMatchesSummary)&&p.status!=='pending').reverse();
+   const turns=data.agent_conversations?.filter(t=>t.agent==='brief')||[],used=new Set();
+   const conversations=g.statements.map(statement=>{const turn=turns.find(t=>!used.has(t.id)&&t.message===statement.body);if(turn)used.add(turn.id);return {statement,turn};});
+   // A manual edit's exact statement is already represented by its sourced
+@@ -143,16 +149,17 @@
+   const q=Object.hasOwn(g,'next_question_id')?g.questions.find(q=>q.id===g.next_question_id):g.questions.find(q=>q.status==='open');
+   return `<div class="content-limit agent-workspace agent-brief goal-workspace brief-chat-workspace" data-goal-workspace data-case-id="${e(data.id)}">${renderAgentHeader(data,'brief',preferences,health,{inlineBrief:true})}<section class="goal-main specialist-conversation" aria-label="Sourcing conversation and work"><div id="goal-thread-scroll" class="goal-chat-thread" role="log" aria-label="Brief conversation"><div class="goal-intro"><h2 id="goal-workspace-heading" class="sr-only">Sourcing Brief conversation</h2>${stopped||paused||['partial','blocked','needs_review'].includes(status.status)?`<div class="goal-progress" role="status"><strong>${e(status.label)}</strong><p>${e(status.detail)}</p></div>`:''}</div>
+     ${message(chatText(g.original_goal),{buyer:true,key:'goal:'+data.id})}
+-    ${prepared||facts.length?message(briefSummary(g,facts),{key:'brief:'+g.draft_version}):''}
+-    ${preparation?.status==='stale'?`<section class="goal-decision" role="status"><h3>That proposal wasn’t applied.</h3><p>Your saved request and confirmed requirements remain unchanged.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||'The native validation or current-state check did not permit this proposal.')}</p></section></section>`:''}
++    ${priorPreparations.map(p=>`<p class="chat-caption" data-preparation-id="${e(p.id)}"><span>Earlier preparation · ${e(preparationLabels[p.status]||p.status)}</span>${preparationMetadata(p)}</p>`).join('')}
++    ${prepared||facts.length?message(briefSummary(g,facts),{key:'brief:'+g.draft_version,metadata:preparationMatchesSummary?`<span>Preparation · Proposal saved</span>${preparationMetadata(preparation)}`:''}):''}
++    ${preparation?.status==='stale'?`<section class="goal-decision" role="status"><h3>That proposal wasn’t applied.</h3><p>Your saved request and confirmed requirements remain unchanged.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||'The native validation or current-state check did not permit this proposal.')}</p></section><div class="chat-caption">${preparationMetadata(preparation)}</div></section>`:''}
+     ${!stopped&&!paused&&g.input_state==='ready'&&!preparation&&!g.pending_preparation?renderBriefAiStep(data,'intake'):''}
+     ${g.pending_preparation?`<section class="goal-decision"><h3>Preparation needs recovery</h3><p>${g.pending_preparation.owner_exited?'The prior owner has exited. Review native recovery; original usage stays recorded.':'The prior owner has not proven exit. Saved context and usage remain; no request will replay.'}</p><button class="text-button" type="button" data-goal-action="recover" ${g.pending_preparation.can_recover?'':'disabled'}>Review interrupted preparation</button></section>`:''}
+     ${g.input_state!=='ready'?`<section class="goal-decision"><h3>Finish adding your documents</h3><p>Retry failed uploads, or explicitly continue without them.</p><form id="goal-inputs-form">${(data.documents||[]).map(d=>`<div class="goal-check"><label><input type="checkbox" name="document" value="${e(d.id)}" checked><span>${e(d.filename)}<small>${e(d.extraction_status)}</small></span></label>${d.extraction_status==='extracted'?'':`<label><input type="checkbox" name="skip" value="${e(d.id)}"> Skip unreadable file</label>`}</div>`).join('')}<label>Add or retry files<input name="files" type="file" multiple></label><label>Files that could not upload<input name="failed_uploads" placeholder="One filename per line"></label><label class="goal-check"><input type="checkbox" name="continue_without_failed" value="1">Continue without the listed failed or skipped files</label><button class="button button-primary" type="submit">Use these documents</button>${errorLine}</form></section>`:''}
+-    ${preparation?.status==='fallback'?`<div class="brief-preparation-error" role="status"><strong>The last preparation did not produce a usable brief.</strong><p>${String(preparation.error||'').includes('response budget')?'The AI reached its response limit before finishing. ':''}Your request and usage are saved. Nothing was applied and no retry starts automatically.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||preparation.result?.notice||'Review the current setup before another deliberate attempt.')}</p></section></div>`:''}
++    ${preparation?.status==='fallback'?`<div class="brief-preparation-error" role="status"><strong>The last preparation did not produce a usable brief.</strong><p>${String(preparation.error||'').includes('response budget')?'The AI reached its response limit before finishing. ':''}Your request and usage are saved. Nothing was applied and no retry starts automatically.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||preparation.result?.notice||'Review the current setup before another deliberate attempt.')}</p></section><div class="chat-caption">${preparationMetadata(preparation)}</div></div>`:''}
+     ${['fallback','stale'].includes(preparation?.status)&&!stopped&&!paused&&!g.pending_preparation?`<div class="brief-inline-choices"><button type="button" class="button button-secondary" data-goal-action="review-prepare">Review another attempt</button><button type="button" class="text-button" data-goal-action="add-fact">Shape it myself</button></div>`:''}
+     ${confirmation(g,data.requirements?.requirements||[],candidates,stopped||paused||g.permissions?.can_control===false,data.active_requirement_version)}
+     ${q?`<section class="goal-decision"><h3>${e(q.text)}</h3><section class="brief-review-data"><h4>Why this detail?</h4><p>${e(q.reason)}</p></section><small>Needed to ${q.blocks.map(a=>e(actions[a]||a.replaceAll('_',' '))).join(' · ')}.</small><form id="goal-answer-form" data-question="${e(q.id)}" data-version="${q.version}"><label class="sr-only" for="goal-answer">Your answer</label><textarea id="goal-answer" name="answer" rows="2" required maxlength="2000" placeholder="Your answer…" ${stopped?'disabled':''}></textarea><div class="goal-form-actions"><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Save answer</button>${q.deferrable?`<button class="text-button" type="submit" name="defer" value="1" formnovalidate ${stopped?'disabled':''}>Not decided</button>`:''}</div>${errorLine}</form></section>`:''}
+-    <section class="goal-conversation" aria-label="Case conversation">${visibleConversations.map(({statement,turn})=>`${message(chatText(statement.body),{buyer:true,key:statement.id})}${turn?message(replyBody(turn),{key:turn.id,status:turn.error?'error':'',metadata:`${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes</button>`:''}`}):''}`).join('')}</section>
++    <section class="goal-conversation" aria-label="Case conversation">${visibleConversations.map(({statement,turn})=>`${message(chatText(statement.body),{buyer:true,key:statement.id})}${turn?message(replyBody(turn),{key:turn.id,status:turn.error?'error':'',metadata:`${turn.status!=='pending'?replyMetadata(turn):''}${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes</button>`:''}`}):''}`).join('')}</section>
+     ${prepared&&pending&&!stopped&&!paused?renderBriefAiStep(data,'agent_conversation',pending):''}
+     <div class="brief-chat-working" role="status" aria-live="polite" hidden></div>
+     </div><form id="goal-chat-form" class="goal-composer agent-composer-dock"><label class="sr-only" for="goal-message">Message Sourcing Brief Agent</label>${renderChatInput({id:'goal-message',placeholder:'Message Sourcing Brief Agent…',disabled:stopped||paused})}<span class="brief-inline-help">Enter to send · Shift+Enter for a new line</span>${errorLine}</form></section></div>`;
+--- a/web/src/agents/workspace.js
++++ b/web/src/agents/workspace.js
+@@ -186,7 +186,7 @@
+   const attribute=(data.evidence||[]).some(item=>item.id===id)?'data-evidence':(data.documents||[]).some(item=>item.id===id)?'data-document':advisorySource(data,id)?'data-advisory-source':null;
+   return attribute?`<button class="text-button" type="button" ${attribute}="${e(id)}">Source ${index+1} ↗</button>`:`<span class="small-note">Source ${index+1} · unavailable in the current view</span>`;
+ }
+-function replyUsage(model) {
++export function replyUsage(model) {
+   if(model?.not_sent===true)return 'No provider request';
+   if(model?.input_units==null&&model?.output_units==null)return 'Usage not reported';
+   const component=(value,name,direction)=>{
+@@ -195,10 +195,10 @@
+   };
+   return component(model?.input_units,'Input','in')+' · '+component(model?.output_units,'Output','out');
+ }
+-function replyMetadata(turn) {
++export function replyMetadata(turn,{missingUsage='Usage not reported'}={}) {
+   const model=turn.model?.model_id||turn.model?.label||'Language assistance';
+   const modelName=/k2/i.test(model)?'K2 Horizon':model;
+-  const usage=replyUsage(turn.model);
++  const usage=turn.model?replyUsage(turn.model):missingUsage;
+   return `<span class="chat-usage">${e(usage)}</span><time datetime="${e(turn.created_at||'')}" title="${e(conversationTime(turn.created_at))}">${e(conversationTime(turn.created_at))}</time><span class="chat-model" title="${e(model)}">${e(modelName)}</span>`;
+ }
+ export function renderAgentConversation(data,stage,health={},supplierId=null,values={}) {
+--- /dev/null
++++ b/tests/integration/test_brief_preparation_usage.py
+@@ -0,0 +1,116 @@
++"""Exact read-only preparation attribution using constructed native test records."""
++import pytest
++
++from conftest import create_case
++from saqr.model_service.service import AccountedModelService, ModelRequest, ReplayModelService, UnavailableModelService
++from saqr.storage.goal_first import SourcingEntry
++from saqr.storage.model_usage import begin_attempt, finish_attempt
++from test_goal_first_intake import enable, create, prepare
++
++
++def preparation(client):
++    enable(client)
++    case = create(client)['id']
++    result = prepare(client, case).json()
++    assert result['status'] == 'fallback'
++    return client.app.state.repository, case, result['id']
++
++
++def attempt(repository, case, preparation_id, *, provider=None, task='intake', agent='brief', origin='case_assistance',
++            input_units=1508, output_units=1443):
++    model = AccountedModelService(repository, provider or ReplayModelService({}))
++    ident = begin_attempt(repository, ModelRequest(task, 'Constructed source', {}, case_id=case, agent=agent,
++        prompt_version='fixture-preparation', timeout_seconds=120), model, preparation_id, origin=origin)
++    finish_attempt(repository, ident, {'model_id': 'IFM/K2-Horizon-375B-A23B', 'input_units': input_units,
++        'output_units': output_units, 'finish_reason': 'stop'}, status='failed')
++    return ident
++
++
++def projected(repository, case):
++    return SourcingEntry(repository).projection(case)['preparations'][0]
++
++
++def test_exact_preparation_attempt_reports_counts_without_changing_ledger_or_history(client):
++    repository, case, preparation_id = preparation(client)
++    ident = attempt(repository, case, preparation_id)
++    before_calls = repository.database.fetch_all('SELECT * FROM model_calls')
++    before_preparations = repository.database.fetch_all('SELECT * FROM sourcing_preparations')
++    result = projected(repository, case)
++    assert result['id'] == preparation_id and result['status'] == 'fallback'
++    assert result['model'] == {'attempt_id': ident, 'model_id': 'IFM/K2-Horizon-375B-A23B',
++        'prompt_version': 'fixture-preparation', 'status': 'failed', 'usage_state': 'reported',
++        'input_units': '1508', 'output_units': '1443', 'reasoning_units': None,
++        'cached_input_units': None, 'provider_total_units': None}
++    assert 'not_sent' not in result['model']
++    assert repository.database.fetch_all('SELECT * FROM model_calls') == before_calls
++    assert repository.database.fetch_all('SELECT * FROM sourcing_preparations') == before_preparations
++    api_result = client.get(f'/api/cases/{case}/working-brief').json()['preparations'][0]
++    assert api_result['model'] == result['model'] and api_result['created_at'] == result['created_at']
++
++
++@pytest.mark.parametrize(('input_units', 'output_units', 'state'), [
++    (None, None, 'unknown'), (1508, None, 'partial'), (None, 1443, 'partial'),
++    (0, 0, 'reported'), (9007199254740993, 9223372036854775807, 'reported'),
++])
++def test_exact_native_partial_unknown_zero_and_large_counts_stay_distinct(client, input_units, output_units, state):
++    repository, case, preparation_id = preparation(client)
++    attempt(repository, case, preparation_id, input_units=input_units, output_units=output_units)
++    model = projected(repository, case)['model']
++    assert model['input_units'] == (str(input_units) if input_units is not None else None)
++    assert model['output_units'] == (str(output_units) if output_units is not None else None)
++    assert model['usage_state'] == state and 'not_sent' not in model
++
++
++def test_out_of_native_range_report_remains_unavailable_with_its_original_invalid_flag(client):
++    repository, case, preparation_id = preparation(client)
++    ident = attempt(repository, case, preparation_id, output_units=18446744073709551621)
++    model = projected(repository, case)['model']
++    assert model['input_units'] == '1508' and model['output_units'] is None and model['usage_state'] == 'partial'
++    row = repository.database.fetch_one('SELECT output_units,usage_flags_json FROM model_calls WHERE id=?', (ident,))
++    assert row['output_units'] is None and 'invalid_output_units' in row['usage_flags_json']
++
++
++def test_only_native_not_sent_dispatch_projects_unsent_proof(client):
++    repository, case, preparation_id = preparation(client)
++    attempt(repository, case, preparation_id, provider=UnavailableModelService(), input_units=None, output_units=None)
++    assert projected(repository, case)['model']['not_sent'] is True
++
++
++def test_no_exact_model_attempt_stays_unlinked_without_guessing_zero_or_unsent(client):
++    repository, case, _ = preparation(client)
++    assert projected(repository, case)['model'] is None
++
++
++@pytest.mark.parametrize('mismatch', ['case', 'scope', 'origin', 'operation', 'task', 'agent'])
++def test_unrelated_or_mismatched_attempt_cannot_supply_preparation_usage(client, mismatch):
++    repository, case, preparation_id = preparation(client)
++    other = create_case(repository, title='Another constructed case')
++    ident = attempt(repository, other if mismatch == 'case' else case,
++        'another-operation' if mismatch == 'operation' else preparation_id,
++        task='agent_conversation' if mismatch == 'task' else 'intake',
++        agent='qualification' if mismatch == 'agent' else 'brief',
++        origin='market_research' if mismatch == 'origin' else 'case_assistance')
++    if mismatch == 'scope':
++        repository.database.execute('UPDATE model_calls SET scope_key=? WHERE id=?', (other, ident))
++    assert projected(repository, case)['model'] is None
++
++
++def test_ambiguous_native_mapping_is_unavailable_instead_of_selecting_an_attempt(client):
++    repository, case, preparation_id = preparation(client)
++    ident = attempt(repository, case, preparation_id)
++    row = repository.database.fetch_one('SELECT * FROM model_calls WHERE id=?', (ident,))
++    # The production unique index normally prevents this. Simulate damaged legacy custody fail-closed.
++    repository.database.execute('DROP INDEX model_usage_operation')
++    row['id'] = 'model_second_ambiguous_fixture'
++    columns = ','.join(row)
++    repository.database.execute(f"INSERT INTO model_calls ({columns}) VALUES ({','.join('?' for _ in row)})", tuple(row.values()))
++    assert projected(repository, case)['model'] is None
++
++
++def test_preparation_projection_retains_its_existing_ten_attempt_bound(client):
++    repository, case, first = preparation(client)
++    for number in range(10):
++        assert prepare(client, case, key='another-preparation-' + str(number)).status_code == 200
++    preparations = SourcingEntry(repository).projection(case)['preparations']
++    assert len(preparations) == 10 and first not in {item['id'] for item in preparations}
++    assert len(repository.database.fetch_all('SELECT * FROM sourcing_preparations WHERE case_id=?', (case,))) == 11
+--- /dev/null
++++ b/web/tests/brief-usage.test.js
+@@ -0,0 +1,94 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {renderBriefChat} from '../src/cases/brief-chat.js';
++import {replyUsage,replyMetadata} from '../src/agents/workspace.js';
++
++const stamp='2026-10-28T06:30:00Z';
++const model=(extra={})=>({attempt_id:'model-exact',model_id:'IFM/K2-Horizon-375B-A23B',input_units:'1508',output_units:'1443',...extra});
++const preparation=(extra={})=>({id:'preparation-latest',status:'fallback',error:'The returned proposal was rejected.',created_at:stamp,model:model(),...extra});
++function data(preparations=[]){return {id:'case-brief',title:'Office chairs',description:'Source twelve office chairs',status:'active',
++  active_requirement_version:1,requirements:{requirements:[]},documents:[],suppliers:[],quotations:[],evidence:[],activity:[],
++  mandate:{allowed_actions:[],operating_budget:'0'},completion:{},agent_conversations:[],
++  goal_first:{original_goal:'Source twelve office chairs',draft_version:2,input_version:1,confirmed_requirement_version:null,
++    authority_state:'unconfigured',control_state:'active',input_state:'ready',facts:[],questions:[],statements:[],preparations}};}
++const render=record=>renderBriefChat(record,{status:'needs_review',label:'Review the brief',detail:'Your request is saved.'});
++
++test('the failed Brief preparation shows exact native reported usage by its result',()=>{
++  const record=data([preparation()]),before=JSON.stringify(record),html=render(record);
++  assert.match(html,/brief-preparation-error[\s\S]*1,508 in · 1,443 out/);
++  assert.equal((html.match(/1,508 in · 1,443 out/g)||[]).length,1);
++  assert.match(html,new RegExp(`datetime="${stamp}"`));assert.match(html,/K2 Horizon/);
++  assert.doesNotMatch(html,/Usage not reported|No provider request|<dialog|<details/);
++  assert.equal(JSON.stringify(record),before);
++});
++
++test('stale and successful preparations each retain their own usage caption',()=>{
++  for(const status of ['stale','succeeded']){
++    const html=render(data([preparation({status,result:{draft_version:2}})]));
++    assert.match(html,/1,508 in · 1,443 out/);assert.equal((html.match(/class="chat-usage"/g)||[]).length,1);
++    if(status==='succeeded')assert.match(html,/Preparation · Proposal saved<\/span><span class="chat-usage">/);
++  }
++});
++
++for(const result of [{draft_version:2},{},undefined])test('an earlier or unbound preparation cannot attribute usage to the current manually revised summary: '+JSON.stringify(result),()=>{
++  const record=data([preparation({status:'succeeded',result})]);record.goal_first.draft_version=5;
++  record.goal_first.facts=[{id:'quantity',key:'quantity',label:'Quantity',role:'buyer_fact',state:'proposed',value:25,sources:[]}];
++  const html=render(record),summary=html.match(/<article[^>]*data-message-key="brief:5"[\s\S]*?<\/article>/)?.[0];
++  assert.ok(summary);assert.match(summary,/<dd>25<\/dd>/);assert.doesNotMatch(summary,/chat-usage|1,508 in|Preparation · Proposal saved/);
++  const earlier=html.match(/<p class="chat-caption" data-preparation-id="preparation-latest">[\s\S]*?<\/p>/)?.[0];
++  assert.ok(earlier);assert.match(earlier,/Earlier preparation · Proposal saved/);assert.match(earlier,/1,508 in · 1,443 out/);
++  assert.match(earlier,new RegExp(`datetime="${stamp}"`));assert.equal((html.match(/1,508 in · 1,443 out/g)||[]).length,1);
++});
++
++test('older failed attempts remain one compact status/time/count line beside the current result',()=>{
++  const earlier=preparation({id:'preparation-older',status:'stale',created_at:'2026-10-27T10:00:00Z',model:model({input_units:'1512',output_units:'4096'})});
++  const html=render(data([preparation(),earlier]));
++  const history=html.match(/<p class="chat-caption" data-preparation-id="preparation-older">[\s\S]*?<\/p>/)?.[0];
++  assert.ok(history);assert.match(history,/Earlier preparation · Proposal not applied/);
++  assert.match(history,/1,512 in · 4,096 out/);assert.match(history,/datetime="2026-10-27T10:00:00Z"/);
++  assert.doesNotMatch(history,/<button|<h[1-6]|<section|<details|<dialog/);
++  assert.match(html,/1,508 in · 1,443 out/);
++});
++
++test('a missing exact preparation mapping is distinct from an observed attempt with unreported usage',()=>{
++  const unlinked=render(data([preparation({model:null})]));
++  assert.match(unlinked,/Usage unavailable · no exact model attempt linked/);
++  assert.doesNotMatch(unlinked,/Usage not reported|No provider request|0 in|0 out/);
++  const observed=render(data([preparation({model:model({input_units:null,output_units:null})})]));
++  assert.match(observed,/Usage not reported/);assert.doesNotMatch(observed,/no exact model attempt linked|0 in|0 out/);
++});
++
++test('Brief preparation captions preserve partial, zero and arbitrarily large native decimal strings',()=>{
++  assert.match(render(data([preparation({model:model({output_units:null})})])),/1,508 in · Output not reported/);
++  assert.match(render(data([preparation({model:model({input_units:null})})])),/Input not reported · 1,443 out/);
++  assert.match(render(data([preparation({model:model({input_units:'0',output_units:'0'})})])),/0 in · 0 out/);
++  assert.match(render(data([preparation({model:model({input_units:'9007199254740993',output_units:'18446744073709551621'})})])),
++    /9,007,199,254,740,993 in · 18,446,744,073,709,551,621 out/);
++});
++
++test('only exact native not_sent proof produces No provider request',()=>{
++  assert.match(render(data([preparation({model:model({not_sent:true})})])),/No provider request/);
++  assert.match(render(data([preparation({model:model({not_sent:'true'})})])),/1,508 in · 1,443 out/);
++  assert.equal(replyUsage({not_sent:true}),'No provider request');
++  assert.match(replyMetadata({created_at:stamp,model:null},{missingUsage:'Exact attribution unavailable'}),/Exact attribution unavailable/);
++});
++
++for(const status of ['succeeded','failed'])test(`Brief ${status} chat turns reuse the same exact usage metadata`,()=>{
++  const record=data();record.goal_first.statements=[{id:'statement',body:'What still needs evidence?',created_at:stamp}];
++  record.agent_conversations=[{id:'turn',agent:'brief',message:'What still needs evidence?',reply:'We can review the required evidence.',
++    status,error:status==='failed'?'The reply was withheld.':null,model:model(),created_at:stamp}];
++  const html=render(record);assert.match(html,/data-message-key="turn"[\s\S]*1,508 in · 1,443 out/);
++  assert.equal((html.match(/class="chat-usage"/g)||[]).length,1);
++});
++
++test('pending Brief replies do not present a final usage caption',()=>{
++  const record=data();record.goal_first.statements=[{id:'statement',body:'A pending message',created_at:stamp}];
++  record.agent_conversations=[{id:'turn',agent:'brief',message:'A pending message',status:'pending',model:{},created_at:stamp}];
++  assert.doesNotMatch(render(record),/class="chat-usage"|Usage not reported/);
++});
++
++test('native model labels and malformed count values remain escaped or unavailable',()=>{
++  const html=render(data([preparation({model:model({model_id:'<script>fixture</script>',input_units:'<script>'})})]));
++  assert.match(html,/Input unavailable · 1,443 out/);assert.match(html,/&lt;script&gt;fixture&lt;\/script&gt;/);
++  assert.doesNotMatch(html,/<script>/);
++});

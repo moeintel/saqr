@@ -1,0 +1,29 @@
+{
+  "model": {
+    "id": "model_60ddaa9a28e2462f",
+    "case_id": "case_55296a3e15f649b5",
+    "agent": "research",
+    "task": "research_intake",
+    "prompt_version": "research-intake-v4-fact-roles",
+    "status": "failed",
+    "input_units": 1266,
+    "output_units": 32768,
+    "reasoning_units": 32768,
+    "provider_total_units": 34034,
+    "usage_state": "reported",
+    "finish_reason": "length",
+    "http_status": 200,
+    "provider_outcome": "response",
+    "usage_receipt_sha256": "2f60514dcde771c5b14b173f58093fc3fd4bfc87ff62308579940556a6a73241",
+    "budget_reservation_id": "budget_83c50e4878a44f3c"
+  },
+  "budget": {
+    "id": "budget_83c50e4878a44f3c",
+    "status": "settled",
+    "reserved_aed": "0.000000",
+    "charged_aed": "0.000000"
+  },
+  "native_result": "Failed output limit; no accepted Research intake. All dependent dispatch stopped. New known-terminal accounting settled this reservation from exact usage and frozen zero application rates; no claim of zero provider invoice cost.",
+  "prior_custody_audit": "Passed with231prior models264prior budgets193receipt catalog42unknown exact",
+  "live_actions": "disabled"
+}

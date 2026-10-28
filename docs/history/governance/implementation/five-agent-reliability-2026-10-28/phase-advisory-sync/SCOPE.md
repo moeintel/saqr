@@ -1,0 +1,9 @@
+# Brief advisory contract synchronization
+
+The core agent is implementing the separately authorized new Brief advisory conversation v4 and its exact title derivative, using canonical JSON syntax on IFM with complete original local schema/native validation and the same exact permitted citation pool as generic advice. This phase synchronizes current explanations only after that source freezes.
+
+Before: current architecture/runbook/guide contain current v6 preparation wording alongside stale claims that preparation v4 and advisory v3 records remain the current wire. After: current explanations identify preparation v6 and Brief advisory v4 (including its exact title derivative), distinguish retained record predecessors as historical transport support, and describe exact sorted native source IDs/schema constraints without claiming supplier-evidence authority. Brief advisory remains 4,096 output tokens / low reasoning / 120 seconds; IFM preparation remains 32,768 and generic/replay preparation 4,096. Native provenance, patch review, identity, source, access, allowance, accounting and no-auto-retry controls remain unchanged.
+
+Exact affected current representations: `docs/architecture.md`, `docs/runbook.md`, `web/src/agents/guide-content.js`. Preserve exact current v6-era predecessors here. Run focused guide/documentation tests after source synchronization. Root owns implementation-status, overall REPORT, native outcomes and final broad checks/activation. No model result body is retained from the earlier failed Brief v3 response; do not claim its unobserved exact failure cause. No native, provider, browser, restart, deployment, live-action, proposal, assessment, locked-source or export action.
+
+The user’s standing autonomous repair request and root’s explicit bounded delegation authorize this required synchronization. No extra feature, scope or research-method revision is included.

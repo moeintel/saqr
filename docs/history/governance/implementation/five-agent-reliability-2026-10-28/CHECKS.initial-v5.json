@@ -1,0 +1,33 @@
+{
+  "backend_exit": 0,
+  "web_exit": 0,
+  "build_exit": 0,
+  "docs_exit": 0,
+  "backend_passed": 2232,
+  "web_passed": 868,
+  "docs_passed": 25,
+  "backend_seconds": 784.22,
+  "web_syntax_exit": 0,
+  "logs": {
+    "backend": {
+      "path": "/tmp/saqr-reliability-backend.log",
+      "sha256": "9de2ecbb12981097a61e18de8b582dee5a691434045e773aa9c0610b95fc236a"
+    },
+    "web": {
+      "path": "/tmp/saqr-reliability-web-tests.log",
+      "sha256": "d02f155b0553edad812c3aa56e99d1f5ef37d8125acd3225b77c368929273ee3"
+    },
+    "syntax": {
+      "path": "/tmp/saqr-reliability-web-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "build": {
+      "path": "/tmp/saqr-reliability-web-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "docs": {
+      "path": "/tmp/saqr-reliability-docs.log",
+      "sha256": "47f798aa6fe322d9448c99ff006b5fa4cd53fc92d56f7df3b207bcab1d51327b"
+    }
+  }
+}

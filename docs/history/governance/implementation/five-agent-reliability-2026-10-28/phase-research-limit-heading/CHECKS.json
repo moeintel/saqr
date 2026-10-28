@@ -1,0 +1,35 @@
+{
+  "date": "2026-10-28",
+  "focused": {
+    "command": "cd web && node --test tests/research-experience.test.js tests/ai-assistance-setup.test.js tests/goal-refresh-navigation.test.js",
+    "passed": 34,
+    "failed": 0,
+    "new_cases": 1,
+    "coverage": "Static interpretation headings across initial/saved goal-first/legacy variants; exact labeled fields; existing lower-limit/draft custody through AI setup; existing live-plan synchronization"
+  },
+  "syntax": {
+    "command": "cd web && npm run check",
+    "exit_code": 0
+  },
+  "build": {
+    "command": "cd web && npm run build",
+    "exit_code": 0
+  },
+  "logs": {
+    "focused": {
+      "path": "/tmp/saqr-research-limit-heading-focused.log",
+      "sha256": "2506a68f24deaebbd616f32d982c38321071321ea6389f98df5a70dd17c6ab53"
+    },
+    "check": {
+      "path": "/tmp/saqr-research-limit-heading-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "build": {
+      "path": "/tmp/saqr-research-limit-heading-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    }
+  },
+  "git_diff_check_exit_code": 0,
+  "predecessor_hashes_matched": 2,
+  "native_backend_provider_browser_actions": false
+}

@@ -1,0 +1,28 @@
+{
+  "preserved": {
+    "backend/src/saqr/workflows/research_intake.py": {
+      "sha256": "0fbf10d039aeb677dd0b1af282b15a11174d7c2f1e516cccd7eacb953dcefb76",
+      "bytes": 5781
+    },
+    "backend/src/saqr/workflows/market_research.py": {
+      "sha256": "ad9068eee7b2918772fbeb1bb94ebc5bbadfc5e5d1b1dee9d668031501edb36b",
+      "bytes": 198737
+    },
+    "backend/src/saqr/model_service/providers/openai_compatible.py": {
+      "sha256": "91fd88421e7364fe7cd6b93afd7d13cbe61f433c5b3ade6bee639b32e91ba297",
+      "bytes": 26639
+    },
+    "tests/integration/test_request_candidate_contract.py": {
+      "sha256": "77fcee97735a31ca03b5c3dc07578b6b5c6f0da2620a7ca5e739a72135099787",
+      "bytes": 19670
+    },
+    "tests/integration/test_conversation_titles.py": {
+      "sha256": "6626da0c941de371824a95d5f5194187916fcd3411b96736c321bd9d3bd0ed4d",
+      "bytes": 8566
+    }
+  },
+  "new_file_absent": [
+    "tests/unit/test_research_intake_json.py",
+    "tests/integration/test_research_intake_json_flow.py"
+  ]
+}

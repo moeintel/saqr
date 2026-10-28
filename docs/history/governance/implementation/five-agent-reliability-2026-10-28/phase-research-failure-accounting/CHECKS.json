@@ -1,0 +1,35 @@
+{
+  "scope": "Future-source Research failure accounting plus exact coordinated v4 typed-facts membership; offline tests only",
+  "initial_focused_run": {
+    "passed": 82,
+    "failed": 1,
+    "seconds": "49.67",
+    "log": "focused-tests.log",
+    "note": "One test artificially replaced the admitted native attempt ID with a nonexistent ID after the Model Service boundary. The existing research_actions FK rejected that impossible native linkage. No product change was made; unknown-ID refusal is now checked directly against the read-only accounting guard without attempting invalid ledger publication."
+  },
+  "final_focused_run": {
+    "passed": 82,
+    "failed": 0,
+    "seconds": "47.00",
+    "log": "focused-final-tests.log",
+    "new_cases": 45,
+    "compatibility_cases": 37
+  },
+  "warning": "Existing Starlette/httpx TestClient deprecation",
+  "ast_parse": {
+    "exit_code": 0,
+    "paths": 2
+  },
+  "active_scoped_diff_check": {
+    "exit_code": 0
+  },
+  "before_exact": true,
+  "after_exact": true,
+  "after_manifest_sha256": "83de02c63d7b140aefd2800b0c504c8fe360c31c4082d7602daaeb918182c8b3",
+  "patch_sha256": "480245152f6eacbb2a370c939f3be35a5b16120ad0aa0dccb45dee5da0f02a8e",
+  "full_backend": "Parent coordinates after freeze; not claimed here",
+  "native_writes": false,
+  "provider_calls": 0,
+  "historical_settlement": false,
+  "restart": false
+}

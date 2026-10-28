@@ -199,19 +199,49 @@ function fixedView(t,{dirty=false}={}) {
   const previous=globalThis.document;t.after(()=>{globalThis.document=previous;});
   const files=[{name:'unsent.txt'}],draft={value:'An unsent follow-up',files},composer={hidden:false,draft},chatForm={};
   const editorForm={},nav={attributes:{},setAttribute(k,v){this.attributes[k]=v;},removeAttribute(k){delete this.attributes[k];}};
-  const back={setAttribute(){}};let restored=0,cleaned=0;const holds=[],mounts=[],notices=[];
+  const back={setAttribute(){}};let restored=0,cleaned=0;const holds=[],mounts=[],notices=[],navigations=[],listeners={};
   const thread={hidden:false,scrollTop:37,scrollHeight:600,clientHeight:120,after(node){mounts.push(node);}};
   const main={dataset:{},querySelector:s=>s==='#goal-thread-scroll'?thread:s==='#goal-chat-form'?composer:null,
     querySelectorAll:()=>[chatForm,editorForm],closest:()=>({querySelector:()=>nav})};
-  const editor={hidden:true,innerHTML:'',setAttribute(){},addEventListener(){},focus(){},
+  const editor={hidden:true,innerHTML:'',setAttribute(){},addEventListener(type,listener){listeners[type]=listener;},focus(){},
     querySelector(s){return s==='form'?this.innerHTML.includes('<form')?editorForm:null:s==='header [data-goal-editor-close]'?back:s==='input:not([type=hidden])'?{focus(){}}:null;},
     contains:form=>form===editorForm,closest:()=>main};
   globalThis.document={activeElement:{isConnected:true,focus(){restored++;}},createElement:()=>editor,
     querySelector:s=>s==='[data-goal-workspace] .goal-main'?main:s==='[data-goal-action="details"]'?nav:null};
   const data=example(),controller=bindGoalFirst({api:new Proxy({},{get(){throw new Error('View navigation cannot dispatch a native action');}}),getCase:()=>data,
-    isDirty:()=>dirty,isBusy:()=>false,notice:message=>notices.push(message),run:async(_button,_form,operation)=>operation(),onEditing:value=>holds.push(value),onClean:()=>cleaned++});
-  return {data,controller,thread,composer,draft,files,editor,editorForm,chatForm,main,nav,back,holds,mounts,notices,setDirty:value=>dirty=value,restored:()=>restored,cleaned:()=>cleaned};
+    openCase:async(...args)=>navigations.push(args),isDirty:()=>dirty,isBusy:()=>false,notice:message=>notices.push(message),run:async(_button,_form,operation)=>operation(),onEditing:value=>holds.push(value),onClean:()=>cleaned++});
+  return {data,controller,thread,composer,draft,files,editor,editorForm,chatForm,main,nav,back,holds,mounts,notices,navigations,listeners,setDirty:value=>dirty=value,restored:()=>restored,cleaned:()=>cleaned};
 }
+
+// Minimal native closest semantics for these tag/attribute delegation selectors.
+function clickNode(tagName,parentNode=null,dataset={}) {
+  return {tagName:tagName.toUpperCase(),parentNode,dataset,closest(selector){
+    for(let node=this;node;node=node.parentNode)for(const part of selector.split(',')){
+      const tag=part.match(/^[a-z]+/i)?.[0],attributes=[...part.matchAll(/\[data-([\w-]+)\]/g)].map(([,name])=>name.replace(/-([a-z])/g,(_,letter)=>letter.toUpperCase()));
+      if((!tag||node.tagName===tag.toUpperCase())&&attributes.every(name=>Object.hasOwn(node.dataset||{},name)))return node;
+    }
+    return null;
+  }};
+}
+
+for(const kind of ['checkbox','approval-note','label'])test(`AI preparation ${kind} clicks retain consent values and never navigate through the presentation container`,async t=>{
+  const view=fixedView(t),review={dataset:{goalAction:'review-prepare'}};
+  view.data.brief_assistance={...status('intake'),can_send:false,blockers:[{code:'provider_permission'}]};
+  await view.controller.click({target:{closest:selector=>selector==='[data-goal-conflict]'?null:review}});
+  const container=clickNode('section',null,view.main.dataset),form=clickNode('form',container),label=clickNode('label',form);
+  const checkbox=clickNode('input',label),note=clickNode('textarea',label);checkbox.checked=true;note.value='Reviewed this exact current case for one finite preparation.';
+  const target=kind==='checkbox'?checkbox:kind==='approval-note'?note:label,event={target,stopPropagation(){}};
+  assert.equal(container.dataset.goalView,'details');await view.listeners.click(event);
+  assert.equal(await view.controller.click(event),false);assert.deepEqual(view.navigations,[]);
+  assert.equal(checkbox.checked,true);assert.equal(note.value,'Reviewed this exact current case for one finite preparation.');
+  assert.equal(view.editor.hidden,false);assert.match(view.editor.innerHTML,/id="goal-ai-editor-form"/);
+});
+
+test('a nested label inside an actual goal navigation button still opens the exact specialist and saved case',async t=>{
+  const view=fixedView(t),container=clickNode('section',null,{goalView:'details'}),button=clickNode('button',container,{goalView:'agent-research'}),label=clickNode('span',button);
+  await view.listeners.click({target:label,stopPropagation(){}});
+  assert.deepEqual(view.navigations,[[view.data.id,'agent-research']]);
+});
 
 test('case details replace the chat view and restore the same unsent input, files and reading position',async t=>{
   const view=fixedView(t),button={dataset:{goalAction:'details'}};

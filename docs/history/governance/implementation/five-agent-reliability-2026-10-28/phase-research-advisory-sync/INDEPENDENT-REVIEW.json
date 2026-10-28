@@ -1,0 +1,21 @@
+{
+  "reviewer": "audit_proposal_claims",
+  "read_only_application_review": true,
+  "source_contracts": {
+    "research_intake": "research-intake-v3-fact-roles and exact -title-v1",
+    "generic_advisory": "agent-conversation-v5 and exact -title-v1"
+  },
+  "actionable_findings": 0,
+  "verified": [
+    "Exact IFM task/role/version selection; no prefix matching or extra roles",
+    "Research explicit agent and low builder effort retained within existing provider-specific output/deadline bounds",
+    "Retained v2 and new v3 require typed roles and exact buyer values/passages",
+    "Generic canonical JSON and terminal usage use low effort only in the exact new IFM branch",
+    "Complete substantive schema and exact current source pool remain; requested title metadata alone retains native fallback",
+    "Malformed/duplicate/unknown data fails without repair; absent usage stays unknown",
+    "Native actor/source/permission/lease/accounting guards, request identity, original limits and no-retry rules remain",
+    "Brief preparation v6/advisory v4 and Research draft/review transports remain unchanged"
+  ],
+  "evidence_limit": "Source/test review establishes bounded software contract behavior, not provider reliability, an unretained error-body cause, native completion, source-processing permission or research quality.",
+  "native_or_provider_actions": false
+}

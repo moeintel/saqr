@@ -1,0 +1,26 @@
+{
+  "prior_runtime": 126,
+  "runtime": 132,
+  "state": "accepting",
+  "config": 12,
+  "schema": "034_goal_first_controls",
+  "migration": false,
+  "reviewed_source_pins": 160,
+  "original_services_stopped": 3,
+  "original_owner_exit_proven": true,
+  "baseline_and_cold_backup_integrity": "ok",
+  "independent_restore_copy": "ok",
+  "referenced_native_files": 17,
+  "prior_record_and_receipt_pre_activation_check": "exact",
+  "api_health": "passed",
+  "live_actions": "disabled",
+  "evidence_sha256": {
+    "STOPPED.json": "094d537831040b20aa920be8f60410e20c4c20e7f1df63601ad1a3c8c0a801e5",
+    "STARTED.json": "c83f2b762dec744fbac08a8968d609a14e3aea8065efbc2119a786e183ac93c5",
+    "RESUMED.json": "0ef3229583979ab1c551fa309962ce95dc81e34d2e0778778ecf0364976f2a81",
+    "POST-START-READINESS.json": "25b768d43631e6960e2707e053774f44e9c797e92f51e61edf4403e9382042ca",
+    "activation-backup/INTEGRITY.json": "f27fcc09e515971533efa6868157d01f720d22915bbc2cc48be12d897a35cf46",
+    "runtime-source-manifest.json": "621080d1cfcd99afa7dce6c4ffec45e7f465d71895bfc7bdb69265b776b7cca1"
+  },
+  "private_evidence_custody": "Private activation proof is retained outside the repository; exact proof hashes follow."
+}

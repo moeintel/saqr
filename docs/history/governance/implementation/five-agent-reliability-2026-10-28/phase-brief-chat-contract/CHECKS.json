@@ -1,0 +1,43 @@
+{
+  "scope": "Offline Brief advisory contract source/tests only; no native or provider execution",
+  "new_contract_cases": 26,
+  "initial_combined_run": {
+    "passed": 261,
+    "failed": 14,
+    "seconds": "97.97",
+    "log": "focused-tests.log",
+    "note": "Test fixture assertions only: wrong repository/API-derived projection fields, hardcoded predecessor draft after a saved statement advanced it, and an overly specific late-stop error assertion. No application source changed to address these assertions."
+  },
+  "intermediate_new_module_run": {
+    "passed": 17,
+    "failed": 12,
+    "seconds": "19.07",
+    "log": "focused-new-tests.log",
+    "note": "Remaining fixture assertion expected API-derived authority_state in WorkingBrief projection. Corrected to compare the exact native working_briefs row plus actual WorkingBrief projection fields."
+  },
+  "final_changed_and_historical_run": {
+    "passed": 74,
+    "failed": 0,
+    "seconds": "44.08",
+    "log": "focused-final-tests.log",
+    "covers": "All26 new cases,22 current/historical Brief advisory cases,26 native goal-first intake cases"
+  },
+  "warning": "Existing Starlette/httpx TestClient deprecation",
+  "python_ast_parse": {
+    "exit_code": 0,
+    "paths": 8
+  },
+  "active_scoped_git_diff_check": {
+    "exit_code": 0
+  },
+  "before_exact": true,
+  "before_paths": 7,
+  "after_exact": true,
+  "after_paths": 8,
+  "after_manifest_sha256": "19bcd584b5ec42806e73fae83f7f274b88b421b348937a7cda7c7d10a8533370",
+  "patch_sha256": "dd70ef09d11e01ed375a5208090174ebdf8e20ac75faf14d2a2cddee08419a11",
+  "full_backend_suite": "Parent coordinates after source/test freeze; not claimed in this phase",
+  "native_provider_calls": 0,
+  "native_writes": false,
+  "restart": false
+}

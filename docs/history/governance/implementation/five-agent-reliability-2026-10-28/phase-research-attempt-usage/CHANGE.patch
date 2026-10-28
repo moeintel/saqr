@@ -1,0 +1,113 @@
+--- before/web/src/agents/research.js
++++ web/src/agents/research.js
+@@ -3,6 +3,7 @@
+ import {formatReply as researchReply, renderPending as researchPending, renderMessage, renderChatInput, renderConversationHeading, renderAgentMethod, renderAgentSetup, renderWorkNavigation, renderAssistanceStatus} from './conversation.js?v=20261011-icon-placement';
+ import { escapeHtml as e } from '../comparisons/table.js?v=20261009-buyer-context-2';
+ import { renderResearchMethods, renderResearchOrder } from './research-methods.js?v=20261009-research-methods';
++import {formatTokens} from '../components/token-counts.js';
+ 
+ const stateNames = { prepared:'Ready to review', answer_ready:'Answer ready', internal_only:'Internal records only', needs_review:'Evidence needs review', queued:'Queued', running:'Researching', paused:'Paused', limit:'Allowance reached', unavailable:'Connection needed', failed:'Action needs review', changed:'Brief changed', needs_detail:'A detail from you will help', ready_for_qualification:'Findings ready', diminishing_returns:'Partial research result', no_candidates:'No supported candidates found', stopped:'Stopped' };
+ const control = (action, text, primary=false) => `<button type="button" class="button ${primary?'button-primary':'button-secondary'}" data-research-control="${action}">${text}</button>`;
+@@ -19,6 +20,19 @@
+   const label=researchActionLabel(action);
+   const status={running:'In progress',completed:'Saved',interrupted:'Interrupted · usage retained',failed:'Needs review'}[action.status]||action.status;
+   return `<li data-step-state="${e(action.status)}"><i class="research-step-symbol" aria-hidden="true">${action.status==='completed'?'✓':action.status==='running'?'':action.status==='interrupted'?'Ⅱ':'!'}</i><div><strong>${label}</strong><p>${e(action.input?.query||action.input?.url||action.result?.decision?.rationale||(action.input?.task==='research_intake'?'Interpreting the details you provided.':'Preparing the next research action.'))}</p><small>${e(status)} · <time>${e(shortDate(action.started_at))}</time></small></div></li>`;
++}
++
++export function renderResearchAttemptUsage(data) {
++  const research=data.research,actions=research?.actions||[];
++  if(['queued','running'].includes(research?.status)||actions.some(action=>action.status==='running'))return '';
++  const action=actions.findLast(item=>item.kind==='model'),model=action?.result?.model;
++  if(typeof data.id!=='string'||!data.id||typeof action?.id!=='string'||!action.id||action.case_id!==data.id||typeof action.model_call_id!=='string'||!action.model_call_id||action.model_call_id!==model?.attempt_id||!['completed','failed','interrupted'].includes(action.status))return '';
++  const component=(value,name,direction)=>{
++    if(value==null)return `${name} not reported`;
++    try{return `${formatTokens(value)} ${direction}`;}catch{return `${name} unavailable`;}
++  };
++  const usage=model.not_sent===true?'No provider request':model.input_units==null&&model.output_units==null?'Usage not reported':`${component(model.input_units,'Input','in')} · ${component(model.output_units,'Output','out')}`;
++  return `<p class="chat-caption" data-research-attempt="${e(action.id)}"><span>Latest Research attempt</span><span class="chat-usage">${e(usage)}</span></p>`;
+ }
+ 
+ 
+@@ -57,7 +71,7 @@
+     <div id="research-conversation-scroll" class="conversation-messages" role="region" aria-label="Saved research conversation" tabindex="0">
+       ${turns.length?turns.map((message,index)=>renderMessage('research',values,researchReply(message.text),{buyer:message.role==='buyer',key:`research-${index}-${message.role}`})).join(''):'<div class="conversation-empty"><h3>Start with what you know.</h3><p>Tell me what you want to research. I’ll ask only what changes the next useful step.</p></div>'}
+       ${state?.findings?.length?renderMessage('research',values,`<h3>What the research shows</h3>${state.findings.map(f=>`<p>${e(f.statement)} <button type="button" class="text-button" data-research-source="${e(f.source_id)}">Source →</button></p>`).join('')}<small>Recorded findings · supplier statements still need appropriate checks.</small>${findingsReadOnly||research.is_stale?'<small>Earlier context · review current records.</small>':''}`,{label:'Saved research',key:'research-findings-'+research.request_key}):''}
+-      ${attention}<div id="research-pending" hidden>${researchPending('Interpreting your research request','research',values)}</div>
++      ${attention}${renderResearchAttemptUsage(data)}<div id="research-pending" hidden>${researchPending('Interpreting your research request','research',values)}</div>
+     </div>
+     <div class="agent-composer-dock">${renderAssistanceStatus(data.research_assistance)}${conversationReadOnly?'<p class="research-readonly">Saved conversation · earlier findings remain available for review.</p>':`<form id="research-prepare-form" class="agent-composer">
+       <label class="sr-only" for="research-message">${turns.length?'Your reply or a correction':'What do you want to research?'}</label>
+--- /dev/null
++++ web/tests/research-attempt-usage.test.js
+@@ -0,0 +1,71 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {renderResearch,renderResearchAttemptUsage} from '../src/agents/research.js';
++
++const action=(changes={})=>({id:'research-action',case_id:'case-one',kind:'model',status:'failed',model_call_id:'model-one',request_key:'request-one',input:{task:'research_intake'},result:{model:{attempt_id:'model-one',input_units:'974',output_units:'32768'}},...changes});
++const data=(actions=[action()],status='failed')=>({id:'case-one',description:'An authored research request',category:'General sourcing',jurisdiction:'Unconfirmed',status:'active',requirements:{requirements:[]},suppliers:[],activity:[],
++  research:{status,reason:'The reply reached its output limit.',request_key:'request-one',actions,usage:{requests:1,model_units:38406,tool_credits:0,cost_aed:'0.000000',estimated:true},state:{goal:'An authored research request',conversation:[],limits:{max_requests:4,max_model_units:192000,max_tool_credits:8},remaining_seconds:400,initial_minutes:15,sources:[],candidates:[],findings:[]}}});
++
++test('the exact failed attempt shows known input/output independently of an absent assistant turn and retained estimated action units',()=>{
++  const record=data(),before=JSON.stringify(record),caption=renderResearchAttemptUsage(record),html=renderResearch(record,{model_configured:true});
++  assert.match(caption,/Latest Research attempt/);assert.match(caption,/974 in · 32,768 out/);assert.doesNotMatch(caption,/38,406|reported usage|settled|free/);
++  assert.match(html,/<\/article><p class="chat-caption" data-research-attempt="research-action">/);
++  assert.equal((html.match(/Latest Research attempt/g)||[]).length,1);assert.equal((html.match(/id="research-prepare-form"/g)||[]).length,1);
++  assert.equal(JSON.stringify(record),before);assert.equal(record.research.actions[0].status,'failed');assert.equal(record.research.actions[0].result.model.output_units,'32768');
++});
++
++test('latest means the last model action, not a positional message or a later local source read',()=>{
++  const old=action({id:'older',result:{model:{attempt_id:'model-one',input_units:'1',output_units:'2'}}}),latest=action({id:'latest'});
++  const caption=renderResearchAttemptUsage(data([old,latest,{kind:'read',status:'completed',case_id:'case-one'}]));
++  assert.match(caption,/data-research-attempt="latest"/);assert.match(caption,/974 in · 32,768 out/);assert.doesNotMatch(caption,/1 in · 2 out/);
++});
++
++for(const change of [
++  {case_id:'another-case'},{case_id:undefined},{model_call_id:null},{model_call_id:'model-onex'},
++  {result:{model:{attempt_id:'other',input_units:999,output_units:888}}},{result:{}},{id:''},
++])test(`an invalid latest identity never falls back to an older model caption (${JSON.stringify(change)})`,()=>{
++  const older=action({id:'older'}),latest=action({id:'latest',...change});assert.equal(renderResearchAttemptUsage(data([older,latest])),'');
++});
++
++test('an absent current case identity cannot establish same-case attribution',()=>{
++  const record=data([action({case_id:undefined})]);delete record.id;assert.equal(renderResearchAttemptUsage(record),'');
++});
++
++for(const status of ['queued','running'])test(`a ${status} Research run does not display historical terminal usage as its current attempt`,()=>{
++  assert.equal(renderResearchAttemptUsage(data([action({id:'older'})],status)),'');
++});
++
++test('running model/source actions and a latest unbound action never reuse previous counts',()=>{
++  for(const actions of [[action(),action({id:'running',status:'running',result:{}})],[action(),{kind:'read',status:'running'}],[action(),action({id:'newer',model_call_id:null,result:{}})]])assert.equal(renderResearchAttemptUsage(data(actions)),'');
++});
++
++test('unknown and partial observed components stay distinct from zero',()=>{
++  for(const [model,expected] of [[{},'Usage not reported'],[{input_units:null,output_units:'7'},'Input not reported · 7 out'],[{input_units:'3',output_units:null},'3 in · Output not reported'],[{input_units:'0',output_units:0},'0 in · 0 out']]){
++    const caption=renderResearchAttemptUsage(data([action({result:{model:{attempt_id:'model-one',...model}}})]));assert.ok(caption.includes(expected));
++  }
++});
++
++test('only strict native not_sent proof permits No provider request',()=>{
++  for(const not_sent of [true,false,'true',undefined]){
++    const caption=renderResearchAttemptUsage(data([action({result:{model:{attempt_id:'model-one',not_sent}}})]));
++    assert.ok(caption.includes(not_sent===true?'No provider request':'Usage not reported'));
++    if(not_sent!==true)assert.doesNotMatch(caption,/No provider request/);
++  }
++});
++
++test('exact decimal-string tokens stay exact and malformed numeric values are unavailable',()=>{
++  const large=renderResearchAttemptUsage(data([action({result:{model:{attempt_id:'model-one',input_units:'9007199254740993',output_units:1}}})]));assert.match(large,/9,007,199,254,740,993 in · 1 out/);
++  for(const value of [-1,1.5,Number.MAX_SAFE_INTEGER+1,'1e3','01',false,'<script>bad</script>']){
++    const caption=renderResearchAttemptUsage(data([action({result:{model:{attempt_id:'model-one',input_units:value,output_units:5}}})]));assert.match(caption,/Input unavailable · 5 out/);assert.doesNotMatch(caption,/<script>/);
++  }
++});
++
++test('caption identifiers are escaped and raw provider metadata is not displayed',()=>{
++  const caption=renderResearchAttemptUsage(data([action({id:'action-"<&',result:{model:{attempt_id:'model-one',input_units:1,output_units:2,provider_request_id:'<script>secret-header</script>'}}})]));
++  assert.match(caption,/data-research-attempt="action-&quot;&lt;&amp;"/);assert.doesNotMatch(caption,/<script>|secret-header|<dialog|<details|<summary/);
++});
++
++test('missing or withheld action attribution produces no invented caption',()=>{
++  assert.equal(renderResearchAttemptUsage({...data(),research:undefined}),'');assert.equal(renderResearchAttemptUsage(data([])),'');
++  assert.equal(renderResearchAttemptUsage(data([action({result:{retrieval_withheld:true}})])),'');
++});

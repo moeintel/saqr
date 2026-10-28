@@ -1,0 +1,31 @@
+{
+  "preserved": {
+    "backend/src/saqr/workflows/agent_conversation.py": {
+      "sha256": "b8e985a99a56ae5c72d6e3637282f977c4942da0a4d8d6da7987717291939373",
+      "bytes": 18313
+    },
+    "backend/src/saqr/model_service/providers/openai_compatible.py": {
+      "sha256": "055bc78624846331e2264a0942e9620a5be184538fd5f0285eac795801c62907",
+      "bytes": 27033
+    },
+    "tests/integration/test_agent_conversations.py": {
+      "sha256": "0caa735b7c591267c2c67dd4dedefa427bfaef062691fe57884d96a133b49a0b",
+      "bytes": 11442
+    },
+    "tests/integration/test_advisory_citation_contract.py": {
+      "sha256": "9194a10771be7f37c8c254d5403bb98abefcad6a2febe94464785fe6fffae3af",
+      "bytes": 11217
+    },
+    "tests/integration/test_conversation_titles.py": {
+      "sha256": "093e82a22e9489edf2cc810e819484fbe1dc8ea7c2f305bb267eb26e22216d1c",
+      "bytes": 8566
+    },
+    "tests/unit/test_goal_first_ifm_transport.py": {
+      "sha256": "cccf028dd5b559d94a19f8648e849cae3b91a3ee3dec4484bbb7838128048526",
+      "bytes": 15051
+    }
+  },
+  "new_file_absent": [
+    "tests/unit/test_generic_advisory_json.py"
+  ]
+}

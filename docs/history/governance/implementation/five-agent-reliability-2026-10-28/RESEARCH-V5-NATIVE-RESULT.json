@@ -1,0 +1,106 @@
+{
+  "model": {
+    "id": "model_99cf5b61d12b489f",
+    "agent": "research",
+    "task": "research_intake",
+    "prompt_version": "research-intake-v5-fact-roles",
+    "status": "succeeded",
+    "latency_ms": 4563,
+    "input_units": 1356,
+    "output_units": 4101,
+    "reasoning_units": 3638,
+    "provider_total_units": 5457,
+    "usage_state": "reported",
+    "finish_reason": "stop",
+    "usage_receipt_sha256": "78a9005cb7810a1a79387fdb8db82280112c19158e4396e639d7bfa59e1a58a8"
+  },
+  "budget_status": "settled",
+  "accepted_native_intake": true,
+  "intake_proposal": {
+    "category_group": "Furniture & Physical Assets",
+    "goal": "Prepare a saved-record research goal for suppliers of 6 mobile whiteboards for a training room in Sharjah. Magnetic writing surfaces and lockable wheels are mandatory. Include delivery. Budget is AED 3,000 including VAT. Delivery date remains undecided. I would like 3 candidate suppliers eventually. Interpret and prepare only; do not start research, search the web, collect sources, contact suppliers or purchase anything.",
+    "location": "Sharjah",
+    "mode": "suppliers",
+    "source_mode": "all",
+    "specific_purchase": "6 mobile whiteboards with magnetic writing surfaces, lockable wheels and delivery for a training room in Sharjah"
+  },
+  "known_details": [
+    {
+      "label": "Quantity",
+      "passage": "source 6 mobile whiteboards for a training room in Sharjah.",
+      "role": "supplier_requirement",
+      "value": "6 mobile whiteboards"
+    },
+    {
+      "label": "Magnetic writing surface",
+      "passage": "Magnetic writing surfaces, lockable wheels and delivery are mandatory.",
+      "role": "supplier_requirement",
+      "value": "Magnetic writing surfaces"
+    },
+    {
+      "label": "Lockable wheels",
+      "passage": "Magnetic writing surfaces, lockable wheels and delivery are mandatory.",
+      "role": "supplier_requirement",
+      "value": "lockable wheels"
+    },
+    {
+      "label": "Delivery included",
+      "passage": "Magnetic writing surfaces, lockable wheels and delivery are mandatory.",
+      "role": "supplier_requirement",
+      "value": "delivery"
+    },
+    {
+      "label": "Budget",
+      "passage": "Budget is AED 3,000 including VAT.",
+      "role": "buyer_fact",
+      "value": "AED 3,000 including VAT"
+    },
+    {
+      "label": "Requested supplier count",
+      "passage": "I would like 3 candidate suppliers eventually.",
+      "role": "buyer_fact",
+      "value": "3 candidate suppliers eventually"
+    },
+    {
+      "label": "Delivery date",
+      "passage": "Delivery date remains undecided.",
+      "role": "buyer_unknown",
+      "value": "undecided"
+    },
+    {
+      "label": "Location",
+      "passage": "for a training room in Sharjah",
+      "role": "buyer_fact",
+      "value": "Sharjah"
+    },
+    {
+      "label": "Intended use",
+      "passage": "for a training room in Sharjah",
+      "role": "buyer_fact",
+      "value": "training room"
+    },
+    {
+      "label": "No research or purchase",
+      "passage": "Interpret and prepare only; do not start research, search the web, collect sources, contact suppliers or purchase anything.",
+      "role": "research_instruction",
+      "value": "do not start research, search the web, collect sources, contact suppliers or purchase anything"
+    }
+  ],
+  "unknowns": [
+    "Delivery date undecided"
+  ],
+  "search_started": false,
+  "actual_browser_checks": [
+    "Plan saved in same chat/case",
+    "Latest exact usage1356input4101output visible",
+    "Optimistic previous usage caption hidden before new answer",
+    "Inline plan reviewed; Start research not clicked"
+  ],
+  "limits": {
+    "max_cost_aed": null,
+    "max_model_units": 192000,
+    "max_requests": 4,
+    "max_tool_credits": 8
+  },
+  "deadline": "2026-10-28T02:34:23.250030+00:00"
+}

@@ -75,11 +75,11 @@ test('a native saved goal stays linked from Brief before AI work without inventi
 
 test('active goal-first entry preserves each specialist direct task without redirecting to Brief or sending before permission',async()=>{
  for(const {stage} of AGENTS.filter(a=>a.stage!=='brief')){
-  const sent=[],message='Please help with this specialist task.',field={value:''},composer={elements:{message:field},dataset:{}},nodes={'research-prepare-form':composer,'agent-conversation-form':composer};
+  const sent=[],message='Please help with this specialist task.',field={value:'',defaultValue:'',type:'textarea'},composer={id:stage==='research'?'research-prepare-form':'agent-conversation-form',elements:{message:field},dataset:{},querySelectorAll:()=>[field]},nodes={'research-prepare-form':composer,'agent-conversation-form':composer,'tab-content':{querySelectorAll:()=>[]}};
   const c=harness(nodes,{FormData:class{constructor(f){this.f=f;}get(k){return this.f.values[k];}},api:{createCase:async payload=>{sent.push(payload);return{id:'created'};},converse:()=>{throw Error('No provider permission');},prepareResearch:()=>{throw Error('No provider permission');}}});
   vm.runInContext("openCase=async(id,tab)=>{state.current={id,ai_assistance:{can_send:false},research_assistance:{can_send:false}};state.page='case';state.tab=tab;};goalFirst={start:()=>{throw Error('Must not redirect specialist task to Brief');}};toast=()=>{};sizeChatInput=()=>{};clearResearchPending=()=>{};showError=e=>{throw e;};",c);
   c.h.state.health={goal_first_entry:true};const button={isConnected:true,disabled:false};await c.h.startAgentTask({dataset:{agent:stage},values:{description:message},reset(){}},button);
-  assert.equal(sent.length,1);assert.equal(sent[0].entry_agent,stage);assert.equal(sent[0].mandate.purchase_authority,false);assert.equal(c.h.state.tab,'agent-'+stage);assert.equal(field.value,message);assert.equal(c.h.state.busy,false);assert.equal(button.disabled,false);
+  assert.equal(sent.length,1);assert.equal(sent[0].entry_agent,stage);assert.equal(sent[0].mandate.purchase_authority,false);assert.equal(c.h.state.tab,'agent-'+stage);assert.equal(field.value,message);assert.equal(c.h.state.dirty,true);assert.equal(composer.dataset.unsaved,'true');assert.equal(c.h.state.busy,false);assert.equal(button.disabled,false);
  }
 });
 

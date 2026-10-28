@@ -661,6 +661,7 @@ class ResearchFlow:
         if not action_id: return research_view(self.repository, case_id)
         result, actual_units, actual_credits, cost, usage_state = {}, units, credits, None, 'estimated'
         response = None
+        reservation_id = None
         decision = None
         correcting = kind=='model' and correction.active(state)
         queued_correction = False
@@ -728,7 +729,7 @@ class ResearchFlow:
                 result = {'review' if reviewing else 'decision': decision.model_dump(), 'model': model_attribution(response)}
                 if format_correcting:result['draft_format_correction_of']=state['draft_format_correction']['rejected_action_id']
                 if intake:
-                    apply_intake(state, decision, categories=Catalogue(self.database).names(), typed_facts=request.prompt_version in {'research-intake-v2-fact-roles','research-intake-v2-fact-roles-title-v1'})
+                    apply_intake(state, decision, categories=Catalogue(self.database).names(), typed_facts=request.prompt_version in {'research-intake-v2-fact-roles','research-intake-v2-fact-roles-title-v1','research-intake-v3-fact-roles','research-intake-v3-fact-roles-title-v1','research-intake-v4-fact-roles','research-intake-v4-fact-roles-title-v1','research-intake-v5-fact-roles','research-intake-v5-fact-roles-title-v1'})
                     state['pending'] = None
                     status = 'needs_detail' if decision.questions else 'prepared'
                     reason = ' '.join(decision.questions) if decision.questions else 'Your research goal is ready for review. No search has started.'
@@ -899,6 +900,11 @@ class ResearchFlow:
                     actual_units,actual_credits,cost,usage_state=0,0,'0','reported'
                     reason='No model request was sent. '+str(exc)[:300]
                     result['notice']=reason
+                elif response is None:
+                    reported = self._reported_failure_charge(case_id, action_id, request, reservation_id, attribution, state)
+                    if reported is not None:
+                        actual_units, cost = reported
+                        usage_state = 'reported'
                 if attribution.get('finish_reason')=='length':
                     reason=('The model reached its output limit before completing '+
                         ('the evidence review' if reviewing else 'the answer')+
@@ -938,8 +944,8 @@ class ResearchFlow:
                     result['notice']=reason
                 if attribution.get('attempt_id'):
                     state['_retry_model'] = attribution['attempt_id']
-                # Reported tokens remain in the shared call record. Existing
-                # conservative failure allowance and settlement policy stays intact.
+                # Unknown or unbound observations retain the full reservation.
+                # A verified terminal usage receipt does not make the answer valid.
         if actual_units > units or actual_credits > credits:
             status, reason = 'failed', 'Reported usage exceeded the reserved estimate. Actual usage is retained. Review provider settings before explicitly continuing.'
             result['notice'] = reason
@@ -1442,6 +1448,38 @@ class ResearchFlow:
             assessment=assessment, result={'status': 'one_bounded_repair', 'review_fingerprint': review['fingerprint']})
         return 'running', 'Final review found unsupported, contradicted or unclear wording. One bounded repair will use the remaining allowance.'
 
+    def _reported_failure_charge(self, case_id, action_id, request, reservation_id, attribution, state):
+        """Use this action's applied terminal receipt, never a guessed failed-call cost."""
+        observed = (attribution.get('input_units'), attribution.get('output_units'))
+        price = state.get('price_rates')
+        if (self.model.accounting_blocked or not isinstance(reservation_id, str) or not reservation_id
+                or not isinstance(price, list) or len(price) != 3 or any(not isinstance(value, str) for value in price)
+                or not all(valid_usage_count(n) for n in observed)
+                or not valid_usage_count(sum(observed)) or attribution.get('finish_reason') not in {'stop', 'length'}
+                or attribution.get('provider_outcome') != 'response'):
+            return None
+        row = self.database.fetch_one('SELECT * FROM model_calls WHERE id=? AND case_id=?',
+                                      (attribution.get('attempt_id'), case_id))
+        expected = {'accounting_version': 2, 'origin': 'market_research', 'scope_key': case_id,
+                    'operation_key': action_id, 'budget_reservation_id': reservation_id, 'task': request.task,
+                    'agent': 'research', 'model_id': self.model.model_id, 'usage_state': 'reported',
+                    'provider_outcome': 'response', 'finish_reason': attribution['finish_reason']}
+        if (not row or row['status'] not in {'returned', 'failed'}
+                or attribution.get('budget_reservation_id') != reservation_id
+                or any(row.get(k) != v for k, v in expected.items())
+                or (row['input_units'], row['output_units']) != observed
+                or any(not isinstance(row.get(k), str) or len(row[k]) != 64
+                       or any(c not in '0123456789abcdef' for c in row[k])
+                       for k in ('request_fingerprint', 'usage_receipt_sha256'))):
+            return None
+        try:
+            if any(not Decimal(value).is_finite() or Decimal(value) < 0 for value in price):
+                return None
+            cost = self._cost(state, input_units=observed[0], output_units=observed[1])
+        except (InvalidOperation, TypeError, ValueError):
+            return None
+        return sum(observed), cost
+
     def _cost(self, state, *, credits=0, input_units=0, output_units=0):
         price = state.get('price_rates')
         if not price: return None
@@ -1468,7 +1506,11 @@ class ResearchFlow:
         if (state.get('pending') or {}).get('action') == 'intake':
             from dataclasses import replace
             request=intake_request(case_id, state, case, categories=Catalogue(self.database).names(), auto_title=self.repository.automatic_title_pending(case_id))
-            return replace(request,max_output_tokens=self.model_output_tokens,timeout_seconds=self.model_timeout_seconds,reasoning_effort=self.model_reasoning_effort) if self.model.research_protocol.get('constrained') else request
+            if self.model.research_protocol.get('constrained'):
+                request=replace(request,max_output_tokens=self.model_output_tokens,timeout_seconds=self.model_timeout_seconds)
+                if request.prompt_version in {'research-intake-v5-fact-roles','research-intake-v5-fact-roles-title-v1'}:
+                    request=replace(request,reasoning_effort=self.model.research_protocol.get('intake_reasoning_effort',request.reasoning_effort))
+            return request
         if (state.get('pending') or {}).get('action') == 'review':
             return self._review_request(case_id, state, state['pending']['batch'])
         if self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' and not state.get('plan'):

@@ -1,0 +1,52 @@
+{
+  "evidence_source": "CHECKS.pre-input-fix.json",
+  "evidence_source_sha256": "3991ca841ed0ac73719a29147e4ba47153ece1244c4f486870d4d25dc68b1471",
+  "evidence_scope": "Full v6 checks recorded before the subsequent browser-input fix. They are not a post-input-fix final source certification.",
+  "recorded_results": {
+    "backend_exit": 0,
+    "backend_passed": 2268,
+    "web_exit": 0,
+    "web_passed": 896,
+    "web_syntax_exit": 0,
+    "build_exit": 0,
+    "docs_exit": 0,
+    "docs_passed": 25
+  },
+  "logs": {
+    "backend": {
+      "path": "/tmp/saqr-reliability-v6-backend.log",
+      "recorded_sha256": "9b609c46512c88ea6fb537085e6ce72cc821dc57281e607ebaf8856156813356",
+      "current_log_matches": true
+    },
+    "web": {
+      "path": "/tmp/saqr-reliability-v6-web-tests.log",
+      "recorded_sha256": "a2cea13b95f06935a95bc0d2243a9fa33de192b73ea5eb49bd8cc6a61d0cf9ca",
+      "current_log_matches": true
+    },
+    "syntax": {
+      "path": "/tmp/saqr-reliability-v6-web-check.log",
+      "recorded_sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99",
+      "current_log_matches": true
+    },
+    "build": {
+      "path": "/tmp/saqr-reliability-v6-web-build.log",
+      "recorded_sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "current_log_matches": true
+    },
+    "docs": {
+      "path": "/tmp/saqr-reliability-v6-docs.log",
+      "recorded_sha256": "98a41ebdb4120d78d7357adf9f47410c0a5433ec28c1a9b2c7bd2d8ba1a5aa73",
+      "current_log_matches": true
+    }
+  },
+  "before_hash_verified": true,
+  "new_tests_run_by_this_worker": false,
+  "native_or_browser_actions_by_this_worker": false,
+  "exact_targets_added": 1,
+  "previous_targets_preserved": 172,
+  "removed_targets": 0,
+  "changed_targets": 0,
+  "private_or_directory_wildcards_added": false,
+  "readonly_authenticated_documentation_tests": "25 recorded passes; every allowlisted exact file and identity/private/traversal controls checked in test_documentation_navigation.py. Final report body remains root-owned/pending.",
+  "evidence_edition_preserved_exact": true
+}

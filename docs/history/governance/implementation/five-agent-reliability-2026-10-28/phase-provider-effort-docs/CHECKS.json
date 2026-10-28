@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-28",
+  "guide_focused": {
+    "command": "cd web && node --test tests/agent-guide.test.js tests/documentation-navigation.test.js tests/discovery-documentation.test.js",
+    "passed": 11,
+    "failed": 0
+  },
+  "documentation": {
+    "command": "cd backend && uv run pytest ../tests/integration/test_documentation_navigation.py",
+    "passed": 25,
+    "failed": 0,
+    "warnings": 1,
+    "root_final_seconds": 7.03,
+    "duplicate_note": "A coordination overlap ran the same25 tests once in parallel (25pass/6.88s). Counted as25, never50; neither was an independent broader suite. Root prior pre-build stale-dist failure is separately retained and is not final evidence."
+  },
+  "syntax_exit": 0,
+  "scoped_diff_exit": 0,
+  "predecessors_matched": 3,
+  "built_guide_exact": true,
+  "shared_frontend": {
+    "owner": "Frontend integration agent",
+    "full_passed": 992,
+    "check_exit": 0,
+    "build_exit": 0
+  },
+  "logs": {
+    "guide_focused": {
+      "path": "/tmp/saqr-provider-effort-docs-web.log",
+      "sha256": "bcf4b579f81b5b6b9afb6efa6b80bd5f49ed9ea1eb7db7469128da775f6c110b"
+    },
+    "documentation_root_final": {
+      "path": "/tmp/saqr-provider-effort-docs-final.log",
+      "sha256": "38d00130e8c4764dad331a8d3899d0361ea22897c6df0527092bd785fb47bb2d"
+    },
+    "documentation_parallel_duplicate": {
+      "path": "/tmp/saqr-provider-effort-docs-backend.log",
+      "sha256": "d4ef4daa0219710898a7a407e384dc372c96e08c5c743abbfcced9e1a6176ff0"
+    },
+    "documentation_before_build_diagnostic": {
+      "path": "/tmp/saqr-provider-effort-docs.log",
+      "sha256": "4a177be4a106463c1297b9271acf4f2ac6aabddee51b77859b100fa3db081324"
+    },
+    "shared_frontend_build": {
+      "path": "/tmp/saqr-final-interaction-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "shared_frontend_full": {
+      "path": "/tmp/saqr-final-interaction-web.log",
+      "sha256": "827b49783fc32f1cd9eb086dff8b130e90d2a8f120d7b58829cd611f38d91c22"
+    },
+    "shared_frontend_syntax": {
+      "path": "/tmp/saqr-final-interaction-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    }
+  },
+  "full_backend": "Parent owns final combined full suite and actual native outcomes; no duplicate full suite by this agent.",
+  "core_freeze": "Core source/tests frozen;397 focused passed,2 inapplicable prep-title skips, six application hashes independently reviewed.",
+  "native_provider_or_browser_actions_by_this_agent": false,
+  "active_status_or_root_report_edited": false
+}
