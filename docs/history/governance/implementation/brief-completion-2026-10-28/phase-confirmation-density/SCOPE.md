@@ -1,0 +1,7 @@
+# Compact exact confirmation changes
+
+The root agent observed a successful fresh v15 proposal in the existing Codex Brief chat before buyer confirmation. The compact selectable rows were followed by added-rule labels and full details on separate padded lines, wasting about300px. The standing user request authorizes compact/elegant same-chat UX with every exact confirmation difference visible.
+
+Before: each Added/Removed change places its label above a paragraph, and changed metadata uses tall stacked Before/After captions. After: the existing markup becomes compact aligned two-column rows: label left; complete exact value/operator/mandatory or the full field-by-field old/new diff right. Tighten only the change section/paragraph/list margins and row spacing. All content wraps naturally without truncation, hidden fields, expanders or nested scrolling. Existing typography/theme/reading-size tokens remain.
+
+Affected representation: web/src/cases/goal-first.css only. The Brief renderer, value formatting, selected sets, stale/version/CAS checks, source controls, notes/errors, native contracts, model usage/history, authority and action gates are unchanged. Existing meaningful semantic/confirmation tests verify the retained distinctions; no CSS-mirroring test is added. Root owns full web/build and actual rendered review/confirmation. No backend, native state, browser, model, restart, locked asset or export change is included.

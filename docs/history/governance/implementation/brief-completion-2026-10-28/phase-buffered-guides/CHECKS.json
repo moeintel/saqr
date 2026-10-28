@@ -1,0 +1,53 @@
+{
+  "web-check": {
+    "path": "/tmp/saqr-brief-v14-web-check.log",
+    "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99",
+    "tail": [
+      "",
+      "> saqr-web@0.1.0 check",
+      "> node --check src/app.js && node --check src/auth.js && node --check src/components/usage-analyst.js && node --check src/introduction.js && node --check src/agents/personas.js && node --check src/agents/badges.js && node --check src/agents/orbit.js && node --check src/agents/role-drawings.js && node --check src/agents/working-sheet.js && node --check src/agents/workspace.js && node --check src/agents/research.js && node --check src/agents/conversation.js && node --check src/agents/ai-setup.js && node --check src/api.js && node --check src/directory.js && node --check src/portfolio.js && node --check src/settings-center.js && node --check src/cases/authority.js && node --check src/cases/desk.js && node --check src/cases/map-experience.js && node --check src/cases/presentation.js && node --check src/cases/workspace.js && node --check src/requests/form.js && node --check src/comparisons/table.js && node --check src/components/k2-brand.js && node --check src/components/k2-action.js && node --check src/components/assistant-presence.js && node --check src/components/source-inspector.js && node --check src/components/workflow-view.js && node --check src/components/workspace-appearance.js && node --check src/ai-project/project-appearance.js && node --check src/ai-project/boot.js && node --check src/ai-project/navigation.js && node --check src/icon-library/icons.js && node --check src/icon-library/library.js && node --check src/icon-library/motion.js && node --check src/icon-library/application.js && node --check src/components/workspace-controls.js && node --check src/components/workspace-shell.js && node --check src/components/saved-search.js && node --check src/agents/guide-view.js && node --check src/agents/guide-content.js && node --check src/agents/guide-architecture.js && node --check src/cases/goal-first.js && node --check src/cases/sourcing-entry.js && node --check src/cases/brief-chat.js && node --check src/cases/brief-work.js",
+      ""
+    ]
+  },
+  "web-tests": {
+    "path": "/tmp/saqr-brief-v14-web-tests.log",
+    "sha256": "f1d876a79bee70adab9b282fec3708c677be4e9a75d381318df6d7e907feb836",
+    "tail": [
+      "  ...",
+      "1..1006",
+      "# tests 1006",
+      "# suites 0",
+      "# pass 1006",
+      "# fail 0",
+      "# cancelled 0",
+      "# skipped 0",
+      "# todo 0",
+      "# duration_ms 2743.370959"
+    ]
+  },
+  "web-build": {
+    "path": "/tmp/saqr-brief-v14-web-build.log",
+    "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+    "tail": [
+      "",
+      "> saqr-web@0.1.0 build",
+      "> node scripts/build.mjs",
+      "",
+      "Built Saqr web assets at /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/web/dist"
+    ]
+  },
+  "docs": {
+    "path": "/tmp/saqr-brief-v14-docs.log",
+    "sha256": "8b24c5fa0ad0a3de30e44c6e3d2794608d059621bd091305761294879a030f32",
+    "tail": [
+      ".............................                                            [100%]",
+      "=============================== warnings summary ===============================",
+      ".venv/lib/python3.14/site-packages/fastapi/testclient.py:1",
+      "  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.",
+      "    from starlette.testclient import TestClient as TestClient  # noqa",
+      "",
+      "-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html",
+      "29 passed, 1 warning in 8.07s"
+    ]
+  }
+}

@@ -1,0 +1,58 @@
+................................................FF                       [100%]
+=================================== FAILURES ===================================
+_ test_incomplete_native_stream_retains_full_capacity_and_budget_through_receipt_recovery[False] _
+
+client = <starlette.testclient.TestClient object at 0x10c14c8d0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b074280>
+reported = False
+
+    @pytest.mark.parametrize('reported',[False,True])
+    def test_incomplete_native_stream_retains_full_capacity_and_budget_through_receipt_recovery(client,monkeypatch,reported):
+        from test_goal_first_intake import enable,create,model_proposal,prepare
+        enable(client);case=create(client);repo=client.app.state.repository
+        repo.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case['id'],))
+        for name in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):monkeypatch.setenv(name,'1')
+        rows=events(json.dumps(model_proposal(case['id'])),reported=reported)
+        rows[2]['choices'][0]['finish_reason']=None
+        sent=install(monkeypatch,rows,done=False);model=AccountedModelService(repo,provider());client.app.state.flow.model=model
+        result=prepare(client,case['id']);assert result.json()['status']=='fallback',result.text
+        row=repo.database.fetch_one('SELECT * FROM model_calls');op=repo.database.fetch_one("SELECT * FROM runtime_operations WHERE kind='model'")
+        budget=repo.database.fetch_one('SELECT * FROM budget_reservations')
+>       assert row['provider_outcome']=='stream_incomplete' and row['finish_reason'] is None
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+../tests/unit/test_brief_preparation_tool.py:279: TypeError
+_ test_incomplete_native_stream_retains_full_capacity_and_budget_through_receipt_recovery[True] _
+
+client = <starlette.testclient.TestClient object at 0x10c382580>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10b005b00>
+reported = True
+
+    @pytest.mark.parametrize('reported',[False,True])
+    def test_incomplete_native_stream_retains_full_capacity_and_budget_through_receipt_recovery(client,monkeypatch,reported):
+        from test_goal_first_intake import enable,create,model_proposal,prepare
+        enable(client);case=create(client);repo=client.app.state.repository
+        repo.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case['id'],))
+        for name in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):monkeypatch.setenv(name,'1')
+        rows=events(json.dumps(model_proposal(case['id'])),reported=reported)
+        rows[2]['choices'][0]['finish_reason']=None
+        sent=install(monkeypatch,rows,done=False);model=AccountedModelService(repo,provider());client.app.state.flow.model=model
+        result=prepare(client,case['id']);assert result.json()['status']=='fallback',result.text
+        row=repo.database.fetch_one('SELECT * FROM model_calls');op=repo.database.fetch_one("SELECT * FROM runtime_operations WHERE kind='model'")
+        budget=repo.database.fetch_one('SELECT * FROM budget_reservations')
+>       assert row['provider_outcome']=='stream_incomplete' and row['finish_reason'] is None
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: 'NoneType' object is not subscriptable
+
+../tests/unit/test_brief_preparation_tool.py:279: TypeError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/unit/test_brief_preparation_tool.py::test_incomplete_native_stream_retains_full_capacity_and_budget_through_receipt_recovery[False]
+FAILED ../tests/unit/test_brief_preparation_tool.py::test_incomplete_native_stream_retains_full_capacity_and_budget_through_receipt_recovery[True]
+2 failed, 48 passed, 1 warning in 8.58s

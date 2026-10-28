@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-10-28",
+  "official_sources": [
+    {
+      "url": "https://docs.ifm.ai/docs/custom-function-calling.md",
+      "sha256": "dbdf70477b72503e4952106bfec28ab3040d7237ec6aad2db5c1a67e11f931af",
+      "finding": "Named tool_choice and function JSON-schema parameters are documented; no strict-tool or parallel_tool_calls flag is assumed."
+    },
+    {
+      "url": "https://docs.ifm.ai/docs/streaming.md",
+      "sha256": "f5ce427866a012fe26a3b5fca464aa6c42ead049e3ccac1181084e1f92e8cca4",
+      "finding": "Indexed function name/argument fragments and terminal tool_calls plus DONE are documented."
+    },
+    {
+      "url": "https://docs.ifm.ai/docs/structured-output.md",
+      "sha256": "16ed73bdca57321dd266b8d0dd8fe29122df8ed07e6eabe91fd1e59a52d1ddda",
+      "finding": "Deep structured shapes can degrade results; no tool-parameter recursion/keyword guarantee or latency guarantee is established."
+    }
+  ],
+  "canonical_schema": {
+    "compact_utf8_bytes": 2975,
+    "definitions": 5,
+    "recursive_json_value_retained": true,
+    "vocabulary": 706
+  },
+  "limitations": "This is a new transport candidate, not proof that schema or a reasoning delimiter caused prior failures. Provider acceptance, reliable completion, latency and independent semantic quality remain unproven."
+}

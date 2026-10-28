@@ -1,0 +1,30 @@
+{
+  "result": "no unresolved concrete source finding",
+  "mode": "independent read-only v14 source/test review",
+  "source_files": {
+    "backend/src/saqr/workflows/goal_first.py": "17b94e60f33600a3382977235945e6eaf6091dbf3a4a611e0d5801d683fb9888",
+    "backend/src/saqr/model_service/providers/openai_compatible.py": "5fb7a1ce87a94fa833b0b0db115b3f142776f14e2a561772e1e2808f359e9a14",
+    "backend/src/saqr/model_service/providers/transport.py": "f3d2b201da1b358a076c91e44d20709d241e7feab3bb1cf170300fb5e46789e9",
+    "backend/src/saqr/model_service/service.py": "2f14038093524d40f8bd800d406488c1b3e2a1f6ce83638853ec05f092efe179",
+    "backend/src/saqr/controls/operations.py": "50c2424f63f2d187922137db4226c12040188d5ee5e432c5c61d042c8a701aa8",
+    "backend/src/saqr/controls/budget.py": "b65b492048284206b2248aab849362681277ac2c0e8a82c5af31ac6f920e77d6"
+  },
+  "buffered_after_sha256": "6282da9f6f4b2a77d3c70abc35e3001ecf2284ba865aa13422b9e52c889849d4",
+  "all12_phase_hashes_verified": true,
+  "reviewed_behavior": [
+    "Only current IFM Brief intake v14 changes from SSE assembly to one bounded complete HTTP response; the v13 stream wire and earlier exact routes remain supported.",
+    "The canonical prompt/schema/source packet, native provenance/identity/value/page checks, matching metadata, late configuration/permission/state checks and explicit buyer confirmation are retained.",
+    "Exactly one named data-only function carries proposal arguments. It is never executed as an external tool and never causes a tool result, continuation, hidden retry or second request.",
+    "Complete envelope/argument validation rejects mixed, extra, partial or malformed replies; no SSE scanning or repair is attempted for buffered v14.",
+    "High effort,32768 output tokens,120-second total deadline, existing byte ceiling and reserved input envelope remain finite.",
+    "Only fixed allowlisted reason/phase categories propagate through diagnostics. Exception prose, response body, reasoning, credentials, URLs and headers are not introduced into diagnostic fields.",
+    "Usage is captured before complete-response validation; absent finish/terminal proof keeps observed components and full capacity/monetary holds. The recovery predicate includes v13/v14 with exact proof, owner exit and transaction-bound recheck.",
+    "The final one-line timed-out prefix preserves the existing native timeout error category; only fixed wording changes, with no protocol, bound or validation weakening.",
+    "The prior reviewed billing guard remains exact. No existing unknown usage, receipt, budget, operation, allowance or failed request is rewritten by this source review."
+  ],
+  "tests_reviewed": "Buffered known/unknown terminal usage; malformed envelope/arguments; exact v13 compatibility; safe reason/phase allowlisting and bounded cyclic exception handling; total deadline kill/reap and native timeout category; durable diagnostics/holds through receipt recovery; canonical provenance and authority checks.",
+  "source_freeze_refinement": "The first AFTER no longer matched after the announced timeout-category compatibility correction. Reviewer stopped proof creation; root preserved/interrupted the 290-pass partial full run. This review binds the refreshed final AFTER/provider5fb7a1ce and testc8e11178 only.",
+  "reviewer_execution": "No core/full suite rerun, source edit, native/provider/browser action. Root owns final combined checks.",
+  "current_guide_review": "Architecture, runbook and shared guide name v14 buffered preparation/v8 advice, preserve v13 failure/unknown usage and make no native-success, speed or production guarantee.",
+  "limitations": "Hosted acceptance, successful semantic preparation, latency and historical missing usage remain unproven. The discarded v13 error does not establish parser or SSE causation."
+}

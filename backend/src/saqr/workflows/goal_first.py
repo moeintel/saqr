@@ -65,6 +65,21 @@ def preparation_schema():
     return _without_schema_annotations(PreparationProposal.model_json_schema())
 
 
+FORMAT_EXAMPLE_SOURCE={'kind':'goal','id':'format-example','passage':'Purchase 7 reusable storage crates.'}
+FORMAT_EXAMPLE_PROPOSAL={'facts':[
+    {'key':'product','label':'Requested product','role':'supplier_requirement','value':'reusable storage crates',
+     'origin':'buyer_statement','sources':[FORMAT_EXAMPLE_SOURCE],
+     'requirement':{'key':'product','label':'Requested product','value':'reusable storage crates','mandatory':True,'operator':'contains'}},
+    {'key':'quantity','label':'Requested quantity','role':'supplier_requirement','value':7,
+     'origin':'buyer_statement','sources':[FORMAT_EXAMPLE_SOURCE],
+     'requirement':{'key':'quantity','label':'Requested quantity','value':7,'mandatory':True,'operator':'equals'}}],
+    'questions':[]}
+FORMAT_EXAMPLE_GUIDANCE=(
+    'Format example only, not case evidence: its source ID and facts are not in the actual source packet. '
+    'Never cite or append the example. Build the full material fact set from the actual packet. '
+    'Example source: '+json_text(FORMAT_EXAMPLE_SOURCE)+' Example canonical proposal: '+json_text(FORMAT_EXAMPLE_PROPOSAL)+' ')
+
+
 class GoalPreparation:
     def __init__(self, repository, model):
         self.repository = repository
@@ -144,8 +159,9 @@ class GoalPreparation:
                            'These optional clarifications may be deferred; they do not block record exploration or qualification by themselves. '
                            'Use proposed or unknown state only. Return the full material fact set and questions for review, without duplicate facts. '
                            'Return one compact JSON object without indentation. Omit optional fields when their native default applies; include state=unknown for null values. '
-                           'Keep every material condition and linked question; brevity never permits dropping a requirement.\n' + json_text(context),
-                    response_schema=preparation_schema(), prompt_version='goal-first-brief-v9',
+                           'Keep every material condition and linked question; brevity never permits dropping a requirement. '
+                           + FORMAT_EXAMPLE_GUIDANCE + '\n' + json_text(context),
+                    response_schema=preparation_schema(), prompt_version='goal-first-brief-v15',
                     max_output_tokens=self.model.brief_preparation_output_tokens, timeout_seconds=120, reasoning_effort=self.model.brief_preparation_reasoning_effort)
                 require_assistance(self.repository, self.model, case_id, actor=actor, task='intake', request=request)
             except (ValueError, PermissionError, KeyError) as exc:

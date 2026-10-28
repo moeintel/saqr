@@ -1,0 +1,65 @@
+{
+  "guide_navigation": {
+    "passed": 8,
+    "failed": 0,
+    "exit_code": 0,
+    "log": {
+      "path": "/tmp/saqr-brief-completion-guides-focused.log",
+      "sha256": "42d07a722746c01d8d0665c67c87d43516f221c9a32915161aef5e97253b9a1d"
+    }
+  },
+  "historical_mapping": {
+    "passed": 43,
+    "failed": 0,
+    "exit_code": 0,
+    "log": {
+      "path": "/tmp/saqr-brief-completion-historical-focused.log",
+      "sha256": "737fad565b2bac4ce0ac122b96216f02ea4d7176934ab70c77ab28ea8576f453"
+    }
+  },
+  "initial_combined_before_mapping": {
+    "passed": 998,
+    "failed": 8,
+    "exit_code": 1,
+    "log": {
+      "path": "/tmp/saqr-brief-completion-web-tests.log",
+      "sha256": "a4865078932d8661915ec0848d762e8773411edf6733bd0f03e2fcebad3b53ec"
+    },
+    "reason": "Historical snapshots read current changed transport without exact predecessor mapping."
+  },
+  "published_web": {
+    "passed": 1006,
+    "failed": 0,
+    "exit_code": 0,
+    "log": {
+      "path": "/tmp/saqr-brief-completion-published-web-tests.log",
+      "sha256": "2edd3c0769bb72edbf1adbfc645450aee5ab9493d54b4f7a26c54265d03ecf8a"
+    }
+  },
+  "published_syntax": {
+    "exit_code": 0,
+    "log": {
+      "path": "/tmp/saqr-brief-completion-published-web-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    }
+  },
+  "published_build": {
+    "exit_code": 0,
+    "log": {
+      "path": "/tmp/saqr-brief-completion-published-web-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    }
+  },
+  "published_docs": {
+    "passed": 25,
+    "failed": 0,
+    "exit_code": 0,
+    "log": {
+      "path": "/tmp/saqr-brief-completion-published-docs25.log",
+      "sha256": "63ac4a1b0d039046aea01f5e1e12016a53ad837e4a11db4a117e908caca645ae"
+    }
+  },
+  "shared_guide_dist_byte_exact": true,
+  "scoped_diff_check_exit": 0,
+  "native_trial": "Parent controlled, pending; no success/latency claim from these source checks."
+}

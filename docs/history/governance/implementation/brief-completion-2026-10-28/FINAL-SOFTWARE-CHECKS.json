@@ -1,0 +1,49 @@
+{
+  "backend_exit": 0,
+  "backend_passed": 2739,
+  "backend_skipped": 2,
+  "build_exit": 0,
+  "docs_exit": 0,
+  "docs_passed": 29,
+  "independent_source_review_sha256": "138e01945e2678ad38e0ce358f15bb8714ca507886bc8525f5ed5717068f2e21",
+  "independent_ui_review_sha256": "9a102c9f80922eb396bcebe73fc22b1499ae9e245436e60701654204da10c02d",
+  "interrupted_prior_run": {
+    "exit": 130,
+    "log_sha256": "13b7f5e9f05641eff71739f59f62c9faaa28480d0824520b6b3a8001add3eeea",
+    "passed_before_stop": 290,
+    "reason": "Preserve native timeout classification in the final diagnostic wording; the full suite was rerun on the corrected frozen edition"
+  },
+  "logs": {
+    "backend": {
+      "path": "/tmp/saqr-brief-v14-backend-full.log",
+      "sha256": "67eedd53798c49079b5af3bd1503b9956717674401e4e7f092a34a4e56560c92"
+    },
+    "build": {
+      "path": "/tmp/saqr-brief-v14-final-web-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "docs": {
+      "path": "/tmp/saqr-brief-v14-docs.log",
+      "sha256": "8b24c5fa0ad0a3de30e44c6e3d2794608d059621bd091305761294879a030f32"
+    },
+    "syntax": {
+      "path": "/tmp/saqr-brief-v14-final-web-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "web": {
+      "path": "/tmp/saqr-brief-v14-final-web-tests.log",
+      "sha256": "6e7d0e6665aca6af4214bee3ed8e8e6766d40f996eaa1ed1aafe03581cbe4cc8"
+    }
+  },
+  "provider_calls": 0,
+  "scope": "Final v14 buffered preparation and timeout-caption edition; no native/provider execution is implied by software tests",
+  "source_pins_at_checks": {
+    "backend/src/saqr/model_service/providers/openai_compatible.py": "5fb7a1ce87a94fa833b0b0db115b3f142776f14e2a561772e1e2808f359e9a14",
+    "backend/src/saqr/model_service/providers/transport.py": "f3d2b201da1b358a076c91e44d20709d241e7feab3bb1cf170300fb5e46789e9",
+    "backend/src/saqr/model_service/service.py": "2f14038093524d40f8bd800d406488c1b3e2a1f6ce83638853ec05f092efe179",
+    "backend/src/saqr/workflows/goal_first.py": "17b94e60f33600a3382977235945e6eaf6091dbf3a4a611e0d5801d683fb9888"
+  },
+  "syntax_exit": 0,
+  "web_exit": 0,
+  "web_passed": 1007
+}

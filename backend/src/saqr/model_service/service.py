@@ -89,6 +89,14 @@ def valid_usage_count(value: Any) -> bool:
     return valid_count(value)
 
 
+def incomplete_brief_tool_attempt(call):
+    """Observed tool-response counts are not final without terminal completion."""
+    return (call['provider']=='openai_compatible' and isinstance(call['model_id'],str)
+        and call['model_id'].casefold().startswith('ifm/k2-horizon') and call['agent']=='brief'
+        and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14','goal-first-brief-v15'}
+        and call['provider_outcome']!='response')
+
+
 def model_cost_aed(input_rate, output_rate, input_units, output_units):
     """Calculate exact AED cost; the caller owns rounding and settlement policy."""
     return (input_rate * input_units + output_rate * output_units) / 1_000_000
@@ -293,6 +301,16 @@ class AccountedModelService:
             known=all(valid_usage_count(data.get(k)) for k in ('input_units','output_units'))
             actual=data['input_units']+data['output_units'] if known else 0 if data.get('not_sent') else None
             completed=response is not None or data.get('finish_reason') in {'stop','length'}
+            from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
+            tool_request=isinstance(self._provider,OpenAICompatibleProvider) and (self._provider._brief_preparation_tool_request(request) or self._provider._buffered_brief_preparation_request(request))
+            if tool_request and not data.get('not_sent'):
+                if response is not None:data['provider_outcome']='response'
+                # A usage fragment does not prove a finished tool stream.
+                # Retain its observation without releasing the original hold.
+                if data.get('provider_outcome')!='response':
+                    actual=None;completed=False
+                elif data.get('finish_reason')=='tool_calls':
+                    completed=True
             try:
                 runtime.finish(operation,state='failed' if actual is not None or completed else 'uncertain',units=actual)
                 if span:end_span(self.repository,span,'failed' if isinstance(exc,Exception) else 'interrupted')
@@ -477,6 +495,9 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
             with repository.database.transaction() as connection:
                 observed=(attribution.get('input_units'),attribution.get('output_units'))
                 actual=0 if attribution.get('not_sent') else model_cost_aed(prices[0],prices[1],*observed) if all(valid_usage_count(n) for n in observed) else None
+                if (isinstance(model._provider,OpenAICompatibleProvider) and (model._provider._brief_preparation_tool_request(request) or model._provider._buffered_brief_preparation_request(request)) and not attribution.get('not_sent')
+                        and attribution.get('provider_outcome')!='response'):
+                    actual=None
                 settle(connection, reservation, actual)
             if attribution.get('not_sent'):
                 from saqr.controls.operations import RuntimeControl

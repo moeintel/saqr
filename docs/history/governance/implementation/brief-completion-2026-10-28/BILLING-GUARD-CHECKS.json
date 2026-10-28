@@ -1,0 +1,30 @@
+{
+  "source_frozen": true,
+  "focused": {
+    "command": "backend/.venv/bin/python -m pytest tests/integration/test_billing_evidence_binding.py tests/integration/test_shared_budget.py tests/security/test_identity_access.py -q",
+    "passed": 89,
+    "new_cases": 45,
+    "existing_cases": 44,
+    "warnings": 1,
+    "seconds": 12.88,
+    "exit_code": 0,
+    "log_sha256": "69e6119068ac59ebe4a19f03849964df392ed6d1be672bfe2b1912157d0ffc5b"
+  },
+  "initial_fixture_failure": {
+    "failed": 38,
+    "passed": 51,
+    "cause": "New test fixture did not grant an operating budget, so reserve correctly rejected setup before the billing guard. Existing cases passed.",
+    "preserved_test": "before/refinements/test_billing_evidence_binding.initial-fixture.py",
+    "log_sha256": "96f600a29a2e055991c5711975a4c38118751254b44f99329bb79b1528ae9c0a"
+  },
+  "syntax": "both changed Python files parse",
+  "native_mutations": false,
+  "provider_calls": false,
+  "full_suite": "Root-owned combined edition pending",
+  "files": {
+    "backend/src/saqr/controls/budget.py": "b65b492048284206b2248aab849362681277ac2c0e8a82c5af31ac6f920e77d6",
+    "tests/integration/test_billing_evidence_binding.py": "fc822db95b014b70fba1abe40106a7bd76a3c7d8d5c5bf29748d20abda543ecc",
+    "RECOVERY-AND-PROVIDER-EVIDENCE.md": "02475bbb969ccccd17d10f733fb4bf1963a109f87bff178d16246d5d844759a3",
+    "BILLING-GUARD-CHANGE.patch": "32c1009bf4c503271c568f92f9f40073f6ebbca8bcd7a70f1898c42adcb517f4"
+  }
+}

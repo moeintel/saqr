@@ -99,7 +99,7 @@ def test_native_preparation_has_a_finite_deadline_without_adding_an_automatic_re
     assert all(repeated.json()[key]==first.json()[key] for key in ('id','status','result'))
     assert len(requests)==1 and requests[0].timeout_seconds==120
     assert requests[0].max_output_tokens==4096 and requests[0].reasoning_effort=='low'
-    assert requests[0].prompt_version=='goal-first-brief-v9'
+    assert requests[0].prompt_version=='goal-first-brief-v15'
     assert 'verbatim within its cited passage' in requests[0].prompt
     assert 'omit id or use null, never invent IDs' in requests[0].prompt
 

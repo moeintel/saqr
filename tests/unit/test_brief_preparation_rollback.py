@@ -13,9 +13,10 @@ ROOT=Path(__file__).resolve().parents[2]
 PHASE=ROOT/'docs/history/governance/implementation/brief-speed-format-2026-10-28/phase-rollback'
 
 
-def test_active_preparation_and_model_service_are_exact_successful_base_bytes():
+def test_previous_rollback_is_preserved_exactly_before_the_new_tool_candidate():
+    before=ROOT/'docs/history/governance/implementation/brief-completion-2026-10-28/phase-preparation-tool/before'
     for name in ['backend/src/saqr/workflows/goal_first.py','backend/src/saqr/model_service/service.py']:
-        assert (ROOT/name).read_bytes()==(PHASE/'base-8f57cd5'/name).read_bytes()
+        assert (before/name).read_bytes()==(PHASE/'base-8f57cd5'/name).read_bytes()
     assert not hasattr(goal_first,'expand_extraction')
     assert not hasattr(AccountedModelService,'brief_preparation_format')
     assert (ROOT/'backend/src/saqr/workflows/agent_conversation.py').read_bytes()==(
@@ -30,7 +31,7 @@ def test_current_canonical_v9_provider_body_and_profile_match_successful_base(re
     req=replace(request(),prompt_version='goal-first-brief-v9',reasoning_effort='medium',response_schema=goal_first.preparation_schema())
     assert selected.request_body(req)==previous.request_body(req)
     model=AccountedModelService(repository,selected)
-    assert model.brief_preparation_reasoning_effort=='medium' and model.brief_preparation_output_tokens==32768
+    assert model.brief_preparation_reasoning_effort=='high' and model.brief_preparation_output_tokens==32768
     assert req.timeout_seconds==120 and selected.request_body(req)['response_format']=={'type':'json_object'}
     assert model.conversation_profile=={'max_output_tokens':32768,'timeout_seconds':120,'reasoning_effort':'high'}
 

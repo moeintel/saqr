@@ -17,6 +17,8 @@ const setupPredecessors=JSON.parse(gunzipSync(setupPacked));
 const containers=new Map(),payloads=new Map();
 // These formerly unchanged inputs now have a navigation successor.
 const retainedInputs={
+  // The data-only preparation transport has a successor; dated approvals keep exact prior bytes.
+  'backend/src/saqr/model_service/providers/transport.py': {file: 'docs/history/governance/implementation/brief-completion-2026-10-28/phase-preparation-tool/before/backend/src/saqr/model_service/providers/transport.py', sha256: '9cdbba42049d2369059a6c7b7668292468b9ac6ff0a7e620ee66940943db6873'},
   // Known-failure accounting has a tested successor; dated audits keep the exact old expectation.
   'tests/integration/test_complete_source_review.py': {file: 'docs/history/governance/implementation/five-agent-reliability-2026-10-28/phase-research-failure-accounting/complete-source-compatibility/before/tests/integration/test_complete_source_review.py', sha256: 'eb5c51de37c57862193105608df14ac36cbf7a94d18ce1240ca6f31a7f4d5684'},
   // Versioned Research intake has an approved successor; dated snapshots retain exact v2 bytes.

@@ -15,12 +15,12 @@ def provider(model_id='IFM/K2-Horizon-375B-A23B'):
     return module.OpenAICompatibleProvider(base_url='https://fixture.invalid', api_key='offline', model_id=model_id)
 
 
-@pytest.mark.parametrize('model_id,effort', [('IFM/K2-Horizon-375B-A23B', 'medium'), ('ifm/k2-horizon-fixture', 'medium'), ('other-model', 'low')])
+@pytest.mark.parametrize('model_id,effort', [('IFM/K2-Horizon-375B-A23B', 'high'), ('ifm/k2-horizon-fixture', 'high'), ('other-model', 'low')])
 def test_preparation_effort_is_provider_advertised_without_changing_other_protocols(repository, model_id, effort):
     selected = provider(model_id)
     model = AccountedModelService(repository, selected)
     assert selected.brief_preparation_reasoning_effort == model.brief_preparation_reasoning_effort == effort
-    if effort == 'medium':
+    if effort == 'high':
         assert model.research_protocol['reasoning_effort'] == 'high'
         assert model.research_protocol['intake_reasoning_effort'] == 'high'
         assert model.research_protocol['draft_reasoning_effort'] == 'low'

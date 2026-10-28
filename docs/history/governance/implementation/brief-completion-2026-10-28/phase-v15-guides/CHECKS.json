@@ -1,0 +1,31 @@
+{
+  "web_tests": {
+    "passed": 1007,
+    "failed": 0,
+    "log": "/tmp/saqr-brief-v15-web-tests.log",
+    "log_sha256": "650329a6ab0dfbb9bc54c61d6d5108479df308aca3a701c928d687c159e623eb"
+  },
+  "web_check": {
+    "exit_code": 0,
+    "log": "/tmp/saqr-brief-v15-web-check-final.log",
+    "log_sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+  },
+  "web_build": {
+    "exit_code": 0,
+    "log": "/tmp/saqr-brief-v15-web-build.log",
+    "log_sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+  },
+  "documentation": {
+    "passed": 29,
+    "exit_code": 0,
+    "log": "/tmp/saqr-brief-v15-docs-final.log",
+    "log_sha256": "271bcd587bbf5982c3e7cdd8a06b140610126edc3a31d9b7493a86a4feba4e09"
+  },
+  "initial_documentation_failure": {
+    "failed": 1,
+    "passed": 28,
+    "cause": "dist still contained v14 guide; rebuilt current source, then exact-byte navigation check passed",
+    "log": "/tmp/saqr-brief-v15-docs.log",
+    "log_sha256": "0a82552269c4c2dc9e43b9cca4432669665c2d3439c5f49e609159345ac601e3"
+  }
+}

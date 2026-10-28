@@ -28,6 +28,8 @@ test('unmodified paths keep native reads while unknown historical cuts fail',()=
   const path=new URL('backend/src/saqr/worker.py',root);
   assert.deepEqual(snapshot('readBeforeSourceTruthReconciliation')(path),readFileSync(path));
   assert.throws(()=>snapshot('unrecorded-cut'),/Unknown historical snapshot/);
+  const transport=new URL('backend/src/saqr/model_service/providers/transport.py',root);
+  assert.equal(hash(snapshot('readBeforeWholeSystemCleanup')(transport)),'9cdbba42049d2369059a6c7b7668292468b9ac6ff0a7e620ee66940943db6873');
 });
 
 test('the original transition records remain exact independently of current sources',()=>{

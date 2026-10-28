@@ -1,0 +1,25 @@
+{
+  "scope": "Offline software checks only; no native runtime or provider execution.",
+  "focused": {
+    "passed": 269,
+    "skipped": 2,
+    "seconds": 56.01,
+    "log": "logs/focused-final.txt"
+  },
+  "assembled_byte_successor": {
+    "passed": 1,
+    "seconds": 0.03,
+    "log": "logs/assembled-byte-final.txt"
+  },
+  "initial_combined": {
+    "passed": 263,
+    "skipped": 2,
+    "seconds": 49.31,
+    "log": "logs/focused-initial.txt"
+  },
+  "initial_fixture_failures": "Four isolated imports lacked the integration test path; two priced-hold tests lacked an authored positive operating budget. Both fixture failures and exact logs are retained. No native control was relaxed.",
+  "source_and_tests_frozen": true,
+  "diff_check_exit": 0,
+  "source_pin_count_change": 0,
+  "full_repository_checks": "Owned by parent agent; not claimed here."
+}

@@ -1,0 +1,23 @@
+{
+  "before": "Preparation v9 requests canonical JSON through IFM JSON-object syntax with medium effort; last successful sample54.905s and later candidates failed.",
+  "after_candidate": "Preparation v13 requests exactly one propose_sourcing_brief function argument object through documented IFM named tool choice at high effort. It is proposal data only: no tool execution, second model turn, native confirmation, retry or sourcing action. Complete canonical schema and exact source/page/value/native guards remain.",
+  "affected_source": [
+    "backend/src/saqr/workflows/goal_first.py",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/providers/transport.py",
+    "backend/src/saqr/model_service/service.py"
+  ],
+  "accounting": "Known terminal tool-call finish may establish execution completion for this exact path; absent token/cost totals remain unknown with their complete conservative reservation. Truncated, malformed and uncertain streams remain rejected.",
+  "current_status": "Implementation/offline tests only. Endpoint compatibility and latency unproven. No activation authorized by this artifact alone; exact source/check/helper root review required.",
+  "sources": [
+    "https://docs.ifm.ai/docs/custom-function-calling.md",
+    "https://docs.ifm.ai/docs/streaming.md",
+    "https://docs.ifm.ai/docs/structured-output.md"
+  ],
+  "limits": {
+    "max_output_tokens": 32768,
+    "timeout_seconds": 120,
+    "max_new_actual_calls_entire_task": 4
+  },
+  "excluded": "All prior trial calls/limits/unknowns remain exact. No live collection, supplier messaging, purchases, private business sharing or deployment."
+}
