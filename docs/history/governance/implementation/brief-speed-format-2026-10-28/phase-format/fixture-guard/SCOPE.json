@@ -1,0 +1,7 @@
+{
+  "reason": "New test mistakenly assumed authority_state exists in the WorkingBrief projection. All exact reply/source/usage/idempotency checks passed before that KeyError. Replace only that nonexistent projection assertion with a stronger exact native working_briefs row custody check; keep mandate/control checks.",
+  "before_sha256": "2492334caae2ebb38c62e8db3e40a0f6b39908951372e69b58b841f1b529918d",
+  "initial_log": "/tmp/saqr-brief-format-focused-initial.log",
+  "initial_log_sha256": "280e441f98231c0abb49f6e49da70d463f5cdee583d67602f361ea4ef0b8c1b7",
+  "production_change": false
+}

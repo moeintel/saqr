@@ -1,0 +1,41 @@
+{
+  "source_review": {
+    "reviewer": "audit_specialist_experience",
+    "findings": [],
+    "resolved_during_review": [
+      "Preserved distinct requirement labels through explicit override.",
+      "Preserved native requirement-string whitespace instead of applying fact/source normalization."
+    ],
+    "verified_files": {
+      "backend/src/saqr/workflows/goal_first.py": "6444ae1dac2b2a51d26bc8e1fbc04d36008c5069cd6b2f66c5b161ce7fa7b4f6",
+      "backend/src/saqr/model_service/service.py": "7dcd265e90b8ce59476f7482a6c3d1025567005fd020be3d514dadec8a1bac68",
+      "backend/src/saqr/model_service/providers/openai_compatible.py": "5969c610a26c0d7d8b7598c204775a6b58e75ae76d148d489007dbadedb404d1",
+      "tests/unit/test_brief_extraction.py": "9b3edb7cb4c9963554ecaae3784207360ac0a51194e8cf43bfc694b3e01999f3"
+    },
+    "boundaries": [
+      "All optional native matching/source/question fields remain expressible.",
+      "Strict JSON decode rejects malformed, duplicate, nonfinite and trailing data; full native source/currentness validation remains authoritative.",
+      "Only declared key/value duplication, label default and null-state mapping are reconstructed.",
+      "Actual format/prompt/profile selected before native admission, fingerprint and reservation.",
+      "Exact earlier transport behavior remains preserved."
+    ],
+    "reviewer_reran_tests": false,
+    "native_or_provider_actions": 0
+  },
+  "guide_review": {
+    "reviewer": "audit_proposal_claims",
+    "findings": [],
+    "files": {
+      "docs/architecture.md": "f44ca20bdcb7b2dfd18506a0efa0af2097ba29a3fbf2746ee65a50394a6e7200",
+      "docs/runbook.md": "39b9a7b578c1cea9f5b34feb92edba8e88d2ec9ee7c80a06ac0b96b44a1a7d4b",
+      "web/src/agents/guide-content.js": "f73489ad0aeecf28a084a8902461de4b9ff2efc25c55c6a8828b71b215cdde7b"
+    },
+    "conclusion": "Matches frozen v11 source; no native speed/quality completion claim before actual trial."
+  },
+  "root_helper_review": {
+    "private_review_sha256": "d59fbf9a9dfb2d2be3153ededa910f2ba5fa33564c4fe2de33b9f2e3a9a3dbb6",
+    "findings": [],
+    "constructed_tests_by_author": 10,
+    "native_activation_pending": true
+  }
+}

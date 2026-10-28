@@ -73,7 +73,7 @@ def test_native_brief_conversation_keeps_its_wire_and_other_roles_keep_their_bou
     enable(client);case=create(client)
     repo=client.app.state.repository
     brief,_=conversation_request(repo,case['id'],'brief','Explain the proposed brief',None)
-    assert brief.prompt_version=='goal-first-brief-conversation-v7'
+    assert brief.prompt_version=='goal-first-brief-conversation-v8'
     assert brief.reasoning_effort=='low' and brief.max_output_tokens==4096 and brief.timeout_seconds==120
     assert set(brief.response_schema['properties'])=={'reply','source_ids'}
     qualification,_=conversation_request(repo,case['id'],'qualification','Explain the proposed brief',None)

@@ -1,0 +1,17 @@
+--- before/backend/src/saqr/workflows/goal_first.py
++++ after/backend/src/saqr/workflows/goal_first.py
+@@ -76,7 +76,13 @@
+             if name not in omitted}
+ 
+ 
+-PreparationRuleMetadata = create_model('PreparationRuleMetadata', __base__=Input,
++class PreparationRuleMetadataInput(Input):
++    # Native RequirementInput preserves rule strings; only fact/source/question
++    # strings use Input's existing whitespace normalization.
++    model_config = {**Input.model_config, 'str_strip_whitespace': False}
++
++
++PreparationRuleMetadata = create_model('PreparationRuleMetadata', __base__=PreparationRuleMetadataInput,
+     **(_preparation_fields(BriefRule, {'key', 'value', 'label'}) | {
+         'label': (str | None, Field(default=None, min_length=1, max_length=160))}))
+ PreparationExtractionFact = create_model('PreparationExtractionFact', __base__=Input,

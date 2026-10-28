@@ -1,0 +1,17 @@
+{
+  "before": "Current v12 compact/preparation-high candidate and advisoryv8, all exact source guides preserved.",
+  "after": "Restore current preparation guide to last successful v9 medium/canonical path; retain advisoryv8 presentation instructions, clarify failed native candidates and rollback, final native results owned by status.",
+  "required_sync": [
+    "docs/architecture.md",
+    "docs/runbook.md",
+    "web/src/agents/guide-content.js",
+    "docs/implementation-status.md"
+  ],
+  "excluded": [
+    "locked proposal",
+    "brand",
+    "exports",
+    "deployment",
+    "live actions"
+  ]
+}

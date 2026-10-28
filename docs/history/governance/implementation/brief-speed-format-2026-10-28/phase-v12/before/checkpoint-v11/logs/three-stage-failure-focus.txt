@@ -1,0 +1,37 @@
+...FFF                                                                   [100%]
+=================================== FAILURES ===================================
+_ test_native_v11_exact_context_usage_reservation_and_idempotency_stay_binding[text_value] _
+../tests/unit/test_brief_extraction.py:148: in test_native_v11_exact_context_usage_reservation_and_idempotency_stay_binding
+    assert result.json()['status']==expected,result.text
+E   AssertionError: {"id":"preparation_34a4f031ff274037","status":"stale","result":{"notice":"The preparation was not applied. Review current inputs and controls."}}
+E   assert 'stale' == 'fallback'
+E     
+E     - fallback
+E     + stale
+_ test_native_v11_exact_context_usage_reservation_and_idempotency_stay_binding[numeric_value] _
+../tests/unit/test_brief_extraction.py:148: in test_native_v11_exact_context_usage_reservation_and_idempotency_stay_binding
+    assert result.json()['status']==expected,result.text
+E   AssertionError: {"id":"preparation_7af4dfb401374f33","status":"stale","result":{"notice":"The preparation was not applied. Review current inputs and controls."}}
+E   assert 'stale' == 'fallback'
+E     
+E     - fallback
+E     + stale
+_ test_native_v11_exact_context_usage_reservation_and_idempotency_stay_binding[unknown_question] _
+../tests/unit/test_brief_extraction.py:148: in test_native_v11_exact_context_usage_reservation_and_idempotency_stay_binding
+    assert result.json()['status']==expected,result.text
+E   AssertionError: {"id":"preparation_6e2bb0d9761c43a1","status":"stale","result":{"notice":"The preparation was not applied. Review current inputs and controls."}}
+E   assert 'stale' == 'fallback'
+E     
+E     - fallback
+E     + stale
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  <repository>/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/unit/test_brief_extraction.py::test_native_v11_exact_context_usage_reservation_and_idempotency_stay_binding[text_value]
+FAILED ../tests/unit/test_brief_extraction.py::test_native_v11_exact_context_usage_reservation_and_idempotency_stay_binding[numeric_value]
+FAILED ../tests/unit/test_brief_extraction.py::test_native_v11_exact_context_usage_reservation_and_idempotency_stay_binding[unknown_question]
+3 failed, 3 passed, 79 deselected, 1 warning in 6.12s

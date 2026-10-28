@@ -1,0 +1,27 @@
+{
+  "focused_final": {
+    "passed": 295,
+    "skipped": 2,
+    "warnings": 1,
+    "seconds": 56.37,
+    "exit": 0,
+    "modules": 11
+  },
+  "precise_native_error_and_metadata_final": {
+    "passed": 7,
+    "deselected": 79,
+    "warnings": 1,
+    "seconds": 6.9,
+    "exit": 0
+  },
+  "new_extraction_module_cases": 60,
+  "skips": "Existing preparation title variants are inapplicable.",
+  "initial_results": {
+    "single_new_module": "47 passed, 6 import failures because the repository cross-module integration fixture was not collected; corrected command includes that integration module.",
+    "first_combined": "291 passed, 2 skips, 3 assertion failures: existing late native value/question rejection returns stale, rather than early decoder fallback. Updated exact error/unchanged facts and draft assertions only.",
+    "independent_source_finding": "Rule metadata initially inherited fact-string whitespace stripping. The exact unactivated edition is preserved; final metadata retains native rule strings, with whitespace round-trip and padded-date rejection coverage."
+  },
+  "source_diff_check_exit": 0,
+  "native_or_provider_operations": 0,
+  "latency_or_model_quality_proven": false
+}

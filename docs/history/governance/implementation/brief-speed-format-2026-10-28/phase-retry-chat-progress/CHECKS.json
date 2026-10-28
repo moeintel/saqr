@@ -1,0 +1,47 @@
+{
+  "initial_focused": {
+    "passed": 100,
+    "failed": 0,
+    "exit_code": 0,
+    "log": {
+      "path": "/tmp/saqr-retry-chat-focused.log",
+      "sha256": "40e35454042df6f64820d8581aed307436f1d5e518a315c1180e2919385c41a7"
+    }
+  },
+  "active_editor_regression_before_fix": {
+    "passed": 0,
+    "failed": 1,
+    "exit_code": 1,
+    "observed": "The actual controller dispatched one preparation while an unsaved fact editor was active.",
+    "log": {
+      "path": "/tmp/saqr-retry-editor-guard-before.log",
+      "sha256": "315e1504bb2fe71bfb6342e50a1804b9366ce015b2e9536333c1eddf960f5fda"
+    }
+  },
+  "final_focused": {
+    "passed": 101,
+    "failed": 0,
+    "exit_code": 0,
+    "command": "node --test tests/brief-chat.test.js tests/brief-usage.test.js tests/source-editor-custody.test.js tests/brief-citations.test.js",
+    "log": {
+      "path": "/tmp/saqr-retry-chat-final-focused.log",
+      "sha256": "8fbfac4067dbd8f8519c4e07beffcb8bd0a7e78cdfacb11ba8f0c469345b4133"
+    }
+  },
+  "scoped_diff_check": {
+    "command": "git diff --check -- web/src/cases/goal-first.js web/src/cases/brief-chat.js web/tests/brief-chat.test.js",
+    "exit_code": 0
+  },
+  "combined_web": "Root owns final combined check/test/build; pending final guarded source result.",
+  "execution_boundary": "No native, browser, provider, model or backend test operations by this agent.",
+  "before_copy_focused": {
+    "passed": 101,
+    "failed": 0,
+    "exit_code": 0,
+    "command": "node --test tests/brief-chat.test.js tests/brief-usage.test.js tests/source-editor-custody.test.js tests/brief-citations.test.js",
+    "log": {
+      "path": "/tmp/saqr-retry-editor-guard-after.log",
+      "sha256": "485c49a229f70299e81c8d53684da66e0fcb24f0c6f666b71ad71a49ca5d31a6"
+    }
+  }
+}

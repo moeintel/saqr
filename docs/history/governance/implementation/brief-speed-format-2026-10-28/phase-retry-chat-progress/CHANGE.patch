@@ -1,0 +1,171 @@
+--- before/web/src/cases/goal-first.js
++++ web/src/cases/goal-first.js
+@@ -227,9 +227,16 @@
+       const workLabel={'goal-confirm-form':'Saving your requirement review','goal-answer-form':'Saving your answer','goal-inputs-form':'Settling your documents'}[form.id];
+       if(workLabel)onWork(workLabel,data.id);
+       if(['goal-ai-form','goal-ai-editor-form'].includes(form.id)){
+-        await completeBriefAiStep(api,data,{task:form.dataset.task,sourceDigest:form.dataset.sourceDigest,
+-          providerBinding:form.dataset.providerBinding,statementId:form.dataset.statement,
+-          reason:String(values.get('reason')),terms:values.get('terms')==='on',requestKey:rk},()=>current()?.id===data.id,onWork);
++        let preparingInChat=false;
++        try{
++          await completeBriefAiStep(api,data,{task:form.dataset.task,sourceDigest:form.dataset.sourceDigest,
++            providerBinding:form.dataset.providerBinding,statementId:form.dataset.statement,
++            reason:String(values.get('reason')),terms:values.get('terms')==='on',requestKey:rk},()=>current()?.id===data.id,onWork,()=>{if(form.id==='goal-ai-editor-form'){closeEditor();preparingInChat=true;}});
++        }catch(error){
++          const chat=preparingInChat&&current()?.id===data.id?document.querySelector('[data-goal-workspace] #goal-chat-form'):null;
++          if(chat)fail(error,chat);
++          throw error;
++        }
+       }else if(form.id==='goal-answer-form'){
+         const defer=event.submitter?.name==='defer',answer=defer?'Not decided':String(values.get('answer')).trim();
+         const value=/^-?\d+(?:\.\d+)?$/.test(answer)?Number(answer):answer;
+@@ -273,6 +280,7 @@
+     const button=event.target.closest('button[data-goal-action],button[data-goal-view],button[data-goal-fact],button[data-goal-source],button[data-goal-proposal],button[data-goal-reply]');if(!button)return false;
+     const data=current(),g=data.goal_first;
+     if(button.dataset.goalAction==='ai-status'&&!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before reviewing AI status.');return true;}
++    if(button.dataset.goalAction==='prepare'&&!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before preparing this brief.');return true;}
+     if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalSource||button.dataset.goalProposal||['details','add-fact','limits','scope','recover','review-prepare'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
+     if(button.dataset.goalAction==='ai-status'){editor.innerHTML=`<header><h2>AI assistance</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close AI status">×</button></header><p>${e((data.ai_assistance||data.brief_assistance)?.label||'Current case setup')}</p>${(data.ai_assistance?.blockers||[]).map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join('')}<p>Each preparation or reply checks current data permission, allowance and runtime capacity. Review a pending request in the conversation to continue it.</p>`;showEditor();return true;}
+     if(button.dataset.goalAction==='details'){editor.innerHTML=renderBriefDetails(data,goalStatus(data));showEditor();return true;}
+@@ -296,7 +304,7 @@
+     if(button.dataset.goalAction==='limits')return reviewLimits();
+     await run(button,null,async()=>{
+       if(button.dataset.goalAction==='prepare'){
+-        if(data.brief_assistance?.can_send===true)await prepare();
++        if(data.brief_assistance?.can_send===true){closeEditor();await prepare();}
+         else {reviewPreparation(data);return;}
+       }
+       else if(button.dataset.goalAction==='refresh-ai'){await refresh();return;}
+--- before/web/src/cases/brief-chat.js
++++ web/src/cases/brief-chat.js
+@@ -44,7 +44,7 @@
+   return replyMetadata(preparation,{missingUsage:'Usage unavailable · no exact model attempt linked'});
+ }
+ 
+-export async function completeBriefAiStep(api,data,reviewed,isCurrent=()=>true,onWork=()=>{}) {
++export async function completeBriefAiStep(api,data,reviewed,isCurrent=()=>true,onWork=()=>{},onPrepare=()=>{}) {
+   const {task,sourceDigest,providerBinding,statementId,reason,terms,requestKey}=reviewed;
+   if(!['intake','agent_conversation'].includes(task)||terms!==true||!isCurrent()
+     ||!/^[a-f0-9]{64}$/.test(sourceDigest||'')||!/^[a-f0-9]{64}$/.test(providerBinding||'')
+@@ -62,7 +62,7 @@
+   if(!status.can_send||fresh.goal_first?.control_state!=='active'||fresh.goal_first?.input_state!=='ready') {
+     throw new Error(status?.blockers?.[0]?.detail||'This action is currently blocked. Your saved wording is retained.');
+   }
+-  if(task==='intake'){onWork('Preparing your working brief',data.id);return reviewedOutcome(await api.prepareGoal(data.id,{request_key:requestKey+':prepare',
++  if(task==='intake'){onPrepare();onWork('Preparing your working brief',data.id);return reviewedOutcome(await api.prepareGoal(data.id,{request_key:requestKey+':prepare',
+     expected_draft_version:fresh.goal_first.draft_version,expected_input_version:fresh.goal_first.input_version}),onWork,data.id);}
+   if(!fresh.goal_first.statements.some(s=>s.id===statement.id&&s.body===statement.body))throw new Error('The saved message changed. Review the current conversation.');
+   onWork('Preparing your reply',data.id);
+@@ -172,7 +172,7 @@
+     ${!stopped&&!paused&&g.input_state==='ready'&&!preparation&&!g.pending_preparation?renderBriefAiStep(data,'intake'):''}
+     ${g.pending_preparation?`<section class="goal-decision"><h3>Preparation needs recovery</h3><p>${g.pending_preparation.owner_exited?'The prior owner has exited. Review native recovery; original usage stays recorded.':'The prior owner has not proven exit. Saved context and usage remain; no request will replay.'}</p><button class="text-button" type="button" data-goal-action="recover" ${g.pending_preparation.can_recover?'':'disabled'}>Review interrupted preparation</button></section>`:''}
+     ${g.input_state!=='ready'?`<section class="goal-decision"><h3>Finish adding your documents</h3><p>Retry failed uploads, or explicitly continue without them.</p><form id="goal-inputs-form">${(data.documents||[]).map(d=>`<div class="goal-check"><label><input type="checkbox" name="document" value="${e(d.id)}" checked><span>${e(d.filename)}<small>${e(d.extraction_status)}</small></span></label>${d.extraction_status==='extracted'?'':`<label><input type="checkbox" name="skip" value="${e(d.id)}"> Skip unreadable file</label>`}</div>`).join('')}<label>Add or retry files<input name="files" type="file" multiple></label><label>Files that could not upload<input name="failed_uploads" placeholder="One filename per line"></label><label class="goal-check"><input type="checkbox" name="continue_without_failed" value="1">Continue without the listed failed or skipped files</label><button class="button button-primary" type="submit">Use these documents</button>${errorLine}</form></section>`:''}
+-    ${preparation?.status==='fallback'?`<div class="brief-preparation-error" role="status"><strong>The last preparation did not produce a usable brief.</strong><p>${String(preparation.error||'').includes('response budget')?'The AI reached its response limit before finishing. ':''}Your request and usage are saved. Nothing was applied and no retry starts automatically.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||preparation.result?.notice||'Review the current setup before another deliberate attempt.')}</p></section><div class="chat-caption">${preparationMetadata(preparation)}</div></div>`:''}
++    ${preparation?.status==='fallback'?`<div class="brief-preparation-error" role="status"><strong>The last preparation did not produce a usable brief.</strong><p>${String(preparation.error||'').includes('ModelTransportTimeout')?'The AI did not finish before the request timed out. ':String(preparation.error||'').includes('response budget')?'The AI reached its response limit before finishing. ':''}Your request and attempt history are saved. Nothing was applied and no retry starts automatically.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||preparation.result?.notice||'Review the current setup before another deliberate attempt.')}</p></section><div class="chat-caption">${preparationMetadata(preparation)}</div></div>`:''}
+     ${['fallback','stale'].includes(preparation?.status)&&!stopped&&!paused&&!g.pending_preparation?`<div class="brief-inline-choices"><button type="button" class="button button-secondary" data-goal-action="review-prepare">Review another attempt</button><button type="button" class="text-button" data-goal-action="add-fact">Shape it myself</button></div>`:''}
+     ${q?`<section class="goal-decision"><h3>${e(q.text)}</h3><section class="brief-review-data"><h4>Why this detail?</h4><p>${e(q.reason)}</p></section><small>Needed to ${q.blocks.map(a=>e(actions[a]||a.replaceAll('_',' '))).join(' · ')}.</small><form id="goal-answer-form" data-question="${e(q.id)}" data-version="${q.version}"><label class="sr-only" for="goal-answer">Your answer</label><textarea id="goal-answer" name="answer" rows="2" required maxlength="2000" placeholder="Your answer…" ${stopped?'disabled':''}></textarea><div class="goal-form-actions"><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Save answer</button>${q.deferrable?`<button class="text-button" type="submit" name="defer" value="1" formnovalidate ${stopped?'disabled':''}>Not decided</button>`:''}</div>${errorLine}</form></section>`:''}
+     <section class="goal-conversation" aria-label="Case conversation">${visibleConversations.map(({statement,turn})=>`${message(chatText(statement.body),{buyer:true,key:statement.id})}${turn?message(replyBody(data,turn),{key:turn.id,status:turn.error?'error':'',metadata:`${turn.status!=='pending'?replyMetadata(turn):''}${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes</button>`:''}`}):''}`).join('')}</section>
+--- before/web/tests/brief-chat.test.js
++++ web/tests/brief-chat.test.js
+@@ -237,8 +237,16 @@
+ test('a failed preparation leads with its outcome and requires deliberate review before another attempt',()=>{
+   const data=example();data.goal_first.preparations=[{status:'fallback',error:'Configured model output exceeded its response budget'}];
+   data.brief_assistance={...status('intake'),can_send:false,blockers:[{code:'provider_permission'}]};
+-  const html=renderGoalWorkspace(data);assert.match(html,/The last preparation did not produce a usable brief/);assert.match(html,/Configured model output exceeded its response budget/);assert.match(html,/data-goal-action="review-prepare"/);assert.match(html,/Your request and usage are saved/);assert.doesNotMatch(html,/Allow and prepare brief|id="goal-ai-form"|<details|<dialog/);
++  const html=renderGoalWorkspace(data);assert.match(html,/The last preparation did not produce a usable brief/);assert.match(html,/Configured model output exceeded its response budget/);assert.match(html,/data-goal-action="review-prepare"/);assert.match(html,/Your request and attempt history are saved/);assert.doesNotMatch(html,/Allow and prepare brief|id="goal-ai-form"|<details|<dialog/);
+   assert.ok(html.indexOf('The last preparation')<html.indexOf('Review another attempt'));
++});
++
++test('a timed-out preparation explains the wait while retaining its exact error and unknown usage',()=>{
++  const data=example(),error='Configured model request failed: ModelTransportTimeout';
++  data.goal_first.preparations=[{id:'preparation-timeout',status:'fallback',error,model:{attempt_id:'model-timeout',input_units:null,output_units:null}}];
++  const html=renderGoalWorkspace(data);
++  assert.match(html,/The AI did not finish before the request timed out/);assert.ok(html.includes(error));assert.match(html,/Usage not reported/);
++  assert.match(html,/Nothing was applied and no retry starts automatically/);assert.match(html,/data-goal-action="review-prepare"/);
+ });
+ 
+ test('mixed headings, paragraphs and list types form separate safe semantic blocks',()=>{
+@@ -283,9 +291,9 @@
+   assert.match(renderBriefDetails(data,{label:'Saved',detail:''}),/Purchase budget<\/dt><dd>Needs review/);
+ });
+ 
+-function fixedView(t,{dirty=false}={}) {
++function fixedView(t,{dirty=false,api:providedApi,refresh=async()=>{},onWork=()=>{}}={}) {
+   const previous=globalThis.document;t.after(()=>{globalThis.document=previous;});
+-  const files=[{name:'unsent.txt'}],draft={value:'An unsent follow-up',files},composer={hidden:false,draft},chatForm={};
++  const composerError={hidden:true},files=[{name:'unsent.txt'}],draft={value:'An unsent follow-up',files},composer={hidden:false,draft,querySelector:s=>s==='.form-error'?composerError:null},chatForm={};
+   const editorForm={},nav={attributes:{},setAttribute(k,v){this.attributes[k]=v;},removeAttribute(k){delete this.attributes[k];}};
+   const back={setAttribute(){}};let restored=0,cleaned=0;const holds=[],mounts=[],notices=[],navigations=[],listeners={};
+   const thread={hidden:false,scrollTop:37,scrollHeight:600,clientHeight:120,after(node){mounts.push(node);}};
+@@ -295,10 +303,10 @@
+     querySelector(s){return s==='form'?this.innerHTML.includes('<form')?editorForm:null:s==='header [data-goal-editor-close]'?back:s==='input:not([type=hidden])'?{focus(){}}:null;},
+     contains:form=>form===editorForm,closest:()=>main};
+   globalThis.document={activeElement:{isConnected:true,focus(){restored++;}},createElement:()=>editor,
+-    querySelector:s=>s==='[data-goal-workspace] .goal-main'?main:s==='[data-goal-action="details"]'?nav:null};
+-  const data=example(),controller=bindGoalFirst({api:new Proxy({},{get(){throw new Error('View navigation cannot dispatch a native action');}}),getCase:()=>data,
+-    openCase:async(...args)=>navigations.push(args),isDirty:()=>dirty,isBusy:()=>false,notice:message=>notices.push(message),run:async(_button,_form,operation)=>operation(),onEditing:value=>holds.push(value),onClean:()=>cleaned++});
+-  return {data,controller,thread,composer,draft,files,editor,editorForm,chatForm,main,nav,back,holds,mounts,notices,navigations,listeners,setDirty:value=>dirty=value,restored:()=>restored,cleaned:()=>cleaned};
++    querySelector:s=>s==='[data-goal-workspace] .goal-main'?main:s==='[data-goal-workspace] #goal-chat-form'?composer:s==='[data-goal-action="details"]'?nav:null};
++  const data=example(),controller=bindGoalFirst({api:providedApi||new Proxy({},{get(){throw new Error('View navigation cannot dispatch a native action');}}),getCase:()=>data,
++    openCase:async(...args)=>navigations.push(args),refresh,onWork,isDirty:()=>dirty,isBusy:()=>false,notice:message=>notices.push(message),run:async(_button,_form,operation)=>operation(),onEditing:value=>holds.push(value),onClean:()=>cleaned++});
++  return {data,controller,thread,composer,composerError,draft,files,editor,editorForm,chatForm,main,nav,back,holds,mounts,notices,navigations,listeners,setDirty:value=>dirty=value,restored:()=>restored,cleaned:()=>cleaned};
+ }
+ 
+ // Minimal native closest semantics for these tag/attribute delegation selectors.
+@@ -379,6 +387,55 @@
+   view.controller.closeEditor();assert.equal(view.composer.hidden,false);assert.equal(view.draft.value,'An unsent follow-up');
+ });
+ 
++test('an already approved retry restores the same chat before its one pending preparation',async t=>{
++  let finish,refreshes=0;const calls=[],steps=[],api={prepareGoal:async(id,body)=>{calls.push([id,body]);return new Promise(resolve=>{finish=resolve;});}};
++  const view=fixedView(t,{api,refresh:async()=>{refreshes++;},onWork:label=>steps.push({label,chatVisible:!view.thread.hidden})});
++  const click=action=>view.controller.click({target:{closest:s=>s==='[data-goal-conflict]'?null:{dataset:{goalAction:action}}}});
++  await click('review-prepare');assert.equal(view.thread.hidden,true);assert.match(view.editor.innerHTML,/Prepare my brief/);
++  const pending=click('prepare');
++  assert.equal(calls.length,1);assert.equal(view.editor.hidden,true);assert.equal(view.thread.hidden,false);assert.equal(view.composer.hidden,false);
++  assert.equal(view.main.dataset.goalView,'chat');assert.equal(view.composer.draft,view.draft);assert.equal(view.draft.files,view.files);assert.equal(view.draft.value,'An unsent follow-up');
++  assert.deepEqual(steps,[{label:'Preparing your working brief',chatVisible:true}]);assert.equal(refreshes,0);
++  finish({status:'fallback'});await pending;assert.equal(calls.length,1);assert.equal(view.editor.hidden,true);assert.equal(view.thread.hidden,false);
++  assert.ok(steps.some(step=>step.label==='Saved result needs attention'&&step.chatVisible));
++});
++
++test('a direct Prepare button cannot close an unsaved inline fact form or dispatch work',async t=>{
++  let sends=0;const view=fixedView(t,{api:{prepareGoal:async()=>{sends++;return {status:'succeeded'};}}});
++  const click=action=>view.controller.click({target:{closest:s=>s==='[data-goal-conflict]'?null:{dataset:{goalAction:action}}}});
++  await click('add-fact');view.editorForm.unsentValue='Keep this exact unsaved supplier condition';
++  const html=view.editor.innerHTML,form=view.editorForm;view.setDirty(true);
++  await click('prepare');
++  assert.equal(sends,0);assert.equal(view.editor.hidden,false);assert.equal(view.editor.innerHTML,html);assert.equal(view.editorForm,form);
++  assert.equal(form.unsentValue,'Keep this exact unsaved supplier condition');assert.equal(view.main.dataset.goalView,'edit');assert.equal(view.composer.hidden,true);
++  assert.equal(view.thread.hidden,false);assert.equal(view.composer.draft,view.draft);assert.equal(view.draft.files,view.files);assert.equal(view.draft.value,'An unsent follow-up');
++  assert.equal(view.cleaned(),0);assert.match(view.notices[0],/Save or close the current edit/);
++});
++
++for(const mode of ['approved','stale','transport-error'])test(`reviewed retry preserves its chat handoff and errors: ${mode}`,async t=>{
++  const stale=mode==='stale';
++  const previous=globalThis.FormData;t.after(()=>{globalThis.FormData=previous;});
++  globalThis.FormData=class {constructor(form){this.values=form.values;}[Symbol.iterator](){return Object.entries(this.values)[Symbol.iterator]();}get(name){return this.values[name]??null;}};
++  let approve,finish,rejectPreparation,started;const preparing=new Promise(resolve=>{started=resolve;}),calls=[],steps=[];
++  const api={approveProviderData:async(id,body)=>{calls.push(['approval',id,body]);await new Promise(resolve=>{approve=resolve;});},
++    getCase:async id=>{calls.push(['read',id]);const fresh=structuredClone(view.data);fresh.brief_assistance=status('intake');if(stale)fresh.brief_assistance.permission_review.source_digest='c'.repeat(64);return fresh;},
++    prepareGoal:async(id,body)=>{calls.push(['prepare',id,body]);started();return new Promise((resolve,reject)=>{finish=resolve;rejectPreparation=reject;});}};
++  const view=fixedView(t,{api,onWork:label=>steps.push({label,chatVisible:!view.thread.hidden})});
++  view.data.brief_assistance={...status('intake'),can_send:false,blockers:[{code:'provider_permission'}]};
++  await view.controller.click({target:{closest:s=>s==='[data-goal-conflict]'?null:{dataset:{goalAction:'review-prepare'}}}});
++  const form=Object.assign(view.editorForm,{id:'goal-ai-editor-form',dataset:{task:'intake',sourceDigest:digest,providerBinding:binding},values:{reason:consent().reason,terms:'on'}});
++  const pending=view.controller.submit({target:form,submitter:{},preventDefault(){}});
++  assert.equal(view.editor.hidden,false);assert.equal(view.thread.hidden,true);assert.deepEqual(calls.map(call=>call[0]),['approval']);
++  approve();
++  if(stale){await assert.rejects(pending,/current snapshot/);assert.equal(view.editor.hidden,false);assert.equal(view.thread.hidden,true);assert.equal(form.values.reason,consent().reason);assert.equal(form.values.terms,'on');assert.deepEqual(calls.map(call=>call[0]),['approval','read']);}
++  else{await preparing;assert.equal(view.editor.hidden,true);assert.equal(view.thread.hidden,false);assert.equal(view.composer.hidden,false);assert.equal(view.composer.draft,view.draft);assert.equal(view.draft.files,view.files);
++    assert.deepEqual(calls.map(call=>call[0]),['approval','read','prepare']);assert.equal(calls.at(-1)[2].expected_draft_version,3);assert.equal(calls.at(-1)[2].expected_input_version,1);
++    assert.ok(steps.some(step=>step.label==='Preparing your working brief'&&step.chatVisible));
++    if(mode==='transport-error'){rejectPreparation(new Error('Outcome uncertain; original usage remains recorded.'));await assert.rejects(pending,/Outcome uncertain/);assert.equal(view.composerError.hidden,false);assert.match(view.composerError.textContent,/original usage remains recorded/);}
++    else{finish({status:'fallback'});await pending;}
++    assert.equal(calls.filter(call=>call[0]==='prepare').length,1);}
++});
++
+ 
+ test('Add to brief stays in the retained chat and uses the composer position without a popup',async t=>{
+  const view=fixedView(t),button={dataset:{goalAction:'add-fact'}};

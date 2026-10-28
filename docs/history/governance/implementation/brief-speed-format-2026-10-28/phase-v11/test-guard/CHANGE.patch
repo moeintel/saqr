@@ -1,0 +1,53 @@
+--- before/tests/unit/test_brief_extraction.py
++++ after/tests/unit/test_brief_extraction.py
+@@ -144,8 +144,17 @@
+     from test_goal_first_intake import prepare
+     from saqr.storage.working_brief import WorkingBrief
+     case,repo,sent=setup_preparation(client,monkeypatch,'IFM/K2-Horizon-375B-A23B',proposal_defect=defect)
+-    before=repo.get_case_view(case['id']);result=prepare(client,case['id']);expected='succeeded' if defect is None else 'fallback'
++    before=repo.get_case_view(case['id']);working_before=WorkingBrief(repo).projection(case['id'])
++    result=prepare(client,case['id'])
++    expected='succeeded' if defect is None else 'stale' if defect in {'text_value','numeric_value','unknown_question'} else 'fallback'
+     assert result.json()['status']==expected,result.text
++    if defect is not None:
++        error=repo.database.fetch_one('SELECT error FROM sourcing_preparations')['error']
++        assert error=={'page':'Proposal cited a source outside the supplied preparation context',
++            'source':'Proposal cited a source outside the supplied preparation context',
++            'text_value':'A text value must occur in its exact source passage',
++            'numeric_value':'A numeric fact must preserve its exact source value',
++            'unknown_question':'Every unknown fact needs a question'}[defect]
+     assert len(sent)==1
+     body,timeout=sent[0];row=repo.database.fetch_one('SELECT * FROM model_calls')
+     assert row['prompt_version']=='goal-first-brief-v11' and row['usage_state']=='reported' and row['usage_receipt_sha256']
+@@ -158,7 +167,12 @@
+     assert again.json()['id']==result.json()['id'] and len(sent)==1 and repo.database.fetch_one('SELECT * FROM model_calls')==row
+     state=WorkingBrief(repo).projection(case['id']);after=repo.get_case_view(case['id'])
+     assert state['confirmed_requirement_version'] is None and after['requirements']==before['requirements'] and after['mandate']==before['mandate']
+-    assert state['facts'][0]['role']==('supplier_requirement' if defect is None else 'buyer_fact')
++    if defect is None:
++        assert state['facts'][0]['role']=='supplier_requirement' and all(f['state']=='proposed' for f in state['facts'])
++    elif expected=='stale':
++        assert state['facts']==working_before['facts'] and state['draft_version']==working_before['draft_version']
++    else:
++        assert state['facts'][0]['key']=='goal' and state['facts'][0]['role']=='buyer_fact'
+ 
+ 
+ @pytest.mark.parametrize('task,agent,version,effort',[
+@@ -177,3 +191,17 @@
+     schema=preparation_schema() if task=='intake' else {'type':'object','properties':{},'required':[],'additionalProperties':False}
+     req=replace(request(),task=task,agent=agent,prompt_version=version,reasoning_effort=effort,response_schema=schema)
+     assert provider().request_body(req)==old.request_body(req)
++
++
++def test_native_rule_strings_preserve_whitespace_and_padded_invalid_dates_stay_invalid():
++    native=dict(facts=[dict(key='capacity',label='Fact capacity',role='supplier_requirement',value=80,origin='buyer_statement',
++        sources=[dict(kind='goal',id='case-authored',passage='at least 80 kg')],
++        requirement=dict(key='capacity',label='  Exact rule label  ',value=80,mandatory=True,operator='gte',
++            unit=' kg ',value_type='number',source_note='  Exact note  '))],questions=[])
++    actual=expand_extraction(wire(native));expected=PreparationProposal.model_validate(native)
++    assert actual==expected
++    rule=actual.facts[0].requirement
++    assert (rule.label,rule.unit,rule.source_note)==('  Exact rule label  ',' kg ','  Exact note  ')
++    native['facts'][0]['requirement']['valid_until']=' 2026-11-30T12:00:00+00:00 '
++    with pytest.raises(ValidationError):PreparationProposal.model_validate(native)
++    with pytest.raises(ValidationError):expand_extraction(wire(native))

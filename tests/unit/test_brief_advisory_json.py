@@ -18,7 +18,7 @@ def case_request(client, *, title=False, historical=True):
     enable(client)
     case = create(client)['id']
     request, allowed = conversation_request(client.app.state.repository, case, 'brief', 'Help clarify this purchase', None)
-    assert request.prompt_version == 'goal-first-brief-conversation-v7'
+    assert request.prompt_version == 'goal-first-brief-conversation-v8'
     if historical:
         # Bind this predecessor fixture to its complete original proposal wire.
         proposal = BriefProposal.model_json_schema()
@@ -154,7 +154,7 @@ def test_native_v6_citations_keep_exact_goal_and_statement_ids_without_repair_or
         calls = 0
         def complete(self, request):
             self.calls += 1
-            assert request.prompt_version == 'goal-first-brief-conversation-v7'
+            assert request.prompt_version == 'goal-first-brief-conversation-v8'
             return ModelResponse(body, 'development_replay', 'advisory-fixture', '1', 1, 11, 7)
 
     model = ObservedReplay({})

@@ -1,0 +1,12 @@
+{
+  "focused": {
+    "command": "node --test tests/brief-chat.test.js tests/brief-usage.test.js tests/source-editor-custody.test.js tests/brief-citations.test.js",
+    "exit_code": 0,
+    "passed": 100,
+    "failed": 0,
+    "log": "/tmp/saqr-retry-chat-focused.log",
+    "sha256": "40e35454042df6f64820d8581aed307436f1d5e518a315c1180e2919385c41a7"
+  },
+  "combined_web": "Root owns final combined check/test/build against frozen rollback guides; pending root result.",
+  "execution_boundary": "No native, browser, provider, model or backend test operations by this agent."
+}

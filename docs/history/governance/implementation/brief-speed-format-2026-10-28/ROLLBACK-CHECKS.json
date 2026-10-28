@@ -1,0 +1,29 @@
+{
+  "backend_exit": 0,
+  "backend_passed": 2600,
+  "backend_skipped": 2,
+  "web_exit": 0,
+  "web_passed": 1001,
+  "syntax_exit": 0,
+  "build_exit": 0,
+  "docs_exit": 0,
+  "docs_passed": 25,
+  "scope": "Final frozen fallback backend and guarded retry/frontend copy; genuine process exits observed by root.",
+  "logs": {
+    "backend": {
+      "sha256": "c0a52614ca079bde0f4d78f88e841049dbef0cc446841f6ab1f51a108f3ec949"
+    },
+    "web": {
+      "sha256": "0cfcc6833930d80b785681ce3f9cd894cfa4a3dc7624448c5348fef7e8a4137d"
+    },
+    "syntax": {
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "build": {
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "docs": {
+      "sha256": "4e82e9a6a3dcd47830c9d87128de1e0d10f6ae53b7149c3ff16394e7186f9eb9"
+    }
+  }
+}

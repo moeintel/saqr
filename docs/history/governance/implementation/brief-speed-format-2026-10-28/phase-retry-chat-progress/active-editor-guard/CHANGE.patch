@@ -1,0 +1,31 @@
+--- before/web/src/cases/goal-first.js
++++ web/src/cases/goal-first.js
+@@ -280,6 +280,7 @@
+     const button=event.target.closest('button[data-goal-action],button[data-goal-view],button[data-goal-fact],button[data-goal-source],button[data-goal-proposal],button[data-goal-reply]');if(!button)return false;
+     const data=current(),g=data.goal_first;
+     if(button.dataset.goalAction==='ai-status'&&!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before reviewing AI status.');return true;}
++    if(button.dataset.goalAction==='prepare'&&!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before preparing this brief.');return true;}
+     if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalSource||button.dataset.goalProposal||['details','add-fact','limits','scope','recover','review-prepare'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
+     if(button.dataset.goalAction==='ai-status'){editor.innerHTML=`<header><h2>AI assistance</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close AI status">×</button></header><p>${e((data.ai_assistance||data.brief_assistance)?.label||'Current case setup')}</p>${(data.ai_assistance?.blockers||[]).map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join('')}<p>Each preparation or reply checks current data permission, allowance and runtime capacity. Review a pending request in the conversation to continue it.</p>`;showEditor();return true;}
+     if(button.dataset.goalAction==='details'){editor.innerHTML=renderBriefDetails(data,goalStatus(data));showEditor();return true;}
+--- before/web/tests/brief-chat.test.js
++++ web/tests/brief-chat.test.js
+@@ -400,6 +400,18 @@
+   assert.ok(steps.some(step=>step.label==='Saved result needs attention'&&step.chatVisible));
+ });
+ 
++test('a direct Prepare button cannot close an unsaved inline fact form or dispatch work',async t=>{
++  let sends=0;const view=fixedView(t,{api:{prepareGoal:async()=>{sends++;return {status:'succeeded'};}}});
++  const click=action=>view.controller.click({target:{closest:s=>s==='[data-goal-conflict]'?null:{dataset:{goalAction:action}}}});
++  await click('add-fact');view.editorForm.unsentValue='Keep this exact unsaved supplier condition';
++  const html=view.editor.innerHTML,form=view.editorForm;view.setDirty(true);
++  await click('prepare');
++  assert.equal(sends,0);assert.equal(view.editor.hidden,false);assert.equal(view.editor.innerHTML,html);assert.equal(view.editorForm,form);
++  assert.equal(form.unsentValue,'Keep this exact unsaved supplier condition');assert.equal(view.main.dataset.goalView,'edit');assert.equal(view.composer.hidden,true);
++  assert.equal(view.thread.hidden,false);assert.equal(view.composer.draft,view.draft);assert.equal(view.draft.files,view.files);assert.equal(view.draft.value,'An unsent follow-up');
++  assert.equal(view.cleaned(),0);assert.match(view.notices[0],/Save or close the current edit/);
++});
++
+ for(const mode of ['approved','stale','transport-error'])test(`reviewed retry preserves its chat handoff and errors: ${mode}`,async t=>{
+   const stale=mode==='stale';
+   const previous=globalThis.FormData;t.after(()=>{globalThis.FormData=previous;});

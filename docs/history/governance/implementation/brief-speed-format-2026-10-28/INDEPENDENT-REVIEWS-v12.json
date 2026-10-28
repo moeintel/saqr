@@ -1,0 +1,32 @@
+{
+  "at": "2026-10-28T09:50:32.994900+00:00",
+  "source_sha256": {
+    "backend/src/saqr/workflows/goal_first.py": "9e856c0ec854fa20df144568ad73caecf04603c9f45bd707ad47487f88800a8a",
+    "backend/src/saqr/model_service/providers/openai_compatible.py": "0895d7a7da3b2729c553e8d01d9ffe02d2bd7af20288257261977d7a3b836666",
+    "backend/src/saqr/model_service/service.py": "7dcd265e90b8ce59476f7482a6c3d1025567005fd020be3d514dadec8a1bac68",
+    "backend/src/saqr/workflows/agent_conversation.py": "c5afdea6bccfbd575c57784602605080aac559451643482d4ffd64d7574ca09b"
+  },
+  "reviews": [
+    {
+      "reviewer": "audit_specialist_experience",
+      "scope": "Final current-source diff: maintainability, exact citations, accounting, permissions and formatting",
+      "findings": [],
+      "evidence": "Verified exact v12 source hashes, strict canonical revalidation, terminal usage before answer validation, current citation pool and late-source checks, idempotency and pending controls. No native or browser actions; no duplicate tests."
+    },
+    {
+      "reviewer": "audit_proposal_claims",
+      "scope": "Current architecture, runbook and shared guide",
+      "findings_resolved": [
+        "Two stale current-version references in architecture corrected to v12."
+      ],
+      "evidence": "Guide distinguishes formatting instructions from guarantees and marks native v12 result pending."
+    },
+    {
+      "reviewer": "root",
+      "scope": "Exact high-successor activation and custody helper changes",
+      "findings": [],
+      "evidence": "Independently read and hash-verified private helpers, original baseline/three activation lineages, both retained failures and original four-call ceiling. No native execution at review time."
+    }
+  ],
+  "limitations": "Full v12 suite and native outcomes remain separately owned, pending at this review timestamp."
+}

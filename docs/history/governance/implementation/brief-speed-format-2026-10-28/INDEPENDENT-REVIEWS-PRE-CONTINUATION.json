@@ -1,0 +1,43 @@
+{
+  "at": "2026-10-28T10:10:41.579232+00:00",
+  "source_sha256": {
+    "backend/src/saqr/model_service/providers/openai_compatible.py": "470e1e25b5c7b62f05b902bdfa957cef96690a4237f4fbdcc4ca98b31ab25430",
+    "backend/src/saqr/workflows/agent_conversation.py": "c5afdea6bccfbd575c57784602605080aac559451643482d4ffd64d7574ca09b",
+    "backend/src/saqr/workflows/goal_first.py": "e1c6b89a4beeda56a8639d31d998b60d93315fa083f58d32cb466956b806df55",
+    "backend/src/saqr/model_service/service.py": "3b2f764fa2ea95eba6fc55e55adb64f5f9149a1010b6b5e1217f1863989ff110",
+    "web/src/cases/brief-chat.js": "e1a90c4fec752f41ead6697605f689aefb7d4743062d7c680f4ce465d9e62152",
+    "web/src/cases/goal-first.js": "f5625669ae8a8e24f294366160dfa5cf949372551b3cda2ad69302378e9849f7",
+    "web/tests/brief-chat.test.js": "da57a2bd9212dd834ba6db804a4634e8c4f7e6ee88b9ae88b8de9e0444768b6e"
+  },
+  "reviews": [
+    {
+      "reviewer": "audit_specialist_experience",
+      "scope": "Canonical v9 fallback versus exact base; advisory v8 and historic wire gates",
+      "findings": []
+    },
+    {
+      "reviewer": "audit_core_controls",
+      "scope": "Final retry progress, current-case/source/provider checks, draft/file/error custody",
+      "findings_resolved": [
+        "Direct prepare could close an unsaved inline edit; reproduced with a controller test, now explicitly refused until save/cancel."
+      ],
+      "remaining_blockers": []
+    },
+    {
+      "reviewer": "audit_core_controls and root",
+      "scope": "Exact capacity-only recovery, genuine owner exits, immutable known/unknown rows, four activation chains and final custody",
+      "findings_resolved": [
+        "Comparator assumed equal v10/v11 reservations. Each complete frozen operation now governs; real v11 amount and tampered values have regression coverage."
+      ],
+      "remaining_blockers": []
+    }
+  ],
+  "private_review_sha256": {
+    "HELPER-REVIEW.json": "eba29561232b302d1859df323022bd576f222f56bfdfa77ab31919be2c1938cb",
+    "ROOT-HELPER-REVIEW.json": "5d38fd678753e63415081dd39c3752b7f31455aacfe81bd4968c2be088894e4e",
+    "INDEPENDENT-CORE-REVIEW.json": "567b7b565f226c455ff3e0039c27801f32687fdbb71ed602baf79c5a53f3ba3a"
+  },
+  "no_speed_fix_claim": true,
+  "native_actions_by_review_agents": 0,
+  "root_native_execution_and_final_outcomes": "Recorded separately after actual execution."
+}

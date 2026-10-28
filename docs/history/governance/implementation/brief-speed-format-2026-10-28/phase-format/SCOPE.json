@@ -1,0 +1,22 @@
+{
+  "authorization": "Root approved exact Brief-only prompt-v8 presentation guidance after user requested faster preparation, reliable reply formatting and a fresh same-chat trial.",
+  "before": "Goal-first Brief advisory v7 has only generic short-paragraph/compact-list guidance. A native valid JSON answer ignored an explicit two-bullet request. Existing safe Markdown renderer correctly supports bullet/numbered/paragraph blocks.",
+  "after": "New goal-first Brief advisory v8 explicitly honors current buyer_message presentation type and exact requested item/paragraph counts, proper Markdown list/paragraph structure and requested surrounding prose. Keep the reply/source_ids schema and full validation unchanged; no regex router, text repair, splitting, inferred format or authority change. Update only current-constructor test expectations and add meaningful exact pass-through/transport/custody coverage.",
+  "affected_files": [
+    "backend/src/saqr/workflows/agent_conversation.py",
+    "tests/unit/test_brief_chat_contract.py",
+    "tests/unit/test_brief_advisory_json.py",
+    "tests/unit/test_goal_first_ifm_transport.py",
+    "tests/unit/test_conversation_bound.py",
+    "tests/integration/test_advisory_citation_contract.py",
+    "tests/unit/test_brief_reply_format.py"
+  ],
+  "required_sync": "Core owns exact provider v8/title gates under provider-gates; root owns current docs, full suites and native trials. Generic advisory remains v7; no frontend code change.",
+  "exclusions": [
+    "No parser/DTO/schema/response conversion or semantic count validator",
+    "No guaranteed format compliance from software tests; fresh native trial remains required",
+    "No historical row/receipt/usage, citation, source, permission, action or business-rule change",
+    "No provider profile, cap, timeout, price, allowance, retry or runtime change by this agent",
+    "No native/browser/provider/model calls, restart or deployment by this agent"
+  ]
+}
