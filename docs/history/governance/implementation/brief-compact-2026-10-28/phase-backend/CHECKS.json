@@ -1,0 +1,41 @@
+{
+  "final_focused": {
+    "passed": 259,
+    "skipped": 2,
+    "skip_reason": "Retained provider-effort matrix: preparation has no display-title derivative.",
+    "seconds": 66.3,
+    "modules": 10,
+    "log": "focused-final-tests.log"
+  },
+  "dedicated_plus_native_goal_compatibility": {
+    "passed": 62,
+    "new_compact_cases": 42,
+    "existing_goal_cases": 20,
+    "seconds": 16.78,
+    "log": "dedicated-final-tests.log",
+    "overlaps_final_focused": true
+  },
+  "initial": {
+    "passed": 48,
+    "failed": 2,
+    "reason": "Two incorrect new-test assumptions: canonical rule extra metadata is ignored, and a factory-created list has no schema default annotation. Tests corrected; product implementation unchanged.",
+    "log": "initial-tests.log"
+  },
+  "constructed_payload_measurement": {
+    "canonical_schema_bytes": 4296,
+    "v8_annotation_free_schema_bytes": 3270,
+    "schema_bytes_removed": 1026,
+    "old_prompt_prefix_bytes": 1305,
+    "v8_prompt_prefix_bytes": 2719,
+    "prefix_plus_schema_net_bytes_added": 388,
+    "equivalent_expanded_response_bytes": 6259,
+    "compact_authored_response_bytes": 2835,
+    "material_facts": 9,
+    "questions": 1,
+    "native_latency_improvement": "Not established by these offline measurements."
+  },
+  "active_diff_check_exit": 0,
+  "before_after_hashes_verified": true,
+  "full_repository_checks": "Parent coordinates full backend/frontend/docs/build and native activation/retest.",
+  "native_provider_browser_actions_by_this_agent": 0
+}

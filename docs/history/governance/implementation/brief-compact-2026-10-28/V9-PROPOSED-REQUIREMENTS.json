@@ -1,0 +1,47 @@
+{
+  "case": "PR-045",
+  "contract": "goal-first-brief-v9",
+  "native_working_version": 3,
+  "confirmed_requirement_version": null,
+  "manual_role_or_value_corrections": 0,
+  "requirements": [
+    {
+      "label": "Purchase quantity of desks",
+      "value": 4,
+      "role": "supplier_requirement",
+      "state": "proposed",
+      "operator": "equals",
+      "unit": "desks",
+      "mandatory": true
+    },
+    {
+      "label": "Product/service specification",
+      "value": "electric height-adjustable desks",
+      "role": "supplier_requirement",
+      "state": "proposed",
+      "operator": "equals",
+      "unit": null,
+      "mandatory": true
+    },
+    {
+      "label": "Per-desk minimum load capacity",
+      "value": 80,
+      "role": "supplier_requirement",
+      "state": "proposed",
+      "operator": "gte",
+      "unit": "kg",
+      "mandatory": true
+    },
+    {
+      "label": "Included delivery and assembly services",
+      "value": "delivery and assembly must be included",
+      "role": "supplier_requirement",
+      "state": "proposed",
+      "operator": "equals",
+      "unit": null,
+      "mandatory": true
+    }
+  ],
+  "all_exact_native_goal_sources": true,
+  "source_snapshot_sha256": "50ba689d7086d04279d8682ba7a70acce4154f344bf162fbe5b299acbcbc5021"
+}

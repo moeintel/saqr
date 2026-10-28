@@ -1,0 +1,70 @@
+{
+  "backend": {
+    "passed": 2589,
+    "skipped": 2,
+    "source_unchanged_since_full_suite": true,
+    "evidence": "CHECKS-v9.json"
+  },
+  "frontend": {
+    "passed": 995,
+    "evidence": "phase-review-compact/CHECKS.json",
+    "final_guide_only_change_tested": 6
+  },
+  "final_documentation": {
+    "passed": 25,
+    "seconds": 6.07
+  },
+  "syntax_exit": 0,
+  "build_exit": 0,
+  "logs": {
+    "guide": {
+      "sha256": "77186f5e97f9d561b4742c62bf0327ac6309f757b12f9648b67a9a38ed4ee657",
+      "exit": 0
+    },
+    "syntax": {
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99",
+      "exit": 0
+    },
+    "build": {
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "exit": 0
+    },
+    "docs": {
+      "sha256": "72bab6ef89a994cfc95e0d9719a6bcbe5829f4aab4aa4c9c7478311060445f1a",
+      "exit": 0
+    }
+  },
+  "initial_final_docs_failure": {
+    "failed": 3,
+    "passed": 22,
+    "sha256": "0f7965e603ed0306140d3d7f5c31bf3b715b72e9e109fcbed703823b0fe32c52",
+    "cause": "New repository report was linked as a native route outside the exact documentation allowlist; docs check also ran before the revised guide had been rebuilt.",
+    "fix": "Use an explicit repository path in status, preserving the narrow native allowlist. Rebuild current shared guide, rerun final documentation tests."
+  },
+  "native_custody": "NATIVE-FINAL.json",
+  "actual_browser": "BROWSER-FINAL.json",
+  "no_new_model_requests": true,
+  "staged_diff_check": {
+    "active_source_exit": 0,
+    "all_files_exit": 2,
+    "retained_evidence_whitespace_files": [
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-backend/CHANGE.patch",
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-backend/initial-tests.log",
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-chat/CHANGE.patch",
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-chat/entry-heading-refinement/before/phase/CHANGE.patch",
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-chat/heading-refinement/before/phase/CHANGE.patch",
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-docs/CHANGE.patch",
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-docs/rule-metadata-precision/CHANGE.patch",
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-docs/rule-metadata-precision/before/phase/CHANGE.patch",
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-docs/wording-refinement/CHANGE.patch",
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-docs/wording-refinement/before/phase/CHANGE.patch",
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-final-outcome/change.diff",
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-preparation-medium-docs/CHANGE.patch",
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-review-compact/CHANGE.patch",
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-summary-semantics/CHANGE.patch",
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-v9/CHANGE.patch",
+      "docs/history/governance/implementation/brief-compact-2026-10-28/phase-v9/before/checkpoint-v8/CHANGE.patch"
+    ],
+    "reason": "Unified patch blank context lines and exact captured failure-log whitespace are retained byte-for-byte. No active source whitespace warning."
+  }
+}

@@ -1,0 +1,9 @@
+# Compact requirement review inside the Brief reply
+
+The AI Brief reply now contains one primary selectable requirement list and its fully visible exact added/changed/removed review. While confirmation is needed, it replaces the redundant read-only supplier requirement table and separate bottom confirmation block. Buyer context, unknown decisions, the current confirmed version, original request, citations and usage remain visible. After confirmation, the ordinary grouped summary retains its original path.
+
+Checkbox identities and DOM order stay unchanged, preserving FormData/request signature order. A uniform proposed or confirmed set is labelled once; mixed native states remain visible in compact row metadata. Existing bounds and Preference markers remain. Exact diff fields, checked-set comparison, required note, stale/CAS/version checks and paused/stopped/read-only controls are unchanged. The nested review clears its former left indent, with horizontal label/value rows and6px padding using the existing13px/11px scale. Full values wrap; no fields are collapsed.
+
+Only the renderer, its scoped stylesheet, meaningful tests and the existing compact-review clause in three guides changed. Complete predecessors are preserved. Root owns later native outcomes and status/report wording; those are not bundled into this UI phase.
+
+Verification:130 focused tests, all995 web tests,25 documentation-navigation fixture tests, syntax/build and scoped diff checks pass. The new regression checks a sole same-reply form/list, no third listing, original choice order, full added/changed/removed metadata, exact version/note attributes and active/paused/stopped/read-only/control-denied guards. Existing selected-set/stale/draft/citation/usage tests remain. Source/dist bytes match. Root owns actual Codex visual confirmation; this phase performed no native, browser, provider, model or runtime operation.

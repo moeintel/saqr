@@ -146,7 +146,9 @@ class OpenAICompatibleProvider:
         self.model_id = model_id
         self.timeout_seconds = timeout_seconds
         self.brief_preparation_output_tokens = 32768 if model_id.casefold().startswith('ifm/k2-horizon') else 4096
-        self.brief_preparation_reasoning_effort = 'high' if model_id.casefold().startswith('ifm/k2-horizon') else 'low'
+        # Local v9 synthetic preparation candidate. The publisher recommends
+        # high for ordinary use; medium is being measured as a research profile.
+        self.brief_preparation_reasoning_effort = 'medium' if model_id.casefold().startswith('ifm/k2-horizon') else 'low'
         self.conversation_profile = ({'max_output_tokens': 32768, 'timeout_seconds': 120, 'reasoning_effort': 'high'}
             if model_id.casefold().startswith('ifm/k2-horizon') else {})
         self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,'review_timeout_seconds':180,'direct_review_prompt_bytes':64000,
@@ -168,7 +170,7 @@ class OpenAICompatibleProvider:
             self._research_intake_schema_request(request) or
             self._generic_advisory_json_request(request) or
             request.agent == 'brief' and (
-                request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4','goal-first-brief-v5','goal-first-brief-v6','goal-first-brief-v7'} or
+                request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4','goal-first-brief-v5','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9'} or
                 request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v1','goal-first-brief-conversation-v2','goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1'}))
 
     def _research_intake_json_request(self, request):
@@ -188,7 +190,7 @@ class OpenAICompatibleProvider:
 
     def _brief_json_request(self, request):
         return bool(self.research_protocol) and request.agent == 'brief' and (
-            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7'} or
+            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9'} or
             request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v2','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1'})
 
     def _brief_records_request(self, request):

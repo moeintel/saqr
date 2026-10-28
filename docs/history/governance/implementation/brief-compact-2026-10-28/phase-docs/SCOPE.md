@@ -1,0 +1,7 @@
+# Brief preparation v8 and compact-chat documentation
+
+Standing user authorization and root delegation permit only current architecture, runbook and shared native guide synchronization after independent frozen-source review. Exact predecessors are preserved before editing. Proposal/locks, earlier native v7 results and all dated historical records remain unchanged; root owns current status/final native measurement.
+
+Before: current guides name preparationv7 and describe compact cards without the new grouped full-width summary. After: preparationv8 uses an annotation-only model-facing schema projection, concise exact-source/optional-default output instructions and explicit proposed product/service/quantity semantics. Complete canonical schema/default application/provenance/buyer confirmation and native controls remain unchanged. Ordinary advisory remainsv7; Research/generic protocols, high32768/120 IFM profile and exact historical routes remain unchanged. Shared presentation groups confirmed/proposed/context/unknown facts in one quiet frame with consistent readable text and natural page flow; no controls or full values are removed.
+
+No source check is described as model-classification accuracy or measured speed improvement. Focused shared-guide/documentation tests and source/dist build parity establish only software/documentation consistency. No native/provider/browser/restart/configuration/migration/live action is part of this phase. No broad framework, new source operation, allowance or historical rewrite is authorized here.

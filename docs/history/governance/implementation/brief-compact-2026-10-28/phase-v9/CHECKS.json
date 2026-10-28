@@ -1,0 +1,35 @@
+{
+  "final_focused": {
+    "passed": 263,
+    "skipped": 2,
+    "skip_reason": "Retained preparation-title matrix combinations are inapplicable.",
+    "seconds": 74.6,
+    "modules": 11,
+    "log": "focused-final-tests.log"
+  },
+  "dedicated": {
+    "passed": 30,
+    "new_medium_cases": 4,
+    "existing_goal_cases": 26,
+    "seconds": 17.8,
+    "log": "dedicated-final-tests.log",
+    "overlaps_final_focused": true
+  },
+  "initial": {
+    "passed": 262,
+    "failed": 1,
+    "skipped": 2,
+    "reason": "The new idempotency test recomputed draft version2 under the original request key instead of replaying its original1/1payload. Corrected fixture only; product unchanged.",
+    "log": "initial-tests.log"
+  },
+  "v8_prompt_and_schema_ast_exact": true,
+  "old_v8_high_and_v9_medium_wire_differ_only_in_effort": true,
+  "native_preflight_and_receipt_fingerprint_bind_medium": true,
+  "unchanged_output_tokens": 32768,
+  "unchanged_timeout_seconds": 120,
+  "other_profiles_and_provider_defaults_unchanged": true,
+  "before_after_hashes_verified": true,
+  "active_diff_check_exit": 0,
+  "native_provider_browser_actions_by_author": 0,
+  "native_v9_performance_and_quality": "Pending root-controlled finite local synthetic experiment; no promotion implied."
+}

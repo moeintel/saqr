@@ -1,0 +1,3 @@
+# Final precision correction
+
+Root requested two wording changes before the final combined frontend build. The model-facing schema is smaller, while the prompt prefix grows; neither total input nor instructions can be described as smaller. Replace only “Smaller schema/output instructions” with “Smaller schema and compact-output instructions” in architecture and “these smaller instructions” with “these compact-output instructions” in the shared guide. Preserve the sealed prior source and proof metadata. No behavior or runtime change; syntax and scoped whitespace checks suffice for this copy-only refinement. UI agent owns the one final combined build.

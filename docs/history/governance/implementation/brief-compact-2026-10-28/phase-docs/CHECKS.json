@@ -1,0 +1,55 @@
+{
+  "scope": "Focused shared-guide and documentation consistency only; no native/model/browser/runtime operation. Full repository suites are owned by root and are not rerun or counted here.",
+  "guide": {
+    "command": "cd web && node --test tests/agent-guide.test.js",
+    "exit": 0,
+    "passed": 6,
+    "evidence": "Direct tool result; original six-guide tests passed against the final source."
+  },
+  "documentation_navigation": {
+    "command": "cd backend && uv run pytest ../tests/integration/test_documentation_navigation.py -q",
+    "exit": 0,
+    "passed": 25,
+    "warnings": 1,
+    "log_sha256": "0a7e0afc6c2381514d654c5e1e678d7beb385bb3a6eb1c66001a321c9e298b60",
+    "edition_note": "Passed before two copy-only wording successors; original exact proof is preserved. Per root instruction no repeat for copy alone; root owns any final post-status documentation run."
+  },
+  "build": {
+    "command": "cd web && npm run build",
+    "exit": 0,
+    "log_sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+  },
+  "guide_syntax": {
+    "command": "node --check web/src/agents/guide-content.js",
+    "exit": 0
+  },
+  "scoped_diff_check": {
+    "exit": 0
+  },
+  "all_predecessor_hashes_exact": true,
+  "guide_source_dist_exact": true,
+  "guide_source_sha256": "e761bab9f74bfb911649c7c14af4a0d0bb4221d3b3657e39d8367c2011877925",
+  "guide_dist_sha256": "e761bab9f74bfb911649c7c14af4a0d0bb4221d3b3657e39d8367c2011877925",
+  "locked_or_historical_sources_edited": false,
+  "speed_or_extraction_accuracy_claim": false,
+  "copy_refinement": {
+    "scope": "Two exact wording corrections distinguish smaller schema from compact-output instructions; prompt input is not claimed smaller.",
+    "syntax_exit": 0,
+    "scoped_diff_exit": 0,
+    "tests": "Previous focused tests retained; no repeat for copy alone per root instruction.",
+    "latest_combined_build": "UI owner final combined993web/check/build passed after final guide wording; same exact source/dist. No duplicate build or full-suite rerun by this reviewer."
+  },
+  "latest_combined_frontend": {
+    "owner": "audit_specialist_experience",
+    "web_passed": 993,
+    "web_exit": 0,
+    "syntax_exit": 0,
+    "build_exit": 0,
+    "logs_sha256": {
+      "check": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99",
+      "web": "dd85174174cd2ad519acef4c309bf2b25ba672a1621fa64d8cd1073fe287a7b4",
+      "build": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "guide_source_dist_exact": true
+  }
+}

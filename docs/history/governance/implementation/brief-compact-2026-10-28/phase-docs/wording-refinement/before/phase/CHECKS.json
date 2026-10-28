@@ -1,0 +1,34 @@
+{
+  "scope": "Focused shared-guide and documentation consistency only; no native/model/browser/runtime operation. Full repository suites are owned by root and are not rerun or counted here.",
+  "guide": {
+    "command": "cd web && node --test tests/agent-guide.test.js",
+    "exit": 0,
+    "passed": 6,
+    "evidence": "Direct tool result; original six-guide tests passed against the final source."
+  },
+  "documentation_navigation": {
+    "command": "cd backend && uv run pytest ../tests/integration/test_documentation_navigation.py -q",
+    "exit": 0,
+    "passed": 25,
+    "warnings": 1,
+    "log_sha256": "0a7e0afc6c2381514d654c5e1e678d7beb385bb3a6eb1c66001a321c9e298b60"
+  },
+  "build": {
+    "command": "cd web && npm run build",
+    "exit": 0,
+    "log_sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+  },
+  "guide_syntax": {
+    "command": "node --check web/src/agents/guide-content.js",
+    "exit": 0
+  },
+  "scoped_diff_check": {
+    "exit": 0
+  },
+  "all_predecessor_hashes_exact": true,
+  "guide_source_dist_exact": true,
+  "guide_source_sha256": "f601381bfd581b20a07b3762d40d8d6f58f5e50d15809068141857fcb3ca23c7",
+  "guide_dist_sha256": "f601381bfd581b20a07b3762d40d8d6f58f5e50d15809068141857fcb3ca23c7",
+  "locked_or_historical_sources_edited": false,
+  "speed_or_extraction_accuracy_claim": false
+}

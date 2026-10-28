@@ -1,0 +1,41 @@
+{
+  "sealed_at_utc": "2026-10-28T06:11:26.017849+00:00",
+  "focused_passed": 192,
+  "focused_exit": 0,
+  "web_passed": 993,
+  "web_exit": 0,
+  "syntax_exit": 0,
+  "build_exit": 0,
+  "scoped_diff_exit": 0,
+  "new_behavior_tests": 1,
+  "new_test_purpose": "Verify complete exact fact value/unit preservation, mixed confirmed/proposed/context semantics, unknown decisions and escaping after summary regrouping; no CSS-mirroring tests.",
+  "source_dist_exact": {
+    "web/src/cases/brief-chat.js": true,
+    "web/src/cases/goal-first.css": true,
+    "web/src/app-consistency.css": true
+  },
+  "logs": {
+    "focused": {
+      "path": "/tmp/saqr-brief-compact-focused.log",
+      "sha256": "0942382b962c851166bb5685d3afdbe4b431563e28f6d8c93a4ea627cec64eb9"
+    },
+    "check": {
+      "path": "/tmp/saqr-brief-compact-entry-heading-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "web": {
+      "path": "/tmp/saqr-brief-compact-entry-heading-web.log",
+      "sha256": "dd85174174cd2ad519acef4c309bf2b25ba672a1621fa64d8cd1073fe287a7b4"
+    },
+    "build": {
+      "path": "/tmp/saqr-brief-compact-entry-heading-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    }
+  },
+  "native_visual": "Root measured summary width722px versus435px and all7rows32.5px versus6x62.09px+78.59px, with all values visible and no overflow. Root owns remaining actual-state checks and compact heading confirmation.",
+  "backend": "No backend change or backend/provider/native/browser/runtime action by this agent.",
+  "heading_refinement": "Only existing Brief case-context h2 changed from23px to16px plus reading-step,1.4 line-height and600 weight. Prior sealed phase edition and exact CSS preserved under heading-refinement/before; no added tests.",
+  "entry_heading_refinement": "Only an existing consistency-scope new-entry welcome h2 selector was added to make intended16px+reading-step/1.4/600 win over the lobby heading shorthand. Exact previous phase/CSS edition preserved under entry-heading-refinement/before. No new tests or behavior/fontface/layout change.",
+  "synchronized_guide_sha256": "e761bab9f74bfb911649c7c14af4a0d0bb4221d3b3657e39d8367c2011877925",
+  "independent_source_review": "Core and claims reviewers found no concrete grouping/presentation regression on the pre-entry-specificity edition; final entry delta only adds3heading properties and root owns rendered confirmation."
+}

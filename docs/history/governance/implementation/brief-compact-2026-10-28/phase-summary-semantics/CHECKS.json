@@ -1,0 +1,35 @@
+{
+  "sealed_at_utc": "2026-10-28T06:50:57.026469+00:00",
+  "focused_passed": 129,
+  "focused_exit": 0,
+  "web_passed": 994,
+  "web_exit": 0,
+  "syntax_exit": 0,
+  "build_exit": 0,
+  "scoped_diff_exit": 0,
+  "new_behavior_tests": 1,
+  "source_dist_exact": {
+    "web/src/cases/brief-chat.js": true,
+    "web/src/agents/guide-content.js": true
+  },
+  "logs": {
+    "focused": {
+      "path": "/tmp/saqr-summary-semantics-focused.log",
+      "sha256": "8013daaed3f434f6898558f2c01976ae4f615ca3bfbaa3277618b87d0f09307b"
+    },
+    "check": {
+      "path": "/tmp/saqr-summary-semantics-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "web": {
+      "path": "/tmp/saqr-summary-semantics-web.log",
+      "sha256": "3b9ebc25270661e88775bf353148fe3ae391b75f3d8450d44d281d33f9505a08"
+    },
+    "build": {
+      "path": "/tmp/saqr-summary-semantics-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    }
+  },
+  "self_review": "Helper reads explicit native operator/mandatory flags, reuses ruleShown, preserves fact value/unit and all escaping; exact diff, selections, version checks and controller/event behavior unchanged. Preference uses existing metadata style, with no CSS edit. Three guides each change only their existing compact-summary sentence; complete v9 predecessor edition retained.",
+  "backend_native": "No backend tests or source changes by this agent; root full v9 suite runs separately. No native/browser/provider/model/runtime operation by this agent. Root owns actual chat visual confirmation."
+}

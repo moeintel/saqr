@@ -1,0 +1,42 @@
+{
+  "sealed_at_utc": "2026-10-28T07:26:53.000012+00:00",
+  "focused_passed": 130,
+  "focused_exit": 0,
+  "web_passed": 995,
+  "web_exit": 0,
+  "documentation_navigation_passed": 25,
+  "documentation_navigation_exit": 0,
+  "syntax_exit": 0,
+  "build_exit": 0,
+  "scoped_diff_exit": 0,
+  "new_behavior_tests": 1,
+  "source_dist_exact": {
+    "web/src/cases/brief-chat.js": true,
+    "web/src/cases/goal-first.css": true,
+    "web/src/agents/guide-content.js": true
+  },
+  "logs": {
+    "focused": {
+      "path": "/tmp/saqr-review-compact-focused.log",
+      "sha256": "0d0f21e8786fc723811e5ac30075b238539378f56e32eb5f3dd364a5b09283aa"
+    },
+    "check": {
+      "path": "/tmp/saqr-review-compact-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "web": {
+      "path": "/tmp/saqr-review-compact-web.log",
+      "sha256": "6b3a6c91b4a91bf448b57c8b6d1ea9c610edbc1e8a3fe5478968107424edb589"
+    },
+    "build": {
+      "path": "/tmp/saqr-review-compact-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "docs": {
+      "path": "/tmp/saqr-review-compact-docs.log",
+      "sha256": "83d513b168f04a5b6b852f7a749e23d25eb8bc8eb98609209a95145b336808c8"
+    }
+  },
+  "self_review": "Confirmation is computed once and embedded in the same AI summary; the redundant supplier table and bottom review copy are absent while context/unknowns/current version stay visible. Original checkbox order, FormData identities, exact diff/CAS/version/note and disabled-state conditions remain unchanged. Mixed native states are explicit without reordering. CSS clears nested left indent and aligns full wrapping label/value rows at6px padding with existing13/11 tokens; no hidden fields/expander/scrollbar. Three current-guide review clauses changed only.",
+  "backend_native": "Only delegated documentation-navigation fixture tests ran; no backend source/full-suite change. Root owns actual rendered confirmation, native operation and outcome/status/report wording. No native/browser/provider/model/runtime operation by this agent."
+}

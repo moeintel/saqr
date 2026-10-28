@@ -195,7 +195,7 @@ def test_explicit_preparation_still_reads_every_saved_statement_and_selected_doc
     assert not requests
     result = prepare(client, case)
     assert result.status_code == 200 and result.json()['status'] == 'succeeded', result.text
-    assert len(requests) == 1 and requests[0].task == 'intake' and requests[0].prompt_version == 'goal-first-brief-v7'
+    assert len(requests) == 1 and requests[0].task == 'intake' and requests[0].prompt_version == 'goal-first-brief-v9'
     context = json.loads(requests[0].prompt.split('\n', 1)[1])
     assert {(s['id'], s['passage']) for s in context['sources'] if s['kind'] == 'statement'} == set(statements)
     assert any(s['kind'] == 'document' and s['id'] == document['id'] and s['passage'] == 'The requested delivery term is DDP.' for s in context['sources'])

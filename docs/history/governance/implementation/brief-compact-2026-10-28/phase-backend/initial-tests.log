@@ -1,0 +1,55 @@
+.....F........F...................................                       [100%]
+=================================== FAILURES ===================================
+_ test_annotation_removal_retains_exact_schema_acceptance_and_native_defaults[extra_rule_field] _
+
+defect = 'extra_rule_field'
+
+    @pytest.mark.parametrize('defect',[None,'missing_facts','missing_value','unknown_role','extra_fact_field','extra_rule_field',
+        'id_not_null','long_key','bad_state','source_kind','too_many_facts','too_many_sources','bad_question','nonfinite_rule'])
+    def test_annotation_removal_retains_exact_schema_acceptance_and_native_defaults(defect):
+        value=proposed('case-authored')
+        if defect=='missing_facts': del value['facts']
+        elif defect=='missing_value': del value['facts'][0]['value']
+        elif defect=='unknown_role': value['facts'][0]['role']='confirmed_requirement'
+        elif defect=='extra_fact_field': value['facts'][0]['grant_authority']=True
+        elif defect=='extra_rule_field': value['facts'][0]['requirement']['grant_authority']=True
+        elif defect=='id_not_null': value['facts'][0]['id']='fact-invented'
+        elif defect=='long_key': value['facts'][0]['key']='x'*81
+        elif defect=='bad_state': value['facts'][0]['state']='confirmed'
+        elif defect=='source_kind': value['facts'][0]['sources'][0]['kind']='supplier_qualified'
+        elif defect=='too_many_facts': value['facts']*=5
+        elif defect=='too_many_sources': value['facts'][0]['sources']*=9
+        elif defect=='bad_question': value['questions'][0]['blocks']=[]
+        elif defect=='nonfinite_rule': value['facts'][0]['requirement']['weight']=-1
+        old=Draft202012Validator(PreparationProposal.model_json_schema());new=Draft202012Validator(preparation_schema())
+>       assert old.is_valid(value)==new.is_valid(value)==(defect is None)
+E       AssertionError: assert True == ('extra_rule_field' is None)
+E        +  where True = is_valid({'facts': [{'key': 'quantity', 'label': 'Number of desks', 'value': 4, 'role': 'supplier_requirement', ...}, {'key': '...': 'When is delivery needed?', 'reason': 'Needed only to check availability.', 'blocks': ['check_availability'], ...}]})
+E        +    where is_valid = Draft202012Validator(schema={'$defs': {'BriefRule': {'properties': {'key': {'maxLength': 80, 'minLength': 1, 'type': '...': '#/$defs/PreparationQuestion'}, 'maxItems': 20, 'type': 'array'}}, 'required': ['facts'], ...}, format_checker=None).is_valid
+
+../tests/unit/test_brief_compact.py:69: AssertionError
+_ test_annotation_projection_preserves_legitimate_property_names_and_does_not_mutate_native_schema _
+
+    def test_annotation_projection_preserves_legitimate_property_names_and_does_not_mutate_native_schema():
+        original={'title':'Annotation','default':{},'type':'object','properties':{
+            'title':{'title':'Field label','type':'string','default':'fallback'},
+            'default':{'type':'number','minimum':0}},'$defs':{'title':{'title':'Definition label','type':'string'}}}
+        before=deepcopy(original);result=_without_schema_annotations(original)
+        assert result=={'type':'object','properties':{'title':{'type':'string'},'default':{'type':'number','minimum':0}},'$defs':{'title':{'type':'string'}}}
+>       assert original==before and 'default' in PreparationProposal.model_json_schema()['properties']['questions']
+E       AssertionError: assert ({'title': 'An...um': 0}}, ...} == {'title': 'An...um': 0}}, ...}
+E         
+E         Omitting 5 identical items, use -vv to show
+E         Use -v to get more diff and 'default' in {'items': {'$ref': '#/$defs/PreparationQuestion'}, 'maxItems': 20, 'title': 'Questions', 'type': 'array'})
+
+../tests/unit/test_brief_compact.py:83: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/unit/test_brief_compact.py::test_annotation_removal_retains_exact_schema_acceptance_and_native_defaults[extra_rule_field]
+FAILED ../tests/unit/test_brief_compact.py::test_annotation_projection_preserves_legitimate_property_names_and_does_not_mutate_native_schema
+2 failed, 48 passed, 1 warning in 17.41s

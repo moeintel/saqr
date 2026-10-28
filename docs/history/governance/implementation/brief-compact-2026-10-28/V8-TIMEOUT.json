@@ -1,0 +1,26 @@
+{
+  "case": "PR-045",
+  "attempt": 1,
+  "contract": "goal-first-brief-v8",
+  "effort": "high",
+  "outcome": "ModelTransportTimeout; no accepted proposal",
+  "latency_ms": 120014,
+  "transport_phase": "generating_reasoning",
+  "http_status": 200,
+  "observed_finish_marker": false,
+  "input_tokens": null,
+  "output_tokens": null,
+  "total_tokens": null,
+  "usage_state": "unknown",
+  "reserved_model_units_preserved": 40957,
+  "automatic_retry": false,
+  "all_live_actions": "disabled",
+  "evidence_hashes": {
+    "FAILED-MODEL.json": "64b7fe33fea8fe96b3e170fb9d4de0c7c7d9883f2da492c191f4c6aa12813025",
+    "FAILED-BUDGET.json": "70449b67954aa6f5b0cdc48f1032c12c84747b8f96e697aa2aee8b49e4c0405c",
+    "FAILED-OPERATION.json": "9e875b9b22e627469ee5e2e38b6a623e1c2f799574c5b8bf9fd607b3f4babdbb",
+    "FAILED-PREPARATION.json": "55945c06089e9edb9c96d0217b29502e7d423a6cb0b1b4e9d505cfb3e41cdecf",
+    "ORIGINAL-USAGE-RECEIPT.json": "a083dbc7fa67749daba2286942cb9885f78da9da5322b3c25b25763176d58dae"
+  },
+  "limits": "No final output exists to assess quantity/type classification. This attempt establishes neither a speed improvement nor usage cost. Exact original records remain private and unchanged."
+}

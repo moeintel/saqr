@@ -1,0 +1,9 @@
+{
+  "correction": "The v8 test_brief_compact module contains36 parametrized cases, not42 as stated in the earlier phase narrative. Its dedicated62-case run comprised36compact cases and26existing Goal cases.",
+  "unchanged_final_v8_suite_result": {
+    "passed": 259,
+    "skipped": 2
+  },
+  "evidence": "V9 dedicated run consists of four new medium cases plus the same26Goal cases, yielding30passed. Final v9 focused run contains263passed and two retained inapplicable skips.",
+  "history": "Original v8 reports/checks and their exact copied hashes remain preserved; no earlier result bytes were rewritten."
+}
