@@ -6,13 +6,14 @@ import json
 import hashlib
 import re
 import time
+import math
 from jsonschema import Draft202012Validator, SchemaError, ValidationError as SchemaValidationError
 from referencing import Registry
 from referencing.exceptions import Unresolvable
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 _DEFAULT_URLOPEN = urlopen
-from saqr.model_service.providers.transport import bounded_urlopen, MAX_SUCCESS_BYTES
+from saqr.model_service.providers.transport import bounded_urlopen, MAX_SUCCESS_BYTES, BRIEF_PREPARATION_TOOL, failure_reason, DIAGNOSTIC_PHASES
 
 from saqr.model_service.service import ModelRequest, ModelResponse, ModelUnavailable
 from saqr.model_service.providers import draft_records, brief_records
@@ -67,6 +68,12 @@ def _unique_object(pairs):
 
 def _invalid_constant(value):
     raise ValueError('Non-finite JSON constant')
+
+
+def _finite_float(value):
+    result=float(value)
+    if not math.isfinite(result):raise ValueError('Non-finite JSON number')
+    return result
 
 
 REVIEW_LINES_KEY = 'x-saqr-review-wire'
@@ -146,9 +153,7 @@ class OpenAICompatibleProvider:
         self.model_id = model_id
         self.timeout_seconds = timeout_seconds
         self.brief_preparation_output_tokens = 32768 if model_id.casefold().startswith('ifm/k2-horizon') else 4096
-        # Local v9 synthetic preparation candidate. The publisher recommends
-        # high for ordinary use; medium is being measured as a research profile.
-        self.brief_preparation_reasoning_effort = 'medium' if model_id.casefold().startswith('ifm/k2-horizon') else 'low'
+        self.brief_preparation_reasoning_effort = 'high' if model_id.casefold().startswith('ifm/k2-horizon') else 'low'
         self.conversation_profile = ({'max_output_tokens': 32768, 'timeout_seconds': 120, 'reasoning_effort': 'high'}
             if model_id.casefold().startswith('ifm/k2-horizon') else {})
         self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,'review_timeout_seconds':180,'direct_review_prompt_bytes':64000,
@@ -169,6 +174,8 @@ class OpenAICompatibleProvider:
             self._research_intake_json_request(request) or
             self._research_intake_schema_request(request) or
             self._brief_preparation_schema_request(request) or
+            self._brief_preparation_tool_request(request) or
+            self._buffered_brief_preparation_request(request) or
             self._generic_advisory_json_request(request) or
             request.agent == 'brief' and (
                 request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4','goal-first-brief-v5','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10'} or
@@ -176,6 +183,12 @@ class OpenAICompatibleProvider:
 
     def _brief_preparation_schema_request(self, request):
         return bool(self.research_protocol) and request.task == 'intake' and request.agent == 'brief' and request.prompt_version in {'goal-first-brief-v11', 'goal-first-brief-v12'}
+
+    def _brief_preparation_tool_request(self, request):
+        return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.agent=='brief' and request.prompt_version in {'goal-first-brief-v13','goal-first-brief-v14'}
+
+    def _buffered_brief_preparation_request(self, request):
+        return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.agent=='brief' and request.prompt_version in {'goal-first-brief-v14','goal-first-brief-v15'}
 
     def _research_intake_json_request(self, request):
         return bool(self.research_protocol) and request.task == 'research_intake' and request.agent == 'research' and request.prompt_version in {
@@ -194,7 +207,7 @@ class OpenAICompatibleProvider:
 
     def _brief_json_request(self, request):
         return bool(self.research_protocol) and request.agent == 'brief' and (
-            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10'} or
+            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10','goal-first-brief-v15'} or
             request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v2','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1','goal-first-brief-conversation-v8','goal-first-brief-conversation-v8-title-v1'})
 
     def _brief_records_request(self, request):
@@ -277,7 +290,28 @@ class OpenAICompatibleProvider:
                 except (SchemaError,ValueError) as exc:
                     raise ModelUnavailable('The local response contract is invalid; no model request was sent.',attribution={'not_sent':True}) from exc
                 body['stream']=True
-                if self._brief_records_request(request):
+                if self._brief_preparation_tool_request(request):
+                    # A data envelope for buyer review, never an action or loop.
+                    body['messages'][0]['content']=(
+                        'Return the complete proposed sourcing brief as arguments of exactly one '
+                        +BRIEF_PREPARATION_TOOL+' function call. The function only returns proposal data for buyer review; '
+                        'it performs no sourcing action. Do not emit assistant content or call another function. '
+                        'The requested JSON object belongs in function arguments, not assistant content. '
+                        'Keep all supplied source and native proposal constraints. No tool result or second turn follows.')
+                    body['tools']=[{'type':'function','function':{
+                        'name':BRIEF_PREPARATION_TOOL,
+                        'description':'Return proposed working brief data for explicit buyer review; perform no action.',
+                        'parameters':request.response_schema}}]
+                    body['tool_choice']={'type':'function','function':{'name':BRIEF_PREPARATION_TOOL}}
+                    body['stream_options']={'include_usage':True}
+                    body.pop('response_format')
+                    if self._buffered_brief_preparation_request(request):
+                        body.pop('stream');body.pop('stream_options')
+                    from saqr.storage.database import json_text
+                    envelope=json.dumps({'messages':body['messages'],'tools':body['tools'],'tool_choice':body['tool_choice']},ensure_ascii=False).encode()
+                    if len(envelope)>len(request.prompt.encode())+len(json_text(request.response_schema).encode())+2048:
+                        raise ModelUnavailable('The function response exceeds its reserved input envelope; no request was sent.',attribution={'not_sent':True})
+                elif self._brief_records_request(request):
                     try:
                         body['messages'][0]['content']=brief_records.instruction(request.response_schema)+json.dumps(brief_records.wire_schema(request.response_schema),separators=(',',':'))
                     except (ValueError,KeyError,TypeError) as exc:
@@ -294,6 +328,8 @@ class OpenAICompatibleProvider:
                     # event explicitly; absent totals still remain unknown.
                     body['response_format']={'type':'json_object'}
                     body['stream_options']={'include_usage':True}
+                    if self._buffered_brief_preparation_request(request):
+                        body.pop('stream');body.pop('stream_options')
                     if self._generic_advisory_json_request(request) and request.prompt_version in {
                             'agent-conversation-v5','agent-conversation-v5-title-v1',
                             'agent-conversation-v6','agent-conversation-v6-title-v1'}:
@@ -365,7 +401,11 @@ class OpenAICompatibleProvider:
         try:
             timeout_seconds = request.timeout_seconds or self.timeout_seconds
             transport = bounded_urlopen if urlopen is _DEFAULT_URLOPEN else urlopen
-            with transport(http_request, timeout=timeout_seconds) as response:
+            options={'timeout':timeout_seconds}
+            if transport is bounded_urlopen:
+                if self._buffered_brief_preparation_request(request):options['diagnostics']=True
+                elif self._brief_preparation_tool_request(request):options['expected_tool']=BRIEF_PREPARATION_TOOL
+            with transport(http_request, **options) as response:
                 http_status = getattr(response, 'status', None)
                 provider_request_id = getattr(response, 'headers', {}).get('x-request-id')
                 provider_outcome = 'response'
@@ -373,6 +413,11 @@ class OpenAICompatibleProvider:
                 if len(raw) > MAX_SUCCESS_BYTES:
                     raise ValueError("Model response exceeds byte limit")
                 payload = json.loads(raw.decode("utf-8"),object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
+                if self._buffered_brief_preparation_request(request):
+                    choices=payload.get('choices') if isinstance(payload,dict) else None
+                    if (not isinstance(choices,list) or len(choices)!=1 or not isinstance(choices[0],dict)
+                            or choices[0].get('finish_reason') not in {'stop','length','tool_calls'}):
+                        provider_outcome='incomplete:received_body:incomplete_terminal'
                 capture_observation()  # Persist before response cleanup can fail.
         except HTTPError as exc:
             http_status, provider_outcome = exc.code, 'http_error'
@@ -406,18 +451,45 @@ class OpenAICompatibleProvider:
                 payload=progress.get('partial_response');http_status=progress.get('http_status')
                 provider_request_id=progress.get('provider_request_id')
                 phase=progress.get('phase')
-                provider_outcome=('timeout_'+phase if isinstance(exc,TimeoutError) and phase in {'waiting_headers','waiting_body','waiting_tokens','generating_reasoning','generating_answer'} else 'stream_incomplete')
-            error = failure(f'Configured model request failed: {type(exc).__name__}')
+                provider_outcome=('response' if progress.get('response_complete') is True else
+                    'timeout_'+phase if isinstance(exc,TimeoutError) and phase in {'waiting_headers','waiting_body','waiting_tokens','generating_reasoning','generating_answer'} else 'stream_incomplete')
+            if self._buffered_brief_preparation_request(request):
+                reason=failure_reason(exc)
+                phase=progress.get('phase')
+                if phase not in DIAGNOSTIC_PHASES:phase='received_body' if http_status is not None else 'waiting_headers'
+                if provider_outcome!='response' or payload is None:provider_outcome=f'incomplete:{phase}:{reason}'
+                label='Configured model request timed out' if isinstance(exc,TimeoutError) else 'Configured model request failed'
+                error=failure(f'{label}: {reason} ({phase})')
+            else:error = failure(f'Configured model request failed: {type(exc).__name__}')
             capture_observation(failed=True)
             raise error from exc
 
         try:
             choice = payload["choices"][0]
+            if self._buffered_brief_preparation_request(request) and (len(payload['choices'])!=1
+                    or type(choice.get('index',0)) is not int or choice.get('index',0)!=0):
+                raise ValueError('One exact response choice is required')
             if choice.get('finish_reason') == 'length':
                 raise failure('Configured model output exceeded its response budget')
+            if self._buffered_brief_preparation_request(request) and not self._brief_preparation_tool_request(request) and choice.get('finish_reason')!='stop':
+                raise ValueError('A complete stop response is required')
             message = choice["message"]
-            raw = message.get("content")
-            if self.model_id.casefold().startswith('ifm/k2-horizon'):
+            if self._brief_preparation_tool_request(request):
+                calls=message.get('tool_calls')
+                if (choice.get('finish_reason')!='tool_calls' or message.get('content') not in (None,'') or message.get('function_call')
+                        or not isinstance(calls,list) or len(calls)!=1 or not isinstance(calls[0],dict)
+                        or set(calls[0])!={'id','type','function'} or calls[0].get('type')!='function'
+                        or not isinstance(calls[0].get('id'),str) or not 1<=len(calls[0]['id'])<=256
+                        or not isinstance(calls[0].get('function'),dict)
+                        or set(calls[0]['function'])!={'name','arguments'}
+                        or calls[0]['function'].get('name')!=BRIEF_PREPARATION_TOOL):
+                    raise ValueError('One exact named function response is required')
+                raw=calls[0]['function']['arguments']
+            else:
+                if message.get('tool_calls') or message.get('function_call'):
+                    raise ValueError('Unexpected model response action')
+                raw = message.get("content")
+            if self.model_id.casefold().startswith('ifm/k2-horizon') and not self._brief_preparation_tool_request(request):
                 # Accept a final answer only after one explicit IFM closing tag.
                 # Never search reasoning for JSON or accept a length-truncated answer.
                 if raw in (None, ''):
@@ -448,8 +520,9 @@ class OpenAICompatibleProvider:
             elif request.response_schema.get(REVIEW_LINES_KEY)==REVIEW_LINES_VERSION:
                 content=_decode_review_lines(raw,request.response_schema)
             else:
-                fenced = re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*', raw, re.S)
-                content = json.loads(fenced[1] if fenced else raw,object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
+                fenced = None if self._brief_preparation_tool_request(request) or self._buffered_brief_preparation_request(request) else re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*', raw, re.S)
+                options={'parse_float':_finite_float} if self._brief_preparation_tool_request(request) or self._buffered_brief_preparation_request(request) else {}
+                content = json.loads(fenced[1] if fenced else raw,object_pairs_hook=_unique_object,parse_constant=_invalid_constant,**options)
             if not isinstance(content, dict):
                 raise TypeError('Structured response must be an object')
             if self._local_schema_request(request):

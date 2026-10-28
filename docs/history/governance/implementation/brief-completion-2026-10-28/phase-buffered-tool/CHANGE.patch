@@ -1,0 +1,537 @@
+--- a/backend/src/saqr/workflows/goal_first.py
++++ b/backend/src/saqr/workflows/goal_first.py
+@@ -145,7 +145,7 @@
+                            'Use proposed or unknown state only. Return the full material fact set and questions for review, without duplicate facts. '
+                            'Return one compact JSON object without indentation. Omit optional fields when their native default applies; include state=unknown for null values. '
+                            'Keep every material condition and linked question; brevity never permits dropping a requirement.\n' + json_text(context),
+-                    response_schema=preparation_schema(), prompt_version='goal-first-brief-v13',
++                    response_schema=preparation_schema(), prompt_version='goal-first-brief-v14',
+                     max_output_tokens=self.model.brief_preparation_output_tokens, timeout_seconds=120, reasoning_effort=self.model.brief_preparation_reasoning_effort)
+                 require_assistance(self.repository, self.model, case_id, actor=actor, task='intake', request=request)
+             except (ValueError, PermissionError, KeyError) as exc:
+--- a/backend/src/saqr/model_service/providers/openai_compatible.py
++++ b/backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -13,7 +13,7 @@
+ from urllib.error import HTTPError, URLError
+ from urllib.request import Request, urlopen
+ _DEFAULT_URLOPEN = urlopen
+-from saqr.model_service.providers.transport import bounded_urlopen, MAX_SUCCESS_BYTES, BRIEF_PREPARATION_TOOL
++from saqr.model_service.providers.transport import bounded_urlopen, MAX_SUCCESS_BYTES, BRIEF_PREPARATION_TOOL, failure_reason, DIAGNOSTIC_PHASES
+ 
+ from saqr.model_service.service import ModelRequest, ModelResponse, ModelUnavailable
+ from saqr.model_service.providers import draft_records, brief_records
+@@ -184,7 +184,10 @@
+         return bool(self.research_protocol) and request.task == 'intake' and request.agent == 'brief' and request.prompt_version in {'goal-first-brief-v11', 'goal-first-brief-v12'}
+ 
+     def _brief_preparation_tool_request(self, request):
+-        return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.agent=='brief' and request.prompt_version=='goal-first-brief-v13'
++        return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.agent=='brief' and request.prompt_version in {'goal-first-brief-v13','goal-first-brief-v14'}
++
++    def _buffered_brief_tool_request(self, request):
++        return self._brief_preparation_tool_request(request) and request.prompt_version=='goal-first-brief-v14'
+ 
+     def _research_intake_json_request(self, request):
+         return bool(self.research_protocol) and request.task == 'research_intake' and request.agent == 'research' and request.prompt_version in {
+@@ -301,6 +304,8 @@
+                     body['tool_choice']={'type':'function','function':{'name':BRIEF_PREPARATION_TOOL}}
+                     body['stream_options']={'include_usage':True}
+                     body.pop('response_format')
++                    if self._buffered_brief_tool_request(request):
++                        body.pop('stream');body.pop('stream_options')
+                     from saqr.storage.database import json_text
+                     envelope=json.dumps({'messages':body['messages'],'tools':body['tools'],'tool_choice':body['tool_choice']},ensure_ascii=False).encode()
+                     if len(envelope)>len(request.prompt.encode())+len(json_text(request.response_schema).encode())+2048:
+@@ -394,8 +399,9 @@
+             timeout_seconds = request.timeout_seconds or self.timeout_seconds
+             transport = bounded_urlopen if urlopen is _DEFAULT_URLOPEN else urlopen
+             options={'timeout':timeout_seconds}
+-            if transport is bounded_urlopen and self._brief_preparation_tool_request(request):
+-                options['expected_tool']=BRIEF_PREPARATION_TOOL
++            if transport is bounded_urlopen:
++                if self._buffered_brief_tool_request(request):options['diagnostics']=True
++                elif self._brief_preparation_tool_request(request):options['expected_tool']=BRIEF_PREPARATION_TOOL
+             with transport(http_request, **options) as response:
+                 http_status = getattr(response, 'status', None)
+                 provider_request_id = getattr(response, 'headers', {}).get('x-request-id')
+@@ -404,6 +410,11 @@
+                 if len(raw) > MAX_SUCCESS_BYTES:
+                     raise ValueError("Model response exceeds byte limit")
+                 payload = json.loads(raw.decode("utf-8"),object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
++                if self._buffered_brief_tool_request(request):
++                    choices=payload.get('choices') if isinstance(payload,dict) else None
++                    if (not isinstance(choices,list) or len(choices)!=1 or not isinstance(choices[0],dict)
++                            or choices[0].get('finish_reason') not in {'stop','length','tool_calls'}):
++                        provider_outcome='incomplete:received_body:incomplete_terminal'
+                 capture_observation()  # Persist before response cleanup can fail.
+         except HTTPError as exc:
+             http_status, provider_outcome = exc.code, 'http_error'
+@@ -439,12 +450,22 @@
+                 phase=progress.get('phase')
+                 provider_outcome=('response' if progress.get('response_complete') is True else
+                     'timeout_'+phase if isinstance(exc,TimeoutError) and phase in {'waiting_headers','waiting_body','waiting_tokens','generating_reasoning','generating_answer'} else 'stream_incomplete')
+-            error = failure(f'Configured model request failed: {type(exc).__name__}')
++            if self._buffered_brief_tool_request(request):
++                reason=failure_reason(exc)
++                phase=progress.get('phase')
++                if phase not in DIAGNOSTIC_PHASES:phase='received_body' if http_status is not None else 'waiting_headers'
++                if provider_outcome!='response' or payload is None:provider_outcome=f'incomplete:{phase}:{reason}'
++                label='Configured model request timed out' if isinstance(exc,TimeoutError) else 'Configured model request failed'
++                error=failure(f'{label}: {reason} ({phase})')
++            else:error = failure(f'Configured model request failed: {type(exc).__name__}')
+             capture_observation(failed=True)
+             raise error from exc
+ 
+         try:
+             choice = payload["choices"][0]
++            if self._buffered_brief_tool_request(request) and (len(payload['choices'])!=1
++                    or type(choice.get('index',0)) is not int or choice.get('index',0)!=0):
++                raise ValueError('One exact response choice is required')
+             if choice.get('finish_reason') == 'length':
+                 raise failure('Configured model output exceeded its response budget')
+             message = choice["message"]
+--- a/backend/src/saqr/model_service/providers/transport.py
++++ b/backend/src/saqr/model_service/providers/transport.py
+@@ -9,6 +9,37 @@
+ MAX_SUCCESS_BYTES=2097152
+ MAX_STREAM_BYTES=16777216  # SSE envelopes; assembled content + reasoning stay at 2 MiB.
+ BRIEF_PREPARATION_TOOL='propose_sourcing_brief'
++FAILURE_REASONS=frozenset({'byte_limit','invalid_json','invalid_utf8','duplicate_key','nonfinite',
++    'unexpected_action','stream_identity','stream_usage','stream_choice','tool_contract','incomplete_terminal',
++    'deadline_exceeded','transport_io','invalid_transport_envelope','validation_error','transport_error'})
++DIAGNOSTIC_PHASES=frozenset({'waiting_headers','waiting_body','waiting_tokens','generating_reasoning','generating_answer','received_body'})
++
++
++def failure_reason(exc):
++    """Constant diagnostic categories only; never persist exception prose."""
++    progress=getattr(exc,'progress',{})
++    observed=progress.get('failure_reason') if isinstance(progress,dict) else None
++    if isinstance(observed,str) and observed in FAILURE_REASONS:return observed
++    for _ in range(4):
++        if not isinstance(exc,ModelTransportError) or exc.__cause__ is None:break
++        exc=exc.__cause__
++    if isinstance(exc,TimeoutError):return 'deadline_exceeded'
++    if isinstance(exc,UnicodeDecodeError):return 'invalid_utf8'
++    if isinstance(exc,json.JSONDecodeError):return 'invalid_json'
++    message=str(exc)
++    if message in {'Model stream exceeds byte limit','Model stream event exceeds byte limit',
++            'Assembled model response exceeds byte limit','Model response exceeds byte limit'}:return 'byte_limit'
++    if message=='Duplicate model stream key':return 'duplicate_key'
++    if message=='Non-finite model stream value':return 'nonfinite'
++    if message=='Unexpected model stream action':return 'unexpected_action'
++    if message=='Model stream identity changed':return 'stream_identity'
++    if message=='Invalid stream usage':return 'stream_usage'
++    if message in {'One model stream choice is required','Invalid stream choice identity'}:return 'stream_choice'
++    if message=='Model stream did not complete':return 'incomplete_terminal'
++    if message=='Invalid model transport response':return 'invalid_transport_envelope'
++    if isinstance(exc,(ValueError,OverflowError)):return 'validation_error'
++    if isinstance(exc,OSError):return 'transport_io'
++    return 'transport_error'
+ 
+ 
+ class ModelTransportError(OSError):
+@@ -42,20 +73,26 @@
+     return progress
+ 
+ 
+-def bounded_urlopen(request,*,timeout,expected_tool=None):
++def bounded_urlopen(request,*,timeout,expected_tool=None,diagnostics=False):
+     if expected_tool is not None:
+         _check_tool_request(json.loads(request.data),expected_tool)
+     process=subprocess.Popen([sys.executable,'-m','saqr.model_service.providers.transport'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE)
+-    data={'url':request.full_url,'headers':dict(request.header_items()),'body':request.data.decode(),'timeout':timeout,'expected_tool':expected_tool}
++    data={'url':request.full_url,'headers':dict(request.header_items()),'body':request.data.decode(),'timeout':timeout,'expected_tool':expected_tool,'diagnostics':diagnostics is True}
+     try:
+         out,_=process.communicate(json.dumps(data).encode(),timeout=timeout)
+     except subprocess.TimeoutExpired:
+         process.kill();out,_=process.communicate()
+-        raise ModelTransportTimeout(_progress(out)) from None
++        progress=_progress(out)
++        if diagnostics is True:progress['failure_reason']='deadline_exceeded'
++        raise ModelTransportTimeout(progress) from None
+     try:result=json.loads(out.splitlines()[-1])
+     except (ValueError,IndexError,UnicodeDecodeError):raise ModelTransportError('Invalid model transport response',_progress(out)) from None
+-    if result.get('error')=='TimeoutError':raise ModelTransportTimeout(result.get('progress') or _progress(out))
+-    if result.get('error'):raise ModelTransportError(result['error'],result.get('progress') or _progress(out))
++    progress=result.get('progress') or _progress(out)
++    if diagnostics is True and result.get('error'):
++        progress=dict(progress);reason=result.get('failure_reason')
++        progress['failure_reason']=reason if isinstance(reason,str) and reason in FAILURE_REASONS else 'transport_error'
++    if result.get('error')=='TimeoutError':raise ModelTransportTimeout(progress)
++    if result.get('error'):raise ModelTransportError(result['error'],progress)
+     if result['status']>=400:
+         raise HTTPError(request.full_url,result['status'],'Model HTTP error',result['headers'],BytesIO(result['body'].encode()))
+     return Response(result)
+@@ -190,7 +227,7 @@
+ 
+ if __name__=='__main__':
+     from urllib.request import Request,urlopen
+-    result={}
++    result={};data={}
+     try:
+         data=json.loads(sys.stdin.buffer.read(1000000))
+         if data.get('expected_tool') is not None:_check_tool_request(json.loads(data['body']),data['expected_tool'])
+@@ -216,5 +253,7 @@
+         finally:
+             try:response.close()
+             except Exception:result['cleanup_error']=True
+-    except Exception as exc:result={'error':type(exc).__name__,'progress':getattr(exc,'progress',None)}
++    except Exception as exc:
++        result={'error':type(exc).__name__,'progress':getattr(exc,'progress',None)}
++        if data.get('diagnostics') is True:result['failure_reason']=failure_reason(exc)
+     sys.stdout.write(json.dumps(result))
+--- a/backend/src/saqr/model_service/service.py
++++ b/backend/src/saqr/model_service/service.py
+@@ -90,10 +90,10 @@
+ 
+ 
+ def incomplete_brief_tool_attempt(call):
+-    """Observed v13 counts are not final usage without a completed stream."""
++    """Observed tool-response counts are not final without terminal completion."""
+     return (call['provider']=='openai_compatible' and isinstance(call['model_id'],str)
+         and call['model_id'].casefold().startswith('ifm/k2-horizon') and call['agent']=='brief'
+-        and call['task']=='intake' and call['prompt_version']=='goal-first-brief-v13'
++        and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14'}
+         and call['provider_outcome']!='response')
+ 
+ 
+--- a/tests/unit/test_brief_preparation_tool.py
++++ b/tests/unit/test_brief_preparation_tool.py
+@@ -76,7 +76,7 @@
+     assert '$ref' in json.dumps(body['tools']) and body['tools'][0]['function']['parameters']==preparation_schema()
+ 
+ 
+-@pytest.mark.parametrize('changes',[{'agent':'qualification'},{'task':'research_intake'},{'prompt_version':'goal-first-brief-v14'}])
++@pytest.mark.parametrize('changes',[{'agent':'qualification'},{'task':'research_intake'},{'prompt_version':'goal-first-brief-v15'}])
+ def test_tool_mode_is_exactly_version_role_and_task_bound(changes):
+     request=req(**changes);body=provider().request_body(request)
+     assert 'tools' not in body and not provider()._brief_preparation_tool_request(request)
+@@ -221,7 +221,7 @@
+     assert len(sent)==len(checked)==1 and checked[0].reasoning_effort=='high'
+     row=repo.database.fetch_one('SELECT * FROM model_calls');op=repo.database.fetch_one("SELECT * FROM runtime_operations WHERE kind='model'")
+     budget=repo.database.fetch_one('SELECT * FROM budget_reservations')
+-    assert row['prompt_version']=='goal-first-brief-v13' and row['finish_reason']=='tool_calls'
++    assert row['prompt_version']=='goal-first-brief-v14' and row['finish_reason']=='tool_calls'
+     assert row['usage_state']==('reported' if reported else 'unknown') and row['usage_receipt_sha256']
+     assert row['request_fingerprint']==json_digest([model.binding_id,sent[0][0]])
+     assert op['state']==('failed' if invalid else 'completed') and op['actual_units']==('78' if reported else None)
+@@ -281,7 +281,7 @@
+     result=prepare(client,case['id']);assert result.json()['status']=='fallback',result.text
+     row=repo.database.fetch_one('SELECT * FROM model_calls');op=repo.database.fetch_one("SELECT * FROM runtime_operations WHERE kind='model'")
+     budget=repo.database.fetch_one('SELECT * FROM budget_reservations')
+-    assert row['provider_outcome']=='stream_incomplete' and row['finish_reason'] is None
++    assert row['provider_outcome']=='incomplete:generating_answer:incomplete_terminal' and row['finish_reason'] is None
+     assert row['input_units']==(31 if reported else None) and row['output_units']==(47 if reported else None)
+     assert row['usage_state']==('reported' if reported else 'unknown') and row['usage_receipt_sha256']
+     assert op['state']=='uncertain' and op['actual_units'] is None
+@@ -366,7 +366,7 @@
+     assert not any(fact['key']=='product' for fact in view['facts'])
+ 
+ 
+-@pytest.mark.parametrize('change,expected',[({},True),({'prompt_version':'goal-first-brief-v12'},False),
++@pytest.mark.parametrize('change,expected',[({},True),({'prompt_version':'goal-first-brief-v14'},True),({'prompt_version':'goal-first-brief-v12'},False),
+     ({'provider_outcome':'response'},False),({'agent':'research'},False),({'task':'agent_conversation'},False),
+     ({'model_id':'other-model'},False),({'provider':'development_replay'},False)])
+ def test_incomplete_tool_attempt_classification_is_exact_and_kept_behind_model_service(change,expected):
+--- a/tests/unit/test_brief_preparation_bound.py
++++ b/tests/unit/test_brief_preparation_bound.py
+@@ -89,13 +89,13 @@
+     assert len(sent) == len(checked) == 1
+     body, timeout = sent[0]
+     request = checked[0]
+-    assert request.prompt_version == 'goal-first-brief-v13'
++    assert request.prompt_version == 'goal-first-brief-v14'
+     assert request.max_output_tokens == body['max_tokens'] == expected
+     assert timeout == request.timeout_seconds == 120
+     effort = 'high' if expected == 32768 else 'low'
+     assert request.reasoning_effort == effort and body['chat_template_kwargs'] == {'reasoning_effort': effort}
+     if expected == 32768:
+-        assert body['stream'] is True and body['stream_options'] == {'include_usage': True}
++        assert 'stream' not in body and 'stream_options' not in body
+         assert 'response_format' not in body
+         assert body['tools'][0]['function']['parameters'] == request.response_schema
+     else:
+@@ -120,7 +120,7 @@
+     result = prepare(client, case['id'])
+     assert result.status_code == 200 and result.json()['status'] == 'fallback'
+     row = repo.database.fetch_one('SELECT * FROM model_calls')
+-    assert row['prompt_version'] == 'goal-first-brief-v13' and row['status'] == 'failed'
++    assert row['prompt_version'] == 'goal-first-brief-v14' and row['status'] == 'failed'
+     assert row['input_units'] == 1512 and row['output_units'] == row['reasoning_units'] == 32768
+     assert row['provider_total_units'] == 34280 and row['finish_reason'] == 'length'
+     assert row['usage_state'] == 'reported' and row['usage_receipt_sha256']
+@@ -139,7 +139,7 @@
+     result = prepare(client, case['id'])
+     assert result.status_code == 200 and result.json()['status'] == 'fallback'
+     row = repo.database.fetch_one('SELECT * FROM model_calls')
+-    assert row['prompt_version'] == 'goal-first-brief-v13' and row['status'] == 'failed'
++    assert row['prompt_version'] == 'goal-first-brief-v14' and row['status'] == 'failed'
+     assert row['input_units'] == 19 and row['output_units'] == 31 and row['provider_total_units'] == 50
+     assert row['finish_reason'] == 'tool_calls' and row['usage_state'] == 'reported' and row['usage_receipt_sha256']
+     state = WorkingBrief(repo).projection(case['id'])
+--- a/tests/unit/test_brief_medium_candidate.py
++++ b/tests/unit/test_brief_medium_candidate.py
+@@ -49,7 +49,7 @@
+     assert AccountedModelService(repository,provider('other-model')).brief_preparation_output_tokens==4096
+ 
+ 
+-def test_native_v13_preflight_permission_and_receipt_fingerprint_bind_high_once(client,monkeypatch):
++def test_native_v14_preflight_permission_and_receipt_fingerprint_bind_high_once(client,monkeypatch):
+     from test_brief_preparation_bound import setup_preparation
+     from test_goal_first_intake import prepare
+     case,repo,sent=setup_preparation(client,monkeypatch,'IFM/K2-Horizon-375B-A23B')
+@@ -60,10 +60,10 @@
+     result=prepare(client,case['id']);assert result.json()['status']=='succeeded',result.text
+     assert len(sent)==len(checked)==1
+     request=checked[0];body,timeout=sent[0]
+-    assert request.prompt_version=='goal-first-brief-v13' and request.reasoning_effort=='high'
++    assert request.prompt_version=='goal-first-brief-v14' and request.reasoning_effort=='high'
+     assert body['chat_template_kwargs']=={'reasoning_effort':'high'} and body['max_tokens']==32768 and timeout==120
+     model=client.app.state.flow.model;row=repo.database.fetch_one('SELECT * FROM model_calls')
+-    assert row['prompt_version']=='goal-first-brief-v13' and row['usage_state']=='reported' and row['usage_receipt_sha256']
++    assert row['prompt_version']=='goal-first-brief-v14' and row['usage_state']=='reported' and row['usage_receipt_sha256']
+     assert row['request_fingerprint']==json_digest([model.binding_id,body])
+     original_high=deepcopy(body);original_high['chat_template_kwargs']={'reasoning_effort':'medium'}
+     assert row['request_fingerprint']!=json_digest([model.binding_id,original_high])
+--- a/tests/unit/test_brief_compact.py
++++ b/tests/unit/test_brief_compact.py
+@@ -133,7 +133,7 @@
+     client.app.state.flow.model=accounted_model(ObservedReplay({'intake':proposed(case)}),client.app.state.repository)
+     result=prepare(client,case);assert result.json()['status']=='succeeded',result.text
+     assert len(requests)==1;request=requests[0]
+-    assert request.prompt_version=='goal-first-brief-v13' and request.response_schema==preparation_schema()
++    assert request.prompt_version=='goal-first-brief-v14' and request.response_schema==preparation_schema()
+     for text in ['purchase quantity and product/service specification','staffing and service duration','each/per-item scope',
+                  'range endpoints as separate bounds','number of suppliers to find','Existing inventory, usage forecasts',
+                  'Preferences remain nonmandatory','alternative or conflicting quantities','budget is context',
+--- a/tests/unit/test_brief_chat_contract.py
++++ b/tests/unit/test_brief_chat_contract.py
+@@ -195,7 +195,7 @@
+     assert not requests
+     result = prepare(client, case)
+     assert result.status_code == 200 and result.json()['status'] == 'succeeded', result.text
+-    assert len(requests) == 1 and requests[0].task == 'intake' and requests[0].prompt_version == 'goal-first-brief-v13'
++    assert len(requests) == 1 and requests[0].task == 'intake' and requests[0].prompt_version == 'goal-first-brief-v14'
+     context = json.loads(requests[0].prompt.split('\n', 1)[1])
+     assert {(s['id'], s['passage']) for s in context['sources'] if s['kind'] == 'statement'} == set(statements)
+     assert any(s['kind'] == 'document' and s['id'] == document['id'] and s['passage'] == 'The requested delivery term is DDP.' for s in context['sources'])
+--- a/tests/unit/test_goal_first_ifm_transport.py
++++ b/tests/unit/test_goal_first_ifm_transport.py
+@@ -99,7 +99,7 @@
+     assert all(repeated.json()[key]==first.json()[key] for key in ('id','status','result'))
+     assert len(requests)==1 and requests[0].timeout_seconds==120
+     assert requests[0].max_output_tokens==4096 and requests[0].reasoning_effort=='low'
+-    assert requests[0].prompt_version=='goal-first-brief-v13'
++    assert requests[0].prompt_version=='goal-first-brief-v14'
+     assert 'verbatim within its cited passage' in requests[0].prompt
+     assert 'omit id or use null, never invent IDs' in requests[0].prompt
+ 
+--- a/tests/unit/test_brief_preparation_json.py
++++ b/tests/unit/test_brief_preparation_json.py
+@@ -120,7 +120,7 @@
+ 
+ @pytest.mark.parametrize('changes', [
+     {'agent': 'qualification'}, {'task': 'research_intake'},
+-    {'task': 'agent_conversation'}, {'prompt_version': 'goal-first-brief-v14'},
++    {'task': 'agent_conversation'}, {'prompt_version': 'goal-first-brief-v15'},
+ ])
+ def test_v6_syntax_mode_cannot_escape_its_exact_role_task_and_version(changes):
+     req = request(**changes)
+--- /dev/null
++++ b/tests/unit/test_brief_buffered_tool.py
+@@ -0,0 +1,196 @@
++"""Documented buffered function output and content-free v14 diagnostics."""
++from dataclasses import replace
++from io import BytesIO
++import json
++from pathlib import Path
++import runpy
++import subprocess
++from urllib.request import Request
++
++import pytest
++
++from saqr.model_service.providers import openai_compatible as module
++from saqr.model_service.providers import transport
++from saqr.model_service.service import AccountedModelService, ModelUnavailable
++from saqr.storage.database import json_text
++from test_brief_preparation_json import canonical,provider
++from test_brief_preparation_tool import req,TOOL
++
++
++def current(**changes):return req(**({'prompt_version':'goal-first-brief-v14'}|changes))
++
++
++def payload(*,reported=True):
++    result={'id':'authored-buffered-response','model':'authored-model','choices':[{'index':0,'finish_reason':'tool_calls',
++        'message':{'content':None,'tool_calls':[{'id':'authored-call','type':'function',
++            'function':{'name':TOOL,'arguments':json.dumps(canonical())}}]}}]}
++    if reported:result['usage']={'prompt_tokens':71,'completion_tokens':43,'total_tokens':114,
++        'completion_tokens_details':{'reasoning_tokens':17}}
++    return result
++
++
++class Response(BytesIO):
++    status=200
++    headers={'x-request-id':'authored-buffered-request'}
++
++
++def install(monkeypatch,data):
++    sent=[]
++    def exchange(request,*,timeout):
++        sent.append((json.loads(request.data),timeout))
++        return Response(json.dumps(data).encode() if not isinstance(data,bytes) else data)
++    monkeypatch.setattr(module,'urlopen',exchange)
++    return sent
++
++
++def test_v14_is_only_a_buffering_change_to_the_exact_v13_function_wire():
++    before=provider().request_body(req());after=provider().request_body(current())
++    assert before==after|{'stream':True,'stream_options':{'include_usage':True}}
++    assert 'stream' not in after and 'stream_options' not in after and 'response_format' not in after
++    assert after['tools'][0]['function']['parameters']==current().response_schema
++    assert after['chat_template_kwargs']=={'reasoning_effort':'high'} and after['max_tokens']==32768 and current().timeout_seconds==120
++
++
++@pytest.mark.parametrize('reported',[False,True])
++def test_complete_buffered_function_retains_usage_without_an_execution_or_second_turn(monkeypatch,reported):
++    sent=install(monkeypatch,payload(reported=reported));observed=[]
++    result=provider()._complete(current(),capture_usage=lambda value,**kwargs:observed.append(value))
++    assert result.content==canonical() and result.finish_reason=='tool_calls'
++    assert result.input_units==(71 if reported else None) and result.output_units==(43 if reported else None)
++    assert len(sent)==len(observed)==1 and observed[0]['provider_outcome']=='response'
++
++
++@pytest.mark.parametrize('defect',['multiple_choices','choice_index','multiple_calls','wrong_name','mixed_content','legacy_action','missing_finish','arguments_type','duplicate_argument_key','truncated_arguments','extra_native_field'])
++def test_complete_envelope_and_arguments_stay_strict_and_usage_precedes_rejection(monkeypatch,defect):
++    body=payload();choice=body['choices'][0];message=choice['message'];function=message['tool_calls'][0]['function']
++    if defect=='multiple_choices':body['choices'].append(choice.copy())
++    elif defect=='choice_index':choice['index']=True
++    elif defect=='multiple_calls':message['tool_calls'].append(message['tool_calls'][0].copy())
++    elif defect=='wrong_name':function['name']='make_purchase'
++    elif defect=='mixed_content':message['content']='A separate answer'
++    elif defect=='legacy_action':message['function_call']={'name':TOOL,'arguments':'{}'}
++    elif defect=='missing_finish':choice['finish_reason']=None
++    elif defect=='arguments_type':function['arguments']={}
++    elif defect=='duplicate_argument_key':function['arguments']='{"facts":[],"facts":[]}'
++    elif defect=='truncated_arguments':function['arguments']='{"facts":'
++    elif defect=='extra_native_field':function['arguments']='{"facts":[],"questions":[],"approve":true}'
++    sent=install(monkeypatch,body);observed=[]
++    with pytest.raises(ModelUnavailable) as caught:provider()._complete(current(),capture_usage=lambda value,**kwargs:observed.append(value))
++    assert len(sent)==len(observed)==1 and observed[0]['input_units']==71 and observed[0]['output_units']==43
++    assert caught.value.attribution['provider_total_units']==114
++
++
++def test_v14_production_uses_the_bounded_buffered_child_with_safe_diagnostics(monkeypatch):
++    sent=[];monkeypatch.setattr(module,'urlopen',module._DEFAULT_URLOPEN)
++    def bounded(request,*,timeout,diagnostics):
++        sent.append((json.loads(request.data),timeout,diagnostics));return Response(json.dumps(payload()).encode())
++    monkeypatch.setattr(module,'bounded_urlopen',bounded)
++    assert provider()._complete(current(),capture_usage=lambda *args,**kwargs:None).content==canonical()
++    assert len(sent)==1 and sent[0][1:]==(120,True) and 'stream' not in sent[0][0]
++
++
++@pytest.mark.parametrize('error,code',[(ValueError('Model response exceeds byte limit'),'byte_limit'),
++    (UnicodeDecodeError('utf-8',b'\xff',0,1,'private reason'),'invalid_utf8'),
++    (json.JSONDecodeError('private reason','private content',0),'invalid_json'),
++    (OSError('private URL and content'),'transport_io'),(RuntimeError('private secret'),'transport_error')])
++def test_failure_classifier_emits_only_allowlisted_constants(error,code):
++    assert transport.failure_reason(error)==code
++    assert transport.failure_reason(transport.ModelTransportError('private error',{'failure_reason':{'private':'value'}}))=='transport_io'
++
++
++@pytest.mark.parametrize('code',['byte_limit','unexpected_action','invalid_json','private error text'])
++def test_subprocess_failure_code_survives_parent_adapter_without_prose(monkeypatch,code):
++    class Process:
++        def communicate(self,*args,**kwargs):
++            return json.dumps({'error':'ModelTransportError','failure_reason':code,
++                'progress':{'phase':'waiting_body','http_status':200}}).encode(),b''
++    monkeypatch.setattr(transport.subprocess,'Popen',lambda *args,**kwargs:Process())
++    with pytest.raises(transport.ModelTransportError) as caught:
++        transport.bounded_urlopen(Request('https://fixture.invalid',data=b'{}'),timeout=120,diagnostics=True)
++    expected=code if code in transport.FAILURE_REASONS else 'transport_error'
++    assert caught.value.progress['failure_reason']==expected and caught.value.progress['phase']=='waiting_body'
++    assert 'private error text' not in json.dumps(caught.value.progress)
++
++
++def test_total_deadline_kills_reaps_and_preserves_constant_reason_with_observed_headers(monkeypatch):
++    class Process:
++        killed=False;reaped=False
++        def communicate(self,*args,**kwargs):
++            if not self.killed:raise subprocess.TimeoutExpired('authored child',120)
++            self.reaped=True
++            return (json.dumps({'type':'progress','value':{'phase':'waiting_body','http_status':200}})+'\n').encode(),b''
++        def kill(self):self.killed=True
++    process=Process();monkeypatch.setattr(transport.subprocess,'Popen',lambda *args,**kwargs:process)
++    with pytest.raises(transport.ModelTransportTimeout) as caught:
++        transport.bounded_urlopen(Request('https://fixture.invalid',data=b'{}'),timeout=120,diagnostics=True)
++    assert process.killed and process.reaped and caught.value.progress['failure_reason']=='deadline_exceeded'
++    assert caught.value.progress['phase']=='waiting_body' and caught.value.progress['http_status']==200
++
++
++@pytest.mark.parametrize('defect',['invalid_json','transport_io','deadline_exceeded','missing_finish'])
++def test_native_diagnostics_are_durable_and_unknown_counts_holds_and_history_survive_recovery(client,monkeypatch,defect):
++    from test_goal_first_intake import enable,create,prepare
++    enable(client);case=create(client);repo=client.app.state.repository
++    repo.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case['id'],))
++    mandate=repo.require_case(case['id'])['mandate'];mandate['operating_budget']='1'
++    repo.database.execute('UPDATE cases SET mandate_json=? WHERE id=?',(json_text(mandate),case['id']))
++    for name in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):monkeypatch.setenv(name,'1')
++    sent=[]
++    def exchange(request,*,timeout):
++        sent.append(json.loads(request.data))
++        if defect=='invalid_json':return Response(b'{"private body":')
++        if defect=='missing_finish':
++            observed=payload();observed['choices'][0]['finish_reason']=None
++            return Response(json.dumps(observed).encode())
++        error=transport.ModelTransportTimeout if defect=='deadline_exceeded' else transport.ModelTransportError
++        progress={'phase':'waiting_body','http_status':200,'provider_request_id':'authored-request','failure_reason':defect}
++        if error is transport.ModelTransportTimeout:raise error(progress)
++        raise error('private content must not leak',progress)
++    monkeypatch.setattr(module,'urlopen',exchange);model=AccountedModelService(repo,provider());client.app.state.flow.model=model
++    result=prepare(client,case['id']);assert result.json()['status']=='fallback',result.text
++    row=repo.database.fetch_one('SELECT * FROM model_calls');op=repo.database.fetch_one("SELECT * FROM runtime_operations WHERE kind='model'");budget=repo.database.fetch_one('SELECT * FROM budget_reservations')
++    phase='received_body' if defect in {'invalid_json','missing_finish'} else 'waiting_body'
++    code='incomplete_terminal' if defect=='missing_finish' else defect
++    assert row['provider_outcome']==f'incomplete:{phase}:{code}' and row['prompt_version']=='goal-first-brief-v14'
++    assert row['input_units']==(71 if defect=='missing_finish' else None) and row['output_units']==(43 if defect=='missing_finish' else None)
++    assert row['usage_state']==('reported' if defect=='missing_finish' else 'unknown') and row['usage_receipt_sha256']
++    assert row['finish_reason'] is None and op['state']=='uncertain' and op['actual_units'] is None
++    if defect=='deadline_exceeded':assert row['error']=='timeout'
++    assert budget['status']=='uncertain' and budget['charged_aed']==budget['reserved_aed']
++    prep=repo.database.fetch_one('SELECT * FROM sourcing_preparations')
++    if defect!='missing_finish':assert defect in prep['error']
++    assert 'private' not in prep['error']
++    receipt=json.loads((model.receipts.path/(row['id']+'.json')).read_bytes())
++    assert receipt['fields']['provider_outcome']==row['provider_outcome'] and 'private' not in json.dumps(receipt)
++    restarted=AccountedModelService(repo,provider());restarted.receipts.recover()
++    assert repo.database.fetch_one('SELECT * FROM model_calls')==row and repo.database.fetch_one('SELECT * FROM budget_reservations')==budget
++    assert repo.database.fetch_one("SELECT * FROM runtime_operations WHERE kind='model'")==op
++    again=client.post(f"/api/cases/{case['id']}/working-brief/prepare",json={'request_key':'prepare-one','expected_draft_version':1,'expected_input_version':1})
++    assert again.json()['id']==result.json()['id'] and len(sent)==1
++
++
++def test_v13_request_body_remains_exact_and_diagnostics_are_not_enabled_for_it(monkeypatch):
++    phase=Path(__file__).resolve().parents[2]/'docs/history/governance/implementation/brief-completion-2026-10-28/phase-buffered-tool'
++    previous=runpy.run_path(str(phase/'before/backend/src/saqr/model_service/providers/openai_compatible.py'))['OpenAICompatibleProvider'](
++        base_url='https://fixture.invalid',api_key='offline',model_id='IFM/K2-Horizon-375B-A23B')
++    assert previous.request_body(req())==provider().request_body(req())
++    sent=[];monkeypatch.setattr(module,'urlopen',module._DEFAULT_URLOPEN)
++    def bounded(request,*,timeout,expected_tool):
++        sent.append(expected_tool);return Response(json.dumps(payload()).encode())
++    monkeypatch.setattr(module,'bounded_urlopen',bounded)
++    assert provider()._complete(req(),capture_usage=lambda *args,**kwargs:None).content==canonical()
++    assert sent==[TOOL]
++
++
++def test_diagnostic_classification_is_bounded_even_for_a_cyclic_exception_chain():
++    error=transport.ModelTransportError('private error');error.__cause__=error
++    assert transport.failure_reason(error)=='transport_io'
++
++
++def test_unrecognized_diagnostic_phase_and_reason_cannot_leak_provider_prose(monkeypatch):
++    def exchange(*args,**kwargs):
++        raise transport.ModelTransportError('private prose',{'phase':'private phase','failure_reason':'private reason','http_status':200})
++    monkeypatch.setattr(module,'urlopen',exchange);observed=[]
++    with pytest.raises(ModelUnavailable) as caught:provider()._complete(current(),capture_usage=lambda value,**kwargs:observed.append(value))
++    assert caught.value.attribution['provider_outcome']=='incomplete:received_body:transport_io'
++    assert 'private' not in str(caught.value) and 'private' not in json.dumps(observed)

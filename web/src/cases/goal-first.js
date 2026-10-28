@@ -304,7 +304,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     if(button.dataset.goalAction==='limits')return reviewLimits();
     await run(button,null,async()=>{
       if(button.dataset.goalAction==='prepare'){
-        if(data.brief_assistance?.can_send===true){closeEditor();await prepare();}
+        if(data.brief_assistance?.can_send===true){closeEditor();await prepare();return;}
         else {reviewPreparation(data);return;}
       }
       else if(button.dataset.goalAction==='refresh-ai'){await refresh();return;}

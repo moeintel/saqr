@@ -1,0 +1,31 @@
+{
+  "api_health": "passed",
+  "live_actions": "disabled",
+  "source_pins_verified": true,
+  "source_pins": 160,
+  "services_verified": 3,
+  "prior_records_exact": true,
+  "model_rows_preserved": 246,
+  "budget_rows_preserved": 279,
+  "receipt_files_preserved": 208,
+  "unknown_rows_preserved": 45,
+  "active_operations": 0,
+  "writer_leases": 0,
+  "queued_jobs": 0,
+  "schema": "034_goal_first_controls",
+  "config": 12,
+  "provider_probe": false,
+  "completion_evidence_preserved": true,
+  "case_check_intent_retained": true,
+  "runtime_version": 222,
+  "state": "accepting",
+  "schema_change": false,
+  "config_change": false,
+  "provider_calls_during_activation": 0,
+  "proof_sha256": {
+    "EXECUTION-REVIEW.json": "df04a486778e75c2b6c4463eb194859fb00007c010e094ca51107ff392fab0d4",
+    "INDEPENDENT-ACTIVATION-REVIEW.json": "35f64c220c5645f3022507cc25eda6793678a3a8fb9b08527317246c2ddb1e88",
+    "POST-START-READINESS.json": "e9b2d69f48ae39dad140fb3b62285cb116a66c6d4b5cb82be83f4e599d7fe237",
+    "RESUMED.json": "e2f286115db149804d4cbeabaebd3e771f6f5f38088a6547e19136194d2ca984"
+  }
+}

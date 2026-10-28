@@ -1,0 +1,57 @@
+--- a/backend/src/saqr/controls/budget.py
++++ b/backend/src/saqr/controls/budget.py
+@@ -67,6 +67,34 @@
+                        (status,str(held),utc_now(),reservation_id))
+ 
+ 
++def reviewed_charge(connection, source, case_id, actual, reservation=None):
++    """Keep buyer-reviewed scalar invoices; bind structured financial assertions."""
++    value = read_json(source['value_json'])
++    if not isinstance(value, dict):
++        return  # Existing explicit buyer-reviewed invoice/legacy-total contract.
++    if value.get('provider_invoice_observed') is False or (
++            'provider_completed' in value and value.get('provider_invoice_observed') is not True):
++        raise ValueError('Completion evidence does not establish the final billed charge')
++    if 'actual_aed' not in value or amount(value['actual_aed']) != actual:
++        raise ValueError('Structured billing evidence must state this exact final actual_aed amount')
++    if value.get('currency', 'AED') != 'AED' or value.get('case_id', case_id) != case_id:
++        raise ValueError('Billing currency or case does not match this reconciliation')
++    if reservation is None:
++        if value.get('billing_scope') != 'legacy_case_total' or any(
++                key in value for key in ('budget_reservation_id', 'model_call_id', 'operation_key')):
++            raise ValueError('Historical reconciliation needs reviewed aggregate case billing evidence')
++        return
++    if value.get('budget_reservation_id') != reservation['id']:
++        raise ValueError('Billing evidence must name this exact budget_reservation_id')
++    if 'operation_key' in value and value['operation_key'] != reservation['operation_key']:
++        raise ValueError('Billing evidence names a different operation')
++    if 'model_call_id' in value:
++        model = connection.execute('SELECT case_id,budget_reservation_id FROM model_calls WHERE id=?',
++                                   (value['model_call_id'],)).fetchone()
++        if not model or model['case_id'] != case_id or model['budget_reservation_id'] != reservation['id']:
++            raise ValueError('Billing evidence names a different model attempt or reservation')
++
++
+ def reconcile(repository, case_id, reservation_id, actual_aed, evidence_id, note):
+     actual = amount(actual_aed)
+     with repository.database.transaction() as connection:
+@@ -76,6 +104,7 @@
+             raise ValueError('Only an uncertain or overrun reservation in this case can be reconciled')
+         if not source or source['evidence_status'] != 'supported' or source['claim_type'] != 'billing':
+             raise ValueError('Attach reviewed billing evidence from this case before reconciling')
++        reviewed_charge(connection, source, case_id, actual, row)
+         connection.execute("UPDATE budget_reservations SET status='settled',charged_aed=?,settled_at=? WHERE id=?", (str(actual),utc_now(),reservation_id))
+         repository._audit(connection,case_id,'buyer','budget_reconciled',{'reservation_id':reservation_id,'previous_status':row['status'],'previous_charge_aed':row['charged_aed'],'actual_aed':str(actual),'billing_evidence_id':evidence_id,'note':note})
+         from saqr.workflows.goal_runner import source_changed
+@@ -86,9 +115,10 @@
+     """Buyer attests the aggregate old AED spend; original usage stays retained."""
+     actual = amount(actual_aed)
+     with repository.database.transaction() as connection:
+-        source = connection.execute('SELECT id FROM evidence WHERE id=? AND case_id=? AND evidence_status=\'supported\' AND claim_type=\'billing\'', (evidence_id,case_id)).fetchone()
++        source = connection.execute('SELECT * FROM evidence WHERE id=? AND case_id=? AND evidence_status=\'supported\' AND claim_type=\'billing\'', (evidence_id,case_id)).fetchone()
+         if not source:
+             raise ValueError('Attach reviewed billing evidence from this case before reconciling')
++        reviewed_charge(connection, source, case_id, actual)
+         models = connection.execute("SELECT id FROM model_calls WHERE case_id=? AND budget_reservation_id IS NULL AND provider NOT IN ('development_replay','deterministic_table_extraction','UnavailableModelService') AND (cost IS NULL OR cost!='0')", (case_id,)).fetchall()
+         research = connection.execute('SELECT id FROM research_actions WHERE case_id=? AND budget_reservation_id IS NULL', (case_id,)).fetchall()
+         if not models and not research:

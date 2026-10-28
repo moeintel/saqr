@@ -120,7 +120,7 @@ def test_legacy_record_versions_keep_their_declared_record_wire(version):
 
 @pytest.mark.parametrize('changes', [
     {'agent': 'qualification'}, {'task': 'research_intake'},
-    {'task': 'agent_conversation'}, {'prompt_version': 'goal-first-brief-v13'},
+    {'task': 'agent_conversation'}, {'prompt_version': 'goal-first-brief-v16'},
 ])
 def test_v6_syntax_mode_cannot_escape_its_exact_role_task_and_version(changes):
     req = request(**changes)

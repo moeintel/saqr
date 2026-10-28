@@ -1,0 +1,22 @@
+--- before/web/src/cases/goal-first.js
++++ web/src/cases/goal-first.js
+@@ -304,7 +304,7 @@
+     if(button.dataset.goalAction==='limits')return reviewLimits();
+     await run(button,null,async()=>{
+       if(button.dataset.goalAction==='prepare'){
+-        if(data.brief_assistance?.can_send===true){closeEditor();await prepare();}
++        if(data.brief_assistance?.can_send===true){closeEditor();await prepare();return;}
+         else {reviewPreparation(data);return;}
+       }
+       else if(button.dataset.goalAction==='refresh-ai'){await refresh();return;}
+--- before/web/tests/brief-chat.test.js
++++ web/tests/brief-chat.test.js
+@@ -453,7 +453,7 @@
+   assert.equal(calls.length,1);assert.equal(view.editor.hidden,true);assert.equal(view.thread.hidden,false);assert.equal(view.composer.hidden,false);
+   assert.equal(view.main.dataset.goalView,'chat');assert.equal(view.composer.draft,view.draft);assert.equal(view.draft.files,view.files);assert.equal(view.draft.value,'An unsent follow-up');
+   assert.deepEqual(steps,[{label:'Preparing your working brief',chatVisible:true}]);assert.equal(refreshes,0);
+-  finish({status:'fallback'});await pending;assert.equal(calls.length,1);assert.equal(view.editor.hidden,true);assert.equal(view.thread.hidden,false);
++  finish({status:'fallback'});await pending;assert.equal(calls.length,1);assert.equal(refreshes,1);assert.equal(view.editor.hidden,true);assert.equal(view.thread.hidden,false);
+   assert.ok(steps.some(step=>step.label==='Saved result needs attention'&&step.chatVisible));
+ });
+ 

@@ -1,0 +1,26 @@
+{
+  "regression_before": {
+    "exit_code": 1,
+    "passed": 0,
+    "failed": 1,
+    "expected_actual": "Expected one refresh, actual two",
+    "log": {
+      "path": "/tmp/saqr-brief-completion-refresh-before.log",
+      "sha256": "403de96151fdf44b6956fb29b873e5ad32988bb81c9295de73130c6026ea05d3"
+    }
+  },
+  "focused": {
+    "exit_code": 0,
+    "passed": 119,
+    "failed": 0,
+    "command": "node --test tests/brief-chat.test.js tests/brief-entry.test.js tests/brief-work.test.js tests/brief-usage.test.js tests/source-editor-custody.test.js tests/brief-citations.test.js",
+    "log": {
+      "path": "/tmp/saqr-brief-completion-refresh-focused.log",
+      "sha256": "8232c1e361599902d5c308be0652d980b2ca1eb767ea93c0a10fe55fba5320ec"
+    }
+  },
+  "scoped_diff_check": {
+    "exit_code": 0
+  },
+  "limits": "No native, browser, provider, model or backend actions; parent owns combined checks and actual fresh-case trial."
+}

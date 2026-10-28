@@ -272,8 +272,8 @@ test('a failed preparation leads with its outcome and requires deliberate review
   assert.ok(html.indexOf('The last preparation')<html.indexOf('Review another attempt'));
 });
 
-test('a timed-out preparation explains the wait while retaining its exact error and unknown usage',()=>{
-  const data=example(),error='Configured model request failed: ModelTransportTimeout';
+for(const error of ['Configured model request failed: ModelTransportTimeout','Configured model request timed out: deadline_exceeded (waiting_body)']) test('a timed-out preparation explains the wait while retaining its exact error and unknown usage: '+error,()=>{
+  const data=example();
   data.goal_first.preparations=[{id:'preparation-timeout',status:'fallback',error,model:{attempt_id:'model-timeout',input_units:null,output_units:null}}];
   const html=renderGoalWorkspace(data);
   assert.match(html,/The AI did not finish before the request timed out/);assert.ok(html.includes(error));assert.match(html,/Usage not reported/);
@@ -453,7 +453,7 @@ test('an already approved retry restores the same chat before its one pending pr
   assert.equal(calls.length,1);assert.equal(view.editor.hidden,true);assert.equal(view.thread.hidden,false);assert.equal(view.composer.hidden,false);
   assert.equal(view.main.dataset.goalView,'chat');assert.equal(view.composer.draft,view.draft);assert.equal(view.draft.files,view.files);assert.equal(view.draft.value,'An unsent follow-up');
   assert.deepEqual(steps,[{label:'Preparing your working brief',chatVisible:true}]);assert.equal(refreshes,0);
-  finish({status:'fallback'});await pending;assert.equal(calls.length,1);assert.equal(view.editor.hidden,true);assert.equal(view.thread.hidden,false);
+  finish({status:'fallback'});await pending;assert.equal(calls.length,1);assert.equal(refreshes,1);assert.equal(view.editor.hidden,true);assert.equal(view.thread.hidden,false);
   assert.ok(steps.some(step=>step.label==='Saved result needs attention'&&step.chatVisible));
 });
 

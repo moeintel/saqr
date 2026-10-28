@@ -1,0 +1,207 @@
+........................................................................ [ 19%]
+..........................FFFFFF........................................ [ 38%]
+............................................................ss.......... [ 57%]
+........................................................................ [ 76%]
+........................................................................ [ 95%]
+................                                                         [100%]
+=================================== FAILURES ===================================
+_ test_native_function_preserves_usage_capacity_authority_and_idempotency[False-False] _
+
+client = <starlette.testclient.TestClient object at 0x10f147df0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10d404910>
+reported = False, invalid = False
+
+    @pytest.mark.parametrize('reported',[False,True])
+    @pytest.mark.parametrize('invalid',[False,'json','envelope'])
+    def test_native_function_preserves_usage_capacity_authority_and_idempotency(client,monkeypatch,reported,invalid):
+        from test_goal_first_intake import enable,create,model_proposal,prepare
+        from saqr.storage.working_brief import WorkingBrief
+        enable(client);case=create(client);repo=client.app.state.repository
+        repo.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case['id'],))
+        for name in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):monkeypatch.setenv(name,'0')
+        arguments=json.dumps(model_proposal(case['id'])) if invalid!='json' else '{"facts":'
+        rows=events(arguments,reported=reported)
+        if invalid=='envelope':rows[1]['choices'][0]['delta']['tool_calls'][0]['function']['name']='unexpected_'
+        sent=install(monkeypatch,rows);model=AccountedModelService(repo,provider());client.app.state.flow.model=model
+        checked=[]
+        from saqr.workflows import goal_first
+        original=goal_first.require_assistance
+        def check(*args,**kwargs):checked.append(kwargs['request']);return original(*args,**kwargs)
+        monkeypatch.setattr(goal_first,'require_assistance',check)
+        result=prepare(client,case['id']);assert result.status_code==200
+        assert result.json()['status']==('fallback' if invalid else 'succeeded'),result.text
+>       assert len(sent)==len(checked)==1 and checked[0].reasoning_effort=='high'
+E       assert (1 == 0)
+E        +  where 1 = len([({'model': 'IFM/K2-Horizon-375B-A23B', 'messages': [{'role': 'system', 'content': 'Return the complete proposed sourc...ll,"passage":"Buy two GPUs in Abu Dhabi"}],"working_facts":[]}'}], 'temperature': 1.0, 'max_tokens': 32768, ...}, 120)])
+E        +  and   0 = len([])
+
+../tests/unit/test_brief_preparation_tool.py:229: AssertionError
+_ test_native_function_preserves_usage_capacity_authority_and_idempotency[False-True] _
+
+client = <starlette.testclient.TestClient object at 0x10f3afac0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10f1fa890>
+reported = True, invalid = False
+
+    @pytest.mark.parametrize('reported',[False,True])
+    @pytest.mark.parametrize('invalid',[False,'json','envelope'])
+    def test_native_function_preserves_usage_capacity_authority_and_idempotency(client,monkeypatch,reported,invalid):
+        from test_goal_first_intake import enable,create,model_proposal,prepare
+        from saqr.storage.working_brief import WorkingBrief
+        enable(client);case=create(client);repo=client.app.state.repository
+        repo.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case['id'],))
+        for name in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):monkeypatch.setenv(name,'0')
+        arguments=json.dumps(model_proposal(case['id'])) if invalid!='json' else '{"facts":'
+        rows=events(arguments,reported=reported)
+        if invalid=='envelope':rows[1]['choices'][0]['delta']['tool_calls'][0]['function']['name']='unexpected_'
+        sent=install(monkeypatch,rows);model=AccountedModelService(repo,provider());client.app.state.flow.model=model
+        checked=[]
+        from saqr.workflows import goal_first
+        original=goal_first.require_assistance
+        def check(*args,**kwargs):checked.append(kwargs['request']);return original(*args,**kwargs)
+        monkeypatch.setattr(goal_first,'require_assistance',check)
+        result=prepare(client,case['id']);assert result.status_code==200
+        assert result.json()['status']==('fallback' if invalid else 'succeeded'),result.text
+>       assert len(sent)==len(checked)==1 and checked[0].reasoning_effort=='high'
+E       assert (1 == 0)
+E        +  where 1 = len([({'model': 'IFM/K2-Horizon-375B-A23B', 'messages': [{'role': 'system', 'content': 'Return the complete proposed sourc...ll,"passage":"Buy two GPUs in Abu Dhabi"}],"working_facts":[]}'}], 'temperature': 1.0, 'max_tokens': 32768, ...}, 120)])
+E        +  and   0 = len([])
+
+../tests/unit/test_brief_preparation_tool.py:229: AssertionError
+_ test_native_function_preserves_usage_capacity_authority_and_idempotency[json-False] _
+
+client = <starlette.testclient.TestClient object at 0x10f5c7790>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10f1fae40>
+reported = False, invalid = 'json'
+
+    @pytest.mark.parametrize('reported',[False,True])
+    @pytest.mark.parametrize('invalid',[False,'json','envelope'])
+    def test_native_function_preserves_usage_capacity_authority_and_idempotency(client,monkeypatch,reported,invalid):
+        from test_goal_first_intake import enable,create,model_proposal,prepare
+        from saqr.storage.working_brief import WorkingBrief
+        enable(client);case=create(client);repo=client.app.state.repository
+        repo.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case['id'],))
+        for name in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):monkeypatch.setenv(name,'0')
+        arguments=json.dumps(model_proposal(case['id'])) if invalid!='json' else '{"facts":'
+        rows=events(arguments,reported=reported)
+        if invalid=='envelope':rows[1]['choices'][0]['delta']['tool_calls'][0]['function']['name']='unexpected_'
+        sent=install(monkeypatch,rows);model=AccountedModelService(repo,provider());client.app.state.flow.model=model
+        checked=[]
+        from saqr.workflows import goal_first
+        original=goal_first.require_assistance
+        def check(*args,**kwargs):checked.append(kwargs['request']);return original(*args,**kwargs)
+        monkeypatch.setattr(goal_first,'require_assistance',check)
+        result=prepare(client,case['id']);assert result.status_code==200
+        assert result.json()['status']==('fallback' if invalid else 'succeeded'),result.text
+>       assert len(sent)==len(checked)==1 and checked[0].reasoning_effort=='high'
+E       assert (1 == 0)
+E        +  where 1 = len([({'model': 'IFM/K2-Horizon-375B-A23B', 'messages': [{'role': 'system', 'content': 'Return the complete proposed sourc...ll,"passage":"Buy two GPUs in Abu Dhabi"}],"working_facts":[]}'}], 'temperature': 1.0, 'max_tokens': 32768, ...}, 120)])
+E        +  and   0 = len([])
+
+../tests/unit/test_brief_preparation_tool.py:229: AssertionError
+_ test_native_function_preserves_usage_capacity_authority_and_idempotency[json-True] _
+
+client = <starlette.testclient.TestClient object at 0x10e9547c0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10f1fa5f0>
+reported = True, invalid = 'json'
+
+    @pytest.mark.parametrize('reported',[False,True])
+    @pytest.mark.parametrize('invalid',[False,'json','envelope'])
+    def test_native_function_preserves_usage_capacity_authority_and_idempotency(client,monkeypatch,reported,invalid):
+        from test_goal_first_intake import enable,create,model_proposal,prepare
+        from saqr.storage.working_brief import WorkingBrief
+        enable(client);case=create(client);repo=client.app.state.repository
+        repo.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case['id'],))
+        for name in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):monkeypatch.setenv(name,'0')
+        arguments=json.dumps(model_proposal(case['id'])) if invalid!='json' else '{"facts":'
+        rows=events(arguments,reported=reported)
+        if invalid=='envelope':rows[1]['choices'][0]['delta']['tool_calls'][0]['function']['name']='unexpected_'
+        sent=install(monkeypatch,rows);model=AccountedModelService(repo,provider());client.app.state.flow.model=model
+        checked=[]
+        from saqr.workflows import goal_first
+        original=goal_first.require_assistance
+        def check(*args,**kwargs):checked.append(kwargs['request']);return original(*args,**kwargs)
+        monkeypatch.setattr(goal_first,'require_assistance',check)
+        result=prepare(client,case['id']);assert result.status_code==200
+        assert result.json()['status']==('fallback' if invalid else 'succeeded'),result.text
+>       assert len(sent)==len(checked)==1 and checked[0].reasoning_effort=='high'
+E       assert (1 == 0)
+E        +  where 1 = len([({'model': 'IFM/K2-Horizon-375B-A23B', 'messages': [{'role': 'system', 'content': 'Return the complete proposed sourc...ll,"passage":"Buy two GPUs in Abu Dhabi"}],"working_facts":[]}'}], 'temperature': 1.0, 'max_tokens': 32768, ...}, 120)])
+E        +  and   0 = len([])
+
+../tests/unit/test_brief_preparation_tool.py:229: AssertionError
+_ test_native_function_preserves_usage_capacity_authority_and_idempotency[envelope-False] _
+
+client = <starlette.testclient.TestClient object at 0x10ee81150>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10ee9c360>
+reported = False, invalid = 'envelope'
+
+    @pytest.mark.parametrize('reported',[False,True])
+    @pytest.mark.parametrize('invalid',[False,'json','envelope'])
+    def test_native_function_preserves_usage_capacity_authority_and_idempotency(client,monkeypatch,reported,invalid):
+        from test_goal_first_intake import enable,create,model_proposal,prepare
+        from saqr.storage.working_brief import WorkingBrief
+        enable(client);case=create(client);repo=client.app.state.repository
+        repo.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case['id'],))
+        for name in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):monkeypatch.setenv(name,'0')
+        arguments=json.dumps(model_proposal(case['id'])) if invalid!='json' else '{"facts":'
+        rows=events(arguments,reported=reported)
+        if invalid=='envelope':rows[1]['choices'][0]['delta']['tool_calls'][0]['function']['name']='unexpected_'
+        sent=install(monkeypatch,rows);model=AccountedModelService(repo,provider());client.app.state.flow.model=model
+        checked=[]
+        from saqr.workflows import goal_first
+        original=goal_first.require_assistance
+        def check(*args,**kwargs):checked.append(kwargs['request']);return original(*args,**kwargs)
+        monkeypatch.setattr(goal_first,'require_assistance',check)
+        result=prepare(client,case['id']);assert result.status_code==200
+        assert result.json()['status']==('fallback' if invalid else 'succeeded'),result.text
+>       assert len(sent)==len(checked)==1 and checked[0].reasoning_effort=='high'
+E       assert (1 == 0)
+E        +  where 1 = len([({'model': 'IFM/K2-Horizon-375B-A23B', 'messages': [{'role': 'system', 'content': 'Return the complete proposed sourc...ll,"passage":"Buy two GPUs in Abu Dhabi"}],"working_facts":[]}'}], 'temperature': 1.0, 'max_tokens': 32768, ...}, 120)])
+E        +  and   0 = len([])
+
+../tests/unit/test_brief_preparation_tool.py:229: AssertionError
+_ test_native_function_preserves_usage_capacity_authority_and_idempotency[envelope-True] _
+
+client = <starlette.testclient.TestClient object at 0x10f738f30>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x10e30a430>
+reported = True, invalid = 'envelope'
+
+    @pytest.mark.parametrize('reported',[False,True])
+    @pytest.mark.parametrize('invalid',[False,'json','envelope'])
+    def test_native_function_preserves_usage_capacity_authority_and_idempotency(client,monkeypatch,reported,invalid):
+        from test_goal_first_intake import enable,create,model_proposal,prepare
+        from saqr.storage.working_brief import WorkingBrief
+        enable(client);case=create(client);repo=client.app.state.repository
+        repo.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case['id'],))
+        for name in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):monkeypatch.setenv(name,'0')
+        arguments=json.dumps(model_proposal(case['id'])) if invalid!='json' else '{"facts":'
+        rows=events(arguments,reported=reported)
+        if invalid=='envelope':rows[1]['choices'][0]['delta']['tool_calls'][0]['function']['name']='unexpected_'
+        sent=install(monkeypatch,rows);model=AccountedModelService(repo,provider());client.app.state.flow.model=model
+        checked=[]
+        from saqr.workflows import goal_first
+        original=goal_first.require_assistance
+        def check(*args,**kwargs):checked.append(kwargs['request']);return original(*args,**kwargs)
+        monkeypatch.setattr(goal_first,'require_assistance',check)
+        result=prepare(client,case['id']);assert result.status_code==200
+        assert result.json()['status']==('fallback' if invalid else 'succeeded'),result.text
+>       assert len(sent)==len(checked)==1 and checked[0].reasoning_effort=='high'
+E       assert (1 == 0)
+E        +  where 1 = len([({'model': 'IFM/K2-Horizon-375B-A23B', 'messages': [{'role': 'system', 'content': 'Return the complete proposed sourc...ll,"passage":"Buy two GPUs in Abu Dhabi"}],"working_facts":[]}'}], 'temperature': 1.0, 'max_tokens': 32768, ...}, 120)])
+E        +  and   0 = len([])
+
+../tests/unit/test_brief_preparation_tool.py:229: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/unit/test_brief_preparation_tool.py::test_native_function_preserves_usage_capacity_authority_and_idempotency[False-False]
+FAILED ../tests/unit/test_brief_preparation_tool.py::test_native_function_preserves_usage_capacity_authority_and_idempotency[False-True]
+FAILED ../tests/unit/test_brief_preparation_tool.py::test_native_function_preserves_usage_capacity_authority_and_idempotency[json-False]
+FAILED ../tests/unit/test_brief_preparation_tool.py::test_native_function_preserves_usage_capacity_authority_and_idempotency[json-True]
+FAILED ../tests/unit/test_brief_preparation_tool.py::test_native_function_preserves_usage_capacity_authority_and_idempotency[envelope-False]
+FAILED ../tests/unit/test_brief_preparation_tool.py::test_native_function_preserves_usage_capacity_authority_and_idempotency[envelope-True]
+6 failed, 368 passed, 2 skipped, 1 warning in 88.68s (0:01:28)

@@ -1,0 +1,30 @@
+{
+  "scope": "Offline authored fixtures only; no native or provider execution by this agent.",
+  "current_targeted": {
+    "passed": 103,
+    "seconds": 23.49,
+    "log": "logs/current-targeted-final.txt"
+  },
+  "broad_before_timeout_wording": {
+    "passed": 346,
+    "skipped": 2,
+    "seconds": 88.32,
+    "log": "logs/broad-before-timeout-wording.txt",
+    "edition_note": "This successful run preceded the one-line fixed timeout prefix and its new native category assertion. The final103-case targeted run covers that exact change."
+  },
+  "future_version_boundary": {
+    "passed": 4,
+    "seconds": 0.03,
+    "log": "logs/future-marker-final.txt"
+  },
+  "initial_targeted": {
+    "passed": 99,
+    "seconds": 20.27,
+    "log": "logs/initial-focused.txt"
+  },
+  "superseded_check": "The first expanded run had already collected the old future-version marker before v14 became valid. That sole stale fixture and its output are retained; it now tests v15. No validation was weakened.",
+  "diff_check_exit": 0,
+  "source_pin_count_change": 0,
+  "full_backend": "Parent owns a fresh full-suite run after final freeze; its earlier run was explicitly interrupted for the timeout-category correction.",
+  "native_result": "Pending controlled parent activation/trial; no completion or speed claim."
+}

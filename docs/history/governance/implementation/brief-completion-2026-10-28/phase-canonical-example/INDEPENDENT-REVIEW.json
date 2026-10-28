@@ -1,0 +1,46 @@
+{
+  "date": "2026-10-28",
+  "review": "Independent read-only review of final v15 canonical-example successor",
+  "verdict": "No blocking source or contract issue found in the reviewed edition. Native completion and speed remain unproven.",
+  "source_manifest_sha256": "bce05f4dbf42c3acb7d80d3766c8f1af3519165323622d4624ee12e8cfbeb931",
+  "reviewed_files": {
+    "backend/src/saqr/workflows/goal_first.py": "2954b87abebb39ff615b0f015cfbff0e34f3e474ced65c53bf123b67fa09e8e3",
+    "backend/src/saqr/model_service/providers/openai_compatible.py": "9c021ebfa9119ced27d0e6b37fceb0ffbc9b3e7710a369be76e4dbf7ca91846d",
+    "backend/src/saqr/model_service/service.py": "cf684f0948df10143d82861186c933dcda549f711154a4a37d100d562f7bb6df",
+    "tests/unit/test_brief_preparation_tool.py": "4338c5fc9f02b29e8c6f2dbc4cc63d341fb529dd7ddcf998d5e549190cdb809b",
+    "tests/unit/test_brief_preparation_bound.py": "7ab6e418988c552d0812a10f165213fabe1bd96c21705f8028e569d8b23e989e",
+    "tests/unit/test_brief_medium_candidate.py": "f8d137f5a86bbbdee3cdc6135b819f3e9dad2d318c2060109d688db87b7afa0a",
+    "tests/unit/test_brief_compact.py": "b6dbaf539445917cff0cd8b25b8976a562674d35a7b9c947c807a8c62d8c2064",
+    "tests/unit/test_brief_chat_contract.py": "8fd69b1ea5d5a0adffe1607ca8103015864617616b44953b5251517667a30874",
+    "tests/unit/test_goal_first_ifm_transport.py": "2cc2bc67e52a8fa759bb2e86560915b1c9245b6deec50a54d5d37f195fce63d2",
+    "tests/unit/test_brief_preparation_json.py": "780cdc090ce5d403a73d17a7e7c0dc15fbb29a46e71dd42f6911d15d2cdae04d",
+    "tests/unit/test_brief_buffered_tool.py": "13576152bbbccf96227101fa4a9e899d09e879b41fe5d879305fa73cf63d3963",
+    "tests/unit/test_brief_canonical_example.py": "8f00bb94fc6a5cc46f1d00a6991af7903a2070ea1777e4b0efeb8dc35f49595d"
+  },
+  "scope_sha256": "29037bf0abef3fb03b92d13d9aa3d88938b978d236f4bcc0773e1c7bbb43452c",
+  "checks_evidence": {
+    "phase_checks_sha256": "b19a9ccf548328fb3318442462b2f4459865405b0fdaf9777baf00eaddb6dfb6",
+    "new_authored_tests": 27,
+    "final_targeted_passed": 122,
+    "independent_readonly_checks": [
+      "All 12 final manifest paths match their exact current bytes.",
+      "Eight canonical contract/schema definitions and the exact context builder are AST-identical to the preserved v14 predecessor."
+    ],
+    "independent_suite_rerun": false,
+    "native_or_provider_actions": 0
+  },
+  "findings": [],
+  "verified_boundaries": [
+    "Only current constructor v15 and exact IFM task=intake/agent=brief gates select buffered canonical JSON-object syntax; older request bodies retain explicit version gates.",
+    "The labelled valid format example is outside the actual source packet; native source membership and exact value/page validation reject example citations and values as case evidence.",
+    "Canonical schema, material-condition instructions, provenance, IDs, linked questions, buyer confirmation, high effort and finite 32768-output/120-second profile remain unchanged.",
+    "One completed stop choice and strict object parsing are required; unexpected tools, legacy actions, fences/prose, duplicate keys, nonfinite values, missing terminal state and invalid full schema remain rejected.",
+    "The existing exact-one IFM closing boundary is retained. It is not a new fuzzy reasoning search or schema repair path.",
+    "Exact v15 inherits safe reason/phase categories and pre-validation usage capture. Nonterminal observations retain full execution and money holds; unknown totals remain unknown.",
+    "No transport, native migration/configuration, buyer authority, allowance, retry or supplier/live-action change is included."
+  ],
+  "limitations": [
+    "Authored tests establish software behavior, not provider completion, speed, classification accuracy, independent quality or billing totals.",
+    "The private final-only observer is separately reviewed and is not part of native acceptance or a method for importing rejected output."
+  ]
+}

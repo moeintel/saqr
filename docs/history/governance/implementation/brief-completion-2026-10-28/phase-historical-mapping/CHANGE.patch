@@ -1,0 +1,22 @@
+--- before/web/tests/helpers/historical-files.js
++++ web/tests/helpers/historical-files.js
+@@ -17,6 +17,8 @@
+ const containers=new Map(),payloads=new Map();
+ // These formerly unchanged inputs now have a navigation successor.
+ const retainedInputs={
++  // The data-only preparation transport has a successor; dated approvals keep exact prior bytes.
++  'backend/src/saqr/model_service/providers/transport.py': {file: 'docs/history/governance/implementation/brief-completion-2026-10-28/phase-preparation-tool/before/backend/src/saqr/model_service/providers/transport.py', sha256: '9cdbba42049d2369059a6c7b7668292468b9ac6ff0a7e620ee66940943db6873'},
+   // Known-failure accounting has a tested successor; dated audits keep the exact old expectation.
+   'tests/integration/test_complete_source_review.py': {file: 'docs/history/governance/implementation/five-agent-reliability-2026-10-28/phase-research-failure-accounting/complete-source-compatibility/before/tests/integration/test_complete_source_review.py', sha256: 'eb5c51de37c57862193105608df14ac36cbf7a94d18ce1240ca6f31a7f4d5684'},
+   // Versioned Research intake has an approved successor; dated snapshots retain exact v2 bytes.
+--- before/web/tests/historical-files.test.js
++++ web/tests/historical-files.test.js
+@@ -28,6 +28,8 @@
+   const path=new URL('backend/src/saqr/worker.py',root);
+   assert.deepEqual(snapshot('readBeforeSourceTruthReconciliation')(path),readFileSync(path));
+   assert.throws(()=>snapshot('unrecorded-cut'),/Unknown historical snapshot/);
++  const transport=new URL('backend/src/saqr/model_service/providers/transport.py',root);
++  assert.equal(hash(snapshot('readBeforeWholeSystemCleanup')(transport)),'9cdbba42049d2369059a6c7b7668292468b9ac6ff0a7e620ee66940943db6873');
+ });
+ 
+ test('the original transition records remain exact independently of current sources',()=>{

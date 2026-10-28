@@ -1,0 +1,3 @@
+# Exact historical transport predecessor mapping
+
+Root authorized the existing test-only mapping extension after the combined web run found eight immutable approval snapshots reading the new transport source instead of their preserved historical input. Map only backend/src/saqr/model_service/providers/transport.py to the phase-preparation-tool exact before file, verified SHA2569cdbba42049d2369059a6c7b7668292468b9ac6ff0a7e620ee66940943db6873. Keep all locked hashes, packed fixture bytes, historical test bodies and production code unchanged. Extend the existing historical-read test with the exact transport digest to cover this read boundary. Preserve originals and failed check log; run affected historical modules plus final combined web/check/build/docs.

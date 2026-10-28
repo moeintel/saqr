@@ -1,0 +1,7 @@
+# Approved preparation refresh repair
+
+The direct approved Prepare branch now returns after its existing prepare() call, which already performs the complete result refresh. This removes a duplicate case/knowledge/case-list refresh and keeps the one accounted preparation request, same chat, progress, draft/files and error semantics intact. The first-message path still uses prepare() and its single result refresh. No current/late-state, approval, confirmation, citation, usage or live-action control changed.
+
+The existing deferred actual-controller test reproduced two refreshes before the fix; its added final count assertion now verifies one after the request settles, while the earlier assertions still prove one provider call, visible chat/progress during the wait and retained draft/files. All 119 related frontend tests pass, including first-entry, approval/reply, pending/dirty guards, citations and unknown usage. The scoped whitespace check passes.
+
+This is an avoidable UI round trip, not an explanation or fix for 17–120 seconds spent in model reasoning. The minimal fresh flow remains first Send → native exact AI-use approval when needed → one preparation → full selectable requirement/diff review → explicit confirmation. Approval snapshot reads and separate native propose/confirm transactions are control dependencies and remain intact. Actual provider completeness and speed require the parent-controlled fresh trial.

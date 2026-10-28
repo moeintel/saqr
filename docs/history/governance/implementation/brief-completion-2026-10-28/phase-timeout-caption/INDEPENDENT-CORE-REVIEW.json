@@ -1,0 +1,22 @@
+{
+  "result": "clean",
+  "source_hashes": {
+    "web/src/cases/brief-chat.js": "b1e288715a347390c30e46541ec0de74b1f4d535d2b154f089cc4d1ce86f5185",
+    "web/tests/brief-chat.test.js": "c354ea8a2100842a33c682ea5c93d3413e1cb804c429c4288d8f85bfd8e640d3"
+  },
+  "scope": "Read-only independent review of the exact two-file timeout-caption delta against preserved predecessors.",
+  "findings": [],
+  "observations": [
+    "Only the fallback timeout-caption predicate changes: the historical ModelTransportTimeout branch remains, and the new fixed backend timed-out prefix is recognized exactly.",
+    "Raw error display still uses the existing escaping function; usage metadata, unknown quantities, review controls and all dispatch/permission predicates are unchanged.",
+    "The same actual workspace-rendering test is parametrized for old and current timeout messages. Both assert the humane explanation, exact error, unknown usage and deliberate-review control.",
+    "No API call, request payload, approval, automatic retry, navigation, overlay, expansion, accounting or authority behavior is added."
+  ],
+  "verification": {
+    "tests": 1007,
+    "failed": 0,
+    "syntax": "passed",
+    "build": "passed",
+    "method": "Inspected parent-provided final logs and exact source diff; no test or native action duplicated."
+  }
+}

@@ -1,0 +1,33 @@
+........................................................................ [ 20%]
+....................................................F................... [ 41%]
+................................ss...................................... [ 62%]
+........................................................................ [ 82%]
+............................................................             [100%]
+=================================== FAILURES ===================================
+_ test_v6_syntax_mode_cannot_escape_its_exact_role_task_and_version[changes3] __
+
+changes = {'prompt_version': 'goal-first-brief-v14'}
+
+    @pytest.mark.parametrize('changes', [
+        {'agent': 'qualification'}, {'task': 'research_intake'},
+        {'task': 'agent_conversation'}, {'prompt_version': 'goal-first-brief-v15'},
+    ])
+    def test_v6_syntax_mode_cannot_escape_its_exact_role_task_and_version(changes):
+        req = request(**changes)
+        body = provider().request_body(req)
+        assert not provider()._brief_json_request(req)
+        assert 'stream' not in body and 'stream_options' not in body
+>       assert body['response_format']['type'] == 'json_schema'
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'response_format'
+
+../tests/unit/test_brief_preparation_json.py:130: KeyError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/unit/test_brief_preparation_json.py::test_v6_syntax_mode_cannot_escape_its_exact_role_task_and_version[changes3]
+1 failed, 345 passed, 2 skipped, 1 warning in 86.89s (0:01:26)

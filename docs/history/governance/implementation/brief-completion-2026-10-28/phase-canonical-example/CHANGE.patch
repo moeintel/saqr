@@ -1,0 +1,528 @@
+--- a/backend/src/saqr/workflows/goal_first.py
++++ b/backend/src/saqr/workflows/goal_first.py
+@@ -63,6 +63,21 @@
+     # Defaults still belong to the unchanged native Pydantic contracts. They
+     # are not instructions to print every optional null/default in the answer.
+     return _without_schema_annotations(PreparationProposal.model_json_schema())
++
++
++FORMAT_EXAMPLE_SOURCE={'kind':'goal','id':'format-example','passage':'Purchase 7 reusable storage crates.'}
++FORMAT_EXAMPLE_PROPOSAL={'facts':[
++    {'key':'product','label':'Requested product','role':'supplier_requirement','value':'reusable storage crates',
++     'origin':'buyer_statement','sources':[FORMAT_EXAMPLE_SOURCE],
++     'requirement':{'key':'product','label':'Requested product','value':'reusable storage crates','mandatory':True,'operator':'contains'}},
++    {'key':'quantity','label':'Requested quantity','role':'supplier_requirement','value':7,
++     'origin':'buyer_statement','sources':[FORMAT_EXAMPLE_SOURCE],
++     'requirement':{'key':'quantity','label':'Requested quantity','value':7,'mandatory':True,'operator':'equals'}}],
++    'questions':[]}
++FORMAT_EXAMPLE_GUIDANCE=(
++    'Format example only, not case evidence: its source ID and facts are not in the actual source packet. '
++    'Never cite or append the example. Build the full material fact set from the actual packet. '
++    'Example source: '+json_text(FORMAT_EXAMPLE_SOURCE)+' Example canonical proposal: '+json_text(FORMAT_EXAMPLE_PROPOSAL)+' ')
+ 
+ 
+ class GoalPreparation:
+@@ -144,8 +159,9 @@
+                            'These optional clarifications may be deferred; they do not block record exploration or qualification by themselves. '
+                            'Use proposed or unknown state only. Return the full material fact set and questions for review, without duplicate facts. '
+                            'Return one compact JSON object without indentation. Omit optional fields when their native default applies; include state=unknown for null values. '
+-                           'Keep every material condition and linked question; brevity never permits dropping a requirement.\n' + json_text(context),
+-                    response_schema=preparation_schema(), prompt_version='goal-first-brief-v14',
++                           'Keep every material condition and linked question; brevity never permits dropping a requirement. '
++                           + FORMAT_EXAMPLE_GUIDANCE + '\n' + json_text(context),
++                    response_schema=preparation_schema(), prompt_version='goal-first-brief-v15',
+                     max_output_tokens=self.model.brief_preparation_output_tokens, timeout_seconds=120, reasoning_effort=self.model.brief_preparation_reasoning_effort)
+                 require_assistance(self.repository, self.model, case_id, actor=actor, task='intake', request=request)
+             except (ValueError, PermissionError, KeyError) as exc:
+--- a/backend/src/saqr/model_service/providers/openai_compatible.py
++++ b/backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -175,6 +175,7 @@
+             self._research_intake_schema_request(request) or
+             self._brief_preparation_schema_request(request) or
+             self._brief_preparation_tool_request(request) or
++            self._buffered_brief_preparation_request(request) or
+             self._generic_advisory_json_request(request) or
+             request.agent == 'brief' and (
+                 request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4','goal-first-brief-v5','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10'} or
+@@ -186,8 +187,8 @@
+     def _brief_preparation_tool_request(self, request):
+         return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.agent=='brief' and request.prompt_version in {'goal-first-brief-v13','goal-first-brief-v14'}
+ 
+-    def _buffered_brief_tool_request(self, request):
+-        return self._brief_preparation_tool_request(request) and request.prompt_version=='goal-first-brief-v14'
++    def _buffered_brief_preparation_request(self, request):
++        return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.agent=='brief' and request.prompt_version in {'goal-first-brief-v14','goal-first-brief-v15'}
+ 
+     def _research_intake_json_request(self, request):
+         return bool(self.research_protocol) and request.task == 'research_intake' and request.agent == 'research' and request.prompt_version in {
+@@ -206,7 +207,7 @@
+ 
+     def _brief_json_request(self, request):
+         return bool(self.research_protocol) and request.agent == 'brief' and (
+-            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10'} or
++            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10','goal-first-brief-v15'} or
+             request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v2','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1','goal-first-brief-conversation-v8','goal-first-brief-conversation-v8-title-v1'})
+ 
+     def _brief_records_request(self, request):
+@@ -304,7 +305,7 @@
+                     body['tool_choice']={'type':'function','function':{'name':BRIEF_PREPARATION_TOOL}}
+                     body['stream_options']={'include_usage':True}
+                     body.pop('response_format')
+-                    if self._buffered_brief_tool_request(request):
++                    if self._buffered_brief_preparation_request(request):
+                         body.pop('stream');body.pop('stream_options')
+                     from saqr.storage.database import json_text
+                     envelope=json.dumps({'messages':body['messages'],'tools':body['tools'],'tool_choice':body['tool_choice']},ensure_ascii=False).encode()
+@@ -327,6 +328,8 @@
+                     # event explicitly; absent totals still remain unknown.
+                     body['response_format']={'type':'json_object'}
+                     body['stream_options']={'include_usage':True}
++                    if self._buffered_brief_preparation_request(request):
++                        body.pop('stream');body.pop('stream_options')
+                     if self._generic_advisory_json_request(request) and request.prompt_version in {
+                             'agent-conversation-v5','agent-conversation-v5-title-v1',
+                             'agent-conversation-v6','agent-conversation-v6-title-v1'}:
+@@ -400,7 +403,7 @@
+             transport = bounded_urlopen if urlopen is _DEFAULT_URLOPEN else urlopen
+             options={'timeout':timeout_seconds}
+             if transport is bounded_urlopen:
+-                if self._buffered_brief_tool_request(request):options['diagnostics']=True
++                if self._buffered_brief_preparation_request(request):options['diagnostics']=True
+                 elif self._brief_preparation_tool_request(request):options['expected_tool']=BRIEF_PREPARATION_TOOL
+             with transport(http_request, **options) as response:
+                 http_status = getattr(response, 'status', None)
+@@ -410,7 +413,7 @@
+                 if len(raw) > MAX_SUCCESS_BYTES:
+                     raise ValueError("Model response exceeds byte limit")
+                 payload = json.loads(raw.decode("utf-8"),object_pairs_hook=_unique_object,parse_constant=_invalid_constant)
+-                if self._buffered_brief_tool_request(request):
++                if self._buffered_brief_preparation_request(request):
+                     choices=payload.get('choices') if isinstance(payload,dict) else None
+                     if (not isinstance(choices,list) or len(choices)!=1 or not isinstance(choices[0],dict)
+                             or choices[0].get('finish_reason') not in {'stop','length','tool_calls'}):
+@@ -450,7 +453,7 @@
+                 phase=progress.get('phase')
+                 provider_outcome=('response' if progress.get('response_complete') is True else
+                     'timeout_'+phase if isinstance(exc,TimeoutError) and phase in {'waiting_headers','waiting_body','waiting_tokens','generating_reasoning','generating_answer'} else 'stream_incomplete')
+-            if self._buffered_brief_tool_request(request):
++            if self._buffered_brief_preparation_request(request):
+                 reason=failure_reason(exc)
+                 phase=progress.get('phase')
+                 if phase not in DIAGNOSTIC_PHASES:phase='received_body' if http_status is not None else 'waiting_headers'
+@@ -463,11 +466,13 @@
+ 
+         try:
+             choice = payload["choices"][0]
+-            if self._buffered_brief_tool_request(request) and (len(payload['choices'])!=1
++            if self._buffered_brief_preparation_request(request) and (len(payload['choices'])!=1
+                     or type(choice.get('index',0)) is not int or choice.get('index',0)!=0):
+                 raise ValueError('One exact response choice is required')
+             if choice.get('finish_reason') == 'length':
+                 raise failure('Configured model output exceeded its response budget')
++            if self._buffered_brief_preparation_request(request) and not self._brief_preparation_tool_request(request) and choice.get('finish_reason')!='stop':
++                raise ValueError('A complete stop response is required')
+             message = choice["message"]
+             if self._brief_preparation_tool_request(request):
+                 calls=message.get('tool_calls')
+@@ -515,8 +520,8 @@
+             elif request.response_schema.get(REVIEW_LINES_KEY)==REVIEW_LINES_VERSION:
+                 content=_decode_review_lines(raw,request.response_schema)
+             else:
+-                fenced = None if self._brief_preparation_tool_request(request) else re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*', raw, re.S)
+-                options={'parse_float':_finite_float} if self._brief_preparation_tool_request(request) else {}
++                fenced = None if self._brief_preparation_tool_request(request) or self._buffered_brief_preparation_request(request) else re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*', raw, re.S)
++                options={'parse_float':_finite_float} if self._brief_preparation_tool_request(request) or self._buffered_brief_preparation_request(request) else {}
+                 content = json.loads(fenced[1] if fenced else raw,object_pairs_hook=_unique_object,parse_constant=_invalid_constant,**options)
+             if not isinstance(content, dict):
+                 raise TypeError('Structured response must be an object')
+--- a/backend/src/saqr/model_service/service.py
++++ b/backend/src/saqr/model_service/service.py
+@@ -93,7 +93,7 @@
+     """Observed tool-response counts are not final without terminal completion."""
+     return (call['provider']=='openai_compatible' and isinstance(call['model_id'],str)
+         and call['model_id'].casefold().startswith('ifm/k2-horizon') and call['agent']=='brief'
+-        and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14'}
++        and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14','goal-first-brief-v15'}
+         and call['provider_outcome']!='response')
+ 
+ 
+@@ -302,7 +302,7 @@
+             actual=data['input_units']+data['output_units'] if known else 0 if data.get('not_sent') else None
+             completed=response is not None or data.get('finish_reason') in {'stop','length'}
+             from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
+-            tool_request=isinstance(self._provider,OpenAICompatibleProvider) and self._provider._brief_preparation_tool_request(request)
++            tool_request=isinstance(self._provider,OpenAICompatibleProvider) and (self._provider._brief_preparation_tool_request(request) or self._provider._buffered_brief_preparation_request(request))
+             if tool_request and not data.get('not_sent'):
+                 if response is not None:data['provider_outcome']='response'
+                 # A usage fragment does not prove a finished tool stream.
+@@ -495,7 +495,7 @@
+             with repository.database.transaction() as connection:
+                 observed=(attribution.get('input_units'),attribution.get('output_units'))
+                 actual=0 if attribution.get('not_sent') else model_cost_aed(prices[0],prices[1],*observed) if all(valid_usage_count(n) for n in observed) else None
+-                if (isinstance(model._provider,OpenAICompatibleProvider) and model._provider._brief_preparation_tool_request(request) and not attribution.get('not_sent')
++                if (isinstance(model._provider,OpenAICompatibleProvider) and (model._provider._brief_preparation_tool_request(request) or model._provider._buffered_brief_preparation_request(request)) and not attribution.get('not_sent')
+                         and attribution.get('provider_outcome')!='response'):
+                     actual=None
+                 settle(connection, reservation, actual)
+--- a/tests/unit/test_brief_preparation_tool.py
++++ b/tests/unit/test_brief_preparation_tool.py
+@@ -16,6 +16,14 @@
+ from test_brief_preparation_json import provider, request, canonical
+ 
+ TOOL=transport.BRIEF_PREPARATION_TOOL
++
++
++@pytest.fixture(autouse=True)
++def historical_tool_constructor(request,monkeypatch):
++    if 'client' not in request.fixturenames:return
++    from saqr.api import goal_first as api
++    saved=Path(__file__).resolve().parents[2]/'docs/history/governance/implementation/brief-completion-2026-10-28/phase-canonical-example/before/backend/src/saqr/workflows/goal_first.py'
++    monkeypatch.setattr(api,'GoalPreparation',runpy.run_path(str(saved))['GoalPreparation'])
+ 
+ 
+ def req(**changes):
+@@ -76,7 +84,7 @@
+     assert '$ref' in json.dumps(body['tools']) and body['tools'][0]['function']['parameters']==preparation_schema()
+ 
+ 
+-@pytest.mark.parametrize('changes',[{'agent':'qualification'},{'task':'research_intake'},{'prompt_version':'goal-first-brief-v15'}])
++@pytest.mark.parametrize('changes',[{'agent':'qualification'},{'task':'research_intake'},{'prompt_version':'goal-first-brief-v16'}])
+ def test_tool_mode_is_exactly_version_role_and_task_bound(changes):
+     request=req(**changes);body=provider().request_body(request)
+     assert 'tools' not in body and not provider()._brief_preparation_tool_request(request)
+@@ -212,10 +220,11 @@
+     if invalid=='envelope':rows[1]['choices'][0]['delta']['tool_calls'][0]['function']['name']='unexpected_'
+     sent=install(monkeypatch,rows);model=AccountedModelService(repo,provider());client.app.state.flow.model=model
+     checked=[]
+-    from saqr.workflows import goal_first
+-    original=goal_first.require_assistance
++    from saqr.api import goal_first as api
++    historical_globals=api.GoalPreparation.prepare.__globals__
++    original=historical_globals['require_assistance']
+     def check(*args,**kwargs):checked.append(kwargs['request']);return original(*args,**kwargs)
+-    monkeypatch.setattr(goal_first,'require_assistance',check)
++    monkeypatch.setitem(historical_globals,'require_assistance',check)
+     result=prepare(client,case['id']);assert result.status_code==200
+     assert result.json()['status']==('fallback' if invalid else 'succeeded'),result.text
+     assert len(sent)==len(checked)==1 and checked[0].reasoning_effort=='high'
+@@ -366,7 +375,7 @@
+     assert not any(fact['key']=='product' for fact in view['facts'])
+ 
+ 
+-@pytest.mark.parametrize('change,expected',[({},True),({'prompt_version':'goal-first-brief-v14'},True),({'prompt_version':'goal-first-brief-v12'},False),
++@pytest.mark.parametrize('change,expected',[({},True),({'prompt_version':'goal-first-brief-v14'},True),({'prompt_version':'goal-first-brief-v15'},True),({'prompt_version':'goal-first-brief-v12'},False),
+     ({'provider_outcome':'response'},False),({'agent':'research'},False),({'task':'agent_conversation'},False),
+     ({'model_id':'other-model'},False),({'provider':'development_replay'},False)])
+ def test_incomplete_tool_attempt_classification_is_exact_and_kept_behind_model_service(change,expected):
+--- a/tests/unit/test_brief_preparation_bound.py
++++ b/tests/unit/test_brief_preparation_bound.py
+@@ -89,15 +89,15 @@
+     assert len(sent) == len(checked) == 1
+     body, timeout = sent[0]
+     request = checked[0]
+-    assert request.prompt_version == 'goal-first-brief-v14'
++    assert request.prompt_version == 'goal-first-brief-v15'
+     assert request.max_output_tokens == body['max_tokens'] == expected
+     assert timeout == request.timeout_seconds == 120
+     effort = 'high' if expected == 32768 else 'low'
+     assert request.reasoning_effort == effort and body['chat_template_kwargs'] == {'reasoning_effort': effort}
+     if expected == 32768:
+         assert 'stream' not in body and 'stream_options' not in body
+-        assert 'response_format' not in body
+-        assert body['tools'][0]['function']['parameters'] == request.response_schema
++        assert body['response_format']=={'type':'json_object'} and 'tools' not in body
++        assert json.loads(body['messages'][0]['content'].split(': ',1)[1])==request.response_schema
+     else:
+         assert 'stream' not in body and body['response_format'] == {'type': 'json_object'}
+     input_bound = len(request.prompt.encode()) + len(json_text(request.response_schema).encode()) + 2048
+@@ -120,7 +120,7 @@
+     result = prepare(client, case['id'])
+     assert result.status_code == 200 and result.json()['status'] == 'fallback'
+     row = repo.database.fetch_one('SELECT * FROM model_calls')
+-    assert row['prompt_version'] == 'goal-first-brief-v14' and row['status'] == 'failed'
++    assert row['prompt_version'] == 'goal-first-brief-v15' and row['status'] == 'failed'
+     assert row['input_units'] == 1512 and row['output_units'] == row['reasoning_units'] == 32768
+     assert row['provider_total_units'] == 34280 and row['finish_reason'] == 'length'
+     assert row['usage_state'] == 'reported' and row['usage_receipt_sha256']
+@@ -139,9 +139,9 @@
+     result = prepare(client, case['id'])
+     assert result.status_code == 200 and result.json()['status'] == 'fallback'
+     row = repo.database.fetch_one('SELECT * FROM model_calls')
+-    assert row['prompt_version'] == 'goal-first-brief-v14' and row['status'] == 'failed'
++    assert row['prompt_version'] == 'goal-first-brief-v15' and row['status'] == 'failed'
+     assert row['input_units'] == 19 and row['output_units'] == 31 and row['provider_total_units'] == 50
+-    assert row['finish_reason'] == 'tool_calls' and row['usage_state'] == 'reported' and row['usage_receipt_sha256']
++    assert row['finish_reason'] == 'stop' and row['usage_state'] == 'reported' and row['usage_receipt_sha256']
+     state = WorkingBrief(repo).projection(case['id'])
+     assert state['confirmed_requirement_version'] is None
+     assert [(fact['key'], fact['value']) for fact in state['facts']] == [('goal', case['description'])]
+--- a/tests/unit/test_brief_medium_candidate.py
++++ b/tests/unit/test_brief_medium_candidate.py
+@@ -12,7 +12,7 @@
+ def test_v9_retains_exact_v8_prompt_and_schema_construction():
+     root=Path(__file__).resolve().parents[2]
+     old=ast.parse((root/'docs/history/governance/implementation/brief-compact-2026-10-28/phase-v9/before/backend/src/saqr/workflows/goal_first.py').read_text())
+-    new=ast.parse((root/'backend/src/saqr/workflows/goal_first.py').read_text())
++    new=ast.parse((root/'docs/history/governance/implementation/brief-completion-2026-10-28/phase-canonical-example/before/backend/src/saqr/workflows/goal_first.py').read_text())
+     def parts(tree):
+         helpers={node.name:ast.dump(node,include_attributes=False) for node in tree.body
+             if isinstance(node,ast.FunctionDef) and node.name in {'_without_schema_annotations','preparation_schema'}}
+@@ -49,7 +49,7 @@
+     assert AccountedModelService(repository,provider('other-model')).brief_preparation_output_tokens==4096
+ 
+ 
+-def test_native_v14_preflight_permission_and_receipt_fingerprint_bind_high_once(client,monkeypatch):
++def test_native_v15_preflight_permission_and_receipt_fingerprint_bind_high_once(client,monkeypatch):
+     from test_brief_preparation_bound import setup_preparation
+     from test_goal_first_intake import prepare
+     case,repo,sent=setup_preparation(client,monkeypatch,'IFM/K2-Horizon-375B-A23B')
+@@ -60,10 +60,10 @@
+     result=prepare(client,case['id']);assert result.json()['status']=='succeeded',result.text
+     assert len(sent)==len(checked)==1
+     request=checked[0];body,timeout=sent[0]
+-    assert request.prompt_version=='goal-first-brief-v14' and request.reasoning_effort=='high'
++    assert request.prompt_version=='goal-first-brief-v15' and request.reasoning_effort=='high'
+     assert body['chat_template_kwargs']=={'reasoning_effort':'high'} and body['max_tokens']==32768 and timeout==120
+     model=client.app.state.flow.model;row=repo.database.fetch_one('SELECT * FROM model_calls')
+-    assert row['prompt_version']=='goal-first-brief-v14' and row['usage_state']=='reported' and row['usage_receipt_sha256']
++    assert row['prompt_version']=='goal-first-brief-v15' and row['usage_state']=='reported' and row['usage_receipt_sha256']
+     assert row['request_fingerprint']==json_digest([model.binding_id,body])
+     original_high=deepcopy(body);original_high['chat_template_kwargs']={'reasoning_effort':'medium'}
+     assert row['request_fingerprint']!=json_digest([model.binding_id,original_high])
+--- a/tests/unit/test_brief_compact.py
++++ b/tests/unit/test_brief_compact.py
+@@ -133,7 +133,7 @@
+     client.app.state.flow.model=accounted_model(ObservedReplay({'intake':proposed(case)}),client.app.state.repository)
+     result=prepare(client,case);assert result.json()['status']=='succeeded',result.text
+     assert len(requests)==1;request=requests[0]
+-    assert request.prompt_version=='goal-first-brief-v14' and request.response_schema==preparation_schema()
++    assert request.prompt_version=='goal-first-brief-v15' and request.response_schema==preparation_schema()
+     for text in ['purchase quantity and product/service specification','staffing and service duration','each/per-item scope',
+                  'range endpoints as separate bounds','number of suppliers to find','Existing inventory, usage forecasts',
+                  'Preferences remain nonmandatory','alternative or conflicting quantities','budget is context',
+--- a/tests/unit/test_brief_chat_contract.py
++++ b/tests/unit/test_brief_chat_contract.py
+@@ -195,7 +195,7 @@
+     assert not requests
+     result = prepare(client, case)
+     assert result.status_code == 200 and result.json()['status'] == 'succeeded', result.text
+-    assert len(requests) == 1 and requests[0].task == 'intake' and requests[0].prompt_version == 'goal-first-brief-v14'
++    assert len(requests) == 1 and requests[0].task == 'intake' and requests[0].prompt_version == 'goal-first-brief-v15'
+     context = json.loads(requests[0].prompt.split('\n', 1)[1])
+     assert {(s['id'], s['passage']) for s in context['sources'] if s['kind'] == 'statement'} == set(statements)
+     assert any(s['kind'] == 'document' and s['id'] == document['id'] and s['passage'] == 'The requested delivery term is DDP.' for s in context['sources'])
+--- a/tests/unit/test_goal_first_ifm_transport.py
++++ b/tests/unit/test_goal_first_ifm_transport.py
+@@ -99,7 +99,7 @@
+     assert all(repeated.json()[key]==first.json()[key] for key in ('id','status','result'))
+     assert len(requests)==1 and requests[0].timeout_seconds==120
+     assert requests[0].max_output_tokens==4096 and requests[0].reasoning_effort=='low'
+-    assert requests[0].prompt_version=='goal-first-brief-v14'
++    assert requests[0].prompt_version=='goal-first-brief-v15'
+     assert 'verbatim within its cited passage' in requests[0].prompt
+     assert 'omit id or use null, never invent IDs' in requests[0].prompt
+ 
+--- a/tests/unit/test_brief_preparation_json.py
++++ b/tests/unit/test_brief_preparation_json.py
+@@ -120,7 +120,7 @@
+ 
+ @pytest.mark.parametrize('changes', [
+     {'agent': 'qualification'}, {'task': 'research_intake'},
+-    {'task': 'agent_conversation'}, {'prompt_version': 'goal-first-brief-v15'},
++    {'task': 'agent_conversation'}, {'prompt_version': 'goal-first-brief-v16'},
+ ])
+ def test_v6_syntax_mode_cannot_escape_its_exact_role_task_and_version(changes):
+     req = request(**changes)
+--- a/tests/unit/test_brief_buffered_tool.py
++++ b/tests/unit/test_brief_buffered_tool.py
+@@ -15,6 +15,14 @@
+ from saqr.storage.database import json_text
+ from test_brief_preparation_json import canonical,provider
+ from test_brief_preparation_tool import req,TOOL
++
++
++@pytest.fixture(autouse=True)
++def historical_tool_constructor(request,monkeypatch):
++    if 'client' not in request.fixturenames:return
++    from saqr.api import goal_first as api
++    saved=Path(__file__).resolve().parents[2]/'docs/history/governance/implementation/brief-completion-2026-10-28/phase-canonical-example/before/backend/src/saqr/workflows/goal_first.py'
++    monkeypatch.setattr(api,'GoalPreparation',runpy.run_path(str(saved))['GoalPreparation'])
+ 
+ 
+ def current(**changes):return req(**({'prompt_version':'goal-first-brief-v14'}|changes))
+--- /dev/null
++++ b/tests/unit/test_brief_canonical_example.py
+@@ -0,0 +1,173 @@
++"""One explicit canonical JSON preparation; examples never become case evidence."""
++import ast
++from copy import deepcopy
++from dataclasses import replace
++from io import BytesIO
++import json
++from pathlib import Path
++import runpy
++
++import pytest
++
++from saqr.model_service.providers import openai_compatible as module
++from saqr.model_service.service import AccountedModelService,ModelUnavailable
++from saqr.storage.database import json_digest,json_text
++from saqr.workflows import goal_first
++from test_brief_preparation_json import provider,request,canonical
++
++ROOT=Path(__file__).resolve().parents[2]
++PHASE=ROOT/'docs/history/governance/implementation/brief-completion-2026-10-28/phase-canonical-example'
++
++
++def req(**changes):
++    return replace(request(),**({'prompt_version':'goal-first-brief-v15','reasoning_effort':'high','response_schema':goal_first.preparation_schema()}|changes))
++
++
++class Response(BytesIO):
++    status=200
++    headers={'x-request-id':'authored-canonical-request'}
++
++
++def envelope(answer=None,*,finish='stop',reported=True):
++    result={'id':'authored-canonical-response','choices':[{'index':0,'finish_reason':finish,
++        'message':{'content':json.dumps(canonical()) if answer is None else answer}}]}
++    if reported:result['usage']={'prompt_tokens':63,'completion_tokens':41,'total_tokens':104,'completion_tokens_details':{'reasoning_tokens':7}}
++    return result
++
++
++def install(monkeypatch,body):
++    sent=[]
++    def exchange(request,*,timeout):
++        sent.append((json.loads(request.data),timeout))
++        return Response(json.dumps(body).encode())
++    monkeypatch.setattr(module,'urlopen',exchange)
++    return sent
++
++
++def test_v15_explicitly_requests_buffered_canonical_json_and_keeps_full_schema_high_and_finite_bounds():
++    body=provider().request_body(req())
++    assert body['response_format']=={'type':'json_object'}
++    assert not {'tools','tool_choice','stream','stream_options'}&body.keys()
++    assert json.loads(body['messages'][0]['content'].split(': ',1)[1])==goal_first.preparation_schema()
++    assert body['max_tokens']==32768 and req().timeout_seconds==120 and body['chat_template_kwargs']=={'reasoning_effort':'high'}
++    assert provider().conversation_profile=={'max_output_tokens':32768,'timeout_seconds':120,'reasoning_effort':'high'}
++
++
++def test_the_public_format_example_is_valid_canonical_proposed_data_without_case_authority():
++    proposal=goal_first.PreparationProposal.model_validate(goal_first.FORMAT_EXAMPLE_PROPOSAL)
++    assert len(proposal.facts)==2 and {f.value for f in proposal.facts}=={'reusable storage crates',7}
++    for fact in proposal.facts:
++        assert fact.state=='proposed' and fact.id is None
++        assert fact.requirement.key==fact.key and fact.requirement.value==fact.value
++        assert fact.requirement.mandatory and fact.sources[0].id=='format-example'
++        assert fact.sources[0].passage==goal_first.FORMAT_EXAMPLE_SOURCE['passage']
++    assert 'not case evidence' in goal_first.FORMAT_EXAMPLE_GUIDANCE and 'Never cite or append' in goal_first.FORMAT_EXAMPLE_GUIDANCE
++
++
++@pytest.mark.parametrize('changes',[{'agent':'qualification'},{'task':'research_intake'},{'prompt_version':'goal-first-brief-v16'}])
++def test_new_json_contract_is_exactly_provider_task_role_and_version_bound(changes):
++    selected=provider();r=req(**changes);body=selected.request_body(r)
++    assert not selected._buffered_brief_preparation_request(r) and not selected._brief_json_request(r)
++    assert body['response_format']['type']=='json_schema' and 'stream' not in body
++
++
++@pytest.mark.parametrize('reported',[False,True])
++def test_one_complete_canonical_reply_keeps_reported_or_unknown_usage_without_an_extra_turn(monkeypatch,reported):
++    sent=install(monkeypatch,envelope(reported=reported));observed=[]
++    result=provider()._complete(req(),capture_usage=lambda value,**kwargs:observed.append(value))
++    assert result.content==canonical() and result.finish_reason=='stop'
++    assert result.input_units==(63 if reported else None) and result.output_units==(41 if reported else None)
++    assert len(sent)==len(observed)==1 and observed[0]['provider_outcome']=='response'
++
++
++@pytest.mark.parametrize('defect',['tool_finish','tool_message','legacy_action','multiple_choices','missing_finish','fenced','prose','duplicate','nonfinite','infinite_float','extra_field'])
++def test_canonical_content_has_no_tool_or_json_repair_fallback_and_retains_terminal_usage(monkeypatch,defect):
++    body=envelope();choice=body['choices'][0];message=choice['message']
++    if defect=='tool_finish':choice['finish_reason']='tool_calls'
++    elif defect=='tool_message':message['tool_calls']=[{'id':'bad','type':'function','function':{'name':'propose_sourcing_brief','arguments':'{}'}}]
++    elif defect=='legacy_action':message['function_call']={'name':'propose_sourcing_brief','arguments':'{}'}
++    elif defect=='multiple_choices':body['choices'].append(deepcopy(choice))
++    elif defect=='missing_finish':choice['finish_reason']=None
++    elif defect=='fenced':message['content']='```json\n'+message['content']+'\n```'
++    elif defect=='prose':message['content']='Here is the brief: '+message['content']
++    elif defect=='duplicate':message['content']='{"facts":[],"facts":[],"questions":[]}'
++    elif defect=='nonfinite':message['content']='{"facts":NaN,"questions":[]}'
++    elif defect=='infinite_float':message['content']='{"facts":[{"key":"x","label":"X","role":"buyer_fact","value":1e309,"origin":"buyer_statement","sources":[]}],"questions":[]}'
++    elif defect=='extra_field':message['content']='{"facts":[],"questions":[],"approve":true}'
++    sent=install(monkeypatch,body);observed=[]
++    with pytest.raises(ModelUnavailable) as caught:provider()._complete(req(),capture_usage=lambda value,**kwargs:observed.append(value))
++    assert len(sent)==len(observed)==1 and caught.value.attribution['input_units']==63 and caught.value.attribution['output_units']==41
++
++
++@pytest.mark.parametrize('boundary',[None,'</ifm|think>','</ifm|think></ifm|think>'])
++def test_only_the_existing_single_explicit_ifm_boundary_can_delimit_a_canonical_final(monkeypatch,boundary):
++    body=envelope();body['choices'][0]['message']={'content':None,'reasoning_content':'Authored scratch'+(boundary or '')+json.dumps(canonical())}
++    sent=install(monkeypatch,body);observed=[]
++    run=lambda:provider()._complete(req(),capture_usage=lambda value,**kwargs:observed.append(value))
++    if boundary=='</ifm|think>':assert run().content==canonical()
++    else:
++        with pytest.raises(ModelUnavailable):run()
++    assert len(sent)==len(observed)==1
++
++
++def test_native_prompt_keeps_all_prior_instructions_and_an_unchanged_actual_source_packet(client):
++    from test_goal_first_intake import enable,create,model_proposal,prepare
++    from saqr.model_service.service import ReplayModelService,accounted_model
++    enable(client);case=create(client);captured=[]
++    class Replay(ReplayModelService):
++        def complete(self,r):captured.append(r);return super().complete(r)
++    client.app.state.flow.model=accounted_model(Replay({'intake':model_proposal(case['id'])}),client.app.state.repository)
++    assert prepare(client,case['id']).json()['status']=='succeeded'
++    tree=ast.parse((PHASE/'before/backend/src/saqr/workflows/goal_first.py').read_text())
++    previous=next(k.value.left.value for n in ast.walk(tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Name)
++        and n.func.id=='ModelRequest' for k in n.keywords if k.arg=='prompt')
++    r=captured[0];prefix,packet=r.prompt.rsplit('\n',1)
++    assert r.prompt_version=='goal-first-brief-v15' and prefix==previous.rstrip('\n')+' '+goal_first.FORMAT_EXAMPLE_GUIDANCE
++    context=json.loads(packet);assert set(context)=={'sources','working_facts'}
++    assert context['sources']==[{'kind':'goal','id':case['id'],'passage':case['description'],'page':None}]
++    assert 'format-example' not in packet and 'reusable storage crates' not in packet
++    assert (r.max_output_tokens,r.timeout_seconds,r.reasoning_effort)==(4096,120,'low')
++    current_tree=ast.parse((ROOT/'backend/src/saqr/workflows/goal_first.py').read_text())
++    for name in ['_without_schema_annotations','preparation_schema']:
++        old=next(n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name==name)
++        new=next(n for n in current_tree.body if isinstance(n,ast.FunctionDef) and n.name==name)
++        assert ast.dump(old,include_attributes=False)==ast.dump(new,include_attributes=False)
++
++
++@pytest.mark.parametrize('defect',[None,'example_source','native_value','missing_finish'])
++def test_current_native_canonical_proposal_requires_actual_provenance_and_preserves_all_accounting(client,monkeypatch,defect):
++    from test_goal_first_intake import enable,create,model_proposal,prepare
++    from saqr.storage.working_brief import WorkingBrief
++    enable(client);case=create(client);repo=client.app.state.repository
++    repo.database.execute("UPDATE cases SET data_label='development_fixture' WHERE id=?",(case['id'],))
++    for name in ('SAQR_MODEL_INPUT_AED_PER_MILLION','SAQR_MODEL_OUTPUT_AED_PER_MILLION'):monkeypatch.setenv(name,'0')
++    proposal=deepcopy(goal_first.FORMAT_EXAMPLE_PROPOSAL) if defect=='example_source' else model_proposal(case['id'])
++    if defect=='native_value':proposal['facts'][0]['value']='CPUs';proposal['facts'][0]['requirement']['value']='CPUs'
++    body=envelope(json.dumps(proposal),finish=None if defect=='missing_finish' else 'stop');sent=install(monkeypatch,body)
++    model=AccountedModelService(repo,provider());client.app.state.flow.model=model
++    checked=[];original=goal_first.require_assistance
++    def check(*args,**kwargs):checked.append(kwargs['request']);return original(*args,**kwargs)
++    monkeypatch.setattr(goal_first,'require_assistance',check)
++    result=prepare(client,case['id']);assert result.status_code==200
++    assert (result.json()['status']=='succeeded')==(defect is None),result.text
++    assert len(sent)==len(checked)==1 and checked[0].reasoning_effort=='high'
++    row=repo.database.fetch_one('SELECT * FROM model_calls');op=repo.database.fetch_one("SELECT * FROM runtime_operations WHERE kind='model'");budget=repo.database.fetch_one('SELECT * FROM budget_reservations')
++    assert row['prompt_version']=='goal-first-brief-v15' and row['input_units']==63 and row['output_units']==41
++    assert row['usage_state']=='reported' and row['usage_receipt_sha256']
++    assert row['request_fingerprint']==json_digest([model.binding_id,sent[0][0]])
++    assert op['reserved_units']==len(checked[0].prompt.encode())+len(json_text(checked[0].response_schema).encode())+2048+32768
++    if defect=='missing_finish':assert op['state']=='uncertain' and op['actual_units'] is None and budget['status']=='uncertain'
++    else:assert op['actual_units']=='104' and budget['status']=='settled'
++    state=WorkingBrief(repo).projection(case['id']);assert state['confirmed_requirement_version'] is None
++    assert not any(s['id']=='format-example' for f in state['facts'] for s in f['sources'])
++    assert not any(f['value']=='reusable storage crates' for f in state['facts'])
++    repeated=client.post(f"/api/cases/{case['id']}/working-brief/prepare",json={'request_key':'prepare-one','expected_draft_version':1,'expected_input_version':1})
++    assert repeated.json()['id']==result.json()['id'] and len(sent)==1 and repo.database.fetch_one('SELECT * FROM model_calls')==row
++
++
++def test_every_previous_request_body_including_rejected_tools_remains_exact():
++    previous=runpy.run_path(str(PHASE/'before/backend/src/saqr/model_service/providers/openai_compatible.py'))['OpenAICompatibleProvider'](
++        base_url='https://fixture.invalid',api_key='offline',model_id='IFM/K2-Horizon-375B-A23B')
++    for version,effort in [('v9','medium'),('v10','low'),('v11','medium'),('v12','high'),('v13','high'),('v14','high')]:
++        r=req(prompt_version='goal-first-brief-'+version,reasoning_effort=effort)
++        assert previous.request_body(r)==provider().request_body(r)

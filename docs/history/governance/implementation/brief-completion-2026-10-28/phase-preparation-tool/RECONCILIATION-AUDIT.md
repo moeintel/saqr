@@ -1,0 +1,9 @@
+# V13 incomplete-observation custody
+
+This is a source audit, not native recovery or billing proof.
+
+1. `UsageReceipts.apply/recover` reapplies exact immutable observation fields, validates receipt identity and acknowledges pending outcomes. It does not settle financial reservations or runtime units. Interrupted-task recovery cannot turn a failed incomplete proposal into an accepted native brief.
+2. `AccountedModelService._recorded` and `_with_budget` now retain both complete original holds for exact v13 nonterminal outcomes, even when observed count components exist. A fully returned response or a completely received terminal stream remains distinct. No observed component is deleted or changed to zero.
+3. `RuntimeControl.finish/recover` retains null actual units for the uncertain request. Explicit `reconcile` now uses the Model Service predicate for the new contract and requires real owner exit plus existing exact native completion evidence. The final model/evidence basis is rechecked under the native write boundary. It can retire execution capacity only; null actual units and full rolling reserved units survive.
+4. Financial `budget.reconcile` remains an explicit buyer-reviewed billing path. Its separate exact-evidence guards determine a financial amount; it does not change model quantities, receipts, runtime units or request history. Completion-only evidence supplies no invoice or final charge.
+5. Adversarial tests reconstruct the Accounted Model Service and replay receipts without changing the held records. They reject absent, wrong-model, wrong-case, unsupported and transaction-superseded completion proof. Valid proof retires only the one capacity operation and leaves observed counts, original receipt linkage, financial hold and full reserved units exact. Historical versions retain their original behavior.

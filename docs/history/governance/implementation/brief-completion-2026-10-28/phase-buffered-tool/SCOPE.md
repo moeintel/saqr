@@ -1,0 +1,13 @@
+# Buffered data-only Brief tool response, v14
+
+The user asked for autonomous completion and fixes to remaining speed, success and usage gaps. The parent assigned this bounded successor after a v13 native request failed after 22.538 seconds with HTTP 200, no finish and no reported totals. Its parser cause was discarded by nested transport adapters. The old attempt, unknown usage and full holds remain unchanged; the cause cannot be reconstructed from its retained metadata.
+
+Before: v13 requests one forced named data function through streamed deltas. Parser failures are reduced to exception classes, and the provider stores only a generic incomplete outcome.
+
+After: exact current v14 requests the same single forced function as a documented complete buffered response. No SSE dialect is accepted or repaired for this request; the unchanged complete tool envelope, canonical argument JSON, full schema, provenance, current native permissions and buyer review remain mandatory. The model, high effort, 32,768-token ceiling, 120-second deadline and bounded killable HTTP child remain unchanged. V13 and all older request wires remain exact. No function execution, continuation, retry or second model turn follows.
+
+V14 additionally preserves an allowlisted constant failure reason and safe phase through child/parent/provider adapters, using the existing bounded provider_outcome field and immutable usage receipt. It never stores exception prose, prompt, response content, reasoning, headers, URLs or credentials as diagnostics. Transport/body-decoding/byte/deadline failures remain conservatively held. A completely received terminal response still retains and accounts for its observed usage when inner argument or native validation rejects the proposal. Reported observations remain exact; missing values remain unknown, never zero. No migration or old-row rewrite is introduced.
+
+Affected sources: goal_first.py, openai_compatible.py, transport.py and the existing Model Service incomplete-tool predicate. Focused current-constructor assertions and new buffered/diagnostic/compatibility/accounting tests are required. Current guides/status and exact runtime activation are parent-owned synchronization work. No controls/operations or budget source change is intended; the existing conservative recovery predicate extends to the new version behind Model Service.
+
+Official IFM function-calling documentation shows a complete assistant tool envelope with finish_reason=tool_calls; streaming is opt-in. This supports buffered delivery, but does not prove that the discarded v13 failure was caused by SSE, guarantee latency or establish successful semantic preparation. Those outcomes require a separately bounded native test after software checks.

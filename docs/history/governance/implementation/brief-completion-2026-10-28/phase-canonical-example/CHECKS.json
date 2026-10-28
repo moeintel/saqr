@@ -1,0 +1,26 @@
+{
+  "scope": "Authored offline software fixtures only. No native/provider operation by this agent.",
+  "new_contract_tests": {
+    "passed": 27,
+    "seconds": 4.83,
+    "log": "logs/new-example-tests.txt"
+  },
+  "current_final_targeted": {
+    "passed": 122,
+    "seconds": 23.89,
+    "log": "logs/final-targeted.txt"
+  },
+  "initial_combined": {
+    "passed": 368,
+    "failed": 6,
+    "skipped": 2,
+    "seconds": 88.68,
+    "log": "logs/initial-combined-historical-spy.txt",
+    "cause": "One historical v14-constructor test spy patched the current workflow module rather than the preserved constructor globals. Product behavior passed; all original assertions remain and all six corrected cases passed in the final targeted run."
+  },
+  "source_change_for_spy_fix": false,
+  "source_pin_count_change": 0,
+  "diff_check_exit": 0,
+  "full_repository_checks": "Parent owns the fresh mandatory full suite after the corrected test freeze. The earlier parent run was interrupted and retained.",
+  "native_status": "Candidate only; completed preparation and latency remain unproven."
+}

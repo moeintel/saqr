@@ -53,14 +53,18 @@ def setup_preparation(client, monkeypatch, model_id, *, exhausted=False, malform
             raw = ''.join('data: ' + json.dumps(event) + '\n\n' for event in events) + 'data: [DONE]\n\n'
             from saqr.model_service.providers.transport import read_stream
             return Response(json.dumps(read_stream(Response(raw.encode()), lambda _: None)).encode())
-        if body.get('stream') and 'response_format' not in body:
+        if body.get('stream') and 'response_format' not in body and 'tools' not in body:
             answer = '\n'.join([*(json.dumps({'record': 'fact', 'fact': fact}) for fact in proposal['facts']), '{"record":"end"}'])
         else:
             answer = json.dumps(proposal)
         if malformed:
             answer = '{"facts":'
+        message={'content': answer};finish='stop'
+        if 'tools' in body:
+            from saqr.model_service.providers.transport import BRIEF_PREPARATION_TOOL
+            message={'content': None,'tool_calls':[{'id':'authored-call','type':'function','function':{'name':BRIEF_PREPARATION_TOOL,'arguments':answer}}]};finish='tool_calls'
         return Response(json.dumps({'id': 'authored-complete-fixture',
-            'choices': [{'message': {'content': answer}, 'finish_reason': 'stop'}],
+            'choices': [{'message': message, 'finish_reason': finish}],
             'usage': {'prompt_tokens': 19, 'completion_tokens': 31, 'total_tokens': 50}}).encode())
     monkeypatch.setattr(module, 'urlopen', transport)
     provider = module.OpenAICompatibleProvider(base_url='https://fixture.invalid', api_key='offline', model_id=model_id)
@@ -85,15 +89,15 @@ def test_native_preparation_checks_and_reserves_its_exact_bound_once(client, mon
     assert len(sent) == len(checked) == 1
     body, timeout = sent[0]
     request = checked[0]
-    assert request.prompt_version == 'goal-first-brief-v9'
+    assert request.prompt_version == 'goal-first-brief-v15'
     assert request.max_output_tokens == body['max_tokens'] == expected
     assert timeout == request.timeout_seconds == 120
-    effort = 'medium' if expected == 32768 else 'low'
+    effort = 'high' if expected == 32768 else 'low'
     assert request.reasoning_effort == effort and body['chat_template_kwargs'] == {'reasoning_effort': effort}
     if expected == 32768:
-        assert body['stream'] is True and body['stream_options'] == {'include_usage': True}
-        assert body['response_format'] == {'type': 'json_object'}
-        assert json.loads(body['messages'][0]['content'].split(': ', 1)[1]) == request.response_schema
+        assert 'stream' not in body and 'stream_options' not in body
+        assert body['response_format']=={'type':'json_object'} and 'tools' not in body
+        assert json.loads(body['messages'][0]['content'].split(': ',1)[1])==request.response_schema
     else:
         assert 'stream' not in body and body['response_format'] == {'type': 'json_object'}
     input_bound = len(request.prompt.encode()) + len(json_text(request.response_schema).encode()) + 2048
@@ -116,7 +120,7 @@ def test_length_failure_keeps_terminal_reported_usage_and_never_replays(client, 
     result = prepare(client, case['id'])
     assert result.status_code == 200 and result.json()['status'] == 'fallback'
     row = repo.database.fetch_one('SELECT * FROM model_calls')
-    assert row['prompt_version'] == 'goal-first-brief-v9' and row['status'] == 'failed'
+    assert row['prompt_version'] == 'goal-first-brief-v15' and row['status'] == 'failed'
     assert row['input_units'] == 1512 and row['output_units'] == row['reasoning_units'] == 32768
     assert row['provider_total_units'] == 34280 and row['finish_reason'] == 'length'
     assert row['usage_state'] == 'reported' and row['usage_receipt_sha256']
@@ -135,7 +139,7 @@ def test_invalid_v6_json_keeps_native_usage_receipt_and_original_goal_without_re
     result = prepare(client, case['id'])
     assert result.status_code == 200 and result.json()['status'] == 'fallback'
     row = repo.database.fetch_one('SELECT * FROM model_calls')
-    assert row['prompt_version'] == 'goal-first-brief-v9' and row['status'] == 'failed'
+    assert row['prompt_version'] == 'goal-first-brief-v15' and row['status'] == 'failed'
     assert row['input_units'] == 19 and row['output_units'] == 31 and row['provider_total_units'] == 50
     assert row['finish_reason'] == 'stop' and row['usage_state'] == 'reported' and row['usage_receipt_sha256']
     state = WorkingBrief(repo).projection(case['id'])

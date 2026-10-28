@@ -133,7 +133,7 @@ def test_current_prompt_declares_semantics_and_compact_quotes_without_a_native_r
     client.app.state.flow.model=accounted_model(ObservedReplay({'intake':proposed(case)}),client.app.state.repository)
     result=prepare(client,case);assert result.json()['status']=='succeeded',result.text
     assert len(requests)==1;request=requests[0]
-    assert request.prompt_version=='goal-first-brief-v9' and request.response_schema==preparation_schema()
+    assert request.prompt_version=='goal-first-brief-v15' and request.response_schema==preparation_schema()
     for text in ['purchase quantity and product/service specification','staffing and service duration','each/per-item scope',
                  'range endpoints as separate bounds','number of suppliers to find','Existing inventory, usage forecasts',
                  'Preferences remain nonmandatory','alternative or conflicting quantities','budget is context',
