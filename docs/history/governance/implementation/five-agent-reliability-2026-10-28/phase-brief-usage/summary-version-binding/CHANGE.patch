@@ -1,0 +1,46 @@
+--- a/web/src/cases/brief-chat.js
++++ b/web/src/cases/brief-chat.js
+@@ -136,8 +136,9 @@
+   const facts=g.facts.filter(f=>!(f.key==='goal'&&f.value===g.original_goal));
+   const candidates=facts.filter(f=>f.role==='supplier_requirement'&&f.requirement&&f.state!=='unknown');
+   const preparation=g.preparations?.[0],prepared=preparation?.status==='succeeded';
++  const preparationMatchesSummary=prepared&&preparation.result?.draft_version===g.draft_version;
+   const preparationLabels={succeeded:'Proposal saved',fallback:'No usable proposal',stale:'Proposal not applied',failed:'Preparation failed'};
+-  const priorPreparations=(g.preparations||[]).slice(1).filter(p=>p.status!=='pending').reverse();
++  const priorPreparations=(g.preparations||[]).filter((p,index)=>(index>0||prepared&&!preparationMatchesSummary)&&p.status!=='pending').reverse();
+   const turns=data.agent_conversations?.filter(t=>t.agent==='brief')||[],used=new Set();
+   const conversations=g.statements.map(statement=>{const turn=turns.find(t=>!used.has(t.id)&&t.message===statement.body);if(turn)used.add(turn.id);return {statement,turn};});
+   // A manual edit's exact statement is already represented by its sourced
+@@ -149,7 +150,7 @@
+   return `<div class="content-limit agent-workspace agent-brief goal-workspace brief-chat-workspace" data-goal-workspace data-case-id="${e(data.id)}">${renderAgentHeader(data,'brief',preferences,health,{inlineBrief:true})}<section class="goal-main specialist-conversation" aria-label="Sourcing conversation and work"><div id="goal-thread-scroll" class="goal-chat-thread" role="log" aria-label="Brief conversation"><div class="goal-intro"><h2 id="goal-workspace-heading" class="sr-only">Sourcing Brief conversation</h2>${stopped||paused||['partial','blocked','needs_review'].includes(status.status)?`<div class="goal-progress" role="status"><strong>${e(status.label)}</strong><p>${e(status.detail)}</p></div>`:''}</div>
+     ${message(chatText(g.original_goal),{buyer:true,key:'goal:'+data.id})}
+     ${priorPreparations.map(p=>`<p class="chat-caption" data-preparation-id="${e(p.id)}"><span>Earlier preparation · ${e(preparationLabels[p.status]||p.status)}</span>${preparationMetadata(p)}</p>`).join('')}
+-    ${prepared||facts.length?message(briefSummary(g,facts),{key:'brief:'+g.draft_version,metadata:prepared?`<span>Preparation · Proposal saved</span>${preparationMetadata(preparation)}`:''}):''}
++    ${prepared||facts.length?message(briefSummary(g,facts),{key:'brief:'+g.draft_version,metadata:preparationMatchesSummary?`<span>Preparation · Proposal saved</span>${preparationMetadata(preparation)}`:''}):''}
+     ${preparation?.status==='stale'?`<section class="goal-decision" role="status"><h3>That proposal wasn’t applied.</h3><p>Your saved request and confirmed requirements remain unchanged.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||'The native validation or current-state check did not permit this proposal.')}</p></section><div class="chat-caption">${preparationMetadata(preparation)}</div></section>`:''}
+     ${!stopped&&!paused&&g.input_state==='ready'&&!preparation&&!g.pending_preparation?renderBriefAiStep(data,'intake'):''}
+     ${g.pending_preparation?`<section class="goal-decision"><h3>Preparation needs recovery</h3><p>${g.pending_preparation.owner_exited?'The prior owner has exited. Review native recovery; original usage stays recorded.':'The prior owner has not proven exit. Saved context and usage remain; no request will replay.'}</p><button class="text-button" type="button" data-goal-action="recover" ${g.pending_preparation.can_recover?'':'disabled'}>Review interrupted preparation</button></section>`:''}
+--- a/web/tests/brief-usage.test.js
++++ b/web/tests/brief-usage.test.js
+@@ -24,10 +24,20 @@
+ 
+ test('stale and successful preparations each retain their own usage caption',()=>{
+   for(const status of ['stale','succeeded']){
+-    const html=render(data([preparation({status})]));
++    const html=render(data([preparation({status,result:{draft_version:2}})]));
+     assert.match(html,/1,508 in · 1,443 out/);assert.equal((html.match(/class="chat-usage"/g)||[]).length,1);
+     if(status==='succeeded')assert.match(html,/Preparation · Proposal saved<\/span><span class="chat-usage">/);
+   }
++});
++
++for(const result of [{draft_version:2},{},undefined])test('an earlier or unbound preparation cannot attribute usage to the current manually revised summary: '+JSON.stringify(result),()=>{
++  const record=data([preparation({status:'succeeded',result})]);record.goal_first.draft_version=5;
++  record.goal_first.facts=[{id:'quantity',key:'quantity',label:'Quantity',role:'buyer_fact',state:'proposed',value:25,sources:[]}];
++  const html=render(record),summary=html.match(/<article[^>]*data-message-key="brief:5"[\s\S]*?<\/article>/)?.[0];
++  assert.ok(summary);assert.match(summary,/<dd>25<\/dd>/);assert.doesNotMatch(summary,/chat-usage|1,508 in|Preparation · Proposal saved/);
++  const earlier=html.match(/<p class="chat-caption" data-preparation-id="preparation-latest">[\s\S]*?<\/p>/)?.[0];
++  assert.ok(earlier);assert.match(earlier,/Earlier preparation · Proposal saved/);assert.match(earlier,/1,508 in · 1,443 out/);
++  assert.match(earlier,new RegExp(`datetime="${stamp}"`));assert.equal((html.match(/1,508 in · 1,443 out/g)||[]).length,1);
+ });
+ 
+ test('older failed attempts remain one compact status/time/count line beside the current result',()=>{

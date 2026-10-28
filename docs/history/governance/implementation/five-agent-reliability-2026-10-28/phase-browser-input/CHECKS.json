@@ -1,0 +1,60 @@
+{
+  "date": "2026-10-28",
+  "predecessor_regression": {
+    "command": "node --test --test-name-pattern='AI preparation .* clicks|nested label inside an actual goal navigation' /tmp/saqr-browser-input-before.mjs",
+    "failed_expected": 3,
+    "passed": 1,
+    "source": "exact preserved before goal-first.js with current new behavioral tests; temporary offline module harness; current source unchanged"
+  },
+  "focused": {
+    "command": "cd web && node --test tests/brief-chat.test.js tests/brief-usage.test.js tests/agent-navigation.test.js",
+    "passed": 69,
+    "failed": 0,
+    "new_cases": 4
+  },
+  "full_frontend": {
+    "command": "cd web && npm test",
+    "passed": 900,
+    "failed": 0
+  },
+  "syntax": {
+    "command": "cd web && npm run check",
+    "exit_code": 0
+  },
+  "build": {
+    "command": "cd web && npm run build",
+    "exit_code": 0
+  },
+  "git_diff_check_exit_code": 0,
+  "predecessor_hashes_matched": 2,
+  "logs": {
+    "before": {
+      "path": "/tmp/saqr-browser-input-before.log",
+      "sha256": "c7cf78ffe64321ce74cc72e18df8521affa93859e949bd287b131175294ef990"
+    },
+    "focused": {
+      "path": "/tmp/saqr-browser-input-focused.log",
+      "sha256": "eaa24d383b3c58dea9de749583051a8f51d879437eee77b34b2f5c4146860d3f"
+    },
+    "full_frontend": {
+      "path": "/tmp/saqr-browser-input-web.log",
+      "sha256": "4561d1258a7e33b5e8b583c8970139560c6c838cdf3bfdf0f5b5455137dd49b4"
+    },
+    "syntax": {
+      "path": "/tmp/saqr-browser-input-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "build": {
+      "path": "/tmp/saqr-browser-input-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    }
+  },
+  "self_review": {
+    "both_editor_and_shared_lookup_require_actual_buttons": true,
+    "presentation_attribute_retained": true,
+    "ordinary_form_clicks_cannot_become_routes": true,
+    "nested_actual_control_content_routes_correctly": true,
+    "no_fallback_route_refactor": true,
+    "no_backend_or_native_or_browser_actions": true
+  }
+}

@@ -1,0 +1,338 @@
+--- before/backend/src/saqr/workflows/research_intake.py
++++ final/backend/src/saqr/workflows/research_intake.py
+@@ -22,8 +22,16 @@
+               'Date and budget may remain unknown for discovery. General market overviews may proceed without a city; do not claim local coverage. '
+               'Choose a proposed category from the menu and a specific purchasing need, for buyer review. No search or brief amendment.\n' + json_text(context))
+     schema=ResearchIntake.model_json_schema()
+-    detail=schema['$defs']['ResearchDetail'];detail['required']=[*detail['required'],'role']
++    definitions=schema.pop('$defs')
++    if set(definitions) != {'ResearchDetail'} or schema['properties']['known_details']['items'] != {'$ref':'#/$defs/ResearchDetail'}:
++        raise ValueError('Research intake requires its exact nonrecursive detail contract')
++    detail=definitions['ResearchDetail'];detail['required']=[*detail['required'],'role']
+     detail['properties']['role']['enum']=['buyer_fact','buyer_unknown','research_instruction','supplier_requirement']
++    schema['properties']['known_details']['items']=detail
++    # These annotations do not constrain JSON. In particular, the inherited
++    # unclassified default contradicts the four required model-facing roles.
++    for node in [schema,detail,*schema['properties'].values(),*detail['properties'].values()]:
++        node.pop('title',None);node.pop('default',None)
+     prompt=prompt.replace('known_details must quote exact buyer text in passage. ',
+         'known_details must quote exact buyer text in passage; value must be an exact substring of that passage. '
+         'Classify each role for review: supplier_requirement means the supplier must meet this condition '
+@@ -31,7 +39,7 @@
+         'buyer_unknown preserves an expressly unconfirmed buyer value, and research_instruction records a requested research constraint. '
+         'Requested supplier count and purchasing context are buyer facts, never proof of supplier capability. ' )
+     request = ModelRequest(task='research_intake', agent='research', case_id=case_id, prompt=prompt,
+-                        response_schema=schema, prompt_version='research-intake-v3-fact-roles',
++                        response_schema=schema, prompt_version='research-intake-v4-fact-roles',
+                         max_output_tokens=1800, timeout_seconds=30, reasoning_effort='low')
+     request = with_conversation_title(request) if auto_title else request
+     if len(request.prompt.encode()) > 18000:
+--- before/backend/src/saqr/model_service/providers/openai_compatible.py
++++ final/backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -164,6 +164,7 @@
+         return bool(self.research_protocol) and (
+             request.task in {'research_plan','research_review'} or
+             self._research_intake_json_request(request) or
++            self._research_intake_schema_request(request) or
+             self._generic_advisory_json_request(request) or
+             request.agent == 'brief' and (
+                 request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4','goal-first-brief-v5','goal-first-brief-v6'} or
+@@ -172,6 +173,10 @@
+     def _research_intake_json_request(self, request):
+         return bool(self.research_protocol) and request.task == 'research_intake' and request.agent == 'research' and request.prompt_version in {
+             'research-intake-v3-fact-roles', 'research-intake-v3-fact-roles-title-v1'}
++
++    def _research_intake_schema_request(self, request):
++        return bool(self.research_protocol) and request.task == 'research_intake' and request.agent == 'research' and request.prompt_version in {
++            'research-intake-v4-fact-roles', 'research-intake-v4-fact-roles-title-v1'}
+ 
+     def _generic_advisory_json_request(self, request):
+         return bool(self.research_protocol) and request.task == 'agent_conversation' and request.agent in {
+@@ -270,6 +275,10 @@
+                         raise ModelUnavailable('Invalid native Brief record contract; no request was sent.',attribution={'not_sent':True}) from exc
+                     body['stream_options']={'include_usage':True}
+                     body.pop('response_format')
++                elif self._research_intake_schema_request(request):
++                    body['response_format']={'type':'json_schema','json_schema':{
++                        'name':'saqr_response','strict':True,'schema':schema}}
++                    body['stream_options']={'include_usage':True}
+                 elif self._brief_json_request(request) or self._research_intake_json_request(request) or self._generic_advisory_json_request(request):
+                     # Constrain final-answer syntax, not the recursive native
+                     # schema or reasoning channel. Request the terminal usage
+--- before/tests/unit/test_research_intake_json.py
++++ final/tests/unit/test_research_intake_json.py
+@@ -11,6 +11,8 @@
+ from saqr.model_service.service import ModelUnavailable, ReplayModelService
+ from saqr.workflows.market_research import ResearchFlow
+ from saqr.workflows.research_intake import intake_request
++from saqr.contracts.research import ResearchIntake
++from saqr.workflows.conversation_title import with_conversation_title
+ 
+ 
+ MESSAGE = 'Find two photographers for five hours each in Abu Dhabi.'
+@@ -20,9 +22,17 @@
+     'questions': [], 'unknowns': ['Event date', 'Budget']}
+ 
+ 
+-def request(*, title=False):
+-    return intake_request('case-authored', {'conversation': [{'role': 'buyer', 'text': MESSAGE}]},
+-        {'jurisdiction': 'Abu Dhabi'}, categories=['Marketing & Media'], auto_title=title)
++def request(*, title=False, historical=True):
++    result = intake_request('case-authored', {'conversation': [{'role': 'buyer', 'text': MESSAGE}]},
++        {'jurisdiction': 'Abu Dhabi'}, categories=['Marketing & Media'])
++    if historical:
++        # Preserve the exact v3 definition/annotation wire independently of v4.
++        schema = ResearchIntake.model_json_schema()
++        detail = schema['$defs']['ResearchDetail']
++        detail['required'] = [*detail['required'], 'role']
++        detail['properties']['role']['enum'] = ['buyer_fact', 'buyer_unknown', 'research_instruction', 'supplier_requirement']
++        result = replace(result, response_schema=schema, prompt_version='research-intake-v3-fact-roles')
++    return with_conversation_title(result) if title else result
+ 
+ 
+ def provider(model_id='IFM/K2-Horizon-375B-A23B'):
+@@ -65,7 +75,7 @@
+ 
+ @pytest.mark.parametrize('changes', [
+     {'prompt_version': 'research-intake-v2-fact-roles'}, {'prompt_version': 'research-intake-v2-fact-roles-title-v1'},
+-    {'prompt_version': 'research-intake-v4-fact-roles'}, {'agent': 'qualification'}, {'agent': None}, {'task': 'agent_conversation'},
++    {'prompt_version': 'research-intake-v5-fact-roles'}, {'agent': 'qualification'}, {'agent': None}, {'task': 'agent_conversation'},
+ ])
+ def test_new_intake_syntax_cannot_change_other_versions_roles_or_tasks(changes):
+     req = replace(request(), **changes)
+--- before/tests/integration/test_request_candidate_contract.py
++++ final/tests/integration/test_request_candidate_contract.py
+@@ -56,9 +56,10 @@
+ 
+ def test_new_intake_declares_roles_and_strict_literal_value_binding():
+     state=facts_state();request=intake_request('fixture',state,{'jurisdiction':'Dubai'},categories=['Marketing & Media'])
+-    assert request.prompt_version=='research-intake-v3-fact-roles'
+-    assert 'role' in request.response_schema['$defs']['ResearchDetail']['required']
+-    assert 'unclassified' not in request.response_schema['$defs']['ResearchDetail']['properties']['role']['enum']
++    assert request.prompt_version=='research-intake-v4-fact-roles'
++    detail=request.response_schema['properties']['known_details']['items']
++    assert 'role' in detail['required']
++    assert 'unclassified' not in detail['properties']['role']['enum']
+     result=ResearchIntake(goal=TEXT,location='Dubai',category_group='Marketing & Media',specific_purchase='event photography',known_details=state['intake']['known_details'])
+     apply_intake(state,result,categories=['Marketing & Media'],typed_facts=True)
+     result.known_details[0].value='six'
+@@ -166,8 +167,8 @@
+ 
+ def test_title_intake_successor_keeps_the_explicit_fact_schema():
+     request=intake_request('fixture',facts_state(),{'jurisdiction':'Dubai'},categories=['Marketing & Media'],auto_title=True)
+-    assert request.prompt_version=='research-intake-v3-fact-roles-title-v1'
+-    assert 'role' in request.response_schema['$defs']['ResearchDetail']['required']
++    assert request.prompt_version=='research-intake-v4-fact-roles-title-v1'
++    assert 'role' in request.response_schema['properties']['known_details']['items']['required']
+     assert 'exact substring' in request.prompt
+ 
+ @pytest.mark.parametrize('fault',['none','changed_fact'])
+--- before/tests/integration/test_research_intake_json_flow.py
++++ final/tests/integration/test_research_intake_json_flow.py
+@@ -14,7 +14,7 @@
+ 
+ 
+ @pytest.mark.parametrize('fault', [None, 'nonverbatim_value', 'unquoted_passage', 'missing_role'])
+-def test_v3_native_intake_preserves_role_quotes_usage_and_never_starts_discovery(client, monkeypatch, fault):
++def test_v4_native_intake_preserves_role_quotes_usage_and_never_starts_discovery(client, monkeypatch, fault):
+     enable(client)
+     case = create(client)['id']
+     repository = client.app.state.repository
+@@ -40,7 +40,7 @@
+     provider = module.OpenAICompatibleProvider(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B')
+     client.app.state.flow.model = AccountedModelService(repository, provider)
+     client.app.state.flow.search = NoDiscovery()
+-    payload = {'message': MESSAGE, 'request_key': 'v3-native-intake', 'max_requests': 4, 'minutes': 2}
++    payload = {'message': MESSAGE, 'request_key': 'v4-native-intake', 'max_requests': 4, 'minutes': 2}
+     url = f'/api/cases/{case}/agents/research/prepare'
+     result = client.post(url, json=payload)
+     assert result.status_code == 200, result.text
+@@ -50,7 +50,8 @@
+     body, timeout = sent[0]
+     assert body['max_tokens'] == 32768 and timeout == 60
+     assert body['chat_template_kwargs'] == {'reasoning_effort': 'low'}
+-    assert body['response_format'] == {'type': 'json_object'} and body['stream_options'] == {'include_usage': True}
++    assert body['response_format']['type'] == 'json_schema' and body['stream_options'] == {'include_usage': True}
++    assert 'role' in body['response_format']['json_schema']['schema']['properties']['known_details']['items']['required']
+     assert research['usage']['requests'] == 1
+     assert not (research['state'].get('order') or {}).get('confirmed')
+     if fault is None:
+@@ -60,7 +61,7 @@
+     before_models = repository.database.fetch_all('SELECT * FROM model_calls WHERE case_id=?', (case,))
+     assert len(before_models) == 1
+     row = before_models[0]
+-    assert row['prompt_version'] == 'research-intake-v3-fact-roles'
++    assert row['prompt_version'] == 'research-intake-v4-fact-roles'
+     assert row['input_units'] == 31 and row['output_units'] == 47 and row['reasoning_units'] == 9
+     assert row['provider_total_units'] == 78 and row['usage_state'] == 'reported' and row['usage_receipt_sha256']
+     deadline = read_json(repository.database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?', (case,))['state_json'])['deadline']
+--- before/tests/integration/test_conversation_titles.py
++++ final/tests/integration/test_conversation_titles.py
+@@ -114,7 +114,7 @@
+     assert saved['research']['state']['conversation'][0]['text'] == MESSAGE
+     assert saved['requirements'] == created.json()['requirements']
+     assert len(model.calls) == 1
+-    assert model.calls[0].prompt_version == 'research-intake-v3-fact-roles-title-v1'
++    assert model.calls[0].prompt_version == 'research-intake-v4-fact-roles-title-v1'
+     duplicate = client.post(base+'/agents/research/prepare', json={'message': MESSAGE, 'request_key': 'research-title'})
+     assert duplicate.status_code == 200
+     assert len(model.calls) == 1
+--- /dev/null
++++ final/tests/unit/test_research_intake_shallow.py
+@@ -0,0 +1,156 @@
++"""Exact shallow intake wire, complete native constraints and retained usage."""
++from copy import deepcopy
++from dataclasses import replace
++from io import BytesIO
++import json
++
++import pytest
++
++from saqr.model_service.providers.openai_compatible import _local_response_schema
++from saqr.model_service.providers import openai_compatible as module
++from saqr.model_service.providers.transport import read_stream
++from test_research_intake_json import ANSWER, provider, request
++
++
++@pytest.mark.parametrize('title', [False, True])
++def test_v4_declares_the_same_native_constraints_without_refs_or_invalid_annotations(title):
++    current = request(title=title, historical=False)
++    previous = request(title=title)
++    assert current.prompt_version == 'research-intake-v4-fact-roles' + ('-title-v1' if title else '')
++    assert current.prompt == previous.prompt
++    assert (current.max_output_tokens, current.timeout_seconds, current.reasoning_effort) == (1800, 30, 'low')
++    detail = current.response_schema['properties']['known_details']['items']
++    assert set(detail['required']) == {'label', 'value', 'passage', 'role'}
++    assert detail['properties']['role'] == {'type': 'string', 'enum': [
++        'buyer_fact', 'buyer_unknown', 'research_instruction', 'supplier_requirement']}
++    for text in ('$defs', '$ref', '"default"', '"title"', 'unclassified'):
++        assert text not in json.dumps(current.response_schema)
++    body = provider().request_body(current)
++    assert body['stream'] is True and body['stream_options'] == {'include_usage': True}
++    assert body['response_format'] == {'type': 'json_schema', 'json_schema': {
++        'name': 'saqr_response', 'strict': True, 'schema': current.response_schema}}
++    assert json.loads(body['messages'][0]['content'].split(': ', 1)[1]) == current.response_schema
++    assert body['messages'][1]['content'] == current.prompt
++    assert body['chat_template_kwargs'] == {'reasoning_effort': 'low'}
++    assert body['temperature'] == 1.0 and body['top_p'] == .95
++
++
++@pytest.mark.parametrize('defect', [None, 'minimal', 'other_role', 'missing_goal', 'short_goal',
++    'missing_role', 'unclassified', 'null_role', 'extra_field', 'extra_detail', 'too_many_details',
++    'short_label', 'long_value', 'empty_passage', 'invalid_mode', 'too_many_questions', 'too_many_unknowns'])
++def test_shallow_and_retained_full_schemas_accept_exactly_the_same_payloads(defect):
++    content = deepcopy(ANSWER)
++    if defect == 'minimal': content = {'goal': ANSWER['goal']}
++    elif defect == 'other_role': content['known_details'][0]['role'] = 'research_instruction'
++    elif defect == 'missing_goal': del content['goal']
++    elif defect == 'short_goal': content['goal'] = 'short'
++    elif defect == 'missing_role': del content['known_details'][0]['role']
++    elif defect == 'unclassified': content['known_details'][0]['role'] = 'unclassified'
++    elif defect == 'null_role': content['known_details'][0]['role'] = None
++    elif defect == 'extra_field': content['start_search'] = True
++    elif defect == 'extra_detail': content['known_details'][0]['supplier_passed'] = True
++    elif defect == 'too_many_details': content['known_details'] *= 13
++    elif defect == 'short_label': content['known_details'][0]['label'] = 'x'
++    elif defect == 'long_value': content['known_details'][0]['value'] = 'x' * 241
++    elif defect == 'empty_passage': content['known_details'][0]['passage'] = ''
++    elif defect == 'invalid_mode': content['mode'] = 'collect'
++    elif defect == 'too_many_questions': content['questions'] = ['One?', 'Two?', 'Three?']
++    elif defect == 'too_many_unknowns': content['unknowns'] = ['Unknown'] * 11
++    old = _local_response_schema(request().response_schema)
++    current = _local_response_schema(request(historical=False).response_schema)
++    expected = defect in (None, 'minimal', 'other_role')
++    assert old.is_valid(content) == current.is_valid(content) == expected
++
++
++@pytest.mark.parametrize('changes', [
++    {'agent': 'brief'}, {'agent': None}, {'task': 'agent_conversation'},
++    {'prompt_version': 'research-intake-v5-fact-roles'},
++])
++def test_v4_streamed_schema_requires_its_exact_task_role_and_version(changes):
++    current = replace(request(historical=False), **changes)
++    selected = provider()
++    assert not selected._research_intake_schema_request(current)
++    body = selected.request_body(current)
++    assert 'stream' not in body and 'stream_options' not in body
++
++
++def test_v3_and_other_providers_keep_their_previous_wire():
++    previous = request()
++    old_body = provider().request_body(previous)
++    assert old_body['response_format'] == {'type': 'json_object'}
++    assert old_body['stream_options'] == {'include_usage': True}
++    assert json.loads(old_body['messages'][0]['content'].split(': ', 1)[1]) == previous.response_schema
++    other = provider('other-model').request_body(request(historical=False))
++    assert other['response_format'] == {'type': 'json_object'}
++    assert 'stream' not in other and 'stream_options' not in other
++
++
++@pytest.mark.parametrize('reported', [False, True])
++@pytest.mark.parametrize('defect', [None, 'missing_role', 'unknown_role', 'extra_field',
++    'truncated', 'duplicate_key', 'length'])
++def test_v4_preserves_terminal_usage_on_success_or_rejection_without_an_extra_request(monkeypatch, reported, defect):
++    answer = deepcopy(ANSWER)
++    if defect == 'missing_role': del answer['known_details'][0]['role']
++    elif defect == 'unknown_role': answer['known_details'][0]['role'] = 'unclassified'
++    elif defect == 'extra_field': answer['start_search'] = True
++    raw = json.dumps(answer)
++    if defect == 'truncated': raw = raw[:-1]
++    elif defect == 'duplicate_key': raw = '{"goal":"Original goal","goal":"Duplicate goal"}'
++    sent, captured = [], []
++    output = 32768 if defect == 'length' else 47
++
++    class Response(BytesIO):
++        status = 200
++        headers = {'x-request-id': 'authored-shallow-intake'}
++
++    def transport(http_request, *, timeout):
++        sent.append((json.loads(http_request.data), timeout))
++        events = [{'choices': [{'index': 0,
++            'delta': {'reasoning_content': 'Authored bounded reasoning'} if defect == 'length' else {'content': raw},
++            'finish_reason': 'length' if defect == 'length' else 'stop'}]}]
++        if reported:
++            events.append({'choices': [], 'usage': {'prompt_tokens': 31, 'completion_tokens': output,
++                'total_tokens': 31 + output, 'completion_tokens_details': {
++                    'reasoning_tokens': output if defect == 'length' else 9}}})
++        wire = ''.join('data: ' + json.dumps(item) + '\n\n' for item in events) + 'data: [DONE]\n\n'
++        return Response(json.dumps(read_stream(Response(wire.encode()), lambda _: None)).encode())
++
++    monkeypatch.setattr(module, 'urlopen', transport)
++    current = replace(request(historical=False), max_output_tokens=32768, timeout_seconds=60)
++    run = lambda: provider()._complete(current, capture_usage=lambda value, **kwargs: captured.append(value))
++    if defect is None:
++        response = run()
++        assert response.content == answer
++        assert response.input_units == (31 if reported else None)
++        assert response.output_units == (output if reported else None)
++    else:
++        with pytest.raises(module.ModelUnavailable) as failed:
++            run()
++        assert failed.value.attribution['input_units'] == (31 if reported else None)
++        assert failed.value.attribution['output_units'] == (output if reported else None)
++        assert failed.value.attribution['finish_reason'] == ('length' if defect == 'length' else 'stop')
++    assert len(sent) == len(captured) == 1
++    assert sent[0][0]['response_format']['type'] == 'json_schema' and sent[0][1] == 60
++    assert captured[0]['provider_total_units'] == (31 + output if reported else None)
++
++
++@pytest.mark.parametrize('title_value, accepted', [('A clear research request', True), (None, False)])
++def test_v4_title_metadata_retains_the_complete_requested_schema(monkeypatch, title_value, accepted):
++    answer = {**ANSWER, 'conversation_title': title_value}
++    sent, captured = [], []
++
++    class Response(BytesIO):
++        status = 200
++        headers = {}
++
++    def transport(http_request, *, timeout):
++        sent.append(json.loads(http_request.data))
++        return Response(json.dumps({'choices': [{'message': {'content': json.dumps(answer)}, 'finish_reason': 'stop'}],
++            'usage': {'prompt_tokens': 31, 'completion_tokens': 47}}).encode())
++
++    monkeypatch.setattr(module, 'urlopen', transport)
++    run = lambda: provider()._complete(request(title=True, historical=False), capture_usage=lambda value, **kwargs: captured.append(value))
++    if accepted: assert run().content == answer
++    else:
++        with pytest.raises(module.ModelUnavailable): run()
++    assert len(sent) == len(captured) == 1

@@ -1,0 +1,3 @@
+# Final executed evidence report
+
+Under the user’s standing autonomous execution/report authorization, update only the reliability report and add a dated successor to implementation status after final native verification. Preserve the previous report and all earlier dated results. Report exact successful and failed attempts, reported and unknown usage, controls, test outcomes, browser evidence and outstanding work. The locked proposal, source/brand/style locks and exports are unchanged. Architecture, runbook and shared native guide already reflect the reviewed implementation; adjust them only if final evidence exposes a concrete current claim mismatch. Publication is the separately requested source push/merge, never deployment.

@@ -1,0 +1,198 @@
+--- a/web/src/app.js
++++ b/web/src/app.js
+@@ -115,7 +115,7 @@
+ };
+ function directoryDefaults(){return {kind:'Suppliers',query:'',offset:0,items:[],loaded:false,loading:false,review:'all',pageSize:50,sort:'updated',direction:'desc',dataClass:'recorded',summary:null,total:null,editing:null,notice:'',error:'',template:null,history:null};}
+ const state = {
+-  agentEntry: 'lobby', agentRosterVisible:false, agentConversationQueries: {}, agentStartDrafts: {}, agentBadgeDetail: null, badgeRecords: {}, healthAt: null, healthError: null, cases: [], current: null, page: "about", tab: "desk", supplier: null,
++  agentEntry: 'lobby', agentRosterVisible:false, agentConversationQueries: {}, agentStartDrafts: {}, agentBadgeDetail: null, badgeRecords: {}, healthAt: null, healthError: null, healthRecoveryPending:false, cases: [], current: null, page: "about", tab: "desk", supplier: null,
+   systemCaseId: null, session: null,
+   preferences: null, agentGuide: null, settingsTab: "personal", settingsPage: "appearance", settingsSearch: "",
+   settingsNotice: null, settingsDirty: false, settingsOrigin: null, systemRecord: null, systemError: null, administration: null,
+@@ -627,16 +627,30 @@
+   }
+ }
+ 
+-async function refreshBadgeConnections() {
++async function refreshRuntimeHealth() {
+   const request = ++badgeStatusRequest;
+   try {
+     const health = await api.health();
+-    if (request !== badgeStatusRequest) return;
++    if (request !== badgeStatusRequest || !state.session?.authenticated) return false;
++    if (health?.status !== 'ok' || typeof health.model_configured !== 'boolean'
++        || (health.model_configured && (typeof health.model !== 'string' || !health.model.trim()))) throw new Error('Runtime status could not be verified.');
+     state.health = health; state.healthAt = new Date().toISOString(); state.healthError = null;
++    state.healthRecoveryPending=false;
++    $('runtime-status').textContent=health.model_configured?`Model configured: ${health.model}`:'Model not configured';
++    return true;
++  } catch(error) {
++    if (request !== badgeStatusRequest || !state.session?.authenticated) return false;
++    throw error;
++  }
++}
++async function refreshBadgeConnections() {
++  try {
++    if(!await refreshRuntimeHealth())return;
+   } catch {
+-    if (request !== badgeStatusRequest) return;
+     state.health = {}; state.healthAt = null;
+     state.healthError = 'Setup status could not be checked. Access may be restricted or the service unavailable.';
++    state.healthRecoveryPending=true;
++    $('runtime-status').textContent='Setup status unavailable · saved data is retained';
+   }
+   const connections = state.health;
+   $('desk-workspace').querySelectorAll('.badge-tools button').forEach(button => {
+@@ -3059,6 +3073,8 @@
+   if (Date.now() < state.nextPollAt) return;
+   pollInFlight = true;
+   try {
++    if(state.healthRecoveryPending)await refreshRuntimeHealth();
++    if(!state.session?.authenticated)return;
+     if (PORTFOLIO_PAGES.has(state.page)) {
+       if(state.portfolioRecordId&&!(state.page==='suppliers'&&state.supplierView!=='cases')) {
+         const notice=$('refresh-notice'),copy=notice.querySelector?.('span');
+@@ -3080,17 +3096,19 @@
+     const fresh = await api.getCase(caseId);
+     if (state.current?.id !== caseId || state.openEpoch !== epoch) return;
+     if (state.busy) return;
++    state.pollFailures = 0;
++    state.nextPollAt = 0;
+     const changed = goalProjectionSignature(fresh.goal_first)!==goalProjectionSignature(state.current.goal_first) || JSON.stringify(fresh.ai_assistance)!==JSON.stringify(state.current.ai_assistance) || JSON.stringify(fresh.research_assistance)!==JSON.stringify(state.current.research_assistance) || JSON.stringify(fresh.agent_conversations) !== JSON.stringify(state.current.agent_conversations) || (state.current.goal_first?goalResearchSignature(fresh.research)!==goalResearchSignature(state.current.research):JSON.stringify(fresh.research)!==JSON.stringify(state.current.research)) || fresh.context_fingerprint !== state.current.context_fingerprint || JSON.stringify(fresh.run) !== JSON.stringify(state.current.run) || fresh.latest_decision_package?.id !== state.current.latest_decision_package?.id || JSON.stringify(fresh.drafts) !== JSON.stringify(state.current.drafts) || JSON.stringify(fresh.messages) !== JSON.stringify(state.current.messages) || JSON.stringify(fresh.quotations) !== JSON.stringify(state.current.quotations);
+     if (!changed) return;
+     if (state.dirty || $("agent-ai-setup-view")?.hidden === false || (state.current.goal_first && $("goal-case-editor")?.hidden === false)) { const notice=$("refresh-notice"),copy=notice.querySelector?.('span');if(copy)copy.textContent='The saved case changed. Your current view is preserved.';notice.hidden = false; return; }
+     const view = captureView(); state.motion = observedMotion(state.current, fresh);
+     state.current = { ...fresh, reusable_knowledge: state.current.reusable_knowledge };
+     renderCase(); restoreView(view); await refreshCases({ silent: true }); setTimeout(() => (state.motion = {}), 1800);
+-    state.pollFailures = 0;
+-    state.nextPollAt = 0;
+   } catch {
++    if(!state.session?.authenticated)return;
+     state.pollFailures += 1;
+     state.nextPollAt = Date.now() + [6000, 12000, 30000][Math.min(state.pollFailures - 1, 2)];
++    state.healthRecoveryPending=true;
+     $("runtime-status").textContent = "Server unavailable · saved data is retained";
+   } finally {
+     pollInFlight = false;
+@@ -3117,8 +3135,8 @@
+   });
+   const principal = state.session.principal;
+   $("session-status").innerHTML = `<strong>${escape(principal.display_name)}</strong><small>${principal.development ? "Development identity · loopback only" : escape(principal.roles.join(" · ") || "No workspace role")}</small>${principal.development ? "" : '<button class="text-button" type="button" data-logout>Sign out</button>'}`;
+-  try { state.health = await api.health(); state.healthAt = new Date().toISOString(); } catch { state.health = {}; }
+-  $("runtime-status").textContent = state.health.model_configured ? `Model configured: ${state.health.model}` : "K2 · not connected";
++  try { await refreshRuntimeHealth(); } catch { state.health = {};state.healthAt=null;state.healthRecoveryPending=true;$("runtime-status").textContent='Setup status unavailable · saved data is retained'; }
++  if(!state.session?.authenticated)return;
+   await refreshCases();
+   const params = new URL(location.href).searchParams; const id = params.get("case");
+   if (shouldShowIntroduction(params, state.preferences.values)) openIntroduction(false);
+--- /dev/null
++++ b/web/tests/runtime-health-recovery.test.js
+@@ -0,0 +1,108 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import vm from 'node:vm';
++import {readFileSync} from 'node:fs';
++
++const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8')
++  .replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
++const healthy=(extra={})=>({status:'ok',model_configured:true,model:'Configured fixture model',goal_first_entry:true,...extra});
++const deferred=()=>{let resolve,reject;const promise=new Promise((yes,no)=>{resolve=yes;reject=no;});return {promise,resolve,reject};};
++
++function harness({health=async()=>healthy(),getCase=async id=>({id})}={}){
++  const caption={textContent:'Model configured: Earlier fixture'},nodes={
++    'runtime-status':caption,'desk-workspace':{querySelectorAll:()=>[]},'agent-badge-popout':{open:false},
++  };
++  const calls={health:0,cases:0,lists:0,renders:0};
++  const context=vm.createContext({
++    document:{hidden:false,activeElement:null,documentElement:{dataset:{}},getElementById:id=>nodes[id]},
++    window:{scrollTo(){}},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],
++    goalProjectionSignature:JSON.stringify,goalResearchSignature:JSON.stringify,
++    api:{health:async()=>{calls.health++;return health();},getCase:async id=>{calls.cases++;return getCase(id);}},calls,
++  });
++  vm.runInContext(source+'\nthis.h={state,poll,refreshRuntimeHealth,refreshBadgeConnections};',context);
++  vm.runInContext('sharedSearchVisible=()=>false;renderBadgeContext=()=>{};renderCase=()=>{calls.renders++;};refreshCases=async()=>{calls.lists++;return true;};',context);
++  Object.assign(context.h.state,{session:{authenticated:true},page:'case',current:{id:'saved-case'},health:healthy(),hydrated:true,openEpoch:1});
++  return {...context.h,calls,caption,nodes,context};
++}
++
++test('an outage recovers through dedicated runtime status even when the saved case is unchanged',async()=>{
++  let unavailable=true;
++  const h=harness({getCase:async id=>{if(unavailable)throw Error('Controlled outage');return {id};}});
++  await h.poll();
++  assert.equal(h.state.healthRecoveryPending,true);assert.equal(h.state.pollFailures,1);
++  assert.match(h.caption.textContent,/Server unavailable/);assert.equal(h.calls.health,0);
++  unavailable=false;h.state.nextPollAt=0;
++  await h.poll();
++  assert.equal(h.calls.health,1);assert.equal(h.calls.cases,2);assert.equal(h.calls.renders,0);
++  assert.equal(h.caption.textContent,'Model configured: Configured fixture model');
++  assert.equal(h.state.healthRecoveryPending,false);assert.equal(h.state.healthError,null);
++  assert.ok(h.state.healthAt);assert.equal(h.state.pollFailures,0);assert.equal(h.state.nextPollAt,0);
++});
++
++test('unrelated successful case reads never substitute for a failed dedicated health recheck',async()=>{
++  const h=harness({health:async()=>{throw Error('Status unavailable');}});
++  h.state.healthRecoveryPending=true;h.caption.textContent='Server unavailable · saved data is retained';
++  await h.poll();
++  assert.equal(h.calls.health,1);assert.equal(h.calls.cases,0);
++  assert.equal(h.state.healthRecoveryPending,true);assert.match(h.caption.textContent,/Server unavailable/);
++  assert.equal(h.state.pollFailures,1);assert.ok(h.state.nextPollAt>Date.now());
++});
++
++test('ordinary unchanged case polls do not add periodic health requests',async()=>{
++  const h=harness();await h.poll();await h.poll();
++  assert.equal(h.calls.health,0);assert.equal(h.calls.cases,2);assert.equal(h.calls.renders,0);
++});
++
++test('manual connection refresh restores the sidebar from current native configuration only',async()=>{
++  const h=harness({health:async()=>healthy({model_configured:false,model:'not_configured'})});
++  h.state.healthRecoveryPending=true;h.caption.textContent='Server unavailable · saved data is retained';
++  await h.refreshBadgeConnections();
++  assert.equal(h.calls.health,1);assert.equal(h.state.healthRecoveryPending,false);
++  assert.equal(h.caption.textContent,'Model not configured');
++  assert.doesNotMatch(h.caption.textContent,/provider ready|connected|inference/i);
++});
++
++test('a failed explicit status check stays visible and schedules a dedicated later recheck',async()=>{
++  const h=harness({health:async()=>{throw Error('Unavailable');}});
++  await h.refreshBadgeConnections();
++  assert.equal(h.state.healthRecoveryPending,true);assert.equal(h.state.healthAt,null);
++  assert.match(h.state.healthError,/could not be checked/);assert.match(h.caption.textContent,/Setup status unavailable/);
++});
++
++for(const late of ['success','failure'])test(`a superseded health ${late} cannot overwrite a newer native status`,async()=>{
++  const first=deferred(),second=deferred();let count=0;
++  const h=harness({health:()=>++count===1?first.promise:second.promise});
++  const older=h.refreshBadgeConnections(),newer=h.refreshBadgeConnections();
++  second.resolve(healthy({model:'New configuration'}));await newer;
++  if(late==='success')first.resolve(healthy({model:'Old configuration'}));else first.reject(Error('Old outage'));
++  await older;
++  assert.equal(h.caption.textContent,'Model configured: New configuration');
++  assert.equal(h.state.health.model,'New configuration');assert.equal(h.state.healthRecoveryPending,false);
++  assert.equal(h.state.healthError,null);
++});
++
++test('authentication teardown during health recovery prevents late publication and further case reads',async()=>{
++  const pending=deferred(),h=harness({health:()=>pending.promise});
++  h.state.healthRecoveryPending=true;const polling=h.poll();
++  h.state.session={authenticated:false};delete h.nodes['runtime-status'];
++  pending.resolve(healthy({model:'Must not publish'}));await polling;
++  assert.equal(h.calls.cases,0);assert.equal(h.state.health.model,'Configured fixture model');
++  assert.equal(h.state.pollFailures,0);assert.equal(h.calls.renders,0);
++});
++
++for(const malformed of [{}, {status:'ok'}, {status:'ok',model_configured:true}, {status:'failed',model_configured:false}])
++test('malformed runtime status cannot clear the saved outage warning: '+JSON.stringify(malformed),async()=>{
++  const h=harness({health:async()=>malformed});h.state.healthRecoveryPending=true;
++  h.caption.textContent='Server unavailable · saved data is retained';
++  await h.poll();
++  assert.equal(h.state.healthRecoveryPending,true);assert.match(h.caption.textContent,/Server unavailable/);
++  assert.equal(h.state.health.model,'Configured fixture model');assert.equal(h.calls.cases,0);
++});
++
++for(const hold of ['busy','hidden','backoff'])test(`health recovery preserves the existing ${hold} polling hold`,async()=>{
++  const h=harness();h.state.healthRecoveryPending=true;
++  if(hold==='busy')h.state.busy=true;
++  if(hold==='hidden')vm.runInContext('document.hidden=true;',h.context);
++  if(hold==='backoff')h.state.nextPollAt=Date.now()+60000;
++  await h.poll();assert.equal(h.calls.health,0);assert.equal(h.calls.cases,0);assert.equal(h.state.healthRecoveryPending,true);
++});

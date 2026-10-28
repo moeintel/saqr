@@ -1,8 +1,8 @@
 import {escapeHtml as e} from '../comparisons/table.js';
-import {AGENTS,renderAgentHeader} from '../agents/workspace.js';
+import {AGENTS,renderAgentHeader,replyMetadata,renderConversationSources} from '../agents/workspace.js';
 import {formatReply,renderMessage,renderChatInput} from '../agents/conversation.js';
 
-const shown = value => value === null ? 'Not decided' : typeof value === 'object' ? JSON.stringify(value) : String(value);
+const shown = value => value === null ? 'Not decided' : typeof value === 'boolean' ? (value ? 'Yes' : 'No') : typeof value === 'object' ? JSON.stringify(value) : String(value);
 const errorLine = '<p class="form-error" role="alert" hidden></p>';
 const actions = {check_availability:'check availability',check_affordability:'check affordability',lookup_records:'check saved records',explore_records:'explore saved records',qualify_supplier:'check supplier fit',compare_offers:'compare offers'};
 
@@ -35,10 +35,13 @@ function reviewedOutcome(outcome,onWork,caseId) {
   if(['failed','stale','fallback'].includes(outcome?.status))onWork('Saved result needs attention',caseId,true);
   return outcome;
 }
-function replyBody(turn) {
-  if(!turn.error)return chatText(turn.reply||'Reply pending. Your message is saved.');
+function replyBody(data,turn) {
+  if(!turn.error)return chatText(turn.reply||'Reply pending. Your message is saved.')+(!['pending','failed'].includes(turn.status)?renderConversationSources(data,turn.source_ids||[]):'');
   const invalid=/invalid JSON|invalid reply/i.test(turn.error);
   return `<p>${invalid?'The AI reply could not be read safely.':'This reply did not complete.'} Your message and confirmed requirements are saved.</p><section class="brief-review-data"><h4>What happened?</h4><p>${e(turn.error)}</p><p>No answer was applied and no retry starts automatically. Any unknown usage remains recorded.</p></section>`;
+}
+function preparationMetadata(preparation) {
+  return replyMetadata(preparation,{missingUsage:'Usage unavailable · no exact model attempt linked'});
 }
 
 export async function completeBriefAiStep(api,data,reviewed,isCurrent=()=>true,onWork=()=>{}) {
@@ -133,6 +136,9 @@ export function renderBriefChat(data,status,{preferences={},health={}}={}) {
   const facts=g.facts.filter(f=>!(f.key==='goal'&&f.value===g.original_goal));
   const candidates=facts.filter(f=>f.role==='supplier_requirement'&&f.requirement&&f.state!=='unknown');
   const preparation=g.preparations?.[0],prepared=preparation?.status==='succeeded';
+  const preparationMatchesSummary=prepared&&preparation.result?.draft_version===g.draft_version;
+  const preparationLabels={succeeded:'Proposal saved',fallback:'No usable proposal',stale:'Proposal not applied',failed:'Preparation failed'};
+  const priorPreparations=(g.preparations||[]).filter((p,index)=>(index>0||prepared&&!preparationMatchesSummary)&&p.status!=='pending').reverse();
   const turns=data.agent_conversations?.filter(t=>t.agent==='brief')||[],used=new Set();
   const conversations=g.statements.map(statement=>{const turn=turns.find(t=>!used.has(t.id)&&t.message===statement.body);if(turn)used.add(turn.id);return {statement,turn};});
   // A manual edit's exact statement is already represented by its sourced
@@ -143,16 +149,17 @@ export function renderBriefChat(data,status,{preferences={},health={}}={}) {
   const q=Object.hasOwn(g,'next_question_id')?g.questions.find(q=>q.id===g.next_question_id):g.questions.find(q=>q.status==='open');
   return `<div class="content-limit agent-workspace agent-brief goal-workspace brief-chat-workspace" data-goal-workspace data-case-id="${e(data.id)}">${renderAgentHeader(data,'brief',preferences,health,{inlineBrief:true})}<section class="goal-main specialist-conversation" aria-label="Sourcing conversation and work"><div id="goal-thread-scroll" class="goal-chat-thread" role="log" aria-label="Brief conversation"><div class="goal-intro"><h2 id="goal-workspace-heading" class="sr-only">Sourcing Brief conversation</h2>${stopped||paused||['partial','blocked','needs_review'].includes(status.status)?`<div class="goal-progress" role="status"><strong>${e(status.label)}</strong><p>${e(status.detail)}</p></div>`:''}</div>
     ${message(chatText(g.original_goal),{buyer:true,key:'goal:'+data.id})}
-    ${prepared||facts.length?message(briefSummary(g,facts),{key:'brief:'+g.draft_version}):''}
-    ${preparation?.status==='stale'?`<section class="goal-decision" role="status"><h3>That proposal wasn’t applied.</h3><p>Your saved request and confirmed requirements remain unchanged.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||'The native validation or current-state check did not permit this proposal.')}</p></section></section>`:''}
+    ${priorPreparations.map(p=>`<p class="chat-caption" data-preparation-id="${e(p.id)}"><span>Earlier preparation · ${e(preparationLabels[p.status]||p.status)}</span>${preparationMetadata(p)}</p>`).join('')}
+    ${prepared||facts.length?message(briefSummary(g,facts),{key:'brief:'+g.draft_version,metadata:preparationMatchesSummary?`<span>Preparation · Proposal saved</span>${preparationMetadata(preparation)}`:''}):''}
+    ${preparation?.status==='stale'?`<section class="goal-decision" role="status"><h3>That proposal wasn’t applied.</h3><p>Your saved request and confirmed requirements remain unchanged.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||'The native validation or current-state check did not permit this proposal.')}</p></section><div class="chat-caption">${preparationMetadata(preparation)}</div></section>`:''}
     ${!stopped&&!paused&&g.input_state==='ready'&&!preparation&&!g.pending_preparation?renderBriefAiStep(data,'intake'):''}
     ${g.pending_preparation?`<section class="goal-decision"><h3>Preparation needs recovery</h3><p>${g.pending_preparation.owner_exited?'The prior owner has exited. Review native recovery; original usage stays recorded.':'The prior owner has not proven exit. Saved context and usage remain; no request will replay.'}</p><button class="text-button" type="button" data-goal-action="recover" ${g.pending_preparation.can_recover?'':'disabled'}>Review interrupted preparation</button></section>`:''}
     ${g.input_state!=='ready'?`<section class="goal-decision"><h3>Finish adding your documents</h3><p>Retry failed uploads, or explicitly continue without them.</p><form id="goal-inputs-form">${(data.documents||[]).map(d=>`<div class="goal-check"><label><input type="checkbox" name="document" value="${e(d.id)}" checked><span>${e(d.filename)}<small>${e(d.extraction_status)}</small></span></label>${d.extraction_status==='extracted'?'':`<label><input type="checkbox" name="skip" value="${e(d.id)}"> Skip unreadable file</label>`}</div>`).join('')}<label>Add or retry files<input name="files" type="file" multiple></label><label>Files that could not upload<input name="failed_uploads" placeholder="One filename per line"></label><label class="goal-check"><input type="checkbox" name="continue_without_failed" value="1">Continue without the listed failed or skipped files</label><button class="button button-primary" type="submit">Use these documents</button>${errorLine}</form></section>`:''}
-    ${preparation?.status==='fallback'?`<div class="brief-preparation-error" role="status"><strong>The last preparation did not produce a usable brief.</strong><p>${String(preparation.error||'').includes('response budget')?'The AI reached its response limit before finishing. ':''}Your request and usage are saved. Nothing was applied and no retry starts automatically.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||preparation.result?.notice||'Review the current setup before another deliberate attempt.')}</p></section></div>`:''}
+    ${preparation?.status==='fallback'?`<div class="brief-preparation-error" role="status"><strong>The last preparation did not produce a usable brief.</strong><p>${String(preparation.error||'').includes('response budget')?'The AI reached its response limit before finishing. ':''}Your request and usage are saved. Nothing was applied and no retry starts automatically.</p><section class="brief-review-data"><h4>Preparation details</h4><p>${e(preparation.error||preparation.result?.notice||'Review the current setup before another deliberate attempt.')}</p></section><div class="chat-caption">${preparationMetadata(preparation)}</div></div>`:''}
     ${['fallback','stale'].includes(preparation?.status)&&!stopped&&!paused&&!g.pending_preparation?`<div class="brief-inline-choices"><button type="button" class="button button-secondary" data-goal-action="review-prepare">Review another attempt</button><button type="button" class="text-button" data-goal-action="add-fact">Shape it myself</button></div>`:''}
     ${confirmation(g,data.requirements?.requirements||[],candidates,stopped||paused||g.permissions?.can_control===false,data.active_requirement_version)}
     ${q?`<section class="goal-decision"><h3>${e(q.text)}</h3><section class="brief-review-data"><h4>Why this detail?</h4><p>${e(q.reason)}</p></section><small>Needed to ${q.blocks.map(a=>e(actions[a]||a.replaceAll('_',' '))).join(' · ')}.</small><form id="goal-answer-form" data-question="${e(q.id)}" data-version="${q.version}"><label class="sr-only" for="goal-answer">Your answer</label><textarea id="goal-answer" name="answer" rows="2" required maxlength="2000" placeholder="Your answer…" ${stopped?'disabled':''}></textarea><div class="goal-form-actions"><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Save answer</button>${q.deferrable?`<button class="text-button" type="submit" name="defer" value="1" formnovalidate ${stopped?'disabled':''}>Not decided</button>`:''}</div>${errorLine}</form></section>`:''}
-    <section class="goal-conversation" aria-label="Case conversation">${visibleConversations.map(({statement,turn})=>`${message(chatText(statement.body),{buyer:true,key:statement.id})}${turn?message(replyBody(turn),{key:turn.id,status:turn.error?'error':'',metadata:`${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes</button>`:''}`}):''}`).join('')}</section>
+    <section class="goal-conversation" aria-label="Case conversation">${visibleConversations.map(({statement,turn})=>`${message(chatText(statement.body),{buyer:true,key:statement.id})}${turn?message(replyBody(data,turn),{key:turn.id,status:turn.error?'error':'',metadata:`${turn.status!=='pending'?replyMetadata(turn):''}${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes</button>`:''}`}):''}`).join('')}</section>
     ${prepared&&pending&&!stopped&&!paused?renderBriefAiStep(data,'agent_conversation',pending):''}
     <div class="brief-chat-working" role="status" aria-live="polite" hidden></div>
     </div><form id="goal-chat-form" class="goal-composer agent-composer-dock"><label class="sr-only" for="goal-message">Message Sourcing Brief Agent</label>${renderChatInput({id:'goal-message',placeholder:'Message Sourcing Brief Agent…',disabled:stopped||paused})}<span class="brief-inline-help">Enter to send · Shift+Enter for a new line</span>${errorLine}</form></section></div>`;

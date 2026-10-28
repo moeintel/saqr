@@ -1,0 +1,44 @@
+{
+  "focused": {
+    "command": "cd backend && uv run pytest ../tests/unit/test_brief_preparation_json.py ../tests/unit/test_brief_preparation_bound.py ../tests/unit/test_goal_first_ifm_transport.py ../tests/unit/test_brief_records.py ../tests/integration/test_goal_first_intake.py ../tests/integration/test_accounted_model_service.py -q",
+    "exit_code": 0,
+    "passed": 141,
+    "duration_seconds": 24.01,
+    "warnings": 1,
+    "warning": "Existing Starlette httpx test-client deprecation"
+  },
+  "new_test_cases": 19,
+  "scoped_diff_check": {
+    "exit_code": 0,
+    "paths": [
+      "backend/src/saqr/workflows/goal_first.py",
+      "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "tests/unit/test_brief_preparation_bound.py",
+      "tests/unit/test_goal_first_ifm_transport.py",
+      "tests/unit/test_brief_preparation_json.py"
+    ]
+  },
+  "python_parse": {
+    "passed": true,
+    "files": 5
+  },
+  "predecessor_hashes": {
+    "files": 4,
+    "matched": true
+  },
+  "review": {
+    "source_lines_changed": 3,
+    "ifm_preparation_output_tokens": 32768,
+    "generic_replay_preparation_output_tokens": 4096,
+    "timeout_seconds": 120,
+    "reasoning_effort": "low",
+    "legacy_v4_v5_records_unchanged": true,
+    "advisory_v3_unchanged": true,
+    "generic_v4_unchanged": true,
+    "terminal_usage_before_validation": true,
+    "native_usage_and_receipt_preserved_on_malformed_response": true,
+    "no_automatic_retry": true
+  },
+  "intermediate_check_correction": "The first 140-case edition passed. An added native-custody assertion incorrectly expected API-only goal_first enrichment from repository.get_case_view; switched the test to WorkingBrief.projection. Final complete 141-case edition passed with no source correction.",
+  "operations": "No native/runtime/provider/browser/restart/live action was performed by this agent"
+}

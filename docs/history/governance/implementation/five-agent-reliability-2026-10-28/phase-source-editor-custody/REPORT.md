@@ -1,0 +1,13 @@
+# Source and editor custody
+
+Completed the bounded frontend corrections. The Brief AI-status pill now refuses to replace any mounted editable fact, limits or approval form. Its existing read-only status view remains available over an unsent chat draft; Back retains the same parked wording and files. No case edit, checkbox value, control or native permission is changed by reading status.
+
+Document source reads retain the existing one native API request per click. Publication and error display are bound to the captured case ID, navigation epoch, exact requested document ID, current projected document and a content-free source intent. Missing/near-match/unavailable sources are refused; mismatched returned IDs never render. A late result/error after case or route navigation, source removal, a newer source request/opening, or Back cannot replace the user's current work. Native API permission checks remain authoritative; no extra probe, inferred access or retry was added.
+
+The same content-free intent is retired by explicit generic and Research source openings/closures and the existing Brief fixed-view open/close boundary. This central Brief hook also prevents an older document read from replacing later AI status, case details or editing views. Passive focus=false refresh preserves the original intent and return position. No new view, dialog, popout, expander, layer, theme or source content storage was added. The broad button-only event delegation remains unchanged.
+
+Before-fix deferred tests reproduced two same-case source replacement failures, three Source Z → pending document A → Back reopening failures, and two later Brief read-only-view replacement failures. Exact intermediate source predecessors and failing-test proof logs are preserved alongside the original phase predecessor. All those tests pass after the changes.
+
+Verification: 27 new behavior tests; 123 focused tests; all 957 web tests; syntax and build pass. The final combined build includes the documentation agent's frozen current guide, with exact source/dist hash equality for app, goal-first and guide-content. Native browser verification remains with root. The current failed advisory error copy was audited separately: it retains one exact diagnostic in the failed chat reply and truthful attention/work-state labels; no error-copy redesign was introduced.
+
+For actual active-form testing, the standard Command agent canvas deliberately hides its nested AI pill. Use Cases → select the same case → Review brief → Case details → Edit working limits → enter an unsaved Reason → AI assistance set up. The form and reason should remain with the save-or-close notice; cancel afterward without saving.

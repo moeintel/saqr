@@ -1,0 +1,245 @@
+--- before/web/src/app.js
++++ web/src/app.js
+@@ -721,7 +721,7 @@
+       const readiness=stage==='research'?state.current.research_assistance:state.current.ai_assistance;
+       if(readiness?.can_send!==true){
+         const composer=$(stage==='research'?'research-prepare-form':'agent-conversation-form');
+-        if(composer){composer.elements.message.value=message;composer.dataset.unsaved='true';state.dirty=true;sizeChatInput(composer.elements.message);}
++        if(composer){composer.elements.message.value=message;adoptComposerDraft(composer,state.dirty||composerOtherEdits(composer));sizeChatInput(composer.elements.message);}
+         toast('Task saved. Review AI setup before sending; your wording is kept.');return;
+       }
+       firstRequestKey=crypto.randomUUID();
+@@ -740,7 +740,7 @@
+       if(createdId&&state.current?.id===createdId&&state.page==='case'){
+         await refreshCurrent().catch(()=>{});
+         const composer=$(stage==='research'?'research-prepare-form':'agent-conversation-form');
+-        if(composer){composer.elements.message.value=message;composer.dataset.unsaved='true';if(firstRequestKey)composer.dataset.requestKey=firstRequestKey;state.dirty=true;sizeChatInput(composer.elements.message);}
++        if(composer){composer.elements.message.value=message;adoptComposerDraft(composer,state.dirty||composerOtherEdits(composer));if(firstRequestKey)composer.dataset.requestKey=firstRequestKey;sizeChatInput(composer.elements.message);}
+       }
+       showError(error,form.isConnected?form:null);
+     }).finally(()=>{state.busy=false;clearResearchPending();if(button.isConnected)button.disabled=false;});
+@@ -2121,12 +2121,49 @@
+ }
+ 
+ function workScroll(id) {const root=$(id);return root?.querySelector?.('.sheet-viewport')||root;}
++const composerEdits=new WeakMap();
++const chatComposerIds=new Set(['goal-chat-form','agent-conversation-form','research-prepare-form']);
++function composerHasUnsavedInput(form) {
++  const message=form.elements.message;
++  if(message.value.trim())return true;
++  return [...form.querySelectorAll('input,textarea,select')].some(field=>{
++    if(field===message||['hidden','button','submit','reset'].includes(field.type))return false;
++    if(field.type==='file')return Boolean(field.files?.length);
++    if(['checkbox','radio'].includes(field.type))return field.checked!==field.defaultChecked;
++    return typeof field.defaultValue!=='string'||field.value!==field.defaultValue;
++  });
++}
++function composerOtherEdits(form) {
++  return [...$('tab-content').querySelectorAll('[data-unsaved="true"]')].some(node=>node!==form)
++    || Boolean($('goal-case-editor')?.hidden===false&&$('goal-case-editor').querySelector('form'))
++    || Boolean(state.directory?.editing);
++}
++function adoptComposerDraft(form,otherDirty=false) {
++  if(!chatComposerIds.has(form?.id)||!form.elements?.message)return;
++  if(composerHasUnsavedInput(form)){
++    form.dataset.unsaved='true';composerEdits.set(form,{epoch:state.editEpoch,otherDirty:Boolean(otherDirty)});state.dirty=true;
++  }else {delete form.dataset.unsaved;if(otherDirty)state.dirty=true;}
++}
++function markComposerUnsaved(form) {
++  if(!chatComposerIds.has(form?.id)||!form.elements?.message)return false;
++  const prior=composerEdits.get(form),ownsDirty=Boolean(state.dirty&&prior?.epoch===state.editEpoch&&!prior.otherDirty);
++  const otherDirty=state.dirty&&!ownsDirty;
++  state.editEpoch+=1;
++  if(composerHasUnsavedInput(form)){
++    form.dataset.unsaved='true';composerEdits.set(form,{epoch:state.editEpoch,otherDirty});state.dirty=true;
++  }else {
++    delete form.dataset.unsaved;
++    if(ownsDirty&&!composerOtherEdits(form))state.dirty=false;
++    composerEdits.delete(form);
++  }
++  return true;
++}
+ let sourceReturnTop=0,researchReturnTop=0,sourceReturnPageY=0,researchReturnPageY=0;
+ function captureView() {
+   const active = document.activeElement;
+   return {
+     scrollY: window.scrollY,
+-    conversationDrafts: ['agent-conversation-form','research-prepare-form'].map(id=>$(id)).filter(form=>form?.elements?.message).map(form=>({id:form.id,message:form.elements.message.value,requestKey:form.dataset.requestKey,unsaved:form.dataset.unsaved,limits:Object.fromEntries(['max_requests','minutes'].filter(name=>form.elements[name]).map(name=>[name,form.elements[name].value]))})),
++    conversationDrafts: ['agent-conversation-form','research-prepare-form'].map(id=>$(id)).filter(form=>form?.elements?.message).map(form=>({id:form.id,message:form.elements.message.value,requestKey:form.dataset.requestKey,unsaved:form.dataset.unsaved,otherDirty:composerOtherEdits(form)||Boolean(state.dirty&&(!composerEdits.has(form)||composerEdits.get(form).epoch!==state.editEpoch||composerEdits.get(form).otherDirty)),limits:Object.fromEntries(['max_requests','minutes'].filter(name=>form.elements[name]).map(name=>[name,form.elements[name].value]))})),
+     researchScroll: $('research-conversation-scroll') ? {
+       top:$('research-conversation-scroll').scrollTop,
+       bottom:$('research-conversation-scroll').scrollHeight-$('research-conversation-scroll').scrollTop-$('research-conversation-scroll').clientHeight<48,
+@@ -2153,7 +2190,7 @@
+     const form=$(draft.id);if(!form)continue;form.elements.message.value=draft.message;
+     for(const [name,value] of Object.entries(draft.limits||{}))if(form.elements[name])form.elements[name].value=value;
+     if(draft.requestKey)form.dataset.requestKey=draft.requestKey;
+-    if(draft.unsaved)form.dataset.unsaved=draft.unsaved;sizeChatInput(form.elements.message);
++    if(draft.unsaved)adoptComposerDraft(form,draft.otherDirty);sizeChatInput(form.elements.message);
+   }
+   for(const node of $("tab-content").querySelectorAll("[data-research-select]")) node.checked = view.researchSelected?.includes(node.dataset.researchSelect) || false;
+   updateResearchSelection();
+@@ -2955,6 +2992,7 @@
+     sizeChatInput(event.target);
+     if (event.target.readOnly || event.target.matches("[data-research-select]") || event.target.closest('#goal-ai-form,#goal-ai-editor-form')) return;
+     const editor = event.target.closest("form,[data-draft],[data-generation]");
++    if(markComposerUnsaved(editor))return;
+     if (editor) editor.dataset.unsaved = "true";
+     state.editEpoch += 1;
+     state.dirty = true;
+--- before/web/tests/agent-navigation.test.js
++++ web/tests/agent-navigation.test.js
+@@ -75,11 +75,11 @@
+ 
+ test('active goal-first entry preserves each specialist direct task without redirecting to Brief or sending before permission',async()=>{
+  for(const {stage} of AGENTS.filter(a=>a.stage!=='brief')){
+-  const sent=[],message='Please help with this specialist task.',field={value:''},composer={elements:{message:field},dataset:{}},nodes={'research-prepare-form':composer,'agent-conversation-form':composer};
++  const sent=[],message='Please help with this specialist task.',field={value:'',defaultValue:'',type:'textarea'},composer={id:stage==='research'?'research-prepare-form':'agent-conversation-form',elements:{message:field},dataset:{},querySelectorAll:()=>[field]},nodes={'research-prepare-form':composer,'agent-conversation-form':composer,'tab-content':{querySelectorAll:()=>[]}};
+   const c=harness(nodes,{FormData:class{constructor(f){this.f=f;}get(k){return this.f.values[k];}},api:{createCase:async payload=>{sent.push(payload);return{id:'created'};},converse:()=>{throw Error('No provider permission');},prepareResearch:()=>{throw Error('No provider permission');}}});
+   vm.runInContext("openCase=async(id,tab)=>{state.current={id,ai_assistance:{can_send:false},research_assistance:{can_send:false}};state.page='case';state.tab=tab;};goalFirst={start:()=>{throw Error('Must not redirect specialist task to Brief');}};toast=()=>{};sizeChatInput=()=>{};clearResearchPending=()=>{};showError=e=>{throw e;};",c);
+   c.h.state.health={goal_first_entry:true};const button={isConnected:true,disabled:false};await c.h.startAgentTask({dataset:{agent:stage},values:{description:message},reset(){}},button);
+-  assert.equal(sent.length,1);assert.equal(sent[0].entry_agent,stage);assert.equal(sent[0].mandate.purchase_authority,false);assert.equal(c.h.state.tab,'agent-'+stage);assert.equal(field.value,message);assert.equal(c.h.state.busy,false);assert.equal(button.disabled,false);
++  assert.equal(sent.length,1);assert.equal(sent[0].entry_agent,stage);assert.equal(sent[0].mandate.purchase_authority,false);assert.equal(c.h.state.tab,'agent-'+stage);assert.equal(field.value,message);assert.equal(c.h.state.dirty,true);assert.equal(composer.dataset.unsaved,'true');assert.equal(c.h.state.busy,false);assert.equal(button.disabled,false);
+  }
+ });
+ 
+--- /dev/null
++++ web/tests/empty-composer-drafts.test.js
+@@ -0,0 +1,138 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import vm from 'node:vm';
++import {bindGoalFirst} from '../src/cases/goal-first.js';
++
++const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
++const source=app.replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
++const mark=app.slice(app.indexOf('  const markUnsaved = (event) => {'),app.indexOf('  $("tab-content").addEventListener("input", markUnsaved);'));
++
++function composer(id='goal-chat-form',extras=[]){
++  const message={name:'message',id:'draft-message',type:'textarea',value:'',defaultValue:'',readOnly:false,matches:()=>false},controls=[message,...extras];
++  const form={id,dataset:{},elements:{message},querySelectorAll:()=>controls};
++  for(const field of extras)if(field.name)form.elements[field.name]=field;
++  for(const field of controls){field.closest=selector=>selector==='#goal-ai-form,#goal-ai-editor-form'?null:form;field.matches??=()=>false;}
++  return form;
++}
++function harness(id='goal-chat-form',extras=[]){
++  const form=composer(id,extras),forms=[form],notices=[],confirmations=[];
++  const tab={querySelectorAll:s=>s.includes('data-unsaved')?forms.filter(f=>f.dataset.unsaved==='true'):[],querySelector:()=>null};
++  const nodes={'tab-content':tab,'settings-dialog':{open:false},[id]:form};
++  const document={getElementById:id=>nodes[id],activeElement:null};
++  const window={scrollY:0,scrollTo(){},confirm:text=>(confirmations.push(text),false)};
++  const context=vm.createContext({document,window,history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],sizeChatInput(){},updateResearchSelection(){}});
++  vm.runInContext(source+'\n'+mark+'\nthis.h={state,mark:markUnsaved,markComposerUnsaved,adoptComposerDraft,captureView,restoreView,canNavigate,openAgentConversations};',context);
++  // Replace rendering only; execute the real unsaved/navigation guard.
++  context.notices=notices;
++  vm.runInContext("toast=message=>notices.push(message);saveAgentStartDraft=()=>{};foldAgentWorkspace=async()=>null;showPage=page=>state.page=page;renderDeskAgent=()=>{};updateUrl=()=>{};focusAgentWorkspace=()=>{};updateResearchSelection=()=>{};",context);
++  context.h.state.current={id:'case-one',goal_first:{}};context.h.state.page='case';context.h.state.deskAgent='brief';
++  const input=(value,field=form.elements.message)=>{field.value=value;context.h.mark({target:field});};
++  return {...context.h,context,form,forms,nodes,document,window,notices,confirmations,input};
++}
++
++for(const id of ['goal-chat-form','agent-conversation-form','research-prepare-form'])test(`${id}: type then clear permits real role navigation without an unsaved confirmation`,async()=>{
++  const h=harness(id);h.input('A real unsent message');assert.equal(h.state.dirty,true);assert.equal(h.form.dataset.unsaved,'true');
++  assert.equal(h.canNavigate(),false);assert.equal(h.confirmations.length,1);
++  h.input('');assert.equal(h.state.dirty,false);assert.equal(h.form.dataset.unsaved,undefined);
++  await h.openAgentConversations('research');assert.equal(h.state.deskAgent,'research');assert.equal(h.confirmations.length,1);assert.equal(h.state.page,'desk');
++});
++
++test('whitespace-only chat input has no new dirty contribution',()=>{
++  const h=harness();h.input(' \n  ');assert.equal(h.state.dirty,false);assert.equal(h.form.dataset.unsaved,undefined);assert.equal(h.canNavigate(),true);
++});
++
++test('clearing text retains attachments until the actual file selection is also cleared',()=>{
++  const file={name:'files',type:'file',files:[{name:'unsent.txt'}]},h=harness('goal-chat-form',[file]);
++  h.input('Buyer note');h.input('');assert.equal(h.state.dirty,true);assert.equal(h.form.dataset.unsaved,'true');assert.equal(h.canNavigate(),false);
++  file.files=[];h.mark({target:file});assert.equal(h.state.dirty,false);assert.equal(h.form.dataset.unsaved,undefined);
++});
++
++for(const name of ['max_requests','minutes'])test(`Research clearing text retains changed ${name} and only its actual reversal releases that contribution`,()=>{
++  const limit={name,type:'number',value:'4',defaultValue:'4'},h=harness('research-prepare-form',[limit]);
++  h.input('Research message');h.input('8',limit);h.input('');assert.equal(h.state.dirty,true);assert.equal(h.form.dataset.unsaved,'true');
++  assert.equal(h.canNavigate(),false);h.input('4',limit);assert.equal(h.state.dirty,false);assert.equal(h.form.dataset.unsaved,undefined);
++});
++
++test('unchanged rendered Research limits do not keep an emptied composer dirty',()=>{
++  const h=harness('research-prepare-form',[{name:'max_requests',type:'number',value:'4',defaultValue:'4'},{name:'minutes',type:'number',value:'15',defaultValue:'15'}]);
++  h.input('A question');h.input('');assert.equal(h.state.dirty,false);assert.equal(h.canNavigate(),true);
++});
++
++test('a genuine intervening edit in another form keeps its dirty hold and blocks role navigation',async()=>{
++  const h=harness(),other=composer('requirements-form');h.forms.push(other);h.nodes[other.id]=other;
++  h.input('Buyer note');other.elements.message.value='A changed requirement';h.mark({target:other.elements.message});
++  h.input('');assert.equal(h.form.dataset.unsaved,undefined);assert.equal(other.dataset.unsaved,'true');assert.equal(h.state.dirty,true);
++  await h.openAgentConversations('research');assert.equal(h.state.deskAgent,'brief');assert.equal(h.confirmations.length,1);
++});
++
++test('a pre-existing unowned dirty hold is never cleared by an empty composer',()=>{
++  const h=harness();h.state.dirty=true;h.input('Draft');h.input('');assert.equal(h.state.dirty,true);assert.equal(h.canNavigate(),false);
++});
++
++test('a newer genuine edit epoch keeps its dirty hold even without another remaining DOM marker',()=>{
++  const h=harness(),other=composer('requirements-form');h.forms.push(other);
++  h.input('Draft');other.elements.message.value='Another edit';h.mark({target:other.elements.message});delete other.dataset.unsaved;
++  h.input('');assert.equal(h.state.dirty,true);assert.equal(h.canNavigate(),false);
++});
++
++test('an active unmarked fact or approval editor remains protected even when its composer is emptied',()=>{
++  const h=harness();h.input('Draft');h.nodes['goal-case-editor']={hidden:false,querySelector:()=>({id:'goal-fact-form'})};
++  h.input('');assert.equal(h.state.dirty,true);assert.equal(h.canNavigate(),false);
++});
++
++test('unsupported forms keep their existing unsaved behavior after their text is cleared',()=>{
++  const h=harness('requirements-form');h.input('Changed rule');h.input('');assert.equal(h.state.dirty,true);assert.equal(h.form.dataset.unsaved,'true');
++});
++
++test('a failed restored conversation draft preserves its text/request identity and can later be deliberately emptied',()=>{
++  const h=harness('agent-conversation-form');h.form.elements.message.value='Retained message after failure';h.form.dataset.requestKey='original-request';h.adoptComposerDraft(h.form,false);
++  const view=h.captureView(),replacement=composer('agent-conversation-form');h.nodes[replacement.id]=replacement;h.forms.splice(0,1,replacement);h.state.dirty=false;
++  h.restoreView(view);assert.equal(replacement.elements.message.value,'Retained message after failure');assert.equal(replacement.dataset.requestKey,'original-request');assert.equal(replacement.dataset.unsaved,'true');assert.equal(h.state.dirty,true);
++  replacement.elements.message.value='';h.mark({target:replacement.elements.message});assert.equal(h.state.dirty,false);assert.equal(replacement.dataset.unsaved,undefined);
++});
++
++test('restoration preserves the ownership boundary of a draft captured alongside unrelated edits',()=>{
++  const h=harness('agent-conversation-form'),other=composer('requirements-form');h.forms.push(other);
++  h.input('Retained message');other.elements.message.value='Unrelated requirement';h.mark({target:other.elements.message});
++  const view=h.captureView(),replacement=composer('agent-conversation-form');h.nodes[replacement.id]=replacement;h.forms.splice(0,h.forms.length,replacement);h.state.dirty=false;
++  h.restoreView(view);replacement.elements.message.value='';h.mark({target:replacement.elements.message});assert.equal(h.state.dirty,true);assert.equal(h.canNavigate(),false);
++});
++
++test('a pending text reply keeps the changed Research limits protected through a passive remount',()=>{
++  const max={name:'max_requests',type:'number',value:'4',defaultValue:'4'},h=harness('research-prepare-form',[max]);
++  h.input('Research note');h.input('8',max);const view=h.captureView();
++  const replacement=composer('research-prepare-form',[{name:'max_requests',type:'number',value:'4',defaultValue:'4'}]);h.nodes[replacement.id]=replacement;h.forms.splice(0,1,replacement);h.state.dirty=false;
++  h.restoreView(view);assert.equal(replacement.elements.max_requests.value,'8');replacement.elements.message.value='';h.mark({target:replacement.elements.message});assert.equal(h.state.dirty,true);assert.equal(h.canNavigate(),false);
++});
++
++test('real Brief source inspection and Back between typing and clearing preserve the composer ownership',async t=>{
++  const h=harness(),previousDocument=globalThis.document,previousWindow=globalThis.window;t.after(()=>{globalThis.document=previousDocument;globalThis.window=previousWindow;});
++  const thread={hidden:false,scrollTop:75,scrollHeight:900,clientHeight:200,after(){}},editorForm={},back={setAttribute(){}},nav={setAttribute(){},removeAttribute(){}};
++  const main={dataset:{},querySelector:s=>s==='#goal-thread-scroll'?thread:s==='#goal-chat-form'?h.form:null,querySelectorAll:()=>[h.form,editorForm],closest:()=>({querySelector:()=>nav})};
++  const editor={hidden:true,innerHTML:'',setAttribute(){},addEventListener(){},focus(){},closest:()=>main,contains:node=>node===editorForm,
++    querySelector(s){return s==='form'?(this.innerHTML.includes('<form')?editorForm:null):s==='header [data-goal-editor-close]'?back:null;}};
++  h.nodes['goal-case-editor']=editor;h.document.createElement=()=>editor;h.document.activeElement={isConnected:true,focus(){}};h.document.querySelector=s=>s==='[data-goal-workspace] .goal-main'?main:s==='[data-goal-action="details"]'?nav:null;
++  globalThis.document=h.document;globalThis.window=h.window;
++  const controller=bindGoalFirst({api:new Proxy({},{get(){throw Error('Read-only source inspection cannot dispatch a native request');}}),getCase:()=>h.state.current,isDirty:()=>h.state.dirty,isBusy:()=>false,notice:message=>h.notices.push(message),onEditing:editable=>{if(editable){h.state.dirty=true;h.state.editEpoch++;}}});
++  h.input('Unsent source-review note');
++  for(let index=0;index<3;index++){controller.inspectSource('<h2>Exact retained source</h2>',h.document.activeElement);controller.closeEditor();assert.equal(h.form.elements.message.value,'Unsent source-review note');}
++  h.input('');assert.equal(h.state.dirty,false);await h.openAgentConversations('research');assert.equal(h.state.deskAgent,'research');assert.deepEqual(h.confirmations,[]);
++});
++
++test('existing read-only, source-selection and exact AI-consent field exclusions stay untouched',()=>{
++  const h=harness();
++  for(const target of [{readOnly:true},{matches:()=>true},{matches:()=>false,closest:()=>({id:'goal-ai-editor-form'})}]){
++    target.matches??=()=>false;target.closest??=()=>null;h.mark({target});
++  }
++  assert.equal(h.state.dirty,false);assert.equal(h.state.editEpoch,0);
++});
++
++test('the real reload guard prompts for a nonempty draft and stays quiet after its deliberate removal',()=>{
++  const h=harness();let unload;
++  h.window.addEventListener=(name,handler)=>{assert.equal(name,'beforeunload');unload=handler;};
++  const start=app.indexOf('  window.addEventListener("beforeunload"'),end=app.indexOf('\n',start);
++  vm.runInContext(app.slice(start,end),h.context);let prevented=0;
++  h.input('Retained draft');const first={preventDefault(){prevented++;}};unload(first);assert.equal(prevented,1);assert.equal(first.returnValue,'');
++  h.input('');const second={preventDefault(){prevented++;}};unload(second);assert.equal(prevented,1);assert.equal(second.returnValue,undefined);
++});

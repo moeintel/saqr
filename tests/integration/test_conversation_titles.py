@@ -39,7 +39,7 @@ def test_first_success_titles_each_agent_once_without_an_extra_model_call(reposi
     assert saved['status'] == 'succeeded'
     assert len(model.calls) == 1
     request = model.calls[0]
-    assert request.prompt_version == 'agent-conversation-v3-title-v1'
+    assert request.prompt_version == 'agent-conversation-v7-title-v1'
     assert 'Rephrase the intent rather than copying or truncating' in request.prompt
     assert 'Keep important quantities and product names accurate' in request.prompt
     assert json.loads(request.prompt.split('\n', 1)[1])['buyer_message'] == MESSAGE
@@ -114,7 +114,7 @@ def test_research_first_intake_titles_once_and_keeps_the_original_request(client
     assert saved['research']['state']['conversation'][0]['text'] == MESSAGE
     assert saved['requirements'] == created.json()['requirements']
     assert len(model.calls) == 1
-    assert model.calls[0].prompt_version == 'research-intake-v2-fact-roles-title-v1'
+    assert model.calls[0].prompt_version == 'research-intake-v5-fact-roles-title-v1'
     duplicate = client.post(base+'/agents/research/prepare', json={'message': MESSAGE, 'request_key': 'research-title'})
     assert duplicate.status_code == 200
     assert len(model.calls) == 1

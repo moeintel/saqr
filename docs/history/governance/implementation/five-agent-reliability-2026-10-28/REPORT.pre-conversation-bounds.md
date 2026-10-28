@@ -1,0 +1,9 @@
+# Five-agent reliability successor · 28 October 2026
+
+The source repairs and backed-up local activation are complete. Final source checks passed: **2,348 backend and 930 web tests**, syntax/build and 25 documentation checks. Runtime **150** is accepting, configuration12/schema034 unchanged, with all160 backend/configuration source pins verified and all live-action gates disabled.
+
+The diagnostic chair case PR-042 completed Brief preparation and its advisory reply with reported usage. Its Research output-limit failure and Qualification terminal HTTP400 failure are preserved. Native completion evidence and genuine owner exit released only the blocked execution capacity; all226 prior model rows,259 budget rows,188 receipt files and42unknown-usage rows remain exact, including the full14,552-unit reservation. Research correctly refused a later interpretation before dispatch because the two native uncertain budget reservations remain unresolved. This case is not complete.
+
+The independent fresh-case verification is now running in Codex using a different fictional six-whiteboard purchase. Its six-call ceiling uses only the remaining half of the original twelve-call envelope. It has its own first-message Brief creation and native data/task approvals; nothing was transferred from the diagnostic case. No successful five-agent result is claimed yet.
+
+Brief citation inspection now stays in the existing canvas and retains a draft on Back. The real browser check also exposed and repaired empty chat drafts remaining incorrectly marked as unsaved; attachments, changed Research limits and other edits remain protected. Exact phase predecessors, diffs, tests and independent reviews are retained in this repository checkpoint. No provider support contact, source collection, supplier message, purchase, private external sharing or deployment occurred.

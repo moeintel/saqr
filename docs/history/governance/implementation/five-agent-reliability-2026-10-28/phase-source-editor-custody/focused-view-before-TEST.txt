@@ -1,0 +1,213 @@
+TAP version 13
+# Subtest: a current exact projected document opens through the existing inspector after one native API read
+ok 1 - a current exact projected document opens through the existing inspector after one native API read
+  ---
+  duration_ms: 1.285583
+  type: 'test'
+  ...
+# Subtest: a document success after case cannot publish into the current view
+ok 2 - a document success after case cannot publish into the current view
+  ---
+  duration_ms: 0.301375
+  type: 'test'
+  ...
+# Subtest: a document success after route cannot publish into the current view
+ok 3 - a document success after route cannot publish into the current view
+  ---
+  duration_ms: 0.222584
+  type: 'test'
+  ...
+# Subtest: a document success after removed-document cannot publish into the current view
+ok 4 - a document success after removed-document cannot publish into the current view
+  ---
+  duration_ms: 0.267541
+  type: 'test'
+  ...
+# Subtest: a document error after case cannot replace the new view's error state
+ok 5 - a document error after case cannot replace the new view's error state
+  ---
+  duration_ms: 0.244667
+  type: 'test'
+  ...
+# Subtest: a document error after route cannot replace the new view's error state
+ok 6 - a document error after route cannot replace the new view's error state
+  ---
+  duration_ms: 0.199625
+  type: 'test'
+  ...
+# Subtest: a document error after removed-document cannot replace the new view's error state
+ok 7 - a document error after removed-document cannot replace the new view's error state
+  ---
+  duration_ms: 0.265208
+  type: 'test'
+  ...
+# Subtest: a current native permission failure remains visible without opening document content
+ok 8 - a current native permission failure remains visible without opening document content
+  ---
+  duration_ms: 0.2245
+  type: 'test'
+  ...
+# Subtest: a missing or mismatched returned document identity is rejected (document-onex)
+ok 9 - a missing or mismatched returned document identity is rejected (document-onex)
+  ---
+  duration_ms: 0.470209
+  type: 'test'
+  ...
+# Subtest: a missing or mismatched returned document identity is rejected (null)
+ok 10 - a missing or mismatched returned document identity is rejected (null)
+  ---
+  duration_ms: 0.398333
+  type: 'test'
+  ...
+# Subtest: an unavailable, near-match or absent-case source is refused before any API request
+ok 11 - an unavailable, near-match or absent-case source is refused before any API request
+  ---
+  duration_ms: 0.522833
+  type: 'test'
+  ...
+# Subtest: a slower document A cannot replace the later chosen document B in the same case and route
+ok 12 - a slower document A cannot replace the later chosen document B in the same case and route
+  ---
+  duration_ms: 0.216875
+  type: 'test'
+  ...
+# Subtest: a newly opened synchronous source supersedes a pending document read without an extra API request
+ok 13 - a newly opened synchronous source supersedes a pending document read without an extra API request
+  ---
+  duration_ms: 0.230708
+  type: 'test'
+  ...
+# Subtest: an old document error stays silent after the user chooses a different current source
+ok 14 - an old document error stays silent after the user chooses a different current source
+  ---
+  duration_ms: 0.17975
+  type: 'test'
+  ...
+# Subtest: a passive source refresh preserves a still-current pending document intent
+ok 15 - a passive source refresh preserves a still-current pending document intent
+  ---
+  duration_ms: 0.187791
+  type: 'test'
+  ...
+# Subtest: a real Research source opening supersedes an earlier pending document without changing case or route
+ok 16 - a real Research source opening supersedes an earlier pending document without changing case or route
+  ---
+  duration_ms: 0.852625
+  type: 'test'
+  ...
+# Subtest: Back from the generic source view retires a pending same-case document instead of reopening the view
+ok 17 - Back from the generic source view retires a pending same-case document instead of reopening the view
+  ---
+  duration_ms: 0.411375
+  type: 'test'
+  ...
+# Subtest: Back from a Research source retires a pending same-case document
+ok 18 - Back from a Research source retires a pending same-case document
+  ---
+  duration_ms: 0.378167
+  type: 'test'
+  ...
+# Subtest: AI status cannot overwrite a mounted limits form or its draft/checkbox
+ok 19 - AI status cannot overwrite a mounted limits form or its draft/checkbox
+  ---
+  duration_ms: 1.527833
+  type: 'test'
+  ...
+# Subtest: AI status cannot overwrite a mounted fact form or its draft/checkbox
+ok 20 - AI status cannot overwrite a mounted fact form or its draft/checkbox
+  ---
+  duration_ms: 0.255208
+  type: 'test'
+  ...
+# Subtest: AI status cannot overwrite a mounted AI-permission form or its draft/checkbox
+ok 21 - AI status cannot overwrite a mounted AI-permission form or its draft/checkbox
+  ---
+  duration_ms: 0.168792
+  type: 'test'
+  ...
+# Subtest: AI status protects its mounted editor form even if an external dirty flag was lost
+ok 22 - AI status protects its mounted editor form even if an external dirty flag was lost
+  ---
+  duration_ms: 0.146416
+  type: 'test'
+  ...
+# Subtest: read-only AI status still opens over an unsent chat draft and Back keeps its wording/files/dirty hold
+ok 23 - read-only AI status still opens over an unsent chat draft and Back keeps its wording/files/dirty hold
+  ---
+  duration_ms: 0.132708
+  type: 'test'
+  ...
+# Subtest: the existing Brief fact-source view supersedes a pending document through its content-free notification
+ok 24 - the existing Brief fact-source view supersedes a pending document through its content-free notification
+  ---
+  duration_ms: 0.307208
+  type: 'test'
+  ...
+# Subtest: Back from the Brief source view retires a pending document and preserves the parked chat
+ok 25 - Back from the Brief source view retires a pending document and preserves the parked chat
+  ---
+  duration_ms: 0.278417
+  type: 'test'
+  ...
+# Subtest: a later focused Brief ai-status view is not replaced by an earlier pending document
+not ok 26 - a later focused Brief ai-status view is not replaced by an earlier pending document
+  ---
+  duration_ms: 0.763459
+  type: 'test'
+  location: '/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/web/tests/source-editor-custody.test.js:155:45'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '<header><button type="button" class="text-button" data-goal-editor-close aria-label="Back to chat">← Back to chat</button></header><span class="eyebrow">SOURCE DOCUMENT</span><h2>Authored &lt;fixture&gt;</h2><p class="source-subtitle">Extraction state · extracted</p><div class="source-passage"><span class="eyebrow">EXTRACTED TEXT</span><pre class="document-text">Only &lt;fixture&gt; text &amp; no markup</pre></div><p class="small-note">Retained document hash · SHA-256 authored-fixture-hash</p>'
+    - '<header><h2>AI assistance</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close AI status">×</button></header><p>Current case setup</p><p>Each preparation or reply checks current data permission, allowance and runtime capacity. Review a pending request in the conversation to continue it.</p>'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: '<header><h2>AI assistance</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close AI status">×</button></header><p>Current case setup</p><p>Each preparation or reply checks current data permission, allowance and runtime capacity. Review a pending request in the conversation to continue it.</p>'
+  actual: '<header><button type="button" class="text-button" data-goal-editor-close aria-label="Back to chat">← Back to chat</button></header><span class="eyebrow">SOURCE DOCUMENT</span><h2>Authored &lt;fixture&gt;</h2><p class="source-subtitle">Extraction state · extracted</p><div class="source-passage"><span class="eyebrow">EXTRACTED TEXT</span><pre class="document-text">Only &lt;fixture&gt; text &amp; no markup</pre></div><p class="small-note">Retained document hash · SHA-256 authored-fixture-hash</p>'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/moe/Desktop/MoeIntel/02%20UNIVERSITY/Saqr/web/tests/source-editor-custody.test.js:158:50)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a later focused Brief details view is not replaced by an earlier pending document
+not ok 27 - a later focused Brief details view is not replaced by an earlier pending document
+  ---
+  duration_ms: 0.730625
+  type: 'test'
+  location: '/Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/web/tests/source-editor-custody.test.js:155:45'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + '<header><button type="button" class="text-button" data-goal-editor-close aria-label="Back to chat">← Back to chat</button></header><span class="eyebrow">SOURCE DOCUMENT</span><h2>Authored &lt;fixture&gt;</h2><p class="source-subtitle">Extraction state · extracted</p><div class="source-passage"><span class="eyebrow">EXTRACTED TEXT</span><pre class="document-text">Only &lt;fixture&gt; text &amp; no markup</pre></div><p class="small-note">Retained document hash · SHA-256 authored-fixture-hash</p>'
+    - '<header><h2>Brief &amp; case details</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close case details">×</button></header><div class="brief-details-body"><section><h3>Brief details &amp; sources</h3><dl class="goal-facts"><div><dt><button type="button" class="text-button" data-goal-fact="fact-one" aria-label="Edit Buyer context" >Buyer context</button><small></small></dt><dd>undefined</dd><dd><button type="button" class="text-button goal-source" data-goal-source="fact-one" aria-label="Source for Buyer context">Source</button></dd></div></dl><button class="text-button" type="button" data-goal-action="add-fact" >Add a fact or requirement</button><button type="button" class="text-button" data-goal-action="prepare" >Prepare a revised proposal</button></section>\n' +
+    -   '      <section><h3>Case controls</h3><p class="small-note"><strong>Saved · ready to shape</strong> Prepare the working brief or add a requirement directly.</p><dl class="goal-limits"><div><dt>Authority</dt><dd></dd></div><div><dt>Operating allowance</dt><dd>AED 0</dd></div><div><dt>Purchase budget</dt><dd>Not decided</dd></div></dl><div class="goal-form-actions"><button class="text-button" type="button" data-goal-action="limits" >Edit working limits</button><button class="text-button" type="button" data-goal-action="pause" disabled>Pause work</button><button class="text-button" type="button" data-goal-action="stop" >Stop case</button></div></section>\n' +
+    -   '      <section><h3>Continue sourcing</h3><p>Research is a separate next step. Review its scope and finite limits before it can start.</p><div class="goal-form-actions"><button type="button" class="text-button" data-goal-action="scope" >Review research scope</button><button type="button" class="text-button" data-goal-view="suppliers">Suppliers (0)</button><button type="button" class="text-button" data-goal-view="decision">Offers (0)</button><button type="button" class="text-button" data-goal-view="evidence">Evidence (0)</button></div><section class="brief-review-data"><h4>Your sourcing team</h4><nav class="goal-specialists" aria-label="Specialist tools for this case"><button type="button" class="text-button" data-goal-view="agent-brief">Sourcing Brief Agent</button><button type="button" class="text-button" data-goal-view="agent-research">Market Research Agent</button><button type="button" class="text-button" data-goal-view="agent-qualification">Qualification Agent</button><button type="button" class="text-button" data-goal-view="agent-outreach">Outreach &amp; Negotiation Agent</button><button type="button" class="text-button" data-goal-view="agent-comparison">Commercial Intelligence Agent</button></nav></section><section class="brief-review-data"><h4>Case history</h4><ol class="goal-history"></ol></section></section></div>'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: |-
+    <header><h2>Brief &amp; case details</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close case details">×</button></header><div class="brief-details-body"><section><h3>Brief details &amp; sources</h3><dl class="goal-facts"><div><dt><button type="button" class="text-button" data-goal-fact="fact-one" aria-label="Edit Buyer context" >Buyer context</button><small></small></dt><dd>undefined</dd><dd><button type="button" class="text-button goal-source" data-goal-source="fact-one" aria-label="Source for Buyer context">Source</button></dd></div></dl><button class="text-button" type="button" data-goal-action="add-fact" >Add a fact or requirement</button><button type="button" class="text-button" data-goal-action="prepare" >Prepare a revised proposal</button></section>
+          <section><h3>Case controls</h3><p class="small-note"><strong>Saved · ready to shape</strong> Prepare the working brief or add a requirement directly.</p><dl class="goal-limits"><div><dt>Authority</dt><dd></dd></div><div><dt>Operating allowance</dt><dd>AED 0</dd></div><div><dt>Purchase budget</dt><dd>Not decided</dd></div></dl><div class="goal-form-actions"><button class="text-button" type="button" data-goal-action="limits" >Edit working limits</button><button class="text-button" type="button" data-goal-action="pause" disabled>Pause work</button><button class="text-button" type="button" data-goal-action="stop" >Stop case</button></div></section>
+          <section><h3>Continue sourcing</h3><p>Research is a separate next step. Review its scope and finite limits before it can start.</p><div class="goal-form-actions"><button type="button" class="text-button" data-goal-action="scope" >Review research scope</button><button type="button" class="text-button" data-goal-view="suppliers">Suppliers (0)</button><button type="button" class="text-button" data-goal-view="decision">Offers (0)</button><button type="button" class="text-button" data-goal-view="evidence">Evidence (0)</button></div><section class="brief-review-data"><h4>Your sourcing team</h4><nav class="goal-specialists" aria-label="Specialist tools for this case"><button type="button" class="text-button" data-goal-view="agent-brief">Sourcing Brief Agent</button><button type="button" class="text-button" data-goal-view="agent-research">Market Research Agent</button><button type="button" class="text-button" data-goal-view="agent-qualification">Qualification Agent</button><button type="button" class="text-button" data-goal-view="agent-outreach">Outreach &amp; Negotiation Agent</button><button type="button" class="text-button" data-goal-view="agent-comparison">Commercial Intelligence Agent</button></nav></section><section class="brief-review-data"><h4>Case history</h4><ol class="goal-history"></ol></section></section></div>
+  actual: '<header><button type="button" class="text-button" data-goal-editor-close aria-label="Back to chat">← Back to chat</button></header><span class="eyebrow">SOURCE DOCUMENT</span><h2>Authored &lt;fixture&gt;</h2><p class="source-subtitle">Extraction state · extracted</p><div class="source-passage"><span class="eyebrow">EXTRACTED TEXT</span><pre class="document-text">Only &lt;fixture&gt; text &amp; no markup</pre></div><p class="small-note">Retained document hash · SHA-256 authored-fixture-hash</p>'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///Users/moe/Desktop/MoeIntel/02%20UNIVERSITY/Saqr/web/tests/source-editor-custody.test.js:158:50)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 25
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 62.506125

@@ -1,0 +1,376 @@
+...................ssFFFFFF..FF......                                    [100%]
+=================================== FAILURES ===================================
+_ test_new_versions_preserve_exact_wire_and_old_declared_effort[True-goal-first-brief-conversation-v6-agent_conversation-brief-json_object] _
+
+version = 'goal-first-brief-conversation-v6', task = 'agent_conversation'
+agent = 'brief', wire = 'json_object', title = True
+
+    @pytest.mark.parametrize('version,task,agent,wire', [
+        ('goal-first-brief-v6', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-v7', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v6', 'agent_conversation', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v7', 'agent_conversation', 'brief', 'json_object'),
+        ('agent-conversation-v6', 'agent_conversation', 'qualification', 'json_object'),
+        ('agent-conversation-v7', 'agent_conversation', 'qualification', 'json_object'),
+        ('research-intake-v4-fact-roles', 'research_intake', 'research', 'json_schema'),
+        ('research-intake-v5-fact-roles', 'research_intake', 'research', 'json_schema'),
+    ])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_new_versions_preserve_exact_wire_and_old_declared_effort(version, task, agent, wire, title):
+        if task == 'intake' and title: pytest.skip('Preparation has no display-title derivative')
+        current = version in {'goal-first-brief-v7', 'goal-first-brief-conversation-v7', 'agent-conversation-v7', 'research-intake-v5-fact-roles'}
+        effort = 'high' if current else 'low'
+        request = ModelRequest(task, 'Authored offline source data.', {'type': 'object', 'properties': {}, 'required': [], 'additionalProperties': False}, agent=agent,
+            prompt_version=version, reasoning_effort=effort, max_output_tokens=32768, timeout_seconds=60 if task == 'research_intake' else 120)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='agent_conversation', prompt='Authored offline source data.', response_schema={'type': 'object', 'pr...t='low', max_output_tokens=32768, agent='brief', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+        schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        schema.setdefault('required', []).append('conversation_title')
+        instruction = (
+            'Also write conversation_title: a short, natural title for the buyer\'s request, usually 3–9 words. '
+            'Rephrase the intent rather than copying or truncating the opening message. Correct spelling and grammar; '
+            'use sentence case and the buyer\'s main language. Keep important quantities and product names accurate. '
+            'Do not invent requirements, locations, deadlines or completed actions. Omit greetings, filler, '
+            'quotation marks, markdown and labels such as "Conversation:". If the buyer only greets you, '
+            'use a modest getting-started title without inventing a purchase. The title is a label, not a case decision. '
+        )
+        # Keep the existing instruction/context boundary used by the bounded workflow.
+>       instructions, context = request.prompt.split('\n', 1)
+        ^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 2, got 1)
+
+src/saqr/workflows/conversation_title.py:19: ValueError
+_ test_new_versions_preserve_exact_wire_and_old_declared_effort[True-goal-first-brief-conversation-v7-agent_conversation-brief-json_object] _
+
+version = 'goal-first-brief-conversation-v7', task = 'agent_conversation'
+agent = 'brief', wire = 'json_object', title = True
+
+    @pytest.mark.parametrize('version,task,agent,wire', [
+        ('goal-first-brief-v6', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-v7', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v6', 'agent_conversation', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v7', 'agent_conversation', 'brief', 'json_object'),
+        ('agent-conversation-v6', 'agent_conversation', 'qualification', 'json_object'),
+        ('agent-conversation-v7', 'agent_conversation', 'qualification', 'json_object'),
+        ('research-intake-v4-fact-roles', 'research_intake', 'research', 'json_schema'),
+        ('research-intake-v5-fact-roles', 'research_intake', 'research', 'json_schema'),
+    ])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_new_versions_preserve_exact_wire_and_old_declared_effort(version, task, agent, wire, title):
+        if task == 'intake' and title: pytest.skip('Preparation has no display-title derivative')
+        current = version in {'goal-first-brief-v7', 'goal-first-brief-conversation-v7', 'agent-conversation-v7', 'research-intake-v5-fact-roles'}
+        effort = 'high' if current else 'low'
+        request = ModelRequest(task, 'Authored offline source data.', {'type': 'object', 'properties': {}, 'required': [], 'additionalProperties': False}, agent=agent,
+            prompt_version=version, reasoning_effort=effort, max_output_tokens=32768, timeout_seconds=60 if task == 'research_intake' else 120)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='agent_conversation', prompt='Authored offline source data.', response_schema={'type': 'object', 'pr...='high', max_output_tokens=32768, agent='brief', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+        schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        schema.setdefault('required', []).append('conversation_title')
+        instruction = (
+            'Also write conversation_title: a short, natural title for the buyer\'s request, usually 3–9 words. '
+            'Rephrase the intent rather than copying or truncating the opening message. Correct spelling and grammar; '
+            'use sentence case and the buyer\'s main language. Keep important quantities and product names accurate. '
+            'Do not invent requirements, locations, deadlines or completed actions. Omit greetings, filler, '
+            'quotation marks, markdown and labels such as "Conversation:". If the buyer only greets you, '
+            'use a modest getting-started title without inventing a purchase. The title is a label, not a case decision. '
+        )
+        # Keep the existing instruction/context boundary used by the bounded workflow.
+>       instructions, context = request.prompt.split('\n', 1)
+        ^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 2, got 1)
+
+src/saqr/workflows/conversation_title.py:19: ValueError
+_ test_new_versions_preserve_exact_wire_and_old_declared_effort[True-agent-conversation-v6-agent_conversation-qualification-json_object] _
+
+version = 'agent-conversation-v6', task = 'agent_conversation'
+agent = 'qualification', wire = 'json_object', title = True
+
+    @pytest.mark.parametrize('version,task,agent,wire', [
+        ('goal-first-brief-v6', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-v7', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v6', 'agent_conversation', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v7', 'agent_conversation', 'brief', 'json_object'),
+        ('agent-conversation-v6', 'agent_conversation', 'qualification', 'json_object'),
+        ('agent-conversation-v7', 'agent_conversation', 'qualification', 'json_object'),
+        ('research-intake-v4-fact-roles', 'research_intake', 'research', 'json_schema'),
+        ('research-intake-v5-fact-roles', 'research_intake', 'research', 'json_schema'),
+    ])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_new_versions_preserve_exact_wire_and_old_declared_effort(version, task, agent, wire, title):
+        if task == 'intake' and title: pytest.skip('Preparation has no display-title derivative')
+        current = version in {'goal-first-brief-v7', 'goal-first-brief-conversation-v7', 'agent-conversation-v7', 'research-intake-v5-fact-roles'}
+        effort = 'high' if current else 'low'
+        request = ModelRequest(task, 'Authored offline source data.', {'type': 'object', 'properties': {}, 'required': [], 'additionalProperties': False}, agent=agent,
+            prompt_version=version, reasoning_effort=effort, max_output_tokens=32768, timeout_seconds=60 if task == 'research_intake' else 120)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='agent_conversation', prompt='Authored offline source data.', response_schema={'type': 'object', 'pr... max_output_tokens=32768, agent='qualification', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+        schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        schema.setdefault('required', []).append('conversation_title')
+        instruction = (
+            'Also write conversation_title: a short, natural title for the buyer\'s request, usually 3–9 words. '
+            'Rephrase the intent rather than copying or truncating the opening message. Correct spelling and grammar; '
+            'use sentence case and the buyer\'s main language. Keep important quantities and product names accurate. '
+            'Do not invent requirements, locations, deadlines or completed actions. Omit greetings, filler, '
+            'quotation marks, markdown and labels such as "Conversation:". If the buyer only greets you, '
+            'use a modest getting-started title without inventing a purchase. The title is a label, not a case decision. '
+        )
+        # Keep the existing instruction/context boundary used by the bounded workflow.
+>       instructions, context = request.prompt.split('\n', 1)
+        ^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 2, got 1)
+
+src/saqr/workflows/conversation_title.py:19: ValueError
+_ test_new_versions_preserve_exact_wire_and_old_declared_effort[True-agent-conversation-v7-agent_conversation-qualification-json_object] _
+
+version = 'agent-conversation-v7', task = 'agent_conversation'
+agent = 'qualification', wire = 'json_object', title = True
+
+    @pytest.mark.parametrize('version,task,agent,wire', [
+        ('goal-first-brief-v6', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-v7', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v6', 'agent_conversation', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v7', 'agent_conversation', 'brief', 'json_object'),
+        ('agent-conversation-v6', 'agent_conversation', 'qualification', 'json_object'),
+        ('agent-conversation-v7', 'agent_conversation', 'qualification', 'json_object'),
+        ('research-intake-v4-fact-roles', 'research_intake', 'research', 'json_schema'),
+        ('research-intake-v5-fact-roles', 'research_intake', 'research', 'json_schema'),
+    ])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_new_versions_preserve_exact_wire_and_old_declared_effort(version, task, agent, wire, title):
+        if task == 'intake' and title: pytest.skip('Preparation has no display-title derivative')
+        current = version in {'goal-first-brief-v7', 'goal-first-brief-conversation-v7', 'agent-conversation-v7', 'research-intake-v5-fact-roles'}
+        effort = 'high' if current else 'low'
+        request = ModelRequest(task, 'Authored offline source data.', {'type': 'object', 'properties': {}, 'required': [], 'additionalProperties': False}, agent=agent,
+            prompt_version=version, reasoning_effort=effort, max_output_tokens=32768, timeout_seconds=60 if task == 'research_intake' else 120)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='agent_conversation', prompt='Authored offline source data.', response_schema={'type': 'object', 'pr... max_output_tokens=32768, agent='qualification', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+        schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        schema.setdefault('required', []).append('conversation_title')
+        instruction = (
+            'Also write conversation_title: a short, natural title for the buyer\'s request, usually 3–9 words. '
+            'Rephrase the intent rather than copying or truncating the opening message. Correct spelling and grammar; '
+            'use sentence case and the buyer\'s main language. Keep important quantities and product names accurate. '
+            'Do not invent requirements, locations, deadlines or completed actions. Omit greetings, filler, '
+            'quotation marks, markdown and labels such as "Conversation:". If the buyer only greets you, '
+            'use a modest getting-started title without inventing a purchase. The title is a label, not a case decision. '
+        )
+        # Keep the existing instruction/context boundary used by the bounded workflow.
+>       instructions, context = request.prompt.split('\n', 1)
+        ^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 2, got 1)
+
+src/saqr/workflows/conversation_title.py:19: ValueError
+_ test_new_versions_preserve_exact_wire_and_old_declared_effort[True-research-intake-v4-fact-roles-research_intake-research-json_schema] _
+
+version = 'research-intake-v4-fact-roles', task = 'research_intake'
+agent = 'research', wire = 'json_schema', title = True
+
+    @pytest.mark.parametrize('version,task,agent,wire', [
+        ('goal-first-brief-v6', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-v7', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v6', 'agent_conversation', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v7', 'agent_conversation', 'brief', 'json_object'),
+        ('agent-conversation-v6', 'agent_conversation', 'qualification', 'json_object'),
+        ('agent-conversation-v7', 'agent_conversation', 'qualification', 'json_object'),
+        ('research-intake-v4-fact-roles', 'research_intake', 'research', 'json_schema'),
+        ('research-intake-v5-fact-roles', 'research_intake', 'research', 'json_schema'),
+    ])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_new_versions_preserve_exact_wire_and_old_declared_effort(version, task, agent, wire, title):
+        if task == 'intake' and title: pytest.skip('Preparation has no display-title derivative')
+        current = version in {'goal-first-brief-v7', 'goal-first-brief-conversation-v7', 'agent-conversation-v7', 'research-intake-v5-fact-roles'}
+        effort = 'high' if current else 'low'
+        request = ModelRequest(task, 'Authored offline source data.', {'type': 'object', 'properties': {}, 'required': [], 'additionalProperties': False}, agent=agent,
+            prompt_version=version, reasoning_effort=effort, max_output_tokens=32768, timeout_seconds=60 if task == 'research_intake' else 120)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='research_intake', prompt='Authored offline source data.', response_schema={'type': 'object', 'prope...low', max_output_tokens=32768, agent='research', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+        schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        schema.setdefault('required', []).append('conversation_title')
+        instruction = (
+            'Also write conversation_title: a short, natural title for the buyer\'s request, usually 3–9 words. '
+            'Rephrase the intent rather than copying or truncating the opening message. Correct spelling and grammar; '
+            'use sentence case and the buyer\'s main language. Keep important quantities and product names accurate. '
+            'Do not invent requirements, locations, deadlines or completed actions. Omit greetings, filler, '
+            'quotation marks, markdown and labels such as "Conversation:". If the buyer only greets you, '
+            'use a modest getting-started title without inventing a purchase. The title is a label, not a case decision. '
+        )
+        # Keep the existing instruction/context boundary used by the bounded workflow.
+>       instructions, context = request.prompt.split('\n', 1)
+        ^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 2, got 1)
+
+src/saqr/workflows/conversation_title.py:19: ValueError
+_ test_new_versions_preserve_exact_wire_and_old_declared_effort[True-research-intake-v5-fact-roles-research_intake-research-json_schema] _
+
+version = 'research-intake-v5-fact-roles', task = 'research_intake'
+agent = 'research', wire = 'json_schema', title = True
+
+    @pytest.mark.parametrize('version,task,agent,wire', [
+        ('goal-first-brief-v6', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-v7', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v6', 'agent_conversation', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v7', 'agent_conversation', 'brief', 'json_object'),
+        ('agent-conversation-v6', 'agent_conversation', 'qualification', 'json_object'),
+        ('agent-conversation-v7', 'agent_conversation', 'qualification', 'json_object'),
+        ('research-intake-v4-fact-roles', 'research_intake', 'research', 'json_schema'),
+        ('research-intake-v5-fact-roles', 'research_intake', 'research', 'json_schema'),
+    ])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_new_versions_preserve_exact_wire_and_old_declared_effort(version, task, agent, wire, title):
+        if task == 'intake' and title: pytest.skip('Preparation has no display-title derivative')
+        current = version in {'goal-first-brief-v7', 'goal-first-brief-conversation-v7', 'agent-conversation-v7', 'research-intake-v5-fact-roles'}
+        effort = 'high' if current else 'low'
+        request = ModelRequest(task, 'Authored offline source data.', {'type': 'object', 'properties': {}, 'required': [], 'additionalProperties': False}, agent=agent,
+            prompt_version=version, reasoning_effort=effort, max_output_tokens=32768, timeout_seconds=60 if task == 'research_intake' else 120)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='research_intake', prompt='Authored offline source data.', response_schema={'type': 'object', 'prope...igh', max_output_tokens=32768, agent='research', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+        schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        schema.setdefault('required', []).append('conversation_title')
+        instruction = (
+            'Also write conversation_title: a short, natural title for the buyer\'s request, usually 3–9 words. '
+            'Rephrase the intent rather than copying or truncating the opening message. Correct spelling and grammar; '
+            'use sentence case and the buyer\'s main language. Keep important quantities and product names accurate. '
+            'Do not invent requirements, locations, deadlines or completed actions. Omit greetings, filler, '
+            'quotation marks, markdown and labels such as "Conversation:". If the buyer only greets you, '
+            'use a modest getting-started title without inventing a purchase. The title is a label, not a case decision. '
+        )
+        # Keep the existing instruction/context boundary used by the bounded workflow.
+>       instructions, context = request.prompt.split('\n', 1)
+        ^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 2, got 1)
+
+src/saqr/workflows/conversation_title.py:19: ValueError
+_ test_historical_generic_forced_low_wire_is_not_reinterpreted[True-agent-conversation-v5] _
+
+version = 'agent-conversation-v5', title = True
+
+    @pytest.mark.parametrize('version', ['agent-conversation-v5', 'agent-conversation-v6'])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_historical_generic_forced_low_wire_is_not_reinterpreted(version, title):
+        request = ModelRequest('agent_conversation', 'Authored historical data.', {'type': 'object', 'properties': {}, 'required': [], 'additionalProperties': False}, agent='qualification',
+            prompt_version=version, reasoning_effort=None, max_output_tokens=1024, timeout_seconds=35)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='agent_conversation', prompt='Authored historical data.', response_schema={'type': 'object', 'proper..., max_output_tokens=1024, agent='qualification', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+        schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        schema.setdefault('required', []).append('conversation_title')
+        instruction = (
+            'Also write conversation_title: a short, natural title for the buyer\'s request, usually 3–9 words. '
+            'Rephrase the intent rather than copying or truncating the opening message. Correct spelling and grammar; '
+            'use sentence case and the buyer\'s main language. Keep important quantities and product names accurate. '
+            'Do not invent requirements, locations, deadlines or completed actions. Omit greetings, filler, '
+            'quotation marks, markdown and labels such as "Conversation:". If the buyer only greets you, '
+            'use a modest getting-started title without inventing a purchase. The title is a label, not a case decision. '
+        )
+        # Keep the existing instruction/context boundary used by the bounded workflow.
+>       instructions, context = request.prompt.split('\n', 1)
+        ^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 2, got 1)
+
+src/saqr/workflows/conversation_title.py:19: ValueError
+_ test_historical_generic_forced_low_wire_is_not_reinterpreted[True-agent-conversation-v6] _
+
+version = 'agent-conversation-v6', title = True
+
+    @pytest.mark.parametrize('version', ['agent-conversation-v5', 'agent-conversation-v6'])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_historical_generic_forced_low_wire_is_not_reinterpreted(version, title):
+        request = ModelRequest('agent_conversation', 'Authored historical data.', {'type': 'object', 'properties': {}, 'required': [], 'additionalProperties': False}, agent='qualification',
+            prompt_version=version, reasoning_effort=None, max_output_tokens=1024, timeout_seconds=35)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='agent_conversation', prompt='Authored historical data.', response_schema={'type': 'object', 'proper..., max_output_tokens=1024, agent='qualification', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+        schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        schema.setdefault('required', []).append('conversation_title')
+        instruction = (
+            'Also write conversation_title: a short, natural title for the buyer\'s request, usually 3–9 words. '
+            'Rephrase the intent rather than copying or truncating the opening message. Correct spelling and grammar; '
+            'use sentence case and the buyer\'s main language. Keep important quantities and product names accurate. '
+            'Do not invent requirements, locations, deadlines or completed actions. Omit greetings, filler, '
+            'quotation marks, markdown and labels such as "Conversation:". If the buyer only greets you, '
+            'use a modest getting-started title without inventing a purchase. The title is a label, not a case decision. '
+        )
+        # Keep the existing instruction/context boundary used by the bounded workflow.
+>       instructions, context = request.prompt.split('\n', 1)
+        ^^^^^^^^^^^^^^^^^^^^^
+E       ValueError: not enough values to unpack (expected 2, got 1)
+
+src/saqr/workflows/conversation_title.py:19: ValueError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/unit/test_provider_effort.py::test_new_versions_preserve_exact_wire_and_old_declared_effort[True-goal-first-brief-conversation-v6-agent_conversation-brief-json_object]
+FAILED ../tests/unit/test_provider_effort.py::test_new_versions_preserve_exact_wire_and_old_declared_effort[True-goal-first-brief-conversation-v7-agent_conversation-brief-json_object]
+FAILED ../tests/unit/test_provider_effort.py::test_new_versions_preserve_exact_wire_and_old_declared_effort[True-agent-conversation-v6-agent_conversation-qualification-json_object]
+FAILED ../tests/unit/test_provider_effort.py::test_new_versions_preserve_exact_wire_and_old_declared_effort[True-agent-conversation-v7-agent_conversation-qualification-json_object]
+FAILED ../tests/unit/test_provider_effort.py::test_new_versions_preserve_exact_wire_and_old_declared_effort[True-research-intake-v4-fact-roles-research_intake-research-json_schema]
+FAILED ../tests/unit/test_provider_effort.py::test_new_versions_preserve_exact_wire_and_old_declared_effort[True-research-intake-v5-fact-roles-research_intake-research-json_schema]
+FAILED ../tests/unit/test_provider_effort.py::test_historical_generic_forced_low_wire_is_not_reinterpreted[True-agent-conversation-v5]
+FAILED ../tests/unit/test_provider_effort.py::test_historical_generic_forced_low_wire_is_not_reinterpreted[True-agent-conversation-v6]
+8 failed, 27 passed, 2 skipped, 1 warning in 3.28s

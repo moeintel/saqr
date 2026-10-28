@@ -1,0 +1,38 @@
+{
+  "initial_web": {
+    "passed": 892,
+    "failed": 9
+  },
+  "intermediate_web": {
+    "passed": 899,
+    "failed": 2
+  },
+  "final_web": {
+    "passed": 901,
+    "failed": 0
+  },
+  "syntax_exit": 0,
+  "build_exit": 0,
+  "logs": {
+    "initial_failed": {
+      "sha256": "81f176c77b2a0b5ca4d09516886a927bdc70b41debf01ee43ecedcaa20df64c5",
+      "path": "/tmp/saqr-reliability-r3-g5-web-tests.log"
+    },
+    "second_failed": {
+      "sha256": "7729b17a5eb66881180112bfa56ef65043091093b611dd4f63737778dd288574",
+      "path": "/tmp/saqr-reliability-r3-g5-final-web-tests.log"
+    },
+    "final_passed": {
+      "sha256": "e69b5163b635cf92cee2b7dc4b7a302a1038c83db8270b338ed999eab6a9a4b6",
+      "path": "/tmp/saqr-reliability-r3-g5-verified-web-tests.log"
+    },
+    "syntax": {
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99",
+      "path": "/tmp/saqr-reliability-r3-g5-verified-web-check.log"
+    },
+    "build": {
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750",
+      "path": "/tmp/saqr-reliability-r3-g5-verified-web-build.log"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Reviewed preparation/usage successor activation
+
+The first actual v5 attempt finished with invalid JSON and fully reported usage. It remains a failed attempt. Continue the same fresh synthetic case only after the v6 syntax correction, exact usage captions and observed status/label fixes pass their current checks.
+
+The successor baseline is runtime 132, configuration 12 and schema 034: 42 cases, 221 model calls, 254 budget rows and 183 immutable receipt files. Preserve the exact running predecessor from its sealed candidate-source copy, not from the edited checkout. Reuse the guarded drain, genuine owner-exit proof, cold backup/restore, start-closed inspection and native resume sequence. No migration, configuration change, earlier retry, allowance reset or live sourcing action is authorized.
+
+A privately reviewed one-shot observer may preserve the next synthetic v6 preparation's final answer for diagnosis. It is gated by the exact IFM URL, case, original-goal digest, canonical schema, low effort, output bound and streamed JSON/usage mode. It delegates the unchanged bounded transport and returns identical bytes/exceptions. It writes no request headers, credentials, private source bodies or model reasoning. Ambiguous thought boundaries produce only hashes and lengths. Its nine fake-transport tests establish instrumentation behavior only; it makes no model request and creates no new execution authority. The observer and all diagnostic output stay outside Git.
+
+The parent baseline remains authoritative for proving all pre-task records survive. The successor baseline additionally preserves the rejected v5 call before continuing the same case. The final report must distinguish completed specialist conversations from missing real supplier evidence, live research, an actual qualification decision or a purchase.

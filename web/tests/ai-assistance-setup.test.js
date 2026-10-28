@@ -25,6 +25,9 @@ test('unknown setup fails closed while locally checked setup enables send',()=>{
   const ready={can_send:true,label:'Setup checked',blockers:[]};
   assert.doesNotMatch(renderAgentConversation({...data,ai_assistance:ready},'brief'),/class="chat-send"[^>]*disabled/);
   assert.match(renderAssistanceStatus(ready),/not|checked|passed/i);
+  const setup=renderAiSetup(ready,'An existing case with request history');
+  assert.match(setup,/Local setup checks passed\. Checking setup does not contact the receiving service\./);
+  assert.doesNotMatch(setup,/The receiving service has not been called/);
 });
 
 test('Enter cannot bypass a setup-disabled send button',()=>{
@@ -84,12 +87,12 @@ test('sign-out invalidates an in-flight setup read and removes private dialog da
   }finally{globalThis.document=previous;}
 });
 
-function fixedSetup(t,{research=false}={}) {
+function fixedSetup(t,{research=false,allowErrors=false}={}) {
   const previousDocument=globalThis.document,previousFormData=globalThis.FormData;
   t.after(()=>{globalThis.document=previousDocument;globalThis.FormData=previousFormData;});
   let selected={...data,title:'Constructed case',ai_assistance:{...blocked,permission_review:{...blocked.permission_review,source_digest:'a'.repeat(64),provider_binding:'b'.repeat(64)}}};
   selected.research_assistance={...selected.ai_assistance,permission_review:{...selected.ai_assistance.permission_review,task:'research_intake'}};
-  let task=research?'research_intake':'agent_conversation',listener,form=null,focuses=0,refreshes=0;const actions=[],handlers={};
+  let task=research?'research_intake':'agent_conversation',listener,form=null,focuses=0,refreshes=0,version=0,refreshOperation=async()=>{};const actions=[],handlers={},errors=[];
   const chatDraft={value:'Keep the unsent message',files:[{name:'unsent.txt'}]},error={hidden:true},heading={focus(){focuses++;}};
   const trigger={dataset:{},isConnected:true,focus(){focuses++;}},nav={value:'page',getAttribute(){return this.value;},setAttribute(_k,v){this.value=v;},removeAttribute(){this.value=null;}};
   const content={hidden:false},inspection={hidden:false},viewport={scrollTop:85,append(node){node.isConnected=true;}};
@@ -102,10 +105,11 @@ function fixedSetup(t,{research=false}={}) {
     addEventListener:(_type,handler)=>listener=handler,removeEventListener:()=>listener=null};
   globalThis.FormData=class {constructor(form){this.form=form;}get(name){const field=this.form.elements[name];return name==='terms'?(field.checked?'on':null):field.value;}};
   const api={async getCase(id){actions.push(['read',id]);return structuredClone(selected);},async approveProviderData(id,body){actions.push(['approval',id,body]);selected.ai_assistance={...selected.ai_assistance,can_send:true,blockers:[]};selected.research_assistance={...selected.research_assistance,can_send:true,blockers:[]};}};
-  const binding=bindAiSetup({api,getCase:()=>selected,getTask:()=>task,refresh:async()=>{refreshes++;},navigate:destination=>actions.push(['navigate',destination]),onError:error=>assert.fail(error.message)});
+  const binding=bindAiSetup({api,getCase:()=>selected,getTask:()=>task,getViewVersion:()=>version,refresh:async()=>{refreshes++;return refreshOperation();},navigate:destination=>actions.push(['navigate',destination]),onError:error=>{errors.push(error);if(!allowErrors)assert.fail(error.message);}});
   const flush=()=>new Promise(resolve=>setImmediate(resolve));
-  return {api,binding,actions,view,chatDraft,content,inspection,viewport,pane,nav,error,handlers,
+  return {api,binding,actions,view,chatDraft,content,inspection,viewport,pane,nav,error,handlers,errors,
     get form(){return form;},get selected(){return selected;},set selected(value){selected=value;},setTask:value=>task=value,
+    interact(){version++;},setRefresh:operation=>refreshOperation=operation,
     refreshes:()=>refreshes,focuses:()=>focuses,async open(){listener({target:{closest:()=>trigger}});await flush();},
     async submit(){await handlers.submit({target:form,preventDefault(){},stopPropagation(){}});},flush};
 }
@@ -132,8 +136,8 @@ test('setup approval keeps the exact native review payload and starts no inferen
   const h=fixedSetup(t);await h.open();h.form.elements.reason.value='Reviewed the exact fixture case for one advisory use.';h.form.elements.terms.checked=true;
   await h.submit();const approval=h.actions.find(a=>a[0]==='approval');
   assert.deepEqual(approval,['approval','fixture-case',{tasks:['agent_conversation'],hours:1,reason:'Reviewed the exact fixture case for one advisory use.',terms_confirmed:true,expected_source_digest:'a'.repeat(64),expected_provider_binding:'b'.repeat(64)}]);
-  assert.equal(h.refreshes(),1);assert.equal(h.binding.isOpen(),true);assert.equal(h.form,null);assert.equal(h.chatDraft.value,'Keep the unsent message');
-  assert.deepEqual(h.actions.map(a=>a[0]),['read','approval','read']);
+  assert.equal(h.refreshes(),1);assert.equal(h.binding.isOpen(),false);assert.equal(h.content.hidden,false);assert.equal(h.chatDraft.value,'Keep the unsent message');
+  assert.deepEqual(h.actions.map(a=>a[0]),['read','approval']);
 });
 
 test('a case or task change withholds late setup reads and prevents stale approval submission',async t=>{
@@ -169,4 +173,56 @@ test('reopening after fixed work navigation returns to that latest view, not an 
   h.pane.dataset.sheetView='agent-current-work';h.viewport.scrollTop=17;
   await h.open();h.binding.close();assert.equal(h.pane.dataset.sheetView,'agent-current-work');
   assert.equal(h.viewport.scrollTop,17);assert.equal(h.inspection.hidden,true);assert.equal(h.content.hidden,false);
+});
+
+for(const outcome of ['success','error'])test(`typing before the initial setup ${outcome} response keeps chat ownership`,async t=>{
+  const h=fixedSetup(t);let resolve,reject;h.api.getCase=()=>new Promise((ok,no)=>{resolve=ok;reject=no;});
+  await h.open();h.chatDraft.value='Typed while setup was loading';h.interact();
+  if(outcome==='success')resolve(structuredClone(h.selected));else reject(new Error('A stale setup read failed'));
+  await h.flush();assert.equal(h.binding.isOpen(),false);assert.equal(h.view.html,undefined);
+  assert.equal(h.content.hidden,false);assert.equal(h.chatDraft.value,'Typed while setup was loading');assert.equal(h.focuses(),0);
+});
+
+test('Back retires a delayed setup read while preserving exact approval wording for a deliberate reopen',async t=>{
+  const h=fixedSetup(t);await h.open();h.form.elements.reason.value='Keep this exact reviewed scope';h.form.elements.terms.checked=true;h.form.elements.hours.value='8';
+  let resolve;h.api.getCase=()=>new Promise(ok=>resolve=ok);await h.open();h.binding.close();resolve(structuredClone(h.selected));await h.flush();
+  assert.equal(h.binding.isOpen(),false);assert.equal(h.content.hidden,false);
+  h.api.getCase=async()=>structuredClone(h.selected);await h.open();
+  assert.equal(h.form.elements.reason.value,'Keep this exact reviewed scope');assert.equal(h.form.elements.terms.checked,true);assert.equal(h.form.elements.hours.value,'8');
+});
+
+test('setup fields typed during a same-scope read remain exact after that read completes',async t=>{
+  const h=fixedSetup(t);await h.open();let resolve;h.api.getCase=()=>new Promise(ok=>resolve=ok);await h.open();
+  h.form.elements.reason.value='Review written while checking this same exact scope';h.form.elements.terms.checked=true;h.form.elements.hours.value='24';
+  resolve(structuredClone(h.selected));await h.flush();assert.equal(h.binding.isOpen(),true);
+  assert.equal(h.form.elements.reason.value,'Review written while checking this same exact scope');assert.equal(h.form.elements.terms.checked,true);assert.equal(h.form.elements.hours.value,'24');
+});
+
+for(const outcome of ['success','error'])test(`approval returns once and cannot reclaim chat after a delayed refresh ${outcome}`,async t=>{
+  const h=fixedSetup(t);await h.open();h.form.elements.reason.value='Reviewed this exact case, receiving service and use.';h.form.elements.terms.checked=true;
+  let resolve,reject;h.setRefresh(()=>new Promise((ok,no)=>{resolve=ok;reject=no;}));const pending=h.submit();await h.flush();
+  assert.equal(h.binding.isOpen(),false);assert.equal(h.content.hidden,false);const focusCount=h.focuses();
+  h.chatDraft.value='Typed after approval returned to work';h.interact();
+  if(outcome==='success')resolve(false);else reject(new Error('A stale refresh failed'));
+  await pending;assert.equal(h.binding.isOpen(),false);assert.equal(h.content.hidden,false);assert.equal(h.focuses(),focusCount);
+  assert.equal(h.chatDraft.value,'Typed after approval returned to work');assert.deepEqual(h.actions.map(a=>a[0]),['read','approval']);assert.equal(h.errors.length,0);
+});
+
+test('Check again returns to work once without another setup read or focus theft',async t=>{
+  const h=fixedSetup(t);await h.open();let finish;h.setRefresh(()=>new Promise(ok=>finish=ok));
+  const pending=h.handlers.click({target:{closest:()=>({hasAttribute:name=>name==='data-ai-refresh',dataset:{}})},stopPropagation(){}});await h.flush();
+  assert.equal(h.binding.isOpen(),false);const focusCount=h.focuses();h.chatDraft.value='A newer message';h.interact();finish();await pending;
+  assert.equal(h.focuses(),focusCount);assert.equal(h.chatDraft.value,'A newer message');assert.deepEqual(h.actions,[['read','fixture-case']]);
+});
+
+test('a current failed approval still keeps its reason, terms and hours visible without retry',async t=>{
+  const h=fixedSetup(t);await h.open();let attempts=0;h.api.approveProviderData=async()=>{attempts++;throw new Error('Approval could not be confirmed');};
+  h.form.elements.reason.value='Exact review preserved on failed save';h.form.elements.terms.checked=true;h.form.elements.hours.value='8';await h.submit();
+  assert.equal(h.form.elements.reason.value,'Exact review preserved on failed save');assert.equal(h.form.elements.terms.checked,true);assert.equal(h.form.elements.hours.value,'8');
+  assert.equal(h.binding.isOpen(),true);assert.equal(h.error.textContent,'Approval could not be confirmed');assert.equal(attempts,1);
+});
+
+test('a same-case role or source interaction retires an initial setup read even with the same task',async t=>{
+  const h=fixedSetup(t);let resolve;h.api.getCase=()=>new Promise(ok=>resolve=ok);await h.open();h.interact();resolve(structuredClone(h.selected));await h.flush();
+  assert.equal(h.binding.isOpen(),false);assert.equal(h.focuses(),0);assert.equal(h.view.html,undefined);
 });

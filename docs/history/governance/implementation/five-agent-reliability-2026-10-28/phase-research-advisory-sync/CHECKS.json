@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-28",
+  "frontend": {
+    "command": "cd web && node --test tests/agent-guide.test.js tests/documentation-navigation.test.js tests/discovery-documentation.test.js",
+    "passed": 11,
+    "failed": 0
+  },
+  "backend": {
+    "command": "cd backend && uv run pytest ../tests/integration/test_documentation_navigation.py -q",
+    "passed": 25,
+    "failed": 0,
+    "warnings": 1,
+    "elapsed_seconds": 7.35
+  },
+  "build": {
+    "command": "cd web && npm run build",
+    "exit_code": 0
+  },
+  "node_check_exit_code": 0,
+  "git_diff_check_exit_code": 0,
+  "predecessor_hashes_matched": 3,
+  "logs": {
+    "web": {
+      "path": "/tmp/saqr-research-advisory-sync-web.log",
+      "sha256": "a0fcbc235b12da01a16ec1e5e7b9ab3824d882cbf9b4fea8e8d1e0dcc306c20d"
+    },
+    "docs": {
+      "path": "/tmp/saqr-research-advisory-sync-docs.log",
+      "sha256": "e87a9149653f4c47a823a8843efd27dbed4118885d09916d5894d26f87c5791c"
+    },
+    "build": {
+      "path": "/tmp/saqr-research-advisory-sync-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    }
+  },
+  "core_freeze": "Core agent confirmed both source/test contracts frozen with no further contract change; its focused test executions remain in its separate phase records.",
+  "full_suites_by_this_agent": false,
+  "root_report_and_status_edited": false
+}

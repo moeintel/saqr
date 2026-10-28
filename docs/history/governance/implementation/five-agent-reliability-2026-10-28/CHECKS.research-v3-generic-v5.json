@@ -1,0 +1,34 @@
+{
+  "backend_exit": 0,
+  "web_exit": 0,
+  "web_syntax_exit": 0,
+  "build_exit": 0,
+  "docs_exit": 0,
+  "backend_passed": 2348,
+  "web_passed": 911,
+  "docs_passed": 25,
+  "backend_seconds": 815.7,
+  "logs": {
+    "backend": {
+      "path": "/tmp/saqr-reliability-r3-g5-backend.log",
+      "sha256": "810b2ae05387cbd62b3d0b2ed25717730f1cd1ae7a89e89339c0150f964fa4c8"
+    },
+    "web": {
+      "path": "/tmp/saqr-brief-citations-web.log",
+      "sha256": "82d700b54b7238ca6c0da3c6beedb6cddcc10bd30bae57e3026e5581b27daf7e"
+    },
+    "syntax": {
+      "path": "/tmp/saqr-brief-citations-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "build": {
+      "path": "/tmp/saqr-brief-citations-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "docs": {
+      "path": "/tmp/saqr-research-advisory-sync-docs.log",
+      "sha256": "e87a9149653f4c47a823a8843efd27dbed4118885d09916d5894d26f87c5791c"
+    }
+  },
+  "scope": "Final Research v3/generic v5 backend plus Brief citations UI. Previous check editions preserved; later reporting-only edits receive focused documentation validation."
+}

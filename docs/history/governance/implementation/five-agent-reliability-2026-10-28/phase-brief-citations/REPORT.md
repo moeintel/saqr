@@ -1,0 +1,9 @@
+# Brief advisory citations
+
+Completed the bounded frontend citation repair. Goal-first Brief now uses the same exact-ID source renderer as the other specialists. Successful replies show subtle source buttons for the original case goal, retained buyer statements, projected evidence and native documents. Missing/removed/near-match identifiers remain unavailable; no guessed document links are created. Failed/pending replies expose no citations, stale replies retain their earlier-context warning, and original usage metadata is unchanged.
+
+The shared source opener routes an actual Brief canvas into its existing goal-case-editor fixed view before the global dialog fallback. Compatible routes use the same canvas detection; other specialist canvases retain their own inspector. Back restores the same parked thread/composer, unsent wording/files, page position and source trigger. Passive source refresh preserves the original return point. A currently open editable form is retained and source review is deferred with a visible notice.
+
+Source resolution and permissions remain with the existing native case projection, exact advisory-source resolver and document API. The broad click delegation selectors and checkbox/approval handling are unchanged. No backend, native state, provider call, source permission, live gate, retry, CSS, theme, dialog or new window was added.
+
+Verification: 10 new behavior tests; 77 focused tests; all 911 web tests; syntax and build pass. Coverage includes the exact synthetic walkthrough case ID and both statement IDs, each source kind, unavailable/near-match sources, escaped attributes and passages, stale/failed/pending semantics, retained drafts/files/focus/scroll, passive refresh, open-edit protection and the inline opener before any dialog fallback. Native browser verification remains with root; these checks establish software behavior only.

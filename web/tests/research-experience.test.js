@@ -10,7 +10,7 @@ const research=(status='needs_detail',changes={})=>({status,reason:'Saved resear
 test('goal-first research explains its exact native deadline without renewing limits or claiming checkpoint time is available',()=>{
  const deadline='2026-10-28T23:15:00.123456+00:00',record={...data,goal_first:{},research:research('needs_detail',{deadline})};
  const html=renderResearch(record,health);
- assert.match(html,/12 total case requests \/ 5 initial minutes/);assert.match(html,/original research window continues while waiting/);
+ assert.match(html,/name="max_requests"[^>]*value="12"/);assert.match(html,/name="minutes"[^>]*value="5"/);assert.match(html,/original research window continues while waiting/);
  assert.match(html,/A reply does not renew this deadline/);assert.ok(html.includes(`<time datetime="${deadline}">${deadline}</time>`));
  assert.match(html,/data-research-detail="allowance"/);assert.doesNotMatch(html,/Waiting for your reply uses no research time|minutes available at last pause|5 minute trial allowance/);
  const allowance=researchAllowance(record);assert.ok(allowance.includes(`<time datetime="${deadline}">${deadline}</time>`));assert.match(allowance,/id="research-allowance-form"/);
@@ -18,6 +18,16 @@ test('goal-first research explains its exact native deadline without renewing li
  const legacy=renderResearch({...data,research:record.research},health);
  assert.match(legacy,/Waiting for your reply uses no research time/);assert.match(legacy,/5 minutes available at last pause\/checkpoint/);
  assert.doesNotMatch(researchAllowance({...data,research:record.research}),/Research window deadline/);
+});
+test('Research interpretation headings do not duplicate mutable limit values while the labeled fields stay exact',()=>{
+ for(const goal of [true,false])for(const saved of [false,true]){
+  const record={...data,...(goal?{goal_first:{}}:{}),...(saved?{research:research()}:{} )},html=renderResearch(record,health);
+  const section=html.match(/id="research-interpretation-allowance"[\s\S]*?<\/section>/)?.[0];assert.ok(section);
+  const heading=section.match(/<h3[^>]*>(.*?)<\/h3>/)?.[1];assert.equal(heading,goal?'Case research limits':'Reply allowance');
+  assert.doesNotMatch(heading,/\d|requests|minutes/);
+  assert.match(section,new RegExp(`name="max_requests"[^>]*value="${saved?12:16}"`));
+  assert.match(section,new RegExp(`name="minutes"[^>]*value="${saved?5:15}"`));
+ }
 });
 test('goal-first deadline display uses only native timestamp bytes and leaves a missing deadline unknown',()=>{
  for(const deadline of ['2000-01-01T00:00:00+00:00','2100-01-01T00:00:00+00:00']){

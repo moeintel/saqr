@@ -1,0 +1,289 @@
+...................ssFFFFFF..FF......................................... [ 68%]
+.................................                                        [100%]
+=================================== FAILURES ===================================
+_ test_new_versions_preserve_exact_wire_and_old_declared_effort[True-goal-first-brief-conversation-v6-agent_conversation-brief-json_object] _
+
+version = 'goal-first-brief-conversation-v6', task = 'agent_conversation'
+agent = 'brief', wire = 'json_object', title = True
+
+    @pytest.mark.parametrize('version,task,agent,wire', [
+        ('goal-first-brief-v6', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-v7', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v6', 'agent_conversation', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v7', 'agent_conversation', 'brief', 'json_object'),
+        ('agent-conversation-v6', 'agent_conversation', 'qualification', 'json_object'),
+        ('agent-conversation-v7', 'agent_conversation', 'qualification', 'json_object'),
+        ('research-intake-v4-fact-roles', 'research_intake', 'research', 'json_schema'),
+        ('research-intake-v5-fact-roles', 'research_intake', 'research', 'json_schema'),
+    ])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_new_versions_preserve_exact_wire_and_old_declared_effort(version, task, agent, wire, title):
+        if task == 'intake' and title: pytest.skip('Preparation has no display-title derivative')
+        current = version in {'goal-first-brief-v7', 'goal-first-brief-conversation-v7', 'agent-conversation-v7', 'research-intake-v5-fact-roles'}
+        effort = 'high' if current else 'low'
+        request = ModelRequest(task, 'Authored offline source data.', {'type': 'object'}, agent=agent,
+            prompt_version=version, reasoning_effort=effort, max_output_tokens=32768, timeout_seconds=60 if task == 'research_intake' else 120)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='agent_conversation', prompt='Authored offline source data.', response_schema={'type': 'object'}, ca...t='low', max_output_tokens=32768, agent='brief', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+>       schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'properties'
+
+src/saqr/workflows/conversation_title.py:8: KeyError
+_ test_new_versions_preserve_exact_wire_and_old_declared_effort[True-goal-first-brief-conversation-v7-agent_conversation-brief-json_object] _
+
+version = 'goal-first-brief-conversation-v7', task = 'agent_conversation'
+agent = 'brief', wire = 'json_object', title = True
+
+    @pytest.mark.parametrize('version,task,agent,wire', [
+        ('goal-first-brief-v6', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-v7', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v6', 'agent_conversation', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v7', 'agent_conversation', 'brief', 'json_object'),
+        ('agent-conversation-v6', 'agent_conversation', 'qualification', 'json_object'),
+        ('agent-conversation-v7', 'agent_conversation', 'qualification', 'json_object'),
+        ('research-intake-v4-fact-roles', 'research_intake', 'research', 'json_schema'),
+        ('research-intake-v5-fact-roles', 'research_intake', 'research', 'json_schema'),
+    ])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_new_versions_preserve_exact_wire_and_old_declared_effort(version, task, agent, wire, title):
+        if task == 'intake' and title: pytest.skip('Preparation has no display-title derivative')
+        current = version in {'goal-first-brief-v7', 'goal-first-brief-conversation-v7', 'agent-conversation-v7', 'research-intake-v5-fact-roles'}
+        effort = 'high' if current else 'low'
+        request = ModelRequest(task, 'Authored offline source data.', {'type': 'object'}, agent=agent,
+            prompt_version=version, reasoning_effort=effort, max_output_tokens=32768, timeout_seconds=60 if task == 'research_intake' else 120)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='agent_conversation', prompt='Authored offline source data.', response_schema={'type': 'object'}, ca...='high', max_output_tokens=32768, agent='brief', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+>       schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'properties'
+
+src/saqr/workflows/conversation_title.py:8: KeyError
+_ test_new_versions_preserve_exact_wire_and_old_declared_effort[True-agent-conversation-v6-agent_conversation-qualification-json_object] _
+
+version = 'agent-conversation-v6', task = 'agent_conversation'
+agent = 'qualification', wire = 'json_object', title = True
+
+    @pytest.mark.parametrize('version,task,agent,wire', [
+        ('goal-first-brief-v6', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-v7', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v6', 'agent_conversation', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v7', 'agent_conversation', 'brief', 'json_object'),
+        ('agent-conversation-v6', 'agent_conversation', 'qualification', 'json_object'),
+        ('agent-conversation-v7', 'agent_conversation', 'qualification', 'json_object'),
+        ('research-intake-v4-fact-roles', 'research_intake', 'research', 'json_schema'),
+        ('research-intake-v5-fact-roles', 'research_intake', 'research', 'json_schema'),
+    ])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_new_versions_preserve_exact_wire_and_old_declared_effort(version, task, agent, wire, title):
+        if task == 'intake' and title: pytest.skip('Preparation has no display-title derivative')
+        current = version in {'goal-first-brief-v7', 'goal-first-brief-conversation-v7', 'agent-conversation-v7', 'research-intake-v5-fact-roles'}
+        effort = 'high' if current else 'low'
+        request = ModelRequest(task, 'Authored offline source data.', {'type': 'object'}, agent=agent,
+            prompt_version=version, reasoning_effort=effort, max_output_tokens=32768, timeout_seconds=60 if task == 'research_intake' else 120)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='agent_conversation', prompt='Authored offline source data.', response_schema={'type': 'object'}, ca... max_output_tokens=32768, agent='qualification', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+>       schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'properties'
+
+src/saqr/workflows/conversation_title.py:8: KeyError
+_ test_new_versions_preserve_exact_wire_and_old_declared_effort[True-agent-conversation-v7-agent_conversation-qualification-json_object] _
+
+version = 'agent-conversation-v7', task = 'agent_conversation'
+agent = 'qualification', wire = 'json_object', title = True
+
+    @pytest.mark.parametrize('version,task,agent,wire', [
+        ('goal-first-brief-v6', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-v7', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v6', 'agent_conversation', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v7', 'agent_conversation', 'brief', 'json_object'),
+        ('agent-conversation-v6', 'agent_conversation', 'qualification', 'json_object'),
+        ('agent-conversation-v7', 'agent_conversation', 'qualification', 'json_object'),
+        ('research-intake-v4-fact-roles', 'research_intake', 'research', 'json_schema'),
+        ('research-intake-v5-fact-roles', 'research_intake', 'research', 'json_schema'),
+    ])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_new_versions_preserve_exact_wire_and_old_declared_effort(version, task, agent, wire, title):
+        if task == 'intake' and title: pytest.skip('Preparation has no display-title derivative')
+        current = version in {'goal-first-brief-v7', 'goal-first-brief-conversation-v7', 'agent-conversation-v7', 'research-intake-v5-fact-roles'}
+        effort = 'high' if current else 'low'
+        request = ModelRequest(task, 'Authored offline source data.', {'type': 'object'}, agent=agent,
+            prompt_version=version, reasoning_effort=effort, max_output_tokens=32768, timeout_seconds=60 if task == 'research_intake' else 120)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='agent_conversation', prompt='Authored offline source data.', response_schema={'type': 'object'}, ca... max_output_tokens=32768, agent='qualification', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+>       schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'properties'
+
+src/saqr/workflows/conversation_title.py:8: KeyError
+_ test_new_versions_preserve_exact_wire_and_old_declared_effort[True-research-intake-v4-fact-roles-research_intake-research-json_schema] _
+
+version = 'research-intake-v4-fact-roles', task = 'research_intake'
+agent = 'research', wire = 'json_schema', title = True
+
+    @pytest.mark.parametrize('version,task,agent,wire', [
+        ('goal-first-brief-v6', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-v7', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v6', 'agent_conversation', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v7', 'agent_conversation', 'brief', 'json_object'),
+        ('agent-conversation-v6', 'agent_conversation', 'qualification', 'json_object'),
+        ('agent-conversation-v7', 'agent_conversation', 'qualification', 'json_object'),
+        ('research-intake-v4-fact-roles', 'research_intake', 'research', 'json_schema'),
+        ('research-intake-v5-fact-roles', 'research_intake', 'research', 'json_schema'),
+    ])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_new_versions_preserve_exact_wire_and_old_declared_effort(version, task, agent, wire, title):
+        if task == 'intake' and title: pytest.skip('Preparation has no display-title derivative')
+        current = version in {'goal-first-brief-v7', 'goal-first-brief-conversation-v7', 'agent-conversation-v7', 'research-intake-v5-fact-roles'}
+        effort = 'high' if current else 'low'
+        request = ModelRequest(task, 'Authored offline source data.', {'type': 'object'}, agent=agent,
+            prompt_version=version, reasoning_effort=effort, max_output_tokens=32768, timeout_seconds=60 if task == 'research_intake' else 120)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='research_intake', prompt='Authored offline source data.', response_schema={'type': 'object'}, case_...low', max_output_tokens=32768, agent='research', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+>       schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'properties'
+
+src/saqr/workflows/conversation_title.py:8: KeyError
+_ test_new_versions_preserve_exact_wire_and_old_declared_effort[True-research-intake-v5-fact-roles-research_intake-research-json_schema] _
+
+version = 'research-intake-v5-fact-roles', task = 'research_intake'
+agent = 'research', wire = 'json_schema', title = True
+
+    @pytest.mark.parametrize('version,task,agent,wire', [
+        ('goal-first-brief-v6', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-v7', 'intake', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v6', 'agent_conversation', 'brief', 'json_object'),
+        ('goal-first-brief-conversation-v7', 'agent_conversation', 'brief', 'json_object'),
+        ('agent-conversation-v6', 'agent_conversation', 'qualification', 'json_object'),
+        ('agent-conversation-v7', 'agent_conversation', 'qualification', 'json_object'),
+        ('research-intake-v4-fact-roles', 'research_intake', 'research', 'json_schema'),
+        ('research-intake-v5-fact-roles', 'research_intake', 'research', 'json_schema'),
+    ])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_new_versions_preserve_exact_wire_and_old_declared_effort(version, task, agent, wire, title):
+        if task == 'intake' and title: pytest.skip('Preparation has no display-title derivative')
+        current = version in {'goal-first-brief-v7', 'goal-first-brief-conversation-v7', 'agent-conversation-v7', 'research-intake-v5-fact-roles'}
+        effort = 'high' if current else 'low'
+        request = ModelRequest(task, 'Authored offline source data.', {'type': 'object'}, agent=agent,
+            prompt_version=version, reasoning_effort=effort, max_output_tokens=32768, timeout_seconds=60 if task == 'research_intake' else 120)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:72: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='research_intake', prompt='Authored offline source data.', response_schema={'type': 'object'}, case_...igh', max_output_tokens=32768, agent='research', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+>       schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'properties'
+
+src/saqr/workflows/conversation_title.py:8: KeyError
+_ test_historical_generic_forced_low_wire_is_not_reinterpreted[True-agent-conversation-v5] _
+
+version = 'agent-conversation-v5', title = True
+
+    @pytest.mark.parametrize('version', ['agent-conversation-v5', 'agent-conversation-v6'])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_historical_generic_forced_low_wire_is_not_reinterpreted(version, title):
+        request = ModelRequest('agent_conversation', 'Authored historical data.', {'type': 'object'}, agent='qualification',
+            prompt_version=version, reasoning_effort=None, max_output_tokens=1024, timeout_seconds=35)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='agent_conversation', prompt='Authored historical data.', response_schema={'type': 'object'}, case_i..., max_output_tokens=1024, agent='qualification', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+>       schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'properties'
+
+src/saqr/workflows/conversation_title.py:8: KeyError
+_ test_historical_generic_forced_low_wire_is_not_reinterpreted[True-agent-conversation-v6] _
+
+version = 'agent-conversation-v6', title = True
+
+    @pytest.mark.parametrize('version', ['agent-conversation-v5', 'agent-conversation-v6'])
+    @pytest.mark.parametrize('title', [False, True])
+    def test_historical_generic_forced_low_wire_is_not_reinterpreted(version, title):
+        request = ModelRequest('agent_conversation', 'Authored historical data.', {'type': 'object'}, agent='qualification',
+            prompt_version=version, reasoning_effort=None, max_output_tokens=1024, timeout_seconds=35)
+>       if title: request = with_conversation_title(request)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_provider_effort.py:85: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+request = ModelRequest(task='agent_conversation', prompt='Authored historical data.', response_schema={'type': 'object'}, case_i..., max_output_tokens=1024, agent='qualification', operation_key=None, requested_by=None, retry_of=None, session_id=None)
+
+    def with_conversation_title(request):
+        schema = deepcopy(request.response_schema)
+>       schema['properties']['conversation_title'] = {'type': 'string', 'minLength': 3, 'maxLength': 100}
+        ^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'properties'
+
+src/saqr/workflows/conversation_title.py:8: KeyError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/unit/test_provider_effort.py::test_new_versions_preserve_exact_wire_and_old_declared_effort[True-goal-first-brief-conversation-v6-agent_conversation-brief-json_object]
+FAILED ../tests/unit/test_provider_effort.py::test_new_versions_preserve_exact_wire_and_old_declared_effort[True-goal-first-brief-conversation-v7-agent_conversation-brief-json_object]
+FAILED ../tests/unit/test_provider_effort.py::test_new_versions_preserve_exact_wire_and_old_declared_effort[True-agent-conversation-v6-agent_conversation-qualification-json_object]
+FAILED ../tests/unit/test_provider_effort.py::test_new_versions_preserve_exact_wire_and_old_declared_effort[True-agent-conversation-v7-agent_conversation-qualification-json_object]
+FAILED ../tests/unit/test_provider_effort.py::test_new_versions_preserve_exact_wire_and_old_declared_effort[True-research-intake-v4-fact-roles-research_intake-research-json_schema]
+FAILED ../tests/unit/test_provider_effort.py::test_new_versions_preserve_exact_wire_and_old_declared_effort[True-research-intake-v5-fact-roles-research_intake-research-json_schema]
+FAILED ../tests/unit/test_provider_effort.py::test_historical_generic_forced_low_wire_is_not_reinterpreted[True-agent-conversation-v5]
+FAILED ../tests/unit/test_provider_effort.py::test_historical_generic_forced_low_wire_is_not_reinterpreted[True-agent-conversation-v6]
+8 failed, 95 passed, 2 skipped, 1 warning in 39.44s

@@ -22,16 +22,24 @@ def intake_request(case_id, state, case, *, categories, auto_title=False):
               'Date and budget may remain unknown for discovery. General market overviews may proceed without a city; do not claim local coverage. '
               'Choose a proposed category from the menu and a specific purchasing need, for buyer review. No search or brief amendment.\n' + json_text(context))
     schema=ResearchIntake.model_json_schema()
-    detail=schema['$defs']['ResearchDetail'];detail['required']=[*detail['required'],'role']
+    definitions=schema.pop('$defs')
+    if set(definitions) != {'ResearchDetail'} or schema['properties']['known_details']['items'] != {'$ref':'#/$defs/ResearchDetail'}:
+        raise ValueError('Research intake requires its exact nonrecursive detail contract')
+    detail=definitions['ResearchDetail'];detail['required']=[*detail['required'],'role']
     detail['properties']['role']['enum']=['buyer_fact','buyer_unknown','research_instruction','supplier_requirement']
+    schema['properties']['known_details']['items']=detail
+    # These annotations do not constrain JSON. In particular, the inherited
+    # unclassified default contradicts the four required model-facing roles.
+    for node in [schema,detail,*schema['properties'].values(),*detail['properties'].values()]:
+        node.pop('title',None);node.pop('default',None)
     prompt=prompt.replace('known_details must quote exact buyer text in passage. ',
         'known_details must quote exact buyer text in passage; value must be an exact substring of that passage. '
         'Classify each role for review: supplier_requirement means the supplier must meet this condition '
         '(including requested duration, attendees, crew, dates, deliverables or rights); buyer_fact records buyer context, '
         'buyer_unknown preserves an expressly unconfirmed buyer value, and research_instruction records a requested research constraint. '
         'Requested supplier count and purchasing context are buyer facts, never proof of supplier capability. ' )
-    request = ModelRequest(task='research_intake', case_id=case_id, prompt=prompt,
-                        response_schema=schema, prompt_version='research-intake-v2-fact-roles',
+    request = ModelRequest(task='research_intake', agent='research', case_id=case_id, prompt=prompt,
+                        response_schema=schema, prompt_version='research-intake-v5-fact-roles',
                         max_output_tokens=1800, timeout_seconds=30, reasoning_effort='low')
     request = with_conversation_title(request) if auto_title else request
     if len(request.prompt.encode()) > 18000:

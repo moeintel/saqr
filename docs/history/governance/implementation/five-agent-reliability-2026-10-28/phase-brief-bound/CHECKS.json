@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-28",
+  "scope": "Offline software validation only; no model/provider/native runtime calls",
+  "focused": {
+    "command": "cd backend && uv run pytest ../tests/unit/test_brief_preparation_bound.py ../tests/unit/test_goal_first_ifm_transport.py ../tests/unit/test_brief_records.py ../tests/integration/test_goal_first_intake.py ../tests/integration/test_accounted_model_service.py -q",
+    "passed": 122,
+    "failed": 0,
+    "warnings": 1,
+    "elapsed_seconds": 24.47,
+    "log": "/tmp/saqr-brief-bound-focused.log",
+    "log_sha256": "ddebbbcbb9f96a2bed1b07da3782297845791ffecea33fd711f37eb4e822b578"
+  },
+  "static": {
+    "python_ast_parse": {
+      "files": 6,
+      "passed": true
+    },
+    "git_diff_check": {
+      "exit_code": 0
+    },
+    "predecessor_hashes": {
+      "files": 5,
+      "matched": true
+    }
+  },
+  "self_review": {
+    "provider_family_selection_stays_in_model_service": true,
+    "ifm_new_preparation_output_tokens": 32768,
+    "generic_replay_output_tokens": 4096,
+    "advisory_output_tokens": 4096,
+    "preparation_timeout_seconds": 120,
+    "reasoning_effort": "low",
+    "strict_original_schema_and_complete_record_marker_unchanged": true,
+    "full_bound_checked_and_reserved_before_dispatch": true,
+    "length_failure_preserves_terminal_usage": true,
+    "duplicate_key_no_redispatch": true,
+    "native_activation_or_success_claimed": false
+  },
+  "intermediate_check_corrections": [
+    "An initial narrow invocation omitted the integration helper module already imported by existing transport tests; final command includes it.",
+    "A synthetic SSE fixture initially bypassed the real aggregation boundary and capacity totals were asserted as integers rather than their exact native decimal strings; the test fixtures were corrected.",
+    "The final coordinated run waited for the separately owned generic citation prompt v4 source before asserting its shared transport-test version."
+  ]
+}

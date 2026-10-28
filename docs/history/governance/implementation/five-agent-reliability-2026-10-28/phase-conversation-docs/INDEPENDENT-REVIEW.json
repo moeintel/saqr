@@ -1,0 +1,43 @@
+{
+  "date": "2026-10-28",
+  "mode": "independent source/test and scope review; no provider or native execution",
+  "reviewed_sources": [
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "backend/src/saqr/model_service/service.py",
+    "backend/src/saqr/workflows/agent_conversation.py",
+    "tests/unit/test_conversation_bound.py"
+  ],
+  "contract": {
+    "brief_advisory": "goal-first-brief-conversation-v5",
+    "generic_advisory": "agent-conversation-v6",
+    "title_derivatives": "exact -title-v1",
+    "ifm_k2_profile": {
+      "max_output_tokens": 32768,
+      "timeout_seconds": 120,
+      "reasoning_effort": "low"
+    },
+    "selection": "provider-local capability copied by accounted live Model Service; final request constructed after optional title extension and before native readiness, data, cost and capacity checks",
+    "unchanged": [
+      "other-provider/replay finite envelopes",
+      "Brief preparation v6",
+      "Research intake v3/draft/review",
+      "previous exact Brief v4 and generic v5 transport",
+      "native policy/allowance/history/unknown usage"
+    ]
+  },
+  "reviewed_test_boundaries": [
+    "each advisory role and legacy/goal-first request uses one final profile",
+    "other providers and nonlive modes retain defaults",
+    "preflight denial prevents dispatch",
+    "capacity change after preflight rolls back native admission",
+    "known and unknown failed outcomes retain accounting without replay",
+    "earlier exact transports and other tasks remain bounded"
+  ],
+  "verification_scope_review": {
+    "file": "CONVERSATION-BOUND-VERIFICATION-SCOPE.md",
+    "arithmetic": "8 actual requests retained; bounded successor permits 5 new requests within 13 overall / 7 whiteboard, without native allowance changes",
+    "limits": "native policy, permissions, request/cost/capacity checks and stop-on-failure/uncertainty remain binding; this is not supplier sourcing or independent quality evidence"
+  },
+  "actionable_findings": [],
+  "tests_executed_by_reviewer": "guide/document synchronization checks only; core owns contract-focused test executions and root owns full suites/runtime outcomes"
+}

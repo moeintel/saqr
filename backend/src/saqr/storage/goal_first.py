@@ -3,6 +3,7 @@ from saqr.contracts.goal_first import SettleInputs, SourcingCreate
 from saqr.controls.access import AccessService
 from saqr.controls.operations import actor_for
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
+from saqr.storage.token_counts import token_count_strings
 from saqr.storage.working_brief import BriefConflict, WorkingBrief, workspace
 
 
@@ -88,4 +89,15 @@ class SourcingEntry:
         state['preparations'] = self.database.fetch_all('SELECT id,status,error,result_json,created_at FROM sourcing_preparations WHERE case_id=? ORDER BY rowid DESC LIMIT 10', (case_id,))
         for item in state['preparations']:
             item['result'] = read_json(item.pop('result_json'))
+            attempts = self.database.fetch_all('''SELECT id,model_id,prompt_version,status,dispatch_state,usage_state,
+                input_units,output_units,reasoning_units,cached_input_units,provider_total_units
+                FROM model_calls WHERE case_id=? AND scope_key=? AND origin='case_assistance'
+                AND operation_key=? AND task='intake' AND agent='brief' LIMIT 2''', (case_id, case_id, item['id']))
+            item['model'] = None
+            if len(attempts) == 1:
+                model = attempts[0]
+                model['attempt_id'] = model.pop('id')
+                if model.pop('dispatch_state') == 'not_sent':
+                    model['not_sent'] = True
+                item['model'] = token_count_strings(model)
         return state

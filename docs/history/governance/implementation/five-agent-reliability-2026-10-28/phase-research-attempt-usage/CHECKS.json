@@ -1,0 +1,32 @@
+{
+  "backend": "No backend change, query or full backend run for this UI-only phase.",
+  "build_exit": 0,
+  "focused_exit": 0,
+  "focused_passed": 72,
+  "historical_helper_sha256": "705aeedec3d7c536d87f058c9f989f4bd5a709f5800878701341717363a9cd8e",
+  "integration_note": "Initial full run973/975 was blocked solely by a concurrent backend test preserved-predecessor mapping. Core registered the exact approved historical predecessor without changing locks; final full web975/975 passes.",
+  "logs": {
+    "build": {
+      "path": "/tmp/saqr-research-attempt-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "focused": {
+      "path": "/tmp/saqr-research-attempt-focused.log",
+      "sha256": "c2e51dd1921e62e4db2ef41331efb50ab297b2690f29bc0021f7752cbb19a8dc"
+    },
+    "syntax": {
+      "path": "/tmp/saqr-research-attempt-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "web": {
+      "path": "/tmp/saqr-research-attempt-web.log",
+      "sha256": "3f1b925b2920308c34ab3eee485a788fdb81b1b8a5548d44cb5985668d0dec9f"
+    }
+  },
+  "native_browser": "Root owns actual Codex browser verification; none by this agent.",
+  "new_behavior_tests": 18,
+  "source_dist_exact": true,
+  "syntax_exit": 0,
+  "web_exit": 0,
+  "web_passed": 975
+}

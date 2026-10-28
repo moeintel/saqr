@@ -1,0 +1,27 @@
+{
+  "focused": {
+    "command": "cd backend && uv run pytest ../tests/integration/test_advisory_citation_contract.py ../tests/integration/test_agent_conversations.py ../tests/integration/test_conversation_titles.py ../tests/integration/test_conversation_publication.py ../tests/integration/test_goal_first_intake.py -q",
+    "exit_code": 0,
+    "passed": 81,
+    "duration_seconds": 39.82,
+    "warnings": 1,
+    "warning": "Existing Starlette httpx test-client deprecation"
+  },
+  "scoped_diff_check": {
+    "command": "git diff --check -- backend/src/saqr/workflows/agent_conversation.py tests/integration/test_agent_conversations.py tests/integration/test_conversation_titles.py tests/integration/test_advisory_citation_contract.py",
+    "exit_code": 0
+  },
+  "before_snapshot_hashes": "all exact",
+  "initial_test_run": {
+    "passed": 77,
+    "failed": 4,
+    "cause": "New test incorrectly expected dispatch_state sent instead of preserved native attempted; assertion corrected, no source change required"
+  },
+  "excluded": [
+    "native runtime operations",
+    "actual model/provider requests",
+    "browser actions",
+    "service restart",
+    "all live sourcing/commercial actions"
+  ]
+}

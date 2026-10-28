@@ -1,0 +1,755 @@
+............FFFFFFFFFFFFF............................................... [ 26%]
+........................................................................ [ 52%]
+....................................F................................... [ 78%]
+...........................................................              [100%]
+=================================== FAILURES ===================================
+_ test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[None-True] _
+
+client = <starlette.testclient.TestClient object at 0x110f5df20>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x110d4eed0>
+reported = True, defect = None
+
+    @pytest.mark.parametrize('reported', [True, False])
+    @pytest.mark.parametrize('defect', [None, 'patch_null', 'patch_object', 'unknown_source', 'duplicate_source', 'missing_sources'])
+    def test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage(client, monkeypatch, reported, defect):
+        from test_conversation_bound import setup
+        case, repo, actor, _, _ = setup(client, monkeypatch)
+        content = {'reply': 'The saved buyer request describes the desired purchase.', 'source_ids': [case]}
+        if defect == 'patch_null': content['proposed_patch'] = None
+        elif defect == 'patch_object': content['proposed_patch'] = {'facts': [], 'questions': []}
+        elif defect == 'unknown_source': content['source_ids'] = ['product']
+        elif defect == 'duplicate_source': content['source_ids'] = [case, case]
+        elif defect == 'missing_sources': del content['source_ids']
+        requests = []
+    
+        class SchemaBypass(module.OpenAICompatibleProvider):
+            def complete(self, request):
+                requests.append(request)
+                return ModelResponse(content, 'openai_compatible', self.model_id, 'authored', 1,
+                    11 if reported else None, 7 if reported else None, finish_reason='stop')
+    
+        model = AccountedModelService(repo, SchemaBypass(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B'))
+        before = repo.get_case_view(case)
+        preparations = repo.database.fetch_all('SELECT * FROM sourcing_preparations')
+        payload = {'message': 'Summarize the current brief.', 'request_key': 'one-compact-reply'}
+        with acting_as(actor):
+            turn = converse(repo, model, case, 'brief', payload)
+            old_row = repo.database.fetch_one('SELECT * FROM model_calls')
+            old_budget = repo.database.fetch_one('SELECT * FROM budget_reservations')
+            receipts = {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+            assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
+        expected = 'failed' if defect else 'succeeded'
+        assert turn['status'] == expected and len(requests) == 1
+        assert requests[0].prompt_version == 'goal-first-brief-conversation-v6'
+        assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
+        assert 'proposed_patch' not in turn['model']
+        assert old_row == repo.database.fetch_one('SELECT * FROM model_calls')
+        assert old_budget == repo.database.fetch_one('SELECT * FROM budget_reservations')
+        assert receipts and receipts == {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+        assert old_row['status'] == expected and old_row['usage_state'] == ('reported' if reported else 'unknown')
+        assert old_row['input_units'] == (11 if reported else None) and old_row['output_units'] == (7 if reported else None)
+        assert old_budget['status'] == ('settled' if reported else 'uncertain')
+        if reported: assert Decimal(old_budget['charged_aed']) == Decimal('0.000025')
+        else: assert old_budget['charged_aed'] == old_budget['reserved_aed']
+        assert repo.database.fetch_all('SELECT * FROM sourcing_preparations') == preparations
+        after = repo.get_case_view(case)
+        for field in ('facts', 'draft_version', 'confirmed_requirement_version', 'authority_state'):
+>           assert after['goal_first'][field] == before['goal_first'][field]
+                   ^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'goal_first'
+
+../tests/unit/test_brief_chat_contract.py:130: KeyError
+_ test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[None-False] _
+
+client = <starlette.testclient.TestClient object at 0x11117a470>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x110fdcb90>
+reported = False, defect = None
+
+    @pytest.mark.parametrize('reported', [True, False])
+    @pytest.mark.parametrize('defect', [None, 'patch_null', 'patch_object', 'unknown_source', 'duplicate_source', 'missing_sources'])
+    def test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage(client, monkeypatch, reported, defect):
+        from test_conversation_bound import setup
+        case, repo, actor, _, _ = setup(client, monkeypatch)
+        content = {'reply': 'The saved buyer request describes the desired purchase.', 'source_ids': [case]}
+        if defect == 'patch_null': content['proposed_patch'] = None
+        elif defect == 'patch_object': content['proposed_patch'] = {'facts': [], 'questions': []}
+        elif defect == 'unknown_source': content['source_ids'] = ['product']
+        elif defect == 'duplicate_source': content['source_ids'] = [case, case]
+        elif defect == 'missing_sources': del content['source_ids']
+        requests = []
+    
+        class SchemaBypass(module.OpenAICompatibleProvider):
+            def complete(self, request):
+                requests.append(request)
+                return ModelResponse(content, 'openai_compatible', self.model_id, 'authored', 1,
+                    11 if reported else None, 7 if reported else None, finish_reason='stop')
+    
+        model = AccountedModelService(repo, SchemaBypass(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B'))
+        before = repo.get_case_view(case)
+        preparations = repo.database.fetch_all('SELECT * FROM sourcing_preparations')
+        payload = {'message': 'Summarize the current brief.', 'request_key': 'one-compact-reply'}
+        with acting_as(actor):
+            turn = converse(repo, model, case, 'brief', payload)
+            old_row = repo.database.fetch_one('SELECT * FROM model_calls')
+            old_budget = repo.database.fetch_one('SELECT * FROM budget_reservations')
+            receipts = {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+            assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
+        expected = 'failed' if defect else 'succeeded'
+        assert turn['status'] == expected and len(requests) == 1
+        assert requests[0].prompt_version == 'goal-first-brief-conversation-v6'
+        assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
+        assert 'proposed_patch' not in turn['model']
+        assert old_row == repo.database.fetch_one('SELECT * FROM model_calls')
+        assert old_budget == repo.database.fetch_one('SELECT * FROM budget_reservations')
+        assert receipts and receipts == {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+        assert old_row['status'] == expected and old_row['usage_state'] == ('reported' if reported else 'unknown')
+        assert old_row['input_units'] == (11 if reported else None) and old_row['output_units'] == (7 if reported else None)
+        assert old_budget['status'] == ('settled' if reported else 'uncertain')
+        if reported: assert Decimal(old_budget['charged_aed']) == Decimal('0.000025')
+        else: assert old_budget['charged_aed'] == old_budget['reserved_aed']
+        assert repo.database.fetch_all('SELECT * FROM sourcing_preparations') == preparations
+        after = repo.get_case_view(case)
+        for field in ('facts', 'draft_version', 'confirmed_requirement_version', 'authority_state'):
+>           assert after['goal_first'][field] == before['goal_first'][field]
+                   ^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'goal_first'
+
+../tests/unit/test_brief_chat_contract.py:130: KeyError
+_ test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[patch_null-True] _
+
+client = <starlette.testclient.TestClient object at 0x1113569c0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x110f7b8b0>
+reported = True, defect = 'patch_null'
+
+    @pytest.mark.parametrize('reported', [True, False])
+    @pytest.mark.parametrize('defect', [None, 'patch_null', 'patch_object', 'unknown_source', 'duplicate_source', 'missing_sources'])
+    def test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage(client, monkeypatch, reported, defect):
+        from test_conversation_bound import setup
+        case, repo, actor, _, _ = setup(client, monkeypatch)
+        content = {'reply': 'The saved buyer request describes the desired purchase.', 'source_ids': [case]}
+        if defect == 'patch_null': content['proposed_patch'] = None
+        elif defect == 'patch_object': content['proposed_patch'] = {'facts': [], 'questions': []}
+        elif defect == 'unknown_source': content['source_ids'] = ['product']
+        elif defect == 'duplicate_source': content['source_ids'] = [case, case]
+        elif defect == 'missing_sources': del content['source_ids']
+        requests = []
+    
+        class SchemaBypass(module.OpenAICompatibleProvider):
+            def complete(self, request):
+                requests.append(request)
+                return ModelResponse(content, 'openai_compatible', self.model_id, 'authored', 1,
+                    11 if reported else None, 7 if reported else None, finish_reason='stop')
+    
+        model = AccountedModelService(repo, SchemaBypass(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B'))
+        before = repo.get_case_view(case)
+        preparations = repo.database.fetch_all('SELECT * FROM sourcing_preparations')
+        payload = {'message': 'Summarize the current brief.', 'request_key': 'one-compact-reply'}
+        with acting_as(actor):
+            turn = converse(repo, model, case, 'brief', payload)
+            old_row = repo.database.fetch_one('SELECT * FROM model_calls')
+            old_budget = repo.database.fetch_one('SELECT * FROM budget_reservations')
+            receipts = {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+            assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
+        expected = 'failed' if defect else 'succeeded'
+        assert turn['status'] == expected and len(requests) == 1
+        assert requests[0].prompt_version == 'goal-first-brief-conversation-v6'
+        assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
+        assert 'proposed_patch' not in turn['model']
+        assert old_row == repo.database.fetch_one('SELECT * FROM model_calls')
+        assert old_budget == repo.database.fetch_one('SELECT * FROM budget_reservations')
+        assert receipts and receipts == {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+        assert old_row['status'] == expected and old_row['usage_state'] == ('reported' if reported else 'unknown')
+        assert old_row['input_units'] == (11 if reported else None) and old_row['output_units'] == (7 if reported else None)
+        assert old_budget['status'] == ('settled' if reported else 'uncertain')
+        if reported: assert Decimal(old_budget['charged_aed']) == Decimal('0.000025')
+        else: assert old_budget['charged_aed'] == old_budget['reserved_aed']
+        assert repo.database.fetch_all('SELECT * FROM sourcing_preparations') == preparations
+        after = repo.get_case_view(case)
+        for field in ('facts', 'draft_version', 'confirmed_requirement_version', 'authority_state'):
+>           assert after['goal_first'][field] == before['goal_first'][field]
+                   ^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'goal_first'
+
+../tests/unit/test_brief_chat_contract.py:130: KeyError
+_ test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[patch_null-False] _
+
+client = <starlette.testclient.TestClient object at 0x111532e00>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1111a73e0>
+reported = False, defect = 'patch_null'
+
+    @pytest.mark.parametrize('reported', [True, False])
+    @pytest.mark.parametrize('defect', [None, 'patch_null', 'patch_object', 'unknown_source', 'duplicate_source', 'missing_sources'])
+    def test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage(client, monkeypatch, reported, defect):
+        from test_conversation_bound import setup
+        case, repo, actor, _, _ = setup(client, monkeypatch)
+        content = {'reply': 'The saved buyer request describes the desired purchase.', 'source_ids': [case]}
+        if defect == 'patch_null': content['proposed_patch'] = None
+        elif defect == 'patch_object': content['proposed_patch'] = {'facts': [], 'questions': []}
+        elif defect == 'unknown_source': content['source_ids'] = ['product']
+        elif defect == 'duplicate_source': content['source_ids'] = [case, case]
+        elif defect == 'missing_sources': del content['source_ids']
+        requests = []
+    
+        class SchemaBypass(module.OpenAICompatibleProvider):
+            def complete(self, request):
+                requests.append(request)
+                return ModelResponse(content, 'openai_compatible', self.model_id, 'authored', 1,
+                    11 if reported else None, 7 if reported else None, finish_reason='stop')
+    
+        model = AccountedModelService(repo, SchemaBypass(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B'))
+        before = repo.get_case_view(case)
+        preparations = repo.database.fetch_all('SELECT * FROM sourcing_preparations')
+        payload = {'message': 'Summarize the current brief.', 'request_key': 'one-compact-reply'}
+        with acting_as(actor):
+            turn = converse(repo, model, case, 'brief', payload)
+            old_row = repo.database.fetch_one('SELECT * FROM model_calls')
+            old_budget = repo.database.fetch_one('SELECT * FROM budget_reservations')
+            receipts = {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+            assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
+        expected = 'failed' if defect else 'succeeded'
+        assert turn['status'] == expected and len(requests) == 1
+        assert requests[0].prompt_version == 'goal-first-brief-conversation-v6'
+        assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
+        assert 'proposed_patch' not in turn['model']
+        assert old_row == repo.database.fetch_one('SELECT * FROM model_calls')
+        assert old_budget == repo.database.fetch_one('SELECT * FROM budget_reservations')
+        assert receipts and receipts == {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+        assert old_row['status'] == expected and old_row['usage_state'] == ('reported' if reported else 'unknown')
+        assert old_row['input_units'] == (11 if reported else None) and old_row['output_units'] == (7 if reported else None)
+        assert old_budget['status'] == ('settled' if reported else 'uncertain')
+        if reported: assert Decimal(old_budget['charged_aed']) == Decimal('0.000025')
+        else: assert old_budget['charged_aed'] == old_budget['reserved_aed']
+        assert repo.database.fetch_all('SELECT * FROM sourcing_preparations') == preparations
+        after = repo.get_case_view(case)
+        for field in ('facts', 'draft_version', 'confirmed_requirement_version', 'authority_state'):
+>           assert after['goal_first'][field] == before['goal_first'][field]
+                   ^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'goal_first'
+
+../tests/unit/test_brief_chat_contract.py:130: KeyError
+_ test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[patch_object-True] _
+
+client = <starlette.testclient.TestClient object at 0x111723570>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1113a0c30>
+reported = True, defect = 'patch_object'
+
+    @pytest.mark.parametrize('reported', [True, False])
+    @pytest.mark.parametrize('defect', [None, 'patch_null', 'patch_object', 'unknown_source', 'duplicate_source', 'missing_sources'])
+    def test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage(client, monkeypatch, reported, defect):
+        from test_conversation_bound import setup
+        case, repo, actor, _, _ = setup(client, monkeypatch)
+        content = {'reply': 'The saved buyer request describes the desired purchase.', 'source_ids': [case]}
+        if defect == 'patch_null': content['proposed_patch'] = None
+        elif defect == 'patch_object': content['proposed_patch'] = {'facts': [], 'questions': []}
+        elif defect == 'unknown_source': content['source_ids'] = ['product']
+        elif defect == 'duplicate_source': content['source_ids'] = [case, case]
+        elif defect == 'missing_sources': del content['source_ids']
+        requests = []
+    
+        class SchemaBypass(module.OpenAICompatibleProvider):
+            def complete(self, request):
+                requests.append(request)
+                return ModelResponse(content, 'openai_compatible', self.model_id, 'authored', 1,
+                    11 if reported else None, 7 if reported else None, finish_reason='stop')
+    
+        model = AccountedModelService(repo, SchemaBypass(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B'))
+        before = repo.get_case_view(case)
+        preparations = repo.database.fetch_all('SELECT * FROM sourcing_preparations')
+        payload = {'message': 'Summarize the current brief.', 'request_key': 'one-compact-reply'}
+        with acting_as(actor):
+            turn = converse(repo, model, case, 'brief', payload)
+            old_row = repo.database.fetch_one('SELECT * FROM model_calls')
+            old_budget = repo.database.fetch_one('SELECT * FROM budget_reservations')
+            receipts = {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+            assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
+        expected = 'failed' if defect else 'succeeded'
+        assert turn['status'] == expected and len(requests) == 1
+        assert requests[0].prompt_version == 'goal-first-brief-conversation-v6'
+        assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
+        assert 'proposed_patch' not in turn['model']
+        assert old_row == repo.database.fetch_one('SELECT * FROM model_calls')
+        assert old_budget == repo.database.fetch_one('SELECT * FROM budget_reservations')
+        assert receipts and receipts == {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+        assert old_row['status'] == expected and old_row['usage_state'] == ('reported' if reported else 'unknown')
+        assert old_row['input_units'] == (11 if reported else None) and old_row['output_units'] == (7 if reported else None)
+        assert old_budget['status'] == ('settled' if reported else 'uncertain')
+        if reported: assert Decimal(old_budget['charged_aed']) == Decimal('0.000025')
+        else: assert old_budget['charged_aed'] == old_budget['reserved_aed']
+        assert repo.database.fetch_all('SELECT * FROM sourcing_preparations') == preparations
+        after = repo.get_case_view(case)
+        for field in ('facts', 'draft_version', 'confirmed_requirement_version', 'authority_state'):
+>           assert after['goal_first'][field] == before['goal_first'][field]
+                   ^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'goal_first'
+
+../tests/unit/test_brief_chat_contract.py:130: KeyError
+_ test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[patch_object-False] _
+
+client = <starlette.testclient.TestClient object at 0x1118fb9b0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1113a2210>
+reported = False, defect = 'patch_object'
+
+    @pytest.mark.parametrize('reported', [True, False])
+    @pytest.mark.parametrize('defect', [None, 'patch_null', 'patch_object', 'unknown_source', 'duplicate_source', 'missing_sources'])
+    def test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage(client, monkeypatch, reported, defect):
+        from test_conversation_bound import setup
+        case, repo, actor, _, _ = setup(client, monkeypatch)
+        content = {'reply': 'The saved buyer request describes the desired purchase.', 'source_ids': [case]}
+        if defect == 'patch_null': content['proposed_patch'] = None
+        elif defect == 'patch_object': content['proposed_patch'] = {'facts': [], 'questions': []}
+        elif defect == 'unknown_source': content['source_ids'] = ['product']
+        elif defect == 'duplicate_source': content['source_ids'] = [case, case]
+        elif defect == 'missing_sources': del content['source_ids']
+        requests = []
+    
+        class SchemaBypass(module.OpenAICompatibleProvider):
+            def complete(self, request):
+                requests.append(request)
+                return ModelResponse(content, 'openai_compatible', self.model_id, 'authored', 1,
+                    11 if reported else None, 7 if reported else None, finish_reason='stop')
+    
+        model = AccountedModelService(repo, SchemaBypass(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B'))
+        before = repo.get_case_view(case)
+        preparations = repo.database.fetch_all('SELECT * FROM sourcing_preparations')
+        payload = {'message': 'Summarize the current brief.', 'request_key': 'one-compact-reply'}
+        with acting_as(actor):
+            turn = converse(repo, model, case, 'brief', payload)
+            old_row = repo.database.fetch_one('SELECT * FROM model_calls')
+            old_budget = repo.database.fetch_one('SELECT * FROM budget_reservations')
+            receipts = {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+            assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
+        expected = 'failed' if defect else 'succeeded'
+        assert turn['status'] == expected and len(requests) == 1
+        assert requests[0].prompt_version == 'goal-first-brief-conversation-v6'
+        assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
+        assert 'proposed_patch' not in turn['model']
+        assert old_row == repo.database.fetch_one('SELECT * FROM model_calls')
+        assert old_budget == repo.database.fetch_one('SELECT * FROM budget_reservations')
+        assert receipts and receipts == {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+        assert old_row['status'] == expected and old_row['usage_state'] == ('reported' if reported else 'unknown')
+        assert old_row['input_units'] == (11 if reported else None) and old_row['output_units'] == (7 if reported else None)
+        assert old_budget['status'] == ('settled' if reported else 'uncertain')
+        if reported: assert Decimal(old_budget['charged_aed']) == Decimal('0.000025')
+        else: assert old_budget['charged_aed'] == old_budget['reserved_aed']
+        assert repo.database.fetch_all('SELECT * FROM sourcing_preparations') == preparations
+        after = repo.get_case_view(case)
+        for field in ('facts', 'draft_version', 'confirmed_requirement_version', 'authority_state'):
+>           assert after['goal_first'][field] == before['goal_first'][field]
+                   ^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'goal_first'
+
+../tests/unit/test_brief_chat_contract.py:130: KeyError
+_ test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[unknown_source-True] _
+
+client = <starlette.testclient.TestClient object at 0x111aefdf0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1118aaf00>
+reported = True, defect = 'unknown_source'
+
+    @pytest.mark.parametrize('reported', [True, False])
+    @pytest.mark.parametrize('defect', [None, 'patch_null', 'patch_object', 'unknown_source', 'duplicate_source', 'missing_sources'])
+    def test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage(client, monkeypatch, reported, defect):
+        from test_conversation_bound import setup
+        case, repo, actor, _, _ = setup(client, monkeypatch)
+        content = {'reply': 'The saved buyer request describes the desired purchase.', 'source_ids': [case]}
+        if defect == 'patch_null': content['proposed_patch'] = None
+        elif defect == 'patch_object': content['proposed_patch'] = {'facts': [], 'questions': []}
+        elif defect == 'unknown_source': content['source_ids'] = ['product']
+        elif defect == 'duplicate_source': content['source_ids'] = [case, case]
+        elif defect == 'missing_sources': del content['source_ids']
+        requests = []
+    
+        class SchemaBypass(module.OpenAICompatibleProvider):
+            def complete(self, request):
+                requests.append(request)
+                return ModelResponse(content, 'openai_compatible', self.model_id, 'authored', 1,
+                    11 if reported else None, 7 if reported else None, finish_reason='stop')
+    
+        model = AccountedModelService(repo, SchemaBypass(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B'))
+        before = repo.get_case_view(case)
+        preparations = repo.database.fetch_all('SELECT * FROM sourcing_preparations')
+        payload = {'message': 'Summarize the current brief.', 'request_key': 'one-compact-reply'}
+        with acting_as(actor):
+            turn = converse(repo, model, case, 'brief', payload)
+            old_row = repo.database.fetch_one('SELECT * FROM model_calls')
+            old_budget = repo.database.fetch_one('SELECT * FROM budget_reservations')
+            receipts = {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+            assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
+        expected = 'failed' if defect else 'succeeded'
+        assert turn['status'] == expected and len(requests) == 1
+        assert requests[0].prompt_version == 'goal-first-brief-conversation-v6'
+        assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
+        assert 'proposed_patch' not in turn['model']
+        assert old_row == repo.database.fetch_one('SELECT * FROM model_calls')
+        assert old_budget == repo.database.fetch_one('SELECT * FROM budget_reservations')
+        assert receipts and receipts == {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+        assert old_row['status'] == expected and old_row['usage_state'] == ('reported' if reported else 'unknown')
+        assert old_row['input_units'] == (11 if reported else None) and old_row['output_units'] == (7 if reported else None)
+        assert old_budget['status'] == ('settled' if reported else 'uncertain')
+        if reported: assert Decimal(old_budget['charged_aed']) == Decimal('0.000025')
+        else: assert old_budget['charged_aed'] == old_budget['reserved_aed']
+        assert repo.database.fetch_all('SELECT * FROM sourcing_preparations') == preparations
+        after = repo.get_case_view(case)
+        for field in ('facts', 'draft_version', 'confirmed_requirement_version', 'authority_state'):
+>           assert after['goal_first'][field] == before['goal_first'][field]
+                   ^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'goal_first'
+
+../tests/unit/test_brief_chat_contract.py:130: KeyError
+_ test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[unknown_source-False] _
+
+client = <starlette.testclient.TestClient object at 0x111d0c6b0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x111b42250>
+reported = False, defect = 'unknown_source'
+
+    @pytest.mark.parametrize('reported', [True, False])
+    @pytest.mark.parametrize('defect', [None, 'patch_null', 'patch_object', 'unknown_source', 'duplicate_source', 'missing_sources'])
+    def test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage(client, monkeypatch, reported, defect):
+        from test_conversation_bound import setup
+        case, repo, actor, _, _ = setup(client, monkeypatch)
+        content = {'reply': 'The saved buyer request describes the desired purchase.', 'source_ids': [case]}
+        if defect == 'patch_null': content['proposed_patch'] = None
+        elif defect == 'patch_object': content['proposed_patch'] = {'facts': [], 'questions': []}
+        elif defect == 'unknown_source': content['source_ids'] = ['product']
+        elif defect == 'duplicate_source': content['source_ids'] = [case, case]
+        elif defect == 'missing_sources': del content['source_ids']
+        requests = []
+    
+        class SchemaBypass(module.OpenAICompatibleProvider):
+            def complete(self, request):
+                requests.append(request)
+                return ModelResponse(content, 'openai_compatible', self.model_id, 'authored', 1,
+                    11 if reported else None, 7 if reported else None, finish_reason='stop')
+    
+        model = AccountedModelService(repo, SchemaBypass(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B'))
+        before = repo.get_case_view(case)
+        preparations = repo.database.fetch_all('SELECT * FROM sourcing_preparations')
+        payload = {'message': 'Summarize the current brief.', 'request_key': 'one-compact-reply'}
+        with acting_as(actor):
+            turn = converse(repo, model, case, 'brief', payload)
+            old_row = repo.database.fetch_one('SELECT * FROM model_calls')
+            old_budget = repo.database.fetch_one('SELECT * FROM budget_reservations')
+            receipts = {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+            assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
+        expected = 'failed' if defect else 'succeeded'
+        assert turn['status'] == expected and len(requests) == 1
+        assert requests[0].prompt_version == 'goal-first-brief-conversation-v6'
+        assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
+        assert 'proposed_patch' not in turn['model']
+        assert old_row == repo.database.fetch_one('SELECT * FROM model_calls')
+        assert old_budget == repo.database.fetch_one('SELECT * FROM budget_reservations')
+        assert receipts and receipts == {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+        assert old_row['status'] == expected and old_row['usage_state'] == ('reported' if reported else 'unknown')
+        assert old_row['input_units'] == (11 if reported else None) and old_row['output_units'] == (7 if reported else None)
+        assert old_budget['status'] == ('settled' if reported else 'uncertain')
+        if reported: assert Decimal(old_budget['charged_aed']) == Decimal('0.000025')
+        else: assert old_budget['charged_aed'] == old_budget['reserved_aed']
+        assert repo.database.fetch_all('SELECT * FROM sourcing_preparations') == preparations
+        after = repo.get_case_view(case)
+        for field in ('facts', 'draft_version', 'confirmed_requirement_version', 'authority_state'):
+>           assert after['goal_first'][field] == before['goal_first'][field]
+                   ^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'goal_first'
+
+../tests/unit/test_brief_chat_contract.py:130: KeyError
+_ test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[duplicate_source-True] _
+
+client = <starlette.testclient.TestClient object at 0x111e10d10>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x111d17b50>
+reported = True, defect = 'duplicate_source'
+
+    @pytest.mark.parametrize('reported', [True, False])
+    @pytest.mark.parametrize('defect', [None, 'patch_null', 'patch_object', 'unknown_source', 'duplicate_source', 'missing_sources'])
+    def test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage(client, monkeypatch, reported, defect):
+        from test_conversation_bound import setup
+        case, repo, actor, _, _ = setup(client, monkeypatch)
+        content = {'reply': 'The saved buyer request describes the desired purchase.', 'source_ids': [case]}
+        if defect == 'patch_null': content['proposed_patch'] = None
+        elif defect == 'patch_object': content['proposed_patch'] = {'facts': [], 'questions': []}
+        elif defect == 'unknown_source': content['source_ids'] = ['product']
+        elif defect == 'duplicate_source': content['source_ids'] = [case, case]
+        elif defect == 'missing_sources': del content['source_ids']
+        requests = []
+    
+        class SchemaBypass(module.OpenAICompatibleProvider):
+            def complete(self, request):
+                requests.append(request)
+                return ModelResponse(content, 'openai_compatible', self.model_id, 'authored', 1,
+                    11 if reported else None, 7 if reported else None, finish_reason='stop')
+    
+        model = AccountedModelService(repo, SchemaBypass(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B'))
+        before = repo.get_case_view(case)
+        preparations = repo.database.fetch_all('SELECT * FROM sourcing_preparations')
+        payload = {'message': 'Summarize the current brief.', 'request_key': 'one-compact-reply'}
+        with acting_as(actor):
+            turn = converse(repo, model, case, 'brief', payload)
+            old_row = repo.database.fetch_one('SELECT * FROM model_calls')
+            old_budget = repo.database.fetch_one('SELECT * FROM budget_reservations')
+            receipts = {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+            assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
+        expected = 'failed' if defect else 'succeeded'
+        assert turn['status'] == expected and len(requests) == 1
+        assert requests[0].prompt_version == 'goal-first-brief-conversation-v6'
+        assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
+        assert 'proposed_patch' not in turn['model']
+        assert old_row == repo.database.fetch_one('SELECT * FROM model_calls')
+        assert old_budget == repo.database.fetch_one('SELECT * FROM budget_reservations')
+        assert receipts and receipts == {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+        assert old_row['status'] == expected and old_row['usage_state'] == ('reported' if reported else 'unknown')
+        assert old_row['input_units'] == (11 if reported else None) and old_row['output_units'] == (7 if reported else None)
+        assert old_budget['status'] == ('settled' if reported else 'uncertain')
+        if reported: assert Decimal(old_budget['charged_aed']) == Decimal('0.000025')
+        else: assert old_budget['charged_aed'] == old_budget['reserved_aed']
+        assert repo.database.fetch_all('SELECT * FROM sourcing_preparations') == preparations
+        after = repo.get_case_view(case)
+        for field in ('facts', 'draft_version', 'confirmed_requirement_version', 'authority_state'):
+>           assert after['goal_first'][field] == before['goal_first'][field]
+                   ^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'goal_first'
+
+../tests/unit/test_brief_chat_contract.py:130: KeyError
+_ test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[duplicate_source-False] _
+
+client = <starlette.testclient.TestClient object at 0x111fd9150>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x111d7f540>
+reported = False, defect = 'duplicate_source'
+
+    @pytest.mark.parametrize('reported', [True, False])
+    @pytest.mark.parametrize('defect', [None, 'patch_null', 'patch_object', 'unknown_source', 'duplicate_source', 'missing_sources'])
+    def test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage(client, monkeypatch, reported, defect):
+        from test_conversation_bound import setup
+        case, repo, actor, _, _ = setup(client, monkeypatch)
+        content = {'reply': 'The saved buyer request describes the desired purchase.', 'source_ids': [case]}
+        if defect == 'patch_null': content['proposed_patch'] = None
+        elif defect == 'patch_object': content['proposed_patch'] = {'facts': [], 'questions': []}
+        elif defect == 'unknown_source': content['source_ids'] = ['product']
+        elif defect == 'duplicate_source': content['source_ids'] = [case, case]
+        elif defect == 'missing_sources': del content['source_ids']
+        requests = []
+    
+        class SchemaBypass(module.OpenAICompatibleProvider):
+            def complete(self, request):
+                requests.append(request)
+                return ModelResponse(content, 'openai_compatible', self.model_id, 'authored', 1,
+                    11 if reported else None, 7 if reported else None, finish_reason='stop')
+    
+        model = AccountedModelService(repo, SchemaBypass(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B'))
+        before = repo.get_case_view(case)
+        preparations = repo.database.fetch_all('SELECT * FROM sourcing_preparations')
+        payload = {'message': 'Summarize the current brief.', 'request_key': 'one-compact-reply'}
+        with acting_as(actor):
+            turn = converse(repo, model, case, 'brief', payload)
+            old_row = repo.database.fetch_one('SELECT * FROM model_calls')
+            old_budget = repo.database.fetch_one('SELECT * FROM budget_reservations')
+            receipts = {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+            assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
+        expected = 'failed' if defect else 'succeeded'
+        assert turn['status'] == expected and len(requests) == 1
+        assert requests[0].prompt_version == 'goal-first-brief-conversation-v6'
+        assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
+        assert 'proposed_patch' not in turn['model']
+        assert old_row == repo.database.fetch_one('SELECT * FROM model_calls')
+        assert old_budget == repo.database.fetch_one('SELECT * FROM budget_reservations')
+        assert receipts and receipts == {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+        assert old_row['status'] == expected and old_row['usage_state'] == ('reported' if reported else 'unknown')
+        assert old_row['input_units'] == (11 if reported else None) and old_row['output_units'] == (7 if reported else None)
+        assert old_budget['status'] == ('settled' if reported else 'uncertain')
+        if reported: assert Decimal(old_budget['charged_aed']) == Decimal('0.000025')
+        else: assert old_budget['charged_aed'] == old_budget['reserved_aed']
+        assert repo.database.fetch_all('SELECT * FROM sourcing_preparations') == preparations
+        after = repo.get_case_view(case)
+        for field in ('facts', 'draft_version', 'confirmed_requirement_version', 'authority_state'):
+>           assert after['goal_first'][field] == before['goal_first'][field]
+                   ^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'goal_first'
+
+../tests/unit/test_brief_chat_contract.py:130: KeyError
+_ test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[missing_sources-True] _
+
+client = <starlette.testclient.TestClient object at 0x1121b9590>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x111f97cb0>
+reported = True, defect = 'missing_sources'
+
+    @pytest.mark.parametrize('reported', [True, False])
+    @pytest.mark.parametrize('defect', [None, 'patch_null', 'patch_object', 'unknown_source', 'duplicate_source', 'missing_sources'])
+    def test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage(client, monkeypatch, reported, defect):
+        from test_conversation_bound import setup
+        case, repo, actor, _, _ = setup(client, monkeypatch)
+        content = {'reply': 'The saved buyer request describes the desired purchase.', 'source_ids': [case]}
+        if defect == 'patch_null': content['proposed_patch'] = None
+        elif defect == 'patch_object': content['proposed_patch'] = {'facts': [], 'questions': []}
+        elif defect == 'unknown_source': content['source_ids'] = ['product']
+        elif defect == 'duplicate_source': content['source_ids'] = [case, case]
+        elif defect == 'missing_sources': del content['source_ids']
+        requests = []
+    
+        class SchemaBypass(module.OpenAICompatibleProvider):
+            def complete(self, request):
+                requests.append(request)
+                return ModelResponse(content, 'openai_compatible', self.model_id, 'authored', 1,
+                    11 if reported else None, 7 if reported else None, finish_reason='stop')
+    
+        model = AccountedModelService(repo, SchemaBypass(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B'))
+        before = repo.get_case_view(case)
+        preparations = repo.database.fetch_all('SELECT * FROM sourcing_preparations')
+        payload = {'message': 'Summarize the current brief.', 'request_key': 'one-compact-reply'}
+        with acting_as(actor):
+            turn = converse(repo, model, case, 'brief', payload)
+            old_row = repo.database.fetch_one('SELECT * FROM model_calls')
+            old_budget = repo.database.fetch_one('SELECT * FROM budget_reservations')
+            receipts = {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+            assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
+        expected = 'failed' if defect else 'succeeded'
+        assert turn['status'] == expected and len(requests) == 1
+        assert requests[0].prompt_version == 'goal-first-brief-conversation-v6'
+        assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
+        assert 'proposed_patch' not in turn['model']
+        assert old_row == repo.database.fetch_one('SELECT * FROM model_calls')
+        assert old_budget == repo.database.fetch_one('SELECT * FROM budget_reservations')
+        assert receipts and receipts == {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+        assert old_row['status'] == expected and old_row['usage_state'] == ('reported' if reported else 'unknown')
+        assert old_row['input_units'] == (11 if reported else None) and old_row['output_units'] == (7 if reported else None)
+        assert old_budget['status'] == ('settled' if reported else 'uncertain')
+        if reported: assert Decimal(old_budget['charged_aed']) == Decimal('0.000025')
+        else: assert old_budget['charged_aed'] == old_budget['reserved_aed']
+        assert repo.database.fetch_all('SELECT * FROM sourcing_preparations') == preparations
+        after = repo.get_case_view(case)
+        for field in ('facts', 'draft_version', 'confirmed_requirement_version', 'authority_state'):
+>           assert after['goal_first'][field] == before['goal_first'][field]
+                   ^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'goal_first'
+
+../tests/unit/test_brief_chat_contract.py:130: KeyError
+_ test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[missing_sources-False] _
+
+client = <starlette.testclient.TestClient object at 0x11236caf0>
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x1121871c0>
+reported = False, defect = 'missing_sources'
+
+    @pytest.mark.parametrize('reported', [True, False])
+    @pytest.mark.parametrize('defect', [None, 'patch_null', 'patch_object', 'unknown_source', 'duplicate_source', 'missing_sources'])
+    def test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage(client, monkeypatch, reported, defect):
+        from test_conversation_bound import setup
+        case, repo, actor, _, _ = setup(client, monkeypatch)
+        content = {'reply': 'The saved buyer request describes the desired purchase.', 'source_ids': [case]}
+        if defect == 'patch_null': content['proposed_patch'] = None
+        elif defect == 'patch_object': content['proposed_patch'] = {'facts': [], 'questions': []}
+        elif defect == 'unknown_source': content['source_ids'] = ['product']
+        elif defect == 'duplicate_source': content['source_ids'] = [case, case]
+        elif defect == 'missing_sources': del content['source_ids']
+        requests = []
+    
+        class SchemaBypass(module.OpenAICompatibleProvider):
+            def complete(self, request):
+                requests.append(request)
+                return ModelResponse(content, 'openai_compatible', self.model_id, 'authored', 1,
+                    11 if reported else None, 7 if reported else None, finish_reason='stop')
+    
+        model = AccountedModelService(repo, SchemaBypass(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B'))
+        before = repo.get_case_view(case)
+        preparations = repo.database.fetch_all('SELECT * FROM sourcing_preparations')
+        payload = {'message': 'Summarize the current brief.', 'request_key': 'one-compact-reply'}
+        with acting_as(actor):
+            turn = converse(repo, model, case, 'brief', payload)
+            old_row = repo.database.fetch_one('SELECT * FROM model_calls')
+            old_budget = repo.database.fetch_one('SELECT * FROM budget_reservations')
+            receipts = {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+            assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
+        expected = 'failed' if defect else 'succeeded'
+        assert turn['status'] == expected and len(requests) == 1
+        assert requests[0].prompt_version == 'goal-first-brief-conversation-v6'
+        assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
+        assert 'proposed_patch' not in turn['model']
+        assert old_row == repo.database.fetch_one('SELECT * FROM model_calls')
+        assert old_budget == repo.database.fetch_one('SELECT * FROM budget_reservations')
+        assert receipts and receipts == {p.name: sha256(p.read_bytes()).hexdigest() for p in model.receipts.path.glob('model_*.json')}
+        assert old_row['status'] == expected and old_row['usage_state'] == ('reported' if reported else 'unknown')
+        assert old_row['input_units'] == (11 if reported else None) and old_row['output_units'] == (7 if reported else None)
+        assert old_budget['status'] == ('settled' if reported else 'uncertain')
+        if reported: assert Decimal(old_budget['charged_aed']) == Decimal('0.000025')
+        else: assert old_budget['charged_aed'] == old_budget['reserved_aed']
+        assert repo.database.fetch_all('SELECT * FROM sourcing_preparations') == preparations
+        after = repo.get_case_view(case)
+        for field in ('facts', 'draft_version', 'confirmed_requirement_version', 'authority_state'):
+>           assert after['goal_first'][field] == before['goal_first'][field]
+                   ^^^^^^^^^^^^^^^^^^^
+E           KeyError: 'goal_first'
+
+../tests/unit/test_brief_chat_contract.py:130: KeyError
+_ test_saved_historical_proposal_stays_exact_through_a_new_reply_and_remains_explicitly_applyable _
+
+client = <starlette.testclient.TestClient object at 0x1125409e0>
+
+    def test_saved_historical_proposal_stays_exact_through_a_new_reply_and_remains_explicitly_applyable(client):
+        from test_goal_first_intake import enable, create, model_proposal
+        enable(client); case = create(client)['id']; repo = client.app.state.repository
+        statement = client.post(f'/api/cases/{case}/working-brief/statements', json={
+            'request_key': 'previous-context', 'expected_draft_version': 1, 'message': 'The required product is GPUs.'}).json()['statement_id']
+        patch = model_proposal(case)
+        patch['facts'][0]['sources'] = [{'kind': 'statement', 'id': statement, 'passage': 'The required product is GPUs.'}]
+        # An authored saved predecessor row, not a new execution of an old protocol.
+        attribution = {'prompt_version': 'goal-first-brief-conversation-v5', 'proposed_patch': patch, 'proposed_draft_version': 1}
+        repo.database.execute('''INSERT INTO agent_conversations
+            (id,case_id,agent,request_key,message,reply,source_ids_json,model_json,context_fingerprint,status,created_at)
+            VALUES (?,?,?,?,?,?,?,?,?,'succeeded',?)''', ('turn-authored-predecessor', case, 'brief', 'saved-predecessor',
+            'Propose this product requirement.', 'A historical proposal for buyer review.', json_text([statement]), json_text(attribution),
+            conversation_fingerprint(repo, case), utc_now()))
+        previous = repo.database.fetch_one("SELECT * FROM agent_conversations WHERE id='turn-authored-predecessor'")
+        client.app.state.flow.model = ReplayModelService({'agent_conversation': {'reply': 'The saved proposal remains available for review.', 'source_ids': [statement]}})
+        result = client.post(f'/api/cases/{case}/agents/brief/conversation', json={
+            'message': 'Summarize the saved proposal.', 'request_key': 'current-summary'})
+        assert result.status_code == 200 and result.json()['status'] == 'succeeded', result.text
+        assert repo.database.fetch_one("SELECT * FROM agent_conversations WHERE id='turn-authored-predecessor'") == previous
+        saved = next(t for t in client.get(f'/api/cases/{case}').json()['agent_conversations'] if t['id'] == previous['id'])
+        assert saved['model'] == attribution
+        state = client.get(f'/api/cases/{case}/working-brief').json()
+        assert state['facts'] == [] and state['confirmed_requirement_version'] is None
+        applied = client.patch(f'/api/cases/{case}/working-brief', json={**saved['model']['proposed_patch'],
+            'request_key': 'explicit-previous-apply', 'expected_draft_version': saved['model']['proposed_draft_version']})
+>       assert applied.status_code == 200, applied.text
+E       AssertionError: {"code":"brief_conflict","detail":"The working brief changed. Reload before applying your saved edit."}
+E       assert 409 == 200
+E        +  where 409 = <Response [409 Conflict]>.status_code
+
+../tests/unit/test_brief_chat_contract.py:161: AssertionError
+________________ test_goal_chat_discards_late_reply_after_stop _________________
+
+client = <starlette.testclient.TestClient object at 0x11ae17bd0>
+
+    def test_goal_chat_discards_late_reply_after_stop(client):
+        enable(client); ident = create(client)['id']; repo = client.app.state.repository
+        class StoppingReplay(ReplayModelService):
+            def complete(self, request):
+                repo.stop_case(ident, 'Buyer stopped while waiting')
+                return super().complete(request)
+        client.app.state.flow.model = accounted_model(StoppingReplay({'agent_conversation': {
+            'reply': 'A late answer that must not be published.', 'source_ids': []}}), repo)
+        response = client.post(f'/api/cases/{ident}/agents/brief/conversation', json={'message': 'Help shape this case.', 'request_key': 'late-chat'})
+        assert response.status_code == 200
+        assert response.json()['status'] == 'failed'
+        assert response.json()['reply'] == ''
+>       assert 'late reply was not published' in response.json()['error']
+E       AssertionError: assert 'late reply was not published' in 'The buyer stopped this case'
+
+../tests/integration/test_goal_first_intake.py:279: AssertionError
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/Desktop/MoeIntel/02 UNIVERSITY/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/unit/test_brief_chat_contract.py::test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[None-True]
+FAILED ../tests/unit/test_brief_chat_contract.py::test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[None-False]
+FAILED ../tests/unit/test_brief_chat_contract.py::test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[patch_null-True]
+FAILED ../tests/unit/test_brief_chat_contract.py::test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[patch_null-False]
+FAILED ../tests/unit/test_brief_chat_contract.py::test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[patch_object-True]
+FAILED ../tests/unit/test_brief_chat_contract.py::test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[patch_object-False]
+FAILED ../tests/unit/test_brief_chat_contract.py::test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[unknown_source-True]
+FAILED ../tests/unit/test_brief_chat_contract.py::test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[unknown_source-False]
+FAILED ../tests/unit/test_brief_chat_contract.py::test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[duplicate_source-True]
+FAILED ../tests/unit/test_brief_chat_contract.py::test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[duplicate_source-False]
+FAILED ../tests/unit/test_brief_chat_contract.py::test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[missing_sources-True]
+FAILED ../tests/unit/test_brief_chat_contract.py::test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_and_retains_usage[missing_sources-False]
+FAILED ../tests/unit/test_brief_chat_contract.py::test_saved_historical_proposal_stays_exact_through_a_new_reply_and_remains_explicitly_applyable
+FAILED ../tests/integration/test_goal_first_intake.py::test_goal_chat_discards_late_reply_after_stop
+14 failed, 261 passed, 1 warning in 97.97s (0:01:37)

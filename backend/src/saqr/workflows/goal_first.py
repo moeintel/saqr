@@ -117,8 +117,8 @@ class GoalPreparation:
                            'An undecided budget blocks only check_affordability; an undecided event date blocks only check_availability. '
                            'These optional clarifications may be deferred; they do not block record exploration or qualification by themselves. '
                            'Use proposed or unknown state only. Return the full proposed fact set and questions for review.\n' + json_text(context),
-                    response_schema=PreparationProposal.model_json_schema(), prompt_version='goal-first-brief-v4',
-                    max_output_tokens=4096, timeout_seconds=120, reasoning_effort='low')
+                    response_schema=PreparationProposal.model_json_schema(), prompt_version='goal-first-brief-v7',
+                    max_output_tokens=self.model.brief_preparation_output_tokens, timeout_seconds=120, reasoning_effort=self.model.brief_preparation_reasoning_effort)
                 require_assistance(self.repository, self.model, case_id, actor=actor, task='intake', request=request)
             except (ValueError, PermissionError, KeyError) as exc:
                 preparation_error = str(exc)

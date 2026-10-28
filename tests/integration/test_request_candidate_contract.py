@@ -56,9 +56,10 @@ def test_different_goal_does_not_inherit_old_facts_and_legacy_conditions_stay_ex
 
 def test_new_intake_declares_roles_and_strict_literal_value_binding():
     state=facts_state();request=intake_request('fixture',state,{'jurisdiction':'Dubai'},categories=['Marketing & Media'])
-    assert request.prompt_version=='research-intake-v2-fact-roles'
-    assert 'role' in request.response_schema['$defs']['ResearchDetail']['required']
-    assert 'unclassified' not in request.response_schema['$defs']['ResearchDetail']['properties']['role']['enum']
+    assert request.prompt_version=='research-intake-v5-fact-roles'
+    detail=request.response_schema['properties']['known_details']['items']
+    assert 'role' in detail['required']
+    assert 'unclassified' not in detail['properties']['role']['enum']
     result=ResearchIntake(goal=TEXT,location='Dubai',category_group='Marketing & Media',specific_purchase='event photography',known_details=state['intake']['known_details'])
     apply_intake(state,result,categories=['Marketing & Media'],typed_facts=True)
     result.known_details[0].value='six'
@@ -166,8 +167,8 @@ def test_correction_cannot_omit_or_duplicate_an_existing_supplier_claim(hybrid,r
 
 def test_title_intake_successor_keeps_the_explicit_fact_schema():
     request=intake_request('fixture',facts_state(),{'jurisdiction':'Dubai'},categories=['Marketing & Media'],auto_title=True)
-    assert request.prompt_version=='research-intake-v2-fact-roles-title-v1'
-    assert 'role' in request.response_schema['$defs']['ResearchDetail']['required']
+    assert request.prompt_version=='research-intake-v5-fact-roles-title-v1'
+    assert 'role' in request.response_schema['properties']['known_details']['items']['required']
     assert 'exact substring' in request.prompt
 
 @pytest.mark.parametrize('fault',['none','changed_fact'])

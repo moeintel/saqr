@@ -1,0 +1,29 @@
+{
+  "case_label": "PR-043 synthetic whiteboards",
+  "browser": "Same Codex in-app browser tab throughout; no external browser windows",
+  "actual_checks": [
+    "Researchv5 plan saved and inspected without Start research. Pending state hid old1266/32768caption; result showed1356/4101.",
+    "Qualification provider-data approval returned to the existing chat once. Typing stayed in chat; no setup remount.",
+    "Qualification returned exact original-goal Source1. Citation opened in same canvas and Back retained exact unsent note; note then cleared before role switch.",
+    "Outreach saved unsent enquiry wording in chat; native supplier message and outbox counts stayed zero.",
+    "Commercial reply survived final UI reload with3116/506usage, original facts and budget/price distinction retained.",
+    "Final shared header reads1case; empty composer has no unsaved marker."
+  ],
+  "final_dom": {
+    "open_dialogs": 0,
+    "content_expanders": 0,
+    "nested_scroll_containers": 0,
+    "horizontal_overflow": false,
+    "composer_empty": true
+  },
+  "model_calls_after_final_reload": 236,
+  "budget_rows_after_final_reload": 269,
+  "new_model_calls_from_final_reload": 0,
+  "screenshots_retained_privately": {
+    "final-five-agent-header.png": "076ba48e1fe9cc94cc77905728bbf91ced909ae3aa4f55e94b1e73b56c24ac61",
+    "final-five-agent-chat.png": "2a5d0b85d201148339c26ce190b430172449b307e0fc79f5457c479e56b1f0cb",
+    "research-v5-pending.png": "165d5c662564a76abb99eb9ae65b55a65dd980fd24f5e7c46fe039f7609be901"
+  },
+  "screenshot_note": "The research-v5-pending filename was chosen before capture; its actual image already shows the completed response. It is not claimed as a pending screenshot. Pending visibility was directly observed in DOM before completion.",
+  "native_actions": "No search, collection, supplier message, purchase, private external sharing or deployment."
+}

@@ -230,27 +230,37 @@ def test_saved_buyer_statement_is_provenance_not_a_permission_or_confirmed_fact(
     assert view['mandate']['purchase_authority'] is False
 
 
-def test_brief_chat_returns_typed_proposal_without_applying_it(client):
+def test_explicit_brief_preparation_uses_saved_buyer_context_without_confirming_requirements(client):
     enable(client); ident = create(client)['id']
     statement = client.post(f'/api/cases/{ident}/working-brief/statements', json={
         'request_key': 'context-one', 'expected_draft_version': 1, 'message': 'The required product is GPUs.'}).json()
     patch = model_proposal(ident)
     patch['facts'][0]['sources'] = [{'kind': 'statement', 'id': statement['statement_id'], 'passage': 'The required product is GPUs.'}]
-    client.app.state.flow.model = accounted_model(ReplayModelService({'agent_conversation': {
-        'reply': 'Here is a proposed product constraint for your review.', 'source_ids': [statement['statement_id']],
-        'proposed_patch': patch}}), client.app.state.repository)
+    requests = []
+    class ObservedReplay(ReplayModelService):
+        def complete(self, request):
+            requests.append(request)
+            return super().complete(request)
+    client.app.state.flow.model = accounted_model(ObservedReplay({'agent_conversation': {
+        'reply': 'Use Prepare a revised proposal to shape this saved product detail.', 'source_ids': [statement['statement_id']]},
+        'intake': patch}), client.app.state.repository)
     turn = client.post(f'/api/cases/{ident}/agents/brief/conversation', json={
         'message': 'Propose the product requirement.', 'request_key': 'chat-one'})
     assert turn.status_code == 200, turn.text
     result = turn.json(); assert result['status'] == 'succeeded', result
-    assert result['model']['proposed_patch']['facts'][0]['sources'][0]['id'] == statement['statement_id']
+    assert 'proposed_patch' not in result['model']
     state = client.get(f'/api/cases/{ident}/working-brief').json()
     assert state['facts'] == [] and state['confirmed_requirement_version'] is None
-    apply = client.patch(f'/api/cases/{ident}/working-brief', json={**result['model']['proposed_patch'],
-        'request_key': 'apply-proposal', 'expected_draft_version': result['model']['proposed_draft_version']})
-    assert apply.status_code == 200
+    assert [request.task for request in requests] == ['agent_conversation']
+    prepared = prepare(client, ident)
+    assert prepared.status_code == 200 and prepared.json()['status'] == 'succeeded', prepared.text
+    assert [request.task for request in requests] == ['agent_conversation', 'intake']
+    context = read_json(requests[-1].prompt.split('\n', 1)[1])
+    assert any(source['kind'] == 'statement' and source['id'] == statement['statement_id']
+               and source['passage'] == 'The required product is GPUs.' for source in context['sources'])
     state = client.get(f'/api/cases/{ident}/working-brief').json()
     assert state['facts'][0]['state'] == 'proposed'
+    assert state['facts'][0]['sources'][0]['id'] == statement['statement_id']
     assert state['confirmed_requirement_version'] is None
 
 
@@ -261,11 +271,13 @@ def test_goal_chat_discards_late_reply_after_stop(client):
             repo.stop_case(ident, 'Buyer stopped while waiting')
             return super().complete(request)
     client.app.state.flow.model = accounted_model(StoppingReplay({'agent_conversation': {
-        'reply': 'A late answer that must not be published.', 'source_ids': [], 'proposed_patch': None}}), repo)
+        'reply': 'A late answer that must not be published.', 'source_ids': []}}), repo)
     response = client.post(f'/api/cases/{ident}/agents/brief/conversation', json={'message': 'Help shape this case.', 'request_key': 'late-chat'})
     assert response.status_code == 200
     assert response.json()['status'] == 'failed'
     assert response.json()['reply'] == ''
+    assert 'stopped' in response.json()['error']
+    assert repo.require_case(ident)['status'] == 'stopped'
     assert WorkingBrief(repo).projection(ident)['facts'] == []
 
 

@@ -1,0 +1,18 @@
+--- previous-sealed/web/tests/conversation-lobby.test.js
++++ final/web/tests/conversation-lobby.test.js
+@@ -7,15 +7,6 @@
+ import {renderResearch} from '../src/agents/research.js';
+ import {openWorkSection} from '../src/agents/working-sheet.js';
+ const data={id:'case',title:'Photography <brief>',description:'Two photographers',status:'active',updated_at:'2026-10-11T08:00:00Z',suppliers:[],documents:[],evidence:[],questions:[],activity:[],requirements:{requirements:[]},mandate:{allowed_actions:[]}};
+-for(const count of [0,1,2])test(`shared agent header uses truthful singular/plural labels for ${count} cases and attention items`,()=>{
+- for(const {stage} of AGENTS)for(const caseOpen of [false,true]){
+-  const cases=Array.from({length:count},(_,index)=>({...data,id:`case-${index}`,conversation_activity:{[stage]:{status:'failed',updated_at:data.updated_at}}}));
+-  const before=JSON.stringify(cases),html=renderAgentLobby(cases,stage,{}, {},{caseOpen});
+-  const metrics=html.match(/<dl class="agent-lobby-metrics">([\s\S]*?)<\/dl>/)?.[1];assert.ok(metrics);
+-  assert.equal(metrics,`<div><dt>${count===1?'case':'cases'}</dt><dd>${count}</dd></div><div><dt>${count===1?'needs you':'need you'}</dt><dd>${count}</dd></div><div><dt>working</dt><dd>0</dd></div>`);
+-  assert.equal(JSON.stringify(cases),before);
+- }
+-});
+ test('all five agents separate case work from a fixed complete existing-case selection view',()=>{
+  for(const {stage} of AGENTS){
+   const cases=[{...data,conversation_activity:{[stage]:{status:'succeeded',updated_at:data.updated_at}}},{...data,id:'stopped',status:'stopped',agent_activity:{[stage]:{status:'stopped'}}},{...data,id:'other'},{...data,id:'scenario',data_label:'illustrative_scenario'}];

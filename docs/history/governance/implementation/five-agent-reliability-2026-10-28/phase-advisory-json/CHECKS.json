@@ -1,0 +1,45 @@
+{
+  "focused": {
+    "command": "cd backend && uv run pytest ../tests/unit/test_brief_advisory_json.py ../tests/unit/test_brief_preparation_json.py ../tests/unit/test_goal_first_ifm_transport.py ../tests/unit/test_brief_records.py ../tests/integration/test_advisory_citation_contract.py ../tests/integration/test_agent_conversations.py ../tests/integration/test_conversation_titles.py ../tests/integration/test_goal_first_intake.py ../tests/integration/test_conversation_publication.py -q",
+    "exit_code": 0,
+    "passed": 189,
+    "duration_seconds": 53.47,
+    "warnings": 1,
+    "warning": "Existing Starlette httpx test-client deprecation"
+  },
+  "new_test_cases": 22,
+  "predecessor_hashes": {
+    "files": 4,
+    "matched": true
+  },
+  "python_parse": {
+    "files": 5,
+    "passed": true
+  },
+  "scoped_diff_check": {
+    "exit_code": 0,
+    "paths": [
+      "backend/src/saqr/workflows/agent_conversation.py",
+      "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "tests/unit/test_goal_first_ifm_transport.py",
+      "tests/integration/test_advisory_citation_contract.py",
+      "tests/unit/test_brief_advisory_json.py"
+    ]
+  },
+  "self_review": {
+    "unchanged_native_source_pool": true,
+    "empty_array_remains_valid_with_any_pool": true,
+    "empty_pool_only_empty_array": true,
+    "exact_source_enum_max20_unique": true,
+    "advisory_output_tokens": 4096,
+    "timeout_seconds": 120,
+    "reasoning_effort": "low",
+    "legacy_v3_record_wire_preserved": true,
+    "generic_advisory_v4_preserved": true,
+    "native_proposal_confirmation_and_provenance_preserved": true,
+    "known_or_unknown_usage_preserved_before_validation": true,
+    "no_automatic_retry": true
+  },
+  "initial_check_correction": "Initial collection-only failure came from a top-level integration helper import before pytest had loaded that directory; moved helper imports into their test functions like existing unit tests. No source correction was required.",
+  "operations": "No native operation, real provider request, browser action, restart or live action by this agent"
+}

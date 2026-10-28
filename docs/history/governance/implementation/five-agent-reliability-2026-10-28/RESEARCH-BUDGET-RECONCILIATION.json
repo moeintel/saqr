@@ -1,0 +1,48 @@
+{
+  "case": "PR-043 synthetic whiteboards",
+  "reconciled_at": "2026-10-28T01:52:24+00:00",
+  "runtime": 168,
+  "reservation_id": "budget_b75d543a08454cfd",
+  "model_call_id": "model_8dd74ca4802f4e45",
+  "research_action_id": "research_action_dd3939aca7c04f2f",
+  "status_before": "uncertain",
+  "status_after": "settled",
+  "reserved_aed_unchanged": "0.000000",
+  "configured_application_charge_aed": "0.000000",
+  "provider_invoice_observed": false,
+  "independent_provider_billing": "not established",
+  "exact_reported_usage": {
+    "input_units": 974,
+    "output_units": 32768,
+    "total_units": 33742,
+    "receipt_sha256": "16ea6229e9513c5d69e9997a5174cd7cb4f322cf5564b7432e3df781c5552de3"
+  },
+  "frozen_configured_rates_aed_per_million": {
+    "input": "0",
+    "output": "0"
+  },
+  "original_model_and_failed_action_preserved": true,
+  "original_action_estimated_units_and_status_preserved": true,
+  "original_deadline_and_request_count_preserved_at_reconciliation": true,
+  "original_reservation_identity_and_amount_preserved": true,
+  "budget_row_count": 264,
+  "unchanged_other_budget_rows": 263,
+  "model_rows_preserved": 231,
+  "receipt_catalog_entries_preserved": 193,
+  "model_linked_receipt_files_preserved": 192,
+  "historical_unknown_usage_rows_preserved": 42,
+  "prior_status_and_charge_appended_to_native_audit": true,
+  "native_changes": "One supported same-case internal configured-charge evidence record, one exact budget settlement and their native audits/ordinary case wake only. No model, action or receipt rewrite.",
+  "model_retries": 0,
+  "live_actions": "disabled",
+  "proof_sha256": {
+    "EXECUTION-REVIEW.json": "0b3ce397d1951132f0d6f3916a1af92a36f2d09b145c62fcbd38419e8d074295",
+    "SCRIPT-REVIEW.json": "38aab0b85f247147b808ef6c334dbfcaca006370646fdffb492c10b1f00ffdb7",
+    "RECONCILED.json": "9fe79d2cf62dfe4eae2ecb949cebd2a01cd885e33ec4dcb09bc1bf776778bc0c",
+    "EVIDENCE.json": "fe3f83e0395e0d132370e057fba8ac0f382d2eb4a7b24f661a188622a54213ad",
+    "EVIDENCE-WAKE.json": "f47989b1d5bfd75698ac75364c1d4204c3a09916aa74424c4229d38099eb0da1",
+    "post-reconcile-baseline/BASELINE.json": "fec934e576b16b5401f851c679bd28eb29cdbc1d2c738fe575013ffd8dd02a1f",
+    "post-reconcile-baseline/RECEIPTS.json": "03bfbfb8e292c815512a8b4ac57d8680f6816214b553be4fb5307608d57bf607"
+  },
+  "scope": "Completed historical configured-application-charge reconciliation only. This is not an accepted Research answer, a provider invoice/free-service claim, another model attempt or an allowance increase. Later explicit window/model outcomes are separate."
+}

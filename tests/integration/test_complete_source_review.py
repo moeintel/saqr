@@ -106,10 +106,12 @@ def test_received_malformed_scan_names_stage_and_keeps_failure_usage_without_ret
     model.complete=invalid
     result=flow.step(case);last=result['actions'][-1]
     assert result['status']=='failed' and 'source-scan answer was not valid JSON' in result['reason']
-    assert last['charged_units']==last['reserved_units'] and last['charged_units']>=150
-    assert last['usage_state']=='estimated'
+    assert last['charged_units']==150 and last['reserved_units']>=150
+    assert last['usage_state']=='reported'
     call=flow.database.fetch_one('select * from model_calls where id=?',(last['model_call_id'],))
     assert (call['input_units'],call['output_units'],call['usage_state'])==(100,50,'reported')
+    assert call['usage_receipt_sha256'] and call['request_fingerprint']
+    assert call['finish_reason']=='stop' and call['provider_outcome']=='response'
     assert result['state']['deadline']==state['deadline'] and result['state']['limits']==state['limits']
     assert not result['state']['review_current']
     if result.get('report'):assert not result['report']['recommendation']['handover_available']

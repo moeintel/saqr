@@ -1,0 +1,24 @@
+{
+  "combined_focused": {
+    "command": "cd backend && uv run pytest ../tests/unit/test_generic_advisory_json.py ../tests/unit/test_research_intake_json.py ../tests/unit/test_brief_advisory_json.py ../tests/unit/test_brief_preparation_json.py ../tests/integration/test_agent_conversations.py ../tests/integration/test_advisory_citation_contract.py ../tests/integration/test_conversation_titles.py ../tests/integration/test_conversation_publication.py ../tests/integration/test_research_intake_json_flow.py ../tests/integration/test_goal_first_intake.py -q",
+    "passed": 178,
+    "seconds": 55.82,
+    "exit_code": 0,
+    "warnings": 1
+  },
+  "final_generic_and_title": {
+    "command": "cd backend && uv run pytest ../tests/unit/test_generic_advisory_json.py ../tests/integration/test_conversation_titles.py -q",
+    "passed": 47,
+    "seconds": 9.47,
+    "exit_code": 0,
+    "warnings": 1,
+    "includes": "The additional requested-title-fallback/unknown-substantive-field rejection case added during the prior run"
+  },
+  "new_cases": 33,
+  "python_parse_files": 7,
+  "predecessor_hashes_exact": 6,
+  "research_after_equals_generic_before_provider": true,
+  "active_combined_diff_check": 0,
+  "intermediate_invocation": "Standalone generic unit file ran29passed/4helper-import failures because its existing integration helper directory was not loaded; final supported focused command includes that title helper module and all47passed. No source correction was required.",
+  "operations": "No native, provider, browser or restart operation"
+}

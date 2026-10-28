@@ -1,0 +1,31 @@
+{
+  "backend": "Not run; root reports the existing active backend full suite passed2348. This phase changes only frontend.",
+  "build_exit": 0,
+  "focused_exit": 0,
+  "focused_passed": 55,
+  "logs": {
+    "build": {
+      "path": "/tmp/saqr-empty-composer-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "focused": {
+      "path": "/tmp/saqr-empty-composer-focused.log",
+      "sha256": "73c2b429e38bc3d878da719cfd70f2f1ac176ae00024e3799e3a598e172fc2c9"
+    },
+    "syntax": {
+      "path": "/tmp/saqr-empty-composer-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "web": {
+      "path": "/tmp/saqr-empty-composer-web.log",
+      "sha256": "72335c07de11a8cad063940b016440858d7355e76d94a9ec14609d30f44b6ba7"
+    }
+  },
+  "native_browser": "Not executed by this agent; root owns responsive Codex browser verification.",
+  "native_writes": false,
+  "new_behavior_tests": 19,
+  "provider_calls": 0,
+  "syntax_exit": 0,
+  "web_exit": 0,
+  "web_passed": 930
+}

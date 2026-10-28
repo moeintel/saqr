@@ -1,0 +1,22 @@
+{
+  "final_focused": {
+    "passed": 46,
+    "failed": 0,
+    "seconds": "30.63",
+    "log": "focused-final-tests.log",
+    "covers": "All14 complete-source cases and32 long-source cases"
+  },
+  "initial_reproduction": {
+    "passed_before_failure": 11,
+    "failed": 1,
+    "log": "before-test.log",
+    "meaning": "The old assertion expected full estimated reservation despite an exact known terminal receipt"
+  },
+  "ast_parse_exit": 0,
+  "active_scoped_diff_check_exit": 0,
+  "product_source_changes": false,
+  "native_provider_calls": 0,
+  "native_writes": false,
+  "test_sha256": "1f30e0c1ce0a4a59857a0cd2176af7f57bbd356f179a9cf99e857236cc9f48ed",
+  "patch_sha256": "f5e207d384e44df8104e2b1a28cdff41270ef91d76fe4004a41898012edd0c5c"
+}

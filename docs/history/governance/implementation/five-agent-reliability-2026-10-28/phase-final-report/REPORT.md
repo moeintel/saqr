@@ -1,0 +1,11 @@
+# Final executed report synchronization
+
+Replaced only the provisional reliability root report and prepended one dated implementation-status successor after the five-role native walkthrough completed. The earlier report bytes are preserved under before/; removing the inserted status successor reconstructs the exact previous status file. Earlier dated status records are unchanged.
+
+The final documents distinguish accepted synthetic chat/interpretation outcomes from supplier search, source-backed qualification, quotation evaluation and live actions. They retain all sixteen attempts, eight failures, one unknown-usage attempt, exact reported subtotals, forty-two original unknown rows, two diagnostic uncertain budgets, actual Brief-v6 versus untried current preparation/Brief-v7, both explicit finite window extensions and the fully used verification ceiling. Publication remains an outcome for final task delivery, not an asserted completed merge.
+
+Independent review matched all ten referenced executed private proof hashes, recomputed overall/fresh-case arithmetic and checked the exact final browser projection. Parent independently reviewed and approved the active wording before freeze. No private paths, raw receipts, runtime payloads, credentials or external-invoice claims were copied here. No provider/model, browser, native database, restart or deployment action was performed by this documentation phase.
+
+Final checks referenced from root are 2549 backend passed/two inapplicable skips, 992 frontend, 25 documentation-navigation, syntax/build pass; these are not additional executions by this agent. Root owns the documentation-navigation rerun after this final synchronization. BEFORE.json, AFTER.json and CHANGE.patch bind exactly the two active documents; CHECKS.json and INDEPENDENT-EVIDENCE-REVIEW.json record this phase's integrity checks.
+
+The parent-requested final link correction names both sanitized JSON proofs as repository review artifacts. Their hyperlinks were removed rather than broadening the native API allowlist or activating another runtime. The root report remains available through existing native documentation. The preceding reviewed report/diff/hash edition is retained as pre-proof-link-correction.

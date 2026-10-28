@@ -1,0 +1,41 @@
+{
+  "state": "Root and independent source reviews complete; final backend suite and native successor trial still pending",
+  "source_sha256": {
+    "backend/src/saqr/model_service/service.py": "3b2f764fa2ea95eba6fc55e55adb64f5f9149a1010b6b5e1217f1863989ff110",
+    "backend/src/saqr/model_service/providers/openai_compatible.py": "691941cdd3cbe56e13f0e7f59c1d7bb2b043158594afe4c24d379ecb84f5f01c",
+    "backend/src/saqr/workflows/goal_first.py": "8859a8ed512e666a26399f6a7896ab28af7988204119df72b9f568902be5ddf2",
+    "backend/src/saqr/workflows/agent_conversation.py": "389666d3887a417402e7f6eb911469af4890a9d621a064760f658d61d2e4fed4",
+    "backend/src/saqr/workflows/research_intake.py": "9ff0e05bfd43ec036eeb99e11e110f2332999d84674b8be70203ceab80961019",
+    "backend/src/saqr/workflows/market_research.py": "69394bb2e46a6eb2ef6c6dd6692ddd0359d7339422835ae60ca94df1761f6ae4",
+    "web/src/app.js": "83d4a47df501cf9e1761e5a8749331025a1b20594f8216cbbe226ddf3b549645",
+    "web/src/agents/ai-setup.js": "3a4762dfd1274b5722c4d216c33890d0a7647ecd66b4c29d798b00bb78320e0f",
+    "web/src/agents/guide-content.js": "f4000fa4fe8fbe2047fccf06aafc719c0411e86a3b784b1b470241b1292162fa"
+  },
+  "reviews": [
+    "Root inspected provider, request builders, phase diff and native fingerprint regression coverage. Supported IFM effort is selected before permission/fingerprint/accounting; other-provider defaults and old exact version routes remain.",
+    "Root inspected final setup/caption diff. One-way return after saved approval, current case/task/view guards and guarded refresh preserve newer edits; optimistic old usage caption is hidden only while pending with identity-bound restoration.",
+    "Core independently reviewed final frontend bytes; specialist independently reviewed provider versions and native binding; claims independently reviewed official source and guide truthfulness."
+  ],
+  "focused_results": {
+    "provider_passed": 397,
+    "provider_skipped_inapplicable_preparation_title_combinations": 2,
+    "interaction_passed": 101,
+    "full_web_passed": 992,
+    "syntax_exit": 0,
+    "build_exit": 0,
+    "docs_passed": 25
+  },
+  "retained_intermediate_checks": [
+    "New provider title fixtures failed before correction; no product defect established.",
+    "First final frontend run991/992: extracted test harness omitted sourceReadIntent; corrected fixture plus original edit-conflict notice order retained.",
+    "Root documentation parity run24/25 occurred before rebuilt dist; after build25/25. Parallel duplicate25 is not additive coverage."
+  ],
+  "remaining": [
+    "Full backend result",
+    "Reviewed local activation",
+    "Bounded native high-effort interpretation and three specialist replies",
+    "Final custody, reports and source publication"
+  ],
+  "native_writes_by_this_review": false,
+  "actionable_source_findings": []
+}

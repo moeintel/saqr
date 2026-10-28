@@ -1,0 +1,11 @@
+--- before/web/tests/helpers/historical-files.js
++++ after/web/tests/helpers/historical-files.js
+@@ -17,6 +17,8 @@
+ const containers=new Map(),payloads=new Map();
+ // These formerly unchanged inputs now have a navigation successor.
+ const retainedInputs={
++  // Known-failure accounting has a tested successor; dated audits keep the exact old expectation.
++  'tests/integration/test_complete_source_review.py': {file: 'docs/history/governance/implementation/five-agent-reliability-2026-10-28/phase-research-failure-accounting/complete-source-compatibility/before/tests/integration/test_complete_source_review.py', sha256: 'eb5c51de37c57862193105608df14ac36cbf7a94d18ce1240ca6f31a7f4d5684'},
+   // Versioned Research intake has an approved successor; dated snapshots retain exact v2 bytes.
+   'backend/src/saqr/workflows/research_intake.py': {file: 'docs/history/governance/implementation/five-agent-reliability-2026-10-28/phase-research-intake-json/before/backend/src/saqr/workflows/research_intake.py', sha256: '0fbf10d039aeb677dd0b1af282b15a11174d7c2f1e516cccd7eacb953dcefb76'},
+   'tests/integration/test_request_candidate_contract.py': {file: 'docs/history/governance/implementation/five-agent-reliability-2026-10-28/phase-research-intake-json/before/tests/integration/test_request_candidate_contract.py', sha256: '77fcee97735a31ca03b5c3dc07578b6b5c6f0da2620a7ca5e739a72135099787'},

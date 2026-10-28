@@ -1,0 +1,22 @@
+{
+  "case": "PR-043 synthetic whiteboards",
+  "model": {
+    "id": "model_51619b4c7ea44a75",
+    "prompt_version": "goal-first-brief-conversation-v6",
+    "status": "succeeded",
+    "usage_state": "reported",
+    "input_units": 2669,
+    "output_units": 369,
+    "reasoning_units": 0,
+    "usage_receipt_sha256": "46d607a260ddc3b491d758a8a0e0a5d36534da186412f90ea58a7e6fd1370392"
+  },
+  "actual_browser_observed": [
+    "Three-bullet reply saved in samechat",
+    "Original goal citation resolves inside samecanvas",
+    "Unsent draft retained through source inspection/Back",
+    "Zero dialogs and details expanders in chat",
+    "Clearing unsent test draft removes false leave prompt"
+  ],
+  "causal_claim": "One successful controlled reply after schema simplification; not independent general provider reliability evidence.",
+  "live_actions": "disabled"
+}

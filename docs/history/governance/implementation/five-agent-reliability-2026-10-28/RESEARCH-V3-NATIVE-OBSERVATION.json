@@ -1,0 +1,31 @@
+{
+  "case": "PR-043 synthetic whiteboards",
+  "runtime": 162,
+  "model": {
+    "id": "model_8dd74ca4802f4e45",
+    "task": "research_intake",
+    "prompt_version": "research-intake-v3-fact-roles",
+    "status": "failed",
+    "usage_state": "reported",
+    "input_units": 974,
+    "output_units": 32768,
+    "reasoning_units": 32768,
+    "provider_total_units": 33742,
+    "usage_receipt_sha256": "16ea6229e9513c5d69e9997a5174cd7cb4f322cf5564b7432e3df781c5552de3"
+  },
+  "reservation": {
+    "id": "budget_b75d543a08454cfd",
+    "operation_key": "research_action_dd3939aca7c04f2f",
+    "status": "uncertain",
+    "reserved_aed": "0.000000",
+    "charged_aed": "0.000000"
+  },
+  "native_changes": false,
+  "findings": [
+    "Research v3 exhausted32768 output, all reported as reasoning; no final answer.",
+    "Research failure handler retained complete Model Service usage but left its separate configured-cost reservation uncertain.",
+    "Research role schema requires one of four roles while advertising excluded unclassified as a nonbinding default."
+  ],
+  "causal_limit": "Invalid default and accounting defect are concrete; the generation failure cause is not established.",
+  "live_actions": "disabled"
+}

@@ -1,0 +1,35 @@
+{
+  "backend_exit": 0,
+  "web_exit": 0,
+  "web_syntax_exit": 0,
+  "build_exit": 0,
+  "docs_exit": 0,
+  "backend_passed": 2514,
+  "web_passed": 975,
+  "docs_passed": 25,
+  "backend_seconds": 949.33,
+  "warnings": 3,
+  "logs": {
+    "backend": {
+      "path": "/tmp/saqr-research-shallow-backend-final.log",
+      "sha256": "5662abb4a040807990a524df970c2d981b0b29b08582f1c9871122ab893bc205"
+    },
+    "web": {
+      "path": "/tmp/saqr-research-attempt-web.log",
+      "sha256": "3f1b925b2920308c34ab3eee485a788fdb81b1b8a5548d44cb5985668d0dec9f"
+    },
+    "syntax": {
+      "path": "/tmp/saqr-research-attempt-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "build": {
+      "path": "/tmp/saqr-research-attempt-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "docs": {
+      "path": "/tmp/saqr-research-shallow-docs.log",
+      "sha256": "a873d0fde9ee84caa9a5305b52eaef136bd8c66e4e914e7621971513d984a7b9"
+    }
+  },
+  "scope": "Frozen Research v4 shallow contract and exact terminal failure accounting, Research attempt caption, corrected historical test expectation/mapping, plus all earlier Brief/citation/browser fixes. Native outcomes recorded separately."
+}

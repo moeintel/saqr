@@ -1,0 +1,273 @@
+--- before/backend/src/saqr/workflows/agent_conversation.py
++++ backend/src/saqr/workflows/agent_conversation.py
+@@ -11,7 +11,7 @@
+ from saqr.workflows.conversation_title import with_conversation_title
+ 
+ MAX_TURNS = 20  # Per specialist and case, including failed/reserved requests.
+-GENERIC_PROMPT_VERSION = 'agent-conversation-v4'
++GENERIC_PROMPT_VERSION = 'agent-conversation-v5'
+ BRIEF_PROMPT_VERSION = 'goal-first-brief-conversation-v4'
+ 
+ 
+--- before/backend/src/saqr/model_service/providers/openai_compatible.py
++++ backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -162,6 +162,7 @@
+         return bool(self.research_protocol) and (
+             request.task in {'research_plan','research_review'} or
+             self._research_intake_json_request(request) or
++            self._generic_advisory_json_request(request) or
+             request.agent == 'brief' and (
+                 request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4','goal-first-brief-v5','goal-first-brief-v6'} or
+                 request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v1','goal-first-brief-conversation-v2','goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1'}))
+@@ -169,6 +170,11 @@
+     def _research_intake_json_request(self, request):
+         return bool(self.research_protocol) and request.task == 'research_intake' and request.agent == 'research' and request.prompt_version in {
+             'research-intake-v3-fact-roles', 'research-intake-v3-fact-roles-title-v1'}
++
++    def _generic_advisory_json_request(self, request):
++        return bool(self.research_protocol) and request.task == 'agent_conversation' and request.agent in {
++            'brief', 'qualification', 'outreach', 'comparison'} and request.prompt_version in {
++            'agent-conversation-v5', 'agent-conversation-v5-title-v1'}
+ 
+     def _brief_json_request(self, request):
+         return bool(self.research_protocol) and request.agent == 'brief' and (
+@@ -262,12 +268,14 @@
+                         raise ModelUnavailable('Invalid native Brief record contract; no request was sent.',attribution={'not_sent':True}) from exc
+                     body['stream_options']={'include_usage':True}
+                     body.pop('response_format')
+-                elif self._brief_json_request(request) or self._research_intake_json_request(request):
++                elif self._brief_json_request(request) or self._research_intake_json_request(request) or self._generic_advisory_json_request(request):
+                     # Constrain final-answer syntax, not the recursive native
+                     # schema or reasoning channel. Request the terminal usage
+                     # event explicitly; absent totals still remain unknown.
+                     body['response_format']={'type':'json_object'}
+                     body['stream_options']={'include_usage':True}
++                    if self._generic_advisory_json_request(request):
++                        body['chat_template_kwargs']={'reasoning_effort':'low'}
+                 else:
+                     body.pop('response_format')
+             else:
+@@ -421,7 +429,13 @@
+             if not isinstance(content, dict):
+                 raise TypeError('Structured response must be an object')
+             if self._local_schema_request(request):
+-                _local_response_schema(request.response_schema).validate(content)
++                schema, substantive = request.response_schema, content
++                if self._generic_advisory_json_request(request) and 'conversation_title' in schema.get('properties', {}):
++                    # Requested display metadata retains its dedicated native fallback.
++                    schema = {**schema, 'properties': {k: v for k, v in schema['properties'].items() if k != 'conversation_title'},
++                              'required': [k for k in schema.get('required', []) if k != 'conversation_title']}
++                    substantive = {k: v for k, v in content.items() if k != 'conversation_title'}
++                _local_response_schema(schema).validate(substantive)
+         except json.JSONDecodeError as exc:
+             if self._local_schema_request(request):
+                 error=failure('Configured model returned invalid JSON in its final answer')
+--- before/tests/integration/test_agent_conversations.py
++++ tests/integration/test_agent_conversations.py
+@@ -138,7 +138,7 @@
+         before = repository.get_case_view(case)
+         turn = converse(repository, model, case, role, {'message': 'Events companies', 'request_key': role+'-guidance'})
+         request = model.requests[-1]
+-        assert request.prompt_version == 'agent-conversation-v4'
++        assert request.prompt_version == 'agent-conversation-v5'
+         assert ROLE_GUIDANCE[role] in request.prompt
+         assert 'at most two short questions' in request.prompt
+         assert 'repeat details already supplied' in request.prompt
+@@ -194,7 +194,7 @@
+     assert 'do not establish supplier capability' in request.prompt
+     assert request.max_output_tokens == 1024
+     assert request.timeout_seconds == 35
+-    assert request.prompt_version == 'agent-conversation-v4'
++    assert request.prompt_version == 'agent-conversation-v5'
+     # Invalid citations are still rejected, never repaired or removed.
+     model = ReplayModelService({'agent_conversation': {'reply': 'Unsupported', 'source_ids': [case]}})
+     turn = converse(repository, model, case, 'qualification', {'message': 'Explain the missing evidence', 'request_key': 'invalid-citation'})
+--- before/tests/integration/test_advisory_citation_contract.py
++++ tests/integration/test_advisory_citation_contract.py
+@@ -31,7 +31,7 @@
+     }
+     assert validator.is_valid({'reply': 'A proposed next step.', 'source_ids': []})
+     assert not validator.is_valid({'reply': 'An unsupported claim.', 'source_ids': [case]})
+-    assert request.prompt_version == 'agent-conversation-v4'
++    assert request.prompt_version == 'agent-conversation-v5'
+     assert request.max_output_tokens == 1024 and request.timeout_seconds == 35
+ 
+ 
+@@ -178,7 +178,7 @@
+     model = ReplayModelService({'agent_conversation': {'reply': 'Which specifications do you need?', 'source_ids': []}})
+     turn = agent_conversation.converse(repository, model, case, 'brief', {'message': MESSAGE, 'request_key': 'missing-title'})
+     assert turn['status'] == 'succeeded'
+-    assert turn['model']['prompt_version'] == 'agent-conversation-v4-title-v1'
++    assert turn['model']['prompt_version'] == 'agent-conversation-v5-title-v1'
+     assert repository.require_case(case)['title'] == MESSAGE and repository.automatic_title_pending(case)
+     model.responses['agent_conversation']['unknown_field'] = True
+     rejected = agent_conversation.converse(repository, model, case, 'brief', {'message': MESSAGE, 'request_key': 'extra-with-title'})
+--- before/tests/integration/test_conversation_titles.py
++++ tests/integration/test_conversation_titles.py
+@@ -39,7 +39,7 @@
+     assert saved['status'] == 'succeeded'
+     assert len(model.calls) == 1
+     request = model.calls[0]
+-    assert request.prompt_version == 'agent-conversation-v4-title-v1'
++    assert request.prompt_version == 'agent-conversation-v5-title-v1'
+     assert 'Rephrase the intent rather than copying or truncating' in request.prompt
+     assert 'Keep important quantities and product names accurate' in request.prompt
+     assert json.loads(request.prompt.split('\n', 1)[1])['buyer_message'] == MESSAGE
+--- before/tests/unit/test_goal_first_ifm_transport.py
++++ tests/unit/test_goal_first_ifm_transport.py
+@@ -77,7 +77,7 @@
+     assert brief.reasoning_effort=='low' and brief.max_output_tokens==4096 and brief.timeout_seconds==120
+     assert 'proposed_patch' in brief.response_schema['properties']
+     qualification,_=conversation_request(repo,case['id'],'qualification','Explain the proposed brief',None)
+-    assert qualification.prompt_version=='agent-conversation-v4'
++    assert qualification.prompt_version=='agent-conversation-v5'
+     assert 'allowed_citation_ids' in qualification.prompt
+     assert qualification.max_output_tokens==1024 and qualification.timeout_seconds==35
+ 
+--- /dev/null
++++ tests/unit/test_generic_advisory_json.py
+@@ -0,0 +1,144 @@
++"""Generic v5 IFM syntax transport, exact citations and optional title custody."""
++from dataclasses import replace
++from io import BytesIO
++import json
++
++import pytest
++
++from conftest import create_case
++from saqr.controls.operations import RuntimeControl, acting_as
++from saqr.model_service.providers import openai_compatible as module
++from saqr.model_service.providers.transport import read_stream
++from saqr.model_service.service import AccountedModelService, ModelUnavailable
++from saqr.workflows.agent_conversation import conversation_request, converse
++from saqr.workflows.conversation_title import with_conversation_title
++
++
++def request(repository, *, agent='qualification', title=False):
++    case = create_case(repository)
++    req, _ = conversation_request(repository, case, agent, 'Explain what evidence is missing', None)
++    return with_conversation_title(req) if title else req
++
++
++def provider(model_id='IFM/K2-Horizon-375B-A23B'):
++    return module.OpenAICompatibleProvider(base_url='https://fixture.invalid', api_key='offline', model_id=model_id)
++
++
++def transport_fixture(monkeypatch, raw, *, reported=True):
++    sent, captured = [], []
++    class Response(BytesIO): status = 200; headers = {}
++    def transport(http_request, *, timeout):
++        sent.append((json.loads(http_request.data), timeout))
++        events = [{'choices': [{'index': 0, 'delta': {'content': raw}, 'finish_reason': 'stop'}]}]
++        if reported:
++            events.append({'choices': [], 'usage': {'prompt_tokens': 31, 'completion_tokens': 47, 'total_tokens': 78}})
++        wire = ''.join('data: ' + json.dumps(event) + '\n\n' for event in events) + 'data: [DONE]\n\n'
++        return Response(json.dumps(read_stream(Response(wire.encode()), lambda _: None)).encode())
++    monkeypatch.setattr(module, 'urlopen', transport)
++    return sent, captured
++
++
++@pytest.mark.parametrize('agent', ['brief', 'qualification', 'outreach', 'comparison'])
++@pytest.mark.parametrize('title', [False, True])
++def test_exact_generic_v5_roles_use_json_terminal_usage_low_and_original_bounds(repository, agent, title):
++    req = request(repository, agent=agent, title=title)
++    body = provider().request_body(req)
++    assert req.prompt_version == 'agent-conversation-v5' + ('-title-v1' if title else '')
++    assert body['stream'] is True and body['stream_options'] == {'include_usage': True}
++    assert body['response_format'] == {'type': 'json_object'} and body['chat_template_kwargs'] == {'reasoning_effort': 'low'}
++    assert body['max_tokens'] == req.max_output_tokens == 1024 and req.timeout_seconds == 35
++    assert json.loads(body['messages'][0]['content'].split(': ', 1)[1]) == req.response_schema
++    assert body['messages'][1]['content'] == req.prompt
++
++
++@pytest.mark.parametrize('changes', [
++    {'prompt_version': 'agent-conversation-v4'}, {'prompt_version': 'agent-conversation-v4-title-v1'},
++    {'prompt_version': 'agent-conversation-v6'}, {'task': 'intake'}, {'agent': 'research'}, {'agent': None},
++])
++def test_generic_route_cannot_change_legacy_other_tasks_or_roles(repository, changes):
++    req = replace(request(repository), **changes)
++    body = provider().request_body(req)
++    assert not provider()._generic_advisory_json_request(req)
++    assert 'stream' not in body and 'stream_options' not in body
++    assert body['response_format']['type'] == 'json_schema' and 'chat_template_kwargs' not in body
++
++
++def test_other_provider_request_is_unchanged(repository):
++    body = provider('other-model').request_body(request(repository))
++    assert body['response_format'] == {'type': 'json_object'} and 'stream' not in body
++    assert 'chat_template_kwargs' not in body and body['temperature'] == 0
++
++
++@pytest.mark.parametrize('defect', [None, 'unknown_source', 'duplicate_source', 'missing_reply', 'extra_field', 'unexpected_title', 'truncated', 'duplicate_key'])
++def test_full_substantive_contract_stays_strict_and_preserves_terminal_usage(repository, monkeypatch, defect):
++    req = request(repository)
++    # This authored provider packet declares one exact source ID; no mapping is inferred.
++    source = 'source-authored'
++    schema = {**req.response_schema, 'properties': {**req.response_schema['properties'],
++        'source_ids': {'type': 'array', 'items': {'type': 'string', 'enum': [source]}, 'maxItems': 20, 'uniqueItems': True}}}
++    req = replace(req, response_schema=schema)
++    body = {'reply': 'The recorded evidence is still incomplete.', 'source_ids': [source]}
++    if defect == 'unknown_source': body['source_ids'] = ['a-requirement-key']
++    elif defect == 'duplicate_source': body['source_ids'] = [source, source]
++    elif defect == 'missing_reply': del body['reply']
++    elif defect == 'extra_field': body['silently_qualify'] = True
++    elif defect == 'unexpected_title': body['conversation_title'] = 'Unrequested metadata'
++    raw = json.dumps(body)
++    if defect == 'truncated': raw = raw[:-1]
++    elif defect == 'duplicate_key': raw = '{"reply":"One","reply":"Two","source_ids":[]}'
++    sent, captured = transport_fixture(monkeypatch, raw)
++    run = lambda: provider()._complete(req, capture_usage=lambda value, **kwargs: captured.append(value))
++    if defect is None: assert run().content == body
++    else:
++        with pytest.raises(ModelUnavailable) as failed: run()
++        assert failed.value.attribution['input_units'] == 31 and failed.value.attribution['output_units'] == 47
++    assert len(sent) == len(captured) == 1 and captured[0]['provider_total_units'] == 78
++
++
++@pytest.mark.parametrize('metadata', ['missing', None, 'x', '<script>invalid display title</script>'])
++def test_requested_title_is_preserved_as_optional_metadata_without_weakening_substantive_fields(repository, monkeypatch, metadata):
++    req = request(repository, title=True)
++    body = {'reply': 'Which requirement needs evidence?', 'source_ids': []}
++    if metadata != 'missing': body['conversation_title'] = metadata
++    sent, captured = transport_fixture(monkeypatch, json.dumps(body))
++    result = provider()._complete(req, capture_usage=lambda value, **kwargs: captured.append(value))
++    assert result.content == body and len(sent) == len(captured) == 1
++
++
++def test_requested_title_fallback_cannot_hide_an_unknown_substantive_field(repository, monkeypatch):
++    req = request(repository, title=True)
++    sent, captured = transport_fixture(monkeypatch, json.dumps({
++        'reply': 'Advice remains proposed.', 'source_ids': [], 'conversation_title': None, 'approve_purchase': True}))
++    with pytest.raises(ModelUnavailable):
++        provider()._complete(req, capture_usage=lambda value, **kwargs: captured.append(value))
++    assert len(sent) == len(captured) == 1 and captured[0]['input_units'] == 31 and captured[0]['output_units'] == 47
++
++
++def test_unreported_terminal_usage_remains_unknown(repository, monkeypatch):
++    sent, captured = transport_fixture(monkeypatch, '{"reply":"Which requirement needs evidence?","source_ids":[]}', reported=False)
++    response = provider()._complete(request(repository), capture_usage=lambda value, **kwargs: captured.append(value))
++    assert response.input_units is None and response.output_units is None and len(sent) == len(captured) == 1
++
++
++@pytest.mark.parametrize('metadata', ['missing', None, 'x', 'A useful purchasing title'])
++def test_native_generic_title_fallback_saves_valid_advice_and_exact_usage_once(repository, monkeypatch, metadata):
++    from test_conversation_titles import new_task, MESSAGE
++    from test_course_runtime_controls import owner
++    case = new_task(repository, agent='qualification')
++    actor = owner(repository, case)
++    for name in ('SAQR_MODEL_INPUT_AED_PER_MILLION', 'SAQR_MODEL_OUTPUT_AED_PER_MILLION'):
++        monkeypatch.setenv(name, '0')
++    body = {'reply': 'Which product specification needs confirmation?', 'source_ids': []}
++    if metadata != 'missing': body['conversation_title'] = metadata
++    sent, _ = transport_fixture(monkeypatch, json.dumps(body))
++    model = AccountedModelService(repository, provider())
++    RuntimeControl(repository.database).control()
++    payload = {'message': MESSAGE, 'request_key': 'one-generic-v5'}
++    with acting_as(actor):
++        turn = converse(repository, model, case, 'qualification', payload)
++        assert converse(repository, model, case, 'qualification', payload)['id'] == turn['id']
++    assert turn['status'] == 'succeeded' and turn['reply'] == body['reply'] and len(sent) == 1
++    assert repository.require_case(case)['title'] == (metadata if metadata == 'A useful purchasing title' else MESSAGE)
++    rows = repository.database.fetch_all('SELECT input_units,output_units,usage_state,usage_receipt_sha256 FROM model_calls WHERE case_id=?', (case,))
++    assert len(rows) == 1 and rows[0]['input_units'] == 31 and rows[0]['output_units'] == 47
++    assert rows[0]['usage_state'] == 'reported' and rows[0]['usage_receipt_sha256']

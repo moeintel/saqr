@@ -1,0 +1,21 @@
+{
+  "focused": {
+    "command": "cd backend && uv run pytest ../tests/unit/test_research_intake_json.py ../tests/integration/test_research_intake_json_flow.py ../tests/integration/test_goal_research_intake.py ../tests/integration/test_request_candidate_contract.py ../tests/integration/test_conversation_titles.py ../tests/unit/test_ifm_local_schema.py ../tests/unit/test_brief_preparation_json.py ../tests/unit/test_brief_advisory_json.py ../tests/integration/test_goal_first_intake.py -q",
+    "passed": 166,
+    "seconds": 50.84,
+    "exit_code": 0,
+    "warnings": 1
+  },
+  "final_test_strengthening": {
+    "description": "Tightened the worker-step no-retry assertion for failures as well as success; no source change",
+    "command": "cd backend && uv run pytest ../tests/integration/test_research_intake_json_flow.py -q",
+    "passed": 4,
+    "seconds": 4.58,
+    "exit_code": 0
+  },
+  "new_cases": 25,
+  "python_parse_files": 7,
+  "predecessor_hashes_exact": 5,
+  "active_diff_check": 0,
+  "operations": "No native or real provider operation"
+}

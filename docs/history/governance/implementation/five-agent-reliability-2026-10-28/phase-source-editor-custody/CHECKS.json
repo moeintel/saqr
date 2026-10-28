@@ -1,0 +1,69 @@
+{
+  "backend": "No backend tests or changes in this frontend phase; root owns final provider-suite validation.",
+  "before_fix_regression_proofs": {
+    "focused-view-before": {
+      "expected_failing_cases": 2,
+      "observed_failing_cases": 2,
+      "sha256": "6be78508776d58f516bf6eadaca8120d35741135d724965100d6f463fda8dffc"
+    },
+    "source-close-before": {
+      "expected_failing_cases": 3,
+      "observed_failing_cases": 3,
+      "sha256": "6b0fa7e7c484c0c4ff60dab4d4eb15b6945480fce44129022878a40e89db587c"
+    },
+    "source-intent-before": {
+      "expected_failing_cases": 2,
+      "observed_failing_cases": 2,
+      "sha256": "f69bddacf340c586b72476ab1eda64aefd00be4125ac756bd0bc28709c0893f9"
+    }
+  },
+  "build_exit": 0,
+  "build_source_identity": {
+    "web/src/agents/guide-content.js": {
+      "dist_path": "web/dist/agents/guide-content.js",
+      "dist_sha256": "c26e0f7011c39a57d7b76d9e05cc4ad6bc51a72beb0c2f3a7c0ad5b9cd7721f7",
+      "exact": true,
+      "source_sha256": "c26e0f7011c39a57d7b76d9e05cc4ad6bc51a72beb0c2f3a7c0ad5b9cd7721f7"
+    },
+    "web/src/app.js": {
+      "dist_path": "web/dist/app.js",
+      "dist_sha256": "776aacd882350ee2615ee59ae7e6f5e9c045232bb9304e99a8dcb513b89418e5",
+      "exact": true,
+      "source_sha256": "776aacd882350ee2615ee59ae7e6f5e9c045232bb9304e99a8dcb513b89418e5"
+    },
+    "web/src/cases/goal-first.js": {
+      "dist_path": "web/dist/cases/goal-first.js",
+      "dist_sha256": "9d6eb89f630e813865931b6256cc710997e36277634b011b3d80eace8035bdaf",
+      "exact": true,
+      "source_sha256": "9d6eb89f630e813865931b6256cc710997e36277634b011b3d80eace8035bdaf"
+    }
+  },
+  "combined_latest_guide_build": true,
+  "focused_exit": 0,
+  "focused_passed": 123,
+  "logs": {
+    "build": {
+      "path": "/tmp/saqr-source-editor-build.log",
+      "sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+    },
+    "focused": {
+      "path": "/tmp/saqr-source-editor-focused.log",
+      "sha256": "64a80ae13c6621a3c0cb218bb02f4040e5afaf60482071371439880b25a43926"
+    },
+    "syntax": {
+      "path": "/tmp/saqr-source-editor-check.log",
+      "sha256": "f7ff8446e622785b6ef007e197cbbd4b633ea444ca976b5ee4112fd5439d4f99"
+    },
+    "web": {
+      "path": "/tmp/saqr-source-editor-web.log",
+      "sha256": "ea6d4b410fab0cd028adb393e764844d1abe14bb832c179322ec0da7e2afd2a7"
+    }
+  },
+  "native_browser": "Not executed by this agent; root owns final Codex browser verification.",
+  "native_writes": false,
+  "new_behavior_tests": 27,
+  "provider_calls": 0,
+  "syntax_exit": 0,
+  "web_exit": 0,
+  "web_passed": 957
+}

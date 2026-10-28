@@ -147,6 +147,21 @@ class AccountedModelService:
         """Measured provider protocol; workflows never inspect model-family IDs."""
         return dict(getattr(self._provider,'research_protocol',{})) if self.kind=='live' else {}
 
+    @property
+    def brief_preparation_output_tokens(self):
+        """Finite provider bound for new Brief preparations; other work is unchanged."""
+        return getattr(self._provider, 'brief_preparation_output_tokens', 4096) if self.kind == 'live' else 4096
+
+    @property
+    def brief_preparation_reasoning_effort(self):
+        """Supported effort for new preparations; historical requests are unchanged."""
+        return getattr(self._provider, 'brief_preparation_reasoning_effort', 'low') if self.kind == 'live' else 'low'
+
+    @property
+    def conversation_profile(self):
+        """Finite language-help envelope; workflows do not inspect model families."""
+        return dict(getattr(self._provider, 'conversation_profile', {})) if self.kind == 'live' else {}
+
     def record_outcome(self, case_id, data, status, error=None):
         """Retain a local accounting fault even if its durable marker cannot be saved."""
         from saqr.model_service.receipts import AccountingUnavailable

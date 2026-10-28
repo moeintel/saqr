@@ -1,0 +1,3 @@
+# Exact historical Research intake inputs
+
+The full web run found nine dated snapshot checks still reading the active Research intake path; after that assertion passed, two also read its revised test file. The authorized v3 implementation changed those active files. Their historical v2 bytes remain exact in the Research phase predecessor. Add two test-only retained-input mappings to those existing hash-pinned predecessors. Do not change any historical expected hash, lock or source; current behavior tests continue exercising v3 directly. Preserve the helper predecessor and all failed-run log hashes.

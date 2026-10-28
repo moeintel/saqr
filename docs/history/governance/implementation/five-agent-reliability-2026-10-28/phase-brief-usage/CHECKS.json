@@ -1,0 +1,51 @@
+{
+  "date": "2026-10-28",
+  "backend": {
+    "command": "cd backend && uv run pytest ../tests/integration/test_brief_preparation_usage.py ../tests/integration/test_goal_first_intake.py ../tests/integration/test_usage_attribution_recovery.py -q",
+    "passed": 70,
+    "failed": 0,
+    "new_projection_cases": 17,
+    "warnings": 1,
+    "elapsed_seconds": 26.45,
+    "log": "/tmp/saqr-brief-usage-backend-focused.log",
+    "log_sha256": "f8de1162ea8ac3420c6d55652c7a898092ba818c40d1575e71e8186134bd9b8a"
+  },
+  "frontend": {
+    "command": "cd web && node --test tests/brief-usage.test.js tests/advisory-token-caption.test.js tests/brief-chat.test.js tests/brief-entry.test.js",
+    "passed": 66,
+    "failed": 0,
+    "new_brief_usage_cases": 13,
+    "log": "/tmp/saqr-brief-usage-web-focused.log",
+    "log_sha256": "ea511054ce5f182cd57f0499c56828ae7485ea4f9a1e9a427f084dd38f0f92c4"
+  },
+  "static": {
+    "python_ast_parse": [
+      "backend/src/saqr/storage/goal_first.py",
+      "tests/integration/test_brief_preparation_usage.py"
+    ],
+    "node_check": [
+      "web/src/cases/brief-chat.js",
+      "web/src/agents/workspace.js",
+      "web/tests/brief-usage.test.js"
+    ],
+    "git_diff_check_exit_code": 0,
+    "predecessor_hashes_matched": 3
+  },
+  "self_review": {
+    "exact_native_case_scope_origin_operation_task_agent_mapping": true,
+    "ambiguous_or_missing_link_is_unavailable": true,
+    "read_only_projection_preserves_ledger_rows": true,
+    "existing_ten_preparation_bound_retained": true,
+    "known_count_projection_uses_decimal_strings": true,
+    "signed_native_count_bound_unchanged": true,
+    "invalid_count_flag_retained": true,
+    "not_sent_requires_exact_native_dispatch_state": true,
+    "shared_rendering_reused": true,
+    "timestamps_unchanged": true,
+    "old_attempts_compact_and_current_result_labelled": true,
+    "native_or_provider_actions": false,
+    "preparation_summary_attribution_requires_exact_native_version_match": true
+  },
+  "intermediate_test_correction": "One new fixture exceeded the existing native signed SQLite count bound. The valid precision roundtrip now tests the signed maximum; a separate case proves out-of-range values remain null/partial with the original invalid flag. No native accounting limit was widened.",
+  "summary_version_binding_successor": "summary-version-binding/REPORT.md"
+}

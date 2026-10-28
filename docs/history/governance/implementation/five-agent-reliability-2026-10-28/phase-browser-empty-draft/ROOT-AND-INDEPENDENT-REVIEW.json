@@ -1,0 +1,18 @@
+{
+  "reviewed_at": "2026-10-28T00:22:25.507879+00:00",
+  "reviewer": "audit_core_controls",
+  "findings": [],
+  "verified": [
+    "Empty-composer cleanup requires current epoch ownership and no prior/intervening unrelated dirty hold.",
+    "Files, changed Research limits, other forms and active approval/fact edits remain protected.",
+    "No canNavigate, beforeunload or permission-review bypass.",
+    "Explicit restore retains request keys and ownership; source inspection and Back preserve it."
+  ],
+  "actual_browser": {
+    "typed_text_added_unsaved_marker": true,
+    "clearing_text_removed_marker": true,
+    "same_case_research_route_reached": true,
+    "native_requests_from_empty_draft_test": 0
+  },
+  "limitation": "The stalled browser input session was reconnected in Codex and the saved case restored in a replacement temporary tab. No direct API writes substituted for the UI test."
+}

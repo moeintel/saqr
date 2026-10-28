@@ -17,6 +17,11 @@ const setupPredecessors=JSON.parse(gunzipSync(setupPacked));
 const containers=new Map(),payloads=new Map();
 // These formerly unchanged inputs now have a navigation successor.
 const retainedInputs={
+  // Known-failure accounting has a tested successor; dated audits keep the exact old expectation.
+  'tests/integration/test_complete_source_review.py': {file: 'docs/history/governance/implementation/five-agent-reliability-2026-10-28/phase-research-failure-accounting/complete-source-compatibility/before/tests/integration/test_complete_source_review.py', sha256: 'eb5c51de37c57862193105608df14ac36cbf7a94d18ce1240ca6f31a7f4d5684'},
+  // Versioned Research intake has an approved successor; dated snapshots retain exact v2 bytes.
+  'backend/src/saqr/workflows/research_intake.py': {file: 'docs/history/governance/implementation/five-agent-reliability-2026-10-28/phase-research-intake-json/before/backend/src/saqr/workflows/research_intake.py', sha256: '0fbf10d039aeb677dd0b1af282b15a11174d7c2f1e516cccd7eacb953dcefb76'},
+  'tests/integration/test_request_candidate_contract.py': {file: 'docs/history/governance/implementation/five-agent-reliability-2026-10-28/phase-research-intake-json/before/tests/integration/test_request_candidate_contract.py', sha256: '77fcee97735a31ca03b5c3dc07578b6b5c6f0da2620a7ca5e739a72135099787'},
   "web/tests/working-sheet.test.js": {"file":"docs/history/governance/implementation/five-agent-walkthrough-2026-10-28/phase-page-scroll/before-working-sheet/web/tests/working-sheet.test.js","sha256":"53a462580eb6bbaf57b174e81336a909597146bfb0167998a51fad4706a0fddf"},
   'web/tests/research-experience.test.js': {file: 'docs/history/governance/implementation/five-agent-walkthrough-2026-10-28/phase-research-chat/before/web/tests/research-experience.test.js', sha256: '4bee287792e16e96a13290200c0c707e572bbcd5e2bedf66559bd557792f8f92'},
   // Advisory citation guidance has a tested successor; dated approvals keep exact inputs.

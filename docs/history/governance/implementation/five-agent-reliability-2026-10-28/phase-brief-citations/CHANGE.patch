@@ -1,0 +1,222 @@
+--- before/web/src/agents/workspace.js
++++ web/src/agents/workspace.js
+@@ -186,6 +186,9 @@
+   const attribute=(data.evidence||[]).some(item=>item.id===id)?'data-evidence':(data.documents||[]).some(item=>item.id===id)?'data-document':advisorySource(data,id)?'data-advisory-source':null;
+   return attribute?`<button class="text-button" type="button" ${attribute}="${e(id)}">Source ${index+1} ↗</button>`:`<span class="small-note">Source ${index+1} · unavailable in the current view</span>`;
+ }
++export function renderConversationSources(data,ids=[]) {
++  return ids.length?`<div class="chat-sources">${ids.map((id,index)=>conversationSource(data,id,index)).join('')}</div>`:'';
++}
+ export function replyUsage(model) {
+   if(model?.not_sent===true)return 'No provider request';
+   if(model?.input_units==null&&model?.output_units==null)return 'Usage not reported';
+@@ -211,7 +214,7 @@
+     const supplier=turn.supplier_id?(data.suppliers.find(s=>s.id===turn.supplier_id)?.name||'Supplier'):'';
+     const buyer=renderMessage(stage,values,formatReply(turn.message),{buyer:true,label:'You'+(supplier?' · '+supplier:''),metadata:supplier?`<span>About ${e(supplier)}</span>`:'',key:key+'-buyer'});
+     if(turn.status==='pending'&&requestIsActive(turn)&&!stopped)return buyer+renderPending(replyWork,stage,values);
+-    const body=turn.status==='pending'?'<p class="small-note">This saved request has no current reply. Check the case before sending it again.</p>':turn.status==='failed'?`<p class="inline-error">${e(conversationFailure(turn))}</p>`:`${formatReply(turn.reply)}${(turn.source_ids||[]).length?`<div class="chat-sources">${turn.source_ids.map((id,index)=>conversationSource(data,id,index)).join('')}</div>`:''}${turn.is_stale?'<small>Earlier context · review current records before relying on this reply.</small>':''}`;
++    const body=turn.status==='pending'?'<p class="small-note">This saved request has no current reply. Check the case before sending it again.</p>':turn.status==='failed'?`<p class="inline-error">${e(conversationFailure(turn))}</p>`:`${formatReply(turn.reply)}${renderConversationSources(data,turn.source_ids||[])}${turn.is_stale?'<small>Earlier context · review current records before relying on this reply.</small>':''}`;
+     return buyer+renderMessage(stage,values,body,{key:key+'-'+turn.status,status:turn.status==='failed'?'failed':turn.status==='pending'?'interrupted':'',metadata:turn.status!=='pending'?replyMetadata(turn):''});
+   }).join('');
+   return `<section class="specialist-conversation" aria-label="Agent conversation">${renderConversationHeading(stage)}<div id="agent-conversation-scroll" class="conversation-messages" role="region" aria-label="Saved conversation" tabindex="0">${turns.length?messages:`${renderMessage(stage,values,formatReply(data.description),{buyer:true,label:'Your saved request',key:stage+'-saved-request'})}<div class="conversation-empty"><h3>${e(startQuestions[stage])}</h3><p>Add what you know, ask a question, or use the work beside this conversation.</p></div>`}<div id="agent-pending" hidden></div></div><div class="agent-composer-dock">${renderAssistanceStatus(readiness)}<form id="agent-conversation-form" data-agent="${stage}" data-supplier="${e(supplierId||'')}" class="agent-composer"><label class="sr-only" for="specialist-message">Message ${e(AGENTS.find(a=>a.stage===stage).name)}</label>${renderChatInput({id:'specialist-message',placeholder:setupBlocked?'Write a draft while setup is reviewed…':'Message this agent…',disabled:blocked,sendDisabled:blocked||setupBlocked})}<div class="agent-composer-footer"><span>${pending?'Request in progress':stopped?'Saved conversation · work stopped':''}</span><span class="message-budget">${turns.length} / 20</span></div><p class="form-error" role="alert" hidden></p></form></div></section>`;
+--- before/web/src/app.js
++++ web/src/app.js
+@@ -2287,6 +2287,7 @@
+   if(Number.isFinite(top))window.scrollTo(0,Math.max(0,(window.scrollY||0)+top-headerBottom-12));
+ }
+ function openSource(html, trigger, focus=true) {
++  if(state.current?.goal_first&&goalFirst?.inspectSource?.(html,trigger,focus))return;
+   if($('agent-inline-inspection')) {
+     if(focus){sourceReturnTop=workScroll('agent-work-scroll').scrollTop;sourceReturnPageY=window.scrollY;sourceReturnFocus=trigger;}
+     $('agent-inspection-content').innerHTML=html;
+--- before/web/src/cases/brief-chat.js
++++ web/src/cases/brief-chat.js
+@@ -1,5 +1,5 @@
+ import {escapeHtml as e} from '../comparisons/table.js';
+-import {AGENTS,renderAgentHeader,replyMetadata} from '../agents/workspace.js';
++import {AGENTS,renderAgentHeader,replyMetadata,renderConversationSources} from '../agents/workspace.js';
+ import {formatReply,renderMessage,renderChatInput} from '../agents/conversation.js';
+ 
+ const shown = value => value === null ? 'Not decided' : typeof value === 'boolean' ? (value ? 'Yes' : 'No') : typeof value === 'object' ? JSON.stringify(value) : String(value);
+@@ -35,8 +35,8 @@
+   if(['failed','stale','fallback'].includes(outcome?.status))onWork('Saved result needs attention',caseId,true);
+   return outcome;
+ }
+-function replyBody(turn) {
+-  if(!turn.error)return chatText(turn.reply||'Reply pending. Your message is saved.');
++function replyBody(data,turn) {
++  if(!turn.error)return chatText(turn.reply||'Reply pending. Your message is saved.')+(!['pending','failed'].includes(turn.status)?renderConversationSources(data,turn.source_ids||[]):'');
+   const invalid=/invalid JSON|invalid reply/i.test(turn.error);
+   return `<p>${invalid?'The AI reply could not be read safely.':'This reply did not complete.'} Your message and confirmed requirements are saved.</p><section class="brief-review-data"><h4>What happened?</h4><p>${e(turn.error)}</p><p>No answer was applied and no retry starts automatically. Any unknown usage remains recorded.</p></section>`;
+ }
+@@ -159,7 +159,7 @@
+     ${['fallback','stale'].includes(preparation?.status)&&!stopped&&!paused&&!g.pending_preparation?`<div class="brief-inline-choices"><button type="button" class="button button-secondary" data-goal-action="review-prepare">Review another attempt</button><button type="button" class="text-button" data-goal-action="add-fact">Shape it myself</button></div>`:''}
+     ${confirmation(g,data.requirements?.requirements||[],candidates,stopped||paused||g.permissions?.can_control===false,data.active_requirement_version)}
+     ${q?`<section class="goal-decision"><h3>${e(q.text)}</h3><section class="brief-review-data"><h4>Why this detail?</h4><p>${e(q.reason)}</p></section><small>Needed to ${q.blocks.map(a=>e(actions[a]||a.replaceAll('_',' '))).join(' · ')}.</small><form id="goal-answer-form" data-question="${e(q.id)}" data-version="${q.version}"><label class="sr-only" for="goal-answer">Your answer</label><textarea id="goal-answer" name="answer" rows="2" required maxlength="2000" placeholder="Your answer…" ${stopped?'disabled':''}></textarea><div class="goal-form-actions"><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Save answer</button>${q.deferrable?`<button class="text-button" type="submit" name="defer" value="1" formnovalidate ${stopped?'disabled':''}>Not decided</button>`:''}</div>${errorLine}</form></section>`:''}
+-    <section class="goal-conversation" aria-label="Case conversation">${visibleConversations.map(({statement,turn})=>`${message(chatText(statement.body),{buyer:true,key:statement.id})}${turn?message(replyBody(turn),{key:turn.id,status:turn.error?'error':'',metadata:`${turn.status!=='pending'?replyMetadata(turn):''}${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes</button>`:''}`}):''}`).join('')}</section>
++    <section class="goal-conversation" aria-label="Case conversation">${visibleConversations.map(({statement,turn})=>`${message(chatText(statement.body),{buyer:true,key:statement.id})}${turn?message(replyBody(data,turn),{key:turn.id,status:turn.error?'error':'',metadata:`${turn.status!=='pending'?replyMetadata(turn):''}${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes</button>`:''}`}):''}`).join('')}</section>
+     ${prepared&&pending&&!stopped&&!paused?renderBriefAiStep(data,'agent_conversation',pending):''}
+     <div class="brief-chat-working" role="status" aria-live="polite" hidden></div>
+     </div><form id="goal-chat-form" class="goal-composer agent-composer-dock"><label class="sr-only" for="goal-message">Message Sourcing Brief Agent</label>${renderChatInput({id:'goal-message',placeholder:'Message Sourcing Brief Agent…',disabled:stopped||paused})}<span class="brief-inline-help">Enter to send · Shift+Enter for a new line</span>${errorLine}</form></section></div>`;
+--- before/web/src/cases/goal-first.js
++++ web/src/cases/goal-first.js
+@@ -50,7 +50,7 @@
+   editor.id='goal-case-editor';
+   editor.className='goal-dialog goal-inline-editor';editor.hidden=true;editor.tabIndex=-1;editor.setAttribute('role','region');editor.setAttribute('aria-label','Sourcing case details');
+   let editorReturn=null,editorOwnsDirty=false,editorScroll=null;
+-  function showEditor(inChat=false){
++  function showEditor(inChat=false,focus=true){
+     const main=document.querySelector('[data-goal-workspace] .goal-main');
+     if(!main)return;
+     const thread=main.querySelector('#goal-thread-scroll'),composer=main.querySelector('#goal-chat-form');
+@@ -66,8 +66,8 @@
+     onEditing?.(editorOwnsDirty);
+     const details=main.closest('[data-goal-workspace]')?.querySelector('[data-goal-action="details"]');
+     if(inChat)details?.removeAttribute('aria-current');else details?.setAttribute('aria-current','page');
+-    editor.scrollTop=0;editor.focus({preventScroll:true});
+-    if(!inChat){
++    if(focus){editor.scrollTop=0;editor.focus({preventScroll:true});}
++    if(focus&&!inChat){
+       const top=editor.getBoundingClientRect?.().top,headerBottom=document.querySelector('#workspace-header')?.getBoundingClientRect?.().bottom||0;
+       if(Number.isFinite(top))globalThis.window?.scrollTo(0,Math.max(0,(globalThis.window?.scrollY||0)+top-headerBottom-12));
+     }
+@@ -83,6 +83,13 @@
+     if(thread&&editorScroll)thread.scrollTop=editorScroll.atEnd?thread.scrollHeight:editorScroll.top;
+     if(Number.isFinite(editorScroll?.pageY))globalThis.window?.scrollTo(0,editorScroll.pageY);
+     if(editorReturn?.isConnected)editorReturn.focus({preventScroll:true});
++  }
++  function inspectSource(html,trigger,focus=true){
++    if(!document.querySelector('[data-goal-workspace] .goal-main'))return false;
++    if(!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before reviewing this source.');return true;}
++    editor.innerHTML=`<header><button type="button" class="text-button" data-goal-editor-close aria-label="Back to chat">← Back to chat</button></header>${html}`;
++    showEditor(false,focus);if(focus&&trigger)editorReturn=trigger;
++    return true;
+   }
+ 
+   let startKey=key(),savedId=null,entrySignature=null,uploadResults=[],activeFact=null,editorBasis=null;
+@@ -296,5 +303,5 @@
+     });return true;
+   }
+   const change=event=>{if(event.target.name==='fact'&&event.target.form?.id==='goal-confirm-form')updateRequirementReview(event.target.form,current());};
+-  return {start,submit,click,change,closeEditor,reviewLimits,clear(){closeEditor();editor.innerHTML='';startKey=key();savedId=null;entrySignature=null;uploadResults=[];activeFact=null;editorBasis=null;fileKeys.clear();}};
++  return {start,submit,click,change,closeEditor,inspectSource,reviewLimits,clear(){closeEditor();editor.innerHTML='';startKey=key();savedId=null;entrySignature=null;uploadResults=[];activeFact=null;editorBasis=null;fileKeys.clear();}};
+ }
+--- /dev/null
++++ web/tests/brief-citations.test.js
+@@ -0,0 +1,116 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import vm from 'node:vm';
++import {renderGoalWorkspace,bindGoalFirst} from '../src/cases/goal-first.js';
++import {renderAdvisorySource} from '../src/agents/workspace.js';
++import {renderDocumentSource,renderEvidenceSource} from '../src/components/source-inspector.js';
++
++// Exact native source identities from the synthetic walkthrough; passages are authored test data.
++const caseId='case_840d178a551d4782',statementIds=['statement_ba39adc08a534773','statement_f81ac67836a44176'];
++function example(){
++  const message='Which details should stay open?';
++  return {id:caseId,status:'active',active_requirement_version:2,requirements:{requirements:[]},documents:[],suppliers:[],quotations:[],evidence:[],activity:[],
++    mandate:{allowed_actions:[],operating_budget:'0'},completion:{},ai_assistance:{can_send:false},brief_assistance:{can_send:false},
++    agent_conversations:[{id:'reply-one',agent:'brief',message,reply:'Keep the budget open until the buyer decides.',status:'succeeded',source_ids:[caseId,...statementIds],created_at:'2026-10-28T00:00:03Z',model:{input_units:4098,output_units:366}}],
++    goal_first:{original_goal:'Synthetic chair request <delivery> & assembly.',draft_version:4,input_version:1,confirmed_requirement_version:2,authority_state:'unconfigured',control_state:'active',input_state:'ready',
++      facts:[],questions:[],preparations:[{status:'succeeded',created_at:'2026-10-28T00:00:02Z',result:{draft_version:4}}],
++      statements:[{id:statementIds[0],body:message,created_at:'2026-10-28T00:00:00Z'},{id:statementIds[1],body:'The budget remains <undecided> & open.',created_at:'2026-10-28T00:00:01Z'}]}};
++}
++
++test('Brief retains the exact successful original-goal and two saved-message citations in its chat',()=>{
++  const data=example(),before=JSON.stringify(data),html=renderGoalWorkspace(data);
++  for(const id of [caseId,...statementIds])assert.match(html,new RegExp(`data-advisory-source="${id}"`));
++  assert.equal((html.match(/data-advisory-source=/g)||[]).length,3);
++  assert.match(html,/class="chat-sources"/);assert.match(html,/Source 1 ↗/);assert.match(html,/Source 3 ↗/);
++  assert.match(html,/4,098 in · 366 out/);assert.equal(JSON.stringify(data),before);
++  assert.doesNotMatch(html,/<dialog|<details|<summary|target="_blank"/);
++});
++
++test('Brief reuses exact source-kind dispatch and escapes citation attributes without guessing document IDs',()=>{
++  const data=example(),evidenceId='evidence-"<&',documentId='document-"<&';
++  data.evidence=[{id:evidenceId}];data.documents=[{id:documentId}];data.agent_conversations[0].source_ids=[caseId,statementIds[0],evidenceId,documentId];
++  const html=renderGoalWorkspace(data);
++  assert.match(html,/data-evidence="evidence-&quot;&lt;&amp;"/);assert.match(html,/data-document="document-&quot;&lt;&amp;"/);
++  assert.doesNotMatch(html,/data-document="(?:case_|statement_)/);
++  assert.doesNotMatch(html,/data-evidence="evidence-"<|data-document="document-"</);
++});
++
++test('removed and near-match Brief sources remain unavailable without fallback links',()=>{
++  const data=example();data.goal_first.statements=data.goal_first.statements.slice(0,1);
++  data.agent_conversations[0].source_ids=[statementIds[1],statementIds[0]+'x','case_840d178a551d478'];
++  const html=renderGoalWorkspace(data);
++  assert.equal((html.match(/unavailable in the current view/g)||[]).length,3);
++  assert.doesNotMatch(html,/data-advisory-source=|data-document=|data-evidence=/);
++});
++
++test('pending and failed Brief replies expose no citations and retain their existing outcome messages',()=>{
++  for(const changes of [{status:'pending'},{status:'failed'},{status:'failed',error:'Invalid reply from the configured service'},{status:'succeeded',error:'Publication did not complete'}]){
++    const data=example();Object.assign(data.agent_conversations[0],changes);
++    const html=renderGoalWorkspace(data);assert.doesNotMatch(html,/class="chat-sources"|data-advisory-source=/);
++    if(changes.error){assert.match(html,/Your message and confirmed requirements are saved/);assert.match(html,/no retry starts automatically/);}
++  }
++});
++
++test('stale Brief replies retain inspectable sources and the earlier-context warning',()=>{
++  const data=example();data.agent_conversations[0].is_stale=true;
++  const html=renderGoalWorkspace(data);assert.match(html,/data-advisory-source=/);assert.match(html,/Earlier context · review before reuse/);
++});
++
++function canvas(t){
++  const priorDocument=globalThis.document,priorWindow=globalThis.window;t.after(()=>{globalThis.document=priorDocument;globalThis.window=priorWindow;});
++  const data=example(),notices=[],pageCalls=[],holds=[],files=[{name:'unsent.txt'}],draft={value:'Unsent buyer wording',files};
++  let focused=0,editorFocused=0,dirty=false;
++  const trigger={isConnected:true,focus(){focused++;}},back={setAttribute(){}},form={},composer={hidden:false,draft};
++  const thread={hidden:false,scrollTop:91,scrollHeight:800,clientHeight:200,after(node){this.editor=node;}};
++  const nav={setAttribute(){},removeAttribute(){}},main={dataset:{},querySelector:s=>s==='#goal-thread-scroll'?thread:s==='#goal-chat-form'?composer:null,querySelectorAll:()=>[composer,form],closest:()=>({querySelector:()=>nav})};
++  const editor={hidden:true,innerHTML:'',setAttribute(){},addEventListener(){},focus(){editorFocused++;},getBoundingClientRect:()=>({top:420}),contains:node=>node===form,closest:()=>main,
++    querySelector(s){return s==='form'?(this.innerHTML.includes('<form')?form:null):s==='header [data-goal-editor-close]'?back:null;}};
++  const window={scrollY:1100,scrollTo(_x,y){this.scrollY=y;pageCalls.push(y);}};
++  globalThis.document={activeElement:trigger,createElement:()=>editor,querySelector:s=>s==='[data-goal-workspace] .goal-main'?main:s==='#workspace-header'?{getBoundingClientRect:()=>({bottom:114})}:s==='[data-goal-action="details"]'?nav:null};globalThis.window=window;
++  const controller=bindGoalFirst({api:new Proxy({},{get(){throw Error('Source inspection cannot dispatch a native action');}}),getCase:()=>data,isBusy:()=>false,isDirty:()=>dirty,notice:message=>notices.push(message),onEditing:value=>holds.push(value)});
++  return {controller,data,notices,pageCalls,holds,files,draft,trigger,back,thread,composer,editor,main,window,focused:()=>focused,editorFocused:()=>editorFocused,setDirty:value=>dirty=value};
++}
++
++test('Brief source inspection uses the existing fixed view and Back preserves chat, draft, file, focus and page position',t=>{
++  const view=canvas(t),originalThread=view.thread,originalComposer=view.composer;
++  assert.equal(view.controller.inspectSource(renderAdvisorySource(view.data,caseId),view.trigger),true);
++  assert.equal(view.thread.hidden,true);assert.equal(view.composer.hidden,true);assert.equal(view.editor.hidden,false);
++  assert.match(view.editor.innerHTML,/Your original request/);assert.match(view.editor.innerHTML,/&lt;delivery&gt; &amp; assembly/);
++  assert.doesNotMatch(view.editor.innerHTML,/<dialog|<details|<summary|<delivery>/);assert.equal(view.back.textContent,'← Back to chat');
++  view.window.scrollY=250;view.thread.scrollTop=0;view.controller.closeEditor();
++  assert.equal(view.thread,originalThread);assert.equal(view.composer,originalComposer);assert.equal(view.thread.hidden,false);assert.equal(view.composer.hidden,false);
++  assert.equal(view.draft.value,'Unsent buyer wording');assert.equal(view.draft.files,view.files);assert.equal(view.thread.scrollTop,91);assert.equal(view.window.scrollY,1100);assert.equal(view.focused(),1);
++  assert.deepEqual(view.holds,[false]);
++});
++
++test('all projected source types use the same Brief inspector and passive refresh preserves the original return point',t=>{
++  const view=canvas(t),evidence={claim_key:'test',source_label:'Authored fixture',version:1,value:'<unsafe>',evidence_status:'supported',scope:'case',passage:'Only <fixture> text',confidentiality:'case'};
++  const bodies=[renderAdvisorySource(view.data,statementIds[1]),renderEvidenceSource(evidence,view.data),renderDocumentSource({filename:'Fixture <file>',extraction_status:'extracted',extracted_text:'Only <fixture>',sha256:'fixture'})];
++  view.controller.inspectSource(bodies[0],view.trigger);const calls=view.pageCalls.length,focused=view.editorFocused();
++  view.window.scrollY=350;
++  for(const body of bodies.slice(1)){assert.equal(view.controller.inspectSource(body,null,false),true);assert.doesNotMatch(view.editor.innerHTML,/<unsafe>|<fixture>|<file>|<dialog/);}
++  assert.equal(view.pageCalls.length,calls);assert.equal(view.editorFocused(),focused);view.controller.closeEditor();assert.equal(view.window.scrollY,1100);assert.equal(view.focused(),1);
++});
++
++test('Brief source review preserves an unsent chat draft and refuses to replace a currently open edit',t=>{
++  const view=canvas(t);view.setDirty(true);
++  assert.equal(view.controller.inspectSource('<h2>Retained source</h2>',view.trigger),true);assert.match(view.editor.innerHTML,/Retained source/);view.controller.closeEditor();
++  view.setDirty(false);assert.equal(view.controller.reviewLimits(),true);const edit=view.editor.innerHTML;
++  assert.equal(view.controller.inspectSource('<h2>Another source</h2>',view.trigger),true);assert.equal(view.editor.innerHTML,edit);assert.match(view.notices[0],/Save or close the current edit/);assert.equal(view.draft.value,'Unsent buyer wording');
++});
++
++test('the Brief inspector declines a different specialist canvas without changing its retained view',t=>{
++  const view=canvas(t);globalThis.document.querySelector=()=>null;
++  assert.equal(view.controller.inspectSource('<h2>Source for another specialist</h2>',view.trigger),false);
++  assert.equal(view.editor.hidden,true);assert.equal(view.editor.innerHTML,'');assert.equal(view.thread.hidden,false);assert.equal(view.composer.hidden,false);assert.deepEqual(view.pageCalls,[]);
++});
++
++test('the shared source opener routes the actual Brief canvas before any global dialog fallback',()=>{
++  const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8'),start=app.indexOf('function openSource('),end=app.indexOf('function closeAgentSource(',start),calls=[];
++  const context={state:{current:example(),tab:'agent-brief'},goalFirst:{inspectSource:(...args)=>(calls.push(args),true)},$:()=>{throw Error('Brief must not reach a dialog or another work pane');}};
++  vm.runInNewContext(app.slice(start,end)+'this.open=openSource',context);
++  const trigger={dataset:{advisorySource:caseId}};context.open('<h2>Original source</h2>',trigger);context.open('<h2>Updated source</h2>',null,false);
++  context.state.tab='desk';context.open('<h2>Same Brief canvas through its compatible route</h2>',trigger);
++  assert.equal(calls.length,3);assert.equal(calls[0][1],trigger);assert.equal(calls[0][2],true);assert.equal(calls[1][2],false);
++});

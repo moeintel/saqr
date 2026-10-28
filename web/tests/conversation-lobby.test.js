@@ -90,7 +90,7 @@ test('routine lobby guidance uses unique accessible help while connection and wo
   assert.match(html,/class="saved-search-help agent-context-help"/);
   const visible=html.replace(/<span id="[^"]+" class="saved-search-hint" role="tooltip">[\s\S]*?<\/span>/g,'');
   assert.doesNotMatch(visible,/Opening saved work makes no AI request|Setup is checked when used|Chat replies are counted separately|Bring this specialist into a saved case/);
-  assert.match(visible,/AI assistance[\s\S]*Provider set up/);assert.match(visible,/Reply needs attention/);assert.match(visible,/<dt>need you<\/dt><dd>1<\/dd>/);
+  assert.match(visible,/AI assistance[\s\S]*Provider set up/);assert.match(visible,/Reply needs attention/);assert.match(visible,/<dt>needs you<\/dt><dd>1<\/dd>/);
   assert.match(html,/Connections do not grant permission to act/);assert.ok(html.includes(agent.documents.replaceAll('&','&amp;')));
  }
 });

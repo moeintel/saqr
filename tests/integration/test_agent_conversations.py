@@ -138,7 +138,7 @@ def test_role_guidance_uses_the_next_two_material_questions_and_keeps_authority(
         before = repository.get_case_view(case)
         turn = converse(repository, model, case, role, {'message': 'Events companies', 'request_key': role+'-guidance'})
         request = model.requests[-1]
-        assert request.prompt_version == 'agent-conversation-v3'
+        assert request.prompt_version == 'agent-conversation-v7'
         assert ROLE_GUIDANCE[role] in request.prompt
         assert 'at most two short questions' in request.prompt
         assert 'repeat details already supplied' in request.prompt
@@ -194,7 +194,7 @@ def test_conversation_prompt_names_exact_citation_allowlist_without_widening_it(
     assert 'do not establish supplier capability' in request.prompt
     assert request.max_output_tokens == 1024
     assert request.timeout_seconds == 35
-    assert request.prompt_version == 'agent-conversation-v3'
+    assert request.prompt_version == 'agent-conversation-v7'
     # Invalid citations are still rejected, never repaired or removed.
     model = ReplayModelService({'agent_conversation': {'reply': 'Unsupported', 'source_ids': [case]}})
     turn = converse(repository, model, case, 'qualification', {'message': 'Explain the missing evidence', 'request_key': 'invalid-citation'})

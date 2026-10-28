@@ -1,0 +1,19 @@
+{
+  "affected_files": [
+    "web/src/app.js",
+    "web/tests/empty-composer-drafts.test.js",
+    "web/tests/agent-navigation.test.js"
+  ],
+  "after": "Only a composer-owned dirty contribution may clear when its message is truly empty, no attachment/changed auxiliary field remains, no intervening dirty epoch exists, and unrelated markers/editor holds are absent. Existing Research request/minute changes remain protected. Existing restored conversation drafts keep explicit ownership without weakening unknown unrelated dirty state.",
+  "authorization": "User authorized autonomous UX friction fixes; root assigned the reproduced empty-composer dirty-hold bug after the actual citation trial.",
+  "before": "markUnsaved unconditionally marks the case dirty even after the final chat character is cleared, so navigation/reload raises an unnecessary native confirmation.",
+  "excluded": [
+    "No native/browser/provider/backend/helper/restart action",
+    "No canNavigate/window.confirm bypass",
+    "No blanket dirty reset or generic form-cleaning policy",
+    "No clearing attachments, finite limits, unrelated forms or active fact/approval edits",
+    "No durable draft storage or new UI surface"
+  ],
+  "fixture_sync": "Existing specialist-first-task fixture now represents the real form identity/control collection and root unsaved query; it additionally asserts that the restored unsent message retains its dirty hold.",
+  "required_sync": "Root owns final report/status synchronization; no proposal, native permissions, behavior authority or locked document change."
+}

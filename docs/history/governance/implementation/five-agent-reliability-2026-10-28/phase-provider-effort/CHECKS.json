@@ -1,0 +1,33 @@
+{
+  "scope": "Constructed offline behavior only; no provider or native runtime operation.",
+  "source_and_predecessor_hashes": "All exact AFTER.json and BEFORE.json entries verified.",
+  "dedicated": {
+    "passed": 35,
+    "skipped": 2,
+    "skip_reason": "Preparation has no display-title derivative."
+  },
+  "combined": {
+    "passed": 397,
+    "skipped": 2,
+    "seconds": 130.08,
+    "modules": 16,
+    "log": "focused-combined-final.log"
+  },
+  "initial_fixture_failures": {
+    "first_combined": {
+      "failed": 8,
+      "passed": 95,
+      "skipped": 2,
+      "cause": "New synthetic title requests omitted their properties contract."
+    },
+    "first_new_only": {
+      "failed": 8,
+      "passed": 27,
+      "skipped": 2,
+      "cause": "After adding properties, the same title fixture lacked its required prompt/context newline."
+    },
+    "repair": "Fixture construction only; no product change after initial source implementation."
+  },
+  "active_diff_check_exit": 0,
+  "full_repository_suite": "Parent owns the in-progress mandatory full backend suite, frontend checks/build, controlled activation and actual browser trial."
+}

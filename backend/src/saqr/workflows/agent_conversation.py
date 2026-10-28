@@ -1,6 +1,8 @@
 """Bounded language help. Conversations cannot execute sourcing actions."""
 from __future__ import annotations
 
+from jsonschema import Draft202012Validator
+from referencing import Registry
 
 from saqr.model_service.service import ModelRequest, model_attribution, accounted_model
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
@@ -9,6 +11,8 @@ from saqr.workflows.agent_documents import ROLES, _record_model_call
 from saqr.workflows.conversation_title import with_conversation_title
 
 MAX_TURNS = 20  # Per specialist and case, including failed/reserved requests.
+GENERIC_PROMPT_VERSION = 'agent-conversation-v7'
+BRIEF_PROMPT_VERSION = 'goal-first-brief-conversation-v7'
 
 
 class ReplyWithheld(ValueError):
@@ -49,7 +53,7 @@ def conversations(repository, case_id):
     return rows
 
 
-def conversation_request(repository, case_id, agent, message, supplier_id, retry_of=None):
+def conversation_request(repository, case_id, agent, message, supplier_id, retry_of=None, *, model=None):
     case = repository.require_case(case_id)
     view = repository.get_case_view(case_id)
     evidence = view['evidence'][:20]
@@ -74,14 +78,16 @@ def conversation_request(repository, case_id, agent, message, supplier_id, retry
         statements = repository.database.fetch_all('SELECT id,body FROM working_statements WHERE case_id=? ORDER BY rowid', (case_id,))
         context['working_brief'] = {'original_goal': state['original_goal'], 'facts': state['facts'], 'buyer_statements': statements}
         allowed_sources |= {case_id, *(s['id'] for s in statements)}
-    citation_guidance = 'Separate suggestions from confirmed facts. Cite only supplied evidence/document IDs that support a statement. '
-    if not (goal_state and agent == 'brief'):
-        context['allowed_citation_ids'] = sorted(allowed_sources)
-        citation_guidance = (
-            'Separate suggestions from confirmed facts. source_ids must contain at most 20 unique exact entries from case.allowed_citation_ids that support the reply. '
-            'Use an empty source_ids array when no permitted source supports the advice. Never invent an ID or substitute a requirement key, working fact ID, supplier ID or offer-review ID. '
-            'Buyer requests and statements describe the need; they do not establish supplier capability or commercial terms. '
-        )
+    context['allowed_citation_ids'] = sorted(allowed_sources)
+    source_schema = {'type': 'array', 'items': {'type': 'string'},
+                     'maxItems': 20 if allowed_sources else 0, 'uniqueItems': True}
+    if allowed_sources:
+        source_schema['items']['enum'] = sorted(allowed_sources)
+    citation_guidance = (
+        'Separate suggestions from confirmed facts. source_ids must contain at most 20 unique exact entries from case.allowed_citation_ids that support the reply. '
+        'Use an empty source_ids array when no permitted source supports the advice. Never invent an ID or substitute a requirement key, working fact ID, supplier ID or offer-review ID. '
+        'Buyer requests and statements describe the need; they do not establish supplier capability or commercial terms. '
+    )
     history = [{'you': t['message'][:1000], 'reply': t['reply'][:2000]} for t in conversations(repository, case_id) if t['agent'] == agent and t['supplier_id'] == supplier_id and t['status'] == 'succeeded'][-6:]
     prompt = (
         f'You are Saqr’s {ROLES[agent]}. Help this buyer in plain, concise language. '
@@ -100,25 +106,25 @@ def conversation_request(repository, case_id, agent, message, supplier_id, retry
     )
     request = ModelRequest(
         task='agent_conversation', prompt=prompt, case_id=case_id, agent=agent, retry_of=retry_of,
-        prompt_version='agent-conversation-v3', timeout_seconds=35, max_output_tokens=1024,
-        response_schema={'type':'object','properties':{'reply':{'type':'string'},'source_ids':{'type':'array','items':{'type':'string'}}},'required':['reply','source_ids'],'additionalProperties':False},
+        prompt_version=GENERIC_PROMPT_VERSION, timeout_seconds=35, max_output_tokens=1024,
+        response_schema={'type':'object','properties':{'reply':{'type':'string'},'source_ids':source_schema},'required':['reply','source_ids'],'additionalProperties':False},
     )
     if goal_state and agent == 'brief':
         from dataclasses import replace
-        from saqr.workflows.goal_first import BriefProposal
-        schema = dict(request.response_schema)
-        proposal = BriefProposal.model_json_schema()
-        schema['$defs'] = proposal.pop('$defs', {})
-        schema['properties'] = {**schema['properties'], 'proposed_patch': {'anyOf': [proposal, {'type': 'null'}]}}
-        request = replace(request, response_schema=schema,
-            prompt_version='goal-first-brief-conversation-v3',reasoning_effort='low',max_output_tokens=4096,timeout_seconds=120,
+        request = replace(request,
+            prompt_version=BRIEF_PROMPT_VERSION,reasoning_effort='low',max_output_tokens=4096,timeout_seconds=120,
             prompt=request.prompt +
-            '\nFor this goal-first case, a concrete brief amendment belongs only in proposed_patch (otherwise null). '
-            'Quote the original goal using source kind goal and this case ID, or a retained buyer_statement using kind statement and its native ID. '
-            'Use exact supplied passages. Never confirm or apply a patch, grant authority, or treat a conversational yes as permission. '
-            'The buyer reviews and applies proposals separately.')
+            '\nFor this goal-first case, return concise conversational help in reply with exact source_ids only. '
+            'For structured brief changes, direct the buyer to Prepare a revised proposal in this same conversation. '
+            'That separate reviewed preparation uses the saved buyer messages and selected documents. '
+            'Do not return a proposed_patch or claim facts or requirements were changed. '
+            'Never confirm a requirement, grant authority, or treat a conversational yes as permission.')
     if repository.automatic_title_pending(case_id):
         request = with_conversation_title(request)
+    profile = model.conversation_profile if model is not None else {}
+    if profile:
+        from dataclasses import replace
+        request = replace(request, **profile)
     return request, allowed_sources
 
 
@@ -159,7 +165,7 @@ def converse(repository, model, case_id, agent, payload):
             raise ValueError('A reply is already being prepared. Wait for it before sending another message.')
         request, allowed_sources, preparation_error = None, set(), None
         try:
-            request, allowed_sources = conversation_request(repository, case_id, agent, message, supplier_id, payload.get('retry_of'))
+            request, allowed_sources = conversation_request(repository, case_id, agent, message, supplier_id, payload.get('retry_of'), model=model)
         except Exception as exc:
             preparation_error = exc  # Preserve a failed accepted input without dispatch.
         if not preparation_error:
@@ -182,11 +188,24 @@ def converse(repository, model, case_id, agent, payload):
         attribution = model_attribution(response)
         attribution['prompt_version'] = request.prompt_version
         content = response.content
-        reply, sources = content.get('reply'), content.get('source_ids')
+        reply, sources = (content.get('reply'), content.get('source_ids')) if isinstance(content, dict) else (None, None)
+        current_contract = request.prompt_version in {GENERIC_PROMPT_VERSION, GENERIC_PROMPT_VERSION + '-title-v1',
+                                                      BRIEF_PROMPT_VERSION, BRIEF_PROMPT_VERSION + '-title-v1'}
         if not isinstance(reply, str) or not reply.strip() or len(reply) > 8000:
             raise ValueError('The model returned an invalid reply. Your message is saved; use the direct tools or try again.')
-        if not isinstance(sources, list) or len(sources) > 20 or any(not isinstance(s, str) or s not in allowed_sources for s in sources):
+        if (not isinstance(sources, list) or len(sources) > 20
+                or any(not isinstance(s, str) or s not in allowed_sources for s in sources)
+                or (current_contract and len(set(sources)) != len(sources))):
             raise ValueError('The reply cited an unavailable source. Your message is saved; no case facts were changed.')
+        if current_contract:
+            schema, substantive = request.response_schema, content
+            if 'conversation_title' in schema['properties']:
+                # Optional display metadata has its own native validation/fallback.
+                schema = {**schema, 'properties': {k: v for k, v in schema['properties'].items() if k != 'conversation_title'},
+                          'required': [k for k in schema['required'] if k != 'conversation_title']}
+                substantive = {k: v for k, v in content.items() if k != 'conversation_title'}
+            if not Draft202012Validator(schema, registry=Registry()).is_valid(substantive):
+                raise ValueError('The model returned an invalid reply. Your message is saved; use the direct tools or try again.')
         _record_model_call(repository, case_id, attribution, 'succeeded', model=model)
         from saqr.storage.working_brief import workspace, WorkingBrief
         if workspace(repository.database, case_id):
@@ -226,7 +245,7 @@ def converse(repository, model, case_id, agent, payload):
         attribution = attribution or getattr(exc, 'attribution', {}) or {'provider': type(model).__name__, 'model_id': getattr(model, 'model_id', 'not_configured'), 'agent':agent, 'task':'agent_conversation'}
         if not invoked_model:
             attribution['not_sent'] = True
-        attribution['prompt_version'] = request.prompt_version if request else 'agent-conversation-v3'
+        attribution['prompt_version'] = request.prompt_version if request else GENERIC_PROMPT_VERSION
         error = str(exc)[:800]
         try:
             if not isinstance(exc, ReplyWithheld):

@@ -1,0 +1,20 @@
+{
+  "authorization": "Root approved this bounded interaction repair under the user autonomous one-chat UX request, following actual Codex Research observations.",
+  "before": "Saved AI data approval restores work while refreshing, then automatically reopens setup and takes focus. Delayed initial setup reads can mount after typing or same-case role/source changes. The prior Research usage caption remains visible during local optimistic sending before the saved running state arrives.",
+  "after": "Return to existing work once after approval or Check again, with no automatic setup reopen. Bind delayed setup reads and post-approval refresh to the current content-free view interaction version; stale responses/errors cannot replace newer work. Temporarily hide the existing Research attempt caption during optimistic sending, restoring its original visibility only while that same node remains mounted.",
+  "affected_files": [
+    "web/src/agents/ai-setup.js",
+    "web/src/app.js",
+    "web/tests/ai-assistance-setup.test.js",
+    "web/tests/final-interaction-custody.test.js",
+    "web/tests/refresh-edit-custody.test.js"
+  ],
+  "required_sync": "Root owns overall architecture/status/runbook and final report. Existing AI setup permission wording and per-attempt Research quantities remain unchanged.",
+  "exclusions": [
+    "No native mutation, provider request, approval retry, browser or restart by this agent",
+    "No backend, permission, source rights, accounting, deadline or allowance change",
+    "No new CSS, view, dialog, expander, scroller or theme change",
+    "No broad refresh or form redesign; ordinary refresh callers retain existing behavior"
+  ],
+  "compatibility_note": "The extracted refresh controller fixture receives its existing app source intent counter at zero; original dirty/editor assertions are retained. Initial 991/992 run failed solely because this newly used app global was absent from that isolated VM."
+}

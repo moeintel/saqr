@@ -1,0 +1,23 @@
+--- before/web/src/agents/ai-setup.js
++++ web/src/agents/ai-setup.js
+@@ -5,7 +5,7 @@
+   const needsPermission=status?.blockers?.some(b=>b.code==='provider_permission');
+   const destinations={operations:'Operations',integrations:'AI connection setup',budget:'Case spending limits'};
+   return `<header class="ai-setup-heading"><div><small>THIS CASE</small><h2 id="ai-setup-title" tabindex="-1">AI setup</h2><p>${e(title)}</p></div><button type="button" class="text-button" data-ai-close>← Back to work</button></header>
+-    <p class="ai-setup-summary">${status?.can_send?'Local setup checks passed. The receiving service has not been called.':'Resolve the items below before sending. Your draft and saved work are kept.'}</p>
++    <p class="ai-setup-summary">${status?.can_send?'Local setup checks passed. Checking setup does not contact the receiving service.':'Resolve the items below before sending. Your draft and saved work are kept.'}</p>
+     <ol class="ai-setup-checks">${(status?.blockers||[]).map(b=>`<li><strong>${e(b.title)}</strong><p>${e(b.detail)}</p>${destinations[b.action]?`<button type="button" class="text-button" data-ai-destination="${b.action}">${destinations[b.action]} →</button>`:''}</li>`).join('')}</ol>
+     ${review?`<dl class="ai-setup-recipient"><div><dt>Receiving service</dt><dd>${e(review.provider)}</dd></div><div><dt>Model</dt><dd>${e(review.model)}</dd></div><div><dt>Use</dt><dd>${review.task==='research_intake'?'Interpret this case’s research request':review.task==='intake'?'Prepare this case’s working brief':'Reply to conversations in this case'}</dd></div></dl>`:''}
+     ${needsPermission&&review?.can_approve?`<form id="ai-permission-form"><h3>Approve this case’s current data</h3><p>The request can include the purchasing need, current requirements, supplier and offer records, evidence, document details and conversation. Review the data and the provider’s terms before approving.</p><p>Approval is limited to the receiving service and use above. Changed case data, expiry or revoked access requires a new review. This does not increase spending limits or start AI work.</p><label>Approval duration<select name="hours"><option value="1">1 hour</option><option value="8">8 hours</option><option value="24">24 hours</option></select></label><label>What data and use have you reviewed?<textarea name="reason" required minlength="30" maxlength="2000" rows="3" placeholder="Record the data, purpose and provider terms you reviewed."></textarea></label><label class="ai-setup-consent"><input name="terms" type="checkbox" required>I have authority to approve this data and have reviewed the receiving service’s terms for this use.</label><button type="submit" class="button button-primary">Approve this use only</button></form>`:needsPermission?'<p class="ai-setup-owner">A Data Owner with access to this case must record this approval. Your current account cannot approve it.</p>':''}
+--- before/web/tests/ai-assistance-setup.test.js
++++ web/tests/ai-assistance-setup.test.js
+@@ -25,6 +25,9 @@
+   const ready={can_send:true,label:'Setup checked',blockers:[]};
+   assert.doesNotMatch(renderAgentConversation({...data,ai_assistance:ready},'brief'),/class="chat-send"[^>]*disabled/);
+   assert.match(renderAssistanceStatus(ready),/not|checked|passed/i);
++  const setup=renderAiSetup(ready,'An existing case with request history');
++  assert.match(setup,/Local setup checks passed\. Checking setup does not contact the receiving service\./);
++  assert.doesNotMatch(setup,/The receiving service has not been called/);
+ });
+ 
+ test('Enter cannot bypass a setup-disabled send button',()=>{

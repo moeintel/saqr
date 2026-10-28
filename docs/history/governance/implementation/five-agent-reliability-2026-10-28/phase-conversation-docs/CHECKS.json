@@ -1,0 +1,37 @@
+{
+  "date": "2026-10-28",
+  "frontend": {
+    "command": "cd web && node --test tests/agent-guide.test.js tests/documentation-navigation.test.js tests/discovery-documentation.test.js",
+    "passed": 11,
+    "failed": 0
+  },
+  "backend": {
+    "command": "cd backend && uv run pytest ../tests/integration/test_documentation_navigation.py -q",
+    "passed": 25,
+    "failed": 0,
+    "warnings": 1,
+    "elapsed_seconds": 6.73
+  },
+  "syntax": {
+    "command": "node --check web/src/agents/guide-content.js",
+    "exit_code": 0
+  },
+  "scoped_git_diff_check_exit_code": 0,
+  "predecessor_hashes_matched": 3,
+  "built_guide_matches_source": true,
+  "logs": {
+    "frontend": {
+      "path": "/tmp/saqr-conversation-docs-web-final.log",
+      "sha256": "917dcce82cfded0d0d96f17297f0eeb40eddb4033ce4861d51bf7bf569fe8617"
+    },
+    "backend": {
+      "path": "/tmp/saqr-conversation-docs-backend.log",
+      "sha256": "4947f5d3e12d5fd327c26e970b50cda6a75a2bc28351049bf6a97d67a4be3c65"
+    }
+  },
+  "build_owner": "Frontend integration agent; no duplicate build by this documentation agent. Final combined build proof is recorded by its owner/root.",
+  "core_freeze": "Core confirmed source/tests frozen; independently reviewed source and focused boundary cases without executing provider/native actions.",
+  "full_suites_by_this_agent": false,
+  "root_report_and_status_edited": false,
+  "invocation_diagnostics": "Two initial shell invocations used paths relative to the wrong working directory; they failed before checks ran. Correct paths were then used for the passing checks above. No application source correction was required."
+}

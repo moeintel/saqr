@@ -1,0 +1,28 @@
+{
+  "prior_runtime": 132,
+  "runtime": 138,
+  "state": "accepting",
+  "config": 12,
+  "schema": "034_goal_first_controls",
+  "migration": false,
+  "reviewed_source_pins": 160,
+  "original_services_stopped": 3,
+  "original_owner_exit_proven": true,
+  "baseline_and_cold_backup_integrity": "ok",
+  "independent_restore_copy": "ok",
+  "referenced_native_files": 17,
+  "prior_record_and_receipt_pre_activation_check": "exact including the rejected v5 attempt",
+  "api_health": "passed",
+  "live_actions": "disabled",
+  "final_only_synthetic_diagnostic": "one-shot armed; no new request sent by activation",
+  "evidence_sha256": {
+    "STOPPED.json": "da73ccc208ea2e44fd1357943a7fa627f61d87992c982f4e0e52b6bc9ff809cc",
+    "STARTED.json": "36249b081983cf728ddec2dcf6a2f5a5956f859da5df6bf177fd94545f365712",
+    "RESUMED.json": "fc7354bc95e91aaaa7ae8569ec63ac23325824434486651ce45f99edb0e82677",
+    "POST-START-READINESS.json": "af314b15adbc1d1048513d75b1891b58c2d4a73d1b55ee9aaaf5e45172b69e54",
+    "activation-backup/INTEGRITY.json": "6fec6089ef18f98923288973e8b0ba90ddd9d4874a77ba9328748aa951251cda",
+    "runtime-source-manifest.json": "6d62c47ef3fbf65bf7ba95eae16c7a6ef42245ad44197e7d6ed1021f3f255392",
+    "ROOT-HELPER-REVIEW.json": "76709f4eb5aa2cd694e181b9a14e9f0b6450b83749992e9b6954045f660064d8"
+  },
+  "private_evidence_custody": "Private activation proof is retained outside the repository; exact proof hashes follow."
+}

@@ -1,0 +1,204 @@
+{
+  "scope": "Supplemental read-only semantic/DOM spot checks; screenshots visually reviewed only where explicitly stated. This does not replace the predecessor 47-state visual audit.",
+  "screens": [
+    {
+      "screen": "Cases",
+      "evidence": "Single 44px records, no horizontal overflow, no visible details expanders; visually checked."
+    },
+    {
+      "screen": "Suppliers",
+      "formFontSizes": [
+        "13px"
+      ],
+      "horizontalOverflow": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Quotations",
+      "evidence": "No horizontal overflow or visible details expanders; consistent empty state."
+    },
+    {
+      "screen": "Evidence & knowledge",
+      "evidence": "Visual empty state and consistent dashboard; no horizontal overflow or visible details expanders."
+    },
+    {
+      "screen": "Settings \u00b7 Brand & logo",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "Brand & logo",
+      "horizontalOverflow": false,
+      "permissionRequired": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Settings \u00b7 Comfort & companion",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "Comfort & companion",
+      "horizontalOverflow": false,
+      "permissionRequired": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Settings \u00b7 Profile & start page",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "Profile & start page",
+      "horizontalOverflow": false,
+      "permissionRequired": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Settings \u00b7 Workspace status",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "Workspace status",
+      "horizontalOverflow": false,
+      "permissionRequired": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Settings \u00b7 Categories & artwork",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "Categories & artwork",
+      "horizontalOverflow": false,
+      "permissionRequired": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Settings \u00b7 People & access",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "People & access",
+      "horizontalOverflow": false,
+      "permissionRequired": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Settings \u00b7 Scope & policy",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "Scope & policy",
+      "horizontalOverflow": false,
+      "permissionRequired": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Settings \u00b7 Connected services",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "Connected services",
+      "horizontalOverflow": false,
+      "permissionRequired": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Settings \u00b7 Activity & recovery",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "Activity & recovery",
+      "horizontalOverflow": false,
+      "permissionRequired": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Settings \u00b7 Versions & release",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "Versions & release",
+      "horizontalOverflow": false,
+      "permissionRequired": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Settings \u00b7 Agents & architecture",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "Agents & architecture",
+      "horizontalOverflow": false,
+      "permissionRequired": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Settings \u00b7 Datasets & review",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "Datasets & review",
+      "horizontalOverflow": false,
+      "permissionRequired": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Settings \u00b7 Experiments",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "Experiments",
+      "horizontalOverflow": false,
+      "permissionRequired": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Settings \u00b7 Findings & limitations",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "Findings & limitations",
+      "horizontalOverflow": false,
+      "permissionRequired": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Settings \u00b7 Reference library",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "Reference library",
+      "horizontalOverflow": false,
+      "permissionRequired": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "Usage Analyst",
+      "formFontSizes": [
+        "13px"
+      ],
+      "heading": "Usage Analyst",
+      "horizontalOverflow": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "About \u00b7 Five agents",
+      "heading": "Five agents",
+      "horizontalOverflow": false,
+      "visibleExpanders": 0
+    },
+    {
+      "screen": "AI Project \u00b7 Agents",
+      "evidence": "Shared guide opened in same Codex tab; global control labels intact; no external export or actions."
+    },
+    {
+      "screen": "Settings \u00b7 Appearance",
+      "evidence": "Existing theme and controls inspected; no preference changed."
+    },
+    {
+      "screen": "Settings \u00b7 Research overview",
+      "evidence": "Moe data-owner access renders research content without a permission-required block."
+    }
+  ],
+  "source_sha256": "9660b56582d8ddd29e370a500adf456b966dfc4e8c5b751e5ca5e0c0dcfbddc6",
+  "record": "Read-only supplemental audit performed before the final conversation-bound activation. Functional UI observations; no independent usability study."
+}

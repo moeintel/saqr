@@ -1,0 +1,39 @@
+{
+  "date": "2026-10-28",
+  "frontend": {
+    "command": "cd web && node --test tests/agent-guide.test.js tests/documentation-navigation.test.js tests/discovery-documentation.test.js",
+    "passed": 11,
+    "failed": 0,
+    "log": "/tmp/saqr-advisory-sync-web.log",
+    "log_sha256": "adcb44c27d97ae1f2f365d75a19c9fc9e425920a349a78adab6b2fc7d962b3af"
+  },
+  "backend": {
+    "command": "cd backend && uv run pytest ../tests/integration/test_documentation_navigation.py -q",
+    "passed": 25,
+    "failed": 0,
+    "warnings": 1,
+    "elapsed_seconds": 6.39,
+    "log": "/tmp/saqr-advisory-sync-docs.log",
+    "log_sha256": "e916104efefde912c1c6bb6cde618e247979e580cbbfba5986fdf894397b8334"
+  },
+  "build": {
+    "command": "cd web && npm run build",
+    "exit_code": 0,
+    "log": "/tmp/saqr-advisory-sync-build.log",
+    "log_sha256": "9b612251d284f4bf93840a7db871750b47579c4b23df476b22d10871a9b8d750"
+  },
+  "node_check_exit_code": 0,
+  "git_diff_check_exit_code": 0,
+  "predecessor_hashes_matched": 3,
+  "core_contract_confirmation": "Core agent confirmed application source/test freeze and the stated v4/title/JSON/native citation/validation contract. Its own 189-test run is separate evidence, not this phase\u2019s execution.",
+  "intermediate_check": "The first backend run had24 pass/1 stale-dist parity failure after changing the guide source. Refreshing the existing frontend build resolved that source/dist mismatch; no test or contract was weakened.",
+  "self_review": {
+    "current_prep_v6_and_brief_advisory_v4_named": true,
+    "record_predecessors_and_history_preserved": true,
+    "bounds_and_native_guards_unchanged": true,
+    "generic_title_fallback_distinguished_from_ifm_brief_complete_schema": true,
+    "no_unretained_failure_body_cause_asserted": true,
+    "implementation_status_and_root_report_untouched": true,
+    "no_native_or_provider_or_browser_actions": true
+  }
+}

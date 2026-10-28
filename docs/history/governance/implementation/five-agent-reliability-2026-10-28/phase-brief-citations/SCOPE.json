@@ -1,0 +1,19 @@
+{
+  "affected_files": [
+    "web/src/agents/workspace.js",
+    "web/src/cases/brief-chat.js",
+    "web/src/cases/goal-first.js",
+    "web/src/app.js",
+    "web/tests/brief-citations.test.js"
+  ],
+  "after": "Reuse the generic exact-ID citation renderer for completed non-error Brief replies. Existing app source handlers retain native evidence/document/buyer-source resolution; when the Brief canvas is present, its existing fixed source/details view opens and Back restores the original chat, unsent inputs/files, focus and page position. Failed/pending replies gain no sources; stale context remains marked; unknown or removed IDs remain unavailable without guessed links.",
+  "authorization": "User requested autonomous full five-agent UX fixes, one in-canvas chat, no content expanders/popouts, all live actions disabled. Root explicitly approved this bounded frontend citation repair.",
+  "before": "Goal-first Brief advisory replies omit saved source_ids. Generic source opening would fall back to the global evidence dialog because this Brief canvas uses goal-case-editor rather than agent-inline-inspection.",
+  "excluded": [
+    "No backend/native state/helper/provider/browser/restart action",
+    "No source permission or automatic retry change",
+    "No new dialog, content expander, tab/window, CSS or theme",
+    "No broad event delegation selector change; only explicit source opener hook and existing fixed-view lifecycle"
+  ],
+  "required_sync": "Root owns final implementation status/runbook/report synchronization; no canonical proposal or locked representation changes."
+}

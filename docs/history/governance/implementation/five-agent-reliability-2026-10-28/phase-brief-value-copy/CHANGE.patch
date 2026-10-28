@@ -1,0 +1,11 @@
+--- before/web/src/cases/brief-chat.js
++++ web/src/cases/brief-chat.js
+@@ -2,7 +2,7 @@
+ import {AGENTS,renderAgentHeader,replyMetadata} from '../agents/workspace.js';
+ import {formatReply,renderMessage,renderChatInput} from '../agents/conversation.js';
+ 
+-const shown = value => value === null ? 'Not decided' : typeof value === 'object' ? JSON.stringify(value) : String(value);
++const shown = value => value === null ? 'Not decided' : typeof value === 'boolean' ? (value ? 'Yes' : 'No') : typeof value === 'object' ? JSON.stringify(value) : String(value);
+ const errorLine = '<p class="form-error" role="alert" hidden></p>';
+ const actions = {check_availability:'check availability',check_affordability:'check affordability',lookup_records:'check saved records',explore_records:'explore saved records',qualify_supplier:'check supplier fit',compare_offers:'compare offers'};
+ 

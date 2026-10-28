@@ -87,6 +87,7 @@ def test_title_is_required_exactly_when_requested():
 
 @pytest.mark.parametrize(('task','version','advisory','title'),[
     ('intake','goal-first-brief-v4',False,False),
+    ('intake','goal-first-brief-v5',False,False),
     ('agent_conversation','goal-first-brief-conversation-v3',True,False),
     ('agent_conversation','goal-first-brief-conversation-v3-title-v1',True,True),
 ])
@@ -107,12 +108,13 @@ def test_current_ifm_wire_retains_usage_and_validates_assembled_content(monkeypa
     assert result.input_units==12 and result.output_units==20;module._local_response_schema(s).validate(result.content)
 
 
+@pytest.mark.parametrize('version',['goal-first-brief-v4','goal-first-brief-v5'])
 @pytest.mark.parametrize('raw',[
     '{"record":"end"}\ntrailing text',
     '{"record":"fact","fact":}\n{"record":"end"}',
     '{"record":"end","count":0}',
 ])
-def test_invalid_records_keep_observed_usage_with_one_transport_and_no_repair(monkeypatch,raw):
+def test_invalid_records_keep_observed_usage_with_one_transport_and_no_repair(monkeypatch,raw,version):
     sent=[];captured=[]
     class Response(BytesIO):status=200;headers={}
     def transport(req,**kwargs):
@@ -120,16 +122,17 @@ def test_invalid_records_keep_observed_usage_with_one_transport_and_no_repair(mo
     monkeypatch.setattr(module,'urlopen',transport)
     provider=module.OpenAICompatibleProvider(base_url='https://fixture.invalid',api_key='offline',model_id='IFM/K2-Horizon-375B-A23B')
     with pytest.raises(ModelUnavailable) as failed:
-        provider._complete(ModelRequest('intake','Fixture',schema(),agent='brief',prompt_version='goal-first-brief-v4'),capture_usage=lambda value,**kwargs:captured.append(value))
+        provider._complete(ModelRequest('intake','Fixture',schema(),agent='brief',prompt_version=version),capture_usage=lambda value,**kwargs:captured.append(value))
     assert len(sent)==len(captured)==1
     assert failed.value.attribution['input_units']==22 and failed.value.attribution['output_units']==33
 
 
-def test_record_contract_preflight_is_proven_unsent(monkeypatch):
+@pytest.mark.parametrize('version',['goal-first-brief-v4','goal-first-brief-v5'])
+def test_record_contract_preflight_is_proven_unsent(monkeypatch,version):
     sent=[];monkeypatch.setattr(module,'urlopen',lambda *a,**k:sent.append(True))
     provider=module.OpenAICompatibleProvider(base_url='https://fixture.invalid',api_key='offline',model_id='IFM/K2-Horizon-375B-A23B')
     with pytest.raises(ModelUnavailable) as failed:
-        provider.request_body(ModelRequest('intake','Fixture',{'type':'object'},agent='brief',prompt_version='goal-first-brief-v4'))
+        provider.request_body(ModelRequest('intake','Fixture',{'type':'object'},agent='brief',prompt_version=version))
     assert failed.value.attribution['not_sent'] and not sent
 
 

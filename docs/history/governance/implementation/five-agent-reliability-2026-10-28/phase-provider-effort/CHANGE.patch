@@ -1,0 +1,628 @@
+--- before/backend/src/saqr/model_service/service.py
++++ backend/src/saqr/model_service/service.py
+@@ -151,6 +151,11 @@
+     def brief_preparation_output_tokens(self):
+         """Finite provider bound for new Brief preparations; other work is unchanged."""
+         return getattr(self._provider, 'brief_preparation_output_tokens', 4096) if self.kind == 'live' else 4096
++
++    @property
++    def brief_preparation_reasoning_effort(self):
++        """Supported effort for new preparations; historical requests are unchanged."""
++        return getattr(self._provider, 'brief_preparation_reasoning_effort', 'low') if self.kind == 'live' else 'low'
+ 
+     @property
+     def conversation_profile(self):
+--- before/backend/src/saqr/model_service/providers/openai_compatible.py
++++ backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -146,10 +146,11 @@
+         self.model_id = model_id
+         self.timeout_seconds = timeout_seconds
+         self.brief_preparation_output_tokens = 32768 if model_id.casefold().startswith('ifm/k2-horizon') else 4096
+-        self.conversation_profile = ({'max_output_tokens': 32768, 'timeout_seconds': 120, 'reasoning_effort': 'low'}
++        self.brief_preparation_reasoning_effort = 'high' if model_id.casefold().startswith('ifm/k2-horizon') else 'low'
++        self.conversation_profile = ({'max_output_tokens': 32768, 'timeout_seconds': 120, 'reasoning_effort': 'high'}
+             if model_id.casefold().startswith('ifm/k2-horizon') else {})
+         self.research_protocol=({'output_tokens':32768,'timeout_seconds':60,'draft_timeout_seconds':180,'review_timeout_seconds':180,'direct_review_prompt_bytes':64000,
+-            'units_per_request':48000,'reasoning_effort':'high','draft_reasoning_effort':'low',
++            'units_per_request':48000,'reasoning_effort':'high','intake_reasoning_effort':'high','draft_reasoning_effort':'low',
+             'review_reasoning_effort':'low','streaming':True,'session_routing':True,
+             'response_format':'none','schema_validation':'local','draft_wire_format':draft_records.VERSION,'review_wire_format':REVIEW_ALIAS_VERSION,'constrained':True}
+             if model_id.casefold().startswith('ifm/k2-horizon') else {})
+@@ -167,8 +168,8 @@
+             self._research_intake_schema_request(request) or
+             self._generic_advisory_json_request(request) or
+             request.agent == 'brief' and (
+-                request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4','goal-first-brief-v5','goal-first-brief-v6'} or
+-                request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v1','goal-first-brief-conversation-v2','goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1'}))
++                request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4','goal-first-brief-v5','goal-first-brief-v6','goal-first-brief-v7'} or
++                request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v1','goal-first-brief-conversation-v2','goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1'}))
+ 
+     def _research_intake_json_request(self, request):
+         return bool(self.research_protocol) and request.task == 'research_intake' and request.agent == 'research' and request.prompt_version in {
+@@ -176,17 +177,19 @@
+ 
+     def _research_intake_schema_request(self, request):
+         return bool(self.research_protocol) and request.task == 'research_intake' and request.agent == 'research' and request.prompt_version in {
+-            'research-intake-v4-fact-roles', 'research-intake-v4-fact-roles-title-v1'}
++            'research-intake-v4-fact-roles', 'research-intake-v4-fact-roles-title-v1',
++            'research-intake-v5-fact-roles', 'research-intake-v5-fact-roles-title-v1'}
+ 
+     def _generic_advisory_json_request(self, request):
+         return bool(self.research_protocol) and request.task == 'agent_conversation' and request.agent in {
+             'brief', 'qualification', 'outreach', 'comparison'} and request.prompt_version in {
+-            'agent-conversation-v5', 'agent-conversation-v5-title-v1', 'agent-conversation-v6', 'agent-conversation-v6-title-v1'}
++            'agent-conversation-v5', 'agent-conversation-v5-title-v1', 'agent-conversation-v6', 'agent-conversation-v6-title-v1',
++            'agent-conversation-v7', 'agent-conversation-v7-title-v1'}
+ 
+     def _brief_json_request(self, request):
+         return bool(self.research_protocol) and request.agent == 'brief' and (
+-            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6'} or
+-            request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v2','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1'})
++            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7'} or
++            request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v2','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1'})
+ 
+     def _brief_records_request(self, request):
+         return bool(self.research_protocol) and request.agent == 'brief' and (
+@@ -285,7 +288,11 @@
+                     # event explicitly; absent totals still remain unknown.
+                     body['response_format']={'type':'json_object'}
+                     body['stream_options']={'include_usage':True}
+-                    if self._generic_advisory_json_request(request):
++                    if self._generic_advisory_json_request(request) and request.prompt_version in {
++                            'agent-conversation-v5','agent-conversation-v5-title-v1',
++                            'agent-conversation-v6','agent-conversation-v6-title-v1'}:
++                        # Preserve the exact predecessor wire; new requests
++                        # already bind their supported effort before admission.
+                         body['chat_template_kwargs']={'reasoning_effort':'low'}
+                 else:
+                     body.pop('response_format')
+--- before/backend/src/saqr/workflows/goal_first.py
++++ backend/src/saqr/workflows/goal_first.py
+@@ -117,8 +117,8 @@
+                            'An undecided budget blocks only check_affordability; an undecided event date blocks only check_availability. '
+                            'These optional clarifications may be deferred; they do not block record exploration or qualification by themselves. '
+                            'Use proposed or unknown state only. Return the full proposed fact set and questions for review.\n' + json_text(context),
+-                    response_schema=PreparationProposal.model_json_schema(), prompt_version='goal-first-brief-v6',
+-                    max_output_tokens=self.model.brief_preparation_output_tokens, timeout_seconds=120, reasoning_effort='low')
++                    response_schema=PreparationProposal.model_json_schema(), prompt_version='goal-first-brief-v7',
++                    max_output_tokens=self.model.brief_preparation_output_tokens, timeout_seconds=120, reasoning_effort=self.model.brief_preparation_reasoning_effort)
+                 require_assistance(self.repository, self.model, case_id, actor=actor, task='intake', request=request)
+             except (ValueError, PermissionError, KeyError) as exc:
+                 preparation_error = str(exc)
+--- before/backend/src/saqr/workflows/agent_conversation.py
++++ backend/src/saqr/workflows/agent_conversation.py
+@@ -11,8 +11,8 @@
+ from saqr.workflows.conversation_title import with_conversation_title
+ 
+ MAX_TURNS = 20  # Per specialist and case, including failed/reserved requests.
+-GENERIC_PROMPT_VERSION = 'agent-conversation-v6'
+-BRIEF_PROMPT_VERSION = 'goal-first-brief-conversation-v6'
++GENERIC_PROMPT_VERSION = 'agent-conversation-v7'
++BRIEF_PROMPT_VERSION = 'goal-first-brief-conversation-v7'
+ 
+ 
+ class ReplyWithheld(ValueError):
+--- before/backend/src/saqr/workflows/research_intake.py
++++ backend/src/saqr/workflows/research_intake.py
+@@ -39,7 +39,7 @@
+         'buyer_unknown preserves an expressly unconfirmed buyer value, and research_instruction records a requested research constraint. '
+         'Requested supplier count and purchasing context are buyer facts, never proof of supplier capability. ' )
+     request = ModelRequest(task='research_intake', agent='research', case_id=case_id, prompt=prompt,
+-                        response_schema=schema, prompt_version='research-intake-v4-fact-roles',
++                        response_schema=schema, prompt_version='research-intake-v5-fact-roles',
+                         max_output_tokens=1800, timeout_seconds=30, reasoning_effort='low')
+     request = with_conversation_title(request) if auto_title else request
+     if len(request.prompt.encode()) > 18000:
+--- before/backend/src/saqr/workflows/market_research.py
++++ backend/src/saqr/workflows/market_research.py
+@@ -729,7 +729,7 @@
+                 result = {'review' if reviewing else 'decision': decision.model_dump(), 'model': model_attribution(response)}
+                 if format_correcting:result['draft_format_correction_of']=state['draft_format_correction']['rejected_action_id']
+                 if intake:
+-                    apply_intake(state, decision, categories=Catalogue(self.database).names(), typed_facts=request.prompt_version in {'research-intake-v2-fact-roles','research-intake-v2-fact-roles-title-v1','research-intake-v3-fact-roles','research-intake-v3-fact-roles-title-v1','research-intake-v4-fact-roles','research-intake-v4-fact-roles-title-v1'})
++                    apply_intake(state, decision, categories=Catalogue(self.database).names(), typed_facts=request.prompt_version in {'research-intake-v2-fact-roles','research-intake-v2-fact-roles-title-v1','research-intake-v3-fact-roles','research-intake-v3-fact-roles-title-v1','research-intake-v4-fact-roles','research-intake-v4-fact-roles-title-v1','research-intake-v5-fact-roles','research-intake-v5-fact-roles-title-v1'})
+                     state['pending'] = None
+                     status = 'needs_detail' if decision.questions else 'prepared'
+                     reason = ' '.join(decision.questions) if decision.questions else 'Your research goal is ready for review. No search has started.'
+@@ -1506,7 +1506,11 @@
+         if (state.get('pending') or {}).get('action') == 'intake':
+             from dataclasses import replace
+             request=intake_request(case_id, state, case, categories=Catalogue(self.database).names(), auto_title=self.repository.automatic_title_pending(case_id))
+-            return replace(request,max_output_tokens=self.model_output_tokens,timeout_seconds=self.model_timeout_seconds) if self.model.research_protocol.get('constrained') else request
++            if self.model.research_protocol.get('constrained'):
++                request=replace(request,max_output_tokens=self.model_output_tokens,timeout_seconds=self.model_timeout_seconds)
++                if request.prompt_version in {'research-intake-v5-fact-roles','research-intake-v5-fact-roles-title-v1'}:
++                    request=replace(request,reasoning_effort=self.model.research_protocol.get('intake_reasoning_effort',request.reasoning_effort))
++            return request
+         if (state.get('pending') or {}).get('action') == 'review':
+             return self._review_request(case_id, state, state['pending']['batch'])
+         if self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' and not state.get('plan'):
+--- before/tests/unit/test_brief_preparation_bound.py
++++ tests/unit/test_brief_preparation_bound.py
+@@ -85,10 +85,11 @@
+     assert len(sent) == len(checked) == 1
+     body, timeout = sent[0]
+     request = checked[0]
+-    assert request.prompt_version == 'goal-first-brief-v6'
++    assert request.prompt_version == 'goal-first-brief-v7'
+     assert request.max_output_tokens == body['max_tokens'] == expected
+     assert timeout == request.timeout_seconds == 120
+-    assert request.reasoning_effort == 'low' and body['chat_template_kwargs'] == {'reasoning_effort': 'low'}
++    effort = 'high' if expected == 32768 else 'low'
++    assert request.reasoning_effort == effort and body['chat_template_kwargs'] == {'reasoning_effort': effort}
+     if expected == 32768:
+         assert body['stream'] is True and body['stream_options'] == {'include_usage': True}
+         assert body['response_format'] == {'type': 'json_object'}
+@@ -101,6 +102,8 @@
+     assert request_cost(request, (Decimal('0'), Decimal('1'))) == Decimal(expected) / 1_000_000
+     assert operation['state'] == 'completed' and operation['actual_units'] == '50'
+     before = repo.database.fetch_one('SELECT * FROM model_calls')
++    from saqr.storage.database import json_digest
++    assert before['request_fingerprint'] == json_digest([client.app.state.flow.model.binding_id, body])
+     repeated = client.post(f"/api/cases/{case['id']}/working-brief/prepare", json={
+         'request_key': 'prepare-one', 'expected_draft_version': 1, 'expected_input_version': 1})
+     assert repeated.status_code == 200 and repeated.json()['id'] == result.json()['id']
+@@ -113,7 +116,7 @@
+     result = prepare(client, case['id'])
+     assert result.status_code == 200 and result.json()['status'] == 'fallback'
+     row = repo.database.fetch_one('SELECT * FROM model_calls')
+-    assert row['prompt_version'] == 'goal-first-brief-v6' and row['status'] == 'failed'
++    assert row['prompt_version'] == 'goal-first-brief-v7' and row['status'] == 'failed'
+     assert row['input_units'] == 1512 and row['output_units'] == row['reasoning_units'] == 32768
+     assert row['provider_total_units'] == 34280 and row['finish_reason'] == 'length'
+     assert row['usage_state'] == 'reported' and row['usage_receipt_sha256']
+@@ -132,7 +135,7 @@
+     result = prepare(client, case['id'])
+     assert result.status_code == 200 and result.json()['status'] == 'fallback'
+     row = repo.database.fetch_one('SELECT * FROM model_calls')
+-    assert row['prompt_version'] == 'goal-first-brief-v6' and row['status'] == 'failed'
++    assert row['prompt_version'] == 'goal-first-brief-v7' and row['status'] == 'failed'
+     assert row['input_units'] == 19 and row['output_units'] == 31 and row['provider_total_units'] == 50
+     assert row['finish_reason'] == 'stop' and row['usage_state'] == 'reported' and row['usage_receipt_sha256']
+     state = WorkingBrief(repo).projection(case['id'])
+--- before/tests/unit/test_brief_advisory_json.py
++++ tests/unit/test_brief_advisory_json.py
+@@ -18,7 +18,7 @@
+     enable(client)
+     case = create(client)['id']
+     request, allowed = conversation_request(client.app.state.repository, case, 'brief', 'Help clarify this purchase', None)
+-    assert request.prompt_version == 'goal-first-brief-conversation-v6'
++    assert request.prompt_version == 'goal-first-brief-conversation-v7'
+     if historical:
+         # Bind this predecessor fixture to its complete original proposal wire.
+         proposal = BriefProposal.model_json_schema()
+@@ -154,7 +154,7 @@
+         calls = 0
+         def complete(self, request):
+             self.calls += 1
+-            assert request.prompt_version == 'goal-first-brief-conversation-v6'
++            assert request.prompt_version == 'goal-first-brief-conversation-v7'
+             return ModelResponse(body, 'development_replay', 'advisory-fixture', '1', 1, 11, 7)
+ 
+     model = ObservedReplay({})
+--- before/tests/unit/test_brief_chat_contract.py
++++ tests/unit/test_brief_chat_contract.py
+@@ -23,14 +23,14 @@
+     case, repo, _, model, _ = setup(client, monkeypatch)
+     request, allowed = conversation_request(repo, case, 'brief', 'Summarize the current brief.', None, model=model)
+     if title: request = with_conversation_title(request)
+-    assert request.prompt_version == 'goal-first-brief-conversation-v6' + ('-title-v1' if title else '')
++    assert request.prompt_version == 'goal-first-brief-conversation-v7' + ('-title-v1' if title else '')
+     assert set(request.response_schema['properties']) == {'reply', 'source_ids'} | ({'conversation_title'} if title else set())
+     assert '$defs' not in request.response_schema and len(json.dumps(request.response_schema).encode()) < 1024
+     assert allowed == {case}
+     assert request.response_schema['properties']['source_ids']['items']['enum'] == [case]
+     assert 'Prepare a revised proposal in this same conversation' in request.prompt
+     assert 'saved buyer messages and selected documents' in request.prompt
+-    assert (request.max_output_tokens, request.timeout_seconds, request.reasoning_effort) == (32768, 120, 'low')
++    assert (request.max_output_tokens, request.timeout_seconds, request.reasoning_effort) == (32768, 120, 'high')
+     content = {'reply': 'Your saved goal defines the purchase. Requirements still need buyer review.', 'source_ids': [case]}
+     if title: content['conversation_title'] = 'A useful GPU sourcing brief'
+     validator = Draft202012Validator(request.response_schema)
+@@ -43,7 +43,7 @@
+     body, timeout = sent[0]
+     assert body['max_tokens'] == 32768 and timeout == 120
+     assert body['response_format'] == {'type': 'json_object'} and body['stream_options'] == {'include_usage': True}
+-    assert body['chat_template_kwargs'] == {'reasoning_effort': 'low'}
++    assert body['chat_template_kwargs'] == {'reasoning_effort': 'high'}
+     assert json.loads(body['messages'][0]['content'].split(': ', 1)[1]) == request.response_schema
+ 
+ 
+@@ -116,7 +116,7 @@
+         assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
+     expected = 'failed' if defect else 'succeeded'
+     assert turn['status'] == expected and len(requests) == 1
+-    assert requests[0].prompt_version == 'goal-first-brief-conversation-v6'
++    assert requests[0].prompt_version == 'goal-first-brief-conversation-v7'
+     assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
+     assert 'proposed_patch' not in turn['model']
+     assert old_row == repo.database.fetch_one('SELECT * FROM model_calls')
+@@ -195,7 +195,7 @@
+     assert not requests
+     result = prepare(client, case)
+     assert result.status_code == 200 and result.json()['status'] == 'succeeded', result.text
+-    assert len(requests) == 1 and requests[0].task == 'intake' and requests[0].prompt_version == 'goal-first-brief-v6'
++    assert len(requests) == 1 and requests[0].task == 'intake' and requests[0].prompt_version == 'goal-first-brief-v7'
+     context = json.loads(requests[0].prompt.split('\n', 1)[1])
+     assert {(s['id'], s['passage']) for s in context['sources'] if s['kind'] == 'statement'} == set(statements)
+     assert any(s['kind'] == 'document' and s['id'] == document['id'] and s['passage'] == 'The requested delivery term is DDP.' for s in context['sources'])
+--- before/tests/unit/test_conversation_bound.py
++++ tests/unit/test_conversation_bound.py
+@@ -19,7 +19,7 @@
+ from saqr.workflows import agent_conversation
+ 
+ 
+-PROFILE = {'max_output_tokens': 32768, 'timeout_seconds': 120, 'reasoning_effort': 'low'}
++PROFILE = {'max_output_tokens': 32768, 'timeout_seconds': 120, 'reasoning_effort': 'high'}
+ ROLES = ['brief', 'qualification', 'outreach', 'comparison']
+ 
+ 
+@@ -119,11 +119,11 @@
+     assert turn['status'] == 'succeeded' and repeated['id'] == turn['id'], turn
+     assert len(sent) == len(checked) == 1 and permitted
+     request = checked[0]
+-    assert request.prompt_version == ('goal-first-brief-conversation-v6' if goal and agent == 'brief' else 'agent-conversation-v6')
+-    assert all((r.max_output_tokens, r.timeout_seconds, r.reasoning_effort) == (32768, 120, 'low') for r in [request, *permitted])
++    assert request.prompt_version == ('goal-first-brief-conversation-v7' if goal and agent == 'brief' else 'agent-conversation-v7')
++    assert all((r.max_output_tokens, r.timeout_seconds, r.reasoning_effort) == (32768, 120, 'high') for r in [request, *permitted])
+     body, timeout = sent[0]
+     assert body['max_tokens'] == 32768 and timeout == 120
+-    assert body['chat_template_kwargs'] == {'reasoning_effort': 'low'}
++    assert body['chat_template_kwargs'] == {'reasoning_effort': 'high'}
+     assert body['response_format'] == {'type': 'json_object'} and body['stream_options'] == {'include_usage': True}
+     assert json.loads(body['messages'][0]['content'].split(': ', 1)[1]) == request.response_schema
+     input_bound = len(request.prompt.encode()) + len(json_text(request.response_schema).encode()) + 2048
+@@ -134,6 +134,8 @@
+     assert Decimal(reservation['reserved_aed']) == request_cost(request, (Decimal('1'), Decimal('2')))
+     assert reservation['status'] == 'settled' and Decimal(reservation['charged_aed']) == Decimal('0.010019')
+     row = repo.database.fetch_one('SELECT * FROM model_calls')
++    from saqr.storage.database import json_digest
++    assert row['request_fingerprint'] == json_digest([model.binding_id, body])
+     assert row['input_units'] == 19 and row['output_units'] == 5000 and row['usage_state'] == 'reported'
+     assert row['usage_receipt_sha256'] and row['status'] == 'succeeded'
+     after = repo.get_case_view(case)
+--- before/tests/unit/test_research_intake_json.py
++++ tests/unit/test_research_intake_json.py
+@@ -55,13 +55,13 @@
+ 
+ 
+ @pytest.mark.parametrize('model_id,expected', [('IFM/K2-Horizon-375B-A23B', (32768, 60)), ('other-model', (1800, 30))])
+-def test_native_intake_assembly_preserves_low_without_changing_provider_bounds(repository, model_id, expected):
++def test_native_intake_assembly_selects_supported_effort_without_changing_provider_bounds(repository, model_id, expected):
+     from conftest import create_case
+     case = create_case(repository)
+     flow = ResearchFlow(repository, provider(model_id), ReplaySearchAdapter([]))
+     req = flow._model_request_native(case, {'pending': {'action': 'intake'}, 'conversation': [{'role': 'buyer', 'text': MESSAGE}]})
+     assert (req.max_output_tokens, req.timeout_seconds) == expected
+-    assert req.reasoning_effort == 'low'
++    assert req.reasoning_effort == ('high' if model_id.startswith('IFM/') else 'low')
+     if model_id.startswith('IFM/'):
+         assert flow.model_reasoning_effort == 'high'  # The planning/review capability itself was not changed.
+ 
+@@ -75,7 +75,7 @@
+ 
+ @pytest.mark.parametrize('changes', [
+     {'prompt_version': 'research-intake-v2-fact-roles'}, {'prompt_version': 'research-intake-v2-fact-roles-title-v1'},
+-    {'prompt_version': 'research-intake-v5-fact-roles'}, {'agent': 'qualification'}, {'agent': None}, {'task': 'agent_conversation'},
++    {'prompt_version': 'research-intake-v6-fact-roles'}, {'agent': 'qualification'}, {'agent': None}, {'task': 'agent_conversation'},
+ ])
+ def test_new_intake_syntax_cannot_change_other_versions_roles_or_tasks(changes):
+     req = replace(request(), **changes)
+--- before/tests/unit/test_research_intake_shallow.py
++++ tests/unit/test_research_intake_shallow.py
+@@ -9,7 +9,11 @@
+ from saqr.model_service.providers.openai_compatible import _local_response_schema
+ from saqr.model_service.providers import openai_compatible as module
+ from saqr.model_service.providers.transport import read_stream
+-from test_research_intake_json import ANSWER, provider, request
++from test_research_intake_json import ANSWER, provider, request as versioned_request
++
++def request(*, title=False, historical=True):
++    result = versioned_request(title=title, historical=historical)
++    return result if historical else replace(result, prompt_version="research-intake-v4-fact-roles" + ("-title-v1" if title else ""))
+ 
+ 
+ @pytest.mark.parametrize('title', [False, True])
+@@ -64,7 +68,7 @@
+ 
+ @pytest.mark.parametrize('changes', [
+     {'agent': 'brief'}, {'agent': None}, {'task': 'agent_conversation'},
+-    {'prompt_version': 'research-intake-v5-fact-roles'},
++    {'prompt_version': 'research-intake-v6-fact-roles'},
+ ])
+ def test_v4_streamed_schema_requires_its_exact_task_role_and_version(changes):
+     current = replace(request(historical=False), **changes)
+--- before/tests/integration/test_research_intake_json_flow.py
++++ tests/integration/test_research_intake_json_flow.py
+@@ -14,7 +14,7 @@
+ 
+ 
+ @pytest.mark.parametrize('fault', [None, 'nonverbatim_value', 'unquoted_passage', 'missing_role'])
+-def test_v4_native_intake_preserves_role_quotes_usage_and_never_starts_discovery(client, monkeypatch, fault):
++def test_v5_native_intake_preserves_role_quotes_usage_and_never_starts_discovery(client, monkeypatch, fault):
+     enable(client)
+     case = create(client)['id']
+     repository = client.app.state.repository
+@@ -40,7 +40,7 @@
+     provider = module.OpenAICompatibleProvider(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B')
+     client.app.state.flow.model = AccountedModelService(repository, provider)
+     client.app.state.flow.search = NoDiscovery()
+-    payload = {'message': MESSAGE, 'request_key': 'v4-native-intake', 'max_requests': 4, 'minutes': 2}
++    payload = {'message': MESSAGE, 'request_key': 'v5-native-intake', 'max_requests': 4, 'minutes': 2}
+     url = f'/api/cases/{case}/agents/research/prepare'
+     result = client.post(url, json=payload)
+     assert result.status_code == 200, result.text
+@@ -49,7 +49,7 @@
+     assert len(sent) == 1
+     body, timeout = sent[0]
+     assert body['max_tokens'] == 32768 and timeout == 60
+-    assert body['chat_template_kwargs'] == {'reasoning_effort': 'low'}
++    assert body['chat_template_kwargs'] == {'reasoning_effort': 'high'}
+     assert body['response_format']['type'] == 'json_schema' and body['stream_options'] == {'include_usage': True}
+     assert 'role' in body['response_format']['json_schema']['schema']['properties']['known_details']['items']['required']
+     assert research['usage']['requests'] == 1
+@@ -61,7 +61,7 @@
+     before_models = repository.database.fetch_all('SELECT * FROM model_calls WHERE case_id=?', (case,))
+     assert len(before_models) == 1
+     row = before_models[0]
+-    assert row['prompt_version'] == 'research-intake-v4-fact-roles'
++    assert row['prompt_version'] == 'research-intake-v5-fact-roles'
+     assert row['input_units'] == 31 and row['output_units'] == 47 and row['reasoning_units'] == 9
+     assert row['provider_total_units'] == 78 and row['usage_state'] == 'reported' and row['usage_receipt_sha256']
+     deadline = read_json(repository.database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?', (case,))['state_json'])['deadline']
+--- before/tests/integration/test_agent_conversations.py
++++ tests/integration/test_agent_conversations.py
+@@ -138,7 +138,7 @@
+         before = repository.get_case_view(case)
+         turn = converse(repository, model, case, role, {'message': 'Events companies', 'request_key': role+'-guidance'})
+         request = model.requests[-1]
+-        assert request.prompt_version == 'agent-conversation-v6'
++        assert request.prompt_version == 'agent-conversation-v7'
+         assert ROLE_GUIDANCE[role] in request.prompt
+         assert 'at most two short questions' in request.prompt
+         assert 'repeat details already supplied' in request.prompt
+@@ -194,7 +194,7 @@
+     assert 'do not establish supplier capability' in request.prompt
+     assert request.max_output_tokens == 1024
+     assert request.timeout_seconds == 35
+-    assert request.prompt_version == 'agent-conversation-v6'
++    assert request.prompt_version == 'agent-conversation-v7'
+     # Invalid citations are still rejected, never repaired or removed.
+     model = ReplayModelService({'agent_conversation': {'reply': 'Unsupported', 'source_ids': [case]}})
+     turn = converse(repository, model, case, 'qualification', {'message': 'Explain the missing evidence', 'request_key': 'invalid-citation'})
+--- before/tests/unit/test_generic_advisory_json.py
++++ tests/unit/test_generic_advisory_json.py
+@@ -17,6 +17,7 @@
+ def request(repository, *, agent='qualification', title=False):
+     case = create_case(repository)
+     req, _ = conversation_request(repository, case, agent, 'Explain what evidence is missing', None)
++    req = replace(req, prompt_version='agent-conversation-v6')
+     return with_conversation_title(req) if title else req
+ 
+ 
+@@ -53,7 +54,7 @@
+ 
+ @pytest.mark.parametrize('changes', [
+     {'prompt_version': 'agent-conversation-v4'}, {'prompt_version': 'agent-conversation-v4-title-v1'},
+-    {'prompt_version': 'agent-conversation-v7'}, {'task': 'intake'}, {'agent': 'research'}, {'agent': None},
++    {'prompt_version': 'agent-conversation-v8'}, {'task': 'intake'}, {'agent': 'research'}, {'agent': None},
+ ])
+ def test_generic_route_cannot_change_legacy_other_tasks_or_roles(repository, changes):
+     req = replace(request(repository), **changes)
+--- before/tests/unit/test_brief_preparation_json.py
++++ tests/unit/test_brief_preparation_json.py
+@@ -120,7 +120,7 @@
+ 
+ @pytest.mark.parametrize('changes', [
+     {'agent': 'qualification'}, {'task': 'research_intake'},
+-    {'task': 'agent_conversation'}, {'prompt_version': 'goal-first-brief-v7'},
++    {'task': 'agent_conversation'}, {'prompt_version': 'goal-first-brief-v8'},
+ ])
+ def test_v6_syntax_mode_cannot_escape_its_exact_role_task_and_version(changes):
+     req = request(**changes)
+--- before/tests/unit/test_goal_first_ifm_transport.py
++++ tests/unit/test_goal_first_ifm_transport.py
+@@ -73,11 +73,11 @@
+     enable(client);case=create(client)
+     repo=client.app.state.repository
+     brief,_=conversation_request(repo,case['id'],'brief','Explain the proposed brief',None)
+-    assert brief.prompt_version=='goal-first-brief-conversation-v6'
++    assert brief.prompt_version=='goal-first-brief-conversation-v7'
+     assert brief.reasoning_effort=='low' and brief.max_output_tokens==4096 and brief.timeout_seconds==120
+     assert set(brief.response_schema['properties'])=={'reply','source_ids'}
+     qualification,_=conversation_request(repo,case['id'],'qualification','Explain the proposed brief',None)
+-    assert qualification.prompt_version=='agent-conversation-v6'
++    assert qualification.prompt_version=='agent-conversation-v7'
+     assert 'allowed_citation_ids' in qualification.prompt
+     assert qualification.max_output_tokens==1024 and qualification.timeout_seconds==35
+ 
+@@ -99,7 +99,7 @@
+     assert all(repeated.json()[key]==first.json()[key] for key in ('id','status','result'))
+     assert len(requests)==1 and requests[0].timeout_seconds==120
+     assert requests[0].max_output_tokens==4096 and requests[0].reasoning_effort=='low'
+-    assert requests[0].prompt_version=='goal-first-brief-v6'
++    assert requests[0].prompt_version=='goal-first-brief-v7'
+     assert 'verbatim within its cited passage' in requests[0].prompt
+     assert 'fact.id and question.id to null' in requests[0].prompt
+ 
+--- before/tests/integration/test_advisory_citation_contract.py
++++ tests/integration/test_advisory_citation_contract.py
+@@ -31,7 +31,7 @@
+     }
+     assert validator.is_valid({'reply': 'A proposed next step.', 'source_ids': []})
+     assert not validator.is_valid({'reply': 'An unsupported claim.', 'source_ids': [case]})
+-    assert request.prompt_version == 'agent-conversation-v6'
++    assert request.prompt_version == 'agent-conversation-v7'
+     assert request.max_output_tokens == 1024 and request.timeout_seconds == 35
+ 
+ 
+@@ -69,7 +69,7 @@
+     assert 'do not establish supplier capability' in request.prompt
+     brief, brief_allowed = agent_conversation.conversation_request(repository, case, 'brief', 'Explain the brief', None)
+     assert brief_allowed == allowed
+-    assert brief.prompt_version == 'goal-first-brief-conversation-v6'
++    assert brief.prompt_version == 'goal-first-brief-conversation-v7'
+     assert brief.response_schema['properties']['source_ids'] == request.response_schema['properties']['source_ids']
+     assert 'do not establish supplier capability' in brief.prompt
+     assert set(brief.response_schema['properties']) == {'reply', 'source_ids'}
+@@ -178,7 +178,7 @@
+     model = ReplayModelService({'agent_conversation': {'reply': 'Which specifications do you need?', 'source_ids': []}})
+     turn = agent_conversation.converse(repository, model, case, 'brief', {'message': MESSAGE, 'request_key': 'missing-title'})
+     assert turn['status'] == 'succeeded'
+-    assert turn['model']['prompt_version'] == 'agent-conversation-v6-title-v1'
++    assert turn['model']['prompt_version'] == 'agent-conversation-v7-title-v1'
+     assert repository.require_case(case)['title'] == MESSAGE and repository.automatic_title_pending(case)
+     model.responses['agent_conversation']['unknown_field'] = True
+     rejected = agent_conversation.converse(repository, model, case, 'brief', {'message': MESSAGE, 'request_key': 'extra-with-title'})
+--- before/tests/integration/test_request_candidate_contract.py
++++ tests/integration/test_request_candidate_contract.py
+@@ -56,7 +56,7 @@
+ 
+ def test_new_intake_declares_roles_and_strict_literal_value_binding():
+     state=facts_state();request=intake_request('fixture',state,{'jurisdiction':'Dubai'},categories=['Marketing & Media'])
+-    assert request.prompt_version=='research-intake-v4-fact-roles'
++    assert request.prompt_version=='research-intake-v5-fact-roles'
+     detail=request.response_schema['properties']['known_details']['items']
+     assert 'role' in detail['required']
+     assert 'unclassified' not in detail['properties']['role']['enum']
+@@ -167,7 +167,7 @@
+ 
+ def test_title_intake_successor_keeps_the_explicit_fact_schema():
+     request=intake_request('fixture',facts_state(),{'jurisdiction':'Dubai'},categories=['Marketing & Media'],auto_title=True)
+-    assert request.prompt_version=='research-intake-v4-fact-roles-title-v1'
++    assert request.prompt_version=='research-intake-v5-fact-roles-title-v1'
+     assert 'role' in request.response_schema['properties']['known_details']['items']['required']
+     assert 'exact substring' in request.prompt
+ 
+--- before/tests/integration/test_conversation_titles.py
++++ tests/integration/test_conversation_titles.py
+@@ -39,7 +39,7 @@
+     assert saved['status'] == 'succeeded'
+     assert len(model.calls) == 1
+     request = model.calls[0]
+-    assert request.prompt_version == 'agent-conversation-v6-title-v1'
++    assert request.prompt_version == 'agent-conversation-v7-title-v1'
+     assert 'Rephrase the intent rather than copying or truncating' in request.prompt
+     assert 'Keep important quantities and product names accurate' in request.prompt
+     assert json.loads(request.prompt.split('\n', 1)[1])['buyer_message'] == MESSAGE
+@@ -114,7 +114,7 @@
+     assert saved['research']['state']['conversation'][0]['text'] == MESSAGE
+     assert saved['requirements'] == created.json()['requirements']
+     assert len(model.calls) == 1
+-    assert model.calls[0].prompt_version == 'research-intake-v4-fact-roles-title-v1'
++    assert model.calls[0].prompt_version == 'research-intake-v5-fact-roles-title-v1'
+     duplicate = client.post(base+'/agents/research/prepare', json={'message': MESSAGE, 'request_key': 'research-title'})
+     assert duplicate.status_code == 200
+     assert len(model.calls) == 1
+--- /dev/null
++++ tests/unit/test_provider_effort.py
+@@ -0,0 +1,109 @@
++"""Supported effort is bound before dispatch; old protocols remain exact."""
++from dataclasses import replace
++import json
++
++import pytest
++
++from saqr.integrations.search.replay import ReplaySearchAdapter
++from saqr.model_service.providers import openai_compatible as module
++from saqr.model_service.service import AccountedModelService, ModelRequest, ReplayModelService, UnavailableModelService
++from saqr.workflows import market_research
++from saqr.workflows.conversation_title import with_conversation_title
++
++
++def provider(model_id='IFM/K2-Horizon-375B-A23B'):
++    return module.OpenAICompatibleProvider(base_url='https://fixture.invalid', api_key='offline', model_id=model_id)
++
++
++@pytest.mark.parametrize('model_id,effort', [('IFM/K2-Horizon-375B-A23B', 'high'), ('ifm/k2-horizon-fixture', 'high'), ('other-model', 'low')])
++def test_preparation_effort_is_provider_advertised_without_changing_other_protocols(repository, model_id, effort):
++    selected = provider(model_id)
++    model = AccountedModelService(repository, selected)
++    assert selected.brief_preparation_reasoning_effort == model.brief_preparation_reasoning_effort == effort
++    if effort == 'high':
++        assert model.research_protocol['reasoning_effort'] == 'high'
++        assert model.research_protocol['intake_reasoning_effort'] == 'high'
++        assert model.research_protocol['draft_reasoning_effort'] == 'low'
++        assert model.research_protocol['review_reasoning_effort'] == 'low'
++
++
++@pytest.mark.parametrize('selected', [ReplayModelService({}), UnavailableModelService()])
++def test_nonlive_cannot_promote_preparation_effort(repository, selected):
++    selected.brief_preparation_reasoning_effort = 'high'
++    assert AccountedModelService(repository, selected).brief_preparation_reasoning_effort == 'low'
++
++
++@pytest.mark.parametrize('version', ['research-intake-v3-fact-roles', 'research-intake-v4-fact-roles', 'research-intake-v5-fact-roles'])
++@pytest.mark.parametrize('title', [False, True])
++def test_native_research_effort_adapter_is_exact_version_bound(repository, monkeypatch, version, title):
++    from conftest import create_case
++    from test_research_intake_json import request
++    original = replace(request(historical=False), prompt_version=version)
++    if title: original = with_conversation_title(original)
++    monkeypatch.setattr(market_research, 'intake_request', lambda *args, **kwargs: original)
++    flow = market_research.ResearchFlow(repository, provider(), ReplaySearchAdapter([]))
++    bound = flow._model_request_native(create_case(repository), {'pending': {'action': 'intake'}})
++    effort = 'high' if version == 'research-intake-v5-fact-roles' else 'low'
++    assert (bound.max_output_tokens, bound.timeout_seconds, bound.reasoning_effort) == (32768, 60, effort)
++    assert bound.prompt_version == original.prompt_version and bound.response_schema == original.response_schema
++    body = provider().request_body(bound)
++    assert body['chat_template_kwargs'] == {'reasoning_effort': effort}
++    assert body['response_format']['type'] == ('json_object' if version.startswith('research-intake-v3') else 'json_schema')
++    assert body['stream_options'] == {'include_usage': True}
++
++
++@pytest.mark.parametrize('version,task,agent,wire', [
++    ('goal-first-brief-v6', 'intake', 'brief', 'json_object'),
++    ('goal-first-brief-v7', 'intake', 'brief', 'json_object'),
++    ('goal-first-brief-conversation-v6', 'agent_conversation', 'brief', 'json_object'),
++    ('goal-first-brief-conversation-v7', 'agent_conversation', 'brief', 'json_object'),
++    ('agent-conversation-v6', 'agent_conversation', 'qualification', 'json_object'),
++    ('agent-conversation-v7', 'agent_conversation', 'qualification', 'json_object'),
++    ('research-intake-v4-fact-roles', 'research_intake', 'research', 'json_schema'),
++    ('research-intake-v5-fact-roles', 'research_intake', 'research', 'json_schema'),
++])
++@pytest.mark.parametrize('title', [False, True])
++def test_new_versions_preserve_exact_wire_and_old_declared_effort(version, task, agent, wire, title):
++    if task == 'intake' and title: pytest.skip('Preparation has no display-title derivative')
++    current = version in {'goal-first-brief-v7', 'goal-first-brief-conversation-v7', 'agent-conversation-v7', 'research-intake-v5-fact-roles'}
++    effort = 'high' if current else 'low'
++    request = ModelRequest(task, 'Authored instructions.\n{"source":"authored offline data"}', {'type': 'object', 'properties': {}, 'required': [], 'additionalProperties': False}, agent=agent,
++        prompt_version=version, reasoning_effort=effort, max_output_tokens=32768, timeout_seconds=60 if task == 'research_intake' else 120)
++    if title: request = with_conversation_title(request)
++    body = provider().request_body(request)
++    assert body['chat_template_kwargs'] == {'reasoning_effort': effort}
++    assert body['stream_options'] == {'include_usage': True} and body['response_format']['type'] == wire
++    assert body['max_tokens'] == 32768 and request.timeout_seconds == (60 if task == 'research_intake' else 120)
++    assert json.loads(body['messages'][0]['content'].split(': ', 1)[1]) == request.response_schema
++
++
++@pytest.mark.parametrize('version', ['agent-conversation-v5', 'agent-conversation-v6'])
++@pytest.mark.parametrize('title', [False, True])
++def test_historical_generic_forced_low_wire_is_not_reinterpreted(version, title):
++    request = ModelRequest('agent_conversation', 'Authored instructions.\n{"source":"authored historical data"}', {'type': 'object', 'properties': {}, 'required': [], 'additionalProperties': False}, agent='qualification',
++        prompt_version=version, reasoning_effort=None, max_output_tokens=1024, timeout_seconds=35)
++    if title: request = with_conversation_title(request)
++    body = provider().request_body(request)
++    assert request.reasoning_effort is None and body['chat_template_kwargs'] == {'reasoning_effort': 'low'}
++    assert body['max_tokens'] == 1024 and request.timeout_seconds == 35
++
++
++@pytest.mark.parametrize('title', [False, True])
++@pytest.mark.parametrize('defect', [None, 'unknown_source', 'unexpected_patch'])
++def test_current_generic_high_keeps_native_citations_title_fallback_and_terminal_usage(repository, monkeypatch, title, defect):
++    from test_generic_advisory_json import request, transport_fixture
++    req = replace(request(repository), prompt_version='agent-conversation-v7', reasoning_effort='high', max_output_tokens=32768, timeout_seconds=120)
++    if title: req = with_conversation_title(req)
++    answer = {'reply': 'No recorded supplier evidence establishes qualification.', 'source_ids': []}
++    if title: answer['conversation_title'] = None  # Display fallback is separate from substantive validation.
++    if defect == 'unknown_source': answer['source_ids'] = ['product-requirement-key']
++    elif defect == 'unexpected_patch': answer['proposed_patch'] = None
++    sent, captured = transport_fixture(monkeypatch, json.dumps(answer))
++    run = lambda: provider()._complete(req, capture_usage=lambda value, **kwargs: captured.append(value))
++    if defect:
++        with pytest.raises(module.ModelUnavailable) as failed: run()
++        assert failed.value.attribution['input_units'] == 31 and failed.value.attribution['output_units'] == 47
++    else:
++        assert run().content == answer
++    assert len(sent) == len(captured) == 1 and captured[0]['provider_total_units'] == 78
++    assert sent[0][0]['chat_template_kwargs'] == {'reasoning_effort': 'high'} and sent[0][1] == 120

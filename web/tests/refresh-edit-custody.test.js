@@ -10,7 +10,7 @@ function harness(){
   const field={value:'Earlier wording'},current={id:'case-one',ai_assistance:{can_send:false,label:'Earlier checked AI state'}};
   const state={current,openEpoch:4,editEpoch:2,dirty:false,tab:'agent-brief',portfolioContext:null};
   const tab={querySelectorAll:()=>[],querySelector:()=>null};
-  const context={state,captureView:()=>({message:field.value}),renderCase:()=>renders++,restoreView:view=>{restores++;field.value=view.message;},
+  const context={state,sourceReadIntent:0,captureView:()=>({message:field.value}),renderCase:()=>renders++,restoreView:view=>{restores++;field.value=view.message;},
     api:{getCase:()=>new Promise(resolve=>release=resolve),getKnowledge:async()=>({candidates:[]})},inlinePortfolioCase:()=>false,
     updateUrl:mode=>updates.push(mode),refreshCases:async()=>caseRefreshes++,showPage:page=>state.page=page,toast(){},
     $:id=>id==='refresh-notice'?notice:tab};
