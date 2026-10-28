@@ -119,7 +119,7 @@ def test_each_role_checks_and_reserves_the_same_final_profile_once(client, monke
     assert turn['status'] == 'succeeded' and repeated['id'] == turn['id'], turn
     assert len(sent) == len(checked) == 1 and permitted
     request = checked[0]
-    assert request.prompt_version == ('goal-first-brief-conversation-v7' if goal and agent == 'brief' else 'agent-conversation-v7')
+    assert request.prompt_version == ('goal-first-brief-conversation-v8' if goal and agent == 'brief' else 'agent-conversation-v7')
     assert all((r.max_output_tokens, r.timeout_seconds, r.reasoning_effort) == (32768, 120, 'high') for r in [request, *permitted])
     body, timeout = sent[0]
     assert body['max_tokens'] == 32768 and timeout == 120

@@ -1,0 +1,13 @@
+# Preparation v12: effort-only successor
+
+The actual v11 request failed after 17.598 seconds with HTTP 200/length. It reported 2,615 input tokens and 32,768 output tokens, all output attributed to reasoning. No proposal was applied. The complete v11 source/check/refinement edition and public native failure, activation and review records are preserved in before/. The unchanged current Model Service file is also preserved for complete source custody.
+
+V12 keeps the compact extraction DTO, schema, prompt, strict JSON decoding, complete canonical expansion, native source/currentness checks, accounting and buyer confirmation unchanged. The whole workflow differs from v11 only in its current prompt version. The provider advertises high effort for new IFM preparation before readiness, permission, fingerprint and reservation, and adds exact v12 alongside v11 in the existing streamed hosted/local schema gate. Historical v11 medium and v10 low request bodies remain exact. Other providers retain their low/native defaults; advisory and Research profiles remain unchanged. The output ceiling is still 32,768 tokens and the deadline is still 120 seconds.
+
+This returns the current preparation profile to the publisher's ordinary-use recommendation. It does not establish the cause of either preceding all-reasoning failure or guarantee a speed improvement. No DTO, parser, model, provider, cap, deadline, native allowance or retry policy changed. The remaining bounded same-case task permits reviewed v12 preparation and one two-bullet advice; earlier failures and usage remain recorded.
+
+Focused verification: 297 tests passed with two existing inapplicable skips and one existing warning. Two new successor regressions compare every workflow byte after only the declared version substitution, exact extraction prompt/schema, v11 medium versus v12 high bodies differing only in effort, and preserved v10 low transport. Existing full value/metadata/source/page/question, native admission/reservation/fingerprint/terminal-usage/idempotency and authority tests remain green. The source diff whitespace check passed.
+
+Source/test bytes are frozen for root's full backend check and independent review. This agent performed no native, provider, model, browser or restart operation. Root owns current documentation, actual controlled activation and the final functional evidence. Native v12 completion, latency, format compliance and quality remain pending. No live collection, supplier message, purchase, private business sharing or deployment is enabled.
+
+Primary guidance: [IFM publisher model card](https://huggingface.co/IFM/K2-Horizon-375B-A23B#best-practices) and [IFM organization discussion reply](https://huggingface.co/IFM/K2-Horizon-375B-A23B/discussions/9).

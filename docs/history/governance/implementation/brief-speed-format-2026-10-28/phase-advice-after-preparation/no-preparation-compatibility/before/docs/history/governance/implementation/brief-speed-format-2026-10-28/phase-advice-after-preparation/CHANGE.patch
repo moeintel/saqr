@@ -1,0 +1,157 @@
+--- before/web/src/cases/goal-first.js
++++ web/src/cases/goal-first.js
+@@ -1,4 +1,4 @@
+-import {renderBriefChat,renderBriefDetails,renderBriefAiStep,completeBriefAiStep,updateRequirementReview,confirmationIsCurrent} from './brief-chat.js';
++import {renderBriefChat,renderBriefDetails,renderBriefAiStep,completeBriefAiStep,updateRequirementReview,confirmationIsCurrent,briefReplyContextReady} from './brief-chat.js';
+ import {escapeHtml as e} from '../comparisons/table.js';
+ import {authorityPayload} from './authority.js';
+ 
+@@ -255,7 +255,7 @@
+         const saved=await api.goalStatement(data.id,{...base,request_key:rk+':context',message});
+         onWork('Message saved · checking AI availability',data.id);
+         const fresh=await api.getCase(data.id);
+-        if(fresh.ai_assistance?.can_send===true&&fresh.goal_first.control_state==='active'&&fresh.goal_first.input_state==='ready'){onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{request_key:'context-reply:'+saved.statement_id,message});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);}
++        if(fresh.ai_assistance?.can_send===true&&briefReplyContextReady(fresh)){onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{request_key:'context-reply:'+saved.statement_id,message});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);}
+       }else if(form.id==='goal-inputs-form'){
+         const files=[...form.elements.files.files];
+         const results=files.length?await upload(files,data.id):[];
+@@ -284,7 +284,7 @@
+     if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalSource||button.dataset.goalProposal||['details','add-fact','limits','scope','recover','review-prepare'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
+     if(button.dataset.goalAction==='ai-status'){editor.innerHTML=`<header><h2>AI assistance</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close AI status">×</button></header><p>${e((data.ai_assistance||data.brief_assistance)?.label||'Current case setup')}</p>${(data.ai_assistance?.blockers||[]).map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join('')}<p>Each preparation or reply checks current data permission, allowance and runtime capacity. Review a pending request in the conversation to continue it.</p>`;showEditor();return true;}
+     if(button.dataset.goalAction==='details'){editor.innerHTML=renderBriefDetails(data,goalStatus(data));showEditor();return true;}
+-    if(button.dataset.goalReply){const statement=g.statements.find(s=>s.id===button.dataset.goalReply);await run(button,null,async()=>{onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{message:statement.body,request_key:'context-reply:'+statement.id});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);await refresh();});return true;}
++    if(button.dataset.goalReply){if(!briefReplyContextReady(data)){notice('Finish or review the current preparation before requesting a reply. Your saved message is retained.');return true;}const statement=g.statements.find(s=>s.id===button.dataset.goalReply);await run(button,null,async()=>{onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{message:statement.body,request_key:'context-reply:'+statement.id});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);await refresh();});return true;}
+     if(button.dataset.goalView){await openCase(data.id,button.dataset.goalView);return true;}
+     if(button.dataset.goalFact){editFact(g.facts.find(f=>f.id===button.dataset.goalFact));return true;}
+     if(button.dataset.goalSource){const fact=g.facts.find(f=>f.id===button.dataset.goalSource);editor.innerHTML=`<header><h2>Source for ${e(fact.label)}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close source">×</button></header>${fact.sources.map(s=>`<article><span class="eyebrow">${e(({goal:'Your original request',statement:'Your saved message',document:'Selected document'})[s.kind]||s.kind)}${s.page?' · page '+e(s.page):''}</span><blockquote>${e(s.passage)}</blockquote><section class="brief-review-data"><h4>Source details</h4><p>${e(s.kind)} · ${e(s.id)}</p></section></article>`).join('')}`;showEditor();return true;}
+--- before/web/src/cases/brief-chat.js
++++ web/src/cases/brief-chat.js
+@@ -7,6 +7,12 @@
+ const actions = {check_availability:'check availability',check_affordability:'check affordability',lookup_records:'check saved records',explore_records:'explore saved records',qualify_supplier:'check supplier fit',compare_offers:'compare offers'};
+ 
+ export const chatText = formatReply;
++
++export function briefReplyContextReady(data) {
++  const g=data.goal_first;
++  return data.status!=='stopped'&&g?.permissions?.can_operate!==false&&g?.control_state==='active'&&g.input_state==='ready'
++    &&!g.pending_preparation&&['succeeded','fallback','stale','failed'].includes(g.preparations?.[0]?.status);
++}
+ 
+ function source(fact) {
+   return `<button type="button" class="text-button goal-source" data-goal-source="${e(fact.id)}" aria-label="Source for ${e(fact.label)}">Source</button>`;
+@@ -64,6 +70,7 @@
+   }
+   if(task==='intake'){onPrepare();onWork('Preparing your working brief',data.id);return reviewedOutcome(await api.prepareGoal(data.id,{request_key:requestKey+':prepare',
+     expected_draft_version:fresh.goal_first.draft_version,expected_input_version:fresh.goal_first.input_version}),onWork,data.id);}
++  if(!briefReplyContextReady(fresh))throw new Error('Finish or review the current preparation before requesting a reply. Your saved message is retained.');
+   if(!fresh.goal_first.statements.some(s=>s.id===statement.id&&s.body===statement.body))throw new Error('The saved message changed. Review the current conversation.');
+   onWork('Preparing your reply',data.id);
+   return reviewedOutcome(await api.converse(data.id,'brief',{request_key:'context-reply:'+statement.id,message:statement.body}),onWork,data.id);
+@@ -176,7 +183,7 @@
+     ${['fallback','stale'].includes(preparation?.status)&&!stopped&&!paused&&!g.pending_preparation?`<div class="brief-inline-choices"><button type="button" class="button button-secondary" data-goal-action="review-prepare">Review another attempt</button><button type="button" class="text-button" data-goal-action="add-fact">Shape it myself</button></div>`:''}
+     ${q?`<section class="goal-decision"><h3>${e(q.text)}</h3><section class="brief-review-data"><h4>Why this detail?</h4><p>${e(q.reason)}</p></section><small>Needed to ${q.blocks.map(a=>e(actions[a]||a.replaceAll('_',' '))).join(' · ')}.</small><form id="goal-answer-form" data-question="${e(q.id)}" data-version="${q.version}"><label class="sr-only" for="goal-answer">Your answer</label><textarea id="goal-answer" name="answer" rows="2" required maxlength="2000" placeholder="Your answer…" ${stopped?'disabled':''}></textarea><div class="goal-form-actions"><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Save answer</button>${q.deferrable?`<button class="text-button" type="submit" name="defer" value="1" formnovalidate ${stopped?'disabled':''}>Not decided</button>`:''}</div>${errorLine}</form></section>`:''}
+     <section class="goal-conversation" aria-label="Case conversation">${visibleConversations.map(({statement,turn})=>`${message(chatText(statement.body),{buyer:true,key:statement.id})}${turn?message(replyBody(data,turn),{key:turn.id,status:turn.error?'error':'',metadata:`${turn.status!=='pending'?replyMetadata(turn):''}${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes</button>`:''}`}):''}`).join('')}</section>
+-    ${prepared&&pending&&!stopped&&!paused?renderBriefAiStep(data,'agent_conversation',pending):''}
++    ${pending&&briefReplyContextReady(data)?renderBriefAiStep(data,'agent_conversation',pending):''}
+     <div class="brief-chat-working" role="status" aria-live="polite" hidden></div>
+     </div><form id="goal-chat-form" class="goal-composer agent-composer-dock"><label class="sr-only" for="goal-message">Message Sourcing Brief Agent</label>${renderChatInput({id:'goal-message',placeholder:'Message Sourcing Brief Agent…',disabled:stopped||paused})}<span class="brief-inline-help">Enter to send · Shift+Enter for a new line</span>${errorLine}</form></section></div>`;
+ }
+--- before/web/tests/brief-chat.test.js
++++ web/tests/brief-chat.test.js
+@@ -25,7 +25,7 @@
+   assert.deepEqual(api.calls[2][2],{request_key:'one-explicit-intent:prepare',expected_draft_version:3,expected_input_version:1});
+ });
+ test('reply uses the exact saved statement and a stable native reply key',async()=>{
+-  const data=example(),api=apiFor(data);await completeBriefAiStep(api,data,consent('agent_conversation'));
++  const data=example();data.goal_first.preparations=[{status:'succeeded'}];const api=apiFor(data);await completeBriefAiStep(api,data,consent('agent_conversation'));
+   assert.deepEqual(api.calls.map(x=>x[0]),['approval','read','reply']);
+   assert.deepEqual(api.calls.at(-1),['reply','case-one','brief',{request_key:'context-reply:statement-one',message:'Keep the date undecided.'}]);
+ });
+@@ -50,6 +50,7 @@
+ test('lost case custody after approval and changed saved messages cannot dispatch',async()=>{
+   const data=example(),api=apiFor(data);let checks=0;
+   await assert.rejects(completeBriefAiStep(api,data,consent(),()=>++checks===1));assert.deepEqual(api.calls.map(x=>x[0]),['approval','read']);
++  data.goal_first.preparations=[{status:'succeeded'}];
+   const changed=apiFor(data,d=>d.goal_first.statements[0].body='Different message');
+   await assert.rejects(completeBriefAiStep(changed,data,consent('agent_conversation')));assert.deepEqual(changed.calls.map(x=>x[0]),['approval','read']);
+ });
+@@ -66,6 +67,37 @@
+   html=renderBriefAiStep(data,'intake');assert.match(html,/uncertain request needs recovery/);assert.doesNotMatch(html,/id="goal-ai-form"/);
+   data.brief_assistance.blockers=[{code:'provider_permission'}];data.brief_assistance.permission_review.can_approve=false;
+   assert.doesNotMatch(renderBriefAiStep(data,'intake'),/id="goal-ai-form"/);
++});
++
++test('a saved question after fallback preparation exposes its existing task-specific reply approval',()=>{
++  const data=example();data.goal_first.preparations=[{id:'preparation-failed',status:'fallback',error:'Configured model request failed: ModelTransportTimeout'}];
++  data.ai_assistance={...status('agent_conversation'),can_send:false,blockers:[{code:'provider_permission'}]};
++  const before=JSON.stringify(data),html=renderGoalWorkspace(data);
++  assert.match(html,/Allow and reply/);assert.match(html,/data-task="agent_conversation"/);assert.match(html,/data-statement="statement-one"/);
++  assert.doesNotMatch(html,/Allow and prepare brief/);assert.equal((html.match(/Keep the date undecided\./g)||[]).length,1);assert.equal(JSON.stringify(data),before);
++});
++
++test('every terminal preparation permits saved-message advice while incomplete or inactive contexts do not',()=>{
++  const data=example();
++  for(const status of ['succeeded','fallback','stale','failed']){
++    data.goal_first.preparations=[{status,created_at:'2026-10-27T12:00:00Z'}];
++    assert.match(renderGoalWorkspace(data),/data-goal-reply="statement-one"/);
++  }
++  const changes=[d=>{d.goal_first.preparations=[];},d=>{d.goal_first.preparations[0].status='pending';},d=>{d.goal_first.preparations[0].status='running';},
++    d=>{d.goal_first.pending_preparation={owner_exited:false};},d=>{d.goal_first.input_state='awaiting_inputs';},d=>{d.goal_first.control_state='paused';},
++    d=>{d.status='stopped';},d=>{d.goal_first.permissions={can_operate:false};}];
++  for(const change of changes){const blocked=example();blocked.goal_first.preparations=[{status:'fallback'}];change(blocked);
++    assert.doesNotMatch(renderGoalWorkspace(blocked),/data-goal-reply=|Allow and reply|data-task="agent_conversation"/);}
++  const initial=example();initial.goal_first.statements=[];assert.match(renderGoalWorkspace(initial),/Prepare my brief/);
++});
++
++test('failed preparation advice approval reuses the saved statement without another intake or statement',async()=>{
++  const data=example();data.goal_first.preparations=[{status:'fallback'}];const api=apiFor(data);
++  await completeBriefAiStep(api,data,consent('agent_conversation'));
++  assert.deepEqual(api.calls.map(call=>call[0]),['approval','read','reply']);assert.deepEqual(api.calls.at(-1),['reply','case-one','brief',{request_key:'context-reply:statement-one',message:'Keep the date undecided.'}]);
++  assert.deepEqual(api.calls[0][2].tasks,['agent_conversation']);
++  const changed=apiFor(data,fresh=>{fresh.goal_first.preparations=[{status:'pending'}];});
++  await assert.rejects(completeBriefAiStep(changed,data,consent('agent_conversation')),/current preparation/);assert.deepEqual(changed.calls.map(call=>call[0]),['approval','read']);
+ });
+ test('one-column Brief uses a same-canvas details destination and keeps confirmation visible',()=>{
+   const data=example();data.goal_first.facts=[{id:'f',key:'ergonomic',label:'Ergonomic',value:true,role:'supplier_requirement',state:'proposed',sources:[],requirement:{mandatory:true}}];
+@@ -202,7 +234,7 @@
+   const html=renderGoalWorkspace(data);assert.match(html,/The AI reply could not be read safely/);assert.match(html,/What happened/);assert.match(html,/Configured model returned invalid JSON/);assert.match(html,/no retry starts automatically/);assert.doesNotMatch(html,/<details|<summary/);
+ });
+ test('a completed API request that records failure marks the work trail as needing attention',async()=>{
+-  const data=example(),api=apiFor(data),events=[];api.converse=async()=>({status:'failed',error:'invalid JSON'});
++  const data=example();data.goal_first.preparations=[{status:'succeeded'}];const api=apiFor(data),events=[];api.converse=async()=>({status:'failed',error:'invalid JSON'});
+   await completeBriefAiStep(api,data,consent('agent_conversation'),()=>true,(...args)=>events.push(args));
+   assert.deepEqual(events.at(-1),['Saved result needs attention',data.id,true]);
+ });
+@@ -319,6 +351,32 @@
+     return null;
+   }};
+ }
++
++test('a saved fallback message replies once through its exact existing key and pending work refuses the same button',async t=>{
++  const calls=[],view=fixedView(t,{api:{converse:async(...args)=>{calls.push(args);return {status:'succeeded'};}}});
++  view.data.goal_first.preparations=[{status:'fallback'}];
++  const event={target:{closest:s=>s==='[data-goal-conflict]'?null:{dataset:{goalReply:'statement-one'}}}};
++  await view.controller.click(event);assert.deepEqual(calls,[['case-one','brief',{message:'Keep the date undecided.',request_key:'context-reply:statement-one'}]]);
++  view.data.goal_first.preparations=[{status:'pending'}];await view.controller.click(event);assert.equal(calls.length,1);assert.match(view.notices[0],/saved message is retained/);
++});
++
++test('new follow-up send after fallback saves once and either uses advice readiness or leaves the exact statement for approval',async t=>{
++  const previous=globalThis.FormData;t.after(()=>{globalThis.FormData=previous;});
++  globalThis.FormData=class {constructor(form){this.values=form.values;}[Symbol.iterator](){return Object.entries(this.values)[Symbol.iterator]();}get(name){return this.values[name]??null;}};
++  for(const mode of ['approved','needs-approval','pending-preparation']){
++    const calls=[],message='Reply in exactly two bullet points.',statementId='statement-saved-'+mode;
++    const api={goalStatement:async(id,body)=>{calls.push(['statement',id,body]);view.data.goal_first.statements.push({id:statementId,body:body.message,created_at:'2026-10-27T12:00:02Z'});return {statement_id:statementId};},
++      getCase:async id=>{calls.push(['read',id]);return structuredClone(view.data);},converse:async(...args)=>{calls.push(['reply',...args]);return {status:'succeeded'};}};
++    const view=fixedView(t,{api});view.data.goal_first.preparations=[{status:mode==='pending-preparation'?'pending':'fallback'}];
++    if(mode==='needs-approval')view.data.ai_assistance={...status('agent_conversation'),can_send:false,blockers:[{code:'provider_permission'}]};
++    const form={id:'goal-chat-form',dataset:{},values:{message}};await view.controller.submit({target:form,submitter:{},preventDefault(){}});
++    assert.equal(calls.filter(call=>call[0]==='statement').length,1);assert.equal(view.data.goal_first.statements.filter(statement=>statement.id===statementId).length,1);
++    assert.deepEqual(calls.map(call=>call[0]),mode==='approved'?['statement','read','reply']:['statement','read']);
++    if(mode==='approved')assert.deepEqual(calls.at(-1),['reply','case-one','brief',{request_key:'context-reply:'+statementId,message}]);
++    if(mode==='needs-approval'){const html=renderGoalWorkspace(view.data);assert.match(html,new RegExp(`data-statement="${statementId}"`));assert.match(html,/Allow and reply/);}
++    if(mode==='pending-preparation')assert.doesNotMatch(renderGoalWorkspace(view.data),/data-goal-reply=|Allow and reply/);
++  }
++});
+ 
+ for(const kind of ['checkbox','approval-note','label'])test(`AI preparation ${kind} clicks retain consent values and never navigate through the presentation container`,async t=>{
+   const view=fixedView(t),review={dataset:{goalAction:'review-prepare'}};

@@ -69,7 +69,7 @@ def test_goal_specialists_share_exact_buyer_citations_without_widening_the_pool(
     assert 'do not establish supplier capability' in request.prompt
     brief, brief_allowed = agent_conversation.conversation_request(repository, case, 'brief', 'Explain the brief', None)
     assert brief_allowed == allowed
-    assert brief.prompt_version == 'goal-first-brief-conversation-v7'
+    assert brief.prompt_version == 'goal-first-brief-conversation-v8'
     assert brief.response_schema['properties']['source_ids'] == request.response_schema['properties']['source_ids']
     assert 'do not establish supplier capability' in brief.prompt
     assert set(brief.response_schema['properties']) == {'reply', 'source_ids'}

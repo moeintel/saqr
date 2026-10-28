@@ -1,0 +1,88 @@
+--- before/web/src/cases/brief-chat.js
++++ web/src/cases/brief-chat.js
+@@ -11,7 +11,7 @@
+ export function briefReplyContextReady(data) {
+   const g=data.goal_first;
+   return data.status!=='stopped'&&g?.permissions?.can_operate!==false&&g?.control_state==='active'&&g.input_state==='ready'
+-    &&!g.pending_preparation&&['succeeded','fallback','stale','failed'].includes(g.preparations?.[0]?.status);
++    &&!g.pending_preparation&&!['pending','running'].includes(g.preparations?.[0]?.status);
+ }
+ 
+ function source(fact) {
+@@ -160,6 +160,7 @@
+   const candidates=facts.filter(f=>f.role==='supplier_requirement'&&f.requirement&&f.state!=='unknown');
+   const review=confirmation(g,data.requirements?.requirements||[],candidates,stopped||paused||g.permissions?.can_control===false,data.active_requirement_version);
+   const preparation=g.preparations?.[0],prepared=preparation?.status==='succeeded';
++  const replyPreparationSettled=['succeeded','fallback','stale','failed'].includes(preparation?.status);
+   const preparationMatchesSummary=prepared&&preparation.result?.draft_version===g.draft_version;
+   const preparationLabels={succeeded:'Proposal saved',fallback:'No usable proposal',stale:'Proposal not applied',failed:'Preparation failed'};
+   const priorPreparations=(g.preparations||[]).filter((p,index)=>(index>0||prepared&&!preparationMatchesSummary)&&p.status!=='pending').reverse();
+@@ -183,7 +184,7 @@
+     ${['fallback','stale'].includes(preparation?.status)&&!stopped&&!paused&&!g.pending_preparation?`<div class="brief-inline-choices"><button type="button" class="button button-secondary" data-goal-action="review-prepare">Review another attempt</button><button type="button" class="text-button" data-goal-action="add-fact">Shape it myself</button></div>`:''}
+     ${q?`<section class="goal-decision"><h3>${e(q.text)}</h3><section class="brief-review-data"><h4>Why this detail?</h4><p>${e(q.reason)}</p></section><small>Needed to ${q.blocks.map(a=>e(actions[a]||a.replaceAll('_',' '))).join(' · ')}.</small><form id="goal-answer-form" data-question="${e(q.id)}" data-version="${q.version}"><label class="sr-only" for="goal-answer">Your answer</label><textarea id="goal-answer" name="answer" rows="2" required maxlength="2000" placeholder="Your answer…" ${stopped?'disabled':''}></textarea><div class="goal-form-actions"><button class="button button-primary" type="submit" ${stopped?'disabled':''}>Save answer</button>${q.deferrable?`<button class="text-button" type="submit" name="defer" value="1" formnovalidate ${stopped?'disabled':''}>Not decided</button>`:''}</div>${errorLine}</form></section>`:''}
+     <section class="goal-conversation" aria-label="Case conversation">${visibleConversations.map(({statement,turn})=>`${message(chatText(statement.body),{buyer:true,key:statement.id})}${turn?message(replyBody(data,turn),{key:turn.id,status:turn.error?'error':'',metadata:`${turn.status!=='pending'?replyMetadata(turn):''}${turn.is_stale?'<small>Earlier context · review before reuse</small>':''}${turn.model?.proposed_patch?`<button type="button" class="text-button" data-goal-proposal="${e(turn.id)}" ${turn.is_stale||stopped?'disabled':''}>Review proposed brief changes</button>`:''}`}):''}`).join('')}</section>
+-    ${pending&&briefReplyContextReady(data)?renderBriefAiStep(data,'agent_conversation',pending):''}
++    ${replyPreparationSettled&&pending&&briefReplyContextReady(data)?renderBriefAiStep(data,'agent_conversation',pending):''}
+     <div class="brief-chat-working" role="status" aria-live="polite" hidden></div>
+     </div><form id="goal-chat-form" class="goal-composer agent-composer-dock"><label class="sr-only" for="goal-message">Message Sourcing Brief Agent</label>${renderChatInput({id:'goal-message',placeholder:'Message Sourcing Brief Agent…',disabled:stopped||paused})}<span class="brief-inline-help">Enter to send · Shift+Enter for a new line</span>${errorLine}</form></section></div>`;
+ }
+--- before/web/tests/brief-chat.test.js
++++ web/tests/brief-chat.test.js
+@@ -25,7 +25,7 @@
+   assert.deepEqual(api.calls[2][2],{request_key:'one-explicit-intent:prepare',expected_draft_version:3,expected_input_version:1});
+ });
+ test('reply uses the exact saved statement and a stable native reply key',async()=>{
+-  const data=example();data.goal_first.preparations=[{status:'succeeded'}];const api=apiFor(data);await completeBriefAiStep(api,data,consent('agent_conversation'));
++  const data=example(),api=apiFor(data);await completeBriefAiStep(api,data,consent('agent_conversation'));
+   assert.deepEqual(api.calls.map(x=>x[0]),['approval','read','reply']);
+   assert.deepEqual(api.calls.at(-1),['reply','case-one','brief',{request_key:'context-reply:statement-one',message:'Keep the date undecided.'}]);
+ });
+@@ -50,7 +50,6 @@
+ test('lost case custody after approval and changed saved messages cannot dispatch',async()=>{
+   const data=example(),api=apiFor(data);let checks=0;
+   await assert.rejects(completeBriefAiStep(api,data,consent(),()=>++checks===1));assert.deepEqual(api.calls.map(x=>x[0]),['approval','read']);
+-  data.goal_first.preparations=[{status:'succeeded'}];
+   const changed=apiFor(data,d=>d.goal_first.statements[0].body='Different message');
+   await assert.rejects(completeBriefAiStep(changed,data,consent('agent_conversation')));assert.deepEqual(changed.calls.map(x=>x[0]),['approval','read']);
+ });
+@@ -234,7 +233,7 @@
+   const html=renderGoalWorkspace(data);assert.match(html,/The AI reply could not be read safely/);assert.match(html,/What happened/);assert.match(html,/Configured model returned invalid JSON/);assert.match(html,/no retry starts automatically/);assert.doesNotMatch(html,/<details|<summary/);
+ });
+ test('a completed API request that records failure marks the work trail as needing attention',async()=>{
+-  const data=example();data.goal_first.preparations=[{status:'succeeded'}];const api=apiFor(data),events=[];api.converse=async()=>({status:'failed',error:'invalid JSON'});
++  const data=example(),api=apiFor(data),events=[];api.converse=async()=>({status:'failed',error:'invalid JSON'});
+   await completeBriefAiStep(api,data,consent('agent_conversation'),()=>true,(...args)=>events.push(args));
+   assert.deepEqual(events.at(-1),['Saved result needs attention',data.id,true]);
+ });
+@@ -363,16 +362,16 @@
+ test('new follow-up send after fallback saves once and either uses advice readiness or leaves the exact statement for approval',async t=>{
+   const previous=globalThis.FormData;t.after(()=>{globalThis.FormData=previous;});
+   globalThis.FormData=class {constructor(form){this.values=form.values;}[Symbol.iterator](){return Object.entries(this.values)[Symbol.iterator]();}get(name){return this.values[name]??null;}};
+-  for(const mode of ['approved','needs-approval','pending-preparation']){
++  for(const mode of ['approved','needs-approval','pending-preparation','no-preparation']){
+     const calls=[],message='Reply in exactly two bullet points.',statementId='statement-saved-'+mode;
+     const api={goalStatement:async(id,body)=>{calls.push(['statement',id,body]);view.data.goal_first.statements.push({id:statementId,body:body.message,created_at:'2026-10-27T12:00:02Z'});return {statement_id:statementId};},
+       getCase:async id=>{calls.push(['read',id]);return structuredClone(view.data);},converse:async(...args)=>{calls.push(['reply',...args]);return {status:'succeeded'};}};
+-    const view=fixedView(t,{api});view.data.goal_first.preparations=[{status:mode==='pending-preparation'?'pending':'fallback'}];
++    const view=fixedView(t,{api});view.data.goal_first.preparations=mode==='no-preparation'?[]:[{status:mode==='pending-preparation'?'pending':'fallback'}];
+     if(mode==='needs-approval')view.data.ai_assistance={...status('agent_conversation'),can_send:false,blockers:[{code:'provider_permission'}]};
+     const form={id:'goal-chat-form',dataset:{},values:{message}};await view.controller.submit({target:form,submitter:{},preventDefault(){}});
+     assert.equal(calls.filter(call=>call[0]==='statement').length,1);assert.equal(view.data.goal_first.statements.filter(statement=>statement.id===statementId).length,1);
+-    assert.deepEqual(calls.map(call=>call[0]),mode==='approved'?['statement','read','reply']:['statement','read']);
+-    if(mode==='approved')assert.deepEqual(calls.at(-1),['reply','case-one','brief',{request_key:'context-reply:'+statementId,message}]);
++    assert.deepEqual(calls.map(call=>call[0]),['approved','no-preparation'].includes(mode)?['statement','read','reply']:['statement','read']);
++    if(['approved','no-preparation'].includes(mode))assert.deepEqual(calls.at(-1),['reply','case-one','brief',{request_key:'context-reply:'+statementId,message}]);
+     if(mode==='needs-approval'){const html=renderGoalWorkspace(view.data);assert.match(html,new RegExp(`data-statement="${statementId}"`));assert.match(html,/Allow and reply/);}
+     if(mode==='pending-preparation')assert.doesNotMatch(renderGoalWorkspace(view.data),/data-goal-reply=|Allow and reply/);
+   }
+--- before/web/tests/brief-work.test.js
++++ web/tests/brief-work.test.js
+@@ -22,7 +22,7 @@
+ });
+ test('real approval, fresh-state check and one dispatch advance only at their awaited boundaries',async()=>{
+   const digest='a'.repeat(64),binding='b'.repeat(64),steps=[];let approve,read,reply;
+-  const data={id:'a',goal_first:{statements:[{id:'s',body:'A saved question'}],preparations:[{status:'fallback'}],control_state:'active',input_state:'ready'},ai_assistance:{can_send:true,permission_review:{source_digest:digest,provider_binding:binding,task:'agent_conversation'}}};
++  const data={id:'a',goal_first:{statements:[{id:'s',body:'A saved question'}],control_state:'active',input_state:'ready'},ai_assistance:{can_send:true,permission_review:{source_digest:digest,provider_binding:binding,task:'agent_conversation'}}};
+   const api={approveProviderData:()=>new Promise(r=>{approve=r;}),getCase:()=>new Promise(r=>{read=r;}),converse:()=>new Promise(r=>{reply=r;})};
+   const pending=completeBriefAiStep(api,data,{task:'agent_conversation',sourceDigest:digest,providerBinding:binding,statementId:'s',reason:'Reviewed this authored example for one finite response.',terms:true,requestKey:'intent'},()=>true,label=>steps.push(label));
+   assert.deepEqual(steps,['Saving your reviewed AI approval']);approve();await new Promise(r=>setImmediate(r));

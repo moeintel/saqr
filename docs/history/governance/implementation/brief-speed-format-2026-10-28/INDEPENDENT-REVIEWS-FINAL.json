@@ -1,0 +1,63 @@
+{
+  "at": "2026-10-28T10:32:03.051816+00:00",
+  "source_sha256": {
+    "backend/src/saqr/model_service/providers/openai_compatible.py": "470e1e25b5c7b62f05b902bdfa957cef96690a4237f4fbdcc4ca98b31ab25430",
+    "backend/src/saqr/workflows/agent_conversation.py": "c5afdea6bccfbd575c57784602605080aac559451643482d4ffd64d7574ca09b",
+    "backend/src/saqr/workflows/goal_first.py": "e1c6b89a4beeda56a8639d31d998b60d93315fa083f58d32cb466956b806df55",
+    "backend/src/saqr/model_service/service.py": "3b2f764fa2ea95eba6fc55e55adb64f5f9149a1010b6b5e1217f1863989ff110",
+    "web/src/cases/brief-chat.js": "3ab8784e6e3d672cdf2bbbccce258ce47629be7cf479d27e70332acd2b7cc5a5",
+    "web/src/cases/goal-first.js": "397c086b40fe4b675bcad8b75c92014fe5d09e4dec87aa78bcf6617ccb3506b6",
+    "web/tests/brief-chat.test.js": "3e46647893eabaa5f52f0e8bab65bb4391c30dc5bca047efc5ba22a6f21a6501"
+  },
+  "reviews": [
+    {
+      "reviewer": "audit_specialist_experience",
+      "scope": "Canonical v9 fallback versus exact base; advisory v8 and historic wire gates",
+      "findings": []
+    },
+    {
+      "reviewer": "audit_core_controls",
+      "scope": "Final retry progress, current-case/source/provider checks, draft/file/error custody",
+      "findings_resolved": [
+        "Direct prepare could close an unsaved inline edit; reproduced with a controller test, now explicitly refused until save/cancel."
+      ],
+      "remaining_blockers": []
+    },
+    {
+      "reviewer": "audit_core_controls and root",
+      "scope": "Exact capacity-only recovery, genuine owner exits, immutable known/unknown rows, four activation chains and final custody",
+      "findings_resolved": [
+        "Comparator assumed equal v10/v11 reservations. Each complete frozen operation now governs; real v11 amount and tampered values have regression coverage."
+      ],
+      "remaining_blockers": []
+    },
+    {
+      "reviewer": "audit_core_controls",
+      "scope": "Final compatible advice-after-failed-preparation source",
+      "findings_resolved": [
+        "Overbroad shared terminal requirement narrowed to actual unsafe contexts; existing no-preparation advice and original progress fixture retained."
+      ],
+      "remaining_blockers": [],
+      "evidence": "Exact final source/test hashes reviewed; saved statement and context-reply identity retained, no intake/duplicate statement/new permission path."
+    },
+    {
+      "reviewer": "audit_proposal_claims",
+      "scope": "Final report/status/current architecture/runbook/shared guide",
+      "findings_resolved": [
+        "Runbook now distinguishes Brief advisoryv8 from genericv7.",
+        "Formatting guidance says asks the model to follow, not guaranteed compliance."
+      ],
+      "remaining_blockers": [],
+      "evidence": "Verified72,225 known tokens, three failed preparations, one successfuladvisory,workingv3unconfirmed,currentv9rollback andunresolvedspeed."
+    }
+  ],
+  "private_review_sha256": {
+    "HELPER-REVIEW.json": "eba29561232b302d1859df323022bd576f222f56bfdfa77ab31919be2c1938cb",
+    "ROOT-HELPER-REVIEW.json": "5d38fd678753e63415081dd39c3752b7f31455aacfe81bd4968c2be088894e4e",
+    "INDEPENDENT-CORE-REVIEW.json": "567b7b565f226c455ff3e0039c27801f32687fdbb71ed602baf79c5a53f3ba3a"
+  },
+  "no_speed_fix_claim": true,
+  "native_actions_by_review_agents": 0,
+  "root_native_execution_and_final_outcomes": "Recorded separately after actual execution.",
+  "superseded_review_sha256": "bea0313c0ad0c2b8b262f8c961980d345163863b2176ed5e6b496a64ef08aab9"
+}

@@ -1,0 +1,27 @@
+{
+  "regression_before": {
+    "passed": 0,
+    "failed": 1,
+    "exit_code": 1,
+    "log": {
+      "path": "/tmp/saqr-advice-after-preparation-before.log",
+      "sha256": "34558ebea7c562041eb1b1725faff712f88e0a7ec7406f77958ef14c96627985"
+    },
+    "observation": "Saved fallback question did not display Allow and reply."
+  },
+  "focused": {
+    "command": "node --test tests/brief-chat.test.js tests/brief-usage.test.js tests/brief-entry.test.js tests/source-editor-custody.test.js tests/brief-citations.test.js",
+    "passed": 115,
+    "failed": 0,
+    "exit_code": 0,
+    "log": {
+      "path": "/tmp/saqr-advice-after-preparation-focused.log",
+      "sha256": "3018e4cb3f0d0fc35d6b387f03d609572f870253c376427874a03d1e714367c8"
+    }
+  },
+  "scoped_diff_check": {
+    "exit_code": 0
+  },
+  "combined_web": "Root owns combined check/test/build/docs against this frozen source.",
+  "boundary": "No backend edit/test, provider/model/browser/native action by this agent."
+}

@@ -67,6 +67,37 @@ test('permission is an inline review and other blockers cannot be reduced to con
   data.brief_assistance.blockers=[{code:'provider_permission'}];data.brief_assistance.permission_review.can_approve=false;
   assert.doesNotMatch(renderBriefAiStep(data,'intake'),/id="goal-ai-form"/);
 });
+
+test('a saved question after fallback preparation exposes its existing task-specific reply approval',()=>{
+  const data=example();data.goal_first.preparations=[{id:'preparation-failed',status:'fallback',error:'Configured model request failed: ModelTransportTimeout'}];
+  data.ai_assistance={...status('agent_conversation'),can_send:false,blockers:[{code:'provider_permission'}]};
+  const before=JSON.stringify(data),html=renderGoalWorkspace(data);
+  assert.match(html,/Allow and reply/);assert.match(html,/data-task="agent_conversation"/);assert.match(html,/data-statement="statement-one"/);
+  assert.doesNotMatch(html,/Allow and prepare brief/);assert.equal((html.match(/Keep the date undecided\./g)||[]).length,1);assert.equal(JSON.stringify(data),before);
+});
+
+test('every terminal preparation permits saved-message advice while incomplete or inactive contexts do not',()=>{
+  const data=example();
+  for(const status of ['succeeded','fallback','stale','failed']){
+    data.goal_first.preparations=[{status,created_at:'2026-10-27T12:00:00Z'}];
+    assert.match(renderGoalWorkspace(data),/data-goal-reply="statement-one"/);
+  }
+  const changes=[d=>{d.goal_first.preparations=[];},d=>{d.goal_first.preparations[0].status='pending';},d=>{d.goal_first.preparations[0].status='running';},
+    d=>{d.goal_first.pending_preparation={owner_exited:false};},d=>{d.goal_first.input_state='awaiting_inputs';},d=>{d.goal_first.control_state='paused';},
+    d=>{d.status='stopped';},d=>{d.goal_first.permissions={can_operate:false};}];
+  for(const change of changes){const blocked=example();blocked.goal_first.preparations=[{status:'fallback'}];change(blocked);
+    assert.doesNotMatch(renderGoalWorkspace(blocked),/data-goal-reply=|Allow and reply|data-task="agent_conversation"/);}
+  const initial=example();initial.goal_first.statements=[];assert.match(renderGoalWorkspace(initial),/Prepare my brief/);
+});
+
+test('failed preparation advice approval reuses the saved statement without another intake or statement',async()=>{
+  const data=example();data.goal_first.preparations=[{status:'fallback'}];const api=apiFor(data);
+  await completeBriefAiStep(api,data,consent('agent_conversation'));
+  assert.deepEqual(api.calls.map(call=>call[0]),['approval','read','reply']);assert.deepEqual(api.calls.at(-1),['reply','case-one','brief',{request_key:'context-reply:statement-one',message:'Keep the date undecided.'}]);
+  assert.deepEqual(api.calls[0][2].tasks,['agent_conversation']);
+  const changed=apiFor(data,fresh=>{fresh.goal_first.preparations=[{status:'pending'}];});
+  await assert.rejects(completeBriefAiStep(changed,data,consent('agent_conversation')),/current preparation/);assert.deepEqual(changed.calls.map(call=>call[0]),['approval','read']);
+});
 test('one-column Brief uses a same-canvas details destination and keeps confirmation visible',()=>{
   const data=example();data.goal_first.facts=[{id:'f',key:'ergonomic',label:'Ergonomic',value:true,role:'supplier_requirement',state:'proposed',sources:[],requirement:{mandatory:true}}];
   data.goal_first.preparations=[{status:'succeeded',created_at:'2026-10-27T12:00:00Z'}];
@@ -237,8 +268,16 @@ test('a second operation can begin with no stages after the prior work trail was
 test('a failed preparation leads with its outcome and requires deliberate review before another attempt',()=>{
   const data=example();data.goal_first.preparations=[{status:'fallback',error:'Configured model output exceeded its response budget'}];
   data.brief_assistance={...status('intake'),can_send:false,blockers:[{code:'provider_permission'}]};
-  const html=renderGoalWorkspace(data);assert.match(html,/The last preparation did not produce a usable brief/);assert.match(html,/Configured model output exceeded its response budget/);assert.match(html,/data-goal-action="review-prepare"/);assert.match(html,/Your request and usage are saved/);assert.doesNotMatch(html,/Allow and prepare brief|id="goal-ai-form"|<details|<dialog/);
+  const html=renderGoalWorkspace(data);assert.match(html,/The last preparation did not produce a usable brief/);assert.match(html,/Configured model output exceeded its response budget/);assert.match(html,/data-goal-action="review-prepare"/);assert.match(html,/Your request and attempt history are saved/);assert.doesNotMatch(html,/Allow and prepare brief|id="goal-ai-form"|<details|<dialog/);
   assert.ok(html.indexOf('The last preparation')<html.indexOf('Review another attempt'));
+});
+
+test('a timed-out preparation explains the wait while retaining its exact error and unknown usage',()=>{
+  const data=example(),error='Configured model request failed: ModelTransportTimeout';
+  data.goal_first.preparations=[{id:'preparation-timeout',status:'fallback',error,model:{attempt_id:'model-timeout',input_units:null,output_units:null}}];
+  const html=renderGoalWorkspace(data);
+  assert.match(html,/The AI did not finish before the request timed out/);assert.ok(html.includes(error));assert.match(html,/Usage not reported/);
+  assert.match(html,/Nothing was applied and no retry starts automatically/);assert.match(html,/data-goal-action="review-prepare"/);
 });
 
 test('mixed headings, paragraphs and list types form separate safe semantic blocks',()=>{
@@ -283,9 +322,9 @@ test('case controls consume the native resolved budget without guessing by label
   assert.match(renderBriefDetails(data,{label:'Saved',detail:''}),/Purchase budget<\/dt><dd>Needs review/);
 });
 
-function fixedView(t,{dirty=false}={}) {
+function fixedView(t,{dirty=false,api:providedApi,refresh=async()=>{},onWork=()=>{}}={}) {
   const previous=globalThis.document;t.after(()=>{globalThis.document=previous;});
-  const files=[{name:'unsent.txt'}],draft={value:'An unsent follow-up',files},composer={hidden:false,draft},chatForm={};
+  const composerError={hidden:true},files=[{name:'unsent.txt'}],draft={value:'An unsent follow-up',files},composer={hidden:false,draft,querySelector:s=>s==='.form-error'?composerError:null},chatForm={};
   const editorForm={},nav={attributes:{},setAttribute(k,v){this.attributes[k]=v;},removeAttribute(k){delete this.attributes[k];}};
   const back={setAttribute(){}};let restored=0,cleaned=0;const holds=[],mounts=[],notices=[],navigations=[],listeners={};
   const thread={hidden:false,scrollTop:37,scrollHeight:600,clientHeight:120,after(node){mounts.push(node);}};
@@ -295,10 +334,10 @@ function fixedView(t,{dirty=false}={}) {
     querySelector(s){return s==='form'?this.innerHTML.includes('<form')?editorForm:null:s==='header [data-goal-editor-close]'?back:s==='input:not([type=hidden])'?{focus(){}}:null;},
     contains:form=>form===editorForm,closest:()=>main};
   globalThis.document={activeElement:{isConnected:true,focus(){restored++;}},createElement:()=>editor,
-    querySelector:s=>s==='[data-goal-workspace] .goal-main'?main:s==='[data-goal-action="details"]'?nav:null};
-  const data=example(),controller=bindGoalFirst({api:new Proxy({},{get(){throw new Error('View navigation cannot dispatch a native action');}}),getCase:()=>data,
-    openCase:async(...args)=>navigations.push(args),isDirty:()=>dirty,isBusy:()=>false,notice:message=>notices.push(message),run:async(_button,_form,operation)=>operation(),onEditing:value=>holds.push(value),onClean:()=>cleaned++});
-  return {data,controller,thread,composer,draft,files,editor,editorForm,chatForm,main,nav,back,holds,mounts,notices,navigations,listeners,setDirty:value=>dirty=value,restored:()=>restored,cleaned:()=>cleaned};
+    querySelector:s=>s==='[data-goal-workspace] .goal-main'?main:s==='[data-goal-workspace] #goal-chat-form'?composer:s==='[data-goal-action="details"]'?nav:null};
+  const data=example(),controller=bindGoalFirst({api:providedApi||new Proxy({},{get(){throw new Error('View navigation cannot dispatch a native action');}}),getCase:()=>data,
+    openCase:async(...args)=>navigations.push(args),refresh,onWork,isDirty:()=>dirty,isBusy:()=>false,notice:message=>notices.push(message),run:async(_button,_form,operation)=>operation(),onEditing:value=>holds.push(value),onClean:()=>cleaned++});
+  return {data,controller,thread,composer,composerError,draft,files,editor,editorForm,chatForm,main,nav,back,holds,mounts,notices,navigations,listeners,setDirty:value=>dirty=value,restored:()=>restored,cleaned:()=>cleaned};
 }
 
 // Minimal native closest semantics for these tag/attribute delegation selectors.
@@ -311,6 +350,32 @@ function clickNode(tagName,parentNode=null,dataset={}) {
     return null;
   }};
 }
+
+test('a saved fallback message replies once through its exact existing key and pending work refuses the same button',async t=>{
+  const calls=[],view=fixedView(t,{api:{converse:async(...args)=>{calls.push(args);return {status:'succeeded'};}}});
+  view.data.goal_first.preparations=[{status:'fallback'}];
+  const event={target:{closest:s=>s==='[data-goal-conflict]'?null:{dataset:{goalReply:'statement-one'}}}};
+  await view.controller.click(event);assert.deepEqual(calls,[['case-one','brief',{message:'Keep the date undecided.',request_key:'context-reply:statement-one'}]]);
+  view.data.goal_first.preparations=[{status:'pending'}];await view.controller.click(event);assert.equal(calls.length,1);assert.match(view.notices[0],/saved message is retained/);
+});
+
+test('new follow-up send after fallback saves once and either uses advice readiness or leaves the exact statement for approval',async t=>{
+  const previous=globalThis.FormData;t.after(()=>{globalThis.FormData=previous;});
+  globalThis.FormData=class {constructor(form){this.values=form.values;}[Symbol.iterator](){return Object.entries(this.values)[Symbol.iterator]();}get(name){return this.values[name]??null;}};
+  for(const mode of ['approved','needs-approval','pending-preparation','no-preparation']){
+    const calls=[],message='Reply in exactly two bullet points.',statementId='statement-saved-'+mode;
+    const api={goalStatement:async(id,body)=>{calls.push(['statement',id,body]);view.data.goal_first.statements.push({id:statementId,body:body.message,created_at:'2026-10-27T12:00:02Z'});return {statement_id:statementId};},
+      getCase:async id=>{calls.push(['read',id]);return structuredClone(view.data);},converse:async(...args)=>{calls.push(['reply',...args]);return {status:'succeeded'};}};
+    const view=fixedView(t,{api});view.data.goal_first.preparations=mode==='no-preparation'?[]:[{status:mode==='pending-preparation'?'pending':'fallback'}];
+    if(mode==='needs-approval')view.data.ai_assistance={...status('agent_conversation'),can_send:false,blockers:[{code:'provider_permission'}]};
+    const form={id:'goal-chat-form',dataset:{},values:{message}};await view.controller.submit({target:form,submitter:{},preventDefault(){}});
+    assert.equal(calls.filter(call=>call[0]==='statement').length,1);assert.equal(view.data.goal_first.statements.filter(statement=>statement.id===statementId).length,1);
+    assert.deepEqual(calls.map(call=>call[0]),['approved','no-preparation'].includes(mode)?['statement','read','reply']:['statement','read']);
+    if(['approved','no-preparation'].includes(mode))assert.deepEqual(calls.at(-1),['reply','case-one','brief',{request_key:'context-reply:'+statementId,message}]);
+    if(mode==='needs-approval'){const html=renderGoalWorkspace(view.data);assert.match(html,new RegExp(`data-statement="${statementId}"`));assert.match(html,/Allow and reply/);}
+    if(mode==='pending-preparation')assert.doesNotMatch(renderGoalWorkspace(view.data),/data-goal-reply=|Allow and reply/);
+  }
+});
 
 for(const kind of ['checkbox','approval-note','label'])test(`AI preparation ${kind} clicks retain consent values and never navigate through the presentation container`,async t=>{
   const view=fixedView(t),review={dataset:{goalAction:'review-prepare'}};
@@ -377,6 +442,55 @@ test('a blocked preparation opens the same review destination with an explicit r
   assert.equal(view.editor.hidden,false);assert.match(view.editor.innerHTML,/id="goal-ai-editor-form"/);
   assert.match(view.editor.innerHTML,/data-goal-editor-close/);assert.equal(view.back.textContent,'← Back to chat');
   view.controller.closeEditor();assert.equal(view.composer.hidden,false);assert.equal(view.draft.value,'An unsent follow-up');
+});
+
+test('an already approved retry restores the same chat before its one pending preparation',async t=>{
+  let finish,refreshes=0;const calls=[],steps=[],api={prepareGoal:async(id,body)=>{calls.push([id,body]);return new Promise(resolve=>{finish=resolve;});}};
+  const view=fixedView(t,{api,refresh:async()=>{refreshes++;},onWork:label=>steps.push({label,chatVisible:!view.thread.hidden})});
+  const click=action=>view.controller.click({target:{closest:s=>s==='[data-goal-conflict]'?null:{dataset:{goalAction:action}}}});
+  await click('review-prepare');assert.equal(view.thread.hidden,true);assert.match(view.editor.innerHTML,/Prepare my brief/);
+  const pending=click('prepare');
+  assert.equal(calls.length,1);assert.equal(view.editor.hidden,true);assert.equal(view.thread.hidden,false);assert.equal(view.composer.hidden,false);
+  assert.equal(view.main.dataset.goalView,'chat');assert.equal(view.composer.draft,view.draft);assert.equal(view.draft.files,view.files);assert.equal(view.draft.value,'An unsent follow-up');
+  assert.deepEqual(steps,[{label:'Preparing your working brief',chatVisible:true}]);assert.equal(refreshes,0);
+  finish({status:'fallback'});await pending;assert.equal(calls.length,1);assert.equal(view.editor.hidden,true);assert.equal(view.thread.hidden,false);
+  assert.ok(steps.some(step=>step.label==='Saved result needs attention'&&step.chatVisible));
+});
+
+test('a direct Prepare button cannot close an unsaved inline fact form or dispatch work',async t=>{
+  let sends=0;const view=fixedView(t,{api:{prepareGoal:async()=>{sends++;return {status:'succeeded'};}}});
+  const click=action=>view.controller.click({target:{closest:s=>s==='[data-goal-conflict]'?null:{dataset:{goalAction:action}}}});
+  await click('add-fact');view.editorForm.unsentValue='Keep this exact unsaved supplier condition';
+  const html=view.editor.innerHTML,form=view.editorForm;view.setDirty(true);
+  await click('prepare');
+  assert.equal(sends,0);assert.equal(view.editor.hidden,false);assert.equal(view.editor.innerHTML,html);assert.equal(view.editorForm,form);
+  assert.equal(form.unsentValue,'Keep this exact unsaved supplier condition');assert.equal(view.main.dataset.goalView,'edit');assert.equal(view.composer.hidden,true);
+  assert.equal(view.thread.hidden,false);assert.equal(view.composer.draft,view.draft);assert.equal(view.draft.files,view.files);assert.equal(view.draft.value,'An unsent follow-up');
+  assert.equal(view.cleaned(),0);assert.match(view.notices[0],/Save or close the current edit/);
+});
+
+for(const mode of ['approved','stale','transport-error'])test(`reviewed retry preserves its chat handoff and errors: ${mode}`,async t=>{
+  const stale=mode==='stale';
+  const previous=globalThis.FormData;t.after(()=>{globalThis.FormData=previous;});
+  globalThis.FormData=class {constructor(form){this.values=form.values;}[Symbol.iterator](){return Object.entries(this.values)[Symbol.iterator]();}get(name){return this.values[name]??null;}};
+  let approve,finish,rejectPreparation,started;const preparing=new Promise(resolve=>{started=resolve;}),calls=[],steps=[];
+  const api={approveProviderData:async(id,body)=>{calls.push(['approval',id,body]);await new Promise(resolve=>{approve=resolve;});},
+    getCase:async id=>{calls.push(['read',id]);const fresh=structuredClone(view.data);fresh.brief_assistance=status('intake');if(stale)fresh.brief_assistance.permission_review.source_digest='c'.repeat(64);return fresh;},
+    prepareGoal:async(id,body)=>{calls.push(['prepare',id,body]);started();return new Promise((resolve,reject)=>{finish=resolve;rejectPreparation=reject;});}};
+  const view=fixedView(t,{api,onWork:label=>steps.push({label,chatVisible:!view.thread.hidden})});
+  view.data.brief_assistance={...status('intake'),can_send:false,blockers:[{code:'provider_permission'}]};
+  await view.controller.click({target:{closest:s=>s==='[data-goal-conflict]'?null:{dataset:{goalAction:'review-prepare'}}}});
+  const form=Object.assign(view.editorForm,{id:'goal-ai-editor-form',dataset:{task:'intake',sourceDigest:digest,providerBinding:binding},values:{reason:consent().reason,terms:'on'}});
+  const pending=view.controller.submit({target:form,submitter:{},preventDefault(){}});
+  assert.equal(view.editor.hidden,false);assert.equal(view.thread.hidden,true);assert.deepEqual(calls.map(call=>call[0]),['approval']);
+  approve();
+  if(stale){await assert.rejects(pending,/current snapshot/);assert.equal(view.editor.hidden,false);assert.equal(view.thread.hidden,true);assert.equal(form.values.reason,consent().reason);assert.equal(form.values.terms,'on');assert.deepEqual(calls.map(call=>call[0]),['approval','read']);}
+  else{await preparing;assert.equal(view.editor.hidden,true);assert.equal(view.thread.hidden,false);assert.equal(view.composer.hidden,false);assert.equal(view.composer.draft,view.draft);assert.equal(view.draft.files,view.files);
+    assert.deepEqual(calls.map(call=>call[0]),['approval','read','prepare']);assert.equal(calls.at(-1)[2].expected_draft_version,3);assert.equal(calls.at(-1)[2].expected_input_version,1);
+    assert.ok(steps.some(step=>step.label==='Preparing your working brief'&&step.chatVisible));
+    if(mode==='transport-error'){rejectPreparation(new Error('Outcome uncertain; original usage remains recorded.'));await assert.rejects(pending,/Outcome uncertain/);assert.equal(view.composerError.hidden,false);assert.match(view.composerError.textContent,/original usage remains recorded/);}
+    else{finish({status:'fallback'});await pending;}
+    assert.equal(calls.filter(call=>call[0]==='prepare').length,1);}
 });
 
 

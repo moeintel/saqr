@@ -1,0 +1,13 @@
+# Preparation v12: publisher-recommended effort, unchanged extraction contract
+
+The user requests autonomous speed and formatting repair with a controlled same-case trial. After the actual v11 failure, root approved this bounded successor before editing. Preserve the complete v11 source, focused checks, refinements and history exactly; none is relabelled as successful.
+
+Before: v11 uses the compact extraction DTO, hosted and local full schema validation, deterministic canonical expansion, medium effort, a 32,768-token ceiling and a 120-second deadline. The actual request failed after 17.598 seconds with HTTP 200/length, 2,615 input tokens and 32,768 output tokens, all reported as reasoning. No proposal was applied. This symptom does not establish a specific upstream parser cause.
+
+After: current preparation becomes v12 and advertises publisher-recommended high effort before readiness, permission, fingerprint and reservation. Add exact v12 to the existing v11 hosted/local schema gate. The DTO, schema, prompt, canonical expansion, native validation, metadata, output ceiling, deadline and every other profile stay identical. Explicit historical v11 medium and v10 low request bodies retain their exact wire and effort.
+
+Affected representations: goal_first.py, openai_compatible.py, current-constructor test fixtures and one new focused high-successor regression module. Model Service format capability and all other product files remain unchanged. Root owns current guides, full checks, private activation and the remaining two actual calls in the same four-call task: reviewed v12 preparation and one two-bullet advisory. This source phase grants no retry, allowance reset or new case.
+
+Required checks: byte-identical v11/v12 workflow after only its version substitution; identical compact prompt/schema/request body apart from the declared effort; exact preserved historical provider bodies; current high profile before native admission/fingerprint/reservation; existing complete value/source/page/metadata/question/native-confirmation/usage/idempotency tests. Functional latency and model compliance still require actual measurement.
+
+Exclusions: no new DTO, parser, repair, cap, deadline, model/provider, source data, identity, authority, price, permission, accounting, old history or live-action behavior. This agent performs no native/provider/model/browser/restart operation. Publisher high guidance is documented in the official model card and IFM organization reply at https://huggingface.co/IFM/K2-Horizon-375B-A23B/discussions/9. No speed or general quality success is asserted before the actual result.

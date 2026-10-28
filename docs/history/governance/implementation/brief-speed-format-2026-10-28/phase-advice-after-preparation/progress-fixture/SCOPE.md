@@ -1,0 +1,3 @@
+# Progress fixture context correction
+
+Root's combined web run passed 1005 tests and failed one existing progress test because its synthetic advice context had no preparation state. The test intends to assert real awaited approval/read/dispatch boundaries; ordinary advice now correctly requires a terminal preparation context. Preserve exact predecessor and failed log hash, then add explicit fallback preparation to this fixture, matching the actual native saved-question case. No production source, assertion timing, request data, guard or native behavior changes. Include brief-work in the final focused set; root owns combined rerun.

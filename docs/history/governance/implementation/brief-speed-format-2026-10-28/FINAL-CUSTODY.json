@@ -1,0 +1,73 @@
+{
+  "active_or_uncertain": 0,
+  "actual_task_calls": 4,
+  "all44_unknown_rows_exact": true,
+  "all_original_cases_exact": 45,
+  "all_original_receipts_exact": true,
+  "configuration": 12,
+  "current_budgets": 278,
+  "current_models": 245,
+  "custody_pass": true,
+  "exact_three_preparation_failures_retained": true,
+  "genuine_current_service_owners": 3,
+  "live_actions": "disabled",
+  "manual_financial_reconciliation": false,
+  "max_task_calls": 4,
+  "native_writes": false,
+  "new_followup_model_rows": 1,
+  "no_successful_preparation_claim": true,
+  "old_case_scoped_tables_exact": 43,
+  "only_completion_billing_evidence": true,
+  "original_baseline": {
+    "budgets": 274,
+    "cases": 45,
+    "models": 241,
+    "receipt_catalog": 203,
+    "runtime": 186,
+    "unknown": 43
+  },
+  "queued_operations": 0,
+  "queued_or_running_jobs": {
+    "embedding_builds": 0,
+    "index_jobs": 0,
+    "market_research": 0
+  },
+  "reasoning_anomaly_flags": [
+    [],
+    [],
+    [],
+    [
+      "reasoning_present_but_reported_zero"
+    ]
+  ],
+  "recovery_baseline": {
+    "budgets": 277,
+    "cases": 46,
+    "models": 244,
+    "receipt_catalog": 206,
+    "runtime": 204,
+    "unknown": 44
+  },
+  "reported_v10_v11_units_retained": [
+    34453,
+    35383
+  ],
+  "runtime": 210,
+  "schema": "034_goal_first_controls",
+  "source_pins_exact": 160,
+  "task_statuses": {
+    "failed": 3,
+    "succeeded": 1
+  },
+  "task_usage_states": {
+    "reported": 3,
+    "unknown": 1
+  },
+  "unknown_v12_units_retained": 41127,
+  "writer_leases": {
+    "case_runs": 0,
+    "embedding_builds": 0,
+    "index_jobs": 0,
+    "market_research": 0
+  }
+}

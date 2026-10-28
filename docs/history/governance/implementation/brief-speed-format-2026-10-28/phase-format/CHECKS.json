@@ -1,0 +1,31 @@
+{
+  "sealed_at_utc": "2026-10-28T08:50:48.128916+00:00",
+  "focused_passed": 206,
+  "focused_exit": 0,
+  "new_regression_cases": 6,
+  "scoped_diff_exit": 0,
+  "production_source_sha256": "c5afdea6bccfbd575c57784602605080aac559451643482d4ffd64d7574ca09b",
+  "provider_gate_sha256": "64d90dd603ba732b3ce254ebd1d624d46ba82be9e4f25d6825f9e263c16fbb76",
+  "logs": {
+    "focused": {
+      "path": "/tmp/saqr-brief-format-focused.log",
+      "sha256": "4a884fd247a85e8b70094a86f2e8938c3d0d8f0be5fd7c8178cf0f0f2570417e"
+    },
+    "initial_fixture_failure": {
+      "path": "/tmp/saqr-brief-format-focused-initial.log",
+      "sha256": "280e441f98231c0abb49f6e49da70d463f5cdee583d67602f361ea4ef0b8c1b7"
+    },
+    "isolated_import_diagnostic": {
+      "path": "/tmp/saqr-brief-format-first-failure.log",
+      "sha256": "13c320ff31766dec33cfdd58e9fdc7aedea65d94d627bff7dbe4c1382d16b474"
+    },
+    "isolated_fixture_diagnostic": {
+      "path": "/tmp/saqr-brief-format-isolated-failure.log",
+      "sha256": "3c8026d16a899bea6f3445a35af5387fd742b96d62efa9ef5110ade3ff3bd1d5"
+    }
+  },
+  "fixture_correction": "Initial focused run202pass/4fail: new test assumed a nonexistent WorkingBrief projection authority_state field. Exact Markdown/citation/usage/idempotency checks had already passed. Preserved the predecessor/log and replaced that assertion with stronger full native working_briefs row equality plus existing mandate/control checks; final206pass. An isolated diagnostic also needed explicit fixture PYTHONPATH; no product change.",
+  "independent_review": "Core independently reviewed final source c5afdea6 and new test95aeb15b; no blocker. No duplicate tests/native actions by reviewer.",
+  "source_scope": "Only Brief prompt version8 and explicit current-message presentation guidance; generic remains7. No schema/parser/router/response conversion, profile/cap/timeout, citation/currentness/accounting/authority changes.",
+  "limits": "Authored fake transport and native disposable fixtures prove pass-through/contracts/custody, not real model format compliance. Root owns full suites, current docs and fresh native2bullet/3numbered trials. No native/browser/provider/model/runtime action by this agent."
+}

@@ -168,10 +168,14 @@ class OpenAICompatibleProvider:
             request.task in {'research_plan','research_review'} or
             self._research_intake_json_request(request) or
             self._research_intake_schema_request(request) or
+            self._brief_preparation_schema_request(request) or
             self._generic_advisory_json_request(request) or
             request.agent == 'brief' and (
-                request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4','goal-first-brief-v5','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9'} or
-                request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v1','goal-first-brief-conversation-v2','goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1'}))
+                request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4','goal-first-brief-v5','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10'} or
+                request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v1','goal-first-brief-conversation-v2','goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1','goal-first-brief-conversation-v8','goal-first-brief-conversation-v8-title-v1'}))
+
+    def _brief_preparation_schema_request(self, request):
+        return bool(self.research_protocol) and request.task == 'intake' and request.agent == 'brief' and request.prompt_version in {'goal-first-brief-v11', 'goal-first-brief-v12'}
 
     def _research_intake_json_request(self, request):
         return bool(self.research_protocol) and request.task == 'research_intake' and request.agent == 'research' and request.prompt_version in {
@@ -190,8 +194,8 @@ class OpenAICompatibleProvider:
 
     def _brief_json_request(self, request):
         return bool(self.research_protocol) and request.agent == 'brief' and (
-            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9'} or
-            request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v2','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1'})
+            request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10'} or
+            request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v2','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1','goal-first-brief-conversation-v8','goal-first-brief-conversation-v8-title-v1'})
 
     def _brief_records_request(self, request):
         return bool(self.research_protocol) and request.agent == 'brief' and (
@@ -280,7 +284,7 @@ class OpenAICompatibleProvider:
                         raise ModelUnavailable('Invalid native Brief record contract; no request was sent.',attribution={'not_sent':True}) from exc
                     body['stream_options']={'include_usage':True}
                     body.pop('response_format')
-                elif self._research_intake_schema_request(request):
+                elif self._research_intake_schema_request(request) or self._brief_preparation_schema_request(request):
                     body['response_format']={'type':'json_schema','json_schema':{
                         'name':'saqr_response','strict':True,'schema':schema}}
                     body['stream_options']={'include_usage':True}

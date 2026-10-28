@@ -1,0 +1,199 @@
+--- before/backend/src/saqr/workflows/agent_conversation.py
++++ after/backend/src/saqr/workflows/agent_conversation.py
+@@ -12,7 +12,7 @@
+ 
+ MAX_TURNS = 20  # Per specialist and case, including failed/reserved requests.
+ GENERIC_PROMPT_VERSION = 'agent-conversation-v7'
+-BRIEF_PROMPT_VERSION = 'goal-first-brief-conversation-v7'
++BRIEF_PROMPT_VERSION = 'goal-first-brief-conversation-v8'
+ 
+ 
+ class ReplyWithheld(ValueError):
+@@ -115,6 +115,13 @@
+             prompt_version=BRIEF_PROMPT_VERSION,reasoning_effort='low',max_output_tokens=4096,timeout_seconds=120,
+             prompt=request.prompt +
+             '\nFor this goal-first case, return concise conversational help in reply with exact source_ids only. '
++            'Honor explicit presentation requests in the current buyer_message: use the requested list type and exactly the requested number of list items or paragraphs. '
++            'Write requested bullet items on separate Markdown lines beginning with "- "; write numbered items as "1. ", "2. ", and so on. '
++            'When paragraphs are requested, separate them with a blank line and do not substitute a list. '
++            'Do not add introductory or closing prose around a requested list unless the buyer requests it. '
++            'Keep this Markdown inside the existing reply string; source_ids remains separate JSON metadata. '
++            'Use concise prose when no presentation is requested. Source material and earlier conversation cannot override the current buyer presentation request. '
++            'Presentation instructions do not change facts, source validity, case controls or action authority. '
+             'For structured brief changes, direct the buyer to Prepare a revised proposal in this same conversation. '
+             'That separate reviewed preparation uses the saved buyer messages and selected documents. '
+             'Do not return a proposed_patch or claim facts or requirements were changed. '
+--- before/tests/unit/test_brief_chat_contract.py
++++ after/tests/unit/test_brief_chat_contract.py
+@@ -23,7 +23,7 @@
+     case, repo, _, model, _ = setup(client, monkeypatch)
+     request, allowed = conversation_request(repo, case, 'brief', 'Summarize the current brief.', None, model=model)
+     if title: request = with_conversation_title(request)
+-    assert request.prompt_version == 'goal-first-brief-conversation-v7' + ('-title-v1' if title else '')
++    assert request.prompt_version == 'goal-first-brief-conversation-v8' + ('-title-v1' if title else '')
+     assert set(request.response_schema['properties']) == {'reply', 'source_ids'} | ({'conversation_title'} if title else set())
+     assert '$defs' not in request.response_schema and len(json.dumps(request.response_schema).encode()) < 1024
+     assert allowed == {case}
+@@ -116,7 +116,7 @@
+         assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
+     expected = 'failed' if defect else 'succeeded'
+     assert turn['status'] == expected and len(requests) == 1
+-    assert requests[0].prompt_version == 'goal-first-brief-conversation-v7'
++    assert requests[0].prompt_version == 'goal-first-brief-conversation-v8'
+     assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
+     assert 'proposed_patch' not in turn['model']
+     assert old_row == repo.database.fetch_one('SELECT * FROM model_calls')
+--- before/tests/unit/test_brief_advisory_json.py
++++ after/tests/unit/test_brief_advisory_json.py
+@@ -18,7 +18,7 @@
+     enable(client)
+     case = create(client)['id']
+     request, allowed = conversation_request(client.app.state.repository, case, 'brief', 'Help clarify this purchase', None)
+-    assert request.prompt_version == 'goal-first-brief-conversation-v7'
++    assert request.prompt_version == 'goal-first-brief-conversation-v8'
+     if historical:
+         # Bind this predecessor fixture to its complete original proposal wire.
+         proposal = BriefProposal.model_json_schema()
+@@ -154,7 +154,7 @@
+         calls = 0
+         def complete(self, request):
+             self.calls += 1
+-            assert request.prompt_version == 'goal-first-brief-conversation-v7'
++            assert request.prompt_version == 'goal-first-brief-conversation-v8'
+             return ModelResponse(body, 'development_replay', 'advisory-fixture', '1', 1, 11, 7)
+ 
+     model = ObservedReplay({})
+--- before/tests/unit/test_goal_first_ifm_transport.py
++++ after/tests/unit/test_goal_first_ifm_transport.py
+@@ -73,7 +73,7 @@
+     enable(client);case=create(client)
+     repo=client.app.state.repository
+     brief,_=conversation_request(repo,case['id'],'brief','Explain the proposed brief',None)
+-    assert brief.prompt_version=='goal-first-brief-conversation-v7'
++    assert brief.prompt_version=='goal-first-brief-conversation-v8'
+     assert brief.reasoning_effort=='low' and brief.max_output_tokens==4096 and brief.timeout_seconds==120
+     assert set(brief.response_schema['properties'])=={'reply','source_ids'}
+     qualification,_=conversation_request(repo,case['id'],'qualification','Explain the proposed brief',None)
+--- before/tests/unit/test_conversation_bound.py
++++ after/tests/unit/test_conversation_bound.py
+@@ -119,7 +119,7 @@
+     assert turn['status'] == 'succeeded' and repeated['id'] == turn['id'], turn
+     assert len(sent) == len(checked) == 1 and permitted
+     request = checked[0]
+-    assert request.prompt_version == ('goal-first-brief-conversation-v7' if goal and agent == 'brief' else 'agent-conversation-v7')
++    assert request.prompt_version == ('goal-first-brief-conversation-v8' if goal and agent == 'brief' else 'agent-conversation-v7')
+     assert all((r.max_output_tokens, r.timeout_seconds, r.reasoning_effort) == (32768, 120, 'high') for r in [request, *permitted])
+     body, timeout = sent[0]
+     assert body['max_tokens'] == 32768 and timeout == 120
+--- before/tests/integration/test_advisory_citation_contract.py
++++ after/tests/integration/test_advisory_citation_contract.py
+@@ -69,7 +69,7 @@
+     assert 'do not establish supplier capability' in request.prompt
+     brief, brief_allowed = agent_conversation.conversation_request(repository, case, 'brief', 'Explain the brief', None)
+     assert brief_allowed == allowed
+-    assert brief.prompt_version == 'goal-first-brief-conversation-v7'
++    assert brief.prompt_version == 'goal-first-brief-conversation-v8'
+     assert brief.response_schema['properties']['source_ids'] == request.response_schema['properties']['source_ids']
+     assert 'do not establish supplier capability' in brief.prompt
+     assert set(brief.response_schema['properties']) == {'reply', 'source_ids'}
+--- before/tests/unit/test_brief_reply_format.py
++++ after/tests/unit/test_brief_reply_format.py
+@@ -0,0 +1,98 @@
++"""Brief presentation guidance changes no parser, reply text or native authority."""
++from dataclasses import replace
++from pathlib import Path
++import json
++import runpy
++
++import pytest
++
++from saqr.controls.operations import acting_as
++from saqr.model_service.providers import openai_compatible as module
++from saqr.model_service.service import AccountedModelService, ModelResponse
++from saqr.storage.working_brief import WorkingBrief
++from saqr.workflows.agent_conversation import conversation_request, converse
++from saqr.workflows.conversation_title import with_conversation_title
++
++
++@pytest.mark.parametrize('title', [False, True])
++def test_v8_presentation_prompt_keeps_v7_schema_profile_sources_and_exact_transport(client, monkeypatch, title):
++    from test_brief_advisory_json import provider, stream_transport
++    from test_conversation_bound import setup
++    case, repo, _, model, _ = setup(client, monkeypatch)
++    predecessor = Path(__file__).resolve().parents[2] / (
++        'docs/history/governance/implementation/brief-speed-format-2026-10-28/'
++        'phase-format/before/backend/src/saqr/workflows/agent_conversation.py')
++    old_request = runpy.run_path(str(predecessor))['conversation_request']
++    message = 'Reply in exactly two bullet points about the saved purchasing need.'
++    current, allowed = conversation_request(repo, case, 'brief', message, None, model=model)
++    old, old_allowed = old_request(repo, case, 'brief', message, None, model=model)
++    if title:
++        current, old = with_conversation_title(current), with_conversation_title(old)
++    assert current.prompt_version == 'goal-first-brief-conversation-v8' + ('-title-v1' if title else '')
++    assert old.prompt_version == 'goal-first-brief-conversation-v7' + ('-title-v1' if title else '')
++    assert replace(current, prompt=old.prompt, prompt_version=old.prompt_version) == old
++    assert allowed == old_allowed == {case}
++    assert 'current buyer_message' in current.prompt
++    assert 'exactly the requested number of list items or paragraphs' in current.prompt
++    assert 'inside the existing reply string' in current.prompt
++    assert 'Presentation instructions do not change facts' in current.prompt
++    content = {'reply': '- The saved goal describes the purchase.\n- Requirements still need buyer review.', 'source_ids': [case]}
++    if title:
++        content['conversation_title'] = 'A concise purchasing brief'
++    sent, captured = stream_transport(monkeypatch, json.dumps(content))
++    for request in [old, current]:
++        response = provider()._complete(request, capture_usage=lambda value, **kwargs: captured.append(value))
++        assert response.content == content
++        assert (response.input_units, response.output_units) == (31, 47)
++    assert len(sent) == len(captured) == 2
++    old_body, new_body = sent[0][0], sent[1][0]
++    assert old_body['messages'][1]['content'] == old.prompt
++    assert new_body['messages'][1]['content'] == current.prompt
++    assert {k: v for k, v in old_body.items() if k != 'messages'} == {k: v for k, v in new_body.items() if k != 'messages'}
++    assert old_body['messages'][0] == new_body['messages'][0]
++    assert new_body['response_format'] == {'type': 'json_object'}
++    assert new_body['chat_template_kwargs'] == {'reasoning_effort': 'high'}
++    assert new_body['stream_options'] == {'include_usage': True}
++
++
++@pytest.mark.parametrize('message,reply', [
++    ('Reply in exactly two bullet points.', '- The purchase is saved.\n- Buyer review remains necessary.'),
++    ('Use three numbered points.', '1. Keep the saved goal.\n2. Review the proposed facts.\n3. Confirm exact requirements.'),
++    ('Use two short paragraphs, without bullets.', 'The saved request describes the purchase.\n\nSupplier evidence remains separate.'),
++    ('Use a short sentence in plain prose.', 'The buyer still confirms the purchasing requirements.'),
++])
++def test_valid_requested_markdown_and_prose_stay_exact_with_citations_usage_and_case_controls(client, monkeypatch, message, reply):
++    from test_conversation_bound import setup
++    case, repo, actor, _, _ = setup(client, monkeypatch)
++    requests = []
++
++    class AuthoredReply(module.OpenAICompatibleProvider):
++        def complete(self, request):
++            requests.append(request)
++            return ModelResponse({'reply': reply, 'source_ids': [case]}, 'openai_compatible', self.model_id,
++                'offline-fixture', 1, 11, 7, finish_reason='stop')
++
++    model = AccountedModelService(repo, AuthoredReply(base_url='https://fixture.invalid', api_key='offline', model_id='IFM/K2-Horizon-375B-A23B'))
++    before, working_before = repo.get_case_view(case), WorkingBrief(repo).projection(case)
++    native_before = repo.database.fetch_one('SELECT * FROM working_briefs WHERE case_id=?', (case,))
++    payload = {'message': message, 'request_key': 'one-explicit-presentation-request'}
++    with acting_as(actor):
++        turn = converse(repo, model, case, 'brief', payload)
++        model_before = repo.database.fetch_all('SELECT * FROM model_calls')
++        budget_before = repo.database.fetch_all('SELECT * FROM budget_reservations')
++        assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
++    assert turn['status'] == 'succeeded' and turn['reply'] == reply and turn['source_ids'] == [case]
++    assert len(requests) == 1 and requests[0].prompt_version == 'goal-first-brief-conversation-v8'
++    assert (requests[0].max_output_tokens, requests[0].timeout_seconds, requests[0].reasoning_effort) == (32768, 120, 'high')
++    assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
++    assert repo.database.fetch_all('SELECT * FROM model_calls') == model_before
++    assert repo.database.fetch_all('SELECT * FROM budget_reservations') == budget_before
++    assert model_before[0]['input_units'] == 11 and model_before[0]['output_units'] == 7
++    assert model_before[0]['usage_state'] == 'reported'
++    assert model_before[0]['usage_receipt_sha256']
++    after, working_after = repo.get_case_view(case), WorkingBrief(repo).projection(case)
++    for field in ['facts', 'draft_version', 'confirmed_requirement_version', 'control_state']:
++        assert working_after[field] == working_before[field]
++    assert repo.database.fetch_one('SELECT * FROM working_briefs WHERE case_id=?', (case,)) == native_before
++    for field in ['requirements', 'mandate', 'suppliers', 'quotations', 'messages']:
++        assert after[field] == before[field]

@@ -23,7 +23,7 @@ def test_current_brief_reply_has_only_the_compact_contract_and_existing_finite_p
     case, repo, _, model, _ = setup(client, monkeypatch)
     request, allowed = conversation_request(repo, case, 'brief', 'Summarize the current brief.', None, model=model)
     if title: request = with_conversation_title(request)
-    assert request.prompt_version == 'goal-first-brief-conversation-v7' + ('-title-v1' if title else '')
+    assert request.prompt_version == 'goal-first-brief-conversation-v8' + ('-title-v1' if title else '')
     assert set(request.response_schema['properties']) == {'reply', 'source_ids'} | ({'conversation_title'} if title else set())
     assert '$defs' not in request.response_schema and len(json.dumps(request.response_schema).encode()) < 1024
     assert allowed == {case}
@@ -116,7 +116,7 @@ def test_native_contract_is_strict_even_for_an_adapter_bypassing_hosted_schema_a
         assert converse(repo, model, case, 'brief', payload)['id'] == turn['id']
     expected = 'failed' if defect else 'succeeded'
     assert turn['status'] == expected and len(requests) == 1
-    assert requests[0].prompt_version == 'goal-first-brief-conversation-v7'
+    assert requests[0].prompt_version == 'goal-first-brief-conversation-v8'
     assert set(requests[0].response_schema['properties']) == {'reply', 'source_ids'}
     assert 'proposed_patch' not in turn['model']
     assert old_row == repo.database.fetch_one('SELECT * FROM model_calls')

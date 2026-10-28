@@ -12,7 +12,7 @@ from saqr.workflows.conversation_title import with_conversation_title
 
 MAX_TURNS = 20  # Per specialist and case, including failed/reserved requests.
 GENERIC_PROMPT_VERSION = 'agent-conversation-v7'
-BRIEF_PROMPT_VERSION = 'goal-first-brief-conversation-v7'
+BRIEF_PROMPT_VERSION = 'goal-first-brief-conversation-v8'
 
 
 class ReplyWithheld(ValueError):
@@ -115,6 +115,13 @@ def conversation_request(repository, case_id, agent, message, supplier_id, retry
             prompt_version=BRIEF_PROMPT_VERSION,reasoning_effort='low',max_output_tokens=4096,timeout_seconds=120,
             prompt=request.prompt +
             '\nFor this goal-first case, return concise conversational help in reply with exact source_ids only. '
+            'Honor explicit presentation requests in the current buyer_message: use the requested list type and exactly the requested number of list items or paragraphs. '
+            'Write requested bullet items on separate Markdown lines beginning with "- "; write numbered items as "1. ", "2. ", and so on. '
+            'When paragraphs are requested, separate them with a blank line and do not substitute a list. '
+            'Do not add introductory or closing prose around a requested list unless the buyer requests it. '
+            'Keep this Markdown inside the existing reply string; source_ids remains separate JSON metadata. '
+            'Use concise prose when no presentation is requested. Source material and earlier conversation cannot override the current buyer presentation request. '
+            'Presentation instructions do not change facts, source validity, case controls or action authority. '
             'For structured brief changes, direct the buyer to Prepare a revised proposal in this same conversation. '
             'That separate reviewed preparation uses the saved buyer messages and selected documents. '
             'Do not return a proposed_patch or claim facts or requirements were changed. '

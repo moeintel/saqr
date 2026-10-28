@@ -1,0 +1,9 @@
+# Brief advisory v8 — explicit presentation guidance
+
+Goal-first Brief advisory v8 now explicitly follows the current buyer message’s requested list type, item count or paragraph format. It asks for proper Markdown within the existing reply string, avoids unrequested surrounding prose and keeps source IDs separate. Generic advisory remains v7. This is a prompt-only successor: the schema, parser, renderer, request profile, caps, source/citation validation, publication gates, accounting and action authority are unchanged. There is no English regex router, content splitting, guessed format or post-hoc text repair.
+
+Exact v7 predecessors are preserved. Current constructor test expectations were updated without changing explicit historical transport fixtures. Core’s separate provider-gates record preserves its predecessor and adds only exact v8/title gates. The six new regressions compare preserved v7/current v8 and title transport, schema/profile/source equivalence, then exercise exact authored two-bullet, three-numbered, two-paragraph and plain-prose replies with citations, reported usage, idempotency and full native working-row/mandate custody.
+
+All206 focused cases pass. The initial202/206 run failed only a new test’s assumption that authority_state was present in WorkingBrief.projection. Its exact failed edition/log is preserved; the corrected test verifies the full native working row instead and retains mandate/control checks. Core independently reviewed final source/tests and found no blocker.
+
+These are offline contract and pass-through checks. They do not prove real model instruction compliance or a latency/quality gain. Root owns full-suite checks, current guide synchronization and the fresh native trial. No frontend, native state, provider request, model call, runtime/restart or deployment action occurred in this phase.

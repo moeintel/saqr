@@ -1,0 +1,15 @@
+# Restore the last successful Brief preparation source
+
+V12 timed out after 120.016 seconds with no applied proposal and unknown input, output and reasoning totals. V10 and v11 had already failed at their output limits. These candidates are rejected; passing software tests did not establish a working speed improvement. Every current changed/new source and test, plus the current guides, is preserved exactly in the 20-file before manifest. Earlier phase editions and native records are untouched.
+
+The active goal-first workflow and shared Model Service are restored byte-for-byte from base 8f57cd5. Current preparation is again canonical v9, using the previously successful local medium-effort profile, the original 32,768-token ceiling, 120-second deadline and complete canonical/native source validation. The rejected extraction DTO, expansion functions and unused format capability are removed from active source. This is a safe fallback to the last measured successful local path, not a speed fix, ordinary-use provider endorsement or independent quality claim. The publisher recommends high for ordinary use; the restored medium profile remains the earlier bounded local experiment.
+
+The separate Brief advisory v8 formatting prompt, schema, native validations, request bounds and tests remain unchanged. The provider retains only exact historical v10 JSON-object and v11/v12 hosted/local-schema gates for old request compatibility. They do not have a current workflow constructor, automatic retry or replay path. Explicit stored request effort remains authoritative. New rollback regressions compare historical bodies against the exact rejected provider edition without making a model request.
+
+Canonical preparation fixtures are restored to their base behavior. The two rejected-only active test modules are removed after exact preservation; they remain inspectable in this before edition and the complete candidate phases. Five new regressions verify exact base workflow/Model Service bytes, unchanged advisory source, the current canonical v9 profile/body and exact prior v10/v11/v12 bodies. The strict future-version test remains on an unregistered version so historical routing support does not weaken it.
+
+Focused verification: 246 tests passed with two existing inapplicable skips and one existing warning in 54.33 seconds. Source diff whitespace checks passed. All active source/test bytes are frozen for root's full checks and independent review. Only the declared owned paths appear in this phase's final diff; guide synchronization is separately root-owned.
+
+This agent performed no native activation, provider/model call, recovery, allowance change or retry. Root owns the actual runtime rollback and the separate native timeout recovery controls. The v12 unknown usage, original receipt, full conservative holds, previous failures and all historical data must remain exact. No live collection, supplier message, purchase, private sharing or deployment is enabled.
+
+The requested speed improvement remains unresolved. No further actual request is authorized by this source rollback or by its passing tests.
