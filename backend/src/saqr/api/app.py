@@ -85,6 +85,8 @@ Region = Literal[
     "abu_dhabi", "dubai", "sharjah", "ajman", "umm_al_quwain",
     "ras_al_khaimah", "fujairah",
 ]
+from saqr.contracts.roles import AgentSelector, Capability, VERSION, resolve as resolve_role, identity as role_identity, capability_of, project as project_role
+
 Stage = Literal["brief", "research", "qualification", "outreach", "comparison"]
 PortfolioState = Literal[
     "queued", "running", "waiting", "needs_buyer", "blocked", "ready",
@@ -1116,7 +1118,8 @@ def create_app(
     @app.get('/api/model-usage')
     def model_usage(request: Request, repository: Repo,
                     case_id: str | None = Query(default=None, max_length=160),
-                    agent: str | None = Query(default=None, pattern='^(brief|research|qualification|outreach|comparison|not_recorded)$'),
+                    agent: str | None = Query(default=None, pattern='^(lead|supplier_intelligence|commercial_intelligence|supplier_engagement|brief|research|qualification|outreach|comparison|not_recorded)$'),
+                    capability: Capability | None = Query(default=None),
                     category: str | None = Query(default=None, max_length=240),
                     task: str | None = Query(default=None, max_length=160),
                     model: str | None = Query(default=None, max_length=240),
@@ -1128,7 +1131,7 @@ def create_app(
         from saqr.storage.model_usage import usage_view
         principal = request.state.principal
         result = usage_view(repository, principal_id=principal.id, development=principal.development,
-                            case_id=case_id, agent=agent, category=category, task=task, model=model, status=status,
+                            case_id=case_id, agent=agent, capability=capability, category=category, task=task, model=model, status=status,
                             usage_state=usage_state, days=days, offset=offset, limit=limit, call_id=call_id)
         result['coverage']['accounting_blocked'] = flow.model.accounting_blocked
         if case_id and case_id!='not_recorded':
@@ -1266,6 +1269,14 @@ def create_app(
         from saqr.workflows.goal_runner import GoalRunner
         view['goal_first'] = GoalRunner(flow).project(case_id, request.state.principal.id, view)
         if view['goal_first'] is not None:
+            view['lead_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id, task='lead_decision')
+            review = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id, task='lead_review')
+            if not review['can_send']:
+                view['lead_assistance']['can_send'] = False
+                view['lead_assistance']['label'] = 'Lead support review needs setup'
+                view['lead_assistance']['blockers'] += review['blockers']
+            if view['lead_assistance'].get('permission_review'):
+                view['lead_assistance']['permission_review']['tasks'] = ['lead_decision', 'lead_review']
             view['brief_assistance'] = assistance_status(repository, flow.model, case_id, actor=request.state.principal.id, task='intake')
         return view
 
@@ -1285,9 +1296,10 @@ def create_app(
     @app.post("/api/cases/{case_id}/documents", status_code=201)
     async def upload_document(
         case_id: str, repository: Repo, request: Request, file: UploadFile = File(...),
-        agent: Stage | None = Query(default=None), supplier_id: str | None = Query(default=None),
+        agent: AgentSelector | None = Query(default=None), capability: Capability | None = Query(default=None), supplier_id: str | None = Query(default=None),
         request_key: str | None = Query(default=None, min_length=3, max_length=160),
     ) -> dict[str, Any]:
+        agent, capability = resolve_role(agent, capability, allow_unassigned=True)
         if repository.require_case(case_id)["status"] == "stopped":
             raise ValueError("Stopped cases cannot upload documents")
         if supplier_id:
@@ -1336,16 +1348,18 @@ def create_app(
                     destination.unlink(missing_ok=True)
                     if (prior['sha256'] != digest.hexdigest() or prior['filename'] != (file.filename or safe_name)
                             or prior['media_type'] != (file.content_type or 'application/octet-stream')
-                            or prior['agent'] != agent or prior['supplier_id'] != supplier_id):
+                            or role_identity(prior) != (agent, capability) or prior['supplier_id'] != supplier_id):
                         from saqr.storage.working_brief import BriefConflict
                         raise BriefConflict('This upload key belongs to a different file or destination')
                     return {'id': prior['id'], 'filename': prior['filename'], 'sha256': prior['sha256'],
                             'extraction_status': prior['extraction_status'], 'text_preview': prior['extracted_text'][:800],
-                            'agent': prior['agent'], 'supplier_id': prior['supplier_id'], 'page_count': len(read_json(prior['pages_json'], []))}
+                            'agent': prior['agent'], 'capability': prior['capability'], 'role_contract_version': prior['role_contract_version'],
+                            'owner_role': role_identity(prior)[0], 'effective_capability': capability_of(prior),
+                            'supplier_id': prior['supplier_id'], 'page_count': len(read_json(prior['pages_json'], []))}
             con.execute(
             """INSERT INTO documents(
-                id,case_id,filename,media_type,storage_path,sha256,extracted_text,extraction_status,created_at,pages_json,agent,supplier_id,upload_request_key
-            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                id,case_id,filename,media_type,storage_path,sha256,extracted_text,extraction_status,created_at,pages_json,agent,supplier_id,upload_request_key,role_contract_version,capability
+            ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
             (
                 document_id,
                 case_id,
@@ -1356,7 +1370,7 @@ def create_app(
                 text,
                 status,
                 now,
-                json_text(pages), agent, supplier_id, request_key,
+                json_text(pages), agent, supplier_id, request_key, VERSION, capability,
             ),
         )
             repository._audit(con, case_id, request.state.principal.id, 'document_uploaded',
@@ -1373,7 +1387,8 @@ def create_app(
             "sha256": digest.hexdigest(),
             "extraction_status": status,
             "text_preview": text[:800],
-            "agent": agent, "supplier_id": supplier_id, "page_count": len(pages),
+            "agent": agent, "capability": capability, "role_contract_version": VERSION,
+            "owner_role": agent, "effective_capability": capability, "supplier_id": supplier_id, "page_count": len(pages),
         }
 
     @app.get("/api/cases/{case_id}/documents/{document_id}")
@@ -1382,20 +1397,20 @@ def create_app(
     ) -> dict[str, Any]:
         repository.require_case(case_id)
         row = repository.database.fetch_one(
-            "SELECT id,filename,sha256,extraction_status,extracted_text,pages_json,agent,supplier_id FROM documents WHERE id=? AND case_id=?",
+            "SELECT id,filename,sha256,extraction_status,extracted_text,pages_json,agent,supplier_id,role_contract_version,capability FROM documents WHERE id=? AND case_id=?",
             (document_id, case_id),
         )
         if not row:
             raise KeyError("Document not found in this case")
         row['pages'] = read_json(row.pop('pages_json'), [])
-        return row
+        return project_role(row)
 
     @app.post("/api/cases/{case_id}/agents/{agent}/conversation")
-    def agent_conversation(case_id: str, agent: Stage, payload: AgentConversationInput, repository: Repo, workflow: Flow):
+    def agent_conversation(case_id: str, agent: AgentSelector, payload: AgentConversationInput, repository: Repo, workflow: Flow):
         return converse(repository, workflow.model, case_id, agent, payload.model_dump())
 
     @app.post('/api/cases/{case_id}/agents/{agent}/analyses', status_code=201)
-    def run_document_agent(case_id: str, agent: Stage, payload: AgentAnalysisInput, repository: Repo, workflow: Flow):
+    def run_document_agent(case_id: str, agent: AgentSelector, payload: AgentAnalysisInput, repository: Repo, workflow: Flow):
         return analyse_document(repository,workflow.model,case_id,agent,payload.model_dump())
 
     @app.post('/api/cases/{case_id}/agents/research/prepare')
@@ -1445,7 +1460,7 @@ def create_app(
     @app.post('/api/cases/{case_id}/agent-analyses/{analysis_id}/record',status_code=201)
     def record_agent_offer(case_id: str, analysis_id: str, payload: RecordCommercialInput, repository: Repo, workflow: Flow):
         analysis = get_analysis(repository,case_id,analysis_id)
-        if analysis['agent'] != 'comparison':
+        if capability_of(analysis) != 'comparison':
             raise ValueError('Only a Commercial Intelligence offer analysis can record a quotation')
         quote_id,revision = repository.add_quotation(case_id,{'supplier_id':analysis['supplier_id'],'currency':payload.offer.currency,'commercial':payload.offer.model_dump()},analysis_id=analysis_id,review_note=payload.review_note)
         view = repository.get_case_view(case_id)

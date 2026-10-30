@@ -106,7 +106,7 @@ test('source definition matches protected Master bytes, responsibilities, exact 
 test('Settings uses the shared native guide while retaining its research access boundary',()=>{
   const html=render('architecture');
   assert.match(html,/class="agent-guide agent-guide-architecture-view agent-guide-combined"/);
-  assert.match(html,/<h3 id="agent-guide-title">One case, five specialists<\/h3>/);
+  assert.match(html,/<h3 id="agent-guide-title">One case, four specialist roles<\/h3>/);
   assert.match(html,/agent=research&amp;mode=architecture/);
   assert.match(html,/What is built and what remains/);
   assert.match(html,/Live Outlook correspondence is planned work/);
@@ -118,7 +118,7 @@ test('Settings uses the shared native guide while retaining its research access 
 
 test('current guide links preserve unsaved Settings and case state when leaving is declined',()=>{
   const links=[...render('architecture').matchAll(/href="([^"]+)" data-agent-guide/g)].map(match=>match[1].replaceAll('&amp;','&'));
-  assert.ok(links.length>=7);
+  assert.ok(links.length>=6);
   let confirmations=0;
   const context=vm.createContext({document:{getElementById:()=>({open:false})},window:{confirm:()=>{confirmations++;return false;}},history:{state:{}},localStorage:{getItem:()=>null},AGENTS:[],URL,URLSearchParams,resolveAgentGuide,location:new URL('http://saqr.local/?view=settings&section=architecture'),api:new Proxy({}, {get(){throw Error('Unexpected API access');}})});
   const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');

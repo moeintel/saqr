@@ -173,8 +173,8 @@ def test_a_new_known_failure_never_reclassifies_an_unrelated_historical_hold(cli
     with repo.database.transaction() as connection:
         budget = reserve(connection, other, 'historical-uncertain', 'research_model', '0')
         settle(connection, budget, None)
-    repo.database.execute('''INSERT INTO model_calls(id,case_id,provider,model_id,prompt_version,status,created_at,dispatch_state)
-        VALUES ('model-historical-unknown',?,'old-provider','old-model','old-version','failed','2000-01-01','attempted')''', (other,))
+    repo.database.execute('''INSERT INTO model_calls(id,case_id,provider,model_id,prompt_version,status,created_at,dispatch_state,role_contract_version)
+        VALUES ('model-historical-unknown',?,'old-provider','old-model','old-version','failed','2000-01-01','attempted',2)''', (other,))
     old_budget = repo.database.fetch_one('SELECT * FROM budget_reservations WHERE id=?', (budget,))
     old_model = repo.database.fetch_one("SELECT * FROM model_calls WHERE id='model-historical-unknown'")
     result = client.post(f'/api/cases/{case}/agents/research/prepare', json=payload)

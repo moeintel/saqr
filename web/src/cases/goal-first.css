@@ -10,7 +10,7 @@
 }
 #case-workspace.goal-mode {min-width:0!important;max-width:100%!important;width:100%!important}
 #case-workspace.goal-mode {min-height:0!important}
-#case-workspace.goal-mode #case-facts,#case-workspace.goal-mode #case-journey,
+#case-workspace.goal-mode #case-facts,
 #case-workspace.goal-mode .case-header .heading-row,#case-workspace.goal-mode .case-states {display:none!important}
 #case-workspace.goal-mode .case-header {display:none!important}
 #case-workspace.goal-mode #tab-content {min-width:0;width:100%;max-width:940px;margin:0 auto!important;padding:12px 0 0!important}
@@ -198,3 +198,5 @@ html[data-visual-style] .agent-open-case-slot #tab-content .brief-chat-workspace
 .agent-open-case-slot #tab-content>.goal-case-return {flex:none}
 html[data-visual-style] .agent-open-case-slot #tab-content:has(>.goal-case-return)>.agent-workspace {flex:1;min-height:0;height:0!important}
 .brief-change-counts{display:flex;flex-wrap:wrap;gap:14px;margin:0 0 8px!important;color:var(--goal-muted);font-size:var(--goal-meta-size)!important}
+
+#case-workspace.goal-mode #case-journey{display:block;position:static;max-width:940px;margin:0 auto;padding:0;background:transparent;border:0}

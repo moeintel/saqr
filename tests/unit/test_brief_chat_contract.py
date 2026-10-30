@@ -148,8 +148,8 @@ def test_saved_historical_proposal_stays_exact_through_a_new_reply_and_remains_e
     attribution = {'prompt_version': 'goal-first-brief-conversation-v5', 'proposed_patch': patch,
                    'proposed_draft_version': WorkingBrief(repo).projection(case)['draft_version']}
     repo.database.execute('''INSERT INTO agent_conversations
-        (id,case_id,agent,request_key,message,reply,source_ids_json,model_json,context_fingerprint,status,created_at)
-        VALUES (?,?,?,?,?,?,?,?,?,'succeeded',?)''', ('turn-authored-predecessor', case, 'brief', 'saved-predecessor',
+        (id,case_id,agent,request_key,message,reply,source_ids_json,model_json,context_fingerprint,status,created_at,role_contract_version,capability)
+        VALUES (?,?,?,?,?,?,?,?,?,'succeeded',?,2,'brief')''', ('turn-authored-predecessor', case, 'lead', 'saved-predecessor',
         'Propose this product requirement.', 'A historical proposal for buyer review.', json_text([statement]), json_text(attribution),
         conversation_fingerprint(repo, case), utc_now()))
     previous = repo.database.fetch_one("SELECT * FROM agent_conversations WHERE id='turn-authored-predecessor'")

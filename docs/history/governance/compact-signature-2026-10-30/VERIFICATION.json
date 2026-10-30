@@ -1,0 +1,36 @@
+{
+  "date": "2026-10-30",
+  "focused": {
+    "passed": 49,
+    "log": "web-focused.log"
+  },
+  "frontend": {
+    "passed": 1022,
+    "failed": 0,
+    "log": "web-tests.log"
+  },
+  "syntax": {
+    "passed": true,
+    "log": "web-check.log"
+  },
+  "build": {
+    "passed": true,
+    "log": "web-build.log"
+  },
+  "browser": {
+    "record": "BROWSER.json",
+    "screenshots": [
+      "dashboard-final.png",
+      "opening-lead.png",
+      "dark-larger-1200.png",
+      "qualification-native.png"
+    ],
+    "errors": 0,
+    "failed_requests": 0
+  },
+  "protected_bytes_unchanged": 180,
+  "backend_tests": "Not rerun for this frontend-only change; no backend file modified in this bounded scope.",
+  "scope": "SCOPE.json",
+  "diff": "APPROVED_CHANGE.diff",
+  "activation": "Isolated worktree and existing synthetic native preview only. Private runtime unchanged."
+}

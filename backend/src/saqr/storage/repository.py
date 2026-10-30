@@ -15,19 +15,14 @@ from typing import Any
 from uuid import uuid4
 
 from saqr.storage.database import json_digest, Database, json_text, read_json, utc_now
+from saqr.contracts.roles import CAPABILITY_SQL, ROLE_GUIDANCE_LABELS, OWNERS, capability_of, project as project_role, entry_capability as resolve_entry
 from saqr.contracts.search import SearchError, SearchResponse, SearchScope, match_text, normalize_query
 
 
 PORTFOLIO_STAGES = (
     "brief", "research", "qualification", "outreach", "comparison"
 )
-PORTFOLIO_ROLES = {
-    "brief": "Sourcing Brief Agent",
-    "research": "Market Research Agent",
-    "qualification": "Qualification Agent",
-    "outreach": "Outreach & Negotiation Agent",
-    "comparison": "Commercial Intelligence Agent",
-}
+PORTFOLIO_ROLES = {cap: name for cap, name in ROLE_GUIDANCE_LABELS.items() if cap != 'coordination'}
 PORTFOLIO_REGIONS = {
     "abu dhabi": "abu_dhabi",
     "abu dhabi, uae": "abu_dhabi",
@@ -129,6 +124,7 @@ class CaseRepository:
         unresolved: list[str],
         data_label: str = "user_supplied",
         entry_agent: str | None = None,
+        entry_capability: str | None = None,
         auto_title: bool = False,
         category_id: str | None = None,
         _connection=None,
@@ -211,7 +207,7 @@ class CaseRepository:
                 connection, case_id, "buyer", "case_created", {"data_label": data_label, **({"auto_title": True, "initial_title": title} if auto_title and entry_agent else {})}
             )
             if entry_agent:
-                self.record_agent_entry(connection, case_id, entry_agent, "user_direct_new", requirement_version=1)
+                self.record_agent_entry(connection, case_id, resolve_entry(entry_agent, entry_capability), "user_direct_new", requirement_version=1)
         return case_id
 
     def automatic_title_pending(self, case_id):
@@ -247,13 +243,14 @@ class CaseRepository:
             raise ValueError("Unknown agent entry")
         events = connection.execute("SELECT detail_json FROM audit_log WHERE case_id=? AND event_type='agent_entry'", (case_id,)).fetchall()
         previous = [read_json(row[0], {}) for row in events]
-        if kind != "workflow_handoff" and any(item.get("agent") == agent for item in previous):
+        if kind != "workflow_handoff" and any(capability_of(item) == agent for item in previous):
             return
-        detail = {"agent": agent, "kind": kind, "source_agent": source_agent,
+        detail = {"role_contract_version": 2, "agent": OWNERS[agent], "capability": agent,
+                  "kind": kind, "source_agent": OWNERS.get(source_agent), "source_capability": source_agent,
                   "reference": reference, "requirement_version": requirement_version}
         if any(all(item.get(key) == value for key, value in detail.items()) for item in previous):
             return
-        prior_chat = connection.execute("SELECT 1 FROM agent_conversations WHERE case_id=? AND agent=? LIMIT 1", (case_id, agent)).fetchone() is not None
+        prior_chat = connection.execute(f"SELECT 1 FROM agent_conversations WHERE case_id=? AND ({CAPABILITY_SQL})=? LIMIT 1", (case_id, agent)).fetchone() is not None
         if agent == "research":
             row = connection.execute("SELECT state_json FROM market_research WHERE case_id=?", (case_id,)).fetchone()
             prior_chat = any(message.get("role") == "buyer" for message in read_json(row[0], {}).get("conversation", [])) if row else False
@@ -264,7 +261,8 @@ class CaseRepository:
         entries = {}
         for row in self.database.fetch_all("SELECT id,detail_json,created_at FROM audit_log WHERE case_id=? AND event_type='agent_entry' ORDER BY rowid", (case_id,)):
             entry = {**read_json(row["detail_json"], {}), "event_id": row["id"], "created_at": row["created_at"]}
-            stage = entry.get("agent")
+            stage = capability_of(entry)
+            entry['effective_source_capability'] = entry.get('source_capability') or entry.get('source_agent')
             if stage not in PORTFOLIO_STAGES:
                 continue
             record = entries.setdefault(stage, {"first": entry, "handovers": []})
@@ -280,8 +278,8 @@ class CaseRepository:
         """Small saved-artifact index. A chat reply is not a completed sourcing job."""
         case_id, fingerprint = case["id"], case["context_fingerprint"]
         jobs = []
-        for row in self.database.fetch_all("SELECT id,agent,status,created_at,context_fingerprint FROM agent_analyses WHERE case_id=?", (case_id,)):
-            jobs.append({"id": row["id"], "agent": row["agent"], "title": "Offer review" if row["agent"] == "comparison" else "Document review",
+        for row in self.database.fetch_all("SELECT * FROM agent_analyses WHERE case_id=?", (case_id,)):
+            jobs.append({"id": row["id"], "agent": capability_of(row), "owner_role": project_role(row)["owner_role"], "title": "Offer review" if capability_of(row) == "comparison" else "Document review",
                          "status": "complete", "updated_at": row["created_at"], "is_current": row["context_fingerprint"] == fingerprint})
         surfaces = {"brief": "brief", "rfq": "outreach", "clarification": "outreach", "assessment": "qualification", "decision": "comparison"}
         for row in self.database.fetch_all("SELECT id,surface,supplier_id,status,updated_at,requirement_version,context_fingerprint FROM generation_drafts WHERE case_id=?", (case_id,)):
@@ -429,17 +427,16 @@ class CaseRepository:
     def conversation_activity(self, case_id: str) -> dict[str, Any]:
         """Small, read-only chat index. No message contents or model requests."""
         rows = self.database.fetch_all(
-            """SELECT agent,status,created_at,context_fingerprint,
-               (SELECT COUNT(*) FROM agent_conversations other
-                WHERE other.case_id=turn.case_id AND other.agent=turn.agent) AS turn_count
-               FROM agent_conversations turn WHERE case_id=? AND rowid IN
-               (SELECT MAX(rowid) FROM agent_conversations WHERE case_id=? GROUP BY agent)""",
-            (case_id, case_id),
+            "SELECT * FROM agent_conversations WHERE case_id=? ORDER BY rowid", (case_id,)
         )
         from saqr.workflows.agent_conversation import conversation_fingerprint
         current = conversation_fingerprint(self, case_id) if rows else None
-        activity = {row["agent"]: {"status": row["status"], "updated_at": row["created_at"],
-                "turn_count": row["turn_count"], "is_current": row["context_fingerprint"] == current} for row in rows}
+        activity = {}
+        for row in rows:
+            capability = capability_of(row)
+            count = activity.get(capability, {}).get('turn_count', 0) + 1
+            activity[capability] = {'status': row['status'], 'updated_at': row['created_at'],
+                'turn_count': count, 'is_current': row['context_fingerprint'] == current}
         research = self.database.fetch_one("SELECT state_json,requirement_version FROM market_research WHERE case_id=?", (case_id,))
         state = read_json(research["state_json"], {}) if research else {}
         buyers = [message for message in state.get("conversation", []) if message.get("role") == "buyer"]
@@ -464,8 +461,8 @@ class CaseRepository:
                     status = "paused"
             activity["research"] = {"status": status, "detail": research["reason"],
                 "updated_at": research["updated_at"], "lease_until": research["lease_until"], "origin": "independent"}
-        for row in self.database.fetch_all("SELECT agent,status,context_fingerprint,created_at FROM agent_analyses WHERE case_id=? ORDER BY rowid", (case_id,)):
-            activity[row["agent"]] = {"status": "changed" if row["context_fingerprint"] != case["context_fingerprint"] else "complete",
+        for row in self.database.fetch_all("SELECT * FROM agent_analyses WHERE case_id=? ORDER BY rowid", (case_id,)):
+            activity[capability_of(row)] = {"status": "changed" if row["context_fingerprint"] != case["context_fingerprint"] else "complete",
                 "detail": "Saved document review", "updated_at": row["created_at"], "origin": "independent"}
         surfaces = {"brief":"brief", "rfq":"outreach", "clarification":"outreach", "assessment":"qualification", "decision":"comparison"}
         for row in self.database.fetch_all("SELECT surface,supplier_id,status,context_fingerprint,created_at FROM generation_drafts WHERE case_id=? ORDER BY rowid", (case_id,)):
@@ -526,6 +523,7 @@ class CaseRepository:
             "lease_expired": lease_expired,
             "recorded_stage": stage,
             "confirmed_executing_role": PORTFOLIO_ROLES["research"] if research_active and processing else None,
+            "confirmed_executing_capability": "research" if research_active and processing else None,
             "lease_until": lease,
             "updated_at": execution.get("updated_at") or case.get("updated_at"),
             "label": (
@@ -1149,10 +1147,11 @@ class CaseRepository:
                 package.get("context_fingerprint") != case["context_fingerprint"]
             )
         case["documents"] = self.database.fetch_all(
-            "SELECT id,filename,media_type,sha256,extraction_status,created_at,agent,supplier_id FROM documents WHERE case_id=? ORDER BY rowid DESC",
+            "SELECT id,filename,media_type,sha256,extraction_status,created_at,agent,supplier_id,role_contract_version,capability FROM documents WHERE case_id=? ORDER BY rowid DESC",
             (case_id,),
         )
-        case['agent_analyses'] = [self._decode_json_fields(row,'body_json','model_json') for row in self.database.fetch_all('SELECT * FROM agent_analyses WHERE case_id=? ORDER BY rowid DESC',(case_id,))]
+        case['documents'] = [project_role(row) for row in case['documents']]
+        case['agent_analyses'] = [self._decode_json_fields(project_role(row),'body_json','model_json') for row in self.database.fetch_all('SELECT * FROM agent_analyses WHERE case_id=? ORDER BY rowid DESC',(case_id,))]
         for analysis in case['agent_analyses']:
             analysis['is_stale'] = analysis['context_fingerprint'] != case['context_fingerprint']
         from saqr.workflows.agent_conversation import conversations
@@ -1278,7 +1277,7 @@ class CaseRepository:
             (case_id,),
         )
         general_calls = self.database.fetch_all("""SELECT m.id,m.provider,m.model_id,m.model_version,m.prompt_version,
-            m.status,m.latency_ms,m.input_units,m.output_units,m.cost,m.created_at,m.origin,m.usage_state,m.agent,m.task,
+            m.status,m.latency_ms,m.input_units,m.output_units,m.cost,m.created_at,m.origin,m.usage_state,m.agent,m.task,m.role_contract_version,m.capability,
             a.cost_aed estimated_cost_aed,a.charged_units
             FROM model_calls m LEFT JOIN research_actions a ON a.model_call_id=m.id
             WHERE m.case_id=? ORDER BY m.created_at DESC,m.id DESC LIMIT 100""", (case_id,))
@@ -1310,7 +1309,7 @@ class CaseRepository:
                    FROM outbox WHERE case_id=? ORDER BY created_at DESC LIMIT 100""",
                 (case_id,),
             ),
-            "model_calls": general_calls,
+            "model_calls": [project_role(row) for row in general_calls],
             "activity": self.database.fetch_all(
                 """SELECT id,actor,event_type,created_at FROM audit_log
                    WHERE case_id=? ORDER BY created_at DESC LIMIT 100""", (case_id,),
@@ -1467,7 +1466,7 @@ class CaseRepository:
                 identity,
                 "under_review",
                 "unknown",
-                "Outreach & Negotiation Agent",
+                ROLE_GUIDANCE_LABELS['outreach'],
                 data_label,
                 now,
                 now,
@@ -1476,7 +1475,7 @@ class CaseRepository:
         self._audit(
             connection,
             case_id,
-            "Market Research Agent",
+            ROLE_GUIDANCE_LABELS['research'],
             "supplier_added",
             {"supplier_id": supplier_id},
         )
@@ -1484,10 +1483,11 @@ class CaseRepository:
         source_changed(self, connection, case_id)
         return supplier_id
 
-    def record_qualification(self, case_id: str, rows: list[dict[str, Any]], fingerprint: str) -> None:
+    def record_qualification(self, case_id: str, rows: list[dict[str, Any]], fingerprint: str, *, _guard=None) -> None:
         now = utc_now()
         with self.database.transaction() as connection:
             from saqr.storage.working_brief import require_goal_open
+            if _guard: _guard(connection)
             require_goal_open(self, case_id, connection)
             if self.context_fingerprint(case_id) != fingerprint or self.require_case(case_id)["status"] == "stopped":
                 raise ValueError("Case changed while checking suppliers. Check again.")
@@ -1496,7 +1496,7 @@ class CaseRepository:
                 connection.execute("""UPDATE suppliers SET qualification_status=?,qualification_fingerprint=?,
                     qualification_gates_json=?,qualification_checked_at=?,updated_at=? WHERE id=? AND case_id=?""",
                     (row["qualification_status"], fingerprint, json_text(row["gates"]), now, now, row["supplier_id"], case_id))
-            self._audit(connection, case_id, "Qualification Agent", "suppliers_qualified",
+            self._audit(connection, case_id, ROLE_GUIDANCE_LABELS['qualification'], "suppliers_qualified",
                         {"context_fingerprint": fingerprint, "assessments": rows})
 
     @staticmethod
@@ -1644,7 +1644,7 @@ class CaseRepository:
                 raise ValueError("The buyer stopped this case")
             if analysis_id:
                 analysis = connection.execute("SELECT * FROM agent_analyses WHERE id=? AND case_id=?", (analysis_id,case_id)).fetchone()
-                if not analysis or analysis['agent'] != 'comparison' or analysis['supplier_id'] != supplier['id']:
+                if not analysis or capability_of(analysis) != 'comparison' or analysis['supplier_id'] != supplier['id']:
                     raise PermissionError('Commercial analysis belongs to another case, supplier or role')
                 if analysis['status'] == 'recorded':
                     from saqr.contracts.commercial import CommercialOffer
@@ -1725,7 +1725,7 @@ class CaseRepository:
                 reviewed['offer'] = record['commercial']
                 reviewed['assessment'] = analyse_offer(offer, self.evidence(case_id))
                 connection.execute("UPDATE agent_analyses SET status='recorded',recorded_at=?,quotation_id=?,body_json=? WHERE id=?",(now,quotation_id,json_text(reviewed),analysis_id))
-                self._audit(connection,case_id,'Commercial Intelligence Agent','commercial_extraction_recorded',{'analysis_id':analysis_id,'quotation_id':quotation_id,'review_note':review_note})
+                self._audit(connection,case_id,ROLE_GUIDANCE_LABELS['comparison'],'commercial_extraction_recorded',{'analysis_id':analysis_id,'quotation_id':quotation_id,'review_note':review_note})
             connection.execute(
                 "UPDATE suppliers SET status='quoted', updated_at=? WHERE id=?",
                 (now, supplier["id"]),
@@ -1737,7 +1737,7 @@ class CaseRepository:
             self._audit(
                 connection,
                 case_id,
-                "Outreach & Negotiation Agent",
+                ROLE_GUIDANCE_LABELS['outreach'],
                 "quotation_recorded",
                 {
                     "quotation_id": quotation_id,
@@ -1901,6 +1901,7 @@ class CaseRepository:
         comparison: list[dict[str, Any]],
         evidence_version: int,
         expected_fingerprint: str | None = None,
+        _guard=None,
     ) -> str:
         case = self.require_case(case_id)
         package_id = new_id("decision")
@@ -1908,6 +1909,7 @@ class CaseRepository:
         fingerprint = self.context_fingerprint(case_id)
         with self.database.transaction() as connection:
             from saqr.storage.working_brief import require_goal_open
+            if _guard: _guard(connection)
             require_goal_open(self, case_id, connection)
             if (
                 connection.execute(
@@ -1951,7 +1953,7 @@ class CaseRepository:
             self._audit(
                 connection,
                 case_id,
-                "Commercial Intelligence Agent",
+                ROLE_GUIDANCE_LABELS['comparison'],
                 "decision_package_created",
                 {"package_id": package_id, "status": status},
             )

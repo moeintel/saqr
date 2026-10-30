@@ -222,12 +222,14 @@ def test_received_usage_missing_its_receipt_still_blocks_recovery(repository):
     finally:stop(process)
 
 
-def test_legacy_pending_chat_is_review_required_and_never_released_by_age(repository):
+def test_legacy_pending_chat_is_review_required_and_never_released_by_age(legacy_repository):
+    repository = legacy_repository
     from saqr.workflows.agent_conversation import converse
     from saqr.model_service.service import ReplayModelService
     case=create_case(repository)
     repository.database.execute("""INSERT INTO agent_conversations(id,case_id,agent,request_key,message,context_fingerprint,status,created_at)
         VALUES ('legacy_turn',?,'brief','legacy','Saved message','snapshot','pending','2000-01-01T00:00:00+00:00')""",(case,))
+    repository.database.migrate()
     gateway=AccountedModelService(repository,ReplayModelService({'agent_conversation':{'reply':'Fixture','source_ids':[]}}))
     with pytest.raises(ValueError,match='no recorded execution owner'):
         converse(repository,gateway,case,'brief',{'message':'New request','request_key':'new'})
@@ -318,8 +320,8 @@ def test_idle_worker_never_rescans_completed_history_and_queries_use_indexes(rep
         values.append((attempt,now,now,now,attempt,digest))
     with repository.database.transaction() as connection:
         connection.executemany("""INSERT INTO model_calls(id,provider,model_id,prompt_version,status,created_at,started_at,finished_at,
-            accounting_version,request_fingerprint,usage_receipt_sha256,dispatch_state,input_units,output_units,usage_state)
-            VALUES (?,'offline_fixture','fixture','fixture','succeeded',?,?,?,2,?,?,'attempted',10,3,'reported')""",values)
+            accounting_version,request_fingerprint,usage_receipt_sha256,dispatch_state,input_units,output_units,usage_state,role_contract_version,agent,capability,task)
+            VALUES (?,'offline_fixture','fixture','fixture','succeeded',?,?,?,2,?,?,'attempted',10,3,'reported',2,'lead','brief','intake')""",values)
     counters={'full_audits':0,'completed_receipt_reads':0,'migrations':0}
     original_recover=UsageReceipts.recover;original_read=Path.read_bytes;original_migrate=repository.database.migrate
     def observe_recover(self,*,pending_only=False):

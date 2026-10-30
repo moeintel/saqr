@@ -1,0 +1,14 @@
+{
+  "request": "more left aligned with seatch and overview right side to it",
+  "checks": [
+    "Verify left-aligned full team and chosen search/overview placement in native dashboard",
+    "Preserve one wide Lead, equal specialist row, falcon and straight connector alignment",
+    "Open specialist and return to board using the existing animated controls",
+    "Submit and clear saved search; retain result-only mode",
+    "Inspect 1440px default and 1200px larger-text desktop, including dark mode"
+  ],
+  "off_happy_path": [
+    "Search result-only state clears back to aligned dashboard",
+    "Larger reading scale at minimum supported desktop width"
+  ]
+}

@@ -1,0 +1,139 @@
+--- before/web/src/agents/orbit.js
++++ after/web/src/agents/orbit.js
+@@ -108,6 +108,13 @@
+   node.style?.setProperty('--node-width',`${point.w}px`);
+  }
+  const center=board.querySelector('.team-center');if(center?.style){center.style.left=`${geometry.centerX-geometry.hubSize/2}px`;center.style.top=`${geometry.centerY-geometry.hubSize/2}px`;}
++ const entry=viewport.closest?.('.command-entry');
++ if(entry&&viewport.dataset.agentView==='roster'){
++  // The quiet tools follow the actual card rows without moving the specialist board.
++  const top=viewport.getBoundingClientRect().top-entry.getBoundingClientRect().top;
++  entry.style.setProperty('--team-lead-top',`${top+geometry.nodes[0].y*zoom}px`);
++  entry.style.setProperty('--team-row-gap',`${(geometry.nodes[1].y-geometry.nodes[0].y)*zoom}px`);
++ }
+  syncAgentNetwork(viewport);
+ }
+ export function mountAgentOrbit(scope){
+--- before/web/src/workspace-appearance.css
++++ after/web/src/workspace-appearance.css
+@@ -1579,37 +1579,40 @@
+ #workspace-content .command-entry>.command-specialists{min-width:0}
+ #workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster]){display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:24px;align-items:start}
+ #workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster])>.command-specialists{grid-column:1;grid-row:1}
+-#workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster])>.command-topbar{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr);gap:18px;margin:0;padding-top:3px}
++#workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster])>.command-topbar{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(min-content,var(--team-row-gap,206px)) auto;gap:0;margin:0;padding-top:var(--team-lead-top,52px)}
+ #workspace-content .command-topbar{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start;width:100%;margin:0 0 20px}
+-#workspace-content .command-topbar .command-overview-hero{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;padding:16px 0 0;gap:12px;border-top:1px solid var(--line);overflow:visible;isolation:auto;flex:none}
++#workspace-content .command-topbar .command-overview-hero{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;padding:0;gap:10px;border:0;overflow:visible;isolation:auto;flex:none}
+ #workspace-content .command-topbar .command-overview-hero::before{display:none}
+ #workspace-content .command-topbar .command-overview-hero>header{display:contents}
+ #workspace-content .command-topbar .command-overview-hero h2{grid-row:1}
+ #workspace-content .command-topbar .command-overview-hero>:is(.overview-metrics,.overview-first){grid-row:2}
+-#workspace-content .command-topbar :is(.command-overview-hero h2,.saved-search-label>label){margin:0;color:var(--ink);font:500 calc(12px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face);letter-spacing:0;text-transform:none}
++#workspace-content .command-topbar :is(.command-overview-hero h2,.saved-search-label>label){margin:0;color:var(--muted);font:500 calc(11px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face);letter-spacing:.01em;text-transform:none}
+ #workspace-content .command-topbar .saved-search-label{min-height:20px;margin-bottom:7px}
+ #workspace-content .command-topbar .overview-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+ #workspace-content .command-topbar .overview-metrics>div{gap:5px}
+ #workspace-content .command-topbar .overview-metrics dt{font-size:calc(9.5px + var(--reading-step)*.5);min-height:2.8em;color:var(--muted)}
+ #workspace-content .command-topbar .overview-metrics dd{font-size:calc(22px + var(--reading-step));letter-spacing:-.025em}
+-#workspace-content .command-topbar .overview-new-case{grid-row:3;width:100%;padding:6px 9px;font:500 calc(10px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face);min-height:28px;border-radius:4px}
+-#workspace-content .command-topbar .overview-first h3{max-width:none;font-size:calc(14px + var(--reading-step)*.5)}
++#workspace-content .command-topbar .overview-new-case{grid-area:3 / 1;justify-self:stretch;justify-content:flex-start;text-align:left;width:100%;padding:4px 0;border:0;background:transparent;color:var(--ink);box-shadow:none;font:500 calc(10px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face);min-height:28px;border-radius:4px}
++#workspace-content .command-topbar .overview-first h3{max-width:none;margin:0;color:var(--muted);font:400 calc(12px + var(--reading-step)*.5)/1.5 var(--workspace-heading-face)}
+ #workspace-content .command-topbar .overview-first p{margin:4px 0 0;font-size:calc(10px + var(--reading-step)*.5)}
+ #workspace-content .command-topbar #command-saved-search{min-width:0;width:100%;max-width:440px;justify-self:start;padding:0;margin:0}
+ #workspace-content .command-topbar .page-toolbar{display:block;padding:0;margin:0;min-width:0}
+-#workspace-content .command-topbar .portfolio-search{width:100%;max-width:none;margin:0}
++#workspace-content .command-topbar .portfolio-search{--saqr-ui-font:var(--workspace-heading-face);--saqr-form-size:calc(11px + var(--reading-step)*.5);width:100%;max-width:none;margin:0}
+ #workspace-content .command-topbar .portfolio-search>div:not(.saved-search-label){flex-wrap:wrap;gap:6px}
+-#workspace-content .command-topbar .portfolio-search input{flex-basis:100%;width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid var(--line);border-radius:4px;background:var(--white);color:var(--ink);font:400 calc(11px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face)}
++#workspace-content .command-topbar .portfolio-search input{flex-basis:100%;width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid color-mix(in srgb,var(--ink) 18%,var(--paper));border-radius:4px;background:transparent;color:var(--ink);font:400 calc(11px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face)}
+ #workspace-content .command-topbar .portfolio-search>div>button{padding:5px 10px;min-height:28px;border:1px solid var(--line);border-radius:4px;font:500 calc(10px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face)}
+-#workspace-content .command-topbar .portfolio-search button[type=submit]{background:var(--workspace-brand-accent);border-color:var(--workspace-brand-accent);color:white}
+-#workspace-content .command-topbar .portfolio-search [data-search-clear]{background:transparent;color:var(--muted)}
++#workspace-content .command-topbar .portfolio-search button[type=submit]{background:color-mix(in srgb,var(--ink) 4%,var(--paper));border-color:var(--line);color:var(--ink)}
++#workspace-content .command-topbar .portfolio-search [data-search-clear]{background:transparent;border-color:transparent;color:var(--muted)}
++#workspace-content .command-topbar :is(.overview-new-case,.portfolio-search>div>button):hover{background:color-mix(in srgb,var(--ink) 7%,var(--paper));color:var(--ink)}
++#workspace-content .command-topbar .overview-new-case:focus-visible{outline:2px solid var(--workspace-brand-accent);outline-offset:3px}
+ #workspace-content .command-home[data-search-active="true"]>.command-entry{display:block}
+-#workspace-content .command-home[data-search-active="true"] .command-topbar{grid-template-columns:minmax(0,1fr);margin:0;padding:0}
++#workspace-content .command-home[data-search-active="true"] .command-entry>.command-topbar{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;margin:0;padding:0}
+ #workspace-content .command-home[data-search-active="true"] .command-overview-hero{display:none}
+ #workspace-content .command-home[data-search-active="true"] #command-saved-search{max-width:none}
+ #workspace-content .command-home[data-search-active="true"] .portfolio-search input{flex-basis:0}
+ #workspace-content .saved-search-root .saved-search-label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ #workspace-content .saved-search-root .saved-search-label>label{color:var(--ink)}
++#workspace-content .command-topbar .portfolio-search .saved-search-label>label{color:var(--muted);font:500 calc(11px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face)}
+ #workspace-content .saved-search-help{position:relative;display:inline-flex;flex:none;align-items:center}
+ #workspace-content .portfolio-search .saved-search-help>button{display:grid;place-items:center;width:17px;height:17px;min-height:0;padding:0;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--muted);font:400 11px/1 Georgia,serif;cursor:help}
+ #workspace-content .saved-search-hint{position:absolute;right:calc(100% - 1px);top:auto;bottom:0;width:360px;max-width:calc(100vw - 64px);box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);box-shadow:0 8px 24px #102b381a;color:var(--ink);font:400 calc(11px + var(--reading-step))/1.5 Inter,Arial,sans-serif;letter-spacing:0;text-transform:none;z-index:20;opacity:0;visibility:hidden;pointer-events:none}
+--- before/web/tests/agent-orbit.test.js
++++ after/web/tests/agent-orbit.test.js
+@@ -1,6 +1,6 @@
+ import test from 'node:test';
+ import assert from 'node:assert/strict';
+-import {orbitGeometry,renderAgentOrbit,mountAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from '../src/agents/orbit.js';
++import {orbitGeometry,renderAgentOrbit,layoutAgentOrbit,mountAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from '../src/agents/orbit.js';
+ import {agentPortfolio,renderSourcingDesk} from '../src/cases/desk.js';
+ import {renderAgentBadge,badgeMetrics,badgeWork} from '../src/agents/badges.js';
+ 
+@@ -251,3 +251,24 @@
+   cleanup();assert.ok(observers.every(item=>item.disconnected));
+  }finally{for(const name of names){if(saved[name]===undefined)delete globalThis[name];else globalThis[name]=saved[name];}}
+ });
++
++test('right-side tools follow the actual roster rows after resize and reading-size changes',()=>{
++ const saved={document:globalThis.document,getComputedStyle:globalThis.getComputedStyle};
++ const styles=new Map(),nodes=Array.from({length:4},()=>({style:{values:{},setProperty(key,value){this.values[key]=value;}}}));
++ const board={dataset:{},style:{setProperty(){}},querySelector:()=>null,querySelectorAll:()=>nodes};
++ const entry={style:{setProperty:(key,value)=>styles.set(key,value)},getBoundingClientRect:()=>({top:100})};
++ let top=132,reading=0;
++ const viewport={clientWidth:836,dataset:{agentView:'roster'},querySelector:()=>board,closest:()=>entry,getBoundingClientRect:()=>({top})};
++ globalThis.document={documentElement:{}};
++ globalThis.getComputedStyle=()=>({getPropertyValue:()=>String(reading)});
++ try{
++  for(const [width,step,offset] of [[836,0,32],[637,4,45],[836,0,32]]){
++   viewport.clientWidth=width;reading=step;top=100+offset;layoutAgentOrbit(viewport);
++   const zoom=width/968,lead=Number.parseFloat(nodes[0].style.values['--node-y']),row=Number.parseFloat(nodes[1].style.values['--node-y']);
++   assert.equal(Number.parseFloat(styles.get('--team-lead-top')),offset+lead*zoom,'Search follows the Lead top including the section heading');
++   assert.equal(Number.parseFloat(styles.get('--team-row-gap')),(row-lead)*zoom,'Overview follows the lower row');
++  }
++  const rosterStyles=[...styles];viewport.dataset.agentView='workspace';top=400;layoutAgentOrbit(viewport);
++  assert.deepEqual([...styles],rosterStyles,'the full-width workspace does not overwrite roster offsets');
++ }finally{for(const [name,value]of Object.entries(saved)){if(value===undefined)delete globalThis[name];else globalThis[name]=value;}}
++});
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -11,7 +11,7 @@
+ | Commercial Intelligence | Offer analysis and deterministic comparison |
+ | Supplier Engagement & Negotiation | Controlled supplier questions and negotiation drafts |
+ 
+-The buyer can use any capability directly or explicitly delegate a finite case scope. A first message saves the goal and does not delegate. Failed/pending decision deduplication uses exact native sourcing inputs separately from the full control/permission basis: pause/resume alone cannot retry a failed decision, while admission and publication still recheck all current controls. New sourcing explicitly offers Lead preparation or independent specialist use. The approved Compact Signature canvas places the falcon beside a broad Lead, with Supplier Intelligence, Commercial Intelligence and Engagement aligned in one equal row below. Straight connectors share a lower rail. The full board is left aligned, with saved-record Search above Sourcing Overview in one compact 240px column that stays to the right at every desktop width. Its headings, inputs, actions and equal-size figures follow the selected theme. Open specialist workspaces retain full width and the original four compact tabs; destination geometry is recalculated before animated travel, and deferred resizing settles when motion ends. Search results hide the roster based on its displayed state, including after a specialist visit. Larger reading sizes spread the row within its bounds. It preserves the existing portraits, typography, theme treatments, motion and Quiet controls; Supplier Intelligence exposes separate Research and Qualification tabs, preserving case identity, drafts and old capability URLs. Current About uses `about-view.js`; the published historical `introduction.js` alias remains exact.
++The buyer can use any capability directly or explicitly delegate a finite case scope. A first message saves the goal and does not delegate. Failed/pending decision deduplication uses exact native sourcing inputs separately from the full control/permission basis: pause/resume alone cannot retry a failed decision, while admission and publication still recheck all current controls. New sourcing explicitly offers Lead preparation or independent specialist use. The approved Compact Signature canvas places the falcon beside a broad Lead, with Supplier Intelligence, Commercial Intelligence and Engagement aligned in one equal row below. Straight connectors share a lower rail. The full board is left aligned, with saved-record Search above Sourcing Overview in one compact 240px column that stays to the right at every desktop width. Search aligns with the Lead top and Overview with the lower specialist row using offsets from the existing canvas layout; resizing and reading-size changes retain that alignment without changing the specialist geometry. Muted headings, transparent inputs and quiet actions keep the tools secondary and follow the selected theme. Open specialist workspaces retain full width and the original four compact tabs; destination geometry is recalculated before animated travel, and deferred resizing settles when motion ends. Search results hide the roster based on its displayed state, including after a specialist visit. Larger reading sizes spread the row within its bounds. It preserves the existing portraits, typography, theme treatments, motion and Quiet controls; Supplier Intelligence exposes separate Research and Qualification tabs, preserving case identity, drafts and old capability URLs. Current About uses `about-view.js`; the published historical `introduction.js` alias remains exact.
+ 
+ `contracts/agent_roles.json` supplies backend ownership, task mappings and generated frontend labels. New model calls, documents, analyses and conversation rows use role contract v2 plus capability. Migration 035 retains old rows and rowids as v1; readers project their original identity without rewriting it. Unknown historical attribution stays unknown. Conversation identity and the 20-turn ceiling normalize by capability across both versions. Existing exact prompt-version/provider selectors remain capability based.
+ 
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -1,4 +1,10 @@
+ # Saqr implementation status
++
++## Subtle aligned tools · 30 October · frontend refinement
++
++The screenshot-approved specialist board is preserved: the falcon, broad Lead and three equal lower cards have identical bounds before and after this refinement at the same viewport. Search now starts level with the Lead, and Sourcing Overview starts level with the lower row. Their 240px right column keeps its existing width, with muted headings, smaller themed form text, transparent inputs and quieter actions. Alignment derives from the existing canvas geometry and resets for full-width search results. The [bounded record](history/governance/subtle-aligned-tools-2026-10-30/SCOPE.json) preserves the predecessor, exact diff and exclusions.
++
++Browser verification covers 1184/1200/1440px widths, dark appearance, larger text, keyboard help, specialist opening/return after resizing, and search/clear. Interaction checks use the isolated synthetic API; the existing 4310 dashboard is visually checked without changing its preferences or runtime authority. [Exact check results](history/governance/subtle-aligned-tools-2026-10-30/VERIFICATION.json).
+ 
+ ## Compact right column · 30 October · frontend refinement
+ 
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -4,7 +4,7 @@
+ 
+ This refactor is implemented in an isolated worktree, not activated on the served instance. No private runtime database was migrated. Master v2.9 and all exports remain exact.
+ 
+-The approved Compact Signature dashboard places the falcon beside the broad Lead and the three specialists in one row below. The team is left aligned, with compact Search and Sourcing Overview controls in a fixed right column across desktop widths. The controls follow the selected appearance and reading size; open specialist work retains its full reading width. Select any card to open its existing workspace; the four compact tabs retain direct switching and the return control restores the full layout. Appearance and Quiet motion still apply. This layout changes no case mode or delegated authority.
++The approved Compact Signature dashboard places the falcon beside the broad Lead and the three specialists in one row below. The team is left aligned, with compact Search and Sourcing Overview controls in a fixed right column across desktop widths. Search starts level with the Lead, and Overview starts level with the lower specialist row. Their quieter controls follow the selected appearance and reading size while the specialist arrangement stays unchanged; open specialist work retains its full reading width. Select any card to open its existing workspace; the four compact tabs retain direct switching and the return control restores the full layout. Appearance and Quiet motion still apply. This layout changes no case mode or delegated authority.
+ 
+ 1. Choose **Lead my case** or **Use a specialist** at New sourcing. Lead entry saves a request for review; it does not delegate. For an existing specialist case, use **Let the Lead coordinate → Use this case with the Lead** to review adoption of that same case. Settle native work and inputs first. Adoption retains specialist attachments without automatically selecting them as Brief inputs. The existing eight-document/forty-fact working-brief envelope remains; larger cases keep independent use. Supplier Intelligence has separate Research and Qualification tabs in the same case. Saving a task is not case delegation.
+ 2. To delegate, review the exact scope, permitted work, absolute deadline, maximum Lead decisions and maximum work items. Review the exact `lead_decision` and `lead_review` data/service permissions in Lead AI setup. A decision uses at most two accounted calls: one decision and, for new prose, one complete support review. Both stay within the original deadline. This grants no additional operating budget or supplier authority.

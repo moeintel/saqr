@@ -11,7 +11,7 @@ from saqr.controls.access import AccessService
 from saqr.controls.operations import timestamp
 
 
-def source_digest(repository, case_id):
+def source_material(repository, case_id):
     case=repository.require_case(case_id)
     fields={k:case.get(k) for k in ('id','title','description','category','jurisdiction','language','active_requirement_version','active_authority_version','mandate','completion')}
     records={}
@@ -22,6 +22,8 @@ def source_digest(repository, case_id):
         if table == 'documents':
             for document in records[table]:
                 document.pop('upload_request_key', None)  # Transport deduplication is not source material.
+                document.pop('role_contract_version', None)
+                document.pop('capability', None)
     from saqr.storage.working_brief import workspace
     if workspace(repository.database, case_id) is not None:
         tables = ['working_briefs','working_brief_versions','working_question_versions','working_decisions']
@@ -29,7 +31,12 @@ def source_digest(repository, case_id):
             tables.append('working_statements')
         for table in tables:
             records[table] = repository.database.fetch_all(f'SELECT * FROM {table} WHERE case_id=? ORDER BY rowid', (case_id,))
-    return json_digest({'case':fields,'records':records,'time_sensitive_context':repository.context_fingerprint(case_id)})
+    return {'case':fields,'records':records}
+
+
+def source_digest(repository, case_id):
+    return json_digest({**source_material(repository, case_id),
+                        'time_sensitive_context':repository.context_fingerprint(case_id)})
 
 
 class ProviderDataPermissions:

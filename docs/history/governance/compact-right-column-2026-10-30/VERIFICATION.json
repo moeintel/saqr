@@ -1,0 +1,25 @@
+{
+  "syntax": "passed",
+  "frontend_tests": 1023,
+  "focused_tests": 100,
+  "build": "passed",
+  "protected_bytes_unchanged": 180,
+  "native_checks": [
+    "1184px preview and 1200/1440px desktop right-column placement",
+    "Dark and larger text",
+    "Aligned metric baselines and shared control edges",
+    "Keyboard contextual help",
+    "Animated specialist open/return after viewport resize, with bounds verified",
+    "Search results and clear after specialist visit",
+    "Current 4310 empty dashboard visually verified and refreshed"
+  ],
+  "errors": [],
+  "failed_browser_requests": [],
+  "source_delivery": "Existing 4310 serves the worktree assets; observed source CSS hash match and updated UI without restarting it.",
+  "test_runtime": "4327 uses synthetic data with external socket connections disabled; temporary server stopped after QA.",
+  "backend_tests": "not rerun; frontend-only changes",
+  "limits": [
+    "No mobile/tablet support added",
+    "Software and visual checks do not establish research quality or operating authority"
+  ]
+}

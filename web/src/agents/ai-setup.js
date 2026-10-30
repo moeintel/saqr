@@ -7,7 +7,7 @@ export function renderAiSetup(status, title) {
   return `<header class="ai-setup-heading"><div><small>THIS CASE</small><h2 id="ai-setup-title" tabindex="-1">AI setup</h2><p>${e(title)}</p></div><button type="button" class="text-button" data-ai-close>← Back to work</button></header>
     <p class="ai-setup-summary">${status?.can_send?'Local setup checks passed. Checking setup does not contact the receiving service.':'Resolve the items below before sending. Your draft and saved work are kept.'}</p>
     <ol class="ai-setup-checks">${(status?.blockers||[]).map(b=>`<li><strong>${e(b.title)}</strong><p>${e(b.detail)}</p>${destinations[b.action]?`<button type="button" class="text-button" data-ai-destination="${b.action}">${destinations[b.action]} →</button>`:''}</li>`).join('')}</ol>
-    ${review?`<dl class="ai-setup-recipient"><div><dt>Receiving service</dt><dd>${e(review.provider)}</dd></div><div><dt>Model</dt><dd>${e(review.model)}</dd></div><div><dt>Use</dt><dd>${review.task==='research_intake'?'Interpret this case’s research request':review.task==='intake'?'Prepare this case’s working brief':'Reply to conversations in this case'}</dd></div></dl>`:''}
+    ${review?`<dl class="ai-setup-recipient"><div><dt>Receiving service</dt><dd>${e(review.provider)}</dd></div><div><dt>Model</dt><dd>${e(review.model)}</dd></div><div><dt>Use</dt><dd>${review.task==='lead_decision'?'Reason about the case and review every material statement (up to two accounted calls per decision)':review.task==='research_intake'?'Interpret this case’s research request':review.task==='intake'?'Prepare this case’s working brief':'Reply to conversations in this case'}</dd></div></dl>`:''}
     ${needsPermission&&review?.can_approve?`<form id="ai-permission-form"><h3>Approve this case’s current data</h3><p>The request can include the purchasing need, current requirements, supplier and offer records, evidence, document details and conversation. Review the data and the provider’s terms before approving.</p><p>Approval is limited to the receiving service and use above. Changed case data, expiry or revoked access requires a new review. This does not increase spending limits or start AI work.</p><label>Approval duration<select name="hours"><option value="1">1 hour</option><option value="8">8 hours</option><option value="24">24 hours</option></select></label><label>What data and use have you reviewed?<textarea name="reason" required minlength="30" maxlength="2000" rows="3" placeholder="Record the data, purpose and provider terms you reviewed."></textarea></label><label class="ai-setup-consent"><input name="terms" type="checkbox" required>I have authority to approve this data and have reviewed the receiving service’s terms for this use.</label><button type="submit" class="button button-primary">Approve this use only</button></form>`:needsPermission?'<p class="ai-setup-owner">A Data Owner with access to this case must record this approval. Your current account cannot approve it.</p>':''}
     <p class="form-error" role="alert" hidden></p><footer><button type="button" class="text-button" data-ai-refresh>Check again</button><span>Nothing is sent or resumed automatically.</span></footer>`;
 }
@@ -62,7 +62,7 @@ export function bindAiSetup({api, getCase, getTask, getViewVersion=()=>null, ref
     try{
       const data=await api.getCase(id);
       if(!current())return;
-      const status=task==='research_intake'?data.research_assistance:task==='intake'?data.brief_assistance:data.ai_assistance;
+      const status=task==='lead_decision'?data.lead_assistance:task==='research_intake'?data.research_assistance:task==='intake'?data.brief_assistance:data.ai_assistance;
       if(!status)throw new Error('AI setup checks are not available from this server yet. The updated API must be loaded before sending.');
       const draft=captureDraft()||formDraft;caseId=id;review=status.permission_review;
       view.innerHTML=renderAiSetup(status,data.title);
@@ -99,7 +99,7 @@ export function bindAiSetup({api, getCase, getTask, getViewVersion=()=>null, ref
     if(!form.reportValidity())return;
     busy=true;const controls=[...view.querySelectorAll('input,select,textarea,button')];controls.forEach(n=>n.disabled=true);
     try{
-      await api.approveProviderData(id,{tasks:[approvedReview.task],hours:Number(fields.get('hours')),reason:fields.get('reason').trim(),terms_confirmed:fields.get('terms')==='on',expected_source_digest:approvedReview.source_digest,expected_provider_binding:approvedReview.provider_binding});
+      await api.approveProviderData(id,{tasks:approvedReview.tasks||[approvedReview.task],hours:Number(fields.get('hours')),reason:fields.get('reason').trim(),terms_confirmed:fields.get('terms')==='on',expected_source_digest:approvedReview.source_digest,expected_provider_binding:approvedReview.provider_binding});
       if(!disposed&&getCase()?.id===id&&selectedTask()===task&&getViewVersion()===version){returnToWork(false);await refresh();}
     }catch(error){if(!disposed&&getCase()?.id===id&&selectedTask()===task&&getViewVersion()===version)fail(error);}finally{busy=false;controls.forEach(n=>n.disabled=false);}
   });

@@ -63,6 +63,8 @@ def _save(flow,case_id,u,*,status=None,reason=None,pending=None):
         token=getattr(flow,'_unified_coordinator_token',None)
         if token and (state.get('_unified_coordinator') or {}).get('token')!=token:return False
         if row['status'] not in {'queued','running'}:return False
+        from saqr.workflows.coordination import guard_research
+        guard_research(flow.database, case_id, state, c)
         state['unified']=u
         if pending is not None:
             state['pending']=pending;state['order'].update(stage='search_local',receipt_current=False);state['review']=None

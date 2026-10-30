@@ -2,18 +2,19 @@
 
 from __future__ import annotations
 
+from saqr.contracts.roles import ROLE_GUIDANCE_LABELS
+
 from typing import Any
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime
 import hashlib
 import re
 
+from saqr.contracts.roles import OWNERS, TASK_CAPABILITIES
 from saqr.agents.commercial_comparison import compare
 from saqr.agents.sourcing_brief import prepare_brief
 from saqr.agents.qualification import qualification_row
-from saqr.agents.outreach_negotiation import draft_clarification, draft_rfq
-from saqr.integrations.search.replay import DisabledSearchAdapter
 from saqr.integrations.search.owned_index import configured_discovery
-from saqr.workflows.market_research import ResearchFlow, research_view
+from saqr.workflows.market_research import ResearchFlow
 from saqr.model_service.service import (
     ModelRequest,
     ModelUnavailable,
@@ -23,7 +24,7 @@ from saqr.model_service.service import (
 )
 from saqr.controls.mandate import validate_action
 from saqr.workflows.actions import record_action
-from saqr.workflows.outbox import stage_message, deliver_pending
+from saqr.workflows.outbox import stage_message
 from saqr.context.assessment import assess_context
 from saqr.context.builder import build_current_context
 from saqr.context.controller import select_response
@@ -57,7 +58,7 @@ class CaseFlow:
     def research(self):
         return ResearchFlow(self.repository, self.model, self.search)
 
-    def generate_draft(self, case_id: str, payload: dict[str, Any]) -> dict[str, Any]:
+    def generate_draft(self, case_id: str, payload: dict[str, Any], *, _guard=None, _deadline=None) -> dict[str, Any]:
         """Create narrative only. No requirement, evidence, quote or message is modified."""
         case = self.repository.require_case(case_id)
         from saqr.storage.working_brief import workspace, full_context_fingerprint, require_goal_open
@@ -67,11 +68,11 @@ class CaseFlow:
             raise ValueError("Stopped cases cannot generate drafts")
         surface, supplier_id = payload["surface"], payload.get("supplier_id")
         roles = {
-            "brief": "Sourcing Brief Agent",
-            "rfq": "Outreach & Negotiation Agent",
-            "assessment": "Qualification Agent",
-            "clarification": "Outreach & Negotiation Agent",
-            "decision": "Commercial Intelligence Agent",
+            "brief": ROLE_GUIDANCE_LABELS['brief'],
+            "rfq": ROLE_GUIDANCE_LABELS['outreach'],
+            "assessment": ROLE_GUIDANCE_LABELS['qualification'],
+            "clarification": ROLE_GUIDANCE_LABELS['outreach'],
+            "decision": ROLE_GUIDANCE_LABELS['comparison'],
         }
         if surface in {"rfq", "assessment", "clarification"} and not supplier_id:
             raise ValueError("Choose a supplier for this draft")
@@ -126,6 +127,8 @@ class CaseFlow:
         draft_id, now = new_id("draft"), utc_now()
         execution_owner_id = self.model.execution_owner_id
         with self.repository.database.transaction() as connection:
+            if _guard:
+                _guard(connection)
             if goal_mode:
                 require_goal_open(self.repository, case_id, connection)
                 if full_context_fingerprint(self.repository, case_id) != goal_basis:
@@ -166,7 +169,7 @@ class CaseFlow:
         )
         request = ModelRequest(
             task=surface,
-            agent={'brief':'brief','rfq':'outreach','assessment':'qualification','clarification':'outreach','decision':'comparison'}[surface],
+            agent=OWNERS[TASK_CAPABILITIES[surface]], capability=TASK_CAPABILITIES[surface],
             retry_of=payload.get('retry_of'),
             case_id=case_id,
             prompt_version="sourcing-narrative-v3-rfq-role" if surface == "rfq" else "sourcing-narrative-v2-bounded",
@@ -182,6 +185,14 @@ class CaseFlow:
         )
         response = None
         try:
+            if _guard:
+                with self.repository.database.read_snapshot() as connection:
+                    _guard(connection)
+            if _deadline:
+                from dataclasses import replace
+                remaining = (datetime.fromisoformat(_deadline) - datetime.now(UTC)).total_seconds()
+                if remaining <= 0: raise ValueError('The original delegation deadline expired before draft dispatch')
+                request = replace(request, timeout_seconds=min(request.timeout_seconds or 60, remaining))
             response = self.model.complete(request, operation_key=draft_id)
             body = (
                 response.content.get("text")
@@ -206,6 +217,7 @@ class CaseFlow:
             metadata = model_attribution(response)
             if goal_mode:
                 with self.repository.database.transaction() as connection:
+                    if _guard: _guard(connection)
                     require_goal_open(self.repository, case_id, connection)
                     if full_context_fingerprint(self.repository, case_id) != goal_basis:
                         raise ValueError('Case inputs or controls changed; late draft was not published')
@@ -342,7 +354,7 @@ class CaseFlow:
             )
         )
         model_request = ModelRequest(
-            task="intake", agent="brief", requested_by=requested_by,
+            task="intake", agent="lead", capability="brief", requested_by=requested_by,
             prompt=prompt,
             response_schema=schema,
             prompt_version="sourcing-intake-v3",
@@ -384,7 +396,7 @@ class CaseFlow:
             }
         except Exception as exc:
             fallback['notice'] += f" Reason: {str(exc)[:800]}"
-            self.model.record_outcome(None, {**(model_attribution(response) if response else getattr(exc, 'attribution', {})), 'provider': response.provider if response else type(self.model).__name__, 'model_id': response.model_id if response else getattr(self.model, 'model_id', 'not_configured'), 'prompt_version': model_request.prompt_version, 'requested_by': requested_by, 'task': 'intake', 'agent': 'brief'}, 'failed', str(exc))
+            self.model.record_outcome(None, {**(model_attribution(response) if response else getattr(exc, 'attribution', {})), 'provider': response.provider if response else type(self.model).__name__, 'model_id': response.model_id if response else getattr(self.model, 'model_id', 'not_configured'), 'prompt_version': model_request.prompt_version, 'requested_by': requested_by, 'task': 'intake', 'agent': 'lead', 'capability': 'brief', 'role_contract_version': 2}, 'failed', str(exc))
             if not isinstance(exc, (ModelUnavailable, ValueError, TypeError, KeyError)):
                 raise
             return fallback
@@ -409,6 +421,7 @@ class CaseFlow:
             requirements=requirements,
             unresolved=unresolved,
             entry_agent=request.get("entry_agent"),
+            entry_capability=request.get("entry_capability"),
             auto_title=request.get("auto_title", False),
         )
 
@@ -580,7 +593,7 @@ class CaseFlow:
             "intervention_id": intervention_id,
         }
 
-    def qualify_case(self, case_id: str) -> dict[str, Any]:
+    def qualify_case(self, case_id: str, *, _guard=None) -> dict[str, Any]:
         view = self.repository.get_case_view(case_id)
         if view["status"] == "stopped":
             raise ValueError("Stopped cases cannot be assessed")
@@ -590,10 +603,10 @@ class CaseFlow:
         quotes = self.repository.latest_quotations(case_id)
         rows = [qualification_row(requirements, supplier, view["evidence"],
             next((q for q in quotes if q["supplier_id"] == supplier["id"]), None)) for supplier in view["suppliers"]]
-        self.repository.record_qualification(case_id, rows, view["context_fingerprint"])
-        return {"role": "Qualification Agent", "assessments": rows, "context_fingerprint": view["context_fingerprint"]}
+        self.repository.record_qualification(case_id, rows, view["context_fingerprint"], _guard=_guard)
+        return {"role": ROLE_GUIDANCE_LABELS['qualification'], "assessments": rows, "context_fingerprint": view["context_fingerprint"]}
 
-    def compare_case(self, case_id: str) -> dict[str, Any]:
+    def compare_case(self, case_id: str, *, _guard=None) -> dict[str, Any]:
         fingerprint = self.repository.context_fingerprint(case_id)
         view = self.repository.get_case_view(case_id)
         if view["status"] == "stopped":
@@ -638,17 +651,19 @@ class CaseFlow:
             comparison=result["comparison"],
             evidence_version=evidence_version,
             expected_fingerprint=fingerprint,
+            _guard=_guard,
         )
-        self._persist_conditions(case_id, result["comparison"], fingerprint)
+        self._persist_conditions(case_id, result["comparison"], fingerprint, _guard=_guard)
         return {
             **result,
             "package_id": package_id,
             "context_fingerprint": fingerprint,
         }
 
-    def _persist_conditions(self, case_id: str, rows: list[dict[str, Any]], fingerprint: str) -> None:
+    def _persist_conditions(self, case_id: str, rows: list[dict[str, Any]], fingerprint: str, *, _guard=None) -> None:
         now = utc_now()
         with self.repository.database.transaction() as connection:
+            if _guard: _guard(connection)
             if self.repository.context_fingerprint(case_id) != fingerprint:
                 raise ValueError("Case changed while saving supplier conditions. Check again.")
             connection.execute(
@@ -762,7 +777,7 @@ class CaseFlow:
             case_id=case_id,
             supplier_id=supplier_id,
             action_type=action_type,
-            actor_role="Outreach & Negotiation Agent",
+            actor_role=ROLE_GUIDANCE_LABELS['outreach'],
             input_data={"subject": subject, "body": body},
             authority_check=authority.reason,
             idempotency_key=key,
@@ -786,328 +801,8 @@ class CaseFlow:
         return key
 
     def advance(self, case_id: str) -> dict[str, Any]:
-        from saqr.storage.working_brief import workspace
-        if workspace(self.repository.database, case_id):
-            from saqr.workflows.goal_runner import GoalRunner
-            return GoalRunner(self).advance(case_id)
-        from saqr.controls.operations import RuntimeControl, actor_for, acting_as
-        runtime=RuntimeControl(self.repository.database)
-        if runtime.control()['state']!='accepting':return {'status':'draining'}
-        row=self.repository.database.fetch_one('SELECT * FROM case_runs WHERE case_id=?',(case_id,))
-        if not row:return {'status':'not_running'}
-        if self.repository.require_case(case_id)['status']=='stopped':
-            if row['queue_operation_id']:runtime.finish(row['queue_operation_id'],state='cancelled',units=0)
-            return {'status':'not_running'}
-        if not row['requested_by'] and self.repository.require_case(case_id)['data_label']!='development_fixture':
-            return {'status':'needs_review','reason':'Requeue with a current requesting account; historical ownership is unknown'}
-        try:actor=actor_for(self.repository,case_id,row['requested_by'])
-        except (ValueError,PermissionError,KeyError):
-            return {'status':'needs_review','reason':'The requesting account or current case permission needs review'}
-        with acting_as(actor):
-            return self._advance(case_id)
-
-    def _advance(self, case_id: str) -> dict[str, Any]:
-        """Resume a bounded run from persisted records. Waiting never holds a process open."""
-        now = datetime.now(UTC)
-        token = new_id("lease")
-        with self.repository.database.transaction() as connection:
-            from saqr.controls.operations import RuntimeControl,timestamp as observation_time
-            RuntimeControl(self.repository.database).require_accepting(connection)
-            row = connection.execute(
-                "SELECT * FROM case_runs WHERE case_id=?", (case_id,)
-            ).fetchone()
-            if not row or row["status"] == "stopped":
-                return {"status": "not_running"}
-            if row["lease_until"] and row["lease_until"] > now.isoformat():
-                return {"status": "already_running"}
-            if row["status"] in {"complete", "needs_buyer", "blocked"}:
-                return {"status": row["status"]}
-            if (
-                row["status"] == "waiting"
-                and row["next_due_at"]
-                and row["next_due_at"] > now.isoformat()
-            ):
-                return {"status": "waiting"}
-            state = read_json(row["state_json"], {})
-            steps = read_json(row["steps_json"], {})
-            connection.execute("UPDATE operation_spans SET finished_at=?,outcome='completed' WHERE case_id=? AND stage='external_wait' AND finished_at IS NULL",(observation_time(),case_id))
-            connection.execute(
-                "UPDATE case_runs SET status='running',lease_token=?,lease_until=?,updated_at=? WHERE case_id=?",
-                (token, (now + timedelta(minutes=5)).isoformat(), utc_now(), case_id),
-            )
-            if row['queue_operation_id']:
-                connection.execute("UPDATE runtime_operations SET state='completed',finished_at=? WHERE id=? AND state='queued'",(utc_now(),row['queue_operation_id']))
-                connection.execute("UPDATE operation_spans SET finished_at=?,outcome='completed' WHERE operation_key=? AND stage='queue' AND finished_at IS NULL",(observation_time(),row['queue_operation_id']))
-            from saqr.controls.operations import timestamp
-            span_id=new_id('span')
-            connection.execute("INSERT INTO operation_spans(id,case_id,operation_key,stage,started_at) VALUES (?,?,?,'workflow',?)",(span_id,case_id,token,timestamp()))
-
-        def progress(stage, status, reason, due=None, *, handoff_from=None):
-            steps[stage] = {"status": status, "detail": reason}
-            timestamp = utc_now()
-            with self.repository.database.transaction() as connection:
-                changed = connection.execute(
-                    """UPDATE case_runs SET stage=?,status=?,reason=?,state_json=?,steps_json=?,
-                    next_due_at=?,lease_until=?,lease_token=?,updated_at=? WHERE case_id=? AND lease_token=?""",
-                    (
-                        stage,
-                        status,
-                        reason,
-                        json_text(state),
-                        json_text(steps),
-                        due,
-                        (now + timedelta(minutes=5)).isoformat()
-                        if status == "running"
-                        else None,
-                        token if status == "running" else None,
-                        timestamp,
-                        case_id,
-                        token,
-                    ),
-                ).rowcount
-                if changed:
-                    if status=='waiting':
-                        connection.execute("INSERT OR IGNORE INTO operation_spans(id,case_id,operation_key,stage,started_at) VALUES (?,?,?,'external_wait',?)",(new_id('span'),case_id,token,observation_time()))
-                    if handoff_from:
-                        version = connection.execute("SELECT active_requirement_version FROM cases WHERE id=?", (case_id,)).fetchone()[0]
-                        self.repository.record_agent_entry(connection, case_id, stage, "workflow_handoff", source_agent=handoff_from, reference=f"pipeline:{handoff_from}:{stage}:v{version}", requirement_version=version)
-                    case_status = {
-                        "running": "active",
-                        "queued": "active",
-                        "waiting": "waiting",
-                        "blocked": "needs_buyer",
-                        "needs_buyer": "needs_buyer",
-                        "complete": "decision_ready",
-                    }[status]
-                    connection.execute(
-                        "UPDATE cases SET status=?,phase=?,updated_at=? WHERE id=? AND status!='stopped'",
-                        (
-                            case_status,
-                            "discovery" if stage == "research" else stage,
-                            timestamp,
-                            case_id,
-                        ),
-                    )
-                    self.repository._audit(
-                        connection,
-                        case_id,
-                        "workflow",
-                        "case_progress",
-                        {"stage": stage, "status": status, "reason": reason},
-                    )
-            return {"status": status, "stage": stage, "reason": reason}
-
-        try:
-            view = self.repository.get_case_view(case_id)
-            if view["status"] == "stopped":
-                return {"status": "stopped"}
-            requirements = view["requirements"]["requirements"]
-            questions = [
-                q
-                for q in view["questions"]
-                if q["status"] == "open" and not q["supplier_id"]
-            ]
-            if questions or not requirements:
-                return progress(
-                    "brief",
-                    "needs_buyer",
-                    "Review the structured brief and answer its material questions before supplier action.",
-                )
-            progress("brief", "running", "Current buyer requirements are available.")
-            steps["brief"]["status"] = "complete"
-            if not isinstance(self.search, DisabledSearchAdapter):
-                investigation = research_view(self.repository, case_id)
-                if not investigation or investigation['is_stale']:
-                    investigation = self.research.start(case_id, {
-                        'goal': view['description'], 'location': view['jurisdiction'], 'depth': 'standard',
-                        'request_key': f"flow-research-v{view['active_requirement_version']}",
-                        'max_requests': investigation['state']['limits']['max_requests'] if investigation else 12,
-                        'minutes': 5,
-                    })
-                if investigation['status'] in {'queued', 'running'}:
-                    self.research.step(case_id)
-                    return progress('research', 'waiting', 'Supplier investigation continues in its saved workspace.', (datetime.now(UTC) + timedelta(seconds=1)).isoformat(), handoff_from='brief')
-                if investigation['status'] != 'ready_for_qualification':
-                    return progress('research', 'needs_buyer', investigation.get('reason', 'Review incomplete supplier research.'), handoff_from='brief')
-                for candidate in investigation['state']['candidates']:
-                    self.research.save_candidate(case_id, expected_review_fingerprint=investigation['state'].get('review_fingerprint'), **{key: candidate[key] for key in ('source_id', 'name', 'website', 'passage')})
-                view = self.repository.get_case_view(case_id)
-                steps['research'] = {'status': 'complete', 'detail': 'The saved investigation established source-linked candidates and documented coverage and open questions. Qualification remains separate.'}
-            else:
-                investigation = research_view(self.repository, case_id)
-                if not investigation or investigation['is_stale']:
-                    investigation = self.research.start(case_id, {
-                        'goal': view['description'], 'location': view['jurisdiction'], 'depth': 'standard',
-                        'request_key': f"flow-records-v{view['active_requirement_version']}",
-                        'max_requests': investigation['state']['limits']['max_requests'] if investigation else 12,
-                        'minutes': 5,
-                    })
-                if not view['suppliers']:
-                    return progress('research', 'blocked', 'Live search is not connected. Add permitted supplier candidates and their sources, or connect research, to continue.', handoff_from='brief')
-                steps['research'] = {'status': 'complete', 'detail': 'Internal record review only. Continuing with supplied candidates; external research, wider market coverage and current suitability remain unconfirmed.'}
-            progress(
-                "qualification",
-                "running",
-                "Checking mandatory requirements against current supplier evidence.",
-                handoff_from="research",
-            )
-            self.qualify_case(case_id)
-            steps["qualification"] = {
-                "status": "complete",
-                "detail": "Mandatory gates evaluated. Unsupported terms remain unknown.",
-            }
-            comparison_authority = validate_action(
-                action_type="compare_offers", mandate=view["mandate"]
-            )
-            if not comparison_authority.allowed:
-                return progress(
-                    "comparison", "needs_buyer", comparison_authority.reason, handoff_from="qualification"
-                )
-            outcome = self.compare_case(case_id)
-            steps["comparison"] = {
-                "status": "complete"
-                if outcome["status"] == "decision_ready"
-                else "incomplete",
-                "detail": outcome["recommendation"]["reason"],
-            }
-            progress(
-                "outreach", "running", "Preparing the next permitted supplier action.", handoff_from="qualification"
-            )
-            waits = state.setdefault("waiting", {})
-            due_dates = []
-            exceptions = []
-            for supplier in view["suppliers"]:
-                if (
-                    self.repository.context_fingerprint(case_id)
-                    != outcome["context_fingerprint"]
-                ):
-                    return progress(
-                        "qualification",
-                        "queued",
-                        "Case inputs changed during this run. Rechecking the current versions.",
-                        handoff_from="outreach",
-                    )
-                row = next(
-                    r
-                    for r in outcome["comparison"]
-                    if r["supplier_id"] == supplier["id"]
-                )
-                unreviewed = self.repository.database.fetch_one(
-                    "SELECT id FROM messages WHERE case_id=? AND supplier_id=? AND direction='inbound' AND status='needs_review' LIMIT 1",
-                    (case_id, supplier["id"]),
-                )
-                if unreviewed:
-                    exceptions.append(
-                        f"{supplier['name']}: review the received reply and record its quotation/claims."
-                    )
-                    continue
-                if row["eligible"]:
-                    waits.pop(supplier["id"], None)
-                    continue
-                fingerprint = self.repository.context_fingerprint(
-                    case_id, supplier["id"]
-                )
-                wait = waits.get(supplier["id"])
-                if wait and wait["fingerprint"] == fingerprint:
-                    if wait["due"] > now.isoformat():
-                        due_dates.append(wait["due"])
-                        continue
-                    action_type = "follow_up"
-                    followups = wait.get("followups", 0) + 1
-                else:
-                    action_type = (
-                        "clarify_terms" if row["quote_revision"] else "sandbox_send"
-                    )
-                    followups = 0
-                missing = list(
-                    dict.fromkeys(
-                        row["unknowns"]
-                        + [
-                            gate["explanation"]
-                            for gate in row["gates"]
-                            if gate["status"] != "pass"
-                        ]
-                    )
-                )
-                # Templates use the authoritative requirements. No model-generated terms are dispatched.
-                current_case = {
-                    **view,
-                    "title": f"Sourcing case {case_id[-6:]} · requirements v{view['active_requirement_version']}",
-                }
-                draft = (
-                    draft_clarification(current_case, supplier, missing)
-                    if row["quote_revision"]
-                    else draft_rfq(current_case, supplier, requirements)
-                )
-                if action_type == "follow_up":
-                    draft["subject"] = "Follow-up — " + draft["subject"]
-                key = f"{case_id}:{supplier['id']}:{action_type}:{fingerprint[:16]}:{followups}"
-                try:
-                    self.queue_message(
-                        case_id,
-                        supplier["id"],
-                        action_type=action_type,
-                        subject=draft["subject"],
-                        body=draft["body"],
-                        intent_key=key,
-                        expected_context=fingerprint,
-                    )
-                except (PermissionError, ValueError) as exc:
-                    exceptions.append(f"{supplier['name']}: {exc}")
-                    continue
-                due = (now + timedelta(hours=24)).isoformat()
-                waits[supplier["id"]] = {
-                    "fingerprint": fingerprint,
-                    "intent_key": key,
-                    "due": due,
-                    "followups": followups,
-                }
-                due_dates.append(due)
-            if self.mailbox:
-                deliver_pending(self.repository, self.mailbox)
-            uncertain = self.repository.database.fetch_all(
-                "SELECT id FROM outbox WHERE case_id=? AND status='uncertain'",
-                (case_id,),
-            )
-            if uncertain:
-                return progress(
-                    "outreach",
-                    "blocked",
-                    "A delivery outcome is uncertain. Reconcile it before any retry.",
-                )
-            if exceptions:
-                return progress("outreach", "needs_buyer", " ".join(exceptions))
-            if due_dates:
-                return progress(
-                    "outreach",
-                    "waiting",
-                    "Routine correspondence is recorded in the sandbox. Waiting for supplier replies; follow-ups are bounded by the mandate.",
-                    min(due_dates),
-                )
-            if outcome["status"] == "decision_ready":
-                steps["outreach"] = {
-                    "status": "complete",
-                    "detail": "No additional supplier action is required by the current gates.",
-                }
-                return progress(
-                    "comparison",
-                    "complete",
-                    "The current decision package is ready for the buyer. No purchase is authorized.",
-                    handoff_from="outreach",
-                )
-            return progress(
-                "comparison", "needs_buyer", outcome["recommendation"]["reason"], handoff_from="outreach"
-            )
-        except Exception as exc:
-            return progress(
-                "outreach",
-                "blocked",
-                f"The run stopped safely: {type(exc).__name__}. Review the case activity before continuing.",
-            )
-        finally:
-            from saqr.controls.operations import end_span
-            saved=self.repository.database.fetch_one('SELECT status FROM case_runs WHERE case_id=?',(case_id,))
-            end_span(self.repository,span_id,'failed' if saved['status']=='blocked' else 'interrupted' if saved['status']=='running' else 'completed')
+        from saqr.workflows.goal_runner import GoalRunner
+        return GoalRunner(self).advance(case_id)
 
     def create_development_scenario(self) -> str:
         """Create the documented illustrative case as labelled replay data."""

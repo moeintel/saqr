@@ -180,7 +180,7 @@ def test_independent_research_is_visible_in_command_filters_and_model_trace(repo
     assert len(calls) == 1 and calls[0]["origin"] == "market_research"
     repository.database.execute("UPDATE market_research SET lease_until='2099-01-01T00:00:00+00:00' WHERE case_id=?", (case,))
     running = repository.portfolio(data_class="fixture", case_id=case)["items"][0]
-    assert running["execution"]["confirmed_executing_role"] == "Market Research Agent"
+    assert running["execution"]["confirmed_executing_role"] == "Supplier Intelligence"
     repository.stop_case(case, "Stop fixture research")
     stopped = repository.portfolio(data_class="fixture", case_id=case)["items"][0]
     assert stopped["execution"]["state"] == "stopped"

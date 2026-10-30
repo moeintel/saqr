@@ -1,0 +1,42 @@
+{
+  "status": "complete",
+  "request": "they should be more alighned and always on right side of the sorucing spacialist and smaller and theme aligned",
+  "before": "300px tools column only above a 1080px content breakpoint; larger uppercase headings and figures, fixed-colour search controls.",
+  "after": "240px tools column stays beside the full specialist board at desktop widths; aligned edges and figures, smaller themed typography, inputs and actions. Open specialist work and search results keep full reading width.",
+  "necessary_repair": "Resize verification exposed stale roster scale after the animated return from a wider workspace. Shared layout is now calculated before destination measurement, on settled canvas changes and after deferred resizing.",
+  "copy_sync": "Removed the obsolete word below from first-visit specialist guidance.",
+  "required_sync": [
+    "native CSS",
+    "shared canvas geometry and transition layout",
+    "focused regression test and existing transition harness",
+    "current architecture/status/runbook"
+  ],
+  "unchanged": [
+    "four roles and five independent capabilities",
+    "native badge set, portraits and connector animation",
+    "case state and workflow",
+    "backend permissions and runtime state",
+    "protected sources and test contracts"
+  ],
+  "excluded": [
+    "new features",
+    "proposal or brand revision",
+    "private runtime data snapshots",
+    "service restart of 4310",
+    "supplier/model/collection actions",
+    "PDF exports",
+    "commit/push/deployment"
+  ],
+  "files": [
+    "web/src/workspace-appearance.css",
+    "web/src/agents/orbit.js",
+    "web/src/cases/desk.js",
+    "web/tests/agent-orbit.test.js",
+    "docs/architecture.md",
+    "docs/implementation-status.md",
+    "docs/runbook.md",
+    "web/src/app.js",
+    "web/tests/inline-agent-panel.test.js",
+    "web/tests/agent-badges.test.js"
+  ]
+}

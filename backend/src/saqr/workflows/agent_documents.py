@@ -7,11 +7,8 @@ from saqr.language.extraction.commercial import extract_offer
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
 from saqr.storage.repository import new_id
 
-ROLES = {
-    'brief':'Sourcing Brief Agent', 'research':'Market Research Agent',
-    'qualification':'Qualification Agent', 'outreach':'Outreach & Negotiation Agent',
-    'comparison':'Commercial Intelligence Agent',
-}
+from saqr.contracts.roles import ROLE_GUIDANCE_LABELS as ROLES, VERSION, OWNERS, capability_of, entry_capability, project
+
 
 
 def get_analysis(repository, case_id, analysis_id):
@@ -22,7 +19,7 @@ def get_analysis(repository, case_id, analysis_id):
     row['body'] = read_json(row.pop('body_json'))
     row['model'] = read_json(row.pop('model_json'))
     row['is_stale'] = row['context_fingerprint'] != repository.context_fingerprint(case_id)
-    return row
+    return project(row)
 
 
 def _reserve_analysis_request(repository, case_id, agent, supplier_id, document_id, request_key, fingerprint, input_fingerprint):
@@ -31,9 +28,9 @@ def _reserve_analysis_request(repository, case_id, agent, supplier_id, document_
         reserved = connection.execute('SELECT status,input_fingerprint FROM agent_analysis_requests WHERE case_id=? AND request_key=?', (case_id, request_key)).fetchone()
         if reserved and reserved['input_fingerprint'] != input_fingerprint:
             raise ValueError('Request key was already used for different agent inputs')
-        prior = connection.execute('SELECT id,agent,document_id,supplier_id FROM agent_analyses WHERE case_id=? AND request_key=?', (case_id, request_key)).fetchone()
+        prior = connection.execute('SELECT * FROM agent_analyses WHERE case_id=? AND request_key=?', (case_id, request_key)).fetchone()
         if prior:
-            if prior['agent'] != agent or prior['document_id'] != document_id or prior['supplier_id'] != supplier_id:
+            if capability_of(prior) != agent or prior['document_id'] != document_id or prior['supplier_id'] != supplier_id:
                 raise ValueError('Request key was already used for different agent inputs')
             return prior['id']
         if reserved:
@@ -48,6 +45,7 @@ def _reserve_analysis_request(repository, case_id, agent, supplier_id, document_
 
 
 def analyse_document(repository, model, case_id, agent, payload):
+    agent = entry_capability(agent, payload.get('capability'))
     if agent != 'comparison':
         raise ValueError('Offer analysis belongs to Commercial Intelligence; use the other agents for their own jobs')
     case = repository.require_case(case_id)
@@ -68,9 +66,9 @@ def analyse_document(repository, model, case_id, agent, payload):
     reserved = repository.database.fetch_one('SELECT input_fingerprint FROM agent_analysis_requests WHERE case_id=? AND request_key=?', (case_id, payload['request_key']))
     if reserved and reserved['input_fingerprint'] != input_fingerprint:
         raise ValueError('Request key was already used for different agent inputs')
-    prior = repository.database.fetch_one('SELECT id,agent,document_id,supplier_id FROM agent_analyses WHERE case_id=? AND request_key=?',(case_id,payload['request_key']))
+    prior = repository.database.fetch_one('SELECT * FROM agent_analyses WHERE case_id=? AND request_key=?',(case_id,payload['request_key']))
     if prior:
-        if prior['agent'] != agent or prior['document_id'] != document['id'] or prior['supplier_id'] != supplier_id:
+        if capability_of(prior) != agent or prior['document_id'] != document['id'] or prior['supplier_id'] != supplier_id:
             raise ValueError('Request key was already used for different agent inputs')
         return get_analysis(repository,case_id,prior['id'])
     pages = read_json(document['pages_json'],[])
@@ -109,14 +107,14 @@ def analyse_document(repository, model, case_id, agent, payload):
         with repository.database.transaction() as connection:
             if connection.execute('SELECT status FROM cases WHERE id=?',(case_id,)).fetchone()[0] == 'stopped' or fingerprint != repository.context_fingerprint(case_id):
                 raise ValueError('Case changed during analysis. Run the agent with current inputs.')
-            existing = connection.execute('SELECT id,agent,document_id,supplier_id FROM agent_analyses WHERE case_id=? AND request_key=?',(case_id,payload['request_key'])).fetchone()
+            existing = connection.execute('SELECT * FROM agent_analyses WHERE case_id=? AND request_key=?',(case_id,payload['request_key'])).fetchone()
             if existing:
-                if existing['agent'] != agent or existing['document_id'] != document['id'] or existing['supplier_id'] != supplier_id:
+                if capability_of(existing) != agent or existing['document_id'] != document['id'] or existing['supplier_id'] != supplier_id:
                     raise ValueError('Request key was already used for different agent inputs')
                 connection.execute("UPDATE agent_analysis_requests SET status='completed',updated_at=? WHERE case_id=? AND request_key=?", (now, case_id, payload['request_key']))
                 return get_analysis(repository,case_id,existing['id'])
-            connection.execute('''INSERT INTO agent_analyses(id,case_id,agent,supplier_id,document_id,request_key,context_fingerprint,body_json,model_json,status,created_at)
-            VALUES (?,?,?,?,?,?,?,?,?,'proposed',?)''',(analysis_id,case_id,agent,supplier_id,document['id'],payload['request_key'],fingerprint,json_text(body),json_text(attribution),now))
+            connection.execute('''INSERT INTO agent_analyses(id,case_id,agent,supplier_id,document_id,request_key,context_fingerprint,body_json,model_json,status,created_at,role_contract_version,capability)
+            VALUES (?,?,?,?,?,?,?,?,?,'proposed',?,?,?)''',(analysis_id,case_id,OWNERS[agent],supplier_id,document['id'],payload['request_key'],fingerprint,json_text(body),json_text(attribution),now,VERSION,agent))
             connection.execute("UPDATE agent_analysis_requests SET status='completed',updated_at=? WHERE case_id=? AND request_key=?", (now, case_id, payload['request_key']))
             repository._audit(connection,case_id,ROLES[agent],'agent_document_analysed',{'analysis_id':analysis_id,'document_id':document['id'],'provider':attribution.get('provider')})
     except Exception:

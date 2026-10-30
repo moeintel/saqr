@@ -15,7 +15,7 @@ test('first visit explains the case and five direct agents without invented work
   const html=renderSourcingDesk([]);
   assert.match(sourcingDeskHeading([]).title,/Start with what you need/);
   assert.match(html,/Describe what you need/);
-  assert.equal((html.match(/class="staff-badge"/g)||[]).length,5);
+  assert.equal((html.match(/class="staff-badge"/g)||[]).length,4);
   assert.doesNotMatch(html,/class="command-metrics"|class="command-work-row"/);
   assert.match(html,/Create your first case/);
 });
@@ -46,7 +46,7 @@ test('both map views retain all seven region choices and use distinct accessible
 test('map assignments reuse personal portraits in both views and preserve role-symbol choices',()=>{
   const html=renderSourcingDesk([],{mode:'scenario',preferences:{agent_personas:{brief:'gen-7',research:'role'}}});
   const markers=[...html.matchAll(/<foreignObject class="regional-map-agent-object"[\s\S]*?<\/foreignObject>/g)].map(match=>match[0]);
-  assert.equal(markers.length,10);
+  assert.equal(markers.length,8);
   const briefs=markers.filter(marker=>marker.includes('data-desk-agent="brief"'));
   assert.equal(briefs.length,2);
   for(const marker of briefs) assert.match(marker,/saqr-maryam\.webp/);
@@ -151,7 +151,7 @@ test('map details show known single-case counts and saved assignments without cl
     run:{stage:'research',status:'running',reason:'Processing saved case',steps:{}}});
   const html=renderSourcingDesk([record]);
   assert.match(html,/class="regional-map-count"[^>]*>1<\/text>/);
-  assert.match(html,/aria-label="Open Market Research Agent · Case processing · Abu Dhabi · Event suppliers"/);
+  assert.match(html,/aria-label="Open Supplier Intelligence · Case processing · Abu Dhabi · Event suppliers"/);
   assert.match(html,/Case counts · saved agent assignments/);
   assert.doesNotMatch(html,/Working now/);
   const unlocated=renderSourcingDesk([item({run:record.run})]);

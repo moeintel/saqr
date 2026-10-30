@@ -181,7 +181,7 @@ class UsageReceipts:
         if not db.fetch_one("SELECT name FROM sqlite_master WHERE type='table' AND name='sourcing_preparations'"):
             return  # Existing predecessor-schema accounting remains compatible.
         candidates = db.fetch_all("""SELECT * FROM model_calls WHERE status IN ('returned','interrupted')
-            AND origin='case_assistance' AND agent='brief' AND task='intake'
+            AND origin='case_assistance' AND task='intake'
             AND (error IS NULL OR (status='interrupted' AND error='interrupted'))""")
         for row in candidates:
             if not self.repository.allows_case(row['case_id']):

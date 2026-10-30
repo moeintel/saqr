@@ -120,7 +120,7 @@ def test_provider_approval_is_exact_task_source_service_and_owner(repository,pri
         reason='Constructed test records only; receiving terms and purpose checked in this isolated fixture.',terms_confirmed=True)
     model.complete(req,operation_key='permitted')
     assert provider.calls==1
-    with pytest.raises(PermissionError):permissions.require(replace(req,task='research_plan'),model.binding_id)
+    with pytest.raises(PermissionError):permissions.require(replace(req,task='research_plan',agent='supplier_intelligence',capability='research'),model.binding_id)
     repository.database.execute("UPDATE cases SET description='Changed source text' WHERE id=?",(case,))
     with pytest.raises(PermissionError):permissions.require(req,model.binding_id)
     permissions.revoke(approval['id'],actor)

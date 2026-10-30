@@ -1,3 +1,4 @@
+import {ownerOf} from './agents/roles.js';
 const jsonHeaders = { "Content-Type": "application/json" };
 let authenticationGeneration=0;
 let authenticationHandler=()=>{};
@@ -125,6 +126,9 @@ export const api = {
   finalizeGoalInputs: (id,body) => send(`${casePath(id)}/working-brief/inputs/finalize`,body),
   prepareGoal: (id,body) => send(`${casePath(id)}/working-brief/prepare`,body),
   controlGoal: (id,body) => send(`${casePath(id)}/working-brief/control`,body),
+  delegateGoal:(id,body)=>send(`${casePath(id)}/working-brief/delegate`,body),
+  adoptGoal:(id,body)=>send(`${casePath(id)}/working-brief/adopt`,body),
+  closeDelegation:(id,body)=>send(`${casePath(id)}/working-brief/close-delegation`,body),
   confirmGoalResearchScope: (id,body) => send(`${casePath(id)}/working-brief/research-scope`,body),
   recoverGoalPreparation: (id,body) => send(`${casePath(id)}/working-brief/recover-preparation`,body),
   createDemo: () => send("/api/demo", {}),
@@ -137,7 +141,7 @@ export const api = {
   controller: (id) => send(`${casePath(id)}/controller`, {}),
   stop: (id, reason) => send(`${casePath(id)}/stop`, { reason }),
   approveProviderData: (id, body) => send(`${casePath(id)}/provider-data`, body),
-  converse: (id, agent, body) => send(`${casePath(id)}/agents/${encodeURIComponent(agent)}/conversation`, body),
+  converse: (id, agent, body) => send(`${casePath(id)}/agents/${encodeURIComponent(ownerOf(agent)||agent)}/conversation`, {...body,capability:body.capability||agent}),
   generate: (id, body) => send(`${casePath(id)}/drafts`, body),
   updateDraft: (id, draft, body) =>
     send(`${casePath(id)}/drafts/${draft}`, body, "PATCH"),
@@ -150,7 +154,7 @@ export const api = {
     send(`${casePath(id)}/messages/${encodeURIComponent(message)}/review`, body),
   resolveQuestion: (id, question, answer) =>
     send(`${casePath(id)}/questions/${question}/resolve`, { answer }),
-  analyseAgent: (id, agent, body) => send(`${casePath(id)}/agents/${encodeURIComponent(agent)}/analyses`, body),
+  analyseAgent: (id, agent, body) => send(`${casePath(id)}/agents/${encodeURIComponent(ownerOf(agent)||agent)}/analyses`, {...body,capability:body.capability||agent}),
   prepareResearch: (id, body) => send(`${casePath(id)}/agents/research/prepare`, body),
   authorizeResearchCollection: (id, body) => send(`${casePath(id)}/agents/research/collection-jobs`, body),
   startResearch: (id, body) => send(`${casePath(id)}/agents/research/start`, body),
@@ -162,7 +166,7 @@ export const api = {
   uploadDocument: (id, file, options = {}) => {
     const body = new FormData();
     body.append("file", file);
-    return request(queryPath(`${casePath(id)}/documents`, options), { method: "POST", body });
+    return request(queryPath(`${casePath(id)}/documents`, options.agent?{...options,agent:ownerOf(options.agent)||options.agent,capability:options.capability||options.agent}:options), { method: "POST", body });
   },
   document: (id, document) => request(`${casePath(id)}/documents/${document}`),
 };

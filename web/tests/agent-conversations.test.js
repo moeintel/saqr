@@ -1,3 +1,4 @@
+import {ownerOf,capabilityOf,roleLabel} from '../src/agents/roles.js';
 import {renderWorkspaceHeader,workspaceHeading} from '../src/components/workspace-shell.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,7 +10,7 @@ import {renderResearch} from '../src/agents/research.js';
 import {PERSONAS,personaFor,personaDialog,agentAvatar} from '../src/agents/personas.js';
 const data={id:'case',description:'Two photographers for five hours',jurisdiction:'Unconfirmed',status:'active',requirements:{requirements:[]},suppliers:[],evidence:[],documents:[]};
 test('each agent selects its natural-language workspace inside Command with one roster',()=>{
- for(const agent of AGENTS){const html=renderWorkspaceHeader()+renderSourcingDesk([],{agent:agent.stage});assert.match(html,/agent-conversation-lobby/);assert.match(html,/\+ New /);assert.match(html,/command-map-canvas/);assert.match(html,/command-agent-panel/);assert.match(html,/aria-controls="command-agent-panel" aria-current="true"/);assert.doesNotMatch(html,/agent-workspace-nav/);assert.equal((html.match(/class="badge-launch"/g)||[]).length,5);assert.equal((html.match(/<h1/g)||[]).length,1);assert.match(html,/class="avatar-edit-icon"/);}
+ for(const agent of AGENTS){const html=renderWorkspaceHeader()+renderSourcingDesk([],{agent:agent.stage});assert.match(html,/agent-conversation-lobby/);assert.match(html,/\+ New /);assert.match(html,/command-map-canvas/);assert.match(html,/command-agent-panel/);assert.match(html,/aria-controls="command-agent-panel" aria-current="true"/);assert.doesNotMatch(html,/agent-workspace-nav/);assert.equal((html.match(/class="badge-launch"/g)||[]).length,4);assert.equal((html.match(/<h1/g)||[]).length,1);assert.match(html,/class="avatar-edit-icon"/);}
  assert.match(renderSourcingDesk([]),/command-map-canvas/);
 });
 test('saved conversation escapes content, retains failed turns and identifies earlier context',()=>{
@@ -23,7 +24,7 @@ test('personas remain optional and never replace a specialist role name',()=>{
  const values={agent_personas:{brief:'gen-2'}};
  assert.equal(personaFor('brief',values).name,'Reem');
  assert.match(renderAgentHeader(data,'brief',values),/saqr-reem-workspace-v2.webp/);
- assert.match(renderAgentHeader(data,'brief',values),/Sourcing Brief Agent/);
+ assert.match(renderAgentHeader(data,'brief',values),/Sourcing Lead/);
  assert.match(personaDialog(AGENTS[0],values),/data-persona-choice="gen-2"[^>]+aria-pressed="true"/);
 });
 
@@ -65,17 +66,17 @@ test('opening a specialist retains unrelated recorded cases in the Command dashb
 });
 
 
-test('five printed badges retain role identity, purpose help and recorded status',()=>{
+test('four printed badges retain role identity, purpose help and recorded status',()=>{
  const html=renderSourcingDesk([]);
- for(const persona of PERSONAS.filter(item=>item.stage)){
+ for(const persona of PERSONAS.filter(item=>item.stage&&item.stage!=='qualification')){
   assert.equal(personaFor(persona.stage).name,persona.name);
   assert.doesNotMatch(html,new RegExp(`>${persona.name}<`));
   assert.match(html,new RegExp(persona.src));
  }
- assert.equal((html.match(/class="specialist-avatar compact-photo"/g)||[]).length,5);
+ assert.equal((html.match(/class="specialist-avatar compact-photo"/g)||[]).length,4);
  const captions=[...html.matchAll(/class="badge-caption">([\s\S]*?)<\/p>/g)].map(([,content])=>content.replace(/<[^>]+>/g,''));
  for(const agent of AGENTS)assert.ok(captions.includes(agent.name.replaceAll('&','&amp;')));
- assert.equal((html.match(/class="compact-title" title=/g)||[]).length,5);
+ assert.equal((html.match(/class="compact-title" title=/g)||[]).length,4);
  assert.match(html,/Open a workspace to start/);
  assert.doesNotMatch(html,/>(?:AUTONOMY|L3|Idle)</);
 });
@@ -136,12 +137,12 @@ test('a new agent task opts into first-reply titling while an explicit title is 
  const end=source.indexOf('function toggleAgentStart(',start);
  for(const {stage} of AGENTS)for(const title of ['', 'My chosen title']){
   let submit,payload;
-  const ctx=vm.createContext({$:()=>({addEventListener:(_name,handler)=>submit=handler}),state:{busy:false},handleSavedSearchSubmit:()=>false,
+  const ctx=vm.createContext({ownerOf,capabilityOf,roleLabel,$:()=>({addEventListener:(_name,handler)=>submit=handler}),state:{busy:false},handleSavedSearchSubmit:()=>false,
    FormData:class{get(name){return {title,description:'i need 20 laptops 2 mouses and 2 keyboard',jurisdiction:''}[name];}},
    api:{createCase:value=>{payload=value;return {then:()=>({catch:()=>({finally:()=>{}})})};}}});
   vm.runInContext(source.slice(start,end),ctx);
   ctx.startAgentTask({id:'agent-direct-form',dataset:{agent:stage}},{disabled:false});
-  assert.equal(payload.auto_title,!title);assert.equal(payload.entry_agent,stage);
+  assert.equal(payload.auto_title,!title);assert.equal(payload.entry_agent,ownerOf(stage));
   assert.equal(payload.description,'i need 20 laptops 2 mouses and 2 keyboard');
   assert.equal(payload.title,title||payload.description);
  }

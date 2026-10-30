@@ -1,4 +1,5 @@
 import {renderOrbitRole} from './role-drawings.js';
+import {legacyRoleCapability,ROLE_ROSTER,displayNumber} from './roles.js';
 import {renderFamilyIcon} from '../icon-library/icons.js';
 import { escapeHtml as e } from '../comparisons/table.js';
 import { agentAvatar, avatarEdit, avatarTheme as badgeAvatarTheme } from './personas.js?v=20261017-command-final';
@@ -27,8 +28,8 @@ export function badgeConnections(health = {}) {
 }
 
 const stages = ['brief', 'research', 'qualification', 'outreach', 'comparison'];
-export const AGENT_DISPLAY_ORDER=['brief','research','outreach','qualification','comparison'];
-export const agentDisplayNumber=stage=>AGENT_DISPLAY_ORDER.indexOf(stage)+1;
+export const AGENT_DISPLAY_ORDER=ROLE_ROSTER.map(item=>item.stage);
+export const agentDisplayNumber=displayNumber;
 const routineActions = { outreach: limits.outreach.actions, comparison: limits.comparison.actions };
 const attention = new Set(['needs_buyer', 'needs_detail', 'blocked', 'incomplete']);
 
@@ -40,9 +41,11 @@ export function badgeWork(agent, unavailable = false, now = Date.now()) {
   const stopped = status === 'stopped' || current?.item.status === 'stopped';
   const simulation = current?.item.data_label === 'development_fixture';
   const fresh = simulation || Date.parse(execution?.lease_until) > now;
+  const executingCapability=execution?.confirmed_executing_capability||legacyRoleCapability[execution?.confirmed_executing_role];
+  const matching=executingCapability?(agent.capabilities||[agent.stage]).includes(executingCapability):execution?.confirmed_executing_role===agent.name;
   const working = !unavailable && !stopped && status === 'running'
     && execution?.case_processing === true
-    && execution?.confirmed_executing_role === agent.name && fresh;
+    && matching && fresh;
   const needsYou = !unavailable && !stopped && attention.has(status);
   const waiting = !unavailable && !stopped && status === 'waiting';
   const known = Boolean(current?.item.active_authority_version && current?.item.mandate);
@@ -124,11 +127,12 @@ export function renderAgentBadge(agent,{preferences={},health={},selected=false,
  const open=`data-desk-agent="${agent.stage}" aria-controls="command-agent-panel" aria-current="${selected}"`;
  const stamp=agent.current?.step.updated_at||agent.current?.item.updated_at;
  const mode=modeName(work.mode);
- const index=stages.indexOf(agent.stage),step=['Define','Explore','Qualify','Engage','Decide'][index];
+ const index=stages.indexOf(agent.stage),step=({brief:"Lead",research:"Explore",comparison:"Compare",outreach:"Engage"})[agent.stage];
  return `<article class="staff-badge${work.working?' is-working':''}" data-agent-stage="${agent.stage}" data-badge-case="${e(agent.current?.item.id||'')}" data-avatar-theme="${badgeAvatarTheme(agent.stage,preferences)}" data-work-state="${work.label}" data-work-updated="${e(stamp||'')}" data-mode="${work.modeLabel}">
  <span class="compact-id" aria-label="Specialist ${agentDisplayNumber(agent.stage)}"><i aria-hidden="true"></i><b>${String(agentDisplayNumber(agent.stage)).padStart(2,'0')}</b></span><span class="number-icon" aria-hidden="true">${renderOrbitRole(index,agent.stage)}</span>
  <div class="compact-face">${agentAvatar(agent.stage,preferences,'compact-photo')}</div>${avatarEdit(agent.stage,agent.name)}
- <div class="badge-name-stack"><h2 class="compact-title" title="${e(job)}">${step}</h2><div class="badge-metric-caption">${renderBadgeMetrics(agent,record,figuresUnavailable)}<p class="badge-caption">${e(agent.name).replace(/ Agent$/, ' <span>Agent</span>')}</p></div></div>
+ <div class="badge-name-stack"><h2 class="compact-title" title="${e(job)}">${step}</h2><div class="badge-metric-caption">${renderBadgeMetrics(agent,record,figuresUnavailable)}<p class="badge-caption">${e(agent.name)}</p></div></div>
+ ${agent.stage==='brief'?`<div class="lead-commands" role="group" aria-label="Sourcing Lead commands"><p>Brief · Strategy · Coordination</p><div><button type="button" class="lead-command" data-agent-new="brief" aria-label="Start a case with the Lead" aria-describedby="lead-new-hint">Start a case <span aria-hidden="true">＋</span><span class="lead-command-hint" id="lead-new-hint" role="tooltip">Describe the need and choose how to work. Delegation is reviewed separately.</span></button><button type="button" class="lead-command" data-agent-existing="brief" aria-label="Review work with the Lead" aria-describedby="lead-review-hint">Review work <span aria-hidden="true">→</span><span class="lead-command-hint" id="lead-review-hint" role="tooltip">Choose a saved Lead case to review its brief, progress and next step.</span></button></div></div>`:''}
  <div class="badge-detail-row"><button type="button" class="badge-work" ${savedWorkTarget(agent,unavailable)} title="${e(work.task)}" aria-label="Inspect ${e(agent.name)} work: ${e(work.label)}. ${e(work.task)}"><strong class="work-label">${statusIcon(work.label)}<span>${work.label}</span></strong></button><button type="button" class="badge-autonomy" data-badge-popout="autonomy" data-info-agent="${agent.stage}" aria-controls="agent-badge-popout" aria-haspopup="dialog" aria-expanded="false" aria-label="${e(agent.name)} autonomy level: ${mode}. Commercial commitments stay with you. Inspect case-specific working limits."><span class="autonomy-value"><span class="autonomy-dots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${work.mode!==null&&work.mode>=i?'on':''}"></i>`).join('')}</span></span></button></div>
  <div class="badge-tools" aria-label="${e(agent.name)} connections"><button type="button" data-badge-popout="connections" data-info-agent="${agent.stage}" aria-controls="agent-badge-popout" aria-haspopup="dialog" aria-expanded="false" aria-label="Inspect ${e(agent.name)} connections: ${e(connection.title)}">${connection.html}</button></div>
  <span class="badge-rail-state">${statusIcon(work.label)}<span>${e(work.label)}</span></span>

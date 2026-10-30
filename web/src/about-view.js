@@ -1,0 +1,14 @@
+import {renderAgentGuide} from './agents/guide-view.js';
+
+// About and four-role explanation; no sourcing action runs from these pages.
+export function shouldShowIntroduction(params, preferences = {}) {
+  if (params.has('case')) return false;
+  if (params.has('view')) return ['about', 'introduction'].includes(params.get('view'));
+  return preferences.start_destination !== 'last_workspace';
+}
+
+export function renderIntroduction(options = {}) {
+  if(options.guide)return renderAgentGuide(options.guide);
+  return `<svg class="intro-icons" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="intro-icon-people" viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 21v-5a6 6 0 0 1 12 0v5M16 4a3 3 0 0 1 0 6M18 14a5 5 0 0 1 3 5v2"/></symbol><symbol id="intro-icon-document" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5ZM14 2v6h5M9 13h6M9 17h6"/></symbol><symbol id="intro-icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol><symbol id="intro-icon-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol></svg><div class="intro-page">
+<section class="intro-introduction" aria-labelledby="intro-title"><div class="intro-hero"><p class="intro-eyebrow">Autonomous Sourcing Intelligence</p><h2 id="intro-title">You define what you need.<br><span>Saqr brings the market into focus.</span></h2><p class="intro-hero-copy">Four specialist roles help you research suppliers, check their evidence, work through commercial terms and compare offers.<br>One saved case. You make the final decision.</p></div><ol class="intro-flow" aria-label="The five sourcing stages"><li><span class="intro-step">1</span>Define the need</li><li><span class="intro-step">2</span>Research the market</li><li><span class="intro-step">3</span>Check suppliers</li><li><span class="intro-step">4</span>Discuss terms</li><li><span class="intro-step">5</span>Compare offers</li></ol><div class="intro-outputs"><article><svg aria-hidden="true"><use href="#intro-icon-people"/></svg><div><h2>Supplier options, with sources</h2><p>See the evidence behind each option and what still needs checking.</p></div></article><article><svg aria-hidden="true"><use href="#intro-icon-document"/></svg><div><h2>Offers you can compare</h2><p>Understand costs, conditions and the questions left unanswered.</p></div></article><article><svg aria-hidden="true"><use href="#intro-icon-check"/></svg><div><h2>Your limits. Your decision.</h2><p>Set the boundaries for supplier contact and keep commercial authority.</p></div></article></div><div class="intro-actions"><a class="intro-go button button-primary" href="/?view=desk" data-introduction-go>Go to Command<svg aria-hidden="true"><use href="#intro-icon-arrow"/></svg></a><small>Start a sourcing case or use a specialist directly.</small><a class="text-link" href="/?view=about&amp;section=agents&amp;agent=team&amp;mode=explanation" data-agent-guide>How the four roles work</a></div></section></div>`;
+}

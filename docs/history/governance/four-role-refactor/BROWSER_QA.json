@@ -1,0 +1,101 @@
+{
+  "environment": "Offline static source preview; every API request mocked; synthetic native case fixture; no live app or provider",
+  "viewports": [
+    {
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "width": 1060,
+      "height": 1000
+    }
+  ],
+  "inventory": [
+    {
+      "claim": "Four current role cards in one case workspace",
+      "checks": [
+        "count cards",
+        "desktop fit at 1440 and 1060",
+        "no page errors"
+      ]
+    },
+    {
+      "claim": "Independent Research and Qualification",
+      "checks": [
+        "switch both ways",
+        "retain unsent draft",
+        "same case URL"
+      ]
+    },
+    {
+      "claim": "Explicit finite delegation",
+      "checks": [
+        "unchecked scope actions",
+        "blank finite limits",
+        "reject no actions",
+        "submit exact reviewed payload"
+      ]
+    },
+    {
+      "claim": "Current guide and historical navigation",
+      "checks": [
+        "four owners",
+        "Research and Qualification tools",
+        "old qualification URL remains usable"
+      ]
+    },
+    {
+      "claim": "No silent preference migration",
+      "checks": [
+        "conflicting legacy preferences remain visible"
+      ]
+    }
+  ],
+  "results": {
+    "four_current_role_cards": "passed",
+    "shared_panel": "passed",
+    "desktop_fit": "passed; no horizontal overflow",
+    "research_and_qualification_switch": "passed; same case preserved",
+    "unsent_research_draft": "passed across tool switches",
+    "legacy_qualification_url": "passed",
+    "case_detail_team_links": "four owners",
+    "delegation_defaults": "all actions unchecked; deadline and both ceilings blank",
+    "missing_actions": "rejected before mock POST",
+    "finite_delegation_payload": {
+      "request_key": "f52aa891-dfa2-4930-85bb-95efb2a65e2b",
+      "expected_draft_version": 1,
+      "expected_input_version": 1,
+      "expected_control_version": 1,
+      "expected_native_requirement_version": 1,
+      "expected_authority_version": 1,
+      "scope": "Buy two GPUs in Abu Dhabi",
+      "actions": [
+        "qualify_supplier"
+      ],
+      "deadline": "2099-10-29T19:00:00.000Z",
+      "max_decisions": 3,
+      "max_work_items": 4
+    },
+    "legacy_persona_conflict": "both originals preserved; chooser requires explicit selection",
+    "guide": "four owners and numbered vertical stages; screenshot inspected",
+    "console_errors": []
+  },
+  "limitations": [
+    "Mocked UI submission does not prove live runtime operation",
+    "No native-window desktop OS pass",
+    "No provider quality or sourcing result measured"
+  ],
+  "screenshots": [
+    "screenshots/board-1440.png",
+    "screenshots/board-1060.png",
+    "screenshots/guide-1440.png",
+    "screenshots/guide-flow.png"
+  ],
+  "review_page": {
+    "path": "index.html",
+    "viewport": "1440x1000",
+    "horizontal_overflow": false,
+    "visual_inspection": "passed"
+  },
+  "additional_probe_note": "An extra direct-entry probe after the recorded QA did not complete because the harness assumed the wrong URL shape, then used an incomplete mock setup after its reset. It is not counted as a passed browser check. Existing direct-entry automated tests are included in the frontend and backend suites."
+}

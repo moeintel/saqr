@@ -1,0 +1,146 @@
+ M AGENTS.md
+ M README.md
+ M backend/src/saqr/agents/commercial_comparison.py
+ M backend/src/saqr/agents/outreach_negotiation.py
+ M backend/src/saqr/agents/sourcing_brief.py
+ M backend/src/saqr/api/app.py
+ M backend/src/saqr/api/goal_first.py
+ M backend/src/saqr/contracts/commercial.py
+ M backend/src/saqr/contracts/goal_first.py
+ M backend/src/saqr/contracts/schemas.py
+ M backend/src/saqr/controls/provider_data.py
+ M backend/src/saqr/language/extraction/commercial.py
+ M backend/src/saqr/model_service/providers/openai_compatible.py
+ M backend/src/saqr/model_service/receipts.py
+ M backend/src/saqr/model_service/service.py
+ M backend/src/saqr/storage/goal_first.py
+ M backend/src/saqr/storage/model_usage.py
+ M backend/src/saqr/storage/repository.py
+ M backend/src/saqr/storage/working_brief.py
+ M backend/src/saqr/workflows/action_readiness.py
+ M backend/src/saqr/workflows/agent_conversation.py
+ M backend/src/saqr/workflows/agent_documents.py
+ M backend/src/saqr/workflows/case_flow.py
+ M backend/src/saqr/workflows/goal_first.py
+ M backend/src/saqr/workflows/goal_runner.py
+ M backend/src/saqr/workflows/market_research.py
+ M backend/src/saqr/workflows/outbox.py
+ M backend/src/saqr/workflows/recovery.py
+ M backend/src/saqr/workflows/research_authorization.py
+ M backend/src/saqr/workflows/research_correction.py
+ M backend/src/saqr/workflows/research_intake.py
+ M backend/src/saqr/workflows/research_privacy.py
+ M backend/src/saqr/workflows/unified_research.py
+ M docs/REPOSITORY_AUTHORITY.md
+ M docs/architecture.md
+ M docs/implementation-status.md
+ M docs/runbook.md
+ M scripts/rehearse_course_runtime.py
+ M tests/conftest.py
+ M tests/integration/test_accounted_model_service.py
+ M tests/integration/test_accounting_review_regressions.py
+ M tests/integration/test_agent_dashboard.py
+ M tests/integration/test_billing_evidence_binding.py
+ M tests/integration/test_brief_completion_lifecycle.py
+ M tests/integration/test_brief_preparation_usage.py
+ M tests/integration/test_controller_study_runner.py
+ M tests/integration/test_course_runtime_controls.py
+ M tests/integration/test_exact_token_counting.py
+ M tests/integration/test_ifm_gateway_flow.py
+ M tests/integration/test_integration_repairs.py
+ M tests/integration/test_market_research_loop.py
+ M tests/integration/test_model_lifecycle.py
+ M tests/integration/test_model_usage.py
+ M tests/integration/test_narrative_role_alignment.py
+ M tests/integration/test_research_conversation.py
+ M tests/integration/test_research_failure_accounting.py
+ M tests/integration/test_shared_budget.py
+ M tests/integration/test_upgrade_workflow.py
+ M tests/integration/test_usage_attribution_recovery.py
+ M tests/unit/test_brief_buffered_tool.py
+ M tests/unit/test_brief_canonical_example.py
+ M tests/unit/test_brief_chat_contract.py
+ M tests/unit/test_brief_preparation_json.py
+ M tests/unit/test_brief_preparation_rollback.py
+ M tests/unit/test_brief_preparation_tool.py
+ M tests/unit/test_conversation_bound.py
+ M tests/unit/test_generic_advisory_json.py
+ M tests/unit/test_goal_first_ifm_transport.py
+ M tests/unit/test_research_intake_json.py
+ M tests/unit/test_research_intake_shallow.py
+ M web/package.json
+ M web/scripts/build.mjs
+ M web/src/agents/ai-setup.js
+ M web/src/agents/badges.js
+ M web/src/agents/guide-content.js
+ M web/src/agents/guide-view.js
+ D web/src/agents/market-research-explanation.js
+ M web/src/agents/orbit.css
+ M web/src/agents/orbit.js
+ M web/src/agents/personas.js
+ M web/src/agents/working-sheet.js
+ M web/src/agents/workspace.css
+ M web/src/agents/workspace.js
+ M web/src/ai-project/project-reference-views.js
+ M web/src/api.js
+ M web/src/app.js
+ M web/src/cases/brief-chat.js
+ M web/src/cases/desk.js
+ M web/src/cases/goal-first.css
+ M web/src/cases/goal-first.js
+ M web/src/cases/sourcing-entry.js
+ M web/src/components/usage-analyst.css
+ M web/src/components/usage-analyst.js
+ M web/src/components/workflow-view.js
+ M web/src/components/workspace-shell.js
+ M web/src/index.html
+ M web/src/settings-center.js
+ M web/src/settings-definition.js
+ M web/src/workspace-appearance.css
+ M web/tests/agent-badges.test.js
+ M web/tests/agent-conversations.test.js
+ M web/tests/agent-guide.test.js
+ M web/tests/agent-navigation.test.js
+ M web/tests/agent-orbit.test.js
+ M web/tests/all-agent-experience.test.js
+ M web/tests/avatar-branded-activity.test.js
+ M web/tests/brand-home.test.js
+ M web/tests/brief-entry.test.js
+ M web/tests/buyer-workspace.test.js
+ M web/tests/command-refinement.test.js
+ M web/tests/documentation-navigation.test.js
+ M web/tests/goal-first-sourcing.test.js
+ M web/tests/helpers/historical-files.js
+ M web/tests/icon-application.test.js
+ M web/tests/inline-agent-panel.test.js
+ M web/tests/master-map-alignment.test.js
+ M web/tests/project-consolidation.test.js
+ M web/tests/project-reference-views.test.js
+ M web/tests/settings-experience.test.js
+ M web/tests/usage-analyst.test.js
+?? backend/migrations/035_four_role_contract.sql
+?? backend/src/saqr/contracts/agent_roles.json
+?? backend/src/saqr/contracts/lead.py
+?? backend/src/saqr/contracts/roles.py
+?? backend/src/saqr/workflows/coordination.py
+?? backend/src/saqr/workflows/coordination_acc.py
+?? backend/src/saqr/workflows/fixed_policy.py
+?? backend/src/saqr/workflows/lead_context.py
+?? backend/src/saqr/workflows/lead_decision.py
+?? backend/src/saqr/workflows/lead_review.py
+?? docs/history/governance/compact-signature-2026-10-30/
+?? docs/history/governance/four-role-refactor/
+?? docs/history/governance/four-role-repair-2026-10-30/
+?? tests/integration/test_case_modes.py
+?? tests/integration/test_coordination_execution.py
+?? tests/integration/test_delegation_accounting.py
+?? tests/integration/test_lead_decisions.py
+?? tests/integration/test_role_contract.py
+?? tests/unit/test_lead_contract.py
+?? web/scripts/role-contract.mjs
+?? web/src/about-view.js
+?? web/src/agents/role-contract.js
+?? web/src/agents/roles.js
+?? web/src/cases/delegation.js
+?? web/tests/case-modes.test.js
+?? web/tests/four-role-board.test.js

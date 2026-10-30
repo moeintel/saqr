@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from saqr.contracts.roles import ROLE_GUIDANCE_LABELS
+
 from typing import Any
 from saqr.controls.mandate import validate_action
 from saqr.integrations.mailbox.sandbox import SandboxMailbox
@@ -135,7 +137,7 @@ def _record_delivery(connection, row, result):
     CaseRepository._audit(
         connection,
         row["case_id"],
-        "Outreach & Negotiation Agent",
+        ROLE_GUIDANCE_LABELS['outreach'],
         "message_" + status,
         {"intent_key": row["intent_key"], **result},
     )

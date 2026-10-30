@@ -1,0 +1,14 @@
+{
+  "request": "Smaller theme-aligned Search and Overview, aligned and always to the right of the specialists.",
+  "checks": [
+    "1200, 1440 and current preview-width roster: right column stays right, Search above Overview with common edges",
+    "Compact themed headings, controls and figures; light/dark and larger reading size",
+    "No card, falcon, connector or text collisions; no horizontal overflow at desktop sizes",
+    "Specialist opening/return retains native animations and full-width work view",
+    "Search results and clear retain focused mode"
+  ],
+  "exploratory": [
+    "Resize while a specialist is open, then return",
+    "Search after returning from a specialist; keyboard focus and contextual help"
+  ]
+}

@@ -1,6 +1,6 @@
 # Saqr
 
-**A buyer-controlled sourcing workspace.** Saqr turns a purchasing request into a versioned brief, supplier evidence, checked offers and a decision package. The buyer controls commitments. Five specialist roles share one durable case and one Model Service.
+**A buyer-controlled sourcing workspace.** Saqr turns a purchasing request into a versioned brief, supplier evidence, checked offers and a decision package. The buyer controls commitments. Four specialist roles preserve five independent capabilities in one durable case and one Model Service. The approved implementation refactor does not revise locked Master v2.9.
 
 ## Start here
 

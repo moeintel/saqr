@@ -1,0 +1,34 @@
+{
+  "status": "complete",
+  "request": "Preserve the screenshot specialist arrangement and align a more subtle Search and Overview on its right.",
+  "before": "The existing Compact Signature specialist board is unchanged; right controls previously began above its Lead and lower card row.",
+  "after": "Search aligns with the Lead top, Overview aligns with the lower specialist row. Existing 240px right column and specialist geometry stay unchanged. Smaller themed form text, muted headings, transparent inputs and quiet actions keep these tools secondary.",
+  "required_sync": [
+    "web/src/agents/orbit.js",
+    "web/src/workspace-appearance.css",
+    "web/tests/agent-orbit.test.js",
+    "docs/architecture.md",
+    "docs/implementation-status.md",
+    "docs/runbook.md"
+  ],
+  "unchanged": [
+    "falcon, broad Lead and three equal lower specialists",
+    "portraits, connectors, animations, direct specialist use",
+    "four roles and five capabilities",
+    "case state, workflow, runtime permissions and user preferences",
+    "protected source, brand and test contracts"
+  ],
+  "excluded": [
+    "backend changes",
+    "proposal, architecture topology or branding revision",
+    "Settings or research/team guide changes; capability explanations unchanged",
+    "main 4310 service restart",
+    "supplier/model/collection actions",
+    "PDF export",
+    "commit/push/deployment"
+  ],
+  "predecessor": "BEFORE.json.gz",
+  "diff": "APPROVED_CHANGE.diff",
+  "reference": "QA_INVENTORY.json",
+  "preview": "after-1440.png"
+}

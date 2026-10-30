@@ -1,0 +1,131 @@
+--- before/backend/src/saqr/contracts/lead.py
++++ after/backend/src/saqr/contracts/lead.py
+@@ -2,6 +2,7 @@
+ from saqr.storage.database import json_digest, json_text
+ 
+ PROMPT_VERSION = 'sourcing-lead-decision-v2'
++REVIEW_PROMPT_VERSION = 'sourcing-lead-support-v1'
+ MAX_OUTPUT_TOKENS = 2048
+ MAX_TIMEOUT_SECONDS = 60
+ MAX_OPTIONS = 24
+--- before/backend/src/saqr/workflows/lead_review.py
++++ after/backend/src/saqr/workflows/lead_review.py
+@@ -4,7 +4,7 @@
+ from jsonschema import Draft202012Validator
+ from referencing import Registry
+ 
+-from saqr.contracts.lead import MAX_OUTPUT_TOKENS, MAX_TIMEOUT_SECONDS
++from saqr.contracts.lead import REVIEW_PROMPT_VERSION, MAX_OUTPUT_TOKENS, MAX_TIMEOUT_SECONDS
+ from saqr.model_service.service import ModelRequest, model_attribution
+ from saqr.storage.database import json_digest, json_text
+ from saqr.workflows.coordination import guard
+@@ -37,7 +37,7 @@
+             'Native calculations are deterministic results, not purchase authorization. No rewriting, tool call or correction.\n'
+             + json_text({'context': prepared['context'], 'decision_kind': content['kind'], 'items': items}),
+             schema, case_id=case_id, agent='lead', capability='coordination', requested_by=parent['actor'],
+-            prompt_version='sourcing-lead-support-v1', max_output_tokens=MAX_OUTPUT_TOKENS,
++            prompt_version=REVIEW_PROMPT_VERSION, max_output_tokens=MAX_OUTPUT_TOKENS,
+             timeout_seconds=min(MAX_TIMEOUT_SECONDS, remaining), reasoning_effort='low')
+         if len(request.prompt.encode()) > 48000:
+             raise ValueError('The complete Lead review exceeds its envelope; narrow the scope')
+--- before/backend/src/saqr/model_service/providers/openai_compatible.py
++++ after/backend/src/saqr/model_service/providers/openai_compatible.py
+@@ -235,10 +235,11 @@
+             "max_tokens": request.max_output_tokens,
+         }
+         if self._lead_request(request):
+-            from saqr.contracts.lead import PROMPT_VERSION, MAX_OUTPUT_TOKENS, MAX_TIMEOUT_SECONDS
++            from saqr.contracts.lead import PROMPT_VERSION, REVIEW_PROMPT_VERSION, MAX_OUTPUT_TOKENS, MAX_TIMEOUT_SECONDS
+             from saqr.contracts.roles import validate_request
+             validate_request(request)
+-            if (request.prompt_version != PROMPT_VERSION or type(request.max_output_tokens) is not int
++            expected_prompt = REVIEW_PROMPT_VERSION if request.task == 'lead_review' else PROMPT_VERSION
++            if (request.prompt_version != expected_prompt or type(request.max_output_tokens) is not int
+                     or not 1 <= request.max_output_tokens <= MAX_OUTPUT_TOKENS
+                     or type(request.timeout_seconds) not in (int, float)
+                     or not 0 < request.timeout_seconds <= MAX_TIMEOUT_SECONDS
+--- before/tests/unit/test_lead_contract.py
++++ after/tests/unit/test_lead_contract.py
+@@ -22,13 +22,21 @@
+ 
+ 
+ @pytest.mark.parametrize('model_id', ['fixture', 'ifm/k2-horizon'])
+-def test_lead_wire_is_one_buffered_json_object(model_id):
++@pytest.mark.parametrize('task,prompt_version', [('lead_decision', PROMPT_VERSION), ('lead_review', 'sourcing-lead-support-v1')])
++def test_lead_wire_is_one_buffered_json_object(model_id, task, prompt_version):
+     provider = OpenAICompatibleProvider(base_url='https://offline.invalid', api_key='fixture', model_id=model_id)
+-    body = provider.request_body(request())
++    body = provider.request_body(replace(request(), task=task, prompt_version=prompt_version))
+     assert body['response_format'] == {'type': 'json_object'}
+     assert body['max_tokens'] == 2048
+     assert not {'stream', 'stream_options', 'tools', 'tool_choice'} & body.keys()
+     assert json.loads(body['messages'][0]['content'].split(': ', 1)[1]) == request().response_schema
++
++
++@pytest.mark.parametrize('task,prompt_version', [('lead_decision', 'sourcing-lead-support-v1'), ('lead_review', PROMPT_VERSION)])
++def test_lead_tasks_reject_each_others_prompt_versions(task, prompt_version):
++    provider = OpenAICompatibleProvider(base_url='https://offline.invalid', api_key='fixture', model_id='fixture')
++    with pytest.raises(ModelUnavailable, match='Invalid bounded Lead request'):
++        provider.request_body(replace(request(), task=task, prompt_version=prompt_version))
+ 
+ 
+ @pytest.mark.parametrize('defect', ['multiple', 'length', 'unfinished', 'tools', 'extra', 'wrong_basis',
+--- before/tests/integration/test_lead_decisions.py
++++ after/tests/integration/test_lead_decisions.py
+@@ -39,6 +39,11 @@
+     assert set(result['review_receipt']['item_ids']) == {'reason','claim_0'}
+     assert parent(repo,case)['decisions_used'] == 1
+     assert [r.task for r in model.requests] == ['lead_decision','lead_review']
++    # Validate the actual workflow requests against the production adapter without dispatch.
++    from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
++    provider = OpenAICompatibleProvider(base_url='https://offline.invalid', api_key='fixture', model_id='fixture')
++    for request in model.requests:
++        assert provider.request_body(request)['response_format'] == {'type': 'json_object'}
+     assert len(repo.database.fetch_all('SELECT * FROM model_calls WHERE case_id=?',(case,))) == 2
+     assert decide(runner.flow,case,packet,current_packet=lambda:runner._lead_packet(case,actor)) == result
+     assert len(model.requests) == 2
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -1,6 +1,6 @@
+ # Saqr architecture
+ 
+-Current source account · 30 October 2026. This branch implements the approved four-role refactor; it has not been activated in the local runtime. Proposal: [Master v2.9](reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md). Implementation evidence: [current status](implementation-status.md). This describes existing behavior and explicitly marks planned work.
++Current source account · 30 October 2026. This source implements the approved four-role refactor. Runtime activation remains a separately controlled operation. Proposal: [Master v2.9](reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md). Implementation evidence: [current status](implementation-status.md). This describes existing behavior and explicitly marks planned work.
+ 
+ ## One case, four roles, buyer authority
+ 
+@@ -19,7 +19,7 @@
+ 
+ The Lead uses one bounded JSON decision per material case basis (2,048 output tokens, at most 60 seconds). It can explain commercial trade-offs and propose a strategy using permitted buyer constraints, source-linked supplier-stated offer terms and native commercial arithmetic. Research private names, findings and derived questions stay local. Question/answer provenance is checked across prior working-brief versions; answering or relabelling a private-derived question does not declassify it. Current source expiry is part of the decision basis.
+ 
+-Complete schema and exact native support checks can accept a response directly. New prose requires one separately accounted `lead_review` call over the entire permitted context and every material statement, including reasons and buyer questions. Every verdict must be supported; missing, duplicate, unsupported or stale material withholds the whole decision. Both tasks need current exact data/service permission. The review shares the original deadline, adds no decision slot, and never rewrites, corrects or retries the answer. A decision therefore uses at most two model calls. All native action options remain opaque, version-bound IDs; the model cannot supply tool arguments. More than 24 options or oversized complete context requires a narrower scope, never hidden truncation.
++Complete schema and exact native support checks can accept a response directly. New prose requires one separately accounted `lead_review` call over the entire permitted context and every material statement, including reasons and buyer questions. Every verdict must be supported; missing, duplicate, unsupported or stale material withholds the whole decision. Both tasks need current exact data/service permission. The review shares the original deadline, adds no decision slot, and never rewrites, corrects or retries the answer. A decision therefore uses at most two model calls. The provider validates each task against its exact contract version: `sourcing-lead-decision-v2` for `lead_decision` and `sourcing-lead-support-v1` for `lead_review`; cross-task prompt versions are rejected before transport. All native action options remain opaque, version-bound IDs; the model cannot supply tool arguments. More than 24 options or oversized complete context requires a narrower scope, never hidden truncation.
+ 
+ A buyer can explicitly adopt an idle existing specialist case into a working brief, retaining its case identity, native requirement and authority versions, evidence, conversations and accounting. The adoption review binds the current fingerprint and versions. It holds on unfinished work, unreadable inputs or a case outside the existing eight-document/forty-fact envelope. Adoption sends no model request and grants no delegation. Closing a reviewed delegation requires settled native work and accounting; pending Lead output additionally requires recovery responsibility and proven owner exit, and is withheld without replay. Expired or exhausted delegations can be explicitly replaced; the prior envelope is archived with its original counters. Closing permits a new independent Research request, but does not reset its native usage, deadline or allowance.
+ 
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -1,4 +1,10 @@
+ # Saqr implementation status
++
++## Pre-merge audit · 30 October
++
++Source review found a transport mismatch that the replay-only strategy test had missed: the provider required the decision prompt version for both `lead_decision` and `lead_review`, rejecting the workflow's actual support-review request. The provider now validates the two exact task-specific versions from the shared Lead contract. New tests first reproduced four failures, then passed with the repair, including the actual workflow requests through the production request builder without external dispatch. Bounds, accounting, complete review and no-retry behavior remain unchanged.
++
++The [merge audit record](history/governance/merge-audit-2026-10-30/VERIFICATION.json) records the final full-suite results, package inspection, protected bytes, source inventory, credential-pattern scan and GitHub repository preflight. Current operating text distinguishes merged code from separately controlled runtime activation. Master v2.9, previous records, all original migrations and live-operation permissions remain unchanged.
+ 
+ ## Lead commands and larger falcon · 30 October · frontend refinement
+ 
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -1,8 +1,8 @@
+ # Saqr operating and recovery runbook
+ 
+-## Four-role branch operation · 30 October
++## Four-role operation · 30 October
+ 
+-This refactor is implemented in an isolated worktree, not activated on the served instance. No private runtime database was migrated. Master v2.9 and all exports remain exact.
++The four-role refactor includes migration 035. Merging code does not activate a runtime or migrate a private database; use the controlled cutover below. Master v2.9 and all exports remain exact.
+ 
+ The approved Compact Signature dashboard places the falcon beside the broad Lead and the three specialists in one row below. The team is left aligned, with compact Search and Sourcing Overview controls in a right column across desktop widths. When the window is squeezed, both columns and their gap contract together; the controls keep their internal layout and remain aligned with the specialist rows. Search starts level with the Lead, and Overview starts level with the lower specialist row. Their quieter controls follow the selected appearance and reading size while the specialist arrangement stays unchanged; open specialist work retains its full reading width. The larger falcon remains to the Lead’s left. On the Lead card, **Start a case** opens the existing entry and **Review work** opens saved Lead cases; hover or keyboard focus explains each command. Neither starts execution or delegation. Select any card to open its existing workspace; the four compact tabs retain direct switching and the return control restores the full layout. Appearance and Quiet motion still apply. This layout changes no case mode or delegated authority.
+ 

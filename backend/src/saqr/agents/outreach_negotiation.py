@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from saqr.contracts.roles import ROLE_GUIDANCE_LABELS
+
 from typing import Any
 
 
-ROLE = "Outreach & Negotiation Agent"
+ROLE = ROLE_GUIDANCE_LABELS['outreach']
 AUTHORITY = "Send routine sandbox messages within mandate; escalate commitments and exceptions."
 
 

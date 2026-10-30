@@ -14,7 +14,7 @@ test('every specialist has a clear workspace method and a native architecture de
   if(agent.stage==='research')continue;
   const layout=renderAgentWorkLayout(data,agent.stage,'<form id="role-tool"></form>',{model_configured:true});
   for(const id of ['agent-conversation-scroll','agent-work-scroll','agent-conversation-form','agent-inline-inspection','role-tool'])assert.ok(layout.includes(`id="${id}"`));
-  const guideGroup=agent.stage==='comparison'?'commercial':agent.stage;
+  const guideGroup=agent.stage==='comparison'?'commercial':agent.stage==='qualification'?'research':agent.stage;
   assert.ok(settings.includes(`agent=${guideGroup}&amp;mode=architecture`));
  }
  assert.match(renderAgentPanel([],'brief'),/class="agent-command-back"[^>]*data-desk-agent="all"/);assert.match(renderAgentPanel([],'brief'),/agent-back-icon/);assert.match(renderAgentPanel([],'brief'),/Return to Command/);

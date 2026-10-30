@@ -85,6 +85,11 @@ def test_no_exact_model_attempt_stays_unlinked_without_guessing_zero_or_unsent(c
 def test_unrelated_or_mismatched_attempt_cannot_supply_preparation_usage(client, mismatch):
     repository, case, preparation_id = preparation(client)
     other = create_case(repository, title='Another constructed case')
+    if mismatch == 'agent':
+        with pytest.raises(ValueError):
+            attempt(repository, case, preparation_id, task='intake', agent='qualification')
+        assert projected(repository, case)['model'] is None
+        return
     ident = attempt(repository, other if mismatch == 'case' else case,
         'another-operation' if mismatch == 'operation' else preparation_id,
         task='agent_conversation' if mismatch == 'task' else 'intake',

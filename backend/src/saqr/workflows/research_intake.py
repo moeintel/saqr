@@ -38,7 +38,7 @@ def intake_request(case_id, state, case, *, categories, auto_title=False):
         '(including requested duration, attendees, crew, dates, deliverables or rights); buyer_fact records buyer context, '
         'buyer_unknown preserves an expressly unconfirmed buyer value, and research_instruction records a requested research constraint. '
         'Requested supplier count and purchasing context are buyer facts, never proof of supplier capability. ' )
-    request = ModelRequest(task='research_intake', agent='research', case_id=case_id, prompt=prompt,
+    request = ModelRequest(task='research_intake', agent='supplier_intelligence', capability='research', case_id=case_id, prompt=prompt,
                         response_schema=schema, prompt_version='research-intake-v5-fact-roles',
                         max_output_tokens=1800, timeout_seconds=30, reasoning_effort='low')
     request = with_conversation_title(request) if auto_title else request

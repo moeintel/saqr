@@ -1,9 +1,11 @@
+import {renderCaseMode} from './cases/delegation.js';
+import {mountAgentOrbit,layoutAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js';
 import {createBriefWork,renderBriefWork} from './cases/brief-work.js';
 import {bindAiSetup} from './agents/ai-setup.js';
 import {bindGoalFirst,renderGoalWorkspace,goalStatus,goalProjectionSignature,goalResearchSignature} from './cases/goal-first.js';
 import {renderGoalEntry} from './cases/sourcing-entry.js';
 import {directoryPayload} from './directory.js';
-import {mountAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js?v=20261017-command-final';
+import {ROLE_ROSTER,ownerOf,capabilityOf} from './agents/roles.js';
 import {createSavedSearchController,renderSearchResults,searchDefaults,normalizeSearchQuery,validateRecordTarget,recordTargetFromParams} from './components/saved-search.js?v=20261017-command-final';
 import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,requestHandoff,observeWorkspaceHeader} from './components/workspace-shell.js?v=20261017-command-final';
 import {syncWorkspaceControls,bindWorkspaceControls} from './components/workspace-controls.js?v=20261015-sidebar-usage';
@@ -11,7 +13,7 @@ import {mountFamilyIconSlots,bindFamilyIconClicks} from './icon-library/applicat
 import {openWorkSection} from './agents/working-sheet.js?v=20261011-icon-placement';
 import {sendOnEnter, renderPending, renderMessage, formatReply, sizeChatInput, markMessageArrivals, replyWork} from './agents/conversation.js?v=20261011-icon-placement';
 import {resolveAgentGuide,renderAgentGuide} from './agents/guide-view.js';
-import { renderIntroduction, shouldShowIntroduction } from './introduction.js?v=20261015-shared-shell';
+import { renderIntroduction, shouldShowIntroduction } from './about-view.js';
 import { personaDialog, avatarContent } from './agents/personas.js?v=20261017-command-final';
 import {createWorkspaceAppearance} from './components/workspace-appearance.js?v=20261017-command-final';
 import { api, setAuthenticationHandler, invalidateAuthentication } from "./api.js?v=20261020-local-login";
@@ -141,9 +143,9 @@ let sourceReturnFocus;
 let closingSourceForNavigation=false;
 let savedSearch;
 let deskLeaseTimer;
+let unmountAgentOrbit=()=>{};
 let mapExperience;
 let workspaceAppearance;
-let unmountAgentOrbit=()=>{};
 let portfolioLoadSequence = 0;
 let pollInFlight = false;
 let pollTimer;
@@ -415,7 +417,7 @@ function bindAgentPersonas() {
     const controls=[...dialog.querySelectorAll('button')];controls.forEach(node=>node.disabled=true);
     const status=dialog.querySelector('[data-persona-status]');status.textContent='Saving…';state.busy=true;
     try {
-      await persistPreferences({agent_personas:{...state.preferences?.values.agent_personas,[choice.dataset.personaStage]:choice.dataset.personaChoice}});
+      await persistPreferences({agent_personas:{...state.preferences?.values.agent_personas,[ownerOf(choice.dataset.personaStage)]:choice.dataset.personaChoice}});
       document.querySelectorAll('[data-agent-avatar]').forEach(node=>node.innerHTML=avatarContent(node.dataset.agentAvatar,state.preferences?.values));
       document.querySelectorAll('.staff-badge').forEach(node=>node.dataset.avatarTheme=badgeAvatarTheme(node.dataset.agentStage,state.preferences?.values));
       document.querySelectorAll('[data-agent-brand]').forEach(node=>node.dataset.avatarTheme=badgeAvatarTheme(node.dataset.agentBrand,state.preferences?.values));
@@ -713,7 +715,7 @@ async function startAgentTask(form,button) {
   const message=String(values.get('description')||'').trim(),stage=form.dataset.agent;
   if(stage==='brief'&&state.health?.goal_first_entry){return goalFirst.start(message,[],'brief').catch(error=>showError(error,form)).finally(()=>{setGoalBusy(false);if(button.isConnected)button.disabled=false;});}
   let createdId=null,firstRequestKey=null;
-  return api.createCase({title:String(values.get('title')||'').trim()||message.slice(0,100),auto_title:!String(values.get('title')||'').trim(),description:message,entry_agent:stage,category:'Unclassified purchasing need',jurisdiction:String(values.get('jurisdiction')||'').trim()||'Unconfirmed',language:'en',requirements:[],unresolved_questions:['Confirm purchasing requirements before conclusions about supplier fit.'],mandate:{allowed_actions:['compare_offers','draft_rfq'],allowed_recipients:[],max_follow_ups:0,max_negotiation_rounds:0,purchase_authority:false},completion:{minimum_qualified_suppliers:1,minimum_comparable_quotes:1}})
+  return api.createCase({title:String(values.get('title')||'').trim()||message.slice(0,100),auto_title:!String(values.get('title')||'').trim(),description:message,entry_agent:ownerOf(stage),entry_capability:stage,category:'Unclassified purchasing need',jurisdiction:String(values.get('jurisdiction')||'').trim()||'Unconfirmed',language:'en',requirements:[],unresolved_questions:['Confirm purchasing requirements before conclusions about supplier fit.'],mandate:{allowed_actions:['compare_offers','draft_rfq'],allowed_recipients:[],max_follow_ups:0,max_negotiation_rounds:0,purchase_authority:false},completion:{minimum_qualified_suppliers:1,minimum_comparable_quotes:1}})
     .then(async created=>{
       createdId=created.id;
       delete state.agentStartDrafts[stage]; form.reset();
@@ -768,9 +770,9 @@ function syncAgentCanvas() {
   const desk=$('desk-workspace');
   const expanded=state.deskMode==='recorded'&&AGENTS.some(agent=>agent.stage===state.deskAgent)&&!state.agentRosterVisible;
   const frame=desk.querySelector('.agent-orbit-viewport');
-  if(frame){frame.dataset.agentView=expanded?'workspace':'roster';if(!frame.dataset.agentMotion)syncAgentNetwork(frame);}
+  if(frame){frame.dataset.agentView=expanded?'workspace':'roster';if(!frame.dataset.agentMotion)layoutAgentOrbit(frame);}
   for(const button of desk.querySelectorAll('.staff-badge [data-desk-agent]')) {
-    const selected=button.dataset.deskAgent===state.deskAgent;
+    const selected=ownerOf(button.dataset.deskAgent)===ownerOf(state.deskAgent);
     const name=AGENTS.find(agent=>agent.stage===button.dataset.deskAgent).name;
     button.setAttribute('aria-current',String(selected&&expanded));
     button.setAttribute('aria-label',`${selected?(expanded?'Current':'Resume'):'Open'} ${name} workspace`);
@@ -827,7 +829,8 @@ async function foldAgentWorkspace({target=null}={}) {
   const destination=AGENTS.find(agent=>agent.stage===target);
   const opening=destination?`Opening ${destination.name.replace(/ Agent$/,'')}…`:'Returning to all agents…';
   const animations=[];
-  const previousAgent=frame.dataset.agentView==='workspace'?state.deskAgent:null;
+  const previousAgent=frame.dataset.agentView==='workspace'?(ownerOf(state.deskAgent)==='supplier_intelligence'?'research':state.deskAgent):null;
+  target=ownerOf(target)==='supplier_intelligence'?'research':target;
   const overflow=frame.style.overflow,layerLeft=layer?.style.left,layerTop=layer?.style.top;
   let networkFrame=0;
   const capture=()=>({height:frame.getBoundingClientRect().height,rects:nodes.map(node=>node.getBoundingClientRect()),network:captureAgentNetwork(frame)});
@@ -845,6 +848,8 @@ async function foldAgentWorkspace({target=null}={}) {
     syncAgentCanvas();
   };
   const move=(from,duration,opening=false)=>{
+    // Measure the destination after adapting to its own column width.
+    layoutAgentOrbit(frame);
     const ease='cubic-bezier(.22,1,.36,1)';
     const style=getComputedStyle(frame);
     const inset=['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((sum,key)=>sum+(parseFloat(style[key])||0),0);
@@ -858,17 +863,17 @@ async function foldAgentWorkspace({target=null}={}) {
       // Positions are measured in screen pixels; transforms use the destination grid's scale.
       const x=(previous.left-next.left)/zoom,y=(previous.top-next.top)/zoom,sx=previous.width/next.width,sy=previous.height/next.height;
       const keyframes=[{transformOrigin:'0 0',transform:`translate(${x}px,${y}px) scale(${sx},${sy})`}];
-      // The lower pair clears the top row before travelling sideways; it rises last on return.
-      if(i>2)keyframes.push({transformOrigin:'0 0',transform:opening?`translate(0,${y}px) scale(1,1)`:`translate(${x}px,0) scale(${sx},${sy})`,offset:opening?.52:.38});
+      // All three lower specialists clear the Lead before travelling sideways.
+      if(i>=1)keyframes.push({transformOrigin:'0 0',transform:opening?`translate(0,${y}px) scale(1,1)`:`translate(${x}px,0) scale(${sx},${sy})`,offset:opening?.52:.38});
       keyframes.push({transformOrigin:'0 0',transform:'none',offset:opening?1:.9});
-      const delay=opening?(i>2?160:0):(i>2?0:160);
+      const delay=opening?(i>=1?160:0):(i>=1?0:160);
       waits.push(play(node,keyframes,{duration:duration-delay,delay,easing:ease,fill:'both'}));
     });
     track(started);
     return Promise.all(waits);
   };
   const transfer=async()=>{
-    const route=stage=>board.querySelector(`.orbit-route[data-role="${['brief','research','qualification','outreach','comparison'].indexOf(stage)+1}"]`);
+    const route=stage=>board.querySelector(`.orbit-route[data-role="${ROLE_ROSTER.map(role=>role.stage).indexOf(ownerOf(stage)==='supplier_intelligence'?'research':stage)+1}"]`);
     const illuminate=(stage,entering)=>{
       const branch=route(stage);
       const waits=[...(branch?.querySelectorAll?.('path.connection-light')||[])].map(line=>{
@@ -947,7 +952,8 @@ async function activateAgentWorkspace(stage,source) {
   if(stage==='all')return collapseAgentWorkspace();
   // Condensed badges switch the mounted workspace like its specialist navigation.
   if(source==='badge'&&state.deskMode==='recorded'&&!state.agentRosterVisible&&AGENTS.some(agent=>agent.stage===state.deskAgent))source='strip';
-  if(stage===state.deskAgent) {
+  // Role cards resume their current tool; explicit capability tabs must select it.
+  if(stage===state.deskAgent||(source!=='switcher'&&ownerOf(stage)===ownerOf(state.deskAgent))) {
     if(state.agentRosterVisible){const transition=await foldAgentWorkspace({target:stage});try{state.agentRosterVisible=false;syncAgentCanvas();await transition?.open();focusAgentWorkspace({reveal:!transition});}finally{transition?.cancel();}return;}
     if(source==='map')focusAgentWorkspace({reveal:true});
     return;
@@ -1043,6 +1049,7 @@ function renderDesk({ playFalcon = false } = {}) {
     expandedMap: mapOpen,
   });
   syncAgentCanvas();
+
   unmountAgentOrbit();
   unmountAgentOrbit=mountAgentOrbit(desk);
   restoreAgentStartDraft(); mountAgentCase();
@@ -1130,7 +1137,7 @@ function renderCase() {
   $("case-workspace").classList.toggle("agent-mode", state.tab.startsWith("agent-"));
   $("case-workspace").classList.toggle("case-refresh", !state.tab.startsWith("agent-"));
   renderHeader();
-  $("case-journey").innerHTML = renderCaseJourney(state.current, state.motion, state.preferences?.values);
+  $("case-journey").innerHTML = renderCaseMode(state.current,{enabled:state.health?.goal_first_entry})+renderCaseJourney(state.current, state.motion, state.preferences?.values);
   $('tab-current-specialist')?.remove();
   if(state.current.goal_first&&state.tab.startsWith('agent-')&&state.tab!=='agent-brief'){
     const names={research:'Research',qualification:'Qualification',outreach:'Outreach',comparison:'Commercial'};
@@ -1139,7 +1146,7 @@ function renderCase() {
   $("case-tabs").querySelectorAll("[data-tab]").forEach((button) => {
     const goal=Boolean(state.current.goal_first);
     if(button.id==='tab-desk')button.hidden=goal;
-    if(button.id==='tab-agent-brief')button.textContent=goal?'Sourcing Brief':'Agents';
+    if(button.id==='tab-agent-brief')button.textContent=goal?'Sourcing Lead':'Agents';
     const selected = button.dataset.tab === state.tab || (button.dataset.tab === "agent-brief" && (goal?state.tab==='desk':state.tab.startsWith("agent-")));
     button.setAttribute("aria-selected", String(selected));
     button.tabIndex = selected ? 0 : -1;
@@ -1769,6 +1776,7 @@ async function loadUsage(focus=null) {
   }
 }
 async function filterUsage(key,value,focus={selector:'[data-usage-filter]',key:'usageFilter',value:key}) {
+  if(key==='agent')delete state.usageFilters.capability;
   if(value==='')delete state.usageFilters[key];else state.usageFilters[key]=key==='days'?Number(value):value;
   state.usageOffset=0;state.usageSelected=null;state.usageReturnFocus=null;await loadUsage({...focus,fallbackFilter:key});
 }
@@ -2426,7 +2434,7 @@ async function contentClick(event) {
   const button = event.target.closest("button");
   if (!button || !state.current || state.busy) return;
   if(button.dataset.agentJob){
-    if((state.current.agent_jobs||[]).some(job=>job.id===button.dataset.agentJob&&job.agent===state.tab.slice(6)))openSource(renderSavedJob(state.current,button.dataset.agentJob),button);
+    if((state.current.agent_jobs||[]).some(job=>job.id===button.dataset.agentJob&&capabilityOf(job)===state.tab.slice(6)))openSource(renderSavedJob(state.current,button.dataset.agentJob),button);
     return;
   }
   if(button.dataset.agentSection) {
@@ -2789,7 +2797,7 @@ function bindEvents() {
     onCreate: createCase,
   });
   goalFirst=bindGoalFirst({api,getCase:()=>state.current,openCase,refresh:refreshCurrent,run:mutation,notice:toast,onError:showError,isBusy:()=>state.busy,isDirty:()=>state.dirty,setBusy:setGoalBusy,onWork:stepBriefWork,onSourceIntent:()=>{sourceReadIntent+=1;},onClean:()=>{state.dirty=false;},onEditing:editable=>{if(editable){state.dirty=true;state.editEpoch+=1;}},onCreated:()=>{
-    const form=$('goal-start-form');if(form){form.reset();form.querySelector('.form-error').hidden=true;form.querySelector('[data-entry-files]').textContent='';}
+    const form=$('goal-start-form');if(form){form.reset();form.querySelector('.entry-specialist').hidden=true;form.querySelector('.form-error').hidden=true;form.querySelector('[data-entry-files]').textContent='';}
     delete state.agentStartDrafts.brief;
   }});
   $('sourcing-entry-workspace').addEventListener('click',event=>{
@@ -2800,6 +2808,7 @@ function bindEvents() {
     if(button.dataset.entryExample){$('goal-input').value=button.dataset.entryExample;$('goal-input').focus();}
   });
   $('sourcing-entry-workspace').addEventListener('change',event=>{
+    if(event.target.name==='intent'){$('goal-start-form').querySelector('.entry-specialist').hidden=event.target.value!=='specialist_task';return;}
     if(event.target.name!=='files')return;
     const files=[...event.target.files];$('sourcing-entry-workspace').querySelector('[data-entry-files]').textContent=files.map(f=>f.name).join(' · ');
   });
@@ -2809,7 +2818,7 @@ function bindEvents() {
     error.hidden=true;
     if(files.length>8||files.some(f=>f.size>25*1024*1024)){error.textContent='Choose up to 8 documents, no larger than 25 MB each.';error.hidden=false;return;}
     const restingLabel=button.innerHTML;setGoalBusy(true);button.disabled=true;button.textContent='Sending…';form.setAttribute('aria-busy','true');
-    try{await goalFirst.start(form.elements.goal.value.trim(),files,'brief');}
+    try{const intent=form.elements.intent.value,stage=intent==='specialist_task'?form.elements.capability.value:'brief';await goalFirst.start(form.elements.goal.value.trim(),files,stage,intent);}
     catch(failure){if(state.page==='case'&&state.current?.goal_first)showError(failure,$('tab-content'));else{error.textContent=failure.message;error.hidden=false;}}
     finally{setGoalBusy(false);button.disabled=false;button.innerHTML=restingLabel;form.setAttribute('aria-busy','false');}
   });
@@ -2955,7 +2964,7 @@ function bindEvents() {
     else if (control.dataset.deskRegion) { state.deskRegion = control.dataset.deskRegion; state.deskCase = "all"; renderDesk(); updateUrl("replace"); }
     else if (control.dataset.deskAgent) {
       if (control.closest("#command-map-dialog")) $("command-map-dialog").close();
-      await activateAgentWorkspace(control.dataset.deskAgent,control.closest('.staff-badge')?'badge':control.closest('.agent-workspace-nav')?'switcher':'map');
+      await activateAgentWorkspace(control.dataset.deskAgent,control.closest('.staff-badge')?'badge':control.closest('.agent-workspace-nav,.capability-tabs')?'switcher':'map');
     }
     else if (control.dataset.filter) { state.filter = control.dataset.filter; renderDesk(); updateUrl("replace"); }
     else if (control.dataset.action === "new-request") openNewSourcing();
@@ -2999,7 +3008,26 @@ function bindEvents() {
     event.preventDefault(); const tabs = [...$("case-tabs").querySelectorAll("button")]; const index = tabs.indexOf(document.activeElement);
     const next = tabs[(index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length]; next.focus(); next.click();
   });
-  $("case-journey").addEventListener("click", (event) => {
+  $("case-journey").addEventListener("submit",async event=>{
+    const form=event.target;if(!form.matches('[data-case-adoption]'))return;
+    event.preventDefault();if(state.busy||form.dataset.reviewing!=='true'||state.current?.id!==form.dataset.caseId)return;
+    await mutation(event.submitter,form,async()=>{
+      form.dataset.requestKey ||= crypto.randomUUID();
+      const values=new FormData(form),id=form.dataset.caseId;
+      await api.adoptGoal(id,{request_key:form.dataset.requestKey,expected_context_fingerprint:values.get('fingerprint'),expected_native_requirement_version:Number(values.get('requirements')),expected_authority_version:Number(values.get('authority'))});
+      state.dirty=false;await openCase(id,'agent-brief',false);
+    });
+    if(state.current?.goal_first)goalFirst.reviewDelegation();
+  });
+  $("case-journey").addEventListener("click", async (event) => {
+    const mode=event.target.closest('[data-case-mode]');
+    if(mode){
+      if(state.busy||state.dirty&&mode.dataset.caseMode!=='cancel-adopt'){toast('Save or close your current edit before changing modes.');return;}
+      if(mode.dataset.caseMode==='adopt'||mode.dataset.caseMode==='cancel-adopt'){
+        const form=$('case-journey').querySelector('[data-case-adoption]');form.hidden=mode.dataset.caseMode==='cancel-adopt';form.dataset.reviewing=String(!form.hidden);state.dirty=!form.hidden;state.editEpoch+=1;if(!form.hidden)form.querySelector('button').focus();return;
+      }
+      await openCase(state.current.id,'agent-brief');goalFirst.reviewDelegation();return;
+    }
     const button = event.target.closest("[data-view]");
     if (button && state.current) openCase(state.current.id, button.dataset.view).catch(showError);
   });

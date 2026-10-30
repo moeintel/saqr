@@ -18,13 +18,15 @@ MAX = (1 << 63)-1
 
 
 def seed(repo, case, key, *, input=MAX, output=3, agent='research', status='failed', parent=None, owner=None, dispatch='attempted', created=None):
+    from saqr.contracts.roles import resolve
+    role, capability = resolve(agent, None) if agent else (None, None)
     known = (input is not None,output is not None)
     state = 'reported' if all(known) else 'partial' if any(known) else 'unknown'
     columns=('id','case_id','provider','model_id','prompt_version','status','input_units','output_units',
              'reasoning_units','cached_input_units','provider_total_units','created_at','agent','task',
-             'category','requested_by','retry_of','dispatch_state','usage_state')
+             'category','requested_by','retry_of','dispatch_state','usage_state','role_contract_version','capability')
     values=(key,case,'offline_fixture','exact-model','v1',status,input,output,output,input,None,
-            created or utc_now(),agent,'research_plan','Lab equipment' if case else None,owner,parent,dispatch,state)
+            created or utc_now(),role,'research_plan','Lab equipment' if case else None,owner,parent,dispatch,state,2,capability)
     repo.database.execute('INSERT INTO model_calls ('+','.join(columns)+') VALUES ('+','.join('?' for _ in columns)+')',values)
     return key
 
@@ -51,7 +53,7 @@ def test_exact_group_sort_above_float_precision_and_storage_limit(repository):
     seed(repository,case,'brief',input=MAX,output=1,agent='brief')
     seed(repository,case,'research',input=MAX,output=2,agent='research')
     view=usage_view(repository,days=0)
-    assert [g['value'] for g in view['groups']['agent']]==['research','brief']
+    assert [g['value'] for g in view['groups']['agent']]==['supplier_intelligence','lead']
     assert view['totals']['failed_units']==2*MAX+3
 
 
@@ -76,7 +78,7 @@ def test_authorized_partitions_include_unknown_pre_case_and_retries(repository,f
             assert sum(r[key] for r in rows)==view['totals'][key]
     if not filters:
         assert view['totals']['calls']==5 and view['totals']['unknown']==1 and view['totals']['partial']==1
-        assert {g['value'] for g in view['groups']['agent']}=={'research','brief',None}
+        assert {g['value'] for g in view['groups']['agent']}=={'supplier_intelligence','lead',None}
         assert {g['value'] for g in view['groups']['case_id']}=={visible,None}
         assert view['totals']['input_units']==2*MAX+(2**53+1)+2
     assert before==repository.database.fetch_all('SELECT * FROM model_calls ORDER BY id')
@@ -103,8 +105,8 @@ def test_new_connections_empty_groups_and_read_snapshot_are_exact(repository):
 def test_api_projects_all_token_fields_and_preserves_storage(client):
     repo=client.app.state.repository;case=create_case(repo)
     seed(repo,case,'api-exact',input=2**53+1,output=3)
-    repo.database.execute('''INSERT INTO agent_conversations(id,case_id,agent,request_key,message,reply,model_json,context_fingerprint,status,created_at)
-      VALUES ('chat-exact',?,'brief','chat-key','Offline message','Offline reply',?,'fixture','succeeded',?)''',
+    repo.database.execute('''INSERT INTO agent_conversations(id,case_id,agent,request_key,message,reply,model_json,context_fingerprint,status,created_at,role_contract_version,capability)
+      VALUES ('chat-exact',?,'lead','chat-key','Offline message','Offline reply',?,'fixture','succeeded',?,2,'brief')''',
       (case,json.dumps({'input_units':MAX,'output_units':None,'provider_total_units':MAX,'latency_ms':17}),utc_now()))
     before=repo.database.fetch_one('SELECT * FROM model_calls')
     usage=client.get('/api/model-usage?days=0').json()

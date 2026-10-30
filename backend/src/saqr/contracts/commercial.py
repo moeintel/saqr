@@ -171,6 +171,7 @@ class CommercialOffer(CommercialRecord):
 
 
 class AgentAnalysisInput(CommercialRecord):
+    capability: Literal["brief", "qualification", "outreach", "comparison"] | None = None
     retry_of: str | None = Field(default=None, max_length=160)
     document_id: str
     supplier_id: str | None = None

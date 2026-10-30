@@ -1,6 +1,7 @@
 """Narrative role and attribution agree; drafting never dispatches messages."""
 import pytest
 from saqr.model_service.service import ReplayModelService
+from saqr.contracts.roles import OWNERS, ROLE_GUIDANCE_LABELS
 
 @pytest.mark.parametrize('surface,role,agent,prompt_version',[
     ('rfq','Outreach & Negotiation Agent','outreach','sourcing-narrative-v3-rfq-role'),
@@ -24,8 +25,9 @@ def test_narrative_role_matches_attribution_without_changing_case_or_sending(cli
     assert response.status_code==201,response.text
     assert response.json()['status']=='proposed'
     assert len(requests)==1
-    assert requests[0].agent==agent
-    assert requests[0].prompt.startswith('You are the '+role+' in Saqr.')
+    assert requests[0].agent==OWNERS[agent]
+    assert requests[0].capability==agent
+    assert requests[0].prompt.startswith('You are the '+ROLE_GUIDANCE_LABELS[agent]+' in Saqr.')
     assert requests[0].prompt_version==prompt_version
     after=client.get(url).json()
     for key in ['requirements','evidence','quotations','messages']:

@@ -1,0 +1,29 @@
+{
+  "date": "2026-10-30",
+  "user_choice": "3",
+  "selected_design": "Compact Signature, option 3 of five Signature variants",
+  "preview": "/Users/moe/.codex/visualizations/2026/10/30/saqr-straight-layout-options/index.html",
+  "preview_sha256": "32012059af73049304bbaeb8c3e328ad784ab688d2be2fa06181e257d0d76fda",
+  "before": "Diamond: Lead above central falcon, intelligence cards at sides, Engagement below.",
+  "after": "Falcon left beside broad Lead; three equal specialists below, compact spacing, straight connectors.",
+  "required": [
+    "Canvas geometry and connectors",
+    "Roster-only broad Lead and open frame styling",
+    "Existing animated handoff alignment",
+    "Focused regressions and native browser verification",
+    "Current architecture/status/runbook layout wording"
+  ],
+  "exclusions": [
+    "Backend logic, cases, agents, permissions, proposal, branding assets, deployment, private runtime, exports, other layout variants"
+  ],
+  "preserved_sources": [
+    "web/src/agents/orbit.js",
+    "web/src/agents/orbit.css",
+    "web/src/app.js",
+    "web/tests/agent-orbit.test.js",
+    "web/tests/inline-agent-panel.test.js",
+    "docs/architecture.md",
+    "docs/implementation-status.md",
+    "docs/runbook.md"
+  ]
+}

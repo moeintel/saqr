@@ -48,15 +48,16 @@ def setup(repository, monkeypatch, *, payload=None):
     return gateway,request,sends,provider
 
 
-def test_all_five_roles_reconcile_sends_rows_and_case_app_totals(repository,monkeypatch):
+def test_four_owners_preserve_five_capabilities_and_reconcile_totals(repository,monkeypatch):
     gateway,request,sends,_ = setup(repository,monkeypatch)
     for agent in ('brief','research','qualification','outreach','comparison'):
-        response = gateway.complete(replace(request,agent=agent),operation_key=agent)
+        response = gateway.complete(replace(request,agent=None,capability=agent),operation_key=agent)
         record_outcome(repository,request.case_id,{'attempt_id':response.attempt_id},'succeeded')
     view = usage_view(repository,days=0)
     assert len(sends)==view['totals']['calls']==5
     assert view['totals']['reported_units']==65
     assert sum(g['calls'] for g in view['groups']['agent'])==5
+    assert len(view['groups']['agent'])==4 and len(view['groups']['capability'])==5
     assert usage_view(repository,days=0,case_id=request.case_id)['totals']==view['totals']
     assert view['coverage']['accounting_pending']==0
     assert all(c['provider_request_id']=='request-fixture' and c['provider_response_id']=='reply-fixture' for c in view['calls'])
@@ -68,7 +69,7 @@ def test_raw_provider_and_missing_repository_cannot_send(repository,monkeypatch)
     gateway,request,sends,provider = setup(repository,monkeypatch)
     with pytest.raises(ModelUnavailable,match='accounted Model Service'): provider.complete(request)
     with pytest.raises(ModelUnavailable,match='repository'): complete_recorded(provider,request,operation_key='no-store')
-    with pytest.raises(ModelUnavailable,match='agent'): gateway.complete(replace(request,agent=None),operation_key='no-agent')
+    with pytest.raises(ModelUnavailable,match='role and capability'): gateway.complete(replace(request,agent=None,capability=None),operation_key='no-agent')
     assert sends==[]
 
 

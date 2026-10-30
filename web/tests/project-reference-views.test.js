@@ -224,14 +224,14 @@ test('picture badges open one combined view for all six agents, including old mo
  for(const group of ['team','brief','research','qualification','outreach','commercial'])for(const mode of ['explanation','architecture']){
   const html=renderProjectAgentNavigation({group,mode});
   const anchors=[...html.matchAll(/<a href="([^"]+)"[^>]*>/g)].map(match=>({url:new URLSearchParams(match[1].replaceAll('&amp;','&').slice(1)),current:match[0].includes('aria-current="page"')}));
-  assert.equal(anchors.length,6);
+  assert.equal(anchors.length,5);
   assert.equal(anchors.filter(item=>item.current).length,1);
   for(const item of anchors){
    assert.equal(item.url.get('project'),'agents');
    assert.equal(item.url.has('mode'),false);
-   assert.equal(item.current,item.url.get('agent')===group);
+   assert.equal(item.current,item.url.get('agent')===(group==='qualification'?'research':group));
   }
-  for(const name of ['reem','emma','alex','moe','ethan'])assert.ok(html.includes('saqr-'+name+'.webp'));
+  for(const name of ['reem','emma','moe','ethan'])assert.ok(html.includes('saqr-'+name+'.webp'));
   assert.doesNotMatch(html,/<details|<summary|<button|Guide view/);
  }
 });

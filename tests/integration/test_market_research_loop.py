@@ -209,7 +209,8 @@ def test_coordinated_flow_does_not_skip_research_when_candidates_exist(client):
     result=client.post(f"/api/cases/{case['id']}/continue")
     assert result.status_code==202
     saved=client.get(f"/api/cases/{case['id']}").json()
-    assert saved['research']['usage']['requests']==1
+    # Native drive includes the index-first checkpoint and the bounded planner.
+    assert saved['research']['usage']['requests']==2
     assert saved['run']['stage']=='research'
 
 

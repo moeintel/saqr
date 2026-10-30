@@ -1,0 +1,27 @@
+{
+  "result": "passed",
+  "focused_tests": 101,
+  "frontend_tests": 1024,
+  "syntax_check": "passed",
+  "build": "passed",
+  "backend_tests": "not run; no backend change",
+  "protected_bytes_verified": 180,
+  "browser": "BROWSER.json",
+  "browser_checks": [
+    "identical card and falcon bounds before/after at 1440px",
+    "Search/Lead and Overview/lower-row tops align at 1184, 1200 and 1440px",
+    "dark appearance and larger text",
+    "real keyboard focus and contextual help",
+    "specialist opening, resize and return",
+    "search hides roster/overview and resets padding; Clear restores aligned board",
+    "no browser page errors"
+  ],
+  "actual_user_tab": "4310 refreshed and visually checked; no runtime preference changes",
+  "functional_fixture": "isolated synthetic API at 4327; no external supplier/model actions",
+  "screenshots": [
+    "before.png",
+    "after-1440.png",
+    "dark-larger-1200.png"
+  ],
+  "limits": "Software/UI checks only; no production readiness or research quality claim."
+}

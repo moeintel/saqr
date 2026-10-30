@@ -1,0 +1,93 @@
+{
+  "version": 2,
+  "roles": {
+    "lead": [
+      "brief",
+      "coordination"
+    ],
+    "supplier_intelligence": [
+      "research",
+      "qualification"
+    ],
+    "commercial_intelligence": [
+      "comparison"
+    ],
+    "supplier_engagement": [
+      "outreach"
+    ]
+  },
+  "capability_owner": {
+    "brief": "lead",
+    "coordination": "lead",
+    "research": "supplier_intelligence",
+    "qualification": "supplier_intelligence",
+    "comparison": "commercial_intelligence",
+    "outreach": "supplier_engagement"
+  },
+  "legacy_aliases": {
+    "brief": {
+      "role": "lead",
+      "capability": "brief"
+    },
+    "research": {
+      "role": "supplier_intelligence",
+      "capability": "research"
+    },
+    "qualification": {
+      "role": "supplier_intelligence",
+      "capability": "qualification"
+    },
+    "comparison": {
+      "role": "commercial_intelligence",
+      "capability": "comparison"
+    },
+    "outreach": {
+      "role": "supplier_engagement",
+      "capability": "outreach"
+    }
+  },
+  "task_capability": {
+    "brief": "brief",
+    "intake": "brief",
+    "rfq": "outreach",
+    "assessment": "qualification",
+    "clarification": "outreach",
+    "decision": "comparison",
+    "commercial_review": "comparison",
+    "commercial_extraction": "comparison",
+    "research_plan": "research",
+    "research_intake": "research",
+    "research_review": "research",
+    "lead_decision": "coordination",
+    "lead_review": "coordination"
+  },
+  "explicit_capability_tasks": {
+    "agent_conversation": [
+      "brief",
+      "research",
+      "qualification",
+      "outreach",
+      "comparison"
+    ]
+  },
+  "conversation_table_capabilities": [
+    "brief",
+    "qualification",
+    "outreach",
+    "comparison"
+  ],
+  "labels": {
+    "lead": "Sourcing Lead",
+    "supplier_intelligence": "Supplier Intelligence",
+    "commercial_intelligence": "Commercial Intelligence",
+    "supplier_engagement": "Supplier Engagement & Negotiation"
+  },
+  "capability_labels": {
+    "brief": "Brief & strategy",
+    "coordination": "Case coordination",
+    "research": "Research",
+    "qualification": "Qualification",
+    "comparison": "Commercial analysis",
+    "outreach": "Supplier engagement"
+  }
+}

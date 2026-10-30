@@ -1,3 +1,4 @@
+import {ROLE_ROSTER,roleLabel} from '../agents/roles.js';
 import {agentAvatar} from "../agents/personas.js?v=20261017-command-final";
 import {badgeWork} from "../agents/badges.js?v=20261011-icon-placement";
 import { escapeHtml as escape } from "../comparisons/table.js?v=20261006-7";
@@ -20,11 +21,11 @@ const STAGES = [
 ];
 
 const ROLES = [
-  ["brief", "Sourcing Brief Agent", "Current instruction"],
-  ["research", "Market Research Agent", "Candidate field"],
-  ["qualification", "Qualification Agent", "Mandatory conditions"],
-  ["outreach", "Outreach & Negotiation Agent", "Supplier terms"],
-  ["comparison", "Commercial Intelligence Agent", "Decision package"],
+  ["brief", roleLabel('brief'), "Current instruction"],
+  ["research", roleLabel('research'), "Candidate field"],
+  ["qualification", roleLabel('qualification'), "Mandatory conditions"],
+  ["outreach", roleLabel('outreach'), "Supplier terms"],
+  ["comparison", roleLabel('comparison'), "Decision package"],
 ];
 
 export function recordedJourney(caseData) {
@@ -91,7 +92,7 @@ export function renderCaseJourney(caseData, motion = {}, preferences = {}) {
 export function renderWorkflow(caseData, { motion = {} } = {}) {
   const waits = Object.entries(caseData.run?.state?.waiting || {});
   const journey = recordedJourney(caseData);
-  return `<section id="case-workflow" class="execution" aria-label="Case progress"><div class="execution-heading"><div><span class="eyebrow">CASE PROGRESS</span><h2>One commercial thread from request to decision</h2><span>Recorded work only · five specialist roles · evidence stays attached</span></div></div>
+  return `<section id="case-workflow" class="execution" aria-label="Case progress"><div class="execution-heading"><div><span class="eyebrow">CASE PROGRESS</span><h2>One commercial thread from request to decision</h2><span>Recorded work only · four specialist roles · evidence stays attached</span></div></div>
     <div class="workflow-summary">${summary(caseData)}</div>
     <div class="case-motion" data-recorded-stages="${journey.recorded.filter(Boolean).length}">
       ${outcomeCard(caseData)}
@@ -100,7 +101,7 @@ export function renderWorkflow(caseData, { motion = {} } = {}) {
       <span class="motion-connector" aria-hidden="true">→</span>
       ${commercialOutcome(caseData, motion)}
     </div>
-    <div class="workflow-roles">${ROLES.map(([key, name, output], index) => role(caseData, key, name, output, index, motion, journey.recorded[index], journey.completed[index])).join("")}</div>
+    <div class="workflow-roles">${ROLE_ROSTER.map((owner,index)=>{const indices=owner.capabilities.map(cap=>ROLES.findIndex(([key])=>key===cap)).filter(i=>i>=0);return role(caseData,owner.stage,owner.name,indices.map(i=>ROLES[i][2]).join(' / '),index,motion,indices.some(i=>journey.recorded[i]),indices.every(i=>journey.completed[i]));}).join("")}</div>
     ${latestActivity(caseData)}
     <div class="workflow-detail"><div class="workflow-returns"><span>Recorded supplier reply</span><span aria-hidden="true">→</span><span>Qualification</span><span aria-hidden="true">→</span><span>Commercial comparison</span><small>Replies return to the recorded case. Saqr does not infer a transition that is absent from the record.</small></div>${waits.length ? `<div class="supplier-waits"><strong>Supplier waits</strong>${waits.map(([supplierId, wait]) => `<div><span class="wait-dot"></span><span>${escape(supplierName(caseData, supplierId))}<small>${escape(readable(wait.intent) || "Awaiting supplier information")} · due ${date(wait.due)}</small></span></div>`).join("")}</div>` : `<p class="workflow-empty">${caseData.run ? escape(caseData.run.reason || "No supplier wait is recorded.") : "No run recorded. Historical evidence and decisions remain available."}</p>`}</div>
     <p class="workflow-truth">Stages show saved records. A tick requires a confirmed brief, a completed search, resolved condition checks, actual communication or a ready decision. Uploading an offer does not complete the other agents. This view does not expose hidden reasoning or estimate unrecorded progress.</p></section>`;

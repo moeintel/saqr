@@ -1,0 +1,44 @@
+{
+  "date": "2026-10-30",
+  "request": "check all ok and check push merge",
+  "authorization": "Audit and complete the already approved four-role refactor and dashboard refinements; fix the discovered Lead transport mismatch; commit, push and merge after successful checks.",
+  "before": "The production request builder applies the decision prompt version to both Lead tasks. Replay-only strategy tests do not validate the actual support-review request through that adapter.",
+  "after": "The shared Lead contract declares both exact prompt versions. Each provider task validates its own version and rejects a crossed version. Workflow integration tests pass actual recorded requests through the production request builder without external dispatch.",
+  "required_sync": [
+    "backend/src/saqr/contracts/lead.py",
+    "backend/src/saqr/workflows/lead_review.py",
+    "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "tests/unit/test_lead_contract.py",
+    "tests/integration/test_lead_decisions.py",
+    "docs/architecture.md",
+    "docs/implementation-status.md",
+    "docs/runbook.md"
+  ],
+  "prior_approved_scope": [
+    "four-role-refactor",
+    "four-role-repair-2026-10-30",
+    "compact-signature-2026-10-30",
+    "compact-signature-alignment-2026-10-30",
+    "compact-right-column-2026-10-30",
+    "subtle-aligned-tools-2026-10-30",
+    "proportional-columns-2026-10-30",
+    "lead-commands-falcon-2026-10-30"
+  ],
+  "excluded": [
+    "Runtime activation, private database migration or service restart",
+    "Provider inference, live collection, supplier messages and purchases",
+    "Deployment or external sharing of private runtime data",
+    "Locked proposal, brand, original migrations and historical record changes",
+    "PDF regeneration"
+  ],
+  "unchanged": [
+    "Finite decision/work allowances and original deadlines",
+    "Complete support review and no implicit retries",
+    "Provider-data permission and accounting",
+    "Native specialist independence, source rights and buyer authority"
+  ],
+  "predecessor": "BEFORE.json.gz",
+  "diff": "APPROVED_CHANGE.diff",
+  "reproduction": "regression-before.log",
+  "verification": "VERIFICATION.json"
+}

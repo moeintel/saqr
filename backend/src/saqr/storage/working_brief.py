@@ -3,8 +3,9 @@ import sqlite3
 from contextlib import nullcontext
 from datetime import UTC, datetime, timedelta
 
-from saqr.contracts.goal_first import Answer, Confirm, ConfirmationProposal, DraftPatch, Statement, Fact, brief_context
+from saqr.contracts.goal_first import AdoptCase, Answer, Confirm, ConfirmationProposal, DraftPatch, Statement, Fact, brief_context
 from saqr.contracts.schemas import RequirementInput
+from saqr.contracts.roles import capability_of
 from saqr.controls.access import AccessService
 from saqr.controls.operations import actor_for
 from saqr.storage.database import json_digest, json_text, read_json, utc_now
@@ -85,6 +86,80 @@ class WorkingBrief:
         connection.execute('INSERT INTO working_brief_versions VALUES (?,1,?,?,?)',
                            (case_id, '[]', actor, now))
 
+    def adopt(self, case_id, payload, actor):
+        """Explicit, version-bound adoption of native case state; never dispatch work.
+
+        Existing requirements keep their original native version and provenance.
+        Supplier evidence, questions, conversations and accounting are untouched.
+        """
+        body = AdoptCase.model_validate(payload).model_dump(mode='json')
+        digest = json_digest({'kind': 'adopt', 'payload': body})
+        with self.database.transaction() as con:
+            case = self.repository.require_case(case_id)
+            actor = actor_for(self.repository, case_id, actor)
+            if not actor.startswith('fixture:'):
+                access = AccessService(self.database)
+                if not access.permits(access.get_principal(actor), 'case:control', case_id)[0]:
+                    raise PermissionError('Current buyer control is required')
+            old = con.execute('SELECT * FROM working_brief_commands WHERE case_id=? AND actor_id=? AND request_key=?',
+                              (case_id, actor, body['request_key'])).fetchone()
+            if old:
+                if old['payload_digest'] != digest:
+                    raise BriefConflict('This request key belongs to a different adoption')
+                return read_json(old['result_json'])
+            if workspace(self.database, case_id, con):
+                raise BriefConflict('This case already has a working brief; reload its current state')
+            if (case['status'] == 'stopped' or case['active_requirement_version'] != body['expected_native_requirement_version']
+                    or case['active_authority_version'] != body['expected_authority_version']
+                    or self.repository.context_fingerprint(case_id) != body['expected_context_fingerprint']):
+                raise BriefConflict('The case changed. Review its current requirements and authority again.')
+            from saqr.workflows.coordination import require_idle
+            require_idle(self.repository, con, case_id)
+            documents = con.execute('SELECT * FROM documents WHERE case_id=?', (case_id,)).fetchall()
+            if len(documents) > 8:
+                raise BriefConflict('This case exceeds the eight-document working-brief envelope; retain independent specialist use')
+            if any(doc['extraction_status'] != 'extracted' for doc in documents):
+                raise BriefConflict('Settle unreadable or pending documents before adopting this case')
+            self.initialize(con, case_id, case['description'], actor)
+            con.execute("UPDATE working_briefs SET input_state='ready',input_manifest_json=? WHERE case_id=?",
+                        (json_text({'documents': [{'id': doc['id'], 'sha256': doc['sha256'],
+                                                 'included': capability_of(dict(doc)) == 'brief'} for doc in documents],
+                                    'failed_uploads': [], 'continued_without_failed': False}), case_id))
+            version = case['active_requirement_version']
+            requirements = self.repository.requirement_versions(case_id)[-1]['requirements']
+            if len(requirements) > 40:
+                raise BriefConflict('This case exceeds the forty-fact working-brief envelope; retain independent specialist use')
+            facts = []
+            for rule in requirements:
+                facts.append({'id': new_id('fact'), 'key': rule['key'], 'label': rule['label'],
+                    'role': 'supplier_requirement', 'value': rule['value'], 'state': 'confirmed',
+                    'origin': 'existing_record', 'requirement': rule,
+                    'sources': [{'kind': 'requirement', 'id': f'{version}:{rule["key"]}',
+                                 'passage': json_text(rule), 'page': None}]})
+                # The adopted version must remain editable through the same
+                # bounded native fact contract; never truncate an existing rule.
+                Fact.model_validate({**facts[-1], 'state': 'proposed'})
+            con.execute('UPDATE working_brief_versions SET facts_json=? WHERE case_id=? AND version=1',
+                        (json_text(facts), case_id))
+            con.execute('UPDATE working_briefs SET confirmed_requirement_version=?,goal_origin_json=? WHERE case_id=?',
+                        (version if requirements else None, json_text({'kind': 'adopted_case',
+                         'passage': case['description'], 'context_fingerprint': body['expected_context_fingerprint']}), case_id))
+            run = con.execute('SELECT state_json FROM case_runs WHERE case_id=?', (case_id,)).fetchone()
+            if run:
+                saved = read_json(run['state_json'], {})
+                saved['entry_intent'] = 'specialist_task'
+                con.execute("UPDATE case_runs SET state_json=?,status='needs_buyer',reason='Review a finite Lead scope or continue independently.',next_due_at=NULL WHERE case_id=?",
+                            (json_text(saved), case_id))
+            result = {'case_id': case_id, 'draft_version': 1, 'adopted_requirement_version': version,
+                      'entry_intent': 'specialist_task'}
+            con.execute('INSERT INTO working_brief_commands VALUES (?,?,?,?,?,?,?)',
+                        (case_id, actor, body['request_key'], 'adopt', digest, json_text(result), utc_now()))
+            self.repository._audit(con, case_id, actor, 'sourcing_goal_saved',
+                                   {'mode': 'goal_first_v1', 'entry_intent': 'specialist_task', 'adopted': True})
+            self.repository._audit(con, case_id, actor, 'working_brief_adopt', result)
+            self.repository.record_agent_entry(con, case_id, 'brief', 'user_direct_existing', requirement_version=version)
+            return result
+
     def _authorize(self, connection, case_id, actor, *, control=False):
         # The write lock prevents another writer revoking rights before commit.
         self.repository.require_case(case_id)
@@ -109,7 +184,10 @@ class WorkingBrief:
             old = con.execute('SELECT * FROM working_brief_commands WHERE case_id=? AND actor_id=? AND request_key=?',
                               (case_id, actor, body['request_key'])).fetchone()
             if old:
-                if old['payload_digest'] != digest:
+                historical_digest = None
+                if kind == 'delegate_case' and body.get('replaces_run_id') is None:
+                    historical_digest = json_digest({'kind': kind, 'payload': {k: v for k, v in body.items() if k != 'replaces_run_id'}})
+                if old['payload_digest'] not in {digest, historical_digest}:
                     raise BriefConflict('This request key belongs to a different command or payload')
                 return read_json(old['result_json'])
             if state['draft_version'] != body['expected_draft_version']:
@@ -147,6 +225,10 @@ class WorkingBrief:
             elif kind == 'statement':
                 row = con.execute('SELECT body FROM working_statements WHERE id=? AND case_id=?', (ident, state['case_id'])).fetchone()
                 text = row[0] if row else ''
+            elif kind == 'requirement':
+                text = next((json_text(rule) for version in self.repository.requirement_versions(state['case_id'])
+                             for rule in version['requirements']
+                             if ident == f'{version["version"]}:{rule["key"]}'), '')
             elif kind == 'document':
                 row = con.execute('SELECT extracted_text,pages_json,extraction_status FROM documents WHERE id=? AND case_id=?', (ident, state['case_id'])).fetchone()
                 if not row or row['extraction_status'] != 'extracted':

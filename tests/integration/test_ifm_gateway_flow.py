@@ -22,7 +22,7 @@ def test_routing_is_bound_in_native_accounting_and_legacy_none_fingerprint_stays
     _,request,sends,_=setup(repository,monkeypatch)
     provider=OpenAICompatibleProvider(base_url='https://fixture.invalid',api_key='offline',model_id='IFM/K2-Horizon-375B-A23B')
     model=AccountedModelService(repository,provider)
-    request=replace(request,task='research_plan',agent='research')
+    request=replace(request,task='research_plan',agent='supplier_intelligence',capability='research')
     for i,session in enumerate([None,'a'*64,'a'*64,'b'*64]):
         model.complete(replace(request,session_id=session),operation_key='route-'+str(i))
     rows=repository.database.fetch_all('SELECT * FROM model_calls ORDER BY rowid')

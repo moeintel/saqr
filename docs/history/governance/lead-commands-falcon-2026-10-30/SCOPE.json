@@ -1,0 +1,36 @@
+{
+  "status": "complete",
+  "request": "More detail and commands for the Lead, and a bigger falcon circle to its left.",
+  "before": "Lead role, figures and status; 96-unit falcon circle.",
+  "after": "Brief \u00b7 Strategy \u00b7 Coordination detail, Start a case and Review work shortcuts with hover/focus explanations. Falcon circle and mark enlarged by 50%, using shared connector and feedback geometry.",
+  "required_sync": [
+    "web/src/agents/orbit.js",
+    "web/src/agents/orbit.css",
+    "web/src/agents/badges.js",
+    "web/tests/agent-orbit.test.js",
+    "web/tests/agent-badges.test.js",
+    "docs/architecture.md",
+    "docs/runbook.md",
+    "docs/implementation-status.md"
+  ],
+  "unchanged": [
+    "specialist card geometry and proportional right-column alignment",
+    "existing entry and case-picker workflows",
+    "case state, buyer authority and independent specialist use",
+    "user runtime preferences and permissions",
+    "protected assets, proposal and tests"
+  ],
+  "excluded": [
+    "new model or supplier actions",
+    "automatic case creation or delegation",
+    "backend or architecture topology changes",
+    "branding asset or locked source edits",
+    "Settings/team guide changes; capabilities unchanged",
+    "main 4310 service restart",
+    "PDF export",
+    "commit/push/deployment"
+  ],
+  "predecessor": "BEFORE.json.gz",
+  "diff": "APPROVED_CHANGE.diff",
+  "preview": "final-1440.png"
+}

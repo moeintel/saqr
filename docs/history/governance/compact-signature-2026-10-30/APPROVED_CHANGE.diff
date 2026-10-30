@@ -1,0 +1,393 @@
+--- before/web/src/agents/orbit.js
++++ after/web/src/agents/orbit.js
+@@ -1,55 +1,55 @@
+ import {ROLE_ROSTER,ownerOf} from './roles.js';
+-// Four-role Compact placement with one live badge set and one connected falcon seal.
+-const width=968,scale=1.4,hubSize=99.2;
++// Compact Signature: one wide Lead beside the seal, three equal specialists below.
++const width=968,scale=1.4,hubSize=96,maxCardScale=(width-64-48)/(3*156);
+ const stages=ROLE_ROSTER.map(role=>role.stage);
+ const canonicalStage=stage=>ROLE_ROSTER.find(role=>role.role===ownerOf(stage))?.stage;
+ const colors=stages.map(stage=>`var(--role-${stage})`);
+ // Reading order is presentation only; specialist identities and case workflow stay unchanged.
+ const readingOrder=stages.map((_,index)=>index);
+ export function orbitGeometry(cardScale=scale){
+- const w=156*cardScale,h=108*cardScale,gap=Math.max(h/2+12,hubSize/2+30),centerY=12+h+gap;
+- const side=Math.max(width*.2,w/2+12);
+- const anchors=[[width/2,12],[side,centerY-h/2],[width-side,centerY-h/2],[width/2,centerY+gap]];
+- const nodes=anchors.map(([x,y],i)=>({i,x:x-w/2,y,w,h,cx:x,cy:y+h/2}));
+- const height=Math.max(...nodes.map(node=>node.y+node.h))+12;
+- return{nodes,hubSize,centerY,height};
++ cardScale=Math.min(cardScale,maxCardScale);
++ const w=156*cardScale,h=108*cardScale,leadWidth=360*cardScale;
++ // Spread the row only when larger reading sizes need its minimum 24px gaps.
++ const step=Math.max(260,w+24),centers=[width/2-step,width/2,width/2+step];
++ const leadY=20,rowY=leadY+h+64,centerX=centers[0],centerY=leadY+h/2;
++ const rects=[{x:centers[2]+w/2-leadWidth,y:leadY,w:leadWidth,h},...centers.map(cx=>({x:cx-w/2,y:rowY,w,h}))];
++ const nodes=rects.map((node,i)=>({...node,i,cx:node.x+node.w/2,cy:node.y+node.h/2}));
++ return{nodes,hubSize,centerX,centerY,height:rowY+h+24,cardScale};
+ }
+-// Connect the nearest card edge to the seal. Geometry, not role count, determines the branch.
+-function cardPort(rect,center,padding){
+- const cx=rect.x+rect.w/2,cy=rect.y+rect.h/2;
+- return Math.abs(center.x-cx)>Math.abs(center.y-cy)
+-  ?{x:center.x>cx?rect.x+rect.w+padding:rect.x-padding,y:cy}
+-  :{x:cx,y:center.y>cy?rect.y+rect.h+padding:rect.y-padding};
++function cardPort(rect,index,padding){
++ return index===0?{x:rect.x-padding,y:rect.y+rect.h/2}:{x:rect.x+rect.w/2,y:rect.y-padding};
+ }
+ const geometryFor=viewport=>orbitGeometry(Number(viewport.querySelector('.agent-orbit')?.dataset?.orbitCardScale)||scale);
+-function sealStarts(center,radius,geometry=orbitGeometry()){
+- return geometry.nodes.map(node=>{const angle=Math.atan2(node.cy-geometry.centerY,node.cx-width/2);return{x:center.x+Math.cos(angle)*radius,y:center.y+Math.sin(angle)*radius};});
++function sealStarts(center,radius){
++ return stages.map((_,i)=>i===0?{x:center.x+radius,y:center.y}:{x:center.x,y:center.y+radius});
+ }
++const routePoints=(p,q,index,railY)=>index===0?[p,p,q,q]:[p,{x:p.x,y:railY},{x:q.x,y:railY},q];
++const routePath=points=>points.map((p,i)=>`${i?'L':'M'}${p.x} ${p.y}`).join(' ');
+ function renderLayer(){
+- const {nodes,height,centerY,hubSize}=orbitGeometry(),center={x:width/2,y:centerY};
++ const {nodes,height,centerX,centerY,hubSize}=orbitGeometry(),center={x:centerX,y:centerY};
+  const starts=sealStarts(center,hubSize/2),drawing=nodes.map(n=>{
+-  const p=starts[n.i],q=cardPort(n,center,5),path=`M${p.x} ${p.y} L${q.x} ${q.y}`;
++  const p=starts[n.i],q=cardPort(n,n.i,5),path=routePath(routePoints(p,q,n.i,nodes[1].y-29));
+   const route=`data-role="${n.i+1}" style="--route-color:${colors[n.i]}"`;
+   const border=kind=>`<rect class="badge-border ${kind}" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="${10*scale}"/>`;
+   return `<g class="orbit-route" ${route}><path class="connection" d="${path}"/><path class="connection-glow" d="${path}"/><path class="connection-light" d="${path}"/>${['connection','connection-glow','connection-light'].map(border).join('')}<rect class="port" x="${q.x-1.8}" y="${q.y-1.8}" width="3.6" height="3.6" transform="rotate(45 ${q.x} ${q.y})"/></g>`;
+  }).join('');
+- return `<svg class="orbit-network" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">${drawing}</svg><div class="orbit-layer" data-orbit-layout="compact"><div class="team-center" style="left:${(width-hubSize)/2}px;top:${centerY-hubSize/2}px;width:${hubSize}px;height:${hubSize}px" aria-hidden="true"><span class="hub-destination-layer"></span><span class="hub-seal"></span><span class="team-word">Saqr</span></div></div>`;
++ return `<svg class="orbit-network" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none" aria-hidden="true">${drawing}</svg><div class="orbit-layer" data-orbit-layout="compact"><div class="team-center" style="left:${centerX-hubSize/2}px;top:${centerY-hubSize/2}px;width:${hubSize}px;height:${hubSize}px" aria-hidden="true"><span class="hub-destination-layer"></span><span class="hub-seal"></span><span class="team-word">Saqr</span></div></div>`;
+ }
+ export function renderAgentOrbit(badges,{panel='',expanded=false}={}){
+  const geometry=orbitGeometry();
+  // Feedback outlives both the seal fade and panel replacement during the handoff.
+- const feedback=`<div class="hub-transition-feedback" style="top:${geometry.centerY}px;width:${geometry.hubSize}px;height:${geometry.hubSize}px" aria-hidden="true" hidden><svg class="hub-transition-ring" viewBox="0 0 100 100" fill="none"><circle class="hub-ring-track" cx="50" cy="50" r="47"/><circle class="hub-ring-arc" cx="50" cy="50" r="47"/></svg><span class="hub-transition-label"></span></div>`;
+- return `<div class="agent-orbit-viewport" data-agent-view="${expanded?'workspace':'roster'}">${feedback}<div class="agent-orbit" style="--orbit-height:${geometry.height}px">${renderLayer()}<div class="staff-grid">${readingOrder.map(i=>`<div class="orbit-node" style="--node-x:${geometry.nodes[i].x}px;--node-y:${geometry.nodes[i].y}px">${badges[i]}</div>`).join('')}</div></div>${panel}</div><span id="agent-transition-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>`;
++ const feedback=`<div class="hub-transition-feedback" style="left:${geometry.centerX}px;top:${geometry.centerY}px;width:${geometry.hubSize}px;height:${geometry.hubSize}px" aria-hidden="true" hidden><svg class="hub-transition-ring" viewBox="0 0 100 100" fill="none"><circle class="hub-ring-track" cx="50" cy="50" r="47"/><circle class="hub-ring-arc" cx="50" cy="50" r="47"/></svg><span class="hub-transition-label"></span></div>`;
++ return `<div class="agent-orbit-viewport" data-agent-view="${expanded?'workspace':'roster'}">${feedback}<div class="agent-orbit" style="--orbit-height:${geometry.height}px">${renderLayer()}<div class="staff-grid">${readingOrder.map(i=>`<div class="orbit-node" style="--node-x:${geometry.nodes[i].x}px;--node-y:${geometry.nodes[i].y}px;--node-width:${geometry.nodes[i].w}px">${badges[i]}</div>`).join('')}</div></div>${panel}</div><span id="agent-transition-announcement" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></span>`;
+ }
+ // The same four routes follow the live badge bounds in both canvas layouts.
+ export function captureAgentNetwork(viewport) {
+  const board=viewport.querySelector('.agent-orbit'),bounds=viewport.getBoundingClientRect();
+  const origin={x:bounds.left+(viewport.clientLeft||0),y:bounds.top+(viewport.clientTop||0)};
+- const zoom=viewport.clientWidth/width,geometry=geometryFor(viewport),{hubSize,centerY}=geometry;
+- const center={x:viewport.clientWidth/2,y:centerY*zoom},radius=hubSize*zoom/2;
++ const zoom=viewport.clientWidth/width,geometry=geometryFor(viewport),{hubSize,centerX,centerY}=geometry;
++ const center={x:centerX*zoom,y:centerY*zoom},radius=hubSize*zoom/2;
+  const rail=board.getBoundingClientRect().bottom-origin.y-1;
+  const view=viewport.dataset.agentView;
+- const starts=sealStarts(center,radius,geometry).map(point=>view==='workspace'?{x:center.x,y:rail}:point);
++ const starts=sealStarts(center,radius).map(point=>view==='workspace'?{x:viewport.clientWidth/2,y:rail}:point);
+  return{view,starts};
+ }
+ export function syncAgentNetwork(viewport,motion=null) {
+@@ -65,15 +65,20 @@
+  const geometry=geometryFor(viewport);
+  const roster=mix(from.view==='roster'?1:0,to.view==='roster'?1:0),zoom=viewport.clientWidth/width;
+  const feedback=viewport.querySelector('.hub-transition-feedback');
+- if(feedback){feedback.style.top=`${geometry.centerY*zoom}px`;feedback.style.transform=`translate(-50%,-50%) scale(${zoom})`;}
++ if(feedback){feedback.style.left=`${geometry.centerX*zoom}px`;feedback.style.top=`${geometry.centerY*zoom}px`;feedback.style.transform=`translate(-50%,-50%) scale(${zoom})`;}
+  for(const route of svg.querySelectorAll('.orbit-route')) {
+   const i=Number(route.dataset.role)-1,badge=board.querySelector(`.staff-badge[data-agent-stage="${stages[i]}"]`);
+   if(!badge)continue;
+   const rect=badge.getBoundingClientRect(),p=point(from.starts[i],to.starts[i]);
+   const compact={x:rect.left+rect.width/2-ox,y:rect.bottom-oy+3};
+-  const full=cardPort({x:rect.left-ox,y:rect.top-oy,w:rect.width,h:rect.height},{x:viewport.clientWidth/2,y:geometry.centerY*zoom},5*zoom);
++  const full=cardPort({x:rect.left-ox,y:rect.top-oy,w:rect.width,h:rect.height},i,5*zoom);
+   const q={x:compact.x+(full.x-compact.x)*roster,y:compact.y+(full.y-compact.y)*roster};
+-  const path=`M${p.x} ${p.y} L${q.x} ${q.y}`;
++  // Flatten the two elbows as the board folds into the existing workspace rail.
++  const points=routePoints(p,q,i,(geometry.nodes[1].y-29)*zoom).map((bend,j)=>{
++   const straight={x:p.x+(q.x-p.x)*j/3,y:p.y+(q.y-p.y)*j/3};
++   return{x:straight.x+(bend.x-straight.x)*roster,y:straight.y+(bend.y-straight.y)*roster};
++  });
++  const path=routePath(points);
+   for(const line of route.querySelectorAll('path'))line.setAttribute('d',path);
+   for(const border of route.querySelectorAll('.badge-border'))for(const [key,value]of Object.entries({x:rect.left-ox,y:rect.top-oy,width:rect.width,height:rect.height,rx:10*zoom}))border.setAttribute(key,String(value));
+   const port=route.querySelector('.port');port.setAttribute('x',String(q.x-1.8));port.setAttribute('y',String(q.y-1.8));port.setAttribute('transform',`rotate(45 ${q.x} ${q.y})`);
+@@ -96,14 +101,15 @@
+   const zoom=viewport.clientWidth/width;
+   const reading=typeof document==='undefined'?0:Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-step'))||0;
+   // Keep badge text readable at smaller desktop widths and honor saved reading size.
+-  const cardScale=Math.min(scale*Math.max(1,1/zoom)*(1+reading/20),(width-hubSize-48)/(2*156)),geometry=orbitGeometry(cardScale);
++  const geometry=orbitGeometry(scale*Math.max(1,1/zoom)*(1+reading/20)),cardScale=geometry.cardScale;
+   board.style.setProperty('--orbit-scale',String(zoom));board.style.setProperty('--badge-scale',String(cardScale));board.style.setProperty('--orbit-height',`${geometry.height}px`);
+   if(board.dataset)board.dataset.orbitCardScale=String(cardScale);
+   for(const [i,node] of [...board.querySelectorAll('.orbit-node')].entries()){
+    const point=geometry.nodes[i];if(!point)continue;
+    node.style?.setProperty('--node-x',`${point.x}px`);node.style?.setProperty('--node-y',`${point.y}px`);
++   node.style?.setProperty('--node-width',`${point.w}px`);
+   }
+-  const center=board.querySelector('.team-center');if(center?.style)center.style.top=`${geometry.centerY-geometry.hubSize/2}px`;
++  const center=board.querySelector('.team-center');if(center?.style){center.style.left=`${geometry.centerX-geometry.hubSize/2}px`;center.style.top=`${geometry.centerY-geometry.hubSize/2}px`;}
+   syncAgentNetwork(viewport);
+  };
+  const observer=new ResizeObserver(layout);
+--- before/web/src/agents/orbit.css
++++ after/web/src/agents/orbit.css
+@@ -26,7 +26,7 @@
+ /* Zoom preserves the shared scale without trapping avatars beneath the SVG rim. */
+ .agent-orbit>.staff-grid{display:block;gap:0;pointer-events:none;transform:none;zoom:var(--orbit-scale)}
+ .agent-orbit .orbit-layer{pointer-events:none;z-index:4}
+-.agent-orbit .orbit-node{position:absolute;left:var(--node-x);top:var(--node-y);width:calc(156px * var(--badge-scale,1.4));height:calc(108px * var(--badge-scale,1.4));pointer-events:auto}
++.agent-orbit .orbit-node{position:absolute;left:var(--node-x);top:var(--node-y);width:var(--node-width,calc(156px * var(--badge-scale,1.4)));height:calc(108px * var(--badge-scale,1.4));pointer-events:auto}
+ .agent-orbit .orbit-network{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+ /* One quiet line per specialist; interaction activates the full route. */
+ .agent-orbit .orbit-route{--route-rest:color-mix(in srgb,var(--ink) 14%,var(--orbit-paper));--connection-ink:color-mix(in srgb,var(--route-color) 80%,var(--ink))}
+@@ -307,3 +307,17 @@
+ 
+ html[data-appearance=dark] .agent-orbit .compact-title{opacity:.7!important}
+ html[data-appearance=dark] .agent-orbit .staff-badge[data-agent-stage=brief] .compact-title{opacity:1!important}
++
++/* Approved Compact Signature. The broad Lead belongs only to the roster;
++   the existing four equal workspace tabs retain their compact dimensions. */
++.agent-orbit-viewport[data-agent-view=roster]{border:0;border-radius:5px;box-shadow:none}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief]{width:360px}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .number-icon{left:auto;right:5px}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .badge-name-stack{left:66px;top:4px;width:calc(100% - 88px);height:80px;display:block}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .compact-title{position:absolute;left:0;top:10px;font-size:18px;padding:0}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .badge-caption{position:absolute;display:block;left:0;top:39px;width:130px;font-size:9px;line-height:1.35}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .badge-metrics{position:absolute;left:164px;top:35px;width:105px;grid-template-rows:18px 18px}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .metric-item>span{font-size:8px}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .metric-value{font-size:15px}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .badge-detail-row{left:66px;width:calc(100% - 74px)}
++html[data-visual-style][data-appearance] .editorial-v2 .command-specialists .agent-orbit-viewport[data-agent-view=roster] .staff-badge[data-agent-stage=brief] .badge-launch{width:100%}
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -861,10 +861,10 @@
+       // Positions are measured in screen pixels; transforms use the destination grid's scale.
+       const x=(previous.left-next.left)/zoom,y=(previous.top-next.top)/zoom,sx=previous.width/next.width,sy=previous.height/next.height;
+       const keyframes=[{transformOrigin:'0 0',transform:`translate(${x}px,${y}px) scale(${sx},${sy})`}];
+-      // The lower pair clears the top row before travelling sideways; it rises last on return.
+-      if(i>=2)keyframes.push({transformOrigin:'0 0',transform:opening?`translate(0,${y}px) scale(1,1)`:`translate(${x}px,0) scale(${sx},${sy})`,offset:opening?.52:.38});
++      // All three lower specialists clear the Lead before travelling sideways.
++      if(i>=1)keyframes.push({transformOrigin:'0 0',transform:opening?`translate(0,${y}px) scale(1,1)`:`translate(${x}px,0) scale(${sx},${sy})`,offset:opening?.52:.38});
+       keyframes.push({transformOrigin:'0 0',transform:'none',offset:opening?1:.9});
+-      const delay=opening?(i>=2?160:0):(i>=2?0:160);
++      const delay=opening?(i>=1?160:0):(i>=1?0:160);
+       waits.push(play(node,keyframes,{duration:duration-delay,delay,easing:ease,fill:'both'}));
+     });
+     track(started);
+@@ -950,7 +950,8 @@
+   if(stage==='all')return collapseAgentWorkspace();
+   // Condensed badges switch the mounted workspace like its specialist navigation.
+   if(source==='badge'&&state.deskMode==='recorded'&&!state.agentRosterVisible&&AGENTS.some(agent=>agent.stage===state.deskAgent))source='strip';
+-  if(ownerOf(stage)===ownerOf(state.deskAgent)) {
++  // Role cards resume their current tool; explicit capability tabs must select it.
++  if(stage===state.deskAgent||(source!=='switcher'&&ownerOf(stage)===ownerOf(state.deskAgent))) {
+     if(state.agentRosterVisible){const transition=await foldAgentWorkspace({target:stage});try{state.agentRosterVisible=false;syncAgentCanvas();await transition?.open();focusAgentWorkspace({reveal:!transition});}finally{transition?.cancel();}return;}
+     if(source==='map')focusAgentWorkspace({reveal:true});
+     return;
+@@ -2961,7 +2962,7 @@
+     else if (control.dataset.deskRegion) { state.deskRegion = control.dataset.deskRegion; state.deskCase = "all"; renderDesk(); updateUrl("replace"); }
+     else if (control.dataset.deskAgent) {
+       if (control.closest("#command-map-dialog")) $("command-map-dialog").close();
+-      await activateAgentWorkspace(control.dataset.deskAgent,control.closest('.staff-badge')?'badge':control.closest('.agent-workspace-nav')?'switcher':'map');
++      await activateAgentWorkspace(control.dataset.deskAgent,control.closest('.staff-badge')?'badge':control.closest('.agent-workspace-nav,.capability-tabs')?'switcher':'map');
+     }
+     else if (control.dataset.filter) { state.filter = control.dataset.filter; renderDesk(); updateUrl("replace"); }
+     else if (control.dataset.action === "new-request") openNewSourcing();
+--- before/web/tests/agent-orbit.test.js
++++ after/web/tests/agent-orbit.test.js
+@@ -4,21 +4,22 @@
+ import {agentPortfolio,renderSourcingDesk} from '../src/cases/desk.js';
+ import {renderAgentBadge,badgeMetrics,badgeWork} from '../src/agents/badges.js';
+ 
+-test('final Compact placement fits the board and clears the engraved hub',()=>{
+- const {nodes,centerY,hubSize,height}=orbitGeometry(),overlaps=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
++test('Compact Signature has one broad Lead beside the falcon and three equal aligned specialists',()=>{
++ const {nodes,centerX,centerY,hubSize,height}=orbitGeometry(),overlaps=(a,b)=>a.x<b.x+b.w&&b.x<a.x+a.w&&a.y<b.y+b.h&&b.y<a.y+a.h;
+  assert.equal(nodes.length,4);assert.deepEqual(nodes.map(n=>n.i),[0,1,2,3]);
+  assert.ok(nodes.every(n=>n.x>=0&&n.x+n.w<=968&&n.y>=0&&n.y+n.h<=height));
+- const hub={x:(968-hubSize)/2,y:centerY-hubSize/2,w:hubSize,h:hubSize};
++ const hub={x:centerX-hubSize/2,y:centerY-hubSize/2,w:hubSize,h:hubSize};
+  for(const [i,node]of nodes.entries()){
+   assert.ok(!overlaps(node,hub),`specialist ${i+1} clears the hub`);
+   for(const other of nodes.slice(i+1))assert.ok(!overlaps(node,other),'specialist badges remain separate');
+  }
+- assert.equal(nodes[0].y,12,'the Lead sits above the central falcon');
+- assert.equal(nodes[0].cx,968/2);assert.equal(nodes[3].cx,968/2);
+- assert.equal(nodes[1].cy,centerY);assert.equal(nodes[2].cy,centerY);
+- assert.equal(nodes[1].cy,nodes[2].cy,'the intelligence roles flank the falcon');
+- assert.ok(Math.abs((nodes[0].cy+nodes[3].cy)/2-centerY)<1e-9,'top and bottom roles balance around the seal');
+- assert.equal(height-(nodes[3].y+nodes[3].h),nodes[0].y,'top and bottom insets match');
++ assert.equal(nodes[0].cy,centerY);assert.ok(nodes[0].x>hub.x+hub.w);
++ assert.ok(nodes[0].w>2*nodes[1].w,'the Lead keeps the approved broad form');
++ assert.ok(nodes.slice(1).every(node=>node.y===nodes[1].y&&node.w===nodes[1].w&&node.h===nodes[1].h));
++ assert.ok(nodes[1].y>nodes[0].y+nodes[0].h);
++ assert.equal(nodes[1].cx,centerX);assert.equal(nodes[2].cx,968/2);
++ assert.ok(Math.abs(nodes[3].x+nodes[3].w-nodes[0].x-nodes[0].w)<1e-9,'Lead and last specialist share the right edge');
++ assert.ok(Math.abs((nodes[2].x-nodes[1].x)-(nodes[3].x-nodes[2].x))<1e-9);
+ });
+ test('final Compact has one live badge set and one connection per specialist',()=>{
+  const html=renderAgentOrbit(agentPortfolio([]).map(a=>renderAgentBadge(a)));
+@@ -30,8 +31,9 @@
+   const paths=[...route[0].matchAll(/<path class="connection(?:-glow|-light)?" d="([^"]+)"/g)];
+   assert.equal(paths.length,3,'each route has a base, a full-route aura and a fine highlight');
+   assert.equal(new Set(paths.map(p=>p[1])).size,1,'the activation layers follow the existing route geometry');
+-  const start=paths[0][1].match(/^M([\d.-]+) ([\d.-]+)/),{hubSize,centerY}=orbitGeometry();
+-  assert.ok(Math.abs(Math.hypot(Number(start[1])-968/2,Number(start[2])-centerY)-hubSize/2)<1e-9,'every connector starts on the current circle edge');
++  const start=paths[0][1].match(/^M([\d.-]+) ([\d.-]+)/),{hubSize,centerX,centerY}=orbitGeometry();
++  assert.ok(Math.abs(Math.hypot(Number(start[1])-centerX,Number(start[2])-centerY)-hubSize/2)<1e-9,'every connector starts on the current circle edge');
++  assert.doesNotMatch(paths[0][1],/[CQAS]/,'all routes use straight segments');
+   assert.doesNotMatch(route[0],/connection-trail|connection-core|pathLength/,'no travelling capsule remains');
+   const borders=[...route[0].matchAll(/<rect class="badge-border (connection(?:-glow|-light)?)" ([^>]+)\/>/g)];
+   assert.deepEqual(borders.map(b=>b[1]),['connection','connection-glow','connection-light'],'each border uses the exact connector layers');
+@@ -46,23 +48,28 @@
+  assert.doesNotMatch(html,/<small>Sourcing team<\/small>/,'the stacked caption moves to the navigation signature');
+ });
+ 
+-test('largest desktop reading scale keeps both intelligence cards inside the frame and clear of the falcon',()=>{
+- const {nodes,hubSize}=orbitGeometry((968-99.2-48)/(2*156));
+- assert.ok(nodes.every(node=>node.x>=0&&node.x+node.w<=968));
+- assert.ok(nodes[1].x+nodes[1].w<=(968-hubSize)/2-12+1e-9);
+- assert.ok(nodes[2].x>=(968+hubSize)/2+12-1e-9);
+-});
+-test('side badges stay symmetric and connector endpoints follow their inner edges',()=>{
+- const {nodes}=orbitGeometry(),left=nodes[1],right=nodes[2];
+- assert.ok(Math.abs(left.cx+right.cx-968)<1e-9,'the lower pair stays centered around the falcon');
+- assert.equal(left.y,right.y);
+- const html=renderAgentOrbit(agentPortfolio([]).map(a=>renderAgentBadge(a)));
+- for(const [node,side] of [[left,'right'],[right,'left']]){
++test('enlarged reading sizes preserve card separation and keep the full Signature in the frame',()=>{
++ for(const requested of [1.4,1.6,1.8,2,2.6]){
++  const {nodes,hubSize,centerX,centerY,height}=orbitGeometry(requested);
++  assert.ok(nodes.every(node=>node.x>=0&&node.x+node.w<=968&&node.y+node.h<=height));
++  assert.ok(centerX-hubSize/2>=0&&nodes[0].x>centerX+hubSize/2);
++  assert.ok(nodes[1].y>centerY+hubSize/2);
++  for(const [a,b] of [[nodes[1],nodes[2]],[nodes[2],nodes[3]]])assert.ok(b.x-a.x-a.w>=24-1e-9);
++ }
++});
++test('Signature connectors land on the Lead left edge and specialist top edges without crossing cards',()=>{
++ const {nodes}=orbitGeometry();
++ const html=renderAgentOrbit(agentPortfolio([]).map(a=>renderAgentBadge(a)));
++ for(const node of nodes){
+   const route=html.match(new RegExp(`<g class="orbit-route" data-role="${node.i+1}"[\\s\\S]*?<\\/g>`))[0];
+-  const endpoint=[...route.match(/<path class="connection" d="([^"]+)"/)[1].matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].at(-1);
+-  const edge=side==='right'?node.x+node.w:node.x;
+-  assert.ok(Math.abs(Math.abs(Number(endpoint[1])-edge)-5)<1e-9,'the connector keeps a small gap from its badge');
+-  assert.ok(Number(endpoint[2])>=node.y&&Number(endpoint[2])<=node.y+node.h,'the endpoint remains beside its badge');
++  const points=[...route.match(/<path class="connection" d="([^"]+)"/)[1].matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map(p=>({x:Number(p[1]),y:Number(p[2])}));
++  const endpoint=points.at(-1);
++  assert.ok(Math.abs(endpoint.x-(node.i===0?node.x-5:node.cx))<1e-9);
++  assert.ok(Math.abs(endpoint.y-(node.i===0?node.cy:node.y-5))<1e-9);
++  for(let i=1;i<points.length;i++){
++   const a=points[i-1],b=points[i];assert.ok(a.x===b.x||a.y===b.y,'orthogonal connection');
++   for(let t=0;t<=1;t+=.05){const x=a.x+(b.x-a.x)*t,y=a.y+(b.y-a.y)*t;assert.ok(!nodes.some(n=>x>n.x&&x<n.x+n.w&&y>n.y&&y<n.y+n.h),'route avoids every card');}
++  }
+  }
+ });
+ test('pointer exit restores the focused specialist color and cleanup removes the handlers',()=>{
+@@ -134,8 +141,8 @@
+ 
+ test('keyboard order follows Lead, intelligence tools and Engagement around the falcon',()=>{
+  const {nodes,centerY}=orbitGeometry();
+- assert.ok(nodes[0].cy<centerY&&nodes[3].cy>centerY);
+- assert.ok(nodes[1].cx<968/2&&nodes[2].cx>968/2);
++ assert.equal(nodes[0].cy,centerY);assert.ok(nodes.slice(1).every(node=>node.cy>centerY));
++ assert.ok(nodes[1].cx<nodes[2].cx&&nodes[2].cx<nodes[3].cx);
+  const html=renderAgentOrbit(agentPortfolio([]).map(a=>renderAgentBadge(a)));
+  const keyboardOrder=[...html.matchAll(/class="staff-badge(?: is-working)?"[^>]*data-agent-stage="([^"]+)"/g)].map(m=>m[1]);
+  assert.deepEqual(keyboardOrder,['brief','research','comparison','outreach']);
+@@ -170,6 +177,7 @@
+  const frame={dataset:{agentView:'roster'},clientWidth:968,clientHeight:geometry.height,clientLeft:1,clientTop:1,getBoundingClientRect:()=>({left:10,top:20}),querySelector:s=>s==='.agent-orbit'?board:s==='.hub-transition-feedback'?feedback:null};
+  const full=captureAgentNetwork(frame);syncAgentNetwork(frame);
+  assert.equal(feedback.style.top,`${geometry.centerY}px`);assert.equal(feedback.style.transform,'translate(-50%,-50%) scale(1)');
++ assert.equal(feedback.style.left,`${geometry.centerX}px`,'feedback follows the left-hand falcon');
+  assert.equal(svg.values.viewBox,`0 0 968 ${geometry.height}`);assert.equal(svg.style.left,'0px');
+  const initial=routes[0].lines[0].values.d;
+  assert.equal(new Set(routes[0].lines.map(line=>line.values.d)).size,1,'light, aura and base share one live route');
+@@ -177,10 +185,12 @@
+  syncAgentNetwork(frame,{from:full,to:compact,progress:.5});
+  assert.notEqual(routes[0].lines[0].values.d,initial);
+  assert.equal(Number(routes[0].borders[0].values.x),geometry.nodes[0].x+37);
+- assert.equal(Number(routes[0].port.values.x)+1.8,geometry.nodes[0].cx+37,'the port follows the moving badge');
++ const movingLead=geometry.nodes[0];
++ assert.equal(Number(routes[0].port.values.x)+1.8,(movingLead.cx+movingLead.x-5)/2+37,'the port follows the moving Lead between its full left edge and compact bottom edge');
+  syncAgentNetwork(frame);assert.match(routes[0].lines[0].values.d,new RegExp(`^M484 ${compact.starts[0].y} `));
+  frame.clientWidth=726;syncAgentNetwork(frame);
+  assert.equal(feedback.style.top,`${geometry.centerY*.75}px`);assert.equal(feedback.style.transform,'translate(-50%,-50%) scale(0.75)','feedback stays aligned at narrower desktop widths');
++ assert.equal(feedback.style.left,`${geometry.centerX*.75}px`);
+ });
+ 
+ test('the transition has one falcon ring and keeps the four current routes',()=>{
+--- before/web/tests/inline-agent-panel.test.js
++++ after/web/tests/inline-agent-panel.test.js
+@@ -208,7 +208,7 @@
+  assert.equal(frame.ariaBusy,'true');assert.equal(feedback.hidden,false);assert.equal(label.textContent,'Opening Supplier Intelligence…');assert.equal(announcement.textContent,label.textContent);
+  const outward=steps.filter(item=>item.name?.startsWith('badge-'));
+  assert.equal(outward.length,4);assert.ok(outward.every(item=>item.options.duration+item.options.delay===760&&item.frames[0].transform.includes('translate(')));
+- assert.ok(outward.slice(0,2).every(item=>item.options.delay===160));assert.ok(outward.slice(2).every(item=>item.frames.length===3&&item.frames[1].transform.includes('px,0)')));
++ assert.equal(outward[0].options.delay,160);assert.ok(outward.slice(1).every(item=>item.options.delay===0&&item.frames.length===3&&item.frames[1].transform.includes('px,0)')));
+  assert.equal(steps.find(item=>item.name==='panel').options.duration,360);
+  const leaving=steps.find(item=>item.name==='old-light'),entering=steps.find(item=>item.name==='new-light');
+  assert.equal(leaving.frames[0].strokeDashoffset,0);assert.equal(leaving.frames.at(-1).strokeDashoffset,240);
+@@ -231,7 +231,7 @@
+  assert.equal(frame.dataset.transferAgent,'research');
+  frame.dataset.agentView='workspace';await transition.open();
+  const inward=steps.filter(item=>item.name?.startsWith('badge-')).slice(4);
+- assert.equal(inward.length,4);assert.ok(inward.slice(2).every(item=>item.options.duration+item.options.delay===840&&item.options.delay===160));
++ assert.equal(inward.length,4);assert.ok(inward.slice(1).every(item=>item.options.duration+item.options.delay===840&&item.options.delay===160));
+  assert.equal(steps.filter(item=>item.name==='panel').at(-1).options.delay,380);
+  const finishing=steps.find(item=>item.name==='feedback');assert.equal(finishing.options.delay+finishing.options.duration,840,'feedback lasts until the reveal ends');
+  assert.equal(frame.ariaBusy,'false');assert.equal(feedback.hidden,true);assert.equal(label.textContent,'');assert.equal(announcement.textContent,'');
+@@ -427,3 +427,25 @@
+  await ctx.h.activateAgentWorkspace('research','badge');
+  assert.equal(ctx.h.state.current.id,'same-case');assert.equal(ctx.h.state.tab,'agent-qualification');assert.equal(ctx.h.state.dirty,true);assert.equal(ctx.h.state.agentRosterVisible,false);assert.deepEqual(calls,['open']);
+ });
++
++test('explicit Research and Qualification tabs switch capabilities while retaining each unsent draft and navigation guard',async()=>{
++ const calls=[],ctx=harness({}, {calls});
++ vm.runInContext("let allowed=false;canNavigate=()=>allowed;inlineAgentCase=()=>false;saveAgentStartDraft=()=>{state.agentStartDrafts[state.deskAgent]={fields:[{value:'Unsent '+state.deskAgent}]};};renderDeskAgent=()=>calls.push(state.deskAgent);updateUrl=()=>{};focusAgentWorkspace=()=>{};this.allow=()=>allowed=true;",ctx);
++ Object.assign(ctx.h.state,{page:'desk',deskMode:'recorded',deskAgent:'research',agentEntry:'new',agentRosterVisible:false});
++ await ctx.h.activateAgentWorkspace('qualification','switcher');
++ assert.equal(ctx.h.state.deskAgent,'research');assert.deepEqual(calls,[]);
++ ctx.allow();await ctx.h.activateAgentWorkspace('qualification','switcher');
++ assert.equal(ctx.h.state.deskAgent,'qualification');assert.equal(ctx.h.state.agentStartDrafts.research.fields[0].value,'Unsent research');
++ await ctx.h.activateAgentWorkspace('research','switcher');
++ assert.equal(ctx.h.state.deskAgent,'research');assert.equal(ctx.h.state.agentStartDrafts.qualification.fields[0].value,'Unsent qualification');
++ assert.deepEqual(calls,['qualification','research']);
++});
++
++test('explicit capability switching inside an existing case keeps its identity',async()=>{
++ const calls=[],ctx=harness({}, {calls});
++ vm.runInContext("inlineAgentCase=()=>true;openCase=(...args)=>{calls.push(args);return Promise.resolve();};",ctx);
++ Object.assign(ctx.h.state,{page:'case',deskAgent:'research',tab:'agent-research',current:{id:'retained-case'},agentRosterVisible:false});
++ await ctx.h.activateAgentWorkspace('qualification','switcher');
++ assert.equal(calls.length,1);assert.equal(calls[0][0],'retained-case');assert.equal(calls[0][1],'agent-qualification');
++ assert.equal(ctx.h.state.current.id,'retained-case');
++});
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -11,7 +11,7 @@
+ | Commercial Intelligence | Offer analysis and deterministic comparison |
+ | Supplier Engagement & Negotiation | Controlled supplier questions and negotiation drafts |
+ 
+-The buyer can use any capability directly or explicitly delegate a finite case scope. A first message saves the goal and does not delegate. Failed/pending decision deduplication uses exact native sourcing inputs separately from the full control/permission basis: pause/resume alone cannot retry a failed decision, while admission and publication still recheck all current controls. New sourcing explicitly offers Lead preparation or independent specialist use. The connected four-card canvas places the Lead above the central falcon, Supplier Intelligence and Commercial Intelligence on its sides, and Engagement below. It preserves the existing portraits, typography, theme treatments, motion and Quiet controls; Supplier Intelligence exposes separate Research and Qualification tabs, preserving case identity, drafts and old capability URLs. Current About uses `about-view.js`; the published historical `introduction.js` alias remains exact.
++The buyer can use any capability directly or explicitly delegate a finite case scope. A first message saves the goal and does not delegate. Failed/pending decision deduplication uses exact native sourcing inputs separately from the full control/permission basis: pause/resume alone cannot retry a failed decision, while admission and publication still recheck all current controls. New sourcing explicitly offers Lead preparation or independent specialist use. The approved Compact Signature canvas places the falcon beside a broad Lead, with Supplier Intelligence, Commercial Intelligence and Engagement aligned in one equal row below. Straight connectors share a lower rail; the original four compact tabs return inside a specialist workspace. Larger reading sizes spread the row within its bounds. It preserves the existing portraits, typography, theme treatments, motion and Quiet controls; Supplier Intelligence exposes separate Research and Qualification tabs, preserving case identity, drafts and old capability URLs. Current About uses `about-view.js`; the published historical `introduction.js` alias remains exact.
+ 
+ `contracts/agent_roles.json` supplies backend ownership, task mappings and generated frontend labels. New model calls, documents, analyses and conversation rows use role contract v2 plus capability. Migration 035 retains old rows and rowids as v1; readers project their original identity without rewriting it. Unknown historical attribution stays unknown. Conversation identity and the 20-turn ceiling normalize by capability across both versions. Existing exact prompt-version/provider selectors remain capability based.
+ 
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -1,4 +1,10 @@
+ # Saqr implementation status
++
++## Compact Signature layout · 30 October · isolated implementation
++
++The user selected option 3 from the five Signature previews. The dashboard now places the falcon beside a wide Sourcing Lead, with three equal specialists aligned below and straight shared connections. The single native badge set, compact workspace tabs, portraits, theme choices, independent capability entry and animated handoffs remain. The layout adapts to larger desktop reading sizes without overlapping the falcon. Native verification also exposed and corrected a pre-existing same-owner navigation guard that ignored explicit Research/Qualification tab changes: role cards still resume the current tool, while explicit tabs select their named capability and retain unsent drafts. The earlier diamond layout remains preserved in the [bounded change record](history/governance/compact-signature-2026-10-30/APPROVAL.json). This is a frontend presentation/navigation change, not private runtime activation or a change to the proposal, sourcing workflow or permissions.
++
++Verification passed **49 focused checks**, **1,022 frontend tests**, syntax and build. The existing isolated native API was checked at 1440 and 1200 desktop widths, including larger text, dark/Quiet modes, all role transitions, the left-side falcon feedback, Lead figures and Research/Qualification draft retention. [Exact verification and scope](history/governance/compact-signature-2026-10-30/VERIFICATION.json).
+ 
+ ## Four-role repair · 30 October · isolated implementation
+ 
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -3,6 +3,8 @@
+ ## Four-role branch operation · 30 October
+ 
+ This refactor is implemented in an isolated worktree, not activated on the served instance. No private runtime database was migrated. Master v2.9 and all exports remain exact.
++
++The approved Compact Signature dashboard places the falcon beside the broad Lead and the three specialists in one row below. Select any card to open its existing workspace; the four compact tabs retain direct switching and the return control restores the full layout. Appearance and Quiet motion still apply. This layout changes no case mode or delegated authority.
+ 
+ 1. Choose **Lead my case** or **Use a specialist** at New sourcing. Lead entry saves a request for review; it does not delegate. For an existing specialist case, use **Let the Lead coordinate → Use this case with the Lead** to review adoption of that same case. Settle native work and inputs first. Adoption retains specialist attachments without automatically selecting them as Brief inputs. The existing eight-document/forty-fact working-brief envelope remains; larger cases keep independent use. Supplier Intelligence has separate Research and Qualification tabs in the same case. Saving a task is not case delegation.
+ 2. To delegate, review the exact scope, permitted work, absolute deadline, maximum Lead decisions and maximum work items. Review the exact `lead_decision` and `lead_review` data/service permissions in Lead AI setup. A decision uses at most two accounted calls: one decision and, for new prose, one complete support review. Both stay within the original deadline. This grants no additional operating budget or supplier authority.

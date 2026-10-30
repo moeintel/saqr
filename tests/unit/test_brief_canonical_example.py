@@ -1,3 +1,4 @@
+from conftest import legacy_model_request
 """One explicit canonical JSON preparation; examples never become case evidence."""
 import ast
 from copy import deepcopy
@@ -66,7 +67,11 @@ def test_the_public_format_example_is_valid_canonical_proposed_data_without_case
 
 @pytest.mark.parametrize('changes',[{'agent':'qualification'},{'task':'research_intake'},{'prompt_version':'goal-first-brief-v16'}])
 def test_new_json_contract_is_exactly_provider_task_role_and_version_bound(changes):
-    selected=provider();r=req(**changes);body=selected.request_body(r)
+    selected=provider()
+    if 'agent' in changes or 'task' in changes:
+        with pytest.raises(ValueError): req(**changes)
+        return
+    r=req(**changes);body=selected.request_body(r)
     assert not selected._buffered_brief_preparation_request(r) and not selected._brief_json_request(r)
     assert body['response_format']['type']=='json_schema' and 'stream' not in body
 
@@ -170,4 +175,4 @@ def test_every_previous_request_body_including_rejected_tools_remains_exact():
         base_url='https://fixture.invalid',api_key='offline',model_id='IFM/K2-Horizon-375B-A23B')
     for version,effort in [('v9','medium'),('v10','low'),('v11','medium'),('v12','high'),('v13','high'),('v14','high')]:
         r=req(prompt_version='goal-first-brief-'+version,reasoning_effort=effort)
-        assert previous.request_body(r)==provider().request_body(r)
+        assert previous.request_body(legacy_model_request(r))==provider().request_body(r)

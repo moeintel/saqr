@@ -1,3 +1,4 @@
+import {ownerOf,capabilityOf,roleLabel} from '../src/agents/roles.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -5,7 +6,7 @@ import {readFileSync} from 'node:fs';
 import {AGENTS,AGENT_TASKS,renderAgentLobby,agentCaseWork} from '../src/agents/workspace.js';
 const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
 function harness(nodes={},extra={}){
- const ctx=vm.createContext({document:{activeElement:null,documentElement:{dataset:{}},getElementById:id=>nodes[id]},window:{scrollTo(){}},history:{state:{}},localStorage:{getItem:()=>null},AGENTS,...extra});
+ const ctx=vm.createContext({ownerOf,capabilityOf,roleLabel,document:{activeElement:null,documentElement:{dataset:{}},getElementById:id=>nodes[id]},window:{scrollTo(){}},history:{state:{}},localStorage:{getItem:()=>null},AGENTS,...extra});
  vm.runInContext(source+'\nthis.h={state,syncSourcingEntry,parkSourcingEntry,openNewSourcing,inlineAgentCase,mountAgentCase,activateAgentWorkspace,navigateAiSetup,openCase,startAgentTask,poll,openAgentConversations};',ctx);return ctx;
 }
 function parent(){return {children:[],append(node){node.parentElement?.children.splice(node.parentElement.children.indexOf(node),1);this.children.push(node);node.parentElement=this;}};}
@@ -72,6 +73,16 @@ test('a native saved goal stays linked from Brief before AI work without inventi
  for(const record of [base,{...base,latest_activity:{event_type:'case_created',detail:{}}},{...base,latest_activity:{event_type:'sourcing_goal_saved',detail:{mode:'unknown'}}}])assert.equal(agentCaseWork([record],'brief').length,0);
 });
 
+test('a saved independent goal belongs to its recorded specialist rather than the legacy Brief fallback',()=>{
+ const record={id:'qualification-case',title:'Check supplier fit',status:'active',
+  latest_activity:{event_type:'sourcing_goal_saved',detail:{mode:'goal_first_v1',entry_intent:'specialist_task'}},
+  agent_entries:{qualification:{first:{kind:'user_direct_new'},handovers:[]}}};
+ assert.equal(agentCaseWork([record],'brief').length,0);
+ assert.equal(agentCaseWork([record],'qualification').length,1);
+ record.agent_entries.brief={first:{kind:'user_direct_existing'},handovers:[]};
+ assert.equal(agentCaseWork([record],'brief').length,1);
+});
+
 
 test('active goal-first entry preserves each specialist direct task without redirecting to Brief or sending before permission',async()=>{
  for(const {stage} of AGENTS.filter(a=>a.stage!=='brief')){
@@ -79,7 +90,7 @@ test('active goal-first entry preserves each specialist direct task without redi
   const c=harness(nodes,{FormData:class{constructor(f){this.f=f;}get(k){return this.f.values[k];}},api:{createCase:async payload=>{sent.push(payload);return{id:'created'};},converse:()=>{throw Error('No provider permission');},prepareResearch:()=>{throw Error('No provider permission');}}});
   vm.runInContext("openCase=async(id,tab)=>{state.current={id,ai_assistance:{can_send:false},research_assistance:{can_send:false}};state.page='case';state.tab=tab;};goalFirst={start:()=>{throw Error('Must not redirect specialist task to Brief');}};toast=()=>{};sizeChatInput=()=>{};clearResearchPending=()=>{};showError=e=>{throw e;};",c);
   c.h.state.health={goal_first_entry:true};const button={isConnected:true,disabled:false};await c.h.startAgentTask({dataset:{agent:stage},values:{description:message},reset(){}},button);
-  assert.equal(sent.length,1);assert.equal(sent[0].entry_agent,stage);assert.equal(sent[0].mandate.purchase_authority,false);assert.equal(c.h.state.tab,'agent-'+stage);assert.equal(field.value,message);assert.equal(c.h.state.dirty,true);assert.equal(composer.dataset.unsaved,'true');assert.equal(c.h.state.busy,false);assert.equal(button.disabled,false);
+  assert.equal(sent.length,1);assert.equal(sent[0].entry_agent,ownerOf(stage));assert.equal(sent[0].mandate.purchase_authority,false);assert.equal(c.h.state.tab,'agent-'+stage);assert.equal(field.value,message);assert.equal(c.h.state.dirty,true);assert.equal(composer.dataset.unsaved,'true');assert.equal(c.h.state.busy,false);assert.equal(button.disabled,false);
  }
 });
 

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from saqr.contracts.roles import ROLE_GUIDANCE_LABELS
+
 from decimal import Decimal, InvalidOperation
 from typing import Any
 
@@ -13,7 +15,7 @@ from saqr.agents.commercial_ranking import preference_scores, lifecycle_cost, ra
 from saqr.language.extraction.commercial import validate_sources
 
 
-ROLE = "Commercial Intelligence Agent"
+ROLE = ROLE_GUIDANCE_LABELS['comparison']
 AUTHORITY = "Recommend supported options; the buyer retains commercial decisions."
 
 

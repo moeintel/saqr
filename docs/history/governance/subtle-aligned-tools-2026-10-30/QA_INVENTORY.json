@@ -1,0 +1,15 @@
+{
+  "reference_image": "/var/folders/fv/wd8d2dzj75j267kq81r1sfq80000gn/T/codex-clipboard-10c078a0-0086-4ae8-b60b-298ae15a5c05.png",
+  "reference_sha256": "fcfd167270d67ba64643cca36f1e16eeb11a1da10a1bd956a0fed9e158d1d28b",
+  "checks": [
+    "Specialist card and falcon bounds identical before/after at the same viewport",
+    "Search top aligns with Lead; Overview top aligns with lower specialist row",
+    "Controls visually secondary, themed, keyboard accessible",
+    "Alignment follows desktop resizing and larger reading size",
+    "Open/return and search/clear preserve layout and function"
+  ],
+  "edge_cases": [
+    "Resize after specialist visit",
+    "Search result-only mode must clear sidebar alignment offsets"
+  ]
+}

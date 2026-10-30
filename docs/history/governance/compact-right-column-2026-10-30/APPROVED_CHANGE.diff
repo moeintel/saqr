@@ -1,0 +1,287 @@
+--- before/web/src/workspace-appearance.css
++++ after/web/src/workspace-appearance.css
+@@ -1573,46 +1573,41 @@
+ #workspace-content .saved-search-root [data-search-more],
+ #workspace-content .saved-search-root [data-search-retry] { padding:10px 14px; border:1px solid var(--line); background:var(--paper); color:var(--ink); cursor:pointer; }
+ 
+-/* The full team sits left of its search/overview rail when desktop space allows.
+-   Search results and open specialist workspaces retain the full content width. */
+-#workspace-content .command-home{container:sourcing-desk / inline-size}
++/* Compact desktop tools stay to the right of the full team at every width.
++   Open specialist work and search results keep the full reading width. */
+ #workspace-content .command-entry{width:100%;max-width:1100px;margin-inline:auto;min-width:0}
+ #workspace-content .command-entry>.command-specialists{min-width:0}
+-@container sourcing-desk (min-width:1080px){
+- #workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster]){display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:28px;align-items:start}
+- #workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster])>.command-specialists{grid-column:1;grid-row:1}
+- #workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster])>.command-topbar{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr);gap:30px;margin-top:4px}
+- #workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster]) .portfolio-search>div:not(.saved-search-label){flex-wrap:wrap}
+- #workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster]) .portfolio-search input{flex-basis:100%}
+- #workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster]) .command-overview-hero{padding-top:24px;border-top:1px solid var(--line)}
+- #workspace-content .command-home[data-search-active="true"]>.command-entry{display:block}
+- #workspace-content .command-home[data-search-active="true"] .command-topbar{margin-top:0}
+- #workspace-content .command-home[data-search-active="true"] .portfolio-search input{flex-basis:0}
+-}
+-#workspace-content .command-topbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,288px);gap:38px;align-items:start;width:100%;max-width:1100px;margin:0 auto 20px}
+-#workspace-content .command-topbar:not(:has(>.command-saved-search:not([hidden]))){grid-template-columns:minmax(0,288px) minmax(0,1fr)}
+-#workspace-content .command-topbar .command-overview-hero{min-height:0;padding:0;gap:10px;overflow:visible;isolation:auto;flex:none}
++#workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster]){display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:24px;align-items:start}
++#workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster])>.command-specialists{grid-column:1;grid-row:1}
++#workspace-content .command-entry:has(.agent-orbit-viewport[data-agent-view=roster])>.command-topbar{grid-column:2;grid-row:1;grid-template-columns:minmax(0,1fr);gap:18px;margin:0;padding-top:3px}
++#workspace-content .command-topbar{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:24px;align-items:start;width:100%;margin:0 0 20px}
++#workspace-content .command-topbar .command-overview-hero{display:grid;grid-template-columns:minmax(0,1fr);min-height:0;padding:16px 0 0;gap:12px;border-top:1px solid var(--line);overflow:visible;isolation:auto;flex:none}
+ #workspace-content .command-topbar .command-overview-hero::before{display:none}
+-#workspace-content .command-topbar .command-overview-hero>header{gap:12px}
+-#workspace-content .command-topbar :is(.command-overview-hero h2,.saved-search-label>label){margin:0;color:var(--ink);font:700 12px/1.4 Inter,Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+-#workspace-content .command-topbar .saved-search-label{min-height:28px}
+-#workspace-content .command-topbar .overview-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
++#workspace-content .command-topbar .command-overview-hero>header{display:contents}
++#workspace-content .command-topbar .command-overview-hero h2{grid-row:1}
++#workspace-content .command-topbar .command-overview-hero>:is(.overview-metrics,.overview-first){grid-row:2}
++#workspace-content .command-topbar :is(.command-overview-hero h2,.saved-search-label>label){margin:0;color:var(--ink);font:500 calc(12px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face);letter-spacing:0;text-transform:none}
++#workspace-content .command-topbar .saved-search-label{min-height:20px;margin-bottom:7px}
++#workspace-content .command-topbar .overview-metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:start}
+ #workspace-content .command-topbar .overview-metrics>div{gap:5px}
+-#workspace-content .command-topbar .overview-metrics dd{font-size:28px}
+-#workspace-content .command-topbar .overview-priority dd{font-size:34px}
+-#workspace-content .command-topbar .overview-new-case{padding:7px 10px;font-size:10px;min-height:28px}
+-#workspace-content .command-topbar .overview-first h3{max-width:none;font-size:17px}
+-#workspace-content .command-topbar .overview-first p{margin-top:3px}
++#workspace-content .command-topbar .overview-metrics dt{font-size:calc(9.5px + var(--reading-step)*.5);min-height:2.8em;color:var(--muted)}
++#workspace-content .command-topbar .overview-metrics dd{font-size:calc(22px + var(--reading-step));letter-spacing:-.025em}
++#workspace-content .command-topbar .overview-new-case{grid-row:3;width:100%;padding:6px 9px;font:500 calc(10px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face);min-height:28px;border-radius:4px}
++#workspace-content .command-topbar .overview-first h3{max-width:none;font-size:calc(14px + var(--reading-step)*.5)}
++#workspace-content .command-topbar .overview-first p{margin:4px 0 0;font-size:calc(10px + var(--reading-step)*.5)}
+ #workspace-content .command-topbar #command-saved-search{min-width:0;width:100%;max-width:440px;justify-self:start;padding:0;margin:0}
+ #workspace-content .command-topbar .page-toolbar{display:block;padding:0;margin:0;min-width:0}
+ #workspace-content .command-topbar .portfolio-search{width:100%;max-width:none;margin:0}
+-#workspace-content .command-home[data-search-active="true"] .command-topbar{grid-template-columns:minmax(0,1fr)}
++#workspace-content .command-topbar .portfolio-search>div:not(.saved-search-label){flex-wrap:wrap;gap:6px}
++#workspace-content .command-topbar .portfolio-search input{flex-basis:100%;width:100%;box-sizing:border-box;padding:7px 9px;border:1px solid var(--line);border-radius:4px;background:var(--white);color:var(--ink);font:400 calc(11px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face)}
++#workspace-content .command-topbar .portfolio-search>div>button{padding:5px 10px;min-height:28px;border:1px solid var(--line);border-radius:4px;font:500 calc(10px + var(--reading-step)*.5)/1.4 var(--workspace-heading-face)}
++#workspace-content .command-topbar .portfolio-search button[type=submit]{background:var(--workspace-brand-accent);border-color:var(--workspace-brand-accent);color:white}
++#workspace-content .command-topbar .portfolio-search [data-search-clear]{background:transparent;color:var(--muted)}
++#workspace-content .command-home[data-search-active="true"]>.command-entry{display:block}
++#workspace-content .command-home[data-search-active="true"] .command-topbar{grid-template-columns:minmax(0,1fr);margin:0;padding:0}
+ #workspace-content .command-home[data-search-active="true"] .command-overview-hero{display:none}
+ #workspace-content .command-home[data-search-active="true"] #command-saved-search{max-width:none}
+-@media (max-width:1100px) {
+- #workspace-content .command-home .command-topbar{grid-template-columns:minmax(0,1fr);gap:20px}
+- #workspace-content .command-topbar #command-saved-search{max-width:none}
+-}
++#workspace-content .command-home[data-search-active="true"] .portfolio-search input{flex-basis:0}
+ #workspace-content .saved-search-root .saved-search-label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+ #workspace-content .saved-search-root .saved-search-label>label{color:var(--ink)}
+ #workspace-content .saved-search-help{position:relative;display:inline-flex;flex:none;align-items:center}
+--- before/web/src/agents/orbit.js
++++ after/web/src/agents/orbit.js
+@@ -1,6 +1,7 @@
+ import {ROLE_ROSTER,ownerOf} from './roles.js';
+ // Compact Signature: one wide Lead beside the seal, three equal specialists below.
+-const width=968,scale=1.4,hubSize=96,maxCardScale=(width-64-48)/(3*156);
++// Reserve 8px at either edge and two 24px gaps before limiting card growth.
++const width=968,scale=1.4,hubSize=96,maxCardScale=(width-16-48)/(3*156);
+ const stages=ROLE_ROSTER.map(role=>role.stage);
+ const canonicalStage=stage=>ROLE_ROSTER.find(role=>role.role===ownerOf(stage))?.stage;
+ const colors=stages.map(stage=>`var(--role-${stage})`);
+@@ -92,29 +93,33 @@
+  const participants=[viewport.dataset?.transferSource,viewport.dataset?.transferDestination].map(canonicalStage);
+  for(const badge of board.querySelectorAll('.staff-badge'))badge.classList.toggle('is-transfer-active',Boolean(viewport.dataset?.agentMotion)&&participants.includes(badge.dataset.agentStage));
+ }
++export function layoutAgentOrbit(viewport){
++ const board=viewport?.querySelector('.agent-orbit');
++ if(!board||!viewport.clientWidth)return;
++ const zoom=viewport.clientWidth/width;
++ const reading=typeof document==='undefined'?0:Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-step'))||0;
++ // Keep badge text readable at smaller desktop widths and honor saved reading size.
++ const geometry=orbitGeometry(scale*Math.max(1,1/zoom)*(1+reading/20)),cardScale=geometry.cardScale;
++ board.style.setProperty('--orbit-scale',String(zoom));board.style.setProperty('--badge-scale',String(cardScale));board.style.setProperty('--orbit-height',`${geometry.height}px`);
++ if(board.dataset)board.dataset.orbitCardScale=String(cardScale);
++ for(const [i,node] of [...board.querySelectorAll('.orbit-node')].entries()){
++  const point=geometry.nodes[i];if(!point)continue;
++  node.style?.setProperty('--node-x',`${point.x}px`);node.style?.setProperty('--node-y',`${point.y}px`);
++  node.style?.setProperty('--node-width',`${point.w}px`);
++ }
++ const center=board.querySelector('.team-center');if(center?.style){center.style.left=`${geometry.centerX-geometry.hubSize/2}px`;center.style.top=`${geometry.centerY-geometry.hubSize/2}px`;}
++ syncAgentNetwork(viewport);
++}
+ export function mountAgentOrbit(scope){
+  const viewport=scope.querySelector('.agent-orbit-viewport');
+  if(!viewport)return ()=>{};
+  const board=viewport.querySelector('.agent-orbit');
+- const layout=()=>{
+-  if(viewport.dataset?.agentMotion)return;
+-  const zoom=viewport.clientWidth/width;
+-  const reading=typeof document==='undefined'?0:Number.parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--reading-step'))||0;
+-  // Keep badge text readable at smaller desktop widths and honor saved reading size.
+-  const geometry=orbitGeometry(scale*Math.max(1,1/zoom)*(1+reading/20)),cardScale=geometry.cardScale;
+-  board.style.setProperty('--orbit-scale',String(zoom));board.style.setProperty('--badge-scale',String(cardScale));board.style.setProperty('--orbit-height',`${geometry.height}px`);
+-  if(board.dataset)board.dataset.orbitCardScale=String(cardScale);
+-  for(const [i,node] of [...board.querySelectorAll('.orbit-node')].entries()){
+-   const point=geometry.nodes[i];if(!point)continue;
+-   node.style?.setProperty('--node-x',`${point.x}px`);node.style?.setProperty('--node-y',`${point.y}px`);
+-   node.style?.setProperty('--node-width',`${point.w}px`);
+-  }
+-  const center=board.querySelector('.team-center');if(center?.style){center.style.left=`${geometry.centerX-geometry.hubSize/2}px`;center.style.top=`${geometry.centerY-geometry.hubSize/2}px`;}
+-  syncAgentNetwork(viewport);
+- };
++ const layout=()=>{if(!viewport.dataset?.agentMotion)layoutAgentOrbit(viewport);};
+  const observer=new ResizeObserver(layout);
+- const typographyObserver=typeof document==='undefined'?null:new MutationObserver(layout);
+- typographyObserver?.observe(document.documentElement,{attributes:true,attributeFilter:['data-text-scale']});
++ const layoutObserver=typeof document==='undefined'?null:new MutationObserver(layout);
++ layoutObserver?.observe(document.documentElement,{attributes:true,attributeFilter:['data-text-scale']});
++ // A resize deferred during motion must still settle after the handoff.
++ layoutObserver?.observe(viewport,{attributes:true,attributeFilter:['data-agent-motion']});
+  observer.observe(viewport);
+  const focusRole=stage=>{
+   const forced=viewport.dataset?.agentMotion?viewport.dataset.transferAgent:null;
+@@ -141,7 +146,7 @@
+  syncSelection();
+  return()=>{
+   observer.disconnect();
+-  typographyObserver?.disconnect();
++  layoutObserver?.disconnect();
+   selectionObserver.disconnect();
+   for(const name of ['pointerover','focusin'])board.removeEventListener(name,enter);
+   for(const name of ['pointerout','focusout'])board.removeEventListener(name,leave);
+--- before/web/src/cases/desk.js
++++ after/web/src/cases/desk.js
+@@ -632,7 +632,7 @@
+     ${options.loadError && options.mode === "recorded" ? `<div class="desk-load-error" role="alert"><strong>Saved cases could not be loaded${sourceCases.length ? " again" : ""}.</strong><p>${escape(options.loadError)}</p><button class="text-button" data-action="retry-cases" type="button">Retry loading</button></div>` : ""}
+     ${options.mode === "scenario" ? `<p class="command-scenario" role="status">${truthLabel} · ${truthCopy}<button class="text-button" data-desk-mode="recorded" type="button">Return to recorded cases →</button></p>` : ""}
+     <div class="command-entry">
+-    <div class="command-topbar">${savedSearch}<section class="command-overview-hero" aria-label="Sourcing overview" title="${options.mode === "scenario" ? "Illustrative example" : unavailable ? "Case records unavailable" : "All saved cases · across all regions"}"><header><h2>Sourcing overview</h2><button class="button button-primary overview-new-case" data-action="new-request" type="button">New sourcing case <span aria-hidden="true">＋</span></button></header>${firstVisit ? `<div class="overview-first"><h3>Your next sourcing decision starts here.</h3><p>Describe a need or choose a specialist below.</p></div>` : `<dl class="overview-metrics"><div class="overview-priority"><dt>Needs you</dt><dd>${unavailable ? "—" : needsBuyer}</dd></div><div><dt>Open cases</dt><dd>${unavailable ? "—" : openCases}</dd></div><div><dt>${options.mode === "scenario" ? "Active runs" : "Processing cases"}</dt><dd>${unavailable ? "—" : activeCases}</dd></div></dl>`}</section></div>
++    <div class="command-topbar">${savedSearch}<section class="command-overview-hero" aria-label="Sourcing overview" title="${options.mode === "scenario" ? "Illustrative example" : unavailable ? "Case records unavailable" : "All saved cases · across all regions"}"><header><h2>Sourcing overview</h2><button class="button button-primary overview-new-case" data-action="new-request" type="button">New sourcing case <span aria-hidden="true">＋</span></button></header>${firstVisit ? `<div class="overview-first"><h3>Your next sourcing decision starts here.</h3><p>Describe a need or choose a specialist.</p></div>` : `<dl class="overview-metrics"><div class="overview-priority"><dt>Needs you</dt><dd>${unavailable ? "—" : needsBuyer}</dd></div><div><dt>Open cases</dt><dd>${unavailable ? "—" : openCases}</dd></div><div><dt>${options.mode === "scenario" ? "Active runs" : "Processing cases"}</dt><dd>${unavailable ? "—" : activeCases}</dd></div></dl>`}</section></div>
+     <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Four sourcing agents"><header class="command-panel-head"><div><h2 class="command-section-title" id="agent-roster-heading" tabindex="-1">Your sourcing specialists</h2></div></header>${renderAgentOrbit(agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: ownerOf(options.agent) === agent.role && options.mode === "recorded" && !options.agentRoster, unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])), {panel:specialistPanel,expanded:options.mode === "recorded" && agents.some(agent=>agent.role===ownerOf(options.agent)) && !options.agentRoster})}</section>
+     </div>
+     <h2 class="command-section-title command-map-title">Your sourcing landscape</h2>
+--- before/web/tests/agent-orbit.test.js
++++ after/web/tests/agent-orbit.test.js
+@@ -227,3 +227,27 @@
+  frame.dataset.transferSource='brief';frame.dataset.transferDestination='none';focusAgentNetwork(frame,null);assert.deepEqual(lit(),['brief']);
+  delete frame.dataset.agentMotion;focusAgentNetwork(frame,'research');assert.deepEqual(lit(),[]);
+ });
++
++
++test('a width change deferred during a handoff is applied when motion ends',()=>{
++ const names=['document','getComputedStyle','ResizeObserver','MutationObserver'];
++ const saved=Object.fromEntries(names.map(name=>[name,globalThis[name]]));
++ const styles=new Map(),observers=[];let resize;
++ const board={dataset:{},style:{setProperty:(key,value)=>styles.set(key,value)},classList:{toggle(){}},querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},removeEventListener(){}};
++ const viewport={clientWidth:1100,dataset:{},querySelector:()=>board};
++ globalThis.document={documentElement:{}};
++ globalThis.getComputedStyle=()=>({getPropertyValue:()=> '0'});
++ globalThis.ResizeObserver=class{constructor(callback){resize=callback;}observe(){resize();}disconnect(){}};
++ globalThis.MutationObserver=class{constructor(callback){this.callback=callback;this.targets=[];observers.push(this);}observe(target){this.targets.push(target);}disconnect(){this.disconnected=true;}};
++ try{
++  const cleanup=mountAgentOrbit({querySelector:()=>viewport});
++  assert.equal(Number(styles.get('--orbit-scale')),1100/968);
++  viewport.dataset.agentMotion='returning';viewport.clientWidth=621;resize();
++  assert.equal(Number(styles.get('--orbit-scale')),1100/968,'the running motion keeps its captured geometry');
++  delete viewport.dataset.agentMotion;
++  const observer=observers.find(item=>item.targets.includes(viewport));assert.ok(observer);
++  observer.callback();
++  assert.equal(Number(styles.get('--orbit-scale')),621/968,'the returned roster fits the narrower team column');
++  cleanup();assert.ok(observers.every(item=>item.disconnected));
++ }finally{for(const name of names){if(saved[name]===undefined)delete globalThis[name];else globalThis[name]=saved[name];}}
++});
+--- before/docs/architecture.md
++++ after/docs/architecture.md
+@@ -11,7 +11,7 @@
+ | Commercial Intelligence | Offer analysis and deterministic comparison |
+ | Supplier Engagement & Negotiation | Controlled supplier questions and negotiation drafts |
+ 
+-The buyer can use any capability directly or explicitly delegate a finite case scope. A first message saves the goal and does not delegate. Failed/pending decision deduplication uses exact native sourcing inputs separately from the full control/permission basis: pause/resume alone cannot retry a failed decision, while admission and publication still recheck all current controls. New sourcing explicitly offers Lead preparation or independent specialist use. The approved Compact Signature canvas places the falcon beside a broad Lead, with Supplier Intelligence, Commercial Intelligence and Engagement aligned in one equal row below. Straight connectors share a lower rail. The full board is left aligned, with saved-record Search above Sourcing Overview in a right column when the desktop content area is at least 1080px wide. Narrower desktop layouts keep those controls above the board; open specialist workspaces retain full width and the original four compact tabs. Search results hide the roster based on its displayed state, including after a specialist visit. Larger reading sizes spread the row within its bounds. It preserves the existing portraits, typography, theme treatments, motion and Quiet controls; Supplier Intelligence exposes separate Research and Qualification tabs, preserving case identity, drafts and old capability URLs. Current About uses `about-view.js`; the published historical `introduction.js` alias remains exact.
++The buyer can use any capability directly or explicitly delegate a finite case scope. A first message saves the goal and does not delegate. Failed/pending decision deduplication uses exact native sourcing inputs separately from the full control/permission basis: pause/resume alone cannot retry a failed decision, while admission and publication still recheck all current controls. New sourcing explicitly offers Lead preparation or independent specialist use. The approved Compact Signature canvas places the falcon beside a broad Lead, with Supplier Intelligence, Commercial Intelligence and Engagement aligned in one equal row below. Straight connectors share a lower rail. The full board is left aligned, with saved-record Search above Sourcing Overview in one compact 240px column that stays to the right at every desktop width. Its headings, inputs, actions and equal-size figures follow the selected theme. Open specialist workspaces retain full width and the original four compact tabs; destination geometry is recalculated before animated travel, and deferred resizing settles when motion ends. Search results hide the roster based on its displayed state, including after a specialist visit. Larger reading sizes spread the row within its bounds. It preserves the existing portraits, typography, theme treatments, motion and Quiet controls; Supplier Intelligence exposes separate Research and Qualification tabs, preserving case identity, drafts and old capability URLs. Current About uses `about-view.js`; the published historical `introduction.js` alias remains exact.
+ 
+ `contracts/agent_roles.json` supplies backend ownership, task mappings and generated frontend labels. New model calls, documents, analyses and conversation rows use role contract v2 plus capability. Migration 035 retains old rows and rowids as v1; readers project their original identity without rewriting it. Unknown historical attribution stays unknown. Conversation identity and the 20-turn ceiling normalize by capability across both versions. Existing exact prompt-version/provider selectors remain capability based.
+ 
+--- before/docs/implementation-status.md
++++ after/docs/implementation-status.md
+@@ -1,4 +1,10 @@
+ # Saqr implementation status
++
++## Compact right column · 30 October · frontend refinement
++
++The user explicitly requested smaller, aligned, theme-matched controls that always stay to the right of the specialist board. Search and Sourcing Overview now share a 240px column at desktop widths, with matching edges, smaller controls, equal-size aligned figures and the selected theme's type, paper and accent. The former 1080px fallback is removed. A transition check also caught stale canvas scaling after returning from a wider specialist workspace; geometry now refreshes before travel and after deferred resizing. The [bounded record](history/governance/compact-right-column-2026-10-30/SCOPE.json) preserves the predecessor and exact changes.
++
++Verification covers the right column at 1184px preview width and 1200/1440px desktop widths, dark appearance, larger text, keyboard help, specialist opening/return after resizing, and search/clear. Functional QA uses the isolated synthetic API. The existing 4310 service serves these workspace assets; this change does not restart services or change runtime permissions. [Exact check results](history/governance/compact-right-column-2026-10-30/VERIFICATION.json).
+ 
+ ## Compact Signature alignment · 30 October · isolated implementation
+ 
+--- before/docs/runbook.md
++++ after/docs/runbook.md
+@@ -4,7 +4,7 @@
+ 
+ This refactor is implemented in an isolated worktree, not activated on the served instance. No private runtime database was migrated. Master v2.9 and all exports remain exact.
+ 
+-The approved Compact Signature dashboard places the falcon beside the broad Lead and the three specialists in one row below. The team is left aligned, with Search and Sourcing Overview in the right column on wide desktop windows; narrower desktop windows keep those controls above the team. Select any card to open its existing workspace; the four compact tabs retain direct switching and the return control restores the full layout. Appearance and Quiet motion still apply. This layout changes no case mode or delegated authority.
++The approved Compact Signature dashboard places the falcon beside the broad Lead and the three specialists in one row below. The team is left aligned, with compact Search and Sourcing Overview controls in a fixed right column across desktop widths. The controls follow the selected appearance and reading size; open specialist work retains its full reading width. Select any card to open its existing workspace; the four compact tabs retain direct switching and the return control restores the full layout. Appearance and Quiet motion still apply. This layout changes no case mode or delegated authority.
+ 
+ 1. Choose **Lead my case** or **Use a specialist** at New sourcing. Lead entry saves a request for review; it does not delegate. For an existing specialist case, use **Let the Lead coordinate → Use this case with the Lead** to review adoption of that same case. Settle native work and inputs first. Adoption retains specialist attachments without automatically selecting them as Brief inputs. The existing eight-document/forty-fact working-brief envelope remains; larger cases keep independent use. Supplier Intelligence has separate Research and Qualification tabs in the same case. Saving a task is not case delegation.
+ 2. To delegate, review the exact scope, permitted work, absolute deadline, maximum Lead decisions and maximum work items. Review the exact `lead_decision` and `lead_review` data/service permissions in Lead AI setup. A decision uses at most two accounted calls: one decision and, for new prose, one complete support review. Both stay within the original deadline. This grants no additional operating budget or supplier authority.
+--- before/web/src/app.js
++++ after/web/src/app.js
+@@ -1,5 +1,5 @@
+ import {renderCaseMode} from './cases/delegation.js';
+-import {mountAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js';
++import {mountAgentOrbit,layoutAgentOrbit,captureAgentNetwork,syncAgentNetwork,focusAgentNetwork} from './agents/orbit.js';
+ import {createBriefWork,renderBriefWork} from './cases/brief-work.js';
+ import {bindAiSetup} from './agents/ai-setup.js';
+ import {bindGoalFirst,renderGoalWorkspace,goalStatus,goalProjectionSignature,goalResearchSignature} from './cases/goal-first.js';
+@@ -770,7 +770,7 @@
+   const desk=$('desk-workspace');
+   const expanded=state.deskMode==='recorded'&&AGENTS.some(agent=>agent.stage===state.deskAgent)&&!state.agentRosterVisible;
+   const frame=desk.querySelector('.agent-orbit-viewport');
+-  if(frame){frame.dataset.agentView=expanded?'workspace':'roster';if(!frame.dataset.agentMotion)syncAgentNetwork(frame);}
++  if(frame){frame.dataset.agentView=expanded?'workspace':'roster';if(!frame.dataset.agentMotion)layoutAgentOrbit(frame);}
+   for(const button of desk.querySelectorAll('.staff-badge [data-desk-agent]')) {
+     const selected=ownerOf(button.dataset.deskAgent)===ownerOf(state.deskAgent);
+     const name=AGENTS.find(agent=>agent.stage===button.dataset.deskAgent).name;
+@@ -848,6 +848,8 @@
+     syncAgentCanvas();
+   };
+   const move=(from,duration,opening=false)=>{
++    // Measure the destination after adapting to its own column width.
++    layoutAgentOrbit(frame);
+     const ease='cubic-bezier(.22,1,.36,1)';
+     const style=getComputedStyle(frame);
+     const inset=['paddingTop','paddingBottom','borderTopWidth','borderBottomWidth'].reduce((sum,key)=>sum+(parseFloat(style[key])||0),0);
+--- before/web/tests/inline-agent-panel.test.js
++++ after/web/tests/inline-agent-panel.test.js
+@@ -9,7 +9,7 @@
+ 
+ const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
+ function harness(nodes={},extra={}) {
+-  const ctx=vm.createContext({ROLE_ROSTER,ownerOf,capabilityOf,roleLabel,document:{activeElement:null,getElementById:id=>nodes[id]},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS,workspaceHeading,sourcingDeskHeading,captureAgentNetwork:()=>({view:'roster',starts:[]}),syncAgentNetwork:()=>{},focusAgentNetwork:()=>{},performance:{now:()=>0},requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{},...extra});
++  const ctx=vm.createContext({ROLE_ROSTER,ownerOf,capabilityOf,roleLabel,document:{activeElement:null,getElementById:id=>nodes[id]},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS,workspaceHeading,sourcingDeskHeading,captureAgentNetwork:()=>({view:'roster',starts:[]}),syncAgentNetwork:()=>{},layoutAgentOrbit:()=>{},focusAgentNetwork:()=>{},performance:{now:()=>0},requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{},...extra});
+   vm.runInContext(source+'\nthis.h={state,updateWorkspaceHeader,sharedSearchVisible,renderSharedSearch,collapseAgentWorkspace,activateAgentWorkspace,openAgentConversations,focusAgentWorkspace,toggleAgentStart,foldAgentWorkspace,showAgentRoster,syncAgentCanvas,filterAgentConversations,toggleAgentPicker,mountAgentCase,contentClick,showBadgePopout,renderBadgeDetails};',ctx);
+   return ctx;
+ }
+@@ -201,12 +201,13 @@
+  const nodes=Array.from({length:4},(_,i)=>({parentElement:{},animate:animate(`badge-${i}`),getBoundingClientRect:()=>frame.dataset.agentView==='roster'?{left:100+i*200,top:200,width:220,height:150}:{left:200+i*150,top:100,width:140,height:104}}));
+  const frame={dataset:{agentView:'workspace'},style:{overflow:'visible'},inert:false,querySelector:s=>s==='.agent-orbit'?board:feedback,querySelectorAll:()=>nodes,getBoundingClientRect:()=>({height:frame.dataset.agentView==='workspace'?900:460,left:0,top:100}),animate:animate('frame')};
+  const panel={animate:animate('panel'),draft},desk={querySelector:()=>frame,querySelectorAll:()=>[]};
+- const ctx=harness({'desk-workspace':desk,'command-agent-panel':panel,'agent-transition-announcement':announcement},{getComputedStyle:()=>({zoom:'1',paddingTop:'0',paddingBottom:'0',borderTopWidth:'1',borderBottomWidth:'1'})});
++ const ctx=harness({'desk-workspace':desk,'command-agent-panel':panel,'agent-transition-announcement':announcement},{layoutAgentOrbit:()=>steps.push({layout:frame.dataset.agentView}),getComputedStyle:()=>({zoom:'1',paddingTop:'0',paddingBottom:'0',borderTopWidth:'1',borderBottomWidth:'1'})});
+  Object.assign(ctx.h.state,{deskAgent:'brief',deskMode:'recorded'});
+  const transition=await ctx.h.foldAgentWorkspace({target:'research'});
+  assert.equal(frame.dataset.agentView,'roster');assert.equal(frame.dataset.agentMotion,'returning');assert.equal(frame.inert,true);assert.equal(panel.draft,draft);
+  assert.equal(frame.ariaBusy,'true');assert.equal(feedback.hidden,false);assert.equal(label.textContent,'Opening Supplier Intelligence…');assert.equal(announcement.textContent,label.textContent);
+  const outward=steps.filter(item=>item.name?.startsWith('badge-'));
++ assert.ok(steps.findIndex(item=>item.layout==='roster')<steps.indexOf(outward[0]),'destination layout is sized before card travel is measured');
+  assert.equal(outward.length,4);assert.ok(outward.every(item=>item.options.duration+item.options.delay===760&&item.frames[0].transform.includes('translate(')));
+  assert.equal(outward[0].options.delay,160);assert.ok(outward.slice(1).every(item=>item.options.delay===0&&item.frames.length===3&&item.frames[1].transform.includes('px,0)')));
+  assert.equal(steps.find(item=>item.name==='panel').options.duration,360);
+--- before/web/tests/agent-badges.test.js
++++ after/web/tests/agent-badges.test.js
+@@ -59,7 +59,7 @@
+     assert.match(html.slice(0,specialists), /data-action="new-request"/);
+   }
+   const firstVisit = renderSourcingDesk([]);
+-  assert.match(firstVisit, /choose a specialist below\./);
++  assert.match(firstVisit, /choose a specialist\./);
+   assert.match(firstVisit, /Current cases/);
+   assert.doesNotMatch(firstVisit.match(/<section class="command-overview-hero"[\s\S]*?<\/section>/)[0], /specialist above\./);
+ });

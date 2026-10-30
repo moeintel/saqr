@@ -1,3 +1,4 @@
+import {ownerOf,roleLabel} from './roles.js';
 import { escapeHtml as e } from '../comparisons/table.js';
 
 // Cutout padding is a fraction of native width; portraits share the badge edge treatment.
@@ -20,10 +21,13 @@ export const PERSONAS=[
 ];
 const symbols={brief:'✎',research:'◎',qualification:'✓',outreach:'↗',comparison:'≋'};
 export function personaFor(stage,values={}) {
-  const selected=values.agent_personas?.[stage];
+  const saved=values.agent_personas||{},owner=ownerOf(stage);
+  const conflict=owner==='supplier_intelligence'&&saved.research&&saved.qualification&&saved.research!==saved.qualification;
+  const selected=saved[owner]??(conflict?null:owner==='supplier_intelligence'?(saved.research??saved.qualification):saved[stage]);
+  if(conflict&&!saved[owner])return null;
   if(selected==='role')return null;
   // Earlier collection choices fall back to this role's refreshed portrait.
-  return PERSONAS.find(item=>item.id===selected)||PERSONAS.find(item=>item.stage===stage)||null;
+  return PERSONAS.find(item=>item.id===selected)||PERSONAS.find(item=>item.stage===(owner==='supplier_intelligence'?'research':stage))||null;
 }
 export function avatarContent(stage,values={},workspace=false) {
   const persona=personaFor(stage,values);
@@ -40,8 +44,11 @@ export function agentAvatar(stage,values={},className='') {
 }
 export function personaDialog(agent,values={},compact=false) {
   const selected=personaFor(agent.stage,values)?.id||'role';
-  if(compact)return `<form method="dialog"><header><div><small>${e(agent.name)}</small><h2 id="persona-title">Choose avatar</h2></div><button type="submit" aria-label="Close persona chooser">×</button></header><div class="persona-options" role="group" aria-label="Choose an agent persona">${PERSONAS.map(persona=>`<button type="button" data-persona-choice="${persona.id}" data-persona-stage="${agent.stage}" aria-pressed="${selected===persona.id}" aria-label="${e(persona.name+' · '+persona.role)}" title="${e(persona.role)}"><img src="${persona.src}" alt="" loading="lazy" width="40" height="48"><strong>${e(persona.name)}</strong></button>`).join('')}</div><button class="persona-role-choice" type="button" data-persona-choice="role" data-persona-stage="${agent.stage}" aria-pressed="${selected==='role'}">Use role symbol</button><p class="form-error" role="alert" hidden></p><p data-persona-status role="status"></p></form>`;
-  return `<form method="dialog"><header><div><span class="eyebrow">PERSONAL APPEARANCE</span><h2 id="persona-title">${e(agent.name)}</h2></div><button type="submit" class="text-button" aria-label="Close persona chooser">Close ×</button></header><p>Choose a face or the role symbol. The agent's job and authority stay the same.</p><div class="persona-options" role="group" aria-label="Choose an agent persona">${PERSONAS.map((persona,index)=>`<button type="button" data-persona-choice="${persona.id}" data-persona-stage="${agent.stage}" aria-pressed="${selected===persona.id}"><img src="${persona.src}" alt="" loading="lazy" width="80" height="88"><strong>Avatar ${String(index+1).padStart(2,'0')}</strong><small>${e(persona.role)}</small>${persona.stage===agent.stage?'<span class="persona-recommended">Suggested</span>':''}</button>`).join('')}</div><button class="persona-role-choice" type="button" data-persona-choice="role" data-persona-stage="${agent.stage}" aria-pressed="${selected==='role'}"><span class="specialist-avatar">${avatarContent(agent.stage,{agent_personas:{[agent.stage]:'role'}})}</span><strong>Use role symbol</strong><small>A simpler view</small></button><p class="small-note">15 Saqr portraits based on your AgentCTRL characters. Your choice saves to your personal profile.</p><p class="form-error" role="alert" hidden></p><p data-persona-status role="status"></p></form>`;
+  const saved=values.agent_personas||{};
+  const conflict=ownerOf(agent.stage)==='supplier_intelligence'&&!saved.supplier_intelligence&&saved.research&&saved.qualification&&saved.research!==saved.qualification;
+  const conflictNote=conflict?'<p class="persona-conflict" role="status">Your Research and Qualification avatar choices differ. Both are preserved. Choose one avatar for Supplier Intelligence.</p>':'';
+  if(compact)return `<form method="dialog"><header><div><small>${e(agent.name)}</small><h2 id="persona-title">Choose avatar</h2></div><button type="submit" aria-label="Close persona chooser">×</button></header>${conflictNote}<div class="persona-options" role="group" aria-label="Choose an agent persona">${PERSONAS.map(persona=>`<button type="button" data-persona-choice="${persona.id}" data-persona-stage="${agent.stage}" aria-pressed="${selected===persona.id}" aria-label="${e(persona.name+' · '+persona.role)}" title="${e(persona.role)}"><img src="${persona.src}" alt="" loading="lazy" width="40" height="48"><strong>${e(persona.name)}</strong></button>`).join('')}</div><button class="persona-role-choice" type="button" data-persona-choice="role" data-persona-stage="${agent.stage}" aria-pressed="${selected==='role'}">Use role symbol</button><p class="form-error" role="alert" hidden></p><p data-persona-status role="status"></p></form>`;
+  return `<form method="dialog"><header><div><span class="eyebrow">PERSONAL APPEARANCE</span><h2 id="persona-title">${e(agent.name)}</h2></div><button type="submit" class="text-button" aria-label="Close persona chooser">Close ×</button></header><p>Choose a face or the role symbol. The agent's job and authority stay the same.</p>${conflictNote}<div class="persona-options" role="group" aria-label="Choose an agent persona">${PERSONAS.map((persona,index)=>`<button type="button" data-persona-choice="${persona.id}" data-persona-stage="${agent.stage}" aria-pressed="${selected===persona.id}"><img src="${persona.src}" alt="" loading="lazy" width="80" height="88"><strong>Avatar ${String(index+1).padStart(2,'0')}</strong><small>${e(persona.role)}</small>${persona.stage===agent.stage?'<span class="persona-recommended">Suggested</span>':''}</button>`).join('')}</div><button class="persona-role-choice" type="button" data-persona-choice="role" data-persona-stage="${agent.stage}" aria-pressed="${selected==='role'}"><span class="specialist-avatar">${avatarContent(agent.stage,{agent_personas:{[agent.stage]:'role'}})}</span><strong>Use role symbol</strong><small>A simpler view</small></button><p class="small-note">15 Saqr portraits based on your AgentCTRL characters. Your choice saves to your personal profile.</p><p class="form-error" role="alert" hidden></p><p data-persona-status role="status"></p></form>`;
 }
 
 // The portrait is presentation; only this separate control opens the chooser.
@@ -49,7 +56,7 @@ export function avatarEdit(stage, name) {
   return `<button type="button" class="avatar-edit-icon" data-agent-persona="${e(stage)}" aria-haspopup="dialog" aria-controls="agent-persona-dialog" aria-label="Change ${e(name)} avatar" title="Change avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m15 5 4 4M4 20l4-1L20 7a2.8 2.8 0 0 0-4-4L4 15z"/></svg></button>`;
 }
 export function replyIdentity(stage, values={}, label='') {
-  return `<div class="reply-identity">${agentAvatar(stage,values,'reply-avatar')}<span>${e(label||({brief:'Sourcing Brief Agent',research:'Market Research Agent',qualification:'Qualification Agent',outreach:'Outreach & Negotiation Agent',comparison:'Commercial Intelligence Agent'})[stage])}</span></div>`;
+  return `<div class="reply-identity">${agentAvatar(stage,values,'reply-avatar')}<span>${e(label||roleLabel(stage))}</span></div>`;
 }
 
 // Outfit families are display metadata. They never change authority or connection health.

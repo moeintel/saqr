@@ -1,3 +1,4 @@
+import {delegationReview,delegationPayload,delegationSummary} from './delegation.js';
 import {renderBriefChat,renderBriefDetails,renderBriefAiStep,completeBriefAiStep,updateRequirementReview,confirmationIsCurrent,briefReplyContextReady} from './brief-chat.js';
 import {escapeHtml as e} from '../comparisons/table.js';
 import {authorityPayload} from './authority.js';
@@ -121,29 +122,29 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     const area=target.querySelector('.form-error');area.hidden=false;area.textContent='Latest state loaded. Your wording is kept; review the updated question or constraint set before submitting again.';
   }
   async function prepare(){const data=current(),g=data.goal_first;onWork('Preparing your working brief',data.id);const outcome=await api.prepareGoal(data.id,{...payload(g),expected_input_version:g.input_version});if(['failed','fallback','stale'].includes(outcome?.status))onWork('Saved result needs attention',data.id,true);await refresh();}
-  async function upload(files,id){
+  async function upload(files,id,stage=current()?.entry_capability||'brief'){
     if(files.length>8)throw new Error('Choose at most 8 files.');
     const results=[];
     for(const [i,file] of [...files].entries()){
       if(file.size>25*1024*1024){results.push({file,error:'File exceeds 25 MB'});continue;}
-      const identity=JSON.stringify([id,file.name,file.size,file.lastModified]);if(!fileKeys.has(identity))fileKeys.set(identity,key());
-      try{const doc=await api.uploadDocument(id,file,{request_key:fileKeys.get(identity)});results.push({file,doc});}
+      const identity=JSON.stringify([id,stage,file.name,file.size,file.lastModified]);if(!fileKeys.has(identity))fileKeys.set(identity,key());
+      try{const doc=await api.uploadDocument(id,file,{request_key:fileKeys.get(identity),agent:stage});results.push({file,doc});}
       catch(error){results.push({file,error:error.message});}
     }
     return results;
   }
-  async function start(goal,files=[],stage=null){
+  async function start(goal,files=[],stage=null,intent='brief_only'){
     if(files.length>8||[...files].some(file=>file.size>25*1024*1024))throw new Error('Choose up to 8 documents, no larger than 25 MB each.');
-    const signature=JSON.stringify([goal,[...files].map(f=>[f.name,f.size,f.lastModified])]);
+    const signature=JSON.stringify([goal,intent,stage,[...files].map(f=>[f.name,f.size,f.lastModified])]);
     if(entrySignature!==signature){if(savedId)throw new Error('The previous case is saved. Open it to finish its inputs before starting another.');startKey=key();entrySignature=signature;}
     onWork('Saving your first message');
-    const created=await api.createSourcing({goal,request_key:startKey,has_initial_attachments:files.length>0,initial_attachment_count:files.length});
+    const created=await api.createSourcing({goal,entry_capability:stage||'brief',entry_intent:stage&&stage!=='brief'?'specialist_task':intent,request_key:startKey,has_initial_attachments:files.length>0,initial_attachment_count:files.length});
     savedId=created.id;onWork('Case saved · opening your conversation',created.id);
     await openCase(created.id,stage?`agent-${stage}`:'agent-brief',false);
     onCreated?.(created.id);
     savedId=null;entrySignature=null;startKey=key();
     if(files.length){
-      uploadResults=await upload(files,created.id);await refresh();
+      uploadResults=await upload(files,created.id,stage||'brief');await refresh();
       if(uploadResults.some(r=>r.error||r.doc?.extraction_status!=='extracted')){
         const form=document.getElementById('goal-inputs-form');
         if(form){form.elements.failed_uploads.value=uploadResults.filter(r=>r.error).map(r=>r.file.name).join('\n');const summary=document.createElement('p');summary.className='form-error';summary.setAttribute('role','alert');summary.textContent=uploadResults.filter(r=>r.error).map(r=>`${r.file.name}: ${r.error}`).join(' · ');form.prepend(summary);}
@@ -154,7 +155,7 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
       await refresh();
     }
     // Missing local permission is a review step, not a failed model attempt.
-    if(current().brief_assistance?.can_send===true)await prepare();
+    if((!stage||stage==='brief')&&current().brief_assistance?.can_send===true)await prepare();
     else await refresh();
     savedId=null;entrySignature=null;startKey=key();uploadResults=[];
 
@@ -190,9 +191,15 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     if(isBusy())return;setBusy(true);
     try {
     const form=event.target,data=editorBasis||current(),g=data.goal_first;
+    if(form.id==='goal-delegate-form'){
+      try{await api.delegateGoal(data.id,delegationPayload(data,new FormData(form),requestKey(form)));closeEditor();await refresh();}catch(error){fail(error,form);}return;
+    }
+    if(form.id==='goal-close-delegation-form'){
+      try{await api.closeDelegation(data.id,{...payload(g,requestKey(form)),run_id:g.coordination.run_id,expected_control_version:g.control_version,reason:String(new FormData(form).get('reason')).trim()});closeEditor();await refresh();}catch(error){fail(error,form);}return;
+    }
     if(form.id==='goal-scope-form'){
       const values=new FormData(form);
-      try{await api.confirmGoalResearchScope(data.id,{...payload(g,requestKey(form)),expected_native_requirement_version:data.active_requirement_version,goal:String(values.get('goal')).trim(),location:String(values.get('location')).trim(),source_mode:values.get('source_mode'),max_requests:Number(values.get('max_requests')),minutes:Number(values.get('minutes'))});closeEditor();await refresh();}catch(error){fail(error,form);}return;
+      try{await api.confirmGoalResearchScope(data.id,{...payload(g,requestKey(form)),expected_native_requirement_version:data.active_requirement_version,goal:String(values.get('goal')).trim(),location:String(values.get('location')).trim(),source_mode:values.get('source_mode'),execution:values.get('execution'),max_requests:Number(values.get('max_requests')),minutes:Number(values.get('minutes'))});closeEditor();await refresh();}catch(error){fail(error,form);}return;
     }
     if(form.id==='goal-recovery-form'){
       try{await api.recoverGoalPreparation(data.id,{...payload(g,requestKey(form)),preparation_id:g.pending_preparation.id,reason:String(new FormData(form).get('reason')).trim()});closeEditor();await refresh();}catch(error){fail(error,form);}return;
@@ -269,7 +276,11 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
   function reviewLimits(){
     const data=current();if(!data?.goal_first||isBusy?.()||isDirty?.())return false;
     editorBasis=structuredClone(data);activeFact=null;
-    editor.innerHTML=`<form id="goal-limits-form"><header><h2>Working limits</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close limits">×</button></header><p>Review the exact permitted work and finite operating allowance. Purchase budget is separate.</p><label class="goal-check"><input name="allowed_action" type="checkbox" value="draft_rfq" ${(data.mandate.allowed_actions||[]).includes('draft_rfq')?'checked':''}>Prepare quotation drafts</label><label class="goal-check"><input name="allowed_action" type="checkbox" value="compare_offers" ${(data.mandate.allowed_actions||[]).includes('compare_offers')?'checked':''}>Compare offers</label><label>Operating allowance · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(data.mandate.operating_budget||'0')}"></label><label>Qualified suppliers · target<input name="minimum_qualified_suppliers" type="number" min="1" max="20" required value="${data.completion.minimum_qualified_suppliers??''}"></label><label>Comparable offers · target<input name="minimum_comparable_quotes" type="number" min="1" max="20" required value="${data.completion.minimum_comparable_quotes??''}"></label><input type="hidden" name="max_follow_ups" value="0"><input type="hidden" name="max_negotiation_rounds" value="0"><label>Reason<input name="reason" required minlength="3" maxlength="500"></label><button class="button button-primary" type="submit">Save reviewed limits</button>${errorLine}</form>`;showEditor();return true;
+    editor.innerHTML=`<form id="goal-limits-form"><header><h2>Working limits</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close limits">×</button></header><p>Review the exact permitted work and finite operating allowance. Purchase budget is separate.</p><label class="goal-check"><input name="allowed_action" type="checkbox" value="draft_rfq" ${(data.mandate.allowed_actions||[]).includes('draft_rfq')?'checked':''}>Prepare quotation drafts</label><label class="goal-check"><input name="allowed_action" type="checkbox" value="compare_offers" ${(data.mandate.allowed_actions||[]).includes('compare_offers')?'checked':''}>Compare offers</label><label>Operating allowance · AED<input name="operating_budget" type="number" min="0" step="any" required value="${e(data.mandate.operating_budget||'0')}"></label><label>Qualified suppliers · target<input name="minimum_qualified_suppliers" type="number" min="1" max="20" required value="${data.completion.minimum_qualified_suppliers??''}"></label><label>Comparable offers · target<input name="minimum_comparable_quotes" type="number" min="1" max="20" required value="${data.completion.minimum_comparable_quotes??''}"></label><input type="hidden" name="max_follow_ups" value="0"><input type="hidden" name="max_negotiation_rounds" value="0"><label>Reason<input name="reason" required minlength="3" maxlength="500"></label><button class="button button-primary" type="submit">Save reviewed limits</button>${errorLine}</form>${delegationSummary(data)}<button type="button" class="text-button" data-goal-action="delegate">Review case delegation →</button>`;showEditor();return true;
+  }
+  function reviewDelegation(){
+    const data=current();if(!data?.goal_first||isBusy?.()||isDirty?.())return false;
+    editorBasis=structuredClone(data);activeFact=null;editor.innerHTML=delegationReview(data);showEditor();return true;
   }
   function reviewPreparation(data){
     editor.innerHTML='<header><h2>Review AI preparation</h2><button type="button" class="text-button" data-goal-editor-close>← Back to chat</button></header>'+renderBriefAiStep(data,'intake',null,'goal-ai-editor-form');
@@ -281,21 +292,22 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     const data=current(),g=data.goal_first;
     if(button.dataset.goalAction==='ai-status'&&!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before reviewing AI status.');return true;}
     if(button.dataset.goalAction==='prepare'&&!editor.hidden&&editorOwnsDirty){notice('Save or close the current edit before preparing this brief.');return true;}
-    if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalSource||button.dataset.goalProposal||['details','add-fact','limits','scope','recover','review-prepare'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
+    if(isDirty?.()&&(button.dataset.goalFact||button.dataset.goalSource||button.dataset.goalProposal||['details','add-fact','limits','scope','delegate','recover','review-prepare'].includes(button.dataset.goalAction))){notice('Save your current wording before editing another part of this case.');return true;}
     if(button.dataset.goalAction==='ai-status'){editor.innerHTML=`<header><h2>AI assistance</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close AI status">×</button></header><p>${e((data.ai_assistance||data.brief_assistance)?.label||'Current case setup')}</p>${(data.ai_assistance?.blockers||[]).map(b=>`<p><strong>${e(b.title)}</strong> ${e(b.detail)}</p>`).join('')}<p>Each preparation or reply checks current data permission, allowance and runtime capacity. Review a pending request in the conversation to continue it.</p>`;showEditor();return true;}
     if(button.dataset.goalAction==='details'){editor.innerHTML=renderBriefDetails(data,goalStatus(data));showEditor();return true;}
     if(button.dataset.goalReply){if(!briefReplyContextReady(data)){notice('Finish or review the current preparation before requesting a reply. Your saved message is retained.');return true;}const statement=g.statements.find(s=>s.id===button.dataset.goalReply);await run(button,null,async()=>{onWork('Preparing your reply',data.id);const outcome=await api.converse(data.id,'brief',{message:statement.body,request_key:'context-reply:'+statement.id});if(outcome.status==='failed')onWork('Saved result needs attention',data.id,true);await refresh();});return true;}
     if(button.dataset.goalView){await openCase(data.id,button.dataset.goalView);return true;}
     if(button.dataset.goalFact){editFact(g.facts.find(f=>f.id===button.dataset.goalFact));return true;}
-    if(button.dataset.goalSource){const fact=g.facts.find(f=>f.id===button.dataset.goalSource);editor.innerHTML=`<header><h2>Source for ${e(fact.label)}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close source">×</button></header>${fact.sources.map(s=>`<article><span class="eyebrow">${e(({goal:'Your original request',statement:'Your saved message',document:'Selected document'})[s.kind]||s.kind)}${s.page?' · page '+e(s.page):''}</span><blockquote>${e(s.passage)}</blockquote><section class="brief-review-data"><h4>Source details</h4><p>${e(s.kind)} · ${e(s.id)}</p></section></article>`).join('')}`;showEditor();return true;}
+    if(button.dataset.goalSource){const fact=g.facts.find(f=>f.id===button.dataset.goalSource);editor.innerHTML=`<header><h2>Source for ${e(fact.label)}</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close source">×</button></header>${fact.sources.map(s=>`<article><span class="eyebrow">${e(({goal:'Your original request',statement:'Your saved message',document:'Selected document',requirement:'Existing confirmed requirement'})[s.kind]||s.kind)}${s.page?' · page '+e(s.page):''}</span><blockquote>${e(s.passage)}</blockquote><section class="brief-review-data"><h4>Source details</h4><p>${e(s.kind)} · ${e(s.id)}</p></section></article>`).join('')}`;showEditor();return true;}
     if(button.dataset.goalProposal){const turn=data.agent_conversations.find(t=>t.id===button.dataset.goalProposal);editor.innerHTML=`<header><h2>Proposed brief changes</h2><button class="icon-button" type="button" data-goal-editor-close aria-label="Close proposal">×</button></header><p>Review these proposed facts before applying. Confirmed requirements stay unchanged.</p><ul>${turn.model.proposed_patch.facts.map(f=>`<li>${e(f.label)}: ${e(shown(f.value))}</li>`).join('')}</ul><button type="button" class="button button-primary" id="goal-apply-proposal">Apply to working brief</button>${errorLine}`;showEditor();editor.querySelector('#goal-apply-proposal').onclick=async()=>{try{await api.patchGoal(data.id,{...turn.model.proposed_patch,request_key:'proposal:'+turn.id,expected_draft_version:turn.model.proposed_draft_version});closeEditor();await refresh();}catch(error){fail(error,editor);}};return true;}
     if(button.dataset.goalAction==='add-fact'){editFact();return true;}
     if(button.dataset.goalAction==='review-prepare'){
       reviewPreparation(data);return true;
     }
+    if(button.dataset.goalAction==='delegate')return reviewDelegation();
     if(button.dataset.goalAction==='scope'){
       editorBasis=structuredClone(data);activeFact=null;
-      editor.innerHTML=`<form id="goal-scope-form"><header><h2>Confirm research scope</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close research scope">×</button></header><p>Review this exact saved-record check. Supplier requirements stay separate; date and purchase budget can remain unknown.</p><label>Research goal<textarea name="goal" required minlength="10" maxlength="4000" rows="3">${e(g.original_goal.length<=4000?g.original_goal:'')}</textarea></label><label>Research area<input name="location" required minlength="2" maxlength="160" value="${e(g.context_fields?.research_area?.value??'')}" placeholder="City or delivery area"></label>${g.context_fields?.research_area?.status==='conflict'?'<p class="small-note" role="status">Your saved location details disagree. Review them before choosing the research area.</p>':''}<label>Sources<select name="source_mode"><option value="case">This case only</option><option value="saved">Permitted saved records and local index</option></select></label><div class="goal-form-grid"><label>Requests · maximum<input type="number" name="max_requests" min="4" max="40" value="12" required></label><label>Minutes · maximum<input type="number" name="minutes" min="1" max="15" value="5" required></label></div><p class="small-note">No new public collection or supplier contact. These bounds add no operating money; native source, model and spending controls still apply.</p><button class="button button-primary" type="submit">Confirm scope & check records</button>${errorLine}</form>`;showEditor();return true;
+      editor.innerHTML=`<form id="goal-scope-form"><header><h2>Confirm research scope</h2><button type="button" class="icon-button" data-goal-editor-close aria-label="Close research scope">×</button></header><p>Review this exact saved-record check. Supplier requirements stay separate; date and purchase budget can remain unknown.</p><label>Use this investigation<select name="execution" required><option value="">Choose how this work is owned</option><option value="independent">Independent specialist task</option>${g.coordination?.status==='active'?'<option value="delegated">Within the reviewed case delegation</option>':''}</select></label><label>Research goal<textarea name="goal" required minlength="10" maxlength="4000" rows="3">${e(g.original_goal.length<=4000?g.original_goal:'')}</textarea></label><label>Research area<input name="location" required minlength="2" maxlength="160" value="${e(g.context_fields?.research_area?.value??'')}" placeholder="City or delivery area"></label>${g.context_fields?.research_area?.status==='conflict'?'<p class="small-note" role="status">Your saved location details disagree. Review them before choosing the research area.</p>':''}<label>Sources<select name="source_mode"><option value="case">This case only</option><option value="saved">Permitted saved records and local index</option></select></label><div class="goal-form-grid"><label>Requests · maximum<input type="number" name="max_requests" min="4" max="40" value="12" required></label><label>Minutes · maximum<input type="number" name="minutes" min="1" max="15" value="5" required></label></div><p class="small-note">No new public collection or supplier contact. These bounds add no operating money; native source, model and spending controls still apply.</p><button class="button button-primary" type="submit">Confirm scope & check records</button>${errorLine}</form>`;showEditor();return true;
     }
     if(button.dataset.goalAction==='recover'){
       editorBasis=structuredClone(data);activeFact=null;
@@ -314,5 +326,5 @@ export function bindGoalFirst({api,getCase,openCase,refresh,run,notice,onError,i
     });return true;
   }
   const change=event=>{if(event.target.name==='fact'&&event.target.form?.id==='goal-confirm-form')updateRequirementReview(event.target.form,current());};
-  return {start,submit,click,change,closeEditor,inspectSource,reviewLimits,clear(){closeEditor();editor.innerHTML='';startKey=key();savedId=null;entrySignature=null;uploadResults=[];activeFact=null;editorBasis=null;fileKeys.clear();}};
+  return {start,submit,click,change,closeEditor,inspectSource,reviewLimits,reviewDelegation,clear(){closeEditor();editor.innerHTML='';startKey=key();savedId=null;entrySignature=null;uploadResults=[];activeFact=null;editorBasis=null;fileKeys.clear();}};
 }

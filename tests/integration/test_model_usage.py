@@ -86,7 +86,7 @@ def test_retry_parent_cannot_cross_case_agent_or_task(repository,monkeypatch):
     with pytest.raises(ModelUnavailable) as first:
         complete_recorded(model,request(case),repository=repository,operation_key='one')
     parent=first.value.attribution['attempt_id']
-    for bad in [request(other,retry_of=parent),replace(request(case,retry_of=parent),agent='brief'),replace(request(case,retry_of=parent),task='research_review')]:
+    for bad in [request(other,retry_of=parent),ModelRequest('intake', 'Private prompt must not be stored', {},case_id=case,agent='lead',capability='brief',retry_of=parent),replace(request(case,retry_of=parent),task='research_review')]:
         with pytest.raises(ValueError,match='Retry must refer'):
             complete_recorded(model,bad,repository=repository,operation_key='forged')
     assert len(calls)==1
@@ -151,12 +151,14 @@ def test_provider_breakdowns_are_subsets_and_accounting_anomalies_are_flagged(re
 
 
 def seed(repository,case,*,count=1,owner=None,agent='research',dispatch='attempted'):
+    from saqr.contracts.roles import resolve
+    role, capability = resolve(agent, None) if agent else (None, None)
     with repository.database.transaction() as c:
         from saqr.storage.database import utc_now
         for index in range(count):
-            c.execute('''INSERT INTO model_calls(id,case_id,provider,model_id,prompt_version,status,input_units,output_units,created_at,agent,task,category,requested_by,dispatch_state,usage_state)
-              VALUES (?,?, 'offline-fixture','fixture','v1','succeeded',100,20,?,?, 'research_plan','Lab equipment',?,?,'reported')''',
-              (f'{case or owner}-{agent}-{dispatch}-{index}',case,utc_now(),agent,owner,dispatch))
+            c.execute('''INSERT INTO model_calls(id,case_id,provider,model_id,prompt_version,status,input_units,output_units,created_at,agent,task,category,requested_by,dispatch_state,usage_state,role_contract_version,capability)
+              VALUES (?,?, 'offline-fixture','fixture','v1','succeeded',100,20,?,?, 'research_plan','Lab equipment',?,?,'reported',2,?)''',
+              (f'{case or owner}-{agent}-{dispatch}-{index}',case,utc_now(),role,owner,dispatch,capability))
 
 
 def test_case_app_totals_cover_full_history_not_paginated_rows(repository):

@@ -7,6 +7,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from saqr.contracts.commercial import CommercialOffer
+from saqr.contracts.roles import AgentSelector
 
 
 class StrictInput(BaseModel):
@@ -23,7 +24,7 @@ class PersonalPreferencesInput(StrictInput):
     last_workspace: Literal[
         "desk", "cases", "suppliers", "quotations", "knowledge", "settings"
     ] | None = None
-    agent_personas: dict[Literal["brief", "research", "qualification", "outreach", "comparison"], str] | None = None
+    agent_personas: dict[AgentSelector, str] | None = None
 
     @field_validator("agent_personas")
     @classmethod
@@ -292,7 +293,8 @@ class LogoAssignment(StrictInput):
 
 class CaseCreate(BaseModel):
     auto_title: bool = False
-    entry_agent: Literal["brief", "research", "qualification", "outreach", "comparison"] | None = None
+    entry_agent: AgentSelector | None = None
+    entry_capability: Literal['brief', 'research', 'qualification', 'outreach', 'comparison'] | None = None
     title: str = Field(min_length=3, max_length=180)
     description: str = Field(min_length=10, max_length=10_000)
     category: str = "event photography services"
@@ -303,6 +305,15 @@ class CaseCreate(BaseModel):
     completion: CompletionInput
     requirements: list[RequirementInput] | None = None
     unresolved_questions: list[str] = Field(default_factory=list, max_length=20)
+
+    @model_validator(mode='after')
+    def valid_entry(self):
+        from saqr.contracts.roles import entry_capability
+        if self.entry_agent:
+            entry_capability(self.entry_agent, self.entry_capability)
+        elif self.entry_capability:
+            raise ValueError('Choose the role owning this capability')
+        return self
 
 
 class RequirementRevision(BaseModel):
@@ -449,6 +460,7 @@ class QuestionResolution(BaseModel):
 
 
 class AgentConversationInput(StrictInput):
+    capability: Literal["brief", "qualification", "outreach", "comparison"] | None = None
     retry_of: str | None = Field(default=None, max_length=160)
     supplier_id: str | None = Field(default=None, max_length=160)
     message: str = Field(min_length=3, max_length=4000)

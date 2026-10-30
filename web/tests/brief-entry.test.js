@@ -9,19 +9,19 @@ import {AGENTS,renderAgentLobby} from '../src/agents/workspace.js';
 
 test('new sourcing belongs to Brief with one form and concrete optional examples',()=>{
   const html=renderGoalEntry();
-  assert.match(html,/Sourcing Brief Agent/);
+  assert.match(html,/Sourcing Lead/);
   assert.equal((html.match(/<form\b/g)||[]).length,1);
   assert.equal((html.match(/type="submit"/g)||[]).length,1);
   assert.match(html,/aria-label="Send request"/);
   assert.equal((html.match(/data-entry-example=/g)||[]).length,3);
   assert.doesNotMatch(html,/<dialog|Start a task|name="(?:category|jurisdiction|mandate)"/);
-  assert.equal(workspaceHeading({page:'brief-entry'}).title,'Sourcing Brief Agent');
-  assert.equal(workspaceHeading({page:'case',tab:'agent-brief',current:{goal_first:{},display_reference:'PR-1'}}).title,'Sourcing Brief Agent');
+  assert.equal(workspaceHeading({page:'brief-entry'}).title,'Sourcing Lead');
+  assert.equal(workspaceHeading({page:'case',tab:'agent-brief',current:{goal_first:{},display_reference:'PR-1'}}).title,'Sourcing Lead');
 });
 
 test('examples only draft a first chat message and never create a case by themselves',()=>{
   const html=renderGoalEntry();
-  assert.match(html,/role="log" aria-label="Sourcing Brief conversation"/);
+  assert.match(html,/role="log" aria-label="Sourcing Lead conversation"/);
   for(const [label] of SOURCING_EXAMPLES)assert.ok(html.includes(label));
   assert.equal((html.match(/data-entry-example=/g)||[]).length,3);
   assert.doesNotMatch(html,/data-entry-case=|Create sourcing brief|brief-entry-recent/);

@@ -38,7 +38,7 @@ Read-only inspection and separate review artifacts may proceed. Existing explici
 
 ## Product and coding boundaries
 
-Preserve one durable sourcing case, evidence and current state, five specialist roles, shared Model Service, ACC interventions when needed, deterministic commercial controls, controlled actions and buyer authority. The roles are Sourcing Brief Agent, Market Research Agent, Qualification Agent, Outreach & Negotiation Agent and Commercial Intelligence Agent.
+Preserve one durable sourcing case, evidence and current state, four specialist roles with five independent capabilities, shared Model Service, ACC interventions when needed, deterministic commercial controls, controlled actions and buyer authority. The current roles are Sourcing Lead (Brief and coordination), Supplier Intelligence (separate Research and Qualification tools), Commercial Intelligence, and Supplier Engagement & Negotiation. `backend/src/saqr/contracts/agent_roles.json` is the single role contract. Master v2.9 retains its original five-role proposal until a separately approved proposal revision. Explicit finite case delegation is separate from independent specialist use.
 
 1. Inspect relevant files and state what exists and the smallest planned change before coding. Reuse existing code; keep it lean, explicit and boring. Avoid unnecessary layers, future features, unrelated refactors and naive hardcoding.
 2. Keep business logic deterministic where possible; use models for language/reasoning. Keep K2 and provider-specific logic behind replaceable `model_service`. One validated runtime model is the initial implementation; more routing needs measured justification.
@@ -78,7 +78,7 @@ All new/revised architecture explanations follow `docs/design/architecture-style
 
 Use a centered vertical flow, short numbered stages, aligned boxes, readable headings, consistent spacing/connectors and a clear result. Show meaningful branches, actual loops, optional work, failures and current/proposed distinctions. Keep deeper technical detail below the main map. Preserve editable sources and prior editions; inspect rendered glyphs, clipping and connectors.
 
-Use Commercial Centre cream `#f3f0e8`, ivory `#fbf9f4`, navy `#173b57`, burgundy `#742d3e`, charcoal/muted text, fine grey rules and restrained gold. System sans-serif, small monospace metadata, tight corners and flat surfaces. No sample branding, implied concurrency, unrelated redraw, theme or runtime authority follows from this style lock. Native About → Five agents and Settings share the current guide; the standalone predecessor is History.
+Use Commercial Centre cream `#f3f0e8`, ivory `#fbf9f4`, navy `#173b57`, burgundy `#742d3e`, charcoal/muted text, fine grey rules and restrained gold. System sans-serif, small monospace metadata, tight corners and flat surfaces. No sample branding, implied concurrency, unrelated redraw, theme or runtime authority follows from this style lock. Native About → Four roles and Settings share the current guide; the standalone predecessor is History.
 
 ## Synchronization and checks
 

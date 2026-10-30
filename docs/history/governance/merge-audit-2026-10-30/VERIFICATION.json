@@ -1,0 +1,83 @@
+{
+  "status": "passed_with_stated_scope",
+  "date": "2026-10-30",
+  "baseline": "d8aa46be20121ee4bb60ad4e795f6abf37bac728",
+  "reproduced_issue": {
+    "before": "Four failures reproduced the task/prompt mismatch, including an actual workflow review request through the production request builder.",
+    "after": "Exact task-specific prompt validation accepts the genuine review request and rejects crossed versions.",
+    "before_log": "regression-before.log"
+  },
+  "checks": [
+    {
+      "command": "cd backend && uv run pytest",
+      "passed": 2847,
+      "skipped": 2,
+      "warnings": 3,
+      "seconds": 1234.9,
+      "log": "backend-tests.log",
+      "log_sha256": "88f4801e11622b3ca70acce0d11993db9745e7ad8e515312749fab503584f469"
+    },
+    {
+      "command": "Focused Lead, role, coordination, accounting and case-mode checks",
+      "passed": 80,
+      "warnings": 1,
+      "log": "focused.log",
+      "log_sha256": "44f91f3e68880eb7613faa8ede1741665a54a963f09d7c2fb7c56d525f4c874d"
+    },
+    {
+      "command": "cd web && npm run check",
+      "status": "passed",
+      "log": "web-check.log",
+      "log_sha256": "cd52f9b8f9559f96eebfd669c94c0f953f1794a477dc7f67acabe484456ab439"
+    },
+    {
+      "command": "cd web && npm test",
+      "passed": 1025,
+      "failed": 0,
+      "skipped": 0,
+      "log": "web-tests.log",
+      "log_sha256": "a37a23c82cc7ddba4ec726d1ff94270155cc7aa763bae0cfd7a2a4ab933d1ead"
+    },
+    {
+      "command": "cd web && npm run build",
+      "status": "passed",
+      "log": "web-build.log",
+      "log_sha256": "5b1ce4eb74bc8075835ab247cd595c08ee4da96326d192689a80ff18cd5a4285"
+    },
+    {
+      "command": "cd backend && uv build --offline --wheel --out-dir /tmp/saqr-merge-wheel-2026-10-30",
+      "status": "passed",
+      "log": "backend-wheel.log",
+      "log_sha256": "3d18d9d44fd634e1554e26b3ead26ac270b98fe327905bc6394230e8aab1e773"
+    },
+    {
+      "command": "node web/scripts/role-contract.mjs --check",
+      "status": "passed"
+    },
+    {
+      "command": "git diff --cached --check -- <source/document paths; exact raw patch/log evidence excluded>",
+      "status": "passed",
+      "scope_record": "WHITESPACE_SCOPE.json"
+    }
+  ],
+  "source_inventory": "SOURCE_INVENTORY.json",
+  "source_paths_verified": 143,
+  "preservation": "PRESERVATION.json",
+  "packaging": "PACKAGE_CHECK.json",
+  "credential_scan": "PATH_AND_CREDENTIAL_SCAN.json",
+  "browser": "BROWSER_VISUAL_READ.json",
+  "github_repository_preflight": "GITHUB_PREFLIGHT.json",
+  "validation_notes": [
+    "The first backend run was interrupted to repair the reproduced issue; only the final full run above is counted.",
+    "An initial wheel command disabled build isolation and lacked hatchling in the runtime environment. The declared isolated offline build succeeded without dependency or source changes.",
+    "GitHub has zero configured Actions workflows and no required status checks; no remote CI pass is claimed.",
+    "The two skipped provider cases deliberately exclude nonexistent intake title derivatives; warnings match the previously recorded dependency/runpy warnings.",
+    "Full staged whitespace checking flags saved unified-diff context markers and raw test output. Every other staged source/document file passes; archived evidence bytes are retained exactly. See WHITESPACE_SCOPE.json."
+  ],
+  "scope_limits": [
+    "Software and synthetic/offline validation, not independent sourcing quality or production readiness.",
+    "No inference, live collection, supplier message, purchase, runtime activation, private database migration or service restart.",
+    "Protected proposal/brand bytes and original migrations remain unchanged.",
+    "PR mergeability and final merge are checked against the committed head after this record is committed."
+  ]
+}

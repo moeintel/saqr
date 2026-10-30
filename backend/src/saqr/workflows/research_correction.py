@@ -1,5 +1,6 @@
 """One counted correction of a known public-evidence error; never a tool retry."""
 from copy import deepcopy
+from saqr.contracts.roles import capability_of
 from saqr.storage.database import read_json
 from saqr.workflows import research_order as order
 from saqr.workflows.research_privacy import public_source
@@ -206,7 +207,7 @@ def format_guard(database, case_id, state, model_binding, connection=None, *, pu
             or result.get('validation_stage')!=record['failure_code']
             or (result.get('model') or {}).get('attempt_id')!=record['attempt_id']
             or not call or call['operation_key']!=parent['id'] or call['case_id']!=case_id
-            or call['task']!=task or call['agent']!='research' or call['status']!='failed'
+            or call['task']!=task or capability_of(call)!='research' or call['status']!='failed'
             or call['requirement_version']!=current['requirement_version']
             or call['usage_state'] not in ({'reported','unknown'} if quantity_unknown_allowed else {'reported'})
             or call['usage_state']=='unknown' and (parent['usage_state']!='estimated'
@@ -241,7 +242,7 @@ def _proven_unsent_format(get, case_id, record):
             or inputs.get('draft_format_correction_of')!=record['rejected_action_id'] or inputs.get('task')!='research_plan'
             or metadata.get('not_sent') is not True or metadata.get('attempt_id')!=action['model_call_id']
             or result.get('received_response') or not call or call['case_id']!=case_id or call['operation_key']!=action['id']
-            or call['task']!='research_plan' or call['agent']!='research' or call['status']!='failed'
+            or call['task']!='research_plan' or capability_of(call)!='research' or call['status']!='failed'
             or call['prompt_version'] not in {'market-research-structured-v7-records-native','market-research-structured-v8-records-native'}
             or not call['usage_receipt_sha256'] or call['interrupted_at'] is not None
             or any(call[k] is not None for k in ('http_status','finish_reason','provider_outcome','provider_request_id','provider_response_id','input_units','output_units'))):
@@ -288,7 +289,7 @@ def upgrade_format_wire(database, case_id, state, model_binding, connection, *, 
             or not result.get('received_response') or result.get('validation_stage')!='response_schema'
             or meta.get('not_sent') or meta.get('attempt_id')!=parent['model_call_id']
             or not call or call['operation_key']!=parent['id'] or call['case_id']!=case_id
-            or call['model_id']!=model_id or call['agent']!='research' or call['task']!='research_plan'
+            or call['model_id']!=model_id or capability_of(call)!='research' or call['task']!='research_plan'
             or call['prompt_version']!='market-research-structured-v7-records-native'
             or call['status']!='failed' or call['usage_state']!='reported' or not call['usage_receipt_sha256']
             or call['http_status']!=200 or call['provider_outcome']!='response' or call['finish_reason']!='stop'

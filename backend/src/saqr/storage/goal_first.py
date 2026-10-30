@@ -1,4 +1,5 @@
 """New-entry adapter and recoverable selected-input settlement."""
+from saqr.contracts.roles import CAPABILITY_SQL
 from saqr.contracts.goal_first import SettleInputs, SourcingCreate
 from saqr.controls.access import AccessService
 from saqr.controls.operations import actor_for
@@ -21,20 +22,27 @@ class SourcingEntry:
             old = con.execute('SELECT * FROM sourcing_create_requests WHERE actor_id=? AND request_key=?',
                               (actor, payload['request_key'])).fetchone()
             if old:
-                if old['payload_digest'] != digest:
+                accepted = {digest}
+                if payload['entry_capability'] == 'brief':
+                    accepted.add(json_digest({k: v for k, v in payload.items() if k != 'entry_capability'}))
+                    if payload['entry_intent'] == 'brief_only':
+                        accepted.add(json_digest({k: v for k, v in payload.items() if k not in {'entry_intent', 'entry_capability'}}))
+                if old['payload_digest'] not in accepted:
                     raise BriefConflict('This request key belongs to a different sourcing goal or input selection')
                 access = AccessService(self.database)
                 if not access.permits(access.get_principal(actor), 'case:view', old['case_id'])[0]:
                     raise PermissionError('Current case access is required to read the saved result')
                 return old['case_id']
             goal = payload['goal']
+            from saqr.contracts.roles import OWNERS
             # These empty legacy storage fields are compatibility placeholders, never facts.
             # Native authority is explicitly non-executable; there are no inferred completion targets.
             case_id = self.repository.create_case(title=' '.join(goal.split()[:12])[:180],
                 description=goal, category='', jurisdiction='', language=payload['language'],
                 mandate={'allowed_actions': [], 'allowed_recipients': [], 'max_follow_ups': 0,
                          'max_negotiation_rounds': 0, 'operating_budget': '0', 'purchase_authority': False},
-                completion={}, requirements=[], unresolved=[], _connection=con)
+                completion={}, requirements=[], unresolved=[], entry_agent=OWNERS[payload['entry_capability']],
+                entry_capability=payload['entry_capability'], _connection=con)
             AccessService(self.database).grant_case(actor, case_id, 'owner', granted_by=actor, connection=con)
             self.brief.initialize(con, case_id, goal, actor)
             con.execute('UPDATE working_briefs SET initial_attachment_count=?,input_state=? WHERE case_id=?',
@@ -42,7 +50,8 @@ class SourcingEntry:
             con.execute('INSERT INTO sourcing_create_requests VALUES (?,?,?,?,?)',
                         (actor, payload['request_key'], digest, case_id, utc_now()))
             self.repository._audit(con, case_id, actor, 'sourcing_goal_saved',
-                                   {'mode': 'goal_first_v1', 'initial_attachment_count': payload['initial_attachment_count'], 'authority': 'unconfigured'})
+                                   {'mode': 'goal_first_v1', 'entry_intent': payload['entry_intent'],
+                                    'initial_attachment_count': payload['initial_attachment_count'], 'authority': 'unconfigured'})
         return case_id
 
     def settle(self, case_id, payload, actor):
@@ -85,14 +94,23 @@ class SourcingEntry:
         state['authority_state'] = 'configured' if case['active_authority_version'] > 1 else 'unconfigured'
         state['category'] = case['category'] or None
         state['jurisdiction'] = case['jurisdiction'] or None
+        entry = self.database.fetch_one("SELECT detail_json FROM audit_log WHERE case_id=? AND event_type='sourcing_goal_saved' ORDER BY rowid LIMIT 1", (case_id,))
+        run = self.database.fetch_one('SELECT state_json FROM case_runs WHERE case_id=?', (case_id,))
+        saved = read_json(run['state_json'], {}) if run else {}
+        state['entry_intent'] = saved.get('entry_intent') or (read_json(entry['detail_json'], {}).get('entry_intent', 'legacy_unassigned') if entry else 'legacy_unassigned')
+        state['coordination'] = saved.get('coordination')
+        if state['coordination']:
+            from saqr.workflows.coordination import lifecycle
+            state['coordination']['effective_status'] = lifecycle(state['coordination'], paused=state['control_state'] == 'paused')
+        state['coordination_history'] = saved.get('coordination_history', [])
         state['statements'] = self.database.fetch_all('SELECT * FROM working_statements WHERE case_id=? ORDER BY rowid', (case_id,))
         state['preparations'] = self.database.fetch_all('SELECT id,status,error,result_json,created_at FROM sourcing_preparations WHERE case_id=? ORDER BY rowid DESC LIMIT 10', (case_id,))
         for item in state['preparations']:
             item['result'] = read_json(item.pop('result_json'))
-            attempts = self.database.fetch_all('''SELECT id,model_id,prompt_version,status,dispatch_state,usage_state,
+            attempts = self.database.fetch_all(f'''SELECT id,model_id,prompt_version,status,dispatch_state,usage_state,
                 input_units,output_units,reasoning_units,cached_input_units,provider_total_units
                 FROM model_calls WHERE case_id=? AND scope_key=? AND origin='case_assistance'
-                AND operation_key=? AND task='intake' AND agent='brief' LIMIT 2''', (case_id, case_id, item['id']))
+                AND operation_key=? AND task='intake' AND ({CAPABILITY_SQL})='brief' LIMIT 2''', (case_id, case_id, item['id']))
             item['model'] = None
             if len(attempts) == 1:
                 model = attempts[0]

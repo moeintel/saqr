@@ -33,9 +33,9 @@ def test_verified_local_chat_failures_are_not_live_ai_calls(repository,monkeypat
     assert view['totals']['calls']==view['totals']['unknown']==view['totals']['reported_units']==0
     assert view['coverage']['excluded_local_or_not_sent']==1
     row=repository.database.fetch_one('SELECT * FROM model_calls')
-    assert row['dispatch_state']=='not_sent' and row['agent']=='brief' and row['task']=='agent_conversation'
+    assert row['dispatch_state']=='not_sent' and row['agent']=='lead' and row['capability']=='brief' and row['task']=='agent_conversation'
     assert row['input_units'] is row['output_units'] is None
-    assert turn['model']['not_sent'] and turn['model']['agent']=='brief'
+    assert turn['model']['not_sent'] and turn['model']['agent']=='lead'
 
 
 def test_unproven_no_attempt_blocks_without_losing_failed_chat_input(repository,monkeypatch):
@@ -268,5 +268,5 @@ def test_budget_rejection_retains_known_agent_inferred_from_task(repository,monk
     monkeypatch.delenv('SAQR_MODEL_INPUT_AED_PER_MILLION')
     with pytest.raises(ModelUnavailable) as failed:
         gateway.complete(replace(request,task='brief',agent=None),operation_key='no-pricing')
-    assert failed.value.attribution['not_sent'] and failed.value.attribution['agent']=='brief'
+    assert failed.value.attribution['not_sent'] and failed.value.attribution['agent']=='lead'
     assert sends==[]

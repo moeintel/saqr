@@ -66,9 +66,10 @@ def original_fields(after, before):
     added = set(after)-set(before)
     assert added == {'accounting_version','request_fingerprint','provider_request_id',
                      'provider_response_id','http_status','provider_outcome','usage_receipt_sha256',
-                     'execution_owner_id','interrupted_at'}
+                     'execution_owner_id','interrupted_at','role_contract_version','capability'}
     assert after['accounting_version']==1
-    assert all(after[key] is None for key in added-{'accounting_version'})
+    assert after['role_contract_version']==1
+    assert all(after[key] is None for key in added-{'accounting_version','role_contract_version'})
     return {key:after[key] for key in before}
 
 

@@ -3,6 +3,7 @@
 Private rows are assembled locally. Never infer public permission from missing flags.
 """
 from copy import deepcopy
+from saqr.contracts.roles import capability_of
 
 
 class PrivateContextRequired(ValueError):
@@ -215,7 +216,7 @@ def action_feedback(database, case_id, state, public, model_binding):
             or (result.get('model') or {}).get('attempt_id')!=action['model_call_id']):return None
     call=database.fetch_one('SELECT * FROM model_calls WHERE id=?',(action['model_call_id'],))
     if (not call or call['case_id']!=case_id or call['operation_key']!=action['id']
-            or call['task']!='research_plan' or call['agent']!='research' or call['status']!='failed'
+            or call['task']!='research_plan' or capability_of(call)!='research' or call['status']!='failed'
             or call['requirement_version']!=current['requirement_version'] or call['usage_state']!='reported'
             or any(call[k]!=(state.get('runtime_model') or {}).get(k) for k in ('provider','model_id','model_version'))):return None
     received=call['provider_outcome']=='response' and call['http_status']==200

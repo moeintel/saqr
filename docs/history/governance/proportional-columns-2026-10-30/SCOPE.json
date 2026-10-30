@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "request": "Both sides should always remain aligned regardless of window squeeze.",
+  "before": "A fixed 240px right column kept its minimum height as the board shrank, pushing Overview below the specialist row.",
+  "after": "Below 900px available content width, the right column and gap contract proportionally with the specialist area. Tool contents scale as a group and shared row offsets account for their scale. At 1200/1440px the approved desktop geometry is unchanged.",
+  "required_sync": [
+    "web/src/agents/orbit.js",
+    "web/src/workspace-appearance.css",
+    "web/tests/agent-orbit.test.js",
+    "docs/architecture.md",
+    "docs/implementation-status.md",
+    "docs/runbook.md"
+  ],
+  "unchanged": [
+    "four-role specialist arrangement, portraits, connectors and animations",
+    "normal desktop dimensions",
+    "full-width specialist workspaces and search results",
+    "runtime authority, case state and user preferences",
+    "protected sources and tests"
+  ],
+  "excluded": [
+    "mobile navigation redesign",
+    "new features or backend changes",
+    "proposal or branding revisions",
+    "Settings/team guide capability changes",
+    "main 4310 service restart",
+    "external actions",
+    "PDF export",
+    "commit/push/deployment"
+  ],
+  "predecessor": "BEFORE.json.gz",
+  "diff": "APPROVED_CHANGE.diff"
+}
