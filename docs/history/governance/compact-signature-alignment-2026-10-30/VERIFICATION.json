@@ -1,0 +1,23 @@
+{
+  "frontend_tests": 1022,
+  "focused_tests": 79,
+  "syntax": "passed",
+  "build": "passed",
+  "protected_files_unchanged": 180,
+  "browser": "Native isolated API at http://127.0.0.1:4327/?view=desk; synthetic cases only",
+  "checked": [
+    "1440px left team and right rail",
+    "1200px desktop fallback",
+    "dark mode, larger text and Quiet",
+    "Lead and Supplier Intelligence opening/return with native controls",
+    "full-width workspace and compact four-role tabs",
+    "search results after returning from a specialist and clear back to board",
+    "no horizontal overflow at tested sizes",
+    "no browser page errors or failed requests"
+  ],
+  "backend_tests": "not rerun; frontend presentation only",
+  "limitations": [
+    "Desktop target only; no mobile signoff",
+    "Checks establish software behavior, not procurement/research quality or production readiness"
+  ]
+}

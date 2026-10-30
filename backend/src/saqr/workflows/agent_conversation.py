@@ -10,6 +10,8 @@ from saqr.storage.repository import new_id
 from saqr.workflows.agent_documents import ROLES, _record_model_call
 from saqr.workflows.conversation_title import with_conversation_title
 
+from saqr.contracts.roles import VERSION, OWNERS, CAPABILITY_SQL, capability_of, entry_capability, project
+
 MAX_TURNS = 20  # Per specialist and case, including failed/reserved requests.
 GENERIC_PROMPT_VERSION = 'agent-conversation-v7'
 BRIEF_PROMPT_VERSION = 'goal-first-brief-conversation-v8'
@@ -50,7 +52,7 @@ def conversations(repository, case_id):
         row['source_ids'] = read_json(row.pop('source_ids_json'), [])
         row['model'] = read_json(row.pop('model_json'), {})
         row['is_stale'] = row['context_fingerprint'] != fingerprint
-    return rows
+    return [project(row) for row in rows]
 
 
 def conversation_request(repository, case_id, agent, message, supplier_id, retry_of=None, *, model=None):
@@ -88,7 +90,7 @@ def conversation_request(repository, case_id, agent, message, supplier_id, retry
         'Use an empty source_ids array when no permitted source supports the advice. Never invent an ID or substitute a requirement key, working fact ID, supplier ID or offer-review ID. '
         'Buyer requests and statements describe the need; they do not establish supplier capability or commercial terms. '
     )
-    history = [{'you': t['message'][:1000], 'reply': t['reply'][:2000]} for t in conversations(repository, case_id) if t['agent'] == agent and t['supplier_id'] == supplier_id and t['status'] == 'succeeded'][-6:]
+    history = [{'you': t['message'][:1000], 'reply': t['reply'][:2000]} for t in conversations(repository, case_id) if capability_of(t) == agent and t['supplier_id'] == supplier_id and t['status'] == 'succeeded'][-6:]
     prompt = (
         f'You are Saqr’s {ROLES[agent]}. Help this buyer in plain, concise language. '
         'Lead with useful help. Ask at most two short questions per reply, only when they change the next useful step. Do not dump an intake checklist or repeat details already supplied. '
@@ -105,7 +107,7 @@ def conversation_request(repository, case_id, agent, message, supplier_id, retry
         + json_text({'case': context, 'recent_conversation': history, 'buyer_message': message})
     )
     request = ModelRequest(
-        task='agent_conversation', prompt=prompt, case_id=case_id, agent=agent, retry_of=retry_of,
+        task='agent_conversation', prompt=prompt, case_id=case_id, agent=OWNERS[agent], capability=agent, retry_of=retry_of,
         prompt_version=GENERIC_PROMPT_VERSION, timeout_seconds=35, max_output_tokens=1024,
         response_schema={'type':'object','properties':{'reply':{'type':'string'},'source_ids':source_schema},'required':['reply','source_ids'],'additionalProperties':False},
     )
@@ -138,6 +140,7 @@ def conversation_request(repository, case_id, agent, message, supplier_id, retry
 def converse(repository, model, case_id, agent, payload):
     from saqr.controls.operations import ACTOR, actor_for
     request_actor = ACTOR.get()
+    agent = entry_capability(agent, payload.get('capability'))
     if agent not in {'brief', 'qualification', 'outreach', 'comparison'}:
         raise ValueError('Market Research uses its existing research conversation and allowance.')
     case = repository.require_case(case_id)
@@ -155,17 +158,17 @@ def converse(repository, model, case_id, agent, payload):
     except AccountingUnavailable:
         pass  # Saved idempotent results remain readable; new dispatch stays blocked.
     with repository.database.transaction() as connection:
-        prior = connection.execute('SELECT * FROM agent_conversations WHERE case_id=? AND agent=? AND request_key=?', (case_id, agent, key)).fetchone()
+        prior = connection.execute(f'SELECT * FROM agent_conversations WHERE case_id=? AND ({CAPABILITY_SQL})=? AND request_key=?', (case_id, agent, key)).fetchone()
         if prior:
             if prior['message'] != message or prior['supplier_id'] != supplier_id:
                 raise ValueError('This request key belongs to another message.')
             return next(row for row in conversations(repository, case_id) if row['id'] == prior['id'])
         if connection.execute('SELECT status FROM cases WHERE id=?', (case_id,)).fetchone()[0] == 'stopped':
             raise ValueError('Stopped cases cannot start a conversation request.')
-        count = connection.execute('SELECT COUNT(*) FROM agent_conversations WHERE case_id=? AND agent=?', (case_id, agent)).fetchone()[0]
+        count = connection.execute(f'SELECT COUNT(*) FROM agent_conversations WHERE case_id=? AND ({CAPABILITY_SQL})=?', (case_id, agent)).fetchone()[0]
         if count >= MAX_TURNS:
             raise ValueError('This agent has used its 20-message case allowance. Saved work and direct tools remain available.')
-        pending = connection.execute("SELECT model_json FROM agent_conversations WHERE case_id=? AND agent=? AND status='pending'", (case_id, agent)).fetchone()
+        pending = connection.execute(f"SELECT model_json FROM agent_conversations WHERE case_id=? AND ({CAPABILITY_SQL})=? AND status='pending'", (case_id, agent)).fetchone()
         if pending and not read_json(pending['model_json'],{}).get('execution_owner_id'):
             raise ValueError('An earlier request has no recorded execution owner. Its outcome needs review before retrying.')
         if pending:
@@ -182,7 +185,7 @@ def converse(repository, model, case_id, agent, payload):
             repository.record_agent_entry(connection, case_id, agent, "user_direct_existing", requirement_version=case["active_requirement_version"])
         fingerprint = conversation_fingerprint(repository, case_id)
         turn_id = new_id('turn')
-        connection.execute('INSERT INTO agent_conversations(id,case_id,agent,supplier_id,request_key,message,context_fingerprint,status,created_at,model_json) VALUES (?,?,?,?,?,?,?,?,?,?)', (turn_id, case_id, agent, supplier_id, key, message, fingerprint, 'pending', utc_now(), json_text({'execution_owner_id':model.execution_owner_id})))
+        connection.execute('INSERT INTO agent_conversations(id,case_id,agent,supplier_id,request_key,message,context_fingerprint,status,created_at,model_json,role_contract_version,capability) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)', (turn_id, case_id, OWNERS[agent], supplier_id, key, message, fingerprint, 'pending', utc_now(), json_text({'execution_owner_id':model.execution_owner_id}), VERSION, agent))
     attribution = {}
     invoked_model = False
     try:
@@ -249,7 +252,7 @@ def converse(repository, model, case_id, agent, payload):
             repository.save_automatic_title(case_id, content.get('conversation_title'), agent, case['title'])
     except Exception as exc:
         # Record failure, including timeouts; retrying does not silently erase usage.
-        attribution = attribution or getattr(exc, 'attribution', {}) or {'provider': type(model).__name__, 'model_id': getattr(model, 'model_id', 'not_configured'), 'agent':agent, 'task':'agent_conversation'}
+        attribution = attribution or getattr(exc, 'attribution', {}) or {'provider': type(model).__name__, 'model_id': getattr(model, 'model_id', 'not_configured'), 'agent':OWNERS[agent], 'capability':agent, 'role_contract_version':2, 'task':'agent_conversation'}
         if not invoked_model:
             attribution['not_sent'] = True
         attribution['prompt_version'] = request.prompt_version if request else GENERIC_PROMPT_VERSION

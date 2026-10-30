@@ -25,6 +25,16 @@ class ModelRequest:
     requested_by: str | None = None
     retry_of: str | None = None
     session_id: str | None = None
+    capability: str | None = None
+    role_contract_version: int = 2
+
+    def __post_init__(self):
+        from saqr.contracts.roles import resolve, VERSION
+        if self.role_contract_version != VERSION:
+            raise ValueError('New requests require the current role contract')
+        role, capability = resolve(self.agent, self.capability, task=self.task, allow_unassigned=True)
+        object.__setattr__(self, 'agent', role)
+        object.__setattr__(self, 'capability', capability)
 
 
 @dataclass(frozen=True)
@@ -91,8 +101,9 @@ def valid_usage_count(value: Any) -> bool:
 
 def incomplete_brief_tool_attempt(call):
     """Observed tool-response counts are not final without terminal completion."""
+    from saqr.contracts.roles import capability_of
     return (call['provider']=='openai_compatible' and isinstance(call['model_id'],str)
-        and call['model_id'].casefold().startswith('ifm/k2-horizon') and call['agent']=='brief'
+        and call['model_id'].casefold().startswith('ifm/k2-horizon') and capability_of(call)=='brief'
         and call['task']=='intake' and call['prompt_version'] in {'goal-first-brief-v13','goal-first-brief-v14','goal-first-brief-v15'}
         and call['provider_outcome']!='response')
 
@@ -223,13 +234,15 @@ class AccountedModelService:
         return _with_budget(self, request, repository=self.repository, operation_key=operation_key)
 
     def _validate(self, request, operation_key):
-        from saqr.storage.model_usage import TASK_AGENTS, AGENTS
+        from saqr.contracts.roles import validate_request
         from saqr.model_service.receipts import AccountingUnavailable
-        attribution = dict(not_sent=True, agent=request.agent or TASK_AGENTS.get(request.task),
+        attribution = dict(not_sent=True, agent=request.agent, capability=request.capability, role_contract_version=request.role_contract_version,
                            task=request.task, requested_by=request.requested_by, model_id=self.model_id,
                            provider=type(self).__name__, prompt_version=request.prompt_version)
-        if attribution['agent'] not in AGENTS:
-            raise ModelUnavailable('A declared usage agent is required before model work', attribution=attribution)
+        try:
+            validate_request(request)
+        except ValueError as exc:
+            raise ModelUnavailable(str(exc), attribution=attribution) from exc
         if self.kind == 'live' and not request.case_id and not request.requested_by:
             raise ModelUnavailable('A pre-case request owner is required before model work', attribution=attribution)
         if not operation_key:
@@ -325,7 +338,7 @@ class AccountedModelService:
 
     def _provider_recorded(self, request, *, operation_key, origin='case_assistance', reservation=None,
                            runtime_operation=None, before_dispatch=None):
-        from saqr.storage.model_usage import begin_attempt, finish_attempt, TASK_AGENTS
+        from saqr.storage.model_usage import begin_attempt, finish_attempt
         from saqr.model_service.receipts import AccountingUnavailable
         from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
         from saqr.storage.database import json_digest
@@ -435,7 +448,6 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
             raise
     from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
     from saqr.controls.budget import amount, reserve, settle
-    from saqr.storage.model_usage import TASK_AGENTS
     from saqr.storage.database import json_text
     try:
         if repository and request.retry_of:
@@ -447,7 +459,7 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
             prices = configured_prices()
         except ValueError as exc:
             raise ModelUnavailable(str(exc), attribution={'not_sent': True, 'input_units': 0, 'output_units': 0, 'cost': '0',
-                'model_id': model.model_id, 'agent': request.agent or TASK_AGENTS.get(request.task), 'task': request.task,
+                'model_id': model.model_id, 'agent': request.agent, 'capability': request.capability, 'task': request.task,
                 'requested_by': request.requested_by}) from exc
         # UTF-8 bytes plus schema and envelope overhead deliberately overestimate
         # tokenized input. Output is bounded by the actual provider request.
@@ -464,12 +476,12 @@ def _with_budget(model: AccountedModelService, request: ModelRequest, *, reposit
             attribution={"provider": type(model).__name__,
                          "model_id": getattr(model, "model_id", "not_configured"),
                          "input_units": 0, "output_units": 0, "cost": "0", "not_sent": True,
-                         "agent": request.agent or TASK_AGENTS.get(request.task), "task": request.task, "requested_by": request.requested_by},
+                         "agent": request.agent, "capability": request.capability, "task": request.task, "requested_by": request.requested_by},
         ) from exc
     except Exception as exc:
         # Reservation failed before entering the accounted provider transport.
         exc.attribution = {"provider":type(model).__name__, "model_id":model.model_id,
-            "not_sent":True, "agent":request.agent or TASK_AGENTS.get(request.task),
+            "not_sent":True, "agent":request.agent, "capability":request.capability,
             "task":request.task, "requested_by":request.requested_by,
             "prompt_version":request.prompt_version, **getattr(exc, 'attribution', {})}
         raise

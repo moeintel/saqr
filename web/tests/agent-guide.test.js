@@ -6,7 +6,7 @@ import {createHash} from 'node:crypto';
 import vm from 'node:vm';
 import {agentGuide} from '../src/agents/guide-content.js';
 import {renderAgentGuide,resolveAgentGuide,agentGuideUrl} from '../src/agents/guide-view.js';
-import {renderIntroduction} from '../src/introduction.js';
+import {renderIntroduction} from '../src/about-view.js';
 import {renderSettingsCenter} from '../src/settings-center.js';
 import {workspaceHeading} from '../src/components/workspace-shell.js';
 
@@ -20,7 +20,7 @@ test('all twelve views are native read-only content with distinct responsibiliti
     const html=renderIntroduction({guide:{group,mode}});
     assert.ok(html.includes(agentGuide[group].title.replaceAll('&','&amp;')),group);
     assert.doesNotMatch(html,/<iframe|<script|<form|target="_blank"|data-settings-action|51283|five-agents-concepts/);
-    assert.equal((html.match(/aria-current="page"/g)||[]).length,2);
+    assert.equal((html.match(/aria-current="page"/g)||[]).length,['research','qualification'].includes(group)?3:2);
     assert.match(html,/The buyer decides/);assert.match(html,/What is built and what remains/);
     const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
     for(const ref of [...html.matchAll(/aria-(?:labelledby|describedby)="([^"]+)"/g)].flatMap(m=>m[1].split(' ')))assert.ok(ids.includes(ref),ref);
@@ -41,7 +41,7 @@ test('internal guide routes reject unrecognized groups and modes without allowin
   }
   const route=new URL(agentGuideUrl('research','architecture'),'https://saqr.example');
   assert.equal(route.origin,'https://saqr.example');assert.equal(route.searchParams.get('view'),'about');assert.equal(route.searchParams.get('section'),'agents');
-  assert.equal(workspaceHeading({page:'about',agentGuide:{group:'research',mode:'architecture'}}).title,'Five agents');
+  assert.equal(workspaceHeading({page:'about',agentGuide:{group:'research',mode:'architecture'}}).title,'Four roles');
 });
 
 test('research architecture preserves both search methods, actual ordering, optional disabled collection and privacy',()=>{

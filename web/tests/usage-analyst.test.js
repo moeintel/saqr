@@ -1,3 +1,4 @@
+import {ownerOf,capabilityOf,roleLabel} from '../src/agents/roles.js';
 import {sourcingDeskHeading} from '../src/cases/desk.js';
 import {renderWorkspaceNavigation,renderWorkspaceHeader,workspaceHeading,syncWorkspaceHeader,currentCaseView} from '../src/components/workspace-shell.js';
 import test from 'node:test';
@@ -19,7 +20,7 @@ test('real totals cover all pages; unknown output and absent retries stay explic
  assert.match(html,/No explicit retry link was saved/);
  assert.match(html,/The response timed out/);
  assert.doesNotMatch(html,/Sample data|Case 024|2\.40M|second try/i);
- assert.equal((html.match(/class="ua-agent /g)||[]).length,5);
+ assert.equal((html.match(/class="ua-agent /g)||[]).length,4);
 });
 test('selected portraits, role symbols and outfit themes reuse existing preferences',()=>{
  const html=renderUsageAnalyst({data,values:{agent_personas:{research:'gen-10',brief:'role'}}});
@@ -42,7 +43,7 @@ test('unattributed count uses scoped aggregates across pages and stays separate 
  assert.match(html,/4 calls have incomplete usage/);
  assert.match(html,/Missing usage is unknown/);
  assert.match(html,/Input tokens[\s\S]*?Not reported/);
- assert.equal((html.match(/class="ua-agent /g)||[]).length,5);
+ assert.equal((html.match(/class="ua-agent /g)||[]).length,4);
  assert.doesNotMatch(html,/Some earlier calls|Recovered agent label/);
  changed.totals.calls=27;changed.groups.agent=[{value:null,calls:27}];
  const filtered=renderUsageAnalyst({data:changed,filters:{agent:'not_recorded'}});
@@ -69,7 +70,7 @@ test('untrusted metadata is escaped and malformed old dates do not break the vie
 });
 test('errors never claim zero usage, loading never invents records, empty history is honest',()=>{
  assert.match(renderUsageAnalyst({error:'Offline'}),/does not mean zero tokens/);
- assert.equal((renderUsageAnalyst({loading:true}).match(/class="ua-agent /g)||[]).length,5);
+ assert.equal((renderUsageAnalyst({loading:true}).match(/class="ua-agent /g)||[]).length,4);
  assert.match(renderUsageAnalyst({loading:true}),/Reading…/);assert.doesNotMatch(renderUsageAnalyst({loading:true}),/<strong>0<\/strong>/);
  const empty=structuredClone(data);empty.totals={calls:0,input_units:0,output_units:0};empty.calls=[];empty.lineage=[];empty.selected=null;
  const html=renderUsageAnalyst({data:empty});assert.match(html,/No saved calls in this view/);assert.doesNotMatch(html,/One call detail/);
@@ -114,7 +115,7 @@ function navigation(api={modelUsage:async()=>data}) {
   }});
  document.getElementById=id=>id.startsWith('usage-')&&id!=='usage-analyst-nav'?controls.find(n=>n.id===id)||null:node(id);
  const root={dataset:{},classList:{toggle(){}}};
- const context=vm.createContext({AGENTS:[],currentCaseView,workspaceHeading,syncWorkspaceHeader,sourcingDeskHeading,api,usageDefaults,findUsageCall,renderUsageWorkspace,renderSettingsCenter,resolveSettingsRoute,
+ const context=vm.createContext({ownerOf,capabilityOf,roleLabel,AGENTS:[],currentCaseView,workspaceHeading,syncWorkspaceHeader,sourcingDeskHeading,api,usageDefaults,findUsageCall,renderUsageWorkspace,renderSettingsCenter,resolveSettingsRoute,
    document:Object.assign(document,{documentElement:root}),
    window:{matchMedia:()=>({matches:false}),scrollTo(...position){scrolls.push(position);},confirm:()=>false},localStorage:{getItem:()=>null,setItem(){}},
    history:{state:{},pushState(state,_,url){urls.push({mode:'push',url});},replaceState(state,_,url){urls.push({mode:'replace',url});}},
@@ -230,10 +231,10 @@ test('saved selected metadata never automatically opens details; only an explici
  const retry={...call,id:'linked'};assert.equal(findUsageCall({...data,lineage:[retry]},'linked'),retry);
 });
 test('agent scope names the selected role and gives other portraits Explore rather than invented zeros',()=>{
- for(const stage of ['brief','research','qualification','outreach','comparison']){
+ for(const stage of ['lead','supplier_intelligence','commercial_intelligence','supplier_engagement']){
   const changed={...data,groups:{...data.groups,agent:[{value:stage,calls:3}]}};
   const html=renderUsageAnalyst({data:changed,filters:{agent:stage,days:7,case_id:'case_saved',category:'Equipment'}});
-  assert.equal((html.match(/>Explore →<\/b>/g)||[]).length,4);assert.equal((html.match(/aria-pressed="true"/g)||[]).length,1);
+  assert.equal((html.match(/>Explore →<\/b>/g)||[]).length,3);assert.equal((html.match(/aria-pressed="true"/g)||[]).length,1);
   assert.match(html,/All agents<\/button>/);assert.match(html,/ua-scope[\s\S]*Last 7 days · Selected case · Equipment/);
   const empty={...changed,calls:[],selected:null,lineage:[]};assert.match(renderUsageAnalyst({data:empty,filters:{agent:stage}}),/No saved calls for [\s\S]*in this view/);
  }
@@ -241,13 +242,13 @@ test('agent scope names the selected role and gives other portraits Explore rath
 test('loading discloses retained previous scope, disables stale records and export, and keeps all five cards',()=>{
  const html=renderUsageAnalyst({data,filters:{agent:'outreach'},loading:true});
  assert.match(html,/still show the previous view, not the newly selected filters/);assert.match(html,/<fieldset class="ua-results" disabled/);
- assert.match(html,/data-usage-action="export" disabled/);assert.equal((html.match(/class="ua-agent /g)||[]).length,5);
- assert.equal((html.match(/>Reading…<\/b>/g)||[]).length,5);
- const failed=renderUsageAnalyst({error:'Offline'});assert.equal((failed.match(/class="ua-agent /g)||[]).length,5);assert.doesNotMatch(failed,/<strong[^>]*>0<\/strong>/);
+ assert.match(html,/data-usage-action="export" disabled/);assert.equal((html.match(/class="ua-agent /g)||[]).length,4);
+ assert.equal((html.match(/>Reading…<\/b>/g)||[]).length,4);
+ const failed=renderUsageAnalyst({error:'Offline'});assert.equal((failed.match(/class="ua-agent /g)||[]).length,4);assert.doesNotMatch(failed,/<strong[^>]*>0<\/strong>/);
 });
 test('all five agent clicks retain the clicked focus; All agents restores comparison without clearing other filters',async()=>{
  const h=navigation();await h.openUsage();h.state.usageFilters.category='Equipment';h.state.usageFilters.days=7;
- for(const stage of ['brief','research','qualification','outreach','comparison']){
+ for(const stage of ['lead','supplier_intelligence','commercial_intelligence','supplier_engagement']){
   h.state.usageSelected=call.id;h.state.usageOffset=24;
   await h.handleUsageClick(h.control({usageAgent:stage}));
   assert.equal(h.document.activeElement.dataset.usageAgent,stage);assert.equal(h.state.usageSelected,null);assert.equal(h.state.usageOffset,0);

@@ -1,0 +1,722 @@
+{
+  "baseline": "d8aa46be20121ee4bb60ad4e795f6abf37bac728",
+  "paths": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "953d0b5e7ded9ad852f63eff69bfbabf041173e2ea4ccdb9e1291d44df408dfb",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "README.md",
+      "sha256": "fd0cd544bae9d96d8f330352370131545bafa2eb5f8a0326e1f336f480547821",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/migrations/035_four_role_contract.sql",
+      "sha256": "1d5000ba06a32efa549ac8623049e39d77bc0999a5c63c0755d34322bca7beed",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/agents/commercial_comparison.py",
+      "sha256": "394afaa31fc4e8b2cb526eb47e44a4b8e804c3a4279fa9d703c4083672580b29",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/agents/outreach_negotiation.py",
+      "sha256": "3acc10a9f569adb17b33b7864e9a044b841635a68c7d6875028aa997eeaae51f",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/agents/sourcing_brief.py",
+      "sha256": "dd6e3499d994e8f4d6ad1f44d3e9994ca221455f1a35f1308d70e3b1c2a9072f",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/api/app.py",
+      "sha256": "3becef19c3be0bce391d663fcec875103729b93506e8cfe189f50f134dec5aa4",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "backend/src/saqr/api/goal_first.py",
+      "sha256": "85f1970ee77572d03e158b00dad691db565373993e390ede8854a07eb64e964b",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "backend/src/saqr/contracts/agent_roles.json",
+      "sha256": "099d60db7abd3a24c00dd24f82a9d98cc69fbe51727d23a77a76827ff1f6c2ac",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "backend/src/saqr/contracts/commercial.py",
+      "sha256": "b835535b2254853ed6545f5d25c28f80e5e3a9d84317a2d7fe4e03960042c080",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/contracts/goal_first.py",
+      "sha256": "3dc8c670e2eecde779f2cd16e6ff3d1ade98672aec539ce2cc346ba5c3a8a502",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "backend/src/saqr/contracts/lead.py",
+      "sha256": "f382e59bb3d335b46bd2eec5101134e287db66c165543248ec465c59c0a58edf",
+      "latest_record": "merge-audit-2026-10-30"
+    },
+    {
+      "path": "backend/src/saqr/contracts/roles.py",
+      "sha256": "bbdbeaa41555f1bcfe1883025d6c54ffa9c7c2b344028c83c31a0d629dcb458f",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/contracts/schemas.py",
+      "sha256": "b6bda64bcaf1e9550f6514ef23482323fed9d11a07c0c4f536627abf16cdea73",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/controls/provider_data.py",
+      "sha256": "5c1e8735a2bebc845519323c5c6f6599fe827c7b342fb4d8f49f0fef3aef0717",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "backend/src/saqr/language/extraction/commercial.py",
+      "sha256": "55d882d24f02ca68aea397f9f19e68db9e12741fd80751234573187ef1072718",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+      "sha256": "b0f7161ec310f62246fd7fb356a2eeebcdf7cdb3966b5d6ffc259c914bc2370f",
+      "latest_record": "merge-audit-2026-10-30"
+    },
+    {
+      "path": "backend/src/saqr/model_service/receipts.py",
+      "sha256": "7f86eab70de30a6e115b2254d2f5c452185326130b60b7a6abd444b250d9140f",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/model_service/service.py",
+      "sha256": "980c7fa9647eae4271aeb4b69b0a121f7d972625ad0ceac070a347d6fb3e581c",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/storage/goal_first.py",
+      "sha256": "0ccd2d110d01e78cca2d407a952f558cec3e8a5f9d5dc1a9220ccc0b87c7cd94",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "backend/src/saqr/storage/model_usage.py",
+      "sha256": "ce9123e3fafd0b8404bf82b0ce3dca031ab6d6edbfdeaed82053d63c2a247961",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/storage/repository.py",
+      "sha256": "986d3dc4ae1967ab8b83bd903e07faca2ed2e22864e5e7581f2cf7535ae34a08",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/storage/working_brief.py",
+      "sha256": "2a028a2552e658c28a991a09b4e3c1c20edfdd04a73363e7b4f1cedac4b32384",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "backend/src/saqr/workflows/action_readiness.py",
+      "sha256": "ccc312225b3189823fe7dfd66019e5df37754cdb642d48c4e78651c49d3aff53",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/workflows/agent_conversation.py",
+      "sha256": "a3b1a11547bd94975b988e879c3260955bd5757104150fcc84fd9bf4969f3b11",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/workflows/agent_documents.py",
+      "sha256": "d57ffee3616a7dfa070e31e4e11d1cd1236f842f2e41871d0e03ff3d112fc610",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/workflows/case_flow.py",
+      "sha256": "ea5ab88baebbe705152f8505e6942aee71626c421695ccb3a4d6e5006c4ce75f",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/workflows/coordination.py",
+      "sha256": "ee7dbc4cd0f098e355b341c4c457327e645582ad92fc3fc7eb02d36d4cdc5b68",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "backend/src/saqr/workflows/coordination_acc.py",
+      "sha256": "76f11c8158b4a97c8728c2b3ed1e26485084ed4e507925f4a80ca7121839253e",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/workflows/fixed_policy.py",
+      "sha256": "708ca0910c2f6992b07df90558d992ee649ec611b3f2b4ff0186854dedcdfcbf",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/workflows/goal_first.py",
+      "sha256": "726904e9aabb06ce7bc55a053d2117c56e765f909eca1566d0f07a6ba5daab59",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/workflows/goal_runner.py",
+      "sha256": "729dec577438a09aa3bc4af515a493d2d345ffcb30bf33e88d947b709129ff89",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/workflows/lead_context.py",
+      "sha256": "703a8146e66394dc583c9231952547907756361ec3fa26895e31ece5ff3177d7",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "backend/src/saqr/workflows/lead_decision.py",
+      "sha256": "f4d3fbc6f7176333d7481ba9c1de44def970deedd370e4171cc465106c3ea396",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "backend/src/saqr/workflows/lead_review.py",
+      "sha256": "ca2ece918d223a530e98b53eb682ca0abb679abbc473b3bdcae0e708a56b18bd",
+      "latest_record": "merge-audit-2026-10-30"
+    },
+    {
+      "path": "backend/src/saqr/workflows/market_research.py",
+      "sha256": "3b089f668d4c288ede42d2ca8886eedf8758139ecf6972f3b3801cae35bfe4b5",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "backend/src/saqr/workflows/outbox.py",
+      "sha256": "63fb5ded7385eca8faf5c1f58fd5be3b1a664ccb84579f21b358310682e11f59",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/workflows/recovery.py",
+      "sha256": "252b6a20252afb7b0600b95d9d3fb07375d413cbd9c066392db8ed742c8f8ff0",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_authorization.py",
+      "sha256": "8810606ede96cddc0c1239aa9a008e1118f8b99bbd5a25f16aaf1695520aa2fa",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_correction.py",
+      "sha256": "e5365b3f7f7668fb6ddbaa0338f2758317d3c8f834423eaf633763e589240b98",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_intake.py",
+      "sha256": "511711d5567aba503fadc4100a87a990c0c2494734a264bae0a547bda8abdd17",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/workflows/research_privacy.py",
+      "sha256": "50934c9b3bf896b158d97dcb2444d68429bf22ece6170ccfe879782784cd99c9",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "backend/src/saqr/workflows/unified_research.py",
+      "sha256": "51a7a4457299e69aa95b8d9ffb83102c3690fbbe1ed93044a23c3958e01c9c9d",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "docs/REPOSITORY_AUTHORITY.md",
+      "sha256": "7b159d30dd59f113cacad7165a43e3425c07b28bb4ff3c76aaebf9c2d367307e",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "docs/architecture.md",
+      "sha256": "7ae489cf14a01548213262cbb047dffda671ee8c1e9d0b91f0a913aac32585c1",
+      "latest_record": "merge-audit-2026-10-30"
+    },
+    {
+      "path": "docs/implementation-status.md",
+      "sha256": "1c9f6500cdb19b42a398a95cc7143ce11c56598edd40659149faeba232637c93",
+      "latest_record": "merge-audit-2026-10-30"
+    },
+    {
+      "path": "docs/runbook.md",
+      "sha256": "b8f012c81b5ce6c9b120a56f583aeac5f3ffcb2cf85e934ebbf76fd99543e001",
+      "latest_record": "merge-audit-2026-10-30"
+    },
+    {
+      "path": "scripts/rehearse_course_runtime.py",
+      "sha256": "034ec338c37aca54b0dfd10274b3aeadaa414be39a162ce1cc50ee56818bf4ac",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/conftest.py",
+      "sha256": "bcfc90a5749b5364a03a4112cfd94b6b060ea1458ca4bfdeb42ae10a49aacf13",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_accounted_model_service.py",
+      "sha256": "07f3af1d0ea4320d73656a9707aaa215182d56043fc9b6acb41138c60b05d93b",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_accounting_review_regressions.py",
+      "sha256": "d19859a96876d2b85df8aa37aaf388fac2562954b17de3067c57be50f08bdbe7",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_agent_dashboard.py",
+      "sha256": "cc2f02cc6fbe9e260efb9291ee36197f9d79f07145fbbcf33f2c4277dfd58ad4",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_billing_evidence_binding.py",
+      "sha256": "265508bdd6b028519d6ee632aa4d1419e0393e5656495c3a552620f8076228b6",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_brief_completion_lifecycle.py",
+      "sha256": "dff3b0c1d1b217b85a17b09165bc33556f8c5118701f4d5df0d3ae66325e2b27",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_brief_preparation_usage.py",
+      "sha256": "120fe1d11d74ee0e61c99a0b545808e7af06e1bbb95a8014257597341ab0c254",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_case_modes.py",
+      "sha256": "e552ec423df470d14b2b147c752af5991e95242c65cb613ee4d0ad414b7a1b9d",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "tests/integration/test_controller_study_runner.py",
+      "sha256": "9e3a6430d400fc1338c1e2d4e0109975dc8ab086f0e497467d453fdf57ca59ad",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_coordination_execution.py",
+      "sha256": "af9303f2cd337d96e8b1e53ed16664e3e011df97c67c357d6d51b6b71a2d6885",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_course_runtime_controls.py",
+      "sha256": "6e6a1db0f39a4c9378d7ea9b6e6d540b949c5122923372aa7b47a090736acda4",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_delegation_accounting.py",
+      "sha256": "d9f653b3186e3e5b1bc226df3389762da0d0f59c6212ee2dd51ca288798894f0",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_exact_token_counting.py",
+      "sha256": "bb7a1f54cdadd28e87805937da044b7d22ce3d5958595e881a55497efa764f60",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_ifm_gateway_flow.py",
+      "sha256": "d21b82abbcb969c5ed9a2deff71b44da6648059eae5ab0d69c158dfbde06b3a5",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_integration_repairs.py",
+      "sha256": "1a01afb1aee083babb3c4c7c64fbbe9a01e3215572905d290fc4ff90dcb5e1f5",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_lead_decisions.py",
+      "sha256": "82a3d4b389167eefa2b62508bc9e325eb6554bae516f12715b9e7746ae92d87a",
+      "latest_record": "merge-audit-2026-10-30"
+    },
+    {
+      "path": "tests/integration/test_market_research_loop.py",
+      "sha256": "027268d38c1343783c8a32eda8288e08ddf2deac305309564807d2b5c1c248d5",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_model_lifecycle.py",
+      "sha256": "346423fc0e9b649ffc6ac150dbd8f257076f0994604e83bc46a437fe9c61b4bf",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_model_usage.py",
+      "sha256": "80f92d0278a795f3f48480948ec1c09ff4de7df4c6e345d8f6949854b7fa1f29",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_narrative_role_alignment.py",
+      "sha256": "311a1fb094159de502f6fa299a1fd2e446e83ef8a9f6b3789def2e074f8f9c92",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_research_conversation.py",
+      "sha256": "9d015ea70833133e84315379d8d6747fb817a21371eb1f691df5988f9bd6f054",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_research_failure_accounting.py",
+      "sha256": "4522389eacad24f42ccb5752a7910b5c55bab9627cc19701c240dd7d607d3e82",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_role_contract.py",
+      "sha256": "6aa054ae75735124d2976deb254e97ec092106b395e9be1bdc024fcc983665a5",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_shared_budget.py",
+      "sha256": "8baa2b7f475940225c62465a310216abaf2d96b7d87a21de6551839a8409c746",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_upgrade_workflow.py",
+      "sha256": "a3e9af0ada14c082f9b21b8807077a78347bde3aa7ec9874dd7a38ce6d776ee3",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/integration/test_usage_attribution_recovery.py",
+      "sha256": "d9d470b261df0a0cd54279284c395997068c4c4ba1b535bae347d59dca13f2a4",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/unit/test_brief_buffered_tool.py",
+      "sha256": "d566b927e16368305923747b17370c8559f51c12d286ba9d1d1a22609d4e42b9",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/unit/test_brief_canonical_example.py",
+      "sha256": "bdd3c5d15b353240f6670fecd10e10c55cffb02139a6b9358ab7ee2420f01690",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/unit/test_brief_chat_contract.py",
+      "sha256": "359d2697d0721208176b188684d85375a030c5841fc6e0ad6f83a8e2f4f31688",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/unit/test_brief_preparation_json.py",
+      "sha256": "750731751b174dce8e6e2a99384551201cf3fe929a7b19c7c520fab819c03da2",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/unit/test_brief_preparation_rollback.py",
+      "sha256": "baa0c6452aabcee47cf1f14c54c8d3d3da0e59557aafa0d6dddb2ae8783d4c1d",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/unit/test_brief_preparation_tool.py",
+      "sha256": "35360aad441a175a73e0f0d42b6873cb4538d77c697945a9f69e2e185e761c36",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/unit/test_conversation_bound.py",
+      "sha256": "31124cf8ede086dca012916dadd937abca848455bd65471ff211741ec0db7ddd",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/unit/test_generic_advisory_json.py",
+      "sha256": "0b3cdb853a7e003856afd30baa2b2eefc0a77b7b96d99cb71ac6ab3ae5860b4a",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/unit/test_goal_first_ifm_transport.py",
+      "sha256": "4e8810f06c4d3ecb2ff4c90351541b54e570f2c6dfd4e94ebffd2c3708e139ee",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/unit/test_lead_contract.py",
+      "sha256": "dc741fab6a8111de3c50b17c00930fecf2f9adbe636dda175b9422a6f93b5528",
+      "latest_record": "merge-audit-2026-10-30"
+    },
+    {
+      "path": "tests/unit/test_research_intake_json.py",
+      "sha256": "1c3a3de44a6ea679d11ce25ce789a66ba780e45386c30255913ed22160e6a640",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "tests/unit/test_research_intake_shallow.py",
+      "sha256": "fd0fc928978daba22b10460bd511eb0b504821b3d9579d9fa7344462c7b29f32",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/package.json",
+      "sha256": "ba3bc9772935c55517b32c8feb400e09d16bbee9d914bfb15a369ca7932e5fa8",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/scripts/build.mjs",
+      "sha256": "ee840c2cc6fe52d7f732cb1b52ddd35082b2682895f40f16a6fedd7f444498e6",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/scripts/role-contract.mjs",
+      "sha256": "7da335b683824949e3d809615394b8a183659ff368a1807c8311cb854344d7bf",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/src/about-view.js",
+      "sha256": "93e58c536523df883b1f216449739fc7f1493b90f28ad89145756665b86354b3",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/src/agents/ai-setup.js",
+      "sha256": "a97a2dfbf74e2786f79d937b45985e93307a78b9edde457bf3bb664896d484d0",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/src/agents/badges.js",
+      "sha256": "02609b706f49ee33e2d431590f695e5ed43fe0c25ee20210dadad3d3ae93f08c",
+      "latest_record": "lead-commands-falcon-2026-10-30"
+    },
+    {
+      "path": "web/src/agents/guide-content.js",
+      "sha256": "8e53c2b04bfe5734f45aab0674989ee7519b71c62d78e0b90fd0b278c6519953",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/src/agents/guide-view.js",
+      "sha256": "97690ede079179fe5bb015040489cd98abe218e0bab05064599dcb3d07ff6dc3",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/src/agents/market-research-explanation.js",
+      "sha256": null,
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/src/agents/orbit.css",
+      "sha256": "8788ba5ef8bf8e0748032dbb22d300019454986cd8952d2a492a9a8c0db0f910",
+      "latest_record": "lead-commands-falcon-2026-10-30"
+    },
+    {
+      "path": "web/src/agents/orbit.js",
+      "sha256": "a5109fe0518eb78b3665c72d8ee126a365c480ea8503ebacb690d9825db4cb60",
+      "latest_record": "lead-commands-falcon-2026-10-30"
+    },
+    {
+      "path": "web/src/agents/personas.js",
+      "sha256": "70d6b65716b8c37acfbedb1c1762020a25ba8d7f71707598ae5d4ddadcfc423b",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/src/agents/role-contract.js",
+      "sha256": "b583251318d608ca49a90ff4d73e1284bb48c1f7753e758d968bbb2f2d479205",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/src/agents/roles.js",
+      "sha256": "c48185c2f294c9011c99a146a94b0067d4e90d4335404d233812ce8ea142b304",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/src/agents/working-sheet.js",
+      "sha256": "70ac0321b40778cf6ffa7d38894bbe6885f4525c4e043738d65ba2b700f2ffc8",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/src/agents/workspace.css",
+      "sha256": "92245b38beea4bac042a6b9089fafc2cfaa32d3caad605e6adc6e9e35936edd1",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/src/agents/workspace.js",
+      "sha256": "118ab419f08cf5cef9b0417dec3551e959e3f125646992d8d18b5782cf5ebdfd",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/src/ai-project/project-reference-views.js",
+      "sha256": "268c74f52c03a8f835f335c57d9f6028ca092603a75cf5c766726315a88197f4",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/src/api.js",
+      "sha256": "bc2edb77f4af8a6096aa2ceb39e1583c623875fa4211678678ae8cf4fb8d4032",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/src/app.js",
+      "sha256": "cd795b96f4790a024f7e1d472ec00253a15b6ecdc9ec61b8c82784150668a3fb",
+      "latest_record": "compact-right-column-2026-10-30"
+    },
+    {
+      "path": "web/src/cases/brief-chat.js",
+      "sha256": "ce059fe61d656f772f66d43fe650cd338c5ddfae5d3ad3a48f7fff0b254bedab",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/src/cases/delegation.js",
+      "sha256": "66c930522046f0474ec2449e29ec483fb50182c2eea7e02cfcfa2a9297977a7d",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/src/cases/desk.js",
+      "sha256": "f38ea0fd377a8d99300e25619d8c307b1d8683a385c53cc1c0764ab20d8e9ab6",
+      "latest_record": "compact-right-column-2026-10-30"
+    },
+    {
+      "path": "web/src/cases/goal-first.css",
+      "sha256": "f5553eaa39e003ac2d88f3022a7af5db832ec8d186e31cd4a6f8b261f4ed7eed",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/src/cases/goal-first.js",
+      "sha256": "3d0cb08cef45ea5de6ca4e025e901bc76d9773c18ee307d0bbf6095c8c80efe8",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/src/cases/sourcing-entry.js",
+      "sha256": "5af7df49366d0a687b71bd983219e64e988596f5b951097fbea42d60acc7e6ec",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/src/components/usage-analyst.css",
+      "sha256": "c42e3c920aba00a5b89c91563d2953390ada09580f99139b32ac9c8a79eac822",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/src/components/usage-analyst.js",
+      "sha256": "efccc59043bf885449420f2f565a193b9a40e4a05e11c2d168efb903130fa9d7",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/src/components/workflow-view.js",
+      "sha256": "f5cee27ec47ef595bf854fd4bd1ef622f0ec643a119f7e7adb0b79a0d37062e3",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/src/components/workspace-shell.js",
+      "sha256": "0e970b76435f62929118454f6f739baad1f0da6fc3faeb9377c81b9cc8271200",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/src/index.html",
+      "sha256": "20483c5a29f4d4a299edadeb437b6b315115ffc8b4e91d5752584f6080b01da1",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/src/settings-center.js",
+      "sha256": "e706fbe9d6fee7d2265417878a023258d72f650527a5b335344296f1eb76d54e",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/src/settings-definition.js",
+      "sha256": "ee0cced7eb99ad38d2eb9c912833d421c270afa16650cf9b5410e249042fb0e5",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/src/workspace-appearance.css",
+      "sha256": "811b5c3d8ebefd6db621fe2417dc4dbe3a4e9e35877a1a2aecd3b4811b40c84e",
+      "latest_record": "proportional-columns-2026-10-30"
+    },
+    {
+      "path": "web/tests/agent-badges.test.js",
+      "sha256": "17d89fd8099e3be65f509aa7e635a92c65ff933f2e06543e00e7ee17916c5582",
+      "latest_record": "lead-commands-falcon-2026-10-30"
+    },
+    {
+      "path": "web/tests/agent-conversations.test.js",
+      "sha256": "73f513e91bfe1ab68b80439593befd828b8194747fdedd7a43669b35919e5275",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/tests/agent-guide.test.js",
+      "sha256": "79abab68b40af469acf42390634f93add88549d87bfec24601050d605b0864b4",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/tests/agent-navigation.test.js",
+      "sha256": "f2b3b3ec9e8ad0bef913baa63eccf9e73200238779fba7c2511b5032d8dd28ae",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/tests/agent-orbit.test.js",
+      "sha256": "3076ae8711ce533d93bb9f7627a069cc3cf5919ecb54b24d90e4fbf3d038f7e1",
+      "latest_record": "lead-commands-falcon-2026-10-30"
+    },
+    {
+      "path": "web/tests/all-agent-experience.test.js",
+      "sha256": "f5178c470635fdb3f4e355619b3aa91bfc49bec57d1d1c37fe0edb2d0dd237fa",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/tests/avatar-branded-activity.test.js",
+      "sha256": "7e09abb74af9ab6ce38b1c123e2067300cabfbebffa51f3cd2ab3e789c5058fb",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/tests/brand-home.test.js",
+      "sha256": "e0c53819ba8b063e6f7a2d711af8d031e1faa61772f19316f2bcc0c99144f208",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/tests/brief-entry.test.js",
+      "sha256": "04f14e3804c1c211009aaf69a56d0abb753a6ff5856dff39753e8e9d20c417b0",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/tests/buyer-workspace.test.js",
+      "sha256": "e66188b1a8dbd19a19eeb7acae555d3f4318fec233d4370d3bfe9ded3a24187e",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/tests/case-modes.test.js",
+      "sha256": "38582d19d0206f623cbe573292656c8b44e3e400c2fcf1b36e23decbb6830be6",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/tests/command-refinement.test.js",
+      "sha256": "97fb0ebf50f4286f0b26046fad8a9f6ae4fbbf3cfabf264d3d3b849856560c0f",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/tests/documentation-navigation.test.js",
+      "sha256": "2d8be7bda6d8ce751b09abf201e9c71fe64c228cd0d98899a1c828b7e14893e4",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/tests/four-role-board.test.js",
+      "sha256": "be1000974aaee7f443850519c725e9074ff8070ecc5803c918eed04d8a7df96d",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/tests/goal-first-sourcing.test.js",
+      "sha256": "6435c0b83fbe0252ad74e2876b49d80bc4902d8edd07bfd1d55e9f28cbed715f",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/tests/helpers/historical-files.js",
+      "sha256": "7800dbc0b23cb125462e60131ffe4875753c64b50661dacb463e55ebde49c4cd",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/tests/icon-application.test.js",
+      "sha256": "0ba20f9bf5db3fe67c2812675f48df7c050cfe374a747beb2b158e70b7b8605f",
+      "latest_record": "four-role-repair-2026-10-30"
+    },
+    {
+      "path": "web/tests/inline-agent-panel.test.js",
+      "sha256": "de321c8cc534a17dfdb361dc2c6e59b6050a7b439cc5a05bc1fcc9f2f77ed4c5",
+      "latest_record": "compact-right-column-2026-10-30"
+    },
+    {
+      "path": "web/tests/master-map-alignment.test.js",
+      "sha256": "ab6ae109526d932d252db469a2bde73553006d9ea0022d4fed1247713bb0941d",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/tests/project-consolidation.test.js",
+      "sha256": "87eea8e1fe22a4ea329b4071f549bd34f5d2e0a896a445d9665d0c9be97b60f0",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/tests/project-reference-views.test.js",
+      "sha256": "015fec58a078c63685bc8519400428e80c3e1827dee3fd1aa5b0a5387aa6d7f5",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/tests/settings-experience.test.js",
+      "sha256": "baff512364dba2449c22d8f761ef6bc72e22f5acb37460c4fda53f5a3331dcc8",
+      "latest_record": "four-role-refactor"
+    },
+    {
+      "path": "web/tests/usage-analyst.test.js",
+      "sha256": "51c812e8332ad69bff696c4106e58f81ac96f947ca6bee9118782de35ea45503",
+      "latest_record": "four-role-refactor"
+    }
+  ],
+  "uncovered": [],
+  "hash_mismatch": []
+}

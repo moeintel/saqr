@@ -1,0 +1,40 @@
+{
+  "status": "complete_in_isolated_worktree",
+  "request": "more left aligned with seatch and overview right side to it",
+  "interpretation": "Left-aligned team; Search above Sourcing Overview in a right-hand column. Stated to user after an optional placement question received no response.",
+  "before": "Centered team with Search and Overview above it.",
+  "after": "Left-anchored Compact Signature; right controls when content width is at least 1080px, controls above on narrower desktops and full-width specialist workspaces.",
+  "required_sync": [
+    "native desk layout and styles",
+    "shared falcon/card/connector geometry",
+    "existing geometry assertion",
+    "current architecture/status/runbook",
+    "bounded predecessor and verification records"
+  ],
+  "related_fix": "Search after returning from a specialist hides the roster based on the displayed view rather than a stale selected-role field; reported before applying.",
+  "preserved": [
+    "wide Lead and equal specialist row",
+    "single native badge set",
+    "straight connectors and existing motion",
+    "appearance controls and portraits",
+    "independent specialists and sourcing workflow"
+  ],
+  "exclusions": [
+    "backend changes",
+    "proposal or brand changes",
+    "new capabilities",
+    "production runtime changes",
+    "live suppliers or providers",
+    "PDF export",
+    "commit/push/deployment"
+  ],
+  "files": [
+    "web/src/agents/orbit.js",
+    "web/src/cases/desk.js",
+    "web/src/workspace-appearance.css",
+    "web/tests/agent-orbit.test.js",
+    "docs/architecture.md",
+    "docs/implementation-status.md",
+    "docs/runbook.md"
+  ]
+}

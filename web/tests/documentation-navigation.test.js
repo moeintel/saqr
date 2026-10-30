@@ -35,7 +35,7 @@ test('the existing build preserves relative publication aliases and their origin
   try{
     mkdirSync(resolve(fixture,'web/scripts'),{recursive:true});
     copyFileSync(new URL('web/scripts/build.mjs',root),resolve(fixture,'web/scripts/build.mjs'));
-    for(const name of ['web/scripts/course-map.mjs','course-map.html','docs/course-map/2026-10-24/map.json','docs/reviews/2026-10-22-combined-course-plan/review.css','docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png']){
+    for(const name of ['web/scripts/role-contract.mjs','backend/src/saqr/contracts/agent_roles.json','web/src/agents/role-contract.js','web/scripts/course-map.mjs','course-map.html','docs/course-map/2026-10-24/map.json','docs/reviews/2026-10-22-combined-course-plan/review.css','docs/reviews/2026-10-22-combined-course-plan/assets/course-topic-icons-v1.png']){
       mkdirSync(dirname(resolve(fixture,name)),{recursive:true});
       copyFileSync(new URL(name,root),resolve(fixture,name));
     }

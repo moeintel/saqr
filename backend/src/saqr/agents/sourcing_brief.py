@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from saqr.contracts.roles import ROLE_GUIDANCE_LABELS
+
 from typing import Any
 
 from saqr.language.extraction.requirements import extract_requirements
 
 
-ROLE = "Sourcing Brief Agent"
+ROLE = ROLE_GUIDANCE_LABELS['brief']
 PERMITTED_TOOLS = ("document_parser", "model_service")
 AUTHORITY = "Propose a brief and RFQ wording; never release or change buyer requirements."
 

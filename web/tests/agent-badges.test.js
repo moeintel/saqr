@@ -12,6 +12,17 @@ const cases = [{
 }];
 const context = (records = cases) => ({ cases: records, agents: agentPortfolio(records) });
 
+test('Lead commands reuse case entry and saved work without granting execution',()=>{
+ const agents=agentPortfolio(cases),lead=renderAgentBadge(agents.find(a=>a.stage==='brief'));
+ assert.match(lead,/Brief · Strategy · Coordination/);
+ assert.equal((lead.match(/class="lead-command"/g)||[]).length,2);
+ assert.match(lead,/data-agent-new="brief" aria-label="Start a case with the Lead" aria-describedby="lead-new-hint"/);
+ assert.match(lead,/data-agent-existing="brief" aria-label="Review work with the Lead" aria-describedby="lead-review-hint"/);
+ assert.match(lead,/Delegation is reviewed separately/);
+ assert.doesNotMatch(lead,/data-action="(?:start|delegate|run|send)"/);
+ for(const agent of agents.filter(a=>a.stage!=='brief'))assert.doesNotMatch(renderAgentBadge(agent),/lead-command/);
+});
+
 test('badge setup signals distinguish configured, not configured and unknown; sandbox is never live', () => {
   assert.equal(badgeConnections().model.state, 'Status unavailable');
   assert.equal(badgeConnections({model_configured:false}).model.state, 'Not set up');
@@ -26,16 +37,16 @@ test('badge setup signals distinguish configured, not configured and unknown; sa
 
 test('Command badges show role-relevant tools and direct avatar access without nested button cards', () => {
   const html = renderSourcingDesk(cases, { health:{model_configured:true, search:{configured:false}, mailbox:'sandbox'} });
-  assert.equal((html.match(/class="staff-badge(?: is-working)?"/g)||[]).length, 5);
-  assert.equal((html.match(/class="avatar-edit-icon"/g)||[]).length, 5);
-  assert.equal((html.match(/class="connection-plug"/g)||[]).length, 5);
-  assert.equal((html.match(/class="badge-metrics"/g)||[]).length, 5);
+  assert.equal((html.match(/class="staff-badge(?: is-working)?"/g)||[]).length, 4);
+  assert.equal((html.match(/class="avatar-edit-icon"/g)||[]).length, 4);
+  assert.equal((html.match(/class="connection-plug"/g)||[]).length, 4);
+  assert.equal((html.match(/class="badge-metrics"/g)||[]).length, 4);
   assert.match(html,/Web search: Not set up/);
   assert.match(html,/Supplier email: Test only/);
   assert.match(html, /<article class="staff-badge"/);
   assert.doesNotMatch(html, /<button class="command-agent"/);
   assert.match(html, /Last recorded stage/);
-  assert.match(html, /aria-label="Change Market Research Agent avatar"/);
+  assert.match(html, /aria-label="Change Supplier Intelligence avatar"/);
 });
 
 test('Command presents one set of five specialists before the map in visual and keyboard order', () => {
@@ -47,8 +58,8 @@ test('Command presents one set of five specialists before the map in visual and 
     assert.ok(specialists >= 0 && specialists < dashboard);
     assert.equal((html.match(/<section class="command-specialists"/g)||[]).length, 1);
     const aboveMap = html.slice(specialists, dashboard);
-    assert.equal((aboveMap.match(/class="staff-badge(?: is-working)?"/g)||[]).length, 5);
-    for (const stage of ['brief','research','qualification','outreach','comparison']) {
+    assert.equal((aboveMap.match(/class="staff-badge(?: is-working)?"/g)||[]).length, 4);
+    for (const stage of ['brief','research','comparison','outreach']) {
       assert.equal((aboveMap.match(new RegExp(`class="badge-launch"[^>]*data-desk-agent="${stage}"`, 'g'))||[]).length, 1);
     }
     if (view.agent) {
@@ -59,7 +70,7 @@ test('Command presents one set of five specialists before the map in visual and 
     assert.match(html.slice(0,specialists), /data-action="new-request"/);
   }
   const firstVisit = renderSourcingDesk([]);
-  assert.match(firstVisit, /choose a specialist below\./);
+  assert.match(firstVisit, /choose a specialist\./);
   assert.match(firstVisit, /Current cases/);
   assert.doesNotMatch(firstVisit.match(/<section class="command-overview-hero"[\s\S]*?<\/section>/)[0], /specialist above\./);
 });
@@ -73,7 +84,7 @@ test('opening one workspace selects exactly its badge without changing figures, 
     const closed=renderAgentBadge(selected,{selected:false,record:cases[0]});
     const stableIds=html=>html.replace(/saqr-family-\d+/g,'saqr-family-ID');
     assert.equal(stableIds(chosen.replace('aria-current="true"','aria-current="false"').replace('aria-label="Current','aria-label="Open')),stableIds(closed));
-    for(const selector of ['badge-metrics','badge-work','badge-autonomy','connection-plug','avatar-edit-icon']) assert.equal((html.match(new RegExp(`class="${selector}"`,'g'))||[]).length,5);
+    for(const selector of ['badge-metrics','badge-work','badge-autonomy','connection-plug','avatar-edit-icon']) assert.equal((html.match(new RegExp(`class="${selector}"`,'g'))||[]).length,4);
     assert.match(chosen,new RegExp(`class="badge-launch"[^>]*aria-label="Current ${selected.name.replace('&','&amp;')} workspace"`));
     assert.doesNotMatch(chosen,/<article[^>]*(?:role="button"|tabindex=)/,'the badge keeps a single native workspace button and independent controls');
   }
@@ -183,7 +194,7 @@ test('recorded work uses saved timestamps, escapes case content and links to the
 
 const workNow = Date.parse('2026-10-10T10:30:00Z');
 function workExample(stage = 'research', status = 'running') {
-  const name = {brief:'Sourcing Brief Agent',research:'Market Research Agent',comparison:'Commercial Intelligence Agent'}[stage];
+  const name = {brief:'Sourcing Lead',research:'Supplier Intelligence',comparison:'Commercial Intelligence'}[stage];
   const item = {status:'active',updated_at:'2026-10-10T10:30:00Z',active_authority_version:1,
     mandate:{allowed_actions:stage==='comparison'?['compare_offers']:[]},
     execution:{case_processing:true,confirmed_executing_role:name,lease_until:'2026-10-10T10:31:00Z'}};
@@ -229,7 +240,7 @@ test('printed cards have one workspace action, ordered identity and escaped curr
   const agent=workExample('comparison','needs_buyer');agent.current.step.detail='Check <offer> & terms';
   const html=renderAgentBadge(agent,{},'Compare costs');
   assert.equal((html.match(/data-desk-agent=/g)||[]).length,1);
-  assert.match(html,/<b>05<\/b>/);
+  assert.match(html,/<b>03<\/b>/);
   assert.match(html,/title="Compare costs"/);
   assert.match(html,/Check &lt;offer&gt; &amp; terms/);
   assert.match(renderAgentContext(agent),/Saved 10 Oct, 14:30 UAE/);
@@ -396,7 +407,7 @@ test('editable working limits reuse the existing versioned form, keeping purchas
  assert.match(renderBadgeAuthorityEditor(null),/Working limits are unavailable/);
  const chooser=renderBadgeAutonomyPopout(agentPortfolio(cases)[0],{cases,caseId:'saved-case'});
  assert.match(chooser,/value="saved-case" selected/);assert.match(chooser,/Photography &lt;brief&gt;/);
- assert.deepEqual(['brief','research','outreach','qualification','comparison'].map(agentDisplayNumber),[1,2,3,4,5]);
+ assert.deepEqual(['brief','research','outreach','qualification','comparison'].map(agentDisplayNumber),[1,2,4,2,3]);
 });
 
 test('compact working limits retain all fields across four fixed sections without nested disclosure',()=>{

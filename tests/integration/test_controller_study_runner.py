@@ -95,7 +95,7 @@ def test_general_agent_invokes_the_real_outreach_model_tool_without_sending(repo
     drafts=repository.database.fetch_all('SELECT * FROM generation_drafts')
     assert len(drafts)==1 and drafts[0]['surface']=='rfq' and drafts[0]['status']=='proposed'
     assert not repository.database.fetch_all('SELECT * FROM outbox')
-    assert {r['agent'] for r in repository.database.fetch_all('SELECT * FROM model_calls')}=={'research','outreach'}
+    assert {r['agent'] for r in repository.database.fetch_all('SELECT * FROM model_calls')}=={'supplier_intelligence','supplier_engagement'}
 
 
 def test_real_study_requires_exact_approved_dataset_membership(repository,tmp_path):

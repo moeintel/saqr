@@ -30,7 +30,7 @@ test('all workspace variants follow the selected identity while originals remain
   }
  }
  for(const agent of AGENTS){
-  const suggested=PERSONAS.find(persona=>persona.stage===agent.stage);
+  const suggested=PERSONAS.find(persona=>persona.stage===(agent.stage==='qualification'?'research':agent.stage));
   assert.ok(agentAvatar(agent.stage,{},'workspace-photo').includes(`src="${suggested.workspaceSrc}"`));
   assert.doesNotMatch(agentAvatar(agent.stage,{agent_personas:{[agent.stage]:'role'}},'workspace-photo'),/<img/);
  }

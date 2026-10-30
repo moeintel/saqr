@@ -43,7 +43,7 @@ def provider(model_id='IFM/K2-Horizon-375B-A23B'):
 def test_v3_declares_exact_research_identity_schema_and_canonical_syntax(title):
     req = request(title=title)
     body = provider().request_body(req)
-    assert req.task == 'research_intake' and req.agent == 'research' and req.reasoning_effort == 'low'
+    assert req.task == 'research_intake' and req.agent == 'supplier_intelligence' and req.capability == 'research' and req.reasoning_effort == 'low'
     assert req.prompt_version == 'research-intake-v3-fact-roles' + ('-title-v1' if title else '')
     assert req.max_output_tokens == 1800 and req.timeout_seconds == 30
     assert body['stream'] is True and body['stream_options'] == {'include_usage': True}
@@ -75,9 +75,12 @@ def test_replay_intake_keeps_its_original_small_bounds(repository):
 
 @pytest.mark.parametrize('changes', [
     {'prompt_version': 'research-intake-v2-fact-roles'}, {'prompt_version': 'research-intake-v2-fact-roles-title-v1'},
-    {'prompt_version': 'research-intake-v6-fact-roles'}, {'agent': 'qualification'}, {'agent': None}, {'task': 'agent_conversation'},
+    {'prompt_version': 'research-intake-v6-fact-roles'}, {'agent': 'qualification'}, {'agent': 'unknown'}, {'task': 'agent_conversation'},
 ])
 def test_new_intake_syntax_cannot_change_other_versions_roles_or_tasks(changes):
+    if 'agent' in changes:
+        with pytest.raises(ValueError): replace(request(), **changes)
+        return
     req = replace(request(), **changes)
     body = provider().request_body(req)
     assert not provider()._research_intake_json_request(req)

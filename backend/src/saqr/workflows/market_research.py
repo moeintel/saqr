@@ -3,6 +3,8 @@
 One counted request per checkpoint. No automatic retry of an uncertain request.
 """
 from __future__ import annotations
+
+from saqr.contracts.roles import ROLE_GUIDANCE_LABELS
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal, InvalidOperation, ROUND_CEILING
 import hashlib
@@ -303,10 +305,10 @@ class ResearchFlow:
         audit_result=result
         if any(candidate.get('directory_record_id') for candidate in result['candidates']):
             audit_result={'query':query,'provider':provider,'candidate_count':len(result['candidates']),'internal_record_ids':[c['directory_record_id'] for c in result['candidates'] if c.get('directory_record_id')],'notice':'Private starting text remains in permission-bound research records, not the case audit log.'}
-        self.repository.audit(case_id, 'Market Research Agent', 'market_search_completed', audit_result)
+        self.repository.audit(case_id, ROLE_GUIDANCE_LABELS['research'], 'market_search_completed', audit_result)
         return result
 
-    def start(self, case_id, payload, principal_id=None, *, _connection=None):
+    def start(self, case_id, payload, principal_id=None, *, _connection=None, _delegation_run_id=None):
         from saqr.controls.operations import RuntimeControl,ACTOR
         RuntimeControl(self.database).require_accepting()
         current_actor=ACTOR.get()
@@ -353,6 +355,19 @@ class ResearchFlow:
             if current['status'] == 'stopped' or current['active_requirement_version'] != case['active_requirement_version']:
                 raise ValueError('The case changed while preparing research. Review its current brief.')
             prior = connection.execute('SELECT * FROM market_research WHERE case_id=?', (case_id,)).fetchone()
+            prior_scope = read_json(prior['state_json'], {}).get('execution_scope', {}) if prior else {}
+            if prior_scope.get('kind') == 'delegated' and prior_scope.get('parent_run_id') != _delegation_run_id:
+                from saqr.workflows.coordination import require_idle, state as coordination_state
+                _, saved_run, current_parent = coordination_state(connection, case_id)
+                owners = [*(saved_run.get('coordination_history') or []), *([current_parent] if current_parent else [])]
+                old_parent = next((p for p in owners if p['run_id'] == prior_scope['parent_run_id']), None)
+                if (not old_parent or old_parent['status'] != 'closed' or prior['request_key'] == payload['request_key']):
+                    raise ValueError('This investigation belongs to a delegated work item; it cannot silently become independent')
+                require_idle(self.repository, connection, case_id, allow_queued=True)
+                self.repository._audit(connection, case_id, principal_id, 'research_execution_transition',
+                    {'previous': prior_scope, 'new_parent_run_id': _delegation_run_id,
+                     'previous_deadline': read_json(prior['state_json'], {}).get('deadline'),
+                     'request_key': payload['request_key'], 'accounting': 'retained'})
             if prior and prior['request_key'] == payload['request_key']:
                 old=read_json(prior['state_json'],{})
                 if mode=='suppliers' and (old.get('order') or {}).get('confirmed') is not True:raise ValueError('Confirm the research goal with a new request key; earlier manual searches are exploratory')
@@ -365,6 +380,15 @@ class ResearchFlow:
                         or mode=='suppliers' and ((old.get('order') or {}).get('version')!=order_rules.ORDER_VERSION
                             or old['order'].get('confirmed_scope_hash')!=order_rules.scope_hash(self.repository,case_id,old))):
                     raise ValueError('Request key belongs to a different research scope; confirm a new investigation key')
+                if _delegation_run_id and prior_scope.get('kind') != 'delegated':
+                    from saqr.workflows.coordination import children_idle
+                    if (prior['status'] in ACTIVE or prior['lease_token']
+                            or not children_idle(connection, old)
+                            or connection.execute("SELECT id FROM research_actions WHERE case_id=? AND status IN ('running','interrupted')", (case_id,)).fetchone()):
+                        raise ValueError('Attach only idle, reconciled independent Research; its original usage and limits remain')
+                    from saqr.workflows.coordination import bind_research
+                    bind_research(self.repository, connection, case_id, old, _delegation_run_id)
+                    connection.execute('UPDATE market_research SET state_json=? WHERE case_id=?', (json_text(old), case_id))
                 return {'case_id': case_id, 'status': prior['status'], 'request_key': prior['request_key'], 'idempotent': True}
             if not prior and payload['max_requests'] > 40:
                 raise ValueError('Start with at most 40 requests; increase the allowance explicitly after review')
@@ -424,6 +448,20 @@ class ResearchFlow:
                 state['pending']={'action':'search','query':goal,'url':'','required_first_search':True}
                 status,reason='queued','Searching permitted local information first; no discovery-planning model call has run.'
             if goal_mode: state['goal_control_version'] = goal_mode['control_version']
+            if prior and prior_scope.get('kind') == 'delegated':
+                # Explicitly changing ownership does not refill the native job.
+                original = read_json(prior['state_json'], {}).get('deadline')
+                if original:
+                    state['deadline'] = min(state['deadline'], original)
+            if _delegation_run_id:
+                from saqr.workflows.coordination import bind_research
+                if prior:
+                    original = read_json(prior['state_json'], {}).get('deadline')
+                    if original:
+                        state['deadline'] = min(state['deadline'], original)
+                bind_research(self.repository, connection, case_id, state, _delegation_run_id)
+            else:
+                state['execution_scope'] = {'kind': 'independent'}
             connection.execute('''INSERT INTO market_research(case_id,request_key,requirement_version,status,reason,state_json,created_at,updated_at)
                 VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(case_id) DO UPDATE SET request_key=excluded.request_key,requirement_version=excluded.requirement_version,
                 status=excluded.status,reason=excluded.reason,state_json=excluded.state_json,lease_token=NULL,lease_until=NULL,updated_at=excluded.updated_at''',
@@ -438,6 +476,11 @@ class ResearchFlow:
             row = connection.execute('SELECT * FROM market_research WHERE case_id=?', (case_id,)).fetchone()
             if not row: raise ValueError('Start an investigation first')
             state = read_json(row['state_json'], {})
+            if action in {'resume', 'increase', 'continue'}:
+                from saqr.workflows.coordination import guard_research
+                guard_research(self.database, case_id, state, connection, allow_finished=True)
+                if action == 'increase' and (state.get('execution_scope') or {}).get('kind') == 'delegated':
+                    raise ValueError('A delegated investigation retains its original allowance and deadline')
             from saqr.storage.working_brief import workspace
             goal_mode = workspace(self.database, case_id, connection)
             if goal_mode and action == 'resume':
@@ -514,11 +557,26 @@ class ResearchFlow:
             if state.get('unified'):
                 from saqr.workflows.research_authorization import control_children
                 control_children(self.database,state,action,connection)
+            if status == 'queued' and (state.get('execution_scope') or {}).get('kind') == 'delegated':
+                from saqr.workflows.coordination import state as parent_state, _save
+                _, saved, parent = parent_state(connection, case_id)
+                action_id = state['execution_scope']['work_action_id']
+                connection.execute("UPDATE actions SET status='running',completed_at=NULL WHERE id=?", (action_id,))
+                for item in parent['work_items'].values():
+                    if item['action_id'] == action_id: item['status'] = 'running'
+                _save(connection, case_id, saved)
             connection.execute('UPDATE market_research SET status=?,reason=?,state_json=?,updated_at=? WHERE case_id=?', (status, reason, json_text(state), utc_now(), case_id))
             self.repository._audit(connection, case_id, 'buyer', f'research_{action}', {'reason': payload.get('reason', ''), 'limits': state['limits']})
         return research_view(self.repository, case_id)
 
     def drive(self, case_id):
+        from saqr.workflows.coordination import finish_research
+        try:
+            return self._drive(case_id)
+        finally:
+            finish_research(self.repository, case_id)
+
+    def _drive(self, case_id):
         from saqr.controls.operations import RuntimeControl,acting_as
         if RuntimeControl(self.database).control()['state']!='accepting':return {'status':'draining'}
         row=self.database.fetch_one('SELECT state_json FROM market_research WHERE case_id=?',(case_id,))
@@ -567,6 +625,13 @@ class ResearchFlow:
             case = connection.execute('SELECT status,active_requirement_version,title,data_label FROM cases WHERE id=?', (case_id,)).fetchone()
             status, reason = None, None
             stored_state=read_json(row['state_json'],{})
+            try:
+                from saqr.workflows.coordination import guard_research
+                guard_research(self.database, case_id, stored_state, connection)
+            except (ValueError, PermissionError, KeyError) as exc:
+                connection.execute("UPDATE market_research SET status='needs_review',reason=?,lease_token=NULL,lease_until=NULL WHERE case_id=?",
+                                   (str(exc), case_id))
+                return {'status': 'needs_review', 'reason': str(exc)}
             from saqr.storage.working_brief import workspace
             goal_mode = workspace(self.database, case_id, connection)
             if goal_mode:
@@ -1012,10 +1077,16 @@ class ResearchFlow:
                 elif current['active_requirement_version'] != version:
                     if reviewing:state=latest
                     status, reason = 'changed', 'The brief changed. Earlier sources are preserved for reassessment.'
+                try:
+                    from saqr.workflows.coordination import guard_research
+                    guard_research(self.database, case_id, latest, connection)
+                except (ValueError, PermissionError, KeyError) as exc:
+                    state = latest
+                    status, reason = 'needs_review', str(exc) + '; late output remains in action history only.'
                 if status not in ACTIVE and fresh['status'] in ACTIVE: state['remaining_seconds'] = max(0, (datetime.fromisoformat(state['deadline']) - datetime.now(UTC)).total_seconds())
                 connection.execute('UPDATE market_research SET status=?,reason=?,state_json=?,lease_token=NULL,lease_until=NULL,updated_at=? WHERE case_id=? AND lease_token=?',
                                    (status, reason, json_text(state), utc_now(), case_id, token))
-                self.repository._audit(connection, case_id, 'Market Research Agent', 'research_action_saved', {'action_id': action_id, 'kind': kind, 'status': status})
+                self.repository._audit(connection, case_id, ROLE_GUIDANCE_LABELS['research'], 'research_action_saved', {'action_id': action_id, 'kind': kind, 'status': status})
                 from saqr.workflows.goal_runner import source_changed
                 source_changed(self.repository, connection, case_id, state.get('directory_actor_id'))
         if fresh and intake and status in {'needs_detail', 'prepared'}:
@@ -1061,6 +1132,8 @@ class ResearchFlow:
             if current['status'] == 'stopped' or current['active_requirement_version'] != research_version:
                 connection.execute("UPDATE market_research SET status=?,reason='Case changed before execution. Review the current state.',state_json=?,lease_token=NULL,lease_until=NULL WHERE case_id=? AND lease_token=?", ('stopped' if current['status'] == 'stopped' else 'changed',json_text(latest),case_id,token)); return None
             try:
+                from saqr.workflows.coordination import guard_research
+                guard_research(self.database, case_id, latest, connection)
                 order_rules.execution_guard(self.repository,case_id,state,kind,connection)
                 if kind=='model' and correction.active(state):correction.guard(self.database,case_id,state,self._model_binding(),connection)
                 if kind=='model' and state.get('draft_format_correction') and state['draft_format_correction'].get('status')!='validated':correction.format_guard(self.database,case_id,state,self._model_binding(),connection)
@@ -1292,7 +1365,7 @@ class ResearchFlow:
             schema=self._review_schema(selected,native_refs=native_refs)
             version=('market-research-review-structured-v7-native-basis' if native_refs else
                 'market-research-review-structured-v5' if constrained else REVIEW_PROMPT_VERSION)
-        return ModelRequest(task='research_review',case_id=case_id,prompt=prompt,response_schema=schema,prompt_version=version,
+        return ModelRequest(task='research_review',agent='supplier_intelligence',capability='research',case_id=case_id,prompt=prompt,response_schema=schema,prompt_version=version,
             max_output_tokens=self.model_output_tokens,timeout_seconds=self.model_review_timeout_seconds,
             reasoning_effort=self.model.research_protocol.get('review_reasoning_effort',self.model_reasoning_effort))
 
@@ -1346,7 +1419,7 @@ class ResearchFlow:
         if native_refs:version=('market-research-review-structured-v8-complete-context' if self._direct_review_limit(state)>25000
             else 'market-research-review-structured-v6-native-basis')
         elif self.model.research_protocol.get('constrained'):version='market-research-review-structured-v4'
-        return ModelRequest(task='research_review', case_id=case_id, prompt=prompt,
+        return ModelRequest(task='research_review', agent='supplier_intelligence', capability='research', case_id=case_id, prompt=prompt,
             response_schema=schema, prompt_version=version,
             max_output_tokens=self.model_output_tokens, timeout_seconds=self.model_review_timeout_seconds,
             reasoning_effort=self.model.research_protocol.get('review_reasoning_effort',self.model_reasoning_effort))
@@ -1462,7 +1535,7 @@ class ResearchFlow:
                                       (attribution.get('attempt_id'), case_id))
         expected = {'accounting_version': 2, 'origin': 'market_research', 'scope_key': case_id,
                     'operation_key': action_id, 'budget_reservation_id': reservation_id, 'task': request.task,
-                    'agent': 'research', 'model_id': self.model.model_id, 'usage_state': 'reported',
+                    'agent': request.agent, 'capability': request.capability, 'role_contract_version': request.role_contract_version, 'model_id': self.model.model_id, 'usage_state': 'reported',
                     'provider_outcome': 'response', 'finish_reason': attribution['finish_reason']}
         if (not row or row['status'] not in {'returned', 'failed'}
                 or attribution.get('budget_reservation_id') != reservation_id
@@ -1865,7 +1938,7 @@ class ResearchFlow:
                 body=json_text(context)
             prompt=prefix+separator+body
         if len(prompt.encode())>25000:raise ResearchContextLimit('Final research context exceeded its input limit before dispatch')
-        return ModelRequest(task='research_plan', case_id=case_id, prompt=prompt, response_schema=schema,
+        return ModelRequest(task='research_plan', agent='supplier_intelligence', capability='research', case_id=case_id, prompt=prompt, response_schema=schema,
                             prompt_version=('market-research-correction-v7-records-native' if draft_records else 'market-research-correction-v5-flat-native' if flat_draft else 'market-research-correction-v4-draft-format' if keyed_quotes else 'market-research-correction-v2-exact-spans') if state.get('phase')=='repair' and context.get('public_review_feedback') else
                             'market-research-structured-v8-records-native' if draft_records else 'market-research-structured-v6-flat-native' if flat_draft else
                             'market-research-structured-v5-draft-format' if self.model.research_protocol.get('constrained') and state.get('mode','suppliers')=='suppliers' else 'market-research-lean-v2', max_output_tokens=self.model_output_tokens, timeout_seconds=self.model_draft_timeout_seconds, reasoning_effort=self.model.research_protocol.get('draft_reasoning_effort',self.model_reasoning_effort))
@@ -2092,11 +2165,12 @@ class ResearchFlow:
             if state.get('gaps') and not state.get('open_points'): raise ValueError('Open questions need owners and next actions')
         state['pending'] = None
 
-    def save_candidate(self, case_id, source_id, name, website, passage, handoff_to=None, expected_review_fingerprint=None):
+    def save_candidate(self, case_id, source_id, name, website, passage, handoff_to=None, expected_review_fingerprint=None, *, _guard=None):
         if handoff_to and handoff_to not in {'qualification', 'outreach'}:
             raise ValueError('Unknown research handover target')
         self.repository.require_case(case_id)
         with self.database.transaction() as connection:
+            if _guard: _guard(connection)
             view = research_view(self.repository, case_id)
             if not view or view['is_stale'] or view['state'].get('draft_changed') or view['status'] in {'stopped', 'changed'}: raise ValueError('Review the current brief and investigation before saving this candidate')
             if view['status']=='needs_review' or not review_is_current(view['state']) or view['state'].get('model_binding') != self._model_binding():

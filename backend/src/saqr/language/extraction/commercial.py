@@ -184,7 +184,7 @@ def extract_offer(model, pages: list[dict], case_id: str, *, requirements=None, 
     try:
         response = accounted_model(model, repository).complete(ModelRequest(
             task='commercial_review' if explicit_table else 'commercial_extraction',
-            agent='comparison', retry_of=retry_of,
+            agent='commercial_intelligence', capability='comparison', retry_of=retry_of,
             case_id=case_id, prompt_version=prompt_version,
             prompt=instruction+'\n'+json.dumps(inputs),
             response_schema=schema,

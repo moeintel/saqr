@@ -26,7 +26,7 @@ The active proposal and approved PDF are Master v2.9. Its separate [export recor
 
 The shared Model Service checks current provider-data permission before external dispatch and publication. Recorded case data requires a Data Owner approval naming the exact current sources, receiving service, task and finite expiry; case access alone grants no external-processing permission. Market Research also keeps its narrower private-context boundary. Actual source/provider terms and current native approvals remain separate gates. Constructed fixtures retain their explicit fixture exception. Redaction alone does not approve sending recorded case data. See Master §9 and Appendix F.
 
-The static Abu Dhabi scope is distinct from the separately approved local Dubai pilot. Read native runtime status for the current instance. The native **About → Five agents** guide uses the [locked style](design/architecture-style/STYLE_LOCK.json); its explanation grants no execution authority, and its standalone predecessor remains History.
+The static Abu Dhabi scope is distinct from the separately approved local Dubai pilot. Read native runtime status for the current instance. The native **About → Four roles** guide uses the [locked style](design/architecture-style/STYLE_LOCK.json); its explanation grants no execution authority, and its standalone predecessor remains History.
 
 ## Required synchronization after an approved change
 

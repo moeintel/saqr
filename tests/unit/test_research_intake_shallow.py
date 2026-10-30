@@ -67,10 +67,13 @@ def test_shallow_and_retained_full_schemas_accept_exactly_the_same_payloads(defe
 
 
 @pytest.mark.parametrize('changes', [
-    {'agent': 'brief'}, {'agent': None}, {'task': 'agent_conversation'},
+    {'agent': 'brief'}, {'agent': 'unknown'}, {'task': 'agent_conversation'},
     {'prompt_version': 'research-intake-v6-fact-roles'},
 ])
 def test_v4_streamed_schema_requires_its_exact_task_role_and_version(changes):
+    if 'agent' in changes:
+        with pytest.raises(ValueError): replace(request(historical=False), **changes)
+        return
     current = replace(request(historical=False), **changes)
     selected = provider()
     assert not selected._research_intake_schema_request(current)

@@ -288,7 +288,7 @@ def test_conversation_profile_does_not_change_other_model_tasks(repository):
     from saqr.model_service.service import ModelRequest
     model = AccountedModelService(repository, provider())
     for task in ('intake', 'research_intake', 'research_plan', 'research_review'):
-        request = ModelRequest(task, 'Authored fixture prompt', {}, agent='research')
+        request = ModelRequest(task, 'Authored fixture prompt', {}, agent='brief' if task == 'intake' else 'research')
         body = provider().request_body(request)
         assert body['max_tokens'] == request.max_output_tokens == 2048
         assert request.timeout_seconds is None and request.reasoning_effort is None

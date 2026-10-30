@@ -285,8 +285,8 @@ def test_continue_sends_once_and_waits_across_restart(client, app_paths):
         m["status"] == "sent" for m in waiting["messages"]
     )
     assert len(waiting["run"]["steps"]) == 5
-    assert waiting["agent_entries"]["qualification"]["first"]["source_agent"] == "research"
-    assert waiting["agent_entries"]["outreach"]["first"]["source_agent"] == "qualification"
+    assert waiting["agent_entries"]["qualification"]["first"]["source_agent"] == "supplier_intelligence"
+    assert waiting["agent_entries"]["outreach"]["first"]["source_agent"] == "supplier_intelligence"
     assert "brief" not in waiting["agent_entries"]
     client.post(url + "/continue")
     continued = client.get(url).json()

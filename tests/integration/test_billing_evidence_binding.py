@@ -16,8 +16,8 @@ def held(repository, case, key='fixture-attempt', maximum='0.5'):
         settle(con, reservation)
     model = 'fixture-model-' + key
     repository.database.execute('''INSERT INTO model_calls
-        (id,case_id,provider,model_id,prompt_version,status,created_at,budget_reservation_id,usage_state)
-        VALUES (?,?,'fixture-provider','fixture-model','fixture-v1','failed','2026-10-01',?,'unknown')''',
+        (id,case_id,provider,model_id,prompt_version,status,created_at,budget_reservation_id,usage_state,role_contract_version,agent,capability,task)
+        VALUES (?,?,'fixture-provider','fixture-model','fixture-v1','failed','2026-10-01',?,'unknown',2,'lead','brief','intake')''',
         (model, case, reservation))
     return reservation, model
 
@@ -133,16 +133,20 @@ def legacy(repository, case):
     {'actual_aed': '2', 'billing_scope': 'one_request'},
     {'actual_aed': '3', 'billing_scope': 'legacy_case_total'},
 ])
-def test_legacy_aggregate_cannot_reuse_completion_or_per_attempt_evidence(repository, value):
+def test_legacy_aggregate_cannot_reuse_completion_or_per_attempt_evidence(legacy_repository, value):
+    repository = legacy_repository
     case = create_case(repository); legacy(repository, case)
+    repository.database.migrate()
     source = evidence(repository, case, value); before = unchanged(repository)
     with pytest.raises(ValueError):
         reconcile_legacy(repository, case, '2', source, 'Review every historical charge first')
     assert unchanged(repository) == before
 
 
-def test_explicit_structured_historical_total_keeps_original_unknown_usage(repository):
+def test_explicit_structured_historical_total_keeps_original_unknown_usage(legacy_repository):
+    repository = legacy_repository
     case = create_case(repository); legacy(repository, case)
+    repository.database.migrate()
     source = evidence(repository, case, {'actual_aed': '2', 'currency': 'AED', 'case_id': case,
                                      'billing_scope': 'legacy_case_total', 'provider_invoice_observed': True})
     reconcile_legacy(repository, case, '2', source, 'Reviewed aggregate historical invoice')

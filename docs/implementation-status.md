@@ -1,5 +1,62 @@
 # Saqr implementation status
 
+## Pre-merge audit · 30 October
+
+Source review found a transport mismatch that the replay-only strategy test had missed: the provider required the decision prompt version for both `lead_decision` and `lead_review`, rejecting the workflow's actual support-review request. The provider now validates the two exact task-specific versions from the shared Lead contract. New tests first reproduced four failures, then passed with the repair, including the actual workflow requests through the production request builder without external dispatch. Bounds, accounting, complete review and no-retry behavior remain unchanged.
+
+The [merge audit record](history/governance/merge-audit-2026-10-30/VERIFICATION.json) records the final full-suite results, package inspection, protected bytes, source inventory, credential-pattern scan and GitHub repository preflight. Current operating text distinguishes merged code from separately controlled runtime activation. Master v2.9, previous records, all original migrations and live-operation permissions remain unchanged.
+
+## Lead commands and larger falcon · 30 October · frontend refinement
+
+The Lead card now shows Brief · Strategy · Coordination, with Start a case and Review work commands that reuse the existing entry and saved Lead case picker. Hover and keyboard focus provide contextual explanations. The commands are absent from the compact workspace tabs. The falcon circle grows from 96 to 144 canvas units; its mark grows proportionally, and connector starts and transition feedback use the same geometry. Card positions and proportional right-column alignment remain unchanged. The [bounded record](history/governance/lead-commands-falcon-2026-10-30/SCOPE.json) preserves the predecessor and exact change.
+
+Browser checks cover both command destinations without submitting a request, contextual help, hidden compact-tab commands, opening/return, dark appearance, larger text, Quiet motion, and circle/control clearance at 650/900/1200/1440px. [Exact verification](history/governance/lead-commands-falcon-2026-10-30/VERIFICATION.json). No backend behavior, case authority, live action or proposal changed.
+
+## Proportional columns · 30 October · squeeze alignment repair
+
+A squeezed desktop window exposed a limitation of the fixed 240px tool column: the specialist board shrank while Search retained its minimum height, pushing Overview below the lower row. Below 900px of available content width, the column and gap now contract proportionally; the right controls keep their internal layout and their row offsets account for the scale. Normal desktop geometry at 1200/1440px remains identical. Search results and open specialist work keep their full reading width. The [bounded record](history/governance/proportional-columns-2026-10-30/SCOPE.json) preserves the predecessor and exact change.
+
+Browser checks cover 650–1600px window widths, sidebar collapse/expand, dark appearance, larger text, resize during specialist use, and search/clear. This checks squeezed desktop alignment, not mobile navigation or legibility at every possible window size. [Exact check results](history/governance/proportional-columns-2026-10-30/VERIFICATION.json).
+
+## Subtle aligned tools · 30 October · frontend refinement
+
+The screenshot-approved specialist board is preserved: the falcon, broad Lead and three equal lower cards have identical bounds before and after this refinement at the same viewport. Search now starts level with the Lead, and Sourcing Overview starts level with the lower row. Their 240px right column keeps its existing width, with muted headings, smaller themed form text, transparent inputs and quieter actions. Alignment derives from the existing canvas geometry and resets for full-width search results. The [bounded record](history/governance/subtle-aligned-tools-2026-10-30/SCOPE.json) preserves the predecessor, exact diff and exclusions.
+
+Browser verification covers 1184/1200/1440px widths, dark appearance, larger text, keyboard help, specialist opening/return after resizing, and search/clear. Interaction checks use the isolated synthetic API; the existing 4310 dashboard is visually checked without changing its preferences or runtime authority. [Exact check results](history/governance/subtle-aligned-tools-2026-10-30/VERIFICATION.json).
+
+## Compact right column · 30 October · frontend refinement
+
+The user explicitly requested smaller, aligned, theme-matched controls that always stay to the right of the specialist board. Search and Sourcing Overview now share a 240px column at desktop widths, with matching edges, smaller controls, equal-size aligned figures and the selected theme's type, paper and accent. The former 1080px fallback is removed. A transition check also caught stale canvas scaling after returning from a wider specialist workspace; geometry now refreshes before travel and after deferred resizing. The [bounded record](history/governance/compact-right-column-2026-10-30/SCOPE.json) preserves the predecessor and exact changes.
+
+Verification covers the right column at 1184px preview width and 1200/1440px desktop widths, dark appearance, larger text, keyboard help, specialist opening/return after resizing, and search/clear. Functional QA uses the isolated synthetic API. The existing 4310 service serves these workspace assets; this change does not restart services or change runtime permissions. [Exact check results](history/governance/compact-right-column-2026-10-30/VERIFICATION.json).
+
+## Compact Signature alignment · 30 October · isolated implementation
+
+The requested alignment places the team on the left and saved-record Search above Sourcing Overview on the right. The right column appears with at least 1080px of available content width; narrower desktop layouts keep the controls above the team. Specialist workspaces retain full width. Native testing found that search after returning from a specialist still showed the roster because its selected-role state remained set; search visibility now follows the displayed roster state. The previous layout is preserved in the [bounded alignment record](history/governance/compact-signature-alignment-2026-10-30/SCOPE.json).
+
+Verification passed **79 focused checks**, **1,022 frontend tests**, syntax and build, with native visual/interaction checks at 1440px and 1200px, larger text, dark mode, Lead/Supplier Intelligence opening and return, and search/clear after a specialist visit. No backend behavior, proposal, supplier action or runtime permission changed. [Exact verification](history/governance/compact-signature-alignment-2026-10-30/VERIFICATION.json).
+
+## Compact Signature layout · 30 October · isolated implementation
+
+The user selected option 3 from the five Signature previews. The dashboard now places the falcon beside a wide Sourcing Lead, with three equal specialists aligned below and straight shared connections. The single native badge set, compact workspace tabs, portraits, theme choices, independent capability entry and animated handoffs remain. The layout adapts to larger desktop reading sizes without overlapping the falcon. Native verification also exposed and corrected a pre-existing same-owner navigation guard that ignored explicit Research/Qualification tab changes: role cards still resume the current tool, while explicit tabs select their named capability and retain unsent drafts. The earlier diamond layout remains preserved in the [bounded change record](history/governance/compact-signature-2026-10-30/APPROVAL.json). This is a frontend presentation/navigation change, not private runtime activation or a change to the proposal, sourcing workflow or permissions.
+
+Verification passed **49 focused checks**, **1,022 frontend tests**, syntax and build. The existing isolated native API was checked at 1440 and 1200 desktop widths, including larger text, dark/Quiet modes, all role transitions, the left-side falcon feedback, Lead figures and Research/Qualification draft retention. [Exact verification and scope](history/governance/compact-signature-2026-10-30/VERIFICATION.json).
+
+## Four-role repair · 30 October · isolated implementation
+
+The connected Saqr dashboard is restored with four roles around its falcon: a distinct Sourcing Lead above, Supplier Intelligence and Commercial Intelligence at the sides, and Engagement below. Original portraits, themes, typography, hover feedback and animated transitions remain, with readable cards at smaller desktop widths and larger text settings. New sourcing explicitly offers Lead preparation or independent specialist use. A shared case mode and five-capability journey stay visible. Explicit adoption retains the same case, requirements, authority, evidence and usage; specialist documents are retained without automatically selecting them as Brief inputs. Native specialist entry determines work-list ownership.
+
+Finite delegation can be paused, closed, or explicitly replaced after expiry/exhaustion, preserving original counters and history. Closing requires settled native work and accounting. Independent Research retains its original limits and deadline. Lead reasoning uses permitted buyer context, source-linked commercial terms and deterministic calculations, with complete support review of new prose through a separately accounted call. Private question/answer lineage remains local. Failed or pending decisions are not retried by polling, pause/resume or provider-setting changes alone; exact current permissions and controls still bind admission and publication.
+
+The full backend run passed **2,842 tests with two skips**. Final adoption changes passed 47 focused checks; the later pause/resume correction passed 60 focused coordination/Lead checks and 115 provider/source-permission regressions. These later fixes were made after the full-suite snapshot and are covered by the recorded focused runs. **1,020 frontend tests**, syntax and build passed. Native browser verification used the real API with synthetic local data and external socket connections disabled: independent Qualification, same-case adoption, finite delegation/closure/replacement, pause/resume, preserved drafts, visible failure states and desktop appearance/motion were exercised. Exact final checks, screenshots and limits are recorded in [the repair review](history/governance/four-role-repair-2026-10-30/index.html). No private runtime activation, actual provider/supplier work, independent quality claim, locked proposal change or export regeneration follows.
+
+## Four-role refactor · 29 October · predecessor checkpoint
+
+The approved v5 implementation introduced Sourcing Lead, Supplier Intelligence (Research and Qualification), Commercial Intelligence, and Supplier Engagement & Negotiation. Independent capability use and explicit finite case delegation share one durable case, Model Service, native evidence and buyer authority. Migration 035 preserves historical attribution and row identity. This predecessor replaced the orbit with a static board; the 30 October repair above supersedes that design and closes the later audit findings. Its original verification remains dated evidence.
+
+Isolated checks passed in `codex/four-role-refactor`: **2,827 backend tests with 2 skips**, three additional migration/continuation checks, **1,001 frontend tests**, syntax/build and an offline wheel/package audit. Focused native checks cover atomic migration rollback, finite Research ownership, late publication guards, all seven ACC routes and Qualification → partial Comparison with one Lead decision and two work items. Browser checks used synthetic data and mocked APIs. Exact logs, limitations, removed files and retained compatibility are in [the implementation review](history/governance/four-role-refactor/index.html) and [verification record](history/governance/four-role-refactor/VERIFICATION.json). This does not claim activation, real provider success, independent sourcing quality, changed faculty approval or deployment readiness. The original checkout, private runtime database, live-action gates, locked Master v2.9 and exports remain unchanged.
+
+
 Current account · 28 October 2026. [Master v2.9](reference/SAQR_MASTER_PROPOSAL_V2_9_2026-10-26.md) defines the approved proposal; this page reports implementation evidence. Targets are not measured results.
 
 ## Brief completion and compact confirmation · 28 October

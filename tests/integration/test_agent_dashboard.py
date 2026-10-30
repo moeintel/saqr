@@ -51,10 +51,12 @@ def test_saved_jobs_are_separate_and_current_context_is_checked(repository):
     assert [case['id'] for case in repository.scoped({other}).list_cases()] == [other]
 
 
-def test_handover_is_deduplicated_and_does_not_rewrite_legacy_origin(repository):
+def test_handover_is_deduplicated_and_does_not_rewrite_legacy_origin(legacy_repository):
+    repository = legacy_repository
     case_id = create_case(repository)
     repository.database.execute('INSERT INTO agent_conversations(id,case_id,agent,request_key,message,context_fingerprint,status,created_at) VALUES (?,?,?,?,?,?,?,?)',
         ('legacy-turn', case_id, 'qualification', 'legacy-key', 'Earlier chat', 'old-context', 'succeeded', '2020-01-01T00:00:00+00:00'))
+    repository.database.migrate()
     assert repository.agent_entries(case_id) == {}
     for _ in range(2):
         with repository.database.transaction() as connection:
@@ -62,5 +64,6 @@ def test_handover_is_deduplicated_and_does_not_rewrite_legacy_origin(repository)
     entries = repository.agent_entries(case_id)['qualification']
     assert entries['first']['kind'] == 'unknown'
     assert len(entries['handovers']) == 1
-    assert entries['handovers'][0]['source_agent'] == 'research'
+    assert entries['handovers'][0]['source_agent'] == 'supplier_intelligence'
+    assert entries['handovers'][0]['source_capability'] == 'research'
     assert repository.conversation_activity(case_id)['qualification']['turn_count'] == 1

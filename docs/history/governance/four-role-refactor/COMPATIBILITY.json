@@ -1,0 +1,105 @@
+{
+  "baseline": "d8aa46be20121ee4bb60ad4e795f6abf37bac728",
+  "date": "2026-10-29",
+  "scope": "Approved v5 implementation and bounded cleanup, isolated and unactivated",
+  "removed_files": [
+    "web/src/agents/orbit.js",
+    "web/src/agents/orbit.css",
+    "web/src/agents/role-drawings.js",
+    "web/tests/agent-orbit.test.js",
+    "web/src/agents/market-research-explanation.js"
+  ],
+  "removed_executor": "CaseFlow._advance; CaseFlow.advance delegates to GoalRunner",
+  "retained_compatibility": [
+    {
+      "kind": "Legacy input aliases and native capability routes",
+      "paths": [
+        "backend/src/saqr/contracts/roles.py",
+        "web/src/agents/roles.js",
+        "backend/src/saqr/api/app.py",
+        "web/src/agents/workspace.js"
+      ],
+      "reason": "brief/research/qualification/comparison/outreach still identify independent capabilities and old links; they are not five current owner roles."
+    },
+    {
+      "kind": "Historical rows and exact model protocols",
+      "paths": [
+        "backend/migrations/001\u2013034",
+        "backend/src/saqr/model_service/providers/openai_compatible.py",
+        "backend/src/saqr/storage/model_usage.py",
+        "backend/src/saqr/model_service/receipts.py"
+      ],
+      "reason": "Original rows, IDs, rowids, raw receipts, prompt versions and request bodies remain exact. Current writes use v2; old writers are rejected."
+    },
+    {
+      "kind": "Legacy fixed-workflow selection",
+      "paths": [
+        "backend/src/saqr/workflows/fixed_policy.py"
+      ],
+      "reason": "Preserves existing cases and study callers using the single GoalRunner lease/executor. No second queue, executor loop or model service."
+    },
+    {
+      "kind": "Derived capability projections",
+      "paths": [
+        "backend/src/saqr/storage/repository.py"
+      ],
+      "reason": "agent_activity, conversation_activity, agent_entries keys and agent_jobs.agent remain native capability addresses for existing API consumers. Stored and new audit/model ownership use role plus capability."
+    },
+    {
+      "kind": "Personal preferences",
+      "paths": [
+        "web/src/agents/personas.js",
+        "backend/src/saqr/api/app.py"
+      ],
+      "reason": "Known old saved keys remain readable. Conflicting Research/Qualification portraits are preserved and require an explicit owner choice."
+    },
+    {
+      "kind": "Immutable proposals, publication aliases and prior guides",
+      "paths": [
+        "docs/history/",
+        "docs/reference/",
+        "docs/exports/",
+        "web/src/introduction.js",
+        "web/src/agents/guide.js",
+        "web/src/agents/guide-architecture.js",
+        "web/src/ai-project/project-data.js",
+        "web/src/ai-project/sourcing-slides.js",
+        "web/src/ai-project/PROJECTS/"
+      ],
+      "reason": "Locked sources and app-bound originals retain exact bytes. Current About/Settings/team views use the four-role renderer. The approved Master remains a five-role proposal pending a separately approved revision."
+    },
+    {
+      "kind": "Native capability modules and historical display-label decoders",
+      "paths": [
+        "backend/src/saqr/agents/",
+        "backend/src/saqr/workflows/market_research.py",
+        "web/src/settings-center.js",
+        "web/src/agents/roles.js"
+      ],
+      "reason": "Existing tool modules and immutable prompt wording remain intentional; decoder strings read old evidence. They do not define a second current owner roster."
+    },
+    {
+      "kind": "Settings proposal projection",
+      "paths": [
+        "web/src/settings-definition.js"
+      ],
+      "reason": "The architecture object retains the approved five-role proposal as historical input. Only the current section description changes in this file; settings-center.js projects four current owners without rewriting the proposal object."
+    }
+  ],
+  "protected_existing_files_changed": [],
+  "protected_lock_sha256": {
+    "docs/governance/reference-v2.9/SOURCE_LOCK.json": "f68ad9ec493e55888df92588b101df641193c888ca606744306b1cdf6ff5afa9",
+    "brand/BRAND_LOCK.json": "3227277847e62416c9dbe3216fb0392f3ec37d77f6fcc7c983960706df305ea3",
+    "docs/design/architecture-style/STYLE_LOCK.json": "5071c8716f226155736cc646170ed3f729dea34101ad5f0c643721cdb3c750ae"
+  },
+  "built_retired_modules_absent": true,
+  "current_contract": "backend/src/saqr/contracts/agent_roles.json",
+  "generated_web_projection": "web/src/agents/role-contract.js",
+  "claim_limit": "Targeted source, caller and built-package audit. Retained historical material and native capability names are intentional; this is not proof of zero unreachable code in the entire repository.",
+  "additional_cleanup": {
+    "path": "web/src/agents/market-research-explanation.js",
+    "finding": "No current application import or test consumer; contained obsolete current-state and reference claims.",
+    "disposition": "Removed from active source and build; exact baseline bytes preserved in PREDECESSORS.json.gz.",
+    "relation_to_v5": "The file map anticipated updating this consumer. Actual caller audit established it is unused; the approved final cleanup removes the obsolete consumer instead."
+  }
+}

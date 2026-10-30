@@ -225,11 +225,11 @@ test("regional command presents recorded cases and the next real action", () => 
   assert.match(html, /Current cases/);
   assert.doesNotMatch(html, /Needs your attention/);
   assert.match(html, /Your sourcing specialists/);
-  assert.match(html, /Sourcing Brief Agent/);
-  assert.match(html, /Market Research Agent/);
-  assert.match(html, /Qualification Agent/);
-  assert.match(html, /Outreach &amp; Negotiation Agent/);
-  assert.match(html, /Commercial Intelligence Agent/);
+  assert.match(html, /Sourcing Lead/);
+  assert.match(html, /Supplier Intelligence/);
+  assert.match(html, /Supplier Intelligence/);
+  assert.match(html, /Supplier Engagement &amp; Negotiation/);
+  assert.match(html, /Commercial Intelligence/);
   assert.match(html, /UAE-wide · emirate not specified/);
   assert.match(html, /brief needs your judgment/i);
   assert.match(html, /Commercial authority remains with the buyer/);
@@ -352,7 +352,7 @@ test("regional command scenario exposes ten labelled illustrative cases", () => 
   assert.match(html, /class="agent-role-icon"/);
   assert.match(html, /data-agent-stage="brief"/);
   assert.match(html, /data-agent-stage="research"/);
-  assert.match(html, /data-agent-stage="qualification"/);
+  assert.doesNotMatch(html, /class="staff-badge" data-agent-stage="qualification"/);
   assert.match(html, /data-agent-stage="outreach"/);
   assert.match(html, /data-agent-stage="comparison"/);
   assert.match(html, /data-focus-agent="all"/);
@@ -400,7 +400,7 @@ test("agent field derives assignments but does not infer live engagement", () =>
   assert.equal(agents.research.assignments.length, 1);
   assert.equal(agents.outreach.active.length, 0);
   assert.equal(agents.outreach.buyer.length, 1);
-  assert.equal(agents.qualification.assignments.length, 0);
+  assert.equal(agents.qualification, undefined); // Both capabilities belong to Supplier Intelligence.
 });
 
 test("requirement presentation prioritizes commercial facts without changing them", () => {
@@ -606,14 +606,14 @@ test('case counts use latest offers per supplier, not quotation revisions', () =
 test('case animation requires confirmed role, processing and a fresh execution lease', () => {
   const live = caseRecord({
     agent_activity: { research: { status: 'running' } },
-    execution: { case_processing: true, confirmed_executing_role: 'Market Research Agent', lease_until: new Date(Date.now() + 60000).toISOString() },
+    execution: { case_processing: true, confirmed_executing_role: 'Supplier Intelligence', confirmed_executing_capability:'research', lease_until: new Date(Date.now() + 60000).toISOString() },
   });
   assert.equal(caseRoleIsWorking(live, 'research'), true);
   assert.equal(caseRoleIsWorking(live, 'brief'), false);
   for (const change of [
     { execution: undefined },
     { execution: { ...live.execution, case_processing: false } },
-    { execution: { ...live.execution, confirmed_executing_role: 'Qualification Agent' } },
+    { execution: { ...live.execution, confirmed_executing_role: 'Supplier Intelligence', confirmed_executing_capability:'qualification' } },
     { execution: { ...live.execution, lease_until: '2000-01-01T00:00:00Z' } },
     { status: 'stopped' },
     { agent_activity: { research: { status: 'queued' } } },
@@ -628,7 +628,7 @@ test('case journey respects the chosen portraits and role-symbol preference', ()
   const html = renderCaseJourney(caseRecord(), {}, { agent_personas: { brief: 'gen-7', research: 'role' } });
   assert.match(html, /saqr-maryam.webp/);
   assert.doesNotMatch(html, /saqr-reem.webp|saqr-emma.webp/);
-  assert.match(html, /title="Market Research Agent"/);
+  assert.match(html, /title="Supplier Intelligence"/);
   assert.equal((html.match(/class="journey-stage/g) || []).length, 5);
 });
 

@@ -1,0 +1,181 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.3, pytest-9.1.1, pluggy-1.6.0
+rootdir: /Users/moe/.codex/worktrees/saqr-four-role-refactor/Saqr
+plugins: cov-7.1.0, anyio-4.15.1
+collected 23 items
+
+../tests/unit/test_lead_contract.py ..FF.F................               [ 95%]
+../tests/integration/test_lead_decisions.py F                            [100%]
+
+=================================== FAILURES ===================================
+_ test_lead_wire_is_one_buffered_json_object[lead_review-sourcing-lead-support-v1-fixture] _
+
+model_id = 'fixture', task = 'lead_review'
+prompt_version = 'sourcing-lead-support-v1'
+
+    @pytest.mark.parametrize('model_id', ['fixture', 'ifm/k2-horizon'])
+    @pytest.mark.parametrize('task,prompt_version', [('lead_decision', PROMPT_VERSION), ('lead_review', 'sourcing-lead-support-v1')])
+    def test_lead_wire_is_one_buffered_json_object(model_id, task, prompt_version):
+        provider = OpenAICompatibleProvider(base_url='https://offline.invalid', api_key='fixture', model_id=model_id)
+>       body = provider.request_body(replace(request(), task=task, prompt_version=prompt_version))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_lead_contract.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <saqr.model_service.providers.openai_compatible.OpenAICompatibleProvider object at 0x10d2eccd0>
+request = ModelRequest(task='lead_review', prompt='Choose from the native options.', response_schema={'type': 'object', 'additio...ration_key=None, requested_by=None, retry_of=None, session_id=None, capability='coordination', role_contract_version=2)
+
+    def request_body(self, request):
+        body = {
+            "model": self.model_id,
+            "messages": [
+                {
+                    "role": "system",
+                    "content": "Return only valid JSON matching this schema: "
+                    + json.dumps(request.response_schema),
+                },
+                {"role": "user", "content": request.prompt},
+            ],
+            "temperature": 0,
+            "response_format": {"type": "json_object"},
+            "max_tokens": request.max_output_tokens,
+        }
+        if self._lead_request(request):
+            from saqr.contracts.lead import PROMPT_VERSION, MAX_OUTPUT_TOKENS, MAX_TIMEOUT_SECONDS
+            from saqr.contracts.roles import validate_request
+            validate_request(request)
+            if (request.prompt_version != PROMPT_VERSION or type(request.max_output_tokens) is not int
+                    or not 1 <= request.max_output_tokens <= MAX_OUTPUT_TOKENS
+                    or type(request.timeout_seconds) not in (int, float)
+                    or not 0 < request.timeout_seconds <= MAX_TIMEOUT_SECONDS
+                    or request.session_id is not None):
+>               raise ModelUnavailable('Invalid bounded Lead request', attribution={'not_sent': True})
+E               saqr.model_service.service.ModelUnavailable: Invalid bounded Lead request
+
+src/saqr/model_service/providers/openai_compatible.py:246: ModelUnavailable
+_ test_lead_wire_is_one_buffered_json_object[lead_review-sourcing-lead-support-v1-ifm/k2-horizon] _
+
+model_id = 'ifm/k2-horizon', task = 'lead_review'
+prompt_version = 'sourcing-lead-support-v1'
+
+    @pytest.mark.parametrize('model_id', ['fixture', 'ifm/k2-horizon'])
+    @pytest.mark.parametrize('task,prompt_version', [('lead_decision', PROMPT_VERSION), ('lead_review', 'sourcing-lead-support-v1')])
+    def test_lead_wire_is_one_buffered_json_object(model_id, task, prompt_version):
+        provider = OpenAICompatibleProvider(base_url='https://offline.invalid', api_key='fixture', model_id=model_id)
+>       body = provider.request_body(replace(request(), task=task, prompt_version=prompt_version))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/unit/test_lead_contract.py:28: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <saqr.model_service.providers.openai_compatible.OpenAICompatibleProvider object at 0x10d5ad350>
+request = ModelRequest(task='lead_review', prompt='Choose from the native options.', response_schema={'type': 'object', 'additio...ration_key=None, requested_by=None, retry_of=None, session_id=None, capability='coordination', role_contract_version=2)
+
+    def request_body(self, request):
+        body = {
+            "model": self.model_id,
+            "messages": [
+                {
+                    "role": "system",
+                    "content": "Return only valid JSON matching this schema: "
+                    + json.dumps(request.response_schema),
+                },
+                {"role": "user", "content": request.prompt},
+            ],
+            "temperature": 0,
+            "response_format": {"type": "json_object"},
+            "max_tokens": request.max_output_tokens,
+        }
+        if self._lead_request(request):
+            from saqr.contracts.lead import PROMPT_VERSION, MAX_OUTPUT_TOKENS, MAX_TIMEOUT_SECONDS
+            from saqr.contracts.roles import validate_request
+            validate_request(request)
+            if (request.prompt_version != PROMPT_VERSION or type(request.max_output_tokens) is not int
+                    or not 1 <= request.max_output_tokens <= MAX_OUTPUT_TOKENS
+                    or type(request.timeout_seconds) not in (int, float)
+                    or not 0 < request.timeout_seconds <= MAX_TIMEOUT_SECONDS
+                    or request.session_id is not None):
+>               raise ModelUnavailable('Invalid bounded Lead request', attribution={'not_sent': True})
+E               saqr.model_service.service.ModelUnavailable: Invalid bounded Lead request
+
+src/saqr/model_service/providers/openai_compatible.py:246: ModelUnavailable
+_ test_lead_tasks_reject_each_others_prompt_versions[lead_review-sourcing-lead-decision-v2] _
+
+task = 'lead_review', prompt_version = 'sourcing-lead-decision-v2'
+
+    @pytest.mark.parametrize('task,prompt_version', [('lead_decision', 'sourcing-lead-support-v1'), ('lead_review', PROMPT_VERSION)])
+    def test_lead_tasks_reject_each_others_prompt_versions(task, prompt_version):
+        provider = OpenAICompatibleProvider(base_url='https://offline.invalid', api_key='fixture', model_id='fixture')
+>       with pytest.raises(ModelUnavailable, match='Invalid bounded Lead request'):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ModelUnavailable
+
+../tests/unit/test_lead_contract.py:38: Failed
+________ test_case_specific_strategy_gets_one_complete_accounted_review ________
+
+client = <starlette.testclient.TestClient object at 0x10d910c20>
+
+    def test_case_specific_strategy_gets_one_complete_accounted_review(client):
+        model = StrategyReplay(); client.app.state.flow.model = model
+        repo, view, actor, _, _ = setup(client); runner = GoalRunner(client.app.state.flow); case = view['id']
+        packet = runner._lead_packet(case,actor)
+        result = decide(runner.flow,case,packet,current_packet=lambda:runner._lead_packet(case,actor))
+        assert result['status'] == 'reviewed' and result['review'] == 'complete_text_support'
+        assert result['content']['claims'][0]['kind'] == 'proposal'
+        assert set(result['review_receipt']['item_ids']) == {'reason','claim_0'}
+        assert parent(repo,case)['decisions_used'] == 1
+        assert [r.task for r in model.requests] == ['lead_decision','lead_review']
+        # Validate the actual workflow requests against the production adapter without dispatch.
+        from saqr.model_service.providers.openai_compatible import OpenAICompatibleProvider
+        provider = OpenAICompatibleProvider(base_url='https://offline.invalid', api_key='fixture', model_id='fixture')
+        for request in model.requests:
+>           assert provider.request_body(request)['response_format'] == {'type': 'json_object'}
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+../tests/integration/test_lead_decisions.py:46: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <saqr.model_service.providers.openai_compatible.OpenAICompatibleProvider object at 0x10d9585f0>
+request = ModelRequest(task='lead_review', prompt='Review EVERY supplied material statement against the COMPLETE supplied permit...d_by='principal_development_owner', retry_of=None, session_id=None, capability='coordination', role_contract_version=2)
+
+    def request_body(self, request):
+        body = {
+            "model": self.model_id,
+            "messages": [
+                {
+                    "role": "system",
+                    "content": "Return only valid JSON matching this schema: "
+                    + json.dumps(request.response_schema),
+                },
+                {"role": "user", "content": request.prompt},
+            ],
+            "temperature": 0,
+            "response_format": {"type": "json_object"},
+            "max_tokens": request.max_output_tokens,
+        }
+        if self._lead_request(request):
+            from saqr.contracts.lead import PROMPT_VERSION, MAX_OUTPUT_TOKENS, MAX_TIMEOUT_SECONDS
+            from saqr.contracts.roles import validate_request
+            validate_request(request)
+            if (request.prompt_version != PROMPT_VERSION or type(request.max_output_tokens) is not int
+                    or not 1 <= request.max_output_tokens <= MAX_OUTPUT_TOKENS
+                    or type(request.timeout_seconds) not in (int, float)
+                    or not 0 < request.timeout_seconds <= MAX_TIMEOUT_SECONDS
+                    or request.session_id is not None):
+>               raise ModelUnavailable('Invalid bounded Lead request', attribution={'not_sent': True})
+E               saqr.model_service.service.ModelUnavailable: Invalid bounded Lead request
+
+src/saqr/model_service/providers/openai_compatible.py:246: ModelUnavailable
+=============================== warnings summary ===============================
+.venv/lib/python3.14/site-packages/fastapi/testclient.py:1
+  /Users/moe/.codex/worktrees/saqr-four-role-refactor/Saqr/backend/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED ../tests/unit/test_lead_contract.py::test_lead_wire_is_one_buffered_json_object[lead_review-sourcing-lead-support-v1-fixture]
+FAILED ../tests/unit/test_lead_contract.py::test_lead_wire_is_one_buffered_json_object[lead_review-sourcing-lead-support-v1-ifm/k2-horizon]
+FAILED ../tests/unit/test_lead_contract.py::test_lead_tasks_reject_each_others_prompt_versions[lead_review-sourcing-lead-decision-v2]
+FAILED ../tests/integration/test_lead_decisions.py::test_case_specific_strategy_gets_one_complete_accounted_review
+=================== 4 failed, 19 passed, 1 warning in 0.74s ====================

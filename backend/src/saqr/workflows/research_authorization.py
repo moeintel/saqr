@@ -8,6 +8,8 @@ def guard(database,case_id,authorization,config_id,pool,connection=None):
     row=get('SELECT status,state_json,requirement_version FROM market_research WHERE case_id=?',(case_id,))
     case=get('SELECT status,active_requirement_version FROM cases WHERE id=?',(case_id,))
     state=read_json(row['state_json']) if row else {};unified=state.get('unified',{});auth=unified.get('authorization',{})
+    from saqr.workflows.coordination import guard_research
+    guard_research(database, case_id, state, connection)
     from saqr.workflows.research_requirements import enabled
     if unified and not enabled(state):raise ValueError('Confirm a fresh investigation under the current requirement-screening policy; no old child work is authorized')
     from saqr.workflows.research_methods import report_review_enabled

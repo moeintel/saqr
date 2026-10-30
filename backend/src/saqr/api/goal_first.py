@@ -1,7 +1,7 @@
 """Goal-first routes use native authentication, case rights and command validation."""
 from fastapi import BackgroundTasks, HTTPException, Request
 
-from saqr.contracts.goal_first import Answer, Confirm, ConfirmationProposal, DraftPatch, Prepare, SettleInputs, SourcingCreate, Statement, GoalControl, ResearchScope, PreparationRecovery
+from saqr.contracts.goal_first import AdoptCase, Answer, CloseDelegation, Confirm, ConfirmationProposal, DraftPatch, Prepare, SettleInputs, SourcingCreate, Statement, GoalControl, ResearchScope, PreparationRecovery, DelegateCase
 from saqr.storage.goal_first import SourcingEntry
 from saqr.storage.working_brief import BriefConflict, WorkingBrief, workspace
 from saqr.workflows.goal_first import GoalPreparation
@@ -103,7 +103,27 @@ def install_goal_first_routes(app):
 
     @app.post('/api/cases/{case_id}/working-brief/research-scope')
     def scope(case_id: str, payload: ResearchScope, request: Request, background: BackgroundTasks):
-        return kick(background, case_id, GoalRunner(app.state.flow).scope(case_id, payload, request.state.principal.id))
+        result = GoalRunner(app.state.flow).scope(case_id, payload, request.state.principal.id)
+        if payload.execution == 'independent':
+            background.add_task(app.state.flow.research.drive, case_id)
+            return result
+        return kick(background, case_id, result)
+
+    @app.post('/api/cases/{case_id}/working-brief/delegate')
+    def delegate(case_id: str, payload: DelegateCase, request: Request, background: BackgroundTasks):
+        from saqr.workflows.coordination import delegate as delegate_case
+        return kick(background, case_id, delegate_case(repository, case_id, payload, request.state.principal.id))
+
+    @app.post('/api/cases/{case_id}/working-brief/adopt')
+    def adopt(case_id: str, payload: AdoptCase, request: Request):
+        if not app.state.settings.goal_first_enabled():
+            raise HTTPException(status_code=409, detail='Goal-first entry is not active.')
+        return WorkingBrief(repository).adopt(case_id, payload, request.state.principal.id)
+
+    @app.post('/api/cases/{case_id}/working-brief/close-delegation')
+    def close_delegation(case_id: str, payload: CloseDelegation, request: Request, background: BackgroundTasks):
+        from saqr.workflows.coordination import close
+        return kick(background, case_id, close(repository, case_id, payload, request.state.principal.id))
 
     @app.post('/api/cases/{case_id}/working-brief/recover-preparation')
     def recover_preparation(case_id: str, payload: PreparationRecovery, request: Request, background: BackgroundTasks):

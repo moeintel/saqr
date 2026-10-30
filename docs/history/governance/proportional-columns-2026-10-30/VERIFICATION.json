@@ -1,0 +1,30 @@
+{
+  "result": "passed",
+  "focused_tests": 101,
+  "frontend_tests": 1024,
+  "syntax_check": "passed",
+  "build": "passed",
+  "diff_check": "passed",
+  "protected_bytes_verified": 180,
+  "backend_tests": "not run; frontend-only change",
+  "browser": "BROWSER.json",
+  "window_widths": [
+    650,
+    800,
+    900,
+    1000,
+    1200,
+    1440,
+    1600
+  ],
+  "max_observed_row_alignment_error_css_px": 0.015625,
+  "normal_desktop_card_and_falcon_bounds": "identical before/after at 1200 and 1440",
+  "interaction_checks": [
+    "sidebar collapse/expand",
+    "dark appearance and larger text",
+    "specialist open, resize and return",
+    "search resets zoom and padding; clear restores proportional columns"
+  ],
+  "browser_page_errors": [],
+  "limits": "Squeezed desktop alignment only; no mobile navigation or universal legibility claim. No production readiness or research evidence claim."
+}

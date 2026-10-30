@@ -14,7 +14,6 @@ from tempfile import TemporaryDirectory
 
 from saqr.controls.access import AccessService
 from saqr.controls.budget import reserve,settle
-from saqr.controls.operations import RuntimeControl
 from saqr.model_service.lifecycle import owner_has_exited
 from saqr.model_service.service import AccountedModelService,ReplayModelService,ModelRequest,model_attribution
 from saqr.storage.database import Database
@@ -50,7 +49,7 @@ def fixture_child(folder):
     db=Database(folder/'saqr.db',migrations_path=old);db.migrate();repo=CaseRepository(db)
     case=CaseFlow(repo,model=ReplayModelService({})).create_development_scenario()
     model=AccountedModelService(repo,ReplayModelService({'decision':{'text':'Constructed pre-upgrade receipt'}}))
-    response=model._provider_recorded(ModelRequest(task='decision',case_id=case,prompt='Constructed old-schema receipt',response_schema={}),operation_key='before-upgrade')
+    response=model.complete(ModelRequest(task='decision',case_id=case,prompt='Constructed old-schema receipt',response_schema={}),operation_key='before-upgrade')
     model.record_outcome(case,model_attribution(response),'succeeded')
     with db.transaction() as con:
         con.execute("UPDATE cases SET mandate_json=json_set(mandate_json,'$.operating_budget','1') WHERE id=?",(case,))
@@ -59,16 +58,23 @@ def fixture_child(folder):
 
 
 def rehearse():
+    from saqr.controls.operations import RuntimeControl
     with TemporaryDirectory(prefix='saqr-course-rehearsal-') as root:
         root=Path(root);root.chmod(0o700);source=root/'source';source.mkdir(mode=0o700)
+        old_source=root/'previous-source';old_source.mkdir()
+        archive=subprocess.run(['git','-C',str(ROOT),'archive',PREDECESSOR,'backend/src'],capture_output=True,check=True,timeout=30).stdout
+        with tarfile.open(fileobj=io.BytesIO(archive)) as source_archive:
+            source_archive.extractall(old_source,filter='data')
         child=subprocess.run([sys.executable,str(Path(__file__).resolve()),'--fixture-child',str(source)],capture_output=True,text=True,timeout=60,
-                             env={**os.environ,'PYTHONPATH':str(ROOT/'backend/src')})
+                             env={**os.environ,'PYTHONPATH':str(old_source/'backend/src')})
         if child.returncode:raise RuntimeError('Isolated fixture preparation failed: '+child.stderr)
         case=child.stdout.strip();db=Database(source/'saqr.db');repo=CaseRepository(db)
         before_rows=db.fetch_all('SELECT * FROM model_calls')
         schema_before=[r['version'] for r in db.fetch_all('SELECT version FROM schema_migrations ORDER BY version')]
         db.migrate()
-        assert db.fetch_all('SELECT * FROM model_calls')==before_rows
+        upgraded_rows=db.fetch_all('SELECT * FROM model_calls')
+        assert [{k: row[k] for k in before} for row,before in zip(upgraded_rows,before_rows,strict=True)]==before_rows
+        assert all(row['role_contract_version']==1 and row['capability'] is None for row in upgraded_rows)
         actor=AccessService(db).ensure_development_principal().id
         control=RuntimeControl(db);state=control.snapshot()
         control.set_draining(actor=actor,reason='All isolated predecessor writers exited; fixture backup',expected_version=state['version'])
@@ -100,10 +106,6 @@ def rehearse():
         assert repo.get_case_view(case)['operating_budget']['committed_aed']=='0.3'
         # Run exact retained predecessor source against the upgraded fixture.
         # No old database is restored and the provider is explicitly disabled.
-        old_source=root/'previous-source';old_source.mkdir()
-        archive=subprocess.run(['git','-C',str(ROOT),'archive',PREDECESSOR,'backend/src'],capture_output=True,check=True,timeout=30).stdout
-        with tarfile.open(fileobj=io.BytesIO(archive)) as source_archive:
-            source_archive.extractall(old_source,filter='data')
         previous_code='''
 import json,sys
 from saqr.storage.database import Database
@@ -129,7 +131,7 @@ print(json.dumps({'source_read_ok':True,'model_dispatch_disabled':True,'newer_ca
         for name in ('backend/uv.lock','web/package-lock.json','deploy/requirements.lock','deploy/Dockerfile','deploy/docker-compose.yml'):
             p=ROOT/name;candidate[name]=hashlib.sha256(p.read_bytes()).hexdigest()
         return {'data_label':'development_fixture','sqlite_version':sqlite3.sqlite_version,'fts5':True,
-                'upgraded_from':schema_before[-1],'migration':'030_runtime_controls','pre_upgrade_model_rows_unchanged':True,
+                'upgraded_from':schema_before[-1],'migration':'035_four_role_contract','pre_upgrade_model_rows_unchanged':True,
                 'owner_exit_proven':True,'restore_to_new_directory':True,'receipts_and_rows_preserved':True,
                 'later_model_calls_retained':len(after),'later_committed_aed':'0.3',
                 'older_backup_overwrite_refused':True,'candidate_digest':hashlib.sha256(json.dumps(candidate,sort_keys=True).encode()).hexdigest(),

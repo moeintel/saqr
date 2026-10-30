@@ -1,0 +1,127 @@
+{
+  "environment": "Existing isolated native API on 4327; synthetic database, ReplayModelService, external socket connections refused",
+  "initialGeometry": {
+    "frame": {
+      "x": 274.5,
+      "y": 294.5,
+      "width": 1100,
+      "height": 466.359375
+    },
+    "cards": [
+      {
+        "stage": "brief",
+        "x": 671.3125,
+        "y": 317.21875,
+        "w": 572.71875,
+        "h": 171.8125,
+        "title": "18px",
+        "launch": 572.71875
+      },
+      {
+        "stage": "research",
+        "x": 404.953125,
+        "y": 561.765625,
+        "w": 248.171875,
+        "h": 171.8125,
+        "title": "13px",
+        "launch": 248.171875
+      },
+      {
+        "stage": "comparison",
+        "x": 700.40625,
+        "y": 561.765625,
+        "w": 248.171875,
+        "h": 171.8125,
+        "title": "13px",
+        "launch": 248.171875
+      },
+      {
+        "stage": "outreach",
+        "x": 995.859375,
+        "y": 561.765625,
+        "w": 248.171875,
+        "h": 171.8125,
+        "title": "13px",
+        "launch": 248.171875
+      }
+    ]
+  },
+  "transitions": [
+    {
+      "stage": "brief",
+      "rightEdgeLaunch": true,
+      "rail": [
+        204.59375,
+        204.59375,
+        204.59375,
+        204.609375
+      ]
+    },
+    {
+      "stage": "research",
+      "visible": true
+    },
+    {
+      "stage": "comparison",
+      "visible": true
+    },
+    {
+      "stage": "outreach",
+      "visible": true
+    }
+  ],
+  "responsiveQA": {
+    "width": 1200,
+    "theme": "dark",
+    "text": "larger",
+    "quiet": true,
+    "overlap": false,
+    "outside": false,
+    "overflow": false,
+    "crossings": [],
+    "sizes": [
+      [
+        604.796875,
+        181.4375
+      ],
+      [
+        262.078125,
+        181.4375
+      ],
+      [
+        262.078125,
+        181.4375
+      ],
+      [
+        262.078125,
+        181.4375
+      ]
+    ],
+    "aligned": true
+  },
+  "qualificationOK": true,
+  "draftRetained": true,
+  "focus": {
+    "settledTrace": [
+      {
+        "step": "focus",
+        "active": "<button type=\"button\" class=\"badge-launch\" data-desk-agent=\"research\" aria-controls=\"command-agent-panel\" aria-current=\"false\" aria-label=\"Open Supplier Intelligence workspace\"></button>",
+        "route": "2"
+      },
+      {
+        "step": "hover",
+        "active": "<button type=\"button\" class=\"badge-launch\" data-desk-agent=\"research\" aria-controls=\"command-agent-panel\" aria-current=\"false\" aria-label=\"Open Supplier Intelligence workspace\"></button>",
+        "route": "3"
+      },
+      {
+        "step": "exit",
+        "active": "<button type=\"button\" class=\"badge-launch\" data-desk-agent=\"research\" aria-controls=\"command-agent-panel\" aria-current=\"false\" aria-label=\"Open Supplier Intelligence workspace\"></button>",
+        "route": "2"
+      }
+    ],
+    "initialInspectorClose": "An initial focus sample overlapped the inspector closing and restoring focus to its Lead trigger. Rechecked on the settled dashboard: focused Research → hovered Commercial → restored Research."
+  },
+  "errors": [],
+  "failed": [],
+  "restoredPreferences": "precision / prussian-oxblood / light / standard / Signature motion"
+}

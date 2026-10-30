@@ -1,3 +1,4 @@
+from conftest import legacy_model_request
 """Documented buffered function output and content-free v14 diagnostics."""
 from dataclasses import replace
 from io import BytesIO
@@ -181,7 +182,7 @@ def test_v13_request_body_remains_exact_and_diagnostics_are_not_enabled_for_it(m
     phase=Path(__file__).resolve().parents[2]/'docs/history/governance/implementation/brief-completion-2026-10-28/phase-buffered-tool'
     previous=runpy.run_path(str(phase/'before/backend/src/saqr/model_service/providers/openai_compatible.py'))['OpenAICompatibleProvider'](
         base_url='https://fixture.invalid',api_key='offline',model_id='IFM/K2-Horizon-375B-A23B')
-    assert previous.request_body(req())==provider().request_body(req())
+    assert previous.request_body(legacy_model_request(req()))==provider().request_body(req())
     sent=[];monkeypatch.setattr(module,'urlopen',module._DEFAULT_URLOPEN)
     def bounded(request,*,timeout,expected_tool):
         sent.append(expected_tool);return Response(json.dumps(payload()).encode())

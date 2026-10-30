@@ -54,9 +54,12 @@ def test_exact_generic_v6_roles_use_json_terminal_usage_low_and_original_bounds(
 
 @pytest.mark.parametrize('changes', [
     {'prompt_version': 'agent-conversation-v4'}, {'prompt_version': 'agent-conversation-v4-title-v1'},
-    {'prompt_version': 'agent-conversation-v8'}, {'task': 'intake'}, {'agent': 'research'}, {'agent': None},
+    {'prompt_version': 'agent-conversation-v8'}, {'task': 'intake'}, {'agent': 'research'}, {'agent': 'unknown'},
 ])
 def test_generic_route_cannot_change_legacy_other_tasks_or_roles(repository, changes):
+    if 'agent' in changes or 'task' in changes:
+        with pytest.raises(ValueError): replace(request(repository), **changes)
+        return
     req = replace(request(repository), **changes)
     body = provider().request_body(req)
     assert not provider()._generic_advisory_json_request(req)

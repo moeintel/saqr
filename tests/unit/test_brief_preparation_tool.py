@@ -1,3 +1,4 @@
+from conftest import legacy_model_request
 """One data-only preparation function response; authored offline streams only."""
 from copy import deepcopy
 from dataclasses import replace
@@ -86,6 +87,9 @@ def test_v13_declares_only_one_data_function_with_the_complete_canonical_schema_
 
 @pytest.mark.parametrize('changes',[{'agent':'qualification'},{'task':'research_intake'},{'prompt_version':'goal-first-brief-v16'}])
 def test_tool_mode_is_exactly_version_role_and_task_bound(changes):
+    if 'agent' in changes or 'task' in changes:
+        with pytest.raises(ValueError): req(**changes)
+        return
     request=req(**changes);body=provider().request_body(request)
     assert 'tools' not in body and not provider()._brief_preparation_tool_request(request)
     assert body['response_format']['type']=='json_schema' and 'stream' not in body
@@ -249,7 +253,7 @@ def test_legacy_v9_and_rejected_candidate_request_bodies_are_exactly_preserved()
         base_url='https://fixture.invalid',api_key='offline',model_id='IFM/K2-Horizon-375B-A23B')
     for version,effort in [('v3','low'),('v4','low'),('v5','low'),('v6','low'),('v7','high'),('v8','high'),('v9','medium'),('v10','low'),('v11','medium'),('v12','high')]:
         current=req(prompt_version='goal-first-brief-'+version,reasoning_effort=effort)
-        assert provider().request_body(current)==old.request_body(current)
+        assert provider().request_body(current)==old.request_body(legacy_model_request(current))
 
 
 def test_mixed_legacy_and_named_complete_response_is_rejected_after_usage(monkeypatch):

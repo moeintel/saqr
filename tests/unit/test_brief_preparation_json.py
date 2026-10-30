@@ -123,6 +123,9 @@ def test_legacy_record_versions_keep_their_declared_record_wire(version):
     {'task': 'agent_conversation'}, {'prompt_version': 'goal-first-brief-v16'},
 ])
 def test_v6_syntax_mode_cannot_escape_its_exact_role_task_and_version(changes):
+    if changes.get('agent') == 'qualification' or changes.get('task') == 'research_intake':
+        with pytest.raises(ValueError): request(**changes)
+        return
     req = request(**changes)
     body = provider().request_body(req)
     assert not provider()._brief_json_request(req)

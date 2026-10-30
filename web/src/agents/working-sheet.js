@@ -1,3 +1,4 @@
+import {capabilityOf} from './roles.js';
 import {renderFamilyIcon} from '../icon-library/icons.js';
 import {escapeHtml as e} from '../comparisons/table.js?v=20261009-integration-repairs';
 
@@ -60,7 +61,7 @@ export function sheetModel(data,stage,supplierId=null) {
     label=suppliers.length?'Review correspondence':'Add a supplier';note='Drafting sends nothing. Purchases and commercial commitments stay with you.';
     status=open.length?'Needs review':messages.length||savedWording?'Saved':'Not started';
   } else if(stage==='comparison') {
-    const all=(data.agent_analyses||[]).filter(a=>a.agent==='comparison');
+    const all=(data.agent_analyses||[]).filter(a=>capabilityOf(a)==='comparison');
     const latest=all.filter(a=>!a.is_stale&&a.body?.offer&&a.body?.assessment).at(-1);
     const assessment=latest?.body.assessment,offer=latest?.body.offer;
     summary=latest?'Inspect the original offer, checked amounts and unresolved terms before recording your review.':all.length?'Earlier offer work remains available. Review its context before relying on it.':'Choose an offer to review its scope, figures and conditions together.';

@@ -1,6 +1,7 @@
 import {currentCaseView} from '../components/workspace-shell.js?v=20261017-command-final';
 import {agentAvatar} from '../agents/personas.js?v=20261017-command-final';
-import {renderAgentOrbit} from '../agents/orbit.js?v=20261017-command-final';
+import {renderAgentOrbit} from '../agents/orbit.js';
+import {ROLE_ROSTER,ownerOf} from '../agents/roles.js';
 import { renderAgentBadge, renderAgentBadgeDetails } from '../agents/badges.js?v=20261017-command-final';
 import { escapeHtml as escape } from "../comparisons/table.js?v=20261009-integration-repairs";
 import { renderAgentPanel } from "../agents/workspace.js?v=20261017-command-final";
@@ -35,13 +36,7 @@ function renderMapFalcon(play, reduced) {
   if (reduced) return '<img class="regional-falcon-still" src="/src/assets/al-hurr-v13-frame-10.webp" alt="" aria-hidden="true">';
   return play ? `<div class="regional-falcon-presence" aria-hidden="true">${frames}</div>` : "";
 }
-export const SOURCING_AGENTS = [
-  { stage: "brief", name: "Sourcing Brief Agent", short: "Brief" },
-  { stage: "research", name: "Market Research Agent", short: "Research" },
-  { stage: "qualification", name: "Qualification Agent", short: "Qualification" },
-  { stage: "outreach", name: "Outreach & Negotiation Agent", short: "Negotiation" },
-  { stage: "comparison", name: "Commercial Intelligence Agent", short: "Comparison" },
-];
+export const SOURCING_AGENTS = ROLE_ROSTER;
 
 const REGIONS = [
   { name: "Abu Dhabi", id: "AEAZ", x: 576, y: 575 },
@@ -335,7 +330,7 @@ export function recordedAgentStep(item, stage) {
 export function agentPortfolio(cases) {
   return SOURCING_AGENTS.map((agent) => {
     const assignments = cases
-      .map((item) => ({ item, step: recordedAgentStep(item, agent.stage) }))
+      .map((item) => ({ item, step: agent.capabilities.map(cap=>recordedAgentStep(item,cap)).filter(Boolean).sort((a,b)=>Number(LIVE_RUN_STATES.has(b.status))-Number(LIVE_RUN_STATES.has(a.status)))[0] }))
       .filter(({ step }) => step);
     const active = assignments.filter(({ item, step }) => item.data_label === "development_fixture"
       ? LIVE_RUN_STATES.has(step.status)
@@ -509,7 +504,7 @@ function focusContent(cases, agents, options) {
     };
   }
   if (options.agent !== "all") {
-    const agent = agents.find((item) => item.stage === options.agent);
+    const agent = agents.find((item) => item.role === ownerOf(options.agent));
     const state = agentState(agent);
     return {
       kicker: "CURRENT FOCUS · SPECIALIST",
@@ -537,7 +532,7 @@ function focusContent(cases, agents, options) {
     kicker: "CURRENT FOCUS · PORTFOLIO",
     title: options.mode === "scenario" ? "Ten sourcing missions" : `${cases.length} recorded ${cases.length === 1 ? "case" : "cases"}`,
     description: options.mode === "scenario"
-      ? "Five specialist agents are researching, qualifying and advancing commercial work across all seven Emirates."
+      ? "Four specialist roles research suppliers, check evidence and advance commercial work across all seven Emirates."
       : "Select a region, specialist or case to inspect the evidence-backed operating state.",
     action: priority ? nextAction(priority).title : "Create a sourcing request to begin the field.",
     item: priority || null,
@@ -562,7 +557,7 @@ function renderWorkflow(focusItem, agents) {
 }
 
 function renderActivity(item, options) {
-  const stage = SOURCING_AGENTS.find((agent) => agent.stage === item.run?.stage);
+  const stage = SOURCING_AGENTS.find((agent) => agent.role === ownerOf(item.run?.stage));
   const target = options.mode === "scenario" ? `data-desk-case="${item.id}"` : `data-case="${item.id}" data-view="desk"`;
   return `<button class="regional-activity" type="button" data-agent-stage="${stage?.stage || "brief"}" ${target}><time>${escape(item.activity_time || "—")}</time><span><small>${escape(recordedEmirate(item) || "UAE-wide")} · ${escape(stage?.short || "Case")}</small><strong>${escape(currentTitle(item))}</strong><em>${escape(item.run?.reason || nextAction(item).title)}</em></span><i aria-hidden="true">→</i></button>`;
 }
@@ -582,8 +577,8 @@ function renderRecordedActivity(activity) {
 }
 
 const AGENT_JOBS = {
-  brief: "Turn your need into clear requirements.",
-  research: "Find suppliers and inspect their sources.",
+  brief: "Shape the brief and coordinate the next commercial decision.",
+  research: "Research suppliers and check their fit with separate tools.",
   qualification: "Check evidence against your requirements.",
   outreach: "Prepare supplier questions and replies.",
   comparison: "Review offers, figures and open conditions.",
@@ -596,7 +591,7 @@ function renderRegionSelect(region, variant) {
 export function sourcingDeskHeading(cases,view={}) {
   const options=normalizeView(view,null);
   const firstVisit=options.mode==='recorded'&&!currentRecordedCases(cases,options.summary).length&&!options.loadError;
-  return {title:firstVisit?'Start with what you need.':'Your sourcing work, in focus.',description:firstVisit?'One place to define the need, find suppliers and review their offers.':'Your cases, the next useful step and five specialists ready to help.'};
+  return {title:firstVisit?'Start with what you need.':'Your sourcing work, in focus.',description:firstVisit?'One place to define the need, find suppliers and review their offers.':'Your cases, the next useful step and four specialists ready to help.'};
 }
 
 export function renderSourcingDesk(cases, view = {}, loadError = null) {
@@ -636,8 +631,10 @@ export function renderSourcingDesk(cases, view = {}, loadError = null) {
 
     ${options.loadError && options.mode === "recorded" ? `<div class="desk-load-error" role="alert"><strong>Saved cases could not be loaded${sourceCases.length ? " again" : ""}.</strong><p>${escape(options.loadError)}</p><button class="text-button" data-action="retry-cases" type="button">Retry loading</button></div>` : ""}
     ${options.mode === "scenario" ? `<p class="command-scenario" role="status">${truthLabel} · ${truthCopy}<button class="text-button" data-desk-mode="recorded" type="button">Return to recorded cases →</button></p>` : ""}
-    <div class="command-topbar">${savedSearch}<section class="command-overview-hero" aria-label="Sourcing overview" title="${options.mode === "scenario" ? "Illustrative example" : unavailable ? "Case records unavailable" : "All saved cases · across all regions"}"><header><h2>Sourcing overview</h2><button class="button button-primary overview-new-case" data-action="new-request" type="button">New sourcing case <span aria-hidden="true">＋</span></button></header>${firstVisit ? `<div class="overview-first"><h3>Your next sourcing decision starts here.</h3><p>Describe a need or choose a specialist below.</p></div>` : `<dl class="overview-metrics"><div class="overview-priority"><dt>Needs you</dt><dd>${unavailable ? "—" : needsBuyer}</dd></div><div><dt>Open cases</dt><dd>${unavailable ? "—" : openCases}</dd></div><div><dt>${options.mode === "scenario" ? "Active runs" : "Processing cases"}</dt><dd>${unavailable ? "—" : activeCases}</dd></div></dl>`}</section></div>
-    <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Five specialist sourcing agents"><header class="command-panel-head"><div><h2 class="command-section-title" id="agent-roster-heading" tabindex="-1">Your sourcing specialists</h2></div></header>${renderAgentOrbit(agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: options.agent === agent.stage && options.mode === "recorded" && !options.agentRoster, unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])), {panel:specialistPanel,expanded:options.mode === "recorded" && agents.some(agent=>agent.stage===options.agent) && !options.agentRoster})}</section>
+    <div class="command-entry">
+    <div class="command-topbar">${savedSearch}<section class="command-overview-hero" aria-label="Sourcing overview" title="${options.mode === "scenario" ? "Illustrative example" : unavailable ? "Case records unavailable" : "All saved cases · across all regions"}"><header><h2>Sourcing overview</h2><button class="button button-primary overview-new-case" data-action="new-request" type="button">New sourcing case <span aria-hidden="true">＋</span></button></header>${firstVisit ? `<div class="overview-first"><h3>Your next sourcing decision starts here.</h3><p>Describe a need or choose a specialist.</p></div>` : `<dl class="overview-metrics"><div class="overview-priority"><dt>Needs you</dt><dd>${unavailable ? "—" : needsBuyer}</dd></div><div><dt>Open cases</dt><dd>${unavailable ? "—" : openCases}</dd></div><div><dt>${options.mode === "scenario" ? "Active runs" : "Processing cases"}</dt><dd>${unavailable ? "—" : activeCases}</dd></div></dl>`}</section></div>
+    <section class="command-specialists" data-focus-agent="${options.agent}" aria-label="Four sourcing agents"><header class="command-panel-head"><div><h2 class="command-section-title" id="agent-roster-heading" tabindex="-1">Your sourcing specialists</h2></div></header>${renderAgentOrbit(agents.map(agent => renderAgentBadge(agent, {preferences: options.preferences, health: options.health, selected: ownerOf(options.agent) === agent.role && options.mode === "recorded" && !options.agentRoster, unavailable, figuresUnavailable:Boolean(options.loadError), record:options.badgeRecords[agent.current?.item.id], detail: options.agentDetail}, AGENT_JOBS[agent.stage])), {panel:specialistPanel,expanded:options.mode === "recorded" && agents.some(agent=>agent.role===ownerOf(options.agent)) && !options.agentRoster})}</section>
+    </div>
     <h2 class="command-section-title command-map-title">Your sourcing landscape</h2>
     <div class="command-dashboard"><aside class="command-aside"><section class="regional-map-panel" aria-label="Emirate coverage">
       <header><h2>UAE regional view</h2><div class="command-map-actions"><button type="button" data-action="replay-map-falcon" aria-label="Replay map animation"${options.reducedMotion ? ' disabled title="Reduce motion is on"' : ""}>Replay</button><button type="button" data-action="expand-map" aria-haspopup="dialog">Full map ↗</button></div></header><div class="command-map-canvas${options.playFalcon && !options.expandedMap ? ' is-entering' : ''}">${renderMapFalcon(options.playFalcon && !options.expandedMap, options.reducedMotion)}<div class="regional-map-scan" aria-hidden="true"></div>${renderMap(options.region, unavailable ? null : regions, options.mode, agents, "compact", options.preferences)}${renderMapControls("compact")}</div>
@@ -647,11 +644,11 @@ export function renderSourcingDesk(cases, view = {}, loadError = null) {
       <section class="command-panel command-activity-panel" aria-label="Recent recorded activity"><header class="command-panel-head"><h2>Recent activity</h2><small>${options.mode === 'scenario'?'Illustrative':'UAE time'}</small></header><div class="command-current-list command-recent-activity">${options.mode === 'scenario'?'<p class="command-empty">Scenario activity is illustrative.</p>':renderRecordedActivity(options.activity)||'<p class="command-empty">No recorded activity available.</p>'}</div></section>
       <section class="command-panel command-case-panel" aria-label="Current cases"><header class="command-panel-head"><h2>Current cases <span class="count">${currentCases.count}</span></h2><button type="button" class="text-button" data-action="all-cases">All cases →</button></header><nav class="command-current-list" id="command-current-cases" aria-label="Saved sourcing cases">${currentCases.markup}</nav></section>
       ${selectedCase ? `<article class="command-panel command-selected"><span class="eyebrow">SELECTED CASE</span><h2>${escape(currentTitle(selectedCase))}</h2><p>${escape(nextAction(selectedCase).reason || selectedCase.run?.reason || nextAction(selectedCase).title)}</p>${options.mode === "recorded" ? `<div class="command-links"><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="${escape(nextAction(selectedCase).view || "desk")}">${escape(nextAction(selectedCase).title)} →</button><button class="text-button" type="button" data-case="${escape(selectedCase.id)}" data-view="evidence">Inspect case sources →</button></div>` : `<small>Illustrative scenario · no saved source</small>`}</article>` : ""}
-      ${firstVisit?'<section class="command-panel command-onboarding"><h2>Start with a sourcing case</h2><p>Describe what you need. The Sourcing Brief Agent helps clarify the requirements.</p><button class="button button-primary" data-action="new-request" type="button">Create your first case →</button></section>':''}
+      ${firstVisit?'<section class="command-panel command-onboarding"><h2>Start with a sourcing case</h2><p>Describe what you need. The Sourcing Lead helps clarify the requirements.</p><button class="button button-primary" data-action="new-request" type="button">Create your first case →</button></section>':''}
     </div></div>
     ${firstVisit ? "" : `<section data-record-section class="command-records" data-command-section="cases"><h3 class="record-section-heading">Browse ${rows.length} ${options.mode === "scenario" ? "illustrative" : "recorded"} cases</h3><nav class="command-filters" aria-label="Case state filters">${FILTERS.map(name => `<button type="button" data-filter="${name}" aria-pressed="${options.filter === name}">${name}</button>`).join("")}</nav><div class="command-case-list">${rows.map((item, index) => renderFieldCase(item, index, options)).join("") || '<p class="command-empty">No cases match this view. Choose all regions, all agents, or another case state.</p>'}</div><section data-record-section data-command-section="workflow"><h3 class="record-section-heading">Inspect workflow and case state</h3>${renderWorkflow(focus.item, agents)}<div class="regional-activity-list">${rows.slice(0, 4).map(item => renderActivity(item, options)).join("")}</div></section></section>`}
     <footer class="command-footer"><span>Evidence stays with its case. Commercial authority remains with the buyer.</span><div class="regional-mode-switch" aria-label="Command data mode"><button type="button" data-desk-mode="recorded" aria-pressed="${options.mode === "recorded"}">Recorded cases</button><button type="button" data-desk-mode="scenario" aria-pressed="${options.mode === "scenario"}">Explore illustrative scenario</button></div></footer>
-    <section data-record-section class="command-records" data-command-section="activity"><h3 class="record-section-heading">Source and assignment details</h3><p class="command-truth"><strong>${truthLabel}</strong> · ${truthCopy} Saqr does not invent location, progress, savings or confidence.</p><div class="command-assignment-details">${unavailable ? "<p>Assignments will appear when case records load.</p>" : agents.map(agent => renderAgent(agent, options.agent === agent.stage)).join("")}</div></section>
+    <section data-record-section class="command-records" data-command-section="activity"><h3 class="record-section-heading">Source and assignment details</h3><p class="command-truth"><strong>${truthLabel}</strong> · ${truthCopy} Saqr does not invent location, progress, savings or confidence.</p><div class="command-assignment-details">${unavailable ? "<p>Assignments will appear when case records load.</p>" : agents.map(agent => renderAgent(agent, ownerOf(options.agent) === agent.role)).join("")}</div></section>
     <dialog id="command-map-dialog" class="command-map-dialog" aria-labelledby="command-map-heading"><header><h2 id="command-map-heading">UAE regional view</h2><div class="command-map-actions"><button class="text-button" type="button" data-action="replay-map-falcon" aria-label="Replay map animation"${options.reducedMotion ? ' disabled title="Reduce motion is on"' : ""}>Replay</button><button class="text-button" type="button" data-action="close-map" aria-label="Close expanded map">Close ×</button></div></header><div class="command-map-detail"><div class="command-map-expanded-canvas${options.playFalcon && options.expandedMap ? ' is-entering' : ''}">${renderMapFalcon(options.playFalcon && options.expandedMap, options.reducedMotion)}<div class="regional-map-scan" aria-hidden="true"></div>${renderMap(options.region, unavailable ? null : regions, options.mode, agents, "expanded", options.preferences)}${renderMapControls("expanded")}</div>${renderRegionSelect(options.region, "expanded")}<p>${escape(regionNote)} Connections show saved agent assignments. Processing and role execution are shown only when confirmed.</p></div></dialog>
   </section>`;
 }

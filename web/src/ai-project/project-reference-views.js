@@ -1,3 +1,5 @@
+import {ROLE_ROSTER} from '../agents/roles.js';
+const guideKey=role=>({lead:'brief',supplier_intelligence:'research',commercial_intelligence:'commercial',supplier_engagement:'outreach'}[role]);
 import {mountOriginalCourseMap} from './course-map-view.js';
 import {renderAgentGuide,resolveAgentGuide} from '../agents/guide-view.js';
 import {agentGuide} from '../agents/guide-content.js';
@@ -9,9 +11,9 @@ const route=(section,extra={})=>'#'+new URLSearchParams({view:'projects',project
 export function renderProjectAgentNavigation(selection,preferences={}) {
   const {group}=resolveAgentGuide(new URLSearchParams({agent:selection.group}));
   const portraits=id=>id==='team'
-    ? `<span class="project-agent-team" aria-hidden="true">${['brief','research','qualification','outreach','comparison'].map(stage=>agentAvatar(stage,preferences)).join('')}</span>`
+    ? `<span class="project-agent-team" aria-hidden="true">${ROLE_ROSTER.map(({stage})=>agentAvatar(stage,preferences)).join('')}</span>`
     : agentAvatar(id==='commercial'?'comparison':id,preferences,'compact-photo');
-  return `<div class="project-agent-navigation"><nav class="agent-guide-roles" aria-label="Choose a specialist">${Object.entries(agentGuide).map(([id,item],index)=>`<a href="${escape(route('agents',{agent:id}))}" data-agent-guide data-agent-role="${id}"${id===group?' aria-current="page"':''}><span class="project-agent-number" aria-hidden="true">${index?String(index).padStart(2,'0'):''}</span>${portraits(id)}<span class="project-agent-name">${escape(item.name)}</span></a>`).join('')}</nav></div>`;
+  return `<div class="project-agent-navigation"><nav class="agent-guide-roles" aria-label="Choose a specialist">${[['team',agentGuide.team],...ROLE_ROSTER.map(role=>[guideKey(role.role),role])].map(([id,item],index)=>`<a href="${escape(route('agents',{agent:id}))}" data-agent-guide data-agent-role="${id}"${(id===group||id==='research'&&group==='qualification')?' aria-current="page"':''}><span class="project-agent-number" aria-hidden="true">${index?String(index).padStart(2,'0'):''}</span>${portraits(id)}<span class="project-agent-name">${escape(item.name)}</span></a>`).join('')}</nav></div>`;
 }
 
 export function mountProjectReferenceViews(root,{preferences=()=>({})}={}) {

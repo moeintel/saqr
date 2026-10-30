@@ -36,6 +36,22 @@ def repository(app_paths: dict[str, Path]) -> CaseRepository:
     return CaseRepository(database)
 
 
+@pytest.fixture
+def legacy_repository(app_paths, tmp_path):
+    """Seed original role rows under 034, then call migrate before exercising new code."""
+    import shutil
+    database = Database(app_paths['database'])
+    migrations = database.migrations_path
+    legacy = tmp_path / 'migrations-through-034'
+    legacy.mkdir()
+    for source in migrations.glob('*.sql'):
+        if source.name < '035': shutil.copyfile(source, legacy / source.name)
+    database.migrations_path = legacy
+    database.migrate()
+    database.migrations_path = migrations
+    return CaseRepository(database)
+
+
 def create_case(repository: CaseRepository, *, title: str = "Test sourcing case") -> str:
     return repository.create_case(
         title=title,
@@ -74,3 +90,19 @@ def offline_network_guard(monkeypatch):
     monkeypatch.setattr(socket.socket, 'connect', blocked)
     for key in ('SAQR_MODEL_BASE_URL','SAQR_MODEL_API_KEY','SAQR_MODEL_ID','TAVILY_API_KEY'):
         monkeypatch.delenv(key, raising=False)
+
+
+def legacy_model_request(request):
+    """Exact old wire vocabulary for frozen provider code; no current admission."""
+    from types import SimpleNamespace
+    return SimpleNamespace(**{**vars(request), 'agent': request.capability})
+
+
+def before_four_role(path):
+    """Retained approved baseline bytes for dated historical assertions only."""
+    import base64, gzip, hashlib, json
+    pack = json.loads(gzip.decompress((Path(__file__).parents[1] / 'docs/history/governance/four-role-refactor/PREDECESSORS.json.gz').read_bytes()))
+    assert pack['baseline'] == 'd8aa46be20121ee4bb60ad4e795f6abf37bac728'
+    item = pack['files'][path]; data = base64.b64decode(item['base64'])
+    assert hashlib.sha256(data).hexdigest() == item['sha256']
+    return data

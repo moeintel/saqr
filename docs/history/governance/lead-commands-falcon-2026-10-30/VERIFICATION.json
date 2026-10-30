@@ -1,0 +1,29 @@
+{
+  "result": "passed",
+  "focused_tests": 75,
+  "frontend_tests": 1025,
+  "syntax_check": "passed",
+  "build": "passed",
+  "diff_check": "passed",
+  "protected_bytes_verified": 180,
+  "card_geometry_function": "unchanged",
+  "browser": "BROWSER.json",
+  "checked_window_widths": [
+    650,
+    900,
+    1200,
+    1440
+  ],
+  "checks": [
+    "Start a case opens empty native form with no mode selected; no submission",
+    "Review work opens saved Lead case picker",
+    "commands hide in compact workspace tabs",
+    "hover and keyboard hints with visible focus",
+    "falcon clears every card; connectors and feedback share its 144-unit size",
+    "commands clear metrics and status; right-side rows align",
+    "dark appearance, larger text and Quiet motion"
+  ],
+  "browser_page_errors": [],
+  "backend_tests": "not run; no backend changes",
+  "limits": "UI/software verification only; no quality, readiness or research claim."
+}

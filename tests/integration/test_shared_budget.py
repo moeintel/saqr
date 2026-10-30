@@ -182,7 +182,7 @@ def test_invalid_case_budget_is_rejected_at_api_boundary(client,value):
 
 def test_historical_unknown_usage_needs_an_explicit_billing_baseline(client):
     case=client.post('/api/demo').json();repo=client.app.state.repository
-    repo.database.execute("INSERT INTO model_calls(id,case_id,provider,model_id,prompt_version,status,created_at) VALUES ('legacy-call',?,'old-provider','old-model','v1','failed','2026-10-01')",(case['id'],))
+    repo.database.execute("INSERT INTO model_calls(id,case_id,provider,model_id,prompt_version,status,created_at,role_contract_version) VALUES ('legacy-call',?,'old-provider','old-model','v1','failed','2026-10-01',2)",(case['id'],))
     assert repo.get_case_view(case['id'])['operating_budget']['legacy_usage_unknown']
     source=repo.add_evidence(case['id'],{'claim_key':'old_invoice','claim_type':'billing','value':'2 AED','evidence_status':'supported','source_label':'Reviewed historical invoice','passage':'All prior case model and research charges total AED 2.'})
     evidence=next(r for r in repo.evidence(case['id']) if r['claim_key']=='old_invoice')

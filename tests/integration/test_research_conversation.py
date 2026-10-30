@@ -121,7 +121,7 @@ def test_hypothetical_photographers_end_to_end(client):
     assert kept.status_code==201, kept.text
     final=client.get(f'/api/cases/{case}').json()
     assert final['agent_entries']['qualification']['first']['kind']=='workflow_handoff'
-    assert final['agent_entries']['qualification']['first']['source_agent']=='research'
+    assert final['agent_entries']['qualification']['first']['source_agent']=='supplier_intelligence'
     assert final['conversation_activity']['research']['turn_count']==2
     assert 'qualification' not in final['conversation_activity']
     assert final['agent_jobs'][0]['agent']=='research'

@@ -169,7 +169,7 @@ class OpenAICompatibleProvider:
         # These full contracts use JSON values/recursive definitions that the
         # hosted decoder can reject. Keep the complete schema and validation
         # local, using the same bounded stream transport as research.
-        return bool(self.research_protocol) and (
+        return self._lead_request(request) or bool(self.research_protocol) and (
             request.task in {'research_plan','research_review'} or
             self._research_intake_json_request(request) or
             self._research_intake_schema_request(request) or
@@ -177,43 +177,47 @@ class OpenAICompatibleProvider:
             self._brief_preparation_tool_request(request) or
             self._buffered_brief_preparation_request(request) or
             self._generic_advisory_json_request(request) or
-            request.agent == 'brief' and (
+            request.capability == 'brief' and (
                 request.task == 'intake' and request.prompt_version in {'goal-first-brief-v1','goal-first-brief-v2','goal-first-brief-v3','goal-first-brief-v4','goal-first-brief-v5','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10'} or
                 request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v1','goal-first-brief-conversation-v2','goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1','goal-first-brief-conversation-v8','goal-first-brief-conversation-v8-title-v1'}))
 
     def _brief_preparation_schema_request(self, request):
-        return bool(self.research_protocol) and request.task == 'intake' and request.agent == 'brief' and request.prompt_version in {'goal-first-brief-v11', 'goal-first-brief-v12'}
+        return bool(self.research_protocol) and request.task == 'intake' and request.capability == 'brief' and request.prompt_version in {'goal-first-brief-v11', 'goal-first-brief-v12'}
 
     def _brief_preparation_tool_request(self, request):
-        return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.agent=='brief' and request.prompt_version in {'goal-first-brief-v13','goal-first-brief-v14'}
+        return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.capability=='brief' and request.prompt_version in {'goal-first-brief-v13','goal-first-brief-v14'}
 
     def _buffered_brief_preparation_request(self, request):
-        return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.agent=='brief' and request.prompt_version in {'goal-first-brief-v14','goal-first-brief-v15'}
+        return bool(getattr(self,'research_protocol',{})) and request.task=='intake' and request.capability=='brief' and request.prompt_version in {'goal-first-brief-v14','goal-first-brief-v15'}
 
     def _research_intake_json_request(self, request):
-        return bool(self.research_protocol) and request.task == 'research_intake' and request.agent == 'research' and request.prompt_version in {
+        return bool(self.research_protocol) and request.task == 'research_intake' and request.capability == 'research' and request.prompt_version in {
             'research-intake-v3-fact-roles', 'research-intake-v3-fact-roles-title-v1'}
 
     def _research_intake_schema_request(self, request):
-        return bool(self.research_protocol) and request.task == 'research_intake' and request.agent == 'research' and request.prompt_version in {
+        return bool(self.research_protocol) and request.task == 'research_intake' and request.capability == 'research' and request.prompt_version in {
             'research-intake-v4-fact-roles', 'research-intake-v4-fact-roles-title-v1',
             'research-intake-v5-fact-roles', 'research-intake-v5-fact-roles-title-v1'}
 
     def _generic_advisory_json_request(self, request):
-        return bool(self.research_protocol) and request.task == 'agent_conversation' and request.agent in {
+        return bool(self.research_protocol) and request.task == 'agent_conversation' and request.capability in {
             'brief', 'qualification', 'outreach', 'comparison'} and request.prompt_version in {
             'agent-conversation-v5', 'agent-conversation-v5-title-v1', 'agent-conversation-v6', 'agent-conversation-v6-title-v1',
             'agent-conversation-v7', 'agent-conversation-v7-title-v1'}
 
     def _brief_json_request(self, request):
-        return bool(self.research_protocol) and request.agent == 'brief' and (
+        return bool(self.research_protocol) and request.capability == 'brief' and (
             request.task == 'intake' and request.prompt_version in {'goal-first-brief-v3','goal-first-brief-v6','goal-first-brief-v7','goal-first-brief-v8','goal-first-brief-v9','goal-first-brief-v10','goal-first-brief-v15'} or
             request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v2','goal-first-brief-conversation-v4','goal-first-brief-conversation-v4-title-v1','goal-first-brief-conversation-v5','goal-first-brief-conversation-v5-title-v1','goal-first-brief-conversation-v6','goal-first-brief-conversation-v6-title-v1','goal-first-brief-conversation-v7','goal-first-brief-conversation-v7-title-v1','goal-first-brief-conversation-v8','goal-first-brief-conversation-v8-title-v1'})
 
     def _brief_records_request(self, request):
-        return bool(self.research_protocol) and request.agent == 'brief' and (
+        return bool(self.research_protocol) and request.capability == 'brief' and (
             request.task == 'intake' and request.prompt_version in {'goal-first-brief-v4','goal-first-brief-v5'} or
             request.task == 'agent_conversation' and request.prompt_version in {'goal-first-brief-conversation-v3','goal-first-brief-conversation-v3-title-v1'})
+
+    @staticmethod
+    def _lead_request(request):
+        return request.task in {'lead_decision', 'lead_review'}
 
     def request_body(self, request):
         body = {
@@ -230,6 +234,26 @@ class OpenAICompatibleProvider:
             "response_format": {"type": "json_object"},
             "max_tokens": request.max_output_tokens,
         }
+        if self._lead_request(request):
+            from saqr.contracts.lead import PROMPT_VERSION, REVIEW_PROMPT_VERSION, MAX_OUTPUT_TOKENS, MAX_TIMEOUT_SECONDS
+            from saqr.contracts.roles import validate_request
+            validate_request(request)
+            expected_prompt = REVIEW_PROMPT_VERSION if request.task == 'lead_review' else PROMPT_VERSION
+            if (request.prompt_version != expected_prompt or type(request.max_output_tokens) is not int
+                    or not 1 <= request.max_output_tokens <= MAX_OUTPUT_TOKENS
+                    or type(request.timeout_seconds) not in (int, float)
+                    or not 0 < request.timeout_seconds <= MAX_TIMEOUT_SECONDS
+                    or request.session_id is not None):
+                raise ModelUnavailable('Invalid bounded Lead request', attribution={'not_sent': True})
+            try:
+                _local_response_schema(request.response_schema)
+            except (SchemaError, ValueError) as exc:
+                raise ModelUnavailable('Invalid local Lead schema', attribution={'not_sent': True}) from exc
+            if request.reasoning_effort:
+                body['chat_template_kwargs'] = {'reasoning_effort': request.reasoning_effort}
+            if self.model_id.casefold().startswith('ifm/k2-horizon'):
+                body.update(temperature=1.0, top_p=.95)
+            return body  # One buffered JSON object. No tools, stream or hosted schema.
         wire=request.response_schema.get(REVIEW_LINES_KEY)
         if wire is not None:
             if (wire not in {REVIEW_LINES_VERSION,REVIEW_ALIAS_VERSION} or request.task!='research_review'
@@ -466,13 +490,15 @@ class OpenAICompatibleProvider:
 
         try:
             choice = payload["choices"][0]
-            if self._buffered_brief_preparation_request(request) and (len(payload['choices'])!=1
+            if (self._buffered_brief_preparation_request(request) or self._lead_request(request)) and (len(payload['choices'])!=1
                     or type(choice.get('index',0)) is not int or choice.get('index',0)!=0):
                 raise ValueError('One exact response choice is required')
             if choice.get('finish_reason') == 'length':
                 raise failure('Configured model output exceeded its response budget')
             if self._buffered_brief_preparation_request(request) and not self._brief_preparation_tool_request(request) and choice.get('finish_reason')!='stop':
                 raise ValueError('A complete stop response is required')
+            if self._lead_request(request) and choice.get('finish_reason') != 'stop':
+                raise ValueError('A complete Lead stop response is required')
             message = choice["message"]
             if self._brief_preparation_tool_request(request):
                 calls=message.get('tool_calls')
@@ -520,8 +546,9 @@ class OpenAICompatibleProvider:
             elif request.response_schema.get(REVIEW_LINES_KEY)==REVIEW_LINES_VERSION:
                 content=_decode_review_lines(raw,request.response_schema)
             else:
-                fenced = None if self._brief_preparation_tool_request(request) or self._buffered_brief_preparation_request(request) else re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*', raw, re.S)
-                options={'parse_float':_finite_float} if self._brief_preparation_tool_request(request) or self._buffered_brief_preparation_request(request) else {}
+                strict_json = self._brief_preparation_tool_request(request) or self._buffered_brief_preparation_request(request) or self._lead_request(request)
+                fenced = None if strict_json else re.fullmatch(r'\s*```(?:json)?\s*\n(.*?)\n```\s*', raw, re.S)
+                options={'parse_float':_finite_float} if strict_json else {}
                 content = json.loads(fenced[1] if fenced else raw,object_pairs_hook=_unique_object,parse_constant=_invalid_constant,**options)
             if not isinstance(content, dict):
                 raise TypeError('Structured response must be an object')

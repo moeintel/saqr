@@ -44,7 +44,7 @@ def recover(
         for row in pending if repository.allows_case(row["case_id"])
     ]
     research_pending = repository.database.fetch_all("SELECT case_id FROM market_research WHERE status IN ('queued','running')")
-    research_advanced = [{"case_id": row['case_id'], "result": workflow.research.step(row['case_id'])}
+    research_advanced = [{"case_id": row['case_id'], "result": workflow.research.drive(row['case_id'])}
                          for row in research_pending if repository.allows_case(row['case_id'])]
     waiting_cases = [
         row for row in repository.database.fetch_all(

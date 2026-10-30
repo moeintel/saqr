@@ -16,11 +16,11 @@ test('goal entry asks for the goal and optional files without the legacy wizard'
   assert.match(html,/name="files" type="file" multiple/);assert.match(html,/aria-label="Send request"/);
   assert.doesNotMatch(html,/name="(?:category|jurisdiction|title|mandate|operating_budget)"/);
 });
-test('canonical workspace retains one case and five specialist links with no live action',()=>{
+test('canonical workspace retains one case and four role links with no live action',()=>{
   const html=renderGoalWorkspace(saved());
   const tools=renderBriefDetails(saved(),goalStatus(saved()));
   assert.match(html,/data-case-id="case_fixture"/);
-  assert.equal((tools.match(/data-goal-view="agent-/g)||[]).length,5);
+  assert.equal((tools.match(/data-goal-view="agent-/g)||[]).length,4);
   assert.match(html,/Requirements not confirmed/);assert.match(tools,/Not set/);
   assert.match(html,/aria-label="Send message"/);assert.match(tools,/Add a fact or requirement/);
   assert.doesNotMatch(html,/<aside|Reply setup|Save context/);

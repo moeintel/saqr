@@ -1,0 +1,138 @@
+{
+  "date": "2026-10-29",
+  "baseline": "d8aa46be20121ee4bb60ad4e795f6abf37bac728",
+  "branch": "codex/four-role-refactor",
+  "status": "passed_isolated_implementation",
+  "environment": "Isolated worktree, Python 3.14.3, synthetic temporary databases; live network blocked by the test fixture",
+  "checks": {
+    "backend_full": {
+      "command": "cd backend && uv run pytest --tb=short",
+      "status": "passed",
+      "passed": 2827,
+      "skipped": 2,
+      "duration_seconds": 1012.08,
+      "log": "logs/backend-full.txt",
+      "skip_reason": "Two parameterized intake/preparation cases in test_provider_effort: preparation has no display-title derivative."
+    },
+    "frontend": {
+      "commands": [
+        "npm run check",
+        "npm test",
+        "npm run build"
+      ],
+      "status": "passed",
+      "passed": 1001,
+      "failed": 0
+    },
+    "migration_focused": {
+      "command": "uv run pytest -q ../tests/integration/test_role_contract.py",
+      "status": "passed",
+      "passed": 16
+    },
+    "coordination_execution_focused": {
+      "command": "backend/.venv/bin/pytest -q tests/integration/test_coordination_execution.py",
+      "status": "passed",
+      "passed": 10
+    },
+    "restore_rehearsal": {
+      "status": "passed",
+      "log_source": "saqr-recovery-check3.log",
+      "scope": "Exact old-code/schema fixture, migration 035, original rows/receipts/unknown usage, predecessor read compatibility and unsafe restore refusal"
+    },
+    "offline_wheel": {
+      "status": "passed",
+      "command": "uv build --offline --wheel",
+      "contents_verified": [
+        "saqr/contracts/agent_roles.json",
+        "saqr/contracts/roles.py",
+        "saqr/workflows/coordination.py",
+        "saqr/workflows/lead_decision.py",
+        "saqr/workflows/coordination_acc.py",
+        "saqr/workflows/fixed_policy.py"
+      ]
+    },
+    "packaging_source_audit": {
+      "status": "passed",
+      "docker_image_built": false,
+      "detail": "Docker COPY and .dockerignore admit backend/src, all migrations and web/src. New role contract/modules and migration are in those trees. Retired assets are absent from web source and built assets."
+    },
+    "browser": {
+      "status": "passed_with_documented_limits",
+      "record": "BROWSER_QA.json"
+    },
+    "custody": {
+      "status": "passed",
+      "exact_predecessor_files": 119,
+      "protected_existing_files_changed": [],
+      "original_checkout_clean": true,
+      "diff_whitespace_check": "passed"
+    },
+    "documentation_final": {
+      "status": "passed",
+      "passed": 29,
+      "log": "logs/documentation-final.txt"
+    }
+  },
+  "acceptance_trace": [
+    {
+      "behavior": "Canonical role/capability and frozen wire parity",
+      "evidence": [
+        "tests/integration/test_role_contract.py",
+        "tests/unit/test_lead_contract.py",
+        "tests/unit/test_brief_preparation_json.py",
+        "tests/unit/test_generic_advisory_json.py",
+        "web/scripts/role-contract.mjs"
+      ]
+    },
+    {
+      "behavior": "Historical accounting, receipts, limits and restore",
+      "evidence": [
+        "tests/integration/test_usage_attribution_recovery.py",
+        "tests/integration/test_research_failure_accounting.py",
+        "tests/integration/test_upgrade_workflow.py",
+        "scripts/rehearse_course_runtime.py"
+      ]
+    },
+    {
+      "behavior": "Finite delegation, one Research parent item, native late guards",
+      "evidence": [
+        "tests/integration/test_delegation_accounting.py",
+        "tests/integration/test_coordination_execution.py"
+      ]
+    },
+    {
+      "behavior": "Stable decisions, no automatic retry, source and private-context checks",
+      "evidence": [
+        "tests/integration/test_lead_decisions.py"
+      ]
+    },
+    {
+      "behavior": "Four roles, independent tools, retained drafts and preference conflicts",
+      "evidence": [
+        "web/tests/four-role-board.test.js",
+        "web/tests/agent-conversations.test.js",
+        "web/tests/inline-agent-panel.test.js",
+        "BROWSER_QA.json"
+      ]
+    }
+  ],
+  "limits": [
+    "No real provider quality or source-processing test",
+    "No runtime activation or private database migration",
+    "No Docker image build or target-host deployment rehearsal",
+    "No independent sourcing quality or research-result claim",
+    "Targeted removal and compatibility audit; not a proof of zero unreachable code across the repository"
+  ],
+  "incremental_checks": "Two migration tests and one native continuation test were added after full-suite collection. They passed in the recorded focused runs; no backend behavior changed after the full run started.",
+  "log_sha256": {
+    "logs/backend-full.txt": "e2d10721fa7c6bf76aecc00412b50e94541b9087ec034026da24dc1680f86a43",
+    "logs/coordination-checks.txt": "ca05f12dc7d18e9798a9aa9badef3e99af0f127dca05016a69ccd07b6d7f8480",
+    "logs/documentation-final.txt": "6bca27722f3b2bc18c389f588ee7f6601391242ed6d3f59509bb22f8de3a92ab",
+    "logs/frontend-build.txt": "5b1ce4eb74bc8075835ab247cd595c08ee4da96326d192689a80ff18cd5a4285",
+    "logs/frontend-syntax.txt": "809029753a2963fa84196122311e7fb0567d4676963019e8a9521c06dd518f3b",
+    "logs/frontend-tests.txt": "d1c937bbdaf7892ddba711f7ab19c52cda85d53ae1a019dd8a29be9cadf9c5b4",
+    "logs/migration-checks.txt": "aff0f923b9b615f2097720fca97a94404b05fcca524092b717b404de077595f6",
+    "logs/restore-rehearsal.txt": "fdfab75574556babecd65b8b43d9060c0672a2e9dd9e82cad7000be7d7b75956",
+    "logs/wheel-build.txt": "97353b788e10747246a63c8d53e24998bf429d21b28499989a8d038d014b785f"
+  }
+}

@@ -108,7 +108,11 @@ def test_missing_or_conflicting_application_proof_cannot_claim_completion(client
     if damage=='wrong_actor':db.execute("UPDATE model_calls SET requested_by='different-actor' WHERE id=?",(row['id'],))
     if damage=='wrong_owner':db.execute("UPDATE sourcing_preparations SET owner_id='different-owner' WHERE id=?",(row['operation_key'],))
     if damage=='wrong_scope':db.execute("UPDATE model_calls SET scope_key='another-case' WHERE id=?",(row['id'],))
-    if damage=='wrong_agent':db.execute("UPDATE model_calls SET agent='research' WHERE id=?",(row['id'],))
+    if damage=='wrong_agent':
+        import sqlite3
+        with pytest.raises(sqlite3.IntegrityError, match='immutable'):
+            db.execute("UPDATE model_calls SET agent='research' WHERE id=?", (row['id'],))
+        return  # Invalid current identity cannot become a recoverable historical row.
     if damage=='wrong_task':db.execute("UPDATE model_calls SET task='agent_conversation' WHERE id=?",(row['id'],))
     if damage=='missing_success_audit':db.execute("DELETE FROM audit_log WHERE case_id=? AND event_type='sourcing_prepared'",(ident,))
     if damage=='failed_attempt':db.execute("UPDATE model_calls SET status='failed',error='task_validation_failed' WHERE id=?",(row['id'],))

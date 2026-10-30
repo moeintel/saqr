@@ -8,7 +8,7 @@ from saqr.contracts.schemas import RequirementInput
 
 Action = Literal['edit_brief', 'parse_attachment', 'summarize_attachment', 'lookup_records', 'explore_records',
                  'check_availability', 'check_affordability', 'qualify_supplier',
-                 'draft_outreach', 'compare_offers', 'save_candidates']
+                 'draft_outreach', 'draft_clarification', 'compare_offers', 'save_candidates']
 
 
 # Same explicit unknown markers rejected by native intake, plus the UI deferral wording.
@@ -62,9 +62,13 @@ class SourcingCreate(Input):
     request_key: str = Field(min_length=3, max_length=160)
     has_initial_attachments: bool = False
     initial_attachment_count: int = Field(default=0, ge=0, le=8)
+    entry_intent: Literal['brief_only', 'specialist_task', 'lead_requested'] = 'brief_only'
+    entry_capability: Literal['brief', 'research', 'qualification', 'comparison', 'outreach'] = 'brief'
 
     @model_validator(mode='after')
     def file_count(self):
+        if self.entry_intent != 'specialist_task' and self.entry_capability != 'brief':
+            raise ValueError('Choose independent specialist use for a specialist entry')
         if self.has_initial_attachments != (self.initial_attachment_count > 0):
             raise ValueError('Record the number of selected initial attachments')
         return self
@@ -98,6 +102,41 @@ class ResearchScope(Command):
     source_mode: Literal['case', 'saved'] = 'case'
     max_requests: int = Field(default=12, ge=4, le=40)
     minutes: int = Field(default=5, ge=1, le=15)
+    execution: Literal['independent', 'delegated'] = 'independent'
+
+
+class DelegateCase(Command):
+    expected_input_version: int = Field(ge=1)
+    expected_control_version: int = Field(ge=1)
+    expected_native_requirement_version: int = Field(ge=1)
+    expected_authority_version: int = Field(ge=1)
+    scope: str = Field(min_length=10, max_length=2000)
+    actions: list[Literal['research', 'save_candidates', 'qualify_supplier', 'compare_offers',
+                          'draft_outreach', 'draft_clarification']] = Field(min_length=1, max_length=6)
+    deadline: str = Field(min_length=20, max_length=40)
+    max_decisions: int = Field(ge=1, le=40)
+    max_work_items: int = Field(ge=1, le=40)
+    replaces_run_id: str | None = Field(default=None, min_length=3, max_length=160)
+
+    @field_validator('actions')
+    @classmethod
+    def unique_actions(cls, value):
+        if len(value) != len(set(value)):
+            raise ValueError('Choose each delegated action once')
+        return value
+
+
+class AdoptCase(Input):
+    request_key: str = Field(min_length=3, max_length=160)
+    expected_context_fingerprint: str = Field(min_length=64, max_length=64)
+    expected_native_requirement_version: int = Field(ge=1)
+    expected_authority_version: int = Field(ge=1)
+
+
+class CloseDelegation(Command):
+    run_id: str = Field(min_length=3, max_length=160)
+    expected_control_version: int = Field(ge=1)
+    reason: str = Field(min_length=3, max_length=500)
 
 
 class PreparationRecovery(Command):
@@ -106,7 +145,7 @@ class PreparationRecovery(Command):
 
 
 class Source(Input):
-    kind: Literal['goal', 'answer', 'document', 'evidence', 'statement']
+    kind: Literal['goal', 'answer', 'document', 'evidence', 'statement', 'requirement']
     id: str = Field(min_length=3, max_length=160)
     passage: str = Field(min_length=1, max_length=2000)
     page: str | None = Field(default=None, max_length=80)
@@ -162,7 +201,7 @@ class Question(Input):
     text: str = Field(min_length=3, max_length=600)
     reason: str = Field(min_length=3, max_length=400)
     kind: Literal['clarification', 'constraint_confirmation', 'operational_approval'] = 'clarification'
-    blocks: list[Action] = Field(min_length=1, max_length=11)
+    blocks: list[Action] = Field(min_length=1, max_length=12)
     deferrable: bool = False
 
     @model_validator(mode='after')

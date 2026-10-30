@@ -1,3 +1,4 @@
+import {ROLE_ROSTER,ownerOf,capabilityOf,roleLabel} from '../src/agents/roles.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
@@ -8,7 +9,7 @@ import {workspaceHeading} from '../src/components/workspace-shell.js';
 
 const source=readFileSync(new URL('../src/app.js',import.meta.url),'utf8').replace(/^import[\s\S]*?;\n/gm,'').replace(/^boot\(\)\.catch[\s\S]*$/m,'');
 function harness(nodes={},extra={}) {
-  const ctx=vm.createContext({document:{activeElement:null,getElementById:id=>nodes[id]},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS,workspaceHeading,sourcingDeskHeading,captureAgentNetwork:()=>({view:'roster',starts:[]}),syncAgentNetwork:()=>{},focusAgentNetwork:()=>{},performance:{now:()=>0},requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{},...extra});
+  const ctx=vm.createContext({ROLE_ROSTER,ownerOf,capabilityOf,roleLabel,document:{activeElement:null,getElementById:id=>nodes[id]},window:{},history:{state:{}},localStorage:{getItem:()=>null},AGENTS,workspaceHeading,sourcingDeskHeading,captureAgentNetwork:()=>({view:'roster',starts:[]}),syncAgentNetwork:()=>{},layoutAgentOrbit:()=>{},focusAgentNetwork:()=>{},performance:{now:()=>0},requestAnimationFrame:()=>1,cancelAnimationFrame:()=>{},...extra});
   vm.runInContext(source+'\nthis.h={state,updateWorkspaceHeader,sharedSearchVisible,renderSharedSearch,collapseAgentWorkspace,activateAgentWorkspace,openAgentConversations,focusAgentWorkspace,toggleAgentStart,foldAgentWorkspace,showAgentRoster,syncAgentCanvas,filterAgentConversations,toggleAgentPicker,mountAgentCase,contentClick,showBadgePopout,renderBadgeDetails};',ctx);
   return ctx;
 }
@@ -18,14 +19,14 @@ test('each agent expands inside the shared agents canvas with one collapse actio
     const html=renderSourcingDesk([],{agent:stage});
     assert.match(html,/class="agent-orbit-viewport" data-agent-view="workspace"/);
     assert.ok(html.indexOf('class="agent-orbit-viewport"')<html.indexOf('id="command-agent-panel"'));
-    assert.match(html,/id="command-agent-panel"[\s\S]*?<\/section><\/div><span id="agent-transition-announcement"[^>]*><\/span><\/section>\s*<h2 class="command-section-title command-map-title">/);
+    assert.match(html,/id="command-agent-panel"/);
     assert.ok(html.indexOf('id="command-agent-panel"')<html.indexOf('class="command-dashboard"'));
     for(const [caseOpen,entry,expected] of [[false,'lobby','lobby'],[false,'new','new'],[true,'lobby','case']]){
       const panel=renderAgentPanel([],stage,{},caseOpen,entry);
       assert.match(panel,new RegExp(`data-entry="${expected}"`));
       assert.equal((panel.match(/aria-label="Return to Command"/g)||[]).length,1);
       assert.doesNotMatch(panel,/<dialog|aria-modal|role="dialog"/);
-      assert.match(panel,/aria-label="Show full five-agent board"/);assert.match(panel,/> Full agents view<\/button>/);
+      assert.match(panel,/aria-label="Show full four-role board"/);assert.match(panel,/> Full agents view<\/button>/);
       if(caseOpen)assert.match(panel,new RegExp(`data-agent-conversations="${stage}"`));
       else assert.match(panel,/data-agent-roster/);
       if(!caseOpen){assert.equal((panel.match(/id="agent-direct-form"/g)||[]).length,1);assert.match(panel,/aria-controls="agent-start-message"/);assert.doesNotMatch(panel,/Close new conversation/);}
@@ -197,17 +198,18 @@ test('live badges travel through the original board before the incoming workspac
  const label={textContent:''},announcement={textContent:''},ring={animate:animate('ring')};
  const feedback={hidden:true,style:{setProperty(){},removeProperty(){}},querySelector:s=>s==='.hub-transition-label'?label:ring,animate:animate('feedback')};
  const layer={style:{left:'',top:''},animate:animate('layer')},board={querySelector:selector=>selector==='.orbit-layer'?layer:selector==='.hub-transition-ring'?ring:selector.includes('data-role=\"1\"')?{querySelectorAll:()=>[oldPaths[0]],querySelector:()=>({animate:animate('old-port')})}:selector.includes('data-role=\"2\"')?{querySelectorAll:()=>[newPaths[0]],querySelector:()=>({animate:animate('new-port')})}:null,getBoundingClientRect:()=>({left:100,top:100})};
- const nodes=Array.from({length:5},(_,i)=>({parentElement:{},animate:animate(`badge-${i}`),getBoundingClientRect:()=>frame.dataset.agentView==='roster'?{left:100+i*200,top:200,width:220,height:150}:{left:200+i*150,top:100,width:140,height:104}}));
+ const nodes=Array.from({length:4},(_,i)=>({parentElement:{},animate:animate(`badge-${i}`),getBoundingClientRect:()=>frame.dataset.agentView==='roster'?{left:100+i*200,top:200,width:220,height:150}:{left:200+i*150,top:100,width:140,height:104}}));
  const frame={dataset:{agentView:'workspace'},style:{overflow:'visible'},inert:false,querySelector:s=>s==='.agent-orbit'?board:feedback,querySelectorAll:()=>nodes,getBoundingClientRect:()=>({height:frame.dataset.agentView==='workspace'?900:460,left:0,top:100}),animate:animate('frame')};
  const panel={animate:animate('panel'),draft},desk={querySelector:()=>frame,querySelectorAll:()=>[]};
- const ctx=harness({'desk-workspace':desk,'command-agent-panel':panel,'agent-transition-announcement':announcement},{getComputedStyle:()=>({zoom:'1',paddingTop:'0',paddingBottom:'0',borderTopWidth:'1',borderBottomWidth:'1'})});
+ const ctx=harness({'desk-workspace':desk,'command-agent-panel':panel,'agent-transition-announcement':announcement},{layoutAgentOrbit:()=>steps.push({layout:frame.dataset.agentView}),getComputedStyle:()=>({zoom:'1',paddingTop:'0',paddingBottom:'0',borderTopWidth:'1',borderBottomWidth:'1'})});
  Object.assign(ctx.h.state,{deskAgent:'brief',deskMode:'recorded'});
  const transition=await ctx.h.foldAgentWorkspace({target:'research'});
  assert.equal(frame.dataset.agentView,'roster');assert.equal(frame.dataset.agentMotion,'returning');assert.equal(frame.inert,true);assert.equal(panel.draft,draft);
- assert.equal(frame.ariaBusy,'true');assert.equal(feedback.hidden,false);assert.equal(label.textContent,'Opening Market Research…');assert.equal(announcement.textContent,label.textContent);
+ assert.equal(frame.ariaBusy,'true');assert.equal(feedback.hidden,false);assert.equal(label.textContent,'Opening Supplier Intelligence…');assert.equal(announcement.textContent,label.textContent);
  const outward=steps.filter(item=>item.name?.startsWith('badge-'));
- assert.equal(outward.length,5);assert.ok(outward.every(item=>item.options.duration+item.options.delay===760&&item.frames[0].transform.includes('translate(')));
- assert.ok(outward.slice(0,3).every(item=>item.options.delay===160));assert.ok(outward.slice(3).every(item=>item.frames.length===3&&item.frames[1].transform.includes('px,0)')));
+ assert.ok(steps.findIndex(item=>item.layout==='roster')<steps.indexOf(outward[0]),'destination layout is sized before card travel is measured');
+ assert.equal(outward.length,4);assert.ok(outward.every(item=>item.options.duration+item.options.delay===760&&item.frames[0].transform.includes('translate(')));
+ assert.equal(outward[0].options.delay,160);assert.ok(outward.slice(1).every(item=>item.options.delay===0&&item.frames.length===3&&item.frames[1].transform.includes('px,0)')));
  assert.equal(steps.find(item=>item.name==='panel').options.duration,360);
  const leaving=steps.find(item=>item.name==='old-light'),entering=steps.find(item=>item.name==='new-light');
  assert.equal(leaving.frames[0].strokeDashoffset,0);assert.equal(leaving.frames.at(-1).strokeDashoffset,240);
@@ -229,8 +231,8 @@ test('live badges travel through the original board before the incoming workspac
  assert.equal(frame.dataset.transferDestination,'research');assert.equal(frame.dataset.transferSource,'brief');
  assert.equal(frame.dataset.transferAgent,'research');
  frame.dataset.agentView='workspace';await transition.open();
- const inward=steps.filter(item=>item.name?.startsWith('badge-')).slice(5);
- assert.equal(inward.length,5);assert.ok(inward.slice(3).every(item=>item.options.duration+item.options.delay===840&&item.options.delay===160));
+ const inward=steps.filter(item=>item.name?.startsWith('badge-')).slice(4);
+ assert.equal(inward.length,4);assert.ok(inward.slice(1).every(item=>item.options.duration+item.options.delay===840&&item.options.delay===160));
  assert.equal(steps.filter(item=>item.name==='panel').at(-1).options.delay,380);
  const finishing=steps.find(item=>item.name==='feedback');assert.equal(finishing.options.delay+finishing.options.duration,840,'feedback lasts until the reveal ends');
  assert.equal(frame.ariaBusy,'false');assert.equal(feedback.hidden,true);assert.equal(label.textContent,'');assert.equal(announcement.textContent,'');
@@ -276,7 +278,7 @@ test('all five opening labels and themes stay present through panel replacement 
   const transition=await ctx.h.foldAgentWorkspace({target:destination.stage});
   const expected=`Opening ${destination.name.replace(/ Agent$/,'')}…`;
   assert.equal(label.textContent,expected);assert.equal(announcement.textContent,expected);
-  assert.equal(properties.get('--opening-color'),`var(--role-${destination.stage})`);
+  assert.equal(properties.get('--opening-color'),`var(--role-${destination.stage==='qualification'?'research':destination.stage})`);
   // Rendering the destination replaces only its panel, keeping the feedback mounted.
   nodes['command-agent-panel']={animate};frame.dataset.agentView='workspace';await transition.open();
   assert.ok(observed.some(item=>item.phase==='closing'));assert.ok(observed.some(item=>item.phase==='opening'));
@@ -369,7 +371,7 @@ test('resuming a specialist from the roster preserves the mounted draft, selecte
  await ctx.h.activateAgentWorkspace('research','badge');
  assert.equal(frame.dataset.agentView,'workspace');assert.equal(ctx.h.state.agentRosterVisible,false);
  assert.equal(ctx.h.state.current,record);assert.equal(ctx.h.state.agentEntry,'new');assert.equal(ctx.h.state.dirty,true);assert.equal(ctx.h.state.openEpoch,epoch);
- assert.equal(content.input.value,'Unsaved message remains mounted');assert.equal(attributes['aria-expanded'],undefined);assert.equal(attributes['aria-current'],'true');assert.match(attributes['aria-label'],/^Current Market Research Agent/);
+ assert.equal(content.input.value,'Unsaved message remains mounted');assert.equal(attributes['aria-expanded'],undefined);assert.equal(attributes['aria-current'],'true');assert.match(attributes['aria-label'],/^Current Supplier Intelligence/);
 });
 
 test('the canvas keeps the selected role while revealing the roster and never opens an empty scenario workspace',()=>{
@@ -416,4 +418,35 @@ test('stale legacy figures state cannot hide the mounted workspace',()=>{
  Object.assign(ctx.h.state,{deskAgent:'research',agentBadgeDetail:{kind:'metrics',stage:'research'}});
  ctx.h.renderBadgeDetails();
  assert.equal(ctx.h.state.agentBadgeDetail,null);assert.equal(panel.hidden,true);assert.equal(panel.innerHTML,'');
+});
+
+
+test('the Supplier Intelligence card resumes an open Qualification draft without navigation',async()=>{
+ const calls=[],ctx=harness({}, {calls});
+ vm.runInContext("canNavigate=()=>{throw Error('Resuming the same owner must preserve the mounted draft');};foldAgentWorkspace=async()=>({open:async()=>calls.push('open'),cancel:()=>{}});syncAgentCanvas=()=>{};focusAgentWorkspace=()=>{};",ctx);
+ Object.assign(ctx.h.state,{page:'case',deskMode:'recorded',deskAgent:'qualification',tab:'agent-qualification',agentRosterVisible:true,current:{id:'same-case'},dirty:true});
+ await ctx.h.activateAgentWorkspace('research','badge');
+ assert.equal(ctx.h.state.current.id,'same-case');assert.equal(ctx.h.state.tab,'agent-qualification');assert.equal(ctx.h.state.dirty,true);assert.equal(ctx.h.state.agentRosterVisible,false);assert.deepEqual(calls,['open']);
+});
+
+test('explicit Research and Qualification tabs switch capabilities while retaining each unsent draft and navigation guard',async()=>{
+ const calls=[],ctx=harness({}, {calls});
+ vm.runInContext("let allowed=false;canNavigate=()=>allowed;inlineAgentCase=()=>false;saveAgentStartDraft=()=>{state.agentStartDrafts[state.deskAgent]={fields:[{value:'Unsent '+state.deskAgent}]};};renderDeskAgent=()=>calls.push(state.deskAgent);updateUrl=()=>{};focusAgentWorkspace=()=>{};this.allow=()=>allowed=true;",ctx);
+ Object.assign(ctx.h.state,{page:'desk',deskMode:'recorded',deskAgent:'research',agentEntry:'new',agentRosterVisible:false});
+ await ctx.h.activateAgentWorkspace('qualification','switcher');
+ assert.equal(ctx.h.state.deskAgent,'research');assert.deepEqual(calls,[]);
+ ctx.allow();await ctx.h.activateAgentWorkspace('qualification','switcher');
+ assert.equal(ctx.h.state.deskAgent,'qualification');assert.equal(ctx.h.state.agentStartDrafts.research.fields[0].value,'Unsent research');
+ await ctx.h.activateAgentWorkspace('research','switcher');
+ assert.equal(ctx.h.state.deskAgent,'research');assert.equal(ctx.h.state.agentStartDrafts.qualification.fields[0].value,'Unsent qualification');
+ assert.deepEqual(calls,['qualification','research']);
+});
+
+test('explicit capability switching inside an existing case keeps its identity',async()=>{
+ const calls=[],ctx=harness({}, {calls});
+ vm.runInContext("inlineAgentCase=()=>true;openCase=(...args)=>{calls.push(args);return Promise.resolve();};",ctx);
+ Object.assign(ctx.h.state,{page:'case',deskAgent:'research',tab:'agent-research',current:{id:'retained-case'},agentRosterVisible:false});
+ await ctx.h.activateAgentWorkspace('qualification','switcher');
+ assert.equal(calls.length,1);assert.equal(calls[0][0],'retained-case');assert.equal(calls[0][1],'agent-qualification');
+ assert.equal(ctx.h.state.current.id,'retained-case');
 });

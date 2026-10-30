@@ -35,6 +35,9 @@ def test_exact_brief_contract_uses_stream_and_retains_full_local_schema(task):
     {'prompt_version':'legacy-intake'}, {'agent':'qualification'}, {'task':'research_intake'},
 ])
 def test_local_contract_selection_cannot_change_legacy_or_other_role_requests(changes):
+    if 'agent' in changes or 'task' in changes:
+        with pytest.raises(ValueError): request(**changes)
+        return
     body=provider().request_body(request(**changes))
     assert 'stream' not in body and body['response_format']['type']=='json_schema'
 

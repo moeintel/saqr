@@ -1,0 +1,42 @@
+[
+  {
+    "path": "backend/src/saqr/contracts/lead.py",
+    "before_sha256": "d501dfc574a392a5beb3962615a8ac9407f9ef23c1795cbf2850585578cb65a3",
+    "after_sha256": "f382e59bb3d335b46bd2eec5101134e287db66c165543248ec465c59c0a58edf"
+  },
+  {
+    "path": "backend/src/saqr/workflows/lead_review.py",
+    "before_sha256": "18549b8a13e0f2d8348ab6942c15162ef04ed2c3e93f8ae1a2944df7345db601",
+    "after_sha256": "ca2ece918d223a530e98b53eb682ca0abb679abbc473b3bdcae0e708a56b18bd"
+  },
+  {
+    "path": "backend/src/saqr/model_service/providers/openai_compatible.py",
+    "before_sha256": "13d82d9dae2a0f47960c9a6f6ef4b9b27637a41a43e2c619593af94df95ff17d",
+    "after_sha256": "b0f7161ec310f62246fd7fb356a2eeebcdf7cdb3966b5d6ffc259c914bc2370f"
+  },
+  {
+    "path": "tests/unit/test_lead_contract.py",
+    "before_sha256": "e60c287641bda4eef84919574c93b3d21ab8fe981a864fda5c1c24a0fd44a5e2",
+    "after_sha256": "dc741fab6a8111de3c50b17c00930fecf2f9adbe636dda175b9422a6f93b5528"
+  },
+  {
+    "path": "tests/integration/test_lead_decisions.py",
+    "before_sha256": "c3433ad2e7b3a5898263628fbcb665445edfb2cf370e0a0e8d114955fe9f99f9",
+    "after_sha256": "82a3d4b389167eefa2b62508bc9e325eb6554bae516f12715b9e7746ae92d87a"
+  },
+  {
+    "path": "docs/architecture.md",
+    "before_sha256": "0184a7e03d276b50f8710172f8ae596cdd27f69464fd372725d02c7177c2959a",
+    "after_sha256": "7ae489cf14a01548213262cbb047dffda671ee8c1e9d0b91f0a913aac32585c1"
+  },
+  {
+    "path": "docs/implementation-status.md",
+    "before_sha256": "e30dbb432de235b4043a770dd591851245d02e2997d7a92e64620d81c262cc5c",
+    "after_sha256": "1c9f6500cdb19b42a398a95cc7143ce11c56598edd40659149faeba232637c93"
+  },
+  {
+    "path": "docs/runbook.md",
+    "before_sha256": "a3d6d4fde28646b6753de906a0d8cad8774c549e98885427d058441ca08878a8",
+    "after_sha256": "b8f012c81b5ce6c9b120a56f583aeac5f3ffcb2cf85e934ebbf76fd99543e001"
+  }
+]

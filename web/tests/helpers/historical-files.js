@@ -14,6 +14,16 @@ const data=JSON.parse(gunzipSync(packed));
 const setupPacked=readFileSync(new URL('../fixtures/ai-setup-predecessors.json.gz',import.meta.url));
 assert.equal(hash(setupPacked),'acc12e6a196d919f1caca502f1ee5b2ea886c31461bd7bfde02bc7866ea53717','exact AI setup predecessors');
 const setupPredecessors=JSON.parse(gunzipSync(setupPacked));
+// Four-role refactor predecessors. Historical tests keep exact original inputs.
+const fourRolePacked=readFileSync(new URL('docs/history/governance/four-role-refactor/PREDECESSORS.json.gz',root));
+assert.equal(hash(fourRolePacked),'b4f7839051754a25c5f3fd448d60542b36754db6766df10db9e964e029e13fec','four-role baseline archive');
+const fourRoleBefore=JSON.parse(gunzipSync(fourRolePacked)).files;
+const readBeforeFourRole=(path,key,options)=>{
+ const entry=fourRoleBefore[key];if(!entry)return readFileSync(path,...options);
+ const bytes=Buffer.from(entry.base64,'base64');assert.equal(hash(bytes),entry.sha256,key+' exact four-role predecessor');
+ const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;return encoding?bytes.toString(encoding):bytes;
+};
+// End four-role predecessors.
 const containers=new Map(),payloads=new Map();
 // These formerly unchanged inputs now have a navigation successor.
 const retainedInputs={
@@ -221,7 +231,7 @@ export function snapshot(name){
     if(!Object.hasOwn(data.views[name],key)){
       const retained=retainedInputs[key];
       if(!retained){
-        if(!Object.hasOwn(setupPredecessors,key))return readFileSync(path,...options);
+        if(!Object.hasOwn(setupPredecessors,key))return readBeforeFourRole(path,key,options);
         const bytes=Buffer.from(setupPredecessors[key],'base64');
         const encoding=typeof options[0]==='string'?options[0]:options[0]?.encoding;
         return encoding?bytes.toString(encoding):bytes;
@@ -241,3 +251,5 @@ export function beforeAiSetup(name) {
   assert.ok(Object.hasOwn(setupPredecessors,name), name+" exact predecessor available");
   return Buffer.from(setupPredecessors[name],"base64");
 }
+
+export function beforeFourRole(name){return readBeforeFourRole(new URL(name,root),name,[]);}

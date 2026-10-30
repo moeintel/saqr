@@ -1,0 +1,460 @@
+TAP version 13
+# Subtest: Lead commands reuse case entry and saved work without granting execution
+ok 1 - Lead commands reuse case entry and saved work without granting execution
+  ---
+  duration_ms: 1.495375
+  type: 'test'
+  ...
+# Subtest: badge setup signals distinguish configured, not configured and unknown; sandbox is never live
+ok 2 - badge setup signals distinguish configured, not configured and unknown; sandbox is never live
+  ---
+  duration_ms: 0.140084
+  type: 'test'
+  ...
+# Subtest: Command badges show role-relevant tools and direct avatar access without nested button cards
+ok 3 - Command badges show role-relevant tools and direct avatar access without nested button cards
+  ---
+  duration_ms: 2.937125
+  type: 'test'
+  ...
+# Subtest: Command presents one set of five specialists before the map in visual and keyboard order
+ok 4 - Command presents one set of five specialists before the map in visual and keyboard order
+  ---
+  duration_ms: 16.197542
+  type: 'test'
+  ...
+# Subtest: opening one workspace selects exactly its badge without changing figures, authority or actions
+ok 5 - opening one workspace selects exactly its badge without changing figures, authority or actions
+  ---
+  duration_ms: 1.243333
+  type: 'test'
+  ...
+# Subtest: autonomy reads the selected case version, action permissions, recipient scope and limits
+ok 6 - autonomy reads the selected case version, action permissions, recipient scope and limits
+  ---
+  duration_ms: 0.2525
+  type: 'test'
+  ...
+# Subtest: badge autonomy shows only dots and opens an independently named working-limit popout
+ok 7 - badge autonomy shows only dots and opens an independently named working-limit popout
+  ---
+  duration_ms: 0.303125
+  type: 'test'
+  ...
+# Subtest: working-limit popout keeps case permission in its compact flat header
+ok 8 - working-limit popout keeps case permission in its compact flat header
+  ---
+  duration_ms: 0.112375
+  type: 'test'
+  ...
+# Subtest: working-limit popout keeps paused, unset, unavailable and illustrative limits distinct
+ok 9 - working-limit popout keeps paused, unset, unavailable and illustrative limits distinct
+  ---
+  duration_ms: 0.475208
+  type: 'test'
+  ...
+# Subtest: agent identity stays role-based for custom portraits, role symbols and every inspector
+ok 10 - agent identity stays role-based for custom portraits, role symbols and every inspector
+  ---
+  duration_ms: 2.159333
+  type: 'test'
+  ...
+# Subtest: stopped and unknown case permissions do not become effective authority
+ok 11 - stopped and unknown case permissions do not become effective authority
+  ---
+  duration_ms: 0.125625
+  type: 'test'
+  ...
+# Subtest: connection inspector reports failed status and keeps configured search wording honest
+ok 12 - connection inspector reports failed status and keeps configured search wording honest
+  ---
+  duration_ms: 0.063833
+  type: 'test'
+  ...
+# Subtest: recorded work uses saved timestamps, escapes case content and links to the existing agent workspace
+ok 13 - recorded work uses saved timestamps, escapes case content and links to the existing agent workspace
+  ---
+  duration_ms: 0.095666
+  type: 'test'
+  ...
+# Subtest: working badge requires a matching role and unexpired execution lease
+ok 14 - working badge requires a matching role and unexpired execution lease
+  ---
+  duration_ms: 0.080333
+  type: 'test'
+  ...
+# Subtest: waiting, saved, human decisions, stopped and unavailable cards never claim execution
+ok 15 - waiting, saved, human decisions, stopped and unavailable cards never claim execution
+  ---
+  duration_ms: 0.063208
+  type: 'test'
+  ...
+# Subtest: scope dots remain separate from work state and never include commercial commitments
+ok 16 - scope dots remain separate from work state and never include commercial commitments
+  ---
+  duration_ms: 0.351834
+  type: 'test'
+  ...
+# Subtest: printed cards have one workspace action, ordered identity and escaped current work
+ok 17 - printed cards have one workspace action, ordered identity and escaped current work
+  ---
+  duration_ms: 0.2765
+  type: 'test'
+  ...
+# Subtest: figures use current saved records, exclude failed reads, duplicates, revisions and stale checks
+ok 18 - figures use current saved records, exclude failed reads, duplicates, revisions and stale checks
+  ---
+  duration_ms: 0.503583
+  type: 'test'
+  ...
+# Subtest: unassigned agents have zero figures while failed loads and incomplete assigned records stay unknown
+ok 19 - unassigned agents have zero figures while failed loads and incomplete assigned records stay unknown
+  ---
+  duration_ms: 0.191458
+  type: 'test'
+  ...
+# Subtest: avatar colour follows selection without affecting case-specific authority
+ok 20 - avatar colour follows selection without affecting case-specific authority
+  ---
+  duration_ms: 0.2895
+  type: 'test'
+  ...
+# Subtest: grouped connections retain setup uncertainty and test-only mailbox after refresh
+ok 21 - grouped connections retain setup uncertainty and test-only mailbox after refresh
+  ---
+  duration_ms: 0.065334
+  type: 'test'
+  ...
+# Subtest: each saved state has its own cue without granting execution or commitments
+ok 22 - each saved state has its own cue without granting execution or commitments
+  ---
+  duration_ms: 0.151583
+  type: 'test'
+  ...
+# Subtest: all five figure controls use the anchored panel and retire the full workspace inspector
+ok 23 - all five figure controls use the anchored panel and retire the full workspace inspector
+  ---
+  duration_ms: 0.230459
+  type: 'test'
+  ...
+# Subtest: attention, stopped, ready and saved symbols expose distinct editable parts without changing work state
+ok 24 - attention, stopped, ready and saved symbols expose distinct editable parts without changing work state
+  ---
+  duration_ms: 0.190667
+  type: 'test'
+  ...
+# Subtest: below-chat context identifies saved work, keeps uncertainty and uses existing inspectors
+ok 25 - below-chat context identifies saved work, keeps uncertainty and uses existing inspectors
+  ---
+  duration_ms: 0.261958
+  type: 'test'
+  ...
+# Subtest: focused research keeps a stable composer above visible saved conversations
+ok 26 - focused research keeps a stable composer above visible saved conversations
+  ---
+  duration_ms: 1.133458
+  type: 'test'
+  ...
+# Subtest: plug opens a local popout with its count and setup states, without navigation controls
+ok 27 - plug opens a local popout with its count and setup states, without navigation controls
+  ---
+  duration_ms: 0.380292
+  type: 'test'
+  ...
+# Subtest: editable working limits reuse the existing versioned form, keeping purchase authority and advanced fields intact
+ok 28 - editable working limits reuse the existing versioned form, keeping purchase authority and advanced fields intact
+  ---
+  duration_ms: 0.127125
+  type: 'test'
+  ...
+# Subtest: compact working limits retain all fields across four fixed sections without nested disclosure
+ok 29 - compact working limits retain all fields across four fixed sections without nested disclosure
+  ---
+  duration_ms: 0.268
+  type: 'test'
+  ...
+# Subtest: condensed status is read-only and retains the full-board inspectors and workspace launcher
+ok 30 - condensed status is read-only and retains the full-board inspectors and workspace launcher
+  ---
+  duration_ms: 0.273917
+  type: 'test'
+  ...
+# Subtest: Compact Signature has one broad Lead beside the falcon and three equal aligned specialists
+ok 31 - Compact Signature has one broad Lead beside the falcon and three equal aligned specialists
+  ---
+  duration_ms: 0.731583
+  type: 'test'
+  ...
+# Subtest: final Compact has one live badge set and one connection per specialist
+ok 32 - final Compact has one live badge set and one connection per specialist
+  ---
+  duration_ms: 1.53325
+  type: 'test'
+  ...
+# Subtest: enlarged reading sizes preserve card separation and keep the full Signature in the frame
+ok 33 - enlarged reading sizes preserve card separation and keep the full Signature in the frame
+  ---
+  duration_ms: 0.122834
+  type: 'test'
+  ...
+# Subtest: Signature connectors land on the Lead left edge and specialist top edges without crossing cards
+ok 34 - Signature connectors land on the Lead left edge and specialist top edges without crossing cards
+  ---
+  duration_ms: 0.774417
+  type: 'test'
+  ...
+# Subtest: pointer exit restores the focused specialist color and cleanup removes the handlers
+ok 35 - pointer exit restores the focused specialist color and cleanup removes the handlers
+  ---
+  duration_ms: 0.577667
+  type: 'test'
+  ...
+# Subtest: live selected specialist drives the falcon after tab changes, pointer exit and collapse
+ok 36 - live selected specialist drives the falcon after tab changes, pointer exit and collapse
+  ---
+  duration_ms: 0.14825
+  type: 'test'
+  ...
+# Subtest: four-role badge order keeps steps, original role captions and actionable saved figures
+ok 37 - four-role badge order keeps steps, original role captions and actionable saved figures
+  ---
+  duration_ms: 0.643292
+  type: 'test'
+  ...
+# Subtest: keyboard order follows Lead, intelligence tools and Engagement around the falcon
+ok 38 - keyboard order follows Lead, intelligence tools and Engagement around the falcon
+  ---
+  duration_ms: 0.272375
+  type: 'test'
+  ...
+# Subtest: the orbit hosts the mounted specialist inside its own frame without duplicating badges or falcons
+ok 39 - the orbit hosts the mounted specialist inside its own frame without duplicating badges or falcons
+  ---
+  duration_ms: 0.366333
+  type: 'test'
+  ...
+# Subtest: connector geometry follows live badge bounds between the falcon and the compact rail
+ok 40 - connector geometry follows live badge bounds between the falcon and the compact rail
+  ---
+  duration_ms: 0.849958
+  type: 'test'
+  ...
+# Subtest: the transition has one falcon ring and keeps the four current routes
+ok 41 - the transition has one falcon ring and keeps the four current routes
+  ---
+  duration_ms: 0.239041
+  type: 'test'
+  ...
+# Subtest: both handoff badges retain hover lighting while only one connector is focused
+ok 42 - both handoff badges retain hover lighting while only one connector is focused
+  ---
+  duration_ms: 0.669083
+  type: 'test'
+  ...
+# Subtest: a width change deferred during a handoff is applied when motion ends
+ok 43 - a width change deferred during a handoff is applied when motion ends
+  ---
+  duration_ms: 0.251125
+  type: 'test'
+  ...
+# Subtest: right-side tools follow the actual roster rows after resize and reading-size changes
+ok 44 - right-side tools follow the actual roster rows after resize and reading-size changes
+  ---
+  duration_ms: 0.256583
+  type: 'test'
+  ...
+# Subtest: each agent expands inside the shared agents canvas with one collapse action and no modal shell
+ok 45 - each agent expands inside the shared agents canvas with one collapse action and no modal shell
+  ---
+  duration_ms: 6.253708
+  type: 'test'
+  ...
+# Subtest: inline lobby and saved conversations retain the Command header and shared search
+ok 46 - inline lobby and saved conversations retain the Command header and shared search
+  ---
+  duration_ms: 2.226542
+  type: 'test'
+  ...
+# Subtest: search updates the mounted Command host while a saved agent conversation is open
+ok 47 - search updates the mounted Command host while a saved agent conversation is open
+  ---
+  duration_ms: 0.525583
+  type: 'test'
+  ...
+# Subtest: collapse respects navigation guards, preserves an unsent start draft and focuses the full board heading
+ok 48 - collapse respects navigation guards, preserves an unsent start draft and focuses the full board heading
+  ---
+  duration_ms: 0.64625
+  type: 'test'
+  ...
+# Subtest: the current specialist badge and navigation preserve the open form, scroll position and saved-case view
+ok 49 - the current specialist badge and navigation preserve the open form, scroll position and saved-case view
+  ---
+  duration_ms: 0.509875
+  type: 'test'
+  ...
+# Subtest: the simplified start form restores its unsent request for each specialist
+ok 50 - the simplified start form restores its unsent request for each specialist
+  ---
+  duration_ms: 2.345834
+  type: 'test'
+  ...
+# Subtest: existing-case selection replaces Brief entry through its guarded stable view route
+ok 51 - existing-case selection replaces Brief entry through its guarded stable view route
+  ---
+  duration_ms: 0.920334
+  type: 'test'
+  ...
+# Subtest: opening a case moves its existing node below the shared hero without creating another host
+ok 52 - opening a case moves its existing node below the shared hero without creating another host
+  ---
+  duration_ms: 0.55825
+  type: 'test'
+  ...
+# Subtest: saved-output clicks inspect only an output belonging to the current case and specialist
+ok 53 - saved-output clicks inspect only an output belonging to the current case and specialist
+  ---
+  duration_ms: 1.003375
+  type: 'test'
+  ...
+# Subtest: full-roster badges open a journal while condensed badges switch within the saved case
+ok 54 - full-roster badges open a journal while condensed badges switch within the saved case
+  ---
+  duration_ms: 0.703834
+  type: 'test'
+  ...
+# Subtest: the saved-conversation switcher keeps the current role and opens another role in the same case
+ok 55 - the saved-conversation switcher keeps the current role and opens another role in the same case
+  ---
+  duration_ms: 0.461875
+  type: 'test'
+  ...
+# Subtest: workspace reveal scrolls once when needed, respects reduced motion and keeps visible tab changes still
+ok 56 - workspace reveal scrolls once when needed, respects reduced motion and keeps visible tab changes still
+  ---
+  duration_ms: 0.442708
+  type: 'test'
+  ...
+# Subtest: opening a workspace reveals the condensed badge row and workspace together
+ok 57 - opening a workspace reveals the condensed badge row and workspace together
+  ---
+  duration_ms: 0.373583
+  type: 'test'
+  ...
+# Subtest: condensed badge switching saves the current start draft and respects the navigation guard
+ok 58 - condensed badge switching saves the current start draft and respects the navigation guard
+  ---
+  duration_ms: 0.41675
+  type: 'test'
+  ...
+# Subtest: live badges travel through the original board before the incoming workspace opens
+ok 59 - live badges travel through the original board before the incoming workspace opens
+  ---
+  duration_ms: 2.160416
+  type: 'test'
+  ...
+# Subtest: an interrupted fold restores the live canvas and still opens the requested specialist
+ok 60 - an interrupted fold restores the live canvas and still opens the requested specialist
+  ---
+  duration_ms: 0.551416
+  type: 'test'
+  ...
+# Subtest: all five opening labels and themes stay present through panel replacement and clear on completion or cancellation
+ok 61 - all five opening labels and themes stay present through panel replacement and clear on completion or cancellation
+  ---
+  duration_ms: 2.335792
+  type: 'test'
+  ...
+# Subtest: superseded navigation cancels the held board without replacing the current workspace
+ok 62 - superseded navigation cancels the held board without replacing the current workspace
+  ---
+  duration_ms: 0.359834
+  type: 'test'
+  ...
+# Subtest: collapse returns to visible saved-search results when the roster is hidden by an active search
+ok 63 - collapse returns to visible saved-search results when the roster is hidden by an active search
+  ---
+  duration_ms: 0.375292
+  type: 'test'
+  ...
+# Subtest: Start focuses the same mounted composer and retains its draft without scrolling or unfolding
+ok 64 - Start focuses the same mounted composer and retains its draft without scrolling or unfolding
+  ---
+  duration_ms: 1.017209
+  type: 'test'
+  ...
+# Subtest: going up to the roster preserves the workspace, selected case and unsent composer
+ok 65 - going up to the roster preserves the workspace, selected case and unsent composer
+  ---
+  duration_ms: 0.38375
+  type: 'test'
+  ...
+# Subtest: the focus action never scrolls the stable composer or moves the masthead
+ok 66 - the focus action never scrolls the stable composer or moves the masthead
+  ---
+  duration_ms: 0.360167
+  type: 'test'
+  ...
+# Subtest: search filters every loaded case and clearing it restores all cases
+ok 67 - search filters every loaded case and clearing it restores all cases
+  ---
+  duration_ms: 0.4025
+  type: 'test'
+  ...
+# Subtest: resuming a specialist from the roster preserves the mounted draft, selected case and edit state
+ok 68 - resuming a specialist from the roster preserves the mounted draft, selected case and edit state
+  ---
+  duration_ms: 0.390417
+  type: 'test'
+  ...
+# Subtest: the canvas keeps the selected role while revealing the roster and never opens an empty scenario workspace
+ok 69 - the canvas keeps the selected role while revealing the roster and never opens an empty scenario workspace
+  ---
+  duration_ms: 2.713125
+  type: 'test'
+  ...
+# Subtest: returning from a saved case to the journal keeps the navigation guard and reveals the same canvas
+ok 70 - returning from a saved case to the journal keeps the navigation guard and reveals the same canvas
+  ---
+  duration_ms: 0.507792
+  type: 'test'
+  ...
+# Subtest: figures inspect in place without navigating, discarding edits or loading authority
+ok 71 - figures inspect in place without navigating, discarding edits or loading authority
+  ---
+  duration_ms: 0.445125
+  type: 'test'
+  ...
+# Subtest: stale legacy figures state cannot hide the mounted workspace
+ok 72 - stale legacy figures state cannot hide the mounted workspace
+  ---
+  duration_ms: 1.07375
+  type: 'test'
+  ...
+# Subtest: the Supplier Intelligence card resumes an open Qualification draft without navigation
+ok 73 - the Supplier Intelligence card resumes an open Qualification draft without navigation
+  ---
+  duration_ms: 0.53775
+  type: 'test'
+  ...
+# Subtest: explicit Research and Qualification tabs switch capabilities while retaining each unsent draft and navigation guard
+ok 74 - explicit Research and Qualification tabs switch capabilities while retaining each unsent draft and navigation guard
+  ---
+  duration_ms: 0.434208
+  type: 'test'
+  ...
+# Subtest: explicit capability switching inside an existing case keeps its identity
+ok 75 - explicit capability switching inside an existing case keeps its identity
+  ---
+  duration_ms: 0.357541
+  type: 'test'
+  ...
+1..75
+# tests 75
+# suites 0
+# pass 75
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 94.706209

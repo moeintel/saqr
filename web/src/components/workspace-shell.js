@@ -79,8 +79,8 @@ export function renderWorkspaceHeader(options={}) {
 }
 export function workspaceHeading(state,commandHeading={}) {
   const agent=state.agentName;
-  if (state.page==='brief-entry') return {eyebrow:'Saqr / Sourcing Brief',title:'Sourcing Brief Agent',description:'Start a conversation. Your first message opens a sourcing case.'};
-  if (state.page==='case'&&state.current?.goal_first&&['desk','agent-brief'].includes(state.tab)) return {eyebrow:'Saqr / Sourcing Brief',title:'Sourcing Brief Agent',description:`${state.current.display_reference||'Saved case'} · Your request, working brief and decisions.`};
+  if (state.page==='brief-entry') return {eyebrow:'Saqr / Sourcing Brief',title:'Sourcing Lead',description:'Start a conversation. Your first message opens a sourcing case.'};
+  if (state.page==='case'&&state.current?.goal_first&&['desk','agent-brief'].includes(state.tab)) return {eyebrow:'Saqr / Sourcing Brief',title:'Sourcing Lead',description:`${state.current.display_reference||'Saved case'} · Your request, working brief and decisions.`};
   if (agent) return {eyebrow:'Saqr / Command',title:agent,description:state.current?currentTitle(state.current):'Your saved conversations, sources and current work.'};
   if (state.page==='unavailable') return {eyebrow:'Saqr / Saved record',title:'Record unavailable',description:'The requested destination could not be opened. Open Command to browse your saved cases.'};
   if (state.page==='case'&&state.current?.goal_first) return {eyebrow:'Saqr / Cases',title:'Sourcing workspace',description:'One saved goal · working brief · buyer decisions.'};
@@ -89,11 +89,11 @@ export function workspaceHeading(state,commandHeading={}) {
     return {eyebrow:'Saqr / Settings',title:'Settings',description:'Your workspace, connected services and research controls.'};
   }
   if (state.page==='usage') return {eyebrow:'Saqr / AI usage',title:'Usage Analyst',description:'See where your AI work goes. Recorded tokens, calls and gaps across your accessible cases.'};
-  if (state.page==='about' && state.agentGuide) return {eyebrow:'Saqr / About',title:'Five agents',description:'One saved case. Clear responsibilities. Your decision.'};
+  if (state.page==='about' && state.agentGuide) return {eyebrow:'Saqr / About',title:'Four roles',description:'One saved case. Clear responsibilities. Your decision.'};
   if (state.page==='about') return {eyebrow:'Saqr / About',title:'About Saqr',description:'Autonomous Sourcing Intelligence'};
-  if (state.page==='project') return {eyebrow:'Saqr / AI project',title:'Your AI project',description:'Project Proposal / AI in Production · Applied NLP · Supporting · Five agents · Course map'};
+  if (state.page==='project') return {eyebrow:'Saqr / AI project',title:'Your AI project',description:'Project Proposal / AI in Production · Applied NLP · Supporting · Four roles · Course map'};
   if (portfolioHeadings[state.page]) return {eyebrow:`Saqr / ${workspaceLinks.find(([id])=>id===state.page+'-nav')?.[1]||'Evidence & knowledge'}`,title:portfolioHeadings[state.page][1],description:portfolioHeadings[state.page][2]};
-  return {eyebrow:'Saqr / Command',title:commandHeading.title||'Your sourcing work, in focus.',description:commandHeading.description||'Your cases, the next useful step and five specialists ready to help.'};
+  return {eyebrow:'Saqr / Command',title:commandHeading.title||'Your sourcing work, in focus.',description:commandHeading.description||'Your cases, the next useful step and four specialists ready to help.'};
 }
 export function syncWorkspaceHeader(root,heading) {
   const fields={'workspace-eyebrow':heading.eyebrow,'workspace-title':heading.title,'workspace-description':heading.description};
